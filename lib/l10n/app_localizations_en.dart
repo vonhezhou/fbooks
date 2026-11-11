@@ -25,6 +25,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get expandSidebar => 'Expand sidebar';
 
   @override
+  String get searchPlugins => 'Search plugins';
+
+  @override
+  String get noPluginsFound => 'No plugins found';
+
+  @override
   String get plugins => 'Plugins';
 
   @override

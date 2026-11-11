@@ -35,6 +35,9 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
+          publicationRepositoryProvider.overrideWithValue(
+            const _PublicationRepository([]),
+          ),
           bookCollectionRepositoryProvider.overrideWithValue(
             _BookCollectionRepository(const {}, collections: collections),
           ),
@@ -50,6 +53,16 @@ void main() {
       5,
     );
     expect(tester.takeException(), isNull);
+    final heading = find.byKey(const Key('collection-overview-heading'));
+    final systemCollection = find.byKey(
+      Key('system-collection-${SystemBookCollections.readLater}'),
+    );
+    final firstCard = find.byKey(const Key('collection-card-collection-0'));
+    expect(tester.getRect(heading).left, 24);
+    expect(tester.getRect(heading).right, 1256);
+    expect(tester.getRect(systemCollection).left, 24);
+    expect(tester.getRect(systemCollection).right, 1256);
+    expect(tester.getRect(firstCard).left, 24);
 
     tester.view.physicalSize = const Size(390, 840);
     await tester.binding.setSurfaceSize(const Size(390, 840));
@@ -61,6 +74,10 @@ void main() {
       2,
     );
     expect(find.byTooltip('New collection'), findsOneWidget);
+    expect(tester.getRect(heading).left, 16);
+    expect(tester.getRect(heading).right, 374);
+    expect(tester.getRect(systemCollection).left, 16);
+    expect(tester.getRect(firstCard).left, 16);
     expect(tester.takeException(), isNull);
   });
 
@@ -118,8 +135,29 @@ void main() {
     expect(find.text('Bobby Make-Believe'), findsOneWidget);
     expect(find.text('Start reading'), findsOneWidget);
     expect(tester.takeException(), isNull);
+    final desktopContent = find.byKey(
+      const Key('collection-detail-desktop-content'),
+    );
+    final desktopHero = find
+        .descendant(of: desktopContent, matching: find.byType(LayoutBuilder))
+        .first;
+    final bookCard = find.byKey(const Key('collection-book-bobby'));
+    expect(tester.getRect(desktopHero).left, 24);
+    expect(tester.getRect(desktopHero).right, 1256);
+    expect(tester.getRect(bookCard).left, 24);
+    expect(tester.getRect(bookCard).width, greaterThanOrEqualTo(150));
+    await tester.tap(find.byTooltip('Show list'));
+    await tester.pumpAndSettle();
+    final bookRow = find.ancestor(
+      of: find.text('Bobby Make-Believe'),
+      matching: find.byType(ListTile),
+    );
+    expect(tester.getRect(bookRow).left, 24);
+    expect(tester.getRect(bookRow).right, 1256);
+    await tester.tap(find.byTooltip('Show cards'));
+    await tester.pumpAndSettle();
 
-    for (final width in [800.0, 390.0]) {
+    for (final width in [1024.0, 800.0, 390.0]) {
       tester.view.physicalSize = Size(width, 840);
       await tester.binding.setSurfaceSize(Size(width, 840));
       await tester.pumpAndSettle();
@@ -129,6 +167,15 @@ void main() {
         findsNothing,
       );
       expect(find.text('Start reading'), findsOneWidget);
+      final compactHero = find
+          .descendant(
+            of: find.byKey(const Key('collection-detail-compact-content')),
+            matching: find.byType(LayoutBuilder),
+          )
+          .first;
+      expect(tester.getRect(compactHero).left, 16);
+      expect(tester.getRect(compactHero).right, width - 16);
+      expect(tester.getRect(bookCard).left, 16);
       expect(tester.takeException(), isNull);
     }
   });

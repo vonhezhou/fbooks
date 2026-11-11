@@ -25,6 +25,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get expandSidebar => '展开侧栏';
 
   @override
+  String get searchPlugins => '搜索插件';
+
+  @override
+  String get noPluginsFound => '未找到匹配的插件';
+
+  @override
   String get plugins => '插件';
 
   @override

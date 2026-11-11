@@ -1,6 +1,7 @@
 import 'dart:ui' as ui;
 
 import 'package:fbooks/app/providers.dart';
+import 'package:fbooks/app/page_layout.dart';
 import 'package:fbooks/app/window/window_caption.dart';
 import 'package:fbooks/domain/collection/book_collection.dart';
 import 'package:fbooks/domain/publication/publication.dart';
@@ -40,10 +41,11 @@ class _CollectionsView extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final horizontal = pageHorizontalPadding(context);
     return CustomScrollView(
       slivers: [
         SliverPadding(
-          padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
+          padding: EdgeInsets.fromLTRB(horizontal, 16, horizontal, 0),
           sliver: SliverList.list(
             children: [
               for (final collection in SystemBookCollections.all)
@@ -58,9 +60,10 @@ class _CollectionsView extends ConsumerWidget {
           ),
         ),
         SliverPadding(
-          padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+          padding: EdgeInsets.fromLTRB(horizontal, 0, horizontal, 16),
           sliver: SliverToBoxAdapter(
             child: Row(
+              key: const Key('collection-overview-heading'),
               children: [
                 Expanded(
                   child: Text(
@@ -89,7 +92,7 @@ class _CollectionsView extends ConsumerWidget {
           )
         else
           SliverPadding(
-            padding: const EdgeInsets.fromLTRB(16, 0, 16, 80),
+            padding: EdgeInsets.fromLTRB(horizontal, 0, horizontal, 80),
             sliver: SliverLayoutBuilder(
               builder: (context, constraints) {
                 final columns = (constraints.crossAxisExtent / 220)
@@ -136,6 +139,7 @@ class _SystemCollectionTile extends ConsumerWidget {
     return Padding(
       padding: const EdgeInsets.only(bottom: 4),
       child: ListTile(
+        key: Key('system-collection-${collection.id}'),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
         contentPadding: const EdgeInsets.symmetric(horizontal: 16),
         minLeadingWidth: 24,
@@ -174,6 +178,7 @@ class _CollectionCard extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final ids = ref.watch(collectionPublicationIdsProvider(collection.id));
     return Card(
+      key: Key('collection-card-${collection.id}'),
       color: Colors.transparent,
       elevation: 0,
       clipBehavior: Clip.antiAlias,
@@ -421,7 +426,7 @@ class _CollectionDetailView extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) => LayoutBuilder(
     builder: (context, constraints) {
-      final desktop = desktopLayout ?? MediaQuery.sizeOf(context).width >= 900;
+      final desktop = desktopLayout ?? MediaQuery.sizeOf(context).width >= 1200;
       return _buildScrollView(context, ref, desktop: desktop);
     },
   );
@@ -569,11 +574,11 @@ class _CollectionDetailView extends ConsumerWidget {
               Padding(
                 key: desktop
                     ? const Key('collection-detail-desktop-content')
-                    : null,
+                    : const Key('collection-detail-compact-content'),
                 padding: EdgeInsets.fromLTRB(
-                  desktop ? 32 : 24,
+                  pageHorizontalPadding(context),
                   desktop ? 32 : 56,
-                  desktop ? 32 : 24,
+                  pageHorizontalPadding(context),
                   24,
                 ),
                 child: LayoutBuilder(
@@ -653,13 +658,13 @@ class _CollectionDetailView extends ConsumerWidget {
         ),
         SliverLayoutBuilder(
           builder: (context, constraints) {
-            final horizontal = desktop ? 32.0 : 16.0;
-            final columns = MediaQuery.sizeOf(context).width < 600
-                ? 2
-                : MediaQuery.sizeOf(context).width < 900
-                ? 3
-                : 5;
-            final spacing = desktop ? 24.0 : 16.0;
+            final horizontal = pageHorizontalPadding(context);
+            final spacing = horizontal;
+            final columns =
+                ((constraints.crossAxisExtent - horizontal * 2 + spacing) /
+                        (150 + spacing))
+                    .floor()
+                    .clamp(2, 12);
             final tileWidth =
                 (constraints.crossAxisExtent -
                     horizontal * 2 -
@@ -698,6 +703,7 @@ class _CollectionDetailView extends ConsumerWidget {
                       itemBuilder: (context, index) {
                         final book = books[index];
                         return ListTile(
+                          contentPadding: EdgeInsets.zero,
                           leading: selectionMode
                               ? Checkbox(
                                   value: selectedIds.contains(book.id),
@@ -807,6 +813,10 @@ class _BookCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Card(
+    key: Key('collection-book-${book.id}'),
+    color: Colors.transparent,
+    elevation: 0,
+    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(5)),
     clipBehavior: Clip.antiAlias,
     child: InkWell(
       onTap: _isReadable(book) ? () => _openPublication(context, book) : null,
@@ -817,11 +827,11 @@ class _BookCard extends StatelessWidget {
             aspectRatio: 3 / 4,
             child: PublicationCover(
               publication: book,
-              borderRadius: BorderRadius.zero,
+              borderRadius: BorderRadius.circular(5),
             ),
           ),
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
+            padding: const EdgeInsets.symmetric(vertical: 12),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -830,7 +840,7 @@ class _BookCard extends StatelessWidget {
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: Theme.of(context).textTheme.bodyMedium
-                      ?.copyWith(fontWeight: FontWeight.w600),
+                      ?.copyWith(fontWeight: FontWeight.w500),
                 ),
                 const SizedBox(height: 3),
                 Text(
@@ -839,7 +849,9 @@ class _BookCard extends StatelessWidget {
                       : book.authors.join(', '),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: Theme.of(context).textTheme.bodySmall,
+                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                    color: Theme.of(context).colorScheme.onSurfaceVariant,
+                  ),
                 ),
               ],
             ),

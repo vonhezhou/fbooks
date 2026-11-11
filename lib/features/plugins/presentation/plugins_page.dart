@@ -1,4 +1,5 @@
 import 'package:fbooks/app/providers.dart';
+import 'package:fbooks/app/page_layout.dart';
 import 'package:fbooks/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -53,8 +54,8 @@ class _PluginsPageState extends ConsumerState<PluginsPage> {
         .toList();
     return LayoutBuilder(
       builder: (context, constraints) {
-        final mobile = MediaQuery.sizeOf(context).width < 900;
-        final horizontal = mobile ? 16.0 : 24.0;
+        final mobile = MediaQuery.sizeOf(context).width < 1200;
+        final horizontal = pageHorizontalPadding(context);
         return Column(
           children: [
             Padding(
@@ -80,9 +81,9 @@ class _PluginsPageState extends ConsumerState<PluginsPage> {
                     const SizedBox(height: 16),
                   ],
                   TextField(
-                    decoration: const InputDecoration(
-                      hintText: 'Search plugins',
-                      prefixIcon: Icon(Icons.search),
+                    decoration: InputDecoration(
+                      hintText: l10n.searchPlugins,
+                      prefixIcon: const Icon(Icons.search),
                     ),
                     onChanged: (value) => setState(() => _query = value),
                   ),
@@ -91,34 +92,25 @@ class _PluginsPageState extends ConsumerState<PluginsPage> {
             ),
             const Divider(height: 1),
             Expanded(
-              child: Align(
-                alignment: Alignment.topCenter,
-                child: SizedBox(
-                  width: 900 + horizontal * 2,
-                  child: visible.isEmpty
-                      ? Center(
-                          child: Text(
-                            'No plugins found',
-                            style: Theme.of(context).textTheme.bodyMedium
-                                ?.copyWith(
-                                  color: Theme.of(context)
-                                      .colorScheme
-                                      .onSurfaceVariant,
-                                ),
-                          ),
-                        )
-                      : ListView.separated(
-                          padding: EdgeInsets.symmetric(
-                            horizontal: horizontal,
-                            vertical: 24,
-                          ),
-                          itemCount: visible.length,
-                          itemBuilder: (context, index) => visible[index],
-                          separatorBuilder: (context, index) =>
-                              const SizedBox(height: 16),
+              child: visible.isEmpty
+                  ? Center(
+                      child: Text(
+                        l10n.noPluginsFound,
+                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                          color: Theme.of(context).colorScheme.onSurfaceVariant,
                         ),
-                ),
-              ),
+                      ),
+                    )
+                  : ListView.separated(
+                      padding: EdgeInsets.symmetric(
+                        horizontal: horizontal,
+                        vertical: 24,
+                      ),
+                      itemCount: visible.length,
+                      itemBuilder: (context, index) => visible[index],
+                      separatorBuilder: (context, index) =>
+                          const SizedBox(height: 12),
+                    ),
             ),
           ],
         );
@@ -146,78 +138,87 @@ class _CapabilityCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final mobile = MediaQuery.sizeOf(context).width < 900;
-    return Card.outlined(
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+    final compact = MediaQuery.sizeOf(context).width < 600;
+    return Card(
       child: Padding(
-        padding: const EdgeInsets.all(16),
+        padding: EdgeInsets.all(compact ? 12 : 16),
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Container(
-              width: mobile ? 48 : 56,
-              height: mobile ? 48 : 56,
+              width: 40,
+              height: 40,
               decoration: BoxDecoration(
-                color: enabled
-                    ? Theme.of(context).colorScheme.primary
-                    : Theme.of(context).colorScheme.surfaceContainerHighest,
+                color: colors.surfaceContainerHighest,
                 borderRadius: BorderRadius.circular(8),
               ),
               child: Icon(
                 icon,
-                size: mobile ? 24 : 32,
-                color: enabled
-                    ? Theme.of(context).colorScheme.onPrimary
-                    : Theme.of(context).colorScheme.onSurfaceVariant,
+                size: 22,
+                color: enabled ? colors.primary : colors.onSurfaceVariant,
               ),
             ),
-            SizedBox(width: mobile ? 12 : 16),
+            const SizedBox(width: 12),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    title,
-                    style:
-                        (mobile
-                                ? Theme.of(context).textTheme.titleMedium
-                                : Theme.of(context).textTheme.titleLarge)
-                            ?.copyWith(fontWeight: FontWeight.w600),
-                  ),
-                  const SizedBox(height: 4),
-                  Text(
-                    description,
-                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                      color: Theme.of(context).colorScheme.onSurfaceVariant,
-                    ),
-                  ),
-                  const SizedBox(height: 12),
-                  Wrap(
-                    spacing: 16,
-                    runSpacing: 8,
-                    crossAxisAlignment: WrapCrossAlignment.center,
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(
-                        detail,
-                        style: Theme.of(context).textTheme.bodySmall,
+                      Expanded(
+                        child: Text(
+                          title,
+                          style: theme.textTheme.titleMedium?.copyWith(
+                            fontSize: 16,
+                            height: 1.4,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
                       ),
-                      Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Icon(
-                            Icons.power_settings_new,
-                            size: 16,
-                            color: Theme.of(context)
-                                .colorScheme
-                                .onSurfaceVariant,
-                          ),
-                          const SizedBox(width: 4),
-                          Text(
-                            status,
-                            style: Theme.of(context).textTheme.bodySmall,
-                          ),
-                        ],
+                      const SizedBox(width: 12),
+                      Padding(
+                        padding: const EdgeInsets.only(top: 3),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Icon(
+                              enabled
+                                  ? Icons.check_circle_outline
+                                  : Icons.block,
+                              size: 14,
+                              color: colors.onSurfaceVariant,
+                            ),
+                            const SizedBox(width: 4),
+                            Text(
+                              status,
+                              style: theme.textTheme.bodySmall?.copyWith(
+                                color: colors.onSurfaceVariant,
+                                height: 1.4,
+                              ),
+                            ),
+                          ],
+                        ),
                       ),
                     ],
+                  ),
+                  const SizedBox(height: 6),
+                  Text(
+                    description,
+                    style: theme.textTheme.bodyMedium?.copyWith(
+                      color: colors.onSurfaceVariant,
+                      height: 1.5,
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  Text(
+                    detail,
+                    style: theme.textTheme.bodySmall?.copyWith(
+                      color: colors.onSurfaceVariant,
+                      height: 1.4,
+                    ),
                   ),
                 ],
               ),

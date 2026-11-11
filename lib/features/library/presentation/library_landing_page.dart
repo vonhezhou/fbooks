@@ -1,4 +1,5 @@
 import 'package:fbooks/app/providers.dart';
+import 'package:fbooks/app/page_layout.dart';
 import 'package:fbooks/app/window/window_caption.dart';
 import 'package:fbooks/application/opds/opds_credentials.dart';
 import 'package:fbooks/domain/collection/book_collection.dart';
@@ -22,6 +23,7 @@ import 'package:fbooks/l10n/app_localizations.dart';
 import 'package:fbooks/gen/assets.gen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:window_manager/window_manager.dart';
 
 enum _AppSection { library, collections, plugins, settings }
 
@@ -66,7 +68,7 @@ class _LibraryLandingPageState extends ConsumerState<LibraryLandingPage> {
   var _selectionMode = false;
   final _selectedPublicationIds = <PublicationId>{};
   var _collectionsExpanded = true;
-  var _sidebarCollapsed = false;
+  bool? _sidebarCollapsed;
   BookCollection? _selectedDesktopCollection;
 
   @override
@@ -157,51 +159,50 @@ class _LibraryLandingPageState extends ConsumerState<LibraryLandingPage> {
     };
     return LayoutBuilder(
       builder: (context, constraints) {
+        final sidebarCollapsed =
+            _sidebarCollapsed ?? constraints.maxWidth < 1200;
+        final sidebar = _DesktopSidebar(
+          collapsed: sidebarCollapsed,
+          onToggleCollapsed: () =>
+              setState(() => _sidebarCollapsed = !sidebarCollapsed),
+          section: _section,
+          onSelected: (section) => setState(() => _section = section),
+          collectionsExpanded: _collectionsExpanded,
+          selectedCollection: _selectedDesktopCollection,
+          onCollectionsExpandedChanged: (expanded) =>
+              setState(() => _collectionsExpanded = expanded),
+          onCollectionsOverviewSelected: () => setState(() {
+            _section = _AppSection.collections;
+            _selectedDesktopCollection = null;
+          }),
+          onCollectionSelected: (collection) => setState(() {
+            _section = _AppSection.collections;
+            _collectionsExpanded = true;
+            _selectedDesktopCollection = collection;
+          }),
+        );
         if (constraints.maxWidth < 1200) {
-          return Scaffold(
+          final compactPage = Scaffold(
             appBar: fbooksAppBar(
-              title: Text(_sectionLabel(context)),
+              title: Text(
+                _section == _AppSection.library
+                    ? AppLocalizations.of(context).library
+                    : _sectionLabel(context),
+                style: Theme.of(context).textTheme.titleMedium,
+              ),
               actions: _section == _AppSection.library
                   ? _compactActions(context)
                   : [],
             ),
-            body: constraints.maxWidth >= 600
-                ? Row(
-                    children: [
-                      NavigationRail(
-                        key: const Key('library-navigation-rail'),
-                        selectedIndex: _section.index,
-                        labelType: NavigationRailLabelType.all,
-                        backgroundColor: colorScheme.surfaceContainerLow,
-                        indicatorColor: colorScheme.surfaceContainerHighest,
-                        onDestinationSelected: (index) => setState(
-                          () => _section = _AppSection.values[index],
-                        ),
-                        destinations: [
-                          NavigationRailDestination(
-                            icon: const Icon(Icons.library_books_outlined),
-                            label: Text(AppLocalizations.of(context).library),
-                          ),
-                          NavigationRailDestination(
-                            icon: const Icon(
-                              Icons.collections_bookmark_outlined,
-                            ),
-                            label: Text(
-                              AppLocalizations.of(context).collections,
-                            ),
-                          ),
-                          NavigationRailDestination(
-                            icon: const Icon(Icons.extension_outlined),
-                            label: Text(AppLocalizations.of(context).plugins),
-                          ),
-                          NavigationRailDestination(
-                            icon: const Icon(Icons.settings_outlined),
-                            label: Text(AppLocalizations.of(context).settings),
-                          ),
-                        ],
-                      ),
-                      Expanded(child: body),
-                    ],
+            body:
+                constraints.maxWidth >= 600 &&
+                    _section == _AppSection.collections &&
+                    _selectedDesktopCollection != null
+                ? BookCollectionDetailContent(
+                    key: const Key('desktop-collection-detail'),
+                    collection: _selectedDesktopCollection!,
+                    showAppBar: false,
+                    desktopLayout: false,
                   )
                 : body,
             floatingActionButton: _section == _AppSection.library
@@ -233,35 +234,26 @@ class _LibraryLandingPageState extends ConsumerState<LibraryLandingPage> {
                     ],
                   ),
           );
+          return constraints.maxWidth >= 600
+              ? Row(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    sidebar,
+                    Expanded(child: compactPage),
+                  ],
+                )
+              : compactPage;
         }
         return Scaffold(
           body: Row(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              _DesktopSidebar(
-                collapsed: _sidebarCollapsed,
-                onToggleCollapsed: () =>
-                    setState(() => _sidebarCollapsed = !_sidebarCollapsed),
-                section: _section,
-                onSelected: (section) => setState(() => _section = section),
-                collectionsExpanded: _collectionsExpanded,
-                selectedCollection: _selectedDesktopCollection,
-                onCollectionsExpandedChanged: (expanded) =>
-                    setState(() => _collectionsExpanded = expanded),
-                onCollectionsOverviewSelected: () => setState(() {
-                  _section = _AppSection.collections;
-                  _selectedDesktopCollection = null;
-                }),
-                onCollectionSelected: (collection) => setState(() {
-                  _section = _AppSection.collections;
-                  _collectionsExpanded = true;
-                  _selectedDesktopCollection = collection;
-                }),
-              ),
+              sidebar,
               Expanded(
                 child: Column(
                   children: [
-                    const DesktopWindowCaption(),
+                    if (_section != _AppSection.library)
+                      const DesktopWindowCaption(),
                     Expanded(
                       child: Material(
                         key: const Key('primary-content-surface'),
@@ -634,9 +626,10 @@ class _DesktopSidebar extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final customCollections =
-        ref.watch(bookCollectionsProvider).asData?.value ??
-        const <BookCollection>[];
+    final customCollections = collapsed
+        ? const <BookCollection>[]
+        : ref.watch(bookCollectionsProvider).asData?.value ??
+              const <BookCollection>[];
     final collections = [...SystemBookCollections.all, ...customCollections];
     final colors = Theme.of(context).colorScheme;
     return AnimatedSize(
@@ -1001,34 +994,47 @@ class _DesktopHeader extends StatelessWidget {
   final VoidCallback? onImport;
 
   @override
-  Widget build(BuildContext context) => Row(
-    key: const Key('desktop-library-header'),
-    children: [
-      Expanded(
-        child: Text(
-          AppLocalizations.of(context).yourLibrary,
-          style: Theme.of(context).textTheme.headlineMedium,
-        ),
+  Widget build(BuildContext context) {
+    final title = Align(
+      alignment: Alignment.centerLeft,
+      child: Text(
+        AppLocalizations.of(context).yourLibrary,
+        style: Theme.of(context).textTheme.headlineMedium,
       ),
-      IconButton(
-        tooltip: AppLocalizations.of(context).addBooks,
-        onPressed: onImport,
-        icon: const Icon(Icons.add),
+    );
+    return SizedBox(
+      height: 48,
+      child: Row(
+        key: const Key('desktop-library-header'),
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Expanded(
+            child: isDesktopTargetPlatform
+                ? DragToMoveArea(child: title)
+                : title,
+          ),
+          IconButton(
+            tooltip: AppLocalizations.of(context).addBooks,
+            onPressed: onImport,
+            icon: const Icon(Icons.add),
+          ),
+          IconButton(
+            tooltip: AppLocalizations.of(context).browseOpdsCatalogs,
+            onPressed: onBrowseOpds,
+            icon: const Icon(Icons.cloud_outlined),
+            visualDensity: VisualDensity.compact,
+          ),
+          IconButton(
+            tooltip: AppLocalizations.of(context).connectOpdsCatalog,
+            onPressed: onConnectOpds,
+            icon: const Icon(Icons.add_to_queue_outlined),
+            visualDensity: VisualDensity.compact,
+          ),
+          if (isDesktopTargetPlatform) const DesktopWindowControls(),
+        ],
       ),
-      IconButton(
-        tooltip: AppLocalizations.of(context).browseOpdsCatalogs,
-        onPressed: onBrowseOpds,
-        icon: const Icon(Icons.cloud_outlined),
-        visualDensity: VisualDensity.compact,
-      ),
-      IconButton(
-        tooltip: AppLocalizations.of(context).connectOpdsCatalog,
-        onPressed: onConnectOpds,
-        icon: const Icon(Icons.add_to_queue_outlined),
-        visualDensity: VisualDensity.compact,
-      ),
-    ],
-  );
+    );
+  }
 }
 
 class _DesktopLibraryPage extends StatelessWidget {
@@ -1049,7 +1055,12 @@ class _DesktopLibraryPage extends StatelessWidget {
     child: Column(
       children: [
         Padding(
-          padding: const EdgeInsets.fromLTRB(24, 16, 24, 16),
+          padding: EdgeInsets.fromLTRB(
+            pageHorizontalPadding(context),
+            isDesktopTargetPlatform ? 0 : 16,
+            isDesktopTargetPlatform ? 0 : pageHorizontalPadding(context),
+            16,
+          ),
           child: _DesktopHeader(
             onConnectOpds: onConnectOpds,
             onBrowseOpds: onBrowseOpds,
@@ -1231,6 +1242,7 @@ class _LibraryFilterBar extends StatelessWidget {
   Widget build(BuildContext context) {
     final desktop = _DesktopLibraryLayout.of(context);
     final mobile = MediaQuery.sizeOf(context).width < 1200;
+    final horizontal = pageHorizontalPadding(context);
     final l10n = AppLocalizations.of(context);
     final tabIndex = switch (formatFilter) {
       _LibraryFormatFilter.all => 0,
@@ -1242,9 +1254,9 @@ class _LibraryFilterBar extends StatelessWidget {
         Padding(
           key: const Key('library-filter-bar'),
           padding: EdgeInsets.fromLTRB(
-            mobile ? 16 : 24,
+            horizontal,
             desktop ? 0 : 16,
-            mobile ? 16 : 24,
+            horizontal,
             16,
           ),
           child: LayoutBuilder(
@@ -1462,7 +1474,10 @@ class _LibrarySelectionBar extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 8),
+      padding: EdgeInsets.symmetric(
+        horizontal: pageHorizontalPadding(context),
+        vertical: 8,
+      ),
       child: Row(
         children: [
           IconButton(onPressed: onDone, icon: const Icon(Icons.close)),
@@ -1508,7 +1523,7 @@ class _PublicationList extends ConsumerWidget {
         if (viewMode == _LibraryViewMode.cards) {
           final windowWidth = MediaQuery.sizeOf(context).width;
           final mobile = windowWidth < 1200;
-          final spacing = mobile ? 16.0 : 24.0;
+          final spacing = pageHorizontalPadding(context);
           return Padding(
             padding: EdgeInsets.symmetric(horizontal: spacing),
             child: GridView.builder(
@@ -1557,7 +1572,10 @@ class _PublicationList extends ConsumerWidget {
           );
         }
         return ListView.separated(
-          padding: const EdgeInsets.symmetric(vertical: 8),
+          padding: EdgeInsets.symmetric(
+            horizontal: pageHorizontalPadding(context),
+            vertical: 8,
+          ),
           itemCount: publications.length,
           itemBuilder: (context, index) {
             final publication = publications[index];
@@ -1574,6 +1592,7 @@ class _PublicationList extends ConsumerWidget {
                 position: _menuPosition(context, details.globalPosition),
               ),
               child: ListTile(
+                contentPadding: EdgeInsets.zero,
                 leading: selectionMode
                     ? Checkbox(
                         value: selectedPublicationIds.contains(publication.id),

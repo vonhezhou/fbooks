@@ -1,5 +1,6 @@
 import 'package:fbooks/app/providers.dart';
 import 'package:fbooks/app/fbooks_app.dart';
+import 'package:fbooks/features/settings/presentation/settings_page.dart';
 import 'package:fbooks/domain/library/library_source.dart';
 import 'package:fbooks/domain/collection/book_collection.dart';
 import 'package:fbooks/domain/collection/book_collection_repository.dart';
@@ -33,8 +34,10 @@ void main() {
     );
     await tester.pump();
 
-    expect(find.text('fBooks'), findsOneWidget);
+    expect(find.text('Library'), findsOneWidget);
     expect(find.text('Your library will appear here.'), findsOneWidget);
+    expect(tester.getSize(find.byKey(const Key('desktop-sidebar'))).width, 64);
+    expect(find.byType(NavigationRail), findsNothing);
   });
 
   testWidgets('uses the persisted Chinese locale for app navigation', (
@@ -91,6 +94,52 @@ void main() {
     expect(find.byTooltip('Add books'), findsOneWidget);
   });
 
+  testWidgets('keeps library actions beside window controls across widths', (
+    tester,
+  ) async {
+    debugDefaultTargetPlatformOverride = TargetPlatform.windows;
+    try {
+      await _setWindowSize(tester, const Size(1199, 800));
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            publicationRepositoryProvider.overrideWithValue(
+              _EmptyPublicationRepository(),
+            ),
+            bookCollectionRepositoryProvider.overrideWithValue(
+              _EmptyBookCollectionRepository(),
+            ),
+          ],
+          child: const FbooksApp(),
+        ),
+      );
+
+      for (final width in [1199.0, 1200.0, 1600.0, 1024.0, 800.0, 390.0]) {
+        await _setWindowSize(tester, Size(width, 800));
+        await tester.pumpAndSettle();
+        final close = find.byKey(const Key('window-close'));
+        final browse = find.byTooltip('Browse OPDS catalogs');
+        expect(close, findsOneWidget);
+        expect(browse, findsOneWidget);
+        expect(tester.getCenter(browse).dy, tester.getCenter(close).dy);
+        expect(
+          tester.getRect(browse).right,
+          lessThan(tester.getRect(close).left),
+        );
+        expect(tester.getRect(close).top, 0);
+        if (width >= 1200) {
+          expect(
+            tester.getCenter(find.byTooltip('Add books')).dy,
+            tester.getCenter(close).dy,
+          );
+        }
+        expect(tester.takeException(), isNull);
+      }
+    } finally {
+      debugDefaultTargetPlatformOverride = null;
+    }
+  });
+
   testWidgets('switches between desktop and compact library layouts', (
     tester,
   ) async {
@@ -142,25 +191,23 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.byKey(const Key('window-close')), findsOneWidget);
-      expect(find.byType(NavigationRail), findsOneWidget);
+      expect(find.byType(NavigationRail), findsNothing);
       expect(find.byType(NavigationBar), findsNothing);
-      await tester.tap(
-        find.descendant(
-          of: find.byType(NavigationRail),
-          matching: find.text('Collections'),
-        ),
-      );
-      await tester.pumpAndSettle();
       expect(
-        tester
-            .widget<NavigationRail>(find.byType(NavigationRail))
-            .selectedIndex,
-        1,
+        tester.getSize(find.byKey(const Key('desktop-sidebar'))).width,
+        64,
       );
+      await tester.tap(find.byTooltip('Collections'));
+      await tester.pumpAndSettle();
+      expect(find.text('Created collections 0'), findsOneWidget);
 
       await _setWindowSize(tester, const Size(1024, 800));
       await tester.pumpAndSettle();
-      expect(find.byType(NavigationRail), findsOneWidget);
+      expect(find.byType(NavigationRail), findsNothing);
+      expect(
+        tester.getSize(find.byKey(const Key('desktop-sidebar'))).width,
+        64,
+      );
       expect(tester.takeException(), isNull);
 
       await _setWindowSize(tester, const Size(1200, 800));
@@ -238,6 +285,126 @@ void main() {
       findsOneWidget,
     );
   });
+
+  testWidgets(
+    'aligns library, collections, plugins and settings across window sizes',
+    (tester) async {
+      await _setWindowSize(tester, const Size(1280, 820));
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            publicationRepositoryProvider.overrideWithValue(
+              _EmptyPublicationRepository(),
+            ),
+            bookCollectionRepositoryProvider.overrideWithValue(
+              _EmptyBookCollectionRepository(),
+            ),
+            appLogDirectoryProvider.overrideWithValue(
+              '/diagnostics/fbooks/logs',
+            ),
+            appSettingsRepositoryProvider.overrideWithValue(
+              const _FixedAppSettingsRepository(AppSettings()),
+            ),
+          ],
+          child: const FbooksApp(),
+        ),
+      );
+      await tester.pumpAndSettle();
+      final libraryBounds = tester.getRect(
+        find.byKey(const Key('library-filter-controls')),
+      );
+      await tester.tap(find.text('Plugins'));
+      await tester.pumpAndSettle();
+      final pluginBounds = tester.getRect(find.byType(Card).first);
+      expect(pluginBounds.left, libraryBounds.left);
+      expect(pluginBounds.right, libraryBounds.right);
+      await tester.tap(find.text('Collections'));
+      await tester.pumpAndSettle();
+      final collectionHeading = tester.getRect(
+        find.byKey(const Key('collection-overview-heading')),
+      );
+      expect(collectionHeading.left, libraryBounds.left);
+      expect(collectionHeading.right, libraryBounds.right);
+      await tester.tap(find.text('Settings'));
+      await tester.pumpAndSettle();
+      final firstCard = find.byType(Card).first;
+      expect(tester.getRect(firstCard).left, pluginBounds.left);
+      expect(tester.getRect(firstCard).right, pluginBounds.right);
+
+      for (final width in [1280.0, 1024.0, 390.0]) {
+        await _setWindowSize(tester, Size(width, 820));
+        await tester.pumpAndSettle();
+        final pageBounds = tester.getRect(find.byType(SettingsPage));
+        final cardBounds = tester.getRect(firstCard);
+        final padding = width >= 1200 ? 24 : 16;
+        expect(cardBounds.left, pageBounds.left + padding);
+        expect(cardBounds.right, pageBounds.right - padding);
+        expect(
+          tester.getTopLeft(find.text('Appearance')).dx,
+          cardBounds.left + (width < 600 ? 12 : 16),
+        );
+        final pageTitle = find.descendant(
+          of: find.byType(SettingsPage),
+          matching: find.text('Settings'),
+        );
+        expect(pageTitle, width >= 1200 ? findsOneWidget : findsNothing);
+        expect(tester.takeException(), isNull);
+      }
+    },
+  );
+
+  testWidgets(
+    'aligns plugin cards with search across sidebar and window sizes',
+    (tester) async {
+      await _setWindowSize(tester, const Size(1280, 820));
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            publicationRepositoryProvider.overrideWithValue(
+              _EmptyPublicationRepository(),
+            ),
+            bookCollectionRepositoryProvider.overrideWithValue(
+              _EmptyBookCollectionRepository(),
+            ),
+            appSettingsRepositoryProvider.overrideWithValue(
+              _FixedAppSettingsRepository(
+                const AppSettings(locale: Locale('zh')),
+              ),
+            ),
+          ],
+          child: const FbooksApp(),
+        ),
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('插件'));
+      await tester.pumpAndSettle();
+      final search = find.byType(TextField);
+      final firstCard = find.byType(Card).first;
+      expect(tester.widget<TextField>(search).decoration!.hintText, '搜索插件');
+      expect(tester.getRect(firstCard).left, tester.getRect(search).left);
+      expect(tester.getRect(firstCard).right, tester.getRect(search).right);
+
+      await tester.tap(find.byKey(const Key('sidebar-brand-toggle')));
+      await tester.pumpAndSettle();
+      expect(tester.getRect(firstCard).left, tester.getRect(search).left);
+      expect(tester.getRect(firstCard).right, tester.getRect(search).right);
+
+      for (final width in [1024.0, 390.0]) {
+        await _setWindowSize(tester, Size(width, 820));
+        await tester.pumpAndSettle();
+        expect(tester.getRect(firstCard).left, tester.getRect(search).left);
+        expect(tester.getRect(firstCard).right, tester.getRect(search).right);
+        expect(tester.takeException(), isNull);
+      }
+      await tester.enterText(search, 'OPDS');
+      await tester.pumpAndSettle();
+      expect(find.text('OPDS 目录'), findsOneWidget);
+      expect(find.text('本地文件'), findsNothing);
+      await tester.enterText(search, 'no-match');
+      await tester.pumpAndSettle();
+      expect(find.text('未找到匹配的插件'), findsOneWidget);
+    },
+  );
 
   testWidgets('uses a dark surface for every desktop primary page', (
     tester,

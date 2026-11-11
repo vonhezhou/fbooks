@@ -5,6 +5,8 @@
   "collections": "书单",
   "collapseSidebar": "收起侧栏",
   "expandSidebar": "展开侧栏",
+  "searchPlugins": "搜索插件",
+  "noPluginsFound": "未找到匹配的插件",
   "plugins": "插件",
   "settings": "设置",
   "system": "跟随系统",

@@ -8,6 +8,8 @@
   "collections": "Collections",
   "collapseSidebar": "Collapse sidebar",
   "expandSidebar": "Expand sidebar",
+  "searchPlugins": "Search plugins",
+  "noPluginsFound": "No plugins found",
   "plugins": "Plugins",
   "settings": "Settings",
   "system": "System",

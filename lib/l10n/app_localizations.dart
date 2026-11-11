@@ -128,6 +128,18 @@ abstract class AppLocalizations {
   /// **'Expand sidebar'**
   String get expandSidebar;
 
+  /// No description provided for @searchPlugins.
+  ///
+  /// In en, this message translates to:
+  /// **'Search plugins'**
+  String get searchPlugins;
+
+  /// No description provided for @noPluginsFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No plugins found'**
+  String get noPluginsFound;
+
   /// No description provided for @plugins.
   ///
   /// In en, this message translates to:
