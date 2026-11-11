@@ -1013,7 +1013,7 @@ abstract class AppLocalizations {
   /// No description provided for @pluginsDescription.
   ///
   /// In en, this message translates to:
-  /// **'Built-in capabilities are reviewed and run locally with your library.'**
+  /// **'Manage local imports and your configured OPDS catalogs.'**
   String get pluginsDescription;
 
   /// No description provided for @localFilesDescription.
@@ -1951,6 +1951,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Unknown author'**
   String get unknownAuthor;
+
+  /// No description provided for @viewLocalLibrary.
+  ///
+  /// In en, this message translates to:
+  /// **'View local books'**
+  String get viewLocalLibrary;
+
+
+  /// No description provided for @catalogListLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to load configured catalogs.'**
+  String get catalogListLoadFailed;
+
+
+  /// No description provided for @catalogSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to update the catalog. Please retry.'**
+  String get catalogSaveFailed;
+
+
+  /// No description provided for @catalogCredentialsLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to load credentials. Retry before editing.'**
+  String get catalogCredentialsLoadFailed;
+
+
+  /// No description provided for @catalogAlreadyExists.
+  ///
+  /// In en, this message translates to:
+  /// **'This catalog is already configured. Edit the existing entry.'**
+  String get catalogAlreadyExists;
+
+
+  /// No description provided for @catalogConnectionSucceeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Connection succeeded'**
+  String get catalogConnectionSucceeded;
+
+
+  /// No description provided for @testCatalogConnection.
+  ///
+  /// In en, this message translates to:
+  /// **'Test connection'**
+  String get testCatalogConnection;
 }
 
 class _AppLocalizationsDelegate

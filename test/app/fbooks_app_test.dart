@@ -1,5 +1,6 @@
 import 'package:fbooks/features/collections/presentation/collections_page.dart';
 import 'package:fbooks/app/providers.dart';
+import 'package:fbooks/application/library/local_publication_importer.dart';
 import 'package:fbooks/app/fbooks_app.dart';
 import 'package:fbooks/features/settings/presentation/settings_page.dart';
 import 'package:fbooks/domain/library/library_source.dart';
@@ -294,6 +295,7 @@ void main() {
       await tester.pumpWidget(
         ProviderScope(
           overrides: [
+            librarySourcesProvider.overrideWith((ref) async => []),
             publicationRepositoryProvider.overrideWithValue(
               _EmptyPublicationRepository(),
             ),
@@ -365,6 +367,7 @@ void main() {
       await tester.pumpWidget(
         ProviderScope(
           overrides: [
+            librarySourcesProvider.overrideWith((ref) async => []),
             publicationRepositoryProvider.overrideWithValue(
               _EmptyPublicationRepository(),
             ),
@@ -419,6 +422,7 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
+          librarySourcesProvider.overrideWith((ref) async => []),
           publicationRepositoryProvider.overrideWithValue(
             _EmptyPublicationRepository(),
           ),
@@ -1057,6 +1061,67 @@ void main() {
     );
     expect(tester.takeException(), isNull);
   });
+
+  testWidgets('plugin actions reach the picker and filtered local library', (
+    tester,
+  ) async {
+    await _setWindowSize(tester, const Size(1280, 820));
+    final picker = _CancelledPublicationPicker();
+    const books = [
+      Publication(
+        id: 'local-book',
+        source: LibrarySource(
+          id: 'local',
+          kind: LibrarySourceKind.local,
+          name: 'Local',
+        ),
+        title: 'Local book',
+        format: PublicationFormat.text,
+      ),
+      Publication(
+        id: 'remote-book',
+        source: LibrarySource(
+          id: 'remote',
+          kind: LibrarySourceKind.opds,
+          name: 'Remote',
+        ),
+        title: 'Remote book',
+        format: PublicationFormat.epub,
+      ),
+    ];
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          librarySourcesProvider.overrideWith((ref) async => []),
+          publicationRepositoryProvider.overrideWithValue(
+            _FixedPublicationRepository(books),
+          ),
+          readingProgressRepositoryProvider.overrideWithValue(
+            _EmptyReadingProgressRepository(),
+          ),
+          bookCollectionRepositoryProvider.overrideWithValue(
+            _EmptyBookCollectionRepository(),
+          ),
+          localPublicationPickerProvider.overrideWithValue(picker),
+        ],
+        child: const FbooksApp(),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Plugins'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(FilledButton, 'Add books'));
+    await tester.pumpAndSettle();
+    expect(picker.calls, 1);
+    await tester.tap(find.text('View local books'));
+    await tester.pumpAndSettle();
+    expect(
+      find.byKey(const Key('publication-card-local-book')),
+      findsOneWidget,
+    );
+    expect(find.byKey(const Key('publication-card-remote-book')), findsNothing);
+    expect(tester.takeException(), isNull);
+  });
 }
 
 Future<void> _setWindowSize(WidgetTester tester, Size size) async {
@@ -1225,4 +1290,19 @@ class _FixedAppSettingsRepository implements AppSettingsRepository {
 
   @override
   Future<void> save(AppSettings settings) async {}
+}
+
+class _CancelledPublicationPicker implements LocalPublicationPicker {
+  int calls = 0;
+
+  @override
+  Future<List<LocalPublicationCandidate>> pick() async {
+    calls++;
+    return [];
+  }
+
+  @override
+  Future<LocalPublicationCandidate?> pickReplacement(
+    PublicationFormat format,
+  ) async => null;
 }

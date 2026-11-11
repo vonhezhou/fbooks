@@ -59,7 +59,13 @@ visual intent; the Flutter implementation remains the production app.
 - [x] Replace the Collections, Plugins, and Settings UI placeholders with
   real, scoped product capabilities while keeping Library wired to real data.
   Collections are persisted locally and can contain library books; Plugins
-  documents the shipped built-in integrations; Settings persists the app theme.
+  manages local imports and configured OPDS catalogs. Settings persists the app
+  theme.
+- [x] Connect Plugins to local import and filtered local-library navigation.
+  List configured OPDS catalogs with browse, add, edit, connection-test, and
+  remove actions. Reuse configuration flows from Library and catalog pages,
+  restore credentials if a database write fails, and retain the existing guard
+  against removing catalogs referenced by library books.
 - [ ] Compare every finished screen with the stable Figma Make design before
   marking its UI pass complete. If pixel-level export or annotations become
   necessary, promote that screen to a standard Figma Design frame.
@@ -197,6 +203,19 @@ complete.
 
 ## After performance: extensible book sources
 
+- [ ] Integrate the Mansou server in `../venera/venera_web` as an API-backed
+  source. Configure a server URL and an optional Bearer API Token, with the token
+  stored in secure storage. Verify an authenticated business endpoint when
+  testing access because the health endpoint is public.
+- [ ] Start Mansou integration with completed server downloads. Comics require
+  `POST /api/v1/downloads/{taskId}/cbz` to prepare an export, followed by
+  `GET /api/v1/downloads/{taskId}/cbz`. Novels expose
+  `GET /api/v1/novels/downloads/{id}/epub` and `/txt`. Download the exported file
+  into managed local storage and preserve its server/task identity for retries
+  and deduplication. Add source search and server download-task creation in a
+  subsequent increment. Contract references are the Mansou repository's
+  `doc/auth.md`, `apps/server/src/routes/downloads.ts`,
+  `apps/server/src/routes/novels.ts`, and `packages/contracts/src/openapi.generated.ts`.
 - [ ] Define a stable book-source plugin interface so local libraries and OPDS
   remain first-class sources while new catalogs can be added independently.
 - [ ] Provide source plugin configuration, credential handling, failure states,

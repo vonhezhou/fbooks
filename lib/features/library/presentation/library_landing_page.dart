@@ -2,7 +2,7 @@ import 'package:fbooks/features/collections/presentation/collection_label.dart';
 import 'package:fbooks/app/providers.dart';
 import 'package:fbooks/app/page_layout.dart';
 import 'package:fbooks/app/window/window_caption.dart';
-import 'package:fbooks/application/opds/opds_credentials.dart';
+import 'package:fbooks/features/opds/presentation/opds_source_actions.dart';
 import 'package:fbooks/domain/collection/book_collection.dart';
 import 'package:fbooks/domain/library/library_source.dart';
 import 'package:fbooks/domain/publication/publication.dart';
@@ -184,7 +184,16 @@ class _LibraryLandingPageState extends ConsumerState<LibraryLandingPage> {
                 collection: _selectedCollection!,
                 showAppBar: false,
               ),
-      _AppSection.plugins => const PluginsPage(),
+      _AppSection.plugins => PluginsPage(
+        isImporting: _isImporting,
+        onImport: _importLocalPublications,
+        onShowLocalLibrary: () => setState(() {
+          _section = _AppSection.library;
+          _sourceFilter = _LibrarySourceFilter.local;
+          _formatFilter = _LibraryFormatFilter.all;
+          _query = '';
+        }),
+      ),
       _AppSection.settings => const SettingsPage(),
     };
     final collection = _section == _AppSection.collections
@@ -510,108 +519,8 @@ class _LibraryLandingPageState extends ConsumerState<LibraryLandingPage> {
   }
 
   Future<void> _connectOpdsCatalog() async {
-    final endpointController = TextEditingController();
-    final usernameController = TextEditingController();
-    final passwordController = TextEditingController();
-    final connect = await showDialog<bool>(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: Text(AppLocalizations.of(context).connectOpdsCatalog),
-        content: SingleChildScrollView(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              TextField(
-                controller: endpointController,
-                autofocus: true,
-                decoration: InputDecoration(
-                  hintText: 'https://example.com/opds',
-                  labelText: AppLocalizations.of(context).catalogUrl,
-                ),
-                keyboardType: TextInputType.url,
-              ),
-              const SizedBox(height: 12),
-              TextField(
-                controller: usernameController,
-                decoration: InputDecoration(
-                  labelText: AppLocalizations.of(context).usernameOptional,
-                ),
-              ),
-              const SizedBox(height: 12),
-              TextField(
-                controller: passwordController,
-                decoration: InputDecoration(
-                  labelText: AppLocalizations.of(context).passwordOptional,
-                ),
-                obscureText: true,
-              ),
-            ],
-          ),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(context).pop(),
-            child: Text(AppLocalizations.of(context).cancel),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.of(context).pop(true),
-            child: Text(AppLocalizations.of(context).connect),
-          ),
-        ],
-      ),
-    );
-    final endpointText = endpointController.text;
-    final username = usernameController.text.trim();
-    final password = passwordController.text;
-    endpointController.dispose();
-    usernameController.dispose();
-    passwordController.dispose();
-    if (connect != true || !mounted) {
-      return;
-    }
-
-    final endpoint = Uri.tryParse(endpointText.trim());
-    if (endpoint == null ||
-        !endpoint.hasAuthority ||
-        (endpoint.scheme != 'http' && endpoint.scheme != 'https')) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(
-            AppLocalizations.of(context).validHttpCatalogUrlRequired,
-          ),
-        ),
-      );
-      return;
-    }
-
-    if (username.isNotEmpty != password.isNotEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(
-            AppLocalizations.of(context).usernameAndPasswordRequired,
-          ),
-        ),
-      );
-      return;
-    }
-    final source = LibrarySource(
-      id: 'opds:$endpoint',
-      kind: LibrarySourceKind.opds,
-      name: endpoint.host,
-      endpoint: endpoint,
-    );
-    await ref.read(librarySourceRepositoryProvider).save(source);
-    if (username.isNotEmpty) {
-      await ref
-          .read(opdsCredentialsRepositoryProvider)
-          .save(
-            source.id,
-            OpdsCredentials(username: username, password: password),
-          );
-    }
-    if (!mounted) {
-      return;
-    }
+    final source = await showOpdsSourceEditor(context);
+    if (source == null || !mounted) return;
     await Navigator.of(context).push(
       MaterialPageRoute<void>(
         builder: (context) => OpdsCatalogPage(source: source),

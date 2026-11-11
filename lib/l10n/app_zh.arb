@@ -152,7 +152,7 @@
   "notFoundRouteDescription": "“{routeName}”不可用。请返回书库并选择一本书继续阅读。",
   "enabled": "已启用",
   "notAvailable": "不可用",
-  "pluginsDescription": "内置能力均经审查，并在设备上配合你的书库运行。",
+  "pluginsDescription": "管理本地导入和已配置的 OPDS 目录。",
   "localFilesDescription": "导入并阅读储存在此设备上的 CBZ、EPUB、PDF 和 TXT 文件。",
   "localLibraryBookCount": "{count, plural, =0{本地书库暂无书籍} other{本地书库有 {count} 本书}}",
   "opdsCatalogues": "OPDS 目录",
@@ -498,5 +498,12 @@
     }
   },
   "continueReading": "继续阅读",
-  "unknownAuthor": "未知作者"
+  "unknownAuthor": "未知作者",
+  "viewLocalLibrary": "查看本地书籍",
+  "catalogListLoadFailed": "无法加载已配置的目录。",
+  "catalogSaveFailed": "无法更新目录，请重试。",
+  "catalogCredentialsLoadFailed": "无法读取凭据，请重试后编辑。",
+  "catalogAlreadyExists": "该目录已配置，请编辑已有目录。",
+  "catalogConnectionSucceeded": "连接成功",
+  "testCatalogConnection": "测试连接"
 }

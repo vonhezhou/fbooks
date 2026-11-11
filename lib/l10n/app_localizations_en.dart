@@ -523,7 +523,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get pluginsDescription =>
-      'Built-in capabilities are reviewed and run locally with your library.';
+      'Manage local imports and your configured OPDS catalogs.';
 
   @override
   String get localFilesDescription =>
@@ -1069,4 +1069,33 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get unknownAuthor => 'Unknown author';
+
+  @override
+  String get viewLocalLibrary => 'View local books';
+
+
+  @override
+  String get catalogListLoadFailed => 'Unable to load configured catalogs.';
+
+
+  @override
+  String get catalogSaveFailed => 'Unable to update the catalog. Please retry.';
+
+
+  @override
+  String get catalogCredentialsLoadFailed =>
+      'Unable to load credentials. Retry before editing.';
+
+
+  @override
+  String get catalogAlreadyExists =>
+      'This catalog is already configured. Edit the existing entry.';
+
+
+  @override
+  String get catalogConnectionSucceeded => 'Connection succeeded';
+
+
+  @override
+  String get testCatalogConnection => 'Test connection';
 }

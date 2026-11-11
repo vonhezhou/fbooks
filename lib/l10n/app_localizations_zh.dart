@@ -504,7 +504,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get notAvailable => '不可用';
 
   @override
-  String get pluginsDescription => '内置能力均经审查，并在设备上配合你的书库运行。';
+  String get pluginsDescription => '管理本地导入和已配置的 OPDS 目录。';
 
   @override
   String get localFilesDescription => '导入并阅读储存在此设备上的 CBZ、EPUB、PDF 和 TXT 文件。';
@@ -1035,4 +1035,31 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get unknownAuthor => '未知作者';
+
+  @override
+  String get viewLocalLibrary => '查看本地书籍';
+
+
+  @override
+  String get catalogListLoadFailed => '无法加载已配置的目录。';
+
+
+  @override
+  String get catalogSaveFailed => '无法更新目录，请重试。';
+
+
+  @override
+  String get catalogCredentialsLoadFailed => '无法读取凭据，请重试后编辑。';
+
+
+  @override
+  String get catalogAlreadyExists => '该目录已配置，请编辑已有目录。';
+
+
+  @override
+  String get catalogConnectionSucceeded => '连接成功';
+
+
+  @override
+  String get testCatalogConnection => '测试连接';
 }

@@ -8,14 +8,16 @@ TTS reserved as later extensions.
 
 This repository is a clean implementation with a working first reading slice:
 
-- import and read local CBZ, EPUB, and TXT publications;
+- import and read local CBZ, EPUB, PDF, and TXT publications;
 - browse OPDS 1 / OPDS 2 catalogs and download readable acquisitions;
 - resume comics by page and text publications by chapter and scroll position;
 - see the last reading position from the local library.
+- use Plugins to import local files and manage OPDS catalogs, including browsing,
+  editing credentials, testing connections, and removing unused catalogs.
 
-Other archive types and PDF are intentionally not offered for import or OPDS
-download until the reader can open them. AI and TTS are not part of this
-milestone.
+CBR, CBT, and CB7 remain deferred. AI and TTS are planned for later milestones.
+Mansou server integration is planned through its authenticated API and
+CBZ/EPUB/TXT exports. See [the roadmap](docs/roadmap.md) for the integration scope.
 
 ## Development
 

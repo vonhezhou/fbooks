@@ -3,7 +3,7 @@ import 'package:fbooks/app/window/window_caption.dart';
 import 'package:fbooks/application/opds/opds_catalog.dart';
 import 'package:fbooks/application/opds/opds_acquisition_importer.dart';
 import 'package:fbooks/application/opds/opds_catalog_request.dart';
-import 'package:fbooks/application/opds/opds_credentials.dart';
+import 'package:fbooks/features/opds/presentation/opds_source_actions.dart';
 import 'package:fbooks/domain/library/library_source.dart';
 import 'package:fbooks/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
@@ -106,97 +106,8 @@ Future<void> _editCatalog(
   WidgetRef ref,
   LibrarySource source,
 ) async {
-  final l10n = AppLocalizations.of(context);
-  final existingCredentials = await ref
-      .read(opdsCredentialsRepositoryProvider)
-      .load(source.id);
-  if (!context.mounted) {
-    return;
-  }
-  final endpointController = TextEditingController(
-    text: source.endpoint.toString(),
-  );
-  final usernameController = TextEditingController(
-    text: existingCredentials?.username,
-  );
-  final passwordController = TextEditingController(
-    text: existingCredentials?.password,
-  );
-  final save = await showDialog<bool>(
-    context: context,
-    builder: (context) => AlertDialog(
-      title: Text(l10n.editOpdsCatalog),
-      content: SingleChildScrollView(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            TextField(
-              controller: endpointController,
-              decoration: InputDecoration(labelText: l10n.catalogUrl),
-              keyboardType: TextInputType.url,
-            ),
-            const SizedBox(height: 12),
-            TextField(
-              controller: usernameController,
-              decoration: InputDecoration(labelText: l10n.usernameOptional),
-            ),
-            const SizedBox(height: 12),
-            TextField(
-              controller: passwordController,
-              decoration: InputDecoration(labelText: l10n.passwordOptional),
-              obscureText: true,
-            ),
-          ],
-        ),
-      ),
-      actions: [
-        TextButton(
-          onPressed: () => Navigator.of(context).pop(),
-          child: Text(l10n.cancel),
-        ),
-        FilledButton(
-          onPressed: () => Navigator.of(context).pop(true),
-          child: Text(l10n.save),
-        ),
-      ],
-    ),
-  );
-  final endpointText = endpointController.text.trim();
-  final username = usernameController.text.trim();
-  final password = passwordController.text;
-  endpointController.dispose();
-  usernameController.dispose();
-  passwordController.dispose();
-  if (!context.mounted || save != true) {
-    return;
-  }
-  final endpoint = Uri.tryParse(endpointText);
-  if (endpoint == null ||
-      !endpoint.hasAuthority ||
-      (endpoint.scheme != 'http' && endpoint.scheme != 'https') ||
-      (username.isNotEmpty != password.isNotEmpty)) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(l10n.validCatalogCredentialsRequired)),
-    );
-    return;
-  }
-  final updated = LibrarySource(
-    id: source.id,
-    kind: source.kind,
-    name: endpoint.host,
-    endpoint: endpoint,
-  );
-  await ref.read(librarySourceRepositoryProvider).save(updated);
-  if (username.isEmpty) {
-    await ref.read(opdsCredentialsRepositoryProvider).delete(source.id);
-  } else {
-    await ref
-        .read(opdsCredentialsRepositoryProvider)
-        .save(
-          source.id,
-          OpdsCredentials(username: username, password: password),
-        );
-  }
+  final updated = await showOpdsSourceEditor(context, source: source);
+  if (updated == null) return;
   if (!context.mounted) {
     return;
   }
@@ -212,43 +123,8 @@ Future<void> _removeCatalog(
   WidgetRef ref,
   LibrarySource source,
 ) async {
-  final l10n = AppLocalizations.of(context);
-  final publications = await ref
-      .read(publicationRepositoryProvider)
-      .listPublications();
-  if (!context.mounted) {
-    return;
-  }
-  if (publications.any((publication) => publication.source.id == source.id)) {
-    ScaffoldMessenger.of(context)
-        .showSnackBar(SnackBar(content: Text(l10n.catalogHasPublications)));
-    return;
-  }
-  final remove = await showDialog<bool>(
-    context: context,
-    builder: (context) => AlertDialog(
-      title: Text(l10n.removeCatalogTitle),
-      content: Text(l10n.removeCatalogDescription(source.name)),
-      actions: [
-        TextButton(
-          onPressed: () => Navigator.of(context).pop(),
-          child: Text(l10n.cancel),
-        ),
-        FilledButton(
-          onPressed: () => Navigator.of(context).pop(true),
-          child: Text(l10n.remove),
-        ),
-      ],
-    ),
-  );
-  if (!context.mounted || remove != true) {
-    return;
-  }
-  await ref.read(librarySourceRepositoryProvider).delete(source.id);
-  await ref.read(opdsCredentialsRepositoryProvider).delete(source.id);
-  if (context.mounted) {
-    Navigator.of(context).pop();
-  }
+  final removed = await showOpdsSourceRemoval(context, ref, source);
+  if (removed && context.mounted) Navigator.of(context).pop();
 }
 
 class _OpdsPublicationTile extends ConsumerStatefulWidget {

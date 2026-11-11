@@ -176,7 +176,7 @@
   "@notFoundRouteDescription": { "description": "Description for an unavailable route.", "placeholders": { "routeName": { "type": "String" } } },
   "enabled": "Enabled",
   "notAvailable": "Not available",
-  "pluginsDescription": "Built-in capabilities are reviewed and run locally with your library.",
+  "pluginsDescription": "Manage local imports and your configured OPDS catalogs.",
   "localFilesDescription": "Import and read CBZ, EPUB, PDF, and TXT files stored on this device.",
   "localLibraryBookCount": "{count, plural, =0{No books in your local library} =1{1 book in your local library} other{{count} books in your local library}}",
   "@localLibraryBookCount": { "description": "The number of books currently in the local library.", "placeholders": { "count": { "type": "num" } } },
@@ -527,5 +527,12 @@
     }
   },
   "continueReading": "Continue reading",
-  "unknownAuthor": "Unknown author"
+  "unknownAuthor": "Unknown author",
+  "viewLocalLibrary": "View local books",
+  "catalogListLoadFailed": "Unable to load configured catalogs.",
+  "catalogSaveFailed": "Unable to update the catalog. Please retry.",
+  "catalogCredentialsLoadFailed": "Unable to load credentials. Retry before editing.",
+  "catalogAlreadyExists": "This catalog is already configured. Edit the existing entry.",
+  "catalogConnectionSucceeded": "Connection succeeded",
+  "testCatalogConnection": "Test connection"
 }

@@ -1,6 +1,9 @@
 import 'dart:async';
 import 'dart:io';
 
+import 'package:fbooks/application/opds/opds_source_manager.dart';
+import 'package:fbooks/domain/library/library_source.dart';
+
 import 'package:fbooks/domain/reading/pdf_reading_preferences.dart';
 import 'package:fbooks/data/preferences/shared_preferences_pdf_reading_preferences_repository.dart';
 import 'package:fbooks/application/managed_asset_store.dart';
@@ -79,6 +82,18 @@ final publicationRepositoryProvider = Provider<PublicationRepository>((ref) {
 final librarySourceRepositoryProvider = Provider<LibrarySourceRepository>(
   (ref) => DriftLibrarySourceRepository(ref.watch(localDatabaseProvider)),
 );
+
+final librarySourcesProvider = FutureProvider<List<LibrarySource>>((ref) {
+  return ref.watch(librarySourceRepositoryProvider).listSources();
+});
+
+final opdsSourceManagerProvider = Provider<OpdsSourceManager>((ref) {
+  return OpdsSourceManager(
+    ref.watch(librarySourceRepositoryProvider),
+    ref.watch(opdsCredentialsRepositoryProvider),
+    ref.watch(publicationRepositoryProvider),
+  );
+});
 
 final bookCollectionRepositoryProvider = Provider<BookCollectionRepository>((
   ref,
