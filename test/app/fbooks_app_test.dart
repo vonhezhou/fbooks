@@ -514,6 +514,23 @@ void main() {
       expect(find.byType(BookCollectionDetailPage), findsNothing);
       expect(find.byType(BookCollectionDetailContent), findsOneWidget);
       expect(find.byKey(const Key('desktop-sidebar')), findsOneWidget);
+      for (final width in [1200.0, 900.0, 390.0, 1200.0]) {
+        await _setWindowSize(tester, Size(width, 844));
+        await tester.pumpAndSettle();
+        expect(find.byType(AppBar), findsOneWidget);
+        expect(find.byType(SliverAppBar), findsNothing);
+        final title = find.descendant(
+          of: find.byType(AppBar),
+          matching: find.text('Weekend reads'),
+        );
+        expect(title, findsOneWidget);
+        expect(
+          tester.getCenter(title).dy,
+          tester.getCenter(find.byKey(const Key('window-close'))).dy,
+        );
+        expect(find.byType(BackButton), findsOneWidget);
+        expect(tester.takeException(), isNull);
+      }
       expect(find.text('Bobby Make-Believe'), findsOneWidget);
       expect(find.byTooltip('Select books'), findsOneWidget);
       expect(find.byTooltip('Sort books'), findsOneWidget);
@@ -587,11 +604,23 @@ void main() {
       );
       await tester.pumpAndSettle();
       expect(find.byType(BookCollectionDetailPage), findsOneWidget);
+      expect(find.byType(AppBar), findsOneWidget);
+      expect(find.byType(SliverAppBar), findsNothing);
+      final title = find.descendant(
+        of: find.byType(AppBar),
+        matching: find.text('Read later'),
+      );
+      expect(title, findsOneWidget);
+      expect(
+        tester.getCenter(title).dy,
+        tester.getCenter(find.byKey(const Key('window-close'))).dy,
+      );
       await tester.pageBack();
       await tester.pumpAndSettle();
       expect(find.text('Created collections 1'), findsOneWidget);
       expect(tester.takeException(), isNull);
     },
+    variant: TargetPlatformVariant.only(TargetPlatform.windows),
   );
 
   testWidgets('renders an imported book in a medium desktop window', (

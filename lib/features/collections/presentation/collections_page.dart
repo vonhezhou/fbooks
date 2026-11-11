@@ -311,8 +311,13 @@ class BookCollectionDetailPage extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) => Scaffold(
-    appBar: const DesktopWindowCaption(),
-    body: BookCollectionDetailContent(collection: collection),
+    appBar: isDesktopTargetPlatform
+        ? fbooksAppBar(title: Text(collectionLabel(context, collection)))
+        : null,
+    body: BookCollectionDetailContent(
+      collection: collection,
+      showAppBar: !isDesktopTargetPlatform,
+    ),
   );
 }
 
@@ -323,13 +328,11 @@ class BookCollectionDetailContent extends ConsumerStatefulWidget {
     required this.collection,
     this.showAppBar = true,
     this.desktopLayout,
-    this.onBack,
   });
 
   final BookCollection collection;
   final bool showAppBar;
   final bool? desktopLayout;
-  final VoidCallback? onBack;
 
   @override
   ConsumerState<BookCollectionDetailContent> createState() =>
@@ -395,7 +398,6 @@ class _BookCollectionDetailContentState
           books: books,
           allPublications: allPublications,
           showAppBar: widget.showAppBar,
-          onBack: widget.onBack,
           desktopLayout: widget.desktopLayout,
           viewMode: _viewMode,
           sort: _sort,
@@ -429,7 +431,6 @@ class _CollectionDetailView extends ConsumerWidget {
     required this.books,
     required this.allPublications,
     required this.showAppBar,
-    required this.onBack,
     required this.desktopLayout,
     required this.viewMode,
     required this.sort,
@@ -448,7 +449,6 @@ class _CollectionDetailView extends ConsumerWidget {
   final List<Publication> books;
   final List<Publication> allPublications;
   final bool showAppBar;
-  final VoidCallback? onBack;
   final bool? desktopLayout;
   final _CollectionViewMode viewMode;
   final _CollectionSort sort;
@@ -481,7 +481,6 @@ class _CollectionDetailView extends ConsumerWidget {
         if (showAppBar)
           SliverAppBar(
             pinned: true,
-            leading: onBack == null ? null : BackButton(onPressed: onBack),
             toolbarHeight: desktop ? 64 : kToolbarHeight,
             title: Text(collectionLabel(context, collection)),
           ),

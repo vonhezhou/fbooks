@@ -115,6 +115,7 @@ class DesktopWindowControls extends ConsumerWidget {
 /// Returns an [AppBar] that doubles as a draggable desktop window caption.
 AppBar fbooksAppBar({
   Widget? title,
+  Widget? leading,
   List<Widget> actions = const [],
   double? toolbarHeight,
   Color? backgroundColor,
@@ -124,6 +125,7 @@ AppBar fbooksAppBar({
 }) {
   final desktop = isDesktopTargetPlatform;
   return AppBar(
+    leading: leading,
     toolbarHeight: desktop ? (toolbarHeight ?? 48) : toolbarHeight,
     backgroundColor: backgroundColor,
     foregroundColor: foregroundColor,

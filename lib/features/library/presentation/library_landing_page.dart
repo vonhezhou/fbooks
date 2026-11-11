@@ -182,11 +182,20 @@ class _LibraryLandingPageState extends ConsumerState<LibraryLandingPage> {
             : BookCollectionDetailContent(
                 key: ValueKey(_selectedCollection!.id),
                 collection: _selectedCollection!,
-                onBack: _showCollectionsOverview,
+                showAppBar: false,
               ),
       _AppSection.plugins => const PluginsPage(),
       _AppSection.settings => const SettingsPage(),
     };
+    final collection = _section == _AppSection.collections
+        ? _selectedCollection
+        : null;
+    final collectionAppBar = collection == null
+        ? null
+        : fbooksAppBar(
+            leading: BackButton(onPressed: _showCollectionsOverview),
+            title: Text(collectionLabel(context, collection)),
+          );
     final desktopBody = switch (_section) {
       _AppSection.library => _DesktopLibraryPage(
         body: libraryBody,
@@ -220,17 +229,19 @@ class _LibraryLandingPageState extends ConsumerState<LibraryLandingPage> {
         );
         if (constraints.maxWidth < 1200) {
           final compactPage = Scaffold(
-            appBar: fbooksAppBar(
-              title: Text(
-                _section == _AppSection.library
-                    ? AppLocalizations.of(context).library
-                    : _sectionLabel(context),
-                style: Theme.of(context).textTheme.titleMedium,
-              ),
-              actions: _section == _AppSection.library
-                  ? _compactActions(context)
-                  : [],
-            ),
+            appBar:
+                collectionAppBar ??
+                fbooksAppBar(
+                  title: Text(
+                    _section == _AppSection.library
+                        ? AppLocalizations.of(context).library
+                        : _sectionLabel(context),
+                    style: Theme.of(context).textTheme.titleMedium,
+                  ),
+                  actions: _section == _AppSection.library
+                      ? _compactActions(context)
+                      : [],
+                ),
             body: body,
             floatingActionButton: _section == _AppSection.library
                 ? _addBooksButton()
@@ -281,7 +292,12 @@ class _LibraryLandingPageState extends ConsumerState<LibraryLandingPage> {
               Expanded(
                 child: Column(
                   children: [
-                    if (_section != _AppSection.library)
+                    if (collectionAppBar != null)
+                      SizedBox(
+                        height: collectionAppBar.preferredSize.height,
+                        child: collectionAppBar,
+                      )
+                    else if (_section != _AppSection.library)
                       const DesktopWindowCaption(),
                     Expanded(
                       child: Material(
