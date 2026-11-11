@@ -395,8 +395,8 @@ abstract class AppLocalizations {
   /// No description provided for @createdCollections.
   ///
   /// In en, this message translates to:
-  /// **'Created collections'**
-  String get createdCollections;
+  /// **'Created collections {count}'**
+  String createdCollections(int count);
 
   /// No description provided for @collectionActions.
   ///
@@ -1327,6 +1327,630 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Invert page colors'**
   String get pdfInvertColors;
+
+  /// No description provided for @diagnostics.
+  ///
+  /// In en, this message translates to:
+  /// **'Diagnostics'**
+  String get diagnostics;
+
+  /// No description provided for @logLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Log level'**
+  String get logLevel;
+
+  /// No description provided for @logLevelDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose how much local diagnostic detail to retain.'**
+  String get logLevelDescription;
+
+  /// No description provided for @logDebug.
+  ///
+  /// In en, this message translates to:
+  /// **'Debug'**
+  String get logDebug;
+
+  /// No description provided for @logInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Info'**
+  String get logInfo;
+
+  /// No description provided for @logWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'Warning'**
+  String get logWarning;
+
+  /// No description provided for @logError.
+  ///
+  /// In en, this message translates to:
+  /// **'Errors only'**
+  String get logError;
+
+  /// No description provided for @logDirectory.
+  ///
+  /// In en, this message translates to:
+  /// **'Log directory'**
+  String get logDirectory;
+
+  /// No description provided for @logDirectoryDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to copy the path for local diagnostics.'**
+  String get logDirectoryDescription;
+
+  /// No description provided for @logUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Local diagnostics are unavailable for this session.'**
+  String get logUnavailable;
+
+  /// No description provided for @logDirectoryCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Log directory copied.'**
+  String get logDirectoryCopied;
+
+  /// No description provided for @doneSelecting.
+  ///
+  /// In en, this message translates to:
+  /// **'Done selecting'**
+  String get doneSelecting;
+
+  /// No description provided for @selectBooks.
+  ///
+  /// In en, this message translates to:
+  /// **'Select books'**
+  String get selectBooks;
+
+  /// No description provided for @selectAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Select all'**
+  String get selectAll;
+
+  /// No description provided for @manageCollections.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage collections'**
+  String get manageCollections;
+
+  /// No description provided for @removeSelectedBooks.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove selected books'**
+  String get removeSelectedBooks;
+
+  /// No description provided for @sortBooks.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort books'**
+  String get sortBooks;
+
+  /// No description provided for @sortTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Title'**
+  String get sortTitle;
+
+  /// No description provided for @sortAuthor.
+  ///
+  /// In en, this message translates to:
+  /// **'Author'**
+  String get sortAuthor;
+
+  /// No description provided for @sortAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Added time'**
+  String get sortAdded;
+
+  /// No description provided for @ascending.
+  ///
+  /// In en, this message translates to:
+  /// **'Ascending'**
+  String get ascending;
+
+  /// No description provided for @descending.
+  ///
+  /// In en, this message translates to:
+  /// **'Descending'**
+  String get descending;
+
+  /// No description provided for @showList.
+  ///
+  /// In en, this message translates to:
+  /// **'Show list'**
+  String get showList;
+
+  /// No description provided for @showCards.
+  ///
+  /// In en, this message translates to:
+  /// **'Show cards'**
+  String get showCards;
+
+  /// No description provided for @removeFromCollection.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from this collection'**
+  String get removeFromCollection;
+
+  /// No description provided for @systemCollection.
+  ///
+  /// In en, this message translates to:
+  /// **'SYSTEM COLLECTION'**
+  String get systemCollection;
+
+  /// No description provided for @customCollection.
+  ///
+  /// In en, this message translates to:
+  /// **'COLLECTION'**
+  String get customCollection;
+
+  /// No description provided for @makeCollection.
+  ///
+  /// In en, this message translates to:
+  /// **'Make a collection'**
+  String get makeCollection;
+
+  /// No description provided for @makeCollectionDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Group books you want to revisit, share, or read next.'**
+  String get makeCollectionDescription;
+
+  /// No description provided for @noCollectionBooks.
+  ///
+  /// In en, this message translates to:
+  /// **'No books here yet'**
+  String get noCollectionBooks;
+
+  /// No description provided for @noCollectionBooksDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Add publications from your library to begin.'**
+  String get noCollectionBooksDescription;
+
+  /// No description provided for @deleteCollectionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete collection?'**
+  String get deleteCollectionTitle;
+
+  /// No description provided for @name.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get name;
+
+  /// No description provided for @optionalDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Description (optional)'**
+  String get optionalDescription;
+
+  /// No description provided for @create.
+  ///
+  /// In en, this message translates to:
+  /// **'Create'**
+  String get create;
+
+  /// No description provided for @editBooks.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit books'**
+  String get editBooks;
+
+  /// No description provided for @importBookFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Import a book into the library first.'**
+  String get importBookFirst;
+
+  /// No description provided for @removeSelectedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove selected books?'**
+  String get removeSelectedTitle;
+
+  /// No description provided for @sourceLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Source'**
+  String get sourceLabel;
+
+  /// No description provided for @formatLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Format'**
+  String get formatLabel;
+
+  /// No description provided for @sortBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort by'**
+  String get sortBy;
+
+  /// No description provided for @filterAndSort.
+  ///
+  /// In en, this message translates to:
+  /// **'Filter and sort'**
+  String get filterAndSort;
+
+  /// No description provided for @bookActions.
+  ///
+  /// In en, this message translates to:
+  /// **'Book actions'**
+  String get bookActions;
+
+  /// No description provided for @openContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Open / continue reading'**
+  String get openContinue;
+
+  /// No description provided for @details.
+  ///
+  /// In en, this message translates to:
+  /// **'Details'**
+  String get details;
+
+  /// No description provided for @toggleFavorite.
+  ///
+  /// In en, this message translates to:
+  /// **'Toggle favorite'**
+  String get toggleFavorite;
+
+  /// No description provided for @toggleReadLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Toggle Read later'**
+  String get toggleReadLater;
+
+  /// No description provided for @toggleFinished.
+  ///
+  /// In en, this message translates to:
+  /// **'Toggle finished'**
+  String get toggleFinished;
+
+  /// No description provided for @repairLocalFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Repair local file'**
+  String get repairLocalFile;
+
+  /// No description provided for @published.
+  ///
+  /// In en, this message translates to:
+  /// **'Published'**
+  String get published;
+
+  /// No description provided for @readingProgressLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading progress'**
+  String get readingProgressLabel;
+
+  /// No description provided for @lastOpened.
+  ///
+  /// In en, this message translates to:
+  /// **'Last opened'**
+  String get lastOpened;
+
+  /// No description provided for @addedToLibrary.
+  ///
+  /// In en, this message translates to:
+  /// **'Added to library'**
+  String get addedToLibrary;
+
+  /// No description provided for @tags.
+  ///
+  /// In en, this message translates to:
+  /// **'Tags'**
+  String get tags;
+
+  /// No description provided for @noTags.
+  ///
+  /// In en, this message translates to:
+  /// **'No tags'**
+  String get noTags;
+
+  /// No description provided for @descriptionLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'DESCRIPTION'**
+  String get descriptionLabel;
+
+  /// No description provided for @aboutBook.
+  ///
+  /// In en, this message translates to:
+  /// **'ABOUT'**
+  String get aboutBook;
+
+  /// No description provided for @loading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading…'**
+  String get loading;
+
+  /// No description provided for @unavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Unavailable'**
+  String get unavailable;
+
+  /// No description provided for @removePublicationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from library?'**
+  String get removePublicationTitle;
+
+  /// No description provided for @removeKeepDownload.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove and keep download'**
+  String get removeKeepDownload;
+
+  /// No description provided for @removeDeleteDownload.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove and delete download'**
+  String get removeDeleteDownload;
+
+  /// No description provided for @cbzComic.
+  ///
+  /// In en, this message translates to:
+  /// **'CBZ comic'**
+  String get cbzComic;
+
+  /// No description provided for @comicDirectory.
+  ///
+  /// In en, this message translates to:
+  /// **'Comic directory'**
+  String get comicDirectory;
+
+  /// No description provided for @epubEbook.
+  ///
+  /// In en, this message translates to:
+  /// **'EPUB ebook'**
+  String get epubEbook;
+
+  /// No description provided for @pdfDocument.
+  ///
+  /// In en, this message translates to:
+  /// **'PDF document'**
+  String get pdfDocument;
+
+  /// No description provided for @plainText.
+  ///
+  /// In en, this message translates to:
+  /// **'Plain text'**
+  String get plainText;
+
+  /// No description provided for @totalPages.
+  ///
+  /// In en, this message translates to:
+  /// **'Total pages'**
+  String get totalPages;
+
+  /// No description provided for @chaptersLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Chapters'**
+  String get chaptersLabel;
+
+  /// No description provided for @lengthLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Length'**
+  String get lengthLabel;
+
+  /// No description provided for @savedReadingPosition.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved reading position'**
+  String get savedReadingPosition;
+
+  /// No description provided for @notOpenedYet.
+  ///
+  /// In en, this message translates to:
+  /// **'Not opened yet'**
+  String get notOpenedYet;
+
+  /// No description provided for @neverOpened.
+  ///
+  /// In en, this message translates to:
+  /// **'Never opened'**
+  String get neverOpened;
+
+  /// No description provided for @singlePage.
+  ///
+  /// In en, this message translates to:
+  /// **'Single page'**
+  String get singlePage;
+
+  /// No description provided for @doublePage.
+  ///
+  /// In en, this message translates to:
+  /// **'Double page'**
+  String get doublePage;
+
+  /// No description provided for @endOfBook.
+  ///
+  /// In en, this message translates to:
+  /// **'You have reached the end of the book'**
+  String get endOfBook;
+
+  /// No description provided for @estimatedPageProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Page {current} of about {total}'**
+  String estimatedPageProgress(int current, int total);
+
+  /// No description provided for @unableToLoadCollections.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to load collections: {error}'**
+  String unableToLoadCollections(String error);
+
+  /// No description provided for @unableToLoadCollection.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to load this collection: {error}'**
+  String unableToLoadCollection(String error);
+
+  /// No description provided for @collectionBooksCreated.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} books · Created {date}'**
+  String collectionBooksCreated(int count, String date);
+
+  /// No description provided for @deleteCollectionDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'“{name}” will be removed. Your books will stay in the library.'**
+  String deleteCollectionDescription(String name);
+
+  /// No description provided for @selectedBooksRemoval.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} books will be removed from the library.'**
+  String selectedBooksRemoval(int count);
+
+  /// No description provided for @selectedCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} selected'**
+  String selectedCount(int count);
+
+  /// No description provided for @bookAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Added “{title}”.'**
+  String bookAdded(String title);
+
+  /// No description provided for @fileRepaired.
+  ///
+  /// In en, this message translates to:
+  /// **'“{title}” now uses the selected file.'**
+  String fileRepaired(String title);
+
+  /// No description provided for @unableToRepairFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to repair local file: {error}'**
+  String unableToRepairFile(String error);
+
+  /// No description provided for @removeLocalDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'“{title}” will be removed from fBooks, all collections, and saved reading progress. Its original local file will stay on your device.'**
+  String removeLocalDescription(String title);
+
+  /// No description provided for @removeDownloadDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'“{title}” will be removed from fBooks, all collections, and saved reading progress. Choose whether to keep its downloaded file.'**
+  String removeDownloadDescription(String title);
+
+  /// No description provided for @publicationRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'“{title}” was removed from the library.'**
+  String publicationRemoved(String title);
+
+  /// No description provided for @publicationRemovedFileRetained.
+  ///
+  /// In en, this message translates to:
+  /// **'“{title}” was removed, but its downloaded file could not be deleted.'**
+  String publicationRemovedFileRetained(String title);
+
+  /// No description provided for @unableToRemovePublication.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to remove publication: {error}'**
+  String unableToRemovePublication(String error);
+
+  /// No description provided for @pagesCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} pages'**
+  String pagesCount(int count);
+
+  /// No description provided for @chaptersCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} chapters'**
+  String chaptersCount(int count);
+
+  /// No description provided for @pageNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Page {page}'**
+  String pageNumber(int page);
+
+  /// No description provided for @chapterNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Chapter {chapter}'**
+  String chapterNumber(int chapter);
+
+  /// No description provided for @resumePageNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume at page {page}'**
+  String resumePageNumber(int page);
+
+  /// No description provided for @resumeChapterNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume at chapter {chapter}'**
+  String resumeChapterNumber(int chapter);
+
+  /// No description provided for @pageOfTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Page {current} of {total}'**
+  String pageOfTotal(int current, int total);
+
+  /// No description provided for @chapterOfTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Chapter {current} of {total}'**
+  String chapterOfTotal(int current, int total);
+
+  /// No description provided for @readLaterCollection.
+  ///
+  /// In en, this message translates to:
+  /// **'Read later'**
+  String get readLaterCollection;
+
+  /// No description provided for @favoritesCollection.
+  ///
+  /// In en, this message translates to:
+  /// **'Favorites'**
+  String get favoritesCollection;
+
+  /// No description provided for @finishedCollection.
+  ///
+  /// In en, this message translates to:
+  /// **'Finished'**
+  String get finishedCollection;
+
+  /// No description provided for @continueReading.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue reading'**
+  String get continueReading;
+
+  /// No description provided for @unknownAuthor.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown author'**
+  String get unknownAuthor;
 }
 
 class _AppLocalizationsDelegate

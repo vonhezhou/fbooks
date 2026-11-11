@@ -64,7 +64,7 @@
   "version": "Version",
   "newCollection": "New collection",
   "yourLists": "Your lists",
-  "createdCollections": "Created collections",
+  "createdCollections": "Created collections {count}",
   "collectionActions": "Collection actions",
   "addBooks": "Add books",
   "editCollection": "Edit collection",
@@ -234,5 +234,298 @@
   "pdfVerticalScroll": "Vertical",
   "pdfHorizontalScroll": "Horizontal",
   "pdfPageShadow": "Page shadow",
-  "pdfInvertColors": "Invert page colors"
+  "pdfInvertColors": "Invert page colors",
+  "diagnostics": "Diagnostics",
+  "logLevel": "Log level",
+  "logLevelDescription": "Choose how much local diagnostic detail to retain.",
+  "logDebug": "Debug",
+  "logInfo": "Info",
+  "logWarning": "Warning",
+  "logError": "Errors only",
+  "logDirectory": "Log directory",
+  "logDirectoryDescription": "Tap to copy the path for local diagnostics.",
+  "logUnavailable": "Local diagnostics are unavailable for this session.",
+  "logDirectoryCopied": "Log directory copied.",
+  "doneSelecting": "Done selecting",
+  "selectBooks": "Select books",
+  "selectAll": "Select all",
+  "manageCollections": "Manage collections",
+  "removeSelectedBooks": "Remove selected books",
+  "sortBooks": "Sort books",
+  "sortTitle": "Title",
+  "sortAuthor": "Author",
+  "sortAdded": "Added time",
+  "ascending": "Ascending",
+  "descending": "Descending",
+  "showList": "Show list",
+  "showCards": "Show cards",
+  "removeFromCollection": "Remove from this collection",
+  "systemCollection": "SYSTEM COLLECTION",
+  "customCollection": "COLLECTION",
+  "makeCollection": "Make a collection",
+  "makeCollectionDescription": "Group books you want to revisit, share, or read next.",
+  "noCollectionBooks": "No books here yet",
+  "noCollectionBooksDescription": "Add publications from your library to begin.",
+  "deleteCollectionTitle": "Delete collection?",
+  "name": "Name",
+  "optionalDescription": "Description (optional)",
+  "create": "Create",
+  "editBooks": "Edit books",
+  "importBookFirst": "Import a book into the library first.",
+  "removeSelectedTitle": "Remove selected books?",
+  "sourceLabel": "Source",
+  "formatLabel": "Format",
+  "sortBy": "Sort by",
+  "filterAndSort": "Filter and sort",
+  "bookActions": "Book actions",
+  "openContinue": "Open / continue reading",
+  "details": "Details",
+  "toggleFavorite": "Toggle favorite",
+  "toggleReadLater": "Toggle Read later",
+  "toggleFinished": "Toggle finished",
+  "repairLocalFile": "Repair local file",
+  "published": "Published",
+  "readingProgressLabel": "Reading progress",
+  "lastOpened": "Last opened",
+  "addedToLibrary": "Added to library",
+  "tags": "Tags",
+  "noTags": "No tags",
+  "descriptionLabel": "DESCRIPTION",
+  "aboutBook": "ABOUT",
+  "loading": "Loading…",
+  "unavailable": "Unavailable",
+  "removePublicationTitle": "Remove from library?",
+  "removeKeepDownload": "Remove and keep download",
+  "removeDeleteDownload": "Remove and delete download",
+  "cbzComic": "CBZ comic",
+  "comicDirectory": "Comic directory",
+  "epubEbook": "EPUB ebook",
+  "pdfDocument": "PDF document",
+  "plainText": "Plain text",
+  "totalPages": "Total pages",
+  "chaptersLabel": "Chapters",
+  "lengthLabel": "Length",
+  "savedReadingPosition": "Saved reading position",
+  "notOpenedYet": "Not opened yet",
+  "neverOpened": "Never opened",
+  "singlePage": "Single page",
+  "doublePage": "Double page",
+  "endOfBook": "You have reached the end of the book",
+  "estimatedPageProgress": "Page {current} of about {total}",
+  "unableToLoadCollections": "Unable to load collections: {error}",
+  "unableToLoadCollection": "Unable to load this collection: {error}",
+  "collectionBooksCreated": "{count} books · Created {date}",
+  "deleteCollectionDescription": "“{name}” will be removed. Your books will stay in the library.",
+  "selectedBooksRemoval": "{count} books will be removed from the library.",
+  "selectedCount": "{count} selected",
+  "bookAdded": "Added “{title}”.",
+  "fileRepaired": "“{title}” now uses the selected file.",
+  "unableToRepairFile": "Unable to repair local file: {error}",
+  "removeLocalDescription": "“{title}” will be removed from fBooks, all collections, and saved reading progress. Its original local file will stay on your device.",
+  "removeDownloadDescription": "“{title}” will be removed from fBooks, all collections, and saved reading progress. Choose whether to keep its downloaded file.",
+  "publicationRemoved": "“{title}” was removed from the library.",
+  "publicationRemovedFileRetained": "“{title}” was removed, but its downloaded file could not be deleted.",
+  "unableToRemovePublication": "Unable to remove publication: {error}",
+  "pagesCount": "{count} pages",
+  "chaptersCount": "{count} chapters",
+  "pageNumber": "Page {page}",
+  "chapterNumber": "Chapter {chapter}",
+  "resumePageNumber": "Resume at page {page}",
+  "resumeChapterNumber": "Resume at chapter {chapter}",
+  "pageOfTotal": "Page {current} of {total}",
+  "chapterOfTotal": "Chapter {current} of {total}",
+  "readLaterCollection": "Read later",
+  "favoritesCollection": "Favorites",
+  "finishedCollection": "Finished",
+  "@unableToLoadCollections": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "@unableToLoadCollection": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "@createdCollections": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@collectionBooksCreated": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "@deleteCollectionDescription": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@selectedBooksRemoval": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@selectedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@bookAdded": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "@fileRepaired": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "@unableToRepairFile": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "@removeLocalDescription": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "@removeDownloadDescription": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "@publicationRemoved": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "@publicationRemovedFileRetained": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "@unableToRemovePublication": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "@pagesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@chaptersCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@pageNumber": {
+    "placeholders": {
+      "page": {
+        "type": "int"
+      }
+    }
+  },
+  "@chapterNumber": {
+    "placeholders": {
+      "chapter": {
+        "type": "int"
+      }
+    }
+  },
+  "@resumePageNumber": {
+    "placeholders": {
+      "page": {
+        "type": "int"
+      }
+    }
+  },
+  "@resumeChapterNumber": {
+    "placeholders": {
+      "chapter": {
+        "type": "int"
+      }
+    }
+  },
+  "@pageOfTotal": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "@chapterOfTotal": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "@readLaterCollection": {
+    "placeholders": {}
+  },
+  "@favoritesCollection": {
+    "placeholders": {}
+  },
+  "@finishedCollection": {
+    "placeholders": {}
+  },
+  "@estimatedPageProgress": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "continueReading": "Continue reading",
+  "unknownAuthor": "Unknown author"
 }

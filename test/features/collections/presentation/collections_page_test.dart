@@ -1,3 +1,4 @@
+import 'package:fbooks/l10n/app_localizations.dart';
 import 'package:fbooks/app/providers.dart';
 import 'package:fbooks/domain/collection/book_collection.dart';
 import 'package:fbooks/domain/collection/book_collection_repository.dart';
@@ -42,7 +43,11 @@ void main() {
             _BookCollectionRepository(const {}, collections: collections),
           ),
         ],
-        child: const MaterialApp(home: Scaffold(body: CollectionsPage())),
+        child: const MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: Scaffold(body: CollectionsPage()),
+        ),
       ),
     );
     await tester.pumpAndSettle();
@@ -122,6 +127,8 @@ void main() {
           ),
         ],
         child: MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
           home: BookCollectionDetailPage(collection: collection),
         ),
       ),

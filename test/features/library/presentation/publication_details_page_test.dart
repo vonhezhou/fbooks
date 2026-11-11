@@ -1,3 +1,4 @@
+import 'package:fbooks/l10n/app_localizations.dart';
 import 'package:fbooks/app/providers.dart';
 import 'package:fbooks/application/reader/publication_content_info.dart';
 import 'package:fbooks/domain/library/library_source.dart';
@@ -33,6 +34,8 @@ void main() {
           ),
         ],
         child: MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
           home: PublicationDetailsPage(
             publication: Publication(
               id: publicationId,
@@ -86,6 +89,8 @@ void main() {
           ),
         ],
         child: MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
           home: PublicationDetailsPage(
             publication: const Publication(
               id: publicationId,

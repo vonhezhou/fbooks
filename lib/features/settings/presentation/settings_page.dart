@@ -83,7 +83,7 @@ class SettingsPage extends ConsumerWidget {
         ),
         const SizedBox(height: 16),
         _SettingsSection(
-          title: 'Diagnostics',
+          title: AppLocalizations.of(context).diagnostics,
           child: Column(
             children: [
               _LogLevelSelector(settings: settings.asData?.value),
@@ -117,10 +117,8 @@ class _LogLevelSelector extends ConsumerWidget {
     final current = settings?.logLevel ?? AppLogLevel.info;
     return ListTile(
       leading: const Icon(Icons.tune_outlined),
-      title: const Text('Log level'),
-      subtitle: const Text(
-        'Choose how much local diagnostic detail to retain.',
-      ),
+      title: Text(AppLocalizations.of(context).logLevel),
+      subtitle: Text(AppLocalizations.of(context).logLevelDescription),
       trailing: DropdownButton<AppLogLevel>(
         value: current,
         onChanged: settings == null
@@ -134,13 +132,22 @@ class _LogLevelSelector extends ConsumerWidget {
                 applyAppLogLevel(next);
                 ref.invalidate(appSettingsProvider);
               },
-        items: const [
-          DropdownMenuItem(value: AppLogLevel.debug, child: Text('Debug')),
-          DropdownMenuItem(value: AppLogLevel.info, child: Text('Info')),
-          DropdownMenuItem(value: AppLogLevel.warning, child: Text('Warning')),
+        items: [
+          DropdownMenuItem(
+            value: AppLogLevel.debug,
+            child: Text(AppLocalizations.of(context).logDebug),
+          ),
+          DropdownMenuItem(
+            value: AppLogLevel.info,
+            child: Text(AppLocalizations.of(context).logInfo),
+          ),
+          DropdownMenuItem(
+            value: AppLogLevel.warning,
+            child: Text(AppLocalizations.of(context).logWarning),
+          ),
           DropdownMenuItem(
             value: AppLogLevel.error,
-            child: Text('Errors only'),
+            child: Text(AppLocalizations.of(context).logError),
           ),
         ],
       ),
@@ -159,11 +166,11 @@ class _LogDirectoryTile extends StatelessWidget {
     return ListTile(
       enabled: available,
       leading: const Icon(Icons.article_outlined),
-      title: const Text('Log directory'),
+      title: Text(AppLocalizations.of(context).logDirectory),
       subtitle: Text(
         available
-            ? 'Tap to copy the path for local diagnostics.'
-            : 'Local diagnostics are unavailable for this session.',
+            ? AppLocalizations.of(context).logDirectoryDescription
+            : AppLocalizations.of(context).logUnavailable,
       ),
       trailing: available ? const Icon(Icons.content_copy_outlined) : null,
       onTap: !available
@@ -174,7 +181,11 @@ class _LogDirectoryTile extends StatelessWidget {
                 return;
               }
               ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(content: Text('Log directory copied.')),
+                SnackBar(
+                  content: Text(
+                    AppLocalizations.of(context).logDirectoryCopied,
+                  ),
+                ),
               );
             },
     );

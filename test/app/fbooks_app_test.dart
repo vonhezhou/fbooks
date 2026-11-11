@@ -938,7 +938,12 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Format'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('pdf'));
+    await tester.tap(
+      find.ancestor(
+        of: find.text('PDF'),
+        matching: find.byWidgetPredicate((widget) => widget is RadioMenuButton),
+      ),
+    );
     await tester.pumpAndSettle();
     expectBooks({'shared-pdf'});
 

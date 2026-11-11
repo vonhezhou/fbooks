@@ -1330,15 +1330,15 @@ class _ComicReadingSettingsPanelState
               SegmentedButton<bool>(
                 key: const Key('comic-reading-page-layout'),
                 showSelectedIcon: false,
-                segments: const [
+                segments: [
                   ButtonSegment(
                     value: false,
-                    label: Text('Single page'),
+                    label: Text(AppLocalizations.of(context).singlePage),
                     icon: Icon(Icons.view_carousel_outlined),
                   ),
                   ButtonSegment(
                     value: true,
-                    label: Text('Double page'),
+                    label: Text(AppLocalizations.of(context).doublePage),
                     icon: Icon(Icons.view_column_outlined),
                   ),
                 ],

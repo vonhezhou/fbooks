@@ -180,7 +180,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get yourLists => 'Your lists';
 
   @override
-  String get createdCollections => 'Created collections';
+  String createdCollections(int count) {
+    return 'Created collections $count';
+  }
 
   @override
   String get collectionActions => 'Collection actions';
@@ -704,4 +706,367 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get pdfInvertColors => 'Invert page colors';
+
+  @override
+  String get diagnostics => 'Diagnostics';
+
+  @override
+  String get logLevel => 'Log level';
+
+  @override
+  String get logLevelDescription =>
+      'Choose how much local diagnostic detail to retain.';
+
+  @override
+  String get logDebug => 'Debug';
+
+  @override
+  String get logInfo => 'Info';
+
+  @override
+  String get logWarning => 'Warning';
+
+  @override
+  String get logError => 'Errors only';
+
+  @override
+  String get logDirectory => 'Log directory';
+
+  @override
+  String get logDirectoryDescription =>
+      'Tap to copy the path for local diagnostics.';
+
+  @override
+  String get logUnavailable =>
+      'Local diagnostics are unavailable for this session.';
+
+  @override
+  String get logDirectoryCopied => 'Log directory copied.';
+
+  @override
+  String get doneSelecting => 'Done selecting';
+
+  @override
+  String get selectBooks => 'Select books';
+
+  @override
+  String get selectAll => 'Select all';
+
+  @override
+  String get manageCollections => 'Manage collections';
+
+  @override
+  String get removeSelectedBooks => 'Remove selected books';
+
+  @override
+  String get sortBooks => 'Sort books';
+
+  @override
+  String get sortTitle => 'Title';
+
+  @override
+  String get sortAuthor => 'Author';
+
+  @override
+  String get sortAdded => 'Added time';
+
+  @override
+  String get ascending => 'Ascending';
+
+  @override
+  String get descending => 'Descending';
+
+  @override
+  String get showList => 'Show list';
+
+  @override
+  String get showCards => 'Show cards';
+
+  @override
+  String get removeFromCollection => 'Remove from this collection';
+
+  @override
+  String get systemCollection => 'SYSTEM COLLECTION';
+
+  @override
+  String get customCollection => 'COLLECTION';
+
+  @override
+  String get makeCollection => 'Make a collection';
+
+  @override
+  String get makeCollectionDescription =>
+      'Group books you want to revisit, share, or read next.';
+
+  @override
+  String get noCollectionBooks => 'No books here yet';
+
+  @override
+  String get noCollectionBooksDescription =>
+      'Add publications from your library to begin.';
+
+  @override
+  String get deleteCollectionTitle => 'Delete collection?';
+
+  @override
+  String get name => 'Name';
+
+  @override
+  String get optionalDescription => 'Description (optional)';
+
+  @override
+  String get create => 'Create';
+
+  @override
+  String get editBooks => 'Edit books';
+
+  @override
+  String get importBookFirst => 'Import a book into the library first.';
+
+  @override
+  String get removeSelectedTitle => 'Remove selected books?';
+
+  @override
+  String get sourceLabel => 'Source';
+
+  @override
+  String get formatLabel => 'Format';
+
+  @override
+  String get sortBy => 'Sort by';
+
+  @override
+  String get filterAndSort => 'Filter and sort';
+
+  @override
+  String get bookActions => 'Book actions';
+
+  @override
+  String get openContinue => 'Open / continue reading';
+
+  @override
+  String get details => 'Details';
+
+  @override
+  String get toggleFavorite => 'Toggle favorite';
+
+  @override
+  String get toggleReadLater => 'Toggle Read later';
+
+  @override
+  String get toggleFinished => 'Toggle finished';
+
+  @override
+  String get repairLocalFile => 'Repair local file';
+
+  @override
+  String get published => 'Published';
+
+  @override
+  String get readingProgressLabel => 'Reading progress';
+
+  @override
+  String get lastOpened => 'Last opened';
+
+  @override
+  String get addedToLibrary => 'Added to library';
+
+  @override
+  String get tags => 'Tags';
+
+  @override
+  String get noTags => 'No tags';
+
+  @override
+  String get descriptionLabel => 'DESCRIPTION';
+
+  @override
+  String get aboutBook => 'ABOUT';
+
+  @override
+  String get loading => 'Loading…';
+
+  @override
+  String get unavailable => 'Unavailable';
+
+  @override
+  String get removePublicationTitle => 'Remove from library?';
+
+  @override
+  String get removeKeepDownload => 'Remove and keep download';
+
+  @override
+  String get removeDeleteDownload => 'Remove and delete download';
+
+  @override
+  String get cbzComic => 'CBZ comic';
+
+  @override
+  String get comicDirectory => 'Comic directory';
+
+  @override
+  String get epubEbook => 'EPUB ebook';
+
+  @override
+  String get pdfDocument => 'PDF document';
+
+  @override
+  String get plainText => 'Plain text';
+
+  @override
+  String get totalPages => 'Total pages';
+
+  @override
+  String get chaptersLabel => 'Chapters';
+
+  @override
+  String get lengthLabel => 'Length';
+
+  @override
+  String get savedReadingPosition => 'Saved reading position';
+
+  @override
+  String get notOpenedYet => 'Not opened yet';
+
+  @override
+  String get neverOpened => 'Never opened';
+
+  @override
+  String get singlePage => 'Single page';
+
+  @override
+  String get doublePage => 'Double page';
+
+  @override
+  String get endOfBook => 'You have reached the end of the book';
+
+  @override
+  String estimatedPageProgress(int current, int total) {
+    return 'Page $current of about $total';
+  }
+
+  @override
+  String unableToLoadCollections(String error) {
+    return 'Unable to load collections: $error';
+  }
+
+  @override
+  String unableToLoadCollection(String error) {
+    return 'Unable to load this collection: $error';
+  }
+
+  @override
+  String collectionBooksCreated(int count, String date) {
+    return '$count books · Created $date';
+  }
+
+  @override
+  String deleteCollectionDescription(String name) {
+    return '“$name” will be removed. Your books will stay in the library.';
+  }
+
+  @override
+  String selectedBooksRemoval(int count) {
+    return '$count books will be removed from the library.';
+  }
+
+  @override
+  String selectedCount(int count) {
+    return '$count selected';
+  }
+
+  @override
+  String bookAdded(String title) {
+    return 'Added “$title”.';
+  }
+
+  @override
+  String fileRepaired(String title) {
+    return '“$title” now uses the selected file.';
+  }
+
+  @override
+  String unableToRepairFile(String error) {
+    return 'Unable to repair local file: $error';
+  }
+
+  @override
+  String removeLocalDescription(String title) {
+    return '“$title” will be removed from fBooks, all collections, and saved reading progress. Its original local file will stay on your device.';
+  }
+
+  @override
+  String removeDownloadDescription(String title) {
+    return '“$title” will be removed from fBooks, all collections, and saved reading progress. Choose whether to keep its downloaded file.';
+  }
+
+  @override
+  String publicationRemoved(String title) {
+    return '“$title” was removed from the library.';
+  }
+
+  @override
+  String publicationRemovedFileRetained(String title) {
+    return '“$title” was removed, but its downloaded file could not be deleted.';
+  }
+
+  @override
+  String unableToRemovePublication(String error) {
+    return 'Unable to remove publication: $error';
+  }
+
+  @override
+  String pagesCount(int count) {
+    return '$count pages';
+  }
+
+  @override
+  String chaptersCount(int count) {
+    return '$count chapters';
+  }
+
+  @override
+  String pageNumber(int page) {
+    return 'Page $page';
+  }
+
+  @override
+  String chapterNumber(int chapter) {
+    return 'Chapter $chapter';
+  }
+
+  @override
+  String resumePageNumber(int page) {
+    return 'Resume at page $page';
+  }
+
+  @override
+  String resumeChapterNumber(int chapter) {
+    return 'Resume at chapter $chapter';
+  }
+
+  @override
+  String pageOfTotal(int current, int total) {
+    return 'Page $current of $total';
+  }
+
+  @override
+  String chapterOfTotal(int current, int total) {
+    return 'Chapter $current of $total';
+  }
+
+  @override
+  String get readLaterCollection => 'Read later';
+
+  @override
+  String get favoritesCollection => 'Favorites';
+
+  @override
+  String get finishedCollection => 'Finished';
+
+  @override
+  String get continueReading => 'Continue reading';
+
+  @override
+  String get unknownAuthor => 'Unknown author';
 }

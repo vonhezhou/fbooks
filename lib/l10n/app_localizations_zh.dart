@@ -175,7 +175,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get yourLists => '你的书单';
 
   @override
-  String get createdCollections => '自建书单';
+  String createdCollections(int count) {
+    return '自建书单 $count';
+  }
 
   @override
   String get collectionActions => '书单操作';
@@ -675,4 +677,362 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get pdfInvertColors => '反转页面颜色';
+
+  @override
+  String get diagnostics => '诊断';
+
+  @override
+  String get logLevel => '日志级别';
+
+  @override
+  String get logLevelDescription => '选择本地诊断日志的详细程度。';
+
+  @override
+  String get logDebug => '调试';
+
+  @override
+  String get logInfo => '信息';
+
+  @override
+  String get logWarning => '警告';
+
+  @override
+  String get logError => '仅错误';
+
+  @override
+  String get logDirectory => '日志目录';
+
+  @override
+  String get logDirectoryDescription => '点击复制本地诊断日志路径。';
+
+  @override
+  String get logUnavailable => '本次会话无法使用本地诊断日志。';
+
+  @override
+  String get logDirectoryCopied => '已复制日志目录。';
+
+  @override
+  String get doneSelecting => '完成选择';
+
+  @override
+  String get selectBooks => '选择书籍';
+
+  @override
+  String get selectAll => '全选';
+
+  @override
+  String get manageCollections => '管理书单';
+
+  @override
+  String get removeSelectedBooks => '移除所选书籍';
+
+  @override
+  String get sortBooks => '书籍排序';
+
+  @override
+  String get sortTitle => '书名';
+
+  @override
+  String get sortAuthor => '作者';
+
+  @override
+  String get sortAdded => '添加时间';
+
+  @override
+  String get ascending => '升序';
+
+  @override
+  String get descending => '降序';
+
+  @override
+  String get showList => '列表视图';
+
+  @override
+  String get showCards => '卡片视图';
+
+  @override
+  String get removeFromCollection => '从此书单移除';
+
+  @override
+  String get systemCollection => '系统书单';
+
+  @override
+  String get customCollection => '书单';
+
+  @override
+  String get makeCollection => '创建书单';
+
+  @override
+  String get makeCollectionDescription => '整理想要重读、分享或接下来阅读的书籍。';
+
+  @override
+  String get noCollectionBooks => '书单中暂无书籍';
+
+  @override
+  String get noCollectionBooksDescription => '从书库添加书籍。';
+
+  @override
+  String get deleteCollectionTitle => '删除书单？';
+
+  @override
+  String get name => '名称';
+
+  @override
+  String get optionalDescription => '描述（可选）';
+
+  @override
+  String get create => '创建';
+
+  @override
+  String get editBooks => '编辑书籍';
+
+  @override
+  String get importBookFirst => '请先将书籍导入书库。';
+
+  @override
+  String get removeSelectedTitle => '移除所选书籍？';
+
+  @override
+  String get sourceLabel => '来源';
+
+  @override
+  String get formatLabel => '格式';
+
+  @override
+  String get sortBy => '排序方式';
+
+  @override
+  String get filterAndSort => '筛选与排序';
+
+  @override
+  String get bookActions => '书籍操作';
+
+  @override
+  String get openContinue => '打开／继续阅读';
+
+  @override
+  String get details => '详情';
+
+  @override
+  String get toggleFavorite => '切换收藏';
+
+  @override
+  String get toggleReadLater => '切换稍后阅读';
+
+  @override
+  String get toggleFinished => '切换已读状态';
+
+  @override
+  String get repairLocalFile => '修复本地文件';
+
+  @override
+  String get published => '出版日期';
+
+  @override
+  String get readingProgressLabel => '阅读进度';
+
+  @override
+  String get lastOpened => '上次打开';
+
+  @override
+  String get addedToLibrary => '添加时间';
+
+  @override
+  String get tags => '标签';
+
+  @override
+  String get noTags => '暂无标签';
+
+  @override
+  String get descriptionLabel => '内容简介';
+
+  @override
+  String get aboutBook => '书籍信息';
+
+  @override
+  String get loading => '加载中…';
+
+  @override
+  String get unavailable => '不可用';
+
+  @override
+  String get removePublicationTitle => '从书库移除？';
+
+  @override
+  String get removeKeepDownload => '移除并保留下载文件';
+
+  @override
+  String get removeDeleteDownload => '移除并删除下载文件';
+
+  @override
+  String get cbzComic => 'CBZ 漫画';
+
+  @override
+  String get comicDirectory => '漫画文件夹';
+
+  @override
+  String get epubEbook => 'EPUB 电子书';
+
+  @override
+  String get pdfDocument => 'PDF 文档';
+
+  @override
+  String get plainText => '纯文本';
+
+  @override
+  String get totalPages => '总页数';
+
+  @override
+  String get chaptersLabel => '章节数';
+
+  @override
+  String get lengthLabel => '篇幅';
+
+  @override
+  String get savedReadingPosition => '已保存阅读位置';
+
+  @override
+  String get notOpenedYet => '尚未打开';
+
+  @override
+  String get neverOpened => '尚未打开';
+
+  @override
+  String get singlePage => '单页';
+
+  @override
+  String get doublePage => '双页';
+
+  @override
+  String get endOfBook => '已到全书最后一页';
+
+  @override
+  String estimatedPageProgress(int current, int total) {
+    return '第 $current / 约 $total 页';
+  }
+
+  @override
+  String unableToLoadCollections(String error) {
+    return '无法加载书单：$error';
+  }
+
+  @override
+  String unableToLoadCollection(String error) {
+    return '无法加载此书单：$error';
+  }
+
+  @override
+  String collectionBooksCreated(int count, String date) {
+    return '$count 本书 · 创建于 $date';
+  }
+
+  @override
+  String deleteCollectionDescription(String name) {
+    return '将移除“$name”，书籍会保留在书库中。';
+  }
+
+  @override
+  String selectedBooksRemoval(int count) {
+    return '将从书库移除 $count 本书。';
+  }
+
+  @override
+  String selectedCount(int count) {
+    return '已选择 $count 项';
+  }
+
+  @override
+  String bookAdded(String title) {
+    return '已添加“$title”。';
+  }
+
+  @override
+  String fileRepaired(String title) {
+    return '“$title”已使用所选文件。';
+  }
+
+  @override
+  String unableToRepairFile(String error) {
+    return '无法修复本地文件：$error';
+  }
+
+  @override
+  String removeLocalDescription(String title) {
+    return '将从 fBooks、所有书单和已保存的阅读进度中移除“$title”。原始文件会保留在设备上。';
+  }
+
+  @override
+  String removeDownloadDescription(String title) {
+    return '将从 fBooks、所有书单和已保存的阅读进度中移除“$title”。请选择是否保留下载文件。';
+  }
+
+  @override
+  String publicationRemoved(String title) {
+    return '已从书库移除“$title”。';
+  }
+
+  @override
+  String publicationRemovedFileRetained(String title) {
+    return '已移除“$title”，下载文件删除失败。';
+  }
+
+  @override
+  String unableToRemovePublication(String error) {
+    return '无法移除书籍：$error';
+  }
+
+  @override
+  String pagesCount(int count) {
+    return '$count 页';
+  }
+
+  @override
+  String chaptersCount(int count) {
+    return '$count 章';
+  }
+
+  @override
+  String pageNumber(int page) {
+    return '第 $page 页';
+  }
+
+  @override
+  String chapterNumber(int chapter) {
+    return '第 $chapter 章';
+  }
+
+  @override
+  String resumePageNumber(int page) {
+    return '从第 $page 页继续';
+  }
+
+  @override
+  String resumeChapterNumber(int chapter) {
+    return '从第 $chapter 章继续';
+  }
+
+  @override
+  String pageOfTotal(int current, int total) {
+    return '第 $current / $total 页';
+  }
+
+  @override
+  String chapterOfTotal(int current, int total) {
+    return '第 $current / $total 章';
+  }
+
+  @override
+  String get readLaterCollection => '稍后阅读';
+
+  @override
+  String get favoritesCollection => '收藏';
+
+  @override
+  String get finishedCollection => '已读完';
+
+  @override
+  String get continueReading => '继续阅读';
+
+  @override
+  String get unknownAuthor => '未知作者';
 }

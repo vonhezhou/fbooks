@@ -1,3 +1,4 @@
+import 'package:fbooks/features/collections/presentation/collection_label.dart';
 import 'package:fbooks/app/providers.dart';
 import 'package:fbooks/app/page_layout.dart';
 import 'package:fbooks/app/window/window_caption.dart';
@@ -27,11 +28,49 @@ import 'package:window_manager/window_manager.dart';
 
 enum _AppSection { library, collections, plugins, settings }
 
-enum _LibrarySourceFilter { all, local, opds }
+enum _LibrarySourceFilter {
+  all,
+  local,
+  opds;
 
-enum _LibraryFormatFilter { all, comic, ebook, epub, pdf, text }
+  String label(AppLocalizations l10n) => switch (this) {
+    all => l10n.allSources,
+    local => l10n.localSource,
+    opds => l10n.opdsSource,
+  };
+}
 
-enum _LibrarySort { title, author, lastRead, added }
+enum _LibraryFormatFilter {
+  all,
+  comic,
+  ebook,
+  epub,
+  pdf,
+  text;
+
+  String label(AppLocalizations l10n) => switch (this) {
+    all => l10n.allFormats,
+    comic => l10n.comicFormat,
+    ebook => l10n.ebookFormat,
+    epub => l10n.epubFormat,
+    pdf => 'PDF',
+    text => l10n.textFormat,
+  };
+}
+
+enum _LibrarySort {
+  title,
+  author,
+  lastRead,
+  added;
+
+  String label(AppLocalizations l10n) => switch (this) {
+    title => l10n.sortTitle,
+    author => l10n.sortAuthor,
+    lastRead => l10n.lastOpened,
+    added => l10n.sortAdded,
+  };
+}
 
 enum _LibraryViewMode { cards, list }
 
@@ -279,18 +318,18 @@ class _LibraryLandingPageState extends ConsumerState<LibraryLandingPage> {
     final confirm = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Remove selected books?'),
+        title: Text(AppLocalizations.of(context).removeSelectedTitle),
         content: Text(
-          '${selected.length} books will be removed from the library.',
+          AppLocalizations.of(context).selectedBooksRemoval(selected.length),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: const Text('Cancel'),
+            child: Text(AppLocalizations.of(context).cancel),
           ),
           FilledButton(
             onPressed: () => Navigator.pop(context, true),
-            child: const Text('Remove'),
+            child: Text(AppLocalizations.of(context).remove),
           ),
         ],
       ),
@@ -859,7 +898,7 @@ class _CollectionSidebarItem extends ConsumerWidget {
       child: _SidebarItem(
         key: Key('sidebar-collection-${collection.id}'),
         icon: _collectionIcon(collection.id),
-        label: collection.name,
+        label: collectionLabel(context, collection),
         selected: selected,
         compact: true,
         onTap: onTap,
@@ -1292,10 +1331,12 @@ class _LibraryFilterBar extends StatelessWidget {
                               groupValue: sourceFilter,
                               onChanged: (value) =>
                                   onSourceFilterChanged(value!),
-                              child: Text(value.name),
+                              child: Text(
+                                value.label(AppLocalizations.of(context)),
+                              ),
                             ),
                         ],
-                        child: const Text('Source'),
+                        child: Text(AppLocalizations.of(context).sourceLabel),
                       ),
                       SubmenuButton(
                         menuChildren: [
@@ -1305,10 +1346,12 @@ class _LibraryFilterBar extends StatelessWidget {
                               groupValue: formatFilter,
                               onChanged: (value) =>
                                   onFormatFilterChanged(value!),
-                              child: Text(value.name),
+                              child: Text(
+                                value.label(AppLocalizations.of(context)),
+                              ),
                             ),
                         ],
-                        child: const Text('Format'),
+                        child: Text(AppLocalizations.of(context).formatLabel),
                       ),
                       const Divider(),
                       SubmenuButton(
@@ -1318,26 +1361,28 @@ class _LibraryFilterBar extends StatelessWidget {
                               value: value,
                               groupValue: sort,
                               onChanged: (value) => onSortChanged(value!),
-                              child: Text(value.name),
+                              child: Text(
+                                value.label(AppLocalizations.of(context)),
+                              ),
                             ),
                         ],
-                        child: const Text('Sort by'),
+                        child: Text(AppLocalizations.of(context).sortBy),
                       ),
                       RadioMenuButton(
                         value: false,
                         groupValue: sortDescending,
                         onChanged: (value) => onSortDescendingChanged(value!),
-                        child: const Text('Ascending'),
+                        child: Text(AppLocalizations.of(context).ascending),
                       ),
                       RadioMenuButton(
                         value: true,
                         groupValue: sortDescending,
                         onChanged: (value) => onSortDescendingChanged(value!),
-                        child: const Text('Descending'),
+                        child: Text(AppLocalizations.of(context).descending),
                       ),
                     ],
                     builder: (context, controller, child) => IconButton(
-                      tooltip: 'Filter and sort',
+                      tooltip: AppLocalizations.of(context).filterAndSort,
                       onPressed: () => controller.isOpen
                           ? controller.close()
                           : controller.open(),
@@ -1346,8 +1391,8 @@ class _LibraryFilterBar extends StatelessWidget {
                   ),
                   IconButton(
                     tooltip: viewMode == _LibraryViewMode.cards
-                        ? 'Show list'
-                        : 'Show cards',
+                        ? AppLocalizations.of(context).showList
+                        : AppLocalizations.of(context).showCards,
                     onPressed: () => onViewModeChanged(
                       viewMode == _LibraryViewMode.cards
                           ? _LibraryViewMode.list
@@ -1360,7 +1405,7 @@ class _LibraryFilterBar extends StatelessWidget {
                     ),
                   ),
                   IconButton(
-                    tooltip: 'Select books',
+                    tooltip: AppLocalizations.of(context).selectBooks,
                     onPressed: () => onSelectionModeChanged(true),
                     icon: const Icon(Icons.checklist),
                   ),
@@ -1481,11 +1526,14 @@ class _LibrarySelectionBar extends ConsumerWidget {
       child: Row(
         children: [
           IconButton(onPressed: onDone, icon: const Icon(Icons.close)),
-          Text('$selectedCount selected'),
+          Text(AppLocalizations.of(context).selectedCount(selectedCount)),
           const Spacer(),
-          TextButton(onPressed: onSelectAll, child: const Text('Select all')),
+          TextButton(
+            onPressed: onSelectAll,
+            child: Text(AppLocalizations.of(context).selectAll),
+          ),
           IconButton(
-            tooltip: 'Manage collections',
+            tooltip: AppLocalizations.of(context).manageCollections,
             onPressed: selectedCount == 0 ? null : onManageCollections,
             icon: const Icon(Icons.playlist_add),
           ),
@@ -1791,7 +1839,7 @@ class _PublicationCard extends StatelessWidget {
                               child: Text(
                                 progress == null
                                     ? formatLabel
-                                    : _resumeLabel(progress!),
+                                    : _resumeLabel(context, progress!),
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
                                 style: Theme.of(context).textTheme.bodySmall
@@ -1843,12 +1891,19 @@ class _PublicationCard extends StatelessWidget {
     );
   }
 
-  String _resumeLabel(ReadingProgress progress) => switch (progress.locator) {
-    ComicPageLocator(:final pageIndex) => 'Page ${pageIndex + 1}',
-    PdfPageLocator(:final pageNumber) => 'Page $pageNumber',
-    TextOffsetLocator(:final chapterIndex) => 'Chapter ${chapterIndex + 1}',
-    EpubCfiLocator() => 'Resume reading',
-  };
+  String _resumeLabel(BuildContext context, ReadingProgress progress) =>
+      switch (progress.locator) {
+        ComicPageLocator(:final pageIndex) => AppLocalizations.of(
+          context,
+        ).pageNumber(pageIndex + 1),
+        PdfPageLocator(:final pageNumber) => AppLocalizations.of(
+          context,
+        ).pageNumber(pageNumber),
+        TextOffsetLocator(:final chapterIndex) => AppLocalizations.of(
+          context,
+        ).chapterNumber(chapterIndex + 1),
+        EpubCfiLocator() => AppLocalizations.of(context).continueReading,
+      };
 }
 
 class _PublicationActionsButton extends ConsumerWidget {
@@ -1867,7 +1922,7 @@ class _PublicationActionsButton extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) =>
       PopupMenuButton<_PublicationAction>(
-        tooltip: 'Book actions',
+        tooltip: AppLocalizations.of(context).bookActions,
         icon: const Icon(Icons.more_vert),
         iconSize: compact ? 18 : null,
         style: compact
@@ -1889,7 +1944,8 @@ class _PublicationActionsButton extends ConsumerWidget {
             action: action,
           );
         },
-        itemBuilder: (context) => _publicationActionMenuItems(publication),
+        itemBuilder: (context) =>
+            _publicationActionMenuItems(context, publication),
       );
 }
 
@@ -1912,7 +1968,7 @@ Future<void> _showPublicationActionMenu({
   final action = await showMenu<_PublicationAction>(
     context: context,
     position: position,
-    items: _publicationActionMenuItems(publication),
+    items: _publicationActionMenuItems(context, publication),
   );
   if (action == null || !context.mounted) {
     return;
@@ -1983,52 +2039,61 @@ Future<void> _handlePublicationAction({
     await repository.addPublication(collectionId, publication.id);
   }
   if (context.mounted) {
-    ScaffoldMessenger.of(context)
-        .showSnackBar(SnackBar(content: Text('Added “${publication.title}”.')));
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(
+          AppLocalizations.of(context).bookAdded(publication.title),
+        ),
+      ),
+    );
   }
 }
 
 List<PopupMenuEntry<_PublicationAction>> _publicationActionMenuItems(
+  BuildContext context,
   Publication publication,
 ) => [
   PopupMenuItem(
     value: _PublicationAction.open,
     child: ListTile(
       leading: Icon(Icons.menu_book_outlined),
-      title: Text('Open / continue reading'),
+      title: Text(AppLocalizations.of(context).openContinue),
     ),
   ),
   PopupMenuItem(
     value: _PublicationAction.details,
-    child: ListTile(leading: Icon(Icons.info_outline), title: Text('Details')),
+    child: ListTile(
+      leading: Icon(Icons.info_outline),
+      title: Text(AppLocalizations.of(context).details),
+    ),
   ),
   PopupMenuDivider(),
   PopupMenuItem(
     value: _PublicationAction.favorite,
     child: ListTile(
       leading: Icon(Icons.favorite_border),
-      title: Text('Toggle favorite'),
+      title: Text(AppLocalizations.of(context).toggleFavorite),
     ),
   ),
   PopupMenuItem(
     value: _PublicationAction.readLater,
     child: ListTile(
       leading: Icon(Icons.schedule_outlined),
-      title: Text('Toggle Read later'),
+      title: Text(AppLocalizations.of(context).toggleReadLater),
     ),
   ),
   PopupMenuItem(
     value: _PublicationAction.finished,
     child: ListTile(
       leading: Icon(Icons.check_circle_outline),
-      title: Text('Toggle finished'),
+      title: Text(AppLocalizations.of(context).toggleFinished),
     ),
   ),
   PopupMenuItem(
     value: _PublicationAction.collection,
     child: ListTile(
       leading: Icon(Icons.playlist_add),
-      title: Text('Add to collection'),
+      title: Text(AppLocalizations.of(context).addBookToCollection),
     ),
   ),
   if (publication.source.kind == LibrarySourceKind.local)
@@ -2036,7 +2101,7 @@ List<PopupMenuEntry<_PublicationAction>> _publicationActionMenuItems(
       value: _PublicationAction.repair,
       child: ListTile(
         leading: Icon(Icons.build_outlined),
-        title: Text('Repair local file'),
+        title: Text(AppLocalizations.of(context).repairLocalFile),
       ),
     ),
   PopupMenuDivider(),
@@ -2044,7 +2109,7 @@ List<PopupMenuEntry<_PublicationAction>> _publicationActionMenuItems(
     value: _PublicationAction.delete,
     child: ListTile(
       leading: Icon(Icons.delete_outline),
-      title: Text('Remove from library'),
+      title: Text(AppLocalizations.of(context).removeFromLibrary),
     ),
   ),
 ];
@@ -2061,14 +2126,21 @@ class _PublicationSubtitle extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final attribution = publication.authors.isEmpty
-        ? publication.source.name
+        ? (publication.source.kind == LibrarySourceKind.local
+              ? AppLocalizations.of(context).localLibrary
+              : publication.source.name)
         : publication.authors.join(', ');
     final resumeLabel = switch (progress?.locator) {
-      ComicPageLocator(:final pageIndex) => 'Resume at page ${pageIndex + 1}',
-      PdfPageLocator(:final pageNumber) => 'Resume at page $pageNumber',
-      TextOffsetLocator(:final chapterIndex) =>
-        'Resume at chapter ${chapterIndex + 1}',
-      EpubCfiLocator() => 'Resume reading',
+      ComicPageLocator(:final pageIndex) => AppLocalizations.of(
+        context,
+      ).resumePageNumber(pageIndex + 1),
+      PdfPageLocator(:final pageNumber) => AppLocalizations.of(
+        context,
+      ).resumePageNumber(pageNumber),
+      TextOffsetLocator(:final chapterIndex) => AppLocalizations.of(
+        context,
+      ).resumeChapterNumber(chapterIndex + 1),
+      EpubCfiLocator() => AppLocalizations.of(context).continueReading,
       null => null,
     };
     return Column(

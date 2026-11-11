@@ -49,7 +49,7 @@
   "version": "版本",
   "newCollection": "新建书单",
   "yourLists": "你的书单",
-  "createdCollections": "自建书单",
+  "createdCollections": "自建书单 {count}",
   "collectionActions": "书单操作",
   "addBooks": "添加书籍",
   "editCollection": "编辑书单",
@@ -205,5 +205,298 @@
   "pdfVerticalScroll": "纵向",
   "pdfHorizontalScroll": "横向",
   "pdfPageShadow": "页面阴影",
-  "pdfInvertColors": "反转页面颜色"
+  "pdfInvertColors": "反转页面颜色",
+  "diagnostics": "诊断",
+  "logLevel": "日志级别",
+  "logLevelDescription": "选择本地诊断日志的详细程度。",
+  "logDebug": "调试",
+  "logInfo": "信息",
+  "logWarning": "警告",
+  "logError": "仅错误",
+  "logDirectory": "日志目录",
+  "logDirectoryDescription": "点击复制本地诊断日志路径。",
+  "logUnavailable": "本次会话无法使用本地诊断日志。",
+  "logDirectoryCopied": "已复制日志目录。",
+  "doneSelecting": "完成选择",
+  "selectBooks": "选择书籍",
+  "selectAll": "全选",
+  "manageCollections": "管理书单",
+  "removeSelectedBooks": "移除所选书籍",
+  "sortBooks": "书籍排序",
+  "sortTitle": "书名",
+  "sortAuthor": "作者",
+  "sortAdded": "添加时间",
+  "ascending": "升序",
+  "descending": "降序",
+  "showList": "列表视图",
+  "showCards": "卡片视图",
+  "removeFromCollection": "从此书单移除",
+  "systemCollection": "系统书单",
+  "customCollection": "书单",
+  "makeCollection": "创建书单",
+  "makeCollectionDescription": "整理想要重读、分享或接下来阅读的书籍。",
+  "noCollectionBooks": "书单中暂无书籍",
+  "noCollectionBooksDescription": "从书库添加书籍。",
+  "deleteCollectionTitle": "删除书单？",
+  "name": "名称",
+  "optionalDescription": "描述（可选）",
+  "create": "创建",
+  "editBooks": "编辑书籍",
+  "importBookFirst": "请先将书籍导入书库。",
+  "removeSelectedTitle": "移除所选书籍？",
+  "sourceLabel": "来源",
+  "formatLabel": "格式",
+  "sortBy": "排序方式",
+  "filterAndSort": "筛选与排序",
+  "bookActions": "书籍操作",
+  "openContinue": "打开／继续阅读",
+  "details": "详情",
+  "toggleFavorite": "切换收藏",
+  "toggleReadLater": "切换稍后阅读",
+  "toggleFinished": "切换已读状态",
+  "repairLocalFile": "修复本地文件",
+  "published": "出版日期",
+  "readingProgressLabel": "阅读进度",
+  "lastOpened": "上次打开",
+  "addedToLibrary": "添加时间",
+  "tags": "标签",
+  "noTags": "暂无标签",
+  "descriptionLabel": "内容简介",
+  "aboutBook": "书籍信息",
+  "loading": "加载中…",
+  "unavailable": "不可用",
+  "removePublicationTitle": "从书库移除？",
+  "removeKeepDownload": "移除并保留下载文件",
+  "removeDeleteDownload": "移除并删除下载文件",
+  "cbzComic": "CBZ 漫画",
+  "comicDirectory": "漫画文件夹",
+  "epubEbook": "EPUB 电子书",
+  "pdfDocument": "PDF 文档",
+  "plainText": "纯文本",
+  "totalPages": "总页数",
+  "chaptersLabel": "章节数",
+  "lengthLabel": "篇幅",
+  "savedReadingPosition": "已保存阅读位置",
+  "notOpenedYet": "尚未打开",
+  "neverOpened": "尚未打开",
+  "singlePage": "单页",
+  "doublePage": "双页",
+  "endOfBook": "已到全书最后一页",
+  "estimatedPageProgress": "第 {current} / 约 {total} 页",
+  "unableToLoadCollections": "无法加载书单：{error}",
+  "unableToLoadCollection": "无法加载此书单：{error}",
+  "collectionBooksCreated": "{count} 本书 · 创建于 {date}",
+  "deleteCollectionDescription": "将移除“{name}”，书籍会保留在书库中。",
+  "selectedBooksRemoval": "将从书库移除 {count} 本书。",
+  "selectedCount": "已选择 {count} 项",
+  "bookAdded": "已添加“{title}”。",
+  "fileRepaired": "“{title}”已使用所选文件。",
+  "unableToRepairFile": "无法修复本地文件：{error}",
+  "removeLocalDescription": "将从 fBooks、所有书单和已保存的阅读进度中移除“{title}”。原始文件会保留在设备上。",
+  "removeDownloadDescription": "将从 fBooks、所有书单和已保存的阅读进度中移除“{title}”。请选择是否保留下载文件。",
+  "publicationRemoved": "已从书库移除“{title}”。",
+  "publicationRemovedFileRetained": "已移除“{title}”，下载文件删除失败。",
+  "unableToRemovePublication": "无法移除书籍：{error}",
+  "pagesCount": "{count} 页",
+  "chaptersCount": "{count} 章",
+  "pageNumber": "第 {page} 页",
+  "chapterNumber": "第 {chapter} 章",
+  "resumePageNumber": "从第 {page} 页继续",
+  "resumeChapterNumber": "从第 {chapter} 章继续",
+  "pageOfTotal": "第 {current} / {total} 页",
+  "chapterOfTotal": "第 {current} / {total} 章",
+  "readLaterCollection": "稍后阅读",
+  "favoritesCollection": "收藏",
+  "finishedCollection": "已读完",
+  "@unableToLoadCollections": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "@unableToLoadCollection": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "@createdCollections": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@collectionBooksCreated": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "@deleteCollectionDescription": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@selectedBooksRemoval": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@selectedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@bookAdded": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "@fileRepaired": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "@unableToRepairFile": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "@removeLocalDescription": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "@removeDownloadDescription": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "@publicationRemoved": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "@publicationRemovedFileRetained": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "@unableToRemovePublication": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "@pagesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@chaptersCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@pageNumber": {
+    "placeholders": {
+      "page": {
+        "type": "int"
+      }
+    }
+  },
+  "@chapterNumber": {
+    "placeholders": {
+      "chapter": {
+        "type": "int"
+      }
+    }
+  },
+  "@resumePageNumber": {
+    "placeholders": {
+      "page": {
+        "type": "int"
+      }
+    }
+  },
+  "@resumeChapterNumber": {
+    "placeholders": {
+      "chapter": {
+        "type": "int"
+      }
+    }
+  },
+  "@pageOfTotal": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "@chapterOfTotal": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "@readLaterCollection": {
+    "placeholders": {}
+  },
+  "@favoritesCollection": {
+    "placeholders": {}
+  },
+  "@finishedCollection": {
+    "placeholders": {}
+  },
+  "@estimatedPageProgress": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "continueReading": "继续阅读",
+  "unknownAuthor": "未知作者"
 }

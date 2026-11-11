@@ -1,3 +1,4 @@
+import 'package:fbooks/l10n/app_localizations.dart';
 import 'package:fbooks/app/providers.dart';
 import 'package:fbooks/app/window/window_caption.dart';
 import 'package:fbooks/application/library/library_publication_remover.dart';
@@ -30,17 +31,17 @@ class PublicationDetailsPage extends ConsumerWidget {
     );
     return Scaffold(
       appBar: fbooksAppBar(
-        title: const Text('Publication details'),
+        title: Text(AppLocalizations.of(context).publicationDetails),
         actions: [
           if (publication.source.kind == LibrarySourceKind.local)
             IconButton(
-              tooltip: 'Repair local file',
+              tooltip: AppLocalizations.of(context).repairLocalFile,
               onPressed: () =>
                   repairLocalPublication(context, ref, publication),
               icon: const Icon(Icons.build_outlined),
             ),
           IconButton(
-            tooltip: 'Remove from library',
+            tooltip: AppLocalizations.of(context).removeFromLibrary,
             onPressed: () =>
                 confirmPublicationRemoval(context, ref, publication),
             icon: const Icon(Icons.delete_outline),
@@ -81,7 +82,7 @@ class _PublicationDetailsContent extends StatelessWidget {
     );
     final author = Text(
       publication.authors.isEmpty
-          ? 'Unknown author'
+          ? AppLocalizations.of(context).unknownAuthor
           : publication.authors.join(', '),
       style: Theme.of(context).textTheme.titleMedium
           ?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant),
@@ -92,46 +93,57 @@ class _PublicationDetailsContent extends StatelessWidget {
           : null,
       icon: const Icon(Icons.menu_book_outlined),
       label: Text(
-        progress.asData?.value == null ? 'Start reading' : 'Continue reading',
+        progress.asData?.value == null
+            ? AppLocalizations.of(context).startReading
+            : AppLocalizations.of(context).continueReading,
       ),
     );
     final details = _DetailsCard(
       children: [
         _DetailRow(
-          label: 'Published',
+          label: AppLocalizations.of(context).published,
           value: _dateLabel(context, publication.publishedAt),
         ),
-        _DetailRow(label: 'Format', value: _formatLabel(publication.format)),
         _DetailRow(
-          label: _contentLengthLabel(contentInfo),
+          label: AppLocalizations.of(context).formatLabel,
+          value: _formatLabel(context, publication.format),
+        ),
+        _DetailRow(
+          label: _contentLengthLabel(context, contentInfo),
           value: contentInfo.when(
-            data: _contentLengthValue,
-            loading: () => 'Loading…',
-            error: (_, _) => 'Unavailable',
+            data: (value) => _contentLengthValue(context, value),
+            loading: () => AppLocalizations.of(context).loading,
+            error: (_, _) => AppLocalizations.of(context).unavailable,
           ),
         ),
-        _DetailRow(label: 'Source', value: _sourceLabel(publication)),
         _DetailRow(
-          label: 'Reading progress',
+          label: AppLocalizations.of(context).sourceLabel,
+          value: _sourceLabel(context, publication),
+        ),
+        _DetailRow(
+          label: AppLocalizations.of(context).readingProgressLabel,
           value: progress.when(
-            data: (value) =>
-                _readingPositionLabel(value, contentInfo.asData?.value),
-            loading: () => 'Loading…',
-            error: (_, _) => 'Unavailable',
+            data: (value) => _readingPositionLabel(
+              context,
+              value,
+              contentInfo.asData?.value,
+            ),
+            loading: () => AppLocalizations.of(context).loading,
+            error: (_, _) => AppLocalizations.of(context).unavailable,
           ),
         ),
         _DetailRow(
-          label: 'Last opened',
+          label: AppLocalizations.of(context).lastOpened,
           value: _lastOpenedLabel(context, publication.lastReadAt),
         ),
         _DetailRow(
-          label: 'Added to library',
+          label: AppLocalizations.of(context).addedToLibrary,
           value: _dateLabel(context, publication.addedAt),
         ),
         _DetailRow(
-          label: 'Tags',
+          label: AppLocalizations.of(context).tags,
           value: publication.tags.isEmpty
-              ? 'No tags'
+              ? AppLocalizations.of(context).noTags
               : publication.tags.join(', '),
         ),
       ],
@@ -159,13 +171,16 @@ class _PublicationDetailsContent extends StatelessWidget {
             const SizedBox(height: 24),
             readingAction,
             const SizedBox(height: 28),
-            Text('ABOUT', style: Theme.of(context).textTheme.labelLarge),
+            Text(
+              AppLocalizations.of(context).aboutBook,
+              style: Theme.of(context).textTheme.labelLarge,
+            ),
             const SizedBox(height: 8),
             details,
             if (description != null) ...[
               const SizedBox(height: 28),
               Text(
-                'DESCRIPTION',
+                AppLocalizations.of(context).descriptionLabel,
                 style: Theme.of(context).textTheme.labelLarge,
               ),
               const SizedBox(height: 8),
@@ -213,13 +228,16 @@ class _PublicationDetailsContent extends StatelessWidget {
                 ],
               ),
               const SizedBox(height: 40),
-              Text('ABOUT', style: Theme.of(context).textTheme.labelLarge),
+              Text(
+                AppLocalizations.of(context).aboutBook,
+                style: Theme.of(context).textTheme.labelLarge,
+              ),
               const SizedBox(height: 8),
               details,
               if (description != null) ...[
                 const SizedBox(height: 28),
                 Text(
-                  'DESCRIPTION',
+                  AppLocalizations.of(context).descriptionLabel,
                   style: Theme.of(context).textTheme.labelLarge,
                 ),
                 const SizedBox(height: 8),
@@ -261,7 +279,9 @@ Future<void> repairLocalPublication(
     }
     messenger.showSnackBar(
       SnackBar(
-        content: Text('“${publication.title}” now uses the selected file.'),
+        content: Text(
+          AppLocalizations.of(context).fileRepaired(publication.title),
+        ),
       ),
     );
   } catch (error, stackTrace) {
@@ -274,7 +294,11 @@ Future<void> repairLocalPublication(
       return;
     }
     messenger.showSnackBar(
-      SnackBar(content: Text('Unable to repair local file: $error')),
+      SnackBar(
+        content: Text(
+          AppLocalizations.of(context).unableToRepairFile(error.toString()),
+        ),
+      ),
     );
   }
 }
@@ -289,28 +313,30 @@ Future<void> confirmPublicationRemoval(
   final deleteDownload = await showDialog<bool>(
     context: context,
     builder: (context) => AlertDialog(
-      title: const Text('Remove from library?'),
+      title: Text(AppLocalizations.of(context).removePublicationTitle),
       content: Text(
         downloadFiles.isEmpty
-            ? '“${publication.title}” will be removed from fBooks, all collections, and saved reading progress. Its original local file will stay on your device.'
-            : '“${publication.title}” will be removed from fBooks, all collections, and saved reading progress. Choose whether to keep its downloaded file.',
+            ? AppLocalizations.of(context)
+                  .removeLocalDescription(publication.title)
+            : AppLocalizations.of(context)
+                  .removeDownloadDescription(publication.title),
       ),
       actions: [
         TextButton(
           onPressed: () => Navigator.of(context).pop(),
-          child: const Text('Cancel'),
+          child: Text(AppLocalizations.of(context).cancel),
         ),
         if (downloadFiles.isNotEmpty)
           TextButton(
             onPressed: () => Navigator.of(context).pop(false),
-            child: const Text('Remove and keep download'),
+            child: Text(AppLocalizations.of(context).removeKeepDownload),
           ),
         FilledButton(
           onPressed: () => Navigator.of(context).pop(downloadFiles.isNotEmpty),
           child: Text(
             downloadFiles.isEmpty
-                ? 'Remove from library'
-                : 'Remove and delete download',
+                ? AppLocalizations.of(context).removeFromLibrary
+                : AppLocalizations.of(context).removeDeleteDownload,
           ),
         ),
       ],
@@ -335,8 +361,10 @@ Future<void> confirmPublicationRemoval(
       SnackBar(
         content: Text(
           result.filesNotDeleted.isEmpty
-              ? '“${publication.title}” was removed from the library.'
-              : '“${publication.title}” was removed, but its downloaded file could not be deleted.',
+              ? AppLocalizations.of(context)
+                    .publicationRemoved(publication.title)
+              : AppLocalizations.of(context)
+                    .publicationRemovedFileRetained(publication.title),
         ),
       ),
     );
@@ -350,7 +378,12 @@ Future<void> confirmPublicationRemoval(
       return;
     }
     messenger.showSnackBar(
-      SnackBar(content: Text('Unable to remove publication: $error')),
+      SnackBar(
+        content: Text(
+          AppLocalizations.of(context)
+              .unableToRemovePublication(error.toString()),
+        ),
+      ),
     );
   }
 }
@@ -431,74 +464,79 @@ void _openReader(BuildContext context, Publication publication) {
   }
 }
 
-String _formatLabel(PublicationFormat format) => switch (format) {
-  PublicationFormat.comicArchive => 'CBZ comic',
-  PublicationFormat.comicDirectory => 'Comic directory',
-  PublicationFormat.epub => 'EPUB ebook',
-  PublicationFormat.pdf => 'PDF document',
-  PublicationFormat.text => 'Plain text',
-};
+String _formatLabel(BuildContext context, PublicationFormat format) =>
+    switch (format) {
+      PublicationFormat.comicArchive => AppLocalizations.of(context).cbzComic,
+      PublicationFormat.comicDirectory => AppLocalizations.of(
+        context,
+      ).comicDirectory,
+      PublicationFormat.epub => AppLocalizations.of(context).epubEbook,
+      PublicationFormat.pdf => AppLocalizations.of(context).pdfDocument,
+      PublicationFormat.text => AppLocalizations.of(context).plainText,
+    };
 
-String _sourceLabel(Publication publication) {
+String _sourceLabel(BuildContext context, Publication publication) {
+  if (publication.source.kind == LibrarySourceKind.local) {
+    return AppLocalizations.of(context).localLibrary;
+  }
   final endpoint = publication.source.endpoint;
   return endpoint == null
       ? publication.source.name
       : '${publication.source.name} · ${endpoint.host}';
 }
 
-String _contentLengthLabel(AsyncValue<PublicationContentInfo?> contentInfo) =>
-    switch (contentInfo.asData?.value?.unit) {
-      PublicationContentUnit.page => 'Total pages',
-      PublicationContentUnit.chapter => 'Chapters',
-      null => 'Length',
-    };
+String _contentLengthLabel(
+  BuildContext context,
+  AsyncValue<PublicationContentInfo?> contentInfo,
+) => switch (contentInfo.asData?.value?.unit) {
+  PublicationContentUnit.page => AppLocalizations.of(context).totalPages,
+  PublicationContentUnit.chapter => AppLocalizations.of(context).chaptersLabel,
+  null => AppLocalizations.of(context).lengthLabel,
+};
 
-String _contentLengthValue(PublicationContentInfo? info) => switch (info) {
+String _contentLengthValue(
+  BuildContext context,
+  PublicationContentInfo? info,
+) => switch (info) {
   PublicationContentInfo(:final total, unit: PublicationContentUnit.page) =>
-    '$total pages',
+    AppLocalizations.of(context).pagesCount(total),
   PublicationContentInfo(:final total, unit: PublicationContentUnit.chapter) =>
-    '$total chapters',
-  null => 'Unavailable',
+    AppLocalizations.of(context).chaptersCount(total),
+  null => AppLocalizations.of(context).unavailable,
 };
 
 String _readingPositionLabel(
+  BuildContext context,
   ReadingProgress? progress,
   PublicationContentInfo? contentInfo,
-) => switch (progress?.locator) {
-  ComicPageLocator(:final pageIndex) => _positionWithTotal(
-    label: 'Page',
-    current: pageIndex + 1,
-    contentInfo: contentInfo,
-  ),
-  PdfPageLocator(:final pageNumber) => _positionWithTotal(
-    label: 'Page',
-    current: pageNumber,
-    contentInfo: contentInfo,
-  ),
-  TextOffsetLocator(:final chapterIndex) => _positionWithTotal(
-    label: 'Chapter',
-    current: chapterIndex + 1,
-    contentInfo: contentInfo,
-  ),
-  EpubCfiLocator() => 'Saved reading position',
-  null => 'Not opened yet',
-};
-
-String _positionWithTotal({
-  required String label,
-  required int current,
-  required PublicationContentInfo? contentInfo,
-}) => contentInfo == null
-    ? '$label $current'
-    : '$label $current of ${contentInfo.total}';
+) {
+  final l10n = AppLocalizations.of(context);
+  final total = contentInfo?.total;
+  return switch (progress?.locator) {
+    ComicPageLocator(:final pageIndex) =>
+      total == null
+          ? l10n.pageNumber(pageIndex + 1)
+          : l10n.pageOfTotal(pageIndex + 1, total),
+    PdfPageLocator(:final pageNumber) =>
+      total == null
+          ? l10n.pageNumber(pageNumber)
+          : l10n.pageOfTotal(pageNumber, total),
+    TextOffsetLocator(:final chapterIndex) =>
+      total == null
+          ? l10n.chapterNumber(chapterIndex + 1)
+          : l10n.chapterOfTotal(chapterIndex + 1, total),
+    EpubCfiLocator() => l10n.savedReadingPosition,
+    null => l10n.notOpenedYet,
+  };
+}
 
 String _dateLabel(BuildContext context, DateTime? date) => date == null
-    ? 'Not available'
+    ? AppLocalizations.of(context).notAvailable
     : MaterialLocalizations.of(context).formatMediumDate(date.toLocal());
 
 String _lastOpenedLabel(BuildContext context, DateTime? date) {
   if (date == null) {
-    return 'Never opened';
+    return AppLocalizations.of(context).neverOpened;
   }
   final localizations = MaterialLocalizations.of(context);
   final local = date.toLocal();

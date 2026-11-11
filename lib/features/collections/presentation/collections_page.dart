@@ -1,5 +1,8 @@
 import 'dart:ui' as ui;
 
+import 'package:fbooks/features/collections/presentation/collection_label.dart';
+import 'package:fbooks/l10n/app_localizations.dart';
+
 import 'package:fbooks/app/providers.dart';
 import 'package:fbooks/app/page_layout.dart';
 import 'package:fbooks/app/window/window_caption.dart';
@@ -27,8 +30,12 @@ class CollectionsPage extends ConsumerWidget {
     final customCollections = ref.watch(bookCollectionsProvider);
     return customCollections.when(
       loading: () => const Center(child: CircularProgressIndicator()),
-      error: (error, stackTrace) =>
-          Center(child: Text('Unable to load collections: $error')),
+      error: (error, stackTrace) => Center(
+        child: Text(
+          AppLocalizations.of(context)
+              .unableToLoadCollections(error.toString()),
+        ),
+      ),
       data: (custom) => _CollectionsView(customCollections: custom),
     );
   }
@@ -67,7 +74,8 @@ class _CollectionsView extends ConsumerWidget {
               children: [
                 Expanded(
                   child: Text(
-                    'Created collections ${customCollections.length}',
+                    AppLocalizations.of(context)
+                        .createdCollections(customCollections.length),
                     style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                       color: Theme.of(context).colorScheme.onSurfaceVariant,
                       fontWeight: FontWeight.w600,
@@ -75,7 +83,7 @@ class _CollectionsView extends ConsumerWidget {
                   ),
                 ),
                 IconButton(
-                  tooltip: 'New collection',
+                  tooltip: AppLocalizations.of(context).newCollection,
                   onPressed: () => _showCollectionEditor(context, ref),
                   icon: const Icon(Icons.add, size: 20),
                 ),
@@ -148,7 +156,7 @@ class _SystemCollectionTile extends ConsumerWidget {
           color: Theme.of(context).colorScheme.onSurfaceVariant,
         ),
         title: Text(
-          collection.name,
+          collectionLabel(context, collection),
           style: Theme.of(context).textTheme.bodyMedium
               ?.copyWith(fontWeight: FontWeight.w500),
         ),
@@ -206,7 +214,7 @@ class _CollectionCard extends ConsumerWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            collection.name,
+                            collectionLabel(context, collection),
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: Theme.of(context).textTheme.bodyMedium
@@ -214,14 +222,15 @@ class _CollectionCard extends ConsumerWidget {
                           ),
                           const SizedBox(height: 2),
                           Text(
-                            '${ids.asData?.value.length ?? 0} books',
+                            AppLocalizations.of(context)
+                                .booksCount(ids.asData?.value.length ?? 0),
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: Theme.of(context).textTheme.bodySmall,
                           ),
                           const SizedBox(height: 2),
                           Text(
-                            _formatDate(collection.createdAt),
+                            _formatDate(context, collection.createdAt),
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: Theme.of(context).textTheme.bodySmall
@@ -244,7 +253,7 @@ class _CollectionCard extends ConsumerWidget {
             top: 6,
             right: 6,
             child: PopupMenuButton<_CollectionAction>(
-              tooltip: 'Collection actions',
+              tooltip: AppLocalizations.of(context).collectionActions,
               style: IconButton.styleFrom(
                 backgroundColor: Colors.black.withValues(alpha: .4),
                 foregroundColor: Colors.white,
@@ -254,14 +263,14 @@ class _CollectionCard extends ConsumerWidget {
               ),
               onSelected: (action) =>
                   _handleCollectionAction(context, ref, collection, action),
-              itemBuilder: (context) => const [
+              itemBuilder: (context) => [
                 PopupMenuItem(
                   value: _CollectionAction.edit,
-                  child: Text('Edit'),
+                  child: Text(AppLocalizations.of(context).edit),
                 ),
                 PopupMenuItem(
                   value: _CollectionAction.delete,
-                  child: Text('Delete'),
+                  child: Text(AppLocalizations.of(context).delete),
                 ),
               ],
               icon: const Icon(Icons.more_vert, size: 16),
@@ -323,8 +332,11 @@ class _BookCollectionDetailContentState
     );
     return publications.when(
       loading: () => const Center(child: CircularProgressIndicator()),
-      error: (error, stackTrace) =>
-          Center(child: Text('Unable to load this collection: $error')),
+      error: (error, stackTrace) => Center(
+        child: Text(
+          AppLocalizations.of(context).unableToLoadCollection(error.toString()),
+        ),
+      ),
       data: (allPublications) {
         final ids = memberIds.asData?.value ?? const <PublicationId>[];
         final byId = {
@@ -443,18 +455,23 @@ class _CollectionDetailView extends ConsumerWidget {
           SliverAppBar(
             pinned: true,
             toolbarHeight: desktop ? 64 : kToolbarHeight,
-            title: Text(collection.name),
+            title: Text(collectionLabel(context, collection)),
             actions: [
               IconButton(
-                tooltip: selectionMode ? 'Done selecting' : 'Select books',
+                tooltip: selectionMode
+                    ? AppLocalizations.of(context).doneSelecting
+                    : AppLocalizations.of(context).selectBooks,
                 onPressed: () => onSelectionModeChanged(!selectionMode),
                 icon: Icon(selectionMode ? Icons.close : Icons.checklist),
               ),
               if (selectionMode)
-                TextButton(onPressed: onSelectAll, child: const Text('All')),
+                TextButton(
+                  onPressed: onSelectAll,
+                  child: Text(AppLocalizations.of(context).selectAll),
+                ),
               if (selectionMode)
                 IconButton(
-                  tooltip: 'Manage collections',
+                  tooltip: AppLocalizations.of(context).manageCollections,
                   onPressed: selectedIds.isEmpty
                       ? null
                       : () => showCollectionMembershipManager(
@@ -466,7 +483,7 @@ class _CollectionDetailView extends ConsumerWidget {
                 ),
               if (selectionMode)
                 IconButton(
-                  tooltip: 'Remove selected books',
+                  tooltip: AppLocalizations.of(context).removeSelectedBooks,
                   onPressed: selectedIds.isEmpty
                       ? null
                       : () async {
@@ -484,33 +501,35 @@ class _CollectionDetailView extends ConsumerWidget {
                   icon: const Icon(Icons.remove_circle_outline),
                 ),
               PopupMenuButton<_CollectionSort>(
-                tooltip: 'Sort books',
+                tooltip: AppLocalizations.of(context).sortBooks,
                 initialValue: sort,
                 onSelected: onSortChanged,
-                itemBuilder: (context) => const [
+                itemBuilder: (context) => [
                   PopupMenuItem(
                     value: _CollectionSort.title,
-                    child: Text('Title'),
+                    child: Text(AppLocalizations.of(context).sortTitle),
                   ),
                   PopupMenuItem(
                     value: _CollectionSort.author,
-                    child: Text('Author'),
+                    child: Text(AppLocalizations.of(context).sortAuthor),
                   ),
                   PopupMenuItem(
                     value: _CollectionSort.added,
-                    child: Text('Added time'),
+                    child: Text(AppLocalizations.of(context).sortAdded),
                   ),
                 ],
               ),
               IconButton(
-                tooltip: descending ? 'Ascending' : 'Descending',
+                tooltip: descending
+                    ? AppLocalizations.of(context).ascending
+                    : AppLocalizations.of(context).descending,
                 onPressed: () => onDescendingChanged(!descending),
                 icon: Icon(descending ? Icons.south : Icons.north),
               ),
               IconButton(
                 tooltip: viewMode == _CollectionViewMode.cards
-                    ? 'Show list'
-                    : 'Show cards',
+                    ? AppLocalizations.of(context).showList
+                    : AppLocalizations.of(context).showCards,
                 onPressed: () => onViewModeChanged(
                   viewMode == _CollectionViewMode.cards
                       ? _CollectionViewMode.list
@@ -523,7 +542,7 @@ class _CollectionDetailView extends ConsumerWidget {
                 ),
               ),
               IconButton(
-                tooltip: 'Add books',
+                tooltip: AppLocalizations.of(context).addBooks,
                 onPressed: () => _showMembershipEditor(
                   context,
                   ref,
@@ -631,11 +650,14 @@ class _CollectionDetailView extends ConsumerWidget {
                                 foregroundColor: const Color(0xFF1C1B1F),
                               ),
                               icon: const Icon(Icons.menu_book_outlined),
-                              label: const Text('Start reading'),
+                              label: Text(
+                                AppLocalizations.of(context).startReading,
+                              ),
                             ),
                             if (!showAppBar)
                               IconButton(
-                                tooltip: 'Manage books',
+                                tooltip: AppLocalizations.of(context)
+                                    .manageBooks,
                                 onPressed: () => _showMembershipEditor(
                                   context,
                                   ref,
@@ -717,11 +739,12 @@ class _CollectionDetailView extends ConsumerWidget {
                           title: Text(book.title),
                           subtitle: Text(
                             book.authors.isEmpty
-                                ? _formatName(book.format)
+                                ? _formatName(context, book.format)
                                 : book.authors.join(', '),
                           ),
                           trailing: IconButton(
-                            tooltip: 'Remove from this collection',
+                            tooltip: AppLocalizations.of(context)
+                                .removeFromCollection,
                             icon: const Icon(Icons.remove_circle_outline),
                             onPressed: () => ref
                                 .read(bookCollectionRepositoryProvider)
@@ -764,14 +787,14 @@ class _CollectionDetails extends StatelessWidget {
     children: [
       Text(
         collection.kind == BookCollectionKind.system
-            ? 'SYSTEM COLLECTION'
-            : 'COLLECTION',
+            ? AppLocalizations.of(context).systemCollection
+            : AppLocalizations.of(context).customCollection,
         style: Theme.of(context).textTheme.labelSmall
             ?.copyWith(color: Colors.white70, letterSpacing: 1.5),
       ),
       const SizedBox(height: 4),
       Text(
-        collection.name,
+        collectionLabel(context, collection),
         textAlign: centered ? TextAlign.center : TextAlign.start,
         style: Theme.of(context).textTheme.headlineMedium?.copyWith(
           color: Colors.white,
@@ -797,7 +820,10 @@ class _CollectionDetails extends StatelessWidget {
       ],
       const SizedBox(height: 8),
       Text(
-        '$bookCount books · Created ${_formatDate(collection.createdAt)}',
+        AppLocalizations.of(context).collectionBooksCreated(
+          bookCount,
+          _formatDate(context, collection.createdAt),
+        ),
         textAlign: centered ? TextAlign.center : TextAlign.start,
         style: Theme.of(context).textTheme.bodySmall
             ?.copyWith(color: Colors.white70),
@@ -845,7 +871,7 @@ class _BookCard extends StatelessWidget {
                 const SizedBox(height: 3),
                 Text(
                   book.authors.isEmpty
-                      ? _formatName(book.format)
+                      ? _formatName(context, book.format)
                       : book.authors.join(', '),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
@@ -921,18 +947,18 @@ class _EmptyCollections extends StatelessWidget {
           const Icon(Icons.auto_awesome_mosaic_outlined, size: 56),
           const SizedBox(height: 14),
           Text(
-            'Make a collection',
+            AppLocalizations.of(context).makeCollection,
             style: Theme.of(context).textTheme.titleLarge,
           ),
           const SizedBox(height: 6),
-          const Text(
-            'Group books you want to revisit, share, or read next.',
+          Text(
+            AppLocalizations.of(context).makeCollectionDescription,
             textAlign: TextAlign.center,
           ),
           const SizedBox(height: 18),
           FilledButton(
             onPressed: onCreate,
-            child: const Text('Create collection'),
+            child: Text(AppLocalizations.of(context).createCollection),
           ),
         ],
       ),
@@ -953,19 +979,19 @@ class _EmptyCollectionDetail extends StatelessWidget {
         const Icon(Icons.menu_book_outlined, size: 56),
         const SizedBox(height: 14),
         Text(
-          'No books here yet',
+          AppLocalizations.of(context).noCollectionBooks,
           style: Theme.of(context).textTheme.titleLarge,
         ),
         const SizedBox(height: 6),
-        const Text(
-          'Add publications from your library to begin.',
+        Text(
+          AppLocalizations.of(context).noCollectionBooksDescription,
           textAlign: TextAlign.center,
         ),
         const SizedBox(height: 18),
         OutlinedButton.icon(
           onPressed: onAdd,
           icon: const Icon(Icons.add),
-          label: const Text('Add books'),
+          label: Text(AppLocalizations.of(context).addBooks),
         ),
       ],
     ),
@@ -987,18 +1013,19 @@ Future<void> _handleCollectionAction(
       final delete = await showDialog<bool>(
         context: context,
         builder: (context) => AlertDialog(
-          title: const Text('Delete collection?'),
+          title: Text(AppLocalizations.of(context).deleteCollectionTitle),
           content: Text(
-            '“${collection.name}” will be removed. Your books will stay in the library.',
+            AppLocalizations.of(context)
+                .deleteCollectionDescription(collection.name),
           ),
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(context, false),
-              child: const Text('Cancel'),
+              child: Text(AppLocalizations.of(context).cancel),
             ),
             FilledButton(
               onPressed: () => Navigator.pop(context, true),
-              child: const Text('Delete'),
+              child: Text(AppLocalizations.of(context).delete),
             ),
           ],
         ),
@@ -1021,7 +1048,11 @@ Future<void> _showCollectionEditor(
   final result = await showDialog<(String, String?)>(
     context: context,
     builder: (context) => AlertDialog(
-      title: Text(collection == null ? 'New collection' : 'Edit collection'),
+      title: Text(
+        collection == null
+            ? AppLocalizations.of(context).newCollection
+            : AppLocalizations.of(context).editCollection,
+      ),
       content: SizedBox(
         width: 360,
         child: Column(
@@ -1030,15 +1061,17 @@ Future<void> _showCollectionEditor(
             TextField(
               controller: nameController,
               autofocus: true,
-              decoration: const InputDecoration(labelText: 'Name'),
+              decoration: InputDecoration(
+                labelText: AppLocalizations.of(context).name,
+              ),
             ),
             const SizedBox(height: 14),
             TextField(
               controller: descriptionController,
               minLines: 2,
               maxLines: 4,
-              decoration: const InputDecoration(
-                labelText: 'Description (optional)',
+              decoration: InputDecoration(
+                labelText: AppLocalizations.of(context).optionalDescription,
               ),
             ),
           ],
@@ -1047,7 +1080,7 @@ Future<void> _showCollectionEditor(
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(context),
-          child: const Text('Cancel'),
+          child: Text(AppLocalizations.of(context).cancel),
         ),
         FilledButton(
           onPressed: () {
@@ -1060,7 +1093,11 @@ Future<void> _showCollectionEditor(
               ));
             }
           },
-          child: Text(collection == null ? 'Create' : 'Save'),
+          child: Text(
+            collection == null
+                ? AppLocalizations.of(context).create
+                : AppLocalizations.of(context).save,
+          ),
         ),
       ],
     ),
@@ -1098,13 +1135,13 @@ Future<void> _showMembershipEditor(
     context: context,
     builder: (context) => StatefulBuilder(
       builder: (context, setDialogState) => AlertDialog(
-        title: const Text('Edit books'),
+        title: Text(AppLocalizations.of(context).editBooks),
         content: SizedBox(
           width: 440,
           height: 420,
           child: allBooks.isEmpty
-              ? const Center(
-                  child: Text('Import a book into the library first.'),
+              ? Center(
+                  child: Text(AppLocalizations.of(context).importBookFirst),
                 )
               : ListView(
                   children: [
@@ -1121,7 +1158,7 @@ Future<void> _showMembershipEditor(
                         title: Text(book.title),
                         subtitle: Text(
                           book.authors.isEmpty
-                              ? _formatName(book.format)
+                              ? _formatName(context, book.format)
                               : book.authors.join(', '),
                         ),
                       ),
@@ -1131,11 +1168,11 @@ Future<void> _showMembershipEditor(
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: const Text('Cancel'),
+            child: Text(AppLocalizations.of(context).cancel),
           ),
           FilledButton(
             onPressed: () => Navigator.pop(context, nextSelection),
-            child: const Text('Save'),
+            child: Text(AppLocalizations.of(context).save),
           ),
         ],
       ),
@@ -1193,12 +1230,14 @@ void _openPublication(BuildContext context, Publication publication) {
       .push(MaterialPageRoute<void>(builder: (context) => page));
 }
 
-String _formatDate(DateTime date) =>
-    '${date.year}-${date.month.toString().padLeft(2, '0')}';
+String _formatDate(BuildContext context, DateTime date) =>
+    MaterialLocalizations.of(context).formatMediumDate(date.toLocal());
 
-String _formatName(PublicationFormat format) => switch (format) {
-  PublicationFormat.comicArchive || PublicationFormat.comicDirectory => 'Comic',
-  PublicationFormat.epub => 'EPUB',
-  PublicationFormat.text => 'Text',
-  PublicationFormat.pdf => 'PDF',
-};
+String _formatName(BuildContext context, PublicationFormat format) =>
+    switch (format) {
+      PublicationFormat.comicArchive || PublicationFormat.comicDirectory =>
+        AppLocalizations.of(context).comicFormat,
+      PublicationFormat.epub => 'EPUB',
+      PublicationFormat.text => AppLocalizations.of(context).textFormat,
+      PublicationFormat.pdf => 'PDF',
+    };

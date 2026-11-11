@@ -1,3 +1,5 @@
+import 'package:fbooks/features/collections/presentation/collection_label.dart';
+import 'package:fbooks/l10n/app_localizations.dart';
 import 'package:fbooks/app/providers.dart';
 import 'package:fbooks/domain/collection/book_collection.dart';
 import 'package:fbooks/domain/publication/publication_id.dart';
@@ -29,7 +31,7 @@ class _CollectionMembershipManager extends ConsumerWidget {
     final collections = [...SystemBookCollections.all, ...custom];
     final repository = ref.read(bookCollectionRepositoryProvider);
     return AlertDialog(
-      title: const Text('Manage collections'),
+      title: Text(AppLocalizations.of(context).manageCollections),
       content: SizedBox(
         width: 440,
         height: 420,
@@ -44,18 +46,26 @@ class _CollectionMembershipManager extends ConsumerWidget {
                         final confirmed = await showDialog<bool>(
                           context: context,
                           builder: (context) => AlertDialog(
-                            title: const Text('Delete collection?'),
+                            title: Text(
+                              AppLocalizations.of(context)
+                                  .deleteCollectionTitle,
+                            ),
                             content: Text(
-                              '“${collection.name}” will be deleted. The books themselves will stay in your library.',
+                              AppLocalizations.of(context)
+                                  .deleteCollectionDescription(collection.name),
                             ),
                             actions: [
                               TextButton(
                                 onPressed: () => Navigator.pop(context),
-                                child: const Text('Cancel'),
+                                child: Text(
+                                  AppLocalizations.of(context).cancel,
+                                ),
                               ),
                               FilledButton(
                                 onPressed: () => Navigator.pop(context, true),
-                                child: const Text('Delete'),
+                                child: Text(
+                                  AppLocalizations.of(context).delete,
+                                ),
                               ),
                             ],
                           ),
@@ -76,17 +86,17 @@ class _CollectionMembershipManager extends ConsumerWidget {
             final name = await showDialog<String>(
               context: context,
               builder: (context) => AlertDialog(
-                title: const Text('New collection'),
+                title: Text(AppLocalizations.of(context).newCollection),
                 content: TextField(controller: controller, autofocus: true),
                 actions: [
                   TextButton(
                     onPressed: () => Navigator.pop(context),
-                    child: const Text('Cancel'),
+                    child: Text(AppLocalizations.of(context).cancel),
                   ),
                   FilledButton(
                     onPressed: () =>
                         Navigator.pop(context, controller.text.trim()),
-                    child: const Text('Create'),
+                    child: Text(AppLocalizations.of(context).create),
                   ),
                 ],
               ),
@@ -104,11 +114,11 @@ class _CollectionMembershipManager extends ConsumerWidget {
               await repository.addPublication(collection.id, id);
             }
           },
-          child: const Text('New collection'),
+          child: Text(AppLocalizations.of(context).newCollection),
         ),
         FilledButton(
           onPressed: () => Navigator.pop(context),
-          child: const Text('Done'),
+          child: Text(AppLocalizations.of(context).done),
         ),
       ],
     );
@@ -155,7 +165,7 @@ class _MembershipTileState extends ConsumerState<_MembershipTile> {
   Widget build(BuildContext context) => CheckboxListTile(
     tristate: true,
     value: _value,
-    title: Text(widget.collection.name),
+    title: Text(collectionLabel(context, widget.collection)),
     secondary: widget.onDelete == null
         ? const Icon(Icons.lock_outline)
         : IconButton(
