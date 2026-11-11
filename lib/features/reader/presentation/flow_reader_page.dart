@@ -1,7 +1,9 @@
 import 'dart:async';
+import 'dart:math' as math;
 import 'dart:typed_data';
 import 'dart:ui' as ui;
 
+import 'package:fbooks/application/reader/flow_page_index.dart';
 import 'package:flutter/gestures.dart';
 import 'package:fbooks/app/providers.dart';
 import 'package:fbooks/app/theme.dart';
@@ -169,6 +171,90 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager> {
   final _loadedChapters = <int, FlowChapter>{};
   final _chapterSnapshots = <int, FlowPageSnapshotController>{};
 
+  static final _sessionPageIndexes = Expando<Map<Object, FlowPageIndex>>();
+  late final Map<Object, FlowPageIndex> _pageIndexes;
+  late FlowPageIndex _pageIndex;
+  Object? _layoutKey;
+  ({int chapter, int page})? _pendingPage;
+
+  void _configurePageIndex(BuildContext context) {
+    final size = MediaQuery.sizeOf(context);
+    final scale = MediaQuery.textScalerOf(context);
+    final preferences = widget.preferences;
+    final key = (
+      size,
+      scale,
+      preferences.fontSize,
+      preferences.lineHeight,
+      preferences.horizontalPadding,
+      preferences.appearance,
+      Localizations.localeOf(context),
+      Theme.of(context).textTheme,
+    );
+    if (key == _layoutKey) return;
+    _layoutKey = key;
+    _pagination.value = null;
+    _pendingPage = null;
+    final fontSize = scale.scale(preferences.fontSize);
+    final width = math.max(1.0, size.width - 2 * preferences.horizontalPadding);
+    final height = math.max(1.0, size.height - 24);
+    _pageIndex =
+        _pageIndexes.remove(key) ??
+        FlowPageIndex(
+          characterCounts: [
+            for (final chapter in widget.session.document.chapters)
+              chapter.estimatedCharacterCount ?? chapter.text.length,
+          ],
+          charactersPerPage: math.max(
+            1,
+            width / fontSize * height / (fontSize * preferences.lineHeight),
+          ),
+        );
+    _pageIndexes[key] = _pageIndex;
+    // 保留最近三种排版配置，切换回来可复用实测值。
+    if (_pageIndexes.length > 3) _pageIndexes.remove(_pageIndexes.keys.first);
+  }
+
+  FlowPagination _bookPagination(FlowPagination chapter) => FlowPagination(
+    pageIndex: _pageIndex.firstPage(_currentChapter) + chapter.pageIndex,
+    pageCount: _pageIndex.totalPages,
+    canGoBack: chapter.canGoBack,
+    canGoForward: chapter.canGoForward,
+    onPreviousPage: chapter.onPreviousPage,
+    onNextPage: chapter.onNextPage,
+    onPageSelected: (page) {
+      final target = _pageIndex.locate(page);
+      if (target.chapter == _currentChapter) {
+        chapter.onPageSelected(target.page);
+      } else {
+        unawaited(
+          _goToChapter(target.chapter, fromStart: true, page: target.page),
+        );
+      }
+    },
+  );
+
+  void _updatePagination(int index, FlowPagination value, Object? layoutKey) {
+    if (!mounted || layoutKey != _layoutKey) return;
+    final changed = _pageIndex.update(index, value.pageCount);
+    if (index == _currentChapter) {
+      final pending = _pendingPage;
+      if (pending?.chapter == index) {
+        _pendingPage = null;
+        value.onPageSelected(pending!.page);
+        return;
+      }
+      final previous = _pagination.value;
+      if (previous?.pageIndex != value.pageIndex ||
+          previous?.pageCount != value.pageCount ||
+          previous?.canGoBack != value.canGoBack ||
+          previous?.canGoForward != value.canGoForward) {
+        _pagination.value = value;
+      }
+    }
+    if (changed) setState(() {});
+  }
+
   Future<FlowChapter> _loadChapter(int index) async {
     final chapter = await widget.session.loadChapter(index);
     _loadedChapters[index] = chapter;
@@ -179,6 +265,8 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager> {
   void initState() {
     super.initState();
     _progressRepository = ref.read(readingProgressRepositoryProvider);
+    _pageIndexes = _sessionPageIndexes[widget.session] ??=
+        <Object, FlowPageIndex>{};
   }
 
   @override
@@ -203,6 +291,7 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager> {
 
   @override
   Widget build(BuildContext context) {
+    _configurePageIndex(context);
     final progress = ref.watch(readingProgressProvider(widget.publicationId));
     final l10n = AppLocalizations.of(context);
     final chapterCount = widget.session.document.chapters.length;
@@ -232,15 +321,28 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager> {
       progress: chapterCount > 0
           ? ValueListenableBuilder<FlowPagination?>(
               valueListenable: _pagination,
-              builder: (context, pagination, _) => Text(
-                !widget.desktop ||
-                        pagination == null ||
-                        widget.preferences.mode == TextReadingMode.scroll
-                    ? chapterLabel
-                    : '$chapterLabel · ${l10n.pageProgress(pagination.pageIndex + 1, pagination.pageCount)}',
-                key: const Key('text-reader-position'),
-                style: Theme.of(context).textTheme.bodySmall,
-              ),
+              builder: (context, pagination, _) {
+                final book = pagination == null
+                    ? null
+                    : _bookPagination(pagination);
+                final pageLabel = book == null
+                    ? ''
+                    : _pageIndex.isEstimated
+                    ? l10n.estimatedPageProgress(
+                        book.pageIndex + 1,
+                        book.pageCount,
+                      )
+                    : l10n.pageProgress(book.pageIndex + 1, book.pageCount);
+                return Text(
+                  !widget.desktop ||
+                          book == null ||
+                          widget.preferences.mode == TextReadingMode.scroll
+                      ? chapterLabel
+                      : '$chapterLabel · $pageLabel',
+                  key: const Key('text-reader-position'),
+                  style: Theme.of(context).textTheme.bodySmall,
+                );
+              },
             )
           : null,
       child: !_hasRestoredPosition && progress.isLoading
@@ -275,6 +377,7 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager> {
         ),
       );
     }
+    final layoutKey = _layoutKey;
     return Stack(
       children: [
         Positioned.fill(
@@ -331,18 +434,8 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager> {
                               : null,
                           onPositionChanged: _savePosition,
                           onChapterSelected: _goToChapter,
-                          onPaginationChanged: (value) {
-                            if (index == _currentChapter && mounted) {
-                              final previous = _pagination.value;
-                              if (previous?.pageIndex != value.pageIndex ||
-                                  previous?.pageCount != value.pageCount ||
-                                  previous?.canGoBack != value.canGoBack ||
-                                  previous?.canGoForward !=
-                                      value.canGoForward) {
-                                _pagination.value = value;
-                              }
-                            }
-                          },
+                          onPaginationChanged: (value) =>
+                              _updatePagination(index, value, layoutKey),
                           preferences: widget.preferences,
                         ),
                       ),
@@ -365,8 +458,9 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager> {
                     ? const Key('text-reader-desktop-controls')
                     : const Key('text-reader-compact-controls'),
                 pagination: widget.preferences.mode == TextReadingMode.paged
-                    ? pagination
+                    ? (pagination == null ? null : _bookPagination(pagination))
                     : null,
+                estimated: _pageIndex.isEstimated,
                 paged: widget.preferences.mode == TextReadingMode.paged,
                 currentChapter: _currentChapter,
                 chapterCount: chapterCount,
@@ -413,7 +507,9 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager> {
     int chapterIndex, {
     bool fromEnd = false,
     bool fromStart = false,
+    int? page,
   }) async {
+    _pendingPage = page == null ? null : (chapter: chapterIndex, page: page);
     if (chapterIndex == _currentChapter) {
       return;
     }
@@ -456,6 +552,7 @@ class _FlowReaderControls extends StatelessWidget {
     super.key,
     required this.pagination,
     required this.paged,
+    this.estimated = false,
     required this.currentChapter,
     required this.chapterCount,
     required this.onChapterSelected,
@@ -463,6 +560,7 @@ class _FlowReaderControls extends StatelessWidget {
 
   final FlowPagination? pagination;
   final bool paged;
+  final bool estimated;
   final int currentChapter;
   final int chapterCount;
   final ValueChanged<int> onChapterSelected;
@@ -481,6 +579,7 @@ class _FlowReaderControls extends StatelessWidget {
         child: ReaderPageNavigation(
           currentPage: pagination == null ? 1 : pagination.pageIndex + 1,
           pageCount: pagination?.pageCount ?? 1,
+          estimated: estimated,
           onPrevious: pagination?.canGoBack == true
               ? pagination!.onPreviousPage
               : null,

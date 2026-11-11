@@ -20,6 +20,63 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+  testWidgets(
+    'book page input jumps across unloaded chapters',
+    (tester) async {
+      final repository = _ReadingProgressRepository();
+      await tester.pumpWidget(
+        _readerApp(
+          FlowDocument(
+            publicationId: _publicationId,
+            chapters: [
+              FlowChapter(
+                index: 0,
+                title: 'First',
+                text: List.filled(100, 'A longer first chapter.\n').join(),
+              ),
+              const FlowChapter(
+                index: 1,
+                title: 'Second',
+                text: 'Second chapter.',
+              ),
+              const FlowChapter(
+                index: 2,
+                title: 'Third',
+                text: 'Third chapter.',
+              ),
+              const FlowChapter(index: 3, title: 'Last', text: 'Last chapter.'),
+            ],
+          ),
+          progressRepository: repository,
+        ),
+      );
+      await tester.pumpAndSettle();
+      await _showReaderControls(tester);
+      var navigation = tester.widget<ReaderPageNavigation>(
+        find.byType(ReaderPageNavigation),
+      );
+      expect(navigation.estimated, isTrue);
+      final input = find.byKey(const Key('reader-page-input'));
+      await tester.enterText(input, navigation.pageCount.toString());
+      await tester.testTextInput.receiveAction(TextInputAction.done);
+      await tester.pumpAndSettle();
+      await tester.pump(const Duration(milliseconds: 500));
+      expect((repository.saved!.locator as TextOffsetLocator).chapterIndex, 3);
+      navigation = tester.widget<ReaderPageNavigation>(
+        find.byType(ReaderPageNavigation),
+      );
+      expect(navigation.currentPage, navigation.pageCount);
+      await tester.enterText(input, '1');
+      await tester.testTextInput.receiveAction(TextInputAction.done);
+      await tester.pumpAndSettle();
+      await tester.pump(const Duration(milliseconds: 500));
+      expect((repository.saved!.locator as TextOffsetLocator).chapterIndex, 0);
+      expect(_pageInput(tester).controller!.text, '1');
+      expect(tester.takeException(), isNull);
+      await tester.pumpWidget(const SizedBox());
+    },
+  );
+
   testWidgets('empty text publications keep the close action available', (
     tester,
   ) async {
@@ -358,7 +415,7 @@ void main() {
       final count = tester
           .widget<ReaderPageNavigation>(find.byType(ReaderPageNavigation))
           .pageCount;
-      expect(page, count);
+      expect(page, count - 1);
       expect(page, greaterThan(1));
       await tester.tap(find.byTooltip('Next page'));
       await tester.pumpAndSettle();

@@ -87,6 +87,10 @@ void main() {
       expect(identical(first, cachedFirst), isTrue);
       expect(first.title, 'First');
       expect(first.transitionalHtml, contains('color: #123456'));
+      expect(
+        session.document.chapters.first.estimatedCharacterCount,
+        greaterThan(0),
+      );
       expect(first.transitionalHtml, contains('<em>world</em>'));
       expect(first.transitionalHtml, contains('data:image/gif;base64,'));
       expect(first.transitionalHtml, contains('<table>'));

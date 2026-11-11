@@ -113,7 +113,14 @@ class _LazyEpubFlowReadingSession implements FlowReadingSession {
     if (index < 0 || index >= chapters.length) {
       throw RangeError.index(index, chapters, 'index');
     }
-    return _chapterCache.putIfAbsent(index, () => worker.loadChapter(index));
+    return _chapterCache.putIfAbsent(index, () async {
+      try {
+        return await worker.loadChapter(index);
+      } catch (_) {
+        _chapterCache.remove(index);
+        rethrow;
+      }
+    });
   }
 
   @override
@@ -296,6 +303,19 @@ _EpubDocumentIndex _buildEpubDocumentIndex(
   String publicationId,
   List<EpubChapterRef> chapters,
 ) {
+  final characterCounts = <int>[];
+  for (final chapter in chapters) {
+    try {
+      // 只读 ZIP 目录中的未压缩大小，避免为了估算页数预先解压全书。
+      // UTF-8 多字节与标记开销按两字节估算，后续由实测分页校准。
+      final bytes =
+          chapter.epubTextContentFileRef?.getContentFileEntry().size ?? 0;
+      characterCounts.add(bytes ~/ 2);
+    } catch (_) {
+      // 某章损坏不影响其他章节打开，实际访问时仍会显示加载错误。
+      characterCounts.add(0);
+    }
+  }
   final references = [
     for (final (index, chapter) in chapters.indexed)
       _EpubChapterReference(index: index, title: _chapterTitle(chapter, index)),
@@ -305,7 +325,12 @@ _EpubDocumentIndex _buildEpubDocumentIndex(
       publicationId: publicationId,
       chapters: [
         for (final reference in references)
-          FlowChapter(index: reference.index, title: reference.title, text: ''),
+          FlowChapter(
+            index: reference.index,
+            title: reference.title,
+            text: '',
+            estimatedCharacterCount: characterCounts[reference.index],
+          ),
       ],
       tableOfContents: [
         for (final reference in references)

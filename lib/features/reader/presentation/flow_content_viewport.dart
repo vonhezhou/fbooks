@@ -320,7 +320,9 @@ class _FlowContentViewportState extends State<FlowContentViewport> {
 
   void _scrolled() {
     if (_measuring || !_ready) return;
+    _page = _pageFor(_scroll.offset);
     _reportPosition();
+    _reportPagination();
   }
 
   void _reportPosition({bool preserveAnchor = false}) {
@@ -518,7 +520,11 @@ class _FlowContentViewportState extends State<FlowContentViewport> {
     pageIndex: _page,
     pageCount: _breaks.length - 1,
     canGoBack: _page > 0 || widget.onPreviousChapter != null,
-    canGoForward: _page < _breaks.length - 2 || widget.onNextChapter != null,
+    canGoForward:
+        (_paged
+            ? _page < _breaks.length - 2
+            : _scroll.hasClients && _scroll.position.extentAfter > 1) ||
+        widget.onNextChapter != null,
     onPreviousPage: () => _turn(-1),
     onNextPage: () => _turn(1),
     onPageSelected: (index) {
@@ -532,10 +538,11 @@ class _FlowContentViewportState extends State<FlowContentViewport> {
   );
 
   void _reportPagination() {
-    if (widget.onPaginationChanged == null) return;
+    final onChanged = widget.onPaginationChanged;
+    if (onChanged == null) return;
     final pagination = _pagination;
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted) widget.onPaginationChanged?.call(pagination);
+      if (mounted) onChanged(pagination);
     });
   }
 

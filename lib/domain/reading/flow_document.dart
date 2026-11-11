@@ -32,12 +32,16 @@ class FlowChapter {
     required this.text,
     this.inlines = const [],
     this.transitionalHtml,
+    this.estimatedCharacterCount,
   });
 
   final int index;
   final String title;
   final String text;
   final List<FlowInline> inlines;
+
+  /// 轻量目录索引中的字符数，估算分页时无需加载图片和样式。
+  final int? estimatedCharacterCount;
 
   /// EPUB XHTML prepared with its packaged styles and images resolved.
   ///

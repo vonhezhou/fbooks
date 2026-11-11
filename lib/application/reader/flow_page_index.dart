@@ -1,0 +1,65 @@
+import 'dart:math' as math;
+
+/// 全书页码由章节估算和当前排版配置下的实测页数共同组成。
+class FlowPageIndex {
+  FlowPageIndex({
+    required this.characterCounts,
+    required this.charactersPerPage,
+  });
+
+  final List<int> characterCounts;
+  final double charactersPerPage;
+  final _measured = <int, int>{};
+  double? _cachedDensity;
+
+  bool get isEstimated => _measured.length < characterCounts.length;
+
+  double get _estimatedDensity {
+    final cached = _cachedDensity;
+    if (cached != null) return cached;
+    var characters = 0;
+    var pages = 0;
+    for (final entry in _measured.entries) {
+      // 短章中的标题、留白和不足一页的正文不适合校准全书密度。
+      if (entry.value >= 3 && characterCounts[entry.key] > 0) {
+        characters += characterCounts[entry.key];
+        pages += entry.value;
+      }
+    }
+    return _cachedDensity = pages == 0 ? charactersPerPage : characters / pages;
+  }
+
+  int pageCount(int chapter) =>
+      _measured[chapter] ??
+      math.max(1, (characterCounts[chapter] / _estimatedDensity).ceil());
+
+  int get totalPages => List.generate(
+    characterCounts.length,
+    pageCount,
+  ).fold(0, (total, count) => total + count);
+
+  int firstPage(int chapter) {
+    var offset = 0;
+    for (var index = 0; index < chapter; index++) {
+      offset += pageCount(index);
+    }
+    return offset;
+  }
+
+  bool update(int chapter, int count) {
+    if (_measured[chapter] == count) return false;
+    _measured[chapter] = math.max(1, count);
+    _cachedDensity = null;
+    return true;
+  }
+
+  ({int chapter, int page}) locate(int bookPage) {
+    var page = bookPage.clamp(0, math.max(0, totalPages - 1)).toInt();
+    for (var chapter = 0; chapter < characterCounts.length; chapter++) {
+      final count = pageCount(chapter);
+      if (page < count) return (chapter: chapter, page: page);
+      page -= count;
+    }
+    return (chapter: 0, page: 0);
+  }
+}

@@ -182,8 +182,10 @@ class ReaderPageNavigation extends StatefulWidget {
     this.onNext,
     this.backgroundColor,
     this.foregroundColor,
+    this.estimated = false,
   });
 
+  final bool estimated;
   final int currentPage;
   final int pageCount;
   final ValueChanged<int> onPageSelected;
@@ -281,7 +283,7 @@ class _ReaderPageNavigationState extends State<ReaderPageNavigation> {
                   ),
                   const SizedBox(width: 8),
                   Text(
-                    '/ ${widget.pageCount}',
+                    '/ ${widget.estimated ? '≈ ' : ''}${widget.pageCount}',
                     style: TextStyle(color: widget.foregroundColor),
                   ),
                   const Spacer(),
