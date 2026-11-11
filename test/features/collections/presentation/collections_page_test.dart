@@ -104,7 +104,7 @@ void main() {
       createdAt: DateTime(2026),
       updatedAt: DateTime(2026),
     );
-    const book = Publication(
+    final book = Publication(
       id: 'bobby',
       source: LibrarySource(
         id: 'local-library',
@@ -112,17 +112,31 @@ void main() {
         name: 'Local library',
       ),
       title: 'Bobby Make-Believe',
+      coverUri: Uri.parse('file:///missing-test-cover.jpg'),
       format: PublicationFormat.comicArchive,
+    );
+    final anotherBook = Publication(
+      id: 'alpha',
+      source: book.source,
+      title: 'Alpha',
+      format: PublicationFormat.text,
+      coverUri: Uri.parse('file:///another-missing-test-cover.jpg'),
+    );
+    final withoutCover = Publication(
+      id: 'without-cover',
+      source: book.source,
+      title: 'Without cover',
+      format: PublicationFormat.text,
     );
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
           publicationRepositoryProvider.overrideWithValue(
-            const _PublicationRepository([book]),
+            _PublicationRepository([anotherBook, book, withoutCover]),
           ),
           bookCollectionRepositoryProvider.overrideWithValue(
             const _BookCollectionRepository({
-              'weekend-reads': ['bobby'],
+              'weekend-reads': ['without-cover', 'bobby', 'alpha'],
             }),
           ),
         ],
@@ -141,6 +155,10 @@ void main() {
     );
     expect(find.text('Bobby Make-Believe'), findsOneWidget);
     expect(find.text('Start reading'), findsOneWidget);
+    expect(
+      find.byKey(const Key('collection-cover-book-weekend-reads-bobby')),
+      findsNWidgets(2),
+    );
     expect(find.textContaining('Created'), findsOneWidget);
     final start = tester.getRect(
       find.widgetWithText(FilledButton, 'Start reading'),
@@ -162,11 +180,19 @@ void main() {
     final desktopHero = find
         .descendant(of: desktopContent, matching: find.byType(LayoutBuilder))
         .first;
-    final bookCard = find.byKey(const Key('collection-book-bobby'));
+    final bookCard = find.byKey(const Key('collection-book-alpha'));
     expect(tester.getRect(desktopHero).left, 24);
     expect(tester.getRect(desktopHero).right, 1256);
     expect(tester.getRect(bookCard).left, 24);
     expect(tester.getRect(bookCard).width, greaterThanOrEqualTo(150));
+    await tester.tap(find.byTooltip('Descending'));
+    await tester.pumpAndSettle();
+    expect(
+      find.byKey(const Key('collection-cover-book-weekend-reads-bobby')),
+      findsNWidgets(2),
+    );
+    await tester.tap(find.byTooltip('Ascending'));
+    await tester.pumpAndSettle();
     await tester.tap(find.byTooltip('Show list'));
     await tester.pumpAndSettle();
     final bookRow = find.ancestor(

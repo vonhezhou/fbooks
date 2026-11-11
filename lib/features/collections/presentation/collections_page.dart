@@ -1,4 +1,7 @@
+import 'dart:io';
 import 'dart:ui' as ui;
+
+import 'package:fbooks/domain/publication/publication_asset.dart';
 
 import 'package:fbooks/features/collections/presentation/collection_label.dart';
 import 'package:fbooks/l10n/app_localizations.dart';
@@ -464,18 +467,10 @@ class _CollectionDetailView extends ConsumerWidget {
               Positioned.fill(
                 child: ImageFiltered(
                   imageFilter: ui.ImageFilter.blur(sigmaX: 48, sigmaY: 48),
-                  child: DecoratedBox(
-                    decoration: BoxDecoration(
-                      color: Theme.of(context).colorScheme.primary,
-                      image: collection.coverUri == null
-                          ? null
-                          : DecorationImage(
-                              image: NetworkImage(
-                                collection.coverUri.toString(),
-                              ),
-                              fit: BoxFit.cover,
-                            ),
-                    ),
+                  child: _CollectionCover(
+                    collection: collection,
+                    size: double.infinity,
+                    borderRadius: BorderRadius.zero,
                   ),
                 ),
               ),
@@ -897,7 +892,7 @@ class _BookCard extends StatelessWidget {
   );
 }
 
-class _CollectionCover extends StatelessWidget {
+class _CollectionCover extends ConsumerWidget {
   const _CollectionCover({
     required this.collection,
     required this.size,
@@ -909,36 +904,115 @@ class _CollectionCover extends StatelessWidget {
   final BorderRadius borderRadius;
 
   @override
-  Widget build(BuildContext context) => Container(
-    width: size.isFinite ? size : null,
-    height: size.isFinite ? size : null,
-    decoration: BoxDecoration(
-      color: collection.kind == BookCollectionKind.system
-          ? Theme.of(context).colorScheme.primary
-          : Theme.of(context).colorScheme.surfaceContainerHighest,
-      borderRadius: borderRadius,
-      image: collection.coverUri == null
-          ? null
-          : DecorationImage(
-              image: NetworkImage(collection.coverUri.toString()),
-              fit: BoxFit.cover,
+  Widget build(BuildContext context, WidgetRef ref) {
+    final ids =
+        ref
+            .watch(collectionPublicationIdsProvider(collection.id))
+            .asData
+            ?.value ??
+        const <PublicationId>[];
+    final publications =
+        ref.watch(libraryPublicationsProvider).asData?.value ??
+        const <Publication>[];
+    final byId = {for (final book in publications) book.id: book};
+    // 固定按成员顺序选封面，切换详情页排序时保持书单封面稳定。
+    final book = ids
+        .map((id) => byId[id])
+        .whereType<Publication>()
+        .where(
+          (book) =>
+              book.coverUri != null ||
+              book.assets.any(
+                (asset) => asset.kind == PublicationAssetKind.coverImage,
+              ),
+        )
+        .firstOrNull;
+    final explicitCover = collection.coverUri;
+    final colors = switch (collection.id) {
+      SystemBookCollections.readLater => const [
+        Color(0xFF244D61),
+        Color(0xFF82BBB0),
+      ],
+      SystemBookCollections.favorites => const [
+        Color(0xFF703F61),
+        Color(0xFFE5A18F),
+      ],
+      SystemBookCollections.finished => const [
+        Color(0xFF255349),
+        Color(0xFFA5BE80),
+      ],
+      _ => [
+        Theme.of(context).colorScheme.primary,
+        Theme.of(context).colorScheme.primaryContainer,
+      ],
+    };
+    final icon = switch (collection.id) {
+      SystemBookCollections.readLater => Icons.schedule_rounded,
+      SystemBookCollections.favorites => Icons.favorite_rounded,
+      SystemBookCollections.finished => Icons.task_alt_rounded,
+      _ => Icons.collections_bookmark_outlined,
+    };
+    final fallback = DecoratedBox(
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: colors,
+        ),
+      ),
+      child: Stack(
+        fit: StackFit.expand,
+        children: [
+          Positioned(
+            right: -28,
+            bottom: -36,
+            child: Icon(
+              icon,
+              size: 180,
+              color: Colors.white.withValues(alpha: .10),
             ),
-    ),
-    child: collection.coverUri == null
-        ? Icon(
-            switch (collection.id) {
-              SystemBookCollections.readLater => Icons.schedule_outlined,
-              SystemBookCollections.favorites => Icons.favorite,
-              SystemBookCollections.finished => Icons.check_circle,
-              _ => Icons.image_outlined,
-            },
-            size: size.isFinite ? 64 : 40,
-            color: collection.kind == BookCollectionKind.system
-                ? Theme.of(context).colorScheme.onPrimary
-                : Theme.of(context).colorScheme.onSurfaceVariant,
-          )
-        : null,
-  );
+          ),
+          Center(
+            child: Container(
+              padding: const EdgeInsets.all(20),
+              decoration: BoxDecoration(
+                color: Colors.white.withValues(alpha: .14),
+                shape: BoxShape.circle,
+                border: Border.all(color: Colors.white.withValues(alpha: .25)),
+              ),
+              child: Icon(icon, size: 48, color: Colors.white),
+            ),
+          ),
+        ],
+      ),
+    );
+    Widget cover = fallback;
+    if (explicitCover != null) {
+      final ImageProvider<Object>? image = switch (explicitCover.scheme) {
+        'file' => FileImage(File.fromUri(explicitCover)),
+        'http' || 'https' => NetworkImage(explicitCover.toString()),
+        _ => null,
+      };
+      if (image != null) {
+        cover = Image(
+          image: image,
+          fit: BoxFit.cover,
+          errorBuilder: (_, _, _) => fallback,
+        );
+      }
+    } else if (collection.kind == BookCollectionKind.custom && book != null) {
+      cover = PublicationCover(
+        key: Key('collection-cover-book-${collection.id}-${book.id}'),
+        publication: book,
+        borderRadius: BorderRadius.zero,
+      );
+    }
+    return SizedBox(
+      width: size.isFinite ? size : null,
+      height: size.isFinite ? size : null,
+      child: ClipRRect(borderRadius: borderRadius, child: cover),
+    );
+  }
 }
 
 class _EmptyCollections extends StatelessWidget {
