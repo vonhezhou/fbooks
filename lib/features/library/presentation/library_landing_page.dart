@@ -143,6 +143,7 @@ class _LibraryLandingPageState extends ConsumerState<LibraryLandingPage> {
         body: libraryBody,
         onConnectOpds: _connectOpdsCatalog,
         onBrowseOpds: _showOpdsCatalogs,
+        onImport: _isImporting ? null : _importLocalPublications,
       ),
       _AppSection.collections when _selectedDesktopCollection != null =>
         BookCollectionDetailContent(
@@ -155,7 +156,7 @@ class _LibraryLandingPageState extends ConsumerState<LibraryLandingPage> {
     };
     return LayoutBuilder(
       builder: (context, constraints) {
-        if (constraints.maxWidth < 900) {
+        if (constraints.maxWidth < 1200) {
           return Scaffold(
             appBar: fbooksAppBar(
               title: Text(_sectionLabel(context)),
@@ -163,66 +164,100 @@ class _LibraryLandingPageState extends ConsumerState<LibraryLandingPage> {
                   ? _compactActions(context)
                   : [],
             ),
-            body: body,
+            body: constraints.maxWidth >= 600
+                ? Row(
+                    children: [
+                      NavigationRail(
+                        key: const Key('library-navigation-rail'),
+                        selectedIndex: _section.index,
+                        labelType: NavigationRailLabelType.all,
+                        backgroundColor: colorScheme.surfaceContainerLow,
+                        indicatorColor: colorScheme.surfaceContainerHighest,
+                        onDestinationSelected: (index) => setState(
+                          () => _section = _AppSection.values[index],
+                        ),
+                        destinations: [
+                          NavigationRailDestination(
+                            icon: const Icon(Icons.library_books_outlined),
+                            label: Text(AppLocalizations.of(context).library),
+                          ),
+                          NavigationRailDestination(
+                            icon: const Icon(
+                              Icons.collections_bookmark_outlined,
+                            ),
+                            label: Text(
+                              AppLocalizations.of(context).collections,
+                            ),
+                          ),
+                          NavigationRailDestination(
+                            icon: const Icon(Icons.extension_outlined),
+                            label: Text(AppLocalizations.of(context).plugins),
+                          ),
+                          NavigationRailDestination(
+                            icon: const Icon(Icons.settings_outlined),
+                            label: Text(AppLocalizations.of(context).settings),
+                          ),
+                        ],
+                      ),
+                      Expanded(child: body),
+                    ],
+                  )
+                : body,
             floatingActionButton: _section == _AppSection.library
                 ? _addBooksButton()
                 : null,
-            bottomNavigationBar: NavigationBar(
-              selectedIndex: _section.index,
-              onDestinationSelected: (index) =>
-                  setState(() => _section = _AppSection.values[index]),
-              destinations: [
-                NavigationDestination(
-                  icon: Icon(Icons.library_books_outlined),
-                  label: AppLocalizations.of(context).library,
-                ),
-                NavigationDestination(
-                  icon: Icon(Icons.collections_bookmark_outlined),
-                  label: AppLocalizations.of(context).collections,
-                ),
-                NavigationDestination(
-                  icon: Icon(Icons.extension_outlined),
-                  label: AppLocalizations.of(context).plugins,
-                ),
-                NavigationDestination(
-                  icon: Icon(Icons.settings_outlined),
-                  label: AppLocalizations.of(context).settings,
-                ),
-              ],
-            ),
+            bottomNavigationBar: constraints.maxWidth >= 600
+                ? null
+                : NavigationBar(
+                    selectedIndex: _section.index,
+                    onDestinationSelected: (index) =>
+                        setState(() => _section = _AppSection.values[index]),
+                    destinations: [
+                      NavigationDestination(
+                        icon: Icon(Icons.library_books_outlined),
+                        label: AppLocalizations.of(context).library,
+                      ),
+                      NavigationDestination(
+                        icon: Icon(Icons.collections_bookmark_outlined),
+                        label: AppLocalizations.of(context).collections,
+                      ),
+                      NavigationDestination(
+                        icon: Icon(Icons.extension_outlined),
+                        label: AppLocalizations.of(context).plugins,
+                      ),
+                      NavigationDestination(
+                        icon: Icon(Icons.settings_outlined),
+                        label: AppLocalizations.of(context).settings,
+                      ),
+                    ],
+                  ),
           );
         }
         return Scaffold(
-          floatingActionButton: _section == _AppSection.library
-              ? Padding(
-                  padding: const EdgeInsets.only(right: 8, bottom: 8),
-                  child: _addBooksButton(),
-                )
-              : null,
-          body: Column(
+          body: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              const DesktopWindowCaption(),
+              _DesktopSidebar(
+                section: _section,
+                onSelected: (section) => setState(() => _section = section),
+                collectionsExpanded: _collectionsExpanded,
+                selectedCollection: _selectedDesktopCollection,
+                onCollectionsExpandedChanged: (expanded) =>
+                    setState(() => _collectionsExpanded = expanded),
+                onCollectionsOverviewSelected: () => setState(() {
+                  _section = _AppSection.collections;
+                  _selectedDesktopCollection = null;
+                }),
+                onCollectionSelected: (collection) => setState(() {
+                  _section = _AppSection.collections;
+                  _collectionsExpanded = true;
+                  _selectedDesktopCollection = collection;
+                }),
+              ),
               Expanded(
-                child: Row(
+                child: Column(
                   children: [
-                    _DesktopSidebar(
-                      section: _section,
-                      onSelected: (section) =>
-                          setState(() => _section = section),
-                      collectionsExpanded: _collectionsExpanded,
-                      selectedCollection: _selectedDesktopCollection,
-                      onCollectionsExpandedChanged: (expanded) =>
-                          setState(() => _collectionsExpanded = expanded),
-                      onCollectionsOverviewSelected: () => setState(() {
-                        _section = _AppSection.collections;
-                        _selectedDesktopCollection = null;
-                      }),
-                      onCollectionSelected: (collection) => setState(() {
-                        _section = _AppSection.collections;
-                        _collectionsExpanded = true;
-                        _selectedDesktopCollection = collection;
-                      }),
-                    ),
+                    const DesktopWindowCaption(),
                     Expanded(
                       child: Material(
                         key: const Key('primary-content-surface'),
@@ -598,11 +633,13 @@ class _DesktopSidebar extends ConsumerWidget {
     final colors = Theme.of(context).colorScheme;
     return Container(
       key: const Key('desktop-sidebar'),
-      width: 280,
+      width: 216,
       decoration: BoxDecoration(
-        color: colors.surface,
+        color: colors.surfaceContainerLow,
         border: Border(
-          right: BorderSide(color: Theme.of(context).dividerColor),
+          right: BorderSide(
+            color: colors.outlineVariant.withValues(alpha: .25),
+          ),
         ),
       ),
       child: SafeArea(
@@ -610,22 +647,22 @@ class _DesktopSidebar extends ConsumerWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             SizedBox(
-              height: 64,
+              height: 48,
               child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 24),
+                padding: const EdgeInsets.symmetric(horizontal: 18),
                 child: Row(
                   children: [
                     Image(
                       key: Key('brand-logo'),
                       image: Assets.launcherIcon.fbooksIcon.provider(),
-                      width: 24,
-                      height: 24,
+                      width: 20,
+                      height: 20,
                       fit: BoxFit.contain,
                     ),
-                    SizedBox(width: 12),
+                    SizedBox(width: 8),
                     Text(
                       AppLocalizations.of(context).appTitle,
-                      style: Theme.of(context).textTheme.titleLarge,
+                      style: Theme.of(context).textTheme.titleMedium,
                     ),
                   ],
                 ),
@@ -634,10 +671,7 @@ class _DesktopSidebar extends ConsumerWidget {
             const Divider(),
             Expanded(
               child: ListView(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 16,
-                  vertical: 8,
-                ),
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                 children: [
                   _SidebarItem(
                     icon: Icons.local_library,
@@ -665,7 +699,7 @@ class _DesktopSidebar extends ConsumerWidget {
             ),
             const Divider(),
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
               child: _SidebarItem(
                 icon: Icons.settings,
                 label: AppLocalizations.of(context).settings,
@@ -716,7 +750,7 @@ class _CollectionsSidebarGroup extends StatelessWidget {
             minimumSize: const Size.square(32),
             padding: EdgeInsets.zero,
             foregroundColor: selected && selectedCollection == null
-                ? Theme.of(context).colorScheme.onPrimary
+                ? Theme.of(context).colorScheme.onSurface
                 : Theme.of(context).colorScheme.onSurfaceVariant,
             tapTargetSize: MaterialTapTargetSize.shrinkWrap,
           ),
@@ -756,7 +790,7 @@ class _CollectionSidebarItem extends ConsumerWidget {
         ?.value
         .length;
     return Padding(
-      padding: const EdgeInsets.only(left: 16),
+      padding: const EdgeInsets.only(left: 12),
       child: _SidebarItem(
         key: Key('sidebar-collection-${collection.id}'),
         icon: _collectionIcon(collection.id),
@@ -770,7 +804,7 @@ class _CollectionSidebarItem extends ConsumerWidget {
                 '$count',
                 style: TextStyle(
                   color: selected
-                      ? Theme.of(context).colorScheme.onPrimary
+                      ? Theme.of(context).colorScheme.onSurface
                       : Theme.of(context).colorScheme.onSurfaceVariant,
                   fontSize: 12,
                   fontFeatures: const [FontFeature.tabularFigures()],
@@ -809,28 +843,28 @@ class _SidebarItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
-    final foreground = selected ? colors.onPrimary : colors.onSurface;
+    final foreground = colors.onSurface;
     return Padding(
-      padding: const EdgeInsets.only(bottom: 4),
+      padding: const EdgeInsets.only(bottom: 2),
       child: Material(
-        color: selected ? colors.primary : Colors.transparent,
-        borderRadius: BorderRadius.circular(compact ? 24 : 36),
+        color: selected ? colors.surfaceContainerHighest : Colors.transparent,
+        borderRadius: BorderRadius.circular(10),
         child: InkWell(
           onTap: onTap,
-          borderRadius: BorderRadius.circular(compact ? 24 : 36),
+          borderRadius: BorderRadius.circular(10),
           child: SizedBox(
-            height: compact ? 44 : 48,
+            height: isDesktopTargetPlatform ? (compact ? 32 : 36) : 48,
             child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16),
+              padding: const EdgeInsets.symmetric(horizontal: 10),
               child: Row(
                 children: [
                   SizedBox(
-                    width: compact ? 36 : 56,
+                    width: 28,
                     child: Align(
                       alignment: Alignment.centerLeft,
                       child: Icon(
                         icon,
-                        size: 24,
+                        size: 20,
                         color: selected ? foreground : colors.onSurfaceVariant,
                       ),
                     ),
@@ -842,7 +876,7 @@ class _SidebarItem extends StatelessWidget {
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
                         color: foreground,
-                        fontSize: compact ? 14 : 16,
+                        fontSize: 14,
                         fontWeight: FontWeight.w400,
                       ),
                     ),
@@ -862,10 +896,12 @@ class _DesktopHeader extends StatelessWidget {
   const _DesktopHeader({
     required this.onConnectOpds,
     required this.onBrowseOpds,
+    required this.onImport,
   });
 
   final VoidCallback onConnectOpds;
   final VoidCallback onBrowseOpds;
+  final VoidCallback? onImport;
 
   @override
   Widget build(BuildContext context) => Row(
@@ -876,6 +912,11 @@ class _DesktopHeader extends StatelessWidget {
           AppLocalizations.of(context).yourLibrary,
           style: Theme.of(context).textTheme.headlineMedium,
         ),
+      ),
+      IconButton(
+        tooltip: AppLocalizations.of(context).addBooks,
+        onPressed: onImport,
+        icon: const Icon(Icons.add),
       ),
       IconButton(
         tooltip: AppLocalizations.of(context).browseOpdsCatalogs,
@@ -898,11 +939,13 @@ class _DesktopLibraryPage extends StatelessWidget {
     required this.body,
     required this.onConnectOpds,
     required this.onBrowseOpds,
+    required this.onImport,
   });
 
   final Widget body;
   final VoidCallback onConnectOpds;
   final VoidCallback onBrowseOpds;
+  final VoidCallback? onImport;
 
   @override
   Widget build(BuildContext context) => _DesktopLibraryLayout(
@@ -913,6 +956,7 @@ class _DesktopLibraryPage extends StatelessWidget {
           child: _DesktopHeader(
             onConnectOpds: onConnectOpds,
             onBrowseOpds: onBrowseOpds,
+            onImport: onImport,
           ),
         ),
         Expanded(child: body),
@@ -1089,7 +1133,7 @@ class _LibraryFilterBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final desktop = _DesktopLibraryLayout.of(context);
-    final mobile = MediaQuery.sizeOf(context).width < 900;
+    final mobile = MediaQuery.sizeOf(context).width < 1200;
     final l10n = AppLocalizations.of(context);
     final tabIndex = switch (formatFilter) {
       _LibraryFormatFilter.all => 0,
@@ -1216,8 +1260,17 @@ class _LibraryFilterBar extends StatelessWidget {
               return Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  search,
-                  const SizedBox(height: 16),
+                  if (constraints.maxWidth >= 600)
+                    Row(
+                      children: [
+                        Expanded(child: search),
+                        const SizedBox(width: 12),
+                        controls,
+                      ],
+                    )
+                  else
+                    search,
+                  const SizedBox(height: 8),
                   Row(
                     children: [
                       Expanded(
@@ -1244,7 +1297,7 @@ class _LibraryFilterBar extends StatelessWidget {
                             ),
                             tabs: [
                               Tab(
-                                height: 72,
+                                height: 44,
                                 child: ConstrainedBox(
                                   constraints: BoxConstraints(
                                     minWidth: mobile ? 0 : 58,
@@ -1252,17 +1305,13 @@ class _LibraryFilterBar extends StatelessWidget {
                                   child: Text(l10n.allPublications),
                                 ),
                               ),
-                              _formatTab(l10n.comicFormat, Icons.image, mobile),
-                              _formatTab(
-                                l10n.ebookFormat,
-                                Icons.menu_book,
-                                mobile,
-                              ),
+                              Tab(height: 44, text: l10n.comicFormat),
+                              Tab(height: 44, text: l10n.ebookFormat),
                             ],
                           ),
                         ),
                       ),
-                      controls,
+                      if (constraints.maxWidth < 600) controls,
                     ],
                   ),
                 ],
@@ -1274,27 +1323,6 @@ class _LibraryFilterBar extends StatelessWidget {
       ],
     );
   }
-
-  Widget _formatTab(String label, IconData icon, bool mobile) => Tab(
-    height: 72,
-    child: mobile
-        ? Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Icon(icon, size: 24),
-              const SizedBox(height: 4),
-              Text(label),
-            ],
-          )
-        : Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Icon(icon, size: 24),
-              const SizedBox(width: 8),
-              Text(label),
-            ],
-          ),
-  );
 }
 
 class _NoSearchResults extends StatelessWidget {
@@ -1382,7 +1410,7 @@ class _PublicationList extends ConsumerWidget {
       builder: (context, constraints) {
         if (viewMode == _LibraryViewMode.cards) {
           final windowWidth = MediaQuery.sizeOf(context).width;
-          final mobile = windowWidth < 900;
+          final mobile = windowWidth < 1200;
           final spacing = mobile ? 16.0 : 24.0;
           return Padding(
             padding: EdgeInsets.symmetric(horizontal: spacing),
@@ -1390,11 +1418,10 @@ class _PublicationList extends ConsumerWidget {
               key: const Key('library-publication-grid'),
               padding: const EdgeInsets.only(top: 24, bottom: 96),
               gridDelegate: PublicationCardGridDelegate(
-                crossAxisCount: windowWidth >= 900
-                    ? 5
-                    : windowWidth >= 600
-                    ? 3
-                    : 2,
+                crossAxisCount:
+                    ((constraints.maxWidth - spacing) / (150 + spacing))
+                        .floor()
+                        .clamp(2, 12),
                 coverAspectRatio: _libraryCoverAspectRatio,
                 footerExtent: mobile ? 90 : _publicationCardFooterExtent,
                 mainAxisSpacing: spacing,
@@ -1595,9 +1622,14 @@ class _PublicationCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final mobile = MediaQuery.sizeOf(context).width < 900;
+    final mobile = MediaQuery.sizeOf(context).width < 1200;
     return Card(
       key: Key('publication-card-${publication.id}'),
+      elevation: 0,
+      color: selected
+          ? Theme.of(context).colorScheme.primaryContainer
+          : Colors.transparent,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(5)),
       clipBehavior: Clip.antiAlias,
       child: Stack(
         children: [
@@ -1614,18 +1646,13 @@ class _PublicationCard extends StatelessWidget {
                     child: PublicationCover(
                       key: Key('publication-card-cover-${publication.id}'),
                       publication: publication,
-                      borderRadius: BorderRadius.zero,
+                      borderRadius: BorderRadius.circular(5),
                     ),
                   ),
                   SizedBox(
                     height: mobile ? 90 : _publicationCardFooterExtent,
                     child: Padding(
-                      padding: EdgeInsets.fromLTRB(
-                        mobile ? 8 : 16,
-                        12,
-                        mobile ? 8 : 16,
-                        24,
-                      ),
+                      padding: const EdgeInsets.fromLTRB(0, 10, 0, 18),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
@@ -1636,7 +1663,7 @@ class _PublicationCard extends StatelessWidget {
                               maxLines: 2,
                               overflow: TextOverflow.ellipsis,
                               style: TextStyle(
-                                fontSize: mobile ? 12 : 14,
+                                fontSize: 14,
                                 height: 1.43,
                                 fontWeight: FontWeight.w500,
                               ),
@@ -1653,7 +1680,7 @@ class _PublicationCard extends StatelessWidget {
                                 overflow: TextOverflow.ellipsis,
                                 style: Theme.of(context).textTheme.bodySmall
                                     ?.copyWith(
-                                      fontSize: mobile ? 10.4 : 12,
+                                      fontSize: 12,
                                       color: Theme.of(context)
                                           .colorScheme
                                           .onSurfaceVariant,

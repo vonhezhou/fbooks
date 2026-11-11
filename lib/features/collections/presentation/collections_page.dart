@@ -92,7 +92,12 @@ class _CollectionsView extends ConsumerWidget {
             padding: const EdgeInsets.fromLTRB(16, 0, 16, 80),
             sliver: SliverLayoutBuilder(
               builder: (context, constraints) {
-                final tileWidth = (constraints.crossAxisExtent - 16) / 2;
+                final columns = (constraints.crossAxisExtent / 220)
+                    .floor()
+                    .clamp(2, 8);
+                final tileWidth =
+                    (constraints.crossAxisExtent - 16 * (columns - 1)) /
+                    columns;
                 return SliverGrid(
                   delegate: SliverChildBuilderDelegate(
                     (context, index) =>
@@ -100,7 +105,7 @@ class _CollectionsView extends ConsumerWidget {
                     childCount: customCollections.length,
                   ),
                   gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                    crossAxisCount: 2,
+                    crossAxisCount: columns,
                     mainAxisExtent: tileWidth + _collectionCardFooterExtent,
                     mainAxisSpacing: 16,
                     crossAxisSpacing: 16,
@@ -169,6 +174,8 @@ class _CollectionCard extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final ids = ref.watch(collectionPublicationIdsProvider(collection.id));
     return Card(
+      color: Colors.transparent,
+      elevation: 0,
       clipBehavior: Clip.antiAlias,
       child: Stack(
         children: [
@@ -189,7 +196,7 @@ class _CollectionCard extends ConsumerWidget {
                   SizedBox(
                     height: _collectionCardFooterExtent,
                     child: Padding(
-                      padding: const EdgeInsets.all(12),
+                      padding: const EdgeInsets.symmetric(vertical: 12),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [

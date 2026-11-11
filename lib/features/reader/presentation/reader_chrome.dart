@@ -54,8 +54,8 @@ class ReaderToolbar extends ConsumerWidget implements PreferredSizeWidget {
               titleStyle ??
               TextStyle(
                 color: foreground,
-                fontSize: overlay ? 16 : 20,
-                fontWeight: FontWeight.w600,
+                fontSize: 15,
+                fontWeight: FontWeight.w500,
               ),
         );
         return PopScope<Object?>(
@@ -68,7 +68,7 @@ class ReaderToolbar extends ConsumerWidget implements PreferredSizeWidget {
             color: overlay
                 ? Colors.transparent
                 : backgroundColor ?? colors.surface,
-            elevation: overlay ? 0 : 1,
+            elevation: 0,
             shadowColor: Colors.black26,
             child: DecoratedBox(
               decoration: overlay
@@ -88,7 +88,7 @@ class ReaderToolbar extends ConsumerWidget implements PreferredSizeWidget {
                 child: SizedBox(
                   height: height,
                   child: IconTheme(
-                    data: IconThemeData(color: foreground, size: 24),
+                    data: IconThemeData(color: foreground, size: 21),
                     child: Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 12),
                       child: Row(
@@ -118,7 +118,8 @@ class ReaderToolbar extends ConsumerWidget implements PreferredSizeWidget {
                                 ? DragToMoveArea(child: titleText)
                                 : titleText,
                           ),
-                          if (progress != null) ...[
+                          if (progress != null &&
+                              MediaQuery.sizeOf(context).width >= 600) ...[
                             const SizedBox(width: 12),
                             progress!,
                             const SizedBox(width: 8),
@@ -150,7 +151,9 @@ class ReaderFullscreenButton extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final window = ref.watch(appWindowControllerProvider);
-    if (!window.canFullScreen) return const SizedBox.shrink();
+    if (!window.canFullScreen || MediaQuery.sizeOf(context).width < 600) {
+      return const SizedBox.shrink();
+    }
     final l10n = AppLocalizations.of(context);
     return AnimatedBuilder(
       animation: window,
@@ -215,7 +218,7 @@ class _ReaderPageNavigationState extends State<ReaderPageNavigation> {
     final compact = MediaQuery.sizeOf(context).width < 600;
     return Material(
       color: widget.backgroundColor ?? Theme.of(context).colorScheme.surface,
-      elevation: 3,
+      elevation: 0,
       child: SafeArea(
         top: false,
         child: Padding(

@@ -112,11 +112,42 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
+      final sidebar = tester.getRect(find.byKey(const Key('desktop-sidebar')));
+      expect(sidebar.top, 0);
+      expect(sidebar.bottom, 800);
+      expect(sidebar.width, 216);
+      final libraryButton = find
+          .ancestor(of: find.text('Library'), matching: find.byType(InkWell))
+          .first;
+      expect(tester.getSize(libraryButton).height, 36);
 
       await _setWindowSize(tester, const Size(800, 800));
       await tester.pumpAndSettle();
 
       expect(find.byKey(const Key('window-close')), findsOneWidget);
+      expect(find.byType(NavigationRail), findsOneWidget);
+      expect(find.byType(NavigationBar), findsNothing);
+      await tester.tap(find.text('Collections'));
+      await tester.pumpAndSettle();
+      expect(
+        tester
+            .widget<NavigationRail>(find.byType(NavigationRail))
+            .selectedIndex,
+        1,
+      );
+
+      await _setWindowSize(tester, const Size(1024, 800));
+      await tester.pumpAndSettle();
+      expect(find.byType(NavigationRail), findsOneWidget);
+      expect(tester.takeException(), isNull);
+
+      await _setWindowSize(tester, const Size(420, 800));
+      await tester.pumpAndSettle();
+      expect(find.byType(NavigationRail), findsNothing);
+      expect(
+        tester.widget<NavigationBar>(find.byType(NavigationBar)).selectedIndex,
+        1,
+      );
       expect(tester.takeException(), isNull);
     } finally {
       debugDefaultTargetPlatformOverride = null;
@@ -197,7 +228,7 @@ void main() {
     final primarySurface = tester.widget<Material>(
       find.byKey(const Key('primary-content-surface')),
     );
-    expect(primarySurface.color, const Color(0xFF1C1B1F));
+    expect(primarySurface.color, const Color(0xFF242424));
     _expectDarkTheme(tester, find.text('Your library'));
 
     await tester.tap(find.text('Collections').first);
@@ -509,6 +540,11 @@ void main() {
     expect(coverRect.top, closeTo(cardRect.top, .01));
     expect(coverRect.width / coverRect.height, closeTo(3 / 4, .01));
     expect(cardRect.height - coverRect.height, closeTo(90, .01));
+    expect(tester.takeException(), isNull);
+
+    await _setWindowSize(tester, const Size(900, 800));
+    await tester.pumpAndSettle();
+    expect(tester.getSize(cover).width, greaterThanOrEqualTo(150));
     expect(tester.takeException(), isNull);
 
     await _setWindowSize(tester, const Size(1200, 800));

@@ -408,7 +408,7 @@ void main() {
     expect(find.text('Sales'), findsOneWidget);
   });
 
-  testWidgets('uses a full-width footer and persistent desktop outline', (
+  testWidgets('keeps the outline full height beside the toolbar and footer', (
     tester,
   ) async {
     await _setWindowSize(tester, const Size(1200, 820));
@@ -429,21 +429,20 @@ void main() {
     final footer = tester.getRect(
       find.byKey(const Key('text-reader-desktop-controls')),
     );
-    expect(footer.left, 0);
+    expect(footer.left, 232);
     expect(footer.right, 1200);
     expect(footer.bottom, 820);
     final outline = tester.getRect(
       find.byKey(const Key('text-reader-desktop-table-of-contents')),
     );
-    expect(outline.width, 320);
-    expect(outline.bottom, footer.top);
+    expect(outline.width, 232);
+    expect(outline.top, 0);
+    expect(outline.bottom, 820);
     expect(find.byTooltip('Reading settings'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('uses a dark right-side panel for desktop settings', (
-    tester,
-  ) async {
+  testWidgets('uses an inset dark panel for desktop settings', (tester) async {
     await _setWindowSize(tester, const Size(1200, 820));
     await tester.pumpWidget(
       _readerApp(
@@ -469,12 +468,18 @@ void main() {
       tester
           .getTopRight(find.byKey(const Key('text-reader-desktop-settings')))
           .dx,
-      1200,
+      1180,
+    );
+    expect(
+      tester
+          .getTopLeft(find.byKey(const Key('text-reader-desktop-settings')))
+          .dy,
+      20,
     );
     final surface = tester.widget<Material>(
       find.byKey(const Key('text-reading-settings-surface')),
     );
-    expect(surface.color, const Color(0xFF1C1B1F));
+    expect(surface.color, const Color(0xFF242424));
   });
 
   testWidgets('uses a bottom sheet for compact settings', (tester) async {
@@ -485,6 +490,7 @@ void main() {
           publicationId: _publicationId,
           chapters: [FlowChapter(index: 0, title: 'First', text: 'Read')],
         ),
+        theme: ThemeData.dark(),
       ),
     );
     await tester.pumpAndSettle();
@@ -493,7 +499,28 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.byType(BottomSheet), findsOneWidget);
+    final heading = tester.widget<Text>(find.text('Appearance'));
+    expect(heading.style!.color!.computeLuminance(), lessThan(.2));
     expect(find.byKey(const Key('text-reader-desktop-settings')), findsNothing);
+
+    await tester.tap(find.byTooltip('Close settings'));
+    await tester.pumpAndSettle();
+    await _setWindowSize(tester, const Size(1024, 820));
+    await tester.pumpAndSettle();
+    expect(
+      find.byKey(const Key('text-reader-desktop-table-of-contents')),
+      findsNothing,
+    );
+    await tester.tap(find.byTooltip('Reading settings'));
+    await tester.pumpAndSettle();
+    expect(find.byType(BottomSheet), findsOneWidget);
+    expect(
+      tester
+          .getSize(find.byKey(const Key('text-reading-settings-surface')))
+          .width,
+      lessThanOrEqualTo(640),
+    );
+    expect(tester.takeException(), isNull);
   });
 
   testWidgets('uses a dark left-side panel for the desktop table of contents', (
@@ -518,8 +545,8 @@ void main() {
     final surface = tester.widget<Material>(
       find.byKey(const Key('text-reader-table-of-contents-surface')),
     );
-    expect(surface.color, const Color(0xFF1C1B1F));
-    expect(tester.getSize(panel).width, 320);
+    expect(surface.color, const Color(0xFF2D2D2D));
+    expect(tester.getSize(panel).width, 232);
     expect(find.byType(Dialog), findsNothing);
 
     await tester.tap(find.byTooltip('Close table of contents'));
@@ -738,6 +765,7 @@ Widget _readerApp(
   _ReadingProgressRepository? progressRepository,
   _TextReadingPreferencesRepository? preferencesRepository,
   ValueChanged<int>? onLoadChapter,
+  ThemeData? theme,
 }) => ProviderScope(
   overrides: [
     publicationRepositoryProvider.overrideWithValue(
@@ -753,10 +781,14 @@ Widget _readerApp(
       preferencesRepository ?? _TextReadingPreferencesRepository(preferences),
     ),
   ],
-  child: const MaterialApp(
+  child: MaterialApp(
+    theme: theme,
     localizationsDelegates: AppLocalizations.localizationsDelegates,
     supportedLocales: AppLocalizations.supportedLocales,
-    home: FlowReaderPage(publicationId: _publicationId, title: 'Linked book'),
+    home: const FlowReaderPage(
+      publicationId: _publicationId,
+      title: 'Linked book',
+    ),
   ),
 );
 

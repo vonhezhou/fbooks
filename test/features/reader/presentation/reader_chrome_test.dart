@@ -68,6 +68,47 @@ void main() {
     variant: TargetPlatformVariant.only(TargetPlatform.windows),
   );
 
+  testWidgets('fits desktop reading actions in a phone-sized window', (
+    tester,
+  ) async {
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = const Size(320, 720);
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          appWindowControllerProvider.overrideWithValue(_WindowController()),
+        ],
+        child: MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: Scaffold(
+            appBar: ReaderToolbar(
+              title: 'A long publication title',
+              progress: const Text('Chapter 1 / 100'),
+              leadingActions: [
+                IconButton(onPressed: () {}, icon: const Icon(Icons.menu)),
+              ],
+              actions: [
+                const ReaderFullscreenButton(),
+                IconButton(
+                  onPressed: () {},
+                  icon: const Icon(Icons.settings_outlined),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('window-close')), findsOneWidget);
+    expect(find.byIcon(Icons.settings_outlined), findsOneWidget);
+    expect(find.text('Chapter 1 / 100'), findsNothing);
+    expect(tester.takeException(), isNull);
+  }, variant: TargetPlatformVariant.only(TargetPlatform.windows));
+
   testWidgets('does not expose a fullscreen action without window support', (
     tester,
   ) async {

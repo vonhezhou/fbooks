@@ -9,14 +9,15 @@ Future<void> showReaderSettingsSurface(
   Alignment desktopAlignment = Alignment.centerRight,
   Offset desktopEntryOffset = const Offset(1, 0),
   String barrierLabel = 'Dismiss reading panel',
-  double desktopWidth = 360,
+  double desktopWidth = 420,
 }) {
   if (!desktop) {
     return showModalBottomSheet<void>(
       context: context,
       backgroundColor: Colors.transparent,
       isScrollControlled: true,
-      constraints: BoxConstraints(maxWidth: MediaQuery.sizeOf(context).width),
+      constraints: const BoxConstraints(maxWidth: 640),
+      useSafeArea: true,
       builder: (context) => ClipRRect(
         borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
         child: child,
@@ -28,14 +29,22 @@ Future<void> showReaderSettingsSurface(
     context: context,
     barrierDismissible: true,
     barrierLabel: barrierLabel,
-    barrierColor: Colors.black54,
-    pageBuilder: (context, animation, secondaryAnimation) => Align(
-      alignment: desktopAlignment,
-      child: SizedBox(
-        key: desktopKey,
-        width: desktopWidth.clamp(0, MediaQuery.sizeOf(context).width),
-        height: MediaQuery.sizeOf(context).height,
-        child: child,
+    barrierColor: Colors.black26,
+    pageBuilder: (context, animation, secondaryAnimation) => SafeArea(
+      child: Padding(
+        padding: const EdgeInsets.all(20),
+        child: Align(
+          alignment: desktopAlignment,
+          child: SizedBox(
+            key: desktopKey,
+            width: desktopWidth.clamp(0, MediaQuery.sizeOf(context).width - 40),
+            height: MediaQuery.sizeOf(context).height - 40,
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(20),
+              child: child,
+            ),
+          ),
+        ),
       ),
     ),
     transitionBuilder: (context, animation, secondaryAnimation, child) =>
