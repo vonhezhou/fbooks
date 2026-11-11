@@ -445,6 +445,12 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager> {
             ),
           ),
         ),
+        ValueListenableBuilder<FlowPagination?>(
+          valueListenable: _pagination,
+          builder: (context, pagination, _) => ReaderEndNotice(
+            visible: pagination != null && !pagination.canGoForward,
+          ),
+        ),
         // 页码通知只重建控制区，不重建或重新布局整章正文。
         Align(
           alignment: Alignment.bottomCenter,

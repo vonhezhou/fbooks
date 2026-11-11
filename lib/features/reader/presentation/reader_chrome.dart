@@ -402,3 +402,41 @@ class _ReaderTapRegionState extends State<ReaderTapRegion> {
     child: widget.child,
   );
 }
+
+/// 末页提示独立于工具栏显隐，翻回前页时自动收起。
+class ReaderEndNotice extends StatelessWidget {
+  const ReaderEndNotice({super.key, required this.visible});
+
+  final bool visible;
+
+  @override
+  Widget build(BuildContext context) => visible
+      ? Align(
+          alignment: Alignment.bottomCenter,
+          child: IgnorePointer(
+            child: SafeArea(
+              minimum: const EdgeInsets.fromLTRB(16, 0, 16, 88),
+              child: Semantics(
+                liveRegion: true,
+                child: Material(
+                  color: Theme.of(context).colorScheme.inverseSurface,
+                  borderRadius: BorderRadius.circular(24),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 16,
+                      vertical: 8,
+                    ),
+                    child: Text(
+                      AppLocalizations.of(context).endOfBook,
+                      style: TextStyle(
+                        color: Theme.of(context).colorScheme.onInverseSurface,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        )
+      : const SizedBox.shrink();
+}

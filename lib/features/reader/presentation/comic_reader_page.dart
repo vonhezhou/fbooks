@@ -269,6 +269,7 @@ class _ComicPageViewState extends ConsumerState<_ComicPageView> {
             ),
           ),
         ),
+        ReaderEndNotice(visible: !canGoForward),
         if (vertical)
           Positioned(
             right: 12,

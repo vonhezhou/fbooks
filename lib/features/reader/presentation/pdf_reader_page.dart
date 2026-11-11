@@ -146,6 +146,7 @@ class _PdfReaderPageState extends ConsumerState<PdfReaderPage> {
                   ),
                 ),
               ),
+              ReaderEndNotice(visible: _pageCount > 0 && _page == _pageCount),
               if (_pageCount > 0)
                 Align(
                   alignment: Alignment.bottomCenter,

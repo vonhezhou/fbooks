@@ -65,6 +65,10 @@ void main() {
         await tester.tap(find.byKey(const Key('comic-toc-2')));
         await tester.pumpAndSettle();
         expect(find.text('3 / 3'), findsOneWidget);
+        expect(
+          find.text('You have reached the end of the book'),
+          findsOneWidget,
+        );
         expect((progress.saved.last.locator as ComicPageLocator).pageIndex, 2);
         expect(tester.takeException(), isNull);
       },

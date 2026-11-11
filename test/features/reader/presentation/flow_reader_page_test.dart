@@ -21,7 +21,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   testWidgets(
-    'book page input jumps across unloaded chapters',
+    'book page input jumps across unloaded chapters and signals the end',
     (tester) async {
       final repository = _ReadingProgressRepository();
       await tester.pumpWidget(
@@ -66,12 +66,14 @@ void main() {
         find.byType(ReaderPageNavigation),
       );
       expect(navigation.currentPage, navigation.pageCount);
+      expect(find.text('You have reached the end of the book'), findsOneWidget);
       await tester.enterText(input, '1');
       await tester.testTextInput.receiveAction(TextInputAction.done);
       await tester.pumpAndSettle();
       await tester.pump(const Duration(milliseconds: 500));
       expect((repository.saved!.locator as TextOffsetLocator).chapterIndex, 0);
       expect(_pageInput(tester).controller!.text, '1');
+      expect(find.text('You have reached the end of the book'), findsNothing);
       expect(tester.takeException(), isNull);
       await tester.pumpWidget(const SizedBox());
     },
