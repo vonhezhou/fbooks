@@ -106,6 +106,7 @@ class _LibraryLandingPageState extends ConsumerState<LibraryLandingPage> {
   var _viewMode = _LibraryViewMode.cards;
   var _selectionMode = false;
   final _selectedPublicationIds = <PublicationId>{};
+  BookCollection? _selectedCollection;
   var _collectionsExpanded = true;
   bool? _sidebarCollapsed;
 
@@ -175,7 +176,14 @@ class _LibraryLandingPageState extends ConsumerState<LibraryLandingPage> {
     );
     final body = switch (_section) {
       _AppSection.library => libraryBody,
-      _AppSection.collections => const CollectionsPage(),
+      _AppSection.collections =>
+        _selectedCollection == null
+            ? CollectionsPage(onCollectionSelected: _openCollection)
+            : BookCollectionDetailContent(
+                key: ValueKey(_selectedCollection!.id),
+                collection: _selectedCollection!,
+                onBack: _showCollectionsOverview,
+              ),
       _AppSection.plugins => const PluginsPage(),
       _AppSection.settings => const SettingsPage(),
     };
@@ -197,15 +205,18 @@ class _LibraryLandingPageState extends ConsumerState<LibraryLandingPage> {
           onToggleCollapsed: () =>
               setState(() => _sidebarCollapsed = !sidebarCollapsed),
           section: _section,
-          onSelected: (section) => setState(() => _section = section),
+          onSelected: (section) => setState(() {
+            _section = section;
+            _selectedCollection = null;
+          }),
           collectionsExpanded: _collectionsExpanded,
           onCollectionsExpandedChanged: (expanded) =>
               setState(() => _collectionsExpanded = expanded),
-          onCollectionsOverviewSelected: () => setState(() {
-            _section = _AppSection.collections;
-          }),
-          onCollectionSelected: (collection) =>
-              openBookCollection(context, collection),
+          onCollectionsOverviewSelected: _showCollectionsOverview,
+          selectedCollectionId: _section == _AppSection.collections
+              ? _selectedCollection?.id
+              : null,
+          onCollectionSelected: _openCollection,
         );
         if (constraints.maxWidth < 1200) {
           final compactPage = Scaffold(
@@ -228,8 +239,10 @@ class _LibraryLandingPageState extends ConsumerState<LibraryLandingPage> {
                 ? null
                 : NavigationBar(
                     selectedIndex: _section.index,
-                    onDestinationSelected: (index) =>
-                        setState(() => _section = _AppSection.values[index]),
+                    onDestinationSelected: (index) => setState(() {
+                      _section = _AppSection.values[index];
+                      _selectedCollection = null;
+                    }),
                     destinations: [
                       NavigationDestination(
                         icon: Icon(Icons.library_books_outlined),
@@ -285,6 +298,22 @@ class _LibraryLandingPageState extends ConsumerState<LibraryLandingPage> {
         );
       },
     );
+  }
+
+  void _showCollectionsOverview() => setState(() {
+    _section = _AppSection.collections;
+    _selectedCollection = null;
+  });
+
+  void _openCollection(BookCollection collection) {
+    if (MediaQuery.sizeOf(context).width < 600) {
+      openBookCollection(context, collection);
+      return;
+    }
+    setState(() {
+      _section = _AppSection.collections;
+      _selectedCollection = collection;
+    });
   }
 
   Future<void> _deleteSelected() async {
@@ -626,6 +655,7 @@ class _DesktopSidebar extends ConsumerWidget {
     required this.collectionsExpanded,
     required this.onCollectionsExpandedChanged,
     required this.onCollectionsOverviewSelected,
+    required this.selectedCollectionId,
     required this.onCollectionSelected,
   });
 
@@ -636,6 +666,7 @@ class _DesktopSidebar extends ConsumerWidget {
   final bool collectionsExpanded;
   final ValueChanged<bool> onCollectionsExpandedChanged;
   final VoidCallback onCollectionsOverviewSelected;
+  final String? selectedCollectionId;
   final ValueChanged<BookCollection> onCollectionSelected;
 
   @override
@@ -694,6 +725,8 @@ class _DesktopSidebar extends ConsumerWidget {
                         expanded: collectionsExpanded,
                         selected: section == _AppSection.collections,
                         onExpandedChanged: onCollectionsExpandedChanged,
+                        onOverviewSelected: onCollectionsOverviewSelected,
+                        selectedCollectionId: selectedCollectionId,
                         onCollectionSelected: onCollectionSelected,
                       ),
                   ],
@@ -796,6 +829,8 @@ class _CollectionsSidebarGroup extends StatelessWidget {
     required this.expanded,
     required this.selected,
     required this.onExpandedChanged,
+    required this.onOverviewSelected,
+    required this.selectedCollectionId,
     required this.onCollectionSelected,
   });
 
@@ -803,6 +838,8 @@ class _CollectionsSidebarGroup extends StatelessWidget {
   final bool expanded;
   final bool selected;
   final ValueChanged<bool> onExpandedChanged;
+  final VoidCallback onOverviewSelected;
+  final String? selectedCollectionId;
   final ValueChanged<BookCollection> onCollectionSelected;
 
   @override
@@ -812,7 +849,7 @@ class _CollectionsSidebarGroup extends StatelessWidget {
         icon: Icons.collections_bookmark_outlined,
         label: AppLocalizations.of(context).collections,
         selected: selected,
-        onTap: () => onExpandedChanged(!expanded),
+        onTap: onOverviewSelected,
         trailing: IconButton(
           tooltip: expanded
               ? AppLocalizations.of(context).collapseCollections
@@ -837,7 +874,7 @@ class _CollectionsSidebarGroup extends StatelessWidget {
         for (final collection in collections)
           _CollectionSidebarItem(
             collection: collection,
-            selected: false,
+            selected: selectedCollectionId == collection.id,
             onTap: () => onCollectionSelected(collection),
           ),
     ],
@@ -986,7 +1023,10 @@ class _SidebarItem extends StatelessWidget {
         ),
       ),
     );
-    return iconOnly ? Tooltip(message: label, child: item) : item;
+    return Semantics(
+      selected: selected,
+      child: iconOnly ? Tooltip(message: label, child: item) : item,
+    );
   }
 }
 

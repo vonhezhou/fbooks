@@ -26,7 +26,9 @@ const _collectionCardFooterExtent = 96.0;
 /// The collection library mirrors the playlist-style Figma screen, while using
 /// the user's real publications and durable local memberships.
 class CollectionsPage extends ConsumerWidget {
-  const CollectionsPage({super.key});
+  const CollectionsPage({super.key, this.onCollectionSelected});
+
+  final ValueChanged<BookCollection>? onCollectionSelected;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -39,15 +41,24 @@ class CollectionsPage extends ConsumerWidget {
               .unableToLoadCollections(error.toString()),
         ),
       ),
-      data: (custom) => _CollectionsView(customCollections: custom),
+      data: (custom) => _CollectionsView(
+        customCollections: custom,
+        onCollectionSelected:
+            onCollectionSelected ??
+            (collection) => openBookCollection(context, collection),
+      ),
     );
   }
 }
 
 class _CollectionsView extends ConsumerWidget {
-  const _CollectionsView({required this.customCollections});
+  const _CollectionsView({
+    required this.customCollections,
+    required this.onCollectionSelected,
+  });
 
   final List<BookCollection> customCollections;
+  final ValueChanged<BookCollection> onCollectionSelected;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -59,7 +70,10 @@ class _CollectionsView extends ConsumerWidget {
           sliver: SliverList.list(
             children: [
               for (final collection in SystemBookCollections.all)
-                _SystemCollectionTile(collection: collection),
+                _SystemCollectionTile(
+                  collection: collection,
+                  onTap: () => onCollectionSelected(collection),
+                ),
             ],
           ),
         ),
@@ -114,8 +128,11 @@ class _CollectionsView extends ConsumerWidget {
                     columns;
                 return SliverGrid(
                   delegate: SliverChildBuilderDelegate(
-                    (context, index) =>
-                        _CollectionCard(collection: customCollections[index]),
+                    (context, index) => _CollectionCard(
+                      collection: customCollections[index],
+                      onTap: () =>
+                          onCollectionSelected(customCollections[index]),
+                    ),
                     childCount: customCollections.length,
                   ),
                   gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
@@ -134,9 +151,10 @@ class _CollectionsView extends ConsumerWidget {
 }
 
 class _SystemCollectionTile extends ConsumerWidget {
-  const _SystemCollectionTile({required this.collection});
+  const _SystemCollectionTile({required this.collection, required this.onTap});
 
   final BookCollection collection;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -174,16 +192,17 @@ class _SystemCollectionTile extends ConsumerWidget {
             const Icon(Icons.chevron_right, size: 20),
           ],
         ),
-        onTap: () => openBookCollection(context, collection),
+        onTap: onTap,
       ),
     );
   }
 }
 
 class _CollectionCard extends ConsumerWidget {
-  const _CollectionCard({required this.collection});
+  const _CollectionCard({required this.collection, required this.onTap});
 
   final BookCollection collection;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -197,7 +216,7 @@ class _CollectionCard extends ConsumerWidget {
         children: [
           Positioned.fill(
             child: InkWell(
-              onTap: () => openBookCollection(context, collection),
+              onTap: onTap,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
@@ -304,11 +323,13 @@ class BookCollectionDetailContent extends ConsumerStatefulWidget {
     required this.collection,
     this.showAppBar = true,
     this.desktopLayout,
+    this.onBack,
   });
 
   final BookCollection collection;
   final bool showAppBar;
   final bool? desktopLayout;
+  final VoidCallback? onBack;
 
   @override
   ConsumerState<BookCollectionDetailContent> createState() =>
@@ -374,6 +395,7 @@ class _BookCollectionDetailContentState
           books: books,
           allPublications: allPublications,
           showAppBar: widget.showAppBar,
+          onBack: widget.onBack,
           desktopLayout: widget.desktopLayout,
           viewMode: _viewMode,
           sort: _sort,
@@ -407,6 +429,7 @@ class _CollectionDetailView extends ConsumerWidget {
     required this.books,
     required this.allPublications,
     required this.showAppBar,
+    required this.onBack,
     required this.desktopLayout,
     required this.viewMode,
     required this.sort,
@@ -425,6 +448,7 @@ class _CollectionDetailView extends ConsumerWidget {
   final List<Publication> books;
   final List<Publication> allPublications;
   final bool showAppBar;
+  final VoidCallback? onBack;
   final bool? desktopLayout;
   final _CollectionViewMode viewMode;
   final _CollectionSort sort;
@@ -457,6 +481,7 @@ class _CollectionDetailView extends ConsumerWidget {
         if (showAppBar)
           SliverAppBar(
             pinned: true,
+            leading: onBack == null ? null : BackButton(onPressed: onBack),
             toolbarHeight: desktop ? 64 : kToolbarHeight,
             title: Text(collectionLabel(context, collection)),
           ),

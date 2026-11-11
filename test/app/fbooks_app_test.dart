@@ -447,7 +447,7 @@ void main() {
     );
     await tester.pumpAndSettle();
     _expectDarkTheme(tester, find.text('Read later').first);
-    await tester.pageBack();
+    await tester.tap(find.byType(BackButton));
     await tester.pumpAndSettle();
 
     await tester.tap(find.text('Plugins').first);
@@ -460,7 +460,7 @@ void main() {
   });
 
   testWidgets(
-    'toggles desktop collections without navigating and opens the shared detail route',
+    'keeps collection navigation consistent across sidebar and window sizes',
     (tester) async {
       await _setWindowSize(tester, const Size(1200, 800));
       final collection = BookCollection(
@@ -511,37 +511,85 @@ void main() {
       await tester.tap(collectionItem);
       await tester.pumpAndSettle();
 
-      expect(find.byType(BookCollectionDetailPage), findsOneWidget);
+      expect(find.byType(BookCollectionDetailPage), findsNothing);
+      expect(find.byType(BookCollectionDetailContent), findsOneWidget);
+      expect(find.byKey(const Key('desktop-sidebar')), findsOneWidget);
       expect(find.text('Bobby Make-Believe'), findsOneWidget);
       expect(find.byTooltip('Select books'), findsOneWidget);
       expect(find.byTooltip('Sort books'), findsOneWidget);
       expect(find.byTooltip('Add books'), findsOneWidget);
-      await tester.pageBack();
-      await tester.pumpAndSettle();
+      expect(
+        tester
+            .getSemantics(collectionItem)
+            .flagsCollection
+            .isSelected
+            .toBoolOrNull(),
+        isTrue,
+      );
 
-      expect(find.text('Your library'), findsOneWidget);
-      await tester.tap(find.text('Collections'));
+      // 分组箭头只改变子列表，详情及全局边栏保持可用。
+      await tester.tap(find.byTooltip('Collapse collections'));
       await tester.pumpAndSettle();
       expect(collectionItem, findsNothing);
-      expect(find.text('Your library'), findsOneWidget);
-      expect(find.text('Created collections 1'), findsNothing);
-      expect(find.byTooltip('Expand collections'), findsOneWidget);
-      await tester.tap(find.text('Collections'));
-      await tester.pumpAndSettle();
-      expect(collectionItem, findsOneWidget);
-      expect(find.text('Your library'), findsOneWidget);
-
-      // 总览与侧栏打开同一个详情页，并保留相同的操作入口。
+      expect(find.byType(BookCollectionDetailContent), findsOneWidget);
       await tester.tap(find.byKey(const Key('sidebar-brand-toggle')));
       await tester.pumpAndSettle();
-      await tester.tap(find.byTooltip('Collections'));
+      expect(find.byType(BookCollectionDetailContent), findsOneWidget);
+      await tester.tap(find.byKey(const Key('sidebar-brand-toggle')));
       await tester.pumpAndSettle();
+      expect(collectionItem, findsNothing);
+      expect(find.byTooltip('Expand collections'), findsOneWidget);
+      expect(find.byType(BookCollectionDetailContent), findsOneWidget);
+
+      // 展开时点击标题进入总览，分组继续保持收起。
+      await tester.tap(find.text('Collections').first);
+      await tester.pumpAndSettle();
+      expect(find.text('Created collections 1'), findsOneWidget);
+      expect(collectionItem, findsNothing);
+      await tester.tap(find.byTooltip('Expand collections'));
+      await tester.pumpAndSettle();
+      expect(collectionItem, findsOneWidget);
+      expect(find.text('Created collections 1'), findsOneWidget);
+
+      // 总览卡片也在主内容区打开详情，返回按钮回到总览。
       await tester.tap(find.byKey(const Key('collection-card-weekend-reads')));
       await tester.pumpAndSettle();
+      expect(find.byType(BookCollectionDetailPage), findsNothing);
+      expect(find.byType(BookCollectionDetailContent), findsOneWidget);
+      await tester.tap(find.byType(BackButton));
+      await tester.pumpAndSettle();
+      expect(find.text('Created collections 1'), findsOneWidget);
+
+      await tester.tap(collectionItem);
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('sidebar-brand-toggle')));
+      await tester.pumpAndSettle();
+      expect(find.byType(BookCollectionDetailContent), findsOneWidget);
+      await tester.tap(find.byTooltip('Collections'));
+      await tester.pumpAndSettle();
+      expect(find.text('Created collections 1'), findsOneWidget);
+
+      // 平板宽度保留边栏与详情，手机从总览进入独立详情页。
+      await _setWindowSize(tester, const Size(900, 800));
+      await tester.pumpAndSettle();
+      await tester.tap(
+        find.byKey(const Key('system-collection-system:reading-list')),
+      );
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('desktop-sidebar')), findsOneWidget);
+      expect(find.byType(BookCollectionDetailPage), findsNothing);
+      await tester.tap(find.byType(BackButton));
+      await tester.pumpAndSettle();
+      await _setWindowSize(tester, const Size(390, 844));
+      await tester.pumpAndSettle();
+      await tester.tap(
+        find.byKey(const Key('system-collection-system:reading-list')),
+      );
+      await tester.pumpAndSettle();
       expect(find.byType(BookCollectionDetailPage), findsOneWidget);
-      expect(find.byTooltip('Select books'), findsOneWidget);
-      expect(find.byTooltip('Sort books'), findsOneWidget);
-      expect(find.byTooltip('Add books'), findsOneWidget);
+      await tester.pageBack();
+      await tester.pumpAndSettle();
+      expect(find.text('Created collections 1'), findsOneWidget);
       expect(tester.takeException(), isNull);
     },
   );
