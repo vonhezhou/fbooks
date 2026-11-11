@@ -171,7 +171,7 @@ class _SystemCollectionTile extends ConsumerWidget {
             const Icon(Icons.chevron_right, size: 20),
           ],
         ),
-        onTap: () => _openCollection(context, collection),
+        onTap: () => openBookCollection(context, collection),
       ),
     );
   }
@@ -194,7 +194,7 @@ class _CollectionCard extends ConsumerWidget {
         children: [
           Positioned.fill(
             child: InkWell(
-              onTap: () => _openCollection(context, collection),
+              onTap: () => openBookCollection(context, collection),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
@@ -1190,7 +1190,7 @@ Future<void> _showMembershipEditor(
   }
 }
 
-void _openCollection(BuildContext context, BookCollection collection) {
+void openBookCollection(BuildContext context, BookCollection collection) {
   Navigator.of(context).push(
     MaterialPageRoute<void>(
       builder: (context) => BookCollectionDetailPage(collection: collection),

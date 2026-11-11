@@ -108,7 +108,6 @@ class _LibraryLandingPageState extends ConsumerState<LibraryLandingPage> {
   final _selectedPublicationIds = <PublicationId>{};
   var _collectionsExpanded = true;
   bool? _sidebarCollapsed;
-  BookCollection? _selectedDesktopCollection;
 
   @override
   Widget build(BuildContext context) {
@@ -187,13 +186,6 @@ class _LibraryLandingPageState extends ConsumerState<LibraryLandingPage> {
         onBrowseOpds: _showOpdsCatalogs,
         onImport: _isImporting ? null : _importLocalPublications,
       ),
-      _AppSection.collections when _selectedDesktopCollection != null =>
-        BookCollectionDetailContent(
-          key: const Key('desktop-collection-detail'),
-          collection: _selectedDesktopCollection!,
-          showAppBar: false,
-          desktopLayout: true,
-        ),
       _ => body,
     };
     return LayoutBuilder(
@@ -207,18 +199,13 @@ class _LibraryLandingPageState extends ConsumerState<LibraryLandingPage> {
           section: _section,
           onSelected: (section) => setState(() => _section = section),
           collectionsExpanded: _collectionsExpanded,
-          selectedCollection: _selectedDesktopCollection,
           onCollectionsExpandedChanged: (expanded) =>
               setState(() => _collectionsExpanded = expanded),
           onCollectionsOverviewSelected: () => setState(() {
             _section = _AppSection.collections;
-            _selectedDesktopCollection = null;
           }),
-          onCollectionSelected: (collection) => setState(() {
-            _section = _AppSection.collections;
-            _collectionsExpanded = true;
-            _selectedDesktopCollection = collection;
-          }),
+          onCollectionSelected: (collection) =>
+              openBookCollection(context, collection),
         );
         if (constraints.maxWidth < 1200) {
           final compactPage = Scaffold(
@@ -233,17 +220,7 @@ class _LibraryLandingPageState extends ConsumerState<LibraryLandingPage> {
                   ? _compactActions(context)
                   : [],
             ),
-            body:
-                constraints.maxWidth >= 600 &&
-                    _section == _AppSection.collections &&
-                    _selectedDesktopCollection != null
-                ? BookCollectionDetailContent(
-                    key: const Key('desktop-collection-detail'),
-                    collection: _selectedDesktopCollection!,
-                    showAppBar: false,
-                    desktopLayout: false,
-                  )
-                : body,
+            body: body,
             floatingActionButton: _section == _AppSection.library
                 ? _addBooksButton()
                 : null,
@@ -647,7 +624,6 @@ class _DesktopSidebar extends ConsumerWidget {
     required this.section,
     required this.onSelected,
     required this.collectionsExpanded,
-    required this.selectedCollection,
     required this.onCollectionsExpandedChanged,
     required this.onCollectionsOverviewSelected,
     required this.onCollectionSelected,
@@ -658,7 +634,6 @@ class _DesktopSidebar extends ConsumerWidget {
   final _AppSection section;
   final ValueChanged<_AppSection> onSelected;
   final bool collectionsExpanded;
-  final BookCollection? selectedCollection;
   final ValueChanged<bool> onCollectionsExpandedChanged;
   final VoidCallback onCollectionsOverviewSelected;
   final ValueChanged<BookCollection> onCollectionSelected;
@@ -717,10 +692,8 @@ class _DesktopSidebar extends ConsumerWidget {
                       _CollectionsSidebarGroup(
                         collections: collections,
                         expanded: collectionsExpanded,
-                        selectedCollection: selectedCollection,
                         selected: section == _AppSection.collections,
                         onExpandedChanged: onCollectionsExpandedChanged,
-                        onOverviewSelected: onCollectionsOverviewSelected,
                         onCollectionSelected: onCollectionSelected,
                       ),
                   ],
@@ -821,19 +794,15 @@ class _CollectionsSidebarGroup extends StatelessWidget {
   const _CollectionsSidebarGroup({
     required this.collections,
     required this.expanded,
-    required this.selectedCollection,
     required this.selected,
     required this.onExpandedChanged,
-    required this.onOverviewSelected,
     required this.onCollectionSelected,
   });
 
   final List<BookCollection> collections;
   final bool expanded;
-  final BookCollection? selectedCollection;
   final bool selected;
   final ValueChanged<bool> onExpandedChanged;
-  final VoidCallback onOverviewSelected;
   final ValueChanged<BookCollection> onCollectionSelected;
 
   @override
@@ -842,8 +811,8 @@ class _CollectionsSidebarGroup extends StatelessWidget {
       _SidebarItem(
         icon: Icons.collections_bookmark_outlined,
         label: AppLocalizations.of(context).collections,
-        selected: selected && selectedCollection == null,
-        onTap: onOverviewSelected,
+        selected: selected,
+        onTap: () => onExpandedChanged(!expanded),
         trailing: IconButton(
           tooltip: expanded
               ? AppLocalizations.of(context).collapseCollections
@@ -853,7 +822,7 @@ class _CollectionsSidebarGroup extends StatelessWidget {
             minimumSize: const Size.square(28),
             fixedSize: const Size.square(28),
             padding: EdgeInsets.zero,
-            foregroundColor: selected && selectedCollection == null
+            foregroundColor: selected
                 ? Theme.of(context).colorScheme.onSurface
                 : Theme.of(context).colorScheme.onSurfaceVariant,
             tapTargetSize: MaterialTapTargetSize.shrinkWrap,
@@ -868,7 +837,7 @@ class _CollectionsSidebarGroup extends StatelessWidget {
         for (final collection in collections)
           _CollectionSidebarItem(
             collection: collection,
-            selected: selected && selectedCollection?.id == collection.id,
+            selected: false,
             onTap: () => onCollectionSelected(collection),
           ),
     ],

@@ -1,3 +1,4 @@
+import 'package:fbooks/features/collections/presentation/collections_page.dart';
 import 'package:fbooks/app/providers.dart';
 import 'package:fbooks/app/fbooks_app.dart';
 import 'package:fbooks/features/settings/presentation/settings_page.dart';
@@ -318,7 +319,11 @@ void main() {
       final pluginBounds = tester.getRect(find.byType(Card).first);
       expect(pluginBounds.left, libraryBounds.left);
       expect(pluginBounds.right, libraryBounds.right);
-      await tester.tap(find.text('Collections'));
+      await tester.tap(find.byKey(const Key('sidebar-brand-toggle')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byTooltip('Collections'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('sidebar-brand-toggle')));
       await tester.pumpAndSettle();
       final collectionHeading = tester.getRect(
         find.byKey(const Key('collection-overview-heading')),
@@ -437,9 +442,13 @@ void main() {
     expect(primarySurface.color, const Color(0xFF242424));
     _expectDarkTheme(tester, find.text('Your library'));
 
-    await tester.tap(find.text('Collections').first);
+    await tester.tap(
+      find.byKey(const Key('sidebar-collection-system:reading-list')),
+    );
     await tester.pumpAndSettle();
-    _expectDarkTheme(tester, find.text('Collections').last);
+    _expectDarkTheme(tester, find.text('Read later').first);
+    await tester.pageBack();
+    await tester.pumpAndSettle();
 
     await tester.tap(find.text('Plugins').first);
     await tester.pumpAndSettle();
@@ -450,77 +459,92 @@ void main() {
     _expectDarkTheme(tester, find.text('Settings').last);
   });
 
-  testWidgets('expands desktop collections and shows a selected list inline', (
-    tester,
-  ) async {
-    await _setWindowSize(tester, const Size(1200, 800));
-    final collection = BookCollection(
-      id: 'weekend-reads',
-      name: 'Weekend reads',
-      kind: BookCollectionKind.custom,
-      description: 'Books for the weekend.',
-      createdAt: DateTime(2026),
-      updatedAt: DateTime(2026),
-    );
-    const book = Publication(
-      id: 'bobby',
-      source: LibrarySource(
-        id: 'local-library',
-        kind: LibrarySourceKind.local,
-        name: 'Local library',
-      ),
-      title: 'Bobby Make-Believe',
-      format: PublicationFormat.comicArchive,
-    );
+  testWidgets(
+    'toggles desktop collections without navigating and opens the shared detail route',
+    (tester) async {
+      await _setWindowSize(tester, const Size(1200, 800));
+      final collection = BookCollection(
+        id: 'weekend-reads',
+        name: 'Weekend reads',
+        kind: BookCollectionKind.custom,
+        description: 'Books for the weekend.',
+        createdAt: DateTime(2026),
+        updatedAt: DateTime(2026),
+      );
+      const book = Publication(
+        id: 'bobby',
+        source: LibrarySource(
+          id: 'local-library',
+          kind: LibrarySourceKind.local,
+          name: 'Local library',
+        ),
+        title: 'Bobby Make-Believe',
+        format: PublicationFormat.comicArchive,
+      );
 
-    await tester.pumpWidget(
-      ProviderScope(
-        overrides: [
-          publicationRepositoryProvider.overrideWithValue(
-            _FixedPublicationRepository(const [book]),
-          ),
-          bookCollectionRepositoryProvider.overrideWithValue(
-            _FixedBookCollectionRepository(
-              collections: [collection],
-              memberships: const {
-                'weekend-reads': ['bobby'],
-              },
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            publicationRepositoryProvider.overrideWithValue(
+              _FixedPublicationRepository(const [book]),
             ),
-          ),
-        ],
-        child: const FbooksApp(),
-      ),
-    );
-    await tester.pumpAndSettle();
+            bookCollectionRepositoryProvider.overrideWithValue(
+              _FixedBookCollectionRepository(
+                collections: [collection],
+                memberships: const {
+                  'weekend-reads': ['bobby'],
+                },
+              ),
+            ),
+          ],
+          child: const FbooksApp(),
+        ),
+      );
+      await tester.pumpAndSettle();
 
-    final collectionItem = find.byKey(
-      const Key('sidebar-collection-weekend-reads'),
-    );
-    expect(collectionItem, findsOneWidget);
-    expect(find.byTooltip('Collapse collections'), findsOneWidget);
+      final collectionItem = find.byKey(
+        const Key('sidebar-collection-weekend-reads'),
+      );
+      expect(collectionItem, findsOneWidget);
+      expect(find.byTooltip('Collapse collections'), findsOneWidget);
 
-    await tester.tap(collectionItem);
-    await tester.pumpAndSettle();
+      await tester.tap(collectionItem);
+      await tester.pumpAndSettle();
 
-    expect(find.byKey(const Key('desktop-collection-detail')), findsOneWidget);
-    expect(find.text('Bobby Make-Believe'), findsOneWidget);
-    expect(find.byTooltip('Manage books'), findsOneWidget);
+      expect(find.byType(BookCollectionDetailPage), findsOneWidget);
+      expect(find.text('Bobby Make-Believe'), findsOneWidget);
+      expect(find.byTooltip('Select books'), findsOneWidget);
+      expect(find.byTooltip('Sort books'), findsOneWidget);
+      expect(find.byTooltip('Add books'), findsOneWidget);
+      await tester.pageBack();
+      await tester.pumpAndSettle();
 
-    await tester.tap(find.byKey(const Key('sidebar-brand-toggle')));
-    await tester.pumpAndSettle();
-    expect(find.byKey(const Key('desktop-collection-detail')), findsOneWidget);
-    expect(collectionItem, findsNothing);
-    await tester.tap(find.byKey(const Key('sidebar-brand-toggle')));
-    await tester.pumpAndSettle();
-    expect(find.byKey(const Key('desktop-collection-detail')), findsOneWidget);
-    expect(collectionItem, findsOneWidget);
+      expect(find.text('Your library'), findsOneWidget);
+      await tester.tap(find.text('Collections'));
+      await tester.pumpAndSettle();
+      expect(collectionItem, findsNothing);
+      expect(find.text('Your library'), findsOneWidget);
+      expect(find.text('Created collections 1'), findsNothing);
+      expect(find.byTooltip('Expand collections'), findsOneWidget);
+      await tester.tap(find.text('Collections'));
+      await tester.pumpAndSettle();
+      expect(collectionItem, findsOneWidget);
+      expect(find.text('Your library'), findsOneWidget);
 
-    await tester.tap(find.byTooltip('Collapse collections'));
-    await tester.pumpAndSettle();
-
-    expect(collectionItem, findsNothing);
-    expect(find.byTooltip('Expand collections'), findsOneWidget);
-  });
+      // 总览与侧栏打开同一个详情页，并保留相同的操作入口。
+      await tester.tap(find.byKey(const Key('sidebar-brand-toggle')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byTooltip('Collections'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('collection-card-weekend-reads')));
+      await tester.pumpAndSettle();
+      expect(find.byType(BookCollectionDetailPage), findsOneWidget);
+      expect(find.byTooltip('Select books'), findsOneWidget);
+      expect(find.byTooltip('Sort books'), findsOneWidget);
+      expect(find.byTooltip('Add books'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    },
+  );
 
   testWidgets('renders an imported book in a medium desktop window', (
     tester,
