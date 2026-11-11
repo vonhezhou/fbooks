@@ -6,6 +6,8 @@
   },
   "library": "Library",
   "collections": "Collections",
+  "collapseSidebar": "Collapse sidebar",
+  "expandSidebar": "Expand sidebar",
   "plugins": "Plugins",
   "settings": "Settings",
   "system": "System",

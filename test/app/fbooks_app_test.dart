@@ -121,13 +121,35 @@ void main() {
           .first;
       expect(tester.getSize(libraryButton).height, 36);
 
+      final brand = find.byKey(const Key('sidebar-brand-toggle'));
+      expect(tester.getRect(brand).bottom, greaterThan(750));
+      await tester.tap(brand);
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 90));
+      expect(tester.takeException(), isNull);
+      await tester.pumpAndSettle();
+      expect(
+        tester.getSize(find.byKey(const Key('desktop-sidebar'))).width,
+        64,
+      );
+      expect(find.byTooltip('Expand sidebar'), findsOneWidget);
+      expect(find.text('fBooks'), findsNothing);
+      await tester.tap(find.byTooltip('Collections'));
+      await tester.pumpAndSettle();
+      expect(find.text('Created collections 0'), findsOneWidget);
+
       await _setWindowSize(tester, const Size(800, 800));
       await tester.pumpAndSettle();
 
       expect(find.byKey(const Key('window-close')), findsOneWidget);
       expect(find.byType(NavigationRail), findsOneWidget);
       expect(find.byType(NavigationBar), findsNothing);
-      await tester.tap(find.text('Collections'));
+      await tester.tap(
+        find.descendant(
+          of: find.byType(NavigationRail),
+          matching: find.text('Collections'),
+        ),
+      );
       await tester.pumpAndSettle();
       expect(
         tester
@@ -140,6 +162,23 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.byType(NavigationRail), findsOneWidget);
       expect(tester.takeException(), isNull);
+
+      await _setWindowSize(tester, const Size(1200, 800));
+      await tester.pumpAndSettle();
+      expect(
+        tester.getSize(find.byKey(const Key('desktop-sidebar'))).width,
+        64,
+      );
+      await tester.tap(find.byTooltip('Expand sidebar'));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 90));
+      expect(tester.takeException(), isNull);
+      await tester.pumpAndSettle();
+      expect(
+        tester.getSize(find.byKey(const Key('desktop-sidebar'))).width,
+        216,
+      );
+      expect(find.text('Created collections 0'), findsOneWidget);
 
       await _setWindowSize(tester, const Size(420, 800));
       await tester.pumpAndSettle();
@@ -299,6 +338,15 @@ void main() {
     expect(find.byKey(const Key('desktop-collection-detail')), findsOneWidget);
     expect(find.text('Bobby Make-Believe'), findsOneWidget);
     expect(find.byTooltip('Manage books'), findsOneWidget);
+
+    await tester.tap(find.byKey(const Key('sidebar-brand-toggle')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('desktop-collection-detail')), findsOneWidget);
+    expect(collectionItem, findsNothing);
+    await tester.tap(find.byKey(const Key('sidebar-brand-toggle')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('desktop-collection-detail')), findsOneWidget);
+    expect(collectionItem, findsOneWidget);
 
     await tester.tap(find.byTooltip('Collapse collections'));
     await tester.pumpAndSettle();

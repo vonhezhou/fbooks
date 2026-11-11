@@ -66,6 +66,7 @@ class _LibraryLandingPageState extends ConsumerState<LibraryLandingPage> {
   var _selectionMode = false;
   final _selectedPublicationIds = <PublicationId>{};
   var _collectionsExpanded = true;
+  var _sidebarCollapsed = false;
   BookCollection? _selectedDesktopCollection;
 
   @override
@@ -238,6 +239,9 @@ class _LibraryLandingPageState extends ConsumerState<LibraryLandingPage> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               _DesktopSidebar(
+                collapsed: _sidebarCollapsed,
+                onToggleCollapsed: () =>
+                    setState(() => _sidebarCollapsed = !_sidebarCollapsed),
                 section: _section,
                 onSelected: (section) => setState(() => _section = section),
                 collectionsExpanded: _collectionsExpanded,
@@ -607,6 +611,8 @@ class _LibraryLandingPageState extends ConsumerState<LibraryLandingPage> {
 
 class _DesktopSidebar extends ConsumerWidget {
   const _DesktopSidebar({
+    required this.collapsed,
+    required this.onToggleCollapsed,
     required this.section,
     required this.onSelected,
     required this.collectionsExpanded,
@@ -616,6 +622,8 @@ class _DesktopSidebar extends ConsumerWidget {
     required this.onCollectionSelected,
   });
 
+  final bool collapsed;
+  final VoidCallback onToggleCollapsed;
   final _AppSection section;
   final ValueChanged<_AppSection> onSelected;
   final bool collectionsExpanded;
@@ -631,85 +639,146 @@ class _DesktopSidebar extends ConsumerWidget {
         const <BookCollection>[];
     final collections = [...SystemBookCollections.all, ...customCollections];
     final colors = Theme.of(context).colorScheme;
-    return Container(
-      key: const Key('desktop-sidebar'),
-      width: 216,
-      decoration: BoxDecoration(
-        color: colors.surfaceContainerLow,
-        border: Border(
-          right: BorderSide(
-            color: colors.outlineVariant.withValues(alpha: .25),
+    return AnimatedSize(
+      duration: const Duration(milliseconds: 180),
+      curve: Curves.easeInOutCubic,
+      alignment: Alignment.centerLeft,
+      child: Container(
+        key: const Key('desktop-sidebar'),
+        width: collapsed ? 64 : 216,
+        decoration: BoxDecoration(
+          color: colors.surfaceContainerLow,
+          border: Border(
+            right: BorderSide(
+              color: colors.outlineVariant.withValues(alpha: .25),
+            ),
           ),
         ),
-      ),
-      child: SafeArea(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            SizedBox(
-              height: 48,
-              child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 18),
-                child: Row(
+        child: SafeArea(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Expanded(
+                child: ListView(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 8,
+                    vertical: 4,
+                  ),
                   children: [
-                    Image(
-                      key: Key('brand-logo'),
-                      image: Assets.launcherIcon.fbooksIcon.provider(),
-                      width: 20,
-                      height: 20,
-                      fit: BoxFit.contain,
+                    _SidebarItem(
+                      iconOnly: collapsed,
+                      icon: Icons.library_books_outlined,
+                      label: AppLocalizations.of(context).library,
+                      selected: section == _AppSection.library,
+                      onTap: () => onSelected(_AppSection.library),
                     ),
-                    SizedBox(width: 8),
-                    Text(
-                      AppLocalizations.of(context).appTitle,
-                      style: Theme.of(context).textTheme.titleMedium,
+                    if (collapsed)
+                      _SidebarItem(
+                        key: const Key('collapsed-collections-entry'),
+                        iconOnly: true,
+                        icon: Icons.collections_bookmark_outlined,
+                        label: AppLocalizations.of(context).collections,
+                        selected: section == _AppSection.collections,
+                        onTap: onCollectionsOverviewSelected,
+                      )
+                    else
+                      _CollectionsSidebarGroup(
+                        collections: collections,
+                        expanded: collectionsExpanded,
+                        selectedCollection: selectedCollection,
+                        selected: section == _AppSection.collections,
+                        onExpandedChanged: onCollectionsExpandedChanged,
+                        onOverviewSelected: onCollectionsOverviewSelected,
+                        onCollectionSelected: onCollectionSelected,
+                      ),
+                  ],
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(8, 8, 8, 10),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    _SidebarItem(
+                      iconOnly: collapsed,
+                      icon: Icons.extension_outlined,
+                      label: AppLocalizations.of(context).plugins,
+                      selected: section == _AppSection.plugins,
+                      onTap: () => onSelected(_AppSection.plugins),
+                    ),
+                    _SidebarItem(
+                      iconOnly: collapsed,
+                      icon: Icons.settings_outlined,
+                      label: AppLocalizations.of(context).settings,
+                      selected: section == _AppSection.settings,
+                      onTap: () => onSelected(_AppSection.settings),
+                    ),
+                    const SizedBox(height: 8),
+                    Semantics(
+                      expanded: !collapsed,
+                      child: Tooltip(
+                        message: collapsed
+                            ? AppLocalizations.of(context).expandSidebar
+                            : AppLocalizations.of(context).collapseSidebar,
+                        child: Material(
+                          color: Colors.transparent,
+                          borderRadius: BorderRadius.circular(8),
+                          child: InkWell(
+                            key: const Key('sidebar-brand-toggle'),
+                            borderRadius: BorderRadius.circular(8),
+                            onTap: onToggleCollapsed,
+                            child: SizedBox(
+                              height: 44,
+                              child: Padding(
+                                padding: EdgeInsets.symmetric(
+                                  horizontal: collapsed ? 0 : 10,
+                                ),
+                                child: Row(
+                                  mainAxisAlignment: collapsed
+                                      ? MainAxisAlignment.center
+                                      : MainAxisAlignment.start,
+                                  children: [
+                                    ClipRRect(
+                                      borderRadius: BorderRadius.circular(5),
+                                      child: Image(
+                                        key: const Key('brand-logo'),
+                                        image: Assets.launcherIcon.fbooksIcon
+                                            .provider(),
+                                        width: 24,
+                                        height: 24,
+                                        fit: BoxFit.contain,
+                                      ),
+                                    ),
+                                    if (!collapsed) ...[
+                                      const SizedBox(width: 10),
+                                      Expanded(
+                                        child: Text(
+                                          AppLocalizations.of(context).appTitle,
+                                          style: Theme.of(context)
+                                              .textTheme
+                                              .titleSmall,
+                                        ),
+                                      ),
+                                      Icon(
+                                        Icons
+                                            .keyboard_double_arrow_left_rounded,
+                                        size: 16,
+                                        color: colors.onSurfaceVariant,
+                                      ),
+                                    ],
+                                  ],
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
                     ),
                   ],
                 ),
               ),
-            ),
-            Expanded(
-              child: ListView(
-                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                children: [
-                  _SidebarItem(
-                    icon: Icons.library_books_outlined,
-                    label: AppLocalizations.of(context).library,
-                    selected: section == _AppSection.library,
-                    onTap: () => onSelected(_AppSection.library),
-                  ),
-                  _CollectionsSidebarGroup(
-                    collections: collections,
-                    expanded: collectionsExpanded,
-                    selectedCollection: selectedCollection,
-                    selected: section == _AppSection.collections,
-                    onExpandedChanged: onCollectionsExpandedChanged,
-                    onOverviewSelected: onCollectionsOverviewSelected,
-                    onCollectionSelected: onCollectionSelected,
-                  ),
-                ],
-              ),
-            ),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(8, 8, 8, 10),
-              child: Column(
-                children: [
-                  _SidebarItem(
-                    icon: Icons.extension_outlined,
-                    label: AppLocalizations.of(context).plugins,
-                    selected: section == _AppSection.plugins,
-                    onTap: () => onSelected(_AppSection.plugins),
-                  ),
-                  _SidebarItem(
-                    icon: Icons.settings_outlined,
-                    label: AppLocalizations.of(context).settings,
-                    selected: section == _AppSection.settings,
-                    onTap: () => onSelected(_AppSection.settings),
-                  ),
-                ],
-              ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
@@ -837,6 +906,7 @@ class _SidebarItem extends StatelessWidget {
     required this.onTap,
     this.selected = false,
     this.compact = false,
+    this.iconOnly = false,
     this.trailing,
   });
 
@@ -844,6 +914,7 @@ class _SidebarItem extends StatelessWidget {
   final String label;
   final bool selected;
   final bool compact;
+  final bool iconOnly;
   final VoidCallback onTap;
   final Widget? trailing;
 
@@ -855,7 +926,7 @@ class _SidebarItem extends StatelessWidget {
         : compact
         ? colors.onSurfaceVariant
         : colors.onSurface;
-    return Padding(
+    final item = Padding(
       padding: const EdgeInsets.only(bottom: 2),
       child: Material(
         color: selected ? colors.surfaceContainerHighest : Colors.transparent,
@@ -867,43 +938,54 @@ class _SidebarItem extends StatelessWidget {
             height: isDesktopTargetPlatform ? (compact ? 32 : 36) : 48,
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 10),
-              child: Row(
-                children: [
-                  SizedBox(
-                    width: compact ? 24 : 28,
-                    child: Align(
-                      alignment: Alignment.centerLeft,
+              child: iconOnly
+                  ? Center(
                       child: Icon(
                         icon,
-                        size: compact ? 16 : 19,
+                        size: 20,
                         color: selected
                             ? colors.primary
                             : colors.onSurfaceVariant,
                       ),
+                    )
+                  : Row(
+                      children: [
+                        SizedBox(
+                          width: compact ? 24 : 28,
+                          child: Align(
+                            alignment: Alignment.centerLeft,
+                            child: Icon(
+                              icon,
+                              size: compact ? 16 : 19,
+                              color: selected
+                                  ? colors.primary
+                                  : colors.onSurfaceVariant,
+                            ),
+                          ),
+                        ),
+                        Expanded(
+                          child: Text(
+                            label,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                              color: foreground,
+                              fontSize: compact ? 13 : 14,
+                              fontWeight: selected
+                                  ? FontWeight.w600
+                                  : FontWeight.w400,
+                            ),
+                          ),
+                        ),
+                        ?trailing,
+                      ],
                     ),
-                  ),
-                  Expanded(
-                    child: Text(
-                      label,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        color: foreground,
-                        fontSize: compact ? 13 : 14,
-                        fontWeight: selected
-                            ? FontWeight.w600
-                            : FontWeight.w400,
-                      ),
-                    ),
-                  ),
-                  ?trailing,
-                ],
-              ),
             ),
           ),
         ),
       ),
     );
+    return iconOnly ? Tooltip(message: label, child: item) : item;
   }
 }
 

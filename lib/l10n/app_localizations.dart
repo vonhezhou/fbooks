@@ -116,6 +116,18 @@ abstract class AppLocalizations {
   /// **'Collections'**
   String get collections;
 
+  /// No description provided for @collapseSidebar.
+  ///
+  /// In en, this message translates to:
+  /// **'Collapse sidebar'**
+  String get collapseSidebar;
+
+  /// No description provided for @expandSidebar.
+  ///
+  /// In en, this message translates to:
+  /// **'Expand sidebar'**
+  String get expandSidebar;
+
   /// No description provided for @plugins.
   ///
   /// In en, this message translates to:

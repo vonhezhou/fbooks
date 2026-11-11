@@ -3,6 +3,8 @@
   "appTitle": "fBooks",
   "library": "书库",
   "collections": "书单",
+  "collapseSidebar": "收起侧栏",
+  "expandSidebar": "展开侧栏",
   "plugins": "插件",
   "settings": "设置",
   "system": "跟随系统",

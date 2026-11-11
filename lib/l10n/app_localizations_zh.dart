@@ -19,6 +19,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get collections => '书单';
 
   @override
+  String get collapseSidebar => '收起侧栏';
+
+  @override
+  String get expandSidebar => '展开侧栏';
+
+  @override
   String get plugins => '插件';
 
   @override
