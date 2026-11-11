@@ -668,13 +668,12 @@ class _DesktopSidebar extends ConsumerWidget {
                 ),
               ),
             ),
-            const Divider(),
             Expanded(
               child: ListView(
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                 children: [
                   _SidebarItem(
-                    icon: Icons.local_library,
+                    icon: Icons.library_books_outlined,
                     label: AppLocalizations.of(context).library,
                     selected: section == _AppSection.library,
                     onTap: () => onSelected(_AppSection.library),
@@ -688,23 +687,26 @@ class _DesktopSidebar extends ConsumerWidget {
                     onOverviewSelected: onCollectionsOverviewSelected,
                     onCollectionSelected: onCollectionSelected,
                   ),
+                ],
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(8, 8, 8, 10),
+              child: Column(
+                children: [
                   _SidebarItem(
-                    icon: Icons.extension,
+                    icon: Icons.extension_outlined,
                     label: AppLocalizations.of(context).plugins,
                     selected: section == _AppSection.plugins,
                     onTap: () => onSelected(_AppSection.plugins),
                   ),
+                  _SidebarItem(
+                    icon: Icons.settings_outlined,
+                    label: AppLocalizations.of(context).settings,
+                    selected: section == _AppSection.settings,
+                    onTap: () => onSelected(_AppSection.settings),
+                  ),
                 ],
-              ),
-            ),
-            const Divider(),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
-              child: _SidebarItem(
-                icon: Icons.settings,
-                label: AppLocalizations.of(context).settings,
-                selected: section == _AppSection.settings,
-                onTap: () => onSelected(_AppSection.settings),
               ),
             ),
           ],
@@ -737,7 +739,7 @@ class _CollectionsSidebarGroup extends StatelessWidget {
   Widget build(BuildContext context) => Column(
     children: [
       _SidebarItem(
-        icon: Icons.bookmark,
+        icon: Icons.collections_bookmark_outlined,
         label: AppLocalizations.of(context).collections,
         selected: selected && selectedCollection == null,
         onTap: onOverviewSelected,
@@ -747,7 +749,8 @@ class _CollectionsSidebarGroup extends StatelessWidget {
               : AppLocalizations.of(context).expandCollections,
           onPressed: () => onExpandedChanged(!expanded),
           style: IconButton.styleFrom(
-            minimumSize: const Size.square(32),
+            minimumSize: const Size.square(28),
+            fixedSize: const Size.square(28),
             padding: EdgeInsets.zero,
             foregroundColor: selected && selectedCollection == null
                 ? Theme.of(context).colorScheme.onSurface
@@ -798,18 +801,22 @@ class _CollectionSidebarItem extends ConsumerWidget {
         selected: selected,
         compact: true,
         onTap: onTap,
-        trailing: count == null
-            ? const SizedBox(width: 24, height: 24)
-            : Text(
-                '$count',
-                style: TextStyle(
-                  color: selected
-                      ? Theme.of(context).colorScheme.onSurface
-                      : Theme.of(context).colorScheme.onSurfaceVariant,
-                  fontSize: 12,
-                  fontFeatures: const [FontFeature.tabularFigures()],
+        trailing: SizedBox(
+          width: 28,
+          child: count == null
+              ? null
+              : Text(
+                  '$count',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    color: selected
+                        ? Theme.of(context).colorScheme.onSurface
+                        : Theme.of(context).colorScheme.onSurfaceVariant,
+                    fontSize: 12,
+                    fontFeatures: const [FontFeature.tabularFigures()],
+                  ),
                 ),
-              ),
+        ),
       ),
     );
   }
@@ -817,9 +824,9 @@ class _CollectionSidebarItem extends ConsumerWidget {
 
 IconData _collectionIcon(String id) => switch (id) {
   SystemBookCollections.readLater => Icons.schedule_outlined,
-  SystemBookCollections.favorites => Icons.favorite,
+  SystemBookCollections.favorites => Icons.favorite_border,
   SystemBookCollections.finished => Icons.check_circle_outline,
-  _ => Icons.bookmark,
+  _ => Icons.bookmark_outline,
 };
 
 class _SidebarItem extends StatelessWidget {
@@ -843,15 +850,19 @@ class _SidebarItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
-    final foreground = colors.onSurface;
+    final foreground = selected
+        ? colors.onSurface
+        : compact
+        ? colors.onSurfaceVariant
+        : colors.onSurface;
     return Padding(
       padding: const EdgeInsets.only(bottom: 2),
       child: Material(
         color: selected ? colors.surfaceContainerHighest : Colors.transparent,
-        borderRadius: BorderRadius.circular(10),
+        borderRadius: BorderRadius.circular(7),
         child: InkWell(
           onTap: onTap,
-          borderRadius: BorderRadius.circular(10),
+          borderRadius: BorderRadius.circular(7),
           child: SizedBox(
             height: isDesktopTargetPlatform ? (compact ? 32 : 36) : 48,
             child: Padding(
@@ -859,13 +870,15 @@ class _SidebarItem extends StatelessWidget {
               child: Row(
                 children: [
                   SizedBox(
-                    width: 28,
+                    width: compact ? 24 : 28,
                     child: Align(
                       alignment: Alignment.centerLeft,
                       child: Icon(
                         icon,
-                        size: 20,
-                        color: selected ? foreground : colors.onSurfaceVariant,
+                        size: compact ? 16 : 19,
+                        color: selected
+                            ? colors.primary
+                            : colors.onSurfaceVariant,
                       ),
                     ),
                   ),
@@ -876,8 +889,10 @@ class _SidebarItem extends StatelessWidget {
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
                         color: foreground,
-                        fontSize: 14,
-                        fontWeight: FontWeight.w400,
+                        fontSize: compact ? 13 : 14,
+                        fontWeight: selected
+                            ? FontWeight.w600
+                            : FontWeight.w400,
                       ),
                     ),
                   ),
