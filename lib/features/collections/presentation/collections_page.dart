@@ -456,103 +456,6 @@ class _CollectionDetailView extends ConsumerWidget {
             pinned: true,
             toolbarHeight: desktop ? 64 : kToolbarHeight,
             title: Text(collectionLabel(context, collection)),
-            actions: [
-              IconButton(
-                tooltip: selectionMode
-                    ? AppLocalizations.of(context).doneSelecting
-                    : AppLocalizations.of(context).selectBooks,
-                onPressed: () => onSelectionModeChanged(!selectionMode),
-                icon: Icon(selectionMode ? Icons.close : Icons.checklist),
-              ),
-              if (selectionMode)
-                TextButton(
-                  onPressed: onSelectAll,
-                  child: Text(AppLocalizations.of(context).selectAll),
-                ),
-              if (selectionMode)
-                IconButton(
-                  tooltip: AppLocalizations.of(context).manageCollections,
-                  onPressed: selectedIds.isEmpty
-                      ? null
-                      : () => showCollectionMembershipManager(
-                          context,
-                          ref,
-                          selectedIds,
-                        ),
-                  icon: const Icon(Icons.playlist_add),
-                ),
-              if (selectionMode)
-                IconButton(
-                  tooltip: AppLocalizations.of(context).removeSelectedBooks,
-                  onPressed: selectedIds.isEmpty
-                      ? null
-                      : () async {
-                          final repository = ref.read(
-                            bookCollectionRepositoryProvider,
-                          );
-                          for (final id in selectedIds) {
-                            await repository.removePublication(
-                              collection.id,
-                              id,
-                            );
-                          }
-                          onSelectionModeChanged(false);
-                        },
-                  icon: const Icon(Icons.remove_circle_outline),
-                ),
-              PopupMenuButton<_CollectionSort>(
-                tooltip: AppLocalizations.of(context).sortBooks,
-                initialValue: sort,
-                onSelected: onSortChanged,
-                itemBuilder: (context) => [
-                  PopupMenuItem(
-                    value: _CollectionSort.title,
-                    child: Text(AppLocalizations.of(context).sortTitle),
-                  ),
-                  PopupMenuItem(
-                    value: _CollectionSort.author,
-                    child: Text(AppLocalizations.of(context).sortAuthor),
-                  ),
-                  PopupMenuItem(
-                    value: _CollectionSort.added,
-                    child: Text(AppLocalizations.of(context).sortAdded),
-                  ),
-                ],
-              ),
-              IconButton(
-                tooltip: descending
-                    ? AppLocalizations.of(context).ascending
-                    : AppLocalizations.of(context).descending,
-                onPressed: () => onDescendingChanged(!descending),
-                icon: Icon(descending ? Icons.south : Icons.north),
-              ),
-              IconButton(
-                tooltip: viewMode == _CollectionViewMode.cards
-                    ? AppLocalizations.of(context).showList
-                    : AppLocalizations.of(context).showCards,
-                onPressed: () => onViewModeChanged(
-                  viewMode == _CollectionViewMode.cards
-                      ? _CollectionViewMode.list
-                      : _CollectionViewMode.cards,
-                ),
-                icon: Icon(
-                  viewMode == _CollectionViewMode.cards
-                      ? Icons.view_list_outlined
-                      : Icons.grid_view_outlined,
-                ),
-              ),
-              IconButton(
-                tooltip: AppLocalizations.of(context).addBooks,
-                onPressed: () => _showMembershipEditor(
-                  context,
-                  ref,
-                  collection,
-                  allPublications,
-                  books.map((book) => book.id).toSet(),
-                ),
-                icon: const Icon(Icons.library_add_outlined),
-              ),
-            ],
           ),
         SliverToBoxAdapter(
           child: Stack(
@@ -633,31 +536,135 @@ class _CollectionDetailView extends ConsumerWidget {
                             ],
                           ),
                         const SizedBox(height: 20),
-                        Wrap(
-                          alignment: isWide
-                              ? WrapAlignment.start
-                              : WrapAlignment.center,
-                          spacing: 12,
-                          runSpacing: 8,
-                          crossAxisAlignment: WrapCrossAlignment.center,
-                          children: [
-                            FilledButton.icon(
-                              onPressed: canStartReading
-                                  ? () => _openFirstReadable(context, books)
-                                  : null,
-                              style: FilledButton.styleFrom(
-                                backgroundColor: Colors.white,
-                                foregroundColor: const Color(0xFF1C1B1F),
-                              ),
-                              icon: const Icon(Icons.menu_book_outlined),
-                              label: Text(
-                                AppLocalizations.of(context).startReading,
-                              ),
+                        IconButtonTheme(
+                          data: IconButtonThemeData(
+                            style: IconButton.styleFrom(
+                              foregroundColor: Colors.white70,
                             ),
-                            if (!showAppBar)
+                          ),
+                          child: Wrap(
+                            alignment: isWide
+                                ? WrapAlignment.start
+                                : WrapAlignment.center,
+                            spacing: 12,
+                            runSpacing: 8,
+                            crossAxisAlignment: WrapCrossAlignment.center,
+                            children: [
+                              FilledButton.icon(
+                                onPressed: canStartReading
+                                    ? () => _openFirstReadable(context, books)
+                                    : null,
+                                style: FilledButton.styleFrom(
+                                  backgroundColor: Colors.white,
+                                  foregroundColor: const Color(0xFF1C1B1F),
+                                ),
+                                icon: const Icon(Icons.menu_book_outlined),
+                                label: Text(
+                                  AppLocalizations.of(context).startReading,
+                                ),
+                              ),
                               IconButton(
-                                tooltip: AppLocalizations.of(context)
-                                    .manageBooks,
+                                tooltip: selectionMode
+                                    ? AppLocalizations.of(context).doneSelecting
+                                    : AppLocalizations.of(context).selectBooks,
+                                onPressed: () =>
+                                    onSelectionModeChanged(!selectionMode),
+                                icon: Icon(
+                                  selectionMode ? Icons.close : Icons.checklist,
+                                ),
+                              ),
+                              if (selectionMode)
+                                TextButton(
+                                  onPressed: onSelectAll,
+                                  child: Text(
+                                    AppLocalizations.of(context).selectAll,
+                                  ),
+                                ),
+                              if (selectionMode)
+                                IconButton(
+                                  tooltip: AppLocalizations.of(context)
+                                      .manageCollections,
+                                  onPressed: selectedIds.isEmpty
+                                      ? null
+                                      : () => showCollectionMembershipManager(
+                                          context,
+                                          ref,
+                                          selectedIds,
+                                        ),
+                                  icon: const Icon(Icons.playlist_add),
+                                ),
+                              if (selectionMode)
+                                IconButton(
+                                  tooltip: AppLocalizations.of(context)
+                                      .removeSelectedBooks,
+                                  onPressed: selectedIds.isEmpty
+                                      ? null
+                                      : () async {
+                                          final repository = ref.read(
+                                            bookCollectionRepositoryProvider,
+                                          );
+                                          for (final id in selectedIds) {
+                                            await repository.removePublication(
+                                              collection.id,
+                                              id,
+                                            );
+                                          }
+                                          onSelectionModeChanged(false);
+                                        },
+                                  icon: const Icon(Icons.remove_circle_outline),
+                                ),
+                              PopupMenuButton<_CollectionSort>(
+                                tooltip: AppLocalizations.of(context).sortBooks,
+                                initialValue: sort,
+                                onSelected: onSortChanged,
+                                itemBuilder: (context) => [
+                                  PopupMenuItem(
+                                    value: _CollectionSort.title,
+                                    child: Text(
+                                      AppLocalizations.of(context).sortTitle,
+                                    ),
+                                  ),
+                                  PopupMenuItem(
+                                    value: _CollectionSort.author,
+                                    child: Text(
+                                      AppLocalizations.of(context).sortAuthor,
+                                    ),
+                                  ),
+                                  PopupMenuItem(
+                                    value: _CollectionSort.added,
+                                    child: Text(
+                                      AppLocalizations.of(context).sortAdded,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                              IconButton(
+                                tooltip: descending
+                                    ? AppLocalizations.of(context).ascending
+                                    : AppLocalizations.of(context).descending,
+                                onPressed: () =>
+                                    onDescendingChanged(!descending),
+                                icon: Icon(
+                                  descending ? Icons.south : Icons.north,
+                                ),
+                              ),
+                              IconButton(
+                                tooltip: viewMode == _CollectionViewMode.cards
+                                    ? AppLocalizations.of(context).showList
+                                    : AppLocalizations.of(context).showCards,
+                                onPressed: () => onViewModeChanged(
+                                  viewMode == _CollectionViewMode.cards
+                                      ? _CollectionViewMode.list
+                                      : _CollectionViewMode.cards,
+                                ),
+                                icon: Icon(
+                                  viewMode == _CollectionViewMode.cards
+                                      ? Icons.view_list_outlined
+                                      : Icons.grid_view_outlined,
+                                ),
+                              ),
+                              IconButton(
+                                tooltip: AppLocalizations.of(context).addBooks,
                                 onPressed: () => _showMembershipEditor(
                                   context,
                                   ref,
@@ -665,10 +672,10 @@ class _CollectionDetailView extends ConsumerWidget {
                                   allPublications,
                                   books.map((book) => book.id).toSet(),
                                 ),
-                                color: Colors.white70,
-                                icon: const Icon(Icons.more_vert),
+                                icon: const Icon(Icons.library_add_outlined),
                               ),
-                          ],
+                            ],
+                          ),
                         ),
                       ],
                     );
@@ -820,10 +827,12 @@ class _CollectionDetails extends StatelessWidget {
       ],
       const SizedBox(height: 8),
       Text(
-        AppLocalizations.of(context).collectionBooksCreated(
-          bookCount,
-          _formatDate(context, collection.createdAt),
-        ),
+        collection.kind == BookCollectionKind.system
+            ? AppLocalizations.of(context).booksCount(bookCount)
+            : AppLocalizations.of(context).collectionBooksCreated(
+                bookCount,
+                _formatDate(context, collection.createdAt),
+              ),
         textAlign: centered ? TextAlign.center : TextAlign.start,
         style: Theme.of(context).textTheme.bodySmall
             ?.copyWith(color: Colors.white70),

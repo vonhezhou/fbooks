@@ -141,6 +141,20 @@ void main() {
     );
     expect(find.text('Bobby Make-Believe'), findsOneWidget);
     expect(find.text('Start reading'), findsOneWidget);
+    expect(find.textContaining('Created'), findsOneWidget);
+    final start = tester.getRect(
+      find.widgetWithText(FilledButton, 'Start reading'),
+    );
+    final select = tester.getRect(find.byTooltip('Select books'));
+    expect(select.left, greaterThan(start.right));
+    expect(select.center.dy, start.center.dy);
+    expect(
+      find.descendant(
+        of: find.byType(SliverAppBar),
+        matching: find.byType(IconButton),
+      ),
+      findsNothing,
+    );
     expect(tester.takeException(), isNull);
     final desktopContent = find.byKey(
       const Key('collection-detail-desktop-content'),
@@ -174,6 +188,8 @@ void main() {
         findsNothing,
       );
       expect(find.text('Start reading'), findsOneWidget);
+      expect(find.byTooltip('Select books'), findsOneWidget);
+      expect(find.byTooltip('Add books'), findsOneWidget);
       final compactHero = find
           .descendant(
             of: find.byKey(const Key('collection-detail-compact-content')),
@@ -186,6 +202,45 @@ void main() {
       expect(tester.takeException(), isNull);
     }
   });
+  testWidgets(
+    'system collections hide epoch dates and keep all controls usable',
+    (tester) async {
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            publicationRepositoryProvider.overrideWithValue(
+              const _PublicationRepository([]),
+            ),
+            bookCollectionRepositoryProvider.overrideWithValue(
+              const _BookCollectionRepository({}),
+            ),
+          ],
+          child: MaterialApp(
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            home: BookCollectionDetailPage(
+              collection: SystemBookCollections.all.first,
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('No books'), findsOneWidget);
+      expect(find.textContaining('1970'), findsNothing);
+      expect(find.textContaining('Created'), findsNothing);
+      await tester.tap(find.byTooltip('Select books'));
+      await tester.pumpAndSettle();
+      expect(find.byTooltip('Done selecting'), findsOneWidget);
+      expect(find.text('Select all'), findsOneWidget);
+      await tester.tap(find.byTooltip('Done selecting'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byTooltip('Sort books'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Author'));
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+    },
+  );
 }
 
 class _PublicationRepository implements PublicationRepository {
