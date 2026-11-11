@@ -17,6 +17,11 @@ class SharedPreferencesComicReadingPreferencesRepository
         orElse: () => ComicReadingMode.leftToRight,
       ),
       doublePage: preferences.getBool(_doublePageKey) ?? false,
+      pageGap: (preferences.getDouble('comic-page-gap') ?? 8).clamp(0, 32),
+      background: ComicReaderBackground.values.firstWhere(
+        (value) => value.name == preferences.getString('comic-background'),
+        orElse: () => ComicReaderBackground.black,
+      ),
     );
   }
 
@@ -25,5 +30,7 @@ class SharedPreferencesComicReadingPreferencesRepository
     final storage = await SharedPreferences.getInstance();
     await storage.setString(_modeKey, preferences.mode.name);
     await storage.setBool(_doublePageKey, preferences.doublePage);
+    await storage.setDouble('comic-page-gap', preferences.pageGap);
+    await storage.setString('comic-background', preferences.background.name);
   }
 }

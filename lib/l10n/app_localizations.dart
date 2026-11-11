@@ -1243,6 +1243,90 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Connect OPDS'**
   String get connectOpds;
+
+  /// No description provided for @resetZoom.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset zoom'**
+  String get resetZoom;
+
+  /// No description provided for @readerBackground.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading background'**
+  String get readerBackground;
+
+  /// No description provided for @readerBackgroundBlack.
+  ///
+  /// In en, this message translates to:
+  /// **'Black'**
+  String get readerBackgroundBlack;
+
+  /// No description provided for @readerBackgroundGray.
+  ///
+  /// In en, this message translates to:
+  /// **'Gray'**
+  String get readerBackgroundGray;
+
+  /// No description provided for @readerBackgroundSepia.
+  ///
+  /// In en, this message translates to:
+  /// **'Sepia'**
+  String get readerBackgroundSepia;
+
+  /// No description provided for @readerPageGap.
+  ///
+  /// In en, this message translates to:
+  /// **'Page spacing'**
+  String get readerPageGap;
+
+  /// No description provided for @pdfFit.
+  ///
+  /// In en, this message translates to:
+  /// **'Page fit'**
+  String get pdfFit;
+
+  /// No description provided for @pdfFitPage.
+  ///
+  /// In en, this message translates to:
+  /// **'Fit page'**
+  String get pdfFitPage;
+
+  /// No description provided for @pdfFitWidth.
+  ///
+  /// In en, this message translates to:
+  /// **'Fit width'**
+  String get pdfFitWidth;
+
+  /// No description provided for @pdfScrollDirection.
+  ///
+  /// In en, this message translates to:
+  /// **'Scroll direction'**
+  String get pdfScrollDirection;
+
+  /// No description provided for @pdfVerticalScroll.
+  ///
+  /// In en, this message translates to:
+  /// **'Vertical'**
+  String get pdfVerticalScroll;
+
+  /// No description provided for @pdfHorizontalScroll.
+  ///
+  /// In en, this message translates to:
+  /// **'Horizontal'**
+  String get pdfHorizontalScroll;
+
+  /// No description provided for @pdfPageShadow.
+  ///
+  /// In en, this message translates to:
+  /// **'Page shadow'**
+  String get pdfPageShadow;
+
+  /// No description provided for @pdfInvertColors.
+  ///
+  /// In en, this message translates to:
+  /// **'Invert page colors'**
+  String get pdfInvertColors;
 }
 
 class _AppLocalizationsDelegate

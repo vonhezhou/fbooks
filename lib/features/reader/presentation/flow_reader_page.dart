@@ -5,8 +5,8 @@ import 'dart:ui' as ui;
 import 'package:flutter/gestures.dart';
 import 'package:fbooks/app/providers.dart';
 import 'package:fbooks/app/theme.dart';
-import 'package:fbooks/app/window/window_caption.dart';
 import 'package:fbooks/features/reader/presentation/reader_chrome.dart';
+import 'package:fbooks/features/reader/presentation/reader_contents_panel.dart';
 import 'package:fbooks/features/reader/presentation/reader_appearance_option.dart';
 import 'package:fbooks/application/reader/flow_reading_session.dart';
 import 'package:fbooks/domain/publication/publication_id.dart';
@@ -45,8 +45,7 @@ class FlowReaderPage extends ConsumerWidget {
         data: _textReaderTheme(preferences.appearance),
         child: Builder(
           builder: (context) {
-            void showSettings() =>
-                _showTextReadingSettings(context, ref, desktop: desktop);
+            void showSettings() => _showTextReadingSettings(context, ref);
             return session.when(
               data: (value) => _FlowChapterPager(
                 key: ObjectKey(value),
@@ -94,7 +93,7 @@ class _FlowReaderFrame extends StatelessWidget {
     required this.child,
     this.leadingActions = const [],
     this.progress,
-    this.sidebar,
+    this.controlsVisible = true,
   });
 
   final String title;
@@ -103,34 +102,33 @@ class _FlowReaderFrame extends StatelessWidget {
   final Widget child;
   final List<Widget> leadingActions;
   final Widget? progress;
-  final Widget? sidebar;
+  final bool controlsVisible;
 
   @override
   Widget build(BuildContext context) => Scaffold(
     backgroundColor: _backgroundColor(appearance),
-    body: Row(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
+    body: Stack(
       children: [
-        ?sidebar,
-        Expanded(
-          child: Column(
-            children: [
-              ReaderToolbar(
-                title: title,
-                height: MediaQuery.sizeOf(context).width >= 1200 ? 44 : 56,
-                leadingActions: leadingActions,
-                progress: progress,
-                actions: [
-                  const ReaderFullscreenButton(),
-                  IconButton(
-                    tooltip: AppLocalizations.of(context).readingSettings,
-                    onPressed: onShowSettings,
-                    icon: const Icon(Icons.settings_outlined),
-                  ),
-                ],
-              ),
-              Expanded(child: child),
-            ],
+        Positioned.fill(child: child),
+        Align(
+          alignment: Alignment.topCenter,
+          child: ReaderControlsVisibility(
+            visible: controlsVisible,
+            visibilityKey: const Key('text-reader-toolbar-visibility'),
+            child: ReaderToolbar(
+              title: title,
+              height: MediaQuery.sizeOf(context).width < 600 ? 56 : 64,
+              leadingActions: leadingActions,
+              progress: progress,
+              actions: [
+                const ReaderFullscreenButton(),
+                IconButton(
+                  tooltip: AppLocalizations.of(context).readingSettings,
+                  onPressed: onShowSettings,
+                  icon: const Icon(Icons.settings_outlined),
+                ),
+              ],
+            ),
           ),
         ),
       ],
@@ -166,7 +164,7 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager> {
   var _currentChapter = 0;
   final _chapterPositions = <int, TextOffsetLocator>{};
   Timer? _pendingProgressWrite;
-  var _outlineVisible = true;
+  var _controlsVisible = false;
   final _pagination = ValueNotifier<FlowPagination?>(null);
   final _loadedChapters = <int, FlowChapter>{};
   final _chapterSnapshots = <int, FlowPageSnapshotController>{};
@@ -214,42 +212,21 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager> {
     );
     return _FlowReaderFrame(
       title: widget.title,
+      controlsVisible: _controlsVisible || chapterCount == 0,
       appearance: widget.preferences.appearance,
       onShowSettings: widget.onShowSettings,
-      sidebar: widget.desktop && _outlineVisible && chapterCount > 0
-          ? SizedBox(
-              key: const Key('text-reader-desktop-table-of-contents'),
-              width: 232,
-              child: _TableOfContentsPanel(
-                entries: _tableOfContents,
-                currentChapter: _currentChapter,
-                chapterCount: chapterCount,
-                onSelected: _goToChapter,
-                appearance: widget.preferences.appearance,
-                compact: isDesktopTargetPlatform,
-                onClose: () => setState(() => _outlineVisible = false),
-              ),
-            )
-          : null,
       leadingActions: [
         if (chapterCount > 0)
           IconButton(
             tooltip: l10n.tableOfContents,
-            onPressed: () {
-              if (widget.desktop) {
-                setState(() => _outlineVisible = !_outlineVisible);
-              } else {
-                _showTableOfContents(
-                  context,
-                  _tableOfContents,
-                  _goToChapter,
-                  appearance: widget.preferences.appearance,
-                  currentChapter: _currentChapter,
-                  chapterCount: chapterCount,
-                );
-              }
-            },
-            icon: const Icon(Icons.menu),
+            onPressed: () => _showTableOfContents(
+              context,
+              _tableOfContents,
+              _goToChapter,
+              currentChapter: _currentChapter,
+              chapterCount: chapterCount,
+            ),
+            icon: const Icon(Icons.toc),
           ),
       ],
       progress: chapterCount > 0
@@ -298,90 +275,104 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager> {
         ),
       );
     }
-    return Column(
+    return Stack(
       children: [
-        Expanded(
+        Positioned.fill(
           key: const Key('text-reader-content'),
-          child: Stack(
-            fit: StackFit.expand,
-            children: [
-              // 仅保留当前及相邻章节的排版；背景章绘制在不透明正文下方。
-              for (final index in [
-                if (widget.preferences.mode == TextReadingMode.paged &&
-                    _currentChapter > 0)
-                  _currentChapter - 1,
-                if (widget.preferences.mode == TextReadingMode.paged &&
-                    _currentChapter + 1 < chapterCount)
-                  _currentChapter + 1,
-                _currentChapter,
-              ])
-                IgnorePointer(
-                  key: ValueKey(widget.session.document.chapters[index].index),
-                  ignoring: index != _currentChapter,
-                  child: ExcludeFocus(
-                    excluding: index != _currentChapter,
-                    child: ExcludeSemantics(
+          child: ReaderTapRegion(
+            key: const Key('text-reader-stage-gesture'),
+            onTap: () => setState(() => _controlsVisible = !_controlsVisible),
+            child: Stack(
+              fit: StackFit.expand,
+              children: [
+                // 仅保留当前及相邻章节的排版；背景章绘制在不透明正文下方。
+                for (final index in [
+                  if (widget.preferences.mode == TextReadingMode.paged &&
+                      _currentChapter > 0)
+                    _currentChapter - 1,
+                  if (widget.preferences.mode == TextReadingMode.paged &&
+                      _currentChapter + 1 < chapterCount)
+                    _currentChapter + 1,
+                  _currentChapter,
+                ])
+                  IgnorePointer(
+                    key: ValueKey(
+                      widget.session.document.chapters[index].index,
+                    ),
+                    ignoring: index != _currentChapter,
+                    child: ExcludeFocus(
                       excluding: index != _currentChapter,
-                      child: _DeferredFlowChapterView(
-                        previewOnly: index != _currentChapter,
-                        snapshotController: _chapterSnapshots.putIfAbsent(
-                          index,
-                          FlowPageSnapshotController.new,
-                        ),
-                        captureChapterPage: (direction) => _chapterSnapshots
-                            .putIfAbsent(
-                              index + direction,
-                              FlowPageSnapshotController.new,
-                            )
-                            .captureBoundary(fromEnd: direction < 0),
-                        loadChapter: () => _loadChapter(index),
-                        initialChapter: _loadedChapters[index],
-                        loadAdjacentChapter: (direction) =>
-                            _loadChapter(index + direction),
-                        initialPosition:
-                            _chapterPositions[index] ??
-                            TextOffsetLocator(chapterIndex: index, offset: 0),
-                        onPreviousChapter: index > 0
-                            ? () => _goToChapter(index - 1, fromEnd: true)
-                            : null,
-                        onNextChapter: index < chapterCount - 1
-                            ? () => _goToChapter(index + 1, fromStart: true)
-                            : null,
-                        onPositionChanged: _savePosition,
-                        onChapterSelected: _goToChapter,
-                        onPaginationChanged: (value) {
-                          if (index == _currentChapter && mounted) {
-                            final previous = _pagination.value;
-                            if (previous?.pageIndex != value.pageIndex ||
-                                previous?.pageCount != value.pageCount ||
-                                previous?.canGoBack != value.canGoBack ||
-                                previous?.canGoForward != value.canGoForward) {
-                              _pagination.value = value;
+                      child: ExcludeSemantics(
+                        excluding: index != _currentChapter,
+                        child: _DeferredFlowChapterView(
+                          previewOnly: index != _currentChapter,
+                          snapshotController: _chapterSnapshots.putIfAbsent(
+                            index,
+                            FlowPageSnapshotController.new,
+                          ),
+                          captureChapterPage: (direction) => _chapterSnapshots
+                              .putIfAbsent(
+                                index + direction,
+                                FlowPageSnapshotController.new,
+                              )
+                              .captureBoundary(fromEnd: direction < 0),
+                          loadChapter: () => _loadChapter(index),
+                          initialChapter: _loadedChapters[index],
+                          loadAdjacentChapter: (direction) =>
+                              _loadChapter(index + direction),
+                          initialPosition:
+                              _chapterPositions[index] ??
+                              TextOffsetLocator(chapterIndex: index, offset: 0),
+                          onPreviousChapter: index > 0
+                              ? () => _goToChapter(index - 1, fromEnd: true)
+                              : null,
+                          onNextChapter: index < chapterCount - 1
+                              ? () => _goToChapter(index + 1, fromStart: true)
+                              : null,
+                          onPositionChanged: _savePosition,
+                          onChapterSelected: _goToChapter,
+                          onPaginationChanged: (value) {
+                            if (index == _currentChapter && mounted) {
+                              final previous = _pagination.value;
+                              if (previous?.pageIndex != value.pageIndex ||
+                                  previous?.pageCount != value.pageCount ||
+                                  previous?.canGoBack != value.canGoBack ||
+                                  previous?.canGoForward !=
+                                      value.canGoForward) {
+                                _pagination.value = value;
+                              }
                             }
-                          }
-                        },
-                        preferences: widget.preferences,
+                          },
+                          preferences: widget.preferences,
+                        ),
                       ),
                     ),
                   ),
-                ),
-            ],
+              ],
+            ),
           ),
         ),
         // 页码通知只重建控制区，不重建或重新布局整章正文。
-        ValueListenableBuilder<FlowPagination?>(
-          valueListenable: _pagination,
-          builder: (context, pagination, _) => _FlowReaderControls(
-            key: widget.desktop
-                ? const Key('text-reader-desktop-controls')
-                : const Key('text-reader-compact-controls'),
-            pagination: widget.preferences.mode == TextReadingMode.paged
-                ? pagination
-                : null,
-            paged: widget.preferences.mode == TextReadingMode.paged,
-            currentChapter: _currentChapter,
-            chapterCount: chapterCount,
-            onChapterSelected: _goToChapter,
+        Align(
+          alignment: Alignment.bottomCenter,
+          child: ReaderControlsVisibility(
+            visible: _controlsVisible,
+            visibilityKey: const Key('text-reader-progress-visibility'),
+            child: ValueListenableBuilder<FlowPagination?>(
+              valueListenable: _pagination,
+              builder: (context, pagination, _) => _FlowReaderControls(
+                key: widget.desktop
+                    ? const Key('text-reader-desktop-controls')
+                    : const Key('text-reader-compact-controls'),
+                pagination: widget.preferences.mode == TextReadingMode.paged
+                    ? pagination
+                    : null,
+                paged: widget.preferences.mode == TextReadingMode.paged,
+                currentChapter: _currentChapter,
+                chapterCount: chapterCount,
+                onChapterSelected: _goToChapter,
+              ),
+            ),
           ),
         ),
       ],
@@ -547,157 +538,34 @@ Future<void> _showTableOfContents(
   BuildContext context,
   List<FlowTableOfContentsEntry> entries,
   ValueChanged<int> onSelected, {
-  required TextReadingAppearance appearance,
   required int currentChapter,
   required int chapterCount,
-}) => showDialog<void>(
-  context: context,
-  builder: (context) => Dialog.fullscreen(
-    child: _TableOfContentsPanel(
-      entries: entries,
-      currentChapter: currentChapter,
-      chapterCount: chapterCount,
-      onSelected: (index) {
-        Navigator.of(context).pop();
-        onSelected(index);
-      },
-      onClose: () => Navigator.of(context).pop(),
-      appearance: appearance,
-    ),
+}) => showReaderPanel(
+  context,
+  panel: ReaderPanel.contents,
+  desktopKey: const Key('text-reader-desktop-table-of-contents'),
+  child: ReaderContentsPanel(
+    key: const Key('text-reader-table-of-contents-surface'),
+    itemCount: entries.length,
+    itemBuilder: (context, index) {
+      final entry = entries[index];
+      return ListTile(
+        key: Key('text-reader-toc-$index'),
+        selected: entry.chapterIndex == currentChapter,
+        title: Text(entry.title),
+        trailing: Tooltip(
+          message: AppLocalizations.of(context)
+              .chapterProgress(entry.chapterIndex + 1, chapterCount),
+          child: Text('${entry.chapterIndex + 1}'),
+        ),
+        onTap: () {
+          Navigator.of(context).pop();
+          onSelected(entry.chapterIndex);
+        },
+      );
+    },
   ),
 );
-
-class _TableOfContentsPanel extends StatelessWidget {
-  const _TableOfContentsPanel({
-    required this.entries,
-    required this.currentChapter,
-    required this.chapterCount,
-    required this.onSelected,
-    required this.onClose,
-    required this.appearance,
-    this.compact = false,
-  });
-
-  final List<FlowTableOfContentsEntry> entries;
-  final int currentChapter;
-  final int chapterCount;
-  final ValueChanged<int> onSelected;
-  final VoidCallback onClose;
-  final TextReadingAppearance appearance;
-  final bool compact;
-
-  @override
-  Widget build(BuildContext context) => Theme(
-    data: _textReaderTheme(appearance),
-    child: Builder(
-      builder: (context) => Material(
-        key: const Key('text-reader-table-of-contents-surface'),
-        color: Theme.of(context).colorScheme.surfaceContainerLow,
-        child: SafeArea(
-          child: DecoratedBox(
-            decoration: BoxDecoration(
-              border: Border(
-                right: BorderSide(
-                  color: Theme.of(context).colorScheme.outlineVariant
-                      .withValues(alpha: .25),
-                ),
-              ),
-            ),
-            child: Column(
-              children: [
-                SizedBox(
-                  height: compact ? 44 : 56,
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 12),
-                    child: Row(
-                      children: [
-                        Expanded(
-                          child: Text(
-                            AppLocalizations.of(context).tableOfContents,
-                            style: Theme.of(context).textTheme.titleSmall
-                                ?.copyWith(
-                                  color: Theme.of(context).colorScheme.primary,
-                                ),
-                          ),
-                        ),
-                        IconButton(
-                          tooltip: AppLocalizations.of(context)
-                              .closeTableOfContents,
-                          onPressed: onClose,
-                          style: compact
-                              ? IconButton.styleFrom(
-                                  minimumSize: const Size.square(32),
-                                  fixedSize: const Size.square(32),
-                                  padding: EdgeInsets.zero,
-                                  tapTargetSize:
-                                      MaterialTapTargetSize.shrinkWrap,
-                                )
-                              : null,
-                          icon: const Icon(Icons.close, size: 20),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-                const Divider(height: 1),
-                Expanded(
-                  child: ListView.builder(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 8,
-                      vertical: 4,
-                    ),
-                    itemCount: entries.length,
-                    itemBuilder: (context, index) {
-                      final entry = entries[index];
-                      return ListTile(
-                        key: Key('text-reader-toc-$index'),
-                        dense: compact,
-                        minTileHeight: compact ? 36 : 48,
-                        minVerticalPadding: 4,
-                        selected: entry.chapterIndex == currentChapter,
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(8),
-                        ),
-                        selectedColor: Theme.of(context).colorScheme.onSurface,
-                        selectedTileColor: Theme.of(context)
-                            .colorScheme
-                            .surfaceContainerHighest,
-                        contentPadding: const EdgeInsets.symmetric(
-                          horizontal: 10,
-                        ),
-                        title: Text(
-                          entry.title,
-                          maxLines: 2,
-                          overflow: TextOverflow.ellipsis,
-                        ),
-                        trailing: Tooltip(
-                          message: AppLocalizations.of(context).chapterProgress(
-                            entry.chapterIndex + 1,
-                            chapterCount,
-                          ),
-                          child: Text(
-                            '${entry.chapterIndex + 1}',
-                            style: Theme.of(context).textTheme.bodySmall
-                                ?.copyWith(
-                                  color: Theme.of(context)
-                                      .colorScheme
-                                      .onSurfaceVariant,
-                                ),
-                          ),
-                        ),
-                        onTap: () => onSelected(entry.chapterIndex),
-                      );
-                    },
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ),
-      ),
-    ),
-  );
-}
 
 class _DeferredFlowChapterView extends StatefulWidget {
   const _DeferredFlowChapterView({
@@ -1133,24 +1001,18 @@ TextStyle? _segmentTextStyle(TextStyle? baseStyle, FlowInline segment) {
         );
 }
 
-Future<void> _showTextReadingSettings(
-  BuildContext context,
-  WidgetRef ref, {
-  required bool desktop,
-}) {
-  return showReaderSettingsSurface(
+Future<void> _showTextReadingSettings(BuildContext context, WidgetRef ref) {
+  return showReaderPanel(
     context,
-    desktop: desktop,
     desktopKey: const Key('text-reader-desktop-settings'),
-    child: _TextReadingSettingsPanel(ref: ref, desktop: desktop),
+    child: _TextReadingSettingsPanel(ref: ref),
   );
 }
 
 class _TextReadingSettingsPanel extends StatefulWidget {
-  const _TextReadingSettingsPanel({required this.ref, required this.desktop});
+  const _TextReadingSettingsPanel({required this.ref});
 
   final WidgetRef ref;
-  final bool desktop;
 
   @override
   State<_TextReadingSettingsPanel> createState() =>

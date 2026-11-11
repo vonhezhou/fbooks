@@ -633,4 +633,46 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get connectOpds => '连接 OPDS';
+
+  @override
+  String get resetZoom => '重置缩放';
+
+  @override
+  String get readerBackground => '阅读背景';
+
+  @override
+  String get readerBackgroundBlack => '黑色';
+
+  @override
+  String get readerBackgroundGray => '灰色';
+
+  @override
+  String get readerBackgroundSepia => '护眼棕色';
+
+  @override
+  String get readerPageGap => '页间距';
+
+  @override
+  String get pdfFit => '页面适配';
+
+  @override
+  String get pdfFitPage => '适合页面';
+
+  @override
+  String get pdfFitWidth => '适合宽度';
+
+  @override
+  String get pdfScrollDirection => '滚动方向';
+
+  @override
+  String get pdfVerticalScroll => '纵向';
+
+  @override
+  String get pdfHorizontalScroll => '横向';
+
+  @override
+  String get pdfPageShadow => '页面阴影';
+
+  @override
+  String get pdfInvertColors => '反转页面颜色';
 }

@@ -220,5 +220,19 @@
   "@importSummary": { "description": "Summary after importing local publications.", "placeholders": { "imported": { "type": "int" }, "duplicates": { "type": "int" }, "unsupported": { "type": "int" } } },
   "unableToAddPublications": "Unable to add publications: {error}",
   "connectOpds": "Connect OPDS",
-  "@unableToAddPublications": { "description": "A local import failure.", "placeholders": { "error": { "type": "String" } } }
+  "@unableToAddPublications": { "description": "A local import failure.", "placeholders": { "error": { "type": "String" } } },
+  "resetZoom": "Reset zoom",
+  "readerBackground": "Reading background",
+  "readerBackgroundBlack": "Black",
+  "readerBackgroundGray": "Gray",
+  "readerBackgroundSepia": "Sepia",
+  "readerPageGap": "Page spacing",
+  "pdfFit": "Page fit",
+  "pdfFitPage": "Fit page",
+  "pdfFitWidth": "Fit width",
+  "pdfScrollDirection": "Scroll direction",
+  "pdfVerticalScroll": "Vertical",
+  "pdfHorizontalScroll": "Horizontal",
+  "pdfPageShadow": "Page shadow",
+  "pdfInvertColors": "Invert page colors"
 }

@@ -4,6 +4,7 @@ import 'package:fbooks/app/providers.dart';
 import 'package:fbooks/app/window/window_caption.dart';
 import 'package:fbooks/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/gestures.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:window_manager/window_manager.dart';
@@ -312,4 +313,90 @@ class _ReaderPageNavigationState extends State<ReaderPageNavigation> {
       ),
     );
   }
+}
+
+class ReaderControlsVisibility extends StatelessWidget {
+  const ReaderControlsVisibility({
+    super.key,
+    required this.visible,
+    required this.child,
+    this.visibilityKey,
+  });
+
+  final bool visible;
+  final Widget child;
+  final Key? visibilityKey;
+
+  @override
+  Widget build(BuildContext context) => IgnorePointer(
+    ignoring: !visible,
+    child: ExcludeFocus(
+      excluding: !visible,
+      child: ExcludeSemantics(
+        excluding: !visible,
+        child: AnimatedOpacity(
+          key: visibilityKey,
+          opacity: visible ? 1 : 0,
+          duration: const Duration(milliseconds: 250),
+          // 控制栏空白处也消耗点击，避免穿透正文触发收起。
+          child: GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTap: () {},
+            child: child,
+          ),
+        ),
+      ),
+    ),
+  );
+}
+
+// 正文选中与翻页手势仍由子组件处理，仅识别短距离单击。
+class ReaderTapRegion extends StatefulWidget {
+  const ReaderTapRegion({super.key, required this.onTap, required this.child});
+
+  final VoidCallback onTap;
+  final Widget child;
+
+  @override
+  State<ReaderTapRegion> createState() => _ReaderTapRegionState();
+}
+
+class _ReaderTapRegionState extends State<ReaderTapRegion> {
+  PointerDownEvent? _start;
+  final _pointers = <int>{};
+
+  @override
+  Widget build(BuildContext context) => Listener(
+    behavior: HitTestBehavior.translucent,
+    onPointerDown: (event) {
+      _pointers.add(event.pointer);
+      if (_pointers.length != 1 || event.buttons != kPrimaryMouseButton) {
+        _start = null;
+        return;
+      }
+      _start = event;
+    },
+    onPointerMove: (event) {
+      final start = _start;
+      if (start != null && (event.position - start.position).distance > 8) {
+        _start = null;
+      }
+    },
+    onPointerCancel: (event) {
+      _pointers.remove(event.pointer);
+      _start = null;
+    },
+    onPointerUp: (event) {
+      _pointers.remove(event.pointer);
+      final start = _start;
+      _start = null;
+      if (start != null &&
+          start.pointer == event.pointer &&
+          event.timeStamp - start.timeStamp <
+              const Duration(milliseconds: 300)) {
+        widget.onTap();
+      }
+    },
+    child: widget.child,
+  );
 }

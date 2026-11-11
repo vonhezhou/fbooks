@@ -8,6 +8,122 @@ import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   testWidgets(
+    'shared reader overlays absorb taps and release focus when hidden',
+    (tester) async {
+      var visible = false;
+      var bodyTaps = 0;
+      final focus = FocusNode();
+      addTearDown(focus.dispose);
+      await tester.pumpWidget(
+        MaterialApp(
+          home: StatefulBuilder(
+            builder: (context, setState) => Scaffold(
+              body: Stack(
+                children: [
+                  Positioned.fill(
+                    child: ReaderTapRegion(
+                      onTap: () => setState(() {
+                        bodyTaps++;
+                        visible = !visible;
+                      }),
+                      child: const ColoredBox(color: Colors.white),
+                    ),
+                  ),
+                  Align(
+                    alignment: Alignment.topCenter,
+                    child: ReaderControlsVisibility(
+                      visible: visible,
+                      visibilityKey: const Key('test-reader-overlay-opacity'),
+                      child: SizedBox(
+                        height: 72,
+                        child: Center(
+                          child: SizedBox(
+                            width: 120,
+                            child: TextField(focusNode: focus),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      );
+      expect(find.byType(TextField).hitTestable(), findsNothing);
+      await tester.tapAt(const Offset(300, 300));
+      await tester.pumpAndSettle();
+      expect(find.byType(TextField).hitTestable(), findsOneWidget);
+      final opacity = tester.widget<AnimatedOpacity>(
+        find.byKey(const Key('test-reader-overlay-opacity')),
+      );
+      expect(opacity.opacity, 1);
+      expect(opacity.duration, const Duration(milliseconds: 250));
+      await tester.tapAt(const Offset(16, 20));
+      await tester.pumpAndSettle();
+      expect(bodyTaps, 1);
+      expect(visible, isTrue);
+      await tester.tap(find.byType(TextField));
+      await tester.pumpAndSettle();
+      expect(focus.hasFocus, isTrue);
+      await tester.tapAt(const Offset(300, 300));
+      await tester.pumpAndSettle();
+      expect(visible, isFalse);
+      expect(focus.hasFocus, isFalse);
+      expect(find.byType(TextField).hitTestable(), findsNothing);
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets(
+    'reading taps coexist with child gestures and ignore drag, long press and multiple pointers',
+    (tester) async {
+      var taps = 0;
+      var childTaps = 0;
+      await tester.pumpWidget(
+        MaterialApp(
+          home: ReaderTapRegion(
+            onTap: () => taps++,
+            child: GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: () => childTaps++,
+              child: const SizedBox.expand(),
+            ),
+          ),
+        ),
+      );
+      await tester.tapAt(const Offset(100, 100));
+      expect(taps, 1);
+      expect(childTaps, 1);
+      await tester.dragFrom(const Offset(100, 100), const Offset(100, 0));
+      expect(taps, 1);
+      final hold = await tester.startGesture(const Offset(100, 100));
+      await tester.pump(const Duration(milliseconds: 500));
+      await hold.up(timeStamp: const Duration(milliseconds: 500));
+      expect(taps, 1);
+      final first = await tester.startGesture(
+        const Offset(100, 100),
+        pointer: 1,
+      );
+      final second = await tester.startGesture(
+        const Offset(200, 100),
+        pointer: 2,
+      );
+      final third = await tester.startGesture(
+        const Offset(300, 100),
+        pointer: 3,
+      );
+      await third.up();
+      await second.up();
+      await first.up();
+      expect(taps, 1);
+      await tester.tapAt(const Offset(100, 100));
+      expect(taps, 2);
+    },
+  );
+
+  testWidgets(
     'fullscreen updates controls and closing the reader leaves fullscreen',
     (tester) async {
       final window = _WindowController();

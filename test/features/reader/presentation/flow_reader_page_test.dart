@@ -20,6 +20,53 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+  testWidgets('empty text publications keep the close action available', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      _readerApp(
+        const FlowDocument(publicationId: _publicationId, chapters: []),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.byTooltip('Close'), findsOneWidget);
+    expect(find.byTooltip('Reading settings').hitTestable(), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  for (final size in [
+    const Size(390, 844),
+    const Size(800, 1000),
+    const Size(1200, 820),
+  ]) {
+    testWidgets(
+      'reading controls start hidden and toggle by tapping text at $size',
+      (tester) async {
+        await _setWindowSize(tester, size);
+        await tester.pumpWidget(_readerApp(_documentWithTableOfContents));
+        await tester.pumpAndSettle();
+        expect(find.byTooltip('Reading settings').hitTestable(), findsNothing);
+        expect(
+          find.byKey(const Key('text-reader-desktop-table-of-contents')),
+          findsNothing,
+        );
+        final stage = find.byKey(const Key('text-reader-stage-gesture'));
+        expect(tester.getSize(stage), size);
+        await tester.tapAt(tester.getCenter(stage));
+        await tester.pumpAndSettle();
+        expect(
+          find.byTooltip('Reading settings').hitTestable(),
+          findsOneWidget,
+        );
+        await tester.tapAt(tester.getCenter(stage));
+        await tester.pumpAndSettle();
+        expect(find.byTooltip('Reading settings').hitTestable(), findsNothing);
+        expect(tester.getSize(stage), size);
+        expect(tester.takeException(), isNull);
+      },
+    );
+  }
+
   testWidgets(
     'cancelled boundary preview preserves the previous chapter restore anchor',
     (tester) async {
@@ -43,6 +90,7 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
+      await _showReaderControls(tester);
       await tester.tap(find.byTooltip('Table of contents'));
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(const Key('text-reader-toc-1')));
@@ -82,6 +130,7 @@ void main() {
       addTearDown(tester.view.resetPadding);
       await tester.pumpWidget(_readerApp(_documentWithTableOfContents));
       await tester.pumpAndSettle();
+      await _showReaderControls(tester);
       final bounds = tester.getRect(
         find.byKey(const Key('text-reader-content')),
       );
@@ -119,6 +168,7 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
+      await _showReaderControls(tester);
       expect(
         tester
             .widgetList<FlowChapterRenderer>(find.byType(FlowChapterRenderer))
@@ -162,6 +212,7 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
+      await _showReaderControls(tester);
       await tester.pump(const Duration(milliseconds: 500));
       final bounds = tester.getRect(
         find.byKey(const Key('text-reader-content')),
@@ -212,6 +263,7 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
+      await _showReaderControls(tester);
       final initialLoads = loads;
       expect(initialLoads, greaterThan(0));
       for (var page = 2; page <= 3; page++) {
@@ -239,6 +291,7 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
+      await _showReaderControls(tester);
       await tester.pump(const Duration(milliseconds: 500));
       expect((repository.saved!.locator as TextOffsetLocator).chapterIndex, 0);
       final bounds = tester.getRect(
@@ -293,6 +346,7 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
+      await _showReaderControls(tester);
       await tester.tap(find.byTooltip('Table of contents'));
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(const Key('text-reader-toc-1')));
@@ -340,6 +394,7 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
+      await _showReaderControls(tester);
       expect(find.text('Continue'), findsOneWidget);
       await tester.pump(const Duration(milliseconds: 500));
       await tester.tap(find.byTooltip('Previous page'));
@@ -375,6 +430,7 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
+    await _showReaderControls(tester);
 
     await tester.tap(find.text('Read the next chapter'));
     await tester.pumpAndSettle();
@@ -403,44 +459,49 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
+    await _showReaderControls(tester);
 
     expect(find.byType(Image), findsOneWidget);
     expect(find.text('Sales'), findsOneWidget);
   });
 
-  testWidgets('keeps the outline full height beside the toolbar and footer', (
-    tester,
-  ) async {
-    await _setWindowSize(tester, const Size(1200, 820));
-    await tester.pumpWidget(
-      _readerApp(
-        const FlowDocument(
-          publicationId: _publicationId,
-          chapters: [FlowChapter(index: 0, title: 'First', text: 'Read')],
+  testWidgets(
+    'showing controls keeps the full viewport and leaves contents closed',
+    (tester) async {
+      await _setWindowSize(tester, const Size(1200, 820));
+      await tester.pumpWidget(
+        _readerApp(
+          const FlowDocument(
+            publicationId: _publicationId,
+            chapters: [FlowChapter(index: 0, title: 'First', text: 'Read')],
+          ),
         ),
-      ),
-    );
-    await tester.pumpAndSettle();
+      );
+      await tester.pumpAndSettle();
+      await _showReaderControls(tester);
 
-    expect(
-      find.byKey(const Key('text-reader-desktop-controls')),
-      findsOneWidget,
-    );
-    final footer = tester.getRect(
-      find.byKey(const Key('text-reader-desktop-controls')),
-    );
-    expect(footer.left, 232);
-    expect(footer.right, 1200);
-    expect(footer.bottom, 820);
-    final outline = tester.getRect(
-      find.byKey(const Key('text-reader-desktop-table-of-contents')),
-    );
-    expect(outline.width, 232);
-    expect(outline.top, 0);
-    expect(outline.bottom, 820);
-    expect(find.byTooltip('Reading settings'), findsOneWidget);
-    expect(tester.takeException(), isNull);
-  });
+      expect(
+        find.byKey(const Key('text-reader-desktop-controls')),
+        findsOneWidget,
+      );
+      final footer = tester.getRect(
+        find.byKey(const Key('text-reader-desktop-controls')),
+      );
+      expect(footer.left, 0);
+      expect(footer.right, 1200);
+      expect(footer.bottom, 820);
+      expect(
+        find.byKey(const Key('text-reader-desktop-table-of-contents')),
+        findsNothing,
+      );
+      expect(
+        tester.getSize(find.byKey(const Key('text-reader-content'))),
+        const Size(1200, 820),
+      );
+      expect(find.byTooltip('Reading settings').hitTestable(), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    },
+  );
 
   testWidgets('uses an inset dark panel for desktop settings', (tester) async {
     await _setWindowSize(tester, const Size(1200, 820));
@@ -456,8 +517,9 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
+    await _showReaderControls(tester);
 
-    await tester.tap(find.byTooltip('Reading settings'));
+    await tester.tap(find.byTooltip('Reading settings').hitTestable());
     await tester.pumpAndSettle();
 
     expect(
@@ -494,8 +556,9 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
+    await _showReaderControls(tester);
 
-    await tester.tap(find.byTooltip('Reading settings'));
+    await tester.tap(find.byTooltip('Reading settings').hitTestable());
     await tester.pumpAndSettle();
 
     expect(find.byType(BottomSheet), findsOneWidget);
@@ -511,7 +574,7 @@ void main() {
       find.byKey(const Key('text-reader-desktop-table-of-contents')),
       findsNothing,
     );
-    await tester.tap(find.byTooltip('Reading settings'));
+    await tester.tap(find.byTooltip('Reading settings').hitTestable());
     await tester.pumpAndSettle();
     expect(find.byType(BottomSheet), findsOneWidget);
     expect(
@@ -536,17 +599,26 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
+    await _showReaderControls(tester);
 
     final panel = find.byKey(
       const Key('text-reader-desktop-table-of-contents'),
     );
+    expect(panel, findsNothing);
+    await tester.tap(find.byTooltip('Table of contents'));
+    await tester.pumpAndSettle();
     expect(panel, findsOneWidget);
-    expect(tester.getTopLeft(panel).dx, 0);
+    expect(tester.getTopLeft(panel).dx, 20);
     final surface = tester.widget<Material>(
-      find.byKey(const Key('text-reader-table-of-contents-surface')),
+      find
+          .descendant(
+            of: find.byKey(const Key('text-reader-table-of-contents-surface')),
+            matching: find.byType(Material),
+          )
+          .first,
     );
-    expect(surface.color, const Color(0xFF2D2D2D));
-    expect(tester.getSize(panel).width, 232);
+    expect(surface.color, const Color(0xFF242424));
+    expect(tester.getSize(panel).width, 420);
     expect(find.byType(Dialog), findsNothing);
 
     await tester.tap(find.byTooltip('Close table of contents'));
@@ -557,7 +629,7 @@ void main() {
     await tester.tap(find.text('Second chapter'));
     await tester.pumpAndSettle();
     expect(find.text('Continue'), findsOneWidget);
-    expect(panel, findsOneWidget);
+    expect(panel, findsNothing);
   });
 
   for (final html in [false, true]) {
@@ -590,6 +662,7 @@ void main() {
           ),
         );
         await tester.pumpAndSettle();
+        await _showReaderControls(tester);
         final navigation = tester.widget<ReaderPageNavigation>(
           find.byType(ReaderPageNavigation),
         );
@@ -667,12 +740,13 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
+      await _showReaderControls(tester);
       await tester.tap(find.byTooltip('Next page'));
       await tester.pumpAndSettle();
       await tester.pump(const Duration(milliseconds: 500));
       final anchor = repository.saved!.locator as TextOffsetLocator;
 
-      await tester.tap(find.byTooltip('Reading settings'));
+      await tester.tap(find.byTooltip('Reading settings').hitTestable());
       await tester.pumpAndSettle();
       await tester.tap(find.byType(DropdownButtonFormField<TextReadingMode>));
       await tester.pumpAndSettle();
@@ -701,23 +775,26 @@ void main() {
     },
   );
 
-  testWidgets('uses a full-screen dialog for the compact table of contents', (
-    tester,
-  ) async {
-    await _setWindowSize(tester, const Size(390, 844));
-    await tester.pumpWidget(_readerApp(_documentWithTableOfContents));
-    await tester.pumpAndSettle();
+  testWidgets(
+    'uses the shared bottom sheet for the compact table of contents',
+    (tester) async {
+      await _setWindowSize(tester, const Size(390, 844));
+      await tester.pumpWidget(_readerApp(_documentWithTableOfContents));
+      await tester.pumpAndSettle();
+      await _showReaderControls(tester);
 
-    await tester.tap(find.byTooltip('Table of contents'));
-    await tester.pumpAndSettle();
+      await tester.tap(find.byTooltip('Table of contents'));
+      await tester.pumpAndSettle();
 
-    final surface = find.byKey(
-      const Key('text-reader-table-of-contents-surface'),
-    );
-    expect(find.byType(Dialog), findsOneWidget);
-    expect(find.byType(BottomSheet), findsNothing);
-    expect(tester.getSize(surface), tester.getSize(find.byType(MaterialApp)));
-  });
+      final surface = find.byKey(
+        const Key('text-reader-table-of-contents-surface'),
+      );
+      expect(find.byType(Dialog), findsNothing);
+      expect(find.byType(BottomSheet), findsOneWidget);
+      expect(tester.getSize(surface).width, 390);
+      expect(tester.getSize(surface).height, closeTo(844 * .8, 1));
+    },
+  );
 }
 
 Future<void> _setWindowSize(WidgetTester tester, Size size) async {
@@ -875,5 +952,14 @@ class _TextReadingPreferencesRepository
   @override
   Future<void> save(TextReadingPreferences preferences) async {
     this.preferences = preferences;
+  }
+}
+
+Future<void> _showReaderControls(WidgetTester tester) async {
+  if (find.byTooltip('Reading settings').hitTestable().evaluate().isEmpty) {
+    await tester.tapAt(
+      tester.getCenter(find.byKey(const Key('text-reader-stage-gesture'))),
+    );
+    await tester.pumpAndSettle();
   }
 }

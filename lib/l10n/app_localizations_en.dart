@@ -662,4 +662,46 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get connectOpds => 'Connect OPDS';
+
+  @override
+  String get resetZoom => 'Reset zoom';
+
+  @override
+  String get readerBackground => 'Reading background';
+
+  @override
+  String get readerBackgroundBlack => 'Black';
+
+  @override
+  String get readerBackgroundGray => 'Gray';
+
+  @override
+  String get readerBackgroundSepia => 'Sepia';
+
+  @override
+  String get readerPageGap => 'Page spacing';
+
+  @override
+  String get pdfFit => 'Page fit';
+
+  @override
+  String get pdfFitPage => 'Fit page';
+
+  @override
+  String get pdfFitWidth => 'Fit width';
+
+  @override
+  String get pdfScrollDirection => 'Scroll direction';
+
+  @override
+  String get pdfVerticalScroll => 'Vertical';
+
+  @override
+  String get pdfHorizontalScroll => 'Horizontal';
+
+  @override
+  String get pdfPageShadow => 'Page shadow';
+
+  @override
+  String get pdfInvertColors => 'Invert page colors';
 }

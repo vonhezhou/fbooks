@@ -1,6 +1,8 @@
 import 'dart:async';
 import 'dart:io';
 
+import 'package:fbooks/domain/reading/pdf_reading_preferences.dart';
+import 'package:fbooks/data/preferences/shared_preferences_pdf_reading_preferences_repository.dart';
 import 'package:fbooks/application/managed_asset_store.dart';
 import 'package:fbooks/application/library/local_publication_importer.dart';
 import 'package:fbooks/application/library/local_publication_repairer.dart';
@@ -351,3 +353,12 @@ final opdsCatalogProvider =
           .watch(opdsCatalogClientProvider)
           .fetch(request.endpoint, credentials: credentials);
     });
+
+final pdfReadingPreferencesRepositoryProvider =
+    Provider<PdfReadingPreferencesRepository>(
+      (ref) => SharedPreferencesPdfReadingPreferencesRepository(),
+    );
+
+final pdfReadingPreferencesProvider = FutureProvider<PdfReadingPreferences>(
+  (ref) => ref.watch(pdfReadingPreferencesRepositoryProvider).load(),
+);

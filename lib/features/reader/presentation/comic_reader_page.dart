@@ -11,6 +11,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:fbooks/domain/collection/book_collection.dart';
 import 'package:fbooks/features/reader/presentation/reader_chrome.dart';
+import 'package:fbooks/features/reader/presentation/reader_contents_panel.dart';
 import 'package:fbooks/application/reader/comic_reader_session.dart';
 import 'package:fbooks/application/reader/comic_spread_index.dart';
 import 'package:fbooks/application/reader/vertical_comic_page_position.dart';
@@ -41,7 +42,17 @@ class ComicReaderPage extends ConsumerStatefulWidget {
 }
 
 class _ComicReaderPageState extends ConsumerState<ComicReaderPage> {
-  var _controlsVisible = true;
+  var _controlsVisible = false;
+  var _pageViewKey = GlobalKey<_ComicPageViewState>();
+  ComicReaderSession? _keySession;
+
+  @override
+  void didUpdateWidget(covariant ComicReaderPage oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.publicationId != widget.publicationId) {
+      _controlsVisible = false;
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -50,42 +61,66 @@ class _ComicReaderPageState extends ConsumerState<ComicReaderPage> {
     final preferences =
         ref.watch(comicReadingPreferencesProvider).value ??
         ComicReadingPreferences.defaults;
-    return Scaffold(
-      backgroundColor: const Color(0xFF111111),
-      body: Stack(
-        children: [
-          Positioned.fill(
-            child: session.when(
-              data: (value) => _ComicPageView(
-                key: ObjectKey(value),
-                curlDecoder: widget.curlDecoder,
-                publicationId: widget.publicationId,
-                session: value,
-                preferences: preferences,
-                desktop: desktop,
-                controlsVisible: _controlsVisible,
-                onToggleControls: () =>
-                    setState(() => _controlsVisible = !_controlsVisible),
-              ),
-              error: (error, stackTrace) => _ReaderErrorView(error: error),
-              loading: () => const Center(
-                child: CircularProgressIndicator(color: Colors.white70),
+    if (session.asData?.value case final value?) {
+      if (!identical(value, _keySession)) {
+        _keySession = value;
+        _pageViewKey = GlobalKey<_ComicPageViewState>();
+      }
+    }
+    final showControls =
+        _controlsVisible ||
+        session.isLoading ||
+        session.hasError ||
+        session.asData?.value.document.pages.isEmpty == true;
+    return CallbackShortcuts(
+      bindings: {
+        const SingleActivator(LogicalKeyboardKey.digit0, control: true): () =>
+            _pageViewKey.currentState?._resetZoom(),
+        const SingleActivator(LogicalKeyboardKey.digit0, meta: true): () =>
+            _pageViewKey.currentState?._resetZoom(),
+      },
+      child: Scaffold(
+        backgroundColor: comicReaderBackgroundColor(preferences.background),
+        body: Stack(
+          children: [
+            Positioned.fill(
+              child: session.when(
+                data: (value) => _ComicPageView(
+                  key: _pageViewKey,
+                  curlDecoder: widget.curlDecoder,
+                  publicationId: widget.publicationId,
+                  session: value,
+                  preferences: preferences,
+                  desktop: desktop,
+                  controlsVisible: _controlsVisible,
+                  onToggleControls: () =>
+                      setState(() => _controlsVisible = !_controlsVisible),
+                ),
+                error: (error, stackTrace) => _ReaderErrorView(error: error),
+                loading: () => const Center(
+                  child: CircularProgressIndicator(color: Colors.white70),
+                ),
               ),
             ),
-          ),
-          Align(
-            alignment: Alignment.topCenter,
-            child: IgnorePointer(
-              ignoring: !_controlsVisible,
-              child: AnimatedOpacity(
-                key: const Key('comic-reader-toolbar-visibility'),
-                opacity: _controlsVisible ? 1 : 0,
-                duration: const Duration(milliseconds: 250),
+            Align(
+              alignment: Alignment.topCenter,
+              child: ReaderControlsVisibility(
+                visible: showControls,
+                visibilityKey: const Key('comic-reader-toolbar-visibility'),
                 child: ReaderToolbar(
                   key: const Key('comic-reader-toolbar'),
                   title: widget.title,
                   overlay: true,
                   height: MediaQuery.sizeOf(context).width < 600 ? 56 : 64,
+                  leadingActions: [
+                    IconButton(
+                      tooltip: AppLocalizations.of(context).tableOfContents,
+                      color: Colors.white,
+                      onPressed: () =>
+                          _pageViewKey.currentState?._showContents(),
+                      icon: const Icon(Icons.toc),
+                    ),
+                  ],
                   actions: [
                     const ReaderFullscreenButton(color: Colors.white),
                     IconButton(
@@ -102,8 +137,8 @@ class _ComicReaderPageState extends ConsumerState<ComicReaderPage> {
                 ),
               ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
@@ -177,6 +212,7 @@ class _ComicPageViewState extends ConsumerState<_ComicPageView> {
     _readyPages.clear();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
+      _resetZoom();
       if (widget.preferences.mode == ComicReadingMode.vertical) {
         unawaited(_goToVerticalPage(_currentPage, animate: false));
       } else {
@@ -209,36 +245,27 @@ class _ComicPageViewState extends ConsumerState<_ComicPageView> {
     return Stack(
       children: [
         Positioned.fill(
-          child: GestureDetector(
+          child: ReaderTapRegion(
             key: const Key('comic-reader-stage-gesture'),
-            behavior: HitTestBehavior.opaque,
             onTap: widget.onToggleControls,
-            child: _ComicReaderStage(
-              desktop: widget.desktop,
-              vertical: vertical,
-              child: vertical
-                  ? reader
-                  : CallbackShortcuts(
-                      bindings: {
-                        const SingleActivator(
-                          LogicalKeyboardKey.arrowLeft,
-                        ): () => unawaited(
-                          rightToLeft ? _goToNext() : _goToPrevious(),
-                        ),
-                        const SingleActivator(
-                          LogicalKeyboardKey.arrowRight,
-                        ): () => unawaited(
-                          rightToLeft ? _goToPrevious() : _goToNext(),
-                        ),
-                        const SingleActivator(LogicalKeyboardKey.pageUp): () =>
-                            unawaited(_goToPrevious()),
-                        const SingleActivator(
-                          LogicalKeyboardKey.pageDown,
-                        ): () =>
-                            unawaited(_goToNext()),
-                      },
-                      child: Focus(autofocus: true, child: reader),
-                    ),
+            child: CallbackShortcuts(
+              bindings: {
+                const SingleActivator(LogicalKeyboardKey.arrowLeft): () =>
+                    unawaited(rightToLeft ? _goToNext() : _goToPrevious()),
+                const SingleActivator(LogicalKeyboardKey.arrowRight): () =>
+                    unawaited(rightToLeft ? _goToPrevious() : _goToNext()),
+                const SingleActivator(LogicalKeyboardKey.pageUp): () =>
+                    unawaited(_goToPrevious()),
+                const SingleActivator(LogicalKeyboardKey.pageDown): () =>
+                    unawaited(_goToNext()),
+              },
+              child: Focus(
+                autofocus: true,
+                child: _ComicReaderStage(
+                  desktop: widget.desktop,
+                  child: reader,
+                ),
+              ),
             ),
           ),
         ),
@@ -248,9 +275,8 @@ class _ComicPageViewState extends ConsumerState<_ComicPageView> {
             top: 0,
             bottom: 0,
             child: Center(
-              child: AnimatedOpacity(
-                opacity: widget.controlsVisible ? 1 : .3,
-                duration: const Duration(milliseconds: 250),
+              child: ReaderControlsVisibility(
+                visible: widget.controlsVisible,
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
@@ -278,9 +304,8 @@ class _ComicPageViewState extends ConsumerState<_ComicPageView> {
             top: 0,
             bottom: 0,
             child: Center(
-              child: AnimatedOpacity(
-                opacity: widget.controlsVisible ? 1 : .4,
-                duration: const Duration(milliseconds: 250),
+              child: ReaderControlsVisibility(
+                visible: widget.controlsVisible,
                 child: _ComicTurnButton(
                   key: const Key('comic-turn-left'),
                   icon: rightToLeft ? Icons.chevron_right : Icons.chevron_left,
@@ -299,9 +324,8 @@ class _ComicPageViewState extends ConsumerState<_ComicPageView> {
             top: 0,
             bottom: 0,
             child: Center(
-              child: AnimatedOpacity(
-                opacity: widget.controlsVisible ? 1 : .4,
-                duration: const Duration(milliseconds: 250),
+              child: ReaderControlsVisibility(
+                visible: widget.controlsVisible,
                 child: _ComicTurnButton(
                   key: const Key('comic-turn-right'),
                   icon: rightToLeft ? Icons.chevron_left : Icons.chevron_right,
@@ -316,27 +340,63 @@ class _ComicPageViewState extends ConsumerState<_ComicPageView> {
             ),
           ),
         ],
+        if (_zoomedPages.isNotEmpty)
+          Positioned(
+            right: 16,
+            bottom: widget.controlsVisible ? 110 : 24,
+            child: FilledButton.tonalIcon(
+              key: const Key('comic-reset-zoom'),
+              onPressed: _resetZoom,
+              icon: const Icon(Icons.center_focus_strong),
+              label: Text(AppLocalizations.of(context).resetZoom),
+            ),
+          ),
         Positioned(
           left: 0,
           right: 0,
           bottom: 0,
-          child: IgnorePointer(
-            ignoring: !widget.controlsVisible,
-            child: AnimatedOpacity(
-              key: const Key('comic-reader-progress-visibility'),
-              opacity: widget.controlsVisible ? 1 : 0,
-              duration: const Duration(milliseconds: 250),
-              child: _ComicPageControls(
-                currentPage: _currentPage,
-                pageCount: pageCount,
-                onPageSelected: _goToPage,
-                doublePage: widget.preferences.usesDoublePage,
-                rightToLeft: rightToLeft,
-              ),
+          child: ReaderControlsVisibility(
+            visible: widget.controlsVisible,
+            visibilityKey: const Key('comic-reader-progress-visibility'),
+            child: _ComicPageControls(
+              currentPage: _currentPage,
+              pageCount: pageCount,
+              onPageSelected: _goToPage,
+              doublePage: widget.preferences.usesDoublePage,
+              rightToLeft: rightToLeft,
             ),
           ),
         ),
       ],
+    );
+  }
+
+  void _resetZoom() {
+    for (final key in _imageKeys.values) {
+      key.currentState?._resetZoom();
+    }
+  }
+
+  final _imageKeys = <int, GlobalKey<_ComicImageState>>{};
+
+  void _showContents() {
+    showReaderPanel(
+      context,
+      desktopKey: const Key('comic-reader-desktop-contents'),
+      panel: ReaderPanel.contents,
+      child: ReaderContentsPanel(
+        itemCount: widget.session.document.pages.length,
+        itemBuilder: (context, index) => ListTile(
+          key: Key('comic-toc-$index'),
+          selected: index == _currentPage,
+          leading: Text('${index + 1}'),
+          title: Text(widget.session.document.pages[index].name),
+          onTap: () {
+            Navigator.of(context).pop();
+            unawaited(_goToPage(index));
+          },
+        ),
+      ),
     );
   }
 
@@ -461,6 +521,7 @@ class _ComicPageViewState extends ConsumerState<_ComicPageView> {
           first,
           widget.preferences.mode,
           widget.preferences.doublePage,
+          widget.preferences.background,
           widget.curlDecoder,
         ),
         rtl: widget.preferences.mode == ComicReadingMode.rightToLeft,
@@ -496,6 +557,7 @@ class _ComicPageViewState extends ConsumerState<_ComicPageView> {
             RepaintBoundary(
               key: _frameKey,
               child: _ComicPageSpread(
+                imageKeys: _imageKeys,
                 session: widget.session,
                 firstPage: first,
                 doublePage: widget.preferences.usesDoublePage,
@@ -598,6 +660,18 @@ class _ComicPageViewState extends ConsumerState<_ComicPageView> {
           key: _verticalPageKeys.putIfAbsent(index, GlobalKey.new),
           session: widget.session,
           pageIndex: index,
+          imageKey: _imageKeys.putIfAbsent(
+            index,
+            () => GlobalKey<_ComicImageState>(),
+          ),
+          gap: widget.preferences.pageGap,
+          onZoomChanged: (zoomed) => setState(() {
+            if (zoomed) {
+              _zoomedPages.add(index);
+            } else {
+              _zoomedPages.remove(index);
+            }
+          }),
         ),
       ),
     );
@@ -870,13 +944,9 @@ class _ComicPageControls extends StatelessWidget {
 }
 
 class _ComicReaderStage extends StatelessWidget {
-  const _ComicReaderStage({
-    required this.desktop,
-    required this.vertical,
-    required this.child,
-  });
+  const _ComicReaderStage({required this.desktop, required this.child});
+
   final bool desktop;
-  final bool vertical;
   final Widget child;
 
   @override
@@ -884,19 +954,7 @@ class _ComicReaderStage extends StatelessWidget {
     key: desktop
         ? const Key('comic-reader-desktop-stage')
         : const Key('comic-reader-compact-stage'),
-    child: Padding(
-      padding: vertical
-          ? const EdgeInsets.only(top: 64)
-          : const EdgeInsets.symmetric(horizontal: 56, vertical: 8),
-      child: Center(
-        child: ConstrainedBox(
-          constraints: BoxConstraints(
-            maxWidth: vertical ? 800 : double.infinity,
-          ),
-          child: child,
-        ),
-      ),
-    ),
+    child: child,
   );
 }
 
@@ -909,8 +967,10 @@ class _ComicPageSpread extends StatelessWidget {
     this.readPage,
     this.onPageReady,
     this.onZoomChanged,
+    required this.imageKeys,
   });
 
+  final Map<int, GlobalKey<_ComicImageState>> imageKeys;
   final ComicReaderSession session;
   final int firstPage;
   final bool doublePage;
@@ -939,7 +999,7 @@ class _ComicPageSpread extends StatelessWidget {
   }
 
   Widget _image(int page) => _ComicImage(
-    key: ValueKey((page, doublePage, rightToLeft)),
+    key: imageKeys.putIfAbsent(page, () => GlobalKey<_ComicImageState>()),
     session: session,
     pageIndex: page,
     readPage: readPage,
@@ -953,15 +1013,27 @@ class _VerticalComicPage extends StatelessWidget {
     super.key,
     required this.session,
     required this.pageIndex,
+    required this.imageKey,
+    required this.gap,
+    required this.onZoomChanged,
   });
 
   final ComicReaderSession session;
   final int pageIndex;
+  final GlobalKey<_ComicImageState> imageKey;
+  final double gap;
+  final ValueChanged<bool> onZoomChanged;
 
   @override
   Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.only(bottom: 8),
-    child: _ComicImage(session: session, pageIndex: pageIndex, fitWidth: true),
+    padding: EdgeInsets.only(bottom: gap),
+    child: _ComicImage(
+      key: imageKey,
+      session: session,
+      pageIndex: pageIndex,
+      fitWidth: true,
+      onZoomChanged: onZoomChanged,
+    ),
   );
 }
 
@@ -993,6 +1065,8 @@ class _ComicImageState extends State<_ComicImage> {
   final _transform = TransformationController();
   bool _zoomed = false, _readySent = false;
   int _imageGeneration = 0;
+
+  void _resetZoom() => _transform.value = Matrix4.identity();
 
   void _transformChanged() {
     final zoomed = _transform.value.getMaxScaleOnAxis() > 1.001;
@@ -1102,9 +1176,8 @@ Future<void> _showComicReadingSettings(
   WidgetRef ref, {
   required PublicationId publicationId,
 }) {
-  return showReaderSettingsSurface(
+  return showReaderPanel(
     context,
-    desktop: false,
     desktopKey: const Key('comic-reader-desktop-settings'),
     child: _ComicReadingSettingsPanel(ref: ref, publicationId: publicationId),
   );
@@ -1289,6 +1362,54 @@ class _ComicReadingSettingsPanelState
                 padding: EdgeInsets.symmetric(vertical: 24),
                 child: Divider(),
               ),
+              DropdownButtonFormField<ComicReaderBackground>(
+                initialValue: preferences.background,
+                decoration: InputDecoration(
+                  labelText: AppLocalizations.of(context).readerBackground,
+                ),
+                items: [
+                  for (final background in ComicReaderBackground.values)
+                    DropdownMenuItem(
+                      value: background,
+                      child: Text(switch (background) {
+                        ComicReaderBackground.black => AppLocalizations.of(
+                          context,
+                        ).readerBackgroundBlack,
+                        ComicReaderBackground.gray => AppLocalizations.of(
+                          context,
+                        ).readerBackgroundGray,
+                        ComicReaderBackground.sepia => AppLocalizations.of(
+                          context,
+                        ).readerBackgroundSepia,
+                      }),
+                    ),
+                ],
+                onChanged: (value) {
+                  if (value != null) {
+                    _update(preferences.copyWith(background: value));
+                  }
+                },
+              ),
+              const SizedBox(height: 20),
+              Text(AppLocalizations.of(context).readerPageGap),
+              Slider(
+                key: const Key('comic-page-gap'),
+                value: preferences.pageGap,
+                min: 0,
+                max: 32,
+                divisions: 16,
+                label: '${preferences.pageGap.round()}',
+                onChanged: vertical
+                    ? (value) => setState(
+                        () =>
+                            preferences = preferences.copyWith(pageGap: value),
+                      )
+                    : null,
+                onChangeEnd: vertical
+                    ? (value) => _update(preferences.copyWith(pageGap: value))
+                    : null,
+              ),
+              const SizedBox(height: 20),
               DropdownButtonFormField<ComicArchiveFileNameEncoding>(
                 key: ValueKey(fileNameEncoding),
                 initialValue: fileNameEncoding,

@@ -38,6 +38,13 @@ Future<ui.Image> decodeComicCurlImage(
   }
 }
 
+Color comicReaderBackgroundColor(ComicReaderBackground background) =>
+    switch (background) {
+      ComicReaderBackground.black => const Color(0xFF111111),
+      ComicReaderBackground.gray => const Color(0xFF353535),
+      ComicReaderBackground.sepia => const Color(0xFF554B3C),
+    };
+
 bool comicHasSpread(
   int firstPage,
   int count,
@@ -91,7 +98,7 @@ Future<CurlTurnPages> prepareComicCurlPages({
         (size.height * ratio).ceil() / ratio,
       ),
       Paint()
-        ..color = const Color(0xff111111)
+        ..color = comicReaderBackgroundColor(preferences.background)
         ..isAntiAlias = false,
     );
     try {

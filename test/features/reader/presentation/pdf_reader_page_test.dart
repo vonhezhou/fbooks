@@ -7,6 +7,9 @@ import 'package:fbooks/domain/publication/publication_asset.dart';
 import 'package:fbooks/domain/publication/publication_id.dart';
 import 'package:fbooks/domain/publication/publication_repository.dart';
 import 'package:fbooks/domain/reading/reading_progress.dart';
+import 'package:fbooks/domain/reading/pdf_reading_preferences.dart';
+import 'package:fbooks/domain/reading/reading_progress_repository.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:fbooks/features/reader/presentation/pdf_reader_page.dart';
 import 'package:fbooks/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
@@ -14,6 +17,118 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+  test(
+    'finds the visible PDF page in horizontal layouts with mixed page sizes',
+    () {
+      final page = mostVisiblePdfPage(
+        const Rect.fromLTWH(1400, 0, 7200, 5075),
+        const [
+          Rect.fromLTWH(8, 5000, 612, 792),
+          Rect.fromLTWH(628, 5000, 792, 612),
+          Rect.fromLTWH(1428, 8, 7200, 10800),
+        ],
+        currentPage: 1,
+      );
+      expect(page, 3);
+    },
+  );
+
+  test(
+    'keeps the current page when PDF visibility is equal or outside the pages',
+    () {
+      const pages = [
+        Rect.fromLTWH(0, 0, 100, 100),
+        Rect.fromLTWH(100, 0, 100, 100),
+      ];
+      expect(
+        mostVisiblePdfPage(
+          const Rect.fromLTWH(0, 0, 200, 100),
+          pages,
+          currentPage: 2,
+        ),
+        2,
+      );
+      expect(
+        mostVisiblePdfPage(
+          const Rect.fromLTWH(500, 500, 100, 100),
+          pages,
+          currentPage: 2,
+        ),
+        2,
+      );
+    },
+  );
+
+  setUp(() => SharedPreferences.setMockInitialValues({}));
+
+  for (final width in [390.0, 800.0, 1200.0]) {
+    testWidgets('PDF settings adapt to $width and persist preferences', (
+      tester,
+    ) async {
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = Size(width, 844);
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      final preferences = _PdfPreferencesRepository();
+      await tester.pumpWidget(
+        _app(_PublicationRepository(_publication()), preferences: preferences),
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.byTooltip('Reading settings'));
+      await tester.pumpAndSettle();
+      expect(
+        find.byType(BottomSheet),
+        width < 1200 ? findsOneWidget : findsNothing,
+      );
+      expect(
+        find.byKey(const Key('pdf-reader-desktop-settings')),
+        width >= 1200 ? findsOneWidget : findsNothing,
+      );
+      await tester.tap(find.byType(DropdownButtonFormField<PdfPageFit>));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Fit width').last);
+      await tester.pumpAndSettle();
+      expect(preferences.preferences.fit, PdfPageFit.width);
+      await tester.tap(find.byTooltip('Close settings'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byTooltip('Reading settings'));
+      await tester.pumpAndSettle();
+      expect(
+        tester
+            .widget<DropdownButtonFormField<PdfPageFit>>(
+              find.byType(DropdownButtonFormField<PdfPageFit>),
+            )
+            .initialValue,
+        PdfPageFit.width,
+      );
+      expect(tester.takeException(), isNull);
+    });
+  }
+
+  testWidgets(
+    'failed PDF preference writes allow a subsequent successful change',
+    (tester) async {
+      final preferences = _PdfPreferencesRepository()..fail = true;
+      await tester.pumpWidget(
+        _app(_PublicationRepository(_publication()), preferences: preferences),
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.byTooltip('Reading settings'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byType(DropdownButtonFormField<PdfPageFit>));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Fit width').last);
+      await tester.pumpAndSettle();
+      expect(preferences.preferences.fit, PdfPageFit.page);
+      preferences.fail = false;
+      await tester.tap(find.byType(DropdownButtonFormField<PdfPageFit>));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Fit width').last);
+      await tester.pumpAndSettle();
+      expect(preferences.preferences.fit, PdfPageFit.width);
+      expect(tester.takeException(), isNull);
+    },
+  );
   testWidgets(
     'waits for PDF progress and keeps unavailable-file controls usable',
     (tester) async {
@@ -90,9 +205,14 @@ Widget _app(
   _PublicationRepository repository, {
   Future<ReadingProgress?>? progress,
   bool dark = false,
+  _PdfPreferencesRepository? preferences,
 }) => ProviderScope(
   overrides: [
     publicationRepositoryProvider.overrideWithValue(repository),
+    pdfReadingPreferencesRepositoryProvider.overrideWithValue(
+      preferences ?? _PdfPreferencesRepository(),
+    ),
+    readingProgressRepositoryProvider.overrideWithValue(_ProgressRepository()),
     readingProgressProvider('pdf')
         .overrideWith((ref) => progress ?? Future.value(null)),
   ],
@@ -115,5 +235,21 @@ class _PublicationRepository extends Fake implements PublicationRepository {
     findCalls++;
     if (fail) throw StateError('Metadata unavailable');
     return publication;
+  }
+}
+
+class _ProgressRepository extends Fake implements ReadingProgressRepository {}
+
+class _PdfPreferencesRepository implements PdfReadingPreferencesRepository {
+  var preferences = const PdfReadingPreferences();
+  var fail = false;
+
+  @override
+  Future<PdfReadingPreferences> load() async => preferences;
+
+  @override
+  Future<void> save(PdfReadingPreferences value) async {
+    if (fail) throw StateError('Storage unavailable');
+    preferences = value;
   }
 }

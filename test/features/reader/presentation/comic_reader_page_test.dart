@@ -1,3 +1,4 @@
+import 'package:flutter/gestures.dart';
 import 'package:fbooks/features/reader/presentation/page_curl/curl_painter.dart';
 
 import 'dart:ui' as ui;
@@ -31,6 +32,91 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+  for (final size in [
+    const Size(390, 844),
+    const Size(800, 1000),
+    const Size(1200, 820),
+  ]) {
+    testWidgets(
+      'starts with hidden controls and opens page contents at $size',
+      (tester) async {
+        await _setWindow(tester, size);
+        final progress = _ReadingProgressRepository();
+        await _pumpReader(tester, showControls: false, progress: progress);
+        expect(
+          tester
+              .widget<AnimatedOpacity>(
+                find.byKey(const Key('comic-reader-toolbar-visibility')),
+              )
+              .opacity,
+          0,
+        );
+        expect(
+          find.byKey(const Key('comic-turn-right')).hitTestable(),
+          findsNothing,
+        );
+        await tester.tapAt(
+          tester.getCenter(find.byKey(const Key('comic-reader-stage-gesture'))),
+        );
+        await tester.pumpAndSettle();
+        await tester.tap(find.byTooltip('Table of contents'));
+        await tester.pumpAndSettle();
+        expect(find.text('3.png'), findsOneWidget);
+        await tester.tap(find.byKey(const Key('comic-toc-2')));
+        await tester.pumpAndSettle();
+        expect(find.text('3 / 3'), findsOneWidget);
+        expect((progress.saved.last.locator as ComicPageLocator).pageIndex, 2);
+        expect(tester.takeException(), isNull);
+      },
+    );
+  }
+
+  testWidgets('resets a zoomed comic with the quick action and Ctrl+0', (
+    tester,
+  ) async {
+    await _setWindow(tester, const Size(1200, 820));
+    final session = _CountingComicReaderSession();
+    await _pumpReader(tester, session: session, showControls: false);
+    final viewer = tester.widget<InteractiveViewer>(
+      find.byType(InteractiveViewer),
+    );
+    final transform = viewer.transformationController!;
+    final reads = session.readCalls;
+    await tester.sendKeyDownEvent(LogicalKeyboardKey.controlLeft);
+    await tester.sendEventToBinding(
+      PointerScrollEvent(
+        kind: PointerDeviceKind.mouse,
+        position: tester.getCenter(find.byType(InteractiveViewer)),
+        scrollDelta: const Offset(0, -200),
+      ),
+    );
+    await tester.sendKeyUpEvent(LogicalKeyboardKey.controlLeft);
+    await tester.pumpAndSettle();
+    expect(transform.value.getMaxScaleOnAxis(), greaterThan(1));
+    expect(find.byKey(const Key('comic-reset-zoom')), findsOneWidget);
+    expect(
+      tester.widget<PageCurlViewport>(find.byType(PageCurlViewport)).enabled,
+      isFalse,
+    );
+    await tester.tap(find.byKey(const Key('comic-reset-zoom')));
+    await tester.pumpAndSettle();
+    expect(transform.value.getMaxScaleOnAxis(), 1);
+    expect(find.byKey(const Key('comic-reset-zoom')), findsNothing);
+    expect(
+      tester.widget<PageCurlViewport>(find.byType(PageCurlViewport)).enabled,
+      isTrue,
+    );
+    transform.value = Matrix4.diagonal3Values(3, 3, 1);
+    await tester.pumpAndSettle();
+    await tester.sendKeyDownEvent(LogicalKeyboardKey.controlLeft);
+    await tester.sendKeyEvent(LogicalKeyboardKey.digit0);
+    await tester.sendKeyUpEvent(LogicalKeyboardKey.controlLeft);
+    await tester.pumpAndSettle();
+    expect(transform.value.getMaxScaleOnAxis(), 1);
+    expect(session.readCalls, reads);
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets(
     'failed page preparation stays on source and retries without a stale commit',
     (tester) async {
@@ -65,6 +151,7 @@ void main() {
       );
       await _pumpReader(
         tester,
+        showControls: false,
         session: const _ManyComicReaderSession(),
         progress: progress,
         preferences: _ComicReadingPreferencesRepository(
@@ -115,6 +202,7 @@ void main() {
       final progress = _ReadingProgressRepository();
       await _pumpReader(
         tester,
+        showControls: false,
         progress: progress,
         preferences: _ComicReadingPreferencesRepository(
           ComicReadingPreferences(
@@ -240,10 +328,10 @@ void main() {
       await tester.tap(find.byTooltip('Reading settings'));
       await tester.pumpAndSettle();
 
-      expect(find.byType(BottomSheet), findsOneWidget);
+      expect(find.byType(BottomSheet), findsNothing);
       expect(
         find.byKey(const Key('comic-reader-desktop-settings')),
-        findsNothing,
+        findsOneWidget,
       );
       final surface = tester.widget<Material>(
         find.byKey(const Key('comic-reading-settings-surface')),
@@ -517,6 +605,7 @@ Future<void> _pumpReader(
   _ArchiveEncodingRepository? encoding,
   _ReadingProgressRepository? progress,
   _BookCollectionRepository? collections,
+  bool showControls = true,
 }) async {
   const publication = Publication(
     id: 'bobby',
@@ -562,6 +651,12 @@ Future<void> _pumpReader(
     ),
   );
   await tester.pumpAndSettle();
+  if (showControls && openError == null && session.document.pages.isNotEmpty) {
+    await tester.tapAt(
+      tester.getCenter(find.byKey(const Key('comic-reader-stage-gesture'))),
+    );
+    await tester.pumpAndSettle();
+  }
 }
 
 class _PublicationRepository implements PublicationRepository {

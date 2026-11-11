@@ -191,5 +191,19 @@
   "expandCollections": "展开书单",
   "importSummary": "已添加 {imported} 项，{duplicates} 项已在书库中，{unsupported} 项不受支持。",
   "unableToAddPublications": "无法添加出版物：{error}",
-  "connectOpds": "连接 OPDS"
+  "connectOpds": "连接 OPDS",
+  "resetZoom": "重置缩放",
+  "readerBackground": "阅读背景",
+  "readerBackgroundBlack": "黑色",
+  "readerBackgroundGray": "灰色",
+  "readerBackgroundSepia": "护眼棕色",
+  "readerPageGap": "页间距",
+  "pdfFit": "页面适配",
+  "pdfFitPage": "适合页面",
+  "pdfFitWidth": "适合宽度",
+  "pdfScrollDirection": "滚动方向",
+  "pdfVerticalScroll": "纵向",
+  "pdfHorizontalScroll": "横向",
+  "pdfPageShadow": "页面阴影",
+  "pdfInvertColors": "反转页面颜色"
 }
