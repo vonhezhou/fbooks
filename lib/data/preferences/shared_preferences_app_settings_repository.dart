@@ -16,13 +16,27 @@ class SharedPreferencesAppSettingsRepository implements AppSettingsRepository {
         .where((mode) => mode.name == stored)
         .firstOrNull;
     final localeCode = preferences.getString(_localeKey);
+    final localeParts = localeCode?.split('-');
+    final locale = localeParts == null
+        ? null
+        : Locale.fromSubtags(
+            languageCode: localeParts.first,
+            scriptCode: localeParts
+                .skip(1)
+                .where((part) => part.length == 4)
+                .firstOrNull,
+            countryCode: localeParts
+                .skip(1)
+                .where((part) => part.length == 2 || part.length == 3)
+                .firstOrNull,
+          );
     final storedLogLevel = preferences.getString(_logLevelKey);
     final logLevel = AppLogLevel.values
         .where((level) => level.name == storedLogLevel)
         .firstOrNull;
     return AppSettings(
       themeMode: themeMode ?? ThemeMode.system,
-      locale: localeCode == null ? null : Locale(localeCode),
+      locale: locale,
       logLevel: logLevel ?? AppLogLevel.info,
     );
   }
@@ -34,7 +48,7 @@ class SharedPreferencesAppSettingsRepository implements AppSettingsRepository {
     if (settings.locale == null) {
       await preferences.remove(_localeKey);
     } else {
-      await preferences.setString(_localeKey, settings.locale!.languageCode);
+      await preferences.setString(_localeKey, settings.locale!.toLanguageTag());
     }
     await preferences.setString(_logLevelKey, settings.logLevel.name);
   }

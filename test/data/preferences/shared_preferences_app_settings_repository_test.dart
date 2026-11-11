@@ -15,6 +15,24 @@ void main() {
       expect(settings.logLevel, AppLogLevel.info);
     });
 
+    test(
+      'round trips region and script language tags and system default',
+      () async {
+        SharedPreferences.setMockInitialValues({'app.locale': 'zh'});
+        final repository = SharedPreferencesAppSettingsRepository();
+        expect((await repository.load()).locale, const Locale('zh'));
+        const locale = Locale.fromSubtags(
+          languageCode: 'zh',
+          scriptCode: 'Hant',
+          countryCode: 'TW',
+        );
+        await repository.save(const AppSettings(locale: locale));
+        expect((await repository.load()).locale, locale);
+        await repository.save(const AppSettings());
+        expect((await repository.load()).locale, isNull);
+      },
+    );
+
     test('persists the selected log level with other app settings', () async {
       SharedPreferences.setMockInitialValues({});
       final repository = SharedPreferencesAppSettingsRepository();

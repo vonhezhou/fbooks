@@ -14,10 +14,6 @@ class SettingsPage extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final settings = ref.watch(appSettingsProvider);
-    final books =
-        ref.watch(libraryPublicationsProvider).asData?.value.length ?? 0;
-    final collections =
-        ref.watch(bookCollectionsProvider).asData?.value.length ?? 0;
     final logDirectory = ref.watch(appLogDirectoryProvider);
     return ListView(
       padding: EdgeInsets.symmetric(
@@ -51,34 +47,6 @@ class SettingsPage extends ConsumerWidget {
                 _LanguageSelector(settings: value),
               ],
             ),
-          ),
-        ),
-        const SizedBox(height: 16),
-        _SettingsSection(
-          title: l10n.library,
-          child: Column(
-            children: [
-              ListTile(
-                leading: const Icon(Icons.menu_book_outlined),
-                title: Text(l10n.localLibrary),
-                subtitle: Text(l10n.booksCount(books)),
-              ),
-              const Divider(height: 1),
-              ListTile(
-                leading: const Icon(Icons.collections_bookmark_outlined),
-                title: Text(l10n.collections),
-                subtitle: Text(l10n.collectionsCount(collections)),
-              ),
-            ],
-          ),
-        ),
-        const SizedBox(height: 16),
-        _SettingsSection(
-          title: l10n.reading,
-          child: ListTile(
-            leading: const Icon(Icons.tune_outlined),
-            title: Text(l10n.comicReadingMode),
-            subtitle: Text(l10n.comicReadingModeDescription),
           ),
         ),
         const SizedBox(height: 16),
@@ -267,49 +235,49 @@ class _LanguageSelector extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
-    final selected = switch (settings.locale?.languageCode) {
-      'en' => 'en',
-      'zh' => 'zh',
-      _ => 'system',
+    final locales = <Locale?>[null, ...AppLocalizations.supportedLocales];
+    String label(Locale? locale) => switch (locale?.toLanguageTag()) {
+      null => l10n.languageSystem,
+      'en' => l10n.languageEnglish,
+      'zh' => l10n.languageChineseSimplified,
+      _ => locale!.toLanguageTag(),
     };
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 16),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(l10n.language, style: Theme.of(context).textTheme.titleSmall),
-          const SizedBox(height: 6),
-          Text(l10n.languageDescription),
-          const SizedBox(height: 16),
-          SegmentedButton<String>(
-            segments: [
-              ButtonSegment(
-                value: 'system',
-                icon: const Icon(Icons.language_outlined),
-                label: Text(l10n.languageSystem),
-              ),
-              ButtonSegment(value: 'en', label: Text(l10n.languageEnglish)),
-              ButtonSegment(
-                value: 'zh',
-                label: Text(l10n.languageChineseSimplified),
-              ),
+    return ListTile(
+      leading: const Icon(Icons.language_outlined),
+      title: Text(l10n.language),
+      subtitle: Text(label(settings.locale)),
+      trailing: const Icon(Icons.chevron_right),
+      onTap: () async {
+        await showDialog<void>(
+          context: context,
+          builder: (context) => SimpleDialog(
+            title: Text(l10n.language),
+            children: [
+              for (final locale in locales)
+                SimpleDialogOption(
+                  onPressed: () async {
+                    await ref
+                        .read(appSettingsRepositoryProvider)
+                        .save(
+                          settings.copyWith(
+                            locale: locale,
+                            clearLocale: locale == null,
+                          ),
+                        );
+                    ref.invalidate(appSettingsProvider);
+                    if (context.mounted) Navigator.of(context).pop();
+                  },
+                  child: ListTile(
+                    title: Text(label(locale)),
+                    trailing: settings.locale == locale
+                        ? const Icon(Icons.check)
+                        : null,
+                  ),
+                ),
             ],
-            selected: {selected},
-            onSelectionChanged: (codes) async {
-              final code = codes.single;
-              await ref
-                  .read(appSettingsRepositoryProvider)
-                  .save(
-                    settings.copyWith(
-                      locale: code == 'system' ? null : Locale(code),
-                      clearLocale: code == 'system',
-                    ),
-                  );
-              ref.invalidate(appSettingsProvider);
-            },
           ),
-        ],
-      ),
+        );
+      },
     );
   }
 }
