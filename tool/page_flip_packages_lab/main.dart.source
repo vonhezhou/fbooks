@@ -1,0 +1,629 @@
+import 'dart:async';
+import 'dart:math' as math;
+import 'dart:ui' as ui;
+
+import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:flutter_page_curl/flutter_page_curl.dart' as curl;
+import 'package:flutter_realistic_flipbook/flutter_realistic_flipbook.dart'
+    as book;
+import 'package:real_page_flip/real_page_flip.dart' as flip;
+
+import '__PAGE_KIND_URI__';
+import '__REAL_SOURCE_URI__';
+
+void main() {
+  WidgetsFlutterBinding.ensureInitialized();
+  runApp(const FlipPackagesApp());
+}
+
+const flipbookPatched = bool.fromEnvironment('FLIPBOOK_PATCHED');
+
+enum FlipPackage {
+  pageCurl('flutter_page_curl', '0.1.0', 'GPU 圆柱卷曲 · 从左右边缘拖动；按钮直接换页'),
+  realFlip('real_page_flip', '3.2.0', '纹理网格与裁剪 · 拖动、点击页边或使用翻页按钮'),
+  flipbook('flutter_realistic_flipbook', '0.1.4', '透视条带 · 单页卷曲，关闭单双面交替滑动');
+
+  const FlipPackage(this.label, this.version, this.hint);
+  final String label;
+  final String version;
+  final String hint;
+}
+
+class FlipPackagesApp extends StatelessWidget {
+  const FlipPackagesApp({super.key});
+
+  @override
+  Widget build(BuildContext context) => MaterialApp(
+    title: '纸张翻页 · 三包对比',
+    debugShowCheckedModeBanner: false,
+    locale: const Locale('zh'),
+    supportedLocales: const [Locale('zh'), Locale('en')],
+    localizationsDelegates: GlobalMaterialLocalizations.delegates,
+    theme: ThemeData(
+      colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xff496157)),
+      scaffoldBackgroundColor: const Color(0xffeeefeb),
+      useMaterial3: true,
+    ),
+    home: const PackageLab(),
+  );
+}
+
+class PackageLab extends StatefulWidget {
+  const PackageLab({super.key});
+
+  @override
+  State<PackageLab> createState() => PackageLabState();
+}
+
+class PackageLabState extends State<PackageLab> {
+  final source = RealPageSource();
+  final _previewKey = GlobalKey<_PackageViewState>();
+  final _jump = TextEditingController(text: '1');
+  FlipPackage selectedPackage = FlipPackage.realFlip;
+  PageKind selectedKind = PageKind.comic;
+  List<MemoryImage> _pages = [];
+  int _start = 0;
+  int currentPage = 0;
+  int _initialPage = 0;
+  int _revision = 0;
+  int _prepared = 0;
+  bool loading = false;
+  bool turning = false;
+  bool _disposed = false;
+  String? error;
+  Size _requestedSize = Size.zero;
+  Size _preparedSize = Size.zero;
+  Size? _queuedSize;
+  Timer? _resizeTimer;
+  double _durationMs = 650;
+  double _prepareMs = 0;
+  static const windowSize = 8;
+
+  int get totalPages => source.pageCount;
+  bool get ready => !loading && error == null && _pages.isNotEmpty;
+  bool get _controlsEnabled => ready && !turning;
+
+  @override
+  void dispose() {
+    _disposed = true;
+    _resizeTimer?.cancel();
+    _jump.dispose();
+    for (final image in _pages) {
+      unawaited(image.evict());
+    }
+    // 读取期间关闭窗口时，由读取流程在 finally 中关闭会话。
+    if (!loading) unawaited(source.closeSession().whenComplete(source.dispose));
+    super.dispose();
+  }
+
+  void selectPackage(FlipPackage value) {
+    if (!_controlsEnabled || value == selectedPackage) return;
+    setState(() {
+      selectedPackage = value;
+      _initialPage = currentPage - _start;
+      _revision++;
+    });
+  }
+
+  Future<void> selectKind(PageKind value) async {
+    if (loading || turning || value == selectedKind) return;
+    selectedKind = value;
+    await _prepare(_requestedSize, 0);
+  }
+
+  void _scheduleSize(Size size) {
+    if (size == _requestedSize) return;
+    _requestedSize = size;
+    _resizeTimer?.cancel();
+    _resizeTimer = Timer(const Duration(milliseconds: 300), () {
+      if (!mounted || size == _preparedSize) return;
+      if (loading || turning) {
+        _queuedSize = size;
+      } else {
+        unawaited(_prepare(size, currentPage));
+      }
+    });
+  }
+
+  Future<void> _prepare(Size size, int targetPage, {int? windowStart}) async {
+    if (loading || !mounted || size.isEmpty) return;
+    final oldPages = _pages;
+    setState(() {
+      loading = true;
+      error = null;
+      turning = false;
+      _prepared = 0;
+      _pages = [];
+    });
+    final watch = Stopwatch()..start();
+    final nextPages = <MemoryImage>[];
+    try {
+      // 先卸载旧渲染器，再释放它可能仍在采样的图片。
+      await WidgetsBinding.instance.endOfFrame;
+      for (final image in oldPages) {
+        await image.evict();
+      }
+      if (_disposed) return;
+      if (!source.has(selectedKind)) {
+        throw StateError('未提供测试文件；启动时需要 CURL_CBZ_PATH / EPUB_PATH / PDF_PATH');
+      }
+      await source.open(selectedKind, size);
+      if (!mounted) return;
+      if (source.pageCount == 0) throw StateError('这份文件没有可显示页面');
+      final target = targetPage.clamp(0, source.pageCount - 1);
+      final start = (windowStart ?? target).clamp(0, target);
+      final count = math.min(windowSize, source.pageCount - start);
+      final dpr = MediaQuery.devicePixelRatioOf(context).clamp(1.0, 2.0);
+      for (var i = 0; i < count; i++) {
+        if (_disposed) return;
+        final image = await source.load(start + i, dpr);
+        try {
+          final png = await image.toByteData(format: ui.ImageByteFormat.png);
+          if (png == null) throw StateError('无法准备页面图片');
+          final provider = MemoryImage(png.buffer.asUint8List());
+          nextPages.add(provider);
+          if (!mounted) return;
+          Object? decodeError;
+          await precacheImage(
+            provider,
+            context,
+            onError: (e, _) => decodeError = e,
+          );
+          if (decodeError != null) throw StateError('页面图片解码失败');
+        } finally {
+          image.dispose();
+        }
+        if (mounted) setState(() => _prepared = i + 1);
+      }
+      if (!mounted) return;
+      setState(() {
+        _pages = nextPages;
+        _start = start;
+        currentPage = target;
+        _initialPage = target - start;
+        _preparedSize = size;
+        _prepareMs = watch.elapsedMilliseconds.toDouble();
+        _revision++;
+        _jump.text = '${target + 1}';
+      });
+    } catch (e) {
+      for (final image in nextPages) {
+        await image.evict();
+      }
+      if (mounted) {
+        setState(() => error = '页面准备失败（${e.runtimeType}）。请检查输入后重试。');
+      }
+    } finally {
+      if (_disposed) {
+        for (final image in nextPages) {
+          await image.evict();
+        }
+        await source.closeSession();
+        source.dispose();
+      } else {
+        setState(() => loading = false);
+        _applyQueuedSize();
+      }
+    }
+  }
+
+  void _applyQueuedSize() {
+    final size = _queuedSize;
+    if (size == null || loading || turning) return;
+    _queuedSize = null;
+    if (size != _preparedSize) unawaited(_prepare(size, currentPage));
+  }
+
+  void _onPageChanged(int localPage) {
+    if (!mounted || loading) return;
+    setState(() {
+      currentPage = _start + localPage.clamp(0, _pages.length - 1);
+      _jump.text = '${currentPage + 1}';
+    });
+  }
+
+  void _onTurning(bool value) {
+    if (!mounted || turning == value) return;
+    setState(() => turning = value);
+    if (!value) _applyQueuedSize();
+  }
+
+  Future<void> navigate(bool forward) async {
+    if (!_controlsEnabled) return;
+    final next = currentPage + (forward ? 1 : -1);
+    if (next < 0 || next >= totalPages) return;
+    if (next < _start || next >= _start + _pages.length) {
+      await _prepare(
+        _requestedSize,
+        next,
+        windowStart: forward ? next : math.max(0, next - 7),
+      );
+    } else {
+      _previewKey.currentState?.navigate(forward);
+    }
+  }
+
+  void _jumpToInput() {
+    final value = int.tryParse(_jump.text);
+    if (value == null || value < 1 || value > totalPages) {
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text('请输入 1–$totalPages 之间的页码')));
+      return;
+    }
+    unawaited(_prepare(_requestedSize, value - 1));
+  }
+
+  @override
+  Widget build(BuildContext context) => RealPageHost(
+    source: source,
+    child: Scaffold(
+      body: SafeArea(
+        child: Column(
+          children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(20, 12, 20, 8),
+              child: Wrap(
+                spacing: 16,
+                runSpacing: 8,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                children: [
+                  const Text(
+                    '纸张翻页实验室',
+                    style: TextStyle(fontSize: 20, fontWeight: FontWeight.w600),
+                  ),
+                  DropdownButton<FlipPackage>(
+                    key: const ValueKey('package-selector'),
+                    value: selectedPackage,
+                    items: [
+                      for (final value in FlipPackage.values)
+                        DropdownMenuItem(
+                          value: value,
+                          child: Text(
+                            '${value.label}  ${value.version}'
+                            '${value == FlipPackage.flipbook && flipbookPatched ? ' · 本地修复' : ''}',
+                          ),
+                        ),
+                    ],
+                    onChanged: _controlsEnabled
+                        ? (value) => selectPackage(value!)
+                        : null,
+                  ),
+                  SegmentedButton<PageKind>(
+                    segments: const [
+                      ButtonSegment(value: PageKind.comic, label: Text('CBZ')),
+                      ButtonSegment(value: PageKind.text, label: Text('EPUB')),
+                      ButtonSegment(value: PageKind.pdf, label: Text('PDF')),
+                    ],
+                    selected: {selectedKind},
+                    onSelectionChanged: loading || turning
+                        ? null
+                        : (value) => selectKind(value.single),
+                  ),
+                ],
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 20),
+              child: Text(
+                selectedKind == PageKind.text
+                    ? 'EPUB · 选定正文章节内分页（非整书）'
+                    : selectedKind == PageKind.comic
+                    ? 'CBZ · 原文件页序'
+                    : 'PDF · 原文件页序',
+                style: const TextStyle(color: Color(0xff52615c)),
+              ),
+            ),
+            Expanded(
+              child: LayoutBuilder(
+                builder: (context, constraints) {
+                  final height = math.max(
+                    80.0,
+                    math.min(820.0, constraints.maxHeight - 24),
+                  );
+                  final width = math.max(
+                    60.0,
+                    math.min(constraints.maxWidth - 32, height * 0.72),
+                  );
+                  final size = Size(
+                    width.floorToDouble(),
+                    math.min(height, width / 0.72).floorToDouble(),
+                  );
+                  _scheduleSize(size);
+                  return Center(
+                    child: SizedBox.fromSize(
+                      size: size,
+                      child: RepaintBoundary(
+                        key: const ValueKey('paper-capture'),
+                        child: ColoredBox(
+                          color: Colors.white,
+                          child: loading || _pages.isEmpty
+                              ? Center(
+                                  child: error == null
+                                      ? Column(
+                                          mainAxisSize: MainAxisSize.min,
+                                          children: [
+                                            const CircularProgressIndicator(),
+                                            const SizedBox(height: 16),
+                                            Text(
+                                              '准备实书页面 $_prepared / 最多 $windowSize',
+                                            ),
+                                          ],
+                                        )
+                                      : Column(
+                                          mainAxisSize: MainAxisSize.min,
+                                          children: [
+                                            Padding(
+                                              padding: const EdgeInsets.all(16),
+                                              child: Text(error!),
+                                            ),
+                                            FilledButton(
+                                              onPressed: () =>
+                                                  _prepare(size, currentPage),
+                                              child: const Text('重试'),
+                                            ),
+                                          ],
+                                        ),
+                                )
+                              : _PackageView(
+                                  key: _previewKey,
+                                  identity: (selectedPackage, _revision),
+                                  selectedPackage: selectedPackage,
+                                  pages: _pages,
+                                  initialIndex: _initialPage,
+                                  duration: Duration(
+                                    milliseconds: _durationMs.round(),
+                                  ),
+                                  onPageChanged: _onPageChanged,
+                                  onTurning: _onTurning,
+                                ),
+                        ),
+                      ),
+                    ),
+                  );
+                },
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              child: Wrap(
+                alignment: WrapAlignment.center,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                spacing: 12,
+                runSpacing: 8,
+                children: [
+                  IconButton.filledTonal(
+                    key: const ValueKey('previous-page'),
+                    tooltip: '上一页',
+                    onPressed: _controlsEnabled && currentPage > 0
+                        ? () => navigate(false)
+                        : null,
+                    icon: const Icon(Icons.chevron_left),
+                  ),
+                  Text(
+                    ready ? '${currentPage + 1} / $totalPages' : '准备中',
+                    key: const ValueKey('page-indicator'),
+                  ),
+                  IconButton.filledTonal(
+                    key: const ValueKey('next-page'),
+                    tooltip: '下一页',
+                    onPressed: _controlsEnabled && currentPage + 1 < totalPages
+                        ? () => navigate(true)
+                        : null,
+                    icon: const Icon(Icons.chevron_right),
+                  ),
+                  SizedBox(
+                    width: 76,
+                    child: TextField(
+                      controller: _jump,
+                      enabled: _controlsEnabled,
+                      keyboardType: TextInputType.number,
+                      decoration: const InputDecoration(
+                        labelText: '页码',
+                        isDense: true,
+                        border: OutlineInputBorder(),
+                      ),
+                      onSubmitted: (_) => _jumpToInput(),
+                    ),
+                  ),
+                  OutlinedButton(
+                    onPressed: _controlsEnabled ? _jumpToInput : null,
+                    child: const Text('跳转'),
+                  ),
+                  const Text('动画'),
+                  SizedBox(
+                    width: 120,
+                    child: Slider(
+                      value: _durationMs,
+                      min: 300,
+                      max: 1800,
+                      divisions: 15,
+                      label: '${_durationMs.round()} ms',
+                      onChanged: _controlsEnabled
+                          ? (value) => setState(() => _durationMs = value)
+                          : null,
+                    ),
+                  ),
+                  Text('${_durationMs.round()} ms'),
+                  OutlinedButton(
+                    key: const ValueKey('reset-renderer'),
+                    onPressed: ready
+                        ? () => setState(() {
+                            turning = false;
+                            _initialPage = currentPage - _start;
+                            _revision++;
+                          })
+                        : null,
+                    child: const Text('重置翻页'),
+                  ),
+                ],
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 8, 16, 10),
+              child: Text(
+                '${selectedPackage.hint}\n'
+                '${ready ? '共用页面 ${_start + 1}–${_start + _pages.length}；准备 ${_prepareMs.round()} ms。' : ''}'
+                ' 单页、从左向右阅读；不写入书库或阅读进度。',
+                textAlign: TextAlign.center,
+                style: const TextStyle(fontSize: 12, color: Color(0xff52615c)),
+              ),
+            ),
+          ],
+        ),
+      ),
+    ),
+  );
+}
+
+class _PackageView extends StatefulWidget {
+  const _PackageView({
+    super.key,
+    required this.identity,
+    required this.selectedPackage,
+    required this.pages,
+    required this.initialIndex,
+    required this.duration,
+    required this.onPageChanged,
+    required this.onTurning,
+  });
+  final (FlipPackage, int) identity;
+  final FlipPackage selectedPackage;
+  final List<MemoryImage> pages;
+  final int initialIndex;
+  final Duration duration;
+  final ValueChanged<int> onPageChanged;
+  final ValueChanged<bool> onTurning;
+
+  @override
+  State<_PackageView> createState() => _PackageViewState();
+}
+
+class _PackageViewState extends State<_PackageView> {
+  late curl.PageCurlController _curl;
+  flip.PageFlipController _flip = flip.PageFlipController();
+  book.FlipbookController _book = book.FlipbookController();
+  late List<book.FlipbookPage> _bookPages;
+  late List<Widget> _curlPages;
+  int _lastCurlPage = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    _initialize();
+  }
+
+  void _initialize() {
+    _lastCurlPage = widget.initialIndex;
+    _curl = curl.PageCurlController(initialPage: widget.initialIndex)
+      ..addListener(_onCurl);
+    _flip = flip.PageFlipController();
+    _book = book.FlipbookController();
+    // flipbook 以列表身份判断内容是否改变；翻页回调引起重建时必须保持它。
+    _bookPages = [
+      for (final page in widget.pages) book.FlipbookPage(image: page),
+    ];
+    _curlPages = [for (var i = 0; i < widget.pages.length; i++) _page(i)];
+  }
+
+  @override
+  void didUpdateWidget(covariant _PackageView oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.identity != widget.identity) {
+      // 旧 Widget 会在本帧卸载；它的外部 controller 到帧末再释放。
+      final oldController = _curl..removeListener(_onCurl);
+      WidgetsBinding.instance.addPostFrameCallback(
+        (_) => oldController.dispose(),
+      );
+      _initialize();
+    }
+  }
+
+  void _onCurl() {
+    widget.onTurning(_curl.isCurling);
+    if (_curl.currentPage != _lastCurlPage) {
+      _lastCurlPage = _curl.currentPage;
+      widget.onPageChanged(_lastCurlPage);
+    }
+  }
+
+  void navigate(bool forward) {
+    switch (widget.selectedPackage) {
+      case FlipPackage.pageCurl:
+        forward ? _curl.nextPage() : _curl.previousPage();
+      case FlipPackage.realFlip:
+        forward ? _flip.nextPage() : _flip.previousPage();
+      case FlipPackage.flipbook:
+        forward ? _book.flipRight() : _book.flipLeft();
+    }
+  }
+
+  @override
+  void dispose() {
+    _curl.removeListener(_onCurl);
+    _curl.dispose();
+    super.dispose();
+  }
+
+  Widget _page(int index) => ColoredBox(
+    color: Colors.white,
+    child: Image(
+      image: widget.pages[index],
+      fit: BoxFit.fill,
+      gaplessPlayback: true,
+    ),
+  );
+
+  void _bookEnd(int page) {
+    widget.onPageChanged(page - 1);
+    widget.onTurning(false);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final key = ValueKey(widget.identity);
+    return switch (widget.selectedPackage) {
+      FlipPackage.pageCurl => curl.PageCurlView(
+        key: key,
+        controller: _curl,
+        animationDuration: widget.duration,
+        edgeZoneWidth: 0.3,
+        children: _curlPages,
+      ),
+      FlipPackage.realFlip => flip.PageFlipWidget(
+        key: key,
+        controller: _flip,
+        initialIndex: widget.initialIndex,
+        itemCount: widget.pages.length,
+        itemBuilder: (_, index) => _page(index),
+        config: flip.PageFlipConfig(
+          duration: widget.duration,
+          enableHaptics: false,
+          enableSound: false,
+          skipTapAnimation: false,
+          snapshotRefreshPolicy: flip.PageFlipSnapshotRefreshPolicy.whenDirty,
+          maxSnapshotPixelRatio: 2,
+        ),
+        onPageChanged: widget.onPageChanged,
+        onFlipStart: () => widget.onTurning(true),
+        onFlipEnd: () => widget.onTurning(false),
+      ),
+      FlipPackage.flipbook => book.RealisticFlipbook(
+        key: key,
+        controller: _book,
+        pages: _bookPages,
+        singlePage: true,
+        singlePageSpreadNavigation: false,
+        startPage: widget.initialIndex + 1,
+        flipDuration: widget.duration,
+        clickToZoom: false,
+        dragToScroll: false,
+        bookChrome: false,
+        onFlipLeftStart: (_) => widget.onTurning(true),
+        onFlipRightStart: (_) => widget.onTurning(true),
+        onFlipLeftEnd: _bookEnd,
+        onFlipRightEnd: _bookEnd,
+      ),
+    };
+  }
+}
