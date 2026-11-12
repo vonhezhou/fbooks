@@ -676,5 +676,15 @@
   "annotationExportFailed": "Could not export annotations. Please retry.",
   "allAnnotationColors": "All colors",
   "notesOnly": "With notes",
-  "noMatchingAnnotations": "No annotations match these filters"
+  "noMatchingAnnotations": "No annotations match these filters",
+  "readerFont": "Font",
+  "readerFallbackFont": "Fallback font for missing glyphs",
+  "readerFontSystem": "System default",
+  "readerFontSerif": "Serif",
+  "readerFontMono": "Monospaced",
+  "readerFontImport": "Import TTF / OTF",
+  "readerFontImportFailed": "Font import failed. Choose a valid TTF or OTF file up to 40 MiB and retry.",
+  "readerFontsRetry": "Could not load fonts. Tap to retry.",
+  "readerFontUnavailable": "Unavailable",
+  "readerFontFallbackNotice": "The selected font is unavailable. System fallback is being used."
 }

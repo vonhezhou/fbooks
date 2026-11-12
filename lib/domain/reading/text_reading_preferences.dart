@@ -7,6 +7,8 @@ enum TextReadingMode { paged, scroll, horizontal }
 class TextReadingPreferences {
   const TextReadingPreferences({
     this.fontSize = 18,
+    this.fontId = '',
+    this.fallbackFontId = '',
     this.mode = TextReadingMode.paged,
     this.doublePage = false,
     this.lineHeight = 1.7,
@@ -19,6 +21,8 @@ class TextReadingPreferences {
   final TextReadingMode mode;
   final bool doublePage;
   final double fontSize;
+  final String fontId;
+  final String fallbackFontId;
   final double lineHeight;
   final double horizontalPadding;
   final TextReadingAppearance appearance;
@@ -36,6 +40,8 @@ class TextReadingPreferences {
     ReadingMode? readingMode,
     bool? doublePage,
     double? fontSize,
+    String? fontId,
+    String? fallbackFontId,
     double? lineHeight,
     double? horizontalPadding,
     TextReadingAppearance? appearance,
@@ -50,6 +56,8 @@ class TextReadingPreferences {
             },
       doublePage: doublePage ?? this.doublePage,
       fontSize: fontSize ?? this.fontSize,
+      fontId: fontId ?? this.fontId,
+      fallbackFontId: fallbackFontId ?? this.fallbackFontId,
       lineHeight: lineHeight ?? this.lineHeight,
       horizontalPadding: horizontalPadding ?? this.horizontalPadding,
       appearance: appearance ?? this.appearance,

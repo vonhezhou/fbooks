@@ -1,5 +1,9 @@
 import '../../../support/memory_reading_annotations.dart';
 
+import 'package:fbooks/domain/reading/reader_font.dart';
+import 'package:fbooks/features/reader/presentation/reader_font_settings.dart';
+import 'package:flutter_html/flutter_html.dart';
+
 import 'package:fbooks/domain/reading/reading_annotation.dart';
 import 'package:flutter/rendering.dart';
 
@@ -43,6 +47,80 @@ import 'package:flutter_test/flutter_test.dart';
 import '../../../support/reader_settings_expectations.dart';
 
 void main() {
+  for (final html in [false, true]) {
+    testWidgets(
+      '${html ? 'EPUB' : 'TXT'} applies primary and CJK fallback fonts and keeps its anchor after change',
+      (tester) async {
+        final text = List.generate(
+          100,
+          (index) => 'Paragraph $index 中文阅读定位保持。 Some text for pagination.',
+        ).join('\n');
+        final document = FlowDocument(
+          publicationId: _publicationId,
+          chapters: [
+            FlowChapter(
+              index: 0,
+              title: 'Fonts',
+              text: text,
+              transitionalHtml: html
+                  ? '<p>${text.replaceAll('\n', '</p><p>')}</p>'
+                  : null,
+            ),
+          ],
+        );
+        final repository = _ReadingProgressRepository();
+        await tester.pumpWidget(
+          _readerApp(document, progressRepository: repository),
+        );
+        await tester.pumpAndSettle();
+        await _showReaderControls(tester);
+        tester
+            .widget<ReaderPageNavigation>(find.byType(ReaderPageNavigation))
+            .onPageSelected(3);
+        await tester.pumpAndSettle();
+        await tester.pump(const Duration(milliseconds: 500));
+        final before =
+            (repository.saved!.locator as TextOffsetLocator).textRange!.start;
+        expect(before, greaterThan(0));
+        await tapReaderAction(tester, 'Reading settings');
+        await tester.pumpAndSettle();
+        final settings = tester.widget<ReaderFontSettings>(
+          find.byType(ReaderFontSettings),
+        );
+        await settings.onChanged!(
+          settings.preferences.copyWith(fontId: 'serif', fallbackFontId: 'cjk'),
+        );
+        await tester.pumpAndSettle();
+        // 关闭设置后检查正文渲染所用的实际样式与恢复位置。
+        await tester.tap(find.byTooltip('Close settings'));
+        await tester.pumpAndSettle();
+        await tester.pump(const Duration(milliseconds: 500));
+        final after =
+            (repository.saved!.locator as TextOffsetLocator).textRange!.start;
+        expect(after, before);
+        if (html) {
+          final style = tester
+              .widgetList<Html>(find.byType(Html))
+              .first
+              .style['*']!;
+          expect(style.fontFamily, 'Times');
+          expect(style.fontFamilyFallback, ['CJK']);
+        } else {
+          final styles = tester
+              .widgetList<Text>(find.byType(Text))
+              .map((w) => w.textSpan)
+              .whereType<TextSpan>()
+              .expand((s) => s.children ?? <InlineSpan>[])
+              .map((s) => s.style)
+              .where((s) => s?.fontFamily == 'Times');
+          expect(styles, isNotEmpty);
+          expect(styles.first!.fontFamilyFallback, ['CJK']);
+        }
+        expect(tester.takeException(), isNull);
+      },
+    );
+  }
+
   testWidgets(
     'search result jumps across chapters and within the current chapter',
     (tester) async {
@@ -1811,6 +1889,13 @@ Widget _readerApp(
   ReadingAnnotationRepository? annotationRepository,
 }) => ProviderScope(
   overrides: [
+    readerFontsProvider.overrideWith(
+      (ref) async => const [
+        ReaderFont(id: '', name: '', family: null),
+        ReaderFont(id: 'serif', name: '', family: 'Times'),
+        ReaderFont(id: 'cjk', name: 'CJK', family: 'CJK'),
+      ],
+    ),
     readingAnnotationRepositoryProvider.overrideWithValue(
       annotationRepository ?? MemoryReadingAnnotations(),
     ),

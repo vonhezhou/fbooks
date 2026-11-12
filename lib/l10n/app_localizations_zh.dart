@@ -1444,4 +1444,35 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get noMatchingAnnotations => '没有符合筛选条件的批注';
+
+  @override
+  String get readerFont => '正文字体';
+
+  @override
+  String get readerFallbackFont => '缺字后备字体';
+
+  @override
+  String get readerFontSystem => '系统默认';
+
+  @override
+  String get readerFontSerif => '衬线字体';
+
+  @override
+  String get readerFontMono => '等宽字体';
+
+  @override
+  String get readerFontImport => '导入 TTF / OTF';
+
+  @override
+  String get readerFontImportFailed =>
+      '字体导入失败，请选择 40 MiB 以内的有效 TTF 或 OTF 文件后重试。';
+
+  @override
+  String get readerFontsRetry => '字体加载失败，点击重试';
+
+  @override
+  String get readerFontUnavailable => '不可用';
+
+  @override
+  String get readerFontFallbackNotice => '所选字体不可用，当前使用系统后备字体。';
 }

@@ -16,6 +16,8 @@ class SharedPreferencesTextReadingPreferencesRepository
     final storage = await SharedPreferences.getInstance();
     final appearanceName = storage.getString(_appearanceKey);
     return TextReadingPreferences(
+      fontId: storage.getString('text-font-id') ?? '',
+      fallbackFontId: storage.getString('text-fallback-font-id') ?? '',
       doublePage: storage.getBool(_doublePageKey) ?? false,
       mode: TextReadingMode.values.firstWhere(
         (mode) => mode.name == storage.getString(_modeKey),
@@ -34,6 +36,11 @@ class SharedPreferencesTextReadingPreferencesRepository
   @override
   Future<void> save(TextReadingPreferences preferences) async {
     final storage = await SharedPreferences.getInstance();
+    await storage.setString('text-font-id', preferences.fontId);
+    await storage.setString(
+      'text-fallback-font-id',
+      preferences.fallbackFontId,
+    );
     await storage.setBool(_doublePageKey, preferences.doublePage);
     await storage.setString(_modeKey, preferences.mode.name);
     await storage.setDouble(_fontSizeKey, preferences.fontSize);

@@ -647,5 +647,15 @@
   "annotationExportFailed": "批注导出失败，请重试",
   "allAnnotationColors": "全部颜色",
   "notesOnly": "仅有笔记",
-  "noMatchingAnnotations": "没有符合筛选条件的批注"
+  "noMatchingAnnotations": "没有符合筛选条件的批注",
+  "readerFont": "正文字体",
+  "readerFallbackFont": "缺字后备字体",
+  "readerFontSystem": "系统默认",
+  "readerFontSerif": "衬线字体",
+  "readerFontMono": "等宽字体",
+  "readerFontImport": "导入 TTF / OTF",
+  "readerFontImportFailed": "字体导入失败，请选择 40 MiB 以内的有效 TTF 或 OTF 文件后重试。",
+  "readerFontsRetry": "字体加载失败，点击重试",
+  "readerFontUnavailable": "不可用",
+  "readerFontFallbackNotice": "所选字体不可用，当前使用系统后备字体。"
 }

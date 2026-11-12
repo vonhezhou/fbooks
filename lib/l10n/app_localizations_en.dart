@@ -1505,4 +1505,36 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get noMatchingAnnotations => 'No annotations match these filters';
+
+  @override
+  String get readerFont => 'Font';
+
+  @override
+  String get readerFallbackFont => 'Fallback font for missing glyphs';
+
+  @override
+  String get readerFontSystem => 'System default';
+
+  @override
+  String get readerFontSerif => 'Serif';
+
+  @override
+  String get readerFontMono => 'Monospaced';
+
+  @override
+  String get readerFontImport => 'Import TTF / OTF';
+
+  @override
+  String get readerFontImportFailed =>
+      'Font import failed. Choose a valid TTF or OTF file up to 40 MiB and retry.';
+
+  @override
+  String get readerFontsRetry => 'Could not load fonts. Tap to retry.';
+
+  @override
+  String get readerFontUnavailable => 'Unavailable';
+
+  @override
+  String get readerFontFallbackNotice =>
+      'The selected font is unavailable. System fallback is being used.';
 }

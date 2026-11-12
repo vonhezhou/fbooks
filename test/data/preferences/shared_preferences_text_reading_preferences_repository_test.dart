@@ -35,6 +35,8 @@ void main() {
     final repository = SharedPreferencesTextReadingPreferencesRepository();
     const preferences = TextReadingPreferences(
       fontSize: 22,
+      fontId: 'custom',
+      fallbackFontId: 'cjk',
       doublePage: true,
       mode: TextReadingMode.scroll,
       lineHeight: 1.9,
@@ -46,6 +48,8 @@ void main() {
 
     final restored = await repository.load();
     expect(restored.fontSize, 22);
+    expect(restored.fontId, 'custom');
+    expect(restored.fallbackFontId, 'cjk');
     expect(restored.doublePage, isTrue);
     expect(restored.mode, TextReadingMode.scroll);
     expect(restored.lineHeight, 1.9);

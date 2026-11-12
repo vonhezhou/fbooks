@@ -1,6 +1,9 @@
 import 'dart:async';
 import 'dart:io';
 
+import 'package:fbooks/domain/reading/reader_font.dart';
+import 'package:fbooks/data/fonts/local_reader_font_repository.dart';
+
 import 'package:fbooks/application/reader/reading_annotation_export.dart';
 import 'package:fbooks/data/reader/file_picker_annotation_export_writer.dart';
 import 'package:fbooks/domain/reading/reading_annotation.dart';
@@ -624,4 +627,12 @@ final exportReadingAnnotationsProvider = Provider<ExportReadingAnnotations>(
     annotations: ref.watch(readingAnnotationRepositoryProvider),
     writer: ref.watch(annotationExportWriterProvider),
   ),
+);
+
+final readerFontRepositoryProvider = Provider<ReaderFontRepository>(
+  (ref) => LocalReaderFontRepository(),
+);
+
+final readerFontsProvider = FutureProvider<List<ReaderFont>>(
+  (ref) => ref.watch(readerFontRepositoryProvider).load(),
 );

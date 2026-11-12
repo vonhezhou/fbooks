@@ -1,4 +1,8 @@
 import 'dart:async';
+
+import 'package:fbooks/features/reader/presentation/reader_font_settings.dart';
+import 'package:fbooks/domain/reading/reader_font.dart';
+
 import 'dart:math' as math;
 import 'dart:typed_data';
 import 'dart:ui' as ui;
@@ -54,8 +58,14 @@ class FlowReaderPage extends ConsumerWidget {
       final preferences =
           ref.watch(textReadingPreferencesProvider).asData?.value ??
           TextReadingPreferences.defaults;
+      final fonts =
+          ref.watch(readerFontsProvider).asData?.value ?? const <ReaderFont>[];
       return Theme(
-        data: _textReaderTheme(preferences.appearance),
+        data: _textReaderTheme(
+          preferences.appearance,
+          preferences: preferences,
+          fonts: fonts,
+        ),
         child: Builder(
           builder: (context) {
             void showSettings() => _showTextReadingSettings(context, ref);
@@ -1333,6 +1343,11 @@ class _FlowChapterRendererState extends State<FlowChapterRenderer> {
                 // 出版物对子节点的 CSS 会覆盖 body 的继承值，阅读偏好
                 // 必须直接应用到每个元素，才能按当前字号和行高重新分页。
                 '*': Style(
+                  fontFamily: Theme.of(context).textTheme.bodyLarge?.fontFamily,
+                  fontFamilyFallback: Theme.of(context)
+                      .textTheme
+                      .bodyLarge
+                      ?.fontFamilyFallback,
                   color: _foregroundColor(widget.preferences.appearance),
                   fontSize: FontSize(widget.preferences.fontSize),
                   lineHeight: LineHeight(widget.preferences.lineHeight),
@@ -1578,6 +1593,10 @@ class _TextReadingSettingsPanelState extends State<_TextReadingSettingsPanel> {
           : null,
       timeSetting: const ReaderTimeSetting(),
       children: [
+        ReaderFontSettings(
+          preferences: preferences,
+          onChanged: _saving ? null : _update,
+        ),
         _TextPreferenceSlider(
           label: AppLocalizations.of(context).textSize,
           valueLabel: '${preferences.fontSize.round()} pt',
@@ -1659,11 +1678,32 @@ Color _backgroundColor(TextReadingAppearance appearance) =>
       TextReadingAppearance.sepia => const Color(0xFFF5F1E8),
     };
 
-ThemeData _textReaderTheme(TextReadingAppearance appearance) {
+ThemeData _textReaderTheme(
+  TextReadingAppearance appearance, {
+  TextReadingPreferences? preferences,
+  List<ReaderFont> fonts = const [],
+}) {
   final brightness = appearance == TextReadingAppearance.dark
       ? Brightness.dark
       : Brightness.light;
-  return buildFbooksTheme(brightness);
+  final theme = buildFbooksTheme(brightness);
+  String? family(String? id) => fonts
+      .where((font) => font.id == id && font.available)
+      .firstOrNull
+      ?.family;
+  final primary = family(preferences?.fontId);
+  final fallback = family(preferences?.fallbackFontId);
+  final text = theme.textTheme.apply(fontFamily: primary);
+  final fallbackFamilies = fallback == null ? null : [fallback];
+  return theme.copyWith(
+    textTheme: text.copyWith(
+      bodyLarge: text.bodyLarge?.copyWith(fontFamilyFallback: fallbackFamilies),
+      bodyMedium: text.bodyMedium?.copyWith(
+        fontFamilyFallback: fallbackFamilies,
+      ),
+      bodySmall: text.bodySmall?.copyWith(fontFamilyFallback: fallbackFamilies),
+    ),
+  );
 }
 
 Color _foregroundColor(TextReadingAppearance appearance) =>

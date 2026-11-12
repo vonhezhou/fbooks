@@ -97,6 +97,19 @@ presentation -> application -> domain <- data / infrastructure
 - macOS Debug/Profile 与 Release 开启用户选中文件读写沙盒权限，以支持
   `file_picker` 系统保存面板。写入范围由用户选择目标文件确定。
 
+## 阅读字体
+
+- TXT/EPUB 全局阅读偏好保存正文及缺字后备字体 ID，默认使用系统字体。平台衬线
+  与等宽选项映射到常见系统字体，缺失字形继续使用 Flutter 系统后备机制。
+- 本地 TTF/OTF 经系统文件选择后复制到应用支持目录，单文件上限 40 MiB。
+  校验 sfnt 表目录、必要字形表与边界，由 `FontLoader` 注册；内容 SHA-256
+  同时作为托管目录 ID 和运行时字体族名的一部分，原文件移动后仍可读取。
+- 字体与名称先写临时目录再发布，重复内容去重。重新导入支持修复托管文件；
+  加载时核对内容指纹，不可用记录保留身份，设置面板提示并使用系统后备。
+  字体加载与文件访问通过可替换的 `ReaderFontRepository` 装配。
+- 独立 CJK 设置当前采用缺字后备字体，正文已有字形优先显示。字体变化参与正文
+  样式与分页缓存身份，沿用稳定范围保持位置，正文修订和批注坐标版本保持为 1。
+
 ## Local diagnostics
 
 - The app records structured local diagnostics in the application-support

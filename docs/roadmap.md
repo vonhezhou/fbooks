@@ -52,6 +52,11 @@ active basic-reading milestone.
   macOS 原生保存面板取消已通过，保存确认及实际文件落盘仍待人工验收；移动端
   系统导出入口待真机验收。
 
+- [x] TXT/EPUB 正文字体、独立缺字后备与本地 TTF/OTF 托管导入，支持去重、
+  失败重试、损坏提示和重导入修复。静态分析及全量 715 项测试通过；macOS
+  真实字体注册、中英混排、换字体位置、重开与进程重启以及三尺寸设置检查通过。
+  系统文件选择确认、移动真机及 Windows/Linux 系统字体映射待验收。
+
 ## Product boundary
 
 Fbooks is a local-first reader for comics and ebooks.

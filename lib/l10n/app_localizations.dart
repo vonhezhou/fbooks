@@ -2749,6 +2749,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No annotations match these filters'**
   String get noMatchingAnnotations;
+
+  /// No description provided for @readerFont.
+  ///
+  /// In en, this message translates to:
+  /// **'Font'**
+  String get readerFont;
+
+  /// No description provided for @readerFallbackFont.
+  ///
+  /// In en, this message translates to:
+  /// **'Fallback font for missing glyphs'**
+  String get readerFallbackFont;
+
+  /// No description provided for @readerFontSystem.
+  ///
+  /// In en, this message translates to:
+  /// **'System default'**
+  String get readerFontSystem;
+
+  /// No description provided for @readerFontSerif.
+  ///
+  /// In en, this message translates to:
+  /// **'Serif'**
+  String get readerFontSerif;
+
+  /// No description provided for @readerFontMono.
+  ///
+  /// In en, this message translates to:
+  /// **'Monospaced'**
+  String get readerFontMono;
+
+  /// No description provided for @readerFontImport.
+  ///
+  /// In en, this message translates to:
+  /// **'Import TTF / OTF'**
+  String get readerFontImport;
+
+  /// No description provided for @readerFontImportFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Font import failed. Choose a valid TTF or OTF file up to 40 MiB and retry.'**
+  String get readerFontImportFailed;
+
+  /// No description provided for @readerFontsRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load fonts. Tap to retry.'**
+  String get readerFontsRetry;
+
+  /// No description provided for @readerFontUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Unavailable'**
+  String get readerFontUnavailable;
+
+  /// No description provided for @readerFontFallbackNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'The selected font is unavailable. System fallback is being used.'**
+  String get readerFontFallbackNotice;
 }
 
 class _AppLocalizationsDelegate
