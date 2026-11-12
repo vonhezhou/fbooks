@@ -2210,6 +2210,30 @@ abstract class AppLocalizations {
   /// **'Search'**
   String get searchTitle;
 
+  /// No description provided for @searchHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Search history'**
+  String get searchHistory;
+
+  /// No description provided for @clearSearchHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear search history'**
+  String get clearSearchHistory;
+
+  /// No description provided for @searchHistoryLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Search history could not be loaded. Please retry.'**
+  String get searchHistoryLoadFailed;
+
+  /// No description provided for @searchHistorySaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Search history could not be updated. Please retry.'**
+  String get searchHistorySaveFailed;
+
   /// No description provided for @searchScope.
   ///
   /// In en, this message translates to:

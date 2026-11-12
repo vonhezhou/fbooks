@@ -1171,6 +1171,18 @@ class AppLocalizationsZh extends AppLocalizations {
   String get searchTitle => '搜索';
 
   @override
+  String get searchHistory => '搜索历史';
+
+  @override
+  String get clearSearchHistory => '清除搜索历史';
+
+  @override
+  String get searchHistoryLoadFailed => '无法加载搜索历史，请重试。';
+
+  @override
+  String get searchHistorySaveFailed => '无法更新搜索历史，请重试。';
+
+  @override
   String get searchScope => '搜索范围';
 
   @override

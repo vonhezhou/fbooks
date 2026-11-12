@@ -69,6 +69,9 @@ void main() {
             searchScopeRepositoryProvider.overrideWithValue(
               MemorySearchScope(),
             ),
+            searchHistoryRepositoryProvider.overrideWithValue(
+              MemorySearchHistory(),
+            ),
           ],
           child: const FbooksApp(),
         ),

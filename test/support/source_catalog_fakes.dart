@@ -1,5 +1,6 @@
 import 'package:fbooks/application/mansou/mansou_client.dart';
 import 'package:fbooks/application/sources/search_scope_repository.dart';
+import 'package:fbooks/application/sources/search_history_repository.dart';
 import 'package:fbooks/application/sources/source_catalog.dart';
 import 'package:fbooks/domain/library/library_source.dart';
 import 'package:fbooks/domain/publication/publication_id.dart';
@@ -92,6 +93,30 @@ class MemorySearchScope implements SearchScopeRepository {
   @override
   Future<void> save(Set<String> sourceIds) async {
     scope = sourceIds;
+  }
+}
+
+class MemorySearchHistory implements SearchHistoryRepository {
+  List<String> queries = [];
+  bool failLoad = false;
+  bool failWrite = false;
+
+  @override
+  Future<List<String>> load() async {
+    if (failLoad) throw StateError('history unavailable');
+    return List.of(queries);
+  }
+
+  @override
+  Future<void> record(String query) async {
+    if (failWrite) throw StateError('history unavailable');
+    queries = {query, ...queries}.take(20).toList();
+  }
+
+  @override
+  Future<void> clear() async {
+    if (failWrite) throw StateError('history unavailable');
+    queries = [];
   }
 }
 

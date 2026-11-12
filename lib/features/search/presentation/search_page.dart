@@ -33,6 +33,8 @@ class _SearchPageState extends ConsumerState<SearchPage> {
   int _generation = 0;
   int _pending = 0;
   bool _stopped = false;
+  bool _showHistory = true;
+  bool _clearingHistory = false;
   final _loadingGroups = <String>{};
   final _failedCursors = <String, String?>{};
 
@@ -83,8 +85,8 @@ class _SearchPageState extends ConsumerState<SearchPage> {
     _loadingGroups.clear();
   }
 
-  void _search() {
-    final query = _query.text.trim();
+  void _search({bool recordHistory = true}) {
+    final query = recordHistory ? _query.text.trim() : _submitted;
     if (query.isEmpty) return;
     _stop();
     setState(() {
@@ -92,7 +94,9 @@ class _SearchPageState extends ConsumerState<SearchPage> {
       _groups.clear();
       _failedCursors.clear();
       _stopped = false;
+      _showHistory = false;
     });
+    if (recordHistory) unawaited(_recordHistory(query));
     final generation = _generation;
     for (final source in _sources().where(
       (source) =>
@@ -103,6 +107,31 @@ class _SearchPageState extends ConsumerState<SearchPage> {
       unawaited(_run(source, generation));
     }
   }
+
+  Future<void> _recordHistory(String query) async {
+    try {
+      await ref.read(searchHistoryProvider.notifier).record(query);
+    } catch (_) {
+      if (mounted) _historySaveFailed();
+    }
+  }
+
+  Future<void> _clearHistory() async {
+    setState(() => _clearingHistory = true);
+    try {
+      await ref.read(searchHistoryProvider.notifier).clear();
+    } catch (_) {
+      if (mounted) _historySaveFailed();
+    } finally {
+      if (mounted) setState(() => _clearingHistory = false);
+    }
+  }
+
+  void _historySaveFailed() => ScaffoldMessenger.of(context).showSnackBar(
+    SnackBar(
+      content: Text(AppLocalizations.of(context).searchHistorySaveFailed),
+    ),
+  );
 
   Future<void> _run(
     LibrarySource source,
@@ -381,7 +410,7 @@ class _SearchPageState extends ConsumerState<SearchPage> {
       }
     }
     if (!mounted) return;
-    if (_submitted.isNotEmpty) _search();
+    if (_submitted.isNotEmpty) _search(recordHistory: false);
   }
 
   @override
@@ -389,6 +418,7 @@ class _SearchPageState extends ConsumerState<SearchPage> {
     final l10n = AppLocalizations.of(context);
     final sources = ref.watch(librarySourcesProvider);
     final local = ref.watch(libraryPublicationsProvider);
+    final history = ref.watch(searchHistoryProvider);
     final keyword = _submitted.toLowerCase();
     final libraryResults =
         local.asData?.value
@@ -438,13 +468,33 @@ class _SearchPageState extends ConsumerState<SearchPage> {
                     child: TextField(
                       controller: _query,
                       onSubmitted: (_) => _search(),
+                      onChanged: (value) => setState(() {
+                        if (value.isEmpty) _showHistory = true;
+                      }),
                       decoration: InputDecoration(
                         hintText: l10n.searchPrompt,
                         prefixIcon: const Icon(Icons.search),
+                        suffixIcon: _query.text.isEmpty
+                            ? null
+                            : IconButton(
+                                tooltip: l10n.clearSearch,
+                                icon: const Icon(Icons.clear),
+                                onPressed: () => setState(() {
+                                  _query.clear();
+                                  _showHistory = true;
+                                }),
+                              ),
                       ),
                     ),
                   ),
                   const SizedBox(width: 8),
+                  IconButton(
+                    tooltip: l10n.searchHistory,
+                    onPressed: () => setState(() {
+                      _showHistory = !_showHistory;
+                    }),
+                    icon: const Icon(Icons.history),
+                  ),
                   IconButton.filled(
                     tooltip: l10n.searchSubmit,
                     onPressed: sources.isLoading && widget.source == null
@@ -484,7 +534,9 @@ class _SearchPageState extends ConsumerState<SearchPage> {
                           _type = type.$1;
                           _internal = null;
                         });
-                        if (_submitted.isNotEmpty) _search();
+                        if (_submitted.isNotEmpty) {
+                          _search(recordHistory: false);
+                        }
                       },
                     ),
                 ],
@@ -526,7 +578,9 @@ class _SearchPageState extends ConsumerState<SearchPage> {
                               : 'book';
                         }
                       });
-                      if (_submitted.isNotEmpty) _search();
+                      if (_submitted.isNotEmpty) {
+                        _search(recordHistory: false);
+                      }
                     },
                   ),
                   loading: () => const LinearProgressIndicator(),
@@ -547,8 +601,64 @@ class _SearchPageState extends ConsumerState<SearchPage> {
         ),
         if (_pending > 0) const LinearProgressIndicator(),
         Expanded(
-          child: _submitted.isEmpty
-              ? Center(child: Text(l10n.searchPrompt))
+          child: _submitted.isEmpty || _showHistory
+              ? history.when(
+                  data: (queries) => queries.isEmpty
+                      ? Center(child: Text(l10n.searchPrompt))
+                      : ListView(
+                          padding: EdgeInsets.symmetric(
+                            horizontal: pageHorizontalPadding(context),
+                            vertical: 12,
+                          ),
+                          children: [
+                            Row(
+                              children: [
+                                Expanded(
+                                  child: Text(
+                                    l10n.searchHistory,
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .titleMedium,
+                                  ),
+                                ),
+                                TextButton(
+                                  onPressed: _clearingHistory
+                                      ? null
+                                      : _clearHistory,
+                                  child: Text(l10n.clearSearchHistory),
+                                ),
+                              ],
+                            ),
+                            const SizedBox(height: 8),
+                            Wrap(
+                              spacing: 8,
+                              runSpacing: 8,
+                              children: [
+                                for (final query in queries)
+                                  ActionChip(
+                                    label: Text(
+                                      query,
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                    ),
+                                    onPressed: () {
+                                      _query.text = query;
+                                      _search();
+                                    },
+                                  ),
+                              ],
+                            ),
+                          ],
+                        ),
+                  loading: () =>
+                      const Center(child: CircularProgressIndicator()),
+                  error: (_, _) => Center(
+                    child: TextButton(
+                      onPressed: () => ref.invalidate(searchHistoryProvider),
+                      child: Text(l10n.searchHistoryLoadFailed),
+                    ),
+                  ),
+                )
               : ListView(
                   controller: _scroll,
                   padding: EdgeInsets.symmetric(

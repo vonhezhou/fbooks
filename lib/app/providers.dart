@@ -3,6 +3,8 @@ import 'dart:io';
 
 import 'package:fbooks/application/sources/source_catalog.dart';
 import 'package:fbooks/application/sources/search_scope_repository.dart';
+import 'package:fbooks/application/sources/search_history_repository.dart';
+import 'package:fbooks/data/sources/shared_preferences_search_history_repository.dart';
 import 'package:fbooks/data/sources/shared_preferences_search_scope_repository.dart';
 import 'package:fbooks/application/sources/catalog_library.dart';
 import 'package:fbooks/data/sources/http_mansou_catalog.dart';
@@ -141,6 +143,35 @@ final sourceCatalogProvider = Provider<SourceCatalog>(
 final searchScopeRepositoryProvider = Provider<SearchScopeRepository>(
   (ref) => SharedPreferencesSearchScopeRepository(),
 );
+
+final searchHistoryRepositoryProvider = Provider<SearchHistoryRepository>(
+  (ref) => SharedPreferencesSearchHistoryRepository(),
+);
+
+final searchHistoryProvider =
+    AsyncNotifierProvider<SearchHistoryController, List<String>>(
+      SearchHistoryController.new,
+    );
+
+class SearchHistoryController extends AsyncNotifier<List<String>> {
+  @override
+  Future<List<String>> build() =>
+      ref.watch(searchHistoryRepositoryProvider).load();
+
+  Future<void> record(String query) async {
+    final repository = ref.read(searchHistoryRepositoryProvider);
+    await repository.record(query);
+    final history = await repository.load();
+    if (ref.mounted) state = AsyncData(history);
+  }
+
+  Future<void> clear() async {
+    final repository = ref.read(searchHistoryRepositoryProvider);
+    await repository.clear();
+    final history = await repository.load();
+    if (ref.mounted) state = AsyncData(history);
+  }
+}
 
 final catalogLibraryProvider = Provider<CatalogLibrary>(
   (ref) => CatalogLibrary(

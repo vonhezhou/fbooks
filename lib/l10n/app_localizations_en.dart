@@ -1216,6 +1216,20 @@ class AppLocalizationsEn extends AppLocalizations {
   String get searchTitle => 'Search';
 
   @override
+  String get searchHistory => 'Search history';
+
+  @override
+  String get clearSearchHistory => 'Clear search history';
+
+  @override
+  String get searchHistoryLoadFailed =>
+      'Search history could not be loaded. Please retry.';
+
+  @override
+  String get searchHistorySaveFailed =>
+      'Search history could not be updated. Please retry.';
+
+  @override
   String get searchScope => 'Search scope';
 
   @override

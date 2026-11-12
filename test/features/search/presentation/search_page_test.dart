@@ -29,10 +29,12 @@ void main() {
   late MemoryMansouPublications publications;
   late FakeSourceCatalog catalog;
   late MemorySearchScope scope;
+  late MemorySearchHistory history;
   setUp(() {
     publications = MemoryMansouPublications();
     catalog = FakeSourceCatalog();
     scope = MemorySearchScope();
+    history = MemorySearchHistory();
   });
   tearDown(() => publications.close());
 
@@ -52,6 +54,7 @@ void main() {
           publicationRepositoryProvider.overrideWithValue(publications),
           sourceCatalogProvider.overrideWithValue(catalog),
           searchScopeRepositoryProvider.overrideWithValue(scope),
+          searchHistoryRepositoryProvider.overrideWithValue(history),
         ],
         child: RepaintBoundary(
           key: const Key('search-dialog-preview'),
@@ -77,6 +80,78 @@ void main() {
     await tester.testTextInput.receiveAction(TextInputAction.done);
     await tester.pump();
   }
+
+  testWidgets(
+    'history restores, repeats searches and clears persisted keywords',
+    (tester) async {
+      history.queries = ['旧关键词'];
+      await pump(tester);
+      await tester.tap(find.widgetWithText(ActionChip, '旧关键词'));
+      await tester.pumpAndSettle();
+      expect(catalog.requests.last.keyword, '旧关键词');
+      await submit(tester, ' 新关键词 ');
+      await tester.pumpAndSettle();
+      expect(history.queries, ['新关键词', '旧关键词']);
+      await tester.tap(find.byTooltip('搜索历史'));
+      await tester.pumpAndSettle();
+      expect(find.widgetWithText(ActionChip, '新关键词'), findsOneWidget);
+      await tester.tap(find.text('清除搜索历史'));
+      await tester.pumpAndSettle();
+      expect(history.queries, isEmpty);
+      expect(find.widgetWithText(ActionChip, '新关键词'), findsNothing);
+    },
+  );
+
+  testWidgets('clearing history can fail and retry without losing entries', (
+    tester,
+  ) async {
+    history.queries = ['保留的关键词'];
+    history.failWrite = true;
+    await pump(tester);
+    await tester.tap(find.text('清除搜索历史'));
+    await tester.pumpAndSettle();
+    expect(find.text('无法更新搜索历史，请重试。'), findsOneWidget);
+    expect(find.widgetWithText(ActionChip, '保留的关键词'), findsOneWidget);
+    history.failWrite = false;
+    await tester.tap(find.text('清除搜索历史'));
+    await tester.pumpAndSettle();
+    expect(history.queries, isEmpty);
+  });
+
+  testWidgets('history survives remount and filters keep the submitted query', (
+    tester,
+  ) async {
+    await pump(tester);
+    await submit(tester, '已提交');
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField), '还未提交');
+    await tester.tap(find.widgetWithText(ChoiceChip, '书籍'));
+    await tester.pumpAndSettle();
+    expect(catalog.requests.last.keyword, '已提交');
+    expect(history.queries, ['已提交']);
+    await tester.pumpWidget(const SizedBox());
+    await pump(tester);
+    expect(find.widgetWithText(ActionChip, '已提交'), findsOneWidget);
+    expect(find.widgetWithText(ActionChip, '还未提交'), findsNothing);
+  });
+
+  testWidgets('history load and save failures leave searching available', (
+    tester,
+  ) async {
+    history.failLoad = true;
+    await pump(tester);
+    expect(find.text('无法加载搜索历史，请重试。'), findsOneWidget);
+    history.failLoad = false;
+    history.queries = ['恢复的关键词'];
+    await tester.tap(find.text('无法加载搜索历史，请重试。'));
+    await tester.pumpAndSettle();
+    expect(find.widgetWithText(ActionChip, '恢复的关键词'), findsOneWidget);
+    history.failWrite = true;
+    await submit(tester, '仍可搜索');
+    await tester.pumpAndSettle();
+    expect(catalog.requests.last.keyword, '仍可搜索');
+    expect(find.text('无法更新搜索历史，请重试。'), findsOneWidget);
+  });
 
   for (final width in [390.0, 800.0, 1280.0]) {
     for (final brightness in Brightness.values) {
