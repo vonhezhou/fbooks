@@ -1,6 +1,12 @@
 import 'dart:async';
 import 'dart:io';
 
+import 'package:fbooks/application/mansou/mansou_client.dart';
+import 'package:fbooks/application/mansou/mansou_download_importer.dart';
+import 'package:fbooks/application/mansou/mansou_source_manager.dart';
+import 'package:fbooks/application/mansou/mansou_token_repository.dart';
+import 'package:fbooks/data/mansou/http_mansou_client.dart';
+import 'package:fbooks/data/mansou/secure_mansou_token_repository.dart';
 import 'package:fbooks/application/opds/opds_source_manager.dart';
 import 'package:fbooks/domain/library/library_source.dart';
 
@@ -95,6 +101,49 @@ final opdsSourceManagerProvider = Provider<OpdsSourceManager>((ref) {
     ref.watch(librarySourceRepositoryProvider),
     ref.watch(opdsCredentialsRepositoryProvider),
     ref.watch(publicationRepositoryProvider),
+  );
+});
+
+final mansouHttpClientProvider = Provider<http.Client>((ref) {
+  final client = http.Client();
+  ref.onDispose(client.close);
+  return client;
+});
+
+final mansouClientProvider = Provider<MansouClient>((ref) {
+  return HttpMansouClient(ref.watch(mansouHttpClientProvider));
+});
+
+final mansouTokenRepositoryProvider = Provider<MansouTokenRepository>((ref) {
+  return SecureMansouTokenRepository();
+});
+
+final mansouSourceManagerProvider = Provider<MansouSourceManager>((ref) {
+  return MansouSourceManager(
+    ref.watch(librarySourceRepositoryProvider),
+    ref.watch(mansouTokenRepositoryProvider),
+    ref.watch(publicationRepositoryProvider),
+  );
+});
+
+final mansouDownloadsProvider = FutureProvider.autoDispose
+    .family<List<MansouDownload>, LibrarySource>((ref, source) async {
+      final token = await ref
+          .watch(mansouTokenRepositoryProvider)
+          .load(source.id);
+      return ref
+          .watch(mansouClientProvider)
+          .listDownloads(source, token: token);
+    });
+
+final mansouDownloadImporterProvider = Provider<MansouDownloadImporter>((ref) {
+  return MansouDownloadImporter(
+    ref.watch(publicationRepositoryProvider),
+    ref.watch(mansouClientProvider),
+    ref.watch(mansouTokenRepositoryProvider),
+    ref.watch(managedAssetStoreProvider),
+    inspector: ref.watch(publicationFormatInspectorProvider),
+    covers: ref.watch(publicationCoverStoreProvider),
   );
 });
 

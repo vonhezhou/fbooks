@@ -31,12 +31,14 @@ enum _AppSection { library, collections, plugins, settings }
 enum _LibrarySourceFilter {
   all,
   local,
-  opds;
+  opds,
+  mansou;
 
   String label(AppLocalizations l10n) => switch (this) {
     all => l10n.allSources,
     local => l10n.localSource,
     opds => l10n.opdsSource,
+    mansou => 'Mansou',
   };
 }
 
@@ -395,6 +397,8 @@ class _LibraryLandingPageState extends ConsumerState<LibraryLandingPage> {
           publication.source.kind == LibrarySourceKind.local,
         _LibrarySourceFilter.opds =>
           publication.source.kind == LibrarySourceKind.opds,
+        _LibrarySourceFilter.mansou =>
+          publication.source.kind == LibrarySourceKind.mansou,
       };
       final matchesFormat = switch (_formatFilter) {
         _LibraryFormatFilter.all => true,

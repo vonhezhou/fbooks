@@ -1125,4 +1125,69 @@ class AppLocalizationsEn extends AppLocalizations {
   String currentReadingPosition(String position) {
     return 'Current position · $position';
   }
+
+  @override
+  String get mansouDescription =>
+      'Connect a Mansou server and import completed comic and novel downloads.';
+
+  @override
+  String get mansouAddServer => 'Add Mansou server';
+
+  @override
+  String get mansouEditServer => 'Edit server';
+
+  @override
+  String get mansouRemoveServer => 'Remove server';
+
+  @override
+  String get mansouServerUrl => 'Server URL';
+
+  @override
+  String get mansouApiToken => 'API Token (optional)';
+
+  @override
+  String get mansouTokenHelp =>
+      'Create an API Token in Mansou account settings. Leave blank for servers using AUTH_MODE=none.';
+
+  @override
+  String get mansouNoServers => 'No Mansou servers configured.';
+
+  @override
+  String get mansouDuplicateServer =>
+      'This Mansou server is already configured.';
+
+  @override
+  String get mansouInvalidServerUrl =>
+      'Enter an HTTP(S) server URL without credentials, a query, or a fragment.';
+
+  @override
+  String get mansouServerHasBooks =>
+      'Remove this server’s imported books from the library before removing the server.';
+
+  @override
+  String get mansouAuthenticationFailed =>
+      'Authentication failed. Check the API Token and its expiry.';
+
+  @override
+  String get mansouRequestFailed =>
+      'Mansou request failed. Check the connection and server version, then retry.';
+
+  @override
+  String get mansouCompletedDownloads => 'Completed downloads';
+
+  @override
+  String get mansouNoDownloads =>
+      'No completed downloads. Finish a comic or novel download in Mansou, then refresh.';
+
+  @override
+  String get mansouViewBook => 'View imported book';
+
+  @override
+  String mansouImportFormat(String format) {
+    return 'Import $format';
+  }
+
+  @override
+  String get mansouServersLoadFailed =>
+      'Unable to load configured Mansou servers. Tap to retry.';
 }

@@ -9,7 +9,7 @@ import 'package:logging/logging.dart';
 
 final _logger = Logger('library.removal');
 
-/// Removes a library record and, when requested, its app-managed OPDS download.
+/// 移除书库记录，并按用户选择清理 Fbooks 管理的下载文件。
 class LibraryPublicationRemover {
   LibraryPublicationRemover(
     this._repository,
@@ -74,7 +74,7 @@ class PublicationRemovalResult {
 
 /// Returns only download files created and owned by Fbooks.
 List<Uri> managedDownloadFiles(Publication publication) {
-  if (publication.source.kind != LibrarySourceKind.opds) {
+  if (publication.source.kind == LibrarySourceKind.local) {
     return const [];
   }
   return publication.assets

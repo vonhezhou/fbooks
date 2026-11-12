@@ -203,19 +203,26 @@ complete.
 
 ## After performance: extensible book sources
 
-- [ ] Integrate the Mansou server in `../venera/venera_web` as an API-backed
+- [x] Integrate the Mansou server in `../venera/venera_web` as an API-backed
   source. Configure a server URL and an optional Bearer API Token, with the token
   stored in secure storage. Verify an authenticated business endpoint when
   testing access because the health endpoint is public.
-- [ ] Start Mansou integration with completed server downloads. Comics require
+- [x] Start Mansou integration with completed server downloads. Comics require
   `POST /api/v1/downloads/{taskId}/cbz` to prepare an export, followed by
   `GET /api/v1/downloads/{taskId}/cbz`. Novels expose
   `GET /api/v1/novels/downloads/{id}/epub` and `/txt`. Download the exported file
   into managed local storage and preserve its server/task identity for retries
-  and deduplication. Add source search and server download-task creation in a
-  subsequent increment. Contract references are the Mansou repository's
+  and deduplication. Imported files use existing readers and the managed-file
+  removal choice. Failed transfers, cancellation, and failed persistence clean
+  their new assets before retry. API contract tests and phone/tablet/desktop
+  widget coverage verify the first slice. On 2026-11-12, the existing NUC
+  instance passed live export, Drift persistence, deduplication, and offline
+  reader checks for a 23-page CBZ, a two-chapter EPUB, and a 6,019-character TXT.
+  Verification used temporary files and an isolated database. Physical-device
+  UI acceptance remains pending. Contract references are the Mansou repository's
   `doc/auth.md`, `apps/server/src/routes/downloads.ts`,
   `apps/server/src/routes/novels.ts`, and `packages/contracts/src/openapi.generated.ts`.
+- [ ] Add Mansou source search and server download-task creation.
 - [ ] Define a stable book-source plugin interface so local libraries and OPDS
   remain first-class sources while new catalogs can be added independently.
 - [ ] Provide source plugin configuration, credential handling, failure states,

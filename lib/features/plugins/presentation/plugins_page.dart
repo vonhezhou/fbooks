@@ -1,4 +1,5 @@
 import 'package:fbooks/app/providers.dart';
+import 'package:fbooks/features/mansou/presentation/mansou_sources_section.dart';
 import 'package:fbooks/domain/library/library_source.dart';
 import 'package:fbooks/features/opds/presentation/opds_catalog_page.dart';
 import 'package:fbooks/features/opds/presentation/opds_source_actions.dart';
@@ -53,6 +54,14 @@ class _PluginsPageState extends ConsumerState<PluginsPage> {
             )
             .toList() ??
         [];
+    final mansouMatches =
+        matches('Mansou ${l10n.mansouDescription}') ||
+        (sources.asData?.value.any(
+              (source) =>
+                  source.kind == LibrarySourceKind.mansou &&
+                  matches('${source.name} ${source.endpoint}'),
+            ) ??
+            false);
     final visible = <Widget>[
       if (matches(
         '${l10n.localFilesPluginTitle} ${l10n.localFilesDescription}',
@@ -129,6 +138,13 @@ class _PluginsPageState extends ConsumerState<PluginsPage> {
               ),
             ],
           ),
+        ),
+      if (mansouMatches)
+        _CapabilityCard(
+          icon: Icons.dns_outlined,
+          title: 'Mansou',
+          description: l10n.mansouDescription,
+          child: MansouSourcesSection(query: _query),
         ),
     ];
     return LayoutBuilder(

@@ -2053,6 +2053,114 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Current position · {position}'**
   String currentReadingPosition(String position);
+
+  /// No description provided for @mansouDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect a Mansou server and import completed comic and novel downloads.'**
+  String get mansouDescription;
+
+  /// No description provided for @mansouAddServer.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Mansou server'**
+  String get mansouAddServer;
+
+  /// No description provided for @mansouEditServer.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit server'**
+  String get mansouEditServer;
+
+  /// No description provided for @mansouRemoveServer.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove server'**
+  String get mansouRemoveServer;
+
+  /// No description provided for @mansouServerUrl.
+  ///
+  /// In en, this message translates to:
+  /// **'Server URL'**
+  String get mansouServerUrl;
+
+  /// No description provided for @mansouApiToken.
+  ///
+  /// In en, this message translates to:
+  /// **'API Token (optional)'**
+  String get mansouApiToken;
+
+  /// No description provided for @mansouTokenHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Create an API Token in Mansou account settings. Leave blank for servers using AUTH_MODE=none.'**
+  String get mansouTokenHelp;
+
+  /// No description provided for @mansouNoServers.
+  ///
+  /// In en, this message translates to:
+  /// **'No Mansou servers configured.'**
+  String get mansouNoServers;
+
+  /// No description provided for @mansouDuplicateServer.
+  ///
+  /// In en, this message translates to:
+  /// **'This Mansou server is already configured.'**
+  String get mansouDuplicateServer;
+
+  /// No description provided for @mansouInvalidServerUrl.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an HTTP(S) server URL without credentials, a query, or a fragment.'**
+  String get mansouInvalidServerUrl;
+
+  /// No description provided for @mansouServerHasBooks.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove this server’s imported books from the library before removing the server.'**
+  String get mansouServerHasBooks;
+
+  /// No description provided for @mansouAuthenticationFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Authentication failed. Check the API Token and its expiry.'**
+  String get mansouAuthenticationFailed;
+
+  /// No description provided for @mansouRequestFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Mansou request failed. Check the connection and server version, then retry.'**
+  String get mansouRequestFailed;
+
+  /// No description provided for @mansouCompletedDownloads.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed downloads'**
+  String get mansouCompletedDownloads;
+
+  /// No description provided for @mansouNoDownloads.
+  ///
+  /// In en, this message translates to:
+  /// **'No completed downloads. Finish a comic or novel download in Mansou, then refresh.'**
+  String get mansouNoDownloads;
+
+  /// No description provided for @mansouViewBook.
+  ///
+  /// In en, this message translates to:
+  /// **'View imported book'**
+  String get mansouViewBook;
+
+  /// No description provided for @mansouImportFormat.
+  ///
+  /// In en, this message translates to:
+  /// **'Import {format}'**
+  String mansouImportFormat(String format);
+
+  /// No description provided for @mansouServersLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to load configured Mansou servers. Tap to retry.'**
+  String get mansouServersLoadFailed;
 }
 
 class _AppLocalizationsDelegate

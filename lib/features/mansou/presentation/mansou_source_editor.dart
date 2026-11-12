@@ -1,0 +1,169 @@
+import 'package:fbooks/app/providers.dart';
+import 'package:fbooks/application/mansou/mansou_source_manager.dart';
+import 'package:fbooks/domain/library/library_source.dart';
+import 'package:fbooks/l10n/app_localizations.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+Future<LibrarySource?> showMansouSourceEditor(
+  BuildContext context, {
+  LibrarySource? source,
+}) => showDialog<LibrarySource>(
+  context: context,
+  builder: (context) => _MansouSourceEditor(source: source),
+);
+
+class _MansouSourceEditor extends ConsumerStatefulWidget {
+  const _MansouSourceEditor({this.source});
+  final LibrarySource? source;
+
+  @override
+  ConsumerState<_MansouSourceEditor> createState() =>
+      _MansouSourceEditorState();
+}
+
+class _MansouSourceEditorState extends ConsumerState<_MansouSourceEditor> {
+  late final _endpoint = TextEditingController(
+    text: widget.source?.endpoint.toString(),
+  );
+  final _token = TextEditingController();
+  bool _loaded = false;
+  bool _loading = false;
+  bool _saving = false;
+  String? _error;
+
+  @override
+  void initState() {
+    super.initState();
+    _loaded = widget.source == null;
+    if (!_loaded) _load();
+  }
+
+  Future<void> _load() async {
+    setState(() {
+      _loading = true;
+      _error = null;
+    });
+    try {
+      final token = await ref
+          .read(mansouTokenRepositoryProvider)
+          .load(widget.source!.id);
+      if (mounted) {
+        setState(() {
+          _token.text = token ?? '';
+          _loaded = true;
+        });
+      }
+    } catch (_) {
+      if (mounted) {
+        setState(
+          () =>
+              _error = AppLocalizations.of(context)
+                  .catalogCredentialsLoadFailed,
+        );
+      }
+    } finally {
+      if (mounted) setState(() => _loading = false);
+    }
+  }
+
+  @override
+  void dispose() {
+    _endpoint.dispose();
+    _token.dispose();
+    super.dispose();
+  }
+
+  Future<void> _save() async {
+    if (_saving || !_loaded) return;
+    setState(() {
+      _saving = true;
+      _error = null;
+    });
+    final l10n = AppLocalizations.of(context);
+    try {
+      final source = await ref
+          .read(mansouSourceManagerProvider)
+          .save(_endpoint.text, _token.text, previous: widget.source);
+      ref.invalidate(librarySourcesProvider);
+      ref.invalidate(mansouDownloadsProvider);
+      if (mounted) Navigator.pop(context, source);
+    } catch (error) {
+      if (mounted) {
+        setState(() {
+          _saving = false;
+          _error = switch (error) {
+            FormatException() => l10n.mansouInvalidServerUrl,
+            MansouSourceAlreadyExists() => l10n.mansouDuplicateServer,
+            _ => l10n.catalogSaveFailed,
+          };
+        });
+      }
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    return PopScope(
+      canPop: !_saving,
+      child: AlertDialog(
+        title: Text(
+          widget.source == null ? l10n.mansouAddServer : l10n.mansouEditServer,
+        ),
+        content: SizedBox(
+          width: 400,
+          child: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                if (_loading) const LinearProgressIndicator(),
+                TextField(
+                  controller: _endpoint,
+                  enabled: _loaded && !_saving,
+                  autofocus: widget.source == null,
+                  keyboardType: TextInputType.url,
+                  decoration: InputDecoration(
+                    labelText: l10n.mansouServerUrl,
+                    hintText: 'https://mansou.example.com',
+                  ),
+                ),
+                const SizedBox(height: 12),
+                TextField(
+                  controller: _token,
+                  enabled: _loaded && !_saving,
+                  obscureText: true,
+                  autocorrect: false,
+                  enableSuggestions: false,
+                  decoration: InputDecoration(labelText: l10n.mansouApiToken),
+                ),
+                const SizedBox(height: 12),
+                Text(l10n.mansouTokenHelp),
+                if (_error != null)
+                  Text(
+                    _error!,
+                    style: TextStyle(
+                      color: Theme.of(context).colorScheme.error,
+                    ),
+                  ),
+                if (!_loaded && !_loading)
+                  TextButton(onPressed: _load, child: Text(l10n.retry)),
+              ],
+            ),
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: _saving ? null : () => Navigator.pop(context),
+            child: Text(l10n.cancel),
+          ),
+          FilledButton(
+            onPressed: _loaded && !_saving ? _save : null,
+            child: Text(l10n.save),
+          ),
+        ],
+      ),
+    );
+  }
+}

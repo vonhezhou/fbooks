@@ -1088,4 +1088,61 @@ class AppLocalizationsZh extends AppLocalizations {
   String currentReadingPosition(String position) {
     return '当前位置 · $position';
   }
+
+  @override
+  String get mansouDescription => '连接 Mansou 服务器，将已完成下载的漫画和小说导入书库。';
+
+  @override
+  String get mansouAddServer => '添加 Mansou 服务器';
+
+  @override
+  String get mansouEditServer => '编辑服务器';
+
+  @override
+  String get mansouRemoveServer => '移除服务器';
+
+  @override
+  String get mansouServerUrl => '服务器地址';
+
+  @override
+  String get mansouApiToken => 'API Token（可选）';
+
+  @override
+  String get mansouTokenHelp =>
+      '在 Mansou 账号设置中创建 API Token。服务器使用 AUTH_MODE=none 时可留空。';
+
+  @override
+  String get mansouNoServers => '尚未配置 Mansou 服务器。';
+
+  @override
+  String get mansouDuplicateServer => '该 Mansou 服务器已配置。';
+
+  @override
+  String get mansouInvalidServerUrl => '请输入 HTTP(S) 服务器地址，账号、查询参数和片段需留空。';
+
+  @override
+  String get mansouServerHasBooks => '移除服务器前，请先从书库移除从该服务器导入的书籍。';
+
+  @override
+  String get mansouAuthenticationFailed => '认证失败，请检查 API Token 及其有效期。';
+
+  @override
+  String get mansouRequestFailed => 'Mansou 请求失败，请检查连接和服务器版本后重试。';
+
+  @override
+  String get mansouCompletedDownloads => '已完成下载';
+
+  @override
+  String get mansouNoDownloads => '暂无已完成下载。请在 Mansou 中完成漫画或小说下载后刷新。';
+
+  @override
+  String get mansouViewBook => '查看已导入书籍';
+
+  @override
+  String mansouImportFormat(String format) {
+    return '导入 $format';
+  }
+
+  @override
+  String get mansouServersLoadFailed => '无法加载 Mansou 服务器，点击重试。';
 }

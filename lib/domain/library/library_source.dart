@@ -2,7 +2,7 @@
 ///
 /// A [LibrarySource] describes where the publication was discovered. It does
 /// not describe how it is stored locally; that is an infrastructure concern.
-enum LibrarySourceKind { local, opds }
+enum LibrarySourceKind { local, opds, mansou }
 
 class LibrarySource {
   const LibrarySource({

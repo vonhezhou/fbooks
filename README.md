@@ -16,8 +16,12 @@ This repository is a clean implementation with a working first reading slice:
   editing credentials, testing connections, and removing unused catalogs.
 
 CBR, CBT, and CB7 remain deferred. AI and TTS are planned for later milestones.
-Mansou server integration is planned through its authenticated API and
-CBZ/EPUB/TXT exports. See [the roadmap](docs/roadmap.md) for the integration scope.
+Plugins also connects to Mansou servers using an optional Bearer API Token
+stored in secure storage. Open Completed downloads to import comic CBZ files or
+novel EPUB/TXT files, then open the imported book from its details or the library.
+Server URLs can include a reverse-proxy path prefix or end in `/api/v1`.
+The server must expose both comic and novel download APIs. Source search and
+server download-task creation remain planned in [the roadmap](docs/roadmap.md).
 
 ## Development
 
