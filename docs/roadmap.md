@@ -5,6 +5,13 @@ starting a new milestone, review this document together with
 `docs/architecture.md`; update the checkbox, acceptance criteria, and commit
 reference when the milestone is complete.
 
+## Prioritized reader backlog
+
+See the [prioritized reader feature backlog](../tasks/reader-feature-backlog.md)
+for the 2026-11-11 Readest comparison, follow-up tasks, dependencies, and
+acceptance criteria. Its P1–P3 ordering guides feature expansion after the
+active basic-reading milestone.
+
 ## Product boundary
 
 Fbooks is a local-first reader for comics and ebooks.
