@@ -1,4 +1,5 @@
 import 'package:fbooks/app/providers.dart';
+import 'package:fbooks/application/reader/reading_annotation_export.dart';
 import 'package:fbooks/domain/publication/publication_id.dart';
 import 'package:fbooks/domain/reading/reading_annotation.dart';
 import 'package:fbooks/domain/reading/reading_locator.dart';
@@ -69,6 +70,31 @@ class ReaderAnnotationsPanel extends ConsumerStatefulWidget {
 class _ReaderAnnotationsPanelState
     extends ConsumerState<ReaderAnnotationsPanel> {
   bool _deleting = false;
+  bool _exporting = false;
+  bool _exported = false;
+  AnnotationExportFormat? _failedExport;
+  ReadingAnnotationFilter _filter = const ReadingAnnotationFilter();
+  bool get _busy => _deleting || _exporting;
+
+  Future<void> _export(AnnotationExportFormat format) async {
+    setState(() {
+      _exporting = true;
+      _exported = false;
+      _failedExport = null;
+    });
+    try {
+      final saved = await ref.read(exportReadingAnnotationsProvider)(
+        widget.publicationId,
+        format,
+        filter: _filter,
+      );
+      if (mounted) setState(() => _exported = saved);
+    } catch (_) {
+      if (mounted) setState(() => _failedExport = format);
+    } finally {
+      if (mounted) setState(() => _exporting = false);
+    }
+  }
 
   Future<void> _edit(ReadingAnnotation annotation) async {
     final saved = await editReadingAnnotation(
@@ -121,6 +147,28 @@ class _ReaderAnnotationsPanelState
                     style: Theme.of(context).textTheme.titleLarge,
                   ),
                 ),
+                PopupMenuButton<AnnotationExportFormat>(
+                  tooltip: l10n.exportAnnotations,
+                  enabled: !_busy,
+                  icon: _exporting
+                      ? const SizedBox(
+                          width: 20,
+                          height: 20,
+                          child: CircularProgressIndicator(strokeWidth: 2),
+                        )
+                      : const Icon(Icons.file_download_outlined),
+                  onSelected: _export,
+                  itemBuilder: (context) => const [
+                    PopupMenuItem(
+                      value: AnnotationExportFormat.markdown,
+                      child: Text('Markdown'),
+                    ),
+                    PopupMenuItem(
+                      value: AnnotationExportFormat.json,
+                      child: Text('JSON'),
+                    ),
+                  ],
+                ),
                 IconButton(
                   tooltip: l10n.close,
                   onPressed: () => Navigator.of(context).pop(),
@@ -129,6 +177,78 @@ class _ReaderAnnotationsPanelState
               ],
             ),
           ),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 20),
+            child: Wrap(
+              spacing: 16,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              children: [
+                DropdownButton<AnnotationColor?>(
+                  key: const Key('annotation-color-filter'),
+                  value: _filter.color,
+                  hint: Text(l10n.allAnnotationColors),
+                  onChanged: _busy
+                      ? null
+                      : (color) => setState(
+                          () => _filter = ReadingAnnotationFilter(
+                            color: color,
+                            notesOnly: _filter.notesOnly,
+                          ),
+                        ),
+                  items: [
+                    DropdownMenuItem(
+                      value: null,
+                      child: Text(l10n.allAnnotationColors),
+                    ),
+                    for (final color in AnnotationColor.values)
+                      DropdownMenuItem(
+                        value: color,
+                        child: Text(annotationColorName(l10n, color)),
+                      ),
+                  ],
+                ),
+                FilterChip(
+                  key: const Key('annotation-notes-filter'),
+                  label: Text(l10n.notesOnly),
+                  selected: _filter.notesOnly,
+                  onSelected: _busy
+                      ? null
+                      : (selected) => setState(
+                          () => _filter = ReadingAnnotationFilter(
+                            color: _filter.color,
+                            notesOnly: selected,
+                          ),
+                        ),
+                ),
+              ],
+            ),
+          ),
+          if (_exported)
+            Padding(
+              padding: const EdgeInsets.all(8),
+              child: Semantics(
+                liveRegion: true,
+                child: Text(l10n.annotationsExported),
+              ),
+            ),
+          if (_failedExport case final format?)
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 20),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Semantics(
+                      liveRegion: true,
+                      child: Text(l10n.annotationExportFailed),
+                    ),
+                  ),
+                  TextButton(
+                    onPressed: _busy ? null : () => _export(format),
+                    child: Text(l10n.retry),
+                  ),
+                ],
+              ),
+            ),
           Expanded(
             child: items.when(
               loading: () => const Center(child: CircularProgressIndicator()),
@@ -140,60 +260,69 @@ class _ReaderAnnotationsPanelState
                   child: Text(l10n.annotationsLoadFailed),
                 ),
               ),
-              data: (annotations) => annotations.isEmpty
-                  ? Center(child: Text(l10n.noAnnotations))
-                  : ListView.builder(
-                      itemCount: annotations.length,
-                      itemBuilder: (context, index) {
-                        final annotation = annotations[index];
-                        return ListTile(
-                          key: ValueKey(annotation.id),
-                          leading: Icon(
-                            Icons.format_quote,
-                            color: annotationColor(annotation.color),
-                          ),
-                          title: Text(
-                            annotation.quote,
-                            maxLines: 3,
-                            overflow: TextOverflow.ellipsis,
-                          ),
-                          subtitle: annotation.note.isEmpty
-                              ? null
-                              : Text(
-                                  annotation.note,
-                                  maxLines: 3,
-                                  overflow: TextOverflow.ellipsis,
+              data: (allAnnotations) {
+                final annotations = _filter.apply(allAnnotations);
+                return annotations.isEmpty
+                    ? Center(
+                        child: Text(
+                          allAnnotations.isEmpty
+                              ? l10n.noAnnotations
+                              : l10n.noMatchingAnnotations,
+                        ),
+                      )
+                    : ListView.builder(
+                        itemCount: annotations.length,
+                        itemBuilder: (context, index) {
+                          final annotation = annotations[index];
+                          return ListTile(
+                            key: ValueKey(annotation.id),
+                            leading: Icon(
+                              Icons.format_quote,
+                              color: annotationColor(annotation.color),
+                            ),
+                            title: Text(
+                              annotation.quote,
+                              maxLines: 3,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                            subtitle: annotation.note.isEmpty
+                                ? null
+                                : Text(
+                                    annotation.note,
+                                    maxLines: 3,
+                                    overflow: TextOverflow.ellipsis,
+                                  ),
+                            onTap: _busy
+                                ? null
+                                : () {
+                                    Navigator.of(context).pop();
+                                    widget.onSelected(annotation.locator);
+                                  },
+                            trailing: PopupMenuButton<String>(
+                              enabled: !_busy,
+                              tooltip: l10n.edit,
+                              onSelected: (value) {
+                                if (value == 'edit') {
+                                  _edit(annotation);
+                                } else {
+                                  _delete(annotation);
+                                }
+                              },
+                              itemBuilder: (context) => [
+                                PopupMenuItem(
+                                  value: 'edit',
+                                  child: Text(l10n.edit),
                                 ),
-                          onTap: _deleting
-                              ? null
-                              : () {
-                                  Navigator.of(context).pop();
-                                  widget.onSelected(annotation.locator);
-                                },
-                          trailing: PopupMenuButton<String>(
-                            enabled: !_deleting,
-                            tooltip: l10n.edit,
-                            onSelected: (value) {
-                              if (value == 'edit') {
-                                _edit(annotation);
-                              } else {
-                                _delete(annotation);
-                              }
-                            },
-                            itemBuilder: (context) => [
-                              PopupMenuItem(
-                                value: 'edit',
-                                child: Text(l10n.edit),
-                              ),
-                              PopupMenuItem(
-                                value: 'delete',
-                                child: Text(l10n.delete),
-                              ),
-                            ],
-                          ),
-                        );
-                      },
-                    ),
+                                PopupMenuItem(
+                                  value: 'delete',
+                                  child: Text(l10n.delete),
+                                ),
+                              ],
+                            ),
+                          );
+                        },
+                      );
+              },
             ),
           ),
         ],
@@ -274,12 +403,7 @@ class _AnnotationEditorDialogState extends State<AnnotationEditorDialog> {
                     for (final color in AnnotationColor.values)
                       IconButton(
                         key: ValueKey('annotation-color-${color.name}'),
-                        tooltip: switch (color) {
-                          AnnotationColor.yellow => l10n.highlightYellow,
-                          AnnotationColor.green => l10n.highlightGreen,
-                          AnnotationColor.blue => l10n.highlightBlue,
-                          AnnotationColor.pink => l10n.highlightPink,
-                        },
+                        tooltip: annotationColorName(l10n, color),
                         onPressed: _saving
                             ? null
                             : () => setState(() => _color = color),

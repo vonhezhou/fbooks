@@ -670,5 +670,11 @@
   "highlightGreen": "Green",
   "highlightBlue": "Blue",
   "highlightPink": "Pink",
-  "readingActions": "Reading actions"
+  "readingActions": "Reading actions",
+  "exportAnnotations": "Export filtered annotations",
+  "annotationsExported": "Annotations exported",
+  "annotationExportFailed": "Could not export annotations. Please retry.",
+  "allAnnotationColors": "All colors",
+  "notesOnly": "With notes",
+  "noMatchingAnnotations": "No annotations match these filters"
 }

@@ -1486,4 +1486,23 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get readingActions => 'Reading actions';
+
+  @override
+  String get exportAnnotations => 'Export filtered annotations';
+
+  @override
+  String get annotationsExported => 'Annotations exported';
+
+  @override
+  String get annotationExportFailed =>
+      'Could not export annotations. Please retry.';
+
+  @override
+  String get allAnnotationColors => 'All colors';
+
+  @override
+  String get notesOnly => 'With notes';
+
+  @override
+  String get noMatchingAnnotations => 'No annotations match these filters';
 }

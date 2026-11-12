@@ -2713,6 +2713,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Reading actions'**
   String get readingActions;
+
+  /// No description provided for @exportAnnotations.
+  ///
+  /// In en, this message translates to:
+  /// **'Export filtered annotations'**
+  String get exportAnnotations;
+
+  /// No description provided for @annotationsExported.
+  ///
+  /// In en, this message translates to:
+  /// **'Annotations exported'**
+  String get annotationsExported;
+
+  /// No description provided for @annotationExportFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not export annotations. Please retry.'**
+  String get annotationExportFailed;
+
+  /// No description provided for @allAnnotationColors.
+  ///
+  /// In en, this message translates to:
+  /// **'All colors'**
+  String get allAnnotationColors;
+
+  /// No description provided for @notesOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'With notes'**
+  String get notesOnly;
+
+  /// No description provided for @noMatchingAnnotations.
+  ///
+  /// In en, this message translates to:
+  /// **'No annotations match these filters'**
+  String get noMatchingAnnotations;
 }
 
 class _AppLocalizationsDelegate

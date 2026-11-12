@@ -46,6 +46,12 @@ active basic-reading milestone.
   已评估定位扩展，实际实现后续推进；静态分析与全量 693 项测试通过，
   移动端真机验收待补。
 
+- [x] 单书批注颜色/笔记筛选与 Markdown/JSON v1 导出，保留书籍元信息、原文、
+  笔记及可恢复 locator。覆盖空列表、特殊字符、取消、失败与面板内重试。
+  静态分析、全量 705 项测试、macOS Debug/Release 构建与签名权限检查通过。
+  macOS 原生保存面板取消已通过，保存确认及实际文件落盘仍待人工验收；移动端
+  系统导出入口待真机验收。
+
 ## Product boundary
 
 Fbooks is a local-first reader for comics and ebooks.

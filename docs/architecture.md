@@ -85,6 +85,18 @@ presentation -> application -> domain <- data / infrastructure
   PDF 范围批注后续需要带文档修订与页内文本范围的专属 locator，再映射字符矩形；
   当前批注入口覆盖 TXT/EPUB，PDF 继续保留搜索、页码进度和书签能力。
 
+## 批注筛选与导出
+
+- 单书批注列表按颜色和仅有笔记组合筛选，导出复用同一筛选值并重新加载持久化
+  数据，避免把尚未保存的编辑草稿导出。空结果可导出有效的空列表。
+- JSON 导出版本为 1，包含出版物 ID、书名、作者、格式，以及每条批注的 ID、
+  原文、笔记、颜色、UTC 时间和 `ReadingLocatorCodec` 类型与值。Markdown 包含
+  相同阅读内容及定位 JSON，原文和笔记转义并保护代码围栏。
+- 导出经可替换 `AnnotationExportWriter` 使用系统保存入口写入 UTF-8 bytes。
+  取消保持面板数据且不提示成功；失败与重试置于面板内，避免被模态遮罩阻挡。
+- macOS Debug/Profile 与 Release 开启用户选中文件读写沙盒权限，以支持
+  `file_picker` 系统保存面板。写入范围由用户选择目标文件确定。
+
 ## Local diagnostics
 
 - The app records structured local diagnostics in the application-support

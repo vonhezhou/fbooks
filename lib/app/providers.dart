@@ -1,6 +1,8 @@
 import 'dart:async';
 import 'dart:io';
 
+import 'package:fbooks/application/reader/reading_annotation_export.dart';
+import 'package:fbooks/data/reader/file_picker_annotation_export_writer.dart';
 import 'package:fbooks/domain/reading/reading_annotation.dart';
 import 'package:fbooks/data/persistence/drift_reading_annotation_repository.dart';
 import 'package:fbooks/domain/reading/reading_bookmark.dart';
@@ -612,3 +614,14 @@ final readingAnnotationsProvider = FutureProvider.autoDispose
     .family<List<ReadingAnnotation>, PublicationId>(
       (ref, id) => ref.watch(readingAnnotationRepositoryProvider).list(id),
     );
+
+final annotationExportWriterProvider = Provider<AnnotationExportWriter>(
+  (ref) => FilePickerAnnotationExportWriter(),
+);
+final exportReadingAnnotationsProvider = Provider<ExportReadingAnnotations>(
+  (ref) => ExportReadingAnnotations(
+    publications: ref.watch(publicationRepositoryProvider),
+    annotations: ref.watch(readingAnnotationRepositoryProvider),
+    writer: ref.watch(annotationExportWriterProvider),
+  ),
+);

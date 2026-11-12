@@ -1,0 +1,193 @@
+import 'dart:convert';
+import 'dart:io';
+import 'dart:typed_data';
+
+import 'package:fbooks/application/reader/reading_annotation_export.dart';
+import 'package:fbooks/data/persistence/reading_locator_codec.dart';
+import 'package:fbooks/data/reader/annotation_export_encoder.dart';
+import 'package:fbooks/data/reader/file_picker_annotation_export_writer.dart';
+import 'package:fbooks/domain/library/library_source.dart';
+import 'package:fbooks/domain/publication/publication.dart';
+import 'package:fbooks/domain/reading/reading_annotation.dart';
+import 'package:fbooks/domain/reading/reading_locator.dart';
+import 'package:file_picker/file_picker.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+const book = Publication(
+  id: 'book',
+  source: LibrarySource(
+    id: 'local',
+    kind: LibrarySourceKind.local,
+    name: 'Local',
+  ),
+  title: 'A / <book> 😀',
+  authors: ['作者 *one*'],
+  format: PublicationFormat.epub,
+);
+ReadingAnnotation mark({String publicationId = 'book'}) => ReadingAnnotation(
+  id: 'mark',
+  publicationId: publicationId,
+  locator: TextOffsetLocator(
+    chapterIndex: 2,
+    offset: 0,
+    textRange: TextRange(
+      chapterKey: 'OPS/body.xhtml#',
+      revision: 'r1',
+      start: 3,
+      end: 9,
+    ),
+  ),
+  quote: '原文 *特殊* <script>\nSecond > line',
+  note: 'A note\n```text\n<unsafe> & data\n```',
+  color: AnnotationColor.blue,
+  createdAt: DateTime.utc(2026),
+  updatedAt: DateTime.utc(2026, 11),
+);
+
+void main() {
+  test(
+    'JSON retains metadata, quotes, notes and a restorable versioned locator',
+    () {
+      final annotation = mark();
+      final file = encodeAnnotations(book, [
+        annotation,
+      ], AnnotationExportFormat.json);
+      final result =
+          jsonDecode(utf8.decode(file.bytes)) as Map<String, dynamic>;
+      expect(result['version'], 1);
+      expect(result['publication']['title'], book.title);
+      expect(result['publication']['authors'], book.authors);
+      final item = result['annotations'][0];
+      expect(item['quote'], annotation.quote);
+      expect(item['note'], annotation.note);
+      final locator = item['locator'];
+      final restored = ReadingLocatorCodec.decode(
+        type: locator['type'],
+        value: jsonEncode(locator['value']),
+      ) as TextOffsetLocator;
+      expect(restored.chapterIndex, 2);
+      expect(
+        (
+          restored.textRange!.chapterKey,
+          restored.textRange!.revision,
+          restored.textRange!.start,
+          restored.textRange!.end,
+        ),
+        ('OPS/body.xhtml#', 'r1', 3, 9),
+      );
+      expect(file.fileName, 'A _ _book_ 😀-annotations.json');
+    },
+  );
+  test('Markdown escapes source markup and protects fenced note content', () {
+    final output = utf8.decode(
+      encodeAnnotations(book, [mark()], AnnotationExportFormat.markdown).bytes,
+    );
+    expect(output, contains('# A / &lt;book&gt; 😀'));
+    expect(output, contains('> 原文 \\*特殊\\* &lt;script&gt;'));
+    expect(output, contains('\\*one\\*'));
+    expect(
+      output,
+      contains('````text\nA note\n```text\n<unsafe> & data\n```\n````'),
+    );
+    expect(output, contains('"type": "text-range"'));
+    expect(output, contains('"key": "OPS/body.xhtml#"'));
+    expect(output, contains('"publicationId": "book"'));
+  });
+  test('long Unicode titles produce bounded valid filenames and keep full metadata', () {
+    final title = List.filled(100, '😀').join();
+    final publication = Publication(
+      id: book.id,
+      source: book.source,
+      title: title,
+      format: book.format,
+    );
+    final file = encodeAnnotations(
+      publication,
+      [],
+      AnnotationExportFormat.json,
+    );
+    expect(utf8.encode(file.fileName).length, lessThan(200));
+    expect(file.fileName, isNot(contains('�')));
+    expect(jsonDecode(utf8.decode(file.bytes))['publication']['title'], title);
+  });
+  test('empty exports keep book metadata and serialize as valid UTF-8', () {
+    final json = jsonDecode(
+      utf8.decode(
+        encodeAnnotations(book, [], AnnotationExportFormat.json).bytes,
+      ),
+    );
+    expect(json['annotations'], isEmpty);
+    expect(json['publication']['id'], 'book');
+    expect(
+      utf8.decode(
+        encodeAnnotations(book, [], AnnotationExportFormat.markdown).bytes,
+      ),
+      contains('暂无批注。'),
+    );
+  });
+  test('export rejects records belonging to another publication', () {
+    expect(
+      () => encodeAnnotations(book, [
+        mark(publicationId: 'other'),
+      ], AnnotationExportFormat.json),
+      throwsArgumentError,
+    );
+  });
+  test('file chooser receives complete bytes and format filters, and cancellation is silent', () async {
+    final picker = _Picker();
+    final writer = FilePickerAnnotationExportWriter(picker: picker);
+    expect(
+      await writer.save(book, [mark()], AnnotationExportFormat.json),
+      isTrue,
+    );
+    expect(picker.extensions, ['json']);
+    expect(picker.bytes, isNotEmpty);
+    expect(jsonDecode(utf8.decode(picker.bytes!))['annotations'], hasLength(1));
+    picker.result = null;
+    expect(
+      await writer.save(book, [], AnnotationExportFormat.markdown),
+      isFalse,
+    );
+    expect(picker.extensions, ['md']);
+  });
+  test(
+    'file write failure propagates for UI retry without changing annotations',
+    () async {
+      final picker = _Picker()..fail = true;
+      final writer = FilePickerAnnotationExportWriter(picker: picker);
+      final annotation = mark();
+      await expectLater(
+        writer.save(book, [annotation], AnnotationExportFormat.json),
+        throwsA(isA<FileSystemException>()),
+      );
+      picker.fail = false;
+      expect(
+        await writer.save(book, [annotation], AnnotationExportFormat.json),
+        isTrue,
+      );
+      expect(annotation.note, mark().note);
+    },
+  );
+}
+
+class _Picker extends FilePicker {
+  Uint8List? bytes;
+  List<String>? extensions;
+  String? result = '/selected/file';
+  bool fail = false;
+  @override
+  Future<String?> saveFile({
+    String? dialogTitle,
+    String? fileName,
+    String? initialDirectory,
+    FileType type = FileType.any,
+    List<String>? allowedExtensions,
+    Uint8List? bytes,
+    bool lockParentWindow = false,
+  }) async {
+    this.bytes = bytes;
+    extensions = allowedExtensions;
+    if (fail) throw const FileSystemException('write failed');
+    return result;
+  }
+}

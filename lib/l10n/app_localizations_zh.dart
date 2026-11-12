@@ -1426,4 +1426,22 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get readingActions => '阅读操作';
+
+  @override
+  String get exportAnnotations => '导出当前筛选批注';
+
+  @override
+  String get annotationsExported => '批注已导出';
+
+  @override
+  String get annotationExportFailed => '批注导出失败，请重试';
+
+  @override
+  String get allAnnotationColors => '全部颜色';
+
+  @override
+  String get notesOnly => '仅有笔记';
+
+  @override
+  String get noMatchingAnnotations => '没有符合筛选条件的批注';
 }

@@ -641,5 +641,11 @@
   "highlightGreen": "绿色",
   "highlightBlue": "蓝色",
   "highlightPink": "粉色",
-  "readingActions": "阅读操作"
+  "readingActions": "阅读操作",
+  "exportAnnotations": "导出当前筛选批注",
+  "annotationsExported": "批注已导出",
+  "annotationExportFailed": "批注导出失败，请重试",
+  "allAnnotationColors": "全部颜色",
+  "notesOnly": "仅有笔记",
+  "noMatchingAnnotations": "没有符合筛选条件的批注"
 }
