@@ -1,7 +1,9 @@
 import 'dart:io';
+import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:archive/archive_io.dart';
+import 'package:crypto/crypto.dart';
 import 'package:fbooks/application/reader/comic_page_index.dart';
 import 'package:fbooks/application/reader/comic_reader_session.dart';
 import 'package:fbooks/data/reader/archive_text_decoder.dart';
@@ -65,9 +67,36 @@ class ArchiveComicReaderSessionFactory implements ComicReaderSessionFactory {
     }
 
     final archiveFiles = {for (final file in archive.files) file.name: file};
+    final pages = <ComicPageDescriptor>[];
+    for (final page in pageIndex) {
+      final file = archiveFiles[page.name]!;
+      pages.add(
+        ComicPageDescriptor(
+          index: page.index,
+          name: page.name,
+          fingerprint: file.crc32 == null
+              ? null
+              : 'zip-crc32-v1:${file.crc32}:${file.size}',
+        ),
+      );
+    }
+    // ZIP 目录的 CRC 覆盖完整未压缩数据，读取指纹无需解压全部图片。
+    final revision = sha256
+        .convert(
+          utf8.encode(
+            jsonEncode([
+              for (final page in pages) [page.name, page.fingerprint],
+            ]),
+          ),
+        )
+        .toString();
     _logger.info('Comic reader session opened: pages=${pageIndex.length}.');
     return _ArchiveComicReaderSession(
-      document: ComicDocument(publicationId: publication.id, pages: pageIndex),
+      document: ComicDocument(
+        publicationId: publication.id,
+        pages: pages,
+        revision: revision,
+      ),
       archive: archive,
       archiveFiles: archiveFiles,
     );

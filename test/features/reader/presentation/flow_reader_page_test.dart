@@ -19,15 +19,103 @@ import 'package:fbooks/features/reader/presentation/flow_reader_page.dart';
 import 'package:fbooks/features/reader/presentation/reader_chrome.dart';
 import 'package:fbooks/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/gestures.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:flutter/gestures.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../../support/reader_settings_expectations.dart';
 
 void main() {
+  testWidgets(
+    'remount waits for refreshed progress instead of latching the cached locator',
+    (tester) async {
+      final repository = _ReloadingProgressRepository();
+      final loaded = <int>[];
+      await tester.pumpWidget(
+        _readerApp(
+          _documentWithTableOfContents,
+          progressRepository: repository,
+          onLoadChapter: loaded.add,
+          readerKey: const ValueKey('first-reader'),
+        ),
+      );
+      await tester.pumpAndSettle();
+      final container = ProviderScope.containerOf(
+        tester.element(find.byType(FlowReaderPage)),
+      );
+      final refresh = Completer<ReadingProgress?>();
+      repository.refresh = refresh.future;
+      container.invalidate(readingProgressProvider(_publicationId));
+      loaded.clear();
+      await tester.pumpWidget(
+        _readerApp(
+          _documentWithTableOfContents,
+          progressRepository: repository,
+          onLoadChapter: loaded.add,
+          readerKey: const ValueKey('reopened-reader'),
+        ),
+      );
+      await tester.pump();
+      expect(loaded, isEmpty);
+      expect(find.byType(CircularProgressIndicator), findsWidgets);
+      refresh.complete(
+        ReadingProgress(
+          publicationId: _publicationId,
+          locator: const TextOffsetLocator(chapterIndex: 1, offset: 0),
+          updatedAt: DateTime(2026),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(loaded, [1]);
+      expect(
+        tester
+            .widget<FlowChapterRenderer>(find.byType(FlowChapterRenderer))
+            .chapter
+            .index,
+        1,
+      );
+      expect(tester.takeException(), isNull);
+      await tester.pumpWidget(const SizedBox());
+    },
+  );
+
   setUp(() => SharedPreferences.setMockInitialValues({}));
+  testWidgets(
+    'background flushes text progress before debounce and retries failed writes',
+    (tester) async {
+      final repository = _ReadingProgressRepository(failWrites: true);
+      await tester.pumpWidget(
+        _readerApp(
+          _documentWithTableOfContents,
+          progressRepository: repository,
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(repository.saveCalls, 0);
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.hidden);
+      await tester.pump();
+      expect(repository.saved, isNull);
+      expect(repository.saveCalls, 1);
+      repository.failWrites = false;
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
+      await tester.pump();
+      expect(repository.saved, isNotNull);
+      expect(repository.saveCalls, 2);
+      expect(
+        (repository.saved!.locator as TextOffsetLocator).textRange,
+        isNotNull,
+      );
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.hidden);
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+      await tester.pumpWidget(const SizedBox());
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+    },
+  );
+
   testWidgets(
     'closing before the debounce flushes the last reported position',
     (tester) async {
@@ -1413,6 +1501,7 @@ Widget _readerApp(
   _TextReadingPreferencesRepository? preferencesRepository,
   ValueChanged<int>? onLoadChapter,
   ThemeData? theme,
+  Key? readerKey,
 }) => ProviderScope(
   overrides: [
     publicationRepositoryProvider.overrideWithValue(
@@ -1432,7 +1521,8 @@ Widget _readerApp(
     theme: theme,
     localizationsDelegates: AppLocalizations.localizationsDelegates,
     supportedLocales: AppLocalizations.supportedLocales,
-    home: const FlowReaderPage(
+    home: FlowReaderPage(
+      key: readerKey,
       publicationId: _publicationId,
       title: 'Linked book',
     ),
@@ -1498,6 +1588,7 @@ class _ReadingProgressRepository implements ReadingProgressRepository {
   _ReadingProgressRepository({this.pending, this.failWrites = false});
   final Future<ReadingProgress?>? pending;
   bool failWrites;
+  int saveCalls = 0;
   ReadingProgress? saved;
   @override
   Future<ReadingProgress?> load(PublicationId publicationId) async =>
@@ -1505,6 +1596,7 @@ class _ReadingProgressRepository implements ReadingProgressRepository {
 
   @override
   Future<void> save(ReadingProgress progress) async {
+    saveCalls++;
     if (failWrites) throw StateError('Storage unavailable');
     saved = progress;
   }
@@ -1535,4 +1627,18 @@ Future<void> _showReaderControls(WidgetTester tester) async {
     await tester.pump(kDoubleTapTimeout);
     await tester.pumpAndSettle();
   }
+}
+
+class _ReloadingProgressRepository extends _ReadingProgressRepository {
+  Future<ReadingProgress?>? refresh;
+  @override
+  Future<ReadingProgress?> load(PublicationId publicationId) =>
+      refresh ??
+      Future.value(
+        ReadingProgress(
+          publicationId: publicationId,
+          locator: const TextOffsetLocator(chapterIndex: 0, offset: 0),
+          updatedAt: DateTime(2026),
+        ),
+      );
 }

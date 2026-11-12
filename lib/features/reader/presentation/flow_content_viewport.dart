@@ -407,10 +407,21 @@ class _FlowContentViewportState extends State<FlowContentViewport> {
       final paragraph = _paragraphs[i];
       final top = paragraph.localToGlobal(Offset.zero, ancestor: content).dy;
       if (top + paragraph.size.height <= offset) continue;
-      paragraphIndex = i;
-      characterOffset = paragraph
-          .getPositionForOffset(Offset(0, math.max(0, offset - top) + 0.1))
+      final localY = math.max(0.0, offset - top);
+      final nearest = paragraph.getPositionForOffset(Offset(0, localY + 0.1));
+      final lineHeight = paragraph.getFullHeightForCaret(nearest);
+      final character = paragraph
+          .getPositionForOffset(Offset(0, localY + lineHeight / 2))
           .offset;
+      final anchor = TextPosition(offset: character);
+      final anchorY =
+          top +
+          paragraph.getOffsetForCaret(anchor, Rect.zero).dy +
+          paragraph.getFullHeightForCaret(anchor) / 2;
+      // 页首可能仍在上一段的尾部行距内，锚点必须能恢复到当前页。
+      if (_paged && anchorY < offset - 0.01) continue;
+      paragraphIndex = i;
+      characterOffset = character;
       break;
     }
     final index = widget.textIndex;

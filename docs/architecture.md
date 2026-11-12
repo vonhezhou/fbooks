@@ -31,6 +31,29 @@ presentation -> application -> domain <- data / infrastructure
   version changes; an unimplemented migration fails loudly instead of risking
   the user's library data.
 
+## 阅读进度与漫画修订恢复
+
+- 漫画、文字与 PDF 继续使用各自的 `ReadingLocator`。本地 CBZ 额外保存页面
+  指纹与文档修订标识，新 `comic-fingerprint` 编码兼容原有页码和章节编码，
+  沿用现有进度表，无 schema 变更。
+- 页面指纹使用 ZIP 目录内的 CRC32 与未压缩字节长度，版本前缀为
+  `zip-crc32-v1`。修订标识对实际阅读顺序中的图片路径与页面指纹序列计算
+  SHA-256。该识别用于普通文件修订恢复，打开时只读取目录信息。
+- 修订相同时同时核对原页位置与指纹。修订变化后在全部页面描述中查找唯一
+  指纹匹配，支持插页、删页与改名。重复或缺失匹配时提示用户并展示开头，
+  保留原持久化进度直到用户继续阅读。旧页码进度沿用已有恢复语义。
+- Mansou 离线漫画在补充服务端章节身份时保留本地指纹和修订标识，在线漫画
+  继续按服务端章节身份与页码恢复。
+- 各阅读器在 `hidden`、`paused` 与 `detached` 时刷新待写进度，漫画先提交
+  尚待同步的可见滚动页。关闭时也刷新待写位置，成功恢复或实际阅读产生的位置
+  才进入保存流程。
+- 写入按阅读器串行执行。失败后保留最新请求供后续后台事件、翻页或关闭重试，
+  旧请求不得清除较新的待写位置。漫画使用请求序号区分快速返回同一页的写入。
+
+- 初次恢复等待本轮进度读取完成，刷新期间携带的旧缓存不得锁定恢复位置。
+  文字分页锚点跳过上一段尾部空白，确保字符恢复仍落在当前页。PDF 导航完成
+  后以最新请求目标页打破相同可见面积的平局，过期导航结果不提交位置。
+
 ## Local diagnostics
 
 - The app records structured local diagnostics in the application-support

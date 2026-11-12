@@ -2509,6 +2509,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The saved reading position could not be restored. This chapter is shown from the beginning. Continuing will save a new position.'**
   String get readingPositionUnavailable;
+
+  /// No description provided for @comicReadingPositionUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'The saved page could not be uniquely located. The beginning is shown. Continuing will save a new position.'**
+  String get comicReadingPositionUnavailable;
 }
 
 class _AppLocalizationsDelegate

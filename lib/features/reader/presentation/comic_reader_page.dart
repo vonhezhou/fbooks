@@ -15,6 +15,9 @@ import 'package:fbooks/domain/collection/book_collection.dart';
 import 'package:fbooks/features/reader/presentation/reader_chrome.dart';
 import 'package:fbooks/features/reader/presentation/reader_contents_panel.dart';
 import 'package:fbooks/application/reader/comic_reader_session.dart';
+import 'package:fbooks/application/reader/comic_position_resolver.dart';
+import 'package:fbooks/domain/reading/reading_progress_repository.dart';
+import 'package:fbooks/domain/collection/book_collection_repository.dart';
 import 'package:fbooks/application/reader/comic_spread_index.dart';
 import 'package:fbooks/application/reader/vertical_comic_page_position.dart';
 import 'package:fbooks/domain/publication/publication_id.dart';
@@ -69,8 +72,12 @@ class _ComicReaderPageState extends ConsumerState<ComicReaderPage> {
         _pageViewKey = GlobalKey<_ComicPageViewState>();
       }
     }
+    final progressLoading =
+        ref.watch(readingProgressProvider(widget.publicationId)).isLoading &&
+        _pageViewKey.currentState?._hasRestoredPosition != true;
     final showControls =
         _controlsVisible ||
+        progressLoading ||
         session.isLoading ||
         session.hasError ||
         session.asData?.value.document.pages.isEmpty == true;
@@ -173,7 +180,8 @@ class _ComicPageView extends ConsumerStatefulWidget {
   ConsumerState<_ComicPageView> createState() => _ComicPageViewState();
 }
 
-class _ComicPageViewState extends ConsumerState<_ComicPageView> {
+class _ComicPageViewState extends ConsumerState<_ComicPageView>
+    with WidgetsBindingObserver {
   final _curl = PageCurlController();
   final _pageBytes = <int, Future<Uint8List>>{};
   final _readyPages = <int>{};
@@ -190,16 +198,47 @@ class _ComicPageViewState extends ConsumerState<_ComicPageView> {
   Timer? _pendingVerticalPageSync;
   Future<void> _progressWrites = Future.value();
   bool _changingChapter = false;
+  bool _positionRecoveryFailed = false;
+  ({int pageIndex, int sequence})? _unsavedPosition;
+  int _saveSequence = 0;
+  late final ReadingProgressRepository _progressRepository;
+  late final BookCollectionRepository _collectionRepository;
 
   @override
   void initState() {
     super.initState();
     _verticalScrollController = ScrollController();
+    _progressRepository = ref.read(readingProgressRepositoryProvider);
+    _collectionRepository = ref.read(bookCollectionRepositoryProvider);
+    WidgetsBinding.instance.addObserver(this);
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.hidden ||
+        state == AppLifecycleState.paused ||
+        state == AppLifecycleState.detached) {
+      if (_pendingVerticalPageSync?.isActive ?? false) {
+        _pendingVerticalPageSync?.cancel();
+        _syncCurrentVerticalPage();
+      }
+      unawaited(_flushProgress());
+    }
+  }
+
+  Future<void> _flushProgress() {
+    _progressWrites = _progressWrites.then((_) async {
+      final position = _unsavedPosition;
+      if (position != null) await _persistPosition(position);
+    });
+    return _progressWrites;
   }
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     _pendingVerticalPageSync?.cancel();
+    unawaited(_flushProgress());
     _landingImage?.dispose();
     _verticalScrollController.dispose();
     super.dispose();
@@ -222,8 +261,14 @@ class _ComicPageViewState extends ConsumerState<_ComicPageView> {
       if (!mounted) return;
       _resetZoom();
       if (widget.preferences.readingMode == ReadingMode.verticalScroll) {
-        unawaited(_goToVerticalPage(_currentPage, animate: false));
-      } else {
+        unawaited(
+          _goToVerticalPage(
+            _currentPage,
+            animate: false,
+            persist: !_positionRecoveryFailed,
+          ),
+        );
+      } else if (!_positionRecoveryFailed) {
         _savePosition(_firstPageForViewer(_viewerIndexForPage(_currentPage)));
       }
     });
@@ -238,7 +283,13 @@ class _ComicPageViewState extends ConsumerState<_ComicPageView> {
         message: 'This comic does not contain any readable image pages.',
       );
     }
-    progress.whenData(_restorePosition);
+    // 重开时刷新进度可能暂时保留旧值，尚未完成本轮读取时不初始化页面。
+    if (!_hasRestoredPosition && progress.isLoading) {
+      return const Center(child: CircularProgressIndicator());
+    }
+    if (!progress.isLoading) {
+      progress.whenData(_restorePosition);
+    }
     final reader = widget.preferences.readingMode == ReadingMode.verticalScroll
         ? _buildVerticalReader(pageCount)
         : _buildHorizontalReader();
@@ -454,21 +505,17 @@ class _ComicPageViewState extends ConsumerState<_ComicPageView> {
     if (_changingChapter) return;
     _changingChapter = true;
     try {
-      await _progressWrites;
+      await _flushProgress();
       if (!mounted) return;
-      await ref
-          .read(readingProgressRepositoryProvider)
-          .save(
-            ReadingProgress(
-              publicationId: widget.publicationId,
-              locator: ComicPageLocator(
-                fromEnd ? 0x7fffffff : 0,
-                chapterId: id,
-              ),
-              updatedAt: DateTime.now(),
-            ),
-          );
+      await _progressRepository.save(
+        ReadingProgress(
+          publicationId: widget.publicationId,
+          locator: ComicPageLocator(fromEnd ? 0x7fffffff : 0, chapterId: id),
+          updatedAt: DateTime.now(),
+        ),
+      );
       if (!mounted) return;
+      _unsavedPosition = null;
       ref.invalidate(readingProgressProvider(widget.publicationId));
       ref.invalidate(comicReaderSessionProvider(widget.publicationId));
     } catch (_) {
@@ -496,23 +543,21 @@ class _ComicPageViewState extends ConsumerState<_ComicPageView> {
       return;
     }
 
-    final lastPage = widget.session.document.pages.length - 1;
-    final mappedPage = widget.session.document.pages.indexWhere(
-      (page) =>
-          locator.chapterId != null &&
-          page.chapterId == locator.chapterId &&
-          page.chapterPageIndex == locator.pageIndex,
-    );
-    final pageIndex = mappedPage >= 0
-        ? mappedPage
-        : locator.chapterId != null &&
-              widget.session.document.chapterId != null &&
-              locator.chapterId != widget.session.document.chapterId
-        ? 0
-        : locator.pageIndex.clamp(0, lastPage).toInt();
+    final resolved = resolveComicPosition(widget.session.document, locator);
+    _positionRecoveryFailed = resolved == null;
+    final pageIndex = resolved ?? 0;
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) {
         return;
+      }
+      if (_positionRecoveryFailed) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              AppLocalizations.of(context).comicReadingPositionUnavailable,
+            ),
+          ),
+        );
       }
       final target =
           widget.preferences.readingMode == ReadingMode.verticalScroll
@@ -520,13 +565,16 @@ class _ComicPageViewState extends ConsumerState<_ComicPageView> {
           : _firstPageForViewer(_viewerIndexForPage(pageIndex));
       setState(() => _currentPage = target);
       if (widget.preferences.readingMode == ReadingMode.verticalScroll) {
-        unawaited(_goToVerticalPage(target, animate: false));
+        unawaited(_goToVerticalPage(target, animate: false, persist: false));
       }
     });
   }
 
   void _savePosition(int pageIndex) {
     if (_changingChapter) return;
+    _positionRecoveryFailed = false;
+    final position = (pageIndex: pageIndex, sequence: ++_saveSequence);
+    _unsavedPosition = position;
     setState(() {
       _currentPage = pageIndex;
       _readyPages.clear();
@@ -551,7 +599,7 @@ class _ComicPageViewState extends ConsumerState<_ComicPageView> {
       }
     }
     _pageBytes.removeWhere((index, _) => !keep.contains(index));
-    _progressWrites = _progressWrites.then((_) => _persistPosition(pageIndex));
+    _progressWrites = _progressWrites.then((_) => _persistPosition(position));
     unawaited(_progressWrites);
   }
 
@@ -800,6 +848,11 @@ class _ComicPageViewState extends ConsumerState<_ComicPageView> {
   }
 
   bool _handleVerticalScroll(ScrollNotification notification) {
+    if (notification is UserScrollNotification &&
+        notification.direction != ScrollDirection.idle) {
+      _positionRecoveryFailed = false;
+    }
+    if (_positionRecoveryFailed) return false;
     if (notification is! ScrollUpdateNotification &&
         notification is! ScrollEndNotification) {
       return false;
@@ -814,6 +867,7 @@ class _ComicPageViewState extends ConsumerState<_ComicPageView> {
 
   void _syncCurrentVerticalPage() {
     if (!mounted ||
+        _positionRecoveryFailed ||
         widget.preferences.readingMode != ReadingMode.verticalScroll) {
       return;
     }
@@ -837,14 +891,18 @@ class _ComicPageViewState extends ConsumerState<_ComicPageView> {
     }
   }
 
-  Future<void> _goToVerticalPage(int pageIndex, {bool animate = true}) async {
+  Future<void> _goToVerticalPage(
+    int pageIndex, {
+    bool animate = true,
+    bool persist = true,
+  }) async {
     if (!_verticalScrollController.hasClients) {
       return;
     }
     final targetPage = pageIndex
         .clamp(0, widget.session.document.pages.length - 1)
         .toInt();
-    _savePosition(targetPage);
+    if (persist) _savePosition(targetPage);
     final targetContext = _verticalPageKeys[targetPage]?.currentContext;
     if (targetContext != null) {
       await Scrollable.ensureVisible(
@@ -910,7 +968,10 @@ class _ComicPageViewState extends ConsumerState<_ComicPageView> {
     );
   }
 
-  Future<void> _persistPosition(int pageIndex) async {
+  Future<void> _persistPosition(
+    ({int pageIndex, int sequence}) position,
+  ) async {
+    final pageIndex = position.pageIndex;
     final document = widget.session.document;
     final chapterProgression = ((pageIndex + 1) / document.pages.length).clamp(
       0.0,
@@ -923,35 +984,33 @@ class _ComicPageViewState extends ConsumerState<_ComicPageView> {
         ? chapterProgression
         : (chapterIndex + chapterProgression) / document.chapters.length;
     try {
-      await ref
-          .read(readingProgressRepositoryProvider)
-          .save(
-            ReadingProgress(
-              publicationId: widget.publicationId,
-              locator: ComicPageLocator(
-                widget.session.document.pages[pageIndex].chapterPageIndex ??
-                    pageIndex,
-                chapterId:
-                    widget.session.document.chapterId ??
-                    widget.session.document.pages[pageIndex].chapterId,
-              ),
-              progression: progression,
-              updatedAt: DateTime.now(),
-            ),
-          );
+      await _progressRepository.save(
+        ReadingProgress(
+          publicationId: widget.publicationId,
+          locator: ComicPageLocator(
+            widget.session.document.pages[pageIndex].chapterPageIndex ??
+                pageIndex,
+            chapterId:
+                document.chapterId ?? document.pages[pageIndex].chapterId,
+            documentRevision: document.revision,
+            pageFingerprint: document.pages[pageIndex].fingerprint,
+          ),
+          progression: progression,
+          updatedAt: DateTime.now(),
+        ),
+      );
       if (pageIndex == widget.session.document.pages.length - 1 &&
           (widget.session.document.chapters.isEmpty ||
               widget.session.document.chapterId ==
                   widget.session.document.chapters.last.id)) {
-        await ref
-            .read(bookCollectionRepositoryProvider)
-            .addPublication(
-              SystemBookCollections.finished,
-              widget.publicationId,
-            );
+        await _collectionRepository.addPublication(
+          SystemBookCollections.finished,
+          widget.publicationId,
+        );
       }
+      if (_unsavedPosition == position) _unsavedPosition = null;
     } catch (_) {
-      // A failed progress write must not interrupt reading.
+      // 保留最新待写位置，后续翻页、切后台或关闭时可重试。
     }
   }
 }

@@ -17,6 +17,14 @@ active basic-reading milestone.
   进度保护。2026-11-12 已检查 390/800/1280 宽度明暗主题提示截图，物理真机
   交互验收待补。实现提交 `bf4c161`，定位契约见[流式核心](flow-reading-core.md)。
 
+- [x] 为本地 CBZ 增加目录修订检测与页面内容指纹恢复，覆盖插页、改名、中部
+  内容改变及重复页面。恢复失败保留旧进度，Mansou 离线映射保留内容身份。
+  漫画、TXT/EPUB 与 PDF 增加后台刷新、关闭刷新及最新失败位置重试。
+  2026-11-12 已完成单元与 Widget 回归，漫画恢复提示已检查 390/800/1280
+  宽度的横向/纵向渲染截图。macOS 原生独立实例已验证四格式后台保存、真实
+  SQLite 写入失败重试、关闭重开、进程重启续读及漫画插页/重复页/缺页保护；Android/iOS
+  生命周期验收待补。本轮静态分析通过、全量 640 项测试通过。当前工作区未提交。
+
 ## Product boundary
 
 Fbooks is a local-first reader for comics and ebooks.

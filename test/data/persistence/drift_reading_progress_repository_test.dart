@@ -34,7 +34,11 @@ void main() {
     await repository.save(
       ReadingProgress(
         publicationId: publication.id,
-        locator: const ComicPageLocator(12),
+        locator: const ComicPageLocator(
+          12,
+          documentRevision: 'revision',
+          pageFingerprint: 'zip-crc32-v1:123:456',
+        ),
         progression: 0.65,
         updatedAt: DateTime(2026, 8, 26),
       ),
@@ -44,6 +48,11 @@ void main() {
     expect(restored, isNotNull);
     expect(restored!.locator, isA<ComicPageLocator>());
     expect((restored.locator as ComicPageLocator).pageIndex, 12);
+    expect((restored.locator as ComicPageLocator).documentRevision, 'revision');
+    expect(
+      (restored.locator as ComicPageLocator).pageFingerprint,
+      'zip-crc32-v1:123:456',
+    );
     expect(restored.progression, 0.65);
   });
 

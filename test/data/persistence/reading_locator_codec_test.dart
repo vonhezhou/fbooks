@@ -3,6 +3,36 @@ import 'package:fbooks/domain/reading/reading_locator.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+  test(
+    'round-trips comic content identity alongside remote chapter identity',
+    () {
+      const locator = ComicPageLocator(
+        2,
+        chapterId: 'remote',
+        documentRevision: 'revision',
+        pageFingerprint: 'zip-crc32-v1:123:40',
+      );
+      final stored = ReadingLocatorCodec.encode(locator);
+      expect(stored.type, 'comic-fingerprint');
+      final decoded = ReadingLocatorCodec.decode(
+        type: stored.type,
+        value: stored.value,
+      ) as ComicPageLocator;
+      expect(decoded.pageIndex, 2);
+      expect(decoded.chapterId, 'remote');
+      expect(decoded.documentRevision, 'revision');
+      expect(decoded.pageFingerprint, locator.pageFingerprint);
+      for (final type in ['comic-page', 'comic-chapter']) {
+        final legacy = ReadingLocatorCodec.decode(
+          type: type,
+          value: type == 'comic-page' ? '2' : '{"chapter":"remote","page":2}',
+        ) as ComicPageLocator;
+        expect(legacy.pageIndex, 2);
+        expect(legacy.pageFingerprint, isNull);
+      }
+    },
+  );
+
   test('round-trips a comic page locator', () {
     const original = ComicPageLocator(18);
 

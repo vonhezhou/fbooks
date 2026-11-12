@@ -44,9 +44,18 @@ class _LocalComicSession implements ComicReaderSession {
   _LocalComicSession(String id)
     : document = ComicDocument(
         publicationId: id,
+        revision: 'local-revision',
         pages: [
-          const ComicPageDescriptor(index: 0, name: 'First/1.jpg'),
-          const ComicPageDescriptor(index: 1, name: 'Second/1.jpg'),
+          const ComicPageDescriptor(
+            index: 0,
+            name: 'First/1.jpg',
+            fingerprint: 'first-fingerprint',
+          ),
+          const ComicPageDescriptor(
+            index: 1,
+            name: 'Second/1.jpg',
+            fingerprint: 'second-fingerprint',
+          ),
         ],
       );
   @override
@@ -134,6 +143,9 @@ void main() {
       HttpMansouCatalog(httpClient, MemoryMansouTokens()),
       MemorySourceProgress(),
     ).open(local);
+    expect(session.document.revision, 'local-revision');
+    expect(session.document.pages.first.fingerprint, 'first-fingerprint');
+    expect(session.document.pages.last.fingerprint, 'second-fingerprint');
     expect(session.document.pages.first.chapterId, 'first');
     expect(session.document.pages.first.chapterPageIndex, 0);
     expect(session.document.pages.last.chapterId, 'second');

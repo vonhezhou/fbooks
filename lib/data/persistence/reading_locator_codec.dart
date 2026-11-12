@@ -13,6 +13,19 @@ class ReadingLocatorCodec {
   const ReadingLocatorCodec._();
 
   static StoredReadingLocator encode(ReadingLocator locator) {
+    if (locator case ComicPageLocator(
+      pageFingerprint: final String fingerprint,
+    )) {
+      return StoredReadingLocator(
+        type: 'comic-fingerprint',
+        value: jsonEncode({
+          'page': locator.pageIndex,
+          'chapter': locator.chapterId,
+          'revision': locator.documentRevision,
+          'fingerprint': fingerprint,
+        }),
+      );
+    }
     if (locator case ComicPageLocator(chapterId: final String chapter)) {
       return StoredReadingLocator(
         type: 'comic-chapter',
@@ -77,6 +90,15 @@ class ReadingLocatorCodec {
   }
 
   static ReadingLocator decode({required String type, required String value}) {
+    if (type == 'comic-fingerprint') {
+      final data = jsonDecode(value) as Map<String, dynamic>;
+      return ComicPageLocator(
+        data['page'] as int,
+        chapterId: data['chapter'] as String?,
+        documentRevision: data['revision'] as String?,
+        pageFingerprint: data['fingerprint'] as String,
+      );
+    }
     if (type == 'text-range') {
       final data = jsonDecode(value) as Map<String, dynamic>;
       return TextOffsetLocator(

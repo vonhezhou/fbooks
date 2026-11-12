@@ -10,6 +10,65 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+  testWidgets(
+    'page boundary skips the previous paragraph trailing layout space',
+    (tester) async {
+      const chapter = FlowChapter(
+        index: 0,
+        sourceKey: 'text:body',
+        title: '',
+        text: 'Previous page\nCurrent page',
+      );
+      final index = FlowTextIndex(chapter);
+      FlowPagination? pagination;
+      TextOffsetLocator? saved;
+      Widget reader(TextOffsetLocator position) => MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: Scaffold(
+          body: Align(
+            alignment: Alignment.topLeft,
+            child: SizedBox(
+              width: 400,
+              height: 160,
+              child: FlowContentViewport(
+                textIndex: index,
+                position: position,
+                mode: TextReadingMode.horizontal,
+                onPositionChanged: (value) => saved = value,
+                onPaginationChanged: (value) => pagination = value,
+                controlsBuilder: (_, _) => const SizedBox.shrink(),
+                child: const Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    SizedBox(height: 200, child: Text('Previous page')),
+                    SizedBox(height: 200, child: Text('Current page')),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpWidget(
+        reader(const TextOffsetLocator(chapterIndex: 0, offset: 0)),
+      );
+      await tester.pumpAndSettle();
+      pagination!.onPageSelected(1);
+      await tester.pumpAndSettle();
+      final position = saved!;
+      expect(
+        position.textRange!.start,
+        FlowTextIndex.normalize('Previous page').length,
+      );
+      await tester.pumpWidget(const SizedBox());
+      await tester.pumpWidget(reader(position));
+      await tester.pumpAndSettle();
+      expect(pagination!.pageIndex, 1);
+      expect(tester.takeException(), isNull);
+    },
+  );
+
   final paragraphs = List.generate(
     80,
     (i) => '第 $i 段。阅读位置随窗口与字体变化保持稳定。 café 😀 End of paragraph.',

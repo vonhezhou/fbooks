@@ -165,7 +165,8 @@ class _FlowChapterPager extends ConsumerStatefulWidget {
   ConsumerState<_FlowChapterPager> createState() => _FlowChapterPagerState();
 }
 
-class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager> {
+class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager>
+    with WidgetsBindingObserver {
   late final ReadingProgressRepository _progressRepository;
   bool _hasRestoredPosition = false;
   var _currentChapter = 0;
@@ -286,17 +287,32 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager> {
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     _progressRepository = ref.read(readingProgressRepositoryProvider);
     _pageIndexes = _sessionPageIndexes[widget.session] ??=
         <Object, FlowPageIndex>{};
   }
 
   @override
-  void dispose() {
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.hidden ||
+        state == AppLifecycleState.paused ||
+        state == AppLifecycleState.detached) {
+      unawaited(_flushPosition());
+    }
+  }
+
+  Future<void> _flushPosition() {
     _pendingProgressWrite?.cancel();
-    // 只刷新正文实际报告的待写位置，恢复失败的初始值不得写回。
     final position = _pendingPosition;
-    if (position != null) unawaited(_persistPosition(position));
+    _pendingPosition = null;
+    return position == null ? _progressWrites : _persistPosition(position);
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    unawaited(_flushPosition());
     _pagination.dispose();
     super.dispose();
   }
@@ -316,7 +332,10 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager> {
   Widget build(BuildContext context) {
     _configurePageIndex(context);
     final progress = ref.watch(readingProgressProvider(widget.publicationId));
-    progress.whenData(_restorePosition);
+    // 刷新期间可能携带上一次的值，等待本轮读取完成后再锁定恢复位置。
+    if (!progress.isLoading) {
+      progress.whenData(_restorePosition);
+    }
     final l10n = AppLocalizations.of(context);
     final chapterCount = widget.session.document.chapters.length;
     final chapterLabel = l10n.chapterProgress(
@@ -578,7 +597,10 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager> {
   Future<void> _persistPosition(TextOffsetLocator position) {
     final chapterProgression = _chapterProgressions[position.chapterIndex];
     // 未成功排版的章节不覆盖先前已经保存的可恢复位置。
-    if (chapterProgression == null) return _progressWrites;
+    if (chapterProgression == null) {
+      _pendingPosition ??= position;
+      return _progressWrites;
+    }
     final progress = ReadingProgress(
       publicationId: widget.publicationId,
       locator: TextOffsetLocator(
@@ -599,7 +621,11 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager> {
     _progressWrites = _progressWrites
         .then((_) => _progressRepository.save(progress))
         .catchError((Object error) {
-          // 保存失败不打断阅读，后续位置仍可继续保存。
+          // 只重试当前最新位置，避免失败的旧写入覆盖后续阅读。
+          if (identical(_chapterPositions[position.chapterIndex], position) &&
+              position.chapterIndex == _currentChapter) {
+            _pendingPosition ??= position;
+          }
         });
     return _progressWrites;
   }

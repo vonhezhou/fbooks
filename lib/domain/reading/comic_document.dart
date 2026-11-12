@@ -6,10 +6,12 @@ class ComicDocument {
     required this.pages,
     this.chapters = const [],
     this.chapterId,
+    this.revision,
   });
 
   final PublicationId publicationId;
   final List<ComicPageDescriptor> pages;
+  final String? revision;
   final List<ComicChapterDescriptor> chapters;
   final String? chapterId;
 }
@@ -26,10 +28,12 @@ class ComicPageDescriptor {
     required this.name,
     this.chapterId,
     this.chapterPageIndex,
+    this.fingerprint,
   });
 
   final int index;
   final String name;
   final String? chapterId;
   final int? chapterPageIndex;
+  final String? fingerprint;
 }

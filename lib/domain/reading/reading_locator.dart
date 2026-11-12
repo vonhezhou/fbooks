@@ -7,11 +7,17 @@ sealed class ReadingLocator {
 }
 
 class ComicPageLocator extends ReadingLocator {
-  const ComicPageLocator(this.pageIndex, {this.chapterId})
-    : assert(pageIndex >= 0);
+  const ComicPageLocator(
+    this.pageIndex, {
+    this.chapterId,
+    this.documentRevision,
+    this.pageFingerprint,
+  }) : assert(pageIndex >= 0);
 
   final int pageIndex;
   final String? chapterId;
+  final String? documentRevision;
+  final String? pageFingerprint;
 }
 
 class EpubCfiLocator extends ReadingLocator {

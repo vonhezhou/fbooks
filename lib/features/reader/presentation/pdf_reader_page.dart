@@ -41,7 +41,8 @@ class PdfReaderPage extends ConsumerStatefulWidget {
   ConsumerState<PdfReaderPage> createState() => _PdfReaderPageState();
 }
 
-class _PdfReaderPageState extends ConsumerState<PdfReaderPage> {
+class _PdfReaderPageState extends ConsumerState<PdfReaderPage>
+    with WidgetsBindingObserver {
   final _viewer = PdfViewerController();
   final _curl = PageCurlController();
   final _pdfFrame = GlobalKey();
@@ -52,15 +53,18 @@ class _PdfReaderPageState extends ConsumerState<PdfReaderPage> {
   Timer? _pendingSave;
   var _page = 1;
   var _pageCount = 0;
+  var _pageNavigationRequest = 0;
   var _controlsVisible = false;
   Future<List<PdfOutlineNode>>? _outline;
   late ReadingProgressRepository _progressRepository;
   ReadingProgress? _unsavedProgress;
+  ReadingProgress? _latestProgress;
   Future<void> _progressWrites = Future.value();
 
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     _viewer.addListener(_onTransformChanged);
     _progressRepository = ref.read(readingProgressRepositoryProvider);
     _publication = ref
@@ -74,6 +78,8 @@ class _PdfReaderPageState extends ConsumerState<PdfReaderPage> {
     if (oldWidget.publicationId != widget.publicationId) {
       _pendingSave?.cancel();
       unawaited(_flushProgress());
+      _pageNavigationRequest++;
+      _latestProgress = null;
       _outline = null;
       _controlsVisible = false;
       _page = 1;
@@ -85,7 +91,18 @@ class _PdfReaderPageState extends ConsumerState<PdfReaderPage> {
   }
 
   @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.hidden ||
+        state == AppLifecycleState.paused ||
+        state == AppLifecycleState.detached) {
+      _pendingSave?.cancel();
+      unawaited(_flushProgress());
+    }
+  }
+
+  @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     _pendingSave?.cancel();
     _viewer.removeListener(_onTransformChanged);
     unawaited(_flushProgress());
@@ -311,11 +328,7 @@ class _PdfReaderPageState extends ConsumerState<PdfReaderPage> {
             });
           },
           calculateCurrentPageNumber: (viewport, pages, controller) =>
-              mostVisiblePdfPage(
-                viewport,
-                pages,
-                currentPage: controller.pageNumber ?? 1,
-              ),
+              mostVisiblePdfPage(viewport, pages, currentPage: _page),
           onPageChanged: _savePage,
           onViewerReady: (document, controller) {
             if (!mounted) return;
@@ -479,27 +492,49 @@ class _PdfReaderPageState extends ConsumerState<PdfReaderPage> {
             _viewer.viewSize.height / rect.height,
           );
     if (_zoomed) setState(() => _zoomed = false);
+    final request = ++_pageNavigationRequest;
+    final Future<void> navigation;
     if (preferences.fit == PdfPageFit.width) {
       final zoom = _viewer.viewSize.width / rect.width;
       final center = Offset(
         rect.center.dx,
         rect.top + _viewer.viewSize.height / zoom / 2,
       );
-      unawaited(
-        _viewer.goTo(
-          _viewer.calcMatrixFor(center, zoom: zoom),
-          duration: duration,
-        ),
+      navigation = _viewer.goTo(
+        _viewer.calcMatrixFor(center, zoom: zoom),
+        duration: duration,
       );
     } else {
-      unawaited(
-        _viewer.goToArea(
-          rect: rect,
-          anchor: PdfPageAnchor.all,
-          duration: duration,
-        ),
+      navigation = _viewer.goToArea(
+        rect: rect,
+        anchor: PdfPageAnchor.all,
+        duration: duration,
       );
     }
+    unawaited(
+      navigation
+          .then((_) {
+            if (!mounted ||
+                !_viewer.isReady ||
+                request != _pageNavigationRequest) {
+              return;
+            }
+            // 宽窗口可能同时完整显示两页，跳页完成后以目标页打破可见面积平局。
+            final visiblePage = mostVisiblePdfPage(
+              _viewer.visibleRect,
+              _viewer.layout.pageLayouts,
+              currentPage: page,
+            );
+            _savePage(visiblePage);
+          })
+          .catchError((Object error, StackTrace stack) {
+            Logger('PdfReaderPage').warning(
+              'Unable to complete PDF navigation: errorType=${error.runtimeType}.',
+              null,
+              stack,
+            );
+          }),
+    );
   }
 
   void _showContents() {
@@ -622,6 +657,7 @@ class _PdfReaderPageState extends ConsumerState<PdfReaderPage> {
           : null,
       updatedAt: DateTime.now(),
     );
+    _latestProgress = _unsavedProgress;
     _pendingSave = Timer(const Duration(milliseconds: 400), _flushProgress);
   }
 
@@ -632,6 +668,9 @@ class _PdfReaderPageState extends ConsumerState<PdfReaderPage> {
     _progressWrites = _progressWrites
         .then((_) => _progressRepository.save(progress))
         .catchError((Object error, StackTrace stack) {
+          if (identical(_latestProgress, progress)) {
+            _unsavedProgress ??= progress;
+          }
           Logger('PdfReaderPage')
               .warning('Unable to save PDF progress', error, stack);
         });

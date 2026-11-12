@@ -1,4 +1,8 @@
 import 'dart:async';
+import 'dart:io';
+
+import 'package:pdfrx/pdfrx.dart';
+import 'package:fbooks/domain/reading/reading_locator.dart';
 
 import 'package:fbooks/domain/reading/reading_mode.dart';
 import 'package:fbooks/app/providers.dart';
@@ -20,6 +24,75 @@ import 'package:flutter_test/flutter_test.dart';
 import '../../../support/reader_settings_expectations.dart';
 
 void main() {
+  test('explicit PDF navigation can select the last fully visible page in a wide window', () {
+    const viewport = Rect.fromLTRB(905.8, 0, 1960, 736);
+    const pages = [
+      Rect.fromLTRB(8, 8, 488, 728),
+      Rect.fromLTRB(496, 8, 976, 728),
+      Rect.fromLTRB(984, 8, 1464, 728),
+      Rect.fromLTRB(1472, 8, 1952, 728),
+    ];
+    expect(mostVisiblePdfPage(viewport, pages, currentPage: 3), 3);
+    expect(mostVisiblePdfPage(viewport, pages, currentPage: 4), 4);
+  });
+
+  testWidgets(
+    'PDF background saves before debounce and retries failed writes',
+    (tester) async {
+      final directory = await tester.runAsync(
+        () => Directory.systemTemp.createTemp('fbooks-pdf-lifecycle-'),
+      );
+      final file = File('${directory!.path}/book.pdf');
+      await tester.runAsync(() => file.writeAsBytes([1]));
+      final previousEngine = PdfrxEntryFunctions.instance;
+      final previousCache = Pdfrx.cacheDirectoryPath;
+      PdfrxEntryFunctions.instance = _PendingPdfEngine();
+      Pdfrx.cacheDirectoryPath = directory.path;
+      addTearDown(() async {
+        PdfrxEntryFunctions.instance = previousEngine;
+        Pdfrx.cacheDirectoryPath = previousCache;
+        await directory.delete(recursive: true);
+      });
+      final repository = _ProgressRepository()..failWrites = true;
+      await tester.pumpWidget(
+        _app(
+          _PublicationRepository(
+            _publication(
+              assets: [
+                PublicationAsset(
+                  id: 'asset',
+                  publicationId: 'pdf',
+                  kind: PublicationAssetKind.localFile,
+                  location: file.uri,
+                ),
+              ],
+            ),
+          ),
+          progressRepository: repository,
+        ),
+      );
+      await tester.pump();
+      await tester.pump();
+      final viewer = tester.widget<PdfViewer>(find.byType(PdfViewer));
+      viewer.params.onPageChanged!(2);
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.hidden);
+      await tester.pump();
+      expect(repository.saved, isEmpty);
+      repository.failWrites = false;
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
+      await tester.pump();
+      expect((repository.saved.single.locator as PdfPageLocator).pageNumber, 2);
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.hidden);
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+      await tester.pumpWidget(const SizedBox());
+      await tester.pump();
+      expect(repository.saved, hasLength(1));
+      expect(tester.takeException(), isNull);
+    },
+  );
+
   test(
     'finds the visible PDF page in horizontal layouts with mixed page sizes',
     () {
@@ -312,13 +385,16 @@ Widget _app(
   Future<ReadingProgress?>? progress,
   bool dark = false,
   _PdfPreferencesRepository? preferences,
+  _ProgressRepository? progressRepository,
 }) => ProviderScope(
   overrides: [
     publicationRepositoryProvider.overrideWithValue(repository),
     pdfReadingPreferencesRepositoryProvider.overrideWithValue(
       preferences ?? _PdfPreferencesRepository(),
     ),
-    readingProgressRepositoryProvider.overrideWithValue(_ProgressRepository()),
+    readingProgressRepositoryProvider.overrideWithValue(
+      progressRepository ?? _ProgressRepository(),
+    ),
     readingProgressProvider('pdf')
         .overrideWith((ref) => progress ?? Future.value(null)),
   ],
@@ -344,7 +420,27 @@ class _PublicationRepository extends Fake implements PublicationRepository {
   }
 }
 
-class _ProgressRepository extends Fake implements ReadingProgressRepository {}
+class _ProgressRepository extends Fake implements ReadingProgressRepository {
+  bool failWrites = false;
+  final saved = <ReadingProgress>[];
+  @override
+  Future<void> save(ReadingProgress progress) async {
+    if (failWrites) throw StateError('Storage unavailable');
+    saved.add(progress);
+  }
+}
+
+class _PendingPdfEngine extends Fake implements PdfrxEntryFunctions {
+  @override
+  Future<void> init() async {}
+  @override
+  Future<PdfDocument> openFile(
+    String filePath, {
+    PdfPasswordProvider? passwordProvider,
+    bool firstAttemptByEmptyPassword = true,
+    bool useProgressiveLoading = false,
+  }) => Completer<PdfDocument>().future;
+}
 
 class _PdfPreferencesRepository implements PdfReadingPreferencesRepository {
   var preferences = const PdfReadingPreferences();

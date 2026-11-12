@@ -1374,4 +1374,8 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get readingPositionUnavailable =>
       'The saved reading position could not be restored. This chapter is shown from the beginning. Continuing will save a new position.';
+
+  @override
+  String get comicReadingPositionUnavailable =>
+      'The saved page could not be uniquely located. The beginning is shown. Continuing will save a new position.';
 }

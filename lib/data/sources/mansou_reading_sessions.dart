@@ -236,11 +236,13 @@ class _OfflineComicSession implements ComicReaderSession {
           name: page.name,
           chapterId: chapter?.key,
           chapterPageIndex: pageIndex,
+          fingerprint: page.fingerprint,
         ),
       );
     }
     document = ComicDocument(
       publicationId: _local.document.publicationId,
+      revision: _local.document.revision,
       pages: pages,
     );
   }

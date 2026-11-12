@@ -1319,4 +1319,8 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get readingPositionUnavailable => '原阅读位置无法恢复，已显示本章开头。继续阅读后将保存新位置。';
+
+  @override
+  String get comicReadingPositionUnavailable =>
+      '原阅读页面无法唯一找回，已显示开头。继续阅读后将保存新位置。';
 }

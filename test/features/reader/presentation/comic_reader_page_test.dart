@@ -1,4 +1,6 @@
 import 'dart:ui' as ui;
+import 'dart:async';
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:fbooks/domain/reading/reading_mode.dart';
@@ -33,7 +35,248 @@ import 'package:flutter_test/flutter_test.dart';
 import '../../../support/reader_settings_expectations.dart';
 
 void main() {
+  testWidgets(
+    'reopened comic waits for fresh progress before restoring a cached page',
+    (tester) async {
+      final repository = _ReadingProgressRepository(
+        ReadingProgress(
+          publicationId: 'bobby',
+          locator: const ComicPageLocator(0),
+          updatedAt: DateTime(2026),
+        ),
+      );
+      await _pumpReader(
+        tester,
+        progress: repository,
+        showControls: false,
+        readerKey: const ValueKey('first-reader'),
+      );
+      final container = ProviderScope.containerOf(
+        tester.element(find.byType(ComicReaderPage)),
+      );
+      final refresh = Completer<ReadingProgress?>();
+      repository.pendingLoad = refresh.future;
+      container.invalidate(readingProgressProvider('bobby'));
+      await _pumpReader(
+        tester,
+        progress: repository,
+        showControls: false,
+        readerKey: const ValueKey('reopened-reader'),
+        settle: false,
+      );
+      expect(find.byKey(const Key('comic-reader-stage-gesture')), findsNothing);
+      expect(find.byTooltip('Close').hitTestable(), findsOneWidget);
+      expect(repository.saved, isEmpty);
+      refresh.complete(
+        ReadingProgress(
+          publicationId: 'bobby',
+          locator: const ComicPageLocator(2),
+          updatedAt: DateTime(2026),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(_pagePosition('3 / 3'), findsOneWidget);
+      expect(repository.saved, isEmpty);
+      expect(tester.takeException(), isNull);
+    },
+  );
+
   setUp(() => SharedPreferences.setMockInitialValues({}));
+  testWidgets(
+    'background commits the visible comic page before scroll debounce',
+    (tester) async {
+      final repository = _ReadingProgressRepository();
+      await _pumpReader(
+        tester,
+        progress: repository,
+        showControls: false,
+        session: const _FingerprintComicSession(['a', 'b', 'c']),
+        preferences: _ComicReadingPreferencesRepository(
+          const ComicReadingPreferences(
+            readingMode: ReadingMode.verticalScroll,
+          ),
+        ),
+      );
+      await tester.runAsync(
+        () => precacheImage(
+          MemoryImage(_FingerprintComicSession._imageBytes),
+          tester.element(find.byType(ListView).first),
+        ),
+      );
+      await tester.pumpAndSettle();
+      final scroll = tester.state<ScrollableState>(
+        find
+            .descendant(
+              of: find.byType(ListView).first,
+              matching: find.byType(Scrollable),
+            )
+            .first,
+      );
+      scroll.position.jumpTo(1000);
+      await tester.pump();
+      // 滚动会懒创建下一页，完成其异步布局时保持防抖计时不变。
+      await tester.pump();
+      expect(repository.saved, isEmpty);
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.hidden);
+      await tester.pump();
+      expect(
+        (repository.saved.single.locator as ComicPageLocator).pageIndex,
+        1,
+      );
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+      await tester.pumpWidget(const SizedBox());
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets(
+    'an older save cannot clear a later retry for the same comic page',
+    (tester) async {
+      final blocker = Completer<void>();
+      final repository = _ReadingProgressRepository()
+        ..firstWrite = blocker
+        ..failOnCall = 3;
+      await _pumpReader(tester, progress: repository);
+      for (final index in [1, 2, 1]) {
+        await tester.tap(find.byTooltip('Table of contents'));
+        await tester.pumpAndSettle();
+        await tester.tap(find.byKey(Key('comic-toc-$index')));
+        await tester.pumpAndSettle();
+      }
+      expect(repository.saveCalls, 1);
+      blocker.complete();
+      await tester.pump();
+      await tester.pump();
+      expect(repository.saveCalls, 3);
+      repository.failOnCall = null;
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.hidden);
+      await tester.pump();
+      expect(repository.saveCalls, 4);
+      expect((repository.saved.last.locator as ComicPageLocator).pageIndex, 1);
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+      await tester.pumpWidget(const SizedBox());
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets(
+    'restores changed archives by page identity and saves new identity after navigation',
+    (tester) async {
+      final repository = _ReadingProgressRepository(
+        ReadingProgress(
+          publicationId: 'bobby',
+          locator: const ComicPageLocator(
+            0,
+            documentRevision: 'old',
+            pageFingerprint: 'b',
+          ),
+          updatedAt: DateTime(2026),
+        ),
+      );
+      await _pumpReader(
+        tester,
+        session: const _FingerprintComicSession(['inserted', 'a', 'b']),
+        progress: repository,
+      );
+      expect(_pagePosition('3 / 3'), findsOneWidget);
+      expect(repository.saved, isEmpty);
+      await tester.tap(find.byTooltip('Table of contents'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('comic-toc-1')));
+      await tester.pumpAndSettle();
+      final locator = repository.saved.last.locator as ComicPageLocator;
+      expect(locator.pageIndex, 1);
+      expect(locator.pageFingerprint, 'a');
+      expect(locator.documentRevision, 'new');
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  for (final vertical in [false, true]) {
+    testWidgets(
+      'failed comic recovery retains old progress through background and close vertical=$vertical',
+      (tester) async {
+        final repository = _ReadingProgressRepository(
+          ReadingProgress(
+            publicationId: 'bobby',
+            locator: const ComicPageLocator(
+              2,
+              documentRevision: 'old',
+              pageFingerprint: 'missing',
+            ),
+            updatedAt: DateTime(2026),
+          ),
+        );
+        final preferences = _ComicReadingPreferencesRepository(
+          ComicReadingPreferences(
+            readingMode: vertical
+                ? ReadingMode.verticalScroll
+                : ReadingMode.paperCurl,
+          ),
+        );
+        await _pumpReader(
+          tester,
+          session: const _FingerprintComicSession(['a', 'b', 'c']),
+          progress: repository,
+          preferences: preferences,
+          showControls: false,
+        );
+        await tester.pump(const Duration(milliseconds: 200));
+        tester.binding.handleAppLifecycleStateChanged(
+          AppLifecycleState.inactive,
+        );
+        tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.hidden);
+        await tester.pump();
+        tester.binding.handleAppLifecycleStateChanged(
+          AppLifecycleState.inactive,
+        );
+        tester.binding.handleAppLifecycleStateChanged(
+          AppLifecycleState.resumed,
+        );
+        await tester.pumpWidget(const SizedBox());
+        await tester.pumpAndSettle();
+        expect(repository.saved, isEmpty);
+        expect(
+          (repository.progress!.locator as ComicPageLocator).pageFingerprint,
+          'missing',
+        );
+        expect(tester.takeException(), isNull);
+      },
+    );
+  }
+
+  testWidgets('background retries the latest failed comic save', (
+    tester,
+  ) async {
+    final repository = _ReadingProgressRepository()..failWrites = true;
+    await _pumpReader(
+      tester,
+      progress: repository,
+      session: const _FingerprintComicSession(['a', 'b', 'c']),
+    );
+    await tester.tap(find.byTooltip('Table of contents'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('comic-toc-1')));
+    await tester.pumpAndSettle();
+    expect(repository.saved, isEmpty);
+    repository.failWrites = false;
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.hidden);
+    await tester.pump();
+    expect((repository.saved.single.locator as ComicPageLocator).pageIndex, 1);
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+    await tester.pumpWidget(const SizedBox());
+    await tester.pumpAndSettle();
+    expect(repository.saved, hasLength(1));
+  });
+
   for (final size in [
     const Size(390, 844),
     const Size(800, 1000),
@@ -940,6 +1183,8 @@ Future<void> _pumpReader(
   _BookCollectionRepository? collections,
   bool showControls = true,
   Locale? locale,
+  Key? readerKey,
+  bool settle = true,
 }) async {
   const publication = Publication(
     id: 'bobby',
@@ -977,7 +1222,8 @@ Future<void> _pumpReader(
         locale: locale,
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
-        home: const ComicReaderPage(
+        home: ComicReaderPage(
+          key: readerKey,
           publicationId: 'bobby',
           title: 'Bobby Make-Believe',
           curlDecoder: _testDecode,
@@ -985,6 +1231,10 @@ Future<void> _pumpReader(
       ),
     ),
   );
+  if (!settle) {
+    await tester.pump();
+    return;
+  }
   await tester.pumpAndSettle();
   if (showControls && openError == null && session.document.pages.isNotEmpty) {
     await tester.tapAt(
@@ -1173,13 +1423,24 @@ class _ReadingProgressRepository implements ReadingProgressRepository {
   _ReadingProgressRepository([this.progress]);
 
   ReadingProgress? progress;
+  bool failWrites = false;
+  int? failOnCall;
+  int saveCalls = 0;
+  Completer<void>? firstWrite;
+  Future<ReadingProgress?>? pendingLoad;
   final saved = <ReadingProgress>[];
 
   @override
-  Future<ReadingProgress?> load(PublicationId publicationId) async => progress;
+  Future<ReadingProgress?> load(PublicationId publicationId) async =>
+      pendingLoad == null ? progress : await pendingLoad;
 
   @override
   Future<void> save(ReadingProgress progress) async {
+    final call = ++saveCalls;
+    if (call == 1) await firstWrite?.future;
+    if (failWrites || call == failOnCall) {
+      throw StateError('Storage unavailable');
+    }
     this.progress = progress;
     saved.add(progress);
   }
@@ -1292,6 +1553,29 @@ class _LongComicReaderSession extends _ComicReaderSession {
     pages: [
       for (var index = 0; index < 200; index++)
         ComicPageDescriptor(index: index, name: '$index.png'),
+    ],
+  );
+}
+
+class _FingerprintComicSession extends _ComicReaderSession {
+  const _FingerprintComicSession(this.fingerprints);
+  final List<String> fingerprints;
+  @override
+  Future<Uint8List> readPage(int pageIndex) async => _imageBytes;
+  static final _imageBytes = base64Decode(
+    'iVBORw0KGgoAAAANSUhEUgAAAAIAAAADCAYAAAC56t6BAAAAEUlEQVR4nGNwTOn5D8IMGAwAqiUNIaGw7yQAAAAASUVORK5CYII=',
+  );
+  @override
+  ComicDocument get document => ComicDocument(
+    publicationId: 'bobby',
+    revision: 'new',
+    pages: [
+      for (final (index, fingerprint) in fingerprints.indexed)
+        ComicPageDescriptor(
+          index: index,
+          name: '$index.png',
+          fingerprint: fingerprint,
+        ),
     ],
   );
 }
