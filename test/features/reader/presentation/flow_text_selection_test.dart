@@ -9,6 +9,67 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+  testWidgets(
+    'real selection after leading inline indents maps the second repeated word',
+    (tester) async {
+      final index = FlowTextIndex(
+        const FlowChapter(index: 0, title: '', text: 'Same. Same.'),
+      );
+      const rendered = ['\ufffcSame. ', '\ufffcSame.'];
+      TextRange? selected;
+      await tester.pumpWidget(
+        MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: Scaffold(
+            body: FlowTextSelection(
+              resolveRange: (start, end, text) =>
+                  index.selectionRange(rendered, start, end, text),
+              onAnnotate: (range, _) => selected = range,
+              child: Column(
+                children: [
+                  for (final value in ['Same. ', 'Same.'])
+                    Text.rich(
+                      TextSpan(
+                        children: [
+                          const WidgetSpan(
+                            child: SelectionContainer.disabled(
+                              child: SizedBox(width: 36, height: 0),
+                            ),
+                          ),
+                          TextSpan(text: value),
+                        ],
+                      ),
+                    ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      final paragraph = tester.renderObject<RenderParagraph>(
+        find.byType(RichText).last,
+      );
+      final box = paragraph
+          .getBoxesForSelection(
+            const TextSelection(baseOffset: 1, extentOffset: 5),
+          )
+          .single;
+      await tester.tapAt(
+        paragraph.localToGlobal(box.toRect().center),
+        kind: PointerDeviceKind.mouse,
+        buttons: kSecondaryMouseButton,
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Highlight'));
+      await tester.pumpAndSettle();
+      expect(selected!.start, 5);
+      expect(index.textFor(selected!), 'Same');
+    },
+    variant: TargetPlatformVariant.only(TargetPlatform.macOS),
+  );
+
   testWidgets('selection menu keeps copy and creates a stable highlight', (
     tester,
   ) async {

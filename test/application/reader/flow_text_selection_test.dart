@@ -3,6 +3,41 @@ import 'package:fbooks/domain/reading/flow_document.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+  test(
+    'ambiguous fragment coordinates preserve data by rejecting selection',
+    () {
+      final index = FlowTextIndex(
+        const FlowChapter(index: 0, title: '', text: 'aaaaaa'),
+      );
+      expect(index.selectionRange(['aa\ufffcaa', 'aa'], 5, 6, 'a'), isNull);
+    },
+  );
+  test('leading inline placeholders use actual fragment coordinates for repeated words', () {
+    final index = FlowTextIndex(
+      const FlowChapter(index: 0, title: '', text: 'Same Same'),
+    );
+    final selected = index.selectionRange(
+      ['\ufffcSame ', '\ufffcSame'],
+      6,
+      10,
+      'Same',
+    );
+    expect(selected!.start, 4);
+    expect(index.textFor(selected), 'Same');
+  });
+  test('inline images map paragraph-relative fragment offsets without quote searching', () {
+    final index = FlowTextIndex(
+      const FlowChapter(index: 0, title: '', text: 'before target after'),
+    );
+    final selected = index.selectionRange(
+      ['before \ufffctarget after'],
+      15,
+      21,
+      'target',
+    );
+    expect(selected!.start, 6);
+    expect(index.textFor(selected), 'target');
+  });
   test('selection offsets distinguish repeated text and preserve internal whitespace', () {
     final index = FlowTextIndex(
       const FlowChapter(index: 0, title: '', text: 'Same text. Same text.'),

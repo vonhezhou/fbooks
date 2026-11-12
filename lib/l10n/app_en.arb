@@ -686,5 +686,19 @@
   "readerFontImportFailed": "Font import failed. Choose a valid TTF or OTF file up to 40 MiB and retry.",
   "readerFontsRetry": "Could not load fonts. Tap to retry.",
   "readerFontUnavailable": "Unavailable",
-  "readerFontFallbackNotice": "The selected font is unavailable. System fallback is being used."
+  "readerFontFallbackNotice": "The selected font is unavailable. System fallback is being used.",
+  "readerPreferencesRetry": "Could not load reading preferences. Tap to retry.",
+  "readerBookOnly": "Settings for this book only",
+  "readerBookOverrideHint": "This book uses independent settings. Turn off to restore current global defaults.",
+  "readerGlobalHint": "Changes update the global defaults for books using inherited settings.",
+  "readerParagraphSpacing": "Paragraph spacing",
+  "readerFirstLineIndent": "First-line indent (characters)",
+  "readerLetterSpacing": "Letter spacing",
+  "readerTopMargin": "Top margin",
+  "readerBottomMargin": "Bottom margin",
+  "readerAlignment": "Alignment",
+  "readerAlignStart": "Start",
+  "readerAlignJustify": "Justified",
+  "readerAlignCenter": "Centered",
+  "readerAlignDefault": "Default"
 }

@@ -1475,4 +1475,46 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get readerFontFallbackNotice => '所选字体不可用，当前使用系统后备字体。';
+
+  @override
+  String get readerPreferencesRetry => '阅读设置加载失败，点击重试';
+
+  @override
+  String get readerBookOnly => '仅为本书设置';
+
+  @override
+  String get readerBookOverrideHint => '本书使用独立设置，关闭后恢复当前全局默认值。';
+
+  @override
+  String get readerGlobalHint => '修改将保存为所有继承书籍的全局默认值。';
+
+  @override
+  String get readerParagraphSpacing => '段距';
+
+  @override
+  String get readerFirstLineIndent => '首行缩进（字）';
+
+  @override
+  String get readerLetterSpacing => '字距';
+
+  @override
+  String get readerTopMargin => '上边距';
+
+  @override
+  String get readerBottomMargin => '下边距';
+
+  @override
+  String get readerAlignment => '对齐方式';
+
+  @override
+  String get readerAlignStart => '起始对齐';
+
+  @override
+  String get readerAlignJustify => '两端对齐';
+
+  @override
+  String get readerAlignCenter => '居中';
+
+  @override
+  String get readerAlignDefault => '默认';
 }

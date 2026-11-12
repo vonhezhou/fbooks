@@ -2809,6 +2809,90 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The selected font is unavailable. System fallback is being used.'**
   String get readerFontFallbackNotice;
+
+  /// No description provided for @readerPreferencesRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load reading preferences. Tap to retry.'**
+  String get readerPreferencesRetry;
+
+  /// No description provided for @readerBookOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings for this book only'**
+  String get readerBookOnly;
+
+  /// No description provided for @readerBookOverrideHint.
+  ///
+  /// In en, this message translates to:
+  /// **'This book uses independent settings. Turn off to restore current global defaults.'**
+  String get readerBookOverrideHint;
+
+  /// No description provided for @readerGlobalHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Changes update the global defaults for books using inherited settings.'**
+  String get readerGlobalHint;
+
+  /// No description provided for @readerParagraphSpacing.
+  ///
+  /// In en, this message translates to:
+  /// **'Paragraph spacing'**
+  String get readerParagraphSpacing;
+
+  /// No description provided for @readerFirstLineIndent.
+  ///
+  /// In en, this message translates to:
+  /// **'First-line indent (characters)'**
+  String get readerFirstLineIndent;
+
+  /// No description provided for @readerLetterSpacing.
+  ///
+  /// In en, this message translates to:
+  /// **'Letter spacing'**
+  String get readerLetterSpacing;
+
+  /// No description provided for @readerTopMargin.
+  ///
+  /// In en, this message translates to:
+  /// **'Top margin'**
+  String get readerTopMargin;
+
+  /// No description provided for @readerBottomMargin.
+  ///
+  /// In en, this message translates to:
+  /// **'Bottom margin'**
+  String get readerBottomMargin;
+
+  /// No description provided for @readerAlignment.
+  ///
+  /// In en, this message translates to:
+  /// **'Alignment'**
+  String get readerAlignment;
+
+  /// No description provided for @readerAlignStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get readerAlignStart;
+
+  /// No description provided for @readerAlignJustify.
+  ///
+  /// In en, this message translates to:
+  /// **'Justified'**
+  String get readerAlignJustify;
+
+  /// No description provided for @readerAlignCenter.
+  ///
+  /// In en, this message translates to:
+  /// **'Centered'**
+  String get readerAlignCenter;
+
+  /// No description provided for @readerAlignDefault.
+  ///
+  /// In en, this message translates to:
+  /// **'Default'**
+  String get readerAlignDefault;
 }
 
 class _AppLocalizationsDelegate

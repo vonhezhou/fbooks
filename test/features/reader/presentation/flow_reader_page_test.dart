@@ -47,6 +47,227 @@ import 'package:flutter_test/flutter_test.dart';
 import '../../../support/reader_settings_expectations.dart';
 
 void main() {
+  testWidgets(
+    'book preference write and reset failures preserve visible scope and saved settings for retry',
+    (tester) async {
+      final repository = _BookPreferences();
+      await tester.pumpWidget(
+        _readerApp(
+          _documentWithTableOfContents,
+          overrideRepository: repository,
+        ),
+      );
+      await tester.pumpAndSettle();
+      await _showReaderControls(tester);
+      await tapReaderAction(tester, 'Reading settings');
+      await tester.pumpAndSettle();
+      SwitchListTile scope() => tester.widget<SwitchListTile>(
+        find.widgetWithText(SwitchListTile, 'Settings for this book only'),
+      );
+      repository.fail = true;
+      scope().onChanged!(true);
+      await tester.pumpAndSettle();
+      expect(scope().value, isFalse);
+      expect(repository.value, isNull);
+      expect(find.text('Bad state: preferences unavailable'), findsOneWidget);
+      repository.fail = false;
+      scope().onChanged!(true);
+      await tester.pumpAndSettle();
+      expect(scope().value, isTrue);
+      repository.fail = true;
+      final setting = tester.widget<ReaderFontSettings>(
+        find.byType(ReaderFontSettings),
+      );
+      await setting.onChanged!(setting.preferences.copyWith(letterSpacing: 2));
+      await tester.pumpAndSettle();
+      expect(repository.value!.letterSpacing, 0);
+      expect(
+        tester
+            .widget<ReaderFontSettings>(find.byType(ReaderFontSettings))
+            .preferences
+            .letterSpacing,
+        0,
+      );
+      scope().onChanged!(false);
+      await tester.pumpAndSettle();
+      expect(scope().value, isTrue);
+      expect(repository.value, isNotNull);
+      repository.fail = false;
+      scope().onChanged!(false);
+      await tester.pumpAndSettle();
+      expect(scope().value, isFalse);
+      expect(repository.value, isNull);
+      expect(find.text('Bad state: preferences unavailable'), findsNothing);
+    },
+  );
+
+  for (final html in [false, true]) {
+    testWidgets(
+      '${html ? 'EPUB' : 'TXT'} typography preserves canonical text, selection and stable ranges after reflow',
+      (tester) async {
+        final text = List.generate(
+          100,
+          (index) => 'Paragraph $index 中文正文必须保持稳定定位。 More text for wrapping.',
+        ).join('\n');
+        final document = FlowDocument(
+          publicationId: _publicationId,
+          chapters: [
+            FlowChapter(
+              index: 0,
+              title: 'Typography',
+              text: text,
+              transitionalHtml: html
+                  ? '<p>${text.replaceAll('\n', '</p><p>')}</p>'
+                  : null,
+            ),
+          ],
+        );
+        final repository = _ReadingProgressRepository();
+        await tester.pumpWidget(
+          _readerApp(document, progressRepository: repository),
+        );
+        await tester.pumpAndSettle();
+        await _showReaderControls(tester);
+        tester
+            .widget<ReaderPageNavigation>(find.byType(ReaderPageNavigation))
+            .onPageSelected(3);
+        await tester.pumpAndSettle();
+        await tester.pump(const Duration(milliseconds: 500));
+        final before = repository.saved!.locator as TextOffsetLocator;
+        await tapReaderAction(tester, 'Reading settings');
+        await tester.pumpAndSettle();
+        final setting = tester.widget<ReaderFontSettings>(
+          find.byType(ReaderFontSettings),
+        );
+        await setting.onChanged!(
+          setting.preferences.copyWith(
+            paragraphSpacing: 12,
+            firstLineIndent: 2,
+            alignment: TextReadingAlignment.justify,
+            letterSpacing: 1,
+            topPadding: 40,
+            bottomPadding: 32,
+          ),
+        );
+        await tester.pumpAndSettle();
+        await tester.tap(find.byTooltip('Close settings'));
+        await tester.pumpAndSettle();
+        await tester.pump(const Duration(milliseconds: 500));
+        final after = repository.saved!.locator as TextOffsetLocator;
+        expect(after.textRange!.start, before.textRange!.start);
+        expect(after.textRange!.revision, before.textRange!.revision);
+        final viewport = tester
+            .widgetList<FlowContentViewport>(find.byType(FlowContentViewport))
+            .where((w) => !w.previewOnly)
+            .first;
+        expect(viewport.pagePadding.top, 40);
+        expect(viewport.pagePadding.bottom, 32);
+        final paragraphs = tester
+            .renderObjectList<RenderParagraph>(find.byType(RichText))
+            .where((r) => r.text.toPlainText().contains('Paragraph '))
+            .toList();
+        final rendered = paragraphs.map((r) => r.text.toPlainText()).toList();
+        expect(
+          rendered.any((p) => p.startsWith('\ufffc')),
+          isTrue,
+          reason: rendered
+              .take(2)
+              .map((p) => p.substring(0, p.length.clamp(0, 45)))
+              .join('|'),
+        );
+        final indented = paragraphs.firstWhere(
+          (p) => p.text.toPlainText().startsWith('\ufffc'),
+        );
+        final firstGlyph = indented
+            .getBoxesForSelection(
+              const TextSelection(baseOffset: 1, extentOffset: 2),
+            )
+            .first;
+        expect(
+          firstGlyph.left,
+          greaterThanOrEqualTo(30),
+          reason: 'First-line indent must occupy visible width',
+        );
+        final index = viewport.textIndex!;
+        expect(
+          index.mapParagraphs(rendered).every((offset) => offset != null),
+          isTrue,
+        );
+        final joined = rendered.join().replaceAll('\ufffc', '');
+        final selected = joined.indexOf('Paragraph 1 ');
+        final range = index.selectionRange(
+          rendered,
+          selected + 1,
+          selected + 1 + 'Paragraph 1'.length,
+          'Paragraph 1',
+        );
+        expect(range, isNotNull);
+        expect(index.textFor(range!), 'Paragraph 1');
+        expect(tester.takeException(), isNull);
+      },
+    );
+  }
+
+  testWidgets(
+    'book setting snapshots isolate edits and switching off restores current global defaults',
+    (tester) async {
+      final global = _TextReadingPreferencesRepository(
+        TextReadingPreferences.defaults,
+      );
+      await tester.pumpWidget(
+        _readerApp(_documentWithTableOfContents, preferencesRepository: global),
+      );
+      await tester.pumpAndSettle();
+      await _showReaderControls(tester);
+      await tapReaderAction(tester, 'Reading settings');
+      await tester.pumpAndSettle();
+      final scope = tester.widget<SwitchListTile>(
+        find.widgetWithText(SwitchListTile, 'Settings for this book only'),
+      );
+      scope.onChanged!(true);
+      await tester.pumpAndSettle();
+      var settings = tester.widget<ReaderFontSettings>(
+        find.byType(ReaderFontSettings),
+      );
+      await settings.onChanged!(
+        settings.preferences.copyWith(paragraphSpacing: 24),
+      );
+      await tester.pumpAndSettle();
+      expect(global.preferences.paragraphSpacing, 0);
+      final container = ProviderScope.containerOf(
+        tester.element(find.byType(FlowReaderPage)),
+      );
+      expect(
+        (await container
+                .read(textReadingOverrideRepositoryProvider)
+                .load(_publicationId))!
+            .paragraphSpacing,
+        24,
+      );
+      await global.save(global.preferences.copyWith(letterSpacing: 2));
+      container.invalidate(textReadingPreferencesProvider);
+      await tester.pumpAndSettle();
+      tester
+          .widget<SwitchListTile>(
+            find.widgetWithText(SwitchListTile, 'Settings for this book only'),
+          )
+          .onChanged!(false);
+      await tester.pumpAndSettle();
+      settings = tester.widget<ReaderFontSettings>(
+        find.byType(ReaderFontSettings),
+      );
+      expect(settings.preferences.paragraphSpacing, 0);
+      expect(settings.preferences.letterSpacing, 2);
+      expect(
+        await container
+            .read(textReadingOverrideRepositoryProvider)
+            .load(_publicationId),
+        isNull,
+      );
+      expect(tester.takeException(), isNull);
+    },
+  );
+
   for (final html in [false, true]) {
     testWidgets(
       '${html ? 'EPUB' : 'TXT'} applies primary and CJK fallback fonts and keeps its anchor after change',
@@ -1887,8 +2108,13 @@ Widget _readerApp(
   Key? readerKey,
   FlowReadingSessionFactory? sessionFactory,
   ReadingAnnotationRepository? annotationRepository,
+  TextReadingOverrideRepository? overrideRepository,
 }) => ProviderScope(
   overrides: [
+    if (overrideRepository != null)
+      textReadingOverrideRepositoryProvider.overrideWithValue(
+        overrideRepository,
+      ),
     readerFontsProvider.overrideWith(
       (ref) async => const [
         ReaderFont(id: '', name: '', family: null),
@@ -2091,4 +2317,25 @@ class _ControlledLinkSession
       (pending[target.chapterIndex] = Completer<FlowLinkContent?>()).future;
   @override
   Future<void> close() async {}
+}
+
+class _BookPreferences implements TextReadingOverrideRepository {
+  TextReadingPreferences? value;
+  bool fail = false;
+  @override
+  Future<TextReadingPreferences?> load(String publicationId) async => value;
+  @override
+  Future<void> save(
+    String publicationId,
+    TextReadingPreferences preferences,
+  ) async {
+    if (fail) throw StateError('preferences unavailable');
+    value = preferences;
+  }
+
+  @override
+  Future<void> clear(String publicationId) async {
+    if (fail) throw StateError('preferences unavailable');
+    value = null;
+  }
 }

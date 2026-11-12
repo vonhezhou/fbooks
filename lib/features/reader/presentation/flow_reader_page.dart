@@ -1,5 +1,8 @@
 import 'dart:async';
 
+import 'package:html/parser.dart' as html_parser;
+import 'package:html/dom.dart' as html_dom;
+
 import 'package:fbooks/features/reader/presentation/reader_font_settings.dart';
 import 'package:fbooks/domain/reading/reader_font.dart';
 
@@ -55,9 +58,32 @@ class FlowReaderPage extends ConsumerWidget {
     builder: (context, constraints) {
       final desktop = constraints.maxWidth >= 1200;
       final session = ref.watch(flowReadingSessionProvider(publicationId));
-      final preferences =
-          ref.watch(textReadingPreferencesProvider).asData?.value ??
-          TextReadingPreferences.defaults;
+      final effective = ref.watch(
+        effectiveTextReadingPreferencesProvider(publicationId),
+      );
+      if (!effective.hasValue) {
+        return _FlowReaderFrame(
+          title: title,
+          onShowSettings: () {},
+          appearance: TextReadingAppearance.light,
+          child: Center(
+            child: effective.hasError
+                ? TextButton(
+                    onPressed: () {
+                      ref.invalidate(textReadingPreferencesProvider);
+                      ref.invalidate(
+                        textReadingOverrideProvider(publicationId),
+                      );
+                    },
+                    child: Text(
+                      AppLocalizations.of(context).readerPreferencesRetry,
+                    ),
+                  )
+                : const CircularProgressIndicator(),
+          ),
+        );
+      }
+      final preferences = effective.value!;
       final fonts =
           ref.watch(readerFontsProvider).asData?.value ?? const <ReaderFont>[];
       return Theme(
@@ -68,7 +94,8 @@ class FlowReaderPage extends ConsumerWidget {
         ),
         child: Builder(
           builder: (context) {
-            void showSettings() => _showTextReadingSettings(context, ref);
+            void showSettings() =>
+                _showTextReadingSettings(context, ref, publicationId);
             return session.when(
               data: (value) => _FlowChapterPager(
                 key: ObjectKey(value),
@@ -230,6 +257,12 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager>
       preferences.usesDoublePage,
       preferences.lineHeight,
       preferences.horizontalPadding,
+      preferences.topPadding,
+      preferences.bottomPadding,
+      preferences.paragraphSpacing,
+      preferences.firstLineIndent,
+      preferences.letterSpacing,
+      preferences.alignment,
       preferences.appearance,
       Localizations.localeOf(context),
       Theme.of(context).textTheme,
@@ -241,7 +274,13 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager>
     final fontSize = scale.scale(preferences.fontSize);
     final pageWidth = size.width / (preferences.usesDoublePage ? 2 : 1);
     final width = math.max(1.0, pageWidth - 2 * preferences.horizontalPadding);
-    final height = math.max(1.0, size.height - 24 - clockInset);
+    final height = math.max(
+      1.0,
+      size.height -
+          preferences.topPadding -
+          preferences.bottomPadding -
+          clockInset,
+    );
     _pageIndex =
         _pageIndexes.remove(key) ??
         FlowPageIndex(
@@ -1207,9 +1246,9 @@ class _FlowChapterRendererState extends State<FlowChapterRenderer> {
           doublePage: widget.preferences.usesDoublePage,
           pagePadding: EdgeInsets.fromLTRB(
             horizontalPadding,
-            16,
+            widget.preferences.topPadding,
             horizontalPadding,
-            8,
+            widget.preferences.bottomPadding,
           ),
           paperColor: _backgroundColor(widget.preferences.appearance),
           contentRevision: (
@@ -1217,6 +1256,13 @@ class _FlowChapterRendererState extends State<FlowChapterRenderer> {
             widget.preferences.fontSize,
             widget.preferences.lineHeight,
             widget.preferences.horizontalPadding,
+            widget.preferences.topPadding,
+            widget.preferences.bottomPadding,
+            widget.preferences.paragraphSpacing,
+            widget.preferences.firstLineIndent,
+            widget.preferences.letterSpacing,
+            widget.preferences.alignment,
+            Theme.of(context).textTheme,
             widget.preferences.appearance,
             MediaQuery.textScalerOf(context),
             MediaQuery.devicePixelRatioOf(context),
@@ -1278,6 +1324,12 @@ class _FlowChapterRendererState extends State<FlowChapterRenderer> {
       horizontalPadding,
       widget.preferences.fontSize,
       widget.preferences.lineHeight,
+      widget.preferences.topPadding,
+      widget.preferences.bottomPadding,
+      widget.preferences.paragraphSpacing,
+      widget.preferences.firstLineIndent,
+      widget.preferences.letterSpacing,
+      widget.preferences.alignment,
       widget.preferences.appearance,
       Theme.of(context).textTheme,
       MediaQuery.textScalerOf(context),
@@ -1305,8 +1357,15 @@ class _FlowChapterRendererState extends State<FlowChapterRenderer> {
           // semantic FlowBlock renderer will replace it in a follow-up.
           if (widget.chapter.hasTransitionalHtml)
             Html(
-              data: widget.chapter.transitionalHtml!,
+              data: _typesetHtml(
+                widget.chapter.transitionalHtml!,
+                widget.preferences,
+              ),
               extensions: [
+                TagExtension.inline(
+                  tagsToExtend: const {'fbooks-reading-indent'},
+                  builder: (_) => _indentSpan(context, widget.preferences),
+                ),
                 TagWrapExtension(
                   tagsToWrap: const {'img'},
                   builder: (child) => ConstrainedBox(
@@ -1351,8 +1410,16 @@ class _FlowChapterRendererState extends State<FlowChapterRenderer> {
                   color: _foregroundColor(widget.preferences.appearance),
                   fontSize: FontSize(widget.preferences.fontSize),
                   lineHeight: LineHeight(widget.preferences.lineHeight),
+                  letterSpacing: widget.preferences.letterSpacing,
+                  textAlign: _textAlignment(widget.preferences.alignment),
                 ),
                 'body': Style(margin: Margins.zero, padding: HtmlPaddings.zero),
+                if (widget.preferences.paragraphSpacing > 0)
+                  'p': Style(
+                    margin: Margins.only(
+                      bottom: widget.preferences.paragraphSpacing,
+                    ),
+                  ),
                 for (final (tag, scale) in [
                   ('h1', 2.0),
                   ('h2', 1.5),
@@ -1366,6 +1433,14 @@ class _FlowChapterRendererState extends State<FlowChapterRenderer> {
                   ),
               },
             )
+          else if (widget.preferences.paragraphSpacing > 0 ||
+              widget.preferences.firstLineIndent > 0)
+            ..._typesetText(
+              context,
+              widget.chapter,
+              widget.preferences,
+              _linkRecognizerFor,
+            )
           else
             Text.rich(
               TextSpan(
@@ -1376,6 +1451,7 @@ class _FlowChapterRendererState extends State<FlowChapterRenderer> {
                   _linkRecognizerFor,
                 ),
               ),
+              textAlign: _textAlignment(widget.preferences.alignment),
             ),
         ],
       ),
@@ -1395,6 +1471,92 @@ class _FlowChapterRendererState extends State<FlowChapterRenderer> {
   }
 }
 
+TextAlign? _textAlignment(TextReadingAlignment alignment) =>
+    switch (alignment) {
+      TextReadingAlignment.inherit => null,
+      TextReadingAlignment.start => TextAlign.start,
+      TextReadingAlignment.justify => TextAlign.justify,
+      TextReadingAlignment.center => TextAlign.center,
+    };
+
+String _typesetHtml(String source, TextReadingPreferences preferences) {
+  if (preferences.firstLineIndent == 0) return source;
+  final document = html_parser.parse(source);
+  for (final paragraph in document.querySelectorAll('p')) {
+    if (paragraph.text.trim().isNotEmpty) {
+      final prefix = html_dom.Element.tag('fbooks-reading-indent');
+      paragraph.nodes.insert(0, prefix);
+    }
+  }
+  return document.outerHtml;
+}
+
+WidgetSpan _indentSpan(
+  BuildContext context,
+  TextReadingPreferences preferences,
+) => WidgetSpan(
+  alignment: PlaceholderAlignment.baseline,
+  baseline: TextBaseline.alphabetic,
+  child: SelectionContainer.disabled(
+    child: SizedBox(
+      width:
+          MediaQuery.textScalerOf(context).scale(preferences.fontSize) *
+          preferences.firstLineIndent,
+      height: 0,
+    ),
+  ),
+);
+
+List<Widget> _typesetText(
+  BuildContext context,
+  FlowChapter chapter,
+  TextReadingPreferences preferences,
+  TapGestureRecognizer Function(int) linkRecognizerFor,
+) {
+  final paragraphs = <List<InlineSpan>>[[]];
+  for (final span in _chapterTextSpans(
+    context,
+    chapter,
+    preferences,
+    linkRecognizerFor,
+  )) {
+    if (span is! TextSpan) {
+      paragraphs.last.add(span);
+      continue;
+    }
+    final lines = (span.text ?? '').split('\n');
+    for (final (index, line) in lines.indexed) {
+      final newline = index < lines.length - 1;
+      paragraphs.last.add(
+        TextSpan(text: line, style: span.style, recognizer: span.recognizer),
+      );
+      if (newline) paragraphs.add([]);
+    }
+  }
+  if (paragraphs.last.isEmpty) paragraphs.removeLast();
+  // 行内占位不参与可选择文字，宽度也能在两端对齐时保留。
+  return [
+    for (final (index, spans) in paragraphs.indexed)
+      Padding(
+        padding: EdgeInsets.only(
+          bottom: index == paragraphs.length - 1
+              ? 0
+              : preferences.paragraphSpacing,
+        ),
+        child: Text.rich(
+          TextSpan(
+            children: [
+              if (preferences.firstLineIndent > 0)
+                _indentSpan(context, preferences),
+              ...spans,
+            ],
+          ),
+          textAlign: _textAlignment(preferences.alignment),
+        ),
+      ),
+  ];
+}
+
 List<InlineSpan> _chapterTextSpans(
   BuildContext context,
   FlowChapter chapter,
@@ -1405,6 +1567,7 @@ List<InlineSpan> _chapterTextSpans(
     color: _foregroundColor(preferences.appearance),
     fontSize: preferences.fontSize,
     height: preferences.lineHeight,
+    letterSpacing: preferences.letterSpacing,
   );
   final segments = chapter.inlines.isEmpty
       ? [FlowInline(text: chapter.text)]
@@ -1504,18 +1667,26 @@ TextStyle? _segmentTextStyle(TextStyle? baseStyle, FlowInline segment) {
         );
 }
 
-Future<void> _showTextReadingSettings(BuildContext context, WidgetRef ref) {
+Future<void> _showTextReadingSettings(
+  BuildContext context,
+  WidgetRef ref,
+  PublicationId publicationId,
+) {
   return showReaderPanel(
     context,
     desktopKey: const Key('text-reader-desktop-settings'),
-    child: _TextReadingSettingsPanel(ref: ref),
+    child: _TextReadingSettingsPanel(ref: ref, publicationId: publicationId),
   );
 }
 
 class _TextReadingSettingsPanel extends StatefulWidget {
-  const _TextReadingSettingsPanel({required this.ref});
+  const _TextReadingSettingsPanel({
+    required this.ref,
+    required this.publicationId,
+  });
 
   final WidgetRef ref;
+  final PublicationId publicationId;
 
   @override
   State<_TextReadingSettingsPanel> createState() =>
@@ -1525,13 +1696,22 @@ class _TextReadingSettingsPanel extends StatefulWidget {
 class _TextReadingSettingsPanelState extends State<_TextReadingSettingsPanel> {
   late TextReadingPreferences preferences;
   var _saving = false;
+  late bool _bookOnly;
+  String? _settingsError;
 
   @override
   void initState() {
     super.initState();
     preferences =
-        widget.ref.read(textReadingPreferencesProvider).asData?.value ??
+        widget.ref
+            .read(effectiveTextReadingPreferencesProvider(widget.publicationId))
+            .value ??
         TextReadingPreferences.defaults;
+    _bookOnly =
+        widget.ref
+            .read(textReadingOverrideProvider(widget.publicationId))
+            .value !=
+        null;
   }
 
   Future<void> _update(TextReadingPreferences next) async {
@@ -1541,17 +1721,58 @@ class _TextReadingSettingsPanelState extends State<_TextReadingSettingsPanel> {
     setState(() {
       preferences = next;
       _saving = true;
+      _settingsError = null;
     });
     try {
-      await container.read(textReadingPreferencesRepositoryProvider).save(next);
-      container.invalidate(textReadingPreferencesProvider);
-      await container.read(textReadingPreferencesProvider.future);
+      if (_bookOnly) {
+        await container
+            .read(textReadingOverrideRepositoryProvider)
+            .save(widget.publicationId, next);
+        container.invalidate(textReadingOverrideProvider(widget.publicationId));
+      } else {
+        await container
+            .read(textReadingPreferencesRepositoryProvider)
+            .save(next);
+        container.invalidate(textReadingPreferencesProvider);
+      }
     } catch (error) {
       if (mounted) {
-        setState(() => preferences = previous);
-        ScaffoldMessenger.of(context)
-            .showSnackBar(SnackBar(content: Text('$error')));
+        setState(() {
+          preferences = previous;
+          _settingsError = '$error';
+        });
       }
+    } finally {
+      if (mounted) setState(() => _saving = false);
+    }
+  }
+
+  Future<void> _setBookOnly(bool value) async {
+    if (_saving) return;
+    final container = ProviderScope.containerOf(context, listen: false);
+    setState(() {
+      _saving = true;
+      _settingsError = null;
+    });
+    try {
+      final restored = value
+          ? preferences
+          : await container.read(textReadingPreferencesProvider.future);
+      final repository = container.read(textReadingOverrideRepositoryProvider);
+      if (value) {
+        await repository.save(widget.publicationId, preferences);
+      } else {
+        await repository.clear(widget.publicationId);
+      }
+      container.invalidate(textReadingOverrideProvider(widget.publicationId));
+      if (mounted) {
+        setState(() {
+          _bookOnly = value;
+          preferences = restored;
+        });
+      }
+    } catch (error) {
+      if (mounted) setState(() => _settingsError = '$error');
     } finally {
       if (mounted) setState(() => _saving = false);
     }
@@ -1562,6 +1783,27 @@ class _TextReadingSettingsPanelState extends State<_TextReadingSettingsPanel> {
     data: _textReaderTheme(preferences.appearance),
     child: ReaderSettingsPanel(
       surfaceKey: const Key('text-reading-settings-surface'),
+      scopeSetting: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          SwitchListTile(
+            contentPadding: EdgeInsets.zero,
+            title: Text(AppLocalizations.of(context).readerBookOnly),
+            subtitle: Text(
+              _bookOnly
+                  ? AppLocalizations.of(context).readerBookOverrideHint
+                  : AppLocalizations.of(context).readerGlobalHint,
+            ),
+            value: _bookOnly,
+            onChanged: _saving ? null : _setBookOnly,
+          ),
+          if (_settingsError != null)
+            Text(
+              _settingsError!,
+              style: TextStyle(color: Theme.of(context).colorScheme.error),
+            ),
+        ],
+      ),
       readingMode: ReaderSettingsReadingMode(
         value: preferences.readingMode,
         onChanged: _saving
@@ -1618,6 +1860,98 @@ class _TextReadingSettingsPanelState extends State<_TextReadingSettingsPanel> {
           onChanged: _saving
               ? null
               : (value) => _update(preferences.copyWith(lineHeight: value)),
+        ),
+        _TextPreferenceSlider(
+          label: AppLocalizations.of(context).readerParagraphSpacing,
+          valueLabel: '${preferences.paragraphSpacing.toStringAsFixed(1)} px',
+          value: preferences.paragraphSpacing,
+          min: 0,
+          max: 48,
+          divisions: 12,
+          onChanged: _saving
+              ? null
+              : (value) =>
+                    _update(preferences.copyWith(paragraphSpacing: value)),
+        ),
+        _TextPreferenceSlider(
+          label: AppLocalizations.of(context).readerFirstLineIndent,
+          valueLabel: '${preferences.firstLineIndent.round()}',
+          value: preferences.firstLineIndent.toDouble(),
+          min: 0,
+          max: 4,
+          divisions: 4,
+          onChanged: _saving
+              ? null
+              : (value) => _update(
+                  preferences.copyWith(firstLineIndent: value.round()),
+                ),
+        ),
+        _TextPreferenceSlider(
+          label: AppLocalizations.of(context).readerLetterSpacing,
+          valueLabel: '${preferences.letterSpacing.toStringAsFixed(1)} px',
+          value: preferences.letterSpacing,
+          min: 0,
+          max: 4,
+          divisions: 8,
+          onChanged: _saving
+              ? null
+              : (value) => _update(preferences.copyWith(letterSpacing: value)),
+        ),
+        _TextPreferenceSlider(
+          label: AppLocalizations.of(context).readerTopMargin,
+          valueLabel: '${preferences.topPadding.toStringAsFixed(1)} px',
+          value: preferences.topPadding,
+          min: 0,
+          max: 96,
+          divisions: 12,
+          onChanged: _saving
+              ? null
+              : (value) => _update(preferences.copyWith(topPadding: value)),
+        ),
+        _TextPreferenceSlider(
+          label: AppLocalizations.of(context).readerBottomMargin,
+          valueLabel: '${preferences.bottomPadding.toStringAsFixed(1)} px',
+          value: preferences.bottomPadding,
+          min: 0,
+          max: 96,
+          divisions: 12,
+          onChanged: _saving
+              ? null
+              : (value) => _update(preferences.copyWith(bottomPadding: value)),
+        ),
+        DropdownButtonFormField<TextReadingAlignment>(
+          initialValue: preferences.alignment,
+          key: ValueKey(preferences.alignment),
+          decoration: InputDecoration(
+            labelText: AppLocalizations.of(context).readerAlignment,
+          ),
+          items: [
+            for (final value in TextReadingAlignment.values)
+              DropdownMenuItem(
+                value: value,
+                child: Text(switch (value) {
+                  TextReadingAlignment.inherit => AppLocalizations.of(
+                    context,
+                  ).readerAlignDefault,
+                  TextReadingAlignment.start => AppLocalizations.of(
+                    context,
+                  ).readerAlignStart,
+                  TextReadingAlignment.justify => AppLocalizations.of(
+                    context,
+                  ).readerAlignJustify,
+                  TextReadingAlignment.center => AppLocalizations.of(
+                    context,
+                  ).readerAlignCenter,
+                }),
+              ),
+          ],
+          onChanged: _saving
+              ? null
+              : (value) {
+                  if (value != null) {
+                    _update(preferences.copyWith(alignment: value));
+                  }
+                },
         ),
         _TextPreferenceSlider(
           label: AppLocalizations.of(context).pageMargins,

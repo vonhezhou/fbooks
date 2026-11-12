@@ -47,19 +47,47 @@ class FlowTextIndex {
   ) {
     final lower = math.min(start, end);
     final upper = math.max(start, end);
-    final rendered = paragraphs.join().replaceAll('\ufffc', '');
-    if (lower < 0 ||
-        upper <= lower ||
-        upper > rendered.length ||
-        normalize(rendered) != text) {
-      return null;
+    final rendered = paragraphs.join();
+    if (lower < 0 || upper <= lower || normalize(rendered) != text) return null;
+    final quote = normalize(selectedText);
+    final ranges = <(int, int)>{};
+    final endings = _selectionOffsets(paragraphs, upper);
+    for (final from in _selectionOffsets(paragraphs, lower)) {
+      for (final to in endings) {
+        if (from < to && text.substring(from, to) == quote) {
+          ranges.add((from, to));
+        }
+      }
     }
-    final from = normalize(rendered.substring(0, lower)).length;
-    final to = normalize(rendered.substring(0, upper)).length;
-    if (from == to || text.substring(from, to) != normalize(selectedText)) {
-      return null;
-    }
+    if (ranges.length != 1) return null;
+    final (from, to) = ranges.single;
     return range(from, to);
+  }
+
+  Set<int> _selectionOffsets(List<String> paragraphs, int offset) {
+    final result = <int>{};
+    var selectableOffset = 0;
+    var canonicalOffset = 0;
+    for (final paragraph in paragraphs) {
+      var fragmentStart = 0;
+      // Flutter 将占位前后的文字注册为不同片段。端点使用整段偏移，
+      // 前序片段长度只累计可选文字，因此不能直接删掉占位后截取字符串。
+      for (final fragment in paragraph.split('\ufffc')) {
+        final fragmentEnd = fragmentStart + fragment.length;
+        if (fragment.isNotEmpty &&
+            offset >= selectableOffset + fragmentStart &&
+            offset <= selectableOffset + fragmentEnd) {
+          result.add(
+            canonicalOffset +
+                normalizedOffset(paragraph, offset - selectableOffset),
+          );
+        }
+        selectableOffset += fragment.length;
+        fragmentStart = fragmentEnd + 1;
+      }
+      canonicalOffset += normalize(paragraph).length;
+    }
+    return result;
   }
 
   /// 返回原文引文，保留范围内部的换行与空格。

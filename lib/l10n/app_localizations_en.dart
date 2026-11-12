@@ -1537,4 +1537,49 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get readerFontFallbackNotice =>
       'The selected font is unavailable. System fallback is being used.';
+
+  @override
+  String get readerPreferencesRetry =>
+      'Could not load reading preferences. Tap to retry.';
+
+  @override
+  String get readerBookOnly => 'Settings for this book only';
+
+  @override
+  String get readerBookOverrideHint =>
+      'This book uses independent settings. Turn off to restore current global defaults.';
+
+  @override
+  String get readerGlobalHint =>
+      'Changes update the global defaults for books using inherited settings.';
+
+  @override
+  String get readerParagraphSpacing => 'Paragraph spacing';
+
+  @override
+  String get readerFirstLineIndent => 'First-line indent (characters)';
+
+  @override
+  String get readerLetterSpacing => 'Letter spacing';
+
+  @override
+  String get readerTopMargin => 'Top margin';
+
+  @override
+  String get readerBottomMargin => 'Bottom margin';
+
+  @override
+  String get readerAlignment => 'Alignment';
+
+  @override
+  String get readerAlignStart => 'Start';
+
+  @override
+  String get readerAlignJustify => 'Justified';
+
+  @override
+  String get readerAlignCenter => 'Centered';
+
+  @override
+  String get readerAlignDefault => 'Default';
 }

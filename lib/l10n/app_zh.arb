@@ -657,5 +657,19 @@
   "readerFontImportFailed": "字体导入失败，请选择 40 MiB 以内的有效 TTF 或 OTF 文件后重试。",
   "readerFontsRetry": "字体加载失败，点击重试",
   "readerFontUnavailable": "不可用",
-  "readerFontFallbackNotice": "所选字体不可用，当前使用系统后备字体。"
+  "readerFontFallbackNotice": "所选字体不可用，当前使用系统后备字体。",
+  "readerPreferencesRetry": "阅读设置加载失败，点击重试",
+  "readerBookOnly": "仅为本书设置",
+  "readerBookOverrideHint": "本书使用独立设置，关闭后恢复当前全局默认值。",
+  "readerGlobalHint": "修改将保存为所有继承书籍的全局默认值。",
+  "readerParagraphSpacing": "段距",
+  "readerFirstLineIndent": "首行缩进（字）",
+  "readerLetterSpacing": "字距",
+  "readerTopMargin": "上边距",
+  "readerBottomMargin": "下边距",
+  "readerAlignment": "对齐方式",
+  "readerAlignStart": "起始对齐",
+  "readerAlignJustify": "两端对齐",
+  "readerAlignCenter": "居中",
+  "readerAlignDefault": "默认"
 }

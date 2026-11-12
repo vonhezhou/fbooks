@@ -2,6 +2,8 @@ import 'package:fbooks/domain/reading/reading_mode.dart';
 
 enum TextReadingAppearance { light, dark, sepia, gray }
 
+enum TextReadingAlignment { inherit, start, justify, center }
+
 enum TextReadingMode { paged, scroll, horizontal }
 
 class TextReadingPreferences {
@@ -13,6 +15,12 @@ class TextReadingPreferences {
     this.doublePage = false,
     this.lineHeight = 1.7,
     this.horizontalPadding = 24,
+    this.topPadding = 16,
+    this.bottomPadding = 8,
+    this.paragraphSpacing = 0,
+    this.firstLineIndent = 0,
+    this.letterSpacing = 0,
+    this.alignment = TextReadingAlignment.inherit,
     this.appearance = TextReadingAppearance.light,
   });
 
@@ -25,6 +33,12 @@ class TextReadingPreferences {
   final String fallbackFontId;
   final double lineHeight;
   final double horizontalPadding;
+  final double topPadding;
+  final double bottomPadding;
+  final double paragraphSpacing;
+  final int firstLineIndent;
+  final double letterSpacing;
+  final TextReadingAlignment alignment;
   final TextReadingAppearance appearance;
 
   ReadingMode get readingMode => switch (mode) {
@@ -44,6 +58,12 @@ class TextReadingPreferences {
     String? fallbackFontId,
     double? lineHeight,
     double? horizontalPadding,
+    double? topPadding,
+    double? bottomPadding,
+    double? paragraphSpacing,
+    int? firstLineIndent,
+    double? letterSpacing,
+    TextReadingAlignment? alignment,
     TextReadingAppearance? appearance,
   }) {
     return TextReadingPreferences(
@@ -60,6 +80,12 @@ class TextReadingPreferences {
       fallbackFontId: fallbackFontId ?? this.fallbackFontId,
       lineHeight: lineHeight ?? this.lineHeight,
       horizontalPadding: horizontalPadding ?? this.horizontalPadding,
+      topPadding: topPadding ?? this.topPadding,
+      bottomPadding: bottomPadding ?? this.bottomPadding,
+      paragraphSpacing: paragraphSpacing ?? this.paragraphSpacing,
+      firstLineIndent: firstLineIndent ?? this.firstLineIndent,
+      letterSpacing: letterSpacing ?? this.letterSpacing,
+      alignment: alignment ?? this.alignment,
       appearance: appearance ?? this.appearance,
     );
   }

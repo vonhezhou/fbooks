@@ -57,6 +57,12 @@ active basic-reading milestone.
   真实字体注册、中英混排、换字体位置、重开与进程重启以及三尺寸设置检查通过。
   系统文件选择确认、移动真机及 Windows/Linux 系统字体映射待验收。
 
+- [x] TXT/EPUB 精细排版与单书偏好快照，支持段距、可见首行缩进、对齐、字距、
+  上下边距及恢复当前全局默认值。版本化单值偏好兼容旧设置，选择片段坐标修复
+  保持批注原文与稳定位置。静态分析和全量 728 项测试通过，macOS 原生重排、
+  实际选文创建批注、模式切换、恢复全局、新进程恢复和三尺寸设置检查通过。
+  移动端触摸与软键盘待真机验收。
+
 ## Product boundary
 
 Fbooks is a local-first reader for comics and ebooks.

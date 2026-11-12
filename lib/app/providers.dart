@@ -1,6 +1,8 @@
 import 'dart:async';
 import 'dart:io';
 
+import 'package:fbooks/data/preferences/shared_preferences_text_reading_override_repository.dart';
+
 import 'package:fbooks/domain/reading/reader_font.dart';
 import 'package:fbooks/data/fonts/local_reader_font_repository.dart';
 
@@ -636,3 +638,24 @@ final readerFontRepositoryProvider = Provider<ReaderFontRepository>(
 final readerFontsProvider = FutureProvider<List<ReaderFont>>(
   (ref) => ref.watch(readerFontRepositoryProvider).load(),
 );
+
+final textReadingOverrideRepositoryProvider =
+    Provider<TextReadingOverrideRepository>(
+      (ref) => SharedPreferencesTextReadingOverrideRepository(),
+    );
+
+final textReadingOverrideProvider =
+    FutureProvider.family<TextReadingPreferences?, PublicationId>(
+      (ref, id) => ref.watch(textReadingOverrideRepositoryProvider).load(id),
+    );
+
+final effectiveTextReadingPreferencesProvider =
+    FutureProvider.family<TextReadingPreferences, PublicationId>((
+      ref,
+      id,
+    ) async {
+      final global = ref.watch(textReadingPreferencesProvider.future);
+      final book = ref.watch(textReadingOverrideProvider(id).future);
+      final values = await Future.wait<TextReadingPreferences?>([global, book]);
+      return values[1] ?? values[0]!;
+    });

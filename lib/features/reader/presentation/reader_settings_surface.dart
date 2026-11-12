@@ -79,6 +79,7 @@ class ReaderSettingsPanel extends StatelessWidget {
     required this.background,
     required this.timeSetting,
     this.curlRenderer,
+    this.scopeSetting,
     this.children = const [],
   });
 
@@ -88,6 +89,7 @@ class ReaderSettingsPanel extends StatelessWidget {
   final Widget background;
   final Widget timeSetting;
   final Widget? curlRenderer;
+  final Widget? scopeSetting;
   final List<Widget> children;
 
   @override
@@ -153,6 +155,10 @@ class ReaderSettingsPanel extends StatelessWidget {
                     mainAxisSize: MainAxisSize.min,
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
+                      if (scopeSetting case final scope?) ...[
+                        scope,
+                        const SizedBox(height: 16),
+                      ],
                       readingMode,
                       if (curlRenderer case final renderer?) ...[
                         const SizedBox(height: 16),

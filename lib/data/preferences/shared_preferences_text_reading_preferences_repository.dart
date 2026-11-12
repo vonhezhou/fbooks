@@ -1,3 +1,5 @@
+import 'package:fbooks/data/preferences/text_reading_preferences_codec.dart';
+
 import 'package:fbooks/domain/reading/text_reading_preferences.dart';
 import 'package:fbooks/domain/reading/text_reading_preferences_repository.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -14,6 +16,8 @@ class SharedPreferencesTextReadingPreferencesRepository
   @override
   Future<TextReadingPreferences> load() async {
     final storage = await SharedPreferences.getInstance();
+    final encoded = storage.getString('text-reading-preferences.v1');
+    if (encoded != null) return decodeTextReadingPreferences(encoded);
     final appearanceName = storage.getString(_appearanceKey);
     return TextReadingPreferences(
       fontId: storage.getString('text-font-id') ?? '',
@@ -36,19 +40,11 @@ class SharedPreferencesTextReadingPreferencesRepository
   @override
   Future<void> save(TextReadingPreferences preferences) async {
     final storage = await SharedPreferences.getInstance();
-    await storage.setString('text-font-id', preferences.fontId);
-    await storage.setString(
-      'text-fallback-font-id',
-      preferences.fallbackFontId,
-    );
-    await storage.setBool(_doublePageKey, preferences.doublePage);
-    await storage.setString(_modeKey, preferences.mode.name);
-    await storage.setDouble(_fontSizeKey, preferences.fontSize);
-    await storage.setDouble(_lineHeightKey, preferences.lineHeight);
-    await storage.setDouble(
-      _horizontalPaddingKey,
-      preferences.horizontalPadding,
-    );
-    await storage.setString(_appearanceKey, preferences.appearance.name);
+    if (!await storage.setString(
+      'text-reading-preferences.v1',
+      encodeTextReadingPreferences(preferences),
+    )) {
+      throw StateError('Could not save reading preferences');
+    }
   }
 }
