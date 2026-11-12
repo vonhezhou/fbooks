@@ -1190,4 +1190,20 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get mansouServersLoadFailed =>
       'Unable to load configured Mansou servers. Tap to retry.';
+
+  @override
+  String get readerHorizontalScroll => 'Horizontal scroll';
+
+  @override
+  String get readerVerticalScroll => 'Vertical scroll';
+
+  @override
+  String get readerPaperCurl => 'Page curl';
+
+  @override
+  String get readerReadingDirection => 'Reading direction';
+
+  @override
+  String get readingPositionSaveFailed =>
+      'Could not save your reading position. Please retry.';
 }

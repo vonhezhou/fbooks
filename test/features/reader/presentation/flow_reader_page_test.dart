@@ -1,3 +1,5 @@
+import 'package:fbooks/features/reader/presentation/page_curl/page_curl_viewport.dart';
+
 import 'dart:async';
 
 import 'package:fbooks/domain/reading/reading_locator.dart';
@@ -414,8 +416,49 @@ void main() {
     },
   );
 
+  for (final startChapter in [0, 2]) {
+    testWidgets('opening EPUB only loads the restored chapter $startChapter', (
+      tester,
+    ) async {
+      final loads = <int>[];
+      await tester.pumpWidget(
+        _readerApp(
+          FlowDocument(
+            publicationId: _publicationId,
+            chapters: [
+              for (var index = 0; index < 4; index++)
+                FlowChapter(
+                  index: index,
+                  title: 'Chapter $index',
+                  text: 'Content $index',
+                ),
+            ],
+          ),
+          progressRepository: _ReadingProgressRepository(
+            pending: Future.value(
+              ReadingProgress(
+                publicationId: _publicationId,
+                locator: TextOffsetLocator(
+                  chapterIndex: startChapter,
+                  offset: 0,
+                ),
+                updatedAt: DateTime(2026),
+              ),
+            ),
+          ),
+          onLoadChapter: loads.add,
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(loads, [startChapter]);
+      expect(find.text('Content $startChapter').hitTestable(), findsOneWidget);
+      expect(tester.takeException(), isNull);
+      await tester.pumpWidget(const SizedBox());
+    });
+  }
+
   testWidgets(
-    'retains only adjacent chapter renderers and saves only the active position',
+    'loads chapter renderers on demand and saves only the active position',
     (tester) async {
       final repository = _ReadingProgressRepository();
       await tester.pumpWidget(
@@ -437,7 +480,7 @@ void main() {
             .widgetList<FlowChapterRenderer>(find.byType(FlowChapterRenderer))
             .map((w) => w.chapter.index)
             .toSet(),
-        {0, 1},
+        {0},
       );
       await tester.tap(find.byTooltip('Table of contents'));
       await tester.pumpAndSettle();
@@ -449,7 +492,7 @@ void main() {
             .widgetList<FlowChapterRenderer>(find.byType(FlowChapterRenderer))
             .map((w) => w.chapter.index)
             .toSet(),
-        {2, 3, 4},
+        {3},
       );
       expect((repository.saved!.locator as TextOffsetLocator).chapterIndex, 3);
       expect(find.text('Content 3').hitTestable(), findsOneWidget);
@@ -480,6 +523,16 @@ void main() {
       final bounds = tester.getRect(
         find.byKey(const Key('text-reader-content')),
       );
+      final failedDrag = await tester.startGesture(
+        Offset(bounds.right - 40, bounds.center.dy),
+      );
+      await failedDrag.moveTo(Offset(bounds.left + 40, bounds.center.dy + 20));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('reader-page-curl')), findsNothing);
+      await failedDrag.up();
+      await tester.pumpAndSettle();
+      expect(attempts, 1);
+      expect((repository.saved!.locator as TextOffsetLocator).chapterIndex, 0);
       final drag = await tester.startGesture(
         Offset(bounds.right - 40, bounds.center.dy),
       );
@@ -572,6 +625,7 @@ void main() {
       await tester.pump(const Duration(milliseconds: 500));
       expect(find.text('Continue'), findsOneWidget);
       expect((repository.saved!.locator as TextOffsetLocator).chapterIndex, 1);
+      expect(repository.saved!.progression, 1);
       final backward = await tester.startGesture(
         Offset(bounds.left + 40, bounds.center.dy),
       );
@@ -583,6 +637,7 @@ void main() {
       await tester.pump(const Duration(milliseconds: 500));
       expect(find.text('Read'), findsOneWidget);
       expect((repository.saved!.locator as TextOffsetLocator).chapterIndex, 0);
+      expect(repository.saved!.progression, inExclusiveRange(0, 1));
       expect(tester.takeException(), isNull);
       await tester.pumpWidget(const SizedBox());
     },
@@ -1000,14 +1055,14 @@ void main() {
         await tester.tap(find.text('Double page'));
         await tester.pumpAndSettle();
         expect(preferences.preferences.doublePage, isTrue);
-        await tester.tap(find.text('Continuous scroll').last);
+        await tester.tap(find.text('Vertical scroll').last);
         await tester.pumpAndSettle();
         final layout = tester.widget<SegmentedButton<bool>>(
           find.byKey(const Key('text-reading-page-layout')),
         );
         expect(layout.onSelectionChanged, isNull);
         expect(preferences.preferences.doublePage, isTrue);
-        await tester.tap(find.text('Horizontal pages').last);
+        await tester.tap(find.text('Page curl').last);
         await tester.pumpAndSettle();
         expect(
           tester
@@ -1080,7 +1135,7 @@ void main() {
   );
 
   testWidgets(
-    'settings switch to continuous reading without discarding the text anchor',
+    'settings switch between every mode without discarding the text anchor',
     (tester) async {
       await _setWindowSize(tester, const Size(390, 844));
       final repository = _ReadingProgressRepository();
@@ -1116,7 +1171,7 @@ void main() {
 
       await tester.tap(find.byTooltip('Reading settings').hitTestable());
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Continuous scroll').last);
+      await tester.tap(find.text('Vertical scroll').last);
       await tester.pumpAndSettle();
       await tester.tap(find.byTooltip('Close settings'));
       await tester.pumpAndSettle();
@@ -1136,6 +1191,26 @@ void main() {
       final resumed = repository.saved!.locator as TextOffsetLocator;
       expect(resumed.paragraphIndex, anchor.paragraphIndex);
       expect(resumed.characterOffset, anchor.characterOffset);
+      for (final (label, mode) in [
+        ('Horizontal scroll', TextReadingMode.horizontal),
+        ('Page curl', TextReadingMode.paged),
+      ]) {
+        await tester.tap(find.byTooltip('Reading settings').hitTestable());
+        await tester.pumpAndSettle();
+        await tester.tap(find.text(label).last);
+        await tester.pumpAndSettle();
+        await tester.tap(find.byTooltip('Close settings'));
+        await tester.pumpAndSettle();
+        await tester.pump(const Duration(milliseconds: 500));
+        expect(preferences.preferences.mode, mode);
+        final viewport = tester.widget<PageCurlViewport>(
+          find.byType(PageCurlViewport),
+        );
+        expect(viewport.slide, mode == TextReadingMode.horizontal);
+        final restored = repository.saved!.locator as TextOffsetLocator;
+        expect(restored.paragraphIndex, anchor.paragraphIndex);
+        expect(restored.characterOffset, anchor.characterOffset);
+      }
       expect(tester.takeException(), isNull);
       await tester.pumpWidget(const SizedBox());
     },

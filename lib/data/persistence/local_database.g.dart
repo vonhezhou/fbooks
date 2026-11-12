@@ -1064,6 +1064,17 @@ class $StoredReadingProgressesTable extends StoredReadingProgresses
     type: DriftSqlType.string,
     requiredDuringInsert: true,
   );
+  static const VerificationMeta _progressionMeta = const VerificationMeta(
+    'progression',
+  );
+  @override
+  late final GeneratedColumn<double> progression = GeneratedColumn<double>(
+    'progression',
+    aliasedName,
+    true,
+    type: DriftSqlType.double,
+    requiredDuringInsert: false,
+  );
   static const VerificationMeta _updatedAtMeta = const VerificationMeta(
     'updatedAt',
   );
@@ -1080,6 +1091,7 @@ class $StoredReadingProgressesTable extends StoredReadingProgresses
     publicationId,
     locatorType,
     locatorValue,
+    progression,
     updatedAt,
   ];
   @override
@@ -1127,6 +1139,15 @@ class $StoredReadingProgressesTable extends StoredReadingProgresses
     } else if (isInserting) {
       context.missing(_locatorValueMeta);
     }
+    if (data.containsKey('progression')) {
+      context.handle(
+        _progressionMeta,
+        progression.isAcceptableOrUnknown(
+          data['progression']!,
+          _progressionMeta,
+        ),
+      );
+    }
     if (data.containsKey('updated_at')) {
       context.handle(
         _updatedAtMeta,
@@ -1159,6 +1180,10 @@ class $StoredReadingProgressesTable extends StoredReadingProgresses
         DriftSqlType.string,
         data['${effectivePrefix}locator_value'],
       )!,
+      progression: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}progression'],
+      ),
       updatedAt: attachedDatabase.typeMapping.read(
         DriftSqlType.dateTime,
         data['${effectivePrefix}updated_at'],
@@ -1177,11 +1202,13 @@ class StoredReadingProgressesData extends DataClass
   final String publicationId;
   final String locatorType;
   final String locatorValue;
+  final double? progression;
   final DateTime updatedAt;
   const StoredReadingProgressesData({
     required this.publicationId,
     required this.locatorType,
     required this.locatorValue,
+    this.progression,
     required this.updatedAt,
   });
   @override
@@ -1190,6 +1217,9 @@ class StoredReadingProgressesData extends DataClass
     map['publication_id'] = Variable<String>(publicationId);
     map['locator_type'] = Variable<String>(locatorType);
     map['locator_value'] = Variable<String>(locatorValue);
+    if (!nullToAbsent || progression != null) {
+      map['progression'] = Variable<double>(progression);
+    }
     map['updated_at'] = Variable<DateTime>(updatedAt);
     return map;
   }
@@ -1199,6 +1229,9 @@ class StoredReadingProgressesData extends DataClass
       publicationId: Value(publicationId),
       locatorType: Value(locatorType),
       locatorValue: Value(locatorValue),
+      progression: progression == null && nullToAbsent
+          ? const Value.absent()
+          : Value(progression),
       updatedAt: Value(updatedAt),
     );
   }
@@ -1212,6 +1245,7 @@ class StoredReadingProgressesData extends DataClass
       publicationId: serializer.fromJson<String>(json['publicationId']),
       locatorType: serializer.fromJson<String>(json['locatorType']),
       locatorValue: serializer.fromJson<String>(json['locatorValue']),
+      progression: serializer.fromJson<double?>(json['progression']),
       updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
     );
   }
@@ -1222,6 +1256,7 @@ class StoredReadingProgressesData extends DataClass
       'publicationId': serializer.toJson<String>(publicationId),
       'locatorType': serializer.toJson<String>(locatorType),
       'locatorValue': serializer.toJson<String>(locatorValue),
+      'progression': serializer.toJson<double?>(progression),
       'updatedAt': serializer.toJson<DateTime>(updatedAt),
     };
   }
@@ -1230,11 +1265,13 @@ class StoredReadingProgressesData extends DataClass
     String? publicationId,
     String? locatorType,
     String? locatorValue,
+    Value<double?> progression = const Value.absent(),
     DateTime? updatedAt,
   }) => StoredReadingProgressesData(
     publicationId: publicationId ?? this.publicationId,
     locatorType: locatorType ?? this.locatorType,
     locatorValue: locatorValue ?? this.locatorValue,
+    progression: progression.present ? progression.value : this.progression,
     updatedAt: updatedAt ?? this.updatedAt,
   );
   StoredReadingProgressesData copyWithCompanion(
@@ -1250,6 +1287,9 @@ class StoredReadingProgressesData extends DataClass
       locatorValue: data.locatorValue.present
           ? data.locatorValue.value
           : this.locatorValue,
+      progression: data.progression.present
+          ? data.progression.value
+          : this.progression,
       updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
     );
   }
@@ -1260,14 +1300,20 @@ class StoredReadingProgressesData extends DataClass
           ..write('publicationId: $publicationId, ')
           ..write('locatorType: $locatorType, ')
           ..write('locatorValue: $locatorValue, ')
+          ..write('progression: $progression, ')
           ..write('updatedAt: $updatedAt')
           ..write(')'))
         .toString();
   }
 
   @override
-  int get hashCode =>
-      Object.hash(publicationId, locatorType, locatorValue, updatedAt);
+  int get hashCode => Object.hash(
+    publicationId,
+    locatorType,
+    locatorValue,
+    progression,
+    updatedAt,
+  );
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -1275,6 +1321,7 @@ class StoredReadingProgressesData extends DataClass
           other.publicationId == this.publicationId &&
           other.locatorType == this.locatorType &&
           other.locatorValue == this.locatorValue &&
+          other.progression == this.progression &&
           other.updatedAt == this.updatedAt);
 }
 
@@ -1283,12 +1330,14 @@ class StoredReadingProgressesCompanion
   final Value<String> publicationId;
   final Value<String> locatorType;
   final Value<String> locatorValue;
+  final Value<double?> progression;
   final Value<DateTime> updatedAt;
   final Value<int> rowid;
   const StoredReadingProgressesCompanion({
     this.publicationId = const Value.absent(),
     this.locatorType = const Value.absent(),
     this.locatorValue = const Value.absent(),
+    this.progression = const Value.absent(),
     this.updatedAt = const Value.absent(),
     this.rowid = const Value.absent(),
   });
@@ -1296,6 +1345,7 @@ class StoredReadingProgressesCompanion
     required String publicationId,
     required String locatorType,
     required String locatorValue,
+    this.progression = const Value.absent(),
     required DateTime updatedAt,
     this.rowid = const Value.absent(),
   }) : publicationId = Value(publicationId),
@@ -1306,6 +1356,7 @@ class StoredReadingProgressesCompanion
     Expression<String>? publicationId,
     Expression<String>? locatorType,
     Expression<String>? locatorValue,
+    Expression<double>? progression,
     Expression<DateTime>? updatedAt,
     Expression<int>? rowid,
   }) {
@@ -1313,6 +1364,7 @@ class StoredReadingProgressesCompanion
       if (publicationId != null) 'publication_id': publicationId,
       if (locatorType != null) 'locator_type': locatorType,
       if (locatorValue != null) 'locator_value': locatorValue,
+      if (progression != null) 'progression': progression,
       if (updatedAt != null) 'updated_at': updatedAt,
       if (rowid != null) 'rowid': rowid,
     });
@@ -1322,6 +1374,7 @@ class StoredReadingProgressesCompanion
     Value<String>? publicationId,
     Value<String>? locatorType,
     Value<String>? locatorValue,
+    Value<double?>? progression,
     Value<DateTime>? updatedAt,
     Value<int>? rowid,
   }) {
@@ -1329,6 +1382,7 @@ class StoredReadingProgressesCompanion
       publicationId: publicationId ?? this.publicationId,
       locatorType: locatorType ?? this.locatorType,
       locatorValue: locatorValue ?? this.locatorValue,
+      progression: progression ?? this.progression,
       updatedAt: updatedAt ?? this.updatedAt,
       rowid: rowid ?? this.rowid,
     );
@@ -1346,6 +1400,9 @@ class StoredReadingProgressesCompanion
     if (locatorValue.present) {
       map['locator_value'] = Variable<String>(locatorValue.value);
     }
+    if (progression.present) {
+      map['progression'] = Variable<double>(progression.value);
+    }
     if (updatedAt.present) {
       map['updated_at'] = Variable<DateTime>(updatedAt.value);
     }
@@ -1361,6 +1418,7 @@ class StoredReadingProgressesCompanion
           ..write('publicationId: $publicationId, ')
           ..write('locatorType: $locatorType, ')
           ..write('locatorValue: $locatorValue, ')
+          ..write('progression: $progression, ')
           ..write('updatedAt: $updatedAt, ')
           ..write('rowid: $rowid')
           ..write(')'))
@@ -3125,6 +3183,7 @@ typedef $$StoredReadingProgressesTableCreateCompanionBuilder =
       required String publicationId,
       required String locatorType,
       required String locatorValue,
+      Value<double?> progression,
       required DateTime updatedAt,
       Value<int> rowid,
     });
@@ -3133,6 +3192,7 @@ typedef $$StoredReadingProgressesTableUpdateCompanionBuilder =
       Value<String> publicationId,
       Value<String> locatorType,
       Value<String> locatorValue,
+      Value<double?> progression,
       Value<DateTime> updatedAt,
       Value<int> rowid,
     });
@@ -3158,6 +3218,11 @@ class $$StoredReadingProgressesTableFilterComposer
 
   ColumnFilters<String> get locatorValue => $composableBuilder(
     column: $table.locatorValue,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get progression => $composableBuilder(
+    column: $table.progression,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -3191,6 +3256,11 @@ class $$StoredReadingProgressesTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<double> get progression => $composableBuilder(
+    column: $table.progression,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
     column: $table.updatedAt,
     builder: (column) => ColumnOrderings(column),
@@ -3218,6 +3288,11 @@ class $$StoredReadingProgressesTableAnnotationComposer
 
   GeneratedColumn<String> get locatorValue => $composableBuilder(
     column: $table.locatorValue,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<double> get progression => $composableBuilder(
+    column: $table.progression,
     builder: (column) => column,
   );
 
@@ -3274,12 +3349,14 @@ class $$StoredReadingProgressesTableTableManager
                 Value<String> publicationId = const Value.absent(),
                 Value<String> locatorType = const Value.absent(),
                 Value<String> locatorValue = const Value.absent(),
+                Value<double?> progression = const Value.absent(),
                 Value<DateTime> updatedAt = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => StoredReadingProgressesCompanion(
                 publicationId: publicationId,
                 locatorType: locatorType,
                 locatorValue: locatorValue,
+                progression: progression,
                 updatedAt: updatedAt,
                 rowid: rowid,
               ),
@@ -3288,12 +3365,14 @@ class $$StoredReadingProgressesTableTableManager
                 required String publicationId,
                 required String locatorType,
                 required String locatorValue,
+                Value<double?> progression = const Value.absent(),
                 required DateTime updatedAt,
                 Value<int> rowid = const Value.absent(),
               }) => StoredReadingProgressesCompanion.insert(
                 publicationId: publicationId,
                 locatorType: locatorType,
                 locatorValue: locatorValue,
+                progression: progression,
                 updatedAt: updatedAt,
                 rowid: rowid,
               ),

@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:io';
 import 'dart:ui' as ui;
 
+import 'package:fbooks/domain/reading/reading_mode.dart';
 import 'package:fbooks/app/providers.dart';
 import 'package:fbooks/features/reader/presentation/comic_curl_pages.dart';
 import 'package:fbooks/features/reader/presentation/page_curl/page_curl_viewport.dart';
@@ -102,39 +103,41 @@ class _ComicReaderPageState extends ConsumerState<ComicReaderPage> {
                 ),
               ),
             ),
-            ReaderFullscreenClock(controlsVisible: showControls),
+            const ReaderFullscreenClock(),
             Align(
               alignment: Alignment.topCenter,
-              child: ReaderControlsVisibility(
-                visible: showControls,
-                visibilityKey: const Key('comic-reader-toolbar-visibility'),
-                child: ReaderToolbar(
-                  key: const Key('comic-reader-toolbar'),
-                  title: widget.title,
-                  overlay: true,
-                  height: MediaQuery.sizeOf(context).width < 600 ? 56 : 64,
-                  leadingActions: [
-                    IconButton(
-                      tooltip: AppLocalizations.of(context).tableOfContents,
-                      color: Colors.white,
-                      onPressed: () =>
-                          _pageViewKey.currentState?._showContents(),
-                      icon: const Icon(Icons.toc),
-                    ),
-                  ],
-                  actions: [
-                    const ReaderFullscreenButton(color: Colors.white),
-                    IconButton(
-                      tooltip: AppLocalizations.of(context).readingSettings,
-                      color: Colors.white,
-                      onPressed: () => _showComicReadingSettings(
-                        context,
-                        ref,
-                        publicationId: widget.publicationId,
+              child: ReaderClockContentInset(
+                child: ReaderControlsVisibility(
+                  visible: showControls,
+                  visibilityKey: const Key('comic-reader-toolbar-visibility'),
+                  child: ReaderToolbar(
+                    key: const Key('comic-reader-toolbar'),
+                    title: widget.title,
+                    overlay: true,
+                    height: MediaQuery.sizeOf(context).width < 600 ? 56 : 64,
+                    leadingActions: [
+                      IconButton(
+                        tooltip: AppLocalizations.of(context).tableOfContents,
+                        color: Colors.white,
+                        onPressed: () =>
+                            _pageViewKey.currentState?._showContents(),
+                        icon: const Icon(Icons.toc),
                       ),
-                      icon: const Icon(Icons.settings),
-                    ),
-                  ],
+                    ],
+                    actions: [
+                      const ReaderFullscreenButton(color: Colors.white),
+                      IconButton(
+                        tooltip: AppLocalizations.of(context).readingSettings,
+                        color: Colors.white,
+                        onPressed: () => _showComicReadingSettings(
+                          context,
+                          ref,
+                          publicationId: widget.publicationId,
+                        ),
+                        icon: const Icon(Icons.settings),
+                      ),
+                    ],
+                  ),
                 ),
               ),
             ),
@@ -184,6 +187,8 @@ class _ComicPageViewState extends ConsumerState<_ComicPageView> {
   bool _hasRestoredPosition = false;
   var _currentPage = 0;
   Timer? _pendingVerticalPageSync;
+  Future<void> _progressWrites = Future.value();
+  bool _changingChapter = false;
 
   @override
   void initState() {
@@ -203,6 +208,7 @@ class _ComicPageViewState extends ConsumerState<_ComicPageView> {
   void didUpdateWidget(covariant _ComicPageView oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.preferences.mode == widget.preferences.mode &&
+        oldWidget.preferences.readingMode == widget.preferences.readingMode &&
         oldWidget.preferences.usesDoublePage ==
             widget.preferences.usesDoublePage) {
       return;
@@ -214,7 +220,7 @@ class _ComicPageViewState extends ConsumerState<_ComicPageView> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       _resetZoom();
-      if (widget.preferences.mode == ComicReadingMode.vertical) {
+      if (widget.preferences.readingMode == ReadingMode.verticalScroll) {
         unawaited(_goToVerticalPage(_currentPage, animate: false));
       } else {
         _savePosition(_firstPageForViewer(_viewerIndexForPage(_currentPage)));
@@ -232,17 +238,21 @@ class _ComicPageViewState extends ConsumerState<_ComicPageView> {
       );
     }
     progress.whenData(_restorePosition);
-    final reader = widget.preferences.mode == ComicReadingMode.vertical
+    final reader = widget.preferences.readingMode == ReadingMode.verticalScroll
         ? _buildVerticalReader(pageCount)
         : _buildHorizontalReader();
-    final vertical = widget.preferences.mode == ComicReadingMode.vertical;
+    final vertical =
+        widget.preferences.readingMode == ReadingMode.verticalScroll;
     final rightToLeft = widget.preferences.mode == ComicReadingMode.rightToLeft;
     final lastVisiblePage =
         widget.preferences.usesDoublePage && _currentPage > 0
         ? (_currentPage + 1).clamp(0, pageCount - 1)
         : _currentPage;
-    final canGoBack = _currentPage > 0;
-    final canGoForward = lastVisiblePage < pageCount - 1;
+    final canGoBack = _currentPage > 0 || _chapterIndex > 0;
+    final canGoForward =
+        lastVisiblePage < pageCount - 1 ||
+        (_chapterIndex >= 0 &&
+            _chapterIndex < widget.session.document.chapters.length - 1);
     return Stack(
       children: [
         Positioned.fill(
@@ -386,6 +396,29 @@ class _ComicPageViewState extends ConsumerState<_ComicPageView> {
   final _imageKeys = <int, GlobalKey<_ComicImageState>>{};
 
   void _showContents() {
+    final chapters = widget.session.document.chapters;
+    if (chapters.isNotEmpty) {
+      showReaderPanel(
+        context,
+        desktopKey: const Key('comic-reader-desktop-contents'),
+        panel: ReaderPanel.contents,
+        child: ReaderContentsPanel(
+          itemCount: chapters.length,
+          selectedIndex: chapters.indexWhere(
+            (chapter) => chapter.id == widget.session.document.chapterId,
+          ),
+          itemBuilder: (context, index) => ListTile(
+            title: Text(chapters[index].title),
+            selected: chapters[index].id == widget.session.document.chapterId,
+            onTap: () {
+              Navigator.pop(context);
+              unawaited(_goToChapter(chapters[index].id));
+            },
+          ),
+        ),
+      );
+      return;
+    }
     final pageCount = widget.session.document.pages.length;
     showReaderPanel(
       context,
@@ -412,6 +445,46 @@ class _ComicPageViewState extends ConsumerState<_ComicPageView> {
     );
   }
 
+  int get _chapterIndex => widget.session.document.chapters.indexWhere(
+    (chapter) => chapter.id == widget.session.document.chapterId,
+  );
+
+  Future<void> _goToChapter(String id, {bool fromEnd = false}) async {
+    if (_changingChapter) return;
+    _changingChapter = true;
+    try {
+      await _progressWrites;
+      if (!mounted) return;
+      await ref
+          .read(readingProgressRepositoryProvider)
+          .save(
+            ReadingProgress(
+              publicationId: widget.publicationId,
+              locator: ComicPageLocator(
+                fromEnd ? 0x7fffffff : 0,
+                chapterId: id,
+              ),
+              updatedAt: DateTime.now(),
+            ),
+          );
+      if (!mounted) return;
+      ref.invalidate(readingProgressProvider(widget.publicationId));
+      ref.invalidate(comicReaderSessionProvider(widget.publicationId));
+    } catch (_) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              AppLocalizations.of(context).readingPositionSaveFailed,
+            ),
+          ),
+        );
+      }
+    } finally {
+      _changingChapter = false;
+    }
+  }
+
   void _restorePosition(ReadingProgress? progress) {
     if (_hasRestoredPosition) {
       return;
@@ -423,22 +496,36 @@ class _ComicPageViewState extends ConsumerState<_ComicPageView> {
     }
 
     final lastPage = widget.session.document.pages.length - 1;
-    final pageIndex = locator.pageIndex.clamp(0, lastPage).toInt();
+    final mappedPage = widget.session.document.pages.indexWhere(
+      (page) =>
+          locator.chapterId != null &&
+          page.chapterId == locator.chapterId &&
+          page.chapterPageIndex == locator.pageIndex,
+    );
+    final pageIndex = mappedPage >= 0
+        ? mappedPage
+        : locator.chapterId != null &&
+              widget.session.document.chapterId != null &&
+              locator.chapterId != widget.session.document.chapterId
+        ? 0
+        : locator.pageIndex.clamp(0, lastPage).toInt();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) {
         return;
       }
-      final target = widget.preferences.mode == ComicReadingMode.vertical
+      final target =
+          widget.preferences.readingMode == ReadingMode.verticalScroll
           ? pageIndex
           : _firstPageForViewer(_viewerIndexForPage(pageIndex));
       setState(() => _currentPage = target);
-      if (widget.preferences.mode == ComicReadingMode.vertical) {
+      if (widget.preferences.readingMode == ReadingMode.verticalScroll) {
         unawaited(_goToVerticalPage(target, animate: false));
       }
     });
   }
 
   void _savePosition(int pageIndex) {
+    if (_changingChapter) return;
     setState(() {
       _currentPage = pageIndex;
       _readyPages.clear();
@@ -463,11 +550,12 @@ class _ComicPageViewState extends ConsumerState<_ComicPageView> {
       }
     }
     _pageBytes.removeWhere((index, _) => !keep.contains(index));
-    unawaited(_persistPosition(pageIndex));
+    _progressWrites = _progressWrites.then((_) => _persistPosition(pageIndex));
+    unawaited(_progressWrites);
   }
 
   Future<void> _goToPage(int pageIndex) async {
-    if (widget.preferences.mode == ComicReadingMode.vertical) {
+    if (widget.preferences.readingMode == ReadingMode.verticalScroll) {
       await _goToVerticalPage(pageIndex);
       return;
     }
@@ -475,7 +563,13 @@ class _ComicPageViewState extends ConsumerState<_ComicPageView> {
   }
 
   Future<void> _goToPrevious() {
-    if (widget.preferences.mode == ComicReadingMode.vertical) {
+    if (_currentPage == 0 && _chapterIndex > 0) {
+      return _goToChapter(
+        widget.session.document.chapters[_chapterIndex - 1].id,
+        fromEnd: true,
+      );
+    }
+    if (widget.preferences.readingMode == ReadingMode.verticalScroll) {
       return _goToVerticalPage(_currentPage - 1);
     }
     return _goToViewer(
@@ -484,7 +578,14 @@ class _ComicPageViewState extends ConsumerState<_ComicPageView> {
   }
 
   Future<void> _goToNext() {
-    if (widget.preferences.mode == ComicReadingMode.vertical) {
+    if (_chapterIndex >= 0 &&
+        _chapterIndex < widget.session.document.chapters.length - 1 &&
+        _viewerIndexForPage(_currentPage) == _viewerCount - 1) {
+      return _goToChapter(
+        widget.session.document.chapters[_chapterIndex + 1].id,
+      );
+    }
+    if (widget.preferences.readingMode == ReadingMode.verticalScroll) {
       return _goToVerticalPage(_currentPage + 1);
     }
     return _goToViewer(
@@ -528,10 +629,12 @@ class _ComicPageViewState extends ConsumerState<_ComicPageView> {
       );
       return PageCurlViewport(
         controller: _curl,
+        slide: widget.preferences.readingMode == ReadingMode.horizontalScroll,
         revision: (
           widget.session,
           first,
           widget.preferences.mode,
+          widget.preferences.readingMode,
           widget.preferences.doublePage,
           widget.preferences.background,
           widget.curlDecoder,
@@ -703,7 +806,8 @@ class _ComicPageViewState extends ConsumerState<_ComicPageView> {
   }
 
   void _syncCurrentVerticalPage() {
-    if (!mounted || widget.preferences.mode != ComicReadingMode.vertical) {
+    if (!mounted ||
+        widget.preferences.readingMode != ReadingMode.verticalScroll) {
       return;
     }
     final targetY = MediaQuery.sizeOf(context).height / 2;
@@ -760,7 +864,8 @@ class _ComicPageViewState extends ConsumerState<_ComicPageView> {
       _verticalScrollController.jumpTo(targetOffset);
     }
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (!mounted || widget.preferences.mode != ComicReadingMode.vertical) {
+      if (!mounted ||
+          widget.preferences.readingMode != ReadingMode.verticalScroll) {
         return;
       }
       final context = _verticalPageKeys[targetPage]?.currentContext;
@@ -799,17 +904,38 @@ class _ComicPageViewState extends ConsumerState<_ComicPageView> {
   }
 
   Future<void> _persistPosition(int pageIndex) async {
+    final document = widget.session.document;
+    final chapterProgression = ((pageIndex + 1) / document.pages.length).clamp(
+      0.0,
+      1.0,
+    );
+    final chapterIndex = document.chapters.indexWhere(
+      (chapter) => chapter.id == document.chapterId,
+    );
+    final progression = chapterIndex < 0
+        ? chapterProgression
+        : (chapterIndex + chapterProgression) / document.chapters.length;
     try {
       await ref
           .read(readingProgressRepositoryProvider)
           .save(
             ReadingProgress(
               publicationId: widget.publicationId,
-              locator: ComicPageLocator(pageIndex),
+              locator: ComicPageLocator(
+                widget.session.document.pages[pageIndex].chapterPageIndex ??
+                    pageIndex,
+                chapterId:
+                    widget.session.document.chapterId ??
+                    widget.session.document.pages[pageIndex].chapterId,
+              ),
+              progression: progression,
               updatedAt: DateTime.now(),
             ),
           );
-      if (pageIndex == widget.session.document.pages.length - 1) {
+      if (pageIndex == widget.session.document.pages.length - 1 &&
+          (widget.session.document.chapters.isEmpty ||
+              widget.session.document.chapterId ==
+                  widget.session.document.chapters.last.id)) {
         await ref
             .read(bookCollectionRepositoryProvider)
             .addPublication(
@@ -1261,17 +1387,12 @@ class _ComicReadingSettingsPanelState
 
   @override
   Widget build(BuildContext context) {
-    final vertical = preferences.mode == ComicReadingMode.vertical;
+    final vertical = preferences.readingMode == ReadingMode.verticalScroll;
     return ReaderSettingsPanel(
       surfaceKey: const Key('comic-reading-settings-surface'),
-      readingMode: ReaderSettingsMode<ComicReadingMode>(
-        key: const Key('comic-reading-direction'),
-        value: preferences.mode,
-        options: [
-          for (final mode in ComicReadingMode.values)
-            (mode, _modeLabel(context, mode)),
-        ],
-        onChanged: (mode) => _update(preferences.copyWith(mode: mode)),
+      readingMode: ReaderSettingsReadingMode(
+        value: preferences.readingMode,
+        onChanged: (mode) => _update(preferences.copyWith(readingMode: mode)),
       ),
       pageLayout: ReaderSettingsPageLayout(
         controlKey: const Key('comic-reading-page-layout'),
@@ -1293,6 +1414,26 @@ class _ComicReadingSettingsPanelState
       ),
       timeSetting: const ReaderTimeSetting(),
       children: [
+        ReaderSettingsMode<ComicReadingMode>(
+          key: const Key('comic-reading-direction'),
+          label: AppLocalizations.of(context).readerReadingDirection,
+          value: preferences.mode == ComicReadingMode.rightToLeft
+              ? ComicReadingMode.rightToLeft
+              : ComicReadingMode.leftToRight,
+          options: [
+            for (final mode in [
+              ComicReadingMode.leftToRight,
+              ComicReadingMode.rightToLeft,
+            ])
+              (mode, _modeLabel(context, mode)),
+          ],
+          onChanged: (mode) => _update(
+            preferences.copyWith(
+              mode: mode,
+              readingMode: preferences.readingMode,
+            ),
+          ),
+        ),
         ReaderSettingsField(
           label: AppLocalizations.of(context).readerPageGap,
           valueLabel: '${preferences.pageGap.round()}',

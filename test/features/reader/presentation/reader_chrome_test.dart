@@ -48,7 +48,7 @@ void main() {
 
   for (final width in [390.0, 800.0, 1200.0]) {
     testWidgets(
-      'clock footer stays clear of content and preserves its size at $width',
+      'clock header stays clear of content and preserves its size at $width',
       (tester) async {
         await tester.binding.setSurfaceSize(Size(width, 844));
         addTearDown(() => tester.binding.setSurfaceSize(null));
@@ -70,7 +70,7 @@ void main() {
               home: MediaQuery(
                 data: MediaQueryData(
                   size: Size(width, 844),
-                  padding: const EdgeInsets.only(bottom: 34),
+                  padding: const EdgeInsets.only(top: 59, bottom: 34),
                   textScaler: const TextScaler.linear(2),
                 ),
                 child: StatefulBuilder(
@@ -88,8 +88,22 @@ void main() {
                               ),
                             ),
                           ),
-                          ReaderFullscreenClock(
-                            controlsVisible: controlsVisible,
+                          const ReaderFullscreenClock(),
+                          Align(
+                            alignment: Alignment.topCenter,
+                            child: ReaderClockContentInset(
+                              child: ReaderControlsVisibility(
+                                visible: controlsVisible,
+                                child: const ColoredBox(
+                                  key: Key('clock-test-toolbar'),
+                                  color: Colors.blue,
+                                  child: SizedBox(
+                                    height: 64,
+                                    width: double.infinity,
+                                  ),
+                                ),
+                              ),
+                            ),
                           ),
                         ],
                       ),
@@ -105,11 +119,21 @@ void main() {
         final clock = tester.getRect(
           find.byKey(const Key('reader-fullscreen-clock')),
         );
-        expect(bounds.bottom, lessThan(clock.top));
+        expect(clock.top, greaterThanOrEqualTo(59));
+        expect(clock.center.dx, closeTo(width / 2, 0.01));
+        expect(clock.bottom, lessThan(bounds.top));
+        expect(bounds.bottom, 844);
         update(() => controlsVisible = true);
         await tester.pumpAndSettle();
         expect(tester.getRect(find.byKey(contentKey)), bounds);
-        expect(find.byKey(const Key('reader-fullscreen-clock')), findsNothing);
+        expect(
+          tester.getRect(find.byKey(const Key('clock-test-toolbar'))).top,
+          greaterThan(clock.bottom),
+        );
+        expect(
+          tester.getRect(find.byKey(const Key('reader-fullscreen-clock'))),
+          clock,
+        );
         await tester.pumpWidget(const SizedBox());
         expect(tester.takeException(), isNull);
       },
@@ -147,13 +171,11 @@ void main() {
   });
 
   testWidgets(
-    'clock setting controls hidden-toolbar and desktop fullscreen displays and retries failed saves',
+    'clock setting shows time in windowed and fullscreen modes and retries failed saves',
     (tester) async {
       final repository = _DisplayPreferencesRepository();
       final window = _WindowController();
       addTearDown(window.dispose);
-      var controlsVisible = false;
-      late StateSetter update;
       await tester.pumpWidget(
         ProviderScope(
           overrides: [
@@ -165,21 +187,16 @@ void main() {
           child: MaterialApp(
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
-            home: StatefulBuilder(
-              builder: (context, setState) {
-                update = setState;
-                return Scaffold(
-                  body: Stack(
-                    children: [
-                      ReaderFullscreenClock(controlsVisible: controlsVisible),
-                      const Align(
-                        alignment: Alignment.topLeft,
-                        child: ReaderTimeSetting(),
-                      ),
-                    ],
+            home: const Scaffold(
+              body: Stack(
+                children: [
+                  ReaderFullscreenClock(),
+                  Align(
+                    alignment: Alignment.topLeft,
+                    child: ReaderTimeSetting(),
                   ),
-                );
-              },
+                ],
+              ),
             ),
           ),
         ),
@@ -198,10 +215,10 @@ void main() {
       await tester.pumpAndSettle();
       expect(repository.preferences.showTimeInFullscreen, isTrue);
       expect(clock, findsOneWidget);
-      update(() => controlsVisible = true);
-      await tester.pumpAndSettle();
-      expect(clock, findsNothing);
       await window.setFullScreen(true);
+      await tester.pumpAndSettle();
+      expect(clock, findsOneWidget);
+      await window.setFullScreen(false);
       await tester.pumpAndSettle();
       expect(clock, findsOneWidget);
       await tester.tap(setting);

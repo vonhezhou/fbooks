@@ -564,5 +564,10 @@
   "mansouViewBook": "View imported book",
   "mansouImportFormat": "Import {format}",
   "@mansouImportFormat": {"placeholders": {"format": {"type": "String"}}},
-  "mansouServersLoadFailed": "Unable to load configured Mansou servers. Tap to retry."
+  "mansouServersLoadFailed": "Unable to load configured Mansou servers. Tap to retry.",
+  "readerHorizontalScroll": "Horizontal scroll",
+  "readerVerticalScroll": "Vertical scroll",
+  "readerPaperCurl": "Page curl",
+  "readerReadingDirection": "Reading direction",
+  "readingPositionSaveFailed": "Could not save your reading position. Please retry."
 }

@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:fbooks/domain/reading/reading_mode.dart';
 import 'package:fbooks/app/providers.dart';
 import 'package:fbooks/domain/library/library_source.dart';
 import 'package:fbooks/domain/publication/publication.dart';
@@ -140,11 +141,11 @@ void main() {
       await tester.tap(find.text('Fit width').last);
       await tester.pumpAndSettle();
       expect(preferences.preferences.fit, PdfPageFit.width);
-      await tester.tap(find.text('Horizontal').last);
+      await tester.tap(find.text('Horizontal scroll').last);
       await tester.pumpAndSettle();
       await tester.tap(find.text('Double page'));
       await tester.pumpAndSettle();
-      expect(preferences.preferences.direction, PdfScrollDirection.horizontal);
+      expect(preferences.preferences.readingMode, ReadingMode.horizontalScroll);
       expect(preferences.preferences.doublePage, isTrue);
       await tester.tap(
         find.byType(DropdownButtonFormField<PdfReaderBackground>),
@@ -180,11 +181,11 @@ void main() {
       );
       expect(
         tester
-            .widget<SegmentedButton<PdfScrollDirection>>(
-              find.byType(SegmentedButton<PdfScrollDirection>),
+            .widget<SegmentedButton<ReadingMode>>(
+              find.byType(SegmentedButton<ReadingMode>),
             )
             .selected,
-        {PdfScrollDirection.horizontal},
+        {ReadingMode.horizontalScroll},
       );
       expect(tester.takeException(), isNull);
     });

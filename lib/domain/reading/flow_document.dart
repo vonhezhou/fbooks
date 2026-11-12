@@ -33,11 +33,13 @@ class FlowChapter {
     this.inlines = const [],
     this.transitionalHtml,
     this.estimatedCharacterCount,
+    this.sourceKey,
   });
 
   final int index;
   final String title;
   final String text;
+  final String? sourceKey;
   final List<FlowInline> inlines;
 
   /// 轻量目录索引中的字符数，估算分页时无需加载图片和样式。

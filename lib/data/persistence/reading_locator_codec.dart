@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:fbooks/domain/reading/reading_locator.dart';
 
 class StoredReadingLocator {
@@ -11,6 +13,24 @@ class ReadingLocatorCodec {
   const ReadingLocatorCodec._();
 
   static StoredReadingLocator encode(ReadingLocator locator) {
+    if (locator case ComicPageLocator(chapterId: final String chapter)) {
+      return StoredReadingLocator(
+        type: 'comic-chapter',
+        value: jsonEncode({'chapter': chapter, 'page': locator.pageIndex}),
+      );
+    }
+    if (locator case TextOffsetLocator(chapterId: final String chapter)) {
+      return StoredReadingLocator(
+        type: 'text-chapter',
+        value: jsonEncode({
+          'chapter': chapter,
+          'index': locator.chapterIndex,
+          'offset': locator.offset,
+          'paragraph': locator.paragraphIndex,
+          'character': locator.characterOffset,
+        }),
+      );
+    }
     return switch (locator) {
       ComicPageLocator(:final pageIndex) => StoredReadingLocator(
         type: 'comic-page',
@@ -40,6 +60,23 @@ class ReadingLocatorCodec {
   }
 
   static ReadingLocator decode({required String type, required String value}) {
+    if (type == 'comic-chapter') {
+      final data = jsonDecode(value) as Map<String, dynamic>;
+      return ComicPageLocator(
+        data['page'] as int,
+        chapterId: data['chapter'] as String,
+      );
+    }
+    if (type == 'text-chapter') {
+      final data = jsonDecode(value) as Map<String, dynamic>;
+      return TextOffsetLocator(
+        chapterIndex: data['index'] as int,
+        offset: data['offset'] as int,
+        paragraphIndex: data['paragraph'] as int?,
+        characterOffset: data['character'] as int?,
+        chapterId: data['chapter'] as String,
+      );
+    }
     return switch (type) {
       'comic-page' => ComicPageLocator(int.parse(value)),
       'epub-cfi' => EpubCfiLocator(value),

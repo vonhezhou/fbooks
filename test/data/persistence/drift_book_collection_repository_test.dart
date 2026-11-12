@@ -145,6 +145,9 @@ void main() {
                 (collection_id, publication_id, created_at)
               VALUES ('system:saved', 'book-1', 0)
             """)
+            ..execute(
+              'CREATE TABLE stored_reading_progresses (publication_id TEXT NOT NULL PRIMARY KEY, locator_type TEXT NOT NULL, locator_value TEXT NOT NULL, updated_at INTEGER NOT NULL)',
+            )
             ..execute('PRAGMA user_version = 4');
         },
       ),

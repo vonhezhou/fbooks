@@ -19,6 +19,72 @@ CurlTurnPages pages() =>
     CurlTurnPages(current: page(Colors.white), target: page(Colors.amber));
 
 void main() {
+  for (final rtl in [false, true]) {
+    testWidgets('horizontal slide follows dragging and commits in RTL=$rtl', (
+      tester,
+    ) async {
+      final turns = <int>[];
+      await tester.pumpWidget(_app(onTurn: turns.add, slide: true, rtl: rtl));
+      final start = rtl ? const Offset(40, 300) : const Offset(350, 300);
+      final delta = rtl ? const Offset(270, 0) : const Offset(-270, 0);
+      final drag = await tester.startGesture(start);
+      await drag.moveBy(delta);
+      await tester.pump();
+      expect(find.byKey(const Key('reader-page-slide')), findsOneWidget);
+      expect(find.byKey(const Key('reader-page-curl')), findsNothing);
+      expect(turns, isEmpty);
+      final paint = tester.widget<CustomPaint>(
+        find.descendant(
+          of: find.byKey(const Key('reader-page-slide')),
+          matching: find.byType(CustomPaint),
+          matchRoot: true,
+        ),
+      );
+      final recorder = ui.PictureRecorder();
+      paint.painter!.paint(Canvas(recorder), const Size(390, 700));
+      final picture = recorder.endRecording();
+      final image = picture.toImageSync(390, 700);
+      final pixels = await tester.runAsync(
+        () => image.toByteData(format: ui.ImageByteFormat.rawRgba),
+      );
+      final data = pixels!.buffer.asUint8List();
+      for (final x in [30, 350]) {
+        final color = (x < 195) == rtl ? Colors.amber : Colors.white;
+        expect(data.sublist((300 * 390 + x) * 4, (300 * 390 + x) * 4 + 4), [
+          (color.r * 255).round(),
+          (color.g * 255).round(),
+          (color.b * 255).round(),
+          255,
+        ]);
+      }
+      image.dispose();
+      picture.dispose();
+      await drag.up();
+      await tester.pumpAndSettle();
+      expect(turns, [1]);
+      await tester.dragFrom(start + delta, -delta);
+      await tester.pumpAndSettle();
+      expect(turns, [1, -1]);
+    });
+  }
+
+  testWidgets('switching slide mode cancels asynchronous preparation', (
+    tester,
+  ) async {
+    final pending = Completer<CurlTurnPages?>();
+    final turns = <int>[];
+    await tester.pumpWidget(
+      _app(onTurn: turns.add, slide: true, prepare: (_) => pending.future),
+    );
+    await tester.dragFrom(const Offset(350, 300), const Offset(-270, 0));
+    await tester.pumpWidget(_app(onTurn: turns.add, slide: false));
+    final latePages = pages();
+    pending.complete(latePages);
+    await tester.pumpAndSettle();
+    expect(turns, isEmpty);
+    expect(latePages.current.debugDisposed, isTrue);
+  });
+
   testWidgets('trackpad pan turns a page and pinch cancels the turn', (
     tester,
   ) async {
@@ -297,6 +363,7 @@ Widget _app({
   bool reducedMotion = false,
   bool rtl = false,
   bool rawDrag = false,
+  bool slide = false,
   PageCurlController? controller,
   Widget? child,
 }) => MaterialApp(
@@ -315,6 +382,7 @@ Widget _app({
           revision: revision,
           rtl: rtl,
           rawDrag: rawDrag,
+          slide: slide,
           controller: controller,
           paperColor: Colors.white,
           prepareTurn: prepare ?? (_) async => pages(),

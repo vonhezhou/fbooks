@@ -535,5 +535,10 @@
   "mansouViewBook": "查看已导入书籍",
   "mansouImportFormat": "导入 {format}",
   "@mansouImportFormat": {"placeholders": {"format": {"type": "String"}}},
-  "mansouServersLoadFailed": "无法加载 Mansou 服务器，点击重试。"
+  "mansouServersLoadFailed": "无法加载 Mansou 服务器，点击重试。",
+  "readerHorizontalScroll": "左右滚动",
+  "readerVerticalScroll": "上下滚动",
+  "readerPaperCurl": "纸张翻页",
+  "readerReadingDirection": "阅读方向",
+  "readingPositionSaveFailed": "保存阅读位置失败，请重试"
 }

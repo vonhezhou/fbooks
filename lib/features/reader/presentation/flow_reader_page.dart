@@ -111,25 +111,27 @@ class _FlowReaderFrame extends StatelessWidget {
     body: Stack(
       children: [
         Positioned.fill(child: ReaderClockContentInset(child: child)),
-        ReaderFullscreenClock(controlsVisible: controlsVisible),
+        const ReaderFullscreenClock(),
         Align(
           alignment: Alignment.topCenter,
-          child: ReaderControlsVisibility(
-            visible: controlsVisible,
-            visibilityKey: const Key('text-reader-toolbar-visibility'),
-            child: ReaderToolbar(
-              title: title,
-              height: MediaQuery.sizeOf(context).width < 600 ? 56 : 64,
-              leadingActions: leadingActions,
-              progress: progress,
-              actions: [
-                const ReaderFullscreenButton(),
-                IconButton(
-                  tooltip: AppLocalizations.of(context).readingSettings,
-                  onPressed: onShowSettings,
-                  icon: const Icon(Icons.settings_outlined),
-                ),
-              ],
+          child: ReaderClockContentInset(
+            child: ReaderControlsVisibility(
+              visible: controlsVisible,
+              visibilityKey: const Key('text-reader-toolbar-visibility'),
+              child: ReaderToolbar(
+                title: title,
+                height: MediaQuery.sizeOf(context).width < 600 ? 56 : 64,
+                leadingActions: leadingActions,
+                progress: progress,
+                actions: [
+                  const ReaderFullscreenButton(),
+                  IconButton(
+                    tooltip: AppLocalizations.of(context).readingSettings,
+                    onPressed: onShowSettings,
+                    icon: const Icon(Icons.settings_outlined),
+                  ),
+                ],
+              ),
             ),
           ),
         ),
@@ -166,6 +168,8 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager> {
   var _currentChapter = 0;
   final _chapterPositions = <int, TextOffsetLocator>{};
   Timer? _pendingProgressWrite;
+  Future<void> _progressWrites = Future.value();
+  final _chapterProgressions = <int, double>{};
   var _controlsVisible = false;
   final _pagination = ValueNotifier<FlowPagination?>(null);
   final _loadedChapters = <int, FlowChapter>{};
@@ -188,7 +192,7 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager> {
             ?.value
             .showTimeInFullscreen ??
         false;
-    final clockInset = showTime ? readerClockBottomInset(context) : 0.0;
+    final clockInset = showTime ? readerClockTopInset(context) : 0.0;
     final key = (
       clockInset,
       size,
@@ -249,6 +253,9 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager> {
     if (!mounted || layoutKey != _layoutKey) return;
     final changed = _pageIndex.update(index, value.pageCount);
     if (index == _currentChapter) {
+      if (value.progression case final progression?) {
+        _chapterProgressions[index] = progression;
+      }
       final pending = _pendingPage;
       if (pending?.chapter == index) {
         _pendingPage = null;
@@ -304,6 +311,7 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager> {
   Widget build(BuildContext context) {
     _configurePageIndex(context);
     final progress = ref.watch(readingProgressProvider(widget.publicationId));
+    progress.whenData(_restorePosition);
     final l10n = AppLocalizations.of(context);
     final chapterCount = widget.session.document.chapters.length;
     final chapterLabel = l10n.chapterProgress(
@@ -353,16 +361,11 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager> {
           : null,
       child: !_hasRestoredPosition && progress.isLoading
           ? const Center(child: CircularProgressIndicator())
-          : _buildReader(context, progress, chapterCount),
+          : _buildReader(context, chapterCount),
     );
   }
 
-  Widget _buildReader(
-    BuildContext context,
-    AsyncValue<ReadingProgress?> progress,
-    int chapterCount,
-  ) {
-    progress.whenData(_restorePosition);
+  Widget _buildReader(BuildContext context, int chapterCount) {
     if (chapterCount == 0) {
       return Center(
         child: Padding(
@@ -402,12 +405,12 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager> {
             child: Stack(
               fit: StackFit.expand,
               children: [
-                // 仅保留当前及相邻章节的排版；背景章绘制在不透明正文下方。
+                // 相邻章仅保留入口，跨章翻页请求快照时才读取和排版。
                 for (final index in [
-                  if (widget.preferences.mode == TextReadingMode.paged &&
+                  if (widget.preferences.mode != TextReadingMode.scroll &&
                       _currentChapter > 0)
                     _currentChapter - 1,
-                  if (widget.preferences.mode == TextReadingMode.paged &&
+                  if (widget.preferences.mode != TextReadingMode.scroll &&
                       _currentChapter + 1 < chapterCount)
                     _currentChapter + 1,
                   _currentChapter,
@@ -477,10 +480,10 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager> {
                 key: widget.desktop
                     ? const Key('text-reader-desktop-controls')
                     : const Key('text-reader-compact-controls'),
-                pagination: widget.preferences.mode == TextReadingMode.paged
+                pagination: widget.preferences.mode != TextReadingMode.scroll
                     ? (pagination == null ? null : _bookPagination(pagination))
                     : null,
-                paged: widget.preferences.mode == TextReadingMode.paged,
+                paged: widget.preferences.mode != TextReadingMode.scroll,
                 currentChapter: _currentChapter,
                 chapterCount: chapterCount,
                 onChapterSelected: _goToChapter,
@@ -503,16 +506,20 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager> {
     }
     final lastChapter = widget.session.document.chapters.length - 1;
     if (lastChapter < 0) return;
-    final chapterIndex = locator.chapterIndex.clamp(0, lastChapter).toInt();
+    final stableIndex = widget.session.document.chapters.indexWhere(
+      (chapter) =>
+          chapter.sourceKey != null && chapter.sourceKey == locator.chapterId,
+    );
+    final chapterIndex = stableIndex >= 0
+        ? stableIndex
+        : locator.chapterIndex.clamp(0, lastChapter).toInt();
     _chapterPositions[chapterIndex] = TextOffsetLocator(
       chapterIndex: chapterIndex,
       offset: locator.offset,
       paragraphIndex: locator.paragraphIndex,
       characterOffset: locator.characterOffset,
     );
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted) setState(() => _currentChapter = chapterIndex);
-    });
+    _currentChapter = chapterIndex;
   }
 
   void _savePosition(TextOffsetLocator position) {
@@ -551,18 +558,32 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager> {
     });
   }
 
-  Future<void> _persistPosition(TextOffsetLocator position) async {
-    try {
-      await _progressRepository.save(
-        ReadingProgress(
-          publicationId: widget.publicationId,
-          locator: position,
-          updatedAt: DateTime.now(),
-        ),
-      );
-    } catch (_) {
-      // A failed progress write must not interrupt reading.
-    }
+  Future<void> _persistPosition(TextOffsetLocator position) {
+    final chapterProgression = _chapterProgressions[position.chapterIndex];
+    // 未成功排版的章节不覆盖先前已经保存的可恢复位置。
+    if (chapterProgression == null) return _progressWrites;
+    final progress = ReadingProgress(
+      publicationId: widget.publicationId,
+      locator: TextOffsetLocator(
+        chapterIndex: position.chapterIndex,
+        offset: position.offset,
+        paragraphIndex: position.paragraphIndex,
+        characterOffset: position.characterOffset,
+        chapterId:
+            widget.session.document.chapters[position.chapterIndex].sourceKey,
+      ),
+      updatedAt: DateTime.now(),
+      progression: _pageIndex.progression(
+        position.chapterIndex,
+        chapterProgression,
+      ),
+    );
+    _progressWrites = _progressWrites
+        .then((_) => _progressRepository.save(progress))
+        .catchError((Object error) {
+          // 保存失败不打断阅读，后续位置仍可继续保存。
+        });
+    return _progressWrites;
   }
 }
 
@@ -727,25 +748,38 @@ class _DeferredFlowChapterView extends StatefulWidget {
 }
 
 class _DeferredFlowChapterViewState extends State<_DeferredFlowChapterView> {
-  late Future<FlowChapter> _chapter;
+  Future<FlowChapter>? _chapter;
   bool _failed = false;
 
   @override
   void initState() {
     super.initState();
-    _chapter = widget.loadChapter();
+    if (!widget.previewOnly) _chapter = widget.loadChapter();
     widget.snapshotController?.prepare = _prepare;
   }
 
+  @override
+  void didUpdateWidget(covariant _DeferredFlowChapterView oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (!widget.previewOnly && _chapter == null) {
+      _chapter = widget.loadChapter();
+    }
+  }
+
   Future<void> _prepare() async {
-    if (_failed) {
+    if (_chapter == null || _failed) {
       _failed = false;
       final chapter = widget.loadChapter();
       setState(() {
         _chapter = chapter;
       });
     }
-    await _chapter;
+    try {
+      await _chapter;
+    } catch (_) {
+      _failed = true;
+      rethrow;
+    }
   }
 
   @override
@@ -756,40 +790,42 @@ class _DeferredFlowChapterViewState extends State<_DeferredFlowChapterView> {
   }
 
   @override
-  Widget build(BuildContext context) => FutureBuilder<FlowChapter>(
-    future: _chapter,
-    initialData: widget.initialChapter,
-    builder: (context, snapshot) {
-      _failed = snapshot.hasError;
-      return switch (snapshot) {
-        AsyncSnapshot(:final data?) => FlowChapterRenderer(
-          chapter: data,
-          previewOnly: widget.previewOnly,
-          snapshotController: widget.snapshotController,
-          captureChapterPage: widget.captureChapterPage,
-          loadAdjacentChapter: widget.loadAdjacentChapter,
-          initialPosition: widget.initialPosition,
-          onPreviousChapter: widget.onPreviousChapter,
-          onNextChapter: widget.onNextChapter,
-          onPositionChanged: widget.onPositionChanged,
-          onChapterSelected: widget.onChapterSelected,
-          preferences: widget.preferences,
-          onPaginationChanged: widget.onPaginationChanged,
-        ),
-        AsyncSnapshot(:final error?) => Center(
-          child: Padding(
-            padding: const EdgeInsets.all(24),
-            child: Text(
-              AppLocalizations.of(context)
-                  .unableToLoadChapter(error.toString()),
-              textAlign: TextAlign.center,
-            ),
-          ),
-        ),
-        _ => const Center(child: CircularProgressIndicator()),
-      };
-    },
-  );
+  Widget build(BuildContext context) => _chapter == null
+      ? const SizedBox.expand()
+      : FutureBuilder<FlowChapter>(
+          future: _chapter,
+          initialData: widget.initialChapter,
+          builder: (context, snapshot) {
+            _failed = snapshot.hasError;
+            return switch (snapshot) {
+              AsyncSnapshot(:final data?) => FlowChapterRenderer(
+                chapter: data,
+                previewOnly: widget.previewOnly,
+                snapshotController: widget.snapshotController,
+                captureChapterPage: widget.captureChapterPage,
+                loadAdjacentChapter: widget.loadAdjacentChapter,
+                initialPosition: widget.initialPosition,
+                onPreviousChapter: widget.onPreviousChapter,
+                onNextChapter: widget.onNextChapter,
+                onPositionChanged: widget.onPositionChanged,
+                onChapterSelected: widget.onChapterSelected,
+                preferences: widget.preferences,
+                onPaginationChanged: widget.onPaginationChanged,
+              ),
+              AsyncSnapshot(:final error?) => Center(
+                child: Padding(
+                  padding: const EdgeInsets.all(24),
+                  child: Text(
+                    AppLocalizations.of(context)
+                        .unableToLoadChapter(error.toString()),
+                    textAlign: TextAlign.center,
+                  ),
+                ),
+              ),
+              _ => const Center(child: CircularProgressIndicator()),
+            };
+          },
+        );
 }
 
 class FlowChapterRenderer extends StatefulWidget {
@@ -1206,20 +1242,16 @@ class _TextReadingSettingsPanelState extends State<_TextReadingSettingsPanel> {
     data: _textReaderTheme(preferences.appearance),
     child: ReaderSettingsPanel(
       surfaceKey: const Key('text-reading-settings-surface'),
-      readingMode: ReaderSettingsMode<TextReadingMode>(
-        value: preferences.mode,
-        options: [
-          (TextReadingMode.paged, AppLocalizations.of(context).textPagedMode),
-          (TextReadingMode.scroll, AppLocalizations.of(context).textScrollMode),
-        ],
+      readingMode: ReaderSettingsReadingMode(
+        value: preferences.readingMode,
         onChanged: _saving
             ? null
-            : (mode) => _update(preferences.copyWith(mode: mode)),
+            : (mode) => _update(preferences.copyWith(readingMode: mode)),
       ),
       pageLayout: ReaderSettingsPageLayout(
         controlKey: const Key('text-reading-page-layout'),
         value: preferences.doublePage,
-        onChanged: !_saving && preferences.mode == TextReadingMode.paged
+        onChanged: !_saving && preferences.mode != TextReadingMode.scroll
             ? (value) => _update(preferences.copyWith(doublePage: value))
             : null,
         disabledHint: preferences.mode == TextReadingMode.scroll

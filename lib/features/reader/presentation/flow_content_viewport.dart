@@ -55,10 +55,13 @@ class FlowPagination {
     required this.onPreviousPage,
     required this.onNextPage,
     required this.onPageSelected,
+    this.progression,
   });
 
   final int pageIndex;
   final int pageCount;
+  // 当前章节已显示内容的比例，用于计算全书阅读进度。
+  final double? progression;
   final bool canGoBack;
   final bool canGoForward;
   final VoidCallback onPreviousPage;
@@ -129,7 +132,7 @@ class _FlowContentViewportState extends State<FlowContentViewport> {
   Completer<void>? _previewReady;
   final _previewKey = GlobalKey();
 
-  bool get _paged => widget.mode == TextReadingMode.paged;
+  bool get _paged => widget.mode != TextReadingMode.scroll;
   bool get _doublePage => _paged && widget.doublePage;
   int get _pagesPerView => _doublePage ? 2 : 1;
   int _spreadStart(int page) => page ~/ _pagesPerView * _pagesPerView;
@@ -605,6 +608,16 @@ class _FlowContentViewportState extends State<FlowContentViewport> {
   FlowPagination get _pagination => FlowPagination(
     pageIndex: _page,
     pageCount: _breaks.length - 1,
+    progression: _ready && (_paged || _scroll.hasClients)
+        ? ((_paged
+                      ? _breaks[math.min(
+                          _page + _pagesPerView,
+                          _breaks.length - 1,
+                        )]
+                      : _scroll.offset + _height) /
+                  math.max(1.0, _content!.size.height))
+              .clamp(0.0, 1.0)
+        : null,
     canGoBack:
         (_paged ? _page > 0 : _scroll.hasClients && _scroll.offset > 1) ||
         widget.onPreviousChapter != null,
@@ -727,6 +740,7 @@ class _FlowContentViewportState extends State<FlowContentViewport> {
               if (_paged) {
                 {
                   viewport = PageCurlViewport(
+                    slide: widget.mode == TextReadingMode.horizontal,
                     enabled: !widget.previewOnly,
                     revision: (_revision, _page, widget.paperColor),
                     paperColor: widget.paperColor,

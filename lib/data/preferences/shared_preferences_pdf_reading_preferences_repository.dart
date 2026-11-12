@@ -1,3 +1,4 @@
+import 'package:fbooks/domain/reading/reading_mode.dart';
 import 'package:fbooks/domain/reading/pdf_reading_preferences.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -7,6 +8,9 @@ class SharedPreferencesPdfReadingPreferencesRepository
   Future<PdfReadingPreferences> load() async {
     final storage = await SharedPreferences.getInstance();
     return PdfReadingPreferences(
+      readingMode: ReadingMode.values
+          .where((mode) => mode.name == storage.getString('pdf-reading-style'))
+          .firstOrNull,
       doublePage: storage.getBool('pdf-double-page') ?? false,
       fit: PdfPageFit.values.firstWhere(
         (value) => value.name == storage.getString('pdf-page-fit'),
@@ -29,6 +33,7 @@ class SharedPreferencesPdfReadingPreferencesRepository
   @override
   Future<void> save(PdfReadingPreferences preferences) async {
     final storage = await SharedPreferences.getInstance();
+    await storage.setString('pdf-reading-style', preferences.readingMode.name);
     await storage.setBool('pdf-double-page', preferences.doublePage);
     await storage.setString('pdf-page-fit', preferences.fit.name);
     await storage.setString('pdf-scroll-direction', preferences.direction.name);

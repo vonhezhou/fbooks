@@ -29,6 +29,18 @@ class FlowPageIndex {
     return _cachedDensity = pages == 0 ? charactersPerPage : characters / pages;
   }
 
+  // 章节字符量决定全书权重，字号和窗口变化不会改变章节间的权重。
+  double progression(int chapter, double chapterProgression) {
+    if (characterCounts.isEmpty) return 0;
+    final index = chapter.clamp(0, characterCounts.length - 1);
+    final weights = characterCounts.map((count) => math.max(1, count)).toList();
+    final total = weights.fold(0, (sum, count) => sum + count);
+    final preceding = weights.take(index).fold(0, (sum, count) => sum + count);
+    return ((preceding + weights[index] * chapterProgression.clamp(0.0, 1.0)) /
+            total)
+        .clamp(0.0, 1.0);
+  }
+
   int pageCount(int chapter) =>
       _measured[chapter] ??
       math.max(1, (characterCounts[chapter] / _estimatedDensity).ceil());

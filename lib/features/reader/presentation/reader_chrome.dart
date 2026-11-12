@@ -526,10 +526,10 @@ class _ReaderTimeSettingState extends ConsumerState<ReaderTimeSetting> {
   }
 }
 
-// 时间开启后预留稳定页脚，避免遮挡正文或因工具栏显隐反复重排。
-double readerClockBottomInset(BuildContext context) =>
+// 时间开启后预留稳定页眉，避免遮挡正文或因工具栏显隐反复重排。
+double readerClockTopInset(BuildContext context) =>
     MediaQuery.textScalerOf(context).scale(12) * 1.3 +
-    MediaQuery.paddingOf(context).bottom.clamp(16.0, double.infinity) +
+    MediaQuery.paddingOf(context).top.clamp(16.0, double.infinity) +
     16;
 
 class ReaderClockContentInset extends ConsumerWidget {
@@ -547,18 +547,14 @@ class ReaderClockContentInset extends ConsumerWidget {
             .showTimeInFullscreen ??
         false;
     return Padding(
-      padding: EdgeInsets.only(
-        bottom: enabled ? readerClockBottomInset(context) : 0,
-      ),
+      padding: EdgeInsets.only(top: enabled ? readerClockTopInset(context) : 0),
       child: child,
     );
   }
 }
 
 class ReaderFullscreenClock extends ConsumerWidget {
-  const ReaderFullscreenClock({super.key, required this.controlsVisible});
-
-  final bool controlsVisible;
+  const ReaderFullscreenClock({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -569,26 +565,12 @@ class ReaderFullscreenClock extends ConsumerWidget {
             ?.value
             .showTimeInFullscreen ??
         false;
-    final window = ref.watch(appWindowControllerProvider);
-    return AnimatedBuilder(
-      animation: window,
-      builder: (context, _) =>
-          enabled && (!controlsVisible || window.isFullScreen)
-          ? Align(
-              alignment: Alignment.bottomRight,
-              child: IgnorePointer(
-                child: SafeArea(
-                  minimum: EdgeInsets.fromLTRB(
-                    16,
-                    16,
-                    16,
-                    controlsVisible ? 96 : 16,
-                  ),
-                  child: const _ReaderClock(),
-                ),
-              ),
-            )
-          : const SizedBox.shrink(),
+    if (!enabled) return const SizedBox.shrink();
+    return const Align(
+      alignment: Alignment.topCenter,
+      child: IgnorePointer(
+        child: SafeArea(minimum: EdgeInsets.all(16), child: _ReaderClock()),
+      ),
     );
   }
 }

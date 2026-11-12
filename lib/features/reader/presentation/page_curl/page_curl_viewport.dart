@@ -60,12 +60,14 @@ class PageCurlViewport extends StatefulWidget {
     this.enabled = true,
     this.rtl = false,
     this.rawDrag = false,
+    this.slide = false,
     this.controller,
   });
 
   final Object revision;
   final bool enabled;
   final bool rtl, rawDrag;
+  final bool slide;
   final PageCurlController? controller;
   final Color paperColor;
   final Future<CurlTurnPages?> Function(int direction) prepareTurn;
@@ -87,7 +89,7 @@ class _PageCurlViewportState extends State<PageCurlViewport>
   bool _activeRaw = false;
   Rect get _paperBounds => _pages?.paperBounds ?? Offset.zero & _size;
   Size get _paperSize => Size(
-    _paperBounds.width / (_pages?.spread == true ? 2 : 1),
+    _paperBounds.width / (_pages?.spread == true && !widget.slide ? 2 : 1),
     _paperBounds.height,
   );
   double get _logicalDelta => (_point.dx - _origin.dx) * (widget.rtl ? -1 : 1);
@@ -119,7 +121,8 @@ class _PageCurlViewportState extends State<PageCurlViewport>
     }
     if (oldWidget.revision != widget.revision ||
         oldWidget.enabled != widget.enabled ||
-        oldWidget.rtl != widget.rtl) {
+        oldWidget.rtl != widget.rtl ||
+        oldWidget.slide != widget.slide) {
       _reset();
     }
   }
@@ -274,6 +277,21 @@ class _PageCurlViewportState extends State<PageCurlViewport>
   }
 
   void _applyPose() {
+    if (widget.slide) {
+      final initial = _takeover?.progress ?? (_direction > 0 ? 0.0 : 1.0);
+      setState(
+        () => _pose = CurlDragPose(
+          (initial - _logicalDelta / _paperSize.width).clamp(0, 1),
+          .5,
+          0,
+          0,
+          _paperSize.width,
+          1,
+        ),
+      );
+      _tracker.add(_pose!, _stamp);
+      return;
+    }
     final spread = _pages?.spread == true;
     final original = curlPagePoint(
       _paperBounds.size,
@@ -523,28 +541,43 @@ class _PageCurlViewportState extends State<PageCurlViewport>
                       child: ClipRect(
                         clipBehavior: Clip.hardEdge,
                         child: CustomPaint(
-                          key: const Key('reader-page-curl'),
-                          painter: CurlPainter(
-                            images: pages.spread
-                                ? pages.images
-                                : _direction > 0
-                                ? [pages.current, pages.target]
-                                : [pages.target, pages.current],
-                            progress: pose.progress,
-                            grabY: pose.grabY,
-                            tilt: pose.tilt,
-                            cornerWeight: pose.cornerWeight,
-                            horizontalWeight: pose.horizontalWeight,
-                            diagonalWeight: pose.diagonalWeight,
-                            cornerLimit: pose.cornerLimit,
-                            spread: pages.spread,
-                            rtl: widget.rtl,
-                            opaquePages: true,
-                            batchOpaqueSpread:
-                                defaultTargetPlatform == TargetPlatform.android,
-                            mesh: _mesh,
-                            paperColor: widget.paperColor,
+                          key: Key(
+                            widget.slide
+                                ? 'reader-page-slide'
+                                : 'reader-page-curl',
                           ),
+                          painter: widget.slide
+                              ? _SlidePainter(
+                                  pages: pages,
+                                  progress: _direction > 0
+                                      ? pose.progress
+                                      : 1 - pose.progress,
+                                  direction: _direction,
+                                  rtl: widget.rtl,
+                                  background: widget.paperColor,
+                                )
+                              : CurlPainter(
+                                  images: pages.spread
+                                      ? pages.images
+                                      : _direction > 0
+                                      ? [pages.current, pages.target]
+                                      : [pages.target, pages.current],
+                                  progress: pose.progress,
+                                  grabY: pose.grabY,
+                                  tilt: pose.tilt,
+                                  cornerWeight: pose.cornerWeight,
+                                  horizontalWeight: pose.horizontalWeight,
+                                  diagonalWeight: pose.diagonalWeight,
+                                  cornerLimit: pose.cornerLimit,
+                                  spread: pages.spread,
+                                  rtl: widget.rtl,
+                                  opaquePages: true,
+                                  batchOpaqueSpread:
+                                      defaultTargetPlatform ==
+                                      TargetPlatform.android,
+                                  mesh: _mesh,
+                                  paperColor: widget.paperColor,
+                                ),
                         ),
                       ),
                     ),
@@ -556,4 +589,57 @@ class _PageCurlViewportState extends State<PageCurlViewport>
       );
     },
   );
+}
+
+// 左右滚动复用翻页准备、取消和提交逻辑，仅将两张页面快照水平平移。
+class _SlidePainter extends CustomPainter {
+  const _SlidePainter({
+    required this.pages,
+    required this.progress,
+    required this.direction,
+    required this.rtl,
+    required this.background,
+  });
+  final CurlTurnPages pages;
+  final double progress;
+  final int direction;
+  final bool rtl;
+  final Color background;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final sign = direction * (rtl ? -1 : 1);
+    void draw(bool target, double x) {
+      canvas.save();
+      canvas.translate(x, 0);
+      canvas.clipRect(Offset.zero & size);
+      canvas.drawRect(Offset.zero & size, Paint()..color = background);
+      var images = [target ? pages.target : pages.current];
+      if (pages.spread) {
+        final start = (target == (direction > 0)) ? 2 : 0;
+        images = pages.images.sublist(start, start + 2);
+        if (rtl) images = images.reversed.toList();
+      }
+      for (final (index, image) in images.indexed) {
+        canvas.drawImageRect(
+          image,
+          Rect.fromLTWH(0, 0, image.width.toDouble(), image.height.toDouble()),
+          Rect.fromLTWH(
+            index * size.width / images.length,
+            0,
+            size.width / images.length,
+            size.height,
+          ),
+          Paint()..filterQuality = FilterQuality.medium,
+        );
+      }
+      canvas.restore();
+    }
+
+    draw(false, -sign * progress * size.width);
+    draw(true, sign * (1 - progress) * size.width);
+  }
+
+  @override
+  bool shouldRepaint(_SlidePainter oldDelegate) => true;
 }

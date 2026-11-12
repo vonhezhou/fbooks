@@ -35,6 +35,7 @@ class StoredReadingProgresses extends Table {
   TextColumn get publicationId => text().references(StoredPublications, #id)();
   TextColumn get locatorType => text()();
   TextColumn get locatorValue => text()();
+  RealColumn get progression => real().nullable()();
   DateTimeColumn get updatedAt => dateTime()();
 
   @override
@@ -92,7 +93,7 @@ class LocalDatabase extends _$LocalDatabase {
   LocalDatabase.forTesting(super.executor);
 
   @override
-  int get schemaVersion => 6;
+  int get schemaVersion => 7;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -130,6 +131,12 @@ class LocalDatabase extends _$LocalDatabase {
         await migrator.addColumn(
           storedPublications,
           storedPublications.tagsJson,
+        );
+      }
+      if (from <= 6) {
+        await migrator.addColumn(
+          storedReadingProgresses,
+          storedReadingProgresses.progression,
         );
       }
     },

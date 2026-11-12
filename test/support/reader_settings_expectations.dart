@@ -8,7 +8,20 @@ void expectCommonReaderSettings(WidgetTester tester) {
   final panelFinder = find.byType(ReaderSettingsPanel);
   final panel = tester.widget<ReaderSettingsPanel>(panelFinder);
   final l10n = AppLocalizations.of(tester.element(panelFinder));
-  expect(panel.readingMode, isA<ReaderSettingsMode>());
+  expect(panel.readingMode, isA<ReaderSettingsReadingMode>());
+  final mode = tester.widget<ReaderSettingsMode>(
+    find.descendant(
+      of: find.byWidget(panel.readingMode),
+      matching: find.byWidgetPredicate(
+        (widget) => widget is ReaderSettingsMode,
+      ),
+    ),
+  );
+  expect(mode.options.map((option) => option.$2), [
+    l10n.readerHorizontalScroll,
+    l10n.readerVerticalScroll,
+    l10n.readerPaperCurl,
+  ]);
   expect(panel.pageLayout, isA<ReaderSettingsPageLayout>());
   expect(panel.background, isA<ReaderSettingsBackground>());
   expect(panel.timeSetting, isA<ReaderTimeSetting>());

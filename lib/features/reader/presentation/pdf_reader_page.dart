@@ -2,6 +2,9 @@ import 'dart:async';
 import 'dart:io';
 import 'dart:math' as math;
 
+import 'package:fbooks/domain/reading/reading_mode.dart';
+import 'package:fbooks/features/reader/presentation/page_curl/page_curl_viewport.dart';
+import 'package:fbooks/features/reader/presentation/pdf_curl_pages.dart';
 import 'package:fbooks/app/providers.dart';
 import 'package:fbooks/domain/publication/publication.dart';
 import 'package:fbooks/domain/publication/publication_asset.dart';
@@ -13,6 +16,9 @@ import 'package:fbooks/domain/reading/pdf_reading_preferences.dart';
 import 'package:fbooks/features/reader/presentation/reader_contents_panel.dart';
 import 'package:fbooks/features/reader/presentation/reader_settings_surface.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter/rendering.dart';
+import 'package:flutter/gestures.dart';
+import 'package:fbooks/features/reader/presentation/comic_curl_pages.dart';
 import 'package:logging/logging.dart';
 import 'package:fbooks/features/reader/presentation/reader_chrome.dart';
 import 'package:fbooks/l10n/app_localizations.dart';
@@ -36,6 +42,11 @@ class PdfReaderPage extends ConsumerStatefulWidget {
 
 class _PdfReaderPageState extends ConsumerState<PdfReaderPage> {
   final _viewer = PdfViewerController();
+  final _curl = PageCurlController();
+  final _pdfFrame = GlobalKey();
+  var _zoomed = false;
+  double? _fittedZoom;
+
   late Future<Publication?> _publication;
   Timer? _pendingSave;
   var _page = 1;
@@ -49,6 +60,7 @@ class _PdfReaderPageState extends ConsumerState<PdfReaderPage> {
   @override
   void initState() {
     super.initState();
+    _viewer.addListener(_onTransformChanged);
     _progressRepository = ref.read(readingProgressRepositoryProvider);
     _publication = ref
         .read(publicationRepositoryProvider)
@@ -74,8 +86,22 @@ class _PdfReaderPageState extends ConsumerState<PdfReaderPage> {
   @override
   void dispose() {
     _pendingSave?.cancel();
+    _viewer.removeListener(_onTransformChanged);
     unawaited(_flushProgress());
     super.dispose();
+  }
+
+  void _onTransformChanged() {
+    if (!mounted || !_viewer.isReady || _fittedZoom == null) return;
+    final zoomed = _viewer.currentZoom > _fittedZoom! * 1.01;
+    if (zoomed == _zoomed) return;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted || !_viewer.isReady || _fittedZoom == null) return;
+      final currentZoomed = _viewer.currentZoom > _fittedZoom! * 1.01;
+      if (currentZoomed != _zoomed) {
+        setState(() => _zoomed = currentZoomed);
+      }
+    });
   }
 
   @override
@@ -99,6 +125,16 @@ class _PdfReaderPageState extends ConsumerState<PdfReaderPage> {
       backgroundColor: background,
       body: CallbackShortcuts(
         bindings: {
+          if (preferences.readingMode == ReadingMode.paperCurl && !_zoomed) ...{
+            const SingleActivator(LogicalKeyboardKey.arrowRight): () =>
+                _turnPage(1),
+            const SingleActivator(LogicalKeyboardKey.pageDown): () =>
+                _turnPage(1),
+            const SingleActivator(LogicalKeyboardKey.arrowLeft): () =>
+                _turnPage(-1),
+            const SingleActivator(LogicalKeyboardKey.pageUp): () =>
+                _turnPage(-1),
+          },
           const SingleActivator(LogicalKeyboardKey.digit0, control: true):
               _resetZoom,
           const SingleActivator(LogicalKeyboardKey.digit0, meta: true):
@@ -118,40 +154,40 @@ class _PdfReaderPageState extends ConsumerState<PdfReaderPage> {
                   ),
                 ),
               ),
-              ReaderFullscreenClock(
-                controlsVisible: _controlsVisible || _pageCount == 0,
-              ),
+              const ReaderFullscreenClock(),
               Align(
                 alignment: Alignment.topCenter,
-                child: ReaderControlsVisibility(
-                  visible: _controlsVisible || _pageCount == 0,
-                  visibilityKey: const Key('pdf-reader-toolbar-visibility'),
-                  child: ReaderToolbar(
-                    title: widget.title,
-                    height: MediaQuery.sizeOf(context).width < 600 ? 56 : 64,
-                    leadingActions: [
-                      IconButton(
-                        tooltip: l10n.tableOfContents,
-                        onPressed: _pageCount > 0 ? _showContents : null,
-                        icon: const Icon(Icons.toc),
-                      ),
-                    ],
-                    progress: _pageCount > 0
-                        ? Text('$_page / $_pageCount')
-                        : null,
-                    actions: [
-                      IconButton(
-                        tooltip: l10n.resetZoom,
-                        onPressed: _pageCount > 0 ? _resetZoom : null,
-                        icon: const Icon(Icons.center_focus_strong),
-                      ),
-                      const ReaderFullscreenButton(),
-                      IconButton(
-                        tooltip: l10n.readingSettings,
-                        onPressed: _showSettings,
-                        icon: const Icon(Icons.settings_outlined),
-                      ),
-                    ],
+                child: ReaderClockContentInset(
+                  child: ReaderControlsVisibility(
+                    visible: _controlsVisible || _pageCount == 0,
+                    visibilityKey: const Key('pdf-reader-toolbar-visibility'),
+                    child: ReaderToolbar(
+                      title: widget.title,
+                      height: MediaQuery.sizeOf(context).width < 600 ? 56 : 64,
+                      leadingActions: [
+                        IconButton(
+                          tooltip: l10n.tableOfContents,
+                          onPressed: _pageCount > 0 ? _showContents : null,
+                          icon: const Icon(Icons.toc),
+                        ),
+                      ],
+                      progress: _pageCount > 0
+                          ? Text('$_page / $_pageCount')
+                          : null,
+                      actions: [
+                        IconButton(
+                          tooltip: l10n.resetZoom,
+                          onPressed: _pageCount > 0 ? _resetZoom : null,
+                          icon: const Icon(Icons.center_focus_strong),
+                        ),
+                        const ReaderFullscreenButton(),
+                        IconButton(
+                          tooltip: l10n.readingSettings,
+                          onPressed: _showSettings,
+                          icon: const Icon(Icons.settings_outlined),
+                        ),
+                      ],
+                    ),
                   ),
                 ),
               ),
@@ -222,6 +258,17 @@ class _PdfReaderPageState extends ConsumerState<PdfReaderPage> {
         initialPageNumber: initialPage,
         params: PdfViewerParams(
           backgroundColor: background,
+          panAxis: preferences.readingMode == ReadingMode.paperCurl && !_zoomed
+              ? PanAxis.vertical
+              : PanAxis.free,
+          scrollByMouseWheel:
+              preferences.readingMode == ReadingMode.paperCurl && !_zoomed
+              ? null
+              : .2,
+          keyHandlerParams: PdfViewerKeyHandlerParams(
+            enabled:
+                preferences.readingMode != ReadingMode.paperCurl || _zoomed,
+          ),
           pageAnchor: PdfPageAnchor.all,
           // 渐进加载会更新不同纸张的尺寸，独立缩放下限可避免把整页适配误判为文档总览。
           sizeDelegateProvider: const PdfViewerSizeDelegateProviderLegacy(
@@ -237,14 +284,12 @@ class _PdfReaderPageState extends ConsumerState<PdfReaderPage> {
                 )
               : null,
           layoutPages:
-              preferences.doublePage ||
-                  preferences.direction == PdfScrollDirection.horizontal
+              preferences.doublePage || preferences.usesHorizontalLayout
               ? (pages, params) => layoutPdfPages([
                   for (final page in pages) Size(page.width, page.height),
                 ], preferences: preferences)
               : null,
-          scrollHorizontallyByMouseWheel:
-              preferences.direction == PdfScrollDirection.horizontal,
+          scrollHorizontallyByMouseWheel: preferences.usesHorizontalLayout,
           // 全页预览限制纹理尺寸，放大后的可视区域继续由 pdfrx 分块高清渲染。
           getPageRenderingScale: (context, page, controller, estimatedScale) {
             final dimensionLimit = 4096 / math.max(page.width, page.height);
@@ -298,8 +343,57 @@ class _PdfReaderPageState extends ConsumerState<PdfReaderPage> {
           },
         ),
       );
+      final reader = LayoutBuilder(
+        builder: (context, constraints) => PageCurlViewport(
+          controller: _curl,
+          rawDrag: true,
+          enabled: preferences.readingMode == ReadingMode.paperCurl && !_zoomed,
+          revision: (
+            widget.publicationId,
+            preferences.readingMode,
+            _page,
+            preferences.doublePage,
+            preferences.fit,
+            preferences.pageGap,
+            preferences.background,
+            preferences.pageShadow,
+          ),
+          paperColor: Colors.white,
+          prepareTurn: (direction) async {
+            if (!_viewer.isReady) return null;
+            final step = preferences.doublePage ? 2 : 1;
+            final first = (_page - 1) ~/ step * step + 1;
+            final target = first + direction * step;
+            if (target < 1 || target > _pageCount) return null;
+            return preparePdfCurlPages(
+              document: _viewer.document,
+              currentPage: first,
+              targetPage: target,
+              size: constraints.biggest,
+              pixelRatio: MediaQuery.devicePixelRatioOf(context),
+              preferences: preferences,
+              background: background,
+              currentImage:
+                  (_pdfFrame.currentContext!.findRenderObject()
+                          as RenderRepaintBoundary)
+                      .toImageSync(
+                        pixelRatio: comicCurlPixelRatio(
+                          constraints.biggest,
+                          MediaQuery.devicePixelRatioOf(context),
+                        ),
+                      ),
+            );
+          },
+          onTurn: (direction) {
+            final step = preferences.doublePage ? 2 : 1;
+            final first = (_page - 1) ~/ step * step + 1;
+            _fitPage(first + direction * step, duration: Duration.zero);
+          },
+          child: RepaintBoundary(key: _pdfFrame, child: viewer),
+        ),
+      );
       final content = !preferences.invertColors
-          ? viewer
+          ? reader
           : ColorFiltered(
               colorFilter: const ColorFilter.matrix([
                 -1,
@@ -323,14 +417,33 @@ class _PdfReaderPageState extends ConsumerState<PdfReaderPage> {
                 1,
                 0,
               ]),
-              child: viewer,
+              child: reader,
             );
       return ReaderTapRegion(
         key: const Key('pdf-reader-stage-gesture'),
         onTap: () => setState(() => _controlsVisible = !_controlsVisible),
         onPrevious: () => _turnPage(-1),
         onNext: () => _turnPage(1),
-        child: content,
+        child: Listener(
+          onPointerSignal: (event) {
+            if (preferences.readingMode != ReadingMode.paperCurl ||
+                _zoomed ||
+                event is! PointerScrollEvent ||
+                HardwareKeyboard.instance.isControlPressed) {
+              return;
+            }
+            final delta =
+                event.scrollDelta.dx.abs() > event.scrollDelta.dy.abs()
+                ? event.scrollDelta.dx
+                : event.scrollDelta.dy;
+            if (delta == 0) return;
+            GestureBinding.instance.pointerSignalResolver.register(
+              event,
+              (_) => _turnPage(delta.sign.toInt()),
+            );
+          },
+          child: content,
+        ),
       );
     },
   );
@@ -352,6 +465,13 @@ class _PdfReaderPageState extends ConsumerState<PdfReaderPage> {
       rect = rect.expandToInclude(layouts[first + 1]);
     }
     rect = rect.inflate(preferences.pageGap);
+    _fittedZoom = preferences.fit == PdfPageFit.width
+        ? _viewer.viewSize.width / rect.width
+        : math.min(
+            _viewer.viewSize.width / rect.width,
+            _viewer.viewSize.height / rect.height,
+          );
+    if (_zoomed) setState(() => _zoomed = false);
     if (preferences.fit == PdfPageFit.width) {
       final zoom = _viewer.viewSize.width / rect.width;
       final center = Offset(
@@ -448,6 +568,7 @@ class _PdfReaderPageState extends ConsumerState<PdfReaderPage> {
         onChanged: (previous, next) {
           if (previous.fit != next.fit ||
               previous.direction != next.direction ||
+              previous.readingMode != next.readingMode ||
               previous.doublePage != next.doublePage ||
               previous.pageGap != next.pageGap) {
             WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -469,7 +590,11 @@ class _PdfReaderPageState extends ConsumerState<PdfReaderPage> {
         const PdfReadingPreferences();
     final step = preferences.doublePage ? 2 : 1;
     final first = (_page - 1) ~/ step * step + 1;
-    _goToPage(first + direction * step);
+    if (preferences.readingMode == ReadingMode.paperCurl && !_zoomed) {
+      unawaited(_curl.turn(direction));
+    } else {
+      _goToPage(first + direction * step);
+    }
   }
 
   void _goToPage(int page) {
@@ -485,6 +610,9 @@ class _PdfReaderPageState extends ConsumerState<PdfReaderPage> {
     _unsavedProgress = ReadingProgress(
       publicationId: widget.publicationId,
       locator: PdfPageLocator(pageNumber),
+      progression: _pageCount > 0
+          ? (pageNumber / _pageCount).clamp(0.0, 1.0)
+          : null,
       updatedAt: DateTime.now(),
     );
     _pendingSave = Timer(const Duration(milliseconds: 400), _flushProgress);
@@ -568,15 +696,11 @@ class _PdfReadingSettingsPanelState
     final l10n = AppLocalizations.of(context);
     return ReaderSettingsPanel(
       surfaceKey: const Key('pdf-reading-settings-surface'),
-      readingMode: ReaderSettingsMode<PdfScrollDirection>(
-        value: _preferences.direction,
-        options: [
-          (PdfScrollDirection.vertical, l10n.pdfVerticalScroll),
-          (PdfScrollDirection.horizontal, l10n.pdfHorizontalScroll),
-        ],
+      readingMode: ReaderSettingsReadingMode(
+        value: _preferences.readingMode,
         onChanged: _saving
             ? null
-            : (value) => _update(_preferences.copyWith(direction: value)),
+            : (value) => _update(_preferences.copyWith(readingMode: value)),
       ),
       pageLayout: ReaderSettingsPageLayout(
         controlKey: const Key('pdf-reading-page-layout'),
@@ -691,7 +815,7 @@ PdfPageLayout layoutPdfPages(
 }) {
   final gap = preferences.pageGap;
   final step = preferences.doublePage ? 2 : 1;
-  final horizontal = preferences.direction == PdfScrollDirection.horizontal;
+  final horizontal = preferences.usesHorizontalLayout;
   final groups = <Size>[];
   for (var index = 0; index < pages.length; index += step) {
     final first = pages[index];

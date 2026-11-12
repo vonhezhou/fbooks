@@ -7,9 +7,11 @@ sealed class ReadingLocator {
 }
 
 class ComicPageLocator extends ReadingLocator {
-  const ComicPageLocator(this.pageIndex) : assert(pageIndex >= 0);
+  const ComicPageLocator(this.pageIndex, {this.chapterId})
+    : assert(pageIndex >= 0);
 
   final int pageIndex;
+  final String? chapterId;
 }
 
 class EpubCfiLocator extends ReadingLocator {
@@ -30,6 +32,7 @@ class TextOffsetLocator extends ReadingLocator {
     required this.offset,
     this.paragraphIndex,
     this.characterOffset,
+    this.chapterId,
   }) : assert(chapterIndex >= 0),
        assert(offset >= 0),
        assert((paragraphIndex == null) == (characterOffset == null)),
@@ -40,4 +43,5 @@ class TextOffsetLocator extends ReadingLocator {
   final int offset;
   final int? paragraphIndex;
   final int? characterOffset;
+  final String? chapterId;
 }

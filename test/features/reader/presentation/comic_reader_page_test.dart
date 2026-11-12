@@ -1,14 +1,11 @@
-import 'package:flutter/gestures.dart';
-import 'package:fbooks/features/reader/presentation/page_curl/curl_painter.dart';
-
 import 'dart:ui' as ui;
-
-import 'package:flutter/services.dart';
-
-import 'package:fbooks/features/reader/presentation/page_curl/page_curl_viewport.dart';
-
 import 'dart:io';
 
+import 'package:fbooks/domain/reading/reading_mode.dart';
+import 'package:flutter/gestures.dart';
+import 'package:fbooks/features/reader/presentation/page_curl/curl_painter.dart';
+import 'package:flutter/services.dart';
+import 'package:fbooks/features/reader/presentation/page_curl/page_curl_viewport.dart';
 import 'package:fbooks/app/providers.dart';
 import 'package:fbooks/application/reader/comic_reader_session.dart';
 import 'package:fbooks/domain/library/library_source.dart';
@@ -74,6 +71,7 @@ void main() {
           findsOneWidget,
         );
         expect((progress.saved.last.locator as ComicPageLocator).pageIndex, 2);
+        expect(progress.saved.last.progression, 1);
         expect(tester.takeException(), isNull);
       },
     );
@@ -279,8 +277,8 @@ void main() {
       expectCommonReaderSettings(tester);
       expect(find.text('从左向右').last, findsOneWidget);
       expect(find.text('从右向左').last, findsOneWidget);
-      expect(find.text('垂直滚动').last, findsOneWidget);
-      await tester.tap(find.text('垂直滚动').last);
+      expect(find.text('上下滚动').last, findsOneWidget);
+      await tester.tap(find.text('上下滚动').last);
       await tester.pumpAndSettle();
       expect(find.text('仅在横向阅读模式下可用。'), findsOneWidget);
       expect(find.text('压缩包文件名编码'), findsOneWidget);
@@ -802,7 +800,7 @@ void main() {
       find.byKey(const Key('comic-reading-page-layout')),
     );
     expect(layout.onSelectionChanged, isNull);
-    expect(preferences.preferences.mode, ComicReadingMode.vertical);
+    expect(preferences.preferences.readingMode, ReadingMode.verticalScroll);
     expect(preferences.preferences.doublePage, isTrue);
     await tester.tap(find.byTooltip('Close settings'));
     await tester.pumpAndSettle();
@@ -812,6 +810,7 @@ void main() {
     await tester.tap(find.byTooltip('Reading settings'));
     await tester.pumpAndSettle();
     await _selectComicMode(tester, 'Right to left');
+    await _selectComicMode(tester, 'Page curl');
     await tester.tap(find.byTooltip('Close settings'));
     await tester.pumpAndSettle();
     expect(_pagePosition('2–3 / 3'), findsOneWidget);
@@ -819,6 +818,31 @@ void main() {
       tester.widget<PageCurlViewport>(find.byType(PageCurlViewport)).rtl,
       isTrue,
     );
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('horizontal scroll preserves RTL and the restored comic page', (
+    tester,
+  ) async {
+    await _setWindow(tester, const Size(800, 1000));
+    final preferences = _ComicReadingPreferencesRepository(
+      const ComicReadingPreferences(mode: ComicReadingMode.rightToLeft),
+    );
+    await _pumpReader(tester, preferences: preferences);
+    await tester.tap(find.byTooltip('Reading settings'));
+    await tester.pumpAndSettle();
+    await _selectComicMode(tester, 'Horizontal scroll');
+    await tester.tap(find.byTooltip('Close settings'));
+    await tester.pumpAndSettle();
+    final viewport = tester.widget<PageCurlViewport>(
+      find.byType(PageCurlViewport),
+    );
+    expect(viewport.slide, isTrue);
+    expect(viewport.rtl, isTrue);
+    await tester.dragFrom(const Offset(200, 450), const Offset(500, 0));
+    await tester.pumpAndSettle();
+    expect(_pagePosition('2 / 3'), findsOneWidget);
+    expect(preferences.preferences.mode, ComicReadingMode.rightToLeft);
     expect(tester.takeException(), isNull);
   });
 

@@ -1,3 +1,5 @@
+import 'package:fbooks/domain/reading/reading_mode.dart';
+
 enum PdfPageFit { page, width }
 
 enum PdfScrollDirection { vertical, horizontal }
@@ -9,11 +11,19 @@ class PdfReadingPreferences {
     this.fit = PdfPageFit.page,
     this.doublePage = false,
     this.direction = PdfScrollDirection.vertical,
+    ReadingMode? readingMode,
     this.background = PdfReaderBackground.gray,
     this.pageGap = 8,
     this.pageShadow = true,
     this.invertColors = false,
-  });
+  }) : readingMode =
+           readingMode ??
+           (direction == PdfScrollDirection.vertical
+               ? ReadingMode.verticalScroll
+               : ReadingMode.horizontalScroll);
+
+  final ReadingMode readingMode;
+  bool get usesHorizontalLayout => readingMode != ReadingMode.verticalScroll;
 
   final PdfPageFit fit;
   final PdfScrollDirection direction;
@@ -27,6 +37,7 @@ class PdfReadingPreferences {
     bool? doublePage,
     PdfPageFit? fit,
     PdfScrollDirection? direction,
+    ReadingMode? readingMode,
     PdfReaderBackground? background,
     double? pageGap,
     bool? pageShadow,
@@ -35,6 +46,7 @@ class PdfReadingPreferences {
     doublePage: doublePage ?? this.doublePage,
     fit: fit ?? this.fit,
     direction: direction ?? this.direction,
+    readingMode: readingMode ?? (direction == null ? this.readingMode : null),
     background: background ?? this.background,
     pageGap: pageGap ?? this.pageGap,
     pageShadow: pageShadow ?? this.pageShadow,

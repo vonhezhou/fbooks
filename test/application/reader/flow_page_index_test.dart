@@ -62,4 +62,35 @@ void main() {
     expect(phone.totalPages, 7);
     expect(phone.isEstimated, isFalse);
   });
+  test(
+    'book progression weights chapter content and survives pagination changes',
+    () {
+      final index = FlowPageIndex(
+        characterCounts: [100, 300],
+        charactersPerPage: 100,
+      );
+      expect(index.progression(0, 1), .25);
+      expect(index.progression(1, .5), .625);
+      index.update(0, 12);
+      index.update(1, 2);
+      expect(index.progression(1, .5), .625);
+      expect(index.progression(1, 1), 1);
+      expect(index.progression(-1, -1), 0);
+      expect(index.progression(10, 10), 1);
+      expect(
+        FlowPageIndex(
+          characterCounts: [],
+          charactersPerPage: 1,
+        ).progression(0, 1),
+        0,
+      );
+      expect(
+        FlowPageIndex(
+          characterCounts: [0, 0],
+          charactersPerPage: 1,
+        ).progression(0, 1),
+        .5,
+      );
+    },
+  );
 }

@@ -138,7 +138,7 @@ void main() {
     },
   );
 
-  for (final mode in [TextReadingMode.paged]) {
+  for (final mode in [TextReadingMode.paged, TextReadingMode.horizontal]) {
     for (final doublePage in [false, true]) {
       testWidgets(
         'EPUB $mode doublePage=$doublePage has no scrollable on any frame',

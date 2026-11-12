@@ -35,6 +35,7 @@ void main() {
       ReadingProgress(
         publicationId: publication.id,
         locator: const ComicPageLocator(12),
+        progression: 0.65,
         updatedAt: DateTime(2026, 8, 26),
       ),
     );
@@ -43,6 +44,7 @@ void main() {
     expect(restored, isNotNull);
     expect(restored!.locator, isA<ComicPageLocator>());
     expect((restored.locator as ComicPageLocator).pageIndex, 12);
+    expect(restored.progression, 0.65);
   });
 
   test('persists and restores a text chapter locator', () async {
@@ -70,5 +72,53 @@ void main() {
 
     expect(restored!.locator, isA<TextOffsetLocator>());
     expect((restored.locator as TextOffsetLocator).chapterIndex, 4);
+    expect(restored.progression, isNull);
   });
+  test(
+    'v6 migration retains old reading positions and adds nullable progression',
+    () async {
+      await database.close();
+      final migrated = database = LocalDatabase.forTesting(
+        NativeDatabase.memory(
+          setup: (raw) {
+            raw.execute(
+              'CREATE TABLE stored_reading_progresses (publication_id TEXT NOT NULL PRIMARY KEY, locator_type TEXT NOT NULL, locator_value TEXT NOT NULL, updated_at INTEGER NOT NULL)',
+            );
+            raw.execute(
+              "INSERT INTO stored_reading_progresses VALUES ('legacy', 'text-offset', '4:200:8:12', 0)",
+            );
+            raw.execute('PRAGMA user_version = 6');
+          },
+        ),
+      );
+      await migrated.customSelect('SELECT 1').get();
+      expect(
+        (await migrated.customSelect('PRAGMA user_version').getSingle())
+            .data['user_version'],
+        7,
+      );
+      final repository = DriftReadingProgressRepository(migrated);
+      final progress = (await repository.load('legacy'))!;
+      expect(progress.progression, isNull);
+      final position = progress.locator as TextOffsetLocator;
+      expect(
+        (
+          position.chapterIndex,
+          position.offset,
+          position.paragraphIndex,
+          position.characterOffset,
+        ),
+        (4, 200, 8, 12),
+      );
+      await repository.save(
+        ReadingProgress(
+          publicationId: 'legacy',
+          locator: position,
+          updatedAt: DateTime(2026),
+          progression: .4,
+        ),
+      );
+      expect((await repository.load('legacy'))!.progression, .4);
+    },
+  );
 }

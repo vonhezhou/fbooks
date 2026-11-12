@@ -1145,4 +1145,19 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get mansouServersLoadFailed => '无法加载 Mansou 服务器，点击重试。';
+
+  @override
+  String get readerHorizontalScroll => '左右滚动';
+
+  @override
+  String get readerVerticalScroll => '上下滚动';
+
+  @override
+  String get readerPaperCurl => '纸张翻页';
+
+  @override
+  String get readerReadingDirection => '阅读方向';
+
+  @override
+  String get readingPositionSaveFailed => '保存阅读位置失败，请重试';
 }

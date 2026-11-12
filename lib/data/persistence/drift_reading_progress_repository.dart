@@ -1,3 +1,4 @@
+import 'package:drift/drift.dart';
 import 'package:fbooks/data/persistence/local_database.dart';
 import 'package:fbooks/data/persistence/reading_locator_codec.dart';
 import 'package:fbooks/domain/publication/publication_id.dart';
@@ -27,6 +28,7 @@ class DriftReadingProgressRepository implements ReadingProgressRepository {
         value: row.locatorValue,
       ),
       updatedAt: row.updatedAt,
+      progression: row.progression,
     );
   }
 
@@ -41,6 +43,7 @@ class DriftReadingProgressRepository implements ReadingProgressRepository {
             locatorType: locator.type,
             locatorValue: locator.value,
             updatedAt: progress.updatedAt,
+            progression: Value(progress.progression),
           ),
         );
   }

@@ -1,3 +1,4 @@
+import 'package:fbooks/domain/reading/reading_mode.dart';
 import 'package:fbooks/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 
@@ -186,18 +187,20 @@ class ReaderSettingsPanel extends StatelessWidget {
 class ReaderSettingsMode<T> extends StatelessWidget {
   const ReaderSettingsMode({
     super.key,
+    this.label,
     required this.value,
     required this.options,
     required this.onChanged,
   });
 
+  final String? label;
   final T value;
   final List<(T, String)> options;
   final ValueChanged<T>? onChanged;
 
   @override
   Widget build(BuildContext context) => ReaderSettingsField(
-    label: AppLocalizations.of(context).readingMode,
+    label: label ?? AppLocalizations.of(context).readingMode,
     child: SegmentedButton<T>(
       showSelectedIcon: false,
       expandedInsets: EdgeInsets.zero,
@@ -339,6 +342,55 @@ class ReaderSettingsField extends StatelessWidget {
         const SizedBox(height: 8),
         child,
       ],
+    );
+  }
+}
+
+class ReaderSettingsReadingMode extends StatelessWidget {
+  const ReaderSettingsReadingMode({
+    super.key,
+    required this.value,
+    this.onChanged,
+  });
+  final ReadingMode value;
+  final ValueChanged<ReadingMode>? onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final options = [
+      (ReadingMode.horizontalScroll, l10n.readerHorizontalScroll),
+      (ReadingMode.verticalScroll, l10n.readerVerticalScroll),
+      (ReadingMode.paperCurl, l10n.readerPaperCurl),
+    ];
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final scale = MediaQuery.textScalerOf(context).scale(14) / 14;
+        if (constraints.maxWidth < 108 * options.length * scale) {
+          return ReaderSettingsField(
+            label: l10n.readingMode,
+            child: DropdownButtonFormField<ReadingMode>(
+              key: ValueKey(value),
+              initialValue: value,
+              isExpanded: true,
+              items: [
+                for (final (mode, label) in options)
+                  DropdownMenuItem(value: mode, child: Text(label)),
+              ],
+              onChanged: onChanged == null
+                  ? null
+                  : (mode) {
+                      if (mode != null) onChanged!(mode);
+                    },
+            ),
+          );
+        }
+        return ReaderSettingsMode<ReadingMode>(
+          value: value,
+          options: options,
+          onChanged: onChanged,
+        );
+      },
     );
   }
 }

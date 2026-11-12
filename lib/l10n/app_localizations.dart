@@ -2161,6 +2161,35 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Unable to load configured Mansou servers. Tap to retry.'**
   String get mansouServersLoadFailed;
+  /// No description provided for @readerHorizontalScroll.
+  ///
+  /// In en, this message translates to:
+  /// **'Horizontal scroll'**
+  String get readerHorizontalScroll;
+
+  /// No description provided for @readerVerticalScroll.
+  ///
+  /// In en, this message translates to:
+  /// **'Vertical scroll'**
+  String get readerVerticalScroll;
+
+  /// No description provided for @readerPaperCurl.
+  ///
+  /// In en, this message translates to:
+  /// **'Page curl'**
+  String get readerPaperCurl;
+
+  /// No description provided for @readerReadingDirection.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading direction'**
+  String get readerReadingDirection;
+
+  /// No description provided for @readingPositionSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save your reading position. Please retry.'**
+  String get readingPositionSaveFailed;
 }
 
 class _AppLocalizationsDelegate

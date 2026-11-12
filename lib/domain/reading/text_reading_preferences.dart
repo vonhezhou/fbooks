@@ -1,6 +1,8 @@
+import 'package:fbooks/domain/reading/reading_mode.dart';
+
 enum TextReadingAppearance { light, dark, sepia, gray }
 
-enum TextReadingMode { paged, scroll }
+enum TextReadingMode { paged, scroll, horizontal }
 
 class TextReadingPreferences {
   const TextReadingPreferences({
@@ -21,10 +23,17 @@ class TextReadingPreferences {
   final double horizontalPadding;
   final TextReadingAppearance appearance;
 
-  bool get usesDoublePage => doublePage && mode == TextReadingMode.paged;
+  ReadingMode get readingMode => switch (mode) {
+    TextReadingMode.paged => ReadingMode.paperCurl,
+    TextReadingMode.scroll => ReadingMode.verticalScroll,
+    TextReadingMode.horizontal => ReadingMode.horizontalScroll,
+  };
+
+  bool get usesDoublePage => doublePage && mode != TextReadingMode.scroll;
 
   TextReadingPreferences copyWith({
     TextReadingMode? mode,
+    ReadingMode? readingMode,
     bool? doublePage,
     double? fontSize,
     double? lineHeight,
@@ -32,7 +41,13 @@ class TextReadingPreferences {
     TextReadingAppearance? appearance,
   }) {
     return TextReadingPreferences(
-      mode: mode ?? this.mode,
+      mode: readingMode == null
+          ? mode ?? this.mode
+          : switch (readingMode) {
+              ReadingMode.paperCurl => TextReadingMode.paged,
+              ReadingMode.verticalScroll => TextReadingMode.scroll,
+              ReadingMode.horizontalScroll => TextReadingMode.horizontal,
+            },
       doublePage: doublePage ?? this.doublePage,
       fontSize: fontSize ?? this.fontSize,
       lineHeight: lineHeight ?? this.lineHeight,

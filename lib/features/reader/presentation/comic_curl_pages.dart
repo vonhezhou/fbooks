@@ -2,6 +2,7 @@ import 'dart:math' as math;
 import 'dart:typed_data';
 import 'dart:ui' as ui;
 
+import 'package:fbooks/domain/reading/reading_mode.dart';
 import 'package:fbooks/domain/reading/comic_reading_preferences.dart';
 import 'package:fbooks/features/reader/presentation/page_curl/page_curl_viewport.dart';
 import 'package:flutter/painting.dart';
@@ -209,7 +210,8 @@ Future<CurlTurnPages> prepareComicCurlPages({
     final a = source.bounds, b = next.bounds;
     // 相同纸面范围只卷曲实际图像；黑色 contain 留白不成为纸张的一部分。
     // 封面／跨幅等不兼容尺寸保留完整快照，保证两端原有适配策略不变。
-    if ((a.topLeft - b.topLeft).distance * ratio < .5 &&
+    if (preferences.readingMode != ReadingMode.horizontalScroll &&
+        (a.topLeft - b.topLeft).distance * ratio < .5 &&
         (a.bottomRight - b.bottomRight).distance * ratio < .5) {
       final bounds = a.expandToInclude(b);
       final pixels =
@@ -245,7 +247,8 @@ Future<CurlTurnPages> prepareComicCurlPages({
         pixels.height / ratio,
       );
     }
-    if (comicHasSpread(currentPage, pageCount, preferences) &&
+    if (preferences.readingMode != ReadingMode.horizontalScroll &&
+        comicHasSpread(currentPage, pageCount, preferences) &&
         comicHasSpread(targetPage, pageCount, preferences)) {
       final currentFaces = split(current);
       halves.addAll(currentFaces);
