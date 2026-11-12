@@ -32,6 +32,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../../support/reader_settings_expectations.dart';
+
 void main() {
   for (final size in [
     const Size(390, 844),
@@ -274,14 +276,15 @@ void main() {
       await _pumpReader(tester, locale: const Locale('zh'));
       await tester.tap(find.byTooltip('阅读设置'));
       await tester.pumpAndSettle();
-      expect(find.text('从左向右'), findsOneWidget);
-      expect(find.text('从右向左'), findsOneWidget);
-      expect(find.text('垂直滚动'), findsOneWidget);
-      expect(find.text('压缩包文件名编码'), findsOneWidget);
-      expect(find.text('自动识别'), findsOneWidget);
-      await tester.tap(find.text('垂直滚动'));
+      expectCommonReaderSettings(tester);
+      expect(find.text('从左向右').last, findsOneWidget);
+      expect(find.text('从右向左').last, findsOneWidget);
+      expect(find.text('垂直滚动').last, findsOneWidget);
+      await tester.tap(find.text('垂直滚动').last);
       await tester.pumpAndSettle();
       expect(find.text('仅在横向阅读模式下可用。'), findsOneWidget);
+      expect(find.text('压缩包文件名编码'), findsOneWidget);
+      expect(find.text('自动识别'), findsOneWidget);
       final encoding = find.byType(
         DropdownButtonFormField<ComicArchiveFileNameEncoding>,
       );
@@ -591,7 +594,8 @@ void main() {
     (tester) async {
       await _setWindow(tester, const Size(1200, 820));
       final encoding = _ArchiveEncodingRepository();
-      await _pumpReader(tester, encoding: encoding);
+      final preferences = _ComicReadingPreferencesRepository();
+      await _pumpReader(tester, encoding: encoding, preferences: preferences);
       await tester.tap(find.byTooltip('Reading settings'));
       await tester.pumpAndSettle();
 
@@ -628,6 +632,18 @@ void main() {
       await tester.tap(find.text('GBK').last);
       await tester.pumpAndSettle();
       expect(encoding.values['bobby'], 'gbk');
+      await tester.tap(
+        find.byType(DropdownButtonFormField<ComicReaderBackground>),
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Light').last);
+      await tester.pumpAndSettle();
+      expect(preferences.preferences.background, ComicReaderBackground.light);
+      expect(
+        tester.widget<Scaffold>(find.byType(Scaffold).first).backgroundColor,
+        Colors.white,
+      );
+
       expect(tester.takeException(), isNull);
     },
   );
@@ -640,8 +656,7 @@ void main() {
     await _pumpReader(tester, preferences: preferences);
     await tester.tap(find.byTooltip('Reading settings'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Right to left'));
-    await tester.pumpAndSettle();
+    await _selectComicMode(tester, 'Right to left');
     await tester.tap(find.text('Double page'));
     await tester.pumpAndSettle();
     expect(preferences.preferences.mode, ComicReadingMode.rightToLeft);
@@ -782,8 +797,7 @@ void main() {
     expect(_pagePosition('2–3 / 3'), findsOneWidget);
     await tester.tap(find.byTooltip('Reading settings'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Vertical scroll'));
-    await tester.pumpAndSettle();
+    await _selectComicMode(tester, 'Vertical scroll');
     final layout = tester.widget<SegmentedButton<bool>>(
       find.byKey(const Key('comic-reading-page-layout')),
     );
@@ -797,8 +811,7 @@ void main() {
 
     await tester.tap(find.byTooltip('Reading settings'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Right to left'));
-    await tester.pumpAndSettle();
+    await _selectComicMode(tester, 'Right to left');
     await tester.tap(find.byTooltip('Close settings'));
     await tester.pumpAndSettle();
     expect(_pagePosition('2–3 / 3'), findsOneWidget);
@@ -864,6 +877,11 @@ Finder _pagePosition(String label) {
                   int.parse(pages.first),
         ),
   );
+}
+
+Future<void> _selectComicMode(WidgetTester tester, String label) async {
+  await tester.tap(find.text(label).last);
+  await tester.pumpAndSettle();
 }
 
 Future<void> _setWindow(WidgetTester tester, Size size) async {

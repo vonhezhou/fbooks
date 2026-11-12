@@ -86,6 +86,7 @@ class _PdfReaderPageState extends ConsumerState<PdfReaderPage> {
     final preferences =
         preferenceState.asData?.value ?? const PdfReadingPreferences();
     final background = switch (preferences.background) {
+      PdfReaderBackground.light => Colors.white,
       PdfReaderBackground.gray => colors.surfaceContainerLow,
       PdfReaderBackground.black => const Color(0xFF111111),
       PdfReaderBackground.sepia => const Color(0xFFE9DFC9),
@@ -567,9 +568,35 @@ class _PdfReadingSettingsPanelState
     final l10n = AppLocalizations.of(context);
     return ReaderSettingsPanel(
       surfaceKey: const Key('pdf-reading-settings-surface'),
+      readingMode: ReaderSettingsMode<PdfScrollDirection>(
+        value: _preferences.direction,
+        options: [
+          (PdfScrollDirection.vertical, l10n.pdfVerticalScroll),
+          (PdfScrollDirection.horizontal, l10n.pdfHorizontalScroll),
+        ],
+        onChanged: _saving
+            ? null
+            : (value) => _update(_preferences.copyWith(direction: value)),
+      ),
+      pageLayout: ReaderSettingsPageLayout(
+        controlKey: const Key('pdf-reading-page-layout'),
+        value: _preferences.doublePage,
+        onChanged: _saving
+            ? null
+            : (value) => _update(_preferences.copyWith(doublePage: value)),
+      ),
+      background: ReaderSettingsBackground<PdfReaderBackground>(
+        value: _preferences.background,
+        light: PdfReaderBackground.light,
+        gray: PdfReaderBackground.gray,
+        sepia: PdfReaderBackground.sepia,
+        dark: PdfReaderBackground.black,
+        onChanged: _saving
+            ? null
+            : (value) => _update(_preferences.copyWith(background: value)),
+      ),
+      timeSetting: const ReaderTimeSetting(),
       children: [
-        const ReaderTimeSetting(),
-        const SizedBox(height: 16),
         ReaderSettingsField(
           label: l10n.pdfFit,
           child: DropdownButtonFormField<PdfPageFit>(
@@ -596,84 +623,6 @@ class _PdfReadingSettingsPanelState
                   },
           ),
         ),
-        const SizedBox(height: 16),
-        ReaderSettingsField(
-          label: l10n.readingMode,
-          child: DropdownButtonFormField<PdfScrollDirection>(
-            isExpanded: true,
-            key: ValueKey(_preferences.direction),
-            initialValue: _preferences.direction,
-            decoration: const InputDecoration(),
-            items: [
-              DropdownMenuItem(
-                value: PdfScrollDirection.vertical,
-                child: Text(l10n.pdfVerticalScroll),
-              ),
-              DropdownMenuItem(
-                value: PdfScrollDirection.horizontal,
-                child: Text(l10n.pdfHorizontalScroll),
-              ),
-            ],
-            onChanged: _saving
-                ? null
-                : (value) {
-                    if (value != null) {
-                      _update(_preferences.copyWith(direction: value));
-                    }
-                  },
-          ),
-        ),
-        const SizedBox(height: 16),
-        ReaderSettingsField(
-          label: l10n.doublePageSpread,
-          child: SegmentedButton<bool>(
-            key: const Key('pdf-reading-page-layout'),
-            showSelectedIcon: false,
-            expandedInsets: EdgeInsets.zero,
-            segments: [
-              ButtonSegment(value: false, label: Text(l10n.singlePage)),
-              ButtonSegment(value: true, label: Text(l10n.doublePage)),
-            ],
-            selected: {_preferences.doublePage},
-            onSelectionChanged: _saving
-                ? null
-                : (selection) => _update(
-                    _preferences.copyWith(doublePage: selection.single),
-                  ),
-          ),
-        ),
-        const SizedBox(height: 16),
-        ReaderSettingsField(
-          label: l10n.readerBackground,
-          child: DropdownButtonFormField<PdfReaderBackground>(
-            isExpanded: true,
-            key: ValueKey(_preferences.background),
-            initialValue: _preferences.background,
-            decoration: const InputDecoration(),
-            items: [
-              DropdownMenuItem(
-                value: PdfReaderBackground.gray,
-                child: Text(l10n.readerBackgroundGray),
-              ),
-              DropdownMenuItem(
-                value: PdfReaderBackground.black,
-                child: Text(l10n.readerBackgroundBlack),
-              ),
-              DropdownMenuItem(
-                value: PdfReaderBackground.sepia,
-                child: Text(l10n.readerBackgroundSepia),
-              ),
-            ],
-            onChanged: _saving
-                ? null
-                : (value) {
-                    if (value != null) {
-                      _update(_preferences.copyWith(background: value));
-                    }
-                  },
-          ),
-        ),
-        const SizedBox(height: 16),
         ReaderSettingsField(
           label: l10n.readerPageGap,
           valueLabel: '${_preferences.pageGap.round()}',

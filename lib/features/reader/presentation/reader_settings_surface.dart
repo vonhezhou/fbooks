@@ -73,10 +73,18 @@ class ReaderSettingsPanel extends StatelessWidget {
   const ReaderSettingsPanel({
     super.key,
     required this.surfaceKey,
-    required this.children,
+    required this.readingMode,
+    required this.pageLayout,
+    required this.background,
+    required this.timeSetting,
+    this.children = const [],
   });
 
   final Key surfaceKey;
+  final Widget readingMode;
+  final Widget pageLayout;
+  final Widget background;
+  final Widget timeSetting;
   final List<Widget> children;
 
   @override
@@ -141,13 +149,161 @@ class ReaderSettingsPanel extends StatelessWidget {
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: children,
+                    children: [
+                      readingMode,
+                      const SizedBox(height: 16),
+                      pageLayout,
+                      const SizedBox(height: 16),
+                      background,
+                      const SizedBox(height: 8),
+                      timeSetting,
+                      if (children.isNotEmpty) ...[
+                        const Padding(
+                          padding: EdgeInsets.symmetric(vertical: 16),
+                          child: Divider(height: 1),
+                        ),
+                        for (
+                          var index = 0;
+                          index < children.length;
+                          index++
+                        ) ...[
+                          if (index > 0) const SizedBox(height: 16),
+                          children[index],
+                        ],
+                      ],
+                    ],
                   ),
                 ),
               ),
             ],
           ),
         ),
+      ),
+    );
+  }
+}
+
+class ReaderSettingsMode<T> extends StatelessWidget {
+  const ReaderSettingsMode({
+    super.key,
+    required this.value,
+    required this.options,
+    required this.onChanged,
+  });
+
+  final T value;
+  final List<(T, String)> options;
+  final ValueChanged<T>? onChanged;
+
+  @override
+  Widget build(BuildContext context) => ReaderSettingsField(
+    label: AppLocalizations.of(context).readingMode,
+    child: SegmentedButton<T>(
+      showSelectedIcon: false,
+      expandedInsets: EdgeInsets.zero,
+      segments: [
+        for (final (value, label) in options)
+          ButtonSegment(
+            value: value,
+            label: Text(label, textAlign: TextAlign.center, maxLines: 2),
+          ),
+      ],
+      selected: {value},
+      onSelectionChanged: onChanged == null
+          ? null
+          : (selection) => onChanged!(selection.single),
+    ),
+  );
+}
+
+class ReaderSettingsPageLayout extends StatelessWidget {
+  const ReaderSettingsPageLayout({
+    super.key,
+    required this.controlKey,
+    required this.value,
+    required this.onChanged,
+    this.disabledHint,
+  });
+
+  final Key controlKey;
+  final bool value;
+  final ValueChanged<bool>? onChanged;
+  final String? disabledHint;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        ReaderSettingsField(
+          label: l10n.doublePageSpread,
+          child: SegmentedButton<bool>(
+            key: controlKey,
+            showSelectedIcon: false,
+            expandedInsets: EdgeInsets.zero,
+            segments: [
+              ButtonSegment(value: false, label: Text(l10n.singlePage)),
+              ButtonSegment(value: true, label: Text(l10n.doublePage)),
+            ],
+            selected: {value},
+            onSelectionChanged: onChanged == null
+                ? null
+                : (selection) => onChanged!(selection.single),
+          ),
+        ),
+        if (disabledHint case final hint?) ...[
+          const SizedBox(height: 8),
+          Text(
+            hint,
+            style: Theme.of(context).textTheme.bodySmall?.copyWith(
+              color: Theme.of(context).colorScheme.onSurfaceVariant,
+            ),
+          ),
+        ],
+      ],
+    );
+  }
+}
+
+class ReaderSettingsBackground<T> extends StatelessWidget {
+  const ReaderSettingsBackground({
+    super.key,
+    required this.value,
+    required this.light,
+    required this.gray,
+    required this.sepia,
+    required this.dark,
+    required this.onChanged,
+  });
+
+  final T value;
+  final T light;
+  final T gray;
+  final T sepia;
+  final T dark;
+  final ValueChanged<T>? onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    return ReaderSettingsField(
+      label: l10n.readerBackground,
+      child: DropdownButtonFormField<T>(
+        initialValue: value,
+        isExpanded: true,
+        decoration: const InputDecoration(),
+        items: [
+          DropdownMenuItem(value: light, child: Text(l10n.light)),
+          DropdownMenuItem(value: gray, child: Text(l10n.readerBackgroundGray)),
+          DropdownMenuItem(value: sepia, child: Text(l10n.sepia)),
+          DropdownMenuItem(value: dark, child: Text(l10n.dark)),
+        ],
+        onChanged: onChanged == null
+            ? null
+            : (value) {
+                if (value != null) onChanged!(value);
+              },
       ),
     );
   }

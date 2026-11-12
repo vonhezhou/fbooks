@@ -1,4 +1,4 @@
-enum TextReadingAppearance { light, dark, sepia }
+enum TextReadingAppearance { light, dark, sepia, gray }
 
 enum TextReadingMode { paged, scroll }
 

@@ -20,6 +20,8 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../../support/reader_settings_expectations.dart';
+
 void main() {
   for (final size in [
     const Size(390, 844),
@@ -823,7 +825,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.byType(BottomSheet), findsOneWidget);
-    final heading = tester.widget<Text>(find.text('Appearance'));
+    final heading = tester.widget<Text>(find.text('Reading background'));
     expect(heading.style!.color!.computeLuminance(), lessThan(.2));
     expect(find.byKey(const Key('text-reader-desktop-settings')), findsNothing);
 
@@ -994,11 +996,10 @@ void main() {
         await _showReaderControls(tester);
         await tester.tap(find.byTooltip('Reading settings').hitTestable());
         await tester.pumpAndSettle();
+        expectCommonReaderSettings(tester);
         await tester.tap(find.text('Double page'));
         await tester.pumpAndSettle();
         expect(preferences.preferences.doublePage, isTrue);
-        await tester.tap(find.byType(DropdownButtonFormField<TextReadingMode>));
-        await tester.pumpAndSettle();
         await tester.tap(find.text('Continuous scroll').last);
         await tester.pumpAndSettle();
         final layout = tester.widget<SegmentedButton<bool>>(
@@ -1006,8 +1007,6 @@ void main() {
         );
         expect(layout.onSelectionChanged, isNull);
         expect(preferences.preferences.doublePage, isTrue);
-        await tester.tap(find.byType(DropdownButtonFormField<TextReadingMode>));
-        await tester.pumpAndSettle();
         await tester.tap(find.text('Horizontal pages').last);
         await tester.pumpAndSettle();
         expect(
@@ -1018,6 +1017,14 @@ void main() {
               .selected,
           {true},
         );
+
+        await tester.tap(
+          find.byType(DropdownButtonFormField<TextReadingAppearance>),
+        );
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('Gray').last);
+        await tester.pumpAndSettle();
+        expect(preferences.preferences.appearance, TextReadingAppearance.gray);
         await tester.tap(find.byTooltip('Close settings'));
         await tester.pumpAndSettle();
         await tester.tap(find.byTooltip('Reading settings').hitTestable());
@@ -1108,8 +1115,6 @@ void main() {
       final anchor = repository.saved!.locator as TextOffsetLocator;
 
       await tester.tap(find.byTooltip('Reading settings').hitTestable());
-      await tester.pumpAndSettle();
-      await tester.tap(find.byType(DropdownButtonFormField<TextReadingMode>));
       await tester.pumpAndSettle();
       await tester.tap(find.text('Continuous scroll').last);
       await tester.pumpAndSettle();

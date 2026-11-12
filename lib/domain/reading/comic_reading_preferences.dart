@@ -1,4 +1,4 @@
-enum ComicReaderBackground { black, gray, sepia }
+enum ComicReaderBackground { black, gray, sepia, light }
 
 enum ComicReadingMode { leftToRight, rightToLeft, vertical }
 

@@ -2,7 +2,7 @@ enum PdfPageFit { page, width }
 
 enum PdfScrollDirection { vertical, horizontal }
 
-enum PdfReaderBackground { gray, black, sepia }
+enum PdfReaderBackground { gray, black, sepia, light }
 
 class PdfReadingPreferences {
   const PdfReadingPreferences({

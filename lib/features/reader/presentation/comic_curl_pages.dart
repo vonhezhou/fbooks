@@ -40,6 +40,7 @@ Future<ui.Image> decodeComicCurlImage(
 
 Color comicReaderBackgroundColor(ComicReaderBackground background) =>
     switch (background) {
+      ComicReaderBackground.light => const Color(0xFFFFFFFF),
       ComicReaderBackground.black => const Color(0xFF111111),
       ComicReaderBackground.gray => const Color(0xFF353535),
       ComicReaderBackground.sepia => const Color(0xFF554B3C),

@@ -4,6 +4,16 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
+  test('round-trips every supported reader background', () async {
+    SharedPreferences.setMockInitialValues({});
+    final repository = SharedPreferencesTextReadingPreferencesRepository();
+    for (final background in TextReadingAppearance.values) {
+      final original = TextReadingPreferences.defaults;
+      await repository.save(original.copyWith(appearance: background));
+      expect((await repository.load()).appearance, background);
+    }
+  });
+
   test(
     'defaults missing and unknown reading modes to horizontal pages',
     () async {

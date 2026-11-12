@@ -1261,121 +1261,38 @@ class _ComicReadingSettingsPanelState
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
     final vertical = preferences.mode == ComicReadingMode.vertical;
     return ReaderSettingsPanel(
       surfaceKey: const Key('comic-reading-settings-surface'),
-      children: [
-        const ReaderTimeSetting(),
-        const SizedBox(height: 16),
-        ReaderSettingsField(
-          label: AppLocalizations.of(context).readingMode,
-          child: SegmentedButton<ComicReadingMode>(
-            key: const Key('comic-reading-direction'),
-            showSelectedIcon: false,
-            expandedInsets: EdgeInsets.zero,
-            style: const ButtonStyle(
-              padding: WidgetStatePropertyAll(
-                EdgeInsets.symmetric(horizontal: 6, vertical: 10),
-              ),
-            ),
-            segments: [
-              for (final mode in ComicReadingMode.values)
-                ButtonSegment(
-                  value: mode,
-                  tooltip: _modeLabel(context, mode),
-                  label: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Icon(switch (mode) {
-                        ComicReadingMode.leftToRight => Icons.chevron_right,
-                        ComicReadingMode.rightToLeft => Icons.chevron_left,
-                        ComicReadingMode.vertical => Icons.keyboard_arrow_down,
-                      }, size: 18),
-                      const SizedBox(height: 2),
-                      Text(
-                        _modeLabel(context, mode),
-                        textAlign: TextAlign.center,
-                        maxLines: 2,
-                        style: const TextStyle(fontSize: 12),
-                      ),
-                    ],
-                  ),
-                ),
-            ],
-            selected: {preferences.mode},
-            onSelectionChanged: (selection) =>
-                _update(preferences.copyWith(mode: selection.single)),
-          ),
-        ),
-        const SizedBox(height: 16),
-        ReaderSettingsField(
-          label: AppLocalizations.of(context).doublePageSpread,
-          child: SegmentedButton<bool>(
-            key: const Key('comic-reading-page-layout'),
-            showSelectedIcon: false,
-            expandedInsets: EdgeInsets.zero,
-            segments: [
-              ButtonSegment(
-                value: false,
-                label: Text(AppLocalizations.of(context).singlePage),
-                icon: Icon(Icons.view_carousel_outlined),
-              ),
-              ButtonSegment(
-                value: true,
-                label: Text(AppLocalizations.of(context).doublePage),
-                icon: Icon(Icons.view_column_outlined),
-              ),
-            ],
-            selected: {preferences.doublePage},
-            onSelectionChanged: vertical
-                ? null
-                : (selection) => _update(
-                    preferences.copyWith(doublePage: selection.single),
-                  ),
-          ),
-        ),
-        if (vertical) ...[
-          const SizedBox(height: 8),
-          Text(
-            AppLocalizations.of(context).comicDoublePageHorizontalOnly,
-            style: theme.textTheme.bodySmall?.copyWith(
-              color: theme.colorScheme.onSurfaceVariant,
-            ),
-          ),
+      readingMode: ReaderSettingsMode<ComicReadingMode>(
+        key: const Key('comic-reading-direction'),
+        value: preferences.mode,
+        options: [
+          for (final mode in ComicReadingMode.values)
+            (mode, _modeLabel(context, mode)),
         ],
-        const SizedBox(height: 16),
-        ReaderSettingsField(
-          label: AppLocalizations.of(context).readerBackground,
-          child: DropdownButtonFormField<ComicReaderBackground>(
-            isExpanded: true,
-            initialValue: preferences.background,
-            decoration: const InputDecoration(),
-            items: [
-              for (final background in ComicReaderBackground.values)
-                DropdownMenuItem(
-                  value: background,
-                  child: Text(switch (background) {
-                    ComicReaderBackground.black => AppLocalizations.of(
-                      context,
-                    ).readerBackgroundBlack,
-                    ComicReaderBackground.gray => AppLocalizations.of(
-                      context,
-                    ).readerBackgroundGray,
-                    ComicReaderBackground.sepia => AppLocalizations.of(
-                      context,
-                    ).readerBackgroundSepia,
-                  }),
-                ),
-            ],
-            onChanged: (value) {
-              if (value != null) {
-                _update(preferences.copyWith(background: value));
-              }
-            },
-          ),
-        ),
-        const SizedBox(height: 16),
+        onChanged: (mode) => _update(preferences.copyWith(mode: mode)),
+      ),
+      pageLayout: ReaderSettingsPageLayout(
+        controlKey: const Key('comic-reading-page-layout'),
+        value: preferences.doublePage,
+        onChanged: vertical
+            ? null
+            : (value) => _update(preferences.copyWith(doublePage: value)),
+        disabledHint: vertical
+            ? AppLocalizations.of(context).comicDoublePageHorizontalOnly
+            : null,
+      ),
+      background: ReaderSettingsBackground<ComicReaderBackground>(
+        value: preferences.background,
+        light: ComicReaderBackground.light,
+        gray: ComicReaderBackground.gray,
+        sepia: ComicReaderBackground.sepia,
+        dark: ComicReaderBackground.black,
+        onChanged: (value) => _update(preferences.copyWith(background: value)),
+      ),
+      timeSetting: const ReaderTimeSetting(),
+      children: [
         ReaderSettingsField(
           label: AppLocalizations.of(context).readerPageGap,
           valueLabel: '${preferences.pageGap.round()}',
@@ -1396,7 +1313,6 @@ class _ComicReadingSettingsPanelState
                 : null,
           ),
         ),
-        const SizedBox(height: 16),
         ReaderSettingsField(
           label: AppLocalizations.of(context).comicArchiveFileNameEncoding,
           child: DropdownButtonFormField<ComicArchiveFileNameEncoding>(

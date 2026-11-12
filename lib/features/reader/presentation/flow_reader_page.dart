@@ -9,7 +9,6 @@ import 'package:fbooks/app/providers.dart';
 import 'package:fbooks/app/theme.dart';
 import 'package:fbooks/features/reader/presentation/reader_chrome.dart';
 import 'package:fbooks/features/reader/presentation/reader_contents_panel.dart';
-import 'package:fbooks/features/reader/presentation/reader_appearance_option.dart';
 import 'package:fbooks/application/reader/flow_reading_session.dart';
 import 'package:fbooks/domain/publication/publication_id.dart';
 import 'package:fbooks/domain/reading/reading_locator.dart';
@@ -1207,66 +1206,38 @@ class _TextReadingSettingsPanelState extends State<_TextReadingSettingsPanel> {
     data: _textReaderTheme(preferences.appearance),
     child: ReaderSettingsPanel(
       surfaceKey: const Key('text-reading-settings-surface'),
-      children: [
-        const ReaderTimeSetting(),
-        const SizedBox(height: 16),
-        ReaderSettingsField(
-          label: AppLocalizations.of(context).readingMode,
-          child: DropdownButtonFormField<TextReadingMode>(
-            isExpanded: true,
-            key: ValueKey(preferences.mode),
-            initialValue: preferences.mode,
-            decoration: const InputDecoration(),
-            items: [
-              DropdownMenuItem(
-                value: TextReadingMode.paged,
-                child: Text(AppLocalizations.of(context).textPagedMode),
-              ),
-              DropdownMenuItem(
-                value: TextReadingMode.scroll,
-                child: Text(AppLocalizations.of(context).textScrollMode),
-              ),
-            ],
-            onChanged: _saving
-                ? null
-                : (mode) {
-                    if (mode != null) {
-                      _update(preferences.copyWith(mode: mode));
-                    }
-                  },
-          ),
-        ),
-        const SizedBox(height: 16),
-        ReaderSettingsField(
-          label: AppLocalizations.of(context).doublePageSpread,
-          child: SegmentedButton<bool>(
-            key: const Key('text-reading-page-layout'),
-            showSelectedIcon: false,
-            expandedInsets: EdgeInsets.zero,
-            segments: [
-              ButtonSegment(
-                value: false,
-                label: Text(AppLocalizations.of(context).singlePage),
-              ),
-              ButtonSegment(
-                value: true,
-                label: Text(AppLocalizations.of(context).doublePage),
-              ),
-            ],
-            selected: {preferences.doublePage},
-            onSelectionChanged:
-                !_saving && preferences.mode == TextReadingMode.paged
-                ? (selection) => _update(
-                    preferences.copyWith(doublePage: selection.single),
-                  )
-                : null,
-          ),
-        ),
-        if (preferences.mode == TextReadingMode.scroll) ...[
-          const SizedBox(height: 8),
-          Text(AppLocalizations.of(context).comicDoublePageHorizontalOnly),
+      readingMode: ReaderSettingsMode<TextReadingMode>(
+        value: preferences.mode,
+        options: [
+          (TextReadingMode.paged, AppLocalizations.of(context).textPagedMode),
+          (TextReadingMode.scroll, AppLocalizations.of(context).textScrollMode),
         ],
-        const SizedBox(height: 16),
+        onChanged: _saving
+            ? null
+            : (mode) => _update(preferences.copyWith(mode: mode)),
+      ),
+      pageLayout: ReaderSettingsPageLayout(
+        controlKey: const Key('text-reading-page-layout'),
+        value: preferences.doublePage,
+        onChanged: !_saving && preferences.mode == TextReadingMode.paged
+            ? (value) => _update(preferences.copyWith(doublePage: value))
+            : null,
+        disabledHint: preferences.mode == TextReadingMode.scroll
+            ? AppLocalizations.of(context).comicDoublePageHorizontalOnly
+            : null,
+      ),
+      background: ReaderSettingsBackground<TextReadingAppearance>(
+        value: preferences.appearance,
+        light: TextReadingAppearance.light,
+        gray: TextReadingAppearance.gray,
+        sepia: TextReadingAppearance.sepia,
+        dark: TextReadingAppearance.dark,
+        onChanged: _saving
+            ? null
+            : (value) => _update(preferences.copyWith(appearance: value)),
+      ),
+      timeSetting: const ReaderTimeSetting(),
+      children: [
         _TextPreferenceSlider(
           label: AppLocalizations.of(context).textSize,
           valueLabel: '${preferences.fontSize.round()} pt',
@@ -1278,7 +1249,6 @@ class _TextReadingSettingsPanelState extends State<_TextReadingSettingsPanel> {
               ? null
               : (value) => _update(preferences.copyWith(fontSize: value)),
         ),
-        const SizedBox(height: 16),
         _TextPreferenceSlider(
           label: AppLocalizations.of(context).lineHeight,
           valueLabel: preferences.lineHeight.toStringAsFixed(1),
@@ -1290,7 +1260,6 @@ class _TextReadingSettingsPanelState extends State<_TextReadingSettingsPanel> {
               ? null
               : (value) => _update(preferences.copyWith(lineHeight: value)),
         ),
-        const SizedBox(height: 16),
         _TextPreferenceSlider(
           label: AppLocalizations.of(context).pageMargins,
           valueLabel: '${preferences.horizontalPadding.round()} px',
@@ -1302,45 +1271,6 @@ class _TextReadingSettingsPanelState extends State<_TextReadingSettingsPanel> {
               ? null
               : (value) =>
                     _update(preferences.copyWith(horizontalPadding: value)),
-        ),
-        const SizedBox(height: 16),
-        ReaderSettingsField(
-          label: AppLocalizations.of(context).readerAppearance,
-          child: IntrinsicHeight(
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                for (final (appearance, label) in [
-                  (
-                    TextReadingAppearance.light,
-                    AppLocalizations.of(context).light,
-                  ),
-                  (
-                    TextReadingAppearance.sepia,
-                    AppLocalizations.of(context).sepia,
-                  ),
-                  (
-                    TextReadingAppearance.dark,
-                    AppLocalizations.of(context).dark,
-                  ),
-                ]) ...[
-                  if (appearance != TextReadingAppearance.light)
-                    const SizedBox(width: 8),
-                  Expanded(
-                    child: ReaderAppearanceOption(
-                      key: Key('text-appearance-${appearance.name}'),
-                      label: label,
-                      backgroundColor: _backgroundColor(appearance),
-                      foregroundColor: _foregroundColor(appearance),
-                      selected: preferences.appearance == appearance,
-                      onPressed: () =>
-                          _update(preferences.copyWith(appearance: appearance)),
-                    ),
-                  ),
-                ],
-              ],
-            ),
-          ),
         ),
       ],
     ),
@@ -1384,6 +1314,7 @@ class _TextPreferenceSlider extends StatelessWidget {
 Color _backgroundColor(TextReadingAppearance appearance) =>
     switch (appearance) {
       TextReadingAppearance.light => Colors.white,
+      TextReadingAppearance.gray => const Color(0xFFE8E7E2),
       TextReadingAppearance.dark => const Color(0xFF242424),
       TextReadingAppearance.sepia => const Color(0xFFF5F1E8),
     };
@@ -1397,7 +1328,7 @@ ThemeData _textReaderTheme(TextReadingAppearance appearance) {
 
 Color _foregroundColor(TextReadingAppearance appearance) =>
     switch (appearance) {
-      TextReadingAppearance.light => Colors.black,
+      TextReadingAppearance.light || TextReadingAppearance.gray => Colors.black,
       TextReadingAppearance.sepia => const Color(0xFF333333),
       TextReadingAppearance.dark => const Color(0xFFE0E0E0),
     };

@@ -4,6 +4,16 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
+  test('round-trips every supported reader background', () async {
+    SharedPreferences.setMockInitialValues({});
+    final repository = SharedPreferencesComicReadingPreferencesRepository();
+    for (final background in ComicReaderBackground.values) {
+      final original = ComicReadingPreferences.defaults;
+      await repository.save(original.copyWith(background: background));
+      expect((await repository.load()).background, background);
+    }
+  });
+
   final repository = SharedPreferencesComicReadingPreferencesRepository();
 
   test(

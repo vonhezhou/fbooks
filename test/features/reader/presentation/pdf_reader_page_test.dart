@@ -16,6 +16,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../../support/reader_settings_expectations.dart';
+
 void main() {
   test(
     'finds the visible PDF page in horizontal layouts with mixed page sizes',
@@ -132,21 +134,30 @@ void main() {
         find.byKey(const Key('pdf-reader-desktop-settings')),
         width >= 1200 ? findsOneWidget : findsNothing,
       );
+      expectCommonReaderSettings(tester);
       await tester.tap(find.byType(DropdownButtonFormField<PdfPageFit>));
       await tester.pumpAndSettle();
       await tester.tap(find.text('Fit width').last);
       await tester.pumpAndSettle();
       expect(preferences.preferences.fit, PdfPageFit.width);
-      await tester.tap(
-        find.byType(DropdownButtonFormField<PdfScrollDirection>),
-      );
-      await tester.pumpAndSettle();
       await tester.tap(find.text('Horizontal').last);
       await tester.pumpAndSettle();
       await tester.tap(find.text('Double page'));
       await tester.pumpAndSettle();
       expect(preferences.preferences.direction, PdfScrollDirection.horizontal);
       expect(preferences.preferences.doublePage, isTrue);
+      await tester.tap(
+        find.byType(DropdownButtonFormField<PdfReaderBackground>),
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Light').last);
+      await tester.pumpAndSettle();
+      expect(preferences.preferences.background, PdfReaderBackground.light);
+      expect(
+        tester.widget<Scaffold>(find.byType(Scaffold).first).backgroundColor,
+        Colors.white,
+      );
+
       await tester.tap(find.byTooltip('Close settings'));
       await tester.pumpAndSettle();
       await tester.tap(find.byTooltip('Reading settings'));
@@ -169,11 +180,11 @@ void main() {
       );
       expect(
         tester
-            .widget<DropdownButtonFormField<PdfScrollDirection>>(
-              find.byType(DropdownButtonFormField<PdfScrollDirection>),
+            .widget<SegmentedButton<PdfScrollDirection>>(
+              find.byType(SegmentedButton<PdfScrollDirection>),
             )
-            .initialValue,
-        PdfScrollDirection.horizontal,
+            .selected,
+        {PdfScrollDirection.horizontal},
       );
       expect(tester.takeException(), isNull);
     });
