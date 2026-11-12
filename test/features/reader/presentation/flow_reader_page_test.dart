@@ -965,7 +965,7 @@ void main() {
           findsNothing,
         );
         expect(
-          tester.getSize(find.byKey(const Key('flow-content-scroll'))).width,
+          tester.getSize(find.byKey(const Key('flow-content-page'))).width,
           720,
         );
         expect(tester.takeException(), isNull);

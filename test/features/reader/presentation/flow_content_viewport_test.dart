@@ -7,6 +7,7 @@ import 'package:fbooks/domain/reading/reading_locator.dart';
 import 'package:fbooks/domain/reading/text_reading_preferences.dart';
 import 'package:fbooks/features/reader/presentation/flow_reader_page.dart';
 import 'package:fbooks/features/reader/presentation/flow_content_viewport.dart';
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
@@ -136,6 +137,80 @@ void main() {
       expect(tester.takeException(), isNull);
     },
   );
+
+  for (final mode in [TextReadingMode.paged]) {
+    for (final doublePage in [false, true]) {
+      testWidgets(
+        'EPUB $mode doublePage=$doublePage has no scrollable on any frame',
+        (tester) async {
+          FlowPagination? pagination;
+          await tester.pumpWidget(
+            MaterialApp(
+              theme: ThemeData(platform: TargetPlatform.macOS),
+              localizationsDelegates: AppLocalizations.localizationsDelegates,
+              supportedLocales: AppLocalizations.supportedLocales,
+              home: FlowChapterRenderer(
+                chapter: FlowChapter(
+                  index: 0,
+                  title: 'Paginated EPUB',
+                  text: '',
+                  transitionalHtml:
+                      '<p>${List.filled(500, '分页内容保持稳定。').join()}</p>',
+                ),
+                initialPosition: const TextOffsetLocator(
+                  chapterIndex: 0,
+                  offset: 0,
+                ),
+                preferences: TextReadingPreferences(
+                  mode: mode,
+                  doublePage: doublePage,
+                ),
+                onPositionChanged: (_) {},
+                onChapterSelected: (_) {},
+                onPaginationChanged: (value) => pagination = value,
+              ),
+            ),
+          );
+          final viewport = find.byType(FlowContentViewport);
+          void expectNoScrolling() {
+            expect(
+              find.descendant(of: viewport, matching: find.byType(Scrollable)),
+              findsNothing,
+            );
+            expect(
+              find.descendant(of: viewport, matching: find.byType(Scrollbar)),
+              findsNothing,
+            );
+          }
+
+          expectNoScrolling();
+          await tester.pumpAndSettle();
+          expectNoScrolling();
+          expect(pagination!.canGoForward, isTrue);
+          pagination!.onNextPage();
+          await tester.pump();
+          expectNoScrolling();
+          expect(pagination!.pageIndex, doublePage ? 2 : 1);
+          final page = pagination!.pageIndex;
+          final mouse = await tester.createGesture(
+            kind: ui.PointerDeviceKind.mouse,
+          );
+          await mouse.addPointer(location: const Offset(200, 200));
+          await tester.sendEventToBinding(
+            const PointerScrollEvent(
+              position: Offset(200, 200),
+              scrollDelta: Offset(0, 300),
+            ),
+          );
+          await tester.pumpAndSettle();
+          expect(pagination!.pageIndex, page);
+          expectNoScrolling();
+          await mouse.removePointer();
+          expect(tester.takeException(), isNull);
+        },
+      );
+    }
+  }
 
   testWidgets(
     'previous chapter snapshots include both pages of its final spread',
@@ -479,23 +554,32 @@ void main() {
           addTearDown(() => tester.binding.setSurfaceSize(null));
           await tester.pumpWidget(reader(html: html));
           await tester.pumpAndSettle();
-          final scrollFinder = find.byKey(const Key('flow-content-scroll'));
-          expect(tester.getSize(scrollFinder).width, width - 48);
-          final scroll = tester
-              .widget<SingleChildScrollView>(scrollFinder)
-              .controller!;
-          expect(scroll.offset, 0);
+          final pageFinder = find.byKey(const Key('flow-content-page'));
+          expect(tester.getSize(pageFinder).width, width - 48);
+          double pageOffset() =>
+              tester.getTopLeft(pageFinder).dy -
+              tester
+                  .getTopLeft(
+                    find
+                        .descendant(
+                          of: pageFinder,
+                          matching: find.byType(SizeChangedLayoutNotifier),
+                        )
+                        .first,
+                  )
+                  .dy;
+          expect(pageOffset(), 0);
           var pages = 0;
           var previousEnd = 0.0;
           while (true) {
             final clipFinder = find
-                .ancestor(of: scrollFinder, matching: find.byType(ClipRect))
+                .ancestor(of: pageFinder, matching: find.byType(ClipRect))
                 .first;
             final clip = tester.widget<ClipRect>(clipFinder);
             final rect = clip.clipper!.getClip(tester.getSize(clipFinder));
-            final origin = tester.getTopLeft(scrollFinder);
-            expect(scroll.offset, closeTo(previousEnd, 0.1));
-            previousEnd = scroll.offset + rect.height;
+            final origin = tester.getTopLeft(pageFinder);
+            expect(pageOffset(), closeTo(previousEnd, 0.1));
+            previousEnd = pageOffset() + rect.height;
             for (final paragraph in tester.renderObjectList<RenderParagraph>(
               find.byType(RichText),
             )) {
@@ -534,9 +618,11 @@ void main() {
           }
           expect(pages, greaterThan(1));
           expect(saved!.characterOffset, isNotNull);
+          final lastOffset = pageOffset();
           await tester.sendKeyEvent(LogicalKeyboardKey.arrowLeft);
           await tester.pumpAndSettle();
-          expect(scroll.offset, lessThan(saved!.offset + 1));
+          expect(pageOffset(), lessThan(lastOffset));
+          expect(pageOffset(), closeTo(saved!.offset.toDouble(), 0.51));
           expect(tester.takeException(), isNull);
         },
       );

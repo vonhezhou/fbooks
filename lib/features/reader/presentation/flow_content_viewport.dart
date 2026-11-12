@@ -39,7 +39,7 @@ class FlowPageSnapshotController {
     final state = _state;
     if (state == null || !state.mounted || !state._ready) return null;
     final page = state._spreadStart(fromEnd ? state._breaks.length - 2 : 0);
-    state._showSnapshotPage(page);
+    state._showPage(page);
     await WidgetsBinding.instance.endOfFrame;
     if (_state != state || !state.mounted) return null;
     return state._capturePage(page);
@@ -195,7 +195,11 @@ class _FlowContentViewportState extends State<FlowContentViewport> {
 
   void _measure() {
     final content = _content;
-    if (content == null || !content.hasSize || !_scroll.hasClients) return;
+    if (content == null ||
+        !content.hasSize ||
+        (!_paged && !_scroll.hasClients)) {
+      return;
+    }
     _measuring = true;
     final intervals = <({double top, double bottom})>[];
     _paragraphs = [];
@@ -301,8 +305,9 @@ class _FlowContentViewportState extends State<FlowContentViewport> {
       }
     }
     _page = _spreadStart(_pageFor(offset));
-    final target = _paged ? _breaks[_page] : offset;
-    _scroll.jumpTo(target.clamp(0, _scroll.position.maxScrollExtent));
+    if (!_paged) {
+      _scroll.jumpTo(offset.clamp(0, _scroll.position.maxScrollExtent));
+    }
     _ready = true;
     widget.snapshotController?._attach(this);
     _warmPipeline();
@@ -327,7 +332,7 @@ class _FlowContentViewportState extends State<FlowContentViewport> {
   }
 
   void _scrolled() {
-    if (_measuring || !_ready) return;
+    if (_paged || _measuring || !_ready) return;
     _page = _spreadStart(_pageFor(_scroll.offset));
     _reportPosition();
     _reportPagination();
@@ -335,8 +340,8 @@ class _FlowContentViewportState extends State<FlowContentViewport> {
 
   void _reportPosition({bool preserveAnchor = false}) {
     final content = _content;
-    if (content == null || !_scroll.hasClients) return;
-    final offset = _scroll.offset;
+    if (content == null || (!_paged && !_scroll.hasClients)) return;
+    final offset = _paged ? _breaks[_page] : _scroll.offset;
     int? paragraphIndex;
     int? characterOffset;
     for (var i = 0; i < _paragraphs.length; i++) {
@@ -390,9 +395,13 @@ class _FlowContentViewportState extends State<FlowContentViewport> {
     }());
   }
 
-  void _showSnapshotPage(int page) {
+  void _showPage(int page) {
     setState(() => _page = _spreadStart(page));
-    _scroll.jumpTo(_breaks[_page]);
+    if (_paged) {
+      _reportPosition();
+    } else {
+      _scroll.jumpTo(_breaks[_page]);
+    }
     _reportPagination();
   }
 
@@ -589,9 +598,7 @@ class _FlowContentViewportState extends State<FlowContentViewport> {
     } else if (next >= _breaks.length - 1) {
       widget.onNextChapter?.call();
     } else {
-      setState(() => _page = next);
-      _scroll.jumpTo(_breaks[_page]);
-      _reportPagination();
+      _showPage(next);
     }
   }
 
@@ -612,9 +619,7 @@ class _FlowContentViewportState extends State<FlowContentViewport> {
       if (!_ready) return;
       _revision++;
       _clearPreview();
-      setState(() => _page = _spreadStart(index.clamp(0, _breaks.length - 2)));
-      _scroll.jumpTo(_breaks[_page]);
-      _reportPagination();
+      _showPage(index.clamp(0, _breaks.length - 2));
     },
   );
 
@@ -684,27 +689,25 @@ class _FlowContentViewportState extends State<FlowContentViewport> {
                     padding: padding,
                     child: ClipRect(
                       clipper: _PageClipper(visibleHeight),
-                      // 右页直接使用同一分页偏移绘制，避免帧后滚动先露出旧内容。
-                      child: right
+                      // 分页正文按页边界直接绘制，左右页在同一帧更新。
+                      child: _paged
                           ? OverflowBox(
-                              key: const Key('flow-content-right-page'),
+                              key: Key(
+                                right
+                                    ? 'flow-content-right-page'
+                                    : 'flow-content-page',
+                              ),
                               alignment: Alignment.topLeft,
                               minHeight: 0,
                               maxHeight: double.infinity,
                               child: Transform.translate(
-                                offset: Offset(0, -_breaks[page]),
+                                offset: Offset(0, _ready ? -_breaks[page] : 0),
                                 child: content,
                               ),
                             )
                           : SingleChildScrollView(
                               key: const Key('flow-content-scroll'),
                               controller: _scroll,
-                              physics: _paged
-                                  ? const NeverScrollableScrollPhysics()
-                                  : null,
-                              padding: EdgeInsets.only(
-                                bottom: _paged ? _height : 0,
-                              ),
                               child: content,
                             ),
                     ),
