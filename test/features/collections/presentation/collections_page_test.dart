@@ -1,3 +1,5 @@
+import 'package:fbooks/features/library/presentation/publication_browser_controls.dart';
+import 'package:fbooks/features/library/presentation/publication_list.dart';
 import 'package:fbooks/l10n/app_localizations.dart';
 import 'package:fbooks/app/providers.dart';
 import 'package:fbooks/domain/collection/book_collection.dart';
@@ -7,6 +9,7 @@ import 'package:fbooks/domain/publication/publication.dart';
 import 'package:fbooks/domain/publication/publication_id.dart';
 import 'package:fbooks/domain/publication/publication_repository.dart';
 import 'package:fbooks/features/collections/presentation/collections_page.dart';
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -36,6 +39,7 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
+          readingProgressProvider.overrideWith((ref, id) async => null),
           publicationRepositoryProvider.overrideWithValue(
             const _PublicationRepository([]),
           ),
@@ -131,6 +135,7 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
+          readingProgressProvider.overrideWith((ref, id) async => null),
           publicationRepositoryProvider.overrideWithValue(
             _PublicationRepository([anotherBook, book, withoutCover]),
           ),
@@ -180,18 +185,22 @@ void main() {
     final desktopHero = find
         .descendant(of: desktopContent, matching: find.byType(LayoutBuilder))
         .first;
-    final bookCard = find.byKey(const Key('collection-book-alpha'));
+    final bookCard = find.byKey(const Key('publication-card-alpha'));
     expect(tester.getRect(desktopHero).left, 24);
     expect(tester.getRect(desktopHero).right, 1256);
     expect(tester.getRect(bookCard).left, 24);
     expect(tester.getRect(bookCard).width, greaterThanOrEqualTo(150));
-    await tester.tap(find.byTooltip('Descending'));
+    await tester.tap(find.byTooltip('Filter and sort'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Descending'));
     await tester.pumpAndSettle();
     expect(
       find.byKey(const Key('collection-cover-book-weekend-reads-bobby')),
       findsNWidgets(2),
     );
-    await tester.tap(find.byTooltip('Ascending'));
+    await tester.tap(find.byTooltip('Filter and sort'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Ascending'));
     await tester.pumpAndSettle();
     await tester.tap(find.byTooltip('Show list'));
     await tester.pumpAndSettle();
@@ -229,11 +238,209 @@ void main() {
     }
   });
   testWidgets(
+    'shares collection filters and views while preserving memberships and selection',
+    (tester) async {
+      await tester.binding.setSurfaceSize(const Size(1280, 1000));
+      addTearDown(() => tester.binding.setSurfaceSize(null));
+      final collection = BookCollection(
+        id: 'shared',
+        name: 'Shared collection',
+        kind: BookCollectionKind.custom,
+        createdAt: DateTime(2026),
+        updatedAt: DateTime(2026),
+      );
+      const local = LibrarySource(
+        id: 'local',
+        kind: LibrarySourceKind.local,
+        name: 'Local',
+      );
+      const remote = LibrarySource(
+        id: 'remote',
+        kind: LibrarySourceKind.opds,
+        name: 'Catalog',
+      );
+      final books = [
+        Publication(
+          id: 'alpha',
+          source: local,
+          title: 'Alpha',
+          authors: ['Zoe'],
+          format: PublicationFormat.text,
+          addedAt: DateTime(2026, 2),
+          lastReadAt: DateTime(2026, 1),
+        ),
+        Publication(
+          id: 'beta',
+          source: remote,
+          title: 'Beta',
+          authors: ['Amy'],
+          format: PublicationFormat.epub,
+          addedAt: DateTime(2026, 1),
+          lastReadAt: DateTime(2026, 2),
+        ),
+        const Publication(
+          id: 'outside',
+          source: local,
+          title: 'Outside',
+          format: PublicationFormat.pdf,
+        ),
+      ];
+      final removals = <(String, PublicationId)>[];
+      final repository = _BookCollectionRepository({
+        'shared': ['beta', 'alpha'],
+      }, removals: removals);
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            publicationRepositoryProvider.overrideWithValue(
+              _PublicationRepository(books),
+            ),
+            bookCollectionRepositoryProvider.overrideWithValue(repository),
+            readingProgressProvider.overrideWith((ref, id) async => null),
+          ],
+          child: MaterialApp(
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            home: BookCollectionDetailPage(collection: collection),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      List<PublicationId> visibleIds() => tester
+          .widget<PublicationSliver>(find.byType(PublicationSliver))
+          .publications
+          .map((book) => book.id)
+          .toList();
+      Future<void> chooseOption<T>(String? submenu, T value) async {
+        await tester.tap(find.byTooltip('Filter and sort'));
+        await tester.pumpAndSettle();
+        if (submenu != null) {
+          await tester.tap(find.widgetWithText(SubmenuButton, submenu));
+          await tester.pumpAndSettle();
+        }
+        await tester.tap(
+          find.byWidgetPredicate(
+            (widget) => widget is RadioMenuButton<T> && widget.value == value,
+          ),
+        );
+        await tester.pumpAndSettle();
+      }
+
+      expect(find.byType(PublicationBrowserControls), findsOneWidget);
+      expect(visibleIds(), ['alpha', 'beta']);
+      await chooseOption('Sort by', PublicationSort.author);
+      expect(visibleIds(), ['beta', 'alpha']);
+      await chooseOption(null, true);
+      expect(visibleIds(), ['alpha', 'beta']);
+      await chooseOption('Sort by', PublicationSort.lastRead);
+      expect(visibleIds(), ['beta', 'alpha']);
+      await chooseOption('Sort by', PublicationSort.added);
+      expect(visibleIds(), ['alpha', 'beta']);
+      await chooseOption('Source', PublicationSourceFilter.opds);
+      expect(visibleIds(), ['beta']);
+      await chooseOption('Format', PublicationFormatFilter.text);
+      expect(find.byType(PublicationSliver), findsNothing);
+      expect(find.text('No matching books'), findsOneWidget);
+      // 筛选后编辑书单仍使用全部成员，保存不能误删被筛掉的书。
+      await tester.tap(find.byTooltip('Add books'));
+      await tester.pumpAndSettle();
+      for (final title in ['Alpha', 'Beta']) {
+        expect(
+          tester
+              .widget<CheckboxListTile>(
+                find.widgetWithText(CheckboxListTile, title),
+              )
+              .value,
+          isTrue,
+        );
+      }
+      expect(
+        tester
+            .widget<CheckboxListTile>(
+              find.widgetWithText(CheckboxListTile, 'Outside'),
+            )
+            .value,
+        isFalse,
+      );
+      await tester.tap(find.text('Save'));
+      await tester.pumpAndSettle();
+      expect(removals, isEmpty);
+      await chooseOption('Format', PublicationFormatFilter.all);
+      await chooseOption('Source', PublicationSourceFilter.all);
+      expect(visibleIds(), ['alpha', 'beta']);
+      await tester.longPress(find.byKey(const Key('publication-card-alpha')));
+      await tester.pumpAndSettle();
+      expect(
+        tester
+            .widget<PublicationSliver>(find.byType(PublicationSliver))
+            .selectedPublicationIds,
+        {'alpha'},
+      );
+      expect(find.byKey(const Key('publication-card-alpha')), findsOneWidget);
+      await tester.tap(find.byTooltip('Show list'));
+      await tester.pumpAndSettle();
+      final alphaRow = find.widgetWithText(ListTile, 'Alpha');
+      expect(
+        tester
+            .widget<Checkbox>(
+              find.descendant(of: alphaRow, matching: find.byType(Checkbox)),
+            )
+            .value,
+        isTrue,
+      );
+      await tester.tap(find.byTooltip('Show cards'));
+      await tester.pumpAndSettle();
+      expect(
+        tester
+            .widget<PublicationSliver>(find.byType(PublicationSliver))
+            .selectedPublicationIds,
+        {'alpha'},
+      );
+      await tester.tap(find.byTooltip('Done selecting'));
+      await tester.pumpAndSettle();
+      await tester.tap(
+        find.descendant(
+          of: find.byKey(const Key('publication-card-alpha')),
+          matching: find.byTooltip('Book actions'),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('Details'), findsOneWidget);
+      await tester.tap(find.text('Remove from this collection'));
+      await tester.pumpAndSettle();
+      expect(removals, [('shared', 'alpha')]);
+      await tester.tap(find.byTooltip('Show list'));
+      await tester.pumpAndSettle();
+      await tester.tap(
+        find.descendant(
+          of: find.widgetWithText(ListTile, 'Beta'),
+          matching: find.byTooltip('Remove from this collection'),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(removals.last, ('shared', 'beta'));
+      await tester.tapAt(
+        tester.getCenter(find.widgetWithText(ListTile, 'Alpha')),
+        buttons: kSecondaryMouseButton,
+        kind: PointerDeviceKind.mouse,
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('Open / continue reading'), findsOneWidget);
+      expect(find.text('Remove from this collection'), findsOneWidget);
+      await tester.tap(find.text('Remove from this collection'));
+      await tester.pumpAndSettle();
+      expect(removals.last, ('shared', 'alpha'));
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets(
     'system collections hide epoch dates and keep all controls usable',
     (tester) async {
       await tester.pumpWidget(
         ProviderScope(
           overrides: [
+            readingProgressProvider.overrideWith((ref, id) async => null),
             publicationRepositoryProvider.overrideWithValue(
               const _PublicationRepository([]),
             ),
@@ -260,7 +467,9 @@ void main() {
       expect(find.text('Select all'), findsOneWidget);
       await tester.tap(find.byTooltip('Done selecting'));
       await tester.pumpAndSettle();
-      await tester.tap(find.byTooltip('Sort books'));
+      await tester.tap(find.byTooltip('Filter and sort'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Sort by'));
       await tester.pumpAndSettle();
       await tester.tap(find.text('Author'));
       await tester.pumpAndSettle();
@@ -300,9 +509,11 @@ class _BookCollectionRepository implements BookCollectionRepository {
   const _BookCollectionRepository(
     this.memberships, {
     this.collections = const [],
+    this.removals,
   });
 
   final List<BookCollection> collections;
+  final List<(String, PublicationId)>? removals;
 
   final Map<String, List<PublicationId>> memberships;
 
@@ -329,7 +540,9 @@ class _BookCollectionRepository implements BookCollectionRepository {
   Future<void> removePublication(
     String collectionId,
     PublicationId publicationId,
-  ) async {}
+  ) async {
+    removals?.add((collectionId, publicationId));
+  }
 
   @override
   Future<void> save(BookCollection collection) async {}

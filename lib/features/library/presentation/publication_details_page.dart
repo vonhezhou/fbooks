@@ -1,3 +1,6 @@
+import 'package:fbooks/application/sources/catalog_library.dart';
+import 'package:fbooks/domain/publication/publication_asset.dart';
+import 'package:fbooks/features/sources/presentation/catalog_book_details_page.dart';
 import 'package:fbooks/l10n/app_localizations.dart';
 import 'package:fbooks/app/providers.dart';
 import 'package:fbooks/app/window/window_caption.dart';
@@ -33,6 +36,17 @@ class PublicationDetailsPage extends ConsumerWidget {
       appBar: fbooksAppBar(
         title: Text(AppLocalizations.of(context).publicationDetails),
         actions: [
+          if (catalogBookFromPublication(publication) case final book?)
+            IconButton(
+              tooltip: AppLocalizations.of(context).downloadToDevice,
+              icon: const Icon(Icons.cloud_download_outlined),
+              onPressed: () => Navigator.push(
+                context,
+                MaterialPageRoute<void>(
+                  builder: (_) => CatalogBookDetailsPage(book: book),
+                ),
+              ),
+            ),
           if (publication.source.kind == LibrarySourceKind.local)
             IconButton(
               tooltip: AppLocalizations.of(context).repairLocalFile,
@@ -87,13 +101,27 @@ class _PublicationDetailsContent extends StatelessWidget {
       style: Theme.of(context).textTheme.titleMedium
           ?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant),
     );
+    final book = catalogBookFromPublication(publication);
+    final needsDownload =
+        book != null &&
+        !book.canReadOnline &&
+        !publication.assets.any((asset) => asset.kind.isReadableLocalFile);
     final readingAction = FilledButton.icon(
       onPressed: _isReadable(publication)
-          ? () => _openReader(context, publication)
+          ? () => needsDownload
+                ? Navigator.push(
+                    context,
+                    MaterialPageRoute<void>(
+                      builder: (_) => CatalogBookDetailsPage(book: book),
+                    ),
+                  )
+                : _openReader(context, publication)
           : null,
       icon: const Icon(Icons.menu_book_outlined),
       label: Text(
-        progress.asData?.value == null
+        needsDownload
+            ? AppLocalizations.of(context).downloadToDevice
+            : progress.asData?.value == null
             ? AppLocalizations.of(context).startReading
             : AppLocalizations.of(context).continueReading,
       ),
@@ -513,8 +541,8 @@ String _readingPositionLabel(
   final l10n = AppLocalizations.of(context);
   final total = contentInfo?.total;
   return switch (progress?.locator) {
-    ComicPageLocator(:final pageIndex) =>
-      total == null
+    ComicPageLocator(:final pageIndex, :final chapterId) =>
+      total == null || chapterId != null
           ? l10n.pageNumber(pageIndex + 1)
           : l10n.pageOfTotal(pageIndex + 1, total),
     PdfPageLocator(:final pageNumber) =>

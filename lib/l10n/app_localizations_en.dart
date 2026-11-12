@@ -1204,6 +1204,145 @@ class AppLocalizationsEn extends AppLocalizations {
   String get readerReadingDirection => 'Reading direction';
 
   @override
+  String get sourcesTitle => 'Sources';
+
+  @override
+  String get sourceName => 'Name';
+
+  @override
+  String get addSource => 'Add source';
+
+  @override
+  String get searchTitle => 'Search';
+
+  @override
+  String get searchScope => 'Search scope';
+
+  @override
+  String get searchAllSources => 'Library and all sources';
+
+  @override
+  String get searchPrompt => 'Search titles or authors';
+
+  @override
+  String get searchSubmit => 'Search';
+
+  @override
+  String get searchStop => 'Stop';
+
+  @override
+  String get searchMore => 'Load more';
+
+  @override
+  String get sourceBrowseOnly => 'Browse only';
+
+  @override
+  String get sourceSearchFailed =>
+      'This source could not be loaded. Retry to continue.';
+
+  @override
+  String get sourceNoResults => 'No matching publications';
+
+  @override
+  String get sourceAddHelp =>
+      'Add local files, an OPDS catalog, or a Mansou server';
+
+  @override
+  String get sourceLocal => 'Local files';
+
+  @override
+  String get sourceManage => 'Manage source';
+
+  @override
+  String get onlineRead => 'Read online';
+
+  @override
+  String get addToLibrary => 'Add to library';
+
+  @override
+  String get downloadToDevice => 'Download to device';
+
+  @override
+  String get serverDownload => 'Server download';
+
+  @override
+  String get sourceDownloads => 'Downloads';
+
+  @override
+  String get sourceChapters => 'Chapters';
+
+  @override
+  String get sourceOnlineAvailable => 'Available online';
+
+  @override
+  String get sourceDownloaded => 'Downloaded';
+
+  @override
+  String get sourceNotDownloaded => 'Not downloaded';
+
+  @override
+  String get sourceChoose => 'Choose source';
+
+  @override
+  String get sourceAllTypes => 'All';
+
+  @override
+  String get sourceComics => 'Comics';
+
+  @override
+  String get sourceBooks => 'Books';
+
+  @override
+  String get sourceRemoveFailed =>
+      'Could not remove this source. Library items may still reference it.';
+
+  @override
+  String get sourceConnectionTest => 'Test connection';
+
+  @override
+  String get sourceCancelSearch =>
+      'Search stopped. Received results remain available.';
+
+  @override
+  String get sourcePending => 'Searching…';
+
+  @override
+  String get sourceSearchDone => 'Search complete';
+
+  @override
+  String get sourceOpenLibrary => 'View library item';
+
+  @override
+  String get searchSources => 'Search sources';
+
+  @override
+  String get serverTaskQueued => 'Queued on server';
+
+  @override
+  String get serverTaskRunning => 'Downloading on server';
+
+  @override
+  String get serverTaskPaused => 'Server download paused';
+
+  @override
+  String get serverTaskCompleted => 'Server download complete';
+
+  @override
+  String get serverTaskFailed => 'Server download failed';
+
+  @override
+  String get serverTaskCancelled => 'Server download cancelled';
+
+  @override
+  String get serverTaskPause => 'Pause server download';
+
+  @override
+  String get serverTaskResume => 'Resume server download';
+
+  @override
+  String get serverTaskCancel => 'Cancel server download';
+
+  @override
   String get readingPositionSaveFailed =>
       'Could not save your reading position. Please retry.';
 }

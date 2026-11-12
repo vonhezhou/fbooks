@@ -27,6 +27,7 @@ class _MansouSourceEditorState extends ConsumerState<_MansouSourceEditor> {
     text: widget.source?.endpoint.toString(),
   );
   final _token = TextEditingController();
+  late final _name = TextEditingController(text: widget.source?.name);
   bool _loaded = false;
   bool _loading = false;
   bool _saving = false;
@@ -71,6 +72,7 @@ class _MansouSourceEditorState extends ConsumerState<_MansouSourceEditor> {
   void dispose() {
     _endpoint.dispose();
     _token.dispose();
+    _name.dispose();
     super.dispose();
   }
 
@@ -84,9 +86,16 @@ class _MansouSourceEditorState extends ConsumerState<_MansouSourceEditor> {
     try {
       final source = await ref
           .read(mansouSourceManagerProvider)
-          .save(_endpoint.text, _token.text, previous: widget.source);
+          .save(
+            _endpoint.text,
+            _token.text,
+            previous: widget.source,
+            name: _name.text,
+          );
       ref.invalidate(librarySourcesProvider);
       ref.invalidate(mansouDownloadsProvider);
+      ref.invalidate(sourceCoverHeadersProvider);
+      ref.invalidate(catalogRemoteSourcesProvider);
       if (mounted) Navigator.pop(context, source);
     } catch (error) {
       if (mounted) {
@@ -140,6 +149,12 @@ class _MansouSourceEditorState extends ConsumerState<_MansouSourceEditor> {
                 ),
                 const SizedBox(height: 12),
                 Text(l10n.mansouTokenHelp),
+                const SizedBox(height: 12),
+                TextField(
+                  controller: _name,
+                  enabled: _loaded && !_saving,
+                  decoration: InputDecoration(labelText: l10n.sourceName),
+                ),
                 if (_error != null)
                   Text(
                     _error!,

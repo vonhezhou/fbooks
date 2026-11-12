@@ -12,16 +12,19 @@ This repository is a clean implementation with a working first reading slice:
 - browse OPDS 1 / OPDS 2 catalogs and download readable acquisitions;
 - resume comics by page and text publications by chapter and scroll position;
 - see the last reading position from the local library.
-- use Plugins to import local files and manage OPDS catalogs, including browsing,
+- use Sources to import local files and manage named OPDS catalogs, including browsing,
   editing credentials, testing connections, and removing unused catalogs.
+- search the library, searchable OPDS catalogs, and Mansou comic/novel sources.
+- read Mansou chapters online or create server downloads and import CBZ/EPUB
+  exports for offline reading, retaining chapter identities when available.
 
 CBR, CBT, and CB7 remain deferred. AI and TTS are planned for later milestones.
-Plugins also connects to Mansou servers using an optional Bearer API Token
+Sources also connects to Mansou servers using an optional Bearer API Token
 stored in secure storage. Open Completed downloads to import comic CBZ files or
 novel EPUB/TXT files, then open the imported book from its details or the library.
 Server URLs can include a reverse-proxy path prefix or end in `/api/v1`.
-The server must expose both comic and novel download APIs. Source search and
-server download-task creation remain planned in [the roadmap](docs/roadmap.md).
+The server must expose both comic and novel APIs. See [the roadmap](docs/roadmap.md)
+for completed capabilities and pending real-device acceptance.
 
 ## Development
 

@@ -1,3 +1,8 @@
+import 'package:fbooks/application/sources/source_catalog.dart';
+
+import '../support/source_catalog_fakes.dart';
+
+import 'package:fbooks/domain/reading/reading_locator.dart';
 import 'package:fbooks/features/collections/presentation/collections_page.dart';
 import 'package:fbooks/app/providers.dart';
 import 'package:fbooks/application/library/local_publication_importer.dart';
@@ -20,6 +25,87 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 void main() {
+  testWidgets(
+    'unified source navigation preserves search across tabs and responsive shells',
+    (tester) async {
+      final server = LibrarySource(
+        id: 'server',
+        kind: LibrarySourceKind.mansou,
+        name: 'Server',
+        endpoint: Uri.parse('https://server.test/'),
+      );
+      final catalog = FakeSourceCatalog()
+        ..onSearch = (request, _) => Stream.value(
+          CatalogSearchGroup(
+            id: 'server:comic:source',
+            source: server,
+            label: 'Comic source',
+            books: [
+              CatalogBook(
+                source: server,
+                sourceKey: 'source',
+                key: 'book',
+                title: 'Search result',
+                format: PublicationFormat.comicArchive,
+              ),
+            ],
+          ),
+        );
+      await _setWindowSize(tester, const Size(390, 844));
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            librarySourcesProvider.overrideWith((ref) async => [server]),
+            publicationRepositoryProvider.overrideWithValue(
+              _EmptyPublicationRepository(),
+            ),
+            bookCollectionRepositoryProvider.overrideWithValue(
+              _EmptyBookCollectionRepository(),
+            ),
+            appSettingsRepositoryProvider.overrideWithValue(
+              const _FixedAppSettingsRepository(AppSettings()),
+            ),
+            sourceCatalogProvider.overrideWithValue(catalog),
+            searchScopeRepositoryProvider.overrideWithValue(
+              MemorySearchScope(),
+            ),
+          ],
+          child: const FbooksApp(),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(
+        tester.widget<NavigationBar>(find.byType(NavigationBar)).destinations,
+        hasLength(5),
+      );
+      await tester.tap(find.text('Search'));
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byType(TextField), 'query');
+      await tester.testTextInput.receiveAction(TextInputAction.done);
+      await tester.pumpAndSettle();
+      expect(find.text('Search result'), findsOneWidget);
+      await tester.tap(find.text('Sources'));
+      await tester.pumpAndSettle();
+      expect(find.text('Server'), findsOneWidget);
+      await tester.tap(find.text('Search'));
+      await tester.pumpAndSettle();
+      expect(
+        tester.widget<TextField>(find.byType(TextField)).controller!.text,
+        'query',
+      );
+      for (final width in [800.0, 1280.0, 390.0]) {
+        await _setWindowSize(tester, Size(width, 844));
+        await tester.pumpAndSettle();
+        expect(find.text('Search result'), findsOneWidget);
+        expect(
+          tester.widget<TextField>(find.byType(TextField)).controller!.text,
+          'query',
+        );
+        expect(tester.takeException(), isNull);
+      }
+      expect(catalog.requests, hasLength(1));
+    },
+  );
   testWidgets('shows the empty library landing page', (tester) async {
     await tester.pumpWidget(
       ProviderScope(
@@ -234,7 +320,7 @@ void main() {
       expect(find.byType(NavigationRail), findsNothing);
       expect(
         tester.widget<NavigationBar>(find.byType(NavigationBar)).selectedIndex,
-        1,
+        2,
       );
       expect(tester.takeException(), isNull);
     } finally {
@@ -289,7 +375,7 @@ void main() {
   });
 
   testWidgets(
-    'aligns library, collections, plugins and settings across window sizes',
+    'aligns library, collections, sources and settings across window sizes',
     (tester) async {
       await _setWindowSize(tester, const Size(1280, 820));
       await tester.pumpWidget(
@@ -316,7 +402,7 @@ void main() {
       final libraryBounds = tester.getRect(
         find.byKey(const Key('library-filter-controls')),
       );
-      await tester.tap(find.text('Plugins'));
+      await tester.tap(find.text('Sources'));
       await tester.pumpAndSettle();
       final pluginBounds = tester.getRect(find.byType(Card).first);
       expect(pluginBounds.left, libraryBounds.left);
@@ -361,7 +447,7 @@ void main() {
   );
 
   testWidgets(
-    'aligns plugin cards with search across sidebar and window sizes',
+    'aligns source cards with source filter across sidebar and window sizes',
     (tester) async {
       await _setWindowSize(tester, const Size(1280, 820));
       await tester.pumpWidget(
@@ -384,11 +470,11 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
-      await tester.tap(find.text('插件'));
+      await tester.tap(find.text('书源'));
       await tester.pumpAndSettle();
       final search = find.byType(TextField);
       final firstCard = find.byType(Card).first;
-      expect(tester.widget<TextField>(search).decoration!.hintText, '搜索插件');
+      expect(tester.widget<TextField>(search).decoration!.hintText, '搜索书源');
       expect(tester.getRect(firstCard).left, tester.getRect(search).left);
       expect(tester.getRect(firstCard).right, tester.getRect(search).right);
 
@@ -406,11 +492,11 @@ void main() {
       }
       await tester.enterText(search, 'OPDS');
       await tester.pumpAndSettle();
-      expect(find.text('OPDS 目录'), findsOneWidget);
+      expect(find.text('没有找到相关作品'), findsOneWidget);
       expect(find.text('本地文件'), findsNothing);
       await tester.enterText(search, 'no-match');
       await tester.pumpAndSettle();
-      expect(find.text('未找到匹配的插件'), findsOneWidget);
+      expect(find.text('没有找到相关作品'), findsOneWidget);
     },
   );
 
@@ -454,9 +540,9 @@ void main() {
     await tester.tap(find.byType(BackButton));
     await tester.pumpAndSettle();
 
-    await tester.tap(find.text('Plugins').first);
+    await tester.tap(find.text('Sources').first);
     await tester.pumpAndSettle();
-    _expectDarkTheme(tester, find.text('Plugins').last);
+    _expectDarkTheme(tester, find.text('Sources').last);
 
     await tester.tap(find.text('Settings').first);
     await tester.pumpAndSettle();
@@ -537,7 +623,7 @@ void main() {
       }
       expect(find.text('Bobby Make-Believe'), findsOneWidget);
       expect(find.byTooltip('Select books'), findsOneWidget);
-      expect(find.byTooltip('Sort books'), findsOneWidget);
+      expect(find.byTooltip('Filter and sort'), findsOneWidget);
       expect(find.byTooltip('Add books'), findsOneWidget);
       expect(
         tester
@@ -747,73 +833,104 @@ void main() {
     expect(find.text('Details'), findsOneWidget);
   });
 
-  testWidgets('aligns content and overlays card actions on the cover', (
-    tester,
-  ) async {
-    await _setWindowSize(tester, const Size(1200, 800));
+  testWidgets(
+    'uses a single-line title and places card actions beside reading percentage',
+    (tester) async {
+      await _setWindowSize(tester, const Size(1200, 800));
 
-    await tester.pumpWidget(
-      ProviderScope(
-        overrides: [
-          publicationRepositoryProvider.overrideWithValue(
-            _FixedPublicationRepository(const [
-              Publication(
-                id: 'aligned-book',
-                source: LibrarySource(
-                  id: 'local-library',
-                  kind: LibrarySourceKind.local,
-                  name: 'Local library',
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            publicationRepositoryProvider.overrideWithValue(
+              _FixedPublicationRepository(const [
+                Publication(
+                  id: 'aligned-book',
+                  source: LibrarySource(
+                    id: 'local-library',
+                    kind: LibrarySourceKind.local,
+                    name: 'Local library',
+                  ),
+                  title: 'A long book title that must stay on one line with a tooltip',
+                  format: PublicationFormat.epub,
                 ),
-                title: 'Aligned book',
-                format: PublicationFormat.epub,
+              ]),
+            ),
+            readingProgressRepositoryProvider.overrideWithValue(
+              _EmptyReadingProgressRepository(
+                ReadingProgress(
+                  publicationId: 'aligned-book',
+                  locator: const TextOffsetLocator(
+                    chapterIndex: 4,
+                    offset: 500,
+                  ),
+                  updatedAt: DateTime(2026),
+                  progression: .42,
+                ),
               ),
-            ]),
-          ),
-          readingProgressRepositoryProvider.overrideWithValue(
-            _EmptyReadingProgressRepository(),
-          ),
-          bookCollectionRepositoryProvider.overrideWithValue(
-            _EmptyBookCollectionRepository(),
-          ),
-        ],
-        child: const FbooksApp(),
-      ),
-    );
-    await tester.pumpAndSettle();
+            ),
+            bookCollectionRepositoryProvider.overrideWithValue(
+              _EmptyBookCollectionRepository(),
+            ),
+          ],
+          child: const FbooksApp(),
+        ),
+      );
+      await tester.pumpAndSettle();
 
-    expect(
-      tester.getTopLeft(find.byKey(const Key('desktop-library-header'))).dx,
-      tester.getTopLeft(find.byKey(const Key('library-filter-controls'))).dx,
-    );
-    expect(
-      tester
-          .getTopLeft(find.byKey(const Key('publication-card-aligned-book')))
-          .dx,
-      tester.getTopLeft(find.byKey(const Key('library-publication-grid'))).dx,
-    );
-    expect(
-      tester.getSize(find.byKey(const Key('publication-details-aligned-book'))),
-      const Size(32, 32),
-    );
-    final cardRect = tester.getRect(
-      find.byKey(const Key('publication-card-aligned-book')),
-    );
-    final actionRect = tester.getRect(
-      find.byKey(const Key('publication-details-aligned-book')),
-    );
-    expect(actionRect.top, closeTo(cardRect.top + 4, .01));
-    expect(actionRect.right, closeTo(cardRect.right - 4, .01));
-    expect(
-      actionRect.bottom,
-      lessThan(
+      expect(
+        tester.getTopLeft(find.byKey(const Key('desktop-library-header'))).dx,
+        tester.getTopLeft(find.byKey(const Key('library-filter-controls'))).dx,
+      );
+      expect(
         tester
-            .getBottomRight(
-              find.byKey(const Key('publication-card-cover-aligned-book')),
-            )
-            .dy,
-      ),
-    );
-  });
+            .getTopLeft(find.byKey(const Key('publication-card-aligned-book')))
+            .dx,
+        tester.getTopLeft(find.byKey(const Key('library-filter-controls'))).dx,
+      );
+      expect(
+        tester.getSize(
+          find.byKey(const Key('publication-details-aligned-book')),
+        ),
+        const Size(32, 32),
+      );
+      final cardRect = tester.getRect(
+        find.byKey(const Key('publication-card-aligned-book')),
+      );
+      final actionRect = tester.getRect(
+        find.byKey(const Key('publication-details-aligned-book')),
+      );
+      final coverRect = tester.getRect(
+        find.byKey(const Key('publication-card-cover-aligned-book')),
+      );
+      final progressRect = tester.getRect(
+        find.byKey(const Key('publication-card-progress-aligned-book')),
+      );
+      expect(actionRect.top, greaterThanOrEqualTo(coverRect.bottom));
+      expect(actionRect.right, closeTo(cardRect.right, .01));
+      expect(actionRect.center.dy, closeTo(progressRect.center.dy, .01));
+      expect(actionRect.left, greaterThanOrEqualTo(progressRect.right));
+      expect(find.text('42%'), findsOneWidget);
+      final title = tester.widget<Text>(
+        find.byKey(const Key('publication-card-title-aligned-book')),
+      );
+      expect(title.maxLines, 1);
+      expect(title.overflow, TextOverflow.ellipsis);
+      final tooltip = find.byTooltip(title.data!);
+      expect(tooltip, findsOneWidget);
+      final mouse = await tester.createGesture(kind: PointerDeviceKind.mouse);
+      await mouse.addPointer(location: Offset.zero);
+      await mouse.moveTo(
+        tester.getCenter(
+          find.byKey(const Key('publication-card-title-aligned-book')),
+        ),
+      );
+      await tester.pump(const Duration(seconds: 1));
+      await tester.pumpAndSettle();
+      expect(find.text(title.data!), findsNWidgets(2));
+      await mouse.removePointer();
+      await tester.pumpWidget(const SizedBox());
+    },
+  );
 
   testWidgets('uses an edge-to-edge portrait cover in a narrow card', (
     tester,
@@ -859,7 +976,7 @@ void main() {
     expect(coverRect.left, closeTo(cardRect.left, .01));
     expect(coverRect.top, closeTo(cardRect.top, .01));
     expect(coverRect.width / coverRect.height, closeTo(3 / 4, .01));
-    expect(cardRect.height - coverRect.height, closeTo(90, .01));
+    expect(cardRect.height - coverRect.height, closeTo(72, .01));
     expect(tester.takeException(), isNull);
 
     await _setWindowSize(tester, const Size(900, 800));
@@ -878,7 +995,7 @@ void main() {
       desktopCoverRect.width / desktopCoverRect.height,
       closeTo(3 / 4, .01),
     );
-    expect(desktopCardRect.height - desktopCoverRect.height, closeTo(95, .01));
+    expect(desktopCardRect.height - desktopCoverRect.height, closeTo(72, .01));
     expect(tester.takeException(), isNull);
   });
 
@@ -1062,7 +1179,7 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('plugin actions reach the picker and filtered local library', (
+  testWidgets('source actions reach the picker and filtered local library', (
     tester,
   ) async {
     await _setWindowSize(tester, const Size(1280, 820));
@@ -1108,12 +1225,12 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Plugins'));
+    await tester.tap(find.text('Sources'));
     await tester.pumpAndSettle();
-    await tester.tap(find.widgetWithText(FilledButton, 'Add books'));
+    await tester.tap(find.byTooltip('Add books'));
     await tester.pumpAndSettle();
     expect(picker.calls, 1);
-    await tester.tap(find.text('View local books'));
+    await tester.tap(find.text('Local files'));
     await tester.pumpAndSettle();
     expect(
       find.byKey(const Key('publication-card-local-book')),
@@ -1190,8 +1307,12 @@ class _FixedPublicationRepository implements PublicationRepository {
 }
 
 class _EmptyReadingProgressRepository implements ReadingProgressRepository {
+  _EmptyReadingProgressRepository([this.initial]);
+
+  final ReadingProgress? initial;
+
   @override
-  Future<ReadingProgress?> load(PublicationId publicationId) async => null;
+  Future<ReadingProgress?> load(PublicationId publicationId) async => initial;
 
   @override
   Future<void> save(ReadingProgress progress) async {}

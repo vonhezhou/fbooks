@@ -1159,5 +1159,140 @@ class AppLocalizationsZh extends AppLocalizations {
   String get readerReadingDirection => '阅读方向';
 
   @override
+  String get sourcesTitle => '书源';
+
+  @override
+  String get sourceName => '名称';
+
+  @override
+  String get addSource => '添加书源';
+
+  @override
+  String get searchTitle => '搜索';
+
+  @override
+  String get searchScope => '搜索范围';
+
+  @override
+  String get searchAllSources => '书库与全部书源';
+
+  @override
+  String get searchPrompt => '搜索书名或作者';
+
+  @override
+  String get searchSubmit => '搜索';
+
+  @override
+  String get searchStop => '停止';
+
+  @override
+  String get searchMore => '加载更多';
+
+  @override
+  String get sourceBrowseOnly => '仅支持浏览目录';
+
+  @override
+  String get sourceSearchFailed => '此书源请求失败，可以重试';
+
+  @override
+  String get sourceNoResults => '没有找到相关作品';
+
+  @override
+  String get sourceAddHelp => '添加本地文件、OPDS 目录或 Mansou 服务器';
+
+  @override
+  String get sourceLocal => '本机文件';
+
+  @override
+  String get sourceManage => '管理书源';
+
+  @override
+  String get onlineRead => '在线阅读';
+
+  @override
+  String get addToLibrary => '加入书库';
+
+  @override
+  String get downloadToDevice => '下载到本机';
+
+  @override
+  String get serverDownload => '服务器下载';
+
+  @override
+  String get sourceDownloads => '下载任务';
+
+  @override
+  String get sourceChapters => '章节';
+
+  @override
+  String get sourceOnlineAvailable => '在线可读';
+
+  @override
+  String get sourceDownloaded => '已下载';
+
+  @override
+  String get sourceNotDownloaded => '尚未下载';
+
+  @override
+  String get sourceChoose => '选择书源';
+
+  @override
+  String get sourceAllTypes => '全部';
+
+  @override
+  String get sourceComics => '漫画';
+
+  @override
+  String get sourceBooks => '书籍';
+
+  @override
+  String get sourceRemoveFailed => '移除失败，已有书库作品引用此书源或配置暂不可用';
+
+  @override
+  String get sourceConnectionTest => '测试连接';
+
+  @override
+  String get sourceCancelSearch => '搜索已停止，已返回结果仍可查看';
+
+  @override
+  String get sourcePending => '正在搜索…';
+
+  @override
+  String get sourceSearchDone => '搜索完成';
+
+  @override
+  String get sourceOpenLibrary => '查看书库作品';
+
+  @override
+  String get searchSources => '搜索书源';
+
+  @override
+  String get serverTaskQueued => '等待服务器处理';
+
+  @override
+  String get serverTaskRunning => '服务器正在下载';
+
+  @override
+  String get serverTaskPaused => '服务器下载已暂停';
+
+  @override
+  String get serverTaskCompleted => '服务器下载完成';
+
+  @override
+  String get serverTaskFailed => '服务器下载失败';
+
+  @override
+  String get serverTaskCancelled => '服务器下载已取消';
+
+  @override
+  String get serverTaskPause => '暂停服务器下载';
+
+  @override
+  String get serverTaskResume => '继续服务器下载';
+
+  @override
+  String get serverTaskCancel => '取消服务器下载';
+
+  @override
   String get readingPositionSaveFailed => '保存阅读位置失败，请重试';
 }

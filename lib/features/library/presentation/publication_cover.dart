@@ -1,5 +1,9 @@
 import 'dart:io';
 
+import 'package:fbooks/app/providers.dart';
+import 'package:fbooks/domain/library/library_source.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
 import 'package:fbooks/domain/publication/publication.dart';
 import 'package:fbooks/domain/publication/publication_asset.dart';
 import 'package:fbooks/gen/assets.gen.dart';
@@ -49,6 +53,17 @@ class PublicationCover extends StatelessWidget {
     if (index >= locations.length) {
       return _fallback();
     }
+    final location = locations[index];
+    final endpoint = publication.source.endpoint;
+    if (endpoint != null &&
+        ['http', 'https'].contains(location.scheme) &&
+        location.origin == endpoint.origin) {
+      return _SourceCover(
+        source: publication.source,
+        location: location,
+        fallback: () => _coverFor(locations, index + 1),
+      );
+    }
     final image = _imageFor(locations[index]);
     if (image == null) {
       return _coverFor(locations, index + 1);
@@ -71,4 +86,28 @@ class PublicationCover extends StatelessWidget {
     width: width,
     height: height,
   );
+}
+
+class _SourceCover extends ConsumerWidget {
+  const _SourceCover({
+    required this.source,
+    required this.location,
+    required this.fallback,
+  });
+  final LibrarySource source;
+  final Uri location;
+  final Widget Function() fallback;
+  @override
+  Widget build(BuildContext context, WidgetRef ref) => ref
+      .watch(sourceCoverHeadersProvider(source))
+      .when(
+        data: (headers) => Image.network(
+          location.toString(),
+          headers: headers,
+          fit: BoxFit.cover,
+          errorBuilder: (_, _, _) => fallback(),
+        ),
+        loading: fallback,
+        error: (_, _) => fallback(),
+      );
 }

@@ -1,6 +1,9 @@
 import 'dart:io';
 import 'dart:ui' as ui;
 
+import 'package:fbooks/features/library/presentation/publication_browser_controls.dart';
+import 'package:fbooks/features/library/presentation/publication_list.dart';
+
 import 'package:fbooks/domain/publication/publication_asset.dart';
 
 import 'package:fbooks/features/collections/presentation/collection_label.dart';
@@ -339,15 +342,13 @@ class BookCollectionDetailContent extends ConsumerStatefulWidget {
       _BookCollectionDetailContentState();
 }
 
-enum _CollectionViewMode { cards, list }
-
-enum _CollectionSort { title, author, added }
-
 class _BookCollectionDetailContentState
     extends ConsumerState<BookCollectionDetailContent> {
-  var _viewMode = _CollectionViewMode.cards;
-  var _sort = _CollectionSort.title;
+  var _viewMode = PublicationViewMode.cards;
+  var _sort = PublicationSort.title;
   var _descending = false;
+  var _sourceFilter = PublicationSourceFilter.all;
+  var _formatFilter = PublicationFormatFilter.all;
   var _selectionMode = false;
   final _selectedIds = <PublicationId>{};
 
@@ -370,32 +371,34 @@ class _BookCollectionDetailContentState
           for (final publication in allPublications)
             publication.id: publication,
         };
-        final books = ids
+        final members = ids
             .map((id) => byId[id])
             .whereType<Publication>()
             .toList();
-        int compare(Publication left, Publication right) => switch (_sort) {
-          _CollectionSort.title => left.title.toLowerCase().compareTo(
-            right.title.toLowerCase(),
-          ),
-          _CollectionSort.author =>
-            (left.authors.isEmpty ? '' : left.authors.first)
-                .toLowerCase()
-                .compareTo(
-                  (right.authors.isEmpty ? '' : right.authors.first)
-                      .toLowerCase(),
-                ),
-          _CollectionSort.added => (left.addedAt ?? DateTime(0)).compareTo(
-            right.addedAt ?? DateTime(0),
-          ),
-        };
-        books.sort(
-          (left, right) =>
-              _descending ? -compare(left, right) : compare(left, right),
+        final books = filterPublications(
+          members,
+          sourceFilter: _sourceFilter,
+          formatFilter: _formatFilter,
+          sort: _sort,
+          sortDescending: _descending,
         );
         return _CollectionDetailView(
           collection: widget.collection,
           books: books,
+          memberIds: members.map((book) => book.id).toSet(),
+          sourceFilter: _sourceFilter,
+          formatFilter: _formatFilter,
+          onSourceFilterChanged: (value) =>
+              setState(() => _sourceFilter = value),
+          onFormatFilterChanged: (value) =>
+              setState(() => _formatFilter = value),
+          onSelectionStarted: (id) => setState(() {
+            if (!_selectionMode) {
+              _selectionMode = true;
+              _selectedIds.clear();
+            }
+            _selectedIds.add(id);
+          }),
           allPublications: allPublications,
           showAppBar: widget.showAppBar,
           desktopLayout: widget.desktopLayout,
@@ -429,6 +432,12 @@ class _CollectionDetailView extends ConsumerWidget {
   const _CollectionDetailView({
     required this.collection,
     required this.books,
+    required this.memberIds,
+    required this.sourceFilter,
+    required this.formatFilter,
+    required this.onSourceFilterChanged,
+    required this.onFormatFilterChanged,
+    required this.onSelectionStarted,
     required this.allPublications,
     required this.showAppBar,
     required this.desktopLayout,
@@ -447,14 +456,20 @@ class _CollectionDetailView extends ConsumerWidget {
 
   final BookCollection collection;
   final List<Publication> books;
+  final Set<PublicationId> memberIds;
+  final PublicationSourceFilter sourceFilter;
+  final PublicationFormatFilter formatFilter;
+  final ValueChanged<PublicationSourceFilter> onSourceFilterChanged;
+  final ValueChanged<PublicationFormatFilter> onFormatFilterChanged;
+  final ValueChanged<PublicationId> onSelectionStarted;
   final List<Publication> allPublications;
   final bool showAppBar;
   final bool? desktopLayout;
-  final _CollectionViewMode viewMode;
-  final _CollectionSort sort;
+  final PublicationViewMode viewMode;
+  final PublicationSort sort;
   final bool descending;
-  final ValueChanged<_CollectionViewMode> onViewModeChanged;
-  final ValueChanged<_CollectionSort> onSortChanged;
+  final ValueChanged<PublicationViewMode> onViewModeChanged;
+  final ValueChanged<PublicationSort> onSortChanged;
   final ValueChanged<bool> onDescendingChanged;
   final bool selectionMode;
   final Set<PublicationId> selectedIds;
@@ -531,7 +546,7 @@ class _CollectionDetailView extends ConsumerWidget {
                     );
                     final details = _CollectionDetails(
                       collection: collection,
-                      bookCount: books.length,
+                      bookCount: memberIds.length,
                       centered: !isWide,
                     );
                     return Column(
@@ -582,15 +597,19 @@ class _CollectionDetailView extends ConsumerWidget {
                                   AppLocalizations.of(context).startReading,
                                 ),
                               ),
-                              IconButton(
-                                tooltip: selectionMode
-                                    ? AppLocalizations.of(context).doneSelecting
-                                    : AppLocalizations.of(context).selectBooks,
-                                onPressed: () =>
-                                    onSelectionModeChanged(!selectionMode),
-                                icon: Icon(
-                                  selectionMode ? Icons.close : Icons.checklist,
-                                ),
+                              PublicationBrowserControls(
+                                sourceFilter: sourceFilter,
+                                formatFilter: formatFilter,
+                                sort: sort,
+                                sortDescending: descending,
+                                viewMode: viewMode,
+                                selectionMode: selectionMode,
+                                onSourceFilterChanged: onSourceFilterChanged,
+                                onFormatFilterChanged: onFormatFilterChanged,
+                                onSortChanged: onSortChanged,
+                                onSortDescendingChanged: onDescendingChanged,
+                                onViewModeChanged: onViewModeChanged,
+                                onSelectionModeChanged: onSelectionModeChanged,
                               ),
                               if (selectionMode)
                                 TextButton(
@@ -632,56 +651,6 @@ class _CollectionDetailView extends ConsumerWidget {
                                         },
                                   icon: const Icon(Icons.remove_circle_outline),
                                 ),
-                              PopupMenuButton<_CollectionSort>(
-                                tooltip: AppLocalizations.of(context).sortBooks,
-                                initialValue: sort,
-                                onSelected: onSortChanged,
-                                itemBuilder: (context) => [
-                                  PopupMenuItem(
-                                    value: _CollectionSort.title,
-                                    child: Text(
-                                      AppLocalizations.of(context).sortTitle,
-                                    ),
-                                  ),
-                                  PopupMenuItem(
-                                    value: _CollectionSort.author,
-                                    child: Text(
-                                      AppLocalizations.of(context).sortAuthor,
-                                    ),
-                                  ),
-                                  PopupMenuItem(
-                                    value: _CollectionSort.added,
-                                    child: Text(
-                                      AppLocalizations.of(context).sortAdded,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                              IconButton(
-                                tooltip: descending
-                                    ? AppLocalizations.of(context).ascending
-                                    : AppLocalizations.of(context).descending,
-                                onPressed: () =>
-                                    onDescendingChanged(!descending),
-                                icon: Icon(
-                                  descending ? Icons.south : Icons.north,
-                                ),
-                              ),
-                              IconButton(
-                                tooltip: viewMode == _CollectionViewMode.cards
-                                    ? AppLocalizations.of(context).showList
-                                    : AppLocalizations.of(context).showCards,
-                                onPressed: () => onViewModeChanged(
-                                  viewMode == _CollectionViewMode.cards
-                                      ? _CollectionViewMode.list
-                                      : _CollectionViewMode.cards,
-                                ),
-                                icon: Icon(
-                                  viewMode == _CollectionViewMode.cards
-                                      ? Icons.view_list_outlined
-                                      : Icons.grid_view_outlined,
-                                ),
-                              ),
                               IconButton(
                                 tooltip: AppLocalizations.of(context).addBooks,
                                 onPressed: () => _showMembershipEditor(
@@ -689,7 +658,7 @@ class _CollectionDetailView extends ConsumerWidget {
                                   ref,
                                   collection,
                                   allPublications,
-                                  books.map((book) => book.id).toSet(),
+                                  memberIds,
                                 ),
                                 icon: const Icon(Icons.library_add_outlined),
                               ),
@@ -704,91 +673,33 @@ class _CollectionDetailView extends ConsumerWidget {
             ],
           ),
         ),
-        SliverLayoutBuilder(
-          builder: (context, constraints) {
-            final horizontal = pageHorizontalPadding(context);
-            final spacing = horizontal;
-            final columns =
-                ((constraints.crossAxisExtent - horizontal * 2 + spacing) /
-                        (150 + spacing))
-                    .floor()
-                    .clamp(2, 12);
-            final tileWidth =
-                (constraints.crossAxisExtent -
-                    horizontal * 2 -
-                    spacing * (columns - 1)) /
-                columns;
-            return SliverPadding(
-              padding: EdgeInsets.fromLTRB(horizontal, 24, horizontal, 36),
-              sliver: books.isEmpty
-                  ? SliverFillRemaining(
-                      hasScrollBody: false,
-                      child: _EmptyCollectionDetail(
-                        onAdd: () => _showMembershipEditor(
-                          context,
-                          ref,
-                          collection,
-                          allPublications,
-                          const {},
-                        ),
-                      ),
-                    )
-                  : viewMode == _CollectionViewMode.cards && !selectionMode
-                  ? SliverGrid(
-                      delegate: SliverChildBuilderDelegate(
-                        (context, index) => _BookCard(book: books[index]),
-                        childCount: books.length,
-                      ),
-                      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                        crossAxisCount: columns,
-                        mainAxisExtent: tileWidth / (3 / 4) + 72,
-                        mainAxisSpacing: spacing,
-                        crossAxisSpacing: spacing,
-                      ),
-                    )
-                  : SliverList.separated(
-                      itemCount: books.length,
-                      itemBuilder: (context, index) {
-                        final book = books[index];
-                        return ListTile(
-                          contentPadding: EdgeInsets.zero,
-                          leading: selectionMode
-                              ? Checkbox(
-                                  value: selectedIds.contains(book.id),
-                                  onChanged: (_) => onSelectionChanged(book.id),
-                                )
-                              : SizedBox(
-                                  width: 36,
-                                  height: 52,
-                                  child: PublicationCover(publication: book),
-                                ),
-                          title: Text(book.title),
-                          subtitle: Text(
-                            book.authors.isEmpty
-                                ? _formatName(context, book.format)
-                                : book.authors.join(', '),
-                          ),
-                          trailing: IconButton(
-                            tooltip: AppLocalizations.of(context)
-                                .removeFromCollection,
-                            icon: const Icon(Icons.remove_circle_outline),
-                            onPressed: () => ref
-                                .read(bookCollectionRepositoryProvider)
-                                .removePublication(collection.id, book.id),
-                          ),
-                          onTap: selectionMode
-                              ? () => onSelectionChanged(book.id)
-                              : _isReadable(book)
-                              ? () => _openPublication(context, book)
-                              : null,
-                        );
-                      },
-                      separatorBuilder: (context, index) =>
-                          const Divider(height: 1),
+        if (books.isEmpty)
+          SliverFillRemaining(
+            hasScrollBody: false,
+            child: memberIds.isEmpty
+                ? _EmptyCollectionDetail(
+                    onAdd: () => _showMembershipEditor(
+                      context,
+                      ref,
+                      collection,
+                      allPublications,
+                      memberIds,
                     ),
-            );
-          },
-        ),
+                  )
+                : Center(
+                    child: Text(AppLocalizations.of(context).noMatchingBooks),
+                  ),
+          )
+        else
+          PublicationSliver(
+            publications: books,
+            viewMode: viewMode,
+            selectionMode: selectionMode,
+            selectedPublicationIds: selectedIds,
+            onSelectionChanged: onSelectionChanged,
+            onSelectionStarted: onSelectionStarted,
+            collectionId: collection.id,
+          ),
       ],
     );
   }
@@ -857,62 +768,6 @@ class _CollectionDetails extends StatelessWidget {
             ?.copyWith(color: Colors.white70),
       ),
     ],
-  );
-}
-
-class _BookCard extends StatelessWidget {
-  const _BookCard({required this.book});
-
-  final Publication book;
-
-  @override
-  Widget build(BuildContext context) => Card(
-    key: Key('collection-book-${book.id}'),
-    color: Colors.transparent,
-    elevation: 0,
-    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(5)),
-    clipBehavior: Clip.antiAlias,
-    child: InkWell(
-      onTap: _isReadable(book) ? () => _openPublication(context, book) : null,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          AspectRatio(
-            aspectRatio: 3 / 4,
-            child: PublicationCover(
-              publication: book,
-              borderRadius: BorderRadius.circular(5),
-            ),
-          ),
-          Padding(
-            padding: const EdgeInsets.symmetric(vertical: 12),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  book.title,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: Theme.of(context).textTheme.bodyMedium
-                      ?.copyWith(fontWeight: FontWeight.w500),
-                ),
-                const SizedBox(height: 3),
-                Text(
-                  book.authors.isEmpty
-                      ? _formatName(context, book.format)
-                      : book.authors.join(', '),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                    color: Theme.of(context).colorScheme.onSurfaceVariant,
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ],
-      ),
-    ),
   );
 }
 

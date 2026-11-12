@@ -2161,6 +2161,7 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Unable to load configured Mansou servers. Tap to retry.'**
   String get mansouServersLoadFailed;
+
   /// No description provided for @readerHorizontalScroll.
   ///
   /// In en, this message translates to:
@@ -2184,6 +2185,276 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Reading direction'**
   String get readerReadingDirection;
+
+  /// No description provided for @sourcesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sources'**
+  String get sourcesTitle;
+
+  /// No description provided for @sourceName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get sourceName;
+
+  /// No description provided for @addSource.
+  ///
+  /// In en, this message translates to:
+  /// **'Add source'**
+  String get addSource;
+
+  /// No description provided for @searchTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Search'**
+  String get searchTitle;
+
+  /// No description provided for @searchScope.
+  ///
+  /// In en, this message translates to:
+  /// **'Search scope'**
+  String get searchScope;
+
+  /// No description provided for @searchAllSources.
+  ///
+  /// In en, this message translates to:
+  /// **'Library and all sources'**
+  String get searchAllSources;
+
+  /// No description provided for @searchPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Search titles or authors'**
+  String get searchPrompt;
+
+  /// No description provided for @searchSubmit.
+  ///
+  /// In en, this message translates to:
+  /// **'Search'**
+  String get searchSubmit;
+
+  /// No description provided for @searchStop.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop'**
+  String get searchStop;
+
+  /// No description provided for @searchMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Load more'**
+  String get searchMore;
+
+  /// No description provided for @sourceBrowseOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Browse only'**
+  String get sourceBrowseOnly;
+
+  /// No description provided for @sourceSearchFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'This source could not be loaded. Retry to continue.'**
+  String get sourceSearchFailed;
+
+  /// No description provided for @sourceNoResults.
+  ///
+  /// In en, this message translates to:
+  /// **'No matching publications'**
+  String get sourceNoResults;
+
+  /// No description provided for @sourceAddHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Add local files, an OPDS catalog, or a Mansou server'**
+  String get sourceAddHelp;
+
+  /// No description provided for @sourceLocal.
+  ///
+  /// In en, this message translates to:
+  /// **'Local files'**
+  String get sourceLocal;
+
+  /// No description provided for @sourceManage.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage source'**
+  String get sourceManage;
+
+  /// No description provided for @onlineRead.
+  ///
+  /// In en, this message translates to:
+  /// **'Read online'**
+  String get onlineRead;
+
+  /// No description provided for @addToLibrary.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to library'**
+  String get addToLibrary;
+
+  /// No description provided for @downloadToDevice.
+  ///
+  /// In en, this message translates to:
+  /// **'Download to device'**
+  String get downloadToDevice;
+
+  /// No description provided for @serverDownload.
+  ///
+  /// In en, this message translates to:
+  /// **'Server download'**
+  String get serverDownload;
+
+  /// No description provided for @sourceDownloads.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloads'**
+  String get sourceDownloads;
+
+  /// No description provided for @sourceChapters.
+  ///
+  /// In en, this message translates to:
+  /// **'Chapters'**
+  String get sourceChapters;
+
+  /// No description provided for @sourceOnlineAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Available online'**
+  String get sourceOnlineAvailable;
+
+  /// No description provided for @sourceDownloaded.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloaded'**
+  String get sourceDownloaded;
+
+  /// No description provided for @sourceNotDownloaded.
+  ///
+  /// In en, this message translates to:
+  /// **'Not downloaded'**
+  String get sourceNotDownloaded;
+
+  /// No description provided for @sourceChoose.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose source'**
+  String get sourceChoose;
+
+  /// No description provided for @sourceAllTypes.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get sourceAllTypes;
+
+  /// No description provided for @sourceComics.
+  ///
+  /// In en, this message translates to:
+  /// **'Comics'**
+  String get sourceComics;
+
+  /// No description provided for @sourceBooks.
+  ///
+  /// In en, this message translates to:
+  /// **'Books'**
+  String get sourceBooks;
+
+  /// No description provided for @sourceRemoveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not remove this source. Library items may still reference it.'**
+  String get sourceRemoveFailed;
+
+  /// No description provided for @sourceConnectionTest.
+  ///
+  /// In en, this message translates to:
+  /// **'Test connection'**
+  String get sourceConnectionTest;
+
+  /// No description provided for @sourceCancelSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search stopped. Received results remain available.'**
+  String get sourceCancelSearch;
+
+  /// No description provided for @sourcePending.
+  ///
+  /// In en, this message translates to:
+  /// **'Searching…'**
+  String get sourcePending;
+
+  /// No description provided for @sourceSearchDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Search complete'**
+  String get sourceSearchDone;
+
+  /// No description provided for @sourceOpenLibrary.
+  ///
+  /// In en, this message translates to:
+  /// **'View library item'**
+  String get sourceOpenLibrary;
+
+  /// No description provided for @searchSources.
+  ///
+  /// In en, this message translates to:
+  /// **'Search sources'**
+  String get searchSources;
+
+  /// No description provided for @serverTaskQueued.
+  ///
+  /// In en, this message translates to:
+  /// **'Queued on server'**
+  String get serverTaskQueued;
+
+  /// No description provided for @serverTaskRunning.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloading on server'**
+  String get serverTaskRunning;
+
+  /// No description provided for @serverTaskPaused.
+  ///
+  /// In en, this message translates to:
+  /// **'Server download paused'**
+  String get serverTaskPaused;
+
+  /// No description provided for @serverTaskCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Server download complete'**
+  String get serverTaskCompleted;
+
+  /// No description provided for @serverTaskFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Server download failed'**
+  String get serverTaskFailed;
+
+  /// No description provided for @serverTaskCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Server download cancelled'**
+  String get serverTaskCancelled;
+
+  /// No description provided for @serverTaskPause.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause server download'**
+  String get serverTaskPause;
+
+  /// No description provided for @serverTaskResume.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume server download'**
+  String get serverTaskResume;
+
+  /// No description provided for @serverTaskCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel server download'**
+  String get serverTaskCancel;
 
   /// No description provided for @readingPositionSaveFailed.
   ///

@@ -229,7 +229,13 @@ complete.
   UI acceptance remains pending. Contract references are the Mansou repository's
   `doc/auth.md`, `apps/server/src/routes/downloads.ts`,
   `apps/server/src/routes/novels.ts`, and `packages/contracts/src/openapi.generated.ts`.
-- [ ] Add Mansou source search and server download-task creation.
+- [x] 统一书源导航与实例管理，提供本地导入、OPDS 浏览和 Mansou 内部源入口。
+- [x] 全局搜索覆盖书库、可搜索 OPDS 与 Mansou 漫画/小说，支持独立失败、
+  分页、取消、重试与返回状态恢复。
+- [x] 共用远程作品详情与加入书库操作，支持 Mansou 在线章节阅读、稳定续读、
+  服务端下载任务创建及完成后下载到本机。验证旧书库与本地阅读兼容性。
+- [ ] 对统一书源界面与在线阅读进行真实 OPDS/Mansou 实例、手机和平板真机验收。
+  当前已完成可控 HTTP 契约、失败恢复和 390/800/1280 宽度的明暗主题渲染检查。
 - [ ] Define a stable book-source plugin interface so local libraries and OPDS
   remain first-class sources while new catalogs can be added independently.
 - [ ] Provide source plugin configuration, credential handling, failure states,

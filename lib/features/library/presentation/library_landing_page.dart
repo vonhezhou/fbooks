@@ -1,3 +1,5 @@
+import 'package:fbooks/features/library/presentation/publication_browser_controls.dart';
+import 'package:fbooks/features/library/presentation/publication_list.dart';
 import 'package:fbooks/features/collections/presentation/collection_label.dart';
 import 'package:fbooks/app/providers.dart';
 import 'package:fbooks/app/page_layout.dart';
@@ -7,18 +9,11 @@ import 'package:fbooks/domain/collection/book_collection.dart';
 import 'package:fbooks/domain/library/library_source.dart';
 import 'package:fbooks/domain/publication/publication.dart';
 import 'package:fbooks/domain/publication/publication_id.dart';
-import 'package:fbooks/domain/reading/reading_locator.dart';
-import 'package:fbooks/domain/reading/reading_progress.dart';
 import 'package:fbooks/features/collections/presentation/collections_page.dart';
 import 'package:fbooks/features/collections/presentation/collection_membership_manager.dart';
-import 'package:fbooks/features/library/presentation/publication_details_page.dart';
-import 'package:fbooks/features/library/presentation/publication_card_grid_delegate.dart';
-import 'package:fbooks/features/library/presentation/publication_cover.dart';
 import 'package:fbooks/features/opds/presentation/opds_catalog_page.dart';
-import 'package:fbooks/features/plugins/presentation/plugins_page.dart';
-import 'package:fbooks/features/reader/presentation/comic_reader_page.dart';
-import 'package:fbooks/features/reader/presentation/pdf_reader_page.dart';
-import 'package:fbooks/features/reader/presentation/flow_reader_page.dart';
+import 'package:fbooks/features/sources/presentation/sources_page.dart';
+import 'package:fbooks/features/search/presentation/search_page.dart';
 import 'package:fbooks/features/settings/presentation/settings_page.dart';
 import 'package:fbooks/l10n/app_localizations.dart';
 import 'package:fbooks/gen/assets.gen.dart';
@@ -26,69 +21,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:window_manager/window_manager.dart';
 
-enum _AppSection { library, collections, plugins, settings }
-
-enum _LibrarySourceFilter {
-  all,
-  local,
-  opds,
-  mansou;
-
-  String label(AppLocalizations l10n) => switch (this) {
-    all => l10n.allSources,
-    local => l10n.localSource,
-    opds => l10n.opdsSource,
-    mansou => 'Mansou',
-  };
-}
-
-enum _LibraryFormatFilter {
-  all,
-  comic,
-  ebook,
-  epub,
-  pdf,
-  text;
-
-  String label(AppLocalizations l10n) => switch (this) {
-    all => l10n.allFormats,
-    comic => l10n.comicFormat,
-    ebook => l10n.ebookFormat,
-    epub => l10n.epubFormat,
-    pdf => 'PDF',
-    text => l10n.textFormat,
-  };
-}
-
-enum _LibrarySort {
-  title,
-  author,
-  lastRead,
-  added;
-
-  String label(AppLocalizations l10n) => switch (this) {
-    title => l10n.sortTitle,
-    author => l10n.sortAuthor,
-    lastRead => l10n.lastOpened,
-    added => l10n.sortAdded,
-  };
-}
-
-enum _LibraryViewMode { cards, list }
-
-const _libraryCoverAspectRatio = 3 / 4;
-const _publicationCardFooterExtent = 95.0;
-
-enum _PublicationAction {
-  open,
-  details,
-  favorite,
-  readLater,
-  finished,
-  collection,
-  repair,
-  delete,
-}
+enum _AppSection { library, search, collections, sources, settings }
 
 class LibraryLandingPage extends ConsumerStatefulWidget {
   const LibraryLandingPage({super.key});
@@ -100,12 +33,15 @@ class LibraryLandingPage extends ConsumerStatefulWidget {
 class _LibraryLandingPageState extends ConsumerState<LibraryLandingPage> {
   bool _isImporting = false;
   var _section = _AppSection.library;
+  final _visited = <_AppSection>{_AppSection.library};
   var _query = '';
-  var _sourceFilter = _LibrarySourceFilter.all;
-  var _formatFilter = _LibraryFormatFilter.all;
-  var _sort = _LibrarySort.title;
+  var _sourceFilter = PublicationSourceFilter.all;
+  String? _sourceId;
+  final _sectionStackKey = GlobalKey();
+  var _formatFilter = PublicationFormatFilter.all;
+  var _sort = PublicationSort.title;
   var _sortDescending = false;
-  var _viewMode = _LibraryViewMode.cards;
+  var _viewMode = PublicationViewMode.cards;
   var _selectionMode = false;
   final _selectedPublicationIds = <PublicationId>{};
   BookCollection? _selectedCollection;
@@ -123,11 +59,21 @@ class _LibraryLandingPageState extends ConsumerState<LibraryLandingPage> {
           publications: _filterPublications(items),
           query: _query,
           sourceFilter: _sourceFilter,
+          sourceId: _sourceId,
+          availableSources: {
+            for (final item in items) item.source.id: item.source,
+          }.values.toList(),
+          onSourceIdChanged: (value) => setState(() {
+            _sourceId = value;
+            _sourceFilter = PublicationSourceFilter.all;
+          }),
           formatFilter: _formatFilter,
           sort: _sort,
           onQueryChanged: (value) => setState(() => _query = value),
-          onSourceFilterChanged: (value) =>
-              setState(() => _sourceFilter = value),
+          onSourceFilterChanged: (value) => setState(() {
+            _sourceFilter = value;
+            _sourceId = null;
+          }),
           onFormatFilterChanged: (value) =>
               setState(() => _formatFilter = value),
           onSortChanged: (value) => setState(() => _sort = value),
@@ -176,8 +122,18 @@ class _LibraryLandingPageState extends ConsumerState<LibraryLandingPage> {
       ),
       loading: () => const Center(child: CircularProgressIndicator()),
     );
-    final body = switch (_section) {
-      _AppSection.library => libraryBody,
+    _visited.add(_section);
+    Widget sectionBody(_AppSection section) => switch (section) {
+      _AppSection.library =>
+        MediaQuery.sizeOf(context).width >= 1200
+            ? _DesktopLibraryPage(
+                body: libraryBody,
+                onConnectOpds: _connectOpdsCatalog,
+                onBrowseOpds: _showOpdsCatalogs,
+                onImport: _isImporting ? null : _importLocalPublications,
+              )
+            : libraryBody,
+      _AppSection.search => const SearchPage(),
       _AppSection.collections =>
         _selectedCollection == null
             ? CollectionsPage(onCollectionSelected: _openCollection)
@@ -186,18 +142,29 @@ class _LibraryLandingPageState extends ConsumerState<LibraryLandingPage> {
                 collection: _selectedCollection!,
                 showAppBar: false,
               ),
-      _AppSection.plugins => PluginsPage(
+      _AppSection.sources => SourcesPage(
         isImporting: _isImporting,
         onImport: _importLocalPublications,
-        onShowLocalLibrary: () => setState(() {
+        onLocalLibrary: () => setState(() {
           _section = _AppSection.library;
-          _sourceFilter = _LibrarySourceFilter.local;
-          _formatFilter = _LibraryFormatFilter.all;
+          _sourceFilter = PublicationSourceFilter.local;
+          _sourceId = null;
+          _formatFilter = PublicationFormatFilter.all;
           _query = '';
         }),
       ),
       _AppSection.settings => const SettingsPage(),
     };
+    final body = IndexedStack(
+      key: _sectionStackKey,
+      index: _section.index,
+      children: [
+        for (final section in _AppSection.values)
+          _visited.contains(section)
+              ? sectionBody(section)
+              : const SizedBox.shrink(),
+      ],
+    );
     final collection = _section == _AppSection.collections
         ? _selectedCollection
         : null;
@@ -207,15 +174,6 @@ class _LibraryLandingPageState extends ConsumerState<LibraryLandingPage> {
             leading: BackButton(onPressed: _showCollectionsOverview),
             title: Text(collectionLabel(context, collection)),
           );
-    final desktopBody = switch (_section) {
-      _AppSection.library => _DesktopLibraryPage(
-        body: libraryBody,
-        onConnectOpds: _connectOpdsCatalog,
-        onBrowseOpds: _showOpdsCatalogs,
-        onImport: _isImporting ? null : _importLocalPublications,
-      ),
-      _ => body,
-    };
     return LayoutBuilder(
       builder: (context, constraints) {
         final sidebarCollapsed =
@@ -271,12 +229,16 @@ class _LibraryLandingPageState extends ConsumerState<LibraryLandingPage> {
                         label: AppLocalizations.of(context).library,
                       ),
                       NavigationDestination(
-                        icon: Icon(Icons.collections_bookmark_outlined),
+                        icon: Icon(Icons.search),
+                        label: AppLocalizations.of(context).searchTitle,
+                      ),
+                      NavigationDestination(
+                        icon: Icon(Icons.format_list_bulleted_rounded),
                         label: AppLocalizations.of(context).collections,
                       ),
                       NavigationDestination(
-                        icon: Icon(Icons.extension_outlined),
-                        label: AppLocalizations.of(context).plugins,
+                        icon: Icon(Icons.source_outlined),
+                        label: AppLocalizations.of(context).sourcesTitle,
                       ),
                       NavigationDestination(
                         icon: Icon(Icons.settings_outlined),
@@ -314,7 +276,7 @@ class _LibraryLandingPageState extends ConsumerState<LibraryLandingPage> {
                       child: Material(
                         key: const Key('primary-content-surface'),
                         color: colorScheme.surface,
-                        child: desktopBody,
+                        child: body,
                       ),
                     ),
                   ],
@@ -382,65 +344,17 @@ class _LibraryLandingPageState extends ConsumerState<LibraryLandingPage> {
     }
   }
 
-  List<Publication> _filterPublications(List<Publication> publications) {
-    final normalizedQuery = _query.trim().toLowerCase();
-    final filtered = publications.where((publication) {
-      final matchesQuery =
-          normalizedQuery.isEmpty ||
-          publication.title.toLowerCase().contains(normalizedQuery) ||
-          publication.authors.any(
-            (author) => author.toLowerCase().contains(normalizedQuery),
-          );
-      final matchesSource = switch (_sourceFilter) {
-        _LibrarySourceFilter.all => true,
-        _LibrarySourceFilter.local =>
-          publication.source.kind == LibrarySourceKind.local,
-        _LibrarySourceFilter.opds =>
-          publication.source.kind == LibrarySourceKind.opds,
-        _LibrarySourceFilter.mansou =>
-          publication.source.kind == LibrarySourceKind.mansou,
-      };
-      final matchesFormat = switch (_formatFilter) {
-        _LibraryFormatFilter.all => true,
-        _LibraryFormatFilter.comic =>
-          publication.format == PublicationFormat.comicArchive ||
-              publication.format == PublicationFormat.comicDirectory,
-        _LibraryFormatFilter.ebook =>
-          publication.format == PublicationFormat.epub ||
-              publication.format == PublicationFormat.pdf ||
-              publication.format == PublicationFormat.text,
-        _LibraryFormatFilter.epub =>
-          publication.format == PublicationFormat.epub,
-        _LibraryFormatFilter.pdf => publication.format == PublicationFormat.pdf,
-        _LibraryFormatFilter.text =>
-          publication.format == PublicationFormat.text,
-      };
-      return matchesQuery && matchesSource && matchesFormat;
-    }).toList();
-    int compareText(String left, String right) =>
-        left.toLowerCase().compareTo(right.toLowerCase());
-    int compareDate(DateTime? left, DateTime? right) {
-      if (left == null && right == null) return 0;
-      if (left == null) return 1;
-      if (right == null) return -1;
-      return left.compareTo(right);
-    }
-
-    filtered.sort((left, right) {
-      final result = switch (_sort) {
-        _LibrarySort.title => compareText(left.title, right.title),
-        _LibrarySort.author => compareText(
-          left.authors.isEmpty ? '' : left.authors.first,
-          right.authors.isEmpty ? '' : right.authors.first,
+  List<Publication> _filterPublications(List<Publication> publications) =>
+      filterPublications(
+        publications.where(
+          (book) => _sourceId == null || book.source.id == _sourceId,
         ),
-        _LibrarySort.lastRead => compareDate(left.lastReadAt, right.lastReadAt),
-        _LibrarySort.added => compareDate(left.addedAt, right.addedAt),
-      };
-      final ordered = _sortDescending ? -result : result;
-      return ordered != 0 ? ordered : compareText(left.title, right.title);
-    });
-    return filtered;
-  }
+        query: _query,
+        sourceFilter: _sourceFilter,
+        formatFilter: _formatFilter,
+        sort: _sort,
+        sortDescending: _sortDescending,
+      );
 
   Widget _addBooksButton() => FloatingActionButton(
     tooltip: AppLocalizations.of(context).addBooks,
@@ -472,8 +386,9 @@ class _LibraryLandingPageState extends ConsumerState<LibraryLandingPage> {
 
   String _sectionLabel(BuildContext context) => switch (_section) {
     _AppSection.library => AppLocalizations.of(context).appTitle,
+    _AppSection.search => AppLocalizations.of(context).searchTitle,
     _AppSection.collections => AppLocalizations.of(context).collections,
-    _AppSection.plugins => AppLocalizations.of(context).plugins,
+    _AppSection.sources => AppLocalizations.of(context).sourcesTitle,
     _AppSection.settings => AppLocalizations.of(context).settings,
   };
 
@@ -639,11 +554,18 @@ class _DesktopSidebar extends ConsumerWidget {
                       selected: section == _AppSection.library,
                       onTap: () => onSelected(_AppSection.library),
                     ),
+                    _SidebarItem(
+                      iconOnly: collapsed,
+                      icon: Icons.search,
+                      label: AppLocalizations.of(context).searchTitle,
+                      selected: section == _AppSection.search,
+                      onTap: () => onSelected(_AppSection.search),
+                    ),
                     if (collapsed)
                       _SidebarItem(
                         key: const Key('collapsed-collections-entry'),
                         iconOnly: true,
-                        icon: Icons.collections_bookmark_outlined,
+                        icon: Icons.format_list_bulleted_rounded,
                         label: AppLocalizations.of(context).collections,
                         selected: section == _AppSection.collections,
                         onTap: onCollectionsOverviewSelected,
@@ -668,10 +590,10 @@ class _DesktopSidebar extends ConsumerWidget {
                   children: [
                     _SidebarItem(
                       iconOnly: collapsed,
-                      icon: Icons.extension_outlined,
-                      label: AppLocalizations.of(context).plugins,
-                      selected: section == _AppSection.plugins,
-                      onTap: () => onSelected(_AppSection.plugins),
+                      icon: Icons.source_outlined,
+                      label: AppLocalizations.of(context).sourcesTitle,
+                      selected: section == _AppSection.sources,
+                      onTap: () => onSelected(_AppSection.sources),
                     ),
                     _SidebarItem(
                       iconOnly: collapsed,
@@ -775,7 +697,7 @@ class _CollectionsSidebarGroup extends StatelessWidget {
   Widget build(BuildContext context) => Column(
     children: [
       _SidebarItem(
-        icon: Icons.collections_bookmark_outlined,
+        icon: Icons.format_list_bulleted_rounded,
         label: AppLocalizations.of(context).collections,
         selected: selected,
         onTap: onOverviewSelected,
@@ -1096,6 +1018,9 @@ class _LibraryContent extends StatelessWidget {
     required this.publications,
     required this.query,
     required this.sourceFilter,
+    required this.sourceId,
+    required this.availableSources,
+    required this.onSourceIdChanged,
     required this.formatFilter,
     required this.sort,
     required this.onQueryChanged,
@@ -1119,17 +1044,20 @@ class _LibraryContent extends StatelessWidget {
   final bool isLibraryEmpty;
   final List<Publication> publications;
   final String query;
-  final _LibrarySourceFilter sourceFilter;
-  final _LibraryFormatFilter formatFilter;
-  final _LibrarySort sort;
+  final PublicationSourceFilter sourceFilter;
+  final String? sourceId;
+  final List<LibrarySource> availableSources;
+  final ValueChanged<String?> onSourceIdChanged;
+  final PublicationFormatFilter formatFilter;
+  final PublicationSort sort;
   final ValueChanged<String> onQueryChanged;
-  final ValueChanged<_LibrarySourceFilter> onSourceFilterChanged;
-  final ValueChanged<_LibraryFormatFilter> onFormatFilterChanged;
-  final ValueChanged<_LibrarySort> onSortChanged;
+  final ValueChanged<PublicationSourceFilter> onSourceFilterChanged;
+  final ValueChanged<PublicationFormatFilter> onFormatFilterChanged;
+  final ValueChanged<PublicationSort> onSortChanged;
   final bool sortDescending;
   final ValueChanged<bool> onSortDescendingChanged;
-  final _LibraryViewMode viewMode;
-  final ValueChanged<_LibraryViewMode> onViewModeChanged;
+  final PublicationViewMode viewMode;
+  final ValueChanged<PublicationViewMode> onViewModeChanged;
   final bool selectionMode;
   final Set<PublicationId> selectedPublicationIds;
   final ValueChanged<bool> onSelectionModeChanged;
@@ -1154,6 +1082,9 @@ class _LibraryContent extends StatelessWidget {
         _LibraryFilterBar(
           query: query,
           sourceFilter: sourceFilter,
+          sourceId: sourceId,
+          availableSources: availableSources,
+          onSourceIdChanged: onSourceIdChanged,
           formatFilter: formatFilter,
           sort: sort,
           onQueryChanged: onQueryChanged,
@@ -1171,13 +1102,17 @@ class _LibraryContent extends StatelessWidget {
             ? const _EmptyLibraryView()
             : publications.isEmpty
             ? const _NoSearchResults()
-            : _PublicationList(
-                publications: publications,
-                viewMode: viewMode,
-                selectionMode: selectionMode,
-                selectedPublicationIds: selectedPublicationIds,
-                onSelectionChanged: onSelectionChanged,
-                onSelectionStarted: onSelectionStarted,
+            : CustomScrollView(
+                slivers: [
+                  PublicationSliver(
+                    publications: publications,
+                    viewMode: viewMode,
+                    selectionMode: selectionMode,
+                    selectedPublicationIds: selectedPublicationIds,
+                    onSelectionChanged: onSelectionChanged,
+                    onSelectionStarted: onSelectionStarted,
+                  ),
+                ],
               ),
       ),
     ],
@@ -1188,6 +1123,9 @@ class _LibraryFilterBar extends StatelessWidget {
   const _LibraryFilterBar({
     required this.query,
     required this.sourceFilter,
+    required this.sourceId,
+    required this.availableSources,
+    required this.onSourceIdChanged,
     required this.formatFilter,
     required this.sort,
     required this.onQueryChanged,
@@ -1202,17 +1140,20 @@ class _LibraryFilterBar extends StatelessWidget {
   });
 
   final String query;
-  final _LibrarySourceFilter sourceFilter;
-  final _LibraryFormatFilter formatFilter;
-  final _LibrarySort sort;
+  final PublicationSourceFilter sourceFilter;
+  final String? sourceId;
+  final List<LibrarySource> availableSources;
+  final ValueChanged<String?> onSourceIdChanged;
+  final PublicationFormatFilter formatFilter;
+  final PublicationSort sort;
   final ValueChanged<String> onQueryChanged;
-  final ValueChanged<_LibrarySourceFilter> onSourceFilterChanged;
-  final ValueChanged<_LibraryFormatFilter> onFormatFilterChanged;
-  final ValueChanged<_LibrarySort> onSortChanged;
+  final ValueChanged<PublicationSourceFilter> onSourceFilterChanged;
+  final ValueChanged<PublicationFormatFilter> onFormatFilterChanged;
+  final ValueChanged<PublicationSort> onSortChanged;
   final bool sortDescending;
   final ValueChanged<bool> onSortDescendingChanged;
-  final _LibraryViewMode viewMode;
-  final ValueChanged<_LibraryViewMode> onViewModeChanged;
+  final PublicationViewMode viewMode;
+  final ValueChanged<PublicationViewMode> onViewModeChanged;
   final ValueChanged<bool> onSelectionModeChanged;
 
   @override
@@ -1222,8 +1163,8 @@ class _LibraryFilterBar extends StatelessWidget {
     final horizontal = pageHorizontalPadding(context);
     final l10n = AppLocalizations.of(context);
     final tabIndex = switch (formatFilter) {
-      _LibraryFormatFilter.all => 0,
-      _LibraryFormatFilter.comic => 1,
+      PublicationFormatFilter.all => 0,
+      PublicationFormatFilter.comic => 1,
       _ => 2,
     };
     return Column(
@@ -1255,99 +1196,21 @@ class _LibraryFilterBar extends StatelessWidget {
                         ),
                 ),
               );
-              final controls = Wrap(
-                spacing: 8,
-                runSpacing: 8,
-                children: [
-                  MenuAnchor(
-                    menuChildren: [
-                      SubmenuButton(
-                        menuChildren: [
-                          for (final value in _LibrarySourceFilter.values)
-                            RadioMenuButton(
-                              value: value,
-                              groupValue: sourceFilter,
-                              onChanged: (value) =>
-                                  onSourceFilterChanged(value!),
-                              child: Text(
-                                value.label(AppLocalizations.of(context)),
-                              ),
-                            ),
-                        ],
-                        child: Text(AppLocalizations.of(context).sourceLabel),
-                      ),
-                      SubmenuButton(
-                        menuChildren: [
-                          for (final value in _LibraryFormatFilter.values)
-                            RadioMenuButton(
-                              value: value,
-                              groupValue: formatFilter,
-                              onChanged: (value) =>
-                                  onFormatFilterChanged(value!),
-                              child: Text(
-                                value.label(AppLocalizations.of(context)),
-                              ),
-                            ),
-                        ],
-                        child: Text(AppLocalizations.of(context).formatLabel),
-                      ),
-                      const Divider(),
-                      SubmenuButton(
-                        menuChildren: [
-                          for (final value in _LibrarySort.values)
-                            RadioMenuButton(
-                              value: value,
-                              groupValue: sort,
-                              onChanged: (value) => onSortChanged(value!),
-                              child: Text(
-                                value.label(AppLocalizations.of(context)),
-                              ),
-                            ),
-                        ],
-                        child: Text(AppLocalizations.of(context).sortBy),
-                      ),
-                      RadioMenuButton(
-                        value: false,
-                        groupValue: sortDescending,
-                        onChanged: (value) => onSortDescendingChanged(value!),
-                        child: Text(AppLocalizations.of(context).ascending),
-                      ),
-                      RadioMenuButton(
-                        value: true,
-                        groupValue: sortDescending,
-                        onChanged: (value) => onSortDescendingChanged(value!),
-                        child: Text(AppLocalizations.of(context).descending),
-                      ),
-                    ],
-                    builder: (context, controller, child) => IconButton(
-                      tooltip: AppLocalizations.of(context).filterAndSort,
-                      onPressed: () => controller.isOpen
-                          ? controller.close()
-                          : controller.open(),
-                      icon: const Icon(Icons.tune),
-                    ),
-                  ),
-                  IconButton(
-                    tooltip: viewMode == _LibraryViewMode.cards
-                        ? AppLocalizations.of(context).showList
-                        : AppLocalizations.of(context).showCards,
-                    onPressed: () => onViewModeChanged(
-                      viewMode == _LibraryViewMode.cards
-                          ? _LibraryViewMode.list
-                          : _LibraryViewMode.cards,
-                    ),
-                    icon: Icon(
-                      viewMode == _LibraryViewMode.cards
-                          ? Icons.view_list_outlined
-                          : Icons.grid_view_outlined,
-                    ),
-                  ),
-                  IconButton(
-                    tooltip: AppLocalizations.of(context).selectBooks,
-                    onPressed: () => onSelectionModeChanged(true),
-                    icon: const Icon(Icons.checklist),
-                  ),
-                ],
+              final controls = PublicationBrowserControls(
+                sourceFilter: sourceFilter,
+                selectedSourceId: sourceId,
+                availableSources: availableSources,
+                onSourceIdChanged: onSourceIdChanged,
+                formatFilter: formatFilter,
+                sort: sort,
+                sortDescending: sortDescending,
+                viewMode: viewMode,
+                onSourceFilterChanged: onSourceFilterChanged,
+                onFormatFilterChanged: onFormatFilterChanged,
+                onSortChanged: onSortChanged,
+                onSortDescendingChanged: onSortDescendingChanged,
+                onViewModeChanged: onViewModeChanged,
+                onSelectionModeChanged: onSelectionModeChanged,
               );
               return Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -1382,9 +1245,9 @@ class _LibraryFilterBar extends StatelessWidget {
                             ),
                             onTap: (index) => onFormatFilterChanged(
                               [
-                                _LibraryFormatFilter.all,
-                                _LibraryFormatFilter.comic,
-                                _LibraryFormatFilter.ebook,
+                                PublicationFormatFilter.all,
+                                PublicationFormatFilter.comic,
+                                PublicationFormatFilter.ebook,
                               ][index],
                             ),
                             tabs: [
@@ -1481,616 +1344,6 @@ class _LibrarySelectionBar extends ConsumerWidget {
           ),
         ],
       ),
-    );
-  }
-}
-
-class _PublicationList extends ConsumerWidget {
-  const _PublicationList({
-    required this.publications,
-    required this.viewMode,
-    required this.selectionMode,
-    required this.selectedPublicationIds,
-    required this.onSelectionChanged,
-    required this.onSelectionStarted,
-  });
-
-  final List<Publication> publications;
-  final _LibraryViewMode viewMode;
-  final bool selectionMode;
-  final Set<PublicationId> selectedPublicationIds;
-  final ValueChanged<PublicationId> onSelectionChanged;
-  final ValueChanged<PublicationId> onSelectionStarted;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        if (viewMode == _LibraryViewMode.cards) {
-          final windowWidth = MediaQuery.sizeOf(context).width;
-          final mobile = windowWidth < 1200;
-          final spacing = pageHorizontalPadding(context);
-          return Padding(
-            padding: EdgeInsets.symmetric(horizontal: spacing),
-            child: GridView.builder(
-              key: const Key('library-publication-grid'),
-              padding: const EdgeInsets.only(top: 24, bottom: 96),
-              gridDelegate: PublicationCardGridDelegate(
-                crossAxisCount:
-                    ((constraints.maxWidth - spacing) / (150 + spacing))
-                        .floor()
-                        .clamp(2, 12),
-                coverAspectRatio: _libraryCoverAspectRatio,
-                footerExtent: mobile ? 90 : _publicationCardFooterExtent,
-                mainAxisSpacing: spacing,
-                crossAxisSpacing: spacing,
-              ),
-              itemCount: publications.length,
-              itemBuilder: (context, index) => _PublicationCard(
-                publication: publications[index],
-                progress: ref
-                    .watch(readingProgressProvider(publications[index].id))
-                    .asData
-                    ?.value,
-                onTap: () =>
-                    _openPublication(context, ref, publications[index]),
-                onDetails: () =>
-                    _showPublicationDetails(context, publications[index]),
-                formatLabel: _formatLabel(publications[index].format),
-                selected: selectedPublicationIds.contains(
-                  publications[index].id,
-                ),
-                selectionMode: selectionMode,
-                onSelected: () => onSelectionChanged(publications[index].id),
-                onLongPress: () => onSelectionStarted(publications[index].id),
-                onSecondaryTapUp: (details) => _showPublicationActionMenu(
-                  context: context,
-                  ref: ref,
-                  publication: publications[index],
-                  onOpen: () =>
-                      _openPublication(context, ref, publications[index]),
-                  onDetails: () =>
-                      _showPublicationDetails(context, publications[index]),
-                  position: _menuPosition(context, details.globalPosition),
-                ),
-              ),
-            ),
-          );
-        }
-        return ListView.separated(
-          padding: EdgeInsets.symmetric(
-            horizontal: pageHorizontalPadding(context),
-            vertical: 8,
-          ),
-          itemCount: publications.length,
-          itemBuilder: (context, index) {
-            final publication = publications[index];
-            final progress = ref.watch(readingProgressProvider(publication.id));
-            return GestureDetector(
-              behavior: HitTestBehavior.opaque,
-              onLongPress: () => onSelectionStarted(publication.id),
-              onSecondaryTapUp: (details) => _showPublicationActionMenu(
-                context: context,
-                ref: ref,
-                publication: publication,
-                onOpen: () => _openPublication(context, ref, publication),
-                onDetails: () => _showPublicationDetails(context, publication),
-                position: _menuPosition(context, details.globalPosition),
-              ),
-              child: ListTile(
-                contentPadding: EdgeInsets.zero,
-                leading: selectionMode
-                    ? Checkbox(
-                        value: selectedPublicationIds.contains(publication.id),
-                        onChanged: (_) => onSelectionChanged(publication.id),
-                      )
-                    : SizedBox(
-                        width: 36,
-                        height: 52,
-                        child: PublicationCover(publication: publication),
-                      ),
-                title: Text(publication.title),
-                subtitle: _PublicationSubtitle(
-                  publication: publication,
-                  progress: progress.asData?.value,
-                ),
-                trailing: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Text(_formatLabel(publication.format)),
-                    _PublicationActionsButton(
-                      publication: publication,
-                      onOpen: () => _openPublication(context, ref, publication),
-                      onDetails: () =>
-                          _showPublicationDetails(context, publication),
-                    ),
-                  ],
-                ),
-                onTap: selectionMode
-                    ? () => onSelectionChanged(publication.id)
-                    : () => _openPublication(context, ref, publication),
-              ),
-            );
-          },
-          separatorBuilder: (context, index) => const Divider(height: 1),
-        );
-      },
-    );
-  }
-
-  void _openPublication(
-    BuildContext context,
-    WidgetRef ref,
-    Publication publication,
-  ) {
-    switch (publication.format) {
-      case PublicationFormat.comicArchive:
-        _openReader(
-          context,
-          ref,
-          publication.id,
-          MaterialPageRoute<void>(
-            builder: (context) => ComicReaderPage(
-              publicationId: publication.id,
-              title: publication.title,
-            ),
-          ),
-        );
-        return;
-      case PublicationFormat.epub || PublicationFormat.text:
-        _openReader(
-          context,
-          ref,
-          publication.id,
-          MaterialPageRoute<void>(
-            builder: (context) => FlowReaderPage(
-              publicationId: publication.id,
-              title: publication.title,
-            ),
-          ),
-        );
-        return;
-      case PublicationFormat.pdf:
-        _openReader(
-          context,
-          ref,
-          publication.id,
-          MaterialPageRoute<void>(
-            builder: (context) => PdfReaderPage(
-              publicationId: publication.id,
-              title: publication.title,
-            ),
-          ),
-        );
-        return;
-      default:
-        return;
-    }
-  }
-
-  Future<void> _openReader(
-    BuildContext context,
-    WidgetRef ref,
-    PublicationId publicationId,
-    Route<void> route,
-  ) async {
-    await Navigator.of(context).push(route);
-    ref.invalidate(readingProgressProvider(publicationId));
-  }
-
-  void _showPublicationDetails(BuildContext context, Publication publication) {
-    Navigator.of(context).push(
-      MaterialPageRoute<void>(
-        builder: (context) => PublicationDetailsPage(publication: publication),
-      ),
-    );
-  }
-
-  String _formatLabel(PublicationFormat format) {
-    return switch (format) {
-      PublicationFormat.comicArchive => 'CBZ',
-      PublicationFormat.comicDirectory => 'Comic',
-      PublicationFormat.epub => 'EPUB',
-      PublicationFormat.pdf => 'PDF',
-      PublicationFormat.text => 'TXT',
-    };
-  }
-}
-
-class _PublicationCard extends StatelessWidget {
-  const _PublicationCard({
-    required this.publication,
-    required this.progress,
-    required this.onTap,
-    required this.onDetails,
-    required this.formatLabel,
-    required this.selected,
-    required this.selectionMode,
-    required this.onSelected,
-    required this.onLongPress,
-    required this.onSecondaryTapUp,
-  });
-
-  final Publication publication;
-  final ReadingProgress? progress;
-  final VoidCallback onTap;
-  final VoidCallback onDetails;
-  final String formatLabel;
-  final bool selected;
-  final bool selectionMode;
-  final VoidCallback onSelected;
-  final VoidCallback onLongPress;
-  final ValueChanged<TapUpDetails> onSecondaryTapUp;
-
-  @override
-  Widget build(BuildContext context) {
-    final mobile = MediaQuery.sizeOf(context).width < 1200;
-    return Card(
-      key: Key('publication-card-${publication.id}'),
-      elevation: 0,
-      color: selected
-          ? Theme.of(context).colorScheme.primaryContainer
-          : Colors.transparent,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(5)),
-      clipBehavior: Clip.antiAlias,
-      child: Stack(
-        children: [
-          Positioned.fill(
-            child: InkWell(
-              onTap: selectionMode ? onSelected : onTap,
-              onLongPress: onLongPress,
-              onSecondaryTapUp: onSecondaryTapUp,
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  AspectRatio(
-                    aspectRatio: _libraryCoverAspectRatio,
-                    child: PublicationCover(
-                      key: Key('publication-card-cover-${publication.id}'),
-                      publication: publication,
-                      borderRadius: BorderRadius.circular(5),
-                    ),
-                  ),
-                  SizedBox(
-                    height: mobile ? 90 : _publicationCardFooterExtent,
-                    child: Padding(
-                      padding: const EdgeInsets.fromLTRB(0, 10, 0, 18),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          SizedBox(
-                            height: mobile ? 35 : 40,
-                            child: Text(
-                              publication.title,
-                              maxLines: 2,
-                              overflow: TextOverflow.ellipsis,
-                              style: TextStyle(
-                                fontSize: 14,
-                                height: 1.43,
-                                fontWeight: FontWeight.w500,
-                              ),
-                            ),
-                          ),
-                          Expanded(
-                            child: Align(
-                              alignment: Alignment.bottomLeft,
-                              child: Text(
-                                progress == null
-                                    ? formatLabel
-                                    : _resumeLabel(context, progress!),
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                                style: Theme.of(context).textTheme.bodySmall
-                                    ?.copyWith(
-                                      fontSize: 12,
-                                      color: Theme.of(context)
-                                          .colorScheme
-                                          .onSurfaceVariant,
-                                    ),
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-          Positioned(
-            top: 4,
-            right: 4,
-            child: Material(
-              key: Key('publication-details-${publication.id}'),
-              color: Colors.black.withValues(alpha: .5),
-              shape: const CircleBorder(),
-              child: SizedBox.square(
-                dimension: 32,
-                child: _PublicationActionsButton(
-                  publication: publication,
-                  onOpen: onTap,
-                  onDetails: onDetails,
-                  compact: true,
-                ),
-              ),
-            ),
-          ),
-          if (selectionMode)
-            Positioned(
-              left: 4,
-              top: 4,
-              child: IgnorePointer(
-                child: Checkbox(value: selected, onChanged: null),
-              ),
-            ),
-        ],
-      ),
-    );
-  }
-
-  String _resumeLabel(BuildContext context, ReadingProgress progress) =>
-      switch (progress.locator) {
-        ComicPageLocator(:final pageIndex) => AppLocalizations.of(
-          context,
-        ).pageNumber(pageIndex + 1),
-        PdfPageLocator(:final pageNumber) => AppLocalizations.of(
-          context,
-        ).pageNumber(pageNumber),
-        TextOffsetLocator(:final chapterIndex) => AppLocalizations.of(
-          context,
-        ).chapterNumber(chapterIndex + 1),
-        EpubCfiLocator() => AppLocalizations.of(context).continueReading,
-      };
-}
-
-class _PublicationActionsButton extends ConsumerWidget {
-  const _PublicationActionsButton({
-    required this.publication,
-    required this.onOpen,
-    required this.onDetails,
-    this.compact = false,
-  });
-
-  final Publication publication;
-  final VoidCallback onOpen;
-  final VoidCallback onDetails;
-  final bool compact;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) =>
-      PopupMenuButton<_PublicationAction>(
-        tooltip: AppLocalizations.of(context).bookActions,
-        icon: const Icon(Icons.more_vert),
-        iconSize: compact ? 18 : null,
-        style: compact
-            ? IconButton.styleFrom(
-                padding: EdgeInsets.zero,
-                fixedSize: const Size.square(32),
-                minimumSize: const Size.square(32),
-                foregroundColor: Colors.white,
-                tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-              )
-            : null,
-        onSelected: (action) async {
-          await _handlePublicationAction(
-            context: context,
-            ref: ref,
-            publication: publication,
-            onOpen: onOpen,
-            onDetails: onDetails,
-            action: action,
-          );
-        },
-        itemBuilder: (context) =>
-            _publicationActionMenuItems(context, publication),
-      );
-}
-
-RelativeRect _menuPosition(BuildContext context, Offset globalPosition) {
-  final overlay = Overlay.of(context).context.findRenderObject()! as RenderBox;
-  return RelativeRect.fromRect(
-    Rect.fromCircle(center: globalPosition, radius: 1),
-    Offset.zero & overlay.size,
-  );
-}
-
-Future<void> _showPublicationActionMenu({
-  required BuildContext context,
-  required WidgetRef ref,
-  required Publication publication,
-  required VoidCallback onOpen,
-  required VoidCallback onDetails,
-  required RelativeRect position,
-}) async {
-  final action = await showMenu<_PublicationAction>(
-    context: context,
-    position: position,
-    items: _publicationActionMenuItems(context, publication),
-  );
-  if (action == null || !context.mounted) {
-    return;
-  }
-  await _handlePublicationAction(
-    context: context,
-    ref: ref,
-    publication: publication,
-    onOpen: onOpen,
-    onDetails: onDetails,
-    action: action,
-  );
-}
-
-Future<void> _handlePublicationAction({
-  required BuildContext context,
-  required WidgetRef ref,
-  required Publication publication,
-  required VoidCallback onOpen,
-  required VoidCallback onDetails,
-  required _PublicationAction action,
-}) async {
-  if (action == _PublicationAction.open) {
-    onOpen();
-    return;
-  }
-  if (action == _PublicationAction.details) {
-    onDetails();
-    return;
-  }
-  if (action == _PublicationAction.collection) {
-    await showCollectionMembershipManager(context, ref, {publication.id});
-    return;
-  }
-  if (action == _PublicationAction.repair) {
-    await repairLocalPublication(
-      context,
-      ref,
-      publication,
-      closePageOnSuccess: false,
-    );
-    return;
-  }
-  if (action == _PublicationAction.delete) {
-    await confirmPublicationRemoval(
-      context,
-      ref,
-      publication,
-      closePageOnSuccess: false,
-    );
-    return;
-  }
-  final collectionId = switch (action) {
-    _PublicationAction.favorite => SystemBookCollections.favorites,
-    _PublicationAction.readLater => SystemBookCollections.readLater,
-    _PublicationAction.finished => SystemBookCollections.finished,
-    _PublicationAction.collection ||
-    _PublicationAction.repair ||
-    _PublicationAction.delete => throw StateError('Handled above.'),
-    _PublicationAction.open => throw StateError('Handled above.'),
-    _PublicationAction.details => throw StateError('Handled above.'),
-  };
-  final repository = ref.read(bookCollectionRepositoryProvider);
-  final ids = await repository.listPublicationIds(collectionId);
-  if (ids.contains(publication.id)) {
-    await repository.removePublication(collectionId, publication.id);
-  } else {
-    await repository.addPublication(collectionId, publication.id);
-  }
-  if (context.mounted) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(
-          AppLocalizations.of(context).bookAdded(publication.title),
-        ),
-      ),
-    );
-  }
-}
-
-List<PopupMenuEntry<_PublicationAction>> _publicationActionMenuItems(
-  BuildContext context,
-  Publication publication,
-) => [
-  PopupMenuItem(
-    value: _PublicationAction.open,
-    child: ListTile(
-      leading: Icon(Icons.menu_book_outlined),
-      title: Text(AppLocalizations.of(context).openContinue),
-    ),
-  ),
-  PopupMenuItem(
-    value: _PublicationAction.details,
-    child: ListTile(
-      leading: Icon(Icons.info_outline),
-      title: Text(AppLocalizations.of(context).details),
-    ),
-  ),
-  PopupMenuDivider(),
-  PopupMenuItem(
-    value: _PublicationAction.favorite,
-    child: ListTile(
-      leading: Icon(Icons.favorite_border),
-      title: Text(AppLocalizations.of(context).toggleFavorite),
-    ),
-  ),
-  PopupMenuItem(
-    value: _PublicationAction.readLater,
-    child: ListTile(
-      leading: Icon(Icons.schedule_outlined),
-      title: Text(AppLocalizations.of(context).toggleReadLater),
-    ),
-  ),
-  PopupMenuItem(
-    value: _PublicationAction.finished,
-    child: ListTile(
-      leading: Icon(Icons.check_circle_outline),
-      title: Text(AppLocalizations.of(context).toggleFinished),
-    ),
-  ),
-  PopupMenuItem(
-    value: _PublicationAction.collection,
-    child: ListTile(
-      leading: Icon(Icons.playlist_add),
-      title: Text(AppLocalizations.of(context).addBookToCollection),
-    ),
-  ),
-  if (publication.source.kind == LibrarySourceKind.local)
-    PopupMenuItem(
-      value: _PublicationAction.repair,
-      child: ListTile(
-        leading: Icon(Icons.build_outlined),
-        title: Text(AppLocalizations.of(context).repairLocalFile),
-      ),
-    ),
-  PopupMenuDivider(),
-  PopupMenuItem(
-    value: _PublicationAction.delete,
-    child: ListTile(
-      leading: Icon(Icons.delete_outline),
-      title: Text(AppLocalizations.of(context).removeFromLibrary),
-    ),
-  ),
-];
-
-class _PublicationSubtitle extends StatelessWidget {
-  const _PublicationSubtitle({
-    required this.publication,
-    required this.progress,
-  });
-
-  final Publication publication;
-  final ReadingProgress? progress;
-
-  @override
-  Widget build(BuildContext context) {
-    final attribution = publication.authors.isEmpty
-        ? (publication.source.kind == LibrarySourceKind.local
-              ? AppLocalizations.of(context).localLibrary
-              : publication.source.name)
-        : publication.authors.join(', ');
-    final resumeLabel = switch (progress?.locator) {
-      ComicPageLocator(:final pageIndex) => AppLocalizations.of(
-        context,
-      ).resumePageNumber(pageIndex + 1),
-      PdfPageLocator(:final pageNumber) => AppLocalizations.of(
-        context,
-      ).resumePageNumber(pageNumber),
-      TextOffsetLocator(:final chapterIndex) => AppLocalizations.of(
-        context,
-      ).resumeChapterNumber(chapterIndex + 1),
-      EpubCfiLocator() => AppLocalizations.of(context).continueReading,
-      null => null,
-    };
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(attribution),
-        if (resumeLabel != null)
-          Text(
-            resumeLabel,
-            style: TextStyle(color: Theme.of(context).colorScheme.primary),
-          ),
-      ],
     );
   }
 }

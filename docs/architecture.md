@@ -52,3 +52,21 @@ TXT, EPUB and future reflowable formats should converge on the bounded
 sanitization and format-specific locator mapping; the shared Flutter renderer
 only consumes the controlled flow-document model. Page-based formats such as
 comics and PDF remain outside this core.
+
+## 统一书源与搜索
+
+- 主导航提供书库、搜索、收藏、书源与设置。书源按用户配置的实例组织，
+  本地文件、OPDS 和 Mansou 共享入口；Mansou 的内部源保留在服务器下。
+- 搜索按来源独立维护结果、分页与失败状态。本地立即返回，OPDS 从目录发现
+  搜索能力，Mansou 小说按 NDJSON 逐源返回；取消后忽略迟到结果。
+- 搜索结果与书库出版物具有独立生命周期。只有加入书库或获取文件才持久化
+  出版物，凭据仍存安全存储。作品身份包含服务器、内部源与远程作品标识。
+- 远程章节通过阅读会话适配现有阅读器。阅读位置保存章节身份与章内锚点，
+  保留旧本地 locator 的编解码。离线下载沿用受管文件与失败清理流程。
+- OPDS 1 使用 OpenSearch 描述，OPDS 2 使用 `query` URI 模板发现搜索能力。
+  缺少搜索能力的目录提供浏览入口。
+- Mansou 在线漫画按章节加载图片清单与图片，小说按章加载正文；会话缓存有界，
+  关闭阅读器会释放会话并取消请求。服务器任务身份随作品保存，详情页可以恢复
+  状态并执行暂停、继续与取消。小说默认获取 EPUB，原有 TXT 导入入口继续可用。
+- 下载任务记录目录身份快照。CBZ 章节文件夹与 EPUB 章节通过该快照映射到在线
+  locator，格式变更不改变远程作品身份。无法唯一匹配的文件夹不推断章节 ID。

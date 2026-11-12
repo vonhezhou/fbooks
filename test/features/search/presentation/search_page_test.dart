@@ -1,0 +1,297 @@
+import '../../../support/source_visual_capture.dart';
+
+import 'dart:async';
+
+import 'package:fbooks/app/providers.dart';
+import 'package:fbooks/app/theme.dart';
+import 'package:fbooks/application/mansou/mansou_client.dart';
+import 'package:fbooks/application/sources/source_catalog.dart';
+import 'package:fbooks/domain/library/library_source.dart';
+import 'package:fbooks/domain/publication/publication.dart';
+import 'package:fbooks/features/search/presentation/search_page.dart';
+import 'package:fbooks/features/sources/presentation/catalog_book_details_page.dart';
+import 'package:fbooks/l10n/app_localizations.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+import '../../../support/mansou_fakes.dart';
+import '../../../support/source_catalog_fakes.dart';
+
+void main() {
+  setUpAll(loadSourcePreviewFonts);
+  final source = LibrarySource(
+    id: 'server',
+    kind: LibrarySourceKind.mansou,
+    name: '家中书库',
+    endpoint: Uri.parse('https://server.test/'),
+  );
+  late MemoryMansouPublications publications;
+  late FakeSourceCatalog catalog;
+  late MemorySearchScope scope;
+  setUp(() {
+    publications = MemoryMansouPublications();
+    catalog = FakeSourceCatalog();
+    scope = MemorySearchScope();
+  });
+  tearDown(() => publications.close());
+
+  Future<void> pump(
+    WidgetTester tester, {
+    double width = 390,
+    Brightness brightness = Brightness.light,
+  }) async {
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = Size(width, 844);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    addTearDown(tester.view.resetPhysicalSize);
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          librarySourcesProvider.overrideWith((ref) async => [source]),
+          publicationRepositoryProvider.overrideWithValue(publications),
+          sourceCatalogProvider.overrideWithValue(catalog),
+          searchScopeRepositoryProvider.overrideWithValue(scope),
+        ],
+        child: MaterialApp(
+          theme: sourcePreviewTheme(buildFbooksTheme(brightness)),
+          locale: const Locale('zh'),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: const RepaintBoundary(
+            key: Key('search-preview'),
+            child: Scaffold(body: SearchPage()),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+  }
+
+  Future<void> submit(WidgetTester tester, String keyword) async {
+    await tester.enterText(find.byType(TextField), keyword);
+    await tester.testTextInput.receiveAction(TextInputAction.done);
+    await tester.pump();
+  }
+
+  testWidgets(
+    'scope expands a server and persists an individual internal source',
+    (tester) async {
+      catalog.remoteSources = [
+        const CatalogRemoteSource(key: 'comic', name: '漫画源', comic: true),
+        const CatalogRemoteSource(key: 'novel', name: '小说源', comic: false),
+      ];
+      await pump(tester);
+      await tester.tap(find.text('书库与全部书源'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.widgetWithText(CheckboxListTile, '书库'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('家中书库'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.widgetWithText(CheckboxListTile, '漫画源'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('保存'));
+      await tester.pumpAndSettle();
+      await submit(tester, 'book');
+      await tester.pumpAndSettle();
+      expect(catalog.requests.single.selectedSources, {'novel:novel'});
+      expect(scope.scope, {
+        Uri(
+          scheme: 'fbooks-search',
+          host: 'novel',
+          pathSegments: ['server', 'novel'],
+        ).toString(),
+      });
+    },
+  );
+
+  testWidgets(
+    'old requests cannot overwrite a new query and stop retains returned results',
+    (tester) async {
+      final first = StreamController<CatalogSearchGroup>();
+      final second = StreamController<CatalogSearchGroup>();
+      addTearDown(() {
+        unawaited(first.close());
+        unawaited(second.close());
+      });
+      final cancellations = <MansouImportCancellation>[];
+      catalog.onSearch = (request, cancellation) {
+        cancellations.add(cancellation);
+        return request.keyword == 'old' ? first.stream : second.stream;
+      };
+      await pump(tester);
+      await submit(tester, 'old');
+      await submit(tester, 'new');
+      expect(cancellations.first.isCancelled, true);
+      first.add(
+        CatalogSearchGroup(
+          id: 'old',
+          source: source,
+          label: '旧源',
+          books: [
+            CatalogBook(
+              source: source,
+              key: 'old',
+              title: '旧结果',
+              format: PublicationFormat.text,
+            ),
+          ],
+        ),
+      );
+      second.add(
+        CatalogSearchGroup(
+          id: 'new',
+          source: source,
+          label: '新源',
+          books: [
+            CatalogBook(
+              source: source,
+              key: 'new',
+              title: '新结果',
+              format: PublicationFormat.text,
+            ),
+          ],
+        ),
+      );
+      await tester.pump();
+      expect(find.text('旧结果'), findsNothing);
+      expect(find.text('新结果'), findsOneWidget);
+      final stop = find.widgetWithText(TextButton, '停止');
+      await tester.ensureVisible(stop);
+      await tester.tap(stop);
+      await tester.pumpAndSettle();
+      expect(cancellations.last.isCancelled, true);
+      expect(find.text('新结果'), findsOneWidget);
+      expect(find.text('搜索已停止，已返回结果仍可查看'), findsOneWidget);
+      unawaited(first.close());
+      unawaited(second.close());
+      await tester.pump();
+    },
+  );
+
+  testWidgets(
+    'partial failures do not hide results and pagination deduplicates books',
+    (tester) async {
+      catalog.onSearch = (request, _) => Stream.fromIterable([
+        CatalogSearchGroup(
+          id: '${source.id}:comic:one',
+          source: source,
+          label: '漫画源',
+          next: request.next == null ? '2' : null,
+          books: [
+            CatalogBook(
+              source: source,
+              sourceKey: 'one',
+              key: '1',
+              title: '测试漫画',
+              format: PublicationFormat.comicArchive,
+            ),
+            if (request.next != null)
+              CatalogBook(
+                source: source,
+                sourceKey: 'one',
+                key: '2',
+                title: '第二本',
+                format: PublicationFormat.comicArchive,
+              ),
+          ],
+        ),
+        if (request.next == null)
+          CatalogSearchGroup(
+            id: '${source.id}:comic:failed',
+            source: source,
+            label: '失败源',
+            error: StateError('upstream'),
+          ),
+      ]);
+      await pump(tester);
+      await submit(tester, '测试');
+      await tester.pumpAndSettle();
+      expect(find.text('测试漫画'), findsOneWidget);
+      expect(find.text('此书源请求失败，可以重试'), findsOneWidget);
+      final more = find.widgetWithText(TextButton, '加载更多');
+      await tester.ensureVisible(more);
+      await tester.tap(more);
+      await tester.pumpAndSettle();
+      expect(catalog.requests.last.sourceKey, 'one');
+      expect(catalog.requests.last.next, '2');
+      expect(find.text('测试漫画'), findsOneWidget);
+      expect(find.text('第二本'), findsOneWidget);
+    },
+  );
+
+  testWidgets(
+    'saved scope limits remote IO and local title/author results remain searchable',
+    (tester) async {
+      scope.scope = {'library'};
+      publications.items.add(
+        const Publication(
+          id: 'local',
+          source: LibrarySource(
+            id: 'local-library',
+            kind: LibrarySourceKind.local,
+            name: 'Local',
+          ),
+          title: 'A novel',
+          authors: ['Ada'],
+          format: PublicationFormat.text,
+        ),
+      );
+      await pump(tester);
+      await submit(tester, 'Ada');
+      await tester.pumpAndSettle();
+      expect(find.text('A novel'), findsOneWidget);
+      expect(catalog.requests, isEmpty);
+    },
+  );
+
+  for (final width in [390.0, 800.0, 1280.0]) {
+    for (final brightness in Brightness.values) {
+      testWidgets(
+        'renders search and preserves results returning from details at $width $brightness',
+        (tester) async {
+          catalog.onSearch = (_, _) => Stream.value(
+            CatalogSearchGroup(
+              id: source.id,
+              source: source,
+              label: '小说源',
+              books: [
+                CatalogBook(
+                  source: source,
+                  sourceKey: 'novel',
+                  key: 'book',
+                  title: '测试作品',
+                  authors: ['作者'],
+                  format: PublicationFormat.text,
+                  description: '一本用于验证统一书源界面的作品。',
+                  chapters: [
+                    const CatalogChapter(key: 'chapter', title: '第一章'),
+                  ],
+                ),
+              ],
+            ),
+          );
+          await pump(tester, width: width, brightness: brightness);
+          await submit(tester, '测试');
+          await tester.pumpAndSettle();
+          await captureSourcePreview(
+            tester,
+            const Key('search-preview'),
+            '/tmp/fbooks-search-${width.toInt()}-${brightness.name}.png',
+          );
+          await tester.tap(find.text('测试作品'));
+          await tester.pumpAndSettle();
+          expect(find.byType(CatalogBookDetailsPage), findsOneWidget);
+          await tester.tap(find.byType(BackButton));
+          await tester.pumpAndSettle();
+          expect(
+            tester.widget<TextField>(find.byType(TextField)).controller!.text,
+            '测试',
+          );
+          expect(find.text('测试作品'), findsOneWidget);
+          expect(tester.takeException(), isNull);
+        },
+      );
+    }
+  }
+}

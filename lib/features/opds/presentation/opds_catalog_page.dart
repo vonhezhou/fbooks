@@ -1,7 +1,8 @@
+import 'package:fbooks/features/search/presentation/search_page.dart';
+import 'package:fbooks/application/sources/opds_catalog_books.dart';
+import 'package:fbooks/features/sources/presentation/catalog_book_details_page.dart';
 import 'package:fbooks/app/providers.dart';
 import 'package:fbooks/app/window/window_caption.dart';
-import 'package:fbooks/application/opds/opds_catalog.dart';
-import 'package:fbooks/application/opds/opds_acquisition_importer.dart';
 import 'package:fbooks/application/opds/opds_catalog_request.dart';
 import 'package:fbooks/features/opds/presentation/opds_source_actions.dart';
 import 'package:fbooks/domain/library/library_source.dart';
@@ -29,6 +30,20 @@ class OpdsCatalogPage extends ConsumerWidget {
       appBar: fbooksAppBar(
         title: Text(source.name),
         actions: [
+          if (catalog.asData?.value.search != null)
+            IconButton(
+              tooltip: l10n.searchTitle,
+              icon: const Icon(Icons.search),
+              onPressed: () => Navigator.push(
+                context,
+                MaterialPageRoute<void>(
+                  builder: (_) => Scaffold(
+                    appBar: fbooksAppBar(title: Text(source.name)),
+                    body: SearchPage(source: source),
+                  ),
+                ),
+              ),
+            ),
           IconButton(
             tooltip: l10n.opdsRetryCatalog,
             onPressed: () => ref.invalidate(
@@ -80,8 +95,19 @@ class OpdsCatalogPage extends ConsumerWidget {
               const Divider(),
             ],
             ListTile(title: Text(value.title)),
-            for (final publication in value.publications)
-              _OpdsPublicationTile(source: source, publication: publication),
+            for (final publication in catalogBooks(source, value))
+              CatalogBookTile(book: publication),
+            if (value.next != null)
+              TextButton(
+                onPressed: () => Navigator.push(
+                  context,
+                  MaterialPageRoute<void>(
+                    builder: (_) =>
+                        OpdsCatalogPage(source: source, endpoint: value.next),
+                  ),
+                ),
+                child: Text(l10n.searchMore),
+              ),
           ],
         ),
         error: (error, stackTrace) => Center(
@@ -125,112 +151,4 @@ Future<void> _removeCatalog(
 ) async {
   final removed = await showOpdsSourceRemoval(context, ref, source);
   if (removed && context.mounted) Navigator.of(context).pop();
-}
-
-class _OpdsPublicationTile extends ConsumerStatefulWidget {
-  const _OpdsPublicationTile({required this.source, required this.publication});
-
-  final LibrarySource source;
-  final OpdsPublication publication;
-
-  @override
-  ConsumerState<_OpdsPublicationTile> createState() =>
-      _OpdsPublicationTileState();
-}
-
-class _OpdsPublicationTileState extends ConsumerState<_OpdsPublicationTile> {
-  bool _isDownloading = false;
-  OpdsDownloadCancellation? _cancellation;
-  double? _downloadFraction;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
-    final acquisition = widget.publication.acquisitions.firstOrNull;
-    return ListTile(
-      leading: const Icon(Icons.menu_book_outlined),
-      title: Text(widget.publication.title),
-      subtitle: Text(
-        widget.publication.authors.isEmpty
-            ? l10n.noAuthorMetadata
-            : widget.publication.authors.join(', '),
-      ),
-      trailing: acquisition == null
-          ? null
-          : _isDownloading
-          ? IconButton(
-              tooltip: l10n.cancelDownload,
-              onPressed: _cancellation?.cancel,
-              icon: SizedBox(
-                width: 22,
-                height: 22,
-                child: CircularProgressIndicator(
-                  value: _downloadFraction,
-                  strokeWidth: 2,
-                ),
-              ),
-            )
-          : IconButton(
-              tooltip: l10n.downloadToLibrary,
-              onPressed: () => _download(acquisition),
-              icon: const Icon(Icons.download_outlined),
-            ),
-    );
-  }
-
-  Future<void> _download(OpdsAcquisition acquisition) async {
-    final l10n = AppLocalizations.of(context);
-    final cancellation = OpdsDownloadCancellation();
-    setState(() {
-      _isDownloading = true;
-      _cancellation = cancellation;
-      _downloadFraction = null;
-    });
-    try {
-      final publication = await ref
-          .read(opdsAcquisitionImporterProvider)
-          .acquire(
-            source: widget.source,
-            publication: widget.publication,
-            acquisition: acquisition,
-            cancellation: cancellation,
-            onProgress: (progress) {
-              if (mounted) {
-                setState(() => _downloadFraction = progress.fraction);
-              }
-            },
-          );
-      if (!mounted) {
-        return;
-      }
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(l10n.publicationAddedToLibrary(publication.title)),
-        ),
-      );
-    } on OpdsDownloadCancelled {
-      if (!mounted) {
-        return;
-      }
-      ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text(l10n.downloadCancelled)));
-    } catch (error) {
-      if (!mounted) {
-        return;
-      }
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(l10n.unableToDownloadPublication(error.toString())),
-        ),
-      );
-    } finally {
-      if (mounted) {
-        setState(() {
-          _isDownloading = false;
-          _cancellation = null;
-          _downloadFraction = null;
-        });
-      }
-    }
-  }
 }

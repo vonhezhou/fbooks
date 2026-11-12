@@ -74,6 +74,7 @@ class _OpdsSourceEditorState extends ConsumerState<_OpdsSourceEditor> {
   );
   final _username = TextEditingController();
   final _password = TextEditingController();
+  late final _name = TextEditingController(text: widget.source?.name);
   bool _loading = false;
   bool _saving = false;
   bool _credentialsLoaded = false;
@@ -121,6 +122,7 @@ class _OpdsSourceEditorState extends ConsumerState<_OpdsSourceEditor> {
     _endpoint.dispose();
     _username.dispose();
     _password.dispose();
+    _name.dispose();
     super.dispose();
   }
 
@@ -146,7 +148,12 @@ class _OpdsSourceEditorState extends ConsumerState<_OpdsSourceEditor> {
     final source = LibrarySource(
       id: widget.source?.id ?? 'opds:$endpoint',
       kind: LibrarySourceKind.opds,
-      name: endpoint.host,
+      name:
+          _name.text.trim().isEmpty ||
+              (widget.source?.name == widget.source?.endpoint?.host &&
+                  _name.text.trim() == widget.source?.name)
+          ? endpoint.host
+          : _name.text.trim(),
       endpoint: endpoint,
     );
     try {
@@ -161,6 +168,7 @@ class _OpdsSourceEditorState extends ConsumerState<_OpdsSourceEditor> {
           );
       ref.invalidate(librarySourcesProvider);
       ref.invalidate(opdsCatalogProvider);
+      ref.invalidate(sourceCoverHeadersProvider);
       if (mounted) Navigator.pop(context, source);
     } catch (error) {
       if (mounted) {
@@ -215,6 +223,12 @@ class _OpdsSourceEditorState extends ConsumerState<_OpdsSourceEditor> {
                   enabled: !_loading && !_saving,
                   decoration: InputDecoration(labelText: l10n.passwordOptional),
                   obscureText: true,
+                ),
+                const SizedBox(height: 12),
+                TextField(
+                  controller: _name,
+                  enabled: !_loading && !_saving,
+                  decoration: InputDecoration(labelText: l10n.sourceName),
                 ),
                 if (_error != null) ...[
                   const SizedBox(height: 12),
