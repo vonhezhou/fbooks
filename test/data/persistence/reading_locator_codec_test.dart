@@ -49,6 +49,66 @@ void main() {
     expect(restored.characterOffset, 125);
   });
 
+  test(
+    'round-trips versioned ranges with remote identity and legacy fallback',
+    () {
+      final original = TextOffsetLocator(
+        chapterIndex: 2,
+        offset: 640,
+        paragraphIndex: 3,
+        characterOffset: 12,
+        chapterId: 'remote-chapter',
+        textRange: TextRange(
+          chapterKey: 'remote-chapter',
+          revision: 'revision-1',
+          start: 100,
+          end: 140,
+        ),
+      );
+      final stored = ReadingLocatorCodec.encode(original);
+      expect(stored.type, 'text-range');
+      final restored = ReadingLocatorCodec.decode(
+        type: stored.type,
+        value: stored.value,
+      ) as TextOffsetLocator;
+      expect(
+        (
+          restored.chapterIndex,
+          restored.offset,
+          restored.paragraphIndex,
+          restored.characterOffset,
+        ),
+        (2, 640, 3, 12),
+      );
+      expect(restored.chapterId, 'remote-chapter');
+      expect(restored.textRange!.chapterKey, 'remote-chapter');
+      expect(restored.textRange!.revision, 'revision-1');
+      expect(
+        (
+          restored.textRange!.start,
+          restored.textRange!.end,
+          restored.textRange!.version,
+        ),
+        (100, 140, 1),
+      );
+    },
+  );
+
+  test('keeps old remote chapter and pixel encodings readable', () {
+    final remote = ReadingLocatorCodec.decode(
+      type: 'text-chapter',
+      value: '{"chapter":"remote","index":1,"offset":200,"paragraph":2,"character":3}',
+    ) as TextOffsetLocator;
+    expect(remote.chapterId, 'remote');
+    expect(remote.textRange, isNull);
+    final old = ReadingLocatorCodec.decode(
+      type: 'text-offset',
+      value: '2:640',
+    ) as TextOffsetLocator;
+    expect((old.chapterIndex, old.offset), (2, 640));
+    expect(old.textRange, isNull);
+  });
+
   test('round-trips a PDF page locator', () {
     const original = PdfPageLocator(12);
 

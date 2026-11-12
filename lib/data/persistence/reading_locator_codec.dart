@@ -19,6 +19,23 @@ class ReadingLocatorCodec {
         value: jsonEncode({'chapter': chapter, 'page': locator.pageIndex}),
       );
     }
+    if (locator case TextOffsetLocator(textRange: final TextRange range)) {
+      return StoredReadingLocator(
+        type: 'text-range',
+        value: jsonEncode({
+          'index': locator.chapterIndex,
+          'offset': locator.offset,
+          'paragraph': locator.paragraphIndex,
+          'character': locator.characterOffset,
+          'chapter': locator.chapterId,
+          'version': range.version,
+          'key': range.chapterKey,
+          'revision': range.revision,
+          'start': range.start,
+          'end': range.end,
+        }),
+      );
+    }
     if (locator case TextOffsetLocator(chapterId: final String chapter)) {
       return StoredReadingLocator(
         type: 'text-chapter',
@@ -60,6 +77,23 @@ class ReadingLocatorCodec {
   }
 
   static ReadingLocator decode({required String type, required String value}) {
+    if (type == 'text-range') {
+      final data = jsonDecode(value) as Map<String, dynamic>;
+      return TextOffsetLocator(
+        chapterIndex: data['index'] as int,
+        offset: data['offset'] as int,
+        paragraphIndex: data['paragraph'] as int?,
+        characterOffset: data['character'] as int?,
+        chapterId: data['chapter'] as String?,
+        textRange: TextRange(
+          chapterKey: data['key'] as String,
+          revision: data['revision'] as String,
+          start: data['start'] as int,
+          end: data['end'] as int,
+          version: data['version'] as int,
+        ),
+      );
+    }
     if (type == 'comic-chapter') {
       final data = jsonDecode(value) as Map<String, dynamic>;
       return ComicPageLocator(

@@ -2473,6 +2473,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'System credential storage could not be accessed. Please retry.'**
   String get credentialStorageUnavailable;
+
+  /// No description provided for @readingPositionUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'The saved reading position could not be restored. This chapter is shown from the beginning. Continuing will save a new position.'**
+  String get readingPositionUnavailable;
 }
 
 class _AppLocalizationsDelegate

@@ -5,6 +5,7 @@ import 'dart:async';
 import 'package:fbooks/domain/reading/reading_locator.dart';
 import 'package:fbooks/app/providers.dart';
 import 'package:fbooks/application/reader/flow_reading_session.dart';
+import 'package:fbooks/application/reader/flow_text_index.dart';
 import 'package:fbooks/domain/library/library_source.dart';
 import 'package:fbooks/domain/publication/publication.dart';
 import 'package:fbooks/domain/publication/publication_id.dart';
@@ -25,6 +26,131 @@ import 'package:flutter_test/flutter_test.dart';
 import '../../../support/reader_settings_expectations.dart';
 
 void main() {
+  testWidgets(
+    'closing before the debounce flushes the last reported position',
+    (tester) async {
+      final repository = _ReadingProgressRepository();
+      await tester.pumpWidget(
+        _readerApp(
+          _documentWithTableOfContents,
+          progressRepository: repository,
+        ),
+      );
+      await tester.pumpAndSettle();
+      await tester.pumpWidget(const SizedBox());
+      await tester.pumpAndSettle();
+      final saved = repository.saved!.locator as TextOffsetLocator;
+      expect(saved.chapterIndex, 0);
+      expect(saved.textRange, isNotNull);
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets(
+    'closing an unresolved position preserves the persisted progress',
+    (tester) async {
+      final old = ReadingProgress(
+        publicationId: _publicationId,
+        locator: TextOffsetLocator(
+          chapterIndex: 0,
+          offset: 900,
+          textRange: TextRange(
+            chapterKey: 'epub:body.xhtml#',
+            revision: 'old',
+            start: 50,
+            end: 50,
+          ),
+        ),
+        updatedAt: DateTime(2026),
+        progression: .7,
+      );
+      final repository = _ReadingProgressRepository(pending: Future.value(old));
+      await tester.pumpWidget(
+        _readerApp(
+          const FlowDocument(
+            publicationId: _publicationId,
+            chapters: [
+              FlowChapter(
+                index: 0,
+                sourceKey: 'epub:body.xhtml#',
+                title: 'Changed',
+                text: 'Changed content.',
+              ),
+            ],
+          ),
+          progressRepository: repository,
+        ),
+      );
+      await tester.pumpAndSettle();
+      await tester.pump(const Duration(milliseconds: 500));
+      expect(
+        find.byKey(const Key('flow-position-unavailable')),
+        findsOneWidget,
+      );
+      expect(repository.saved, isNull);
+      await tester.pumpWidget(const SizedBox());
+      await tester.pumpAndSettle();
+      expect(repository.saved, isNull);
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets(
+    'restores reordered chapters by stable key and persists the text range',
+    (tester) async {
+      const target = FlowChapter(
+        index: 1,
+        sourceKey: 'epub:target.xhtml#',
+        title: 'Target',
+        text: 'Stable body text.',
+      );
+      final range = FlowTextIndex(target).range(3, 3);
+      final repository = _ReadingProgressRepository(
+        pending: Future.value(
+          ReadingProgress(
+            publicationId: _publicationId,
+            locator: TextOffsetLocator(
+              chapterIndex: 0,
+              offset: 0,
+              textRange: range,
+            ),
+            updatedAt: DateTime(2026),
+          ),
+        ),
+      );
+      final loaded = <int>[];
+      await tester.pumpWidget(
+        _readerApp(
+          const FlowDocument(
+            publicationId: _publicationId,
+            chapters: [
+              FlowChapter(
+                index: 0,
+                sourceKey: 'epub:new.xhtml#',
+                title: 'New',
+                text: 'New chapter.',
+              ),
+              target,
+            ],
+          ),
+          progressRepository: repository,
+          onLoadChapter: loaded.add,
+        ),
+      );
+      await tester.pumpAndSettle();
+      await tester.pump(const Duration(milliseconds: 500));
+      expect(loaded, [1]);
+      final saved = repository.saved!.locator as TextOffsetLocator;
+      expect(saved.chapterIndex, 1);
+      expect(saved.chapterId, target.sourceKey);
+      expect(saved.textRange!.start, 3);
+      expect(saved.textRange!.revision, range.revision);
+      expect(find.byKey(const Key('flow-position-unavailable')), findsNothing);
+      expect(tester.takeException(), isNull);
+      await tester.pumpWidget(const SizedBox());
+    },
+  );
+
   for (final size in [
     const Size(390, 844),
     const Size(800, 1000),

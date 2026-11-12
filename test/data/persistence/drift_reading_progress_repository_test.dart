@@ -74,6 +74,34 @@ void main() {
     expect((restored.locator as TextOffsetLocator).chapterIndex, 4);
     expect(restored.progression, isNull);
   });
+  test('stores a nonempty text range without schema changes', () async {
+    final repository = DriftReadingProgressRepository(database);
+    await repository.save(
+      ReadingProgress(
+        publicationId: 'range-book',
+        locator: TextOffsetLocator(
+          chapterIndex: 1,
+          offset: 80,
+          textRange: TextRange(
+            chapterKey: 'epub:chapter.xhtml#',
+            revision: 'r1',
+            start: 8,
+            end: 20,
+          ),
+        ),
+        updatedAt: DateTime(2026),
+      ),
+    );
+    final restored =
+        (await repository.load('range-book'))!.locator as TextOffsetLocator;
+    expect(restored.textRange!.chapterKey, 'epub:chapter.xhtml#');
+    expect((restored.textRange!.start, restored.textRange!.end), (8, 20));
+    expect(
+      (await database.customSelect('PRAGMA user_version').getSingle())
+          .data['user_version'],
+      7,
+    );
+  });
   test(
     'v6 migration retains old reading positions and adds nullable progression',
     () async {

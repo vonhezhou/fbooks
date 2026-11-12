@@ -1353,4 +1353,8 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get credentialStorageUnavailable =>
       'System credential storage could not be accessed. Please retry.';
+
+  @override
+  String get readingPositionUnavailable =>
+      'The saved reading position could not be restored. This chapter is shown from the beginning. Continuing will save a new position.';
 }

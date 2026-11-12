@@ -86,6 +86,9 @@ void main() {
       expect(first.hasTransitionalHtml, isTrue);
       expect(identical(first, cachedFirst), isTrue);
       expect(first.title, 'First');
+      expect(first.sourceKey, session.document.chapters.first.sourceKey);
+      expect(first.sourceKey, contains('first.xhtml#'));
+      expect(first.sourceKey, isNot((await session.loadChapter(1)).sourceKey));
       expect(first.transitionalHtml, contains('color: #123456'));
       expect(
         session.document.chapters.first.estimatedCharacterCount,

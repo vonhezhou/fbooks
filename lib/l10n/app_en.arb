@@ -616,5 +616,6 @@
   "serverTaskCancel": "Cancel server download",
   "readingPositionSaveFailed": "Could not save your reading position. Please retry.",
   "mansouSaveFailed": "Could not save the Mansou server. Please retry.",
-  "credentialStorageUnavailable": "System credential storage could not be accessed. Please retry."
+  "credentialStorageUnavailable": "System credential storage could not be accessed. Please retry.",
+  "readingPositionUnavailable": "The saved reading position could not be restored. This chapter is shown from the beginning. Continuing will save a new position."
 }

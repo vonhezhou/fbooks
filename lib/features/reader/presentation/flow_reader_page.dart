@@ -4,6 +4,7 @@ import 'dart:typed_data';
 import 'dart:ui' as ui;
 
 import 'package:fbooks/application/reader/flow_page_index.dart';
+import 'package:fbooks/application/reader/flow_text_index.dart';
 import 'package:flutter/gestures.dart';
 import 'package:fbooks/app/providers.dart';
 import 'package:fbooks/app/theme.dart';
@@ -168,6 +169,7 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager> {
   var _currentChapter = 0;
   final _chapterPositions = <int, TextOffsetLocator>{};
   Timer? _pendingProgressWrite;
+  TextOffsetLocator? _pendingPosition;
   Future<void> _progressWrites = Future.value();
   final _chapterProgressions = <int, double>{};
   var _controlsVisible = false;
@@ -290,7 +292,8 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager> {
   @override
   void dispose() {
     _pendingProgressWrite?.cancel();
-    final position = _chapterPositions[_currentChapter];
+    // 只刷新正文实际报告的待写位置，恢复失败的初始值不得写回。
+    final position = _pendingPosition;
     if (position != null) unawaited(_persistPosition(position));
     _pagination.dispose();
     super.dispose();
@@ -508,7 +511,9 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager> {
     if (lastChapter < 0) return;
     final stableIndex = widget.session.document.chapters.indexWhere(
       (chapter) =>
-          chapter.sourceKey != null && chapter.sourceKey == locator.chapterId,
+          chapter.sourceKey != null &&
+          chapter.sourceKey ==
+              (locator.textRange?.chapterKey ?? locator.chapterId),
     );
     final chapterIndex = stableIndex >= 0
         ? stableIndex
@@ -518,6 +523,8 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager> {
       offset: locator.offset,
       paragraphIndex: locator.paragraphIndex,
       characterOffset: locator.characterOffset,
+      chapterId: locator.chapterId,
+      textRange: locator.textRange,
     );
     _currentChapter = chapterIndex;
   }
@@ -553,7 +560,9 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager> {
 
   void _queuePositionPersist(TextOffsetLocator position) {
     _pendingProgressWrite?.cancel();
+    _pendingPosition = position;
     _pendingProgressWrite = Timer(const Duration(milliseconds: 400), () {
+      _pendingPosition = null;
       unawaited(_persistPosition(position));
     });
   }
@@ -569,6 +578,7 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager> {
         offset: position.offset,
         paragraphIndex: position.paragraphIndex,
         characterOffset: position.characterOffset,
+        textRange: position.textRange,
         chapterId:
             widget.session.document.chapters[position.chapterIndex].sourceKey,
       ),
@@ -864,6 +874,8 @@ class FlowChapterRenderer extends StatefulWidget {
 
 class _FlowChapterRendererState extends State<FlowChapterRenderer> {
   final _linkRecognizers = <int, TapGestureRecognizer>{};
+  FlowChapter? _indexedChapter;
+  FlowTextIndex? _textIndex;
   Object? _bodyRevision;
   final _bodies = <bool, Widget>{};
 
@@ -889,7 +901,13 @@ class _FlowChapterRendererState extends State<FlowChapterRenderer> {
           width: pageWidth,
           height: constraints.maxHeight,
         );
+        if (!identical(_indexedChapter, widget.chapter)) {
+          _indexedChapter = widget.chapter;
+          _textIndex = FlowTextIndex(widget.chapter);
+        }
         return FlowContentViewport(
+          textIndex: _textIndex,
+          leadingNonContentParagraphs: 1,
           doublePage: widget.preferences.usesDoublePage,
           pagePadding: EdgeInsets.fromLTRB(
             horizontalPadding,

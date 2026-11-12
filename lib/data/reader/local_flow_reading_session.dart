@@ -46,6 +46,7 @@ class LocalFlowReadingSessionFactory implements FlowReadingSessionFactory {
           chapters: [
             FlowChapter(
               index: 0,
+              sourceKey: 'text:body',
               title: path.basenameWithoutExtension(filePath),
               text: await file.readAsString(),
             ),
@@ -329,6 +330,7 @@ _EpubDocumentIndex _buildEpubDocumentIndex(
             index: reference.index,
             title: reference.title,
             text: '',
+            sourceKey: _epubChapterKey(chapters[reference.index]),
             estimatedCharacterCount: characterCounts[reference.index],
           ),
       ],
@@ -352,6 +354,9 @@ Iterable<EpubChapterRef> _flattenChapters(
     yield* _flattenChapters(chapter.subChapters);
   }
 }
+
+String _epubChapterKey(EpubChapterRef chapter) =>
+    'epub:${_normalizeEpubPath(chapter.contentFileName ?? '')}#${chapter.anchor ?? ''}';
 
 String _chapterTitle(EpubChapterRef chapter, int index) {
   final title = chapter.title?.trim();
@@ -382,6 +387,7 @@ Future<FlowChapter> _readEpubChapter(
 
   return FlowChapter(
     index: index,
+    sourceKey: _epubChapterKey(chapter),
     title: title == null || title.isEmpty
         ? _chapterTitle(chapter, index)
         : title,

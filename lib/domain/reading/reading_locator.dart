@@ -33,6 +33,7 @@ class TextOffsetLocator extends ReadingLocator {
     this.paragraphIndex,
     this.characterOffset,
     this.chapterId,
+    this.textRange,
   }) : assert(chapterIndex >= 0),
        assert(offset >= 0),
        assert((paragraphIndex == null) == (characterOffset == null)),
@@ -44,4 +45,33 @@ class TextOffsetLocator extends ReadingLocator {
   final int? paragraphIndex;
   final int? characterOffset;
   final String? chapterId;
+  final TextRange? textRange;
+}
+
+/// 章节规范文本中的半开区间，空区间表示阅读光标。
+///
+/// version 1 忽略空白和对象占位符，以 UTF-16 单元计数。
+/// revision 只用于检测内容变化，不用于安全校验。
+class TextRange {
+  TextRange({
+    required this.chapterKey,
+    required this.revision,
+    required this.start,
+    required this.end,
+    this.version = 1,
+  }) {
+    if (chapterKey.isEmpty ||
+        revision.isEmpty ||
+        version < 1 ||
+        start < 0 ||
+        end < start) {
+      throw ArgumentError('Invalid text range');
+    }
+  }
+
+  final String chapterKey;
+  final String revision;
+  final int start;
+  final int end;
+  final int version;
 }

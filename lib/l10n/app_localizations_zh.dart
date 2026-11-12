@@ -1301,4 +1301,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get credentialStorageUnavailable => '系统凭据存储访问失败，请重试。';
+
+  @override
+  String get readingPositionUnavailable => '原阅读位置无法恢复，已显示本章开头。继续阅读后将保存新位置。';
 }

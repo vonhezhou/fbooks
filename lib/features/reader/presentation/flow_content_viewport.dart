@@ -6,6 +6,7 @@ import 'package:fbooks/features/reader/presentation/page_curl/page_curl_viewport
 import 'package:fbooks/features/reader/presentation/page_curl/curl_painter.dart';
 
 import 'package:fbooks/domain/reading/reading_locator.dart';
+import 'package:fbooks/application/reader/flow_text_index.dart';
 import 'package:fbooks/domain/reading/text_reading_preferences.dart';
 import 'package:fbooks/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
@@ -90,9 +91,13 @@ class FlowContentViewport extends StatefulWidget {
     this.previewOnly = false,
     this.snapshotController,
     this.captureChapterPage,
+    this.textIndex,
+    this.leadingNonContentParagraphs = 0,
   });
 
   final TextOffsetLocator position;
+  final FlowTextIndex? textIndex;
+  final int leadingNonContentParagraphs;
   final TextReadingMode mode;
   final bool doublePage;
   final ValueChanged<TextOffsetLocator> onPositionChanged;
@@ -121,6 +126,8 @@ class _FlowContentViewportState extends State<FlowContentViewport> {
   late TextOffsetLocator _position = widget.position;
   List<double> _breaks = [0, 1];
   List<RenderParagraph> _paragraphs = [];
+  List<int?> _textOffsets = [];
+  TextRangeStatus _restoreStatus = TextRangeStatus.resolved;
   double _height = 1;
   int _page = 0;
   bool _measuring = false;
@@ -285,10 +292,44 @@ class _FlowContentViewportState extends State<FlowContentViewport> {
     }
     _breaks = breaks;
     var offset = _position.offset.toDouble();
-    final paragraphIndex = _position.paragraphIndex;
+    var paragraphIndex = _position.paragraphIndex;
+    var characterOffset = _position.characterOffset;
+    final index = widget.textIndex;
+    _textOffsets =
+        index?.mapParagraphs([
+          for (final paragraph in _paragraphs) paragraph.text.toPlainText(),
+        ], leadingParagraphs: widget.leadingNonContentParagraphs) ??
+        List.filled(_paragraphs.length, null);
+    final range = _position.textRange;
+    _restoreStatus = TextRangeStatus.resolved;
+    if (range != null) {
+      offset = 0;
+      _restoreStatus = index?.validate(range) ?? TextRangeStatus.unmapped;
+      paragraphIndex = null;
+      if (_restoreStatus == TextRangeStatus.resolved) {
+        for (var i = 0; i < _paragraphs.length; i++) {
+          final start = _textOffsets[i];
+          final text = _paragraphs[i].text.toPlainText();
+          if (start == null) continue;
+          final end = start + FlowTextIndex.normalize(text).length;
+          if (range.start >= start &&
+              (range.start < end || range.start == index!.text.length)) {
+            paragraphIndex = i;
+            characterOffset = FlowTextIndex.paragraphOffset(
+              text,
+              range.start - start,
+            );
+            break;
+          }
+        }
+        if (paragraphIndex == null && index!.text.isNotEmpty) {
+          _restoreStatus = TextRangeStatus.unmapped;
+        }
+      }
+    }
     if (paragraphIndex != null && paragraphIndex < _paragraphs.length) {
       final paragraph = _paragraphs[paragraphIndex];
-      final character = _position.characterOffset!.clamp(
+      final character = characterOffset!.clamp(
         0,
         paragraph.text.toPlainText().length,
       );
@@ -307,6 +348,16 @@ class _FlowContentViewportState extends State<FlowContentViewport> {
             2;
       }
     }
+    if (range != null && _restoreStatus == TextRangeStatus.resolved) {
+      _position = TextOffsetLocator(
+        chapterIndex: _position.chapterIndex,
+        chapterId: _position.chapterId,
+        offset: _position.offset,
+        paragraphIndex: paragraphIndex,
+        characterOffset: paragraphIndex == null ? null : characterOffset,
+        textRange: range,
+      );
+    }
     _page = _spreadStart(_pageFor(offset));
     if (!_paged) {
       _scroll.jumpTo(offset.clamp(0, _scroll.position.maxScrollExtent));
@@ -316,7 +367,9 @@ class _FlowContentViewportState extends State<FlowContentViewport> {
     _warmPipeline();
     _measuring = false;
     setState(() {});
-    _reportPosition(preserveAnchor: paragraphIndex != null);
+    if (_restoreStatus == TextRangeStatus.resolved) {
+      _reportPosition(preserveAnchor: paragraphIndex != null);
+    }
     _reportPagination();
   }
 
@@ -357,7 +410,38 @@ class _FlowContentViewportState extends State<FlowContentViewport> {
           .offset;
       break;
     }
+    final index = widget.textIndex;
+    final anchorParagraph = preserveAnchor
+        ? _position.paragraphIndex
+        : paragraphIndex;
+    final anchorCharacter = preserveAnchor
+        ? _position.characterOffset
+        : characterOffset;
+    TextRange? range;
+    if (anchorParagraph != null &&
+        anchorCharacter != null &&
+        anchorParagraph < _textOffsets.length &&
+        index != null) {
+      final start = _textOffsets[anchorParagraph];
+      if (start == null &&
+          anchorParagraph < widget.leadingNonContentParagraphs) {
+        range = index.range(0, 0);
+      } else if (start != null) {
+        final offset =
+            start +
+            FlowTextIndex.normalizedOffset(
+              _paragraphs[anchorParagraph].text.toPlainText(),
+              anchorCharacter,
+            );
+        range = index.range(offset, offset);
+      }
+    }
+    if (!preserveAnchor && _restoreStatus != TextRangeStatus.resolved) {
+      setState(() => _restoreStatus = TextRangeStatus.resolved);
+    }
     _position = TextOffsetLocator(
+      textRange: preserveAnchor ? (_position.textRange ?? range) : range,
+      chapterId: widget.position.chapterId,
       chapterIndex: widget.position.chapterIndex,
       offset: offset.round().clamp(0, 1 << 31),
       paragraphIndex: preserveAnchor
@@ -649,6 +733,23 @@ class _FlowContentViewportState extends State<FlowContentViewport> {
   Widget build(BuildContext context) {
     return Column(
       children: [
+        if (_restoreStatus != TextRangeStatus.resolved && !widget.previewOnly)
+          SizedBox(
+            width: double.infinity,
+            child: Material(
+              color: Theme.of(context).colorScheme.errorContainer,
+              child: Padding(
+                padding: const EdgeInsets.all(8),
+                child: Text(
+                  AppLocalizations.of(context).readingPositionUnavailable,
+                  key: const Key('flow-position-unavailable'),
+                  style: TextStyle(
+                    color: Theme.of(context).colorScheme.onErrorContainer,
+                  ),
+                ),
+              ),
+            ),
+          ),
         Expanded(
           child: LayoutBuilder(
             builder: (context, constraints) {
@@ -829,8 +930,14 @@ class _FlowContentViewportState extends State<FlowContentViewport> {
 bool _samePosition(TextOffsetLocator a, TextOffsetLocator b) =>
     a.chapterIndex == b.chapterIndex &&
     a.offset == b.offset &&
+    a.chapterId == b.chapterId &&
     a.paragraphIndex == b.paragraphIndex &&
-    a.characterOffset == b.characterOffset;
+    a.characterOffset == b.characterOffset &&
+    a.textRange?.chapterKey == b.textRange?.chapterKey &&
+    a.textRange?.revision == b.textRange?.revision &&
+    a.textRange?.version == b.textRange?.version &&
+    a.textRange?.start == b.textRange?.start &&
+    a.textRange?.end == b.textRange?.end;
 
 class _PageClipper extends CustomClipper<Rect> {
   const _PageClipper(this.height);
