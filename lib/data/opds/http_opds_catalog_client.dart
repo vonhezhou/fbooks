@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:async';
 
 import 'package:fbooks/application/opds/opds_catalog.dart';
 import 'package:fbooks/application/opds/opds_catalog_client.dart';
@@ -18,18 +19,64 @@ class HttpOpdsCatalogClient implements OpdsCatalogClient {
   Future<OpdsCatalog> fetch(
     Uri endpoint, {
     OpdsCredentials? credentials,
+    Future<void>? abortTrigger,
   }) async {
     _logger.info('OPDS catalog request started.');
     try {
-      final response = await _client.get(
-        endpoint,
-        headers: {
-          'Accept':
-              'application/opds+json, application/atom+xml, application/xml',
-          if (credentials != null)
-            'Authorization': credentials.authorizationHeader,
-        },
-      );
+      final abort = Completer<void>();
+      void cancel() {
+        if (!abort.isCompleted) abort.complete();
+      }
+
+      abortTrigger?.then((_) => cancel());
+      var effectiveEndpoint = endpoint;
+      late http.Response response;
+      for (var redirects = 0; ; redirects++) {
+        final request =
+            http.AbortableRequest(
+                'GET',
+                effectiveEndpoint,
+                abortTrigger: abort.future,
+              )
+              ..followRedirects = false
+              ..headers.addAll({
+                'Accept': 'application/opds+json, application/atom+xml, application/xml',
+                if (credentials != null &&
+                    effectiveEndpoint.origin == endpoint.origin)
+                  'Authorization': credentials.authorizationHeader,
+              });
+        final streamed = await _client
+            .send(request)
+            .timeout(
+              const Duration(seconds: 30),
+              onTimeout: () {
+                cancel();
+                throw TimeoutException('OPDS request timed out');
+              },
+            );
+        if ([301, 302, 303, 307, 308].contains(streamed.statusCode)) {
+          await streamed.stream.drain<void>().timeout(
+            const Duration(seconds: 30),
+          );
+          final location = streamed.headers['location'];
+          if (redirects >= 5 || location == null) {
+            throw const FormatException('Invalid OPDS redirect');
+          }
+          effectiveEndpoint = effectiveEndpoint.resolve(location);
+          if (!['http', 'https'].contains(effectiveEndpoint.scheme)) {
+            throw const FormatException('Invalid OPDS redirect scheme');
+          }
+          continue;
+        }
+        response = await http.Response.fromStream(streamed).timeout(
+          const Duration(seconds: 30),
+          onTimeout: () {
+            cancel();
+            throw TimeoutException('OPDS response timed out');
+          },
+        );
+        break;
+      }
       if (response.statusCode < 200 || response.statusCode >= 300) {
         _logger.warning(
           'OPDS catalog request returned status=${response.statusCode}.',
@@ -42,8 +89,14 @@ class HttpOpdsCatalogClient implements OpdsCatalogClient {
 
       final body = utf8.decode(response.bodyBytes, allowMalformed: true).trim();
       final catalog = switch (body) {
-        _ when body.startsWith('{') => _parseJsonCatalog(body, endpoint),
-        _ when body.startsWith('<') => _parseAtomCatalog(body, endpoint),
+        _ when body.startsWith('{') => _parseJsonCatalog(
+          body,
+          effectiveEndpoint,
+        ),
+        _ when body.startsWith('<') => _parseAtomCatalog(
+          body,
+          effectiveEndpoint,
+        ),
         _ => throw const FormatException(
           'The OPDS response is neither JSON nor Atom XML',
         ),
@@ -63,19 +116,50 @@ class HttpOpdsCatalogClient implements OpdsCatalogClient {
   OpdsCatalog _parseJsonCatalog(String body, Uri endpoint) {
     final map = jsonDecode(body) as Map<String, Object?>;
     final metadata = map['metadata'] as Map<Object?, Object?>?;
-    final publications = ((map['publications'] as List<Object?>?) ?? const [])
+    final groups = ((map['groups'] as List<Object?>?) ?? const [])
+        .whereType<Map<String, dynamic>>();
+    final publications =
+        [
+              ...((map['publications'] as List<Object?>?) ?? const []),
+              for (final group in groups)
+                ...((group['publications'] as List<Object?>?) ?? const []),
+            ]
+            .whereType<Map<Object?, Object?>>()
+            .map((publication) => _jsonPublication(publication, endpoint))
+            .toList(growable: false);
+    final navigation =
+        [
+              ...((map['navigation'] as List<Object?>?) ?? const []),
+              for (final group in groups)
+                ...((group['navigation'] as List<Object?>?) ?? const []),
+            ]
+            .whereType<Map<Object?, Object?>>()
+            .map((link) => _jsonNavigation(link, endpoint))
+            .whereType<OpdsNavigationLink>()
+            .toList(growable: false);
+    final links = ((map['links'] as List<Object?>?) ?? const [])
         .whereType<Map<Object?, Object?>>()
-        .map((publication) => _jsonPublication(publication, endpoint))
-        .toList(growable: false);
-    final navigation = ((map['navigation'] as List<Object?>?) ?? const [])
-        .whereType<Map<Object?, Object?>>()
-        .map((link) => _jsonNavigation(link, endpoint))
-        .whereType<OpdsNavigationLink>()
-        .toList(growable: false);
+        .toList();
+    final search = links
+        .where(
+          (link) =>
+              link['rel'] == 'search' ||
+              link['rel'] is List && (link['rel'] as List).contains('search'),
+        )
+        .firstOrNull;
+    final next = links.where((link) => link['rel'] == 'next').firstOrNull;
     return OpdsCatalog(
       title: metadata?['title'] as String? ?? 'OPDS catalog',
       publications: publications,
       navigation: navigation,
+      search: search == null
+          ? null
+          : OpdsSearchLink(
+              href: endpoint.resolve(search['href'] as String).toString(),
+              description:
+                  search['type'] == 'application/opensearchdescription+xml',
+            ),
+      next: _resolveHref(endpoint, next?['href']),
     );
   }
 
@@ -85,7 +169,8 @@ class HttpOpdsCatalogClient implements OpdsCatalogClient {
   ) {
     final metadata =
         publication['metadata'] as Map<Object?, Object?>? ?? const {};
-    final authors = ((metadata['author'] as List<Object?>?) ?? const [])
+    final authorValue = metadata['author'];
+    final authors = (authorValue is List ? authorValue : [?authorValue])
         .map(
           (author) => switch (author) {
             String value => value,
@@ -112,7 +197,9 @@ class HttpOpdsCatalogClient implements OpdsCatalogClient {
       authors: authors,
       acquisitions: acquisitions,
       description: _nonEmptyString(metadata['description']),
-      coverUri: _coverFromJsonLinks(publication['links'], endpoint),
+      coverUri:
+          _coverFromJsonImages(publication['images'], endpoint) ??
+          _coverFromJsonLinks(publication['links'], endpoint),
       publishedAt: _dateValue(metadata['published']),
       tags: _jsonTags(metadata['subject']),
     );
@@ -144,10 +231,26 @@ class HttpOpdsCatalogClient implements OpdsCatalogClient {
         .map((link) => _atomNavigation(link, endpoint))
         .whereType<OpdsNavigationLink>()
         .toList(growable: false);
+    final links = document.rootElement.findElements('link').toList();
+    final search = links
+        .where((link) => link.getAttribute('rel') == 'search')
+        .firstOrNull;
+    final next = links
+        .where((link) => link.getAttribute('rel') == 'next')
+        .firstOrNull;
     return OpdsCatalog(
       title: _elementText(document.rootElement, 'title') ?? 'OPDS catalog',
       publications: publications,
       navigation: navigation,
+      search: search?.getAttribute('href') == null
+          ? null
+          : OpdsSearchLink(
+              href: endpoint.resolve(search!.getAttribute('href')!).toString(),
+              description:
+                  search.getAttribute('type') ==
+                  'application/opensearchdescription+xml',
+            ),
+      next: _resolveHref(endpoint, next?.getAttribute('href')),
     );
   }
 
@@ -199,6 +302,15 @@ class HttpOpdsCatalogClient implements OpdsCatalogClient {
           return cover;
         }
       }
+    }
+    return null;
+  }
+
+  Uri? _coverFromJsonImages(Object? value, Uri endpoint) {
+    if (value is! List) return null;
+    for (final image in value.whereType<Map<Object?, Object?>>()) {
+      final uri = _resolveHref(endpoint, image['href']);
+      if (uri != null) return uri;
     }
     return null;
   }
@@ -268,7 +380,8 @@ class HttpOpdsCatalogClient implements OpdsCatalogClient {
   };
 
   bool _isAcquisition(Object? rel) {
-    return rel is String && rel.contains('acquisition');
+    if (rel is List) return rel.any(_isAcquisition);
+    return rel is String && (rel.contains('acquisition') || rel == 'download');
   }
 
   bool _isNavigation(String? rel) {

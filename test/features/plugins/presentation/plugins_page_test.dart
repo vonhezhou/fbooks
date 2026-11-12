@@ -278,6 +278,7 @@ class _Client implements OpdsCatalogClient {
   Future<OpdsCatalog> fetch(
     Uri endpoint, {
     OpdsCredentials? credentials,
+    Future<void>? abortTrigger,
   }) async {
     lastCredentials = credentials;
     if (fail) throw StateError('offline');

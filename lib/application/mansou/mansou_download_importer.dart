@@ -69,7 +69,10 @@ class MansouDownloadImporter {
     cancellation.check();
     final identity = download.identity(source);
     final existing = await _publications.findByAssetLocation(identity);
-    if (existing != null) return existing;
+    if (existing?.assets.any((asset) => asset.kind.isReadableLocalFile) ==
+        true) {
+      return existing!;
+    }
     final remote = download.exportUri(source, format);
     final token = await _tokens.load(source.id);
     cancellation.check();
@@ -81,7 +84,9 @@ class MansouDownloadImporter {
       cancellation: cancellation,
     );
     final iterator = StreamIterator(response.bytes);
-    final id = const Uuid().v5(Namespace.url.value, identity.toString());
+    final id =
+        existing?.id ??
+        const Uuid().v5(Namespace.url.value, identity.toString());
     final assetId = const Uuid().v4();
     final extension = PublicationFormatDetector.extensionFor(format);
     final mediaType = PublicationFormatDetector.mediaTypeFor(format);
@@ -105,13 +110,19 @@ class MansouDownloadImporter {
         title: download.title,
         authors: download.authors,
         format: format,
+        description: existing?.description,
+        coverUri: existing?.coverUri,
+        publishedAt: existing?.publishedAt,
+        tags: existing?.tags ?? const [],
         assets: [
-          PublicationAsset(
-            id: const Uuid().v4(),
-            publicationId: id,
-            kind: PublicationAssetKind.importedSource,
-            location: identity,
-          ),
+          ...?existing?.assets,
+          if (existing == null)
+            PublicationAsset(
+              id: const Uuid().v4(),
+              publicationId: id,
+              kind: PublicationAssetKind.importedSource,
+              location: identity,
+            ),
           PublicationAsset(
             id: const Uuid().v4(),
             publicationId: id,

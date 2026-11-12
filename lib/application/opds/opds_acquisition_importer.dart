@@ -81,9 +81,10 @@ class OpdsAcquisitionImporter {
     final existing = await _publicationRepository.findByAssetLocation(
       acquisition.href,
     );
-    if (existing != null) {
+    if (existing?.assets.any((asset) => asset.kind.isReadableLocalFile) ==
+        true) {
       _logger.info('OPDS acquisition refreshed existing metadata.');
-      return _refreshMetadata(existing, source, publication);
+      return _refreshMetadata(existing!, source, publication);
     }
 
     final format = _detectFormat(acquisition);
@@ -94,7 +95,7 @@ class OpdsAcquisitionImporter {
     }
     _logger.info('OPDS acquisition started: format=${format.name}.');
 
-    final publicationId = _uuid.v4();
+    final publicationId = existing?.id ?? _uuid.v4();
     final remoteAssetId = _uuid.v4();
     final localAssetId = _uuid.v4();
     final credentials = await _credentialsRepository.load(source.id);
@@ -125,6 +126,9 @@ class OpdsAcquisitionImporter {
         publishedAt: publication.publishedAt,
         tags: publication.tags,
         assets: [
+          ...?existing?.assets.where(
+            (asset) => asset.location != acquisition.href,
+          ),
           PublicationAsset(
             id: remoteAssetId,
             publicationId: publicationId,

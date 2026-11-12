@@ -1,0 +1,200 @@
+import 'dart:convert';
+
+import 'package:fbooks/application/mansou/mansou_client.dart';
+import 'package:fbooks/application/opds/opds_catalog.dart';
+import 'package:fbooks/application/sources/source_catalog.dart';
+import 'package:fbooks/domain/publication/publication.dart';
+import 'package:fbooks/domain/publication/publication_asset.dart';
+import 'package:fbooks/domain/publication/publication_repository.dart';
+import 'package:uuid/uuid.dart';
+
+class CatalogLibrary {
+  CatalogLibrary(this._publications, {this._catalog});
+  final PublicationRepository _publications;
+  final SourceCatalog? _catalog;
+  final _saving = <Uri, Future<Publication>>{};
+
+  Future<Publication> add(CatalogBook book) async {
+    final active = _saving[book.identity];
+    if (active != null) return active;
+    final operation = _add(book);
+    _saving[book.identity] = operation;
+    try {
+      return await operation;
+    } finally {
+      _saving.remove(book.identity);
+    }
+  }
+
+  Future<Publication> _add(CatalogBook book) async {
+    final existing = await _publications.findByAssetLocation(book.identity);
+    if (existing != null) return existing;
+    for (final acquisition in book.acquisitions) {
+      final acquired = await _publications.findByAssetLocation(
+        acquisition.href,
+      );
+      if (acquired?.source.id == book.source.id) return acquired!;
+    }
+    Publication? legacy;
+    if (book.canReadOnline && _catalog != null) {
+      List<MansouDownload> tasks;
+      try {
+        tasks = await _catalog.existingDownloads(book);
+      } catch (_) {
+        tasks = const [];
+      } // 离线仍可保存已发现的元数据。
+      for (final task in tasks) {
+        legacy = await _publications.findByAssetLocation(
+          task.identity(book.source),
+        );
+        if (legacy != null) {
+          break;
+        }
+      }
+    }
+    final id =
+        legacy?.id ??
+        const Uuid().v5(Namespace.url.value, book.identity.toString());
+    final publication = Publication(
+      id: id,
+      source: book.source,
+      title: book.title,
+      authors: book.authors,
+      format: legacy?.format ?? book.format,
+      description: book.description,
+      coverUri: book.cover,
+      publishedAt: book.publishedAt,
+      tags: book.tags,
+      addedAt: legacy?.addedAt,
+      assets: [
+        ...?legacy?.assets,
+        PublicationAsset(
+          id: '$id:identity',
+          publicationId: id,
+          kind: PublicationAssetKind.importedSource,
+          location: book.identity,
+        ),
+        if (book.canReadOnline)
+          PublicationAsset(
+            id: '$id:remote',
+            publicationId: id,
+            kind: PublicationAssetKind.remoteContent,
+            location: book.identity.replace(
+              queryParameters: {
+                'title': book.title,
+                'sourceKey': book.sourceKey!,
+                'key': book.key,
+              },
+            ),
+          ),
+        for (var index = 0; index < book.acquisitions.length; index++)
+          PublicationAsset(
+            id: '$id:acquisition:$index',
+            publicationId: id,
+            kind: PublicationAssetKind.remoteAcquisition,
+            location: book.acquisitions[index].href,
+            mediaType: book.acquisitions[index].mediaType,
+          ),
+      ],
+    );
+    await _publications.save(publication);
+    return publication;
+  }
+
+  Future<void> attachDownload(CatalogBook book, MansouDownload download) async {
+    final publication = await add(book);
+    await _publications.save(
+      Publication(
+        id: publication.id,
+        source: publication.source,
+        title: publication.title,
+        authors: publication.authors,
+        format: publication.format,
+        description: publication.description,
+        coverUri: publication.coverUri,
+        publishedAt: publication.publishedAt,
+        tags: publication.tags,
+        addedAt: publication.addedAt,
+        assets: [
+          ...publication.assets.where(
+            (asset) =>
+                asset.kind != PublicationAssetKind.remoteDownload &&
+                asset.kind != PublicationAssetKind.remoteContent,
+          ),
+          PublicationAsset(
+            id: '${publication.id}:remote',
+            publicationId: publication.id,
+            kind: PublicationAssetKind.remoteContent,
+            location: book.identity.replace(
+              queryParameters: {
+                'sourceKey': book.sourceKey!,
+                'key': book.key,
+                'chapters': jsonEncode([
+                  for (final chapter in book.chapters)
+                    {'key': chapter.key, 'title': chapter.title},
+                ]),
+              },
+            ),
+          ),
+          PublicationAsset(
+            id: '${publication.id}:task',
+            publicationId: publication.id,
+            kind: PublicationAssetKind.remoteDownload,
+            location: download.identity(book.source),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+CatalogBook? remoteBook(Publication publication) {
+  final asset = publication.assets
+      .where((item) => item.kind == PublicationAssetKind.remoteContent)
+      .firstOrNull;
+  if (asset == null) return null;
+  final params = asset.location.queryParameters;
+  return CatalogBook(
+    source: publication.source,
+    key: params['key']!,
+    sourceKey: params['sourceKey'],
+    title: publication.title,
+    authors: publication.authors,
+    format: publication.format,
+    cover: publication.coverUri,
+    description: publication.description,
+    publishedAt: publication.publishedAt,
+    tags: publication.tags,
+    chapters: [
+      for (final chapter in jsonDecode(params['chapters'] ?? '[]') as List)
+        CatalogChapter(
+          key: chapter['key'] as String,
+          title: chapter['title'] as String,
+        ),
+    ],
+  );
+}
+
+CatalogBook? catalogBookFromPublication(Publication publication) {
+  final remote = remoteBook(publication);
+  if (remote != null) return remote;
+  final acquisitions = publication.assets
+      .where((asset) => asset.kind == PublicationAssetKind.remoteAcquisition)
+      .toList();
+  if (acquisitions.isEmpty) return null;
+  return CatalogBook(
+    source: publication.source,
+    key: acquisitions.first.location.toString(),
+    title: publication.title,
+    authors: publication.authors,
+    format: publication.format,
+    description: publication.description,
+    publishedAt: publication.publishedAt,
+    tags: publication.tags,
+    cover: publication.coverUri,
+    acquisitions: [
+      for (final asset in acquisitions)
+        OpdsAcquisition(href: asset.location, mediaType: asset.mediaType),
+    ],
+  );
+}

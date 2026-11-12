@@ -3,11 +3,21 @@ class OpdsCatalog {
     required this.title,
     required this.publications,
     required this.navigation,
+    this.search,
+    this.next,
   });
 
   final String title;
   final List<OpdsPublication> publications;
   final List<OpdsNavigationLink> navigation;
+  final OpdsSearchLink? search;
+  final Uri? next;
+}
+
+class OpdsSearchLink {
+  const OpdsSearchLink({required this.href, this.description = false});
+  final String href;
+  final bool description;
 }
 
 class OpdsPublication {

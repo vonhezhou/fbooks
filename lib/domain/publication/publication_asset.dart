@@ -9,6 +9,8 @@ enum PublicationAssetKind {
   managedFile,
   importedSource,
   remoteAcquisition,
+  remoteContent,
+  remoteDownload,
   coverImage,
 }
 

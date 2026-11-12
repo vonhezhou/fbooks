@@ -1,6 +1,14 @@
 import 'dart:async';
 import 'dart:io';
 
+import 'package:fbooks/application/sources/source_catalog.dart';
+import 'package:fbooks/application/sources/search_scope_repository.dart';
+import 'package:fbooks/data/sources/shared_preferences_search_scope_repository.dart';
+import 'package:fbooks/application/sources/catalog_library.dart';
+import 'package:fbooks/data/sources/http_mansou_catalog.dart';
+import 'package:fbooks/data/sources/http_source_catalog.dart';
+import 'package:fbooks/data/sources/mansou_reading_sessions.dart';
+
 import 'package:fbooks/application/mansou/mansou_client.dart';
 import 'package:fbooks/application/mansou/mansou_download_importer.dart';
 import 'package:fbooks/application/mansou/mansou_source_manager.dart';
@@ -113,6 +121,63 @@ final mansouHttpClientProvider = Provider<http.Client>((ref) {
 final mansouClientProvider = Provider<MansouClient>((ref) {
   return HttpMansouClient(ref.watch(mansouHttpClientProvider));
 });
+
+final mansouCatalogProvider = Provider<HttpMansouCatalog>(
+  (ref) => HttpMansouCatalog(
+    ref.watch(mansouHttpClientProvider),
+    ref.watch(mansouTokenRepositoryProvider),
+  ),
+);
+
+final sourceCatalogProvider = Provider<SourceCatalog>(
+  (ref) => HttpSourceCatalog(
+    ref.watch(mansouCatalogProvider),
+    ref.watch(opdsCatalogClientProvider),
+    ref.watch(opdsCredentialsRepositoryProvider),
+    ref.watch(opdsHttpClientProvider),
+  ),
+);
+
+final searchScopeRepositoryProvider = Provider<SearchScopeRepository>(
+  (ref) => SharedPreferencesSearchScopeRepository(),
+);
+
+final catalogLibraryProvider = Provider<CatalogLibrary>(
+  (ref) => CatalogLibrary(
+    ref.watch(publicationRepositoryProvider),
+    catalog: ref.watch(sourceCatalogProvider),
+  ),
+);
+
+final catalogRemoteSourcesProvider =
+    FutureProvider.family<List<CatalogRemoteSource>, LibrarySource>(
+      (ref, source) => ref.watch(sourceCatalogProvider).sources(source),
+    );
+
+final sourceCoverHeadersProvider =
+    FutureProvider.family<Map<String, String>, LibrarySource>((
+      ref,
+      source,
+    ) async {
+      if (source.kind == LibrarySourceKind.mansou) {
+        final token = await ref
+            .watch(mansouTokenRepositoryProvider)
+            .load(source.id);
+        return {
+          if (token?.isNotEmpty == true) 'Authorization': 'Bearer $token',
+        };
+      }
+      if (source.kind == LibrarySourceKind.opds) {
+        final credentials = await ref
+            .watch(opdsCredentialsRepositoryProvider)
+            .load(source.id);
+        return {
+          if (credentials != null)
+            'Authorization': credentials.authorizationHeader,
+        };
+      }
+      return {};
+    });
 
 final mansouTokenRepositoryProvider = Provider<MansouTokenRepository>((ref) {
   return SecureMansouTokenRepository();
@@ -268,13 +333,21 @@ final localPublicationRepairerProvider = Provider<LocalPublicationRepairer>(
 );
 
 final comicReaderSessionFactoryProvider = Provider<ComicReaderSessionFactory>(
-  (ref) => ArchiveComicReaderSessionFactory(
-    ref.watch(comicArchiveFileNameEncodingRepositoryProvider),
+  (ref) => SourceComicSessionFactory(
+    ArchiveComicReaderSessionFactory(
+      ref.watch(comicArchiveFileNameEncodingRepositoryProvider),
+    ),
+    ref.watch(sourceCatalogProvider),
+    ref.watch(mansouCatalogProvider),
+    ref.watch(readingProgressRepositoryProvider),
   ),
 );
 
 final flowReadingSessionFactoryProvider = Provider<FlowReadingSessionFactory>(
-  (ref) => LocalFlowReadingSessionFactory(),
+  (ref) => SourceFlowSessionFactory(
+    LocalFlowReadingSessionFactory(),
+    ref.watch(sourceCatalogProvider),
+  ),
 );
 
 final libraryPublicationsProvider = StreamProvider<List<Publication>>((ref) {
@@ -292,20 +365,25 @@ final collectionPublicationIdsProvider =
           .watchPublicationIds(collectionId);
     });
 
-final comicReaderSessionProvider =
-    FutureProvider.family<ComicReaderSession, PublicationId>((
-      ref,
-      publicationId,
-    ) async {
+final comicReaderSessionProvider = FutureProvider.autoDispose
+    .family<ComicReaderSession, PublicationId>((ref, publicationId) async {
+      final cancellation = MansouImportCancellation();
+      ref.onDispose(() => cancellation.isCancelled = true);
       final publication = await ref
           .watch(publicationRepositoryProvider)
           .findById(publicationId);
       if (publication == null) {
         throw StateError('Publication $publicationId was not found');
       }
-      final session = await ref
-          .watch(comicReaderSessionFactoryProvider)
-          .open(publication);
+      cancellation.check();
+      final factory = ref.watch(comicReaderSessionFactoryProvider);
+      final session = await (factory is SourceComicSessionFactory
+          ? factory.open(publication, cancellation: cancellation)
+          : factory.open(publication));
+      if (cancellation.isCancelled) {
+        await session.close();
+        throw const MansouImportCancelled();
+      }
       ref.onDispose(() => unawaited(session.close()));
       return session;
     });
@@ -332,21 +410,26 @@ final textReadingPreferencesProvider = FutureProvider<TextReadingPreferences>(
   (ref) => ref.watch(textReadingPreferencesRepositoryProvider).load(),
 );
 
-final flowReadingSessionProvider =
-    FutureProvider.family<FlowReadingSession, PublicationId>((
-      ref,
-      publicationId,
-    ) async {
+final flowReadingSessionProvider = FutureProvider.autoDispose
+    .family<FlowReadingSession, PublicationId>((ref, publicationId) async {
+      final cancellation = MansouImportCancellation();
+      ref.onDispose(() => cancellation.isCancelled = true);
       final publication = await ref
           .watch(publicationRepositoryProvider)
           .findById(publicationId);
       if (publication == null) {
         throw StateError('Publication $publicationId was not found');
       }
-      final session = await ref
-          .watch(flowReadingSessionFactoryProvider)
-          .open(publication);
-      ref.onDispose(() => session.close());
+      cancellation.check();
+      final factory = ref.watch(flowReadingSessionFactoryProvider);
+      final session = await (factory is SourceFlowSessionFactory
+          ? factory.open(publication, cancellation: cancellation)
+          : factory.open(publication));
+      if (cancellation.isCancelled) {
+        await session.close();
+        throw const MansouImportCancelled();
+      }
+      ref.onDispose(() => unawaited(session.close()));
       return session;
     });
 
@@ -380,7 +463,9 @@ Future<PublicationContentInfo> _comicContentInfo(
       .watch(comicReaderSessionFactoryProvider)
       .open(publication);
   try {
-    return PublicationContentInfo.pages(session.document.pages.length);
+    return session.document.chapters.isEmpty
+        ? PublicationContentInfo.pages(session.document.pages.length)
+        : PublicationContentInfo.chapters(session.document.chapters.length);
   } finally {
     await session.close();
   }

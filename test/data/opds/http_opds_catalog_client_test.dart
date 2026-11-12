@@ -5,6 +5,61 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 
 void main() {
+  test(
+    'preserves OPDS 2 grouped metadata, single author and image links',
+    () async {
+      final client = HttpOpdsCatalogClient(
+        MockClient(
+          (_) async => http.Response('''{
+      "metadata":{"title":"Catalog"},"groups":[{"publications":[{
+        "metadata":{"title":"Book","author":"Ada","published":"2026-01-02","subject":["fiction"]},
+        "links":[{"rel":["http://opds-spec.org/acquisition"],"href":"book.epub","type":"application/epub+zip"}],
+        "images":[{"href":"cover.jpg","type":"image/jpeg"}]
+      }]}]
+    }''', 200),
+        ),
+      );
+      final result = await client.fetch(
+        Uri.parse('https://catalog.test/opds/'),
+      );
+      expect(result.publications.single.authors, ['Ada']);
+      expect(
+        result.publications.single.coverUri,
+        Uri.parse('https://catalog.test/opds/cover.jpg'),
+      );
+      expect(result.publications.single.acquisitions, hasLength(1));
+      expect(result.publications.single.tags, ['fiction']);
+    },
+  );
+
+  test('redirects resolve links from final URL and keep credentials on original origin', () async {
+    final client = HttpOpdsCatalogClient(
+      MockClient((request) async {
+        if (request.url.host == 'catalog.test') {
+          expect(request.headers['Authorization'], isNotNull);
+          return http.Response(
+            '',
+            302,
+            headers: {'location': 'https://cdn.test/books/'},
+          );
+        }
+        expect(request.headers['Authorization'], isNull);
+        return http.Response(
+          '{"metadata":{"title":"Catalog"},"navigation":[{"title":"Next","href":"next"}]}',
+          200,
+        );
+      }),
+    );
+    final result = await client.fetch(
+      Uri.parse('https://catalog.test/opds'),
+      credentials: const OpdsCredentials(username: 'u', password: 'p'),
+    );
+    expect(
+      result.navigation.single.href,
+      Uri.parse('https://cdn.test/books/next'),
+    );
+  });
+
   test('parses an OPDS 2 JSON catalog and resolves relative URLs', () async {
     final client = HttpOpdsCatalogClient(
       MockClient(

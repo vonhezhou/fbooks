@@ -19,12 +19,18 @@ class MansouSourceManager {
     String endpoint,
     String token, {
     LibrarySource? previous,
+    String? name,
   }) async {
     final normalized = normalizeMansouEndpoint(endpoint);
+    final nameText = name?.trim() ?? previous?.name ?? '';
+    final usesHostName =
+        previous != null &&
+        previous.name == previous.endpoint?.host &&
+        nameText == previous.name;
     final source = LibrarySource(
       id: previous?.id ?? 'mansou:$normalized',
       kind: LibrarySourceKind.mansou,
-      name: normalized.host,
+      name: nameText.isEmpty || usesHostName ? normalized.host : nameText,
       endpoint: normalized,
     );
     final sources = await _sources.listSources();
