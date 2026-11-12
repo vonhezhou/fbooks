@@ -1428,4 +1428,20 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get bookmarkPositionUnavailable =>
       'Wait until the current reading position is available.';
+
+  @override
+  String get footnote => 'Footnote';
+
+  @override
+  String get showFootnoteInText => 'Show in text';
+
+  @override
+  String get returnToReference => 'Return to reference';
+
+  @override
+  String get openFootnoteTarget => 'Open link';
+
+  @override
+  String get readingLinkUnavailable =>
+      'This link could not be resolved. Your reading position has been kept.';
 }

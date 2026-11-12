@@ -2605,6 +2605,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Wait until the current reading position is available.'**
   String get bookmarkPositionUnavailable;
+
+  /// No description provided for @footnote.
+  ///
+  /// In en, this message translates to:
+  /// **'Footnote'**
+  String get footnote;
+
+  /// No description provided for @showFootnoteInText.
+  ///
+  /// In en, this message translates to:
+  /// **'Show in text'**
+  String get showFootnoteInText;
+
+  /// No description provided for @returnToReference.
+  ///
+  /// In en, this message translates to:
+  /// **'Return to reference'**
+  String get returnToReference;
+
+  /// No description provided for @openFootnoteTarget.
+  ///
+  /// In en, this message translates to:
+  /// **'Open link'**
+  String get openFootnoteTarget;
+
+  /// No description provided for @readingLinkUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'This link could not be resolved. Your reading position has been kept.'**
+  String get readingLinkUnavailable;
 }
 
 class _AppLocalizationsDelegate

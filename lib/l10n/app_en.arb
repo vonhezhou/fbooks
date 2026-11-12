@@ -652,5 +652,10 @@
   "noBookmarks": "No bookmarks yet",
   "bookmarksLoadFailed": "Could not load bookmarks. Tap to retry.",
   "bookmarkWriteFailed": "Could not update bookmarks. Please retry.",
-  "bookmarkPositionUnavailable": "Wait until the current reading position is available."
+  "bookmarkPositionUnavailable": "Wait until the current reading position is available.",
+  "footnote": "Footnote",
+  "showFootnoteInText": "Show in text",
+  "returnToReference": "Return to reference",
+  "openFootnoteTarget": "Open link",
+  "readingLinkUnavailable": "This link could not be resolved. Your reading position has been kept."
 }

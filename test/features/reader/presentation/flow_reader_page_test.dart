@@ -1,3 +1,14 @@
+import 'package:flutter/rendering.dart';
+
+import 'dart:io';
+
+import 'package:fbooks/domain/reading/flow_link.dart';
+import 'package:fbooks/features/reader/presentation/flow_footnote_dialog.dart';
+import 'package:fbooks/data/reader/local_flow_reading_session.dart';
+import 'package:fbooks/domain/publication/publication_asset.dart';
+
+import '../../../support/epub_link_fixture.dart';
+
 import 'package:fbooks/features/reader/presentation/flow_content_viewport.dart';
 import 'package:fbooks/features/reader/presentation/reader_search_panel.dart';
 import 'package:fbooks/features/reader/presentation/page_curl/page_curl_viewport.dart';
@@ -1052,6 +1063,189 @@ void main() {
     },
   );
 
+  testWidgets(
+    'EPUB notes preserve position and links support exact jumps and return',
+    (tester) async {
+      final directory = await tester.runAsync(
+        () => Directory.systemTemp.createTemp('fbooks-link-widget-'),
+      );
+      final file = File('${directory!.path}/links.epub');
+      final session = await tester.runAsync(() async {
+        await writeEpubLinkFixture(file);
+        final reader = await LocalFlowReadingSessionFactory().open(
+          Publication(
+            id: _publicationId,
+            source: _publication.source,
+            title: 'Links',
+            format: PublicationFormat.epub,
+            assets: [
+              PublicationAsset(
+                id: 'links-asset',
+                publicationId: _publicationId,
+                kind: PublicationAssetKind.localFile,
+                location: file.uri,
+              ),
+            ],
+          ),
+        );
+        final loaded = [
+          await reader.loadChapter(0),
+          await reader.loadChapter(1),
+        ];
+        return _TrackingLinkSession(reader, loaded);
+      });
+      addTearDown(() async {
+        await session!.close();
+        await directory.delete(recursive: true);
+      });
+      final repository = _ReadingProgressRepository();
+      await tester.pumpWidget(
+        _readerApp(
+          session!.document,
+          progressRepository: repository,
+          sessionFactory: _FixedSessionFactory(session),
+        ),
+      );
+      await tester.pumpAndSettle();
+      await tester.pump(const Duration(milliseconds: 500));
+      final before = repository.saved;
+      Future<void> follow(String label) async {
+        await tester.runAsync(() async {
+          final finder = find
+              .byWidgetPredicate(
+                (widget) =>
+                    widget is RichText &&
+                    widget.text.toPlainText().contains(label),
+              )
+              .hitTestable()
+              .first;
+          final paragraph = tester.renderObject<RenderParagraph>(finder);
+          final start = paragraph.text.toPlainText().indexOf(label);
+          final box = paragraph
+              .getBoxesForSelection(
+                TextSelection(
+                  baseOffset: start,
+                  extentOffset: start + label.length,
+                ),
+              )
+              .first;
+          await tester.tapAt(paragraph.localToGlobal(box.toRect().center));
+          await session.resolving;
+          await Future<void>.delayed(Duration.zero);
+        });
+        await tester.pumpAndSettle();
+      }
+
+      await follow('Read note');
+      expect(find.byType(FlowFootnoteDialog), findsOneWidget);
+      expect(find.textContaining('First footnote text.'), findsWidgets);
+      expect(identical(repository.saved, before), isTrue);
+      await follow('Nested note');
+      expect(find.textContaining('Second footnote text.'), findsWidgets);
+      await tester.tap(find.text('Close'));
+      await tester.pumpAndSettle();
+      expect(identical(repository.saved, before), isTrue);
+      await follow('Missing');
+      expect(
+        find.text(
+          'This link could not be resolved. Your reading position has been kept.',
+        ),
+        findsOneWidget,
+      );
+      expect(
+        tester
+            .widget<ReaderPageInput>(find.byType(ReaderPageInput))
+            .currentPage,
+        1,
+      );
+      await follow('Same chapter');
+      expect(
+        tester
+            .widget<ReaderPageInput>(find.byType(ReaderPageInput))
+            .currentPage,
+        greaterThan(1),
+      );
+      await tester.tap(find.byTooltip('Return to reference'));
+      await tester.pumpAndSettle();
+      expect(
+        tester
+            .widget<ReaderPageInput>(find.byType(ReaderPageInput))
+            .currentPage,
+        1,
+      );
+      await follow('Other chapter');
+      expect(
+        tester
+            .widget<FlowChapterRenderer>(find.byType(FlowChapterRenderer).last)
+            .chapter
+            .index,
+        1,
+      );
+      await tester.tap(find.byTooltip('Return to reference'));
+      await tester.pumpAndSettle();
+      expect(
+        tester
+            .widget<ReaderPageInput>(find.byType(ReaderPageInput))
+            .currentPage,
+        1,
+      );
+      expect(tester.takeException(), isNull);
+      await tester.pumpWidget(const SizedBox());
+    },
+  );
+
+  testWidgets(
+    'late internal link resolutions cannot overwrite newer navigation',
+    (tester) async {
+      final session = _ControlledLinkSession();
+      await tester.pumpWidget(
+        _readerApp(
+          session.document,
+          sessionFactory: _FixedSessionFactory(session),
+        ),
+      );
+      await tester.pumpAndSettle();
+      final renderer = tester.widget<FlowChapterRenderer>(
+        find.byType(FlowChapterRenderer),
+      );
+      renderer.onLinkSelected!(
+        const FlowLinkTarget(chapterIndex: 0, anchor: 'old'),
+      );
+      renderer.onLinkSelected!(const FlowLinkTarget(chapterIndex: 1));
+      final next = FlowTextIndex(session.document.chapters[1]);
+      session.pending[1]!.complete(
+        FlowLinkContent(
+          locator: TextOffsetLocator(
+            chapterIndex: 1,
+            offset: 0,
+            textRange: next.range(0, 0),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      final first = FlowTextIndex(session.document.chapters[0]);
+      session.pending[0]!.complete(
+        FlowLinkContent(
+          locator: TextOffsetLocator(
+            chapterIndex: 0,
+            offset: 0,
+            textRange: first.range(0, 0),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(
+        tester
+            .widget<FlowChapterRenderer>(find.byType(FlowChapterRenderer).last)
+            .chapter
+            .index,
+        1,
+      );
+      expect(tester.takeException(), isNull);
+      await tester.pumpWidget(const SizedBox());
+    },
+  );
+
   testWidgets('follows an internal EPUB link rendered from XHTML', (
     tester,
   ) async {
@@ -1610,13 +1804,15 @@ Widget _readerApp(
   ValueChanged<int>? onLoadChapter,
   ThemeData? theme,
   Key? readerKey,
+  FlowReadingSessionFactory? sessionFactory,
 }) => ProviderScope(
   overrides: [
     publicationRepositoryProvider.overrideWithValue(
       _PublicationRepository(_publication),
     ),
     flowReadingSessionFactoryProvider.overrideWithValue(
-      _FlowReadingSessionFactory(document, onLoadChapter: onLoadChapter),
+      sessionFactory ??
+          _FlowReadingSessionFactory(document, onLoadChapter: onLoadChapter),
     ),
     readingProgressRepositoryProvider.overrideWithValue(
       progressRepository ?? _ReadingProgressRepository(),
@@ -1749,4 +1945,58 @@ class _ReloadingProgressRepository extends _ReadingProgressRepository {
           updatedAt: DateTime(2026),
         ),
       );
+}
+
+class _FixedSessionFactory implements FlowReadingSessionFactory {
+  const _FixedSessionFactory(this.session);
+  final FlowReadingSession session;
+  @override
+  Future<FlowReadingSession> open(Publication publication) async => session;
+}
+
+class _TrackingLinkSession
+    implements FlowReadingSession, FlowLinkReadingSession {
+  _TrackingLinkSession(this.session, this.chapters);
+  final List<FlowChapter> chapters;
+  final FlowReadingSession session;
+  Future<FlowLinkContent?>? resolving;
+  @override
+  FlowDocument get document => session.document;
+  @override
+  Future<FlowChapter> loadChapter(int index) async => chapters[index];
+  @override
+  Future<void> close() => session.close();
+  @override
+  Future<FlowLinkContent?> loadLinkContent(FlowLinkTarget target) =>
+      resolving = (session as FlowLinkReadingSession).loadLinkContent(target);
+}
+
+class _ControlledLinkSession
+    implements FlowReadingSession, FlowLinkReadingSession {
+  final pending = <int, Completer<FlowLinkContent?>>{};
+  @override
+  final document = const FlowDocument(
+    publicationId: _publicationId,
+    chapters: [
+      FlowChapter(
+        index: 0,
+        sourceKey: 'first',
+        title: 'First',
+        text: 'Original',
+      ),
+      FlowChapter(
+        index: 1,
+        sourceKey: 'second',
+        title: 'Second',
+        text: 'Destination',
+      ),
+    ],
+  );
+  @override
+  Future<FlowChapter> loadChapter(int index) async => document.chapters[index];
+  @override
+  Future<FlowLinkContent?> loadLinkContent(FlowLinkTarget target) =>
+      (pending[target.chapterIndex] = Completer<FlowLinkContent?>()).future;
+  @override
+  Future<void> close() async {}
 }

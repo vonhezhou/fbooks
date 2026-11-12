@@ -3,6 +3,10 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:isolate';
 
+import 'package:fbooks/application/reader/flow_link_resolver.dart';
+import 'package:fbooks/application/reader/flow_text_index.dart';
+import 'package:fbooks/domain/reading/flow_link.dart';
+import 'package:fbooks/domain/reading/reading_locator.dart';
 import 'package:epub_pro/epub_pro.dart';
 import 'package:fbooks/application/reader/flow_reading_session.dart';
 import 'package:fbooks/domain/publication/publication.dart';
@@ -93,7 +97,10 @@ class _OpenedEpubWorker {
 }
 
 class _LazyEpubFlowReadingSession
-    implements FlowReadingSession, FlowSearchReadingSession {
+    implements
+        FlowReadingSession,
+        FlowSearchReadingSession,
+        FlowLinkReadingSession {
   _LazyEpubFlowReadingSession({
     required this.document,
     required this.chapters,
@@ -129,6 +136,12 @@ class _LazyEpubFlowReadingSession
   Future<FlowChapter> loadSearchChapter(int index) {
     if (_closed) throw StateError('The EPUB reader session is closed');
     return worker.loadChapter(index, textOnly: true);
+  }
+
+  @override
+  Future<FlowLinkContent?> loadLinkContent(FlowLinkTarget target) {
+    if (_closed) throw StateError('The EPUB reader session is closed');
+    return worker.loadLinkContent(target);
   }
 
   @override
@@ -184,6 +197,11 @@ class _EpubWorkerClient {
     );
   }
 
+  Future<FlowLinkContent?> loadLinkContent(FlowLinkTarget target) {
+    if (_closed) throw StateError('The EPUB worker is closed');
+    return _request<FlowLinkContent?>(_LoadEpubLinkWorkerRequest(target));
+  }
+
   Future<void> close() async {
     if (_closed) {
       return;
@@ -237,6 +255,11 @@ class _LoadEpubChapterWorkerRequest extends _EpubWorkerRequest {
   final bool textOnly;
 
   final int index;
+}
+
+class _LoadEpubLinkWorkerRequest extends _EpubWorkerRequest {
+  const _LoadEpubLinkWorkerRequest(this.target);
+  final FlowLinkTarget target;
 }
 
 class _CloseEpubWorkerRequest extends _EpubWorkerRequest {
@@ -301,6 +324,13 @@ Future<void> _runEpubWorker(SendPort controlPort) async {
             textOnly: textOnly,
           );
           command.responsePort.send(_EpubWorkerSuccess(loadedChapter));
+        case _LoadEpubLinkWorkerRequest(:final target):
+          if (book == null) {
+            throw StateError('The EPUB worker has not opened a publication');
+          }
+          command.responsePort.send(
+            _EpubWorkerSuccess(await _readEpubLink(chapters, target)),
+          );
         case _CloseEpubWorkerRequest():
           command.responsePort.send(const _EpubWorkerSuccess(null));
           commands.close();
@@ -392,6 +422,7 @@ Future<FlowChapter> _readEpubChapter(
   final heading = document.querySelector('h1, h2, h3');
   final title = heading?.text.trim();
   heading?.remove();
+  _wrapBodyInlineRuns(document.body);
 
   final sourceFileName = chapter.contentFileName;
   if (!textOnly) {
@@ -409,6 +440,54 @@ Future<FlowChapter> _readEpubChapter(
     text: document.body?.text.trim() ?? '',
     transitionalHtml: textOnly ? null : document.outerHtml,
   );
+}
+
+void _wrapBodyInlineRuns(dom.Element? body) {
+  if (body == null) return;
+  const blocks = {
+    'address',
+    'article',
+    'aside',
+    'blockquote',
+    'div',
+    'dl',
+    'figure',
+    'footer',
+    'h1',
+    'h2',
+    'h3',
+    'h4',
+    'h5',
+    'h6',
+    'header',
+    'hr',
+    'main',
+    'nav',
+    'ol',
+    'p',
+    'pre',
+    'section',
+    'table',
+    'ul',
+  };
+  if (!body.children.any((element) => blocks.contains(element.localName))) {
+    return;
+  }
+  dom.Element? paragraph;
+  for (final node in body.nodes.toList()) {
+    if (node is dom.Element && blocks.contains(node.localName)) {
+      paragraph = null;
+      continue;
+    }
+    if (paragraph == null && node.text?.trim().isEmpty == true) continue;
+    // 混合块级与根行内内容时，统一成连续正文段，避免渲染器把孤立锚点移到章首。
+    if (paragraph == null) {
+      paragraph = dom.Element.tag('p');
+      body.insertBefore(paragraph, node);
+    }
+    node.remove();
+    paragraph.append(node);
+  }
 }
 
 Future<void> _inlineStyleSheets(
@@ -469,21 +548,123 @@ void _rewriteInternalLinks(
   String? sourceFileName,
   List<EpubChapterRef> chapters,
 ) {
-  final chapterIndexes = <String, int>{
-    for (final (index, chapter) in chapters.indexed)
-      if (chapter.contentFileName case final fileName? when fileName.isNotEmpty)
-        _normalizeEpubPath(fileName): index,
-  };
   for (final link in document.querySelectorAll('a[href]')) {
-    final targetPath = _resolveEpubPath(
-      sourceFileName,
-      link.attributes['href'],
+    final href = link.attributes['href'];
+    final uri = href == null ? null : Uri.tryParse(href);
+    if (uri == null || uri.hasScheme || uri.hasAuthority) continue;
+    final targetPath = _resolveEpubPath(sourceFileName, href);
+    final candidates = chapters.indexed
+        .where(
+          (entry) =>
+              _normalizeEpubPath(entry.$2.contentFileName ?? '') == targetPath,
+        )
+        .toList();
+    final fragment = uri.fragment.isEmpty
+        ? null
+        : Uri.decodeComponent(uri.fragment);
+    final matched =
+        candidates.where((entry) => entry.$2.anchor == fragment).firstOrNull ??
+        candidates
+            .where((entry) => entry.$2.anchor?.isNotEmpty != true)
+            .firstOrNull ??
+        candidates.firstOrNull;
+    final note =
+        (link.attributes['epub:type'] ?? '')
+            .split(RegExp(r'\s+'))
+            .contains('noteref') ||
+        link.attributes['role'] == 'doc-noteref' ||
+        link.attributes['rel'] == 'footnote';
+    link.attributes['href'] = encodeFlowLink(
+      FlowLinkTarget(
+        chapterIndex: matched?.$1 ?? -1,
+        anchor: fragment,
+        isFootnote: note,
+      ),
     );
-    final index = targetPath == null ? null : chapterIndexes[targetPath];
-    if (index != null) {
-      link.attributes['href'] = 'fbooks://chapter/$index';
+  }
+}
+
+Future<FlowLinkContent?> _readEpubLink(
+  List<EpubChapterRef> chapters,
+  FlowLinkTarget target,
+) async {
+  if (target.chapterIndex < 0 || target.chapterIndex >= chapters.length) {
+    return null;
+  }
+  final chapter = chapters[target.chapterIndex];
+  final document = html.parse(await chapter.readHtmlContent());
+  document.querySelectorAll('script').forEach((element) => element.remove());
+  final heading = document.querySelector('h1, h2, h3');
+  final fragment = target.anchor?.isNotEmpty == true ? target.anchor : null;
+  bool matches(dom.Element element) =>
+      fragment != null &&
+      (element.id == fragment ||
+          (element.localName == 'a' && element.attributes['name'] == fragment));
+  final headingMatches = heading == null
+      ? 0
+      : [heading, ...heading.querySelectorAll('*')].where(matches).length;
+  heading?.remove();
+  final body = document.body;
+  if (body == null) return null;
+  var offset = 0;
+  int? anchorOffset;
+  dom.Element? selected;
+  var matchCount = headingMatches;
+  if (headingMatches == 1) anchorOffset = 0;
+  void visit(dom.Node node) {
+    if (node is dom.Element && matches(node)) {
+      matchCount++;
+      anchorOffset = offset;
+      selected = node;
+    }
+    if (node is dom.Text) offset += FlowTextIndex.normalize(node.text).length;
+    for (final child in node.nodes) {
+      visit(child);
     }
   }
+
+  visit(body);
+  if (fragment != null && fragment.isNotEmpty && matchCount != 1) return null;
+  if (target.isFootnote && selected == null) return null;
+  final text = body.text.trim();
+  final index = FlowTextIndex(
+    FlowChapter(
+      index: target.chapterIndex,
+      sourceKey: _epubChapterKey(chapter),
+      title: '',
+      text: text,
+    ),
+  );
+  final position = (anchorOffset ?? 0).clamp(0, index.text.length);
+  FlowFootnote? footnote;
+  final element = selected;
+  final type = (element?.attributes['epub:type'] ?? '').split(RegExp(r'\s+'));
+  final isNote =
+      target.isFootnote ||
+      type.contains('footnote') ||
+      type.contains('endnote') ||
+      element?.attributes['role'] == 'doc-footnote' ||
+      element?.attributes['role'] == 'doc-endnote';
+  if (isNote && element != null) {
+    _rewriteInternalLinks(document, chapter.contentFileName, chapters);
+    footnote = FlowFootnote(
+      text: element.text.trim(),
+      links: [
+        for (final link in element.querySelectorAll('a[href]'))
+          if (decodeFlowLink(link.attributes['href']) case final target?)
+            FlowFootnoteLink(label: link.text.trim(), target: target),
+      ],
+    );
+  }
+  return FlowLinkContent(
+    locator: TextOffsetLocator(
+      chapterIndex: target.chapterIndex,
+      offset: 0,
+      chapterId: index.chapterKey,
+      textRange: index.range(position, position),
+    ),
+    footnote: footnote,
+  );
 }
 
 String? _resolveEpubPath(String? sourceFileName, String? value) {
@@ -494,7 +675,8 @@ String? _resolveEpubPath(String? sourceFileName, String? value) {
   if (uri == null || uri.hasScheme || uri.hasAuthority) {
     return null;
   }
-  final target = uri.path.isEmpty ? sourceFileName : uri.path;
+  if (uri.path.isEmpty) return _normalizeEpubPath(sourceFileName);
+  final target = Uri.decodeComponent(uri.path);
   return _normalizeEpubPath(
     path.posix.join(path.posix.dirname(sourceFileName), target),
   );

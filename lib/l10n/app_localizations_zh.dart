@@ -1372,4 +1372,19 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get bookmarkPositionUnavailable => '请等待当前阅读位置加载完成';
+
+  @override
+  String get footnote => '脚注';
+
+  @override
+  String get showFootnoteInText => '在正文中查看';
+
+  @override
+  String get returnToReference => '返回引用位置';
+
+  @override
+  String get openFootnoteTarget => '打开链接';
+
+  @override
+  String get readingLinkUnavailable => '无法定位此链接，已保留当前阅读位置。';
 }

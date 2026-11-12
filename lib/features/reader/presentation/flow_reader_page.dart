@@ -3,6 +3,9 @@ import 'dart:math' as math;
 import 'dart:typed_data';
 import 'dart:ui' as ui;
 
+import 'package:fbooks/application/reader/flow_link_resolver.dart';
+import 'package:fbooks/domain/reading/flow_link.dart';
+import 'package:fbooks/features/reader/presentation/flow_footnote_dialog.dart';
 import 'package:fbooks/features/reader/presentation/reader_bookmarks_panel.dart';
 import 'package:fbooks/application/reader/book_text_search.dart';
 import 'package:fbooks/features/reader/presentation/reader_search_panel.dart';
@@ -179,6 +182,8 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager>
   TextOffsetLocator? _pendingPosition;
   Future<void> _progressWrites = Future.value();
   final _chapterProgressions = <int, double>{};
+  int _linkRequest = 0;
+  final _linkHistory = <TextOffsetLocator>[];
   int _positionRequest = 0;
   TextOffsetLocator? _bookmarkPosition;
   var _controlsVisible = false;
@@ -359,6 +364,12 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager>
       appearance: widget.preferences.appearance,
       onShowSettings: widget.onShowSettings,
       leadingActions: [
+        if (_linkHistory.isNotEmpty)
+          IconButton(
+            tooltip: l10n.returnToReference,
+            onPressed: () => _goToTextLocator(_linkHistory.removeLast()),
+            icon: const Icon(Icons.arrow_back),
+          ),
         ReaderBookmarksButton(
           publicationId: widget.publicationId,
           currentLocator: () => _bookmarkPosition,
@@ -509,6 +520,7 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager>
                               : null,
                           onPositionChanged: _savePosition,
                           onChapterSelected: _goToChapter,
+                          onLinkSelected: _followLink,
                           onPaginationChanged: (value) =>
                               _updatePagination(index, value, layoutKey),
                           preferences: widget.preferences,
@@ -608,6 +620,7 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager>
         offset: fromEnd ? 1 << 31 : 0,
       );
     }
+    _linkRequest++;
     _bookmarkPosition = null;
     setState(() {
       _currentChapter = chapterIndex;
@@ -615,9 +628,52 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager>
     });
   }
 
+  Future<void> _followLink(FlowLinkTarget target) async {
+    final origin = _bookmarkPosition;
+    final request = ++_linkRequest;
+    try {
+      final content = await resolveFlowLink(widget.session, target);
+      if (!mounted || request != _linkRequest) return;
+      if (content == null) {
+        _showLinkUnavailable();
+        return;
+      }
+      final note = content.footnote;
+      if (note != null) {
+        await showDialog<void>(
+          context: context,
+          builder: (context) => FlowFootnoteDialog(
+            footnote: note,
+            onLinkSelected: _followLink,
+            onShowInText: () => _navigateLink(content.locator, origin),
+          ),
+        );
+      } else {
+        _navigateLink(content.locator, origin);
+      }
+    } catch (_) {
+      if (mounted && request == _linkRequest) _showLinkUnavailable();
+    }
+  }
+
+  void _showLinkUnavailable() {
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(AppLocalizations.of(context).readingLinkUnavailable),
+      ),
+    );
+  }
+
+  void _navigateLink(TextOffsetLocator target, TextOffsetLocator? origin) {
+    if (!mounted) return;
+    if (origin != null) _linkHistory.add(origin);
+    _goToTextLocator(target);
+  }
+
   void _goToSearchHit(BookSearchHit hit) => _goToTextLocator(hit.locator);
 
   void _goToTextLocator(ReadingLocator position) {
+    _linkRequest++;
     if (position is! TextOffsetLocator) return;
     final chapters = widget.session.document.chapters;
     final matched = chapters.indexWhere(
@@ -831,6 +887,7 @@ class _DeferredFlowChapterView extends StatefulWidget {
     this.onNextChapter,
     required this.onPositionChanged,
     required this.onChapterSelected,
+    this.onLinkSelected,
     required this.preferences,
     this.renderer = PageCurlRenderer.mesh,
     required this.onPaginationChanged,
@@ -848,6 +905,7 @@ class _DeferredFlowChapterView extends StatefulWidget {
   final VoidCallback? onNextChapter;
   final ValueChanged<TextOffsetLocator> onPositionChanged;
   final ValueChanged<int> onChapterSelected;
+  final ValueChanged<FlowLinkTarget>? onLinkSelected;
   final TextReadingPreferences preferences;
   final PageCurlRenderer renderer;
   final ValueChanged<FlowPagination> onPaginationChanged;
@@ -921,6 +979,7 @@ class _DeferredFlowChapterViewState extends State<_DeferredFlowChapterView> {
                 onNextChapter: widget.onNextChapter,
                 onPositionChanged: widget.onPositionChanged,
                 onChapterSelected: widget.onChapterSelected,
+                onLinkSelected: widget.onLinkSelected,
                 preferences: widget.preferences,
                 onPaginationChanged: widget.onPaginationChanged,
               ),
@@ -951,6 +1010,7 @@ class FlowChapterRenderer extends StatefulWidget {
     this.onNextChapter,
     required this.onPositionChanged,
     required this.onChapterSelected,
+    this.onLinkSelected,
     required this.preferences,
     this.onPaginationChanged,
     this.renderer = PageCurlRenderer.mesh,
@@ -970,6 +1030,7 @@ class FlowChapterRenderer extends StatefulWidget {
   final VoidCallback? onNextChapter;
   final ValueChanged<TextOffsetLocator> onPositionChanged;
   final ValueChanged<int> onChapterSelected;
+  final ValueChanged<FlowLinkTarget>? onLinkSelected;
   final TextReadingPreferences preferences;
   final PageCurlRenderer renderer;
   final ValueChanged<FlowPagination>? onPaginationChanged;
@@ -1140,14 +1201,12 @@ class _FlowChapterRendererState extends State<FlowChapterRenderer> {
               ],
               onLinkTap: (url, attributes, element) {
                 ReaderTapRegion.consumeTap(context);
-                final uri = url == null ? null : Uri.tryParse(url);
-                final chapterIndex = int.tryParse(
-                  uri?.pathSegments.singleOrNull ?? '',
-                );
-                if (uri?.scheme == 'fbooks' &&
-                    uri?.host == 'chapter' &&
-                    chapterIndex != null) {
-                  widget.onChapterSelected(chapterIndex);
+                final target = decodeFlowLink(url);
+                if (target == null) return;
+                if (widget.onLinkSelected case final select?) {
+                  select(target);
+                } else if (target.chapterIndex >= 0) {
+                  widget.onChapterSelected(target.chapterIndex);
                 }
               },
               style: {

@@ -623,5 +623,10 @@
   "noBookmarks": "暂无书签",
   "bookmarksLoadFailed": "书签加载失败，点击重试",
   "bookmarkWriteFailed": "书签保存失败，请重试",
-  "bookmarkPositionUnavailable": "请等待当前阅读位置加载完成"
+  "bookmarkPositionUnavailable": "请等待当前阅读位置加载完成",
+  "footnote": "脚注",
+  "showFootnoteInText": "在正文中查看",
+  "returnToReference": "返回引用位置",
+  "openFootnoteTarget": "打开链接",
+  "readingLinkUnavailable": "无法定位此链接，已保留当前阅读位置。"
 }

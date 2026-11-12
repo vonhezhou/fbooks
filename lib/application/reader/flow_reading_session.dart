@@ -1,3 +1,4 @@
+import 'package:fbooks/domain/reading/flow_link.dart';
 import 'package:fbooks/domain/publication/publication.dart';
 import 'package:fbooks/domain/reading/flow_document.dart';
 
@@ -21,4 +22,9 @@ abstract interface class FlowReadingSessionFactory {
 /// 为全书搜索提供不保留渲染资源的章节正文。
 abstract interface class FlowSearchReadingSession {
   Future<FlowChapter> loadSearchChapter(int index);
+}
+
+/// 按需解析出版物链接目标，重复或缺失锚点返回空值。
+abstract interface class FlowLinkReadingSession {
+  Future<FlowLinkContent?> loadLinkContent(FlowLinkTarget target);
 }
