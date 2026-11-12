@@ -1,4 +1,5 @@
 {
+  "readerCurlRenderer": "Paper curl renderer",
   "@@locale": "en",
   "appTitle": "fBooks",
   "@appTitle": {

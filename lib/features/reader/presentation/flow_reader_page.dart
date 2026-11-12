@@ -3,6 +3,8 @@ import 'dart:math' as math;
 import 'dart:typed_data';
 import 'dart:ui' as ui;
 
+import 'package:fbooks/domain/reading/reading_mode.dart';
+import 'package:fbooks/domain/reading/reader_display_preferences.dart';
 import 'package:fbooks/application/reader/flow_page_index.dart';
 import 'package:fbooks/application/reader/flow_text_index.dart';
 import 'package:flutter/gestures.dart';
@@ -428,6 +430,12 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager> {
                       child: ExcludeSemantics(
                         excluding: index != _currentChapter,
                         child: _DeferredFlowChapterView(
+                          renderer:
+                              ref
+                                  .watch(readerDisplayPreferencesProvider)
+                                  .value
+                                  ?.pageCurlRenderer ??
+                              PageCurlRenderer.mesh,
                           previewOnly: index != _currentChapter,
                           snapshotController: _chapterSnapshots.putIfAbsent(
                             index,
@@ -735,6 +743,7 @@ class _DeferredFlowChapterView extends StatefulWidget {
     required this.onPositionChanged,
     required this.onChapterSelected,
     required this.preferences,
+    this.renderer = PageCurlRenderer.mesh,
     required this.onPaginationChanged,
   });
 
@@ -750,6 +759,7 @@ class _DeferredFlowChapterView extends StatefulWidget {
   final ValueChanged<TextOffsetLocator> onPositionChanged;
   final ValueChanged<int> onChapterSelected;
   final TextReadingPreferences preferences;
+  final PageCurlRenderer renderer;
   final ValueChanged<FlowPagination> onPaginationChanged;
 
   @override
@@ -809,6 +819,7 @@ class _DeferredFlowChapterViewState extends State<_DeferredFlowChapterView> {
             _failed = snapshot.hasError;
             return switch (snapshot) {
               AsyncSnapshot(:final data?) => FlowChapterRenderer(
+                renderer: widget.renderer,
                 chapter: data,
                 previewOnly: widget.previewOnly,
                 snapshotController: widget.snapshotController,
@@ -850,6 +861,7 @@ class FlowChapterRenderer extends StatefulWidget {
     required this.onChapterSelected,
     required this.preferences,
     this.onPaginationChanged,
+    this.renderer = PageCurlRenderer.mesh,
     this.previewOnly = false,
     this.snapshotController,
     this.captureChapterPage,
@@ -866,6 +878,7 @@ class FlowChapterRenderer extends StatefulWidget {
   final ValueChanged<TextOffsetLocator> onPositionChanged;
   final ValueChanged<int> onChapterSelected;
   final TextReadingPreferences preferences;
+  final PageCurlRenderer renderer;
   final ValueChanged<FlowPagination>? onPaginationChanged;
 
   @override
@@ -906,6 +919,7 @@ class _FlowChapterRendererState extends State<FlowChapterRenderer> {
           _textIndex = FlowTextIndex(widget.chapter);
         }
         return FlowContentViewport(
+          renderer: widget.renderer,
           textIndex: _textIndex,
           leadingNonContentParagraphs: 1,
           doublePage: widget.preferences.usesDoublePage,
@@ -1286,6 +1300,9 @@ class _TextReadingSettingsPanelState extends State<_TextReadingSettingsPanel> {
             ? null
             : (value) => _update(preferences.copyWith(appearance: value)),
       ),
+      curlRenderer: preferences.readingMode == ReadingMode.paperCurl
+          ? const ReaderCurlRendererSetting()
+          : null,
       timeSetting: const ReaderTimeSetting(),
       children: [
         _TextPreferenceSlider(

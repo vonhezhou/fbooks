@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:io';
 import 'dart:ui' as ui;
 
+import 'package:fbooks/domain/reading/reader_display_preferences.dart';
 import 'package:fbooks/domain/reading/reading_mode.dart';
 import 'package:fbooks/app/providers.dart';
 import 'package:fbooks/features/reader/presentation/comic_curl_pages.dart';
@@ -628,6 +629,12 @@ class _ComicPageViewState extends ConsumerState<_ComicPageView> {
         widget.preferences,
       );
       return PageCurlViewport(
+        renderer:
+            ref
+                .watch(readerDisplayPreferencesProvider)
+                .value
+                ?.pageCurlRenderer ??
+            PageCurlRenderer.mesh,
         controller: _curl,
         slide: widget.preferences.readingMode == ReadingMode.horizontalScroll,
         revision: (
@@ -1412,6 +1419,9 @@ class _ComicReadingSettingsPanelState
         dark: ComicReaderBackground.black,
         onChanged: (value) => _update(preferences.copyWith(background: value)),
       ),
+      curlRenderer: preferences.readingMode == ReadingMode.paperCurl
+          ? const ReaderCurlRendererSetting()
+          : null,
       timeSetting: const ReaderTimeSetting(),
       children: [
         ReaderSettingsMode<ComicReadingMode>(

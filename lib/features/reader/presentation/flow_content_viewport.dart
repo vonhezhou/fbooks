@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:math' as math;
 import 'dart:ui' as ui;
 
+import 'package:fbooks/domain/reading/reader_display_preferences.dart';
 import 'package:fbooks/features/reader/presentation/page_curl/page_curl_viewport.dart';
 import 'package:fbooks/features/reader/presentation/page_curl/curl_painter.dart';
 
@@ -84,6 +85,7 @@ class FlowContentViewport extends StatefulWidget {
     this.onPaginationChanged,
     this.pagePadding = EdgeInsets.zero,
     this.doublePage = false,
+    this.renderer = PageCurlRenderer.mesh,
     this.rightPageChild,
     this.paperColor = Colors.white,
     this.contentRevision = 0,
@@ -100,6 +102,7 @@ class FlowContentViewport extends StatefulWidget {
   final int leadingNonContentParagraphs;
   final TextReadingMode mode;
   final bool doublePage;
+  final PageCurlRenderer renderer;
   final ValueChanged<TextOffsetLocator> onPositionChanged;
   final VoidCallback? onPreviousChapter;
   final VoidCallback? onNextChapter;
@@ -841,6 +844,7 @@ class _FlowContentViewportState extends State<FlowContentViewport> {
               if (_paged) {
                 {
                   viewport = PageCurlViewport(
+                    renderer: widget.renderer,
                     slide: widget.mode == TextReadingMode.horizontal,
                     enabled: !widget.previewOnly,
                     revision: (_revision, _page, widget.paperColor),

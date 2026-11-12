@@ -1,3 +1,10 @@
+import 'dart:ui' as ui;
+
+import 'package:fbooks/data/preferences/shared_preferences_reader_display_preferences_repository.dart';
+import 'package:fbooks/domain/reading/reader_display_preferences.dart';
+import 'package:fbooks/features/reader/presentation/page_curl/page_curl_viewport.dart';
+import 'package:fbooks/features/reader/presentation/page_curl/curl_shader_painter.dart';
+
 import 'package:fbooks/features/reader/presentation/reader_chrome.dart';
 import 'package:fbooks/features/reader/presentation/reader_settings_surface.dart';
 import 'package:fbooks/l10n/app_localizations.dart';
@@ -31,11 +38,15 @@ void expectCommonReaderSettings(WidgetTester tester) {
       matching: find.byType(ReaderSettingsField),
     ),
   );
-  expect(fields.take(3).map((field) => field.label), [
-    l10n.readingMode,
-    l10n.doublePageSpread,
-    l10n.readerBackground,
-  ]);
+  expect(
+    fields.take(panel.curlRenderer == null ? 3 : 4).map((field) => field.label),
+    [
+      l10n.readingMode,
+      if (panel.curlRenderer != null) l10n.readerCurlRenderer,
+      l10n.doublePageSpread,
+      l10n.readerBackground,
+    ],
+  );
   Rect? previous;
   for (final widget in [
     panel.readingMode,
@@ -63,4 +74,24 @@ void expectCommonReaderSettings(WidgetTester tester) {
     l10n.sepia,
     l10n.dark,
   ]);
+}
+
+Future<void> selectShaderRenderer(WidgetTester tester) async {
+  await tester.tap(find.text('Shader'));
+  await tester.runAsync(() => ui.FragmentProgram.fromAsset(curlShaderAsset));
+  await tester.pumpAndSettle();
+  final setting = tester.widget<ReaderSettingsMode<PageCurlRenderer>>(
+    find.byKey(const Key('reader-curl-renderer-setting')),
+  );
+  expect(setting.value, PageCurlRenderer.shader);
+  expect(
+    (await SharedPreferencesReaderDisplayPreferencesRepository().load())
+        .pageCurlRenderer,
+    PageCurlRenderer.shader,
+  );
+  for (final viewport in tester.widgetList<PageCurlViewport>(
+    find.byType(PageCurlViewport),
+  )) {
+    expect(viewport.renderer, PageCurlRenderer.shader);
+  }
 }

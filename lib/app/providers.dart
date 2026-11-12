@@ -297,9 +297,32 @@ final readerDisplayPreferencesRepositoryProvider =
     );
 
 final readerDisplayPreferencesProvider =
-    FutureProvider<ReaderDisplayPreferences>(
-      (ref) => ref.watch(readerDisplayPreferencesRepositoryProvider).load(),
-    );
+    AsyncNotifierProvider<
+      ReaderDisplayPreferencesController,
+      ReaderDisplayPreferences
+    >(ReaderDisplayPreferencesController.new);
+
+class ReaderDisplayPreferencesController
+    extends AsyncNotifier<ReaderDisplayPreferences> {
+  Future<void> _writes = Future.value();
+
+  @override
+  Future<ReaderDisplayPreferences> build() =>
+      ref.watch(readerDisplayPreferencesRepositoryProvider).load();
+
+  Future<void> save(
+    ReaderDisplayPreferences Function(ReaderDisplayPreferences) change,
+  ) {
+    final repository = ref.read(readerDisplayPreferencesRepositoryProvider);
+    // 两个设置可快速交错操作，后一次修改必须基于前一次成功保存的值。
+    _writes = _writes.catchError((Object _) {}).then((_) async {
+      final preferences = change(await future);
+      await repository.save(preferences);
+      if (ref.mounted) state = AsyncData(preferences);
+    });
+    return _writes;
+  }
+}
 
 final appSettingsRepositoryProvider = Provider<AppSettingsRepository>((ref) {
   return SharedPreferencesAppSettingsRepository();

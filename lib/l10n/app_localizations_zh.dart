@@ -10,6 +10,9 @@ class AppLocalizationsZh extends AppLocalizations {
   AppLocalizationsZh([String locale = 'zh']) : super(locale);
 
   @override
+  String get readerCurlRenderer => '仿真翻页渲染';
+
+  @override
   String get appTitle => 'fBooks';
 
   @override

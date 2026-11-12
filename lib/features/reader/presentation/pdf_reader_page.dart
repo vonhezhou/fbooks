@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:io';
 import 'dart:math' as math;
 
+import 'package:fbooks/domain/reading/reader_display_preferences.dart';
 import 'package:fbooks/domain/reading/reading_mode.dart';
 import 'package:fbooks/features/reader/presentation/page_curl/page_curl_viewport.dart';
 import 'package:fbooks/features/reader/presentation/pdf_curl_pages.dart';
@@ -345,6 +346,12 @@ class _PdfReaderPageState extends ConsumerState<PdfReaderPage> {
       );
       final reader = LayoutBuilder(
         builder: (context, constraints) => PageCurlViewport(
+          renderer:
+              ref
+                  .watch(readerDisplayPreferencesProvider)
+                  .value
+                  ?.pageCurlRenderer ??
+              PageCurlRenderer.mesh,
           controller: _curl,
           rawDrag: true,
           enabled: preferences.readingMode == ReadingMode.paperCurl && !_zoomed,
@@ -719,6 +726,9 @@ class _PdfReadingSettingsPanelState
             ? null
             : (value) => _update(_preferences.copyWith(background: value)),
       ),
+      curlRenderer: _preferences.readingMode == ReadingMode.paperCurl
+          ? const ReaderCurlRendererSetting()
+          : null,
       timeSetting: const ReaderTimeSetting(),
       children: [
         ReaderSettingsField(

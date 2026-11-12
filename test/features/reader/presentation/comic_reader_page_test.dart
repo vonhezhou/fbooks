@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:fbooks/domain/reading/reading_mode.dart';
 import 'package:flutter/gestures.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:fbooks/features/reader/presentation/page_curl/curl_painter.dart';
 import 'package:flutter/services.dart';
 import 'package:fbooks/features/reader/presentation/page_curl/page_curl_viewport.dart';
@@ -32,6 +33,7 @@ import 'package:flutter_test/flutter_test.dart';
 import '../../../support/reader_settings_expectations.dart';
 
 void main() {
+  setUp(() => SharedPreferences.setMockInitialValues({}));
   for (final size in [
     const Size(390, 844),
     const Size(800, 1000),
@@ -275,6 +277,7 @@ void main() {
       await tester.tap(find.byTooltip('阅读设置'));
       await tester.pumpAndSettle();
       expectCommonReaderSettings(tester);
+      await selectShaderRenderer(tester);
       expect(find.text('从左向右').last, findsOneWidget);
       expect(find.text('从右向左').last, findsOneWidget);
       expect(find.text('上下滚动').last, findsOneWidget);

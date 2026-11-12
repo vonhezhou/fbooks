@@ -20,12 +20,14 @@ import 'package:fbooks/features/reader/presentation/reader_chrome.dart';
 import 'package:fbooks/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/gestures.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../../support/reader_settings_expectations.dart';
 
 void main() {
+  setUp(() => SharedPreferences.setMockInitialValues({}));
   testWidgets(
     'closing before the debounce flushes the last reported position',
     (tester) async {
@@ -1190,6 +1192,7 @@ void main() {
         expect(preferences.preferences.doublePage, isTrue);
         await tester.tap(find.text('Page curl').last);
         await tester.pumpAndSettle();
+        await selectShaderRenderer(tester);
         expect(
           tester
               .widget<SegmentedButton<bool>>(

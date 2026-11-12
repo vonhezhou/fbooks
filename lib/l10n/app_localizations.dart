@@ -98,6 +98,12 @@ abstract class AppLocalizations {
     Locale('zh'),
   ];
 
+  /// No description provided for @readerCurlRenderer.
+  ///
+  /// In en, this message translates to:
+  /// **'Paper curl renderer'**
+  String get readerCurlRenderer;
+
   /// The application name displayed in the system window and task switcher.
   ///
   /// In en, this message translates to:

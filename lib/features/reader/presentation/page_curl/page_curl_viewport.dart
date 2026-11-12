@@ -1,6 +1,9 @@
 import 'dart:async';
 import 'dart:ui' as ui;
 
+import 'package:fbooks/domain/reading/reader_display_preferences.dart';
+import 'package:fbooks/features/reader/presentation/page_curl/curl_shader_painter.dart';
+
 import 'package:fbooks/features/reader/presentation/page_curl/curl_drag.dart';
 import 'package:fbooks/features/reader/presentation/page_curl/curl_motion.dart';
 import 'package:fbooks/features/reader/presentation/page_curl/curl_painter.dart';
@@ -61,6 +64,7 @@ class PageCurlViewport extends StatefulWidget {
     this.rtl = false,
     this.rawDrag = false,
     this.slide = false,
+    this.renderer = PageCurlRenderer.mesh,
     this.controller,
   });
 
@@ -68,6 +72,7 @@ class PageCurlViewport extends StatefulWidget {
   final bool enabled;
   final bool rtl, rawDrag;
   final bool slide;
+  final PageCurlRenderer renderer;
   final PageCurlController? controller;
   final Color paperColor;
   final Future<CurlTurnPages?> Function(int direction) prepareTurn;
@@ -84,6 +89,8 @@ class _PageCurlViewportState extends State<PageCurlViewport>
     ..addListener(_tick);
   final _tracker = CurlMotionTracker();
   final _mesh = CurlMesh();
+  ui.FragmentShader? _shader;
+  int _shaderRequest = 0;
   final _rawPointers = <int>{};
   VelocityTracker? _rawVelocity;
   bool _activeRaw = false;
@@ -110,6 +117,7 @@ class _PageCurlViewportState extends State<PageCurlViewport>
     super.initState();
     WidgetsBinding.instance.addObserver(this);
     widget.controller?._state = this;
+    _loadShader();
   }
 
   @override
@@ -119,11 +127,40 @@ class _PageCurlViewportState extends State<PageCurlViewport>
       oldWidget.controller?._state = null;
       widget.controller?._state = this;
     }
+    if (oldWidget.renderer != widget.renderer ||
+        oldWidget.slide != widget.slide) {
+      _loadShader();
+    }
     if (oldWidget.revision != widget.revision ||
         oldWidget.enabled != widget.enabled ||
         oldWidget.rtl != widget.rtl ||
-        oldWidget.slide != widget.slide) {
+        oldWidget.slide != widget.slide ||
+        oldWidget.renderer != widget.renderer) {
       _reset();
+    }
+  }
+
+  Future<void> _loadShader() async {
+    final request = ++_shaderRequest;
+    if (widget.renderer != PageCurlRenderer.shader || widget.slide) return;
+    try {
+      final program = await ui.FragmentProgram.fromAsset(curlShaderAsset);
+      if (!mounted || request != _shaderRequest) return;
+      final shader = program.fragmentShader();
+      setState(() {
+        _shader?.dispose();
+        _shader = shader;
+      });
+    } catch (error, stack) {
+      // 加载失败时继续用 Mesh 翻页，切换设置后可重新加载。
+      FlutterError.reportError(
+        FlutterErrorDetails(
+          exception: error,
+          stack: stack,
+          library: 'page curl',
+          context: ErrorDescription('loading the page curl shader'),
+        ),
+      );
     }
   }
 
@@ -156,6 +193,8 @@ class _PageCurlViewportState extends State<PageCurlViewport>
     WidgetsBinding.instance.removeObserver(this);
     widget.controller?._state = null;
     _reset();
+    _shaderRequest++;
+    _shader?.dispose();
     _animation.dispose();
     super.dispose();
   }
@@ -555,6 +594,34 @@ class _PageCurlViewportState extends State<PageCurlViewport>
                                   direction: _direction,
                                   rtl: widget.rtl,
                                   background: widget.paperColor,
+                                )
+                              : widget.renderer == PageCurlRenderer.shader &&
+                                    _shader != null
+                              ? CurlShaderPainter(
+                                  shader: _shader!,
+                                  batchOpaqueSpread:
+                                      defaultTargetPlatform ==
+                                      TargetPlatform.android,
+                                  pixelRatio: MediaQuery.devicePixelRatioOf(
+                                    context,
+                                  ),
+                                  images: pages.spread
+                                      ? pages.images
+                                      : _direction > 0
+                                      ? [pages.current, pages.target]
+                                      : [pages.target, pages.current],
+                                  progress: pose.progress,
+                                  grabY: pose.grabY,
+                                  tilt: pose.tilt,
+                                  cornerWeight: pose.cornerWeight,
+                                  horizontalWeight: pose.horizontalWeight,
+                                  diagonalWeight: pose.diagonalWeight,
+                                  cornerLimit: pose.cornerLimit,
+                                  spread: pages.spread,
+                                  rtl: widget.rtl,
+                                  opaquePages: true,
+                                  mesh: _mesh,
+                                  paperColor: widget.paperColor,
                                 )
                               : CurlPainter(
                                   images: pages.spread

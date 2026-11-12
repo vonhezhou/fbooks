@@ -9,6 +9,110 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+  test(
+    'display preference updates serialize changes and recover after failure',
+    () async {
+      final repository = _DisplayPreferencesRepository();
+      final container = ProviderContainer(
+        overrides: [
+          readerDisplayPreferencesRepositoryProvider.overrideWithValue(
+            repository,
+          ),
+        ],
+      );
+      addTearDown(container.dispose);
+      await container.read(readerDisplayPreferencesProvider.future);
+      final controller = container.read(
+        readerDisplayPreferencesProvider.notifier,
+      );
+      await Future.wait([
+        controller.save(
+          (value) => value.copyWith(pageCurlRenderer: PageCurlRenderer.shader),
+        ),
+        controller.save((value) => value.copyWith(showTimeInFullscreen: true)),
+      ]);
+      expect(repository.preferences.pageCurlRenderer, PageCurlRenderer.shader);
+      expect(repository.preferences.showTimeInFullscreen, isTrue);
+      repository.fail = true;
+      await expectLater(
+        controller.save(
+          (value) => value.copyWith(pageCurlRenderer: PageCurlRenderer.mesh),
+        ),
+        throwsStateError,
+      );
+      repository.fail = false;
+      await controller.save(
+        (value) => value.copyWith(showTimeInFullscreen: false),
+      );
+      expect(repository.preferences.pageCurlRenderer, PageCurlRenderer.shader);
+      expect(repository.preferences.showTimeInFullscreen, isFalse);
+    },
+  );
+
+  for (final width in [390.0, 800.0, 1280.0]) {
+    testWidgets(
+      'renderer selection preserves clock and retries saves at $width',
+      (tester) async {
+        tester.view.devicePixelRatio = 1;
+        tester.view.physicalSize = Size(width, 844);
+        addTearDown(tester.view.resetPhysicalSize);
+        addTearDown(tester.view.resetDevicePixelRatio);
+        final repository = _DisplayPreferencesRepository()
+          ..preferences = const ReaderDisplayPreferences(
+            showTimeInFullscreen: true,
+          );
+        await tester.pumpWidget(
+          ProviderScope(
+            overrides: [
+              readerDisplayPreferencesRepositoryProvider.overrideWithValue(
+                repository,
+              ),
+            ],
+            child: MaterialApp(
+              localizationsDelegates: AppLocalizations.localizationsDelegates,
+              supportedLocales: AppLocalizations.supportedLocales,
+              home: const Scaffold(
+                body: SizedBox(
+                  width: 360,
+                  child: Column(
+                    children: [
+                      ReaderCurlRendererSetting(),
+                      ReaderTimeSetting(),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+        repository.fail = true;
+        await tester.tap(find.text('Shader'));
+        await tester.pumpAndSettle();
+        expect(repository.preferences.pageCurlRenderer, PageCurlRenderer.mesh);
+        repository.fail = false;
+        await tester.tap(find.text('Shader'));
+        await tester.pumpAndSettle();
+        expect(
+          repository.preferences.pageCurlRenderer,
+          PageCurlRenderer.shader,
+        );
+        expect(repository.preferences.showTimeInFullscreen, isTrue);
+        await tester.tap(find.byKey(const Key('reader-show-time-setting')));
+        await tester.pumpAndSettle();
+        expect(
+          repository.preferences.pageCurlRenderer,
+          PageCurlRenderer.shader,
+        );
+        expect(repository.preferences.showTimeInFullscreen, isFalse);
+        await tester.tap(find.text('Mesh'));
+        await tester.pumpAndSettle();
+        expect(repository.preferences.pageCurlRenderer, PageCurlRenderer.mesh);
+        expect(tester.takeException(), isNull);
+      },
+    );
+  }
+
   for (final width in [390.0, 800.0, 1200.0]) {
     for (final rtl in [false, true]) {
       testWidgets(

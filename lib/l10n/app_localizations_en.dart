@@ -10,6 +10,9 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
+  String get readerCurlRenderer => 'Paper curl renderer';
+
+  @override
   String get appTitle => 'fBooks';
 
   @override

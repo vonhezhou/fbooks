@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:fbooks/app/providers.dart';
+import 'package:fbooks/features/reader/presentation/reader_settings_surface.dart';
 import 'package:fbooks/domain/reading/reader_display_preferences.dart';
 import 'package:fbooks/app/window/window_caption.dart';
 import 'package:fbooks/l10n/app_localizations.dart';
@@ -484,6 +485,53 @@ class _ReaderTapRegionState extends State<ReaderTapRegion> {
   );
 }
 
+class ReaderCurlRendererSetting extends ConsumerStatefulWidget {
+  const ReaderCurlRendererSetting({super.key});
+
+  @override
+  ConsumerState<ReaderCurlRendererSetting> createState() =>
+      _ReaderCurlRendererSettingState();
+}
+
+class _ReaderCurlRendererSettingState
+    extends ConsumerState<ReaderCurlRendererSetting> {
+  bool _saving = false;
+
+  Future<void> _save(PageCurlRenderer renderer) async {
+    final container = ProviderScope.containerOf(context, listen: false);
+    setState(() => _saving = true);
+    try {
+      await container
+          .read(readerDisplayPreferencesProvider.notifier)
+          .save(
+            (preferences) => preferences.copyWith(pageCurlRenderer: renderer),
+          );
+    } catch (error) {
+      if (mounted) {
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text('$error')));
+      }
+    } finally {
+      if (mounted) setState(() => _saving = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final preferences = ref.watch(readerDisplayPreferencesProvider);
+    return ReaderSettingsMode<PageCurlRenderer>(
+      key: const Key('reader-curl-renderer-setting'),
+      label: AppLocalizations.of(context).readerCurlRenderer,
+      value: preferences.value?.pageCurlRenderer ?? PageCurlRenderer.mesh,
+      options: const [
+        (PageCurlRenderer.mesh, 'Mesh'),
+        (PageCurlRenderer.shader, 'Shader'),
+      ],
+      onChanged: _saving || !preferences.hasValue ? null : _save,
+    );
+  }
+}
+
 class ReaderTimeSetting extends ConsumerStatefulWidget {
   const ReaderTimeSetting({super.key});
 
@@ -499,10 +547,10 @@ class _ReaderTimeSettingState extends ConsumerState<ReaderTimeSetting> {
     setState(() => _saving = true);
     try {
       await container
-          .read(readerDisplayPreferencesRepositoryProvider)
-          .save(ReaderDisplayPreferences(showTimeInFullscreen: value));
-      container.invalidate(readerDisplayPreferencesProvider);
-      await container.read(readerDisplayPreferencesProvider.future);
+          .read(readerDisplayPreferencesProvider.notifier)
+          .save(
+            (preferences) => preferences.copyWith(showTimeInFullscreen: value),
+          );
     } catch (error) {
       if (mounted) {
         ScaffoldMessenger.of(context)

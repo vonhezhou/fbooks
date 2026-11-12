@@ -136,6 +136,10 @@ void main() {
         width >= 1200 ? findsOneWidget : findsNothing,
       );
       expectCommonReaderSettings(tester);
+      expect(find.text('Shader'), findsNothing);
+      await tester.tap(find.text('Page curl').last);
+      await tester.pumpAndSettle();
+      await selectShaderRenderer(tester);
       await tester.tap(find.byType(DropdownButtonFormField<PdfPageFit>));
       await tester.pumpAndSettle();
       await tester.tap(find.text('Fit width').last);

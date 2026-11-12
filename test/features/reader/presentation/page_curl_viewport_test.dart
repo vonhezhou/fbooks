@@ -2,6 +2,8 @@ import 'dart:async';
 import 'dart:ui' as ui;
 
 import 'package:fbooks/features/reader/presentation/page_curl/page_curl_viewport.dart';
+import 'package:fbooks/domain/reading/reader_display_preferences.dart';
+import 'package:fbooks/features/reader/presentation/page_curl/curl_shader_painter.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -19,6 +21,43 @@ CurlTurnPages pages() =>
     CurlTurnPages(current: page(Colors.white), target: page(Colors.amber));
 
 void main() {
+  testWidgets(
+    'Shader renders turns and switching renderer cancels an active turn',
+    (tester) async {
+      final turns = <int>[];
+      await tester.pumpWidget(
+        _app(onTurn: turns.add, renderer: PageCurlRenderer.shader),
+      );
+      await tester.runAsync(() async {
+        await ui.FragmentProgram.fromAsset(curlShaderAsset);
+      });
+      await tester.pumpAndSettle();
+      await tester.dragFrom(const Offset(350, 300), const Offset(-270, 0));
+      await tester.pumpAndSettle();
+      await tester.dragFrom(const Offset(40, 300), const Offset(270, 0));
+      await tester.pumpAndSettle();
+      expect(turns, [1, -1]);
+      turns.clear();
+      final drag = await tester.startGesture(const Offset(350, 300));
+      await drag.moveBy(const Offset(-270, 0));
+      await tester.pump();
+      final paint = tester.widget<CustomPaint>(
+        find.byKey(const Key('reader-page-curl')),
+      );
+      expect(paint.painter, isA<CurlShaderPainter>());
+      expect(turns, isEmpty);
+      await tester.pumpWidget(_app(onTurn: turns.add));
+      await drag.up();
+      await tester.pumpAndSettle();
+      expect(turns, isEmpty);
+      expect(find.byKey(const Key('reader-page-curl')), findsNothing);
+      await tester.dragFrom(const Offset(350, 300), const Offset(-270, 0));
+      await tester.pumpAndSettle();
+      expect(turns, [1]);
+      expect(tester.takeException(), isNull);
+    },
+  );
+
   for (final rtl in [false, true]) {
     testWidgets('horizontal slide follows dragging and commits in RTL=$rtl', (
       tester,
@@ -364,6 +403,7 @@ Widget _app({
   bool rtl = false,
   bool rawDrag = false,
   bool slide = false,
+  PageCurlRenderer renderer = PageCurlRenderer.mesh,
   PageCurlController? controller,
   Widget? child,
 }) => MaterialApp(
@@ -383,6 +423,7 @@ Widget _app({
           rtl: rtl,
           rawDrag: rawDrag,
           slide: slide,
+          renderer: renderer,
           controller: controller,
           paperColor: Colors.white,
           prepareTurn: prepare ?? (_) async => pages(),

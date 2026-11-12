@@ -1,4 +1,5 @@
 {
+  "readerCurlRenderer": "仿真翻页渲染",
   "@@locale": "zh",
   "appTitle": "fBooks",
   "library": "书库",
