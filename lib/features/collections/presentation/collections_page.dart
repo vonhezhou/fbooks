@@ -1,6 +1,7 @@
 import 'dart:io';
 import 'dart:ui' as ui;
 
+import 'package:fbooks/features/shared/presentation/fbooks_dialog.dart';
 import 'package:fbooks/features/library/presentation/publication_browser_controls.dart';
 import 'package:fbooks/features/library/presentation/publication_list.dart';
 
@@ -974,7 +975,8 @@ Future<void> _handleCollectionAction(
     case _CollectionAction.delete:
       final delete = await showDialog<bool>(
         context: context,
-        builder: (context) => AlertDialog(
+        builder: (context) => FbooksDialog(
+          destructive: true,
           title: Text(AppLocalizations.of(context).deleteCollectionTitle),
           content: Text(
             AppLocalizations.of(context)
@@ -1009,7 +1011,7 @@ Future<void> _showCollectionEditor(
   );
   final result = await showDialog<(String, String?)>(
     context: context,
-    builder: (context) => AlertDialog(
+    builder: (context) => FbooksDialog(
       title: Text(
         collection == null
             ? AppLocalizations.of(context).newCollection
@@ -1096,7 +1098,7 @@ Future<void> _showMembershipEditor(
   final result = await showDialog<Set<PublicationId>>(
     context: context,
     builder: (context) => StatefulBuilder(
-      builder: (context, setDialogState) => AlertDialog(
+      builder: (context, setDialogState) => FbooksDialog(
         title: Text(AppLocalizations.of(context).editBooks),
         content: SizedBox(
           width: 440,
@@ -1109,6 +1111,7 @@ Future<void> _showMembershipEditor(
                   children: [
                     for (final book in allBooks)
                       CheckboxListTile(
+                        controlAffinity: ListTileControlAffinity.leading,
                         value: nextSelection.contains(book.id),
                         onChanged: (selected) => setDialogState(() {
                           if (selected ?? false) {

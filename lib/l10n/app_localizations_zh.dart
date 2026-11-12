@@ -1295,4 +1295,10 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get readingPositionSaveFailed => '保存阅读位置失败，请重试';
+
+  @override
+  String get mansouSaveFailed => 'Mansou 服务器保存失败，请重试。';
+
+  @override
+  String get credentialStorageUnavailable => '系统凭据存储访问失败，请重试。';
 }

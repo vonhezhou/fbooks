@@ -67,6 +67,21 @@ ThemeData buildFbooksTheme(Brightness brightness) {
         color: colorScheme.onSurface,
       ),
     ),
+    dialogTheme: DialogThemeData(
+      backgroundColor: colorScheme.surface,
+      surfaceTintColor: Colors.transparent,
+      barrierColor: Colors.black.withValues(alpha: .45),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+    ),
+    bottomSheetTheme: BottomSheetThemeData(
+      backgroundColor: colorScheme.surface,
+      surfaceTintColor: Colors.transparent,
+      constraints: const BoxConstraints(maxWidth: 640),
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
+      ),
+      clipBehavior: Clip.antiAlias,
+    ),
     cardTheme: CardThemeData(
       color: colorScheme.surfaceContainerLow,
       surfaceTintColor: Colors.transparent,

@@ -1,14 +1,16 @@
 import 'dart:convert';
 
+import 'package:fbooks/data/storage/secure_credential_storage.dart';
+
 import 'package:fbooks/application/opds/opds_credentials.dart';
 import 'package:fbooks/application/opds/opds_credentials_repository.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
 class SecureOpdsCredentialsRepository implements OpdsCredentialsRepository {
   SecureOpdsCredentialsRepository({FlutterSecureStorage? storage})
-    : _storage = storage ?? const FlutterSecureStorage();
+    : _storage = SecureCredentialStorage(storage: storage);
 
-  final FlutterSecureStorage _storage;
+  final SecureCredentialStorage _storage;
 
   @override
   Future<void> delete(String sourceId) async {

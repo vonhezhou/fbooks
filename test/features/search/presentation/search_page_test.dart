@@ -53,14 +53,18 @@ void main() {
           sourceCatalogProvider.overrideWithValue(catalog),
           searchScopeRepositoryProvider.overrideWithValue(scope),
         ],
-        child: MaterialApp(
-          theme: sourcePreviewTheme(buildFbooksTheme(brightness)),
-          locale: const Locale('zh'),
-          localizationsDelegates: AppLocalizations.localizationsDelegates,
-          supportedLocales: AppLocalizations.supportedLocales,
-          home: const RepaintBoundary(
-            key: Key('search-preview'),
-            child: Scaffold(body: SearchPage()),
+        child: RepaintBoundary(
+          key: const Key('search-dialog-preview'),
+          child: MaterialApp(
+            debugShowCheckedModeBanner: false,
+            theme: sourcePreviewTheme(buildFbooksTheme(brightness)),
+            locale: const Locale('zh'),
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            home: const RepaintBoundary(
+              key: Key('search-preview'),
+              child: Scaffold(body: SearchPage()),
+            ),
           ),
         ),
       ),
@@ -72,6 +76,63 @@ void main() {
     await tester.enterText(find.byType(TextField), keyword);
     await tester.testTextInput.receiveAction(TextInputAction.done);
     await tester.pump();
+  }
+
+  for (final width in [390.0, 800.0, 1280.0]) {
+    for (final brightness in Brightness.values) {
+      testWidgets(
+        'scope alignment, scrolling and cancel at $width $brightness',
+        (tester) async {
+          catalog.remoteSources = [
+            for (var index = 0; index < 273; index++)
+              CatalogRemoteSource(
+                key: 'source-$index',
+                name: '漫画书源 $index',
+                comic: true,
+              ),
+          ];
+          await pump(tester, width: width, brightness: brightness);
+          await tester.tap(find.text('书库与全部书源'));
+          await tester.pumpAndSettle();
+          final libraryCheck = find.descendant(
+            of: find.widgetWithText(CheckboxListTile, '书库'),
+            matching: find.byType(Checkbox),
+          );
+          final serverCheck = find.descendant(
+            of: find.byType(ExpansionTile),
+            matching: find.byType(Checkbox),
+          );
+          expect(
+            tester.getCenter(libraryCheck).dx,
+            closeTo(tester.getCenter(serverCheck).dx, 1),
+          );
+          await captureSourcePreview(
+            tester,
+            const Key('search-dialog-preview'),
+            '/tmp/fbooks-scope-${width.toInt()}-${brightness.name}.png',
+          );
+          await tester.tap(find.text('家中书库'));
+          await tester.pumpAndSettle();
+          final savePosition = tester.getCenter(find.text('保存'));
+          await captureSourcePreview(
+            tester,
+            const Key('search-dialog-preview'),
+            '/tmp/fbooks-scope-expanded-${width.toInt()}-${brightness.name}.png',
+          );
+          await tester.drag(
+            find.widgetWithText(CheckboxListTile, '漫画书源 0'),
+            const Offset(0, -260),
+          );
+          await tester.pumpAndSettle();
+          expect(tester.getCenter(find.text('保存')), savePosition);
+          await tester.tap(find.text('取消'));
+          await tester.pumpAndSettle();
+          expect(scope.scope, isNull);
+          expect(find.byType(AlertDialog), findsNothing);
+          expect(tester.takeException(), isNull);
+        },
+      );
+    }
   }
 
   testWidgets(

@@ -1,3 +1,4 @@
+import 'package:fbooks/features/shared/presentation/fbooks_dialog.dart';
 import 'package:fbooks/app/providers.dart';
 import 'package:fbooks/app/page_layout.dart';
 import 'package:fbooks/app/logging/app_logging.dart';
@@ -250,31 +251,32 @@ class _LanguageSelector extends ConsumerWidget {
       onTap: () async {
         await showDialog<void>(
           context: context,
-          builder: (context) => SimpleDialog(
+          builder: (context) => FbooksDialog(
             title: Text(l10n.language),
-            children: [
-              for (final locale in locales)
-                SimpleDialogOption(
-                  onPressed: () async {
-                    await ref
-                        .read(appSettingsRepositoryProvider)
-                        .save(
-                          settings.copyWith(
-                            locale: locale,
-                            clearLocale: locale == null,
-                          ),
-                        );
-                    ref.invalidate(appSettingsProvider);
-                    if (context.mounted) Navigator.of(context).pop();
-                  },
-                  child: ListTile(
+            content: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                for (final locale in locales)
+                  ListTile(
+                    onTap: () async {
+                      await ref
+                          .read(appSettingsRepositoryProvider)
+                          .save(
+                            settings.copyWith(
+                              locale: locale,
+                              clearLocale: locale == null,
+                            ),
+                          );
+                      ref.invalidate(appSettingsProvider);
+                      if (context.mounted) Navigator.of(context).pop();
+                    },
                     title: Text(label(locale)),
                     trailing: settings.locale == locale
                         ? const Icon(Icons.check)
                         : null,
                   ),
-                ),
-            ],
+              ],
+            ),
           ),
         );
       },

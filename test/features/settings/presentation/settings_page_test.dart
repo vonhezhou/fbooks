@@ -45,7 +45,7 @@ void main() {
       await tester.tap(chinese);
       await tester.pumpAndSettle();
       expect(repository.settings.locale, const Locale('zh'));
-      expect(find.byType(SimpleDialog), findsNothing);
+      expect(find.byType(AlertDialog), findsNothing);
       expect(find.text('语言'), findsOneWidget);
       expect(tester.takeException(), isNull);
 
@@ -54,7 +54,7 @@ void main() {
       await tester.tap(find.text('语言'));
       await tester.pumpAndSettle();
       final system = find.descendant(
-        of: find.byType(SimpleDialog),
+        of: find.byType(AlertDialog),
         matching: find.text('系统默认'),
       );
       await tester.ensureVisible(system);

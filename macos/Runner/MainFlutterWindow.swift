@@ -1,5 +1,6 @@
 import Cocoa
 import FlutterMacOS
+import Security
 import window_manager
 
 class MainFlutterWindow: NSWindow {
@@ -11,11 +12,87 @@ class MainFlutterWindow: NSWindow {
 
     RegisterGeneratedPlugins(registry: flutterViewController)
 
+    let credentials = FlutterMethodChannel(
+      name: "fbooks/credentials", binaryMessenger: flutterViewController.engine.binaryMessenger)
+    credentials.setMethodCallHandler(Self.handleCredentialCall)
+
     super.awakeFromNib()
   }
 
   override public func order(_ place: NSWindow.OrderingMode, relativeTo otherWin: Int) {
     super.order(place, relativeTo: otherWin)
     hiddenWindowAtLaunch()
+  }
+}
+
+private extension MainFlutterWindow {
+  static func handleCredentialCall(_ call: FlutterMethodCall, result: @escaping FlutterResult) {
+    guard let arguments = call.arguments as? [String: Any],
+      let key = arguments["key"] as? String, !key.isEmpty
+    else {
+      result(FlutterError(code: "invalid_key", message: "A credential key is required.", details: nil))
+      return
+    }
+    // 本地登录钥匙串适用于当前 ad-hoc 签名，凭据按应用账户隔离，不查询 iCloud 同步项。
+    let query: [String: Any] = [
+      kSecClass as String: kSecClassGenericPassword,
+      kSecAttrService as String: "flutter_secure_storage_service",
+      kSecAttrAccount as String: key,
+      kSecAttrSynchronizable as String: false,
+    ]
+    let status: OSStatus
+    switch call.method {
+    case "read":
+      var lookup = query
+      lookup[kSecReturnData as String] = true
+      lookup[kSecMatchLimit as String] = kSecMatchLimitOne
+      var value: CFTypeRef?
+      let readStatus = SecItemCopyMatching(lookup as CFDictionary, &value)
+      if readStatus == errSecItemNotFound {
+        result(nil)
+        return
+      }
+      if readStatus == errSecSuccess {
+        guard let data = value as? Data, let text = String(data: data, encoding: .utf8) else {
+          finishCredentialCall(errSecDecode, result: result)
+          return
+        }
+        result(text)
+        return
+      }
+      status = readStatus
+    case "write":
+      guard let value = arguments["value"] as? String else {
+        result(FlutterError(code: "invalid_value", message: "A credential value is required.", details: nil))
+        return
+      }
+      let attributes = [kSecValueData as String: Data(value.utf8)]
+      let updateStatus = SecItemUpdate(query as CFDictionary, attributes as CFDictionary)
+      if updateStatus == errSecItemNotFound {
+        var item = query
+        item[kSecValueData as String] = Data(value.utf8)
+        let addStatus = SecItemAdd(item as CFDictionary, nil)
+        // 并发创建同一账户时再次原子更新，避免删除旧凭据后再写入。
+        status = addStatus == errSecDuplicateItem
+          ? SecItemUpdate(query as CFDictionary, attributes as CFDictionary) : addStatus
+      } else {
+        status = updateStatus
+      }
+    case "delete":
+      let deleteStatus = SecItemDelete(query as CFDictionary)
+      status = deleteStatus == errSecItemNotFound ? errSecSuccess : deleteStatus
+    default:
+      result(FlutterMethodNotImplemented)
+      return
+    }
+    finishCredentialCall(status, result: result)
+  }
+
+  static func finishCredentialCall(_ status: OSStatus, result: @escaping FlutterResult) {
+    if status == errSecSuccess {
+      result(nil)
+    } else {
+      result(FlutterError(code: "\(status)", message: "Credential storage operation failed.", details: nil))
+    }
   }
 }

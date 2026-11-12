@@ -585,5 +585,7 @@
   "serverTaskPause": "暂停服务器下载",
   "serverTaskResume": "继续服务器下载",
   "serverTaskCancel": "取消服务器下载",
-  "readingPositionSaveFailed": "保存阅读位置失败，请重试"
+  "readingPositionSaveFailed": "保存阅读位置失败，请重试",
+  "mansouSaveFailed": "Mansou 服务器保存失败，请重试。",
+  "credentialStorageUnavailable": "系统凭据存储访问失败，请重试。"
 }

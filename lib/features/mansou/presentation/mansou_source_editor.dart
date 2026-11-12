@@ -1,9 +1,14 @@
+import 'package:fbooks/features/shared/presentation/fbooks_dialog.dart';
 import 'package:fbooks/app/providers.dart';
+import 'package:fbooks/application/credentials/credential_storage_exception.dart';
 import 'package:fbooks/application/mansou/mansou_source_manager.dart';
 import 'package:fbooks/domain/library/library_source.dart';
 import 'package:fbooks/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:logging/logging.dart';
+
+final _logger = Logger('ui.mansou_source_editor');
 
 Future<LibrarySource?> showMansouSourceEditor(
   BuildContext context, {
@@ -98,13 +103,17 @@ class _MansouSourceEditorState extends ConsumerState<_MansouSourceEditor> {
       ref.invalidate(catalogRemoteSourcesProvider);
       if (mounted) Navigator.pop(context, source);
     } catch (error) {
+      _logger.warning(
+        'Mansou source save failed: errorType=${error.runtimeType}.',
+      );
       if (mounted) {
         setState(() {
           _saving = false;
           _error = switch (error) {
             FormatException() => l10n.mansouInvalidServerUrl,
             MansouSourceAlreadyExists() => l10n.mansouDuplicateServer,
-            _ => l10n.catalogSaveFailed,
+            CredentialStorageException() => l10n.credentialStorageUnavailable,
+            _ => l10n.mansouSaveFailed,
           };
         });
       }
@@ -116,7 +125,7 @@ class _MansouSourceEditorState extends ConsumerState<_MansouSourceEditor> {
     final l10n = AppLocalizations.of(context);
     return PopScope(
       canPop: !_saving,
-      child: AlertDialog(
+      child: FbooksDialog(
         title: Text(
           widget.source == null ? l10n.mansouAddServer : l10n.mansouEditServer,
         ),

@@ -1,3 +1,4 @@
+import 'package:fbooks/features/shared/presentation/fbooks_dialog.dart';
 import 'package:fbooks/app/providers.dart';
 import 'package:fbooks/application/opds/opds_credentials.dart';
 import 'package:fbooks/application/opds/opds_source_manager.dart';
@@ -22,7 +23,8 @@ Future<bool> showOpdsSourceRemoval(
   final l10n = AppLocalizations.of(context);
   final confirmed = await showDialog<bool>(
     context: context,
-    builder: (context) => AlertDialog(
+    builder: (context) => FbooksDialog(
+      destructive: true,
       title: Text(l10n.removeCatalogTitle),
       content: Text(l10n.removeCatalogDescription(source.name)),
       actions: [
@@ -187,7 +189,7 @@ class _OpdsSourceEditorState extends ConsumerState<_OpdsSourceEditor> {
     final l10n = AppLocalizations.of(context);
     return PopScope(
       canPop: !_saving,
-      child: AlertDialog(
+      child: FbooksDialog(
         title: Text(
           widget.source == null
               ? l10n.connectOpdsCatalog

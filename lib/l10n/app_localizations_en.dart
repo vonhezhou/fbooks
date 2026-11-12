@@ -1345,4 +1345,12 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get readingPositionSaveFailed =>
       'Could not save your reading position. Please retry.';
+
+  @override
+  String get mansouSaveFailed =>
+      'Could not save the Mansou server. Please retry.';
+
+  @override
+  String get credentialStorageUnavailable =>
+      'System credential storage could not be accessed. Please retry.';
 }

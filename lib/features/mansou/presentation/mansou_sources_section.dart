@@ -1,3 +1,4 @@
+import 'package:fbooks/features/shared/presentation/fbooks_dialog.dart';
 import 'package:fbooks/app/providers.dart';
 import 'package:fbooks/application/mansou/mansou_source_manager.dart';
 import 'package:fbooks/domain/library/library_source.dart';
@@ -113,7 +114,8 @@ class _MansouSourceTileState extends ConsumerState<_MansouSourceTile> {
     final l10n = AppLocalizations.of(context);
     final confirm = await showDialog<bool>(
       context: context,
-      builder: (context) => AlertDialog(
+      builder: (context) => FbooksDialog(
+        destructive: true,
         title: Text(l10n.mansouRemoveServer),
         content: Text(widget.source.endpoint.toString()),
         actions: [

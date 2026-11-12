@@ -1,3 +1,4 @@
+import 'package:fbooks/features/shared/presentation/fbooks_dialog.dart';
 import 'package:fbooks/features/library/presentation/publication_browser_controls.dart';
 import 'package:fbooks/features/library/presentation/publication_list.dart';
 import 'package:fbooks/features/collections/presentation/collection_label.dart';
@@ -312,7 +313,8 @@ class _LibraryLandingPageState extends ConsumerState<LibraryLandingPage> {
     }
     final confirm = await showDialog<bool>(
       context: context,
-      builder: (context) => AlertDialog(
+      builder: (context) => FbooksDialog(
+        destructive: true,
         title: Text(AppLocalizations.of(context).removeSelectedTitle),
         content: Text(
           AppLocalizations.of(context).selectedBooksRemoval(selected.length),
@@ -464,19 +466,22 @@ class _LibraryLandingPageState extends ConsumerState<LibraryLandingPage> {
       return;
     }
 
-    final selectedSource = await showModalBottomSheet<LibrarySource>(
+    final selectedSource = await showDialog<LibrarySource>(
       context: context,
-      builder: (context) => ListView(
-        children: [
-          ListTile(title: Text(AppLocalizations.of(context).opdsCatalogs)),
-          for (final source in opdsSources)
-            ListTile(
-              leading: const Icon(Icons.cloud_outlined),
-              title: Text(source.name),
-              subtitle: Text(source.endpoint.toString()),
-              onTap: () => Navigator.of(context).pop(source),
-            ),
-        ],
+      builder: (context) => FbooksDialog(
+        title: Text(AppLocalizations.of(context).opdsCatalogs),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            for (final source in opdsSources)
+              ListTile(
+                leading: const Icon(Icons.cloud_outlined),
+                title: Text(source.name),
+                subtitle: Text(source.endpoint.toString()),
+                onTap: () => Navigator.of(context).pop(source),
+              ),
+          ],
+        ),
       ),
     );
     if (selectedSource == null || !mounted) {

@@ -70,3 +70,15 @@ comics and PDF remain outside this core.
   状态并执行暂停、继续与取消。小说默认获取 EPUB，原有 TXT 导入入口继续可用。
 - 下载任务记录目录身份快照。CBZ 章节文件夹与 EPUB 章节通过该快照映射到在线
   locator，格式变更不改变远程作品身份。无法唯一匹配的文件夹不推断章节 ID。
+
+## macOS 凭据与网络访问
+
+- macOS 的 Debug/Profile 与 Release 沙盒配置都需要出站网络权限，供 OPDS、
+  Mansou 和远程封面访问使用。
+- 当前 macOS 宿主使用 ad-hoc 签名，书源凭据通过 `fbooks/credentials` 通道访问
+  系统本地登录钥匙串，使用非同步账户匹配。读写键名沿用既有书源命名空间。
+  更新通过 `SecItemUpdate` 原子执行，删除不存在的条目视为成功。
+- `SecureCredentialStorage` 集中装配凭据访问，Mansou 与 OPDS 共用。其他平台
+  由 `flutter_secure_storage` 提供实现。诊断只记录操作与错误码。
+- 凭据访问须在实际签名和沙盒构建中验证读、创建、替换、重复删除，以及留空
+  Token 的配置保存。Dart 替身测试用于验证接口与界面错误恢复。

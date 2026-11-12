@@ -1,3 +1,4 @@
+import 'package:fbooks/features/shared/presentation/fbooks_dialog.dart';
 import 'package:fbooks/app/page_layout.dart';
 import 'package:fbooks/app/providers.dart';
 import 'package:fbooks/domain/library/library_source.dart';
@@ -30,13 +31,13 @@ class _SourcesPageState extends ConsumerState<SourcesPage> {
 
   Future<void> _add(BuildContext context) async {
     final l10n = AppLocalizations.of(context);
-    final kind = await showModalBottomSheet<LibrarySourceKind>(
+    final kind = await showDialog<LibrarySourceKind>(
       context: context,
-      builder: (context) => SafeArea(
-        child: Column(
+      builder: (context) => FbooksDialog(
+        title: Text(l10n.addSource),
+        content: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            ListTile(title: Text(l10n.addSource)),
             for (final entry in [
               (
                 LibrarySourceKind.local,
@@ -240,7 +241,8 @@ class _SourceTileState extends ConsumerState<_SourceTile> {
       } else {
         final confirmed = await showDialog<bool>(
           context: context,
-          builder: (context) => AlertDialog(
+          builder: (context) => FbooksDialog(
+            destructive: true,
             title: Text(l10n.mansouRemoveServer),
             content: Text(source.name),
             actions: [

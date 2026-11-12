@@ -1,3 +1,4 @@
+import 'package:fbooks/features/shared/presentation/fbooks_dialog.dart';
 import 'package:fbooks/features/collections/presentation/collection_label.dart';
 import 'package:fbooks/l10n/app_localizations.dart';
 import 'package:fbooks/app/providers.dart';
@@ -30,7 +31,7 @@ class _CollectionMembershipManager extends ConsumerWidget {
         const <BookCollection>[];
     final collections = [...SystemBookCollections.all, ...custom];
     final repository = ref.read(bookCollectionRepositoryProvider);
-    return AlertDialog(
+    return FbooksDialog(
       title: Text(AppLocalizations.of(context).manageCollections),
       content: SizedBox(
         width: 440,
@@ -45,7 +46,8 @@ class _CollectionMembershipManager extends ConsumerWidget {
                     ? () async {
                         final confirmed = await showDialog<bool>(
                           context: context,
-                          builder: (context) => AlertDialog(
+                          builder: (context) => FbooksDialog(
+                            destructive: true,
                             title: Text(
                               AppLocalizations.of(context)
                                   .deleteCollectionTitle,
@@ -85,9 +87,15 @@ class _CollectionMembershipManager extends ConsumerWidget {
             final controller = TextEditingController();
             final name = await showDialog<String>(
               context: context,
-              builder: (context) => AlertDialog(
+              builder: (context) => FbooksDialog(
                 title: Text(AppLocalizations.of(context).newCollection),
-                content: TextField(controller: controller, autofocus: true),
+                content: TextField(
+                  controller: controller,
+                  autofocus: true,
+                  decoration: InputDecoration(
+                    labelText: AppLocalizations.of(context).name,
+                  ),
+                ),
                 actions: [
                   TextButton(
                     onPressed: () => Navigator.pop(context),
@@ -163,6 +171,7 @@ class _MembershipTileState extends ConsumerState<_MembershipTile> {
 
   @override
   Widget build(BuildContext context) => CheckboxListTile(
+    controlAffinity: ListTileControlAffinity.leading,
     tristate: true,
     value: _value,
     title: Text(collectionLabel(context, widget.collection)),

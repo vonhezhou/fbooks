@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:fbooks/features/shared/presentation/fbooks_dialog.dart';
 import 'package:fbooks/app/page_layout.dart';
 import 'package:fbooks/app/providers.dart';
 import 'package:fbooks/application/mansou/mansou_client.dart';
@@ -207,126 +208,152 @@ class _SearchPageState extends ConsumerState<SearchPage> {
     final result = await showDialog<Set<String>>(
       context: context,
       builder: (context) => StatefulBuilder(
-        builder: (context, update) => AlertDialog(
+        builder: (context, update) => FbooksDialog(
           title: Text(l10n.searchScope),
           content: SizedBox(
-            width: 400,
-            child: SingleChildScrollView(
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  CheckboxListTile(
-                    title: Text(l10n.library),
-                    value: selected.contains('library'),
-                    onChanged: (value) => update(() {
-                      if (value == true) {
-                        selected.add('library');
-                      } else {
-                        selected.remove('library');
-                      }
-                    }),
-                  ),
-                  for (final source in sources)
-                    if (source.kind != LibrarySourceKind.mansou)
-                      CheckboxListTile(
-                        title: Text(source.name),
-                        value: selected.contains(source.id),
-                        onChanged: (value) => update(() {
-                          if (value == true) {
-                            selected.add(source.id);
-                          } else {
-                            selected.remove(source.id);
-                          }
-                        }),
-                      )
-                    else
-                      ExpansionTile(
-                        title: Text(source.name),
-                        leading: Checkbox(
-                          tristate: true,
-                          value: selected.contains(source.id)
-                              ? true
-                              : selected.any(
-                                  (key) => _scopeForSource(key, source.id),
-                                )
-                              ? null
-                              : false,
+            width: 440,
+            child: ConstrainedBox(
+              constraints: BoxConstraints(
+                maxHeight: MediaQuery.sizeOf(context).height * .45,
+              ),
+              child: SingleChildScrollView(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    CheckboxListTile(
+                      controlAffinity: ListTileControlAffinity.leading,
+                      title: Text(l10n.library),
+                      value: selected.contains('library'),
+                      onChanged: (value) => update(() {
+                        if (value == true) {
+                          selected.add('library');
+                        } else {
+                          selected.remove('library');
+                        }
+                      }),
+                    ),
+                    for (final source in sources)
+                      if (source.kind != LibrarySourceKind.mansou)
+                        CheckboxListTile(
+                          controlAffinity: ListTileControlAffinity.leading,
+                          title: Text(source.name),
+                          value: selected.contains(source.id),
                           onChanged: (value) => update(() {
-                            selected.removeWhere(
-                              (key) => _scopeForSource(key, source.id),
-                            );
                             if (value == true) {
                               selected.add(source.id);
                             } else {
                               selected.remove(source.id);
                             }
                           }),
-                        ),
-                        onExpansionChanged: (value) => update(() {
-                          if (value) {
-                            expanded.add(source.id);
-                          } else {
-                            expanded.remove(source.id);
-                          }
-                        }),
-                        children: [
-                          if (expanded.contains(source.id))
-                            Consumer(
-                              builder: (context, ref, _) => ref
-                                  .watch(catalogRemoteSourcesProvider(source))
-                                  .when(
-                                    data: (items) => Column(
-                                      children: [
-                                        for (final item in items)
-                                          CheckboxListTile(
-                                            title: Text(item.name),
-                                            subtitle: Text(
-                                              item.comic
-                                                  ? l10n.sourceComics
-                                                  : l10n.sourceBooks,
-                                            ),
-                                            value:
-                                                selected.contains(source.id) ||
-                                                selected.contains(
-                                                  _remoteScopeKey(source, item),
-                                                ),
-                                            onChanged: (value) => update(() {
-                                              if (selected.remove(source.id)) {
-                                                selected.addAll(
-                                                  items.map(
-                                                    (item) => _remoteScopeKey(
+                        )
+                      else
+                        ExpansionTile(
+                          title: Text(source.name),
+                          subtitle: Text(source.endpoint?.host ?? 'Mansou'),
+                          leading: Checkbox(
+                            materialTapTargetSize:
+                                MaterialTapTargetSize.shrinkWrap,
+                            tristate: true,
+                            value: selected.contains(source.id)
+                                ? true
+                                : selected.any(
+                                    (key) => _scopeForSource(key, source.id),
+                                  )
+                                ? null
+                                : false,
+                            onChanged: (value) => update(() {
+                              selected.removeWhere(
+                                (key) => _scopeForSource(key, source.id),
+                              );
+                              if (value == true) {
+                                selected.add(source.id);
+                              } else {
+                                selected.remove(source.id);
+                              }
+                            }),
+                          ),
+                          onExpansionChanged: (value) => update(() {
+                            if (value) {
+                              expanded.add(source.id);
+                            } else {
+                              expanded.remove(source.id);
+                            }
+                          }),
+                          children: [
+                            if (expanded.contains(source.id))
+                              Consumer(
+                                builder: (context, ref, _) => ref
+                                    .watch(catalogRemoteSourcesProvider(source))
+                                    .when(
+                                      data: (items) => Column(
+                                        children: [
+                                          for (final item in items)
+                                            CheckboxListTile(
+                                              controlAffinity:
+                                                  ListTileControlAffinity
+                                                      .leading,
+                                              title: Text(item.name),
+                                              subtitle: Text(
+                                                item.comic
+                                                    ? l10n.sourceComics
+                                                    : l10n.sourceBooks,
+                                              ),
+                                              value:
+                                                  selected.contains(
+                                                    source.id,
+                                                  ) ||
+                                                  selected.contains(
+                                                    _remoteScopeKey(
                                                       source,
                                                       item,
                                                     ),
                                                   ),
-                                                );
-                                              }
-                                              if (value == true) {
-                                                selected.add(
-                                                  _remoteScopeKey(source, item),
-                                                );
-                                              } else {
-                                                selected.remove(
-                                                  _remoteScopeKey(source, item),
-                                                );
-                                              }
-                                            }),
-                                          ),
-                                      ],
-                                    ),
-                                    loading: () =>
-                                        const LinearProgressIndicator(),
-                                    error: (_, _) => TextButton(
-                                      onPressed: () => ref.invalidate(
-                                        catalogRemoteSourcesProvider(source),
+                                              onChanged: (value) => update(() {
+                                                if (selected.remove(
+                                                  source.id,
+                                                )) {
+                                                  selected.addAll(
+                                                    items.map(
+                                                      (item) => _remoteScopeKey(
+                                                        source,
+                                                        item,
+                                                      ),
+                                                    ),
+                                                  );
+                                                }
+                                                if (value == true) {
+                                                  selected.add(
+                                                    _remoteScopeKey(
+                                                      source,
+                                                      item,
+                                                    ),
+                                                  );
+                                                } else {
+                                                  selected.remove(
+                                                    _remoteScopeKey(
+                                                      source,
+                                                      item,
+                                                    ),
+                                                  );
+                                                }
+                                              }),
+                                            ),
+                                        ],
                                       ),
-                                      child: Text(l10n.retry),
+                                      loading: () =>
+                                          const LinearProgressIndicator(),
+                                      error: (_, _) => TextButton(
+                                        onPressed: () => ref.invalidate(
+                                          catalogRemoteSourcesProvider(source),
+                                        ),
+                                        child: Text(l10n.retry),
+                                      ),
                                     ),
-                                  ),
-                            ),
-                        ],
-                      ),
-                ],
+                              ),
+                          ],
+                        ),
+                  ],
+                ),
               ),
             ),
           ),

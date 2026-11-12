@@ -1,3 +1,4 @@
+import 'package:fbooks/features/shared/presentation/fbooks_dialog.dart';
 import 'package:fbooks/application/sources/catalog_library.dart';
 import 'package:fbooks/domain/publication/publication_asset.dart';
 import 'package:fbooks/features/sources/presentation/catalog_book_details_page.dart';
@@ -340,7 +341,8 @@ Future<void> confirmPublicationRemoval(
   final downloadFiles = managedDownloadFiles(publication);
   final deleteDownload = await showDialog<bool>(
     context: context,
-    builder: (context) => AlertDialog(
+    builder: (context) => FbooksDialog(
+      destructive: true,
       title: Text(AppLocalizations.of(context).removePublicationTitle),
       content: Text(
         downloadFiles.isEmpty

@@ -1,3 +1,5 @@
+import 'package:fbooks/application/credentials/credential_storage_exception.dart';
+
 import '../../../support/source_visual_capture.dart';
 
 import 'package:fbooks/app/providers.dart';
@@ -11,6 +13,15 @@ import 'package:flutter_test/flutter_test.dart';
 
 import '../../../support/mansou_fakes.dart';
 import '../../../support/opds_fakes.dart';
+
+class _UnavailableTokens extends MemoryMansouTokens {
+  bool unavailable = true;
+  @override
+  Future<void> save(String sourceId, String? token) async {
+    if (unavailable) throw const CredentialStorageException('-34018');
+    await super.save(sourceId, token);
+  }
+}
 
 void main() {
   setUpAll(loadSourcePreviewFonts);
@@ -66,6 +77,38 @@ void main() {
     );
     await tester.pumpAndSettle();
   }
+
+  testWidgets(
+    'save reports credential storage failure and retries the blank-token NUC configuration',
+    (tester) async {
+      final unavailableTokens = _UnavailableTokens();
+      tokens = unavailableTokens;
+      await pump(tester, 390, Brightness.light);
+      await tester.tap(find.widgetWithText(FilledButton, '添加书源'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Mansou'));
+      await tester.pumpAndSettle();
+      final fields = find.descendant(
+        of: find.byType(AlertDialog),
+        matching: find.byType(TextField),
+      );
+      await tester.enterText(fields.first, 'http://192.168.30.147:3210');
+      await tester.tap(find.text('保存'));
+      await tester.pumpAndSettle();
+      expect(find.text('系统凭据存储访问失败，请重试。'), findsOneWidget);
+      expect(find.text('无法更新目录，请重试。'), findsNothing);
+      expect(sources.items, isEmpty);
+      unavailableTokens.unavailable = false;
+      await tester.tap(find.text('保存'));
+      await tester.pumpAndSettle();
+      expect(
+        sources.items.single.endpoint,
+        Uri.parse('http://192.168.30.147:3210/'),
+      );
+      expect(tokens.values, isEmpty);
+      expect(find.byType(AlertDialog), findsNothing);
+    },
+  );
 
   for (final width in [390.0, 800.0, 1280.0]) {
     for (final brightness in Brightness.values) {

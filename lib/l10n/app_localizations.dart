@@ -2461,6 +2461,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Could not save your reading position. Please retry.'**
   String get readingPositionSaveFailed;
+
+  /// No description provided for @mansouSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save the Mansou server. Please retry.'**
+  String get mansouSaveFailed;
+
+  /// No description provided for @credentialStorageUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'System credential storage could not be accessed. Please retry.'**
+  String get credentialStorageUnavailable;
 }
 
 class _AppLocalizationsDelegate

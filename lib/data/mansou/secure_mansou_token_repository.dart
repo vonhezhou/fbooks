@@ -1,13 +1,15 @@
 import 'dart:convert';
 
+import 'package:fbooks/data/storage/secure_credential_storage.dart';
+
 import 'package:fbooks/application/mansou/mansou_token_repository.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
 class SecureMansouTokenRepository implements MansouTokenRepository {
   SecureMansouTokenRepository({FlutterSecureStorage? storage})
-    : _storage = storage ?? const FlutterSecureStorage();
+    : _storage = SecureCredentialStorage(storage: storage);
 
-  final FlutterSecureStorage _storage;
+  final SecureCredentialStorage _storage;
 
   String _key(String sourceId) =>
       'fbooks.mansou.${base64Url.encode(utf8.encode(sourceId))}.token';
