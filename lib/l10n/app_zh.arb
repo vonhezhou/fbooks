@@ -614,5 +614,14 @@
         "type": "int"
       }
     }
-  }
+  },
+  "bookmarks": "书签",
+  "addBookmark": "添加书签",
+  "renameBookmark": "重命名书签",
+  "bookmarkName": "书签名称",
+  "bookmarkNameRequired": "请输入书签名称",
+  "noBookmarks": "暂无书签",
+  "bookmarksLoadFailed": "书签加载失败，点击重试",
+  "bookmarkWriteFailed": "书签保存失败，请重试",
+  "bookmarkPositionUnavailable": "请等待当前阅读位置加载完成"
 }

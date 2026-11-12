@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:io';
 import 'dart:ui' as ui;
 
+import 'package:fbooks/features/reader/presentation/reader_bookmarks_panel.dart';
 import 'package:fbooks/domain/reading/reader_display_preferences.dart';
 import 'package:fbooks/domain/reading/reading_mode.dart';
 import 'package:fbooks/app/providers.dart';
@@ -124,6 +125,20 @@ class _ComicReaderPageState extends ConsumerState<ComicReaderPage> {
                     overlay: true,
                     height: MediaQuery.sizeOf(context).width < 600 ? 56 : 64,
                     leadingActions: [
+                      ReaderBookmarksButton(
+                        publicationId: widget.publicationId,
+                        color: Colors.white,
+                        currentLocator: () =>
+                            _pageViewKey.currentState?._bookmarkLocator(),
+                        defaultName: () => AppLocalizations.of(context)
+                            .pageProgress(
+                              (_pageViewKey.currentState?._currentPage ?? 0) +
+                                  1,
+                              _keySession?.document.pages.length ?? 0,
+                            ),
+                        onSelected: (locator) =>
+                            _pageViewKey.currentState?._goToBookmark(locator),
+                      ),
                       IconButton(
                         tooltip: AppLocalizations.of(context).tableOfContents,
                         color: Colors.white,
@@ -447,6 +462,52 @@ class _ComicPageViewState extends ConsumerState<_ComicPageView>
 
   final _imageKeys = <int, GlobalKey<_ComicImageState>>{};
 
+  ComicPageLocator _locatorForPage(int index) {
+    final document = widget.session.document;
+    final page = document.pages[index];
+    return ComicPageLocator(
+      page.chapterPageIndex ?? index,
+      chapterId: document.chapterId ?? page.chapterId,
+      documentRevision: document.revision,
+      pageFingerprint: page.fingerprint,
+    );
+  }
+
+  ComicPageLocator? _bookmarkLocator() {
+    if (!_hasRestoredPosition ||
+        _positionRecoveryFailed ||
+        _changingChapter ||
+        widget.session.document.pages.isEmpty) {
+      return null;
+    }
+    if (widget.preferences.readingMode == ReadingMode.verticalScroll) {
+      _syncCurrentVerticalPage();
+    }
+    return _locatorForPage(_currentPage);
+  }
+
+  Future<void> _goToBookmark(ReadingLocator locator) async {
+    if (locator is! ComicPageLocator) return;
+    final document = widget.session.document;
+    if (document.chapterId != null &&
+        locator.chapterId != null &&
+        locator.chapterId != document.chapterId) {
+      return _goToChapter(locator.chapterId!, position: locator);
+    }
+    final page = resolveComicPosition(document, locator);
+    if (page == null) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            AppLocalizations.of(context).comicReadingPositionUnavailable,
+          ),
+        ),
+      );
+      return;
+    }
+    await _goToPage(page);
+  }
+
   void _showContents() {
     final chapters = widget.session.document.chapters;
     if (chapters.isNotEmpty) {
@@ -501,7 +562,11 @@ class _ComicPageViewState extends ConsumerState<_ComicPageView>
     (chapter) => chapter.id == widget.session.document.chapterId,
   );
 
-  Future<void> _goToChapter(String id, {bool fromEnd = false}) async {
+  Future<void> _goToChapter(
+    String id, {
+    bool fromEnd = false,
+    ComicPageLocator? position,
+  }) async {
     if (_changingChapter) return;
     _changingChapter = true;
     try {
@@ -510,7 +575,9 @@ class _ComicPageViewState extends ConsumerState<_ComicPageView>
       await _progressRepository.save(
         ReadingProgress(
           publicationId: widget.publicationId,
-          locator: ComicPageLocator(fromEnd ? 0x7fffffff : 0, chapterId: id),
+          locator:
+              position ??
+              ComicPageLocator(fromEnd ? 0x7fffffff : 0, chapterId: id),
           updatedAt: DateTime.now(),
         ),
       );
@@ -987,14 +1054,7 @@ class _ComicPageViewState extends ConsumerState<_ComicPageView>
       await _progressRepository.save(
         ReadingProgress(
           publicationId: widget.publicationId,
-          locator: ComicPageLocator(
-            widget.session.document.pages[pageIndex].chapterPageIndex ??
-                pageIndex,
-            chapterId:
-                document.chapterId ?? document.pages[pageIndex].chapterId,
-            documentRevision: document.revision,
-            pageFingerprint: document.pages[pageIndex].fingerprint,
-          ),
+          locator: _locatorForPage(pageIndex),
           progression: progression,
           updatedAt: DateTime.now(),
         ),

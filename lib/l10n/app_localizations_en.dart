@@ -1400,4 +1400,32 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get bookSearchNoResults => 'No matches found';
+
+  @override
+  String get bookmarks => 'Bookmarks';
+
+  @override
+  String get addBookmark => 'Add bookmark';
+
+  @override
+  String get renameBookmark => 'Rename bookmark';
+
+  @override
+  String get bookmarkName => 'Bookmark name';
+
+  @override
+  String get bookmarkNameRequired => 'Enter a bookmark name';
+
+  @override
+  String get noBookmarks => 'No bookmarks yet';
+
+  @override
+  String get bookmarksLoadFailed => 'Could not load bookmarks. Tap to retry.';
+
+  @override
+  String get bookmarkWriteFailed => 'Could not update bookmarks. Please retry.';
+
+  @override
+  String get bookmarkPositionUnavailable =>
+      'Wait until the current reading position is available.';
 }

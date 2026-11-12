@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'dart:typed_data';
 import 'dart:ui' as ui;
 
+import 'package:fbooks/features/reader/presentation/reader_bookmarks_panel.dart';
 import 'package:fbooks/application/reader/book_text_search.dart';
 import 'package:fbooks/features/reader/presentation/reader_search_panel.dart';
 import 'package:fbooks/domain/reading/reading_mode.dart';
@@ -178,6 +179,8 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager>
   TextOffsetLocator? _pendingPosition;
   Future<void> _progressWrites = Future.value();
   final _chapterProgressions = <int, double>{};
+  int _positionRequest = 0;
+  TextOffsetLocator? _bookmarkPosition;
   var _controlsVisible = false;
   final _pagination = ValueNotifier<FlowPagination?>(null);
   final _loadedChapters = <int, FlowChapter>{};
@@ -356,6 +359,12 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager>
       appearance: widget.preferences.appearance,
       onShowSettings: widget.onShowSettings,
       leadingActions: [
+        ReaderBookmarksButton(
+          publicationId: widget.publicationId,
+          currentLocator: () => _bookmarkPosition,
+          defaultName: () => chapterLabel,
+          onSelected: _goToTextLocator,
+        ),
         if (chapterCount > 0)
           IconButton(
             tooltip: l10n.searchInBook,
@@ -467,6 +476,7 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager>
                       child: ExcludeSemantics(
                         excluding: index != _currentChapter,
                         child: _DeferredFlowChapterView(
+                          positionRequest: _positionRequest,
                           renderer:
                               ref
                                   .watch(readerDisplayPreferencesProvider)
@@ -577,6 +587,7 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager>
   void _savePosition(TextOffsetLocator position) {
     // 背景章准备首／末页是临时预览，取消后不得改变该章的恢复锚点。
     if (position.chapterIndex != _currentChapter) return;
+    _bookmarkPosition = position;
     _chapterPositions[position.chapterIndex] = position;
     _queuePositionPersist(position);
   }
@@ -597,19 +608,40 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager>
         offset: fromEnd ? 1 << 31 : 0,
       );
     }
+    _bookmarkPosition = null;
     setState(() {
       _currentChapter = chapterIndex;
       _pagination.value = null;
     });
   }
 
-  void _goToSearchHit(BookSearchHit hit) {
-    final locator = hit.locator;
-    if (locator is! TextOffsetLocator) return;
+  void _goToSearchHit(BookSearchHit hit) => _goToTextLocator(hit.locator);
+
+  void _goToTextLocator(ReadingLocator position) {
+    if (position is! TextOffsetLocator) return;
+    final chapters = widget.session.document.chapters;
+    final matched = chapters.indexWhere(
+      (chapter) =>
+          chapter.sourceKey != null &&
+          chapter.sourceKey ==
+              (position.textRange?.chapterKey ?? position.chapterId),
+    );
+    final index = matched >= 0 ? matched : position.chapterIndex;
+    if (index >= chapters.length) return;
+    final locator = TextOffsetLocator(
+      chapterIndex: index,
+      offset: position.offset,
+      paragraphIndex: position.paragraphIndex,
+      characterOffset: position.characterOffset,
+      chapterId: position.chapterId,
+      textRange: position.textRange,
+    );
     _pendingPage = null;
+    _positionRequest++;
+    _bookmarkPosition = null;
     setState(() {
-      _chapterPositions[locator.chapterIndex] = locator;
-      _currentChapter = locator.chapterIndex;
+      _chapterPositions[index] = locator;
+      _currentChapter = index;
       _pagination.value = null;
       _controlsVisible = true;
     });
@@ -793,6 +825,7 @@ class _DeferredFlowChapterView extends StatefulWidget {
     this.snapshotController,
     this.captureChapterPage,
     required this.initialPosition,
+    this.positionRequest = 0,
     this.loadAdjacentChapter,
     this.onPreviousChapter,
     this.onNextChapter,
@@ -809,6 +842,7 @@ class _DeferredFlowChapterView extends StatefulWidget {
   final FlowPageSnapshotController? snapshotController;
   final Future<ui.Image?> Function(int direction)? captureChapterPage;
   final TextOffsetLocator initialPosition;
+  final int positionRequest;
   final Future<FlowChapter> Function(int direction)? loadAdjacentChapter;
   final VoidCallback? onPreviousChapter;
   final VoidCallback? onNextChapter;
@@ -882,6 +916,7 @@ class _DeferredFlowChapterViewState extends State<_DeferredFlowChapterView> {
                 captureChapterPage: widget.captureChapterPage,
                 loadAdjacentChapter: widget.loadAdjacentChapter,
                 initialPosition: widget.initialPosition,
+                positionRequest: widget.positionRequest,
                 onPreviousChapter: widget.onPreviousChapter,
                 onNextChapter: widget.onNextChapter,
                 onPositionChanged: widget.onPositionChanged,
@@ -910,6 +945,7 @@ class FlowChapterRenderer extends StatefulWidget {
     super.key,
     required this.chapter,
     required this.initialPosition,
+    this.positionRequest = 0,
     this.loadAdjacentChapter,
     this.onPreviousChapter,
     this.onNextChapter,
@@ -928,6 +964,7 @@ class FlowChapterRenderer extends StatefulWidget {
   final FlowPageSnapshotController? snapshotController;
   final Future<ui.Image?> Function(int direction)? captureChapterPage;
   final TextOffsetLocator initialPosition;
+  final int positionRequest;
   final Future<FlowChapter> Function(int direction)? loadAdjacentChapter;
   final VoidCallback? onPreviousChapter;
   final VoidCallback? onNextChapter;
@@ -975,6 +1012,7 @@ class _FlowChapterRendererState extends State<FlowChapterRenderer> {
           _textIndex = FlowTextIndex(widget.chapter);
         }
         return FlowContentViewport(
+          positionRequest: widget.positionRequest,
           renderer: widget.renderer,
           textIndex: _textIndex,
           leadingNonContentParagraphs: 1,

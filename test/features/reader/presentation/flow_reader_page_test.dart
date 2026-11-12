@@ -111,6 +111,25 @@ void main() {
         nextViewport.position.textRange!.start,
         lessThan(viewport.position.textRange!.start),
       );
+      final targetPage = tester
+          .widget<ReaderPageInput>(find.byType(ReaderPageInput))
+          .currentPage;
+      expect(targetPage, greaterThan(1));
+      tester
+          .widget<ReaderPageInput>(find.byType(ReaderPageInput))
+          .onPageSelected(2);
+      await tester.pumpAndSettle();
+      await _showReaderControls(tester);
+      await tester.tap(find.byTooltip('Search in book'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('reader-search-hit-0')));
+      await tester.pumpAndSettle();
+      expect(
+        tester
+            .widget<ReaderPageInput>(find.byType(ReaderPageInput))
+            .currentPage,
+        targetPage,
+      );
       expect(tester.takeException(), isNull);
       await tester.pumpWidget(const SizedBox());
     },

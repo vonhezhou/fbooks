@@ -643,5 +643,14 @@
         "type": "int"
       }
     }
-  }
+  },
+  "bookmarks": "Bookmarks",
+  "addBookmark": "Add bookmark",
+  "renameBookmark": "Rename bookmark",
+  "bookmarkName": "Bookmark name",
+  "bookmarkNameRequired": "Enter a bookmark name",
+  "noBookmarks": "No bookmarks yet",
+  "bookmarksLoadFailed": "Could not load bookmarks. Tap to retry.",
+  "bookmarkWriteFailed": "Could not update bookmarks. Please retry.",
+  "bookmarkPositionUnavailable": "Wait until the current reading position is available."
 }

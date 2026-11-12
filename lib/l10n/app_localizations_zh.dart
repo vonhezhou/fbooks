@@ -1345,4 +1345,31 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get bookSearchNoResults => '未找到匹配内容';
+
+  @override
+  String get bookmarks => '书签';
+
+  @override
+  String get addBookmark => '添加书签';
+
+  @override
+  String get renameBookmark => '重命名书签';
+
+  @override
+  String get bookmarkName => '书签名称';
+
+  @override
+  String get bookmarkNameRequired => '请输入书签名称';
+
+  @override
+  String get noBookmarks => '暂无书签';
+
+  @override
+  String get bookmarksLoadFailed => '书签加载失败，点击重试';
+
+  @override
+  String get bookmarkWriteFailed => '书签保存失败，请重试';
+
+  @override
+  String get bookmarkPositionUnavailable => '请等待当前阅读位置加载完成';
 }

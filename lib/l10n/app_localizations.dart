@@ -2551,6 +2551,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No matches found'**
   String get bookSearchNoResults;
+
+  /// No description provided for @bookmarks.
+  ///
+  /// In en, this message translates to:
+  /// **'Bookmarks'**
+  String get bookmarks;
+
+  /// No description provided for @addBookmark.
+  ///
+  /// In en, this message translates to:
+  /// **'Add bookmark'**
+  String get addBookmark;
+
+  /// No description provided for @renameBookmark.
+  ///
+  /// In en, this message translates to:
+  /// **'Rename bookmark'**
+  String get renameBookmark;
+
+  /// No description provided for @bookmarkName.
+  ///
+  /// In en, this message translates to:
+  /// **'Bookmark name'**
+  String get bookmarkName;
+
+  /// No description provided for @bookmarkNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a bookmark name'**
+  String get bookmarkNameRequired;
+
+  /// No description provided for @noBookmarks.
+  ///
+  /// In en, this message translates to:
+  /// **'No bookmarks yet'**
+  String get noBookmarks;
+
+  /// No description provided for @bookmarksLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load bookmarks. Tap to retry.'**
+  String get bookmarksLoadFailed;
+
+  /// No description provided for @bookmarkWriteFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not update bookmarks. Please retry.'**
+  String get bookmarkWriteFailed;
+
+  /// No description provided for @bookmarkPositionUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Wait until the current reading position is available.'**
+  String get bookmarkPositionUnavailable;
 }
 
 class _AppLocalizationsDelegate

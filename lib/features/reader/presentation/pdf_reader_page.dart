@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:io';
 import 'dart:math' as math;
 
+import 'package:fbooks/features/reader/presentation/reader_bookmarks_panel.dart';
 import 'package:fbooks/application/reader/book_text_search.dart';
 import 'package:fbooks/features/reader/presentation/reader_search_panel.dart';
 import 'package:fbooks/domain/reading/reader_display_preferences.dart';
@@ -189,6 +190,20 @@ class _PdfReaderPageState extends ConsumerState<PdfReaderPage>
                       title: widget.title,
                       height: MediaQuery.sizeOf(context).width < 600 ? 56 : 64,
                       leadingActions: [
+                        ReaderBookmarksButton(
+                          publicationId: widget.publicationId,
+                          currentLocator: () =>
+                              _pageCount > 0 && _viewer.isReady
+                              ? PdfPageLocator(_page)
+                              : null,
+                          defaultName: () =>
+                              l10n.pageProgress(_page, _pageCount),
+                          onSelected: (locator) {
+                            if (locator is PdfPageLocator) {
+                              _goToPage(locator.pageNumber);
+                            }
+                          },
+                        ),
                         IconButton(
                           tooltip: l10n.searchInBook,
                           onPressed: _pageCount > 0 ? _showSearch : null,

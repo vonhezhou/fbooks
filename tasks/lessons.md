@@ -193,3 +193,8 @@
 - Preserve a text anchor across reflow and reopening; retain legacy pixel
   offsets as a compatibility fallback rather than treating them as stable text
   positions. Verify both paged and continuous modes.
+
+## 2026-11-12 — 自动清单推进保持连续执行
+
+- 用户要求持续推进直到完成或需要决策时，独立功能验收和提交属于中间里程碑。
+  提交后重新检查清单并继续下一项，只在清单完成或出现实质决策依赖时结束。

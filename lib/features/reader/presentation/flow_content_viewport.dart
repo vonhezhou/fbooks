@@ -76,6 +76,7 @@ class FlowContentViewport extends StatefulWidget {
   const FlowContentViewport({
     super.key,
     required this.position,
+    this.positionRequest = 0,
     required this.mode,
     required this.onPositionChanged,
     required this.child,
@@ -98,6 +99,7 @@ class FlowContentViewport extends StatefulWidget {
   });
 
   final TextOffsetLocator position;
+  final int positionRequest;
   final FlowTextIndex? textIndex;
   final int leadingNonContentParagraphs;
   final TextReadingMode mode;
@@ -164,7 +166,8 @@ class _FlowContentViewportState extends State<FlowContentViewport> {
       widget.snapshotController?._attach(this);
     }
     // 父组件重建时可能创建等值 locator；只有位置内容变化才是跳转请求。
-    if ((oldWidget.previewOnly && !widget.previewOnly) ||
+    if (oldWidget.positionRequest != widget.positionRequest ||
+        (oldWidget.previewOnly && !widget.previewOnly) ||
         (!_samePosition(oldWidget.position, widget.position) &&
             !_samePosition(widget.position, _position))) {
       _position = widget.position;

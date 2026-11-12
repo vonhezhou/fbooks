@@ -54,6 +54,18 @@ presentation -> application -> domain <- data / infrastructure
   文字分页锚点跳过上一段尾部空白，确保字符恢复仍落在当前页。PDF 导航完成
   后以最新请求目标页打破相同可见面积的平局，过期导航结果不提交位置。
 
+## 阅读书签
+
+- 书签保存独立 ID、出版物、用户名称、格式专属 locator 与创建时间。文字范围、
+  漫画内容指纹和 PDF 页码均复用进度编解码，重命名只更新名称。
+- schema 8 显式新增 `stored_reading_bookmarks` 表，schema 1–7 沿原有迁移链升级，
+  保留既有书库、资产、集合和阅读进度。删除出版物时在同一事务中清理其书签。
+- 读写通过 `ReadingBookmarkRepository` 与可替换 Provider 装配。写入失败保留
+  命名对话框和待保存位置，删除失败保留列表项；打开列表本身不改写阅读进度。
+- 文字书签以当前成功报告的正文位置创建，并按章节身份恢复。显式跳转附带请求
+  序号，保证同章内再次选择相同 locator 仍会执行定位。漫画复用内容匹配恢复，
+  目标无法唯一找回时保留当前位置和书签；PDF 使用独立页码跳转。
+
 ## Local diagnostics
 
 - The app records structured local diagnostics in the application-support

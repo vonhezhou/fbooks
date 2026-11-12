@@ -17,6 +17,9 @@ class DriftPublicationRepository implements PublicationRepository {
   Future<void> delete(PublicationId id) async {
     await _database.transaction(() async {
       await (_database.delete(
+        _database.storedReadingBookmarks,
+      )..where((entry) => entry.publicationId.equals(id))).go();
+      await (_database.delete(
         _database.storedCollectionPublications,
       )..where((entry) => entry.publicationId.equals(id))).go();
       await (_database.delete(

@@ -42,6 +42,18 @@ class StoredReadingProgresses extends Table {
   Set<Column<Object>> get primaryKey => {publicationId};
 }
 
+class StoredReadingBookmarks extends Table {
+  TextColumn get id => text()();
+  TextColumn get publicationId => text().references(StoredPublications, #id)();
+  TextColumn get name => text()();
+  TextColumn get locatorType => text()();
+  TextColumn get locatorValue => text()();
+  DateTimeColumn get createdAt => dateTime()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {id};
+}
+
 class StoredPublicationAssets extends Table {
   TextColumn get id => text()();
   TextColumn get publicationId => text().references(StoredPublications, #id)();
@@ -82,6 +94,7 @@ class StoredCollectionPublications extends Table {
     StoredLibrarySources,
     StoredPublications,
     StoredReadingProgresses,
+    StoredReadingBookmarks,
     StoredPublicationAssets,
     StoredBookCollections,
     StoredCollectionPublications,
@@ -93,13 +106,13 @@ class LocalDatabase extends _$LocalDatabase {
   LocalDatabase.forTesting(super.executor);
 
   @override
-  int get schemaVersion => 7;
+  int get schemaVersion => 8;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
     onCreate: (migrator) => migrator.createAll(),
     onUpgrade: (migrator, from, to) async {
-      if (from < 1 || from > 6) {
+      if (from < 1 || from > 7) {
         throw StateError('Unsupported database migration: $from -> $to.');
       }
       if (from == 1) {
@@ -138,6 +151,9 @@ class LocalDatabase extends _$LocalDatabase {
           storedReadingProgresses,
           storedReadingProgresses.progression,
         );
+      }
+      if (from <= 7) {
+        await migrator.createTable(storedReadingBookmarks);
       }
     },
     beforeOpen: (details) async {

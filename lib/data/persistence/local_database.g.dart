@@ -1426,6 +1426,439 @@ class StoredReadingProgressesCompanion
   }
 }
 
+class $StoredReadingBookmarksTable extends StoredReadingBookmarks
+    with TableInfo<$StoredReadingBookmarksTable, StoredReadingBookmark> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $StoredReadingBookmarksTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _publicationIdMeta = const VerificationMeta(
+    'publicationId',
+  );
+  @override
+  late final GeneratedColumn<String> publicationId = GeneratedColumn<String>(
+    'publication_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _nameMeta = const VerificationMeta('name');
+  @override
+  late final GeneratedColumn<String> name = GeneratedColumn<String>(
+    'name',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _locatorTypeMeta = const VerificationMeta(
+    'locatorType',
+  );
+  @override
+  late final GeneratedColumn<String> locatorType = GeneratedColumn<String>(
+    'locator_type',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _locatorValueMeta = const VerificationMeta(
+    'locatorValue',
+  );
+  @override
+  late final GeneratedColumn<String> locatorValue = GeneratedColumn<String>(
+    'locator_value',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    publicationId,
+    name,
+    locatorType,
+    locatorValue,
+    createdAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'stored_reading_bookmarks';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<StoredReadingBookmark> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('publication_id')) {
+      context.handle(
+        _publicationIdMeta,
+        publicationId.isAcceptableOrUnknown(
+          data['publication_id']!,
+          _publicationIdMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_publicationIdMeta);
+    }
+    if (data.containsKey('name')) {
+      context.handle(
+        _nameMeta,
+        name.isAcceptableOrUnknown(data['name']!, _nameMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_nameMeta);
+    }
+    if (data.containsKey('locator_type')) {
+      context.handle(
+        _locatorTypeMeta,
+        locatorType.isAcceptableOrUnknown(
+          data['locator_type']!,
+          _locatorTypeMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_locatorTypeMeta);
+    }
+    if (data.containsKey('locator_value')) {
+      context.handle(
+        _locatorValueMeta,
+        locatorValue.isAcceptableOrUnknown(
+          data['locator_value']!,
+          _locatorValueMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_locatorValueMeta);
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  StoredReadingBookmark map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return StoredReadingBookmark(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      publicationId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}publication_id'],
+      )!,
+      name: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}name'],
+      )!,
+      locatorType: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}locator_type'],
+      )!,
+      locatorValue: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}locator_value'],
+      )!,
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}created_at'],
+      )!,
+    );
+  }
+
+  @override
+  $StoredReadingBookmarksTable createAlias(String alias) {
+    return $StoredReadingBookmarksTable(attachedDatabase, alias);
+  }
+}
+
+class StoredReadingBookmark extends DataClass
+    implements Insertable<StoredReadingBookmark> {
+  final String id;
+  final String publicationId;
+  final String name;
+  final String locatorType;
+  final String locatorValue;
+  final DateTime createdAt;
+  const StoredReadingBookmark({
+    required this.id,
+    required this.publicationId,
+    required this.name,
+    required this.locatorType,
+    required this.locatorValue,
+    required this.createdAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['publication_id'] = Variable<String>(publicationId);
+    map['name'] = Variable<String>(name);
+    map['locator_type'] = Variable<String>(locatorType);
+    map['locator_value'] = Variable<String>(locatorValue);
+    map['created_at'] = Variable<DateTime>(createdAt);
+    return map;
+  }
+
+  StoredReadingBookmarksCompanion toCompanion(bool nullToAbsent) {
+    return StoredReadingBookmarksCompanion(
+      id: Value(id),
+      publicationId: Value(publicationId),
+      name: Value(name),
+      locatorType: Value(locatorType),
+      locatorValue: Value(locatorValue),
+      createdAt: Value(createdAt),
+    );
+  }
+
+  factory StoredReadingBookmark.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return StoredReadingBookmark(
+      id: serializer.fromJson<String>(json['id']),
+      publicationId: serializer.fromJson<String>(json['publicationId']),
+      name: serializer.fromJson<String>(json['name']),
+      locatorType: serializer.fromJson<String>(json['locatorType']),
+      locatorValue: serializer.fromJson<String>(json['locatorValue']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'publicationId': serializer.toJson<String>(publicationId),
+      'name': serializer.toJson<String>(name),
+      'locatorType': serializer.toJson<String>(locatorType),
+      'locatorValue': serializer.toJson<String>(locatorValue),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+    };
+  }
+
+  StoredReadingBookmark copyWith({
+    String? id,
+    String? publicationId,
+    String? name,
+    String? locatorType,
+    String? locatorValue,
+    DateTime? createdAt,
+  }) => StoredReadingBookmark(
+    id: id ?? this.id,
+    publicationId: publicationId ?? this.publicationId,
+    name: name ?? this.name,
+    locatorType: locatorType ?? this.locatorType,
+    locatorValue: locatorValue ?? this.locatorValue,
+    createdAt: createdAt ?? this.createdAt,
+  );
+  StoredReadingBookmark copyWithCompanion(
+    StoredReadingBookmarksCompanion data,
+  ) {
+    return StoredReadingBookmark(
+      id: data.id.present ? data.id.value : this.id,
+      publicationId: data.publicationId.present
+          ? data.publicationId.value
+          : this.publicationId,
+      name: data.name.present ? data.name.value : this.name,
+      locatorType: data.locatorType.present
+          ? data.locatorType.value
+          : this.locatorType,
+      locatorValue: data.locatorValue.present
+          ? data.locatorValue.value
+          : this.locatorValue,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('StoredReadingBookmark(')
+          ..write('id: $id, ')
+          ..write('publicationId: $publicationId, ')
+          ..write('name: $name, ')
+          ..write('locatorType: $locatorType, ')
+          ..write('locatorValue: $locatorValue, ')
+          ..write('createdAt: $createdAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    publicationId,
+    name,
+    locatorType,
+    locatorValue,
+    createdAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is StoredReadingBookmark &&
+          other.id == this.id &&
+          other.publicationId == this.publicationId &&
+          other.name == this.name &&
+          other.locatorType == this.locatorType &&
+          other.locatorValue == this.locatorValue &&
+          other.createdAt == this.createdAt);
+}
+
+class StoredReadingBookmarksCompanion
+    extends UpdateCompanion<StoredReadingBookmark> {
+  final Value<String> id;
+  final Value<String> publicationId;
+  final Value<String> name;
+  final Value<String> locatorType;
+  final Value<String> locatorValue;
+  final Value<DateTime> createdAt;
+  final Value<int> rowid;
+  const StoredReadingBookmarksCompanion({
+    this.id = const Value.absent(),
+    this.publicationId = const Value.absent(),
+    this.name = const Value.absent(),
+    this.locatorType = const Value.absent(),
+    this.locatorValue = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  StoredReadingBookmarksCompanion.insert({
+    required String id,
+    required String publicationId,
+    required String name,
+    required String locatorType,
+    required String locatorValue,
+    required DateTime createdAt,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       publicationId = Value(publicationId),
+       name = Value(name),
+       locatorType = Value(locatorType),
+       locatorValue = Value(locatorValue),
+       createdAt = Value(createdAt);
+  static Insertable<StoredReadingBookmark> custom({
+    Expression<String>? id,
+    Expression<String>? publicationId,
+    Expression<String>? name,
+    Expression<String>? locatorType,
+    Expression<String>? locatorValue,
+    Expression<DateTime>? createdAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (publicationId != null) 'publication_id': publicationId,
+      if (name != null) 'name': name,
+      if (locatorType != null) 'locator_type': locatorType,
+      if (locatorValue != null) 'locator_value': locatorValue,
+      if (createdAt != null) 'created_at': createdAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  StoredReadingBookmarksCompanion copyWith({
+    Value<String>? id,
+    Value<String>? publicationId,
+    Value<String>? name,
+    Value<String>? locatorType,
+    Value<String>? locatorValue,
+    Value<DateTime>? createdAt,
+    Value<int>? rowid,
+  }) {
+    return StoredReadingBookmarksCompanion(
+      id: id ?? this.id,
+      publicationId: publicationId ?? this.publicationId,
+      name: name ?? this.name,
+      locatorType: locatorType ?? this.locatorType,
+      locatorValue: locatorValue ?? this.locatorValue,
+      createdAt: createdAt ?? this.createdAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (publicationId.present) {
+      map['publication_id'] = Variable<String>(publicationId.value);
+    }
+    if (name.present) {
+      map['name'] = Variable<String>(name.value);
+    }
+    if (locatorType.present) {
+      map['locator_type'] = Variable<String>(locatorType.value);
+    }
+    if (locatorValue.present) {
+      map['locator_value'] = Variable<String>(locatorValue.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('StoredReadingBookmarksCompanion(')
+          ..write('id: $id, ')
+          ..write('publicationId: $publicationId, ')
+          ..write('name: $name, ')
+          ..write('locatorType: $locatorType, ')
+          ..write('locatorValue: $locatorValue, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 class $StoredPublicationAssetsTable extends StoredPublicationAssets
     with TableInfo<$StoredPublicationAssetsTable, StoredPublicationAsset> {
   @override
@@ -2609,6 +3042,8 @@ abstract class _$LocalDatabase extends GeneratedDatabase {
       $StoredPublicationsTable(this);
   late final $StoredReadingProgressesTable storedReadingProgresses =
       $StoredReadingProgressesTable(this);
+  late final $StoredReadingBookmarksTable storedReadingBookmarks =
+      $StoredReadingBookmarksTable(this);
   late final $StoredPublicationAssetsTable storedPublicationAssets =
       $StoredPublicationAssetsTable(this);
   late final $StoredBookCollectionsTable storedBookCollections =
@@ -2623,6 +3058,7 @@ abstract class _$LocalDatabase extends GeneratedDatabase {
     storedLibrarySources,
     storedPublications,
     storedReadingProgresses,
+    storedReadingBookmarks,
     storedPublicationAssets,
     storedBookCollections,
     storedCollectionPublications,
@@ -3405,6 +3841,250 @@ typedef $$StoredReadingProgressesTableProcessedTableManager =
       StoredReadingProgressesData,
       PrefetchHooks Function()
     >;
+typedef $$StoredReadingBookmarksTableCreateCompanionBuilder =
+    StoredReadingBookmarksCompanion Function({
+      required String id,
+      required String publicationId,
+      required String name,
+      required String locatorType,
+      required String locatorValue,
+      required DateTime createdAt,
+      Value<int> rowid,
+    });
+typedef $$StoredReadingBookmarksTableUpdateCompanionBuilder =
+    StoredReadingBookmarksCompanion Function({
+      Value<String> id,
+      Value<String> publicationId,
+      Value<String> name,
+      Value<String> locatorType,
+      Value<String> locatorValue,
+      Value<DateTime> createdAt,
+      Value<int> rowid,
+    });
+
+class $$StoredReadingBookmarksTableFilterComposer
+    extends Composer<_$LocalDatabase, $StoredReadingBookmarksTable> {
+  $$StoredReadingBookmarksTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get publicationId => $composableBuilder(
+    column: $table.publicationId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get locatorType => $composableBuilder(
+    column: $table.locatorType,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get locatorValue => $composableBuilder(
+    column: $table.locatorValue,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$StoredReadingBookmarksTableOrderingComposer
+    extends Composer<_$LocalDatabase, $StoredReadingBookmarksTable> {
+  $$StoredReadingBookmarksTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get publicationId => $composableBuilder(
+    column: $table.publicationId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get locatorType => $composableBuilder(
+    column: $table.locatorType,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get locatorValue => $composableBuilder(
+    column: $table.locatorValue,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$StoredReadingBookmarksTableAnnotationComposer
+    extends Composer<_$LocalDatabase, $StoredReadingBookmarksTable> {
+  $$StoredReadingBookmarksTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get publicationId => $composableBuilder(
+    column: $table.publicationId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get name =>
+      $composableBuilder(column: $table.name, builder: (column) => column);
+
+  GeneratedColumn<String> get locatorType => $composableBuilder(
+    column: $table.locatorType,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get locatorValue => $composableBuilder(
+    column: $table.locatorValue,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+}
+
+class $$StoredReadingBookmarksTableTableManager
+    extends
+        RootTableManager<
+          _$LocalDatabase,
+          $StoredReadingBookmarksTable,
+          StoredReadingBookmark,
+          $$StoredReadingBookmarksTableFilterComposer,
+          $$StoredReadingBookmarksTableOrderingComposer,
+          $$StoredReadingBookmarksTableAnnotationComposer,
+          $$StoredReadingBookmarksTableCreateCompanionBuilder,
+          $$StoredReadingBookmarksTableUpdateCompanionBuilder,
+          (
+            StoredReadingBookmark,
+            BaseReferences<
+              _$LocalDatabase,
+              $StoredReadingBookmarksTable,
+              StoredReadingBookmark
+            >,
+          ),
+          StoredReadingBookmark,
+          PrefetchHooks Function()
+        > {
+  $$StoredReadingBookmarksTableTableManager(
+    _$LocalDatabase db,
+    $StoredReadingBookmarksTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$StoredReadingBookmarksTableFilterComposer(
+                $db: db,
+                $table: table,
+              ),
+          createOrderingComposer: () =>
+              $$StoredReadingBookmarksTableOrderingComposer(
+                $db: db,
+                $table: table,
+              ),
+          createComputedFieldComposer: () =>
+              $$StoredReadingBookmarksTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> publicationId = const Value.absent(),
+                Value<String> name = const Value.absent(),
+                Value<String> locatorType = const Value.absent(),
+                Value<String> locatorValue = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => StoredReadingBookmarksCompanion(
+                id: id,
+                publicationId: publicationId,
+                name: name,
+                locatorType: locatorType,
+                locatorValue: locatorValue,
+                createdAt: createdAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String publicationId,
+                required String name,
+                required String locatorType,
+                required String locatorValue,
+                required DateTime createdAt,
+                Value<int> rowid = const Value.absent(),
+              }) => StoredReadingBookmarksCompanion.insert(
+                id: id,
+                publicationId: publicationId,
+                name: name,
+                locatorType: locatorType,
+                locatorValue: locatorValue,
+                createdAt: createdAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$StoredReadingBookmarksTableProcessedTableManager =
+    ProcessedTableManager<
+      _$LocalDatabase,
+      $StoredReadingBookmarksTable,
+      StoredReadingBookmark,
+      $$StoredReadingBookmarksTableFilterComposer,
+      $$StoredReadingBookmarksTableOrderingComposer,
+      $$StoredReadingBookmarksTableAnnotationComposer,
+      $$StoredReadingBookmarksTableCreateCompanionBuilder,
+      $$StoredReadingBookmarksTableUpdateCompanionBuilder,
+      (
+        StoredReadingBookmark,
+        BaseReferences<
+          _$LocalDatabase,
+          $StoredReadingBookmarksTable,
+          StoredReadingBookmark
+        >,
+      ),
+      StoredReadingBookmark,
+      PrefetchHooks Function()
+    >;
 typedef $$StoredPublicationAssetsTableCreateCompanionBuilder =
     StoredPublicationAssetsCompanion Function({
       required String id,
@@ -4101,6 +4781,11 @@ class $LocalDatabaseManager {
       $$StoredReadingProgressesTableTableManager(
         _db,
         _db.storedReadingProgresses,
+      );
+  $$StoredReadingBookmarksTableTableManager get storedReadingBookmarks =>
+      $$StoredReadingBookmarksTableTableManager(
+        _db,
+        _db.storedReadingBookmarks,
       );
   $$StoredPublicationAssetsTableTableManager get storedPublicationAssets =>
       $$StoredPublicationAssetsTableTableManager(
