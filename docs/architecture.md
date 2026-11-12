@@ -99,8 +99,9 @@ presentation -> application -> domain <- data / infrastructure
 
 ## 阅读字体
 
-- TXT/EPUB 全局阅读偏好保存正文及缺字后备字体 ID，默认使用系统字体。平台衬线
-  与等宽选项映射到常见系统字体，缺失字形继续使用 Flutter 系统后备机制。
+- TXT/EPUB 全局阅读偏好保存正文及缺字后备字体 ID，默认继承可用的出版物字体，
+  TXT 使用系统默认字体。平台衬线与等宽选项映射到常见系统字体，缺失字形
+  继续使用 Flutter 系统后备机制。
 - 本地 TTF/OTF 经系统文件选择后复制到应用支持目录，单文件上限 40 MiB。
   校验 sfnt 表目录、必要字形表与边界，由 `FontLoader` 注册；内容 SHA-256
   同时作为托管目录 ID 和运行时字体族名的一部分，原文件移动后仍可读取。
@@ -129,6 +130,19 @@ presentation -> application -> domain <- data / infrastructure
   `FlowTextIndex` 按实际段落和占位边界转换两套坐标，再校验完整规范正文与
   所选原文，多个候选无法唯一确定时拒绝创建批注。真实鼠标选词回归覆盖带
   缩进的重复文字，升级 Flutter 时继续执行该用例。
+
+## EPUB 样式与嵌入字体
+
+- 包内 CSS 导入、相对资源、字体族映射和失败降级由 `EpubStyleResolver` 在
+  EPUB 工作 isolate 处理，沿用规范包内路径查询。样式保持文档级联顺序，
+  循环、缺失、损坏及远程资源按[呈现配置 v3](epub-rendering-profile.md)降级。
+- `FlowChapter.embeddedFonts` 携带已校验的字体族和变体字节，主 isolate 在
+  章节返回前注册。会话按内容族名共用字体对象和字节，避免章节缓存重复持有
+  完整字体副本。用户导入字体和 EPUB 字体共用运行时加载及 sfnt 校验。
+- 正文中的样式节点归入 head，搜索与链接解析使用同一规范正文，搜索流程
+  不加载字体或图像。CSS 资源和字体改变布局，稳定范围继续通过正文修订验证。
+- 当前字体引擎注册驻留至进程结束，CSS 背景/列表图像及高级字体选择语义的
+  支持范围见呈现配置。实际原始 EPUB 与持久化书库数据保持独立生命周期。
 
 ## Local diagnostics
 

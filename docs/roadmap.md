@@ -242,10 +242,14 @@ complete.
 
 ## Next: EPUB presentation fidelity
 
-- [ ] Resolve stylesheet `@import` and `url(...)` resources from the EPUB
+- [x] Resolve stylesheet `@import` and `url(...)` resources from the EPUB
   package, then add runtime loading for embedded fonts where the Flutter HTML
   renderer can apply them. Keep unsupported CSS explicit rather than silently
   claiming browser-level fidelity.
+  2026-11-13 已实现包内导入图、相对 URL、TTF/OTF 族名映射与变体注册；多章共用
+  字体字节，默认继承出版物，显式用户字体优先。范围与降级见呈现配置 v3。
+  静态分析、全量 735 项测试及 macOS Debug/Release 构建通过，原生实际字体、
+  选词批注、三尺寸、重开及进程重启验收通过。移动端真机验收待补。
 
 ## Next: shared reflowable reading core
 

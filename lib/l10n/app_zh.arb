@@ -671,5 +671,6 @@
   "readerAlignStart": "起始对齐",
   "readerAlignJustify": "两端对齐",
   "readerAlignCenter": "居中",
-  "readerAlignDefault": "默认"
+  "readerAlignDefault": "默认",
+  "readerFontDefault": "出版物 / 系统默认"
 }

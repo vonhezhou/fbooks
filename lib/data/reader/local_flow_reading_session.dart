@@ -1,7 +1,13 @@
 import 'dart:async';
+
 import 'dart:convert';
 import 'dart:io';
 import 'dart:isolate';
+import 'dart:typed_data';
+
+import 'package:fbooks/data/reader/epub_resource_path.dart';
+import 'package:fbooks/data/reader/epub_style_resolver.dart';
+import 'package:fbooks/data/fonts/runtime_font_loader.dart';
 
 import 'package:fbooks/application/reader/flow_link_resolver.dart';
 import 'package:fbooks/application/reader/flow_text_index.dart';
@@ -20,6 +26,13 @@ import 'package:path/path.dart' as path;
 final _logger = Logger('reader.flow');
 
 class LocalFlowReadingSessionFactory implements FlowReadingSessionFactory {
+  LocalFlowReadingSessionFactory({
+    Future<void> Function(FlowEmbeddedFont)? registerFont,
+  }) : _registerFont = registerFont ?? _loadFont;
+  final Future<void> Function(FlowEmbeddedFont) _registerFont;
+  static Future<void> _loadFont(FlowEmbeddedFont font) =>
+      loadRuntimeFont(font.family, font.faces);
+
   @override
   Future<FlowReadingSession> open(Publication publication) async {
     if (publication.format != PublicationFormat.epub &&
@@ -71,6 +84,7 @@ class LocalFlowReadingSessionFactory implements FlowReadingSessionFactory {
       document: opened.index.document,
       chapters: opened.index.chapters,
       worker: opened.worker,
+      registerFont: _registerFont,
     );
   }
 }
@@ -105,13 +119,16 @@ class _LazyEpubFlowReadingSession
     required this.document,
     required this.chapters,
     required this.worker,
+    required this.registerFont,
   });
 
   @override
   final FlowDocument document;
   final List<_EpubChapterReference> chapters;
   final _EpubWorkerClient worker;
+  final Future<void> Function(FlowEmbeddedFont) registerFont;
   final _chapterCache = <int, Future<FlowChapter>>{};
+  final _fonts = <String, Future<FlowEmbeddedFont>>{};
   var _closed = false;
 
   @override
@@ -124,7 +141,33 @@ class _LazyEpubFlowReadingSession
     }
     return _chapterCache.putIfAbsent(index, () async {
       try {
-        return await worker.loadChapter(index);
+        final chapter = await worker.loadChapter(index);
+        final fonts = <FlowEmbeddedFont>[];
+        for (final font in chapter.embeddedFonts) {
+          fonts.add(
+            await _fonts.putIfAbsent(font.family, () async {
+              try {
+                await registerFont(font);
+              } catch (_) {
+                _logger.warning(
+                  'EPUB embedded font unavailable; using font fallback.',
+                );
+              }
+              return font;
+            }),
+          );
+        }
+        // 多章共用同一字体字节，避免章节缓存重复持有传入的完整字体副本。
+        return FlowChapter(
+          index: chapter.index,
+          title: chapter.title,
+          text: chapter.text,
+          inlines: chapter.inlines,
+          sourceKey: chapter.sourceKey,
+          estimatedCharacterCount: chapter.estimatedCharacterCount,
+          transitionalHtml: chapter.transitionalHtml,
+          embeddedFonts: List.unmodifiable(fonts),
+        );
       } catch (_) {
         _chapterCache.remove(index);
         rethrow;
@@ -398,7 +441,7 @@ Iterable<EpubChapterRef> _flattenChapters(
 }
 
 String _epubChapterKey(EpubChapterRef chapter) =>
-    'epub:${_normalizeEpubPath(chapter.contentFileName ?? '')}#${chapter.anchor ?? ''}';
+    'epub:${normalizeEpubPath(chapter.contentFileName ?? '')}#${chapter.anchor ?? ''}';
 
 String _chapterTitle(EpubChapterRef chapter, int index) {
   final title = chapter.title?.trim();
@@ -419,14 +462,16 @@ Future<FlowChapter> _readEpubChapter(
   final chapter = chapters[index];
   final document = html.parse(await chapter.readHtmlContent());
   document.querySelectorAll('script').forEach((element) => element.remove());
+  _moveBodyStyleSheets(document);
   final heading = document.querySelector('h1, h2, h3');
   final title = heading?.text.trim();
   heading?.remove();
   _wrapBodyInlineRuns(document.body);
 
   final sourceFileName = chapter.contentFileName;
+  var fonts = const <FlowEmbeddedFont>[];
   if (!textOnly) {
-    await _inlineStyleSheets(document, sourceFileName, book);
+    fonts = await _inlineStyleSheets(document, sourceFileName, book);
     await _inlineImages(document, sourceFileName, book);
     _rewriteInternalLinks(document, sourceFileName, chapters);
   }
@@ -439,7 +484,19 @@ Future<FlowChapter> _readEpubChapter(
         : title,
     text: document.body?.text.trim() ?? '',
     transitionalHtml: textOnly ? null : document.outerHtml,
+    embeddedFonts: fonts,
   );
+}
+
+void _moveBodyStyleSheets(dom.Document document) {
+  final head = document.head;
+  if (head == null) return;
+  for (final style
+      in document.body?.querySelectorAll('style, link[rel]') ??
+          <dom.Element>[]) {
+    style.remove();
+    head.append(style);
+  }
 }
 
 void _wrapBodyInlineRuns(dom.Element? body) {
@@ -490,34 +547,27 @@ void _wrapBodyInlineRuns(dom.Element? body) {
   }
 }
 
-Future<void> _inlineStyleSheets(
+Future<List<FlowEmbeddedFont>> _inlineStyleSheets(
   dom.Document document,
   String? sourceFileName,
   EpubBookRef book,
 ) async {
-  final css = <String>[];
-  for (final link in document.querySelectorAll('link[rel]')) {
-    final rel = link.attributes['rel']?.toLowerCase();
-    if (rel == null || !rel.split(RegExp(r'\s+')).contains('stylesheet')) {
-      continue;
-    }
-    final stylePath = _resolveEpubPath(sourceFileName, link.attributes['href']);
-    if (stylePath != null) {
-      final style = _findByNormalizedPath(
-        book.content?.css ?? const {},
-        stylePath,
+  if (sourceFileName == null) return const [];
+  return EpubStyleResolver(
+    readCss: (target) async {
+      final file = _findByNormalizedPath(book.content?.css ?? const {}, target);
+      return file == null ? null : await file.readContentAsText();
+    },
+    readResource: (target) async {
+      final files = book.content?.allFiles;
+      final file = files == null ? null : _findByNormalizedPath(files, target);
+      if (file == null) return null;
+      return (
+        bytes: Uint8List.fromList(await file.readContentAsBytes()),
+        mimeType: file.contentMimeType ?? 'application/octet-stream',
       );
-      if (style != null) {
-        css.add(await style.readContentAsText());
-      }
-    }
-    link.remove();
-  }
-  if (css.isNotEmpty) {
-    (document.head ?? document.documentElement)?.append(
-      dom.Element.tag('style')..text = css.join('\n'),
-    );
-  }
+    },
+  ).resolve(document, sourceFileName);
 }
 
 Future<void> _inlineImages(
@@ -526,7 +576,7 @@ Future<void> _inlineImages(
   EpubBookRef book,
 ) async {
   for (final image in document.querySelectorAll('img[src]')) {
-    final imagePath = _resolveEpubPath(sourceFileName, image.attributes['src']);
+    final imagePath = resolveEpubPath(sourceFileName, image.attributes['src']);
     if (imagePath == null) {
       continue;
     }
@@ -552,11 +602,11 @@ void _rewriteInternalLinks(
     final href = link.attributes['href'];
     final uri = href == null ? null : Uri.tryParse(href);
     if (uri == null || uri.hasScheme || uri.hasAuthority) continue;
-    final targetPath = _resolveEpubPath(sourceFileName, href);
+    final targetPath = resolveEpubPath(sourceFileName, href);
     final candidates = chapters.indexed
         .where(
           (entry) =>
-              _normalizeEpubPath(entry.$2.contentFileName ?? '') == targetPath,
+              normalizeEpubPath(entry.$2.contentFileName ?? '') == targetPath,
         )
         .toList();
     final fragment = uri.fragment.isEmpty
@@ -594,6 +644,7 @@ Future<FlowLinkContent?> _readEpubLink(
   final chapter = chapters[target.chapterIndex];
   final document = html.parse(await chapter.readHtmlContent());
   document.querySelectorAll('script').forEach((element) => element.remove());
+  _moveBodyStyleSheets(document);
   final heading = document.querySelector('h1, h2, h3');
   final fragment = target.anchor?.isNotEmpty == true ? target.anchor : null;
   bool matches(dom.Element element) =>
@@ -667,31 +718,14 @@ Future<FlowLinkContent?> _readEpubLink(
   );
 }
 
-String? _resolveEpubPath(String? sourceFileName, String? value) {
-  if (sourceFileName == null || value == null || value.isEmpty) {
-    return null;
-  }
-  final uri = Uri.tryParse(value);
-  if (uri == null || uri.hasScheme || uri.hasAuthority) {
-    return null;
-  }
-  if (uri.path.isEmpty) return _normalizeEpubPath(sourceFileName);
-  final target = Uri.decodeComponent(uri.path);
-  return _normalizeEpubPath(
-    path.posix.join(path.posix.dirname(sourceFileName), target),
-  );
-}
-
 T? _findByNormalizedPath<T>(Map<String, T> resources, String targetPath) {
   for (final entry in resources.entries) {
-    if (_normalizeEpubPath(entry.key) == targetPath) {
+    if (normalizeEpubPath(entry.key) == targetPath) {
       return entry.value;
     }
   }
   return null;
 }
-
-String _normalizeEpubPath(String value) => path.posix.normalize(value);
 
 class _LocalFlowReadingSession implements FlowReadingSession {
   const _LocalFlowReadingSession(this.document);

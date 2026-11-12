@@ -294,6 +294,17 @@ void main() {
           _readerApp(document, progressRepository: repository),
         );
         await tester.pumpAndSettle();
+        if (html) {
+          expect(
+            tester
+                .widgetList<Html>(find.byType(Html))
+                .first
+                .style['*']!
+                .fontFamily,
+            isNull,
+            reason: 'Default preferences must allow packaged font families',
+          );
+        }
         await _showReaderControls(tester);
         tester
             .widget<ReaderPageNavigation>(find.byType(ReaderPageNavigation))

@@ -34,12 +34,14 @@ class FlowChapter {
     this.transitionalHtml,
     this.estimatedCharacterCount,
     this.sourceKey,
+    this.embeddedFonts = const [],
   });
 
   final int index;
   final String title;
   final String text;
   final String? sourceKey;
+  final List<FlowEmbeddedFont> embeddedFonts;
   final List<FlowInline> inlines;
 
   /// 轻量目录索引中的字符数，估算分页时无需加载图片和样式。
@@ -86,4 +88,10 @@ class FlowTable {
   const FlowTable({required this.rows});
 
   final List<List<String>> rows;
+}
+
+class FlowEmbeddedFont {
+  const FlowEmbeddedFont({required this.family, required this.faces});
+  final String family;
+  final List<Uint8List> faces;
 }

@@ -39,6 +39,7 @@ dependencies:
   cupertino_icons: ^1.0.8
   archive: ^4.0.7
   crypto: ^3.0.8
+  csslib: ^1.0.2
   charset: ^2.0.1
   dart_big5: ^0.0.5
   drift: ^2.30.0

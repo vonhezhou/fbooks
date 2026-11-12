@@ -73,7 +73,7 @@ class _ReaderFontSettingsState extends ConsumerState<ReaderFontSettings> {
                       enabled: font.available,
                       child: Text(
                         '${switch (font.id) {
-                          '' => l10n.readerFontSystem,
+                          '' => fallback ? l10n.readerFontSystem : l10n.readerFontDefault,
                           'serif' => l10n.readerFontSerif,
                           'mono' => l10n.readerFontMono,
                           _ => font.name,

@@ -1,6 +1,13 @@
 import 'package:fbooks/application/reader/flow_reading_session.dart';
+
 import 'dart:convert';
 import 'dart:io';
+
+import 'package:fbooks/domain/reading/flow_link.dart';
+import 'package:fbooks/application/reader/flow_text_index.dart';
+
+import '../../support/epub_style_fixture.dart';
+import '../../support/minimal_font_fixture.dart';
 
 import 'package:archive/archive.dart';
 import 'package:fbooks/data/reader/local_flow_reading_session.dart';
@@ -10,6 +17,62 @@ import 'package:fbooks/domain/publication/publication_asset.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+  test('worker resolves nested styles and packaged fonts without changing search or link coordinates', () async {
+    final directory = await Directory.systemTemp.createTemp(
+      'fbooks-styled-epub-',
+    );
+    addTearDown(() => directory.delete(recursive: true));
+    final file = File('${directory.path}/styled.epub');
+    await file.writeAsBytes(epubStyleFixture(containerFont()));
+    var registrations = 0;
+    final session =
+        await LocalFlowReadingSessionFactory(
+          registerFont: (font) async {
+            registrations++;
+            throw StateError('engine unavailable');
+          },
+        ).open(
+          _publication(
+            id: 'styled',
+            file: file,
+            format: PublicationFormat.epub,
+          ),
+        );
+    addTearDown(session.close);
+    final searchable = await (session as FlowSearchReadingSession)
+        .loadSearchChapter(0);
+    expect(registrations, 0);
+    expect(searchable.embeddedFonts, isEmpty);
+    expect(searchable.text, isNot(contains('letter-spacing')));
+    final chapter = await session.loadChapter(0);
+    expect(registrations, 1);
+    expect(chapter.text, searchable.text);
+    expect(chapter.embeddedFonts, hasLength(1));
+    expect(
+      chapter.transitionalHtml,
+      contains(chapter.embeddedFonts.single.family),
+    );
+    expect(chapter.transitionalHtml, isNot(contains('@import')));
+    expect(chapter.transitionalHtml, isNot(contains('https:')));
+    expect(chapter.transitionalHtml, contains('data:image/gif;base64,'));
+    expect(identical(await session.loadChapter(0), chapter), isTrue);
+    expect(registrations, 1);
+    final second = await session.loadChapter(1);
+    expect(registrations, 1);
+    expect(
+      identical(second.embeddedFonts.single, chapter.embeddedFonts.single),
+      isTrue,
+    );
+    final link = await (session as FlowLinkReadingSession).loadLinkContent(
+      const FlowLinkTarget(chapterIndex: 0, anchor: 'anchor'),
+    );
+    expect(link, isNotNull);
+    expect(
+      FlowTextIndex(chapter).validate(link!.locator.textRange!),
+      TextRangeStatus.resolved,
+    );
+  });
+
   test(
     'loads an EPUB chapter on demand with packaged resources and CSS',
     () async {

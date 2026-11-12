@@ -1402,7 +1402,9 @@ class _FlowChapterRendererState extends State<FlowChapterRenderer> {
                 // 出版物对子节点的 CSS 会覆盖 body 的继承值，阅读偏好
                 // 必须直接应用到每个元素，才能按当前字号和行高重新分页。
                 '*': Style(
-                  fontFamily: Theme.of(context).textTheme.bodyLarge?.fontFamily,
+                  fontFamily: widget.preferences.fontId.isEmpty
+                      ? null
+                      : Theme.of(context).textTheme.bodyLarge?.fontFamily,
                   fontFamilyFallback: Theme.of(context)
                       .textTheme
                       .bodyLarge

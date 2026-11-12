@@ -1,0 +1,178 @@
+import 'dart:typed_data';
+
+import 'package:fbooks/data/reader/epub_style_resolver.dart';
+import 'package:html/parser.dart' as html;
+import 'package:flutter_test/flutter_test.dart';
+
+import '../../support/minimal_font_fixture.dart';
+
+void main() {
+  test('malformed optional CSS preserves readable body content', () async {
+    for (final source in [
+      'p { color:',
+      '@import url(',
+      '@font-face {font-family:broken;src:url("',
+      'p{font:???}',
+    ]) {
+      final document = html.parse('<style></style><p>Readable source</p>');
+      document.querySelector('style')!.text = source;
+      await EpubStyleResolver(
+        readCss: (_) async => null,
+        readResource: (_) async => null,
+      ).resolve(document, 'OPS/body.xhtml');
+      expect(document.body!.text, 'Readable source');
+    }
+  });
+
+  test('imports nested CSS relative to each sheet, handles cycles and preserves cascade order', () async {
+    final reads = <String>[];
+    final document = html.parse(
+      '<head><style>p { color: red }</style><link rel="stylesheet" href="styles/main.css"><style>p { color: blue }</style></head><body><p>正文</p></body>',
+    );
+    final css = {
+      'OPS/styles/main.css':
+          '@import "nested/other.css"; p { font-style: italic }',
+      'OPS/styles/nested/other.css': '@import "../main.css"; p { font-weight: bold; background-image: url("../../images/pic.png") }',
+    };
+    final resolver = EpubStyleResolver(
+      readCss: (path) async {
+        reads.add(path);
+        return css[path];
+      },
+      readResource: (path) async => path == 'OPS/images/pic.png'
+          ? (bytes: Uint8List.fromList([1, 2]), mimeType: 'image/png')
+          : null,
+    );
+    expect(await resolver.resolve(document, 'OPS/body.xhtml'), isEmpty);
+    final styles = document.querySelectorAll('style');
+    expect(styles, hasLength(3));
+    expect(styles.first.text, contains('#f00'));
+    expect(styles.last.text, contains('#00f'));
+    expect(
+      styles[1].text.indexOf('font-weight'),
+      lessThan(styles[1].text.indexOf('font-style')),
+    );
+    expect(styles[1].text, contains('data:image/png;base64,AQI='));
+    expect(styles[1].text, isNot(contains('@import')));
+    expect(reads, ['OPS/styles/main.css', 'OPS/styles/nested/other.css']);
+  });
+
+  test('fonts use fallback sources, content-scoped names, variants and both family and shorthand declarations', () async {
+    final font = containerFont();
+    final italic = Uint8List.fromList(font)..[font.length - 1] = 1;
+    final document = html.parse(
+      '''<head><style>
+      @font-face { font-family: "Book Face"; src: local("Other"), url("missing.ttf"), url("fonts/book.ttf"); }
+      @font-face { font-family: "Book Face"; src: url("fonts/duplicate.ttf"); font-weight: bold; }
+      @font-face { font-family: "Book Face"; src: url("fonts/italic.ttf"); font-style: italic; }
+      p { font-family: "Book Face", serif; }
+      em { font: italic 18px/1.7 Book Face, serif; }
+      </style></head><body><p style="font-family:'Book Face';background-image:url(images/a.png)">正文</p></body>''',
+    );
+    final resolver = EpubStyleResolver(
+      readCss: (_) async => null,
+      readResource: (path) async {
+        if (path.endsWith('italic.ttf')) {
+          return (bytes: italic, mimeType: 'font/ttf');
+        }
+        if (path.endsWith('book.ttf') || path.endsWith('duplicate.ttf')) {
+          return (bytes: font, mimeType: 'font/ttf');
+        }
+        if (path.endsWith('a.png')) {
+          return (bytes: Uint8List.fromList([1]), mimeType: 'image/png');
+        }
+        return null;
+      },
+    );
+    final fonts = await resolver.resolve(document, 'OPS/body.xhtml');
+    expect(fonts, hasLength(1));
+    expect(fonts.single.faces, hasLength(2));
+    expect(fonts.single.family, startsWith('FbooksEpub_'));
+    final css = document.querySelector('style')!.text;
+    expect(css, isNot(contains('@font-face')));
+    expect(css, isNot(contains('Book Face')));
+    expect(RegExp(fonts.single.family).allMatches(css), hasLength(2));
+    expect(css, contains('18px'));
+    expect(css, contains('serif'));
+    final inline = document.querySelector('p')!.attributes['style']!;
+    expect(inline, contains(fonts.single.family));
+    expect(inline, contains('data:image/png;base64,AQ=='));
+  });
+
+  test('missing, corrupt and remote resources degrade while readable CSS remains', () async {
+    final cssReads = <String>[];
+    final resourceReads = <String>[];
+    final document = html.parse(
+      '''<head><link rel="stylesheet" href="https://example.com/no.css"><style>
+      @import "absent.css";
+      @import "https://example.com/remote.css";
+      @font-face {font-family: Bad;src:url(broken.ttf)}
+      p {font-family:Bad,serif;color:green;background-image:url(https://example.com/image.png)}
+      em {background-image:url(absent.png);font-style:italic}
+      </style></head><body><p>正文</p></body>''',
+    );
+    final resolver = EpubStyleResolver(
+      readCss: (path) async {
+        cssReads.add(path);
+        return null;
+      },
+      readResource: (path) async {
+        resourceReads.add(path);
+        return path.endsWith('.ttf')
+            ? (bytes: Uint8List.fromList([1]), mimeType: 'font/ttf')
+            : null;
+      },
+    );
+    expect(await resolver.resolve(document, 'OPS/body.xhtml'), isEmpty);
+    expect(cssReads, ['OPS/absent.css']);
+    expect(resourceReads, ['OPS/broken.ttf', 'OPS/absent.png']);
+    final css = document.querySelector('style')!.text;
+    expect(css, contains('#008000'));
+    expect(css, contains('italic'));
+    expect(css, isNot(contains('background-image')));
+    expect(css, isNot(contains('https:')));
+  });
+
+  test(
+    'optional resource read failures retain body text and remaining styles',
+    () async {
+      final document = html.parse(
+        '<style>@import "bad.css";p{color:red;background-image:url(bad.png)}</style><p>text</p>',
+      );
+      final resolver = EpubStyleResolver(
+        readCss: (_) async => throw StateError('read'),
+        readResource: (_) async => throw StateError('read'),
+      );
+      expect(await resolver.resolve(document, 'OPS/body.xhtml'), isEmpty);
+      expect(document.body!.text, 'text');
+      expect(document.querySelector('style')!.text, contains('#f00'));
+    },
+  );
+
+  test('only unconditional screen imports apply and import depth and CSS budget are bounded', () async {
+    var reads = 0;
+    final document = html.parse(
+      '<style>@import "print.css" print; @import "conditional.css" screen and (max-width:1px);@import "0.css" screen;</style>',
+    );
+    final resolver = EpubStyleResolver(
+      readCss: (path) async {
+        reads++;
+        final number = int.parse(path.split('/').last.split('.').first);
+        return '@import "${number + 1}.css";p{color:red}';
+      },
+      readResource: (_) async => null,
+    );
+    await resolver.resolve(document, 'OPS/body.xhtml');
+    expect(reads, EpubStyleResolver.maxImportDepth);
+    expect(document.querySelector('style')!.text, isNot(contains('@import')));
+    final large = html.parse(
+      '<style>${' ' * (EpubStyleResolver.maxCssBytes + 1)}p{color:red}</style><p>text</p>',
+    );
+    await EpubStyleResolver(
+      readCss: (_) async => null,
+      readResource: (_) async => null,
+    ).resolve(large, 'OPS/body.xhtml');
+    expect(large.querySelector('style')!.text, isEmpty);
+    expect(large.body!.text, 'text');
+  });
+}

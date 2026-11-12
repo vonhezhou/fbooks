@@ -1517,4 +1517,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get readerAlignDefault => '默认';
+
+  @override
+  String get readerFontDefault => '出版物 / 系统默认';
 }

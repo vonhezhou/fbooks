@@ -1,14 +1,18 @@
 import 'dart:convert';
+
 import 'dart:io';
 
 import 'package:crypto/crypto.dart';
 import 'package:fbooks/domain/reading/reader_font.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/services.dart';
+import 'package:fbooks/data/fonts/runtime_font_loader.dart';
 import 'package:path/path.dart' as path;
 import 'package:path_provider/path_provider.dart';
 import 'package:uuid/uuid.dart';
+import 'package:fbooks/data/fonts/font_validation.dart';
+
+export 'package:fbooks/data/fonts/font_validation.dart' show validateFont;
 
 typedef RegisterReaderFont = Future<void> Function(
   String family,
@@ -28,17 +32,14 @@ class LocalReaderFontRepository implements ReaderFontRepository {
   final FilePicker? picker;
   final _registered = <String, Future<void>>{};
 
-  static const maxBytes = 40 * 1024 * 1024;
+  static const maxBytes = maxReaderFontBytes;
 
   static Future<Directory> _defaultDirectory() async => Directory(
     path.join((await getApplicationSupportDirectory()).path, 'fbooks', 'fonts'),
   );
 
-  static Future<void> _registerFont(String family, Uint8List bytes) async {
-    final loader = FontLoader(family)
-      ..addFont(Future.value(ByteData.sublistView(bytes)));
-    await loader.load();
-  }
+  static Future<void> _registerFont(String family, Uint8List bytes) =>
+      loadRuntimeFont(family, [bytes]);
 
   Future<void> _loadFont(String id, Uint8List bytes) async {
     try {
@@ -179,41 +180,5 @@ class LocalReaderFontRepository implements ReaderFontRepository {
       }
     }
     return ReaderFont(id: id, name: name, family: 'FbooksFont_$id');
-  }
-}
-
-void validateFont(Uint8List bytes) {
-  if (bytes.length < 12 || bytes.length > LocalReaderFontRepository.maxBytes) {
-    throw const FormatException('Invalid font size (maximum 40 MiB)');
-  }
-  final data = ByteData.sublistView(bytes);
-  final signature = data.getUint32(0);
-  if (signature != 0x00010000 && signature != 0x4f54544f) {
-    throw const FormatException(
-      'Only TrueType and OpenType fonts are supported',
-    );
-  }
-  final count = data.getUint16(4);
-  if (count == 0 || 12 + count * 16 > bytes.length) {
-    throw const FormatException('Invalid font directory');
-  }
-  final tags = <String>{};
-  for (var index = 0; index < count; index++) {
-    final start = 12 + index * 16;
-    final tag = String.fromCharCodes(bytes.sublist(start, start + 4));
-    final offset = data.getUint32(start + 8);
-    final length = data.getUint32(start + 12);
-    if (!tags.add(tag) ||
-        offset < 12 + count * 16 ||
-        length == 0 ||
-        offset + length > bytes.length) {
-      throw const FormatException('Invalid font table');
-    }
-  }
-  if (!tags.containsAll(['head', 'maxp', 'cmap', 'name']) ||
-      !(tags.contains('glyf') && tags.contains('loca') ||
-          tags.contains('CFF ') ||
-          tags.contains('CFF2'))) {
-    throw const FormatException('Missing font tables');
   }
 }

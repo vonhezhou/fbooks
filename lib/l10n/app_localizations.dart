@@ -2893,6 +2893,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Default'**
   String get readerAlignDefault;
+
+  /// No description provided for @readerFontDefault.
+  ///
+  /// In en, this message translates to:
+  /// **'Publication / system default'**
+  String get readerFontDefault;
 }
 
 class _AppLocalizationsDelegate

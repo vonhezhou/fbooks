@@ -1582,4 +1582,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get readerAlignDefault => 'Default';
+
+  @override
+  String get readerFontDefault => 'Publication / system default';
 }

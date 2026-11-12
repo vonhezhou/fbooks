@@ -700,5 +700,6 @@
   "readerAlignStart": "Start",
   "readerAlignJustify": "Justified",
   "readerAlignCenter": "Centered",
-  "readerAlignDefault": "Default"
+  "readerAlignDefault": "Default",
+  "readerFontDefault": "Publication / system default"
 }
