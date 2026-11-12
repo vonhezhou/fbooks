@@ -12,6 +12,11 @@ for the 2026-11-11 Readest comparison, follow-up tasks, dependencies, and
 acceptance criteria. Its P1–P3 ordering guides feature expansion after the
 active basic-reading milestone.
 
+- [x] 为 TXT/EPUB 增加版本化文本范围与规范正文坐标，兼容旧像素、段落和在线
+  章节进度。覆盖章节重排、重开、字号/窗口变化、分页/滚动切换和定位失效后的
+  进度保护。2026-11-12 已检查 390/800/1280 宽度明暗主题提示截图，物理真机
+  交互验收待补。实现提交 `bf4c161`，定位契约见[流式核心](flow-reading-core.md)。
+
 ## Product boundary
 
 Fbooks is a local-first reader for comics and ebooks.
@@ -232,10 +237,15 @@ complete.
 - [x] 统一书源导航与实例管理，提供本地导入、OPDS 浏览和 Mansou 内部源入口。
 - [x] 全局搜索覆盖书库、可搜索 OPDS 与 Mansou 漫画/小说，支持独立失败、
   分页、取消、重试与返回状态恢复。
+- [x] 本地保存最近 20 条去重搜索关键词，支持历史重搜、清除、跨页面恢复与
+  存储失败重试。筛选条件变化沿用已提交关键词，实现提交 `e2b4099`。
 - [x] 共用远程作品详情与加入书库操作，支持 Mansou 在线章节阅读、稳定续读、
   服务端下载任务创建及完成后下载到本机。验证旧书库与本地阅读兼容性。
 - [ ] 对统一书源界面与在线阅读进行真实 OPDS/Mansou 实例、手机和平板真机验收。
   当前已完成可控 HTTP 契约、失败恢复和 390/800/1280 宽度的明暗主题渲染检查。
+  2026-11-12 已完成 macOS 深色 Debug 窗口回归，覆盖详情布局、搜索历史与清除、
+  NUC 指定小说的前两章预览、续读及返回搜索。NUC 更新后预览接口返回 200，
+  手机、平板及其他来源的验收继续保留。详见[带截图的验收报告](../output/pdf/fbooks-macos-ui-acceptance-2026-11-12.pdf)。
 - [ ] Define a stable book-source plugin interface so local libraries and OPDS
   remain first-class sources while new catalogs can be added independently.
 - [ ] Provide source plugin configuration, credential handling, failure states,
