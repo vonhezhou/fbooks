@@ -322,11 +322,14 @@ class _CatalogBookDetailsPageState
         future: _details,
         builder: (context, snapshot) {
           final book = snapshot.data ?? widget.book;
+          final horizontalPadding = MediaQuery.sizeOf(context).width > 960
+              ? 64.0
+              : 24.0;
           return CustomScrollView(
             slivers: [
               SliverPadding(
                 padding: EdgeInsets.symmetric(
-                  horizontal: MediaQuery.sizeOf(context).width > 960 ? 64 : 24,
+                  horizontal: horizontalPadding,
                   vertical: 24,
                 ),
                 sliver: SliverList.list(
@@ -505,7 +508,10 @@ class _CatalogBookDetailsPageState
                         child: Text(book.description!),
                       ),
                     if (snapshot.connectionState != ConnectionState.done)
-                      const LinearProgressIndicator(),
+                      const Padding(
+                        padding: EdgeInsets.symmetric(vertical: 16),
+                        child: LinearProgressIndicator(),
+                      ),
                     if (snapshot.hasError)
                       TextButton(
                         onPressed: () => setState(_load),
@@ -523,7 +529,7 @@ class _CatalogBookDetailsPageState
               ),
               if (book.canReadOnline)
                 SliverPadding(
-                  padding: const EdgeInsets.symmetric(horizontal: 24),
+                  padding: EdgeInsets.symmetric(horizontal: horizontalPadding),
                   sliver: SliverList.builder(
                     itemCount: book.chapters.length,
                     itemBuilder: (context, index) => ListTile(

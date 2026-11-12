@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:fbooks/app/providers.dart';
 import 'package:fbooks/app/theme.dart';
 import 'package:fbooks/application/sources/source_catalog.dart';
@@ -12,8 +14,10 @@ import 'package:flutter_test/flutter_test.dart';
 
 import '../../../support/mansou_fakes.dart';
 import '../../../support/source_catalog_fakes.dart';
+import '../../../support/source_visual_capture.dart';
 
 void main() {
+  setUpAll(loadSourcePreviewFonts);
   final source = LibrarySource(
     id: 'server',
     kind: LibrarySourceKind.mansou,
@@ -38,9 +42,14 @@ void main() {
   });
   tearDown(() => publications.close());
 
-  Future<void> pump(WidgetTester tester) async {
+  Future<void> pump(
+    WidgetTester tester, {
+    Size size = const Size(390, 844),
+    bool settle = true,
+    Brightness brightness = Brightness.light,
+  }) async {
     tester.view.devicePixelRatio = 1;
-    tester.view.physicalSize = const Size(390, 844);
+    tester.view.physicalSize = size;
     addTearDown(tester.view.resetDevicePixelRatio);
     addTearDown(tester.view.resetPhysicalSize);
     await tester.pumpWidget(
@@ -50,15 +59,67 @@ void main() {
           sourceCatalogProvider.overrideWithValue(catalog),
         ],
         child: MaterialApp(
-          theme: buildFbooksTheme(Brightness.light),
+          theme: sourcePreviewTheme(buildFbooksTheme(brightness)),
           locale: const Locale('zh'),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
-          home: CatalogBookDetailsPage(book: book),
+          home: RepaintBoundary(
+            key: const Key('catalog-details-preview'),
+            child: CatalogBookDetailsPage(book: book),
+          ),
         ),
       ),
     );
-    await tester.pumpAndSettle();
+    if (settle) {
+      await tester.pumpAndSettle();
+    } else {
+      await tester.pump();
+    }
+  }
+
+  for (final size in [
+    const Size(390, 844),
+    const Size(800, 1024),
+    const Size(1280, 800),
+  ]) {
+    testWidgets('details loading keeps controls separate at $size', (
+      tester,
+    ) async {
+      final details = Completer<CatalogBook>();
+      catalog.onDetails = (_) => details.future;
+      await pump(
+        tester,
+        size: size,
+        settle: false,
+        brightness: Brightness.dark,
+      );
+
+      final actions = tester.getRect(find.byType(Wrap));
+      final progress = tester.getRect(find.byType(LinearProgressIndicator));
+      final heading = tester.getRect(find.text('章节'));
+      expect(progress.top - actions.bottom, greaterThanOrEqualTo(16));
+      expect(heading.top - progress.bottom, greaterThanOrEqualTo(16));
+      expect(progress.left, actions.left);
+      expect(progress.right, actions.right);
+      expect(tester.takeException(), isNull);
+
+      await captureSourcePreview(
+        tester,
+        const Key('catalog-details-preview'),
+        '/tmp/fbooks-details-loading-${size.width.toInt()}.png',
+      );
+
+      details.complete(book);
+      await tester.pumpAndSettle();
+      expect(find.byType(LinearProgressIndicator), findsNothing);
+      expect(tester.getRect(find.byType(ListTile)).left, heading.left);
+      expect(tester.takeException(), isNull);
+      await captureSourcePreview(
+        tester,
+        const Key('catalog-details-preview'),
+        '/tmp/fbooks-details-loaded-${size.width.toInt()}.png',
+      );
+    });
   }
 
   testWidgets(
