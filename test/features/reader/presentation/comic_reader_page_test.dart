@@ -141,7 +141,7 @@ void main() {
         ..failOnCall = 3;
       await _pumpReader(tester, progress: repository);
       for (final index in [1, 2, 1]) {
-        await tester.tap(find.byTooltip('Table of contents'));
+        await tapReaderAction(tester, 'Table of contents');
         await tester.pumpAndSettle();
         await tester.tap(find.byKey(Key('comic-toc-$index')));
         await tester.pumpAndSettle();
@@ -186,7 +186,7 @@ void main() {
       );
       expect(_pagePosition('3 / 3'), findsOneWidget);
       expect(repository.saved, isEmpty);
-      await tester.tap(find.byTooltip('Table of contents'));
+      await tapReaderAction(tester, 'Table of contents');
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(const Key('comic-toc-1')));
       await tester.pumpAndSettle();
@@ -260,7 +260,7 @@ void main() {
       progress: repository,
       session: const _FingerprintComicSession(['a', 'b', 'c']),
     );
-    await tester.tap(find.byTooltip('Table of contents'));
+    await tapReaderAction(tester, 'Table of contents');
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('comic-toc-1')));
     await tester.pumpAndSettle();
@@ -305,7 +305,7 @@ void main() {
         );
         await tester.pump(kDoubleTapTimeout);
         await tester.pumpAndSettle();
-        await tester.tap(find.byTooltip('Table of contents'));
+        await tapReaderAction(tester, 'Table of contents');
         await tester.pumpAndSettle();
         expect(find.text('3.png'), findsOneWidget);
         await tester.tap(find.byKey(const Key('comic-toc-2')));
@@ -343,7 +343,7 @@ void main() {
           session: const _LongComicReaderSession(),
           progress: progress,
         );
-        await tester.tap(find.byTooltip('Table of contents'));
+        await tapReaderAction(tester, 'Table of contents');
         await tester.pumpAndSettle();
         final current = find.byKey(const Key('comic-toc-180'));
         expect(current.hitTestable(), findsOneWidget);
@@ -351,7 +351,7 @@ void main() {
         expect(find.text('Current position · Page 181 of 200'), findsOneWidget);
         await tester.tap(find.byKey(const Key('comic-toc-181')));
         await tester.pumpAndSettle();
-        await tester.tap(find.byTooltip('Table of contents'));
+        await tapReaderAction(tester, 'Table of contents');
         await tester.pumpAndSettle();
         expect(
           tester

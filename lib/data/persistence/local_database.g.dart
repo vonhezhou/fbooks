@@ -1859,6 +1859,582 @@ class StoredReadingBookmarksCompanion
   }
 }
 
+class $StoredReadingAnnotationsTable extends StoredReadingAnnotations
+    with TableInfo<$StoredReadingAnnotationsTable, StoredReadingAnnotation> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $StoredReadingAnnotationsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _publicationIdMeta = const VerificationMeta(
+    'publicationId',
+  );
+  @override
+  late final GeneratedColumn<String> publicationId = GeneratedColumn<String>(
+    'publication_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _locatorTypeMeta = const VerificationMeta(
+    'locatorType',
+  );
+  @override
+  late final GeneratedColumn<String> locatorType = GeneratedColumn<String>(
+    'locator_type',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _locatorValueMeta = const VerificationMeta(
+    'locatorValue',
+  );
+  @override
+  late final GeneratedColumn<String> locatorValue = GeneratedColumn<String>(
+    'locator_value',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _quoteMeta = const VerificationMeta('quote');
+  @override
+  late final GeneratedColumn<String> quote = GeneratedColumn<String>(
+    'quote',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _colorMeta = const VerificationMeta('color');
+  @override
+  late final GeneratedColumn<String> color = GeneratedColumn<String>(
+    'color',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _noteMeta = const VerificationMeta('note');
+  @override
+  late final GeneratedColumn<String> note = GeneratedColumn<String>(
+    'note',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    publicationId,
+    locatorType,
+    locatorValue,
+    quote,
+    color,
+    note,
+    createdAt,
+    updatedAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'stored_reading_annotations';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<StoredReadingAnnotation> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('publication_id')) {
+      context.handle(
+        _publicationIdMeta,
+        publicationId.isAcceptableOrUnknown(
+          data['publication_id']!,
+          _publicationIdMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_publicationIdMeta);
+    }
+    if (data.containsKey('locator_type')) {
+      context.handle(
+        _locatorTypeMeta,
+        locatorType.isAcceptableOrUnknown(
+          data['locator_type']!,
+          _locatorTypeMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_locatorTypeMeta);
+    }
+    if (data.containsKey('locator_value')) {
+      context.handle(
+        _locatorValueMeta,
+        locatorValue.isAcceptableOrUnknown(
+          data['locator_value']!,
+          _locatorValueMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_locatorValueMeta);
+    }
+    if (data.containsKey('quote')) {
+      context.handle(
+        _quoteMeta,
+        quote.isAcceptableOrUnknown(data['quote']!, _quoteMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_quoteMeta);
+    }
+    if (data.containsKey('color')) {
+      context.handle(
+        _colorMeta,
+        color.isAcceptableOrUnknown(data['color']!, _colorMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_colorMeta);
+    }
+    if (data.containsKey('note')) {
+      context.handle(
+        _noteMeta,
+        note.isAcceptableOrUnknown(data['note']!, _noteMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_noteMeta);
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_updatedAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  StoredReadingAnnotation map(
+    Map<String, dynamic> data, {
+    String? tablePrefix,
+  }) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return StoredReadingAnnotation(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      publicationId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}publication_id'],
+      )!,
+      locatorType: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}locator_type'],
+      )!,
+      locatorValue: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}locator_value'],
+      )!,
+      quote: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}quote'],
+      )!,
+      color: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}color'],
+      )!,
+      note: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}note'],
+      )!,
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}created_at'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}updated_at'],
+      )!,
+    );
+  }
+
+  @override
+  $StoredReadingAnnotationsTable createAlias(String alias) {
+    return $StoredReadingAnnotationsTable(attachedDatabase, alias);
+  }
+}
+
+class StoredReadingAnnotation extends DataClass
+    implements Insertable<StoredReadingAnnotation> {
+  final String id;
+  final String publicationId;
+  final String locatorType;
+  final String locatorValue;
+  final String quote;
+  final String color;
+  final String note;
+  final DateTime createdAt;
+  final DateTime updatedAt;
+  const StoredReadingAnnotation({
+    required this.id,
+    required this.publicationId,
+    required this.locatorType,
+    required this.locatorValue,
+    required this.quote,
+    required this.color,
+    required this.note,
+    required this.createdAt,
+    required this.updatedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['publication_id'] = Variable<String>(publicationId);
+    map['locator_type'] = Variable<String>(locatorType);
+    map['locator_value'] = Variable<String>(locatorValue);
+    map['quote'] = Variable<String>(quote);
+    map['color'] = Variable<String>(color);
+    map['note'] = Variable<String>(note);
+    map['created_at'] = Variable<DateTime>(createdAt);
+    map['updated_at'] = Variable<DateTime>(updatedAt);
+    return map;
+  }
+
+  StoredReadingAnnotationsCompanion toCompanion(bool nullToAbsent) {
+    return StoredReadingAnnotationsCompanion(
+      id: Value(id),
+      publicationId: Value(publicationId),
+      locatorType: Value(locatorType),
+      locatorValue: Value(locatorValue),
+      quote: Value(quote),
+      color: Value(color),
+      note: Value(note),
+      createdAt: Value(createdAt),
+      updatedAt: Value(updatedAt),
+    );
+  }
+
+  factory StoredReadingAnnotation.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return StoredReadingAnnotation(
+      id: serializer.fromJson<String>(json['id']),
+      publicationId: serializer.fromJson<String>(json['publicationId']),
+      locatorType: serializer.fromJson<String>(json['locatorType']),
+      locatorValue: serializer.fromJson<String>(json['locatorValue']),
+      quote: serializer.fromJson<String>(json['quote']),
+      color: serializer.fromJson<String>(json['color']),
+      note: serializer.fromJson<String>(json['note']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+      updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'publicationId': serializer.toJson<String>(publicationId),
+      'locatorType': serializer.toJson<String>(locatorType),
+      'locatorValue': serializer.toJson<String>(locatorValue),
+      'quote': serializer.toJson<String>(quote),
+      'color': serializer.toJson<String>(color),
+      'note': serializer.toJson<String>(note),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+      'updatedAt': serializer.toJson<DateTime>(updatedAt),
+    };
+  }
+
+  StoredReadingAnnotation copyWith({
+    String? id,
+    String? publicationId,
+    String? locatorType,
+    String? locatorValue,
+    String? quote,
+    String? color,
+    String? note,
+    DateTime? createdAt,
+    DateTime? updatedAt,
+  }) => StoredReadingAnnotation(
+    id: id ?? this.id,
+    publicationId: publicationId ?? this.publicationId,
+    locatorType: locatorType ?? this.locatorType,
+    locatorValue: locatorValue ?? this.locatorValue,
+    quote: quote ?? this.quote,
+    color: color ?? this.color,
+    note: note ?? this.note,
+    createdAt: createdAt ?? this.createdAt,
+    updatedAt: updatedAt ?? this.updatedAt,
+  );
+  StoredReadingAnnotation copyWithCompanion(
+    StoredReadingAnnotationsCompanion data,
+  ) {
+    return StoredReadingAnnotation(
+      id: data.id.present ? data.id.value : this.id,
+      publicationId: data.publicationId.present
+          ? data.publicationId.value
+          : this.publicationId,
+      locatorType: data.locatorType.present
+          ? data.locatorType.value
+          : this.locatorType,
+      locatorValue: data.locatorValue.present
+          ? data.locatorValue.value
+          : this.locatorValue,
+      quote: data.quote.present ? data.quote.value : this.quote,
+      color: data.color.present ? data.color.value : this.color,
+      note: data.note.present ? data.note.value : this.note,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('StoredReadingAnnotation(')
+          ..write('id: $id, ')
+          ..write('publicationId: $publicationId, ')
+          ..write('locatorType: $locatorType, ')
+          ..write('locatorValue: $locatorValue, ')
+          ..write('quote: $quote, ')
+          ..write('color: $color, ')
+          ..write('note: $note, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    publicationId,
+    locatorType,
+    locatorValue,
+    quote,
+    color,
+    note,
+    createdAt,
+    updatedAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is StoredReadingAnnotation &&
+          other.id == this.id &&
+          other.publicationId == this.publicationId &&
+          other.locatorType == this.locatorType &&
+          other.locatorValue == this.locatorValue &&
+          other.quote == this.quote &&
+          other.color == this.color &&
+          other.note == this.note &&
+          other.createdAt == this.createdAt &&
+          other.updatedAt == this.updatedAt);
+}
+
+class StoredReadingAnnotationsCompanion
+    extends UpdateCompanion<StoredReadingAnnotation> {
+  final Value<String> id;
+  final Value<String> publicationId;
+  final Value<String> locatorType;
+  final Value<String> locatorValue;
+  final Value<String> quote;
+  final Value<String> color;
+  final Value<String> note;
+  final Value<DateTime> createdAt;
+  final Value<DateTime> updatedAt;
+  final Value<int> rowid;
+  const StoredReadingAnnotationsCompanion({
+    this.id = const Value.absent(),
+    this.publicationId = const Value.absent(),
+    this.locatorType = const Value.absent(),
+    this.locatorValue = const Value.absent(),
+    this.quote = const Value.absent(),
+    this.color = const Value.absent(),
+    this.note = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  StoredReadingAnnotationsCompanion.insert({
+    required String id,
+    required String publicationId,
+    required String locatorType,
+    required String locatorValue,
+    required String quote,
+    required String color,
+    required String note,
+    required DateTime createdAt,
+    required DateTime updatedAt,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       publicationId = Value(publicationId),
+       locatorType = Value(locatorType),
+       locatorValue = Value(locatorValue),
+       quote = Value(quote),
+       color = Value(color),
+       note = Value(note),
+       createdAt = Value(createdAt),
+       updatedAt = Value(updatedAt);
+  static Insertable<StoredReadingAnnotation> custom({
+    Expression<String>? id,
+    Expression<String>? publicationId,
+    Expression<String>? locatorType,
+    Expression<String>? locatorValue,
+    Expression<String>? quote,
+    Expression<String>? color,
+    Expression<String>? note,
+    Expression<DateTime>? createdAt,
+    Expression<DateTime>? updatedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (publicationId != null) 'publication_id': publicationId,
+      if (locatorType != null) 'locator_type': locatorType,
+      if (locatorValue != null) 'locator_value': locatorValue,
+      if (quote != null) 'quote': quote,
+      if (color != null) 'color': color,
+      if (note != null) 'note': note,
+      if (createdAt != null) 'created_at': createdAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  StoredReadingAnnotationsCompanion copyWith({
+    Value<String>? id,
+    Value<String>? publicationId,
+    Value<String>? locatorType,
+    Value<String>? locatorValue,
+    Value<String>? quote,
+    Value<String>? color,
+    Value<String>? note,
+    Value<DateTime>? createdAt,
+    Value<DateTime>? updatedAt,
+    Value<int>? rowid,
+  }) {
+    return StoredReadingAnnotationsCompanion(
+      id: id ?? this.id,
+      publicationId: publicationId ?? this.publicationId,
+      locatorType: locatorType ?? this.locatorType,
+      locatorValue: locatorValue ?? this.locatorValue,
+      quote: quote ?? this.quote,
+      color: color ?? this.color,
+      note: note ?? this.note,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (publicationId.present) {
+      map['publication_id'] = Variable<String>(publicationId.value);
+    }
+    if (locatorType.present) {
+      map['locator_type'] = Variable<String>(locatorType.value);
+    }
+    if (locatorValue.present) {
+      map['locator_value'] = Variable<String>(locatorValue.value);
+    }
+    if (quote.present) {
+      map['quote'] = Variable<String>(quote.value);
+    }
+    if (color.present) {
+      map['color'] = Variable<String>(color.value);
+    }
+    if (note.present) {
+      map['note'] = Variable<String>(note.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<DateTime>(updatedAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('StoredReadingAnnotationsCompanion(')
+          ..write('id: $id, ')
+          ..write('publicationId: $publicationId, ')
+          ..write('locatorType: $locatorType, ')
+          ..write('locatorValue: $locatorValue, ')
+          ..write('quote: $quote, ')
+          ..write('color: $color, ')
+          ..write('note: $note, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 class $StoredPublicationAssetsTable extends StoredPublicationAssets
     with TableInfo<$StoredPublicationAssetsTable, StoredPublicationAsset> {
   @override
@@ -3044,6 +3620,8 @@ abstract class _$LocalDatabase extends GeneratedDatabase {
       $StoredReadingProgressesTable(this);
   late final $StoredReadingBookmarksTable storedReadingBookmarks =
       $StoredReadingBookmarksTable(this);
+  late final $StoredReadingAnnotationsTable storedReadingAnnotations =
+      $StoredReadingAnnotationsTable(this);
   late final $StoredPublicationAssetsTable storedPublicationAssets =
       $StoredPublicationAssetsTable(this);
   late final $StoredBookCollectionsTable storedBookCollections =
@@ -3059,6 +3637,7 @@ abstract class _$LocalDatabase extends GeneratedDatabase {
     storedPublications,
     storedReadingProgresses,
     storedReadingBookmarks,
+    storedReadingAnnotations,
     storedPublicationAssets,
     storedBookCollections,
     storedCollectionPublications,
@@ -4085,6 +4664,307 @@ typedef $$StoredReadingBookmarksTableProcessedTableManager =
       StoredReadingBookmark,
       PrefetchHooks Function()
     >;
+typedef $$StoredReadingAnnotationsTableCreateCompanionBuilder =
+    StoredReadingAnnotationsCompanion Function({
+      required String id,
+      required String publicationId,
+      required String locatorType,
+      required String locatorValue,
+      required String quote,
+      required String color,
+      required String note,
+      required DateTime createdAt,
+      required DateTime updatedAt,
+      Value<int> rowid,
+    });
+typedef $$StoredReadingAnnotationsTableUpdateCompanionBuilder =
+    StoredReadingAnnotationsCompanion Function({
+      Value<String> id,
+      Value<String> publicationId,
+      Value<String> locatorType,
+      Value<String> locatorValue,
+      Value<String> quote,
+      Value<String> color,
+      Value<String> note,
+      Value<DateTime> createdAt,
+      Value<DateTime> updatedAt,
+      Value<int> rowid,
+    });
+
+class $$StoredReadingAnnotationsTableFilterComposer
+    extends Composer<_$LocalDatabase, $StoredReadingAnnotationsTable> {
+  $$StoredReadingAnnotationsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get publicationId => $composableBuilder(
+    column: $table.publicationId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get locatorType => $composableBuilder(
+    column: $table.locatorType,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get locatorValue => $composableBuilder(
+    column: $table.locatorValue,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get quote => $composableBuilder(
+    column: $table.quote,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get color => $composableBuilder(
+    column: $table.color,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get note => $composableBuilder(
+    column: $table.note,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$StoredReadingAnnotationsTableOrderingComposer
+    extends Composer<_$LocalDatabase, $StoredReadingAnnotationsTable> {
+  $$StoredReadingAnnotationsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get publicationId => $composableBuilder(
+    column: $table.publicationId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get locatorType => $composableBuilder(
+    column: $table.locatorType,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get locatorValue => $composableBuilder(
+    column: $table.locatorValue,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get quote => $composableBuilder(
+    column: $table.quote,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get color => $composableBuilder(
+    column: $table.color,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get note => $composableBuilder(
+    column: $table.note,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$StoredReadingAnnotationsTableAnnotationComposer
+    extends Composer<_$LocalDatabase, $StoredReadingAnnotationsTable> {
+  $$StoredReadingAnnotationsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get publicationId => $composableBuilder(
+    column: $table.publicationId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get locatorType => $composableBuilder(
+    column: $table.locatorType,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get locatorValue => $composableBuilder(
+    column: $table.locatorValue,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get quote =>
+      $composableBuilder(column: $table.quote, builder: (column) => column);
+
+  GeneratedColumn<String> get color =>
+      $composableBuilder(column: $table.color, builder: (column) => column);
+
+  GeneratedColumn<String> get note =>
+      $composableBuilder(column: $table.note, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+}
+
+class $$StoredReadingAnnotationsTableTableManager
+    extends
+        RootTableManager<
+          _$LocalDatabase,
+          $StoredReadingAnnotationsTable,
+          StoredReadingAnnotation,
+          $$StoredReadingAnnotationsTableFilterComposer,
+          $$StoredReadingAnnotationsTableOrderingComposer,
+          $$StoredReadingAnnotationsTableAnnotationComposer,
+          $$StoredReadingAnnotationsTableCreateCompanionBuilder,
+          $$StoredReadingAnnotationsTableUpdateCompanionBuilder,
+          (
+            StoredReadingAnnotation,
+            BaseReferences<
+              _$LocalDatabase,
+              $StoredReadingAnnotationsTable,
+              StoredReadingAnnotation
+            >,
+          ),
+          StoredReadingAnnotation,
+          PrefetchHooks Function()
+        > {
+  $$StoredReadingAnnotationsTableTableManager(
+    _$LocalDatabase db,
+    $StoredReadingAnnotationsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$StoredReadingAnnotationsTableFilterComposer(
+                $db: db,
+                $table: table,
+              ),
+          createOrderingComposer: () =>
+              $$StoredReadingAnnotationsTableOrderingComposer(
+                $db: db,
+                $table: table,
+              ),
+          createComputedFieldComposer: () =>
+              $$StoredReadingAnnotationsTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> publicationId = const Value.absent(),
+                Value<String> locatorType = const Value.absent(),
+                Value<String> locatorValue = const Value.absent(),
+                Value<String> quote = const Value.absent(),
+                Value<String> color = const Value.absent(),
+                Value<String> note = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => StoredReadingAnnotationsCompanion(
+                id: id,
+                publicationId: publicationId,
+                locatorType: locatorType,
+                locatorValue: locatorValue,
+                quote: quote,
+                color: color,
+                note: note,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String publicationId,
+                required String locatorType,
+                required String locatorValue,
+                required String quote,
+                required String color,
+                required String note,
+                required DateTime createdAt,
+                required DateTime updatedAt,
+                Value<int> rowid = const Value.absent(),
+              }) => StoredReadingAnnotationsCompanion.insert(
+                id: id,
+                publicationId: publicationId,
+                locatorType: locatorType,
+                locatorValue: locatorValue,
+                quote: quote,
+                color: color,
+                note: note,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$StoredReadingAnnotationsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$LocalDatabase,
+      $StoredReadingAnnotationsTable,
+      StoredReadingAnnotation,
+      $$StoredReadingAnnotationsTableFilterComposer,
+      $$StoredReadingAnnotationsTableOrderingComposer,
+      $$StoredReadingAnnotationsTableAnnotationComposer,
+      $$StoredReadingAnnotationsTableCreateCompanionBuilder,
+      $$StoredReadingAnnotationsTableUpdateCompanionBuilder,
+      (
+        StoredReadingAnnotation,
+        BaseReferences<
+          _$LocalDatabase,
+          $StoredReadingAnnotationsTable,
+          StoredReadingAnnotation
+        >,
+      ),
+      StoredReadingAnnotation,
+      PrefetchHooks Function()
+    >;
 typedef $$StoredPublicationAssetsTableCreateCompanionBuilder =
     StoredPublicationAssetsCompanion Function({
       required String id,
@@ -4786,6 +5666,11 @@ class $LocalDatabaseManager {
       $$StoredReadingBookmarksTableTableManager(
         _db,
         _db.storedReadingBookmarks,
+      );
+  $$StoredReadingAnnotationsTableTableManager get storedReadingAnnotations =>
+      $$StoredReadingAnnotationsTableTableManager(
+        _db,
+        _db.storedReadingAnnotations,
       );
   $$StoredPublicationAssetsTableTableManager get storedPublicationAssets =>
       $$StoredPublicationAssetsTableTableManager(

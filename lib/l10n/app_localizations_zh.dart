@@ -1387,4 +1387,43 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get readingLinkUnavailable => '无法定位此链接，已保留当前阅读位置。';
+
+  @override
+  String get annotations => '批注';
+
+  @override
+  String get highlightSelection => '高亮';
+
+  @override
+  String get addNote => '添加笔记';
+
+  @override
+  String get annotationNote => '笔记';
+
+  @override
+  String get noAnnotations => '暂无批注';
+
+  @override
+  String get annotationsLoadFailed => '批注加载失败，点击重试';
+
+  @override
+  String get annotationWriteFailed => '批注保存失败，请重试';
+
+  @override
+  String get selectionPositionUnavailable => '当前选文无法映射到稳定文本范围。';
+
+  @override
+  String get highlightYellow => '黄色';
+
+  @override
+  String get highlightGreen => '绿色';
+
+  @override
+  String get highlightBlue => '蓝色';
+
+  @override
+  String get highlightPink => '粉色';
+
+  @override
+  String get readingActions => '阅读操作';
 }

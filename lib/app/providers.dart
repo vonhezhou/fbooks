@@ -1,6 +1,8 @@
 import 'dart:async';
 import 'dart:io';
 
+import 'package:fbooks/domain/reading/reading_annotation.dart';
+import 'package:fbooks/data/persistence/drift_reading_annotation_repository.dart';
 import 'package:fbooks/domain/reading/reading_bookmark.dart';
 import 'package:fbooks/data/persistence/drift_reading_bookmark_repository.dart';
 import 'package:fbooks/data/reader/pdf_book_search_source.dart';
@@ -599,4 +601,14 @@ final readingBookmarkRepositoryProvider = Provider<ReadingBookmarkRepository>(
 final readingBookmarksProvider = FutureProvider.autoDispose
     .family<List<ReadingBookmark>, PublicationId>(
       (ref, id) => ref.watch(readingBookmarkRepositoryProvider).list(id),
+    );
+
+final readingAnnotationRepositoryProvider =
+    Provider<ReadingAnnotationRepository>(
+      (ref) =>
+          DriftReadingAnnotationRepository(ref.watch(localDatabaseProvider)),
+    );
+final readingAnnotationsProvider = FutureProvider.autoDispose
+    .family<List<ReadingAnnotation>, PublicationId>(
+      (ref, id) => ref.watch(readingAnnotationRepositoryProvider).list(id),
     );

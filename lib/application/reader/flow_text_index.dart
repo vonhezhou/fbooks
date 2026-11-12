@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:fbooks/domain/reading/flow_document.dart';
 import 'package:fbooks/domain/reading/reading_locator.dart';
 
@@ -34,6 +36,30 @@ class FlowTextIndex {
       start: start,
       end: end,
     );
+  }
+
+  /// 将正文选择容器的原始字符范围映射为稳定范围，完整文本不一致时拒绝映射。
+  TextRange? selectionRange(
+    List<String> paragraphs,
+    int start,
+    int end,
+    String selectedText,
+  ) {
+    final lower = math.min(start, end);
+    final upper = math.max(start, end);
+    final rendered = paragraphs.join().replaceAll('\ufffc', '');
+    if (lower < 0 ||
+        upper <= lower ||
+        upper > rendered.length ||
+        normalize(rendered) != text) {
+      return null;
+    }
+    final from = normalize(rendered.substring(0, lower)).length;
+    final to = normalize(rendered.substring(0, upper)).length;
+    if (from == to || text.substring(from, to) != normalize(selectedText)) {
+      return null;
+    }
+    return range(from, to);
   }
 
   /// 返回原文引文，保留范围内部的换行与空格。

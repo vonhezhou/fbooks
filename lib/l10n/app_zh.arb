@@ -628,5 +628,18 @@
   "showFootnoteInText": "在正文中查看",
   "returnToReference": "返回引用位置",
   "openFootnoteTarget": "打开链接",
-  "readingLinkUnavailable": "无法定位此链接，已保留当前阅读位置。"
+  "readingLinkUnavailable": "无法定位此链接，已保留当前阅读位置。",
+  "annotations": "批注",
+  "highlightSelection": "高亮",
+  "addNote": "添加笔记",
+  "annotationNote": "笔记",
+  "noAnnotations": "暂无批注",
+  "annotationsLoadFailed": "批注加载失败，点击重试",
+  "annotationWriteFailed": "批注保存失败，请重试",
+  "selectionPositionUnavailable": "当前选文无法映射到稳定文本范围。",
+  "highlightYellow": "黄色",
+  "highlightGreen": "绿色",
+  "highlightBlue": "蓝色",
+  "highlightPink": "粉色",
+  "readingActions": "阅读操作"
 }

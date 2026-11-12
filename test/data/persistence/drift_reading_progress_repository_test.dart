@@ -108,7 +108,7 @@ void main() {
     expect(
       (await database.customSelect('PRAGMA user_version').getSingle())
           .data['user_version'],
-      8,
+      9,
     );
   });
   test(
@@ -132,7 +132,7 @@ void main() {
       expect(
         (await migrated.customSelect('PRAGMA user_version').getSingle())
             .data['user_version'],
-        8,
+        9,
       );
       final repository = DriftReadingProgressRepository(migrated);
       final progress = (await repository.load('legacy'))!;

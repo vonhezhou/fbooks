@@ -52,6 +52,7 @@ void main() {
           updatedAt: DateTime(2026),
         ),
       );
+      await old.customStatement('DROP TABLE stored_reading_annotations');
       await old.customStatement('DROP TABLE stored_reading_bookmarks');
       await old.customStatement('PRAGMA user_version = 7');
       await old.close();
@@ -72,7 +73,7 @@ void main() {
       expect(
         (await migrated.customSelect('PRAGMA user_version').getSingle())
             .data['user_version'],
-        8,
+        9,
       );
       await migrated.close();
       final reopened = LocalDatabase.forTesting(NativeDatabase(file));

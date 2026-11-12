@@ -2,6 +2,9 @@ import 'dart:async';
 import 'dart:math' as math;
 import 'dart:ui' as ui;
 
+import 'package:fbooks/domain/reading/reading_annotation.dart';
+import 'package:fbooks/features/reader/presentation/annotation_colors.dart';
+import 'package:fbooks/features/reader/presentation/flow_text_selection.dart';
 import 'package:fbooks/domain/reading/reader_display_preferences.dart';
 import 'package:fbooks/features/reader/presentation/page_curl/page_curl_viewport.dart';
 import 'package:fbooks/features/reader/presentation/page_curl/curl_painter.dart';
@@ -77,6 +80,8 @@ class FlowContentViewport extends StatefulWidget {
     super.key,
     required this.position,
     this.positionRequest = 0,
+    this.annotations = const [],
+    this.onAnnotate,
     required this.mode,
     required this.onPositionChanged,
     required this.child,
@@ -100,6 +105,8 @@ class FlowContentViewport extends StatefulWidget {
 
   final TextOffsetLocator position;
   final int positionRequest;
+  final List<ReadingAnnotation> annotations;
+  final void Function(TextRange range, bool withNote)? onAnnotate;
   final FlowTextIndex? textIndex;
   final int leadingNonContentParagraphs;
   final TextReadingMode mode;
@@ -171,6 +178,10 @@ class _FlowContentViewportState extends State<FlowContentViewport> {
         (!_samePosition(oldWidget.position, widget.position) &&
             !_samePosition(widget.position, _position))) {
       _position = widget.position;
+      _revision++;
+      _clearPreview();
+    }
+    if (!identical(oldWidget.annotations, widget.annotations)) {
       _revision++;
       _clearPreview();
     }
@@ -800,6 +811,36 @@ class _FlowContentViewportState extends State<FlowContentViewport> {
                       ? (widget.rightPageChild ?? widget.child)
                       : widget.child,
                 );
+                if (!widget.previewOnly && widget.onAnnotate != null) {
+                  content = FlowTextSelection(
+                    resolveRange: (start, end, selectedText) =>
+                        widget.textIndex?.selectionRange(
+                          [
+                            for (final paragraph in _paragraphs.skip(
+                              widget.leadingNonContentParagraphs,
+                            ))
+                              paragraph.text.toPlainText(),
+                          ],
+                          start,
+                          end,
+                          selectedText,
+                        ),
+                    onAnnotate: widget.onAnnotate!,
+                    child: content,
+                  );
+                }
+                if (widget.annotations.isNotEmpty && widget.textIndex != null) {
+                  content = CustomPaint(
+                    painter: _AnnotationPainter(
+                      annotations: widget.annotations,
+                      index: widget.textIndex!,
+                      paragraphs: _paragraphs,
+                      offsets: _textOffsets,
+                      content: _content,
+                    ),
+                    child: content,
+                  );
+                }
                 if (!right) {
                   content = NotificationListener<SizeChangedLayoutNotification>(
                     onNotification: (_) {
@@ -956,6 +997,63 @@ bool _samePosition(TextOffsetLocator a, TextOffsetLocator b) =>
     a.textRange?.version == b.textRange?.version &&
     a.textRange?.start == b.textRange?.start &&
     a.textRange?.end == b.textRange?.end;
+
+class _AnnotationPainter extends CustomPainter {
+  _AnnotationPainter({
+    required this.annotations,
+    required this.index,
+    required this.paragraphs,
+    required this.offsets,
+    required this.content,
+  });
+  final List<ReadingAnnotation> annotations;
+  final FlowTextIndex index;
+  final List<RenderParagraph> paragraphs;
+  final List<int?> offsets;
+  final RenderBox? content;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final root = content;
+    if (root == null || !root.attached || paragraphs.length != offsets.length) {
+      return;
+    }
+    final ranges = annotations.reversed.where(
+      (annotation) =>
+          index.validate(annotation.locator.textRange!) ==
+          TextRangeStatus.resolved,
+    );
+    final clip = canvas.getLocalClipBounds();
+    for (var i = 0; i < paragraphs.length; i++) {
+      final start = offsets[i];
+      if (start == null) continue;
+      final paragraph = paragraphs[i];
+      if (!paragraph.attached) continue;
+      final origin = paragraph.localToGlobal(Offset.zero, ancestor: root);
+      if (!(origin & paragraph.size).overlaps(clip)) continue;
+      final text = paragraph.text.toPlainText();
+      final end = start + FlowTextIndex.normalize(text).length;
+      for (final annotation in ranges) {
+        final range = annotation.locator.textRange!;
+        final from = math.max(start, range.start);
+        final to = math.min(end, range.end);
+        if (from >= to) continue;
+        final selection = TextSelection(
+          baseOffset: FlowTextIndex.paragraphOffset(text, from - start),
+          extentOffset: FlowTextIndex.paragraphOffset(text, to - start - 1) + 1,
+        );
+        final paint = Paint()
+          ..color = annotationColor(annotation.color).withValues(alpha: .35);
+        for (final box in paragraph.getBoxesForSelection(selection)) {
+          canvas.drawRect(box.toRect().shift(origin), paint);
+        }
+      }
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant _AnnotationPainter oldDelegate) => true;
+}
 
 class _PageClipper extends CustomClipper<Rect> {
   const _PageClipper(this.height);

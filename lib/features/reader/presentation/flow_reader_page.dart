@@ -3,6 +3,9 @@ import 'dart:math' as math;
 import 'dart:typed_data';
 import 'dart:ui' as ui;
 
+import 'package:fbooks/domain/reading/reading_annotation.dart';
+import 'package:fbooks/features/reader/presentation/reader_annotations_panel.dart';
+import 'package:uuid/uuid.dart';
 import 'package:fbooks/application/reader/flow_link_resolver.dart';
 import 'package:fbooks/domain/reading/flow_link.dart';
 import 'package:fbooks/features/reader/presentation/flow_footnote_dialog.dart';
@@ -101,7 +104,7 @@ class _FlowReaderFrame extends StatelessWidget {
     required this.onShowSettings,
     required this.appearance,
     required this.child,
-    this.leadingActions = const [],
+    this.readingActions = const [],
     this.progress,
     this.controlsVisible = true,
   });
@@ -110,7 +113,7 @@ class _FlowReaderFrame extends StatelessWidget {
   final VoidCallback onShowSettings;
   final TextReadingAppearance appearance;
   final Widget child;
-  final List<Widget> leadingActions;
+  final List<ReaderToolbarAction> readingActions;
   final Widget? progress;
   final bool controlsVisible;
 
@@ -130,7 +133,7 @@ class _FlowReaderFrame extends StatelessWidget {
               child: ReaderToolbar(
                 title: title,
                 height: MediaQuery.sizeOf(context).width < 600 ? 56 : 64,
-                leadingActions: leadingActions,
+                readingActions: readingActions,
                 progress: progress,
                 actions: [
                   const ReaderFullscreenButton(),
@@ -353,6 +356,12 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager>
       progress.whenData(_restorePosition);
     }
     final l10n = AppLocalizations.of(context);
+    final annotations =
+        ref
+            .watch(readingAnnotationsProvider(widget.publicationId))
+            .asData
+            ?.value ??
+        const <ReadingAnnotation>[];
     final chapterCount = widget.session.document.chapters.length;
     final chapterLabel = l10n.chapterProgress(
       _currentChapter + 1,
@@ -363,32 +372,46 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager>
       controlsVisible: _controlsVisible || chapterCount == 0,
       appearance: widget.preferences.appearance,
       onShowSettings: widget.onShowSettings,
-      leadingActions: [
-        if (_linkHistory.isNotEmpty)
-          IconButton(
-            tooltip: l10n.returnToReference,
-            onPressed: () => _goToTextLocator(_linkHistory.removeLast()),
-            icon: const Icon(Icons.arrow_back),
+      readingActions: [
+        ReaderToolbarAction(
+          label: l10n.annotations,
+          icon: Icons.edit_note,
+          onPressed: () => showReaderAnnotations(
+            context,
+            publicationId: widget.publicationId,
+            onSelected: _goToTextLocator,
           ),
-        ReaderBookmarksButton(
-          publicationId: widget.publicationId,
-          currentLocator: () => _bookmarkPosition,
-          defaultName: () => chapterLabel,
-          onSelected: _goToTextLocator,
         ),
-        if (chapterCount > 0)
-          IconButton(
-            tooltip: l10n.searchInBook,
+        if (_linkHistory.isNotEmpty)
+          ReaderToolbarAction(
+            label: l10n.returnToReference,
+            icon: Icons.arrow_back,
+            onPressed: () => _goToTextLocator(_linkHistory.removeLast()),
+          ),
+        ReaderToolbarAction(
+          label: l10n.bookmarks,
+          icon: Icons.bookmarks_outlined,
+          onPressed: () => showReaderBookmarks(
+            context,
+            publicationId: widget.publicationId,
+            currentLocator: () => _bookmarkPosition,
+            defaultName: () => chapterLabel,
+            onSelected: _goToTextLocator,
+          ),
+        ),
+        if (chapterCount > 0) ...[
+          ReaderToolbarAction(
+            label: l10n.searchInBook,
+            icon: Icons.search,
             onPressed: () => showReaderSearch(
               context,
               controller: _search,
               onSelected: _goToSearchHit,
             ),
-            icon: const Icon(Icons.search),
           ),
-        if (chapterCount > 0)
-          IconButton(
-            tooltip: l10n.tableOfContents,
+          ReaderToolbarAction(
+            label: l10n.tableOfContents,
+            icon: Icons.toc,
             onPressed: () => _showTableOfContents(
               context,
               _tableOfContents,
@@ -396,8 +419,8 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager>
               currentChapter: _currentChapter,
               chapterCount: chapterCount,
             ),
-            icon: const Icon(Icons.toc),
           ),
+        ],
       ],
       progress: chapterCount > 0
           ? ValueListenableBuilder<FlowPagination?>(
@@ -423,11 +446,15 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager>
           : null,
       child: !_hasRestoredPosition && progress.isLoading
           ? const Center(child: CircularProgressIndicator())
-          : _buildReader(context, chapterCount),
+          : _buildReader(context, chapterCount, annotations),
     );
   }
 
-  Widget _buildReader(BuildContext context, int chapterCount) {
+  Widget _buildReader(
+    BuildContext context,
+    int chapterCount,
+    List<ReadingAnnotation> annotations,
+  ) {
     if (chapterCount == 0) {
       return Center(
         child: Padding(
@@ -487,6 +514,8 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager>
                       child: ExcludeSemantics(
                         excluding: index != _currentChapter,
                         child: _DeferredFlowChapterView(
+                          annotations: annotations,
+                          onAnnotate: _createAnnotation,
                           positionRequest: _positionRequest,
                           renderer:
                               ref
@@ -626,6 +655,55 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager>
       _currentChapter = chapterIndex;
       _pagination.value = null;
     });
+  }
+
+  Future<void> _createAnnotation(
+    TextOffsetLocator locator,
+    String quote,
+    bool withNote,
+  ) async {
+    final now = DateTime.now();
+    final annotation = ReadingAnnotation(
+      id: const Uuid().v4(),
+      publicationId: widget.publicationId,
+      locator: locator,
+      quote: quote,
+      color: AnnotationColor.yellow,
+      note: '',
+      createdAt: now,
+      updatedAt: now,
+    );
+    final repository = ref.read(readingAnnotationRepositoryProvider);
+    if (withNote) {
+      final saved = await editReadingAnnotation(
+        context,
+        annotation,
+        repository,
+      );
+      if (saved == true && mounted) {
+        ref.invalidate(readingAnnotationsProvider(widget.publicationId));
+      }
+      return;
+    }
+    Future<void> save() async {
+      try {
+        await repository.save(annotation);
+        if (mounted) {
+          ref.invalidate(readingAnnotationsProvider(widget.publicationId));
+        }
+      } catch (_) {
+        if (!mounted) return;
+        final l10n = AppLocalizations.of(context);
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(l10n.annotationWriteFailed),
+            action: SnackBarAction(label: l10n.retry, onPressed: save),
+          ),
+        );
+      }
+    }
+
+    await save();
   }
 
   Future<void> _followLink(FlowLinkTarget target) async {
@@ -882,6 +960,8 @@ class _DeferredFlowChapterView extends StatefulWidget {
     this.captureChapterPage,
     required this.initialPosition,
     this.positionRequest = 0,
+    this.annotations = const [],
+    this.onAnnotate,
     this.loadAdjacentChapter,
     this.onPreviousChapter,
     this.onNextChapter,
@@ -900,6 +980,13 @@ class _DeferredFlowChapterView extends StatefulWidget {
   final Future<ui.Image?> Function(int direction)? captureChapterPage;
   final TextOffsetLocator initialPosition;
   final int positionRequest;
+  final List<ReadingAnnotation> annotations;
+  final Future<void> Function(
+    TextOffsetLocator locator,
+    String quote,
+    bool withNote,
+  )?
+  onAnnotate;
   final Future<FlowChapter> Function(int direction)? loadAdjacentChapter;
   final VoidCallback? onPreviousChapter;
   final VoidCallback? onNextChapter;
@@ -975,6 +1062,8 @@ class _DeferredFlowChapterViewState extends State<_DeferredFlowChapterView> {
                 loadAdjacentChapter: widget.loadAdjacentChapter,
                 initialPosition: widget.initialPosition,
                 positionRequest: widget.positionRequest,
+                annotations: widget.annotations,
+                onAnnotate: widget.onAnnotate,
                 onPreviousChapter: widget.onPreviousChapter,
                 onNextChapter: widget.onNextChapter,
                 onPositionChanged: widget.onPositionChanged,
@@ -1005,6 +1094,8 @@ class FlowChapterRenderer extends StatefulWidget {
     required this.chapter,
     required this.initialPosition,
     this.positionRequest = 0,
+    this.annotations = const [],
+    this.onAnnotate,
     this.loadAdjacentChapter,
     this.onPreviousChapter,
     this.onNextChapter,
@@ -1025,6 +1116,13 @@ class FlowChapterRenderer extends StatefulWidget {
   final Future<ui.Image?> Function(int direction)? captureChapterPage;
   final TextOffsetLocator initialPosition;
   final int positionRequest;
+  final List<ReadingAnnotation> annotations;
+  final Future<void> Function(
+    TextOffsetLocator locator,
+    String quote,
+    bool withNote,
+  )?
+  onAnnotate;
   final Future<FlowChapter> Function(int direction)? loadAdjacentChapter;
   final VoidCallback? onPreviousChapter;
   final VoidCallback? onNextChapter;
@@ -1074,6 +1172,25 @@ class _FlowChapterRendererState extends State<FlowChapterRenderer> {
         }
         return FlowContentViewport(
           positionRequest: widget.positionRequest,
+          annotations: widget.annotations,
+          onAnnotate: widget.onAnnotate == null
+              ? null
+              : (range, withNote) {
+                  final quote = _textIndex?.textFor(range);
+                  if (quote == null || quote.isEmpty) return;
+                  unawaited(
+                    widget.onAnnotate!(
+                      TextOffsetLocator(
+                        chapterIndex: widget.chapter.index,
+                        offset: 0,
+                        chapterId: _textIndex!.chapterKey,
+                        textRange: range,
+                      ),
+                      quote,
+                      withNote,
+                    ),
+                  );
+                },
           renderer: widget.renderer,
           textIndex: _textIndex,
           leadingNonContentParagraphs: 1,
@@ -1110,6 +1227,7 @@ class _FlowChapterRendererState extends State<FlowChapterRenderer> {
                     ),
                     preferences: widget.preferences,
                     previewOnly: true,
+                    annotations: widget.annotations,
                     onPositionChanged: (_) {},
                     onChapterSelected: (_) {},
                     onPaginationChanged: (_) => onReady(),
@@ -1164,10 +1282,12 @@ class _FlowChapterRendererState extends State<FlowChapterRenderer> {
       () => Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text(
-            widget.chapter.title,
-            style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-              color: _foregroundColor(widget.preferences.appearance),
+          SelectionContainer.disabled(
+            child: Text(
+              widget.chapter.title,
+              style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+                color: _foregroundColor(widget.preferences.appearance),
+              ),
             ),
           ),
           const SizedBox(height: 28),

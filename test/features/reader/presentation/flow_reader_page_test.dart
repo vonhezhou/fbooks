@@ -1,3 +1,6 @@
+import '../../../support/memory_reading_annotations.dart';
+
+import 'package:fbooks/domain/reading/reading_annotation.dart';
 import 'package:flutter/rendering.dart';
 
 import 'dart:io';
@@ -63,7 +66,7 @@ void main() {
       await tester.pumpWidget(_readerApp(document));
       await tester.pumpAndSettle();
       await _showReaderControls(tester);
-      await tester.tap(find.byTooltip('Search in book'));
+      await tapReaderAction(tester, 'Search in book');
       await tester.pumpAndSettle();
       final panel = tester.widget<ReaderSearchPanel>(
         find.byType(ReaderSearchPanel),
@@ -93,7 +96,7 @@ void main() {
       expect(viewport.position.textRange!.start, greaterThan(3000));
       expect(viewport.position.textRange!.chapterKey, 'second');
       await _showReaderControls(tester);
-      await tester.tap(find.byTooltip('Search in book'));
+      await tapReaderAction(tester, 'Search in book');
       await tester.pumpAndSettle();
       expect(
         tester
@@ -131,7 +134,7 @@ void main() {
           .onPageSelected(2);
       await tester.pumpAndSettle();
       await _showReaderControls(tester);
-      await tester.tap(find.byTooltip('Search in book'));
+      await tapReaderAction(tester, 'Search in book');
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(const Key('reader-search-hit-0')));
       await tester.pumpAndSettle();
@@ -396,7 +399,7 @@ void main() {
         );
         await tester.pumpAndSettle();
         await _showReaderControls(tester);
-        await tester.tap(find.byTooltip('Table of contents'));
+        await tapReaderAction(tester, 'Table of contents');
         await tester.pumpAndSettle();
         final current = find.byKey(const Key('text-reader-toc-180'));
         expect(current.hitTestable(), findsOneWidget);
@@ -407,7 +410,7 @@ void main() {
         );
         await tester.tap(find.byKey(const Key('text-reader-toc-181')));
         await tester.pumpAndSettle();
-        await tester.tap(find.byTooltip('Table of contents'));
+        await tapReaderAction(tester, 'Table of contents');
         await tester.pumpAndSettle();
         expect(
           tester
@@ -459,7 +462,7 @@ void main() {
     );
     await tester.pumpAndSettle();
     await _showReaderControls(tester);
-    await tester.tap(find.byTooltip('Table of contents'));
+    await tapReaderAction(tester, 'Table of contents');
     await tester.pumpAndSettle();
     expect(
       tester
@@ -691,7 +694,7 @@ void main() {
       );
       await tester.pumpAndSettle();
       await _showReaderControls(tester);
-      await tester.tap(find.byTooltip('Table of contents'));
+      await tapReaderAction(tester, 'Table of contents');
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(const Key('text-reader-toc-1')));
       await tester.pumpAndSettle();
@@ -709,7 +712,7 @@ void main() {
       await drag.up(timeStamp: const Duration(milliseconds: 500));
       await tester.pumpAndSettle();
       expect(find.text('Current source').hitTestable(), findsOneWidget);
-      await tester.tap(find.byTooltip('Table of contents'));
+      await tapReaderAction(tester, 'Table of contents');
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(const Key('text-reader-toc-0')));
       await tester.pumpAndSettle();
@@ -734,7 +737,7 @@ void main() {
       final bounds = tester.getRect(
         find.byKey(const Key('text-reader-content')),
       );
-      await tester.tap(find.byTooltip('Table of contents'));
+      await tapReaderAction(tester, 'Table of contents');
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(const Key('text-reader-toc-1')));
       for (var frame = 0; frame < 5; frame++) {
@@ -817,7 +820,7 @@ void main() {
             .toSet(),
         {0},
       );
-      await tester.tap(find.byTooltip('Table of contents'));
+      await tapReaderAction(tester, 'Table of contents');
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(const Key('text-reader-toc-3')));
       await tester.pumpAndSettle();
@@ -1000,7 +1003,7 @@ void main() {
       );
       await tester.pumpAndSettle();
       await _showReaderControls(tester);
-      await tester.tap(find.byTooltip('Table of contents'));
+      await tapReaderAction(tester, 'Table of contents');
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(const Key('text-reader-toc-1')));
       await tester.pumpAndSettle();
@@ -1165,7 +1168,7 @@ void main() {
             .currentPage,
         greaterThan(1),
       );
-      await tester.tap(find.byTooltip('Return to reference'));
+      await tapReaderAction(tester, 'Return to reference');
       await tester.pumpAndSettle();
       expect(
         tester
@@ -1181,7 +1184,7 @@ void main() {
             .index,
         1,
       );
-      await tester.tap(find.byTooltip('Return to reference'));
+      await tapReaderAction(tester, 'Return to reference');
       await tester.pumpAndSettle();
       expect(
         tester
@@ -1441,7 +1444,7 @@ void main() {
       const Key('text-reader-desktop-table-of-contents'),
     );
     expect(panel, findsNothing);
-    await tester.tap(find.byTooltip('Table of contents'));
+    await tapReaderAction(tester, 'Table of contents');
     await tester.pumpAndSettle();
     expect(panel, findsOneWidget);
     expect(tester.getTopLeft(panel).dx, 20);
@@ -1460,7 +1463,7 @@ void main() {
     await tester.tap(find.byTooltip('Close table of contents'));
     await tester.pumpAndSettle();
     expect(panel, findsNothing);
-    await tester.tap(find.byTooltip('Table of contents'));
+    await tapReaderAction(tester, 'Table of contents');
     await tester.pumpAndSettle();
     await tester.tap(find.text('Second chapter'));
     await tester.pumpAndSettle();
@@ -1743,7 +1746,7 @@ void main() {
       await tester.pumpAndSettle();
       await _showReaderControls(tester);
 
-      await tester.tap(find.byTooltip('Table of contents'));
+      await tapReaderAction(tester, 'Table of contents');
       await tester.pumpAndSettle();
 
       final surface = find.byKey(
@@ -1805,8 +1808,12 @@ Widget _readerApp(
   ThemeData? theme,
   Key? readerKey,
   FlowReadingSessionFactory? sessionFactory,
+  ReadingAnnotationRepository? annotationRepository,
 }) => ProviderScope(
   overrides: [
+    readingAnnotationRepositoryProvider.overrideWithValue(
+      annotationRepository ?? MemoryReadingAnnotations(),
+    ),
     publicationRepositoryProvider.overrideWithValue(
       _PublicationRepository(_publication),
     ),

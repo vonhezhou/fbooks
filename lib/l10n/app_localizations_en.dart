@@ -1444,4 +1444,46 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get readingLinkUnavailable =>
       'This link could not be resolved. Your reading position has been kept.';
+
+  @override
+  String get annotations => 'Annotations';
+
+  @override
+  String get highlightSelection => 'Highlight';
+
+  @override
+  String get addNote => 'Add note';
+
+  @override
+  String get annotationNote => 'Note';
+
+  @override
+  String get noAnnotations => 'No annotations yet';
+
+  @override
+  String get annotationsLoadFailed =>
+      'Could not load annotations. Tap to retry.';
+
+  @override
+  String get annotationWriteFailed =>
+      'Could not save the annotation. Please retry.';
+
+  @override
+  String get selectionPositionUnavailable =>
+      'This selection cannot be mapped to a stable text range.';
+
+  @override
+  String get highlightYellow => 'Yellow';
+
+  @override
+  String get highlightGreen => 'Green';
+
+  @override
+  String get highlightBlue => 'Blue';
+
+  @override
+  String get highlightPink => 'Pink';
+
+  @override
+  String get readingActions => 'Reading actions';
 }

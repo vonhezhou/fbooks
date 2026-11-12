@@ -244,6 +244,32 @@ void main() {
     );
   }
 
+  testWidgets('selection consumption cancels a pending single tap', (
+    tester,
+  ) async {
+    var turns = 0;
+    late BuildContext bodyContext;
+    await tester.pumpWidget(
+      MaterialApp(
+        home: ReaderTapRegion(
+          onTap: () {},
+          onPrevious: () => turns++,
+          child: Builder(
+            builder: (context) {
+              bodyContext = context;
+              return const SizedBox.expand();
+            },
+          ),
+        ),
+      ),
+    );
+    await tester.tapAt(const Offset(100, 300));
+    await tester.pump(const Duration(milliseconds: 100));
+    ReaderTapRegion.consumeTap(bodyContext);
+    await tester.pump(kDoubleTapTimeout);
+    expect(turns, 0);
+  });
+
   testWidgets('body links consume a side tap before region navigation', (
     tester,
   ) async {
@@ -559,6 +585,65 @@ void main() {
     },
     variant: TargetPlatformVariant.only(TargetPlatform.windows),
   );
+
+  for (final width in [320.0, 390.0, 800.0]) {
+    testWidgets(
+      'multiple reading actions fit a compact desktop toolbar at $width',
+      (tester) async {
+        tester.view.devicePixelRatio = 1;
+        tester.view.physicalSize = Size(width, 800);
+        addTearDown(tester.view.resetPhysicalSize);
+        addTearDown(tester.view.resetDevicePixelRatio);
+        await tester.pumpWidget(
+          ProviderScope(
+            overrides: [
+              appWindowControllerProvider.overrideWithValue(
+                _WindowController(),
+              ),
+            ],
+            child: MaterialApp(
+              localizationsDelegates: AppLocalizations.localizationsDelegates,
+              supportedLocales: AppLocalizations.supportedLocales,
+              home: Scaffold(
+                appBar: ReaderToolbar(
+                  title: 'A book',
+                  readingActions: [
+                    for (var i = 0; i < 5; i++)
+                      ReaderToolbarAction(
+                        label: 'Action $i',
+                        onPressed: () {},
+                        icon: Icons.bookmark_outline,
+                      ),
+                  ],
+                  actions: [
+                    IconButton(
+                      onPressed: () {},
+                      icon: const Icon(Icons.settings_outlined),
+                    ),
+                  ],
+                ),
+                body: const Text('Content'),
+              ),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+        if (width < 600) {
+          await tester.tap(find.byTooltip('Reading actions'));
+          await tester.pumpAndSettle();
+          for (var i = 0; i < 5; i++) {
+            expect(find.text('Action $i').hitTestable(), findsOneWidget);
+          }
+        } else {
+          for (var i = 0; i < 5; i++) {
+            expect(find.byTooltip('Action $i').hitTestable(), findsOneWidget);
+          }
+        }
+        expect(tester.takeException(), isNull);
+      },
+      variant: TargetPlatformVariant.only(TargetPlatform.macOS),
+    );
+  }
 
   testWidgets('fits desktop reading actions in a phone-sized window', (
     tester,

@@ -8,6 +8,24 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:uuid/uuid.dart';
 
+Future<void> showReaderBookmarks(
+  BuildContext context, {
+  required PublicationId publicationId,
+  required ReadingLocator? Function() currentLocator,
+  required String Function() defaultName,
+  required ValueChanged<ReadingLocator> onSelected,
+}) => showReaderPanel(
+  context,
+  panel: ReaderPanel.contents,
+  desktopKey: const Key('reader-bookmarks-desktop'),
+  child: ReaderBookmarksPanel(
+    publicationId: publicationId,
+    currentLocator: currentLocator,
+    defaultName: defaultName,
+    onSelected: onSelected,
+  ),
+);
+
 class ReaderBookmarksButton extends StatelessWidget {
   const ReaderBookmarksButton({
     super.key,
@@ -29,16 +47,12 @@ class ReaderBookmarksButton extends StatelessWidget {
     tooltip: AppLocalizations.of(context).bookmarks,
     color: color,
     icon: const Icon(Icons.bookmarks_outlined),
-    onPressed: () => showReaderPanel(
+    onPressed: () => showReaderBookmarks(
       context,
-      panel: ReaderPanel.contents,
-      desktopKey: const Key('reader-bookmarks-desktop'),
-      child: ReaderBookmarksPanel(
-        publicationId: publicationId,
-        currentLocator: currentLocator,
-        defaultName: defaultName,
-        onSelected: onSelected,
-      ),
+      publicationId: publicationId,
+      currentLocator: currentLocator,
+      defaultName: defaultName,
+      onSelected: onSelected,
     ),
   );
 }

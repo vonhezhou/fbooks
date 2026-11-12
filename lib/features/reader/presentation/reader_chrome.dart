@@ -11,6 +11,17 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:window_manager/window_manager.dart';
 
+class ReaderToolbarAction {
+  const ReaderToolbarAction({
+    required this.label,
+    required this.icon,
+    required this.onPressed,
+  });
+  final String label;
+  final IconData icon;
+  final VoidCallback? onPressed;
+}
+
 class ReaderToolbar extends ConsumerWidget implements PreferredSizeWidget {
   const ReaderToolbar({
     super.key,
@@ -19,6 +30,7 @@ class ReaderToolbar extends ConsumerWidget implements PreferredSizeWidget {
     this.backgroundColor,
     this.foregroundColor,
     this.leadingActions = const [],
+    this.readingActions = const [],
     this.actions = const [],
     this.progress,
     this.titleStyle,
@@ -31,6 +43,7 @@ class ReaderToolbar extends ConsumerWidget implements PreferredSizeWidget {
   final Color? backgroundColor;
   final Color? foregroundColor;
   final List<Widget> leadingActions;
+  final List<ReaderToolbarAction> readingActions;
   final List<Widget> actions;
   final Widget? progress;
   final TextStyle? titleStyle;
@@ -114,6 +127,36 @@ class ReaderToolbar extends ConsumerWidget implements PreferredSizeWidget {
                             },
                           ),
                           ...leadingActions,
+                          if (readingActions.isNotEmpty &&
+                              MediaQuery.sizeOf(context).width < 600)
+                            PopupMenuButton<ReaderToolbarAction>(
+                              tooltip: AppLocalizations.of(context)
+                                  .readingActions,
+                              icon: const Icon(Icons.more_horiz),
+                              onSelected: (action) => action.onPressed?.call(),
+                              itemBuilder: (context) => [
+                                for (final action in readingActions)
+                                  PopupMenuItem(
+                                    value: action,
+                                    enabled: action.onPressed != null,
+                                    child: Row(
+                                      children: [
+                                        Icon(action.icon),
+                                        const SizedBox(width: 12),
+                                        Expanded(child: Text(action.label)),
+                                      ],
+                                    ),
+                                  ),
+                              ],
+                            )
+                          else
+                            for (final action in readingActions)
+                              IconButton(
+                                tooltip: action.label,
+                                color: foreground,
+                                onPressed: action.onPressed,
+                                icon: Icon(action.icon),
+                              ),
                           const SizedBox(width: 8),
                           Expanded(
                             child:
@@ -393,8 +436,11 @@ class ReaderTapRegion extends StatefulWidget {
 
   // 链接的手势在指针分发后处理，阻止同一次点击再触发区域翻页。
   static void consumeTap(BuildContext context) {
-    context.findAncestorStateOfType<_ReaderTapRegionState>()?._tapConsumed =
-        true;
+    final region = context.findAncestorStateOfType<_ReaderTapRegionState>();
+    if (region == null) return;
+    region._tapConsumed = true;
+    region._pendingTap?.cancel();
+    region._pendingPosition = null;
   }
 
   @override

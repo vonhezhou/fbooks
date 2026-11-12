@@ -657,5 +657,18 @@
   "showFootnoteInText": "Show in text",
   "returnToReference": "Return to reference",
   "openFootnoteTarget": "Open link",
-  "readingLinkUnavailable": "This link could not be resolved. Your reading position has been kept."
+  "readingLinkUnavailable": "This link could not be resolved. Your reading position has been kept.",
+  "annotations": "Annotations",
+  "highlightSelection": "Highlight",
+  "addNote": "Add note",
+  "annotationNote": "Note",
+  "noAnnotations": "No annotations yet",
+  "annotationsLoadFailed": "Could not load annotations. Tap to retry.",
+  "annotationWriteFailed": "Could not save the annotation. Please retry.",
+  "selectionPositionUnavailable": "This selection cannot be mapped to a stable text range.",
+  "highlightYellow": "Yellow",
+  "highlightGreen": "Green",
+  "highlightBlue": "Blue",
+  "highlightPink": "Pink",
+  "readingActions": "Reading actions"
 }

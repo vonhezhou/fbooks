@@ -95,3 +95,17 @@ Future<void> selectShaderRenderer(WidgetTester tester) async {
     expect(viewport.renderer, PageCurlRenderer.shader);
   }
 }
+
+Future<void> tapReaderAction(WidgetTester tester, String label) async {
+  final button = find.byTooltip(label).hitTestable();
+  if (button.evaluate().isNotEmpty) {
+    await tester.tap(button);
+    return;
+  }
+  final l10n = AppLocalizations.of(
+    tester.element(find.byType(ReaderToolbar).first),
+  );
+  await tester.tap(find.byTooltip(l10n.readingActions).hitTestable());
+  await tester.pumpAndSettle();
+  await tester.tap(find.text(label).hitTestable().last);
+}

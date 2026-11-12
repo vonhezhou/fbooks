@@ -1,0 +1,177 @@
+import 'dart:io';
+
+import 'package:drift/native.dart';
+import 'package:fbooks/data/persistence/drift_publication_repository.dart';
+import 'package:fbooks/data/persistence/drift_reading_annotation_repository.dart';
+import 'package:fbooks/data/persistence/drift_reading_bookmark_repository.dart';
+import 'package:fbooks/data/persistence/local_database.dart';
+import 'package:fbooks/domain/library/library_source.dart';
+import 'package:fbooks/domain/publication/publication.dart';
+import 'package:fbooks/domain/reading/reading_annotation.dart';
+import 'package:fbooks/domain/reading/reading_bookmark.dart';
+import 'package:fbooks/domain/reading/reading_locator.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+const book = Publication(
+  id: 'book',
+  source: LibrarySource(
+    id: 'local',
+    kind: LibrarySourceKind.local,
+    name: 'Local',
+  ),
+  title: 'Book',
+  format: PublicationFormat.epub,
+);
+ReadingAnnotation annotation({
+  String id = 'mark',
+  String publicationId = 'book',
+  int start = 2,
+}) => ReadingAnnotation(
+  id: id,
+  publicationId: publicationId,
+  locator: TextOffsetLocator(
+    chapterIndex: 1,
+    offset: 0,
+    textRange: TextRange(
+      chapterKey: 'chapter',
+      revision: 'r1',
+      start: start,
+      end: start + 3,
+    ),
+  ),
+  quote: '原文\n片段',
+  color: AnnotationColor.yellow,
+  note: '',
+  createdAt: DateTime(2026),
+  updatedAt: DateTime(2026),
+);
+
+void main() {
+  test('v8 migration preserves publications and bookmarks and adds persistent annotations', () async {
+    final directory = await Directory.systemTemp.createTemp(
+      'fbooks-annotation-migration-',
+    );
+    addTearDown(() => directory.delete(recursive: true));
+    final file = File('${directory.path}/library.sqlite');
+    final old = LocalDatabase.forTesting(NativeDatabase(file));
+    await DriftPublicationRepository(old).save(book);
+    await DriftReadingBookmarkRepository(old).add(
+      ReadingBookmark(
+        id: 'bookmark',
+        publicationId: 'book',
+        name: 'Original',
+        locator: const PdfPageLocator(3),
+        createdAt: DateTime(2026),
+      ),
+    );
+    await old.customStatement('DROP TABLE stored_reading_annotations');
+    await old.customStatement('PRAGMA user_version = 8');
+    await old.close();
+    final database = LocalDatabase.forTesting(NativeDatabase(file));
+    expect(
+      (await DriftPublicationRepository(database).findById('book'))!.title,
+      'Book',
+    );
+    expect(
+      (await DriftReadingBookmarkRepository(database).list('book')).single.name,
+      'Original',
+    );
+    final repository = DriftReadingAnnotationRepository(database);
+    expect(await repository.list('book'), isEmpty);
+    await repository.save(annotation());
+    expect(
+      (await database.customSelect('PRAGMA user_version').getSingle())
+          .data['user_version'],
+      9,
+    );
+    await database.close();
+    final reopened = LocalDatabase.forTesting(NativeDatabase(file));
+    addTearDown(reopened.close);
+    final restored = (await DriftReadingAnnotationRepository(
+      reopened,
+    ).list('book')).single;
+    expect(restored.quote, '原文\n片段');
+    expect(restored.locator.textRange!.start, 2);
+  });
+
+  group('annotation repository', () {
+    late LocalDatabase database;
+    late DriftReadingAnnotationRepository repository;
+    setUp(() async {
+      database = LocalDatabase.forTesting(NativeDatabase.memory());
+      repository = DriftReadingAnnotationRepository(database);
+      await DriftPublicationRepository(database).save(book);
+    });
+    tearDown(() => database.close());
+
+    test('save retries are idempotent and edits preserve the source and creation time', () async {
+      final original = annotation();
+      await repository.save(original);
+      await repository.save(original);
+      expect(await repository.list('book'), hasLength(1));
+      await repository.save(
+        original.edit(
+          color: AnnotationColor.blue,
+          note: 'A note\nSecond line',
+          updatedAt: DateTime(2026, 11),
+        ),
+      );
+      final restored = (await repository.list('book')).single;
+      expect(restored.color, AnnotationColor.blue);
+      expect(restored.note, 'A note\nSecond line');
+      expect(restored.createdAt, original.createdAt);
+      expect(restored.locator.textRange!.start, 2);
+    });
+
+    test(
+      'updates cannot move a range or cross publication boundaries',
+      () async {
+        await repository.save(annotation());
+        await expectLater(
+          repository.save(annotation(start: 5)),
+          throwsArgumentError,
+        );
+        await expectLater(
+          repository.save(annotation(publicationId: 'other')),
+          throwsArgumentError,
+        );
+        await repository.delete('other', 'mark');
+        expect(await repository.list('book'), hasLength(1));
+      },
+    );
+
+    test(
+      'SQLite write failures keep old data and allow retry and deletion',
+      () async {
+        await repository.save(annotation());
+        final edited = annotation().edit(
+          color: AnnotationColor.pink,
+          note: 'Keep me',
+          updatedAt: DateTime(2026, 11),
+        );
+        await database.customStatement('PRAGMA query_only = ON');
+        await expectLater(repository.save(edited), throwsA(isA<Exception>()));
+        await expectLater(
+          repository.delete('book', 'mark'),
+          throwsA(isA<Exception>()),
+        );
+        expect((await repository.list('book')).single.note, '');
+        await database.customStatement('PRAGMA query_only = OFF');
+        await repository.save(edited);
+        expect((await repository.list('book')).single.note, 'Keep me');
+        await repository.delete('book', 'mark');
+        await repository.delete('book', 'mark');
+        expect(await repository.list('book'), isEmpty);
+      },
+    );
+
+    test(
+      'publication deletion clears its annotations in the same transaction',
+      () async {
+        await repository.save(annotation());
+        await DriftPublicationRepository(database).delete('book');
+        expect(await repository.list('book'), isEmpty);
+      },
+    );
+  });
+}

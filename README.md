@@ -11,7 +11,9 @@ This repository is a clean implementation with a working first reading slice:
 - import and read local CBZ, EPUB, PDF, and TXT publications;
 - browse OPDS 1 / OPDS 2 catalogs and download readable acquisitions;
 - resume comics by page and text publications by chapter and scroll position;
-- see the last reading position from the local library.
+- see the last reading position from the local library;
+- search within TXT/EPUB and PDF text, save bookmarks in all four formats, and
+  highlight or annotate stable TXT/EPUB passages.
 - use Sources to import local files and manage named OPDS catalogs, including browsing,
   editing credentials, testing connections, and removing unused catalogs.
 - search the library, searchable OPDS catalogs, and Mansou comic/novel sources.

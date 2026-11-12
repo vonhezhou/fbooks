@@ -124,27 +124,30 @@ class _ComicReaderPageState extends ConsumerState<ComicReaderPage> {
                     title: widget.title,
                     overlay: true,
                     height: MediaQuery.sizeOf(context).width < 600 ? 56 : 64,
-                    leadingActions: [
-                      ReaderBookmarksButton(
-                        publicationId: widget.publicationId,
-                        color: Colors.white,
-                        currentLocator: () =>
-                            _pageViewKey.currentState?._bookmarkLocator(),
-                        defaultName: () => AppLocalizations.of(context)
-                            .pageProgress(
-                              (_pageViewKey.currentState?._currentPage ?? 0) +
-                                  1,
-                              _keySession?.document.pages.length ?? 0,
-                            ),
-                        onSelected: (locator) =>
-                            _pageViewKey.currentState?._goToBookmark(locator),
+                    readingActions: [
+                      ReaderToolbarAction(
+                        label: AppLocalizations.of(context).bookmarks,
+                        icon: Icons.bookmarks_outlined,
+                        onPressed: () => showReaderBookmarks(
+                          context,
+                          publicationId: widget.publicationId,
+                          currentLocator: () =>
+                              _pageViewKey.currentState?._bookmarkLocator(),
+                          defaultName: () => AppLocalizations.of(context)
+                              .pageProgress(
+                                (_pageViewKey.currentState?._currentPage ?? 0) +
+                                    1,
+                                _keySession?.document.pages.length ?? 0,
+                              ),
+                          onSelected: (locator) =>
+                              _pageViewKey.currentState?._goToBookmark(locator),
+                        ),
                       ),
-                      IconButton(
-                        tooltip: AppLocalizations.of(context).tableOfContents,
-                        color: Colors.white,
+                      ReaderToolbarAction(
+                        label: AppLocalizations.of(context).tableOfContents,
+                        icon: Icons.toc,
                         onPressed: () =>
                             _pageViewKey.currentState?._showContents(),
-                        icon: const Icon(Icons.toc),
                       ),
                     ],
                     actions: [

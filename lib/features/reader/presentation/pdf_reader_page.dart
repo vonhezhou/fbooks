@@ -189,30 +189,35 @@ class _PdfReaderPageState extends ConsumerState<PdfReaderPage>
                     child: ReaderToolbar(
                       title: widget.title,
                       height: MediaQuery.sizeOf(context).width < 600 ? 56 : 64,
-                      leadingActions: [
-                        ReaderBookmarksButton(
-                          publicationId: widget.publicationId,
-                          currentLocator: () =>
-                              _pageCount > 0 && _viewer.isReady
-                              ? PdfPageLocator(_page)
-                              : null,
-                          defaultName: () =>
-                              l10n.pageProgress(_page, _pageCount),
-                          onSelected: (locator) {
-                            if (locator is PdfPageLocator) {
-                              _goToPage(locator.pageNumber);
-                            }
-                          },
+                      readingActions: [
+                        ReaderToolbarAction(
+                          label: l10n.bookmarks,
+                          icon: Icons.bookmarks_outlined,
+                          onPressed: () => showReaderBookmarks(
+                            context,
+                            publicationId: widget.publicationId,
+                            currentLocator: () =>
+                                _pageCount > 0 && _viewer.isReady
+                                ? PdfPageLocator(_page)
+                                : null,
+                            defaultName: () =>
+                                l10n.pageProgress(_page, _pageCount),
+                            onSelected: (locator) {
+                              if (locator is PdfPageLocator) {
+                                _goToPage(locator.pageNumber);
+                              }
+                            },
+                          ),
                         ),
-                        IconButton(
-                          tooltip: l10n.searchInBook,
+                        ReaderToolbarAction(
+                          label: l10n.searchInBook,
+                          icon: Icons.search,
                           onPressed: _pageCount > 0 ? _showSearch : null,
-                          icon: const Icon(Icons.search),
                         ),
-                        IconButton(
-                          tooltip: l10n.tableOfContents,
+                        ReaderToolbarAction(
+                          label: l10n.tableOfContents,
+                          icon: Icons.toc,
                           onPressed: _pageCount > 0 ? _showContents : null,
-                          icon: const Icon(Icons.toc),
                         ),
                       ],
                       progress: _pageCount > 0

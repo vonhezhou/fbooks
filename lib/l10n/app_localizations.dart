@@ -2635,6 +2635,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This link could not be resolved. Your reading position has been kept.'**
   String get readingLinkUnavailable;
+
+  /// No description provided for @annotations.
+  ///
+  /// In en, this message translates to:
+  /// **'Annotations'**
+  String get annotations;
+
+  /// No description provided for @highlightSelection.
+  ///
+  /// In en, this message translates to:
+  /// **'Highlight'**
+  String get highlightSelection;
+
+  /// No description provided for @addNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Add note'**
+  String get addNote;
+
+  /// No description provided for @annotationNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Note'**
+  String get annotationNote;
+
+  /// No description provided for @noAnnotations.
+  ///
+  /// In en, this message translates to:
+  /// **'No annotations yet'**
+  String get noAnnotations;
+
+  /// No description provided for @annotationsLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load annotations. Tap to retry.'**
+  String get annotationsLoadFailed;
+
+  /// No description provided for @annotationWriteFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save the annotation. Please retry.'**
+  String get annotationWriteFailed;
+
+  /// No description provided for @selectionPositionUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'This selection cannot be mapped to a stable text range.'**
+  String get selectionPositionUnavailable;
+
+  /// No description provided for @highlightYellow.
+  ///
+  /// In en, this message translates to:
+  /// **'Yellow'**
+  String get highlightYellow;
+
+  /// No description provided for @highlightGreen.
+  ///
+  /// In en, this message translates to:
+  /// **'Green'**
+  String get highlightGreen;
+
+  /// No description provided for @highlightBlue.
+  ///
+  /// In en, this message translates to:
+  /// **'Blue'**
+  String get highlightBlue;
+
+  /// No description provided for @highlightPink.
+  ///
+  /// In en, this message translates to:
+  /// **'Pink'**
+  String get highlightPink;
+
+  /// No description provided for @readingActions.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading actions'**
+  String get readingActions;
 }
 
 class _AppLocalizationsDelegate
