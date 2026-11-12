@@ -1,3 +1,4 @@
+import 'package:fbooks/application/reader/flow_reading_session.dart';
 import 'dart:convert';
 import 'dart:io';
 
@@ -80,9 +81,15 @@ void main() {
 
       await file.delete();
 
+      final searchable = await (session as FlowSearchReadingSession)
+          .loadSearchChapter(0);
+      expect(searchable.transitionalHtml, isNull);
+      expect(searchable.inlines, isEmpty);
       final first = await session.loadChapter(0);
       final cachedFirst = await session.loadChapter(0);
 
+      expect(searchable.text, first.text);
+      expect(searchable.sourceKey, first.sourceKey);
       expect(first.hasTransitionalHtml, isTrue);
       expect(identical(first, cachedFirst), isTrue);
       expect(first.title, 'First');

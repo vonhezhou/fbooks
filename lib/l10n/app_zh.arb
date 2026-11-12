@@ -594,5 +594,25 @@
   "mansouSaveFailed": "Mansou 服务器保存失败，请重试。",
   "credentialStorageUnavailable": "系统凭据存储访问失败，请重试。",
   "readingPositionUnavailable": "原阅读位置无法恢复，已显示本章开头。继续阅读后将保存新位置。",
-  "comicReadingPositionUnavailable": "原阅读页面无法唯一找回，已显示开头。继续阅读后将保存新位置。"
+  "comicReadingPositionUnavailable": "原阅读页面无法唯一找回，已显示开头。继续阅读后将保存新位置。",
+  "searchInBook": "书内搜索",
+  "bookSearchCount": "{count} 个结果",
+  "bookSearchLimited": "已显示前 {count} 个结果，请缩小搜索范围。",
+  "bookSearchFailed": "搜索失败，点击重试",
+  "bookSearchStopped": "搜索已停止",
+  "bookSearchNoResults": "未找到匹配内容",
+  "@bookSearchCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@bookSearchLimited": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

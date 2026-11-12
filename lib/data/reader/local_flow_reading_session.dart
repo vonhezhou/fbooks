@@ -92,7 +92,8 @@ class _OpenedEpubWorker {
   final _EpubDocumentIndex index;
 }
 
-class _LazyEpubFlowReadingSession implements FlowReadingSession {
+class _LazyEpubFlowReadingSession
+    implements FlowReadingSession, FlowSearchReadingSession {
   _LazyEpubFlowReadingSession({
     required this.document,
     required this.chapters,
@@ -122,6 +123,12 @@ class _LazyEpubFlowReadingSession implements FlowReadingSession {
         rethrow;
       }
     });
+  }
+
+  @override
+  Future<FlowChapter> loadSearchChapter(int index) {
+    if (_closed) throw StateError('The EPUB reader session is closed');
+    return worker.loadChapter(index, textOnly: true);
   }
 
   @override
@@ -168,11 +175,13 @@ class _EpubWorkerClient {
     }
   }
 
-  Future<FlowChapter> loadChapter(int index) {
+  Future<FlowChapter> loadChapter(int index, {bool textOnly = false}) {
     if (_closed) {
       throw StateError('The EPUB worker is closed');
     }
-    return _request<FlowChapter>(_LoadEpubChapterWorkerRequest(index));
+    return _request<FlowChapter>(
+      _LoadEpubChapterWorkerRequest(index, textOnly: textOnly),
+    );
   }
 
   Future<void> close() async {
@@ -223,7 +232,9 @@ class _OpenEpubWorkerRequest extends _EpubWorkerRequest {
 }
 
 class _LoadEpubChapterWorkerRequest extends _EpubWorkerRequest {
-  const _LoadEpubChapterWorkerRequest(this.index);
+  const _LoadEpubChapterWorkerRequest(this.index, {this.textOnly = false});
+
+  final bool textOnly;
 
   final int index;
 }
@@ -275,7 +286,7 @@ Future<void> _runEpubWorker(SendPort controlPort) async {
               _buildEpubDocumentIndex(publicationId, chapters),
             ),
           );
-        case _LoadEpubChapterWorkerRequest(:final index):
+        case _LoadEpubChapterWorkerRequest(:final index, :final textOnly):
           final openedBook = book;
           if (openedBook == null) {
             throw StateError('The EPUB worker has not opened a publication');
@@ -287,6 +298,7 @@ Future<void> _runEpubWorker(SendPort controlPort) async {
             openedBook,
             chapters,
             index,
+            textOnly: textOnly,
           );
           command.responsePort.send(_EpubWorkerSuccess(loadedChapter));
         case _CloseEpubWorkerRequest():
@@ -371,8 +383,9 @@ String _chapterTitle(EpubChapterRef chapter, int index) {
 Future<FlowChapter> _readEpubChapter(
   EpubBookRef book,
   List<EpubChapterRef> chapters,
-  int index,
-) async {
+  int index, {
+  bool textOnly = false,
+}) async {
   final chapter = chapters[index];
   final document = html.parse(await chapter.readHtmlContent());
   document.querySelectorAll('script').forEach((element) => element.remove());
@@ -381,9 +394,11 @@ Future<FlowChapter> _readEpubChapter(
   heading?.remove();
 
   final sourceFileName = chapter.contentFileName;
-  await _inlineStyleSheets(document, sourceFileName, book);
-  await _inlineImages(document, sourceFileName, book);
-  _rewriteInternalLinks(document, sourceFileName, chapters);
+  if (!textOnly) {
+    await _inlineStyleSheets(document, sourceFileName, book);
+    await _inlineImages(document, sourceFileName, book);
+    _rewriteInternalLinks(document, sourceFileName, chapters);
+  }
 
   return FlowChapter(
     index: index,
@@ -392,7 +407,7 @@ Future<FlowChapter> _readEpubChapter(
         ? _chapterTitle(chapter, index)
         : title,
     text: document.body?.text.trim() ?? '',
-    transitionalHtml: document.outerHtml,
+    transitionalHtml: textOnly ? null : document.outerHtml,
   );
 }
 

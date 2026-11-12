@@ -17,3 +17,8 @@ abstract interface class FlowReadingSession {
 abstract interface class FlowReadingSessionFactory {
   Future<FlowReadingSession> open(Publication publication);
 }
+
+/// 为全书搜索提供不保留渲染资源的章节正文。
+abstract interface class FlowSearchReadingSession {
+  Future<FlowChapter> loadSearchChapter(int index);
+}

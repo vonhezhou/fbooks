@@ -1,6 +1,8 @@
 import 'dart:async';
 import 'dart:io';
 
+import 'package:fbooks/data/reader/pdf_book_search_source.dart';
+import 'package:fbooks/application/reader/book_text_search.dart';
 import 'package:fbooks/application/sources/source_catalog.dart';
 import 'package:fbooks/application/sources/search_scope_repository.dart';
 import 'package:fbooks/application/sources/search_history_repository.dart';
@@ -578,3 +580,12 @@ final pdfReadingPreferencesRepositoryProvider =
 final pdfReadingPreferencesProvider = FutureProvider<PdfReadingPreferences>(
   (ref) => ref.watch(pdfReadingPreferencesRepositoryProvider).load(),
 );
+
+final bookTextSearchProvider = Provider<BookTextSearch>(
+  (ref) => const BookTextSearch(),
+);
+
+final pdfBookSearchSourceProvider = Provider.autoDispose
+    .family<BookSearchSource, PdfDocument>(
+      (ref, document) => PdfBookSearchSource(document),
+    );

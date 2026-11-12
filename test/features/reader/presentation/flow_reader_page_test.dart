@@ -1,3 +1,5 @@
+import 'package:fbooks/features/reader/presentation/flow_content_viewport.dart';
+import 'package:fbooks/features/reader/presentation/reader_search_panel.dart';
 import 'package:fbooks/features/reader/presentation/page_curl/page_curl_viewport.dart';
 
 import 'dart:async';
@@ -27,6 +29,93 @@ import 'package:flutter_test/flutter_test.dart';
 import '../../../support/reader_settings_expectations.dart';
 
 void main() {
+  testWidgets(
+    'search result jumps across chapters and within the current chapter',
+    (tester) async {
+      final text = List.generate(
+        150,
+        (i) =>
+            'Paragraph $i contains a search target and enough text for layout.',
+      ).join('\n');
+      final document = FlowDocument(
+        publicationId: _publicationId,
+        chapters: [
+          const FlowChapter(index: 0, title: 'First', text: 'Beginning'),
+          FlowChapter(
+            index: 1,
+            sourceKey: 'second',
+            title: 'Second',
+            text: text,
+          ),
+        ],
+      );
+      await tester.pumpWidget(_readerApp(document));
+      await tester.pumpAndSettle();
+      await _showReaderControls(tester);
+      await tester.tap(find.byTooltip('Search in book'));
+      await tester.pumpAndSettle();
+      final panel = tester.widget<ReaderSearchPanel>(
+        find.byType(ReaderSearchPanel),
+      );
+      await tester.enterText(
+        find.byKey(const Key('reader-search-query')),
+        'Paragraph 90',
+      );
+      await tester.runAsync(() async {
+        await tester.testTextInput.receiveAction(TextInputAction.search);
+        while (panel.controller.searching) {
+          await Future<void>.delayed(const Duration(milliseconds: 5));
+        }
+      });
+      await tester.pumpAndSettle();
+      expect(panel.controller.hits, hasLength(1));
+      await tester.tap(find.byKey(const Key('reader-search-hit-0')));
+      await tester.pumpAndSettle();
+      expect(find.byType(ReaderSearchPanel), findsNothing);
+      final renderer = tester.widget<FlowChapterRenderer>(
+        find.byType(FlowChapterRenderer).last,
+      );
+      expect(renderer.chapter.index, 1);
+      final viewport = tester.widget<FlowContentViewport>(
+        find.byType(FlowContentViewport).last,
+      );
+      expect(viewport.position.textRange!.start, greaterThan(3000));
+      expect(viewport.position.textRange!.chapterKey, 'second');
+      await _showReaderControls(tester);
+      await tester.tap(find.byTooltip('Search in book'));
+      await tester.pumpAndSettle();
+      expect(
+        tester
+            .widget<ReaderSearchPanel>(find.byType(ReaderSearchPanel))
+            .controller
+            .hits,
+        hasLength(1),
+      );
+      await tester.enterText(
+        find.byKey(const Key('reader-search-query')),
+        'Paragraph 20',
+      );
+      await tester.runAsync(() async {
+        await tester.testTextInput.receiveAction(TextInputAction.search);
+        while (panel.controller.searching) {
+          await Future<void>.delayed(const Duration(milliseconds: 5));
+        }
+      });
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('reader-search-hit-0')));
+      await tester.pumpAndSettle();
+      final nextViewport = tester.widget<FlowContentViewport>(
+        find.byType(FlowContentViewport).last,
+      );
+      expect(
+        nextViewport.position.textRange!.start,
+        lessThan(viewport.position.textRange!.start),
+      );
+      expect(tester.takeException(), isNull);
+      await tester.pumpWidget(const SizedBox());
+    },
+  );
+
   testWidgets(
     'remount waits for refreshed progress instead of latching the cached locator',
     (tester) async {

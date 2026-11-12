@@ -1323,4 +1323,26 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String get comicReadingPositionUnavailable =>
       '原阅读页面无法唯一找回，已显示开头。继续阅读后将保存新位置。';
+
+  @override
+  String get searchInBook => '书内搜索';
+
+  @override
+  String bookSearchCount(int count) {
+    return '$count 个结果';
+  }
+
+  @override
+  String bookSearchLimited(int count) {
+    return '已显示前 $count 个结果，请缩小搜索范围。';
+  }
+
+  @override
+  String get bookSearchFailed => '搜索失败，点击重试';
+
+  @override
+  String get bookSearchStopped => '搜索已停止';
+
+  @override
+  String get bookSearchNoResults => '未找到匹配内容';
 }

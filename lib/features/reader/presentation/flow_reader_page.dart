@@ -3,6 +3,8 @@ import 'dart:math' as math;
 import 'dart:typed_data';
 import 'dart:ui' as ui;
 
+import 'package:fbooks/application/reader/book_text_search.dart';
+import 'package:fbooks/features/reader/presentation/reader_search_panel.dart';
 import 'package:fbooks/domain/reading/reading_mode.dart';
 import 'package:fbooks/domain/reading/reader_display_preferences.dart';
 import 'package:fbooks/application/reader/flow_page_index.dart';
@@ -168,6 +170,7 @@ class _FlowChapterPager extends ConsumerStatefulWidget {
 class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager>
     with WidgetsBindingObserver {
   late final ReadingProgressRepository _progressRepository;
+  late final ReaderSearchController _search;
   bool _hasRestoredPosition = false;
   var _currentChapter = 0;
   final _chapterPositions = <int, TextOffsetLocator>{};
@@ -289,6 +292,10 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager>
     super.initState();
     WidgetsBinding.instance.addObserver(this);
     _progressRepository = ref.read(readingProgressRepositoryProvider);
+    _search = ReaderSearchController(
+      source: FlowBookSearchSource(widget.session),
+      search: ref.read(bookTextSearchProvider),
+    );
     _pageIndexes = _sessionPageIndexes[widget.session] ??=
         <Object, FlowPageIndex>{};
   }
@@ -312,6 +319,7 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager>
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
+    _search.dispose();
     unawaited(_flushPosition());
     _pagination.dispose();
     super.dispose();
@@ -348,6 +356,16 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager>
       appearance: widget.preferences.appearance,
       onShowSettings: widget.onShowSettings,
       leadingActions: [
+        if (chapterCount > 0)
+          IconButton(
+            tooltip: l10n.searchInBook,
+            onPressed: () => showReaderSearch(
+              context,
+              controller: _search,
+              onSelected: _goToSearchHit,
+            ),
+            icon: const Icon(Icons.search),
+          ),
         if (chapterCount > 0)
           IconButton(
             tooltip: l10n.tableOfContents,
@@ -582,6 +600,18 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager>
     setState(() {
       _currentChapter = chapterIndex;
       _pagination.value = null;
+    });
+  }
+
+  void _goToSearchHit(BookSearchHit hit) {
+    final locator = hit.locator;
+    if (locator is! TextOffsetLocator) return;
+    _pendingPage = null;
+    setState(() {
+      _chapterPositions[locator.chapterIndex] = locator;
+      _currentChapter = locator.chapterIndex;
+      _pagination.value = null;
+      _controlsVisible = true;
     });
   }
 

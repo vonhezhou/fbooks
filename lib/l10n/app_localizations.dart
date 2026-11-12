@@ -2515,6 +2515,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The saved page could not be uniquely located. The beginning is shown. Continuing will save a new position.'**
   String get comicReadingPositionUnavailable;
+
+  /// No description provided for @searchInBook.
+  ///
+  /// In en, this message translates to:
+  /// **'Search in book'**
+  String get searchInBook;
+
+  /// No description provided for @bookSearchCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} matches'**
+  String bookSearchCount(int count);
+
+  /// No description provided for @bookSearchLimited.
+  ///
+  /// In en, this message translates to:
+  /// **'Showing the first {count} matches. Refine your search for more specific results.'**
+  String bookSearchLimited(int count);
+
+  /// No description provided for @bookSearchFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Search failed. Tap to retry.'**
+  String get bookSearchFailed;
+
+  /// No description provided for @bookSearchStopped.
+  ///
+  /// In en, this message translates to:
+  /// **'Search stopped'**
+  String get bookSearchStopped;
+
+  /// No description provided for @bookSearchNoResults.
+  ///
+  /// In en, this message translates to:
+  /// **'No matches found'**
+  String get bookSearchNoResults;
 }
 
 class _AppLocalizationsDelegate

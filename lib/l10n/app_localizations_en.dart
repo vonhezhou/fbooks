@@ -1378,4 +1378,26 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get comicReadingPositionUnavailable =>
       'The saved page could not be uniquely located. The beginning is shown. Continuing will save a new position.';
+
+  @override
+  String get searchInBook => 'Search in book';
+
+  @override
+  String bookSearchCount(int count) {
+    return '$count matches';
+  }
+
+  @override
+  String bookSearchLimited(int count) {
+    return 'Showing the first $count matches. Refine your search for more specific results.';
+  }
+
+  @override
+  String get bookSearchFailed => 'Search failed. Tap to retry.';
+
+  @override
+  String get bookSearchStopped => 'Search stopped';
+
+  @override
+  String get bookSearchNoResults => 'No matches found';
 }

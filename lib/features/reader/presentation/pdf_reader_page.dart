@@ -2,6 +2,8 @@ import 'dart:async';
 import 'dart:io';
 import 'dart:math' as math;
 
+import 'package:fbooks/application/reader/book_text_search.dart';
+import 'package:fbooks/features/reader/presentation/reader_search_panel.dart';
 import 'package:fbooks/domain/reading/reader_display_preferences.dart';
 import 'package:fbooks/domain/reading/reading_mode.dart';
 import 'package:fbooks/features/reader/presentation/page_curl/page_curl_viewport.dart';
@@ -43,6 +45,7 @@ class PdfReaderPage extends ConsumerStatefulWidget {
 
 class _PdfReaderPageState extends ConsumerState<PdfReaderPage>
     with WidgetsBindingObserver {
+  ReaderSearchController? _search;
   final _viewer = PdfViewerController();
   final _curl = PageCurlController();
   final _pdfFrame = GlobalKey();
@@ -78,6 +81,8 @@ class _PdfReaderPageState extends ConsumerState<PdfReaderPage>
     if (oldWidget.publicationId != widget.publicationId) {
       _pendingSave?.cancel();
       unawaited(_flushProgress());
+      _search?.dispose();
+      _search = null;
       _pageNavigationRequest++;
       _latestProgress = null;
       _outline = null;
@@ -103,6 +108,7 @@ class _PdfReaderPageState extends ConsumerState<PdfReaderPage>
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
+    _search?.dispose();
     _pendingSave?.cancel();
     _viewer.removeListener(_onTransformChanged);
     unawaited(_flushProgress());
@@ -183,6 +189,11 @@ class _PdfReaderPageState extends ConsumerState<PdfReaderPage>
                       title: widget.title,
                       height: MediaQuery.sizeOf(context).width < 600 ? 56 : 64,
                       leadingActions: [
+                        IconButton(
+                          tooltip: l10n.searchInBook,
+                          onPressed: _pageCount > 0 ? _showSearch : null,
+                          icon: const Icon(Icons.search),
+                        ),
                         IconButton(
                           tooltip: l10n.tableOfContents,
                           onPressed: _pageCount > 0 ? _showContents : null,
@@ -535,6 +546,54 @@ class _PdfReaderPageState extends ConsumerState<PdfReaderPage>
             );
           }),
     );
+  }
+
+  void _showSearch() {
+    if (!_viewer.isReady) return;
+    final controller = _search ??= ReaderSearchController(
+      source: ref.read(pdfBookSearchSourceProvider(_viewer.document)),
+      search: ref.read(bookTextSearchProvider),
+    );
+    showReaderSearch(
+      context,
+      controller: controller,
+      onSelected: _goToSearchHit,
+    );
+  }
+
+  Future<void> _goToSearchHit(BookSearchHit hit) async {
+    if (!_viewer.isReady) return;
+    final request = ++_pageNavigationRequest;
+    final page = _viewer.document.pages[hit.sectionIndex];
+    try {
+      final text = await page.loadText();
+      if (!mounted || !_viewer.isReady || request != _pageNavigationRequest) {
+        return;
+      }
+      if (text == null || hit.end > text.charRects.length) {
+        _fitPage(page.pageNumber);
+        return;
+      }
+      final bounds = text.charRects.boundingRect(
+        start: hit.start,
+        end: hit.end,
+      );
+      final pageRect = _viewer.layout.pageLayouts[hit.sectionIndex];
+      final rect = bounds
+          .toRect(page: page, scaledPageSize: pageRect.size)
+          .translate(pageRect.left, pageRect.top);
+      await _viewer.goToArea(rect: rect.inflate(24), duration: Duration.zero);
+      if (!mounted || !_viewer.isReady || request != _pageNavigationRequest) {
+        return;
+      }
+      _savePage(page.pageNumber);
+    } catch (error, stack) {
+      Logger('PdfReaderPage').warning(
+        'Unable to navigate to PDF search result: errorType=${error.runtimeType}.',
+        null,
+        stack,
+      );
+    }
   }
 
   void _showContents() {

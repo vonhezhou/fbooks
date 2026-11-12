@@ -623,5 +623,25 @@
   "mansouSaveFailed": "Could not save the Mansou server. Please retry.",
   "credentialStorageUnavailable": "System credential storage could not be accessed. Please retry.",
   "readingPositionUnavailable": "The saved reading position could not be restored. This chapter is shown from the beginning. Continuing will save a new position.",
-  "comicReadingPositionUnavailable": "The saved page could not be uniquely located. The beginning is shown. Continuing will save a new position."
+  "comicReadingPositionUnavailable": "The saved page could not be uniquely located. The beginning is shown. Continuing will save a new position.",
+  "searchInBook": "Search in book",
+  "bookSearchCount": "{count} matches",
+  "bookSearchLimited": "Showing the first {count} matches. Refine your search for more specific results.",
+  "bookSearchFailed": "Search failed. Tap to retry.",
+  "bookSearchStopped": "Search stopped",
+  "bookSearchNoResults": "No matches found",
+  "@bookSearchCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@bookSearchLimited": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }
