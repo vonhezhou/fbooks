@@ -115,7 +115,6 @@ class FlowContentViewport extends StatefulWidget {
 class _FlowContentViewportState extends State<FlowContentViewport> {
   final _contentKey = GlobalKey();
   final _scroll = ScrollController();
-  final _rightScroll = ScrollController();
   late TextOffsetLocator _position = widget.position;
   List<double> _breaks = [0, 1];
   List<RenderParagraph> _paragraphs = [];
@@ -182,7 +181,6 @@ class _FlowContentViewportState extends State<FlowContentViewport> {
     _clearPreview();
     widget.snapshotController?.cancelPending();
     _scroll.dispose();
-    _rightScroll.dispose();
     super.dispose();
   }
 
@@ -686,19 +684,29 @@ class _FlowContentViewportState extends State<FlowContentViewport> {
                     padding: padding,
                     child: ClipRect(
                       clipper: _PageClipper(visibleHeight),
-                      child: SingleChildScrollView(
-                        key: Key(
-                          right
-                              ? 'flow-content-right-page'
-                              : 'flow-content-scroll',
-                        ),
-                        controller: right ? _rightScroll : _scroll,
-                        physics: _paged
-                            ? const NeverScrollableScrollPhysics()
-                            : null,
-                        padding: EdgeInsets.only(bottom: _paged ? _height : 0),
-                        child: content,
-                      ),
+                      // 右页直接使用同一分页偏移绘制，避免帧后滚动先露出旧内容。
+                      child: right
+                          ? OverflowBox(
+                              key: const Key('flow-content-right-page'),
+                              alignment: Alignment.topLeft,
+                              minHeight: 0,
+                              maxHeight: double.infinity,
+                              child: Transform.translate(
+                                offset: Offset(0, -_breaks[page]),
+                                child: content,
+                              ),
+                            )
+                          : SingleChildScrollView(
+                              key: const Key('flow-content-scroll'),
+                              controller: _scroll,
+                              physics: _paged
+                                  ? const NeverScrollableScrollPhysics()
+                                  : null,
+                              padding: EdgeInsets.only(
+                                bottom: _paged ? _height : 0,
+                              ),
+                              child: content,
+                            ),
                     ),
                   ),
                 );
@@ -712,20 +720,6 @@ class _FlowContentViewportState extends State<FlowContentViewport> {
                     Expanded(child: pageViewport(right: true)),
                   ],
                 );
-                WidgetsBinding.instance.addPostFrameCallback((_) {
-                  if (!mounted ||
-                      !_rightScroll.hasClients ||
-                      _page + 1 >= _breaks.length - 1) {
-                    return;
-                  }
-                  final offset = _breaks[_page + 1].clamp(
-                    0.0,
-                    _rightScroll.position.maxScrollExtent,
-                  );
-                  if (_rightScroll.offset != offset) {
-                    _rightScroll.jumpTo(offset);
-                  }
-                });
               }
               if (_paged) {
                 {

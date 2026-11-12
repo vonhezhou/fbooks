@@ -37,24 +37,27 @@ void main() {
             child: SizedBox(
               width: 600,
               height: 300,
-              child: FlowContentViewport(
-                position: const TextOffsetLocator(chapterIndex: 0, offset: 0),
-                mode: TextReadingMode.paged,
-                doublePage: true,
-                onPositionChanged: positions.add,
-                onPaginationChanged: (value) => pagination = value,
-                controlsBuilder: (_, _) => const SizedBox.shrink(),
-                child: Column(
-                  children: [
-                    for (final color in colors)
-                      SizedBox(
-                        height: 300,
-                        child: ColoredBox(
-                          color: color,
-                          child: const SizedBox.expand(),
+              child: RepaintBoundary(
+                key: const Key('spread-paint'),
+                child: FlowContentViewport(
+                  position: const TextOffsetLocator(chapterIndex: 0, offset: 0),
+                  mode: TextReadingMode.paged,
+                  doublePage: true,
+                  onPositionChanged: positions.add,
+                  onPaginationChanged: (value) => pagination = value,
+                  controlsBuilder: (_, _) => const SizedBox.shrink(),
+                  child: Column(
+                    children: [
+                      for (final color in colors)
+                        SizedBox(
+                          height: 300,
+                          child: ColoredBox(
+                            color: color,
+                            child: const SizedBox.expand(),
+                          ),
                         ),
-                      ),
-                  ],
+                    ],
+                  ),
                 ),
               ),
             ),
@@ -64,10 +67,6 @@ void main() {
       await tester.pumpAndSettle();
       final right = find.byKey(const Key('flow-content-right-page'));
       expect(tester.getSize(right).width, 300);
-      expect(
-        tester.widget<SingleChildScrollView>(right).controller!.offset,
-        300,
-      );
       expect(pagination!.pageCount, 5);
       final curl = tester.widget<PageCurlViewport>(
         find.byType(PageCurlViewport),
@@ -90,13 +89,30 @@ void main() {
         ]);
       }
       pages.dispose();
+      Future<void> expectPaintedRightPage(Color color) async {
+        final boundary = tester.renderObject<RenderRepaintBoundary>(
+          find.byKey(const Key('spread-paint')),
+        );
+        final image = boundary.toImageSync();
+        final data = await tester.runAsync(
+          () => image.toByteData(format: ui.ImageByteFormat.rawRgba),
+        );
+        final pixel = (150 * image.width + 450) * 4;
+        expect(data!.buffer.asUint8List().sublist(pixel, pixel + 4), [
+          (color.r * 255).round(),
+          (color.g * 255).round(),
+          (color.b * 255).round(),
+          255,
+        ]);
+        image.dispose();
+      }
+
+      await expectPaintedRightPage(Colors.blue);
       pagination!.onNextPage();
+      await tester.pump();
+      await expectPaintedRightPage(Colors.amber);
       await tester.pumpAndSettle();
       expect(pagination!.pageIndex, 2);
-      expect(
-        tester.widget<SingleChildScrollView>(right).controller!.offset,
-        900,
-      );
       expect(positions.last.offset, 600);
       pagination!.onNextPage();
       await tester.pumpAndSettle();
@@ -104,9 +120,17 @@ void main() {
       expect(pagination!.canGoForward, isFalse);
       expect(right, findsNothing);
       pagination!.onPreviousPage();
+      await tester.pump();
+      await expectPaintedRightPage(Colors.amber);
       await tester.pumpAndSettle();
       expect(pagination!.pageIndex, 2);
+      pagination!.onPreviousPage();
+      await tester.pump();
+      await expectPaintedRightPage(Colors.blue);
+      await tester.pumpAndSettle();
       pagination!.onPageSelected(3);
+      await tester.pump();
+      await expectPaintedRightPage(Colors.amber);
       await tester.pumpAndSettle();
       expect(pagination!.pageIndex, 2);
       expect(tester.takeException(), isNull);
