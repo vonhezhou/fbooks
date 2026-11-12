@@ -1037,29 +1037,55 @@ class AppLocalizationsZh extends AppLocalizations {
   String get unknownAuthor => '未知作者';
 
   @override
-  String get viewLocalLibrary => '查看本地书籍';
+  String get comicLeftToRight => '从左向右';
 
+  @override
+  String get comicRightToLeft => '从右向左';
+
+  @override
+  String get comicVerticalScroll => '垂直滚动';
+
+  @override
+  String get comicDoublePageHorizontalOnly => '仅在横向阅读模式下可用。';
+
+  @override
+  String get comicArchiveFileNameEncoding => '压缩包文件名编码';
+
+  @override
+  String get comicEncodingAutomatic => '自动识别';
+
+  @override
+  String get comicEncodingEucKrUnavailable => 'EUC-KR（不可用）';
+
+  @override
+  String get comicEncodingCp737Greek => 'CP737（希腊文）';
+
+  @override
+  String get showTimeInFullscreen => '全屏时显示时间';
+
+  @override
+  String get viewLocalLibrary => '查看本地书籍';
 
   @override
   String get catalogListLoadFailed => '无法加载已配置的目录。';
 
-
   @override
   String get catalogSaveFailed => '无法更新目录，请重试。';
-
 
   @override
   String get catalogCredentialsLoadFailed => '无法读取凭据，请重试后编辑。';
 
-
   @override
   String get catalogAlreadyExists => '该目录已配置，请编辑已有目录。';
-
 
   @override
   String get catalogConnectionSucceeded => '连接成功';
 
-
   @override
   String get testCatalogConnection => '测试连接';
+
+  @override
+  String currentReadingPosition(String position) {
+    return '当前位置 · $position';
+  }
 }

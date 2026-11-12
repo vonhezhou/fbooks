@@ -12,11 +12,10 @@ void main() {
         <String, Object>{'text-reading-mode': 'unknown'},
       ]) {
         SharedPreferences.setMockInitialValues(values);
-        expect(
-          (await SharedPreferencesTextReadingPreferencesRepository().load())
-              .mode,
-          TextReadingMode.paged,
-        );
+        final preferences =
+            await SharedPreferencesTextReadingPreferencesRepository().load();
+        expect(preferences.mode, TextReadingMode.paged);
+        expect(preferences.doublePage, isFalse);
       }
     },
   );
@@ -26,6 +25,7 @@ void main() {
     final repository = SharedPreferencesTextReadingPreferencesRepository();
     const preferences = TextReadingPreferences(
       fontSize: 22,
+      doublePage: true,
       mode: TextReadingMode.scroll,
       lineHeight: 1.9,
       horizontalPadding: 40,
@@ -36,6 +36,7 @@ void main() {
 
     final restored = await repository.load();
     expect(restored.fontSize, 22);
+    expect(restored.doublePage, isTrue);
     expect(restored.mode, TextReadingMode.scroll);
     expect(restored.lineHeight, 1.9);
     expect(restored.horizontalPadding, 40);

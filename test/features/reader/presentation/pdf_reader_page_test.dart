@@ -59,6 +59,54 @@ void main() {
     },
   );
 
+  for (final direction in PdfScrollDirection.values) {
+    test(
+      'PDF paired pages retain mixed sizes and an odd final page in $direction',
+      () {
+        const sizes = [Size(100, 200), Size(150, 100), Size(80, 120)];
+        final preferences = PdfReadingPreferences(
+          direction: direction,
+          doublePage: true,
+          pageGap: 10,
+        );
+        final layout = layoutPdfPages(sizes, preferences: preferences);
+        expect(layout.pageLayouts.map((rect) => rect.size), sizes);
+        final first = layout.pageLayouts[0];
+        final second = layout.pageLayouts[1];
+        final last = layout.pageLayouts[2];
+        expect(second.left - first.right, 10);
+        expect(first.center.dy, second.center.dy);
+        expect(first.overlaps(second), isFalse);
+        final spread = first.expandToInclude(second);
+        if (direction == PdfScrollDirection.horizontal) {
+          expect(last.left - spread.right, 10);
+          expect(last.center.dy, spread.center.dy);
+        } else {
+          expect(last.top - spread.bottom, 10);
+          expect(last.center.dx, spread.center.dx);
+        }
+        for (final rect in layout.pageLayouts) {
+          expect(
+            (Offset.zero & layout.documentSize).contains(rect.topLeft),
+            isTrue,
+          );
+          expect(
+            (Offset.zero & layout.documentSize).contains(rect.bottomRight),
+            isTrue,
+          );
+        }
+        final single = layoutPdfPages(
+          sizes,
+          preferences: preferences.copyWith(doublePage: false),
+        );
+        expect(single.pageLayouts.map((rect) => rect.size), sizes);
+        if (direction == PdfScrollDirection.vertical) {
+          expect(single.pageLayouts[1].top, greaterThan(first.bottom));
+        }
+      },
+    );
+  }
+
   setUp(() => SharedPreferences.setMockInitialValues({}));
 
   for (final width in [390.0, 800.0, 1200.0]) {
@@ -89,6 +137,16 @@ void main() {
       await tester.tap(find.text('Fit width').last);
       await tester.pumpAndSettle();
       expect(preferences.preferences.fit, PdfPageFit.width);
+      await tester.tap(
+        find.byType(DropdownButtonFormField<PdfScrollDirection>),
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Horizontal').last);
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Double page'));
+      await tester.pumpAndSettle();
+      expect(preferences.preferences.direction, PdfScrollDirection.horizontal);
+      expect(preferences.preferences.doublePage, isTrue);
       await tester.tap(find.byTooltip('Close settings'));
       await tester.pumpAndSettle();
       await tester.tap(find.byTooltip('Reading settings'));
@@ -100,6 +158,22 @@ void main() {
             )
             .initialValue,
         PdfPageFit.width,
+      );
+      expect(
+        tester
+            .widget<SegmentedButton<bool>>(
+              find.byKey(const Key('pdf-reading-page-layout')),
+            )
+            .selected,
+        {true},
+      );
+      expect(
+        tester
+            .widget<DropdownButtonFormField<PdfScrollDirection>>(
+              find.byType(DropdownButtonFormField<PdfScrollDirection>),
+            )
+            .initialValue,
+        PdfScrollDirection.horizontal,
       );
       expect(tester.takeException(), isNull);
     });
@@ -126,6 +200,22 @@ void main() {
       await tester.tap(find.text('Fit width').last);
       await tester.pumpAndSettle();
       expect(preferences.preferences.fit, PdfPageFit.width);
+      preferences.fail = true;
+      await tester.tap(find.text('Double page'));
+      await tester.pumpAndSettle();
+      expect(preferences.preferences.doublePage, isFalse);
+      expect(
+        tester
+            .widget<SegmentedButton<bool>>(
+              find.byKey(const Key('pdf-reading-page-layout')),
+            )
+            .selected,
+        {false},
+      );
+      preferences.fail = false;
+      await tester.tap(find.text('Double page'));
+      await tester.pumpAndSettle();
+      expect(preferences.preferences.doublePage, isTrue);
       expect(tester.takeException(), isNull);
     },
   );

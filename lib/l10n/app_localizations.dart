@@ -1952,12 +1952,65 @@ abstract class AppLocalizations {
   /// **'Unknown author'**
   String get unknownAuthor;
 
+  /// No description provided for @comicLeftToRight.
+  ///
+  /// In en, this message translates to:
+  /// **'Left to right'**
+  String get comicLeftToRight;
+
+  /// No description provided for @comicRightToLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'Right to left'**
+  String get comicRightToLeft;
+
+  /// No description provided for @comicVerticalScroll.
+  ///
+  /// In en, this message translates to:
+  /// **'Vertical scroll'**
+  String get comicVerticalScroll;
+
+  /// No description provided for @comicDoublePageHorizontalOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Available in horizontal reading modes.'**
+  String get comicDoublePageHorizontalOnly;
+
+  /// No description provided for @comicArchiveFileNameEncoding.
+  ///
+  /// In en, this message translates to:
+  /// **'Archive file name encoding'**
+  String get comicArchiveFileNameEncoding;
+
+  /// No description provided for @comicEncodingAutomatic.
+  ///
+  /// In en, this message translates to:
+  /// **'Automatic'**
+  String get comicEncodingAutomatic;
+
+  /// No description provided for @comicEncodingEucKrUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'EUC-KR (unavailable)'**
+  String get comicEncodingEucKrUnavailable;
+
+  /// No description provided for @comicEncodingCp737Greek.
+  ///
+  /// In en, this message translates to:
+  /// **'CP737 (Greek)'**
+  String get comicEncodingCp737Greek;
+
+  /// No description provided for @showTimeInFullscreen.
+  ///
+  /// In en, this message translates to:
+  /// **'Show time in fullscreen'**
+  String get showTimeInFullscreen;
+
   /// No description provided for @viewLocalLibrary.
   ///
   /// In en, this message translates to:
   /// **'View local books'**
   String get viewLocalLibrary;
-
 
   /// No description provided for @catalogListLoadFailed.
   ///
@@ -1965,13 +2018,11 @@ abstract class AppLocalizations {
   /// **'Unable to load configured catalogs.'**
   String get catalogListLoadFailed;
 
-
   /// No description provided for @catalogSaveFailed.
   ///
   /// In en, this message translates to:
   /// **'Unable to update the catalog. Please retry.'**
   String get catalogSaveFailed;
-
 
   /// No description provided for @catalogCredentialsLoadFailed.
   ///
@@ -1979,13 +2030,11 @@ abstract class AppLocalizations {
   /// **'Unable to load credentials. Retry before editing.'**
   String get catalogCredentialsLoadFailed;
 
-
   /// No description provided for @catalogAlreadyExists.
   ///
   /// In en, this message translates to:
   /// **'This catalog is already configured. Edit the existing entry.'**
   String get catalogAlreadyExists;
-
 
   /// No description provided for @catalogConnectionSucceeded.
   ///
@@ -1993,12 +2042,17 @@ abstract class AppLocalizations {
   /// **'Connection succeeded'**
   String get catalogConnectionSucceeded;
 
-
   /// No description provided for @testCatalogConnection.
   ///
   /// In en, this message translates to:
   /// **'Test connection'**
   String get testCatalogConnection;
+
+  /// No description provided for @currentReadingPosition.
+  ///
+  /// In en, this message translates to:
+  /// **'Current position · {position}'**
+  String currentReadingPosition(String position);
 }
 
 class _AppLocalizationsDelegate

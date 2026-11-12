@@ -4,6 +4,9 @@ import 'dart:io';
 import 'package:fbooks/application/opds/opds_source_manager.dart';
 import 'package:fbooks/domain/library/library_source.dart';
 
+import 'package:fbooks/domain/reading/reader_display_preferences.dart';
+import 'package:fbooks/data/preferences/shared_preferences_reader_display_preferences_repository.dart';
+
 import 'package:fbooks/domain/reading/pdf_reading_preferences.dart';
 import 'package:fbooks/data/preferences/shared_preferences_pdf_reading_preferences_repository.dart';
 import 'package:fbooks/application/managed_asset_store.dart';
@@ -141,6 +144,16 @@ final readingProgressRepositoryProvider = Provider<ReadingProgressRepository>(
 final comicReadingPreferencesRepositoryProvider =
     Provider<ComicReadingPreferencesRepository>(
       (ref) => SharedPreferencesComicReadingPreferencesRepository(),
+    );
+
+final readerDisplayPreferencesRepositoryProvider =
+    Provider<ReaderDisplayPreferencesRepository>(
+      (ref) => SharedPreferencesReaderDisplayPreferencesRepository(),
+    );
+
+final readerDisplayPreferencesProvider =
+    FutureProvider<ReaderDisplayPreferences>(
+      (ref) => ref.watch(readerDisplayPreferencesRepositoryProvider).load(),
     );
 
 final appSettingsRepositoryProvider = Provider<AppSettingsRepository>((ref) {

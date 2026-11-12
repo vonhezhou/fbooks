@@ -1,3 +1,4 @@
+import 'package:fbooks/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 
 enum ReaderPanel { contents, settings }
@@ -66,4 +67,122 @@ Future<void> showReaderPanel(
           child: child,
         ),
   );
+}
+
+class ReaderSettingsPanel extends StatelessWidget {
+  const ReaderSettingsPanel({
+    super.key,
+    required this.surfaceKey,
+    required this.children,
+  });
+
+  final Key surfaceKey;
+  final List<Widget> children;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Theme(
+      data: theme.copyWith(
+        sliderTheme: theme.sliderTheme.copyWith(padding: EdgeInsets.zero),
+        switchTheme: theme.switchTheme.copyWith(
+          padding: const EdgeInsets.symmetric(vertical: 8),
+        ),
+        inputDecorationTheme: theme.inputDecorationTheme.copyWith(
+          contentPadding: const EdgeInsets.symmetric(
+            horizontal: 14,
+            vertical: 12,
+          ),
+        ),
+        segmentedButtonTheme: SegmentedButtonThemeData(
+          style: ButtonStyle(
+            shape: WidgetStatePropertyAll(
+              RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+            ),
+            padding: const WidgetStatePropertyAll(
+              EdgeInsets.symmetric(horizontal: 8, vertical: 12),
+            ),
+          ),
+        ),
+      ),
+      child: Material(
+        key: surfaceKey,
+        color: theme.colorScheme.surface,
+        child: SafeArea(
+          top: false,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Padding(
+                padding: const EdgeInsets.fromLTRB(24, 12, 12, 12),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        AppLocalizations.of(context).readingSettings,
+                        style: theme.textTheme.titleLarge,
+                      ),
+                    ),
+                    IconButton(
+                      tooltip: AppLocalizations.of(context).closeSettings,
+                      onPressed: () => Navigator.of(context).pop(),
+                      icon: const Icon(Icons.close),
+                    ),
+                  ],
+                ),
+              ),
+              Divider(
+                height: 1,
+                color: theme.colorScheme.outlineVariant.withValues(alpha: .5),
+              ),
+              Flexible(
+                child: SingleChildScrollView(
+                  padding: const EdgeInsets.fromLTRB(24, 12, 24, 24),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: children,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class ReaderSettingsField extends StatelessWidget {
+  const ReaderSettingsField({
+    super.key,
+    required this.label,
+    this.valueLabel,
+    required this.child,
+  });
+
+  final String label;
+  final String? valueLabel;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final style = theme.textTheme.bodySmall?.copyWith(
+      color: theme.colorScheme.onSurfaceVariant,
+    );
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Row(
+          children: [
+            Expanded(child: Text(label, style: style)),
+            if (valueLabel case final value?) Text(value, style: style),
+          ],
+        ),
+        const SizedBox(height: 8),
+        child,
+      ],
+    );
+  }
 }

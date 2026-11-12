@@ -499,11 +499,22 @@
   },
   "continueReading": "继续阅读",
   "unknownAuthor": "未知作者",
+  "comicLeftToRight": "从左向右",
+  "comicRightToLeft": "从右向左",
+  "comicVerticalScroll": "垂直滚动",
+  "comicDoublePageHorizontalOnly": "仅在横向阅读模式下可用。",
+  "comicArchiveFileNameEncoding": "压缩包文件名编码",
+  "comicEncodingAutomatic": "自动识别",
+  "comicEncodingEucKrUnavailable": "EUC-KR（不可用）",
+  "comicEncodingCp737Greek": "CP737（希腊文）",
+  "showTimeInFullscreen": "全屏时显示时间",
   "viewLocalLibrary": "查看本地书籍",
   "catalogListLoadFailed": "无法加载已配置的目录。",
   "catalogSaveFailed": "无法更新目录，请重试。",
   "catalogCredentialsLoadFailed": "无法读取凭据，请重试后编辑。",
   "catalogAlreadyExists": "该目录已配置，请编辑已有目录。",
   "catalogConnectionSucceeded": "连接成功",
-  "testCatalogConnection": "测试连接"
+  "testCatalogConnection": "测试连接",
+  "currentReadingPosition": "当前位置 · {position}",
+  "@currentReadingPosition": {"placeholders": {"position": {"type": "String"}}}
 }

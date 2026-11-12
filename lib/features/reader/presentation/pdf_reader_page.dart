@@ -91,6 +91,9 @@ class _PdfReaderPageState extends ConsumerState<PdfReaderPage> {
       PdfReaderBackground.sepia => const Color(0xFFE9DFC9),
     };
     final l10n = AppLocalizations.of(context);
+    final pageStep = preferences.doublePage ? 2 : 1;
+    final firstPage = (_page - 1) ~/ pageStep * pageStep + 1;
+    final lastPage = math.min(firstPage + pageStep - 1, _pageCount);
     return Scaffold(
       backgroundColor: background,
       body: CallbackShortcuts(
@@ -105,12 +108,17 @@ class _PdfReaderPageState extends ConsumerState<PdfReaderPage> {
           child: Stack(
             children: [
               Positioned.fill(
-                child: _buildDocument(
-                  progress,
-                  preferences,
-                  background,
-                  !preferenceState.hasValue && preferenceState.isLoading,
+                child: ReaderClockContentInset(
+                  child: _buildDocument(
+                    progress,
+                    preferences,
+                    background,
+                    !preferenceState.hasValue && preferenceState.isLoading,
+                  ),
                 ),
+              ),
+              ReaderFullscreenClock(
+                controlsVisible: _controlsVisible || _pageCount == 0,
               ),
               Align(
                 alignment: Alignment.topCenter,
@@ -146,7 +154,9 @@ class _PdfReaderPageState extends ConsumerState<PdfReaderPage> {
                   ),
                 ),
               ),
-              ReaderEndNotice(visible: _pageCount > 0 && _page == _pageCount),
+              ReaderEndNotice(
+                visible: _pageCount > 0 && lastPage == _pageCount,
+              ),
               if (_pageCount > 0)
                 Align(
                   alignment: Alignment.bottomCenter,
@@ -154,12 +164,14 @@ class _PdfReaderPageState extends ConsumerState<PdfReaderPage> {
                     visible: _controlsVisible,
                     visibilityKey: const Key('pdf-reader-progress-visibility'),
                     child: ReaderPageNavigation(
-                      currentPage: _page,
+                      currentPage: firstPage,
                       pageCount: _pageCount,
                       onPageSelected: _goToPage,
-                      onPrevious: _page > 1 ? () => _goToPage(_page - 1) : null,
-                      onNext: _page < _pageCount
-                          ? () => _goToPage(_page + 1)
+                      onPrevious: firstPage > 1
+                          ? () => _goToPage(firstPage - pageStep)
+                          : null,
+                      onNext: lastPage < _pageCount
+                          ? () => _goToPage(firstPage + pageStep)
                           : null,
                     ),
                   ),
@@ -223,8 +235,12 @@ class _PdfReaderPageState extends ConsumerState<PdfReaderPage> {
                   offset: Offset(0, 2),
                 )
               : null,
-          layoutPages: preferences.direction == PdfScrollDirection.horizontal
-              ? _horizontalLayout
+          layoutPages:
+              preferences.doublePage ||
+                  preferences.direction == PdfScrollDirection.horizontal
+              ? (pages, params) => layoutPdfPages([
+                  for (final page in pages) Size(page.width, page.height),
+                ], preferences: preferences)
               : null,
           scrollHorizontallyByMouseWheel:
               preferences.direction == PdfScrollDirection.horizontal,
@@ -311,25 +327,12 @@ class _PdfReaderPageState extends ConsumerState<PdfReaderPage> {
       return ReaderTapRegion(
         key: const Key('pdf-reader-stage-gesture'),
         onTap: () => setState(() => _controlsVisible = !_controlsVisible),
+        onPrevious: () => _turnPage(-1),
+        onNext: () => _turnPage(1),
         child: content,
       );
     },
   );
-
-  PdfPageLayout _horizontalLayout(List<PdfPage> pages, PdfViewerParams params) {
-    final height =
-        pages.fold<double>(0, (height, page) => math.max(height, page.height)) +
-        params.margin * 2;
-    var x = params.margin;
-    final layouts = <Rect>[];
-    for (final page in pages) {
-      layouts.add(
-        Rect.fromLTWH(x, (height - page.height) / 2, page.width, page.height),
-      );
-      x += page.width + params.margin;
-    }
-    return PdfPageLayout(pageLayouts: layouts, documentSize: Size(x, height));
-  }
 
   void _resetZoom() => _goToPage(_page);
 
@@ -341,9 +344,13 @@ class _PdfReaderPageState extends ConsumerState<PdfReaderPage> {
     final preferences =
         ref.read(pdfReadingPreferencesProvider).asData?.value ??
         const PdfReadingPreferences();
-    final rect = _viewer.layout.pageLayouts[page - 1].inflate(
-      preferences.pageGap,
-    );
+    final layouts = _viewer.layout.pageLayouts;
+    final first = preferences.doublePage ? (page - 1) ~/ 2 * 2 : page - 1;
+    var rect = layouts[first];
+    if (preferences.doublePage && first + 1 < layouts.length) {
+      rect = rect.expandToInclude(layouts[first + 1]);
+    }
+    rect = rect.inflate(preferences.pageGap);
     if (preferences.fit == PdfPageFit.width) {
       final zoom = _viewer.viewSize.width / rect.width;
       final center = Offset(
@@ -384,26 +391,36 @@ class _PdfReaderPageState extends ConsumerState<PdfReaderPage> {
           }
 
           flatten(snapshot.data ?? [], 0);
+          final positions = entries.isEmpty
+              ? List<int?>.generate(_pageCount, (index) => index + 1)
+              : [for (final entry in entries) entry.$1.dest?.pageNumber];
+          final selectedIndex = readerContentsIndexForPosition(
+            positions,
+            _page,
+          );
           return ReaderContentsPanel(
             loading: snapshot.connectionState != ConnectionState.done,
-            itemCount: entries.isEmpty ? _pageCount : entries.length,
+            itemCount: positions.length,
+            selectedIndex: selectedIndex,
+            currentPosition: AppLocalizations.of(context)
+                .pageProgress(_page, _pageCount),
             itemBuilder: (context, index) {
               final entry = entries.isEmpty ? null : entries[index];
-              final page = entry?.$1.dest?.pageNumber ?? index + 1;
+              final page = positions[index];
               return ListTile(
                 key: Key('pdf-toc-$index'),
                 contentPadding: EdgeInsets.only(
                   left: 24 + math.min(entry?.$2 ?? 0, 8) * 16.0,
                   right: 24,
                 ),
-                selected: page == _page,
+                selected: index == selectedIndex,
                 title: Text(
                   entry?.$1.title ??
                       AppLocalizations.of(context)
-                          .pageProgress(page, _pageCount),
+                          .pageProgress(index + 1, _pageCount),
                 ),
-                trailing: Text('$page'),
-                onTap: entry != null && entry.$1.dest == null
+                trailing: page == null ? null : Text('$page'),
+                onTap: page == null
                     ? null
                     : () {
                         Navigator.of(context).pop();
@@ -430,6 +447,7 @@ class _PdfReaderPageState extends ConsumerState<PdfReaderPage> {
         onChanged: (previous, next) {
           if (previous.fit != next.fit ||
               previous.direction != next.direction ||
+              previous.doublePage != next.doublePage ||
               previous.pageGap != next.pageGap) {
             WidgetsBinding.instance.addPostFrameCallback((_) {
               if (!mounted || !_viewer.isReady) return;
@@ -442,6 +460,15 @@ class _PdfReaderPageState extends ConsumerState<PdfReaderPage> {
         },
       ),
     );
+  }
+
+  void _turnPage(int direction) {
+    final preferences =
+        ref.read(pdfReadingPreferencesProvider).asData?.value ??
+        const PdfReadingPreferences();
+    final step = preferences.doublePage ? 2 : 1;
+    final first = (_page - 1) ~/ step * step + 1;
+    _goToPage(first + direction * step);
   }
 
   void _goToPage(int page) {
@@ -538,140 +565,152 @@ class _PdfReadingSettingsPanelState
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    return Material(
-      key: const Key('pdf-reading-settings-surface'),
-      color: Theme.of(context).colorScheme.surface,
-      child: SingleChildScrollView(
-        padding: const EdgeInsets.all(24),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Row(
-              children: [
-                Expanded(
-                  child: Text(
-                    l10n.readingSettings,
-                    style: Theme.of(context).textTheme.titleLarge,
-                  ),
-                ),
-                IconButton(
-                  tooltip: l10n.closeSettings,
-                  onPressed: () => Navigator.of(context).pop(),
-                  icon: const Icon(Icons.close),
-                ),
-              ],
-            ),
-            const SizedBox(height: 20),
-            DropdownButtonFormField<PdfPageFit>(
-              initialValue: _preferences.fit,
-              decoration: InputDecoration(labelText: l10n.pdfFit),
-              items: [
-                DropdownMenuItem(
-                  value: PdfPageFit.page,
-                  child: Text(l10n.pdfFitPage),
-                ),
-                DropdownMenuItem(
-                  value: PdfPageFit.width,
-                  child: Text(l10n.pdfFitWidth),
-                ),
-              ],
-              onChanged: _saving
-                  ? null
-                  : (value) {
-                      if (value != null) {
-                        _update(_preferences.copyWith(fit: value));
-                      }
-                    },
-            ),
-            const SizedBox(height: 20),
-            DropdownButtonFormField<PdfScrollDirection>(
-              initialValue: _preferences.direction,
-              decoration: InputDecoration(labelText: l10n.pdfScrollDirection),
-              items: [
-                DropdownMenuItem(
-                  value: PdfScrollDirection.vertical,
-                  child: Text(l10n.pdfVerticalScroll),
-                ),
-                DropdownMenuItem(
-                  value: PdfScrollDirection.horizontal,
-                  child: Text(l10n.pdfHorizontalScroll),
-                ),
-              ],
-              onChanged: _saving
-                  ? null
-                  : (value) {
-                      if (value != null) {
-                        _update(_preferences.copyWith(direction: value));
-                      }
-                    },
-            ),
-            const SizedBox(height: 20),
-            DropdownButtonFormField<PdfReaderBackground>(
-              initialValue: _preferences.background,
-              decoration: InputDecoration(labelText: l10n.readerBackground),
-              items: [
-                DropdownMenuItem(
-                  value: PdfReaderBackground.gray,
-                  child: Text(l10n.readerBackgroundGray),
-                ),
-                DropdownMenuItem(
-                  value: PdfReaderBackground.black,
-                  child: Text(l10n.readerBackgroundBlack),
-                ),
-                DropdownMenuItem(
-                  value: PdfReaderBackground.sepia,
-                  child: Text(l10n.readerBackgroundSepia),
-                ),
-              ],
-              onChanged: _saving
-                  ? null
-                  : (value) {
-                      if (value != null) {
-                        _update(_preferences.copyWith(background: value));
-                      }
-                    },
-            ),
-            const SizedBox(height: 20),
-            Text(l10n.readerPageGap),
-            Slider(
-              key: const Key('pdf-page-gap'),
-              value: _preferences.pageGap,
-              min: 0,
-              max: 32,
-              divisions: 16,
-              label: '${_preferences.pageGap.round()}',
-              onChanged: _saving
-                  ? null
-                  : (value) => setState(
-                      () =>
-                          _preferences = _preferences.copyWith(pageGap: value),
-                    ),
-              onChangeEnd: _saving
-                  ? null
-                  : (value) => _update(_preferences.copyWith(pageGap: value)),
-            ),
-            SwitchListTile(
-              contentPadding: EdgeInsets.zero,
-              title: Text(l10n.pdfPageShadow),
-              value: _preferences.pageShadow,
-              onChanged: _saving
-                  ? null
-                  : (value) =>
-                        _update(_preferences.copyWith(pageShadow: value)),
-            ),
-            SwitchListTile(
-              contentPadding: EdgeInsets.zero,
-              title: Text(l10n.pdfInvertColors),
-              value: _preferences.invertColors,
-              onChanged: _saving
-                  ? null
-                  : (value) =>
-                        _update(_preferences.copyWith(invertColors: value)),
-            ),
-          ],
+    return ReaderSettingsPanel(
+      surfaceKey: const Key('pdf-reading-settings-surface'),
+      children: [
+        const ReaderTimeSetting(),
+        const SizedBox(height: 16),
+        ReaderSettingsField(
+          label: l10n.pdfFit,
+          child: DropdownButtonFormField<PdfPageFit>(
+            isExpanded: true,
+            key: ValueKey(_preferences.fit),
+            initialValue: _preferences.fit,
+            decoration: const InputDecoration(),
+            items: [
+              DropdownMenuItem(
+                value: PdfPageFit.page,
+                child: Text(l10n.pdfFitPage),
+              ),
+              DropdownMenuItem(
+                value: PdfPageFit.width,
+                child: Text(l10n.pdfFitWidth),
+              ),
+            ],
+            onChanged: _saving
+                ? null
+                : (value) {
+                    if (value != null) {
+                      _update(_preferences.copyWith(fit: value));
+                    }
+                  },
+          ),
         ),
-      ),
+        const SizedBox(height: 16),
+        ReaderSettingsField(
+          label: l10n.readingMode,
+          child: DropdownButtonFormField<PdfScrollDirection>(
+            isExpanded: true,
+            key: ValueKey(_preferences.direction),
+            initialValue: _preferences.direction,
+            decoration: const InputDecoration(),
+            items: [
+              DropdownMenuItem(
+                value: PdfScrollDirection.vertical,
+                child: Text(l10n.pdfVerticalScroll),
+              ),
+              DropdownMenuItem(
+                value: PdfScrollDirection.horizontal,
+                child: Text(l10n.pdfHorizontalScroll),
+              ),
+            ],
+            onChanged: _saving
+                ? null
+                : (value) {
+                    if (value != null) {
+                      _update(_preferences.copyWith(direction: value));
+                    }
+                  },
+          ),
+        ),
+        const SizedBox(height: 16),
+        ReaderSettingsField(
+          label: l10n.doublePageSpread,
+          child: SegmentedButton<bool>(
+            key: const Key('pdf-reading-page-layout'),
+            showSelectedIcon: false,
+            expandedInsets: EdgeInsets.zero,
+            segments: [
+              ButtonSegment(value: false, label: Text(l10n.singlePage)),
+              ButtonSegment(value: true, label: Text(l10n.doublePage)),
+            ],
+            selected: {_preferences.doublePage},
+            onSelectionChanged: _saving
+                ? null
+                : (selection) => _update(
+                    _preferences.copyWith(doublePage: selection.single),
+                  ),
+          ),
+        ),
+        const SizedBox(height: 16),
+        ReaderSettingsField(
+          label: l10n.readerBackground,
+          child: DropdownButtonFormField<PdfReaderBackground>(
+            isExpanded: true,
+            key: ValueKey(_preferences.background),
+            initialValue: _preferences.background,
+            decoration: const InputDecoration(),
+            items: [
+              DropdownMenuItem(
+                value: PdfReaderBackground.gray,
+                child: Text(l10n.readerBackgroundGray),
+              ),
+              DropdownMenuItem(
+                value: PdfReaderBackground.black,
+                child: Text(l10n.readerBackgroundBlack),
+              ),
+              DropdownMenuItem(
+                value: PdfReaderBackground.sepia,
+                child: Text(l10n.readerBackgroundSepia),
+              ),
+            ],
+            onChanged: _saving
+                ? null
+                : (value) {
+                    if (value != null) {
+                      _update(_preferences.copyWith(background: value));
+                    }
+                  },
+          ),
+        ),
+        const SizedBox(height: 16),
+        ReaderSettingsField(
+          label: l10n.readerPageGap,
+          valueLabel: '${_preferences.pageGap.round()}',
+          child: Slider(
+            key: const Key('pdf-page-gap'),
+            value: _preferences.pageGap,
+            min: 0,
+            max: 32,
+            divisions: 16,
+            label: '${_preferences.pageGap.round()}',
+            onChanged: _saving
+                ? null
+                : (value) => setState(
+                    () => _preferences = _preferences.copyWith(pageGap: value),
+                  ),
+            onChangeEnd: _saving
+                ? null
+                : (value) => _update(_preferences.copyWith(pageGap: value)),
+          ),
+        ),
+        SwitchListTile(
+          contentPadding: EdgeInsets.zero,
+          title: Text(l10n.pdfPageShadow),
+          value: _preferences.pageShadow,
+          onChanged: _saving
+              ? null
+              : (value) => _update(_preferences.copyWith(pageShadow: value)),
+        ),
+        SwitchListTile(
+          contentPadding: EdgeInsets.zero,
+          title: Text(l10n.pdfInvertColors),
+          value: _preferences.invertColors,
+          onChanged: _saving
+              ? null
+              : (value) => _update(_preferences.copyWith(invertColors: value)),
+        ),
+      ],
     );
   }
 }
@@ -694,4 +733,63 @@ int mostVisiblePdfPage(
     }
   }
   return selected;
+}
+
+// 每组保留原始纸张比例，单双页共用横向／纵向排列和整组适配规则。
+PdfPageLayout layoutPdfPages(
+  List<Size> pages, {
+  required PdfReadingPreferences preferences,
+}) {
+  final gap = preferences.pageGap;
+  final step = preferences.doublePage ? 2 : 1;
+  final horizontal = preferences.direction == PdfScrollDirection.horizontal;
+  final groups = <Size>[];
+  for (var index = 0; index < pages.length; index += step) {
+    final first = pages[index];
+    final second = step == 2 && index + 1 < pages.length
+        ? pages[index + 1]
+        : null;
+    groups.add(
+      Size(
+        first.width + (second == null ? 0 : gap + second.width),
+        math.max(first.height, second?.height ?? 0),
+      ),
+    );
+  }
+  final crossExtent =
+      groups.fold<double>(
+        0,
+        (extent, size) =>
+            math.max(extent, horizontal ? size.height : size.width),
+      ) +
+      2 * gap;
+  final layouts = <Rect>[];
+  var offset = gap;
+  for (final (groupIndex, size) in groups.indexed) {
+    var x = horizontal ? offset : (crossExtent - size.width) / 2;
+    final y = horizontal ? (crossExtent - size.height) / 2 : offset;
+    for (
+      var index = groupIndex * step;
+      index < math.min((groupIndex + 1) * step, pages.length);
+      index++
+    ) {
+      final page = pages[index];
+      layouts.add(
+        Rect.fromLTWH(
+          x,
+          y + (size.height - page.height) / 2,
+          page.width,
+          page.height,
+        ),
+      );
+      x += page.width + gap;
+    }
+    offset += (horizontal ? size.width : size.height) + gap;
+  }
+  return PdfPageLayout(
+    pageLayouts: layouts,
+    documentSize: horizontal
+        ? Size(offset, crossExtent)
+        : Size(crossExtent, offset),
+  );
 }

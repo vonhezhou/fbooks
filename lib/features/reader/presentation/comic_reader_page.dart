@@ -102,6 +102,7 @@ class _ComicReaderPageState extends ConsumerState<ComicReaderPage> {
                 ),
               ),
             ),
+            ReaderFullscreenClock(controlsVisible: showControls),
             Align(
               alignment: Alignment.topCenter,
               child: ReaderControlsVisibility(
@@ -248,6 +249,10 @@ class _ComicPageViewState extends ConsumerState<_ComicPageView> {
           child: ReaderTapRegion(
             key: const Key('comic-reader-stage-gesture'),
             onTap: widget.onToggleControls,
+            onDoubleTap: _resetZoom,
+            rightToLeft: rightToLeft,
+            onPrevious: canGoBack ? _goToPrevious : null,
+            onNext: canGoForward ? _goToNext : null,
             child: CallbackShortcuts(
               bindings: {
                 const SingleActivator(LogicalKeyboardKey.arrowLeft): () =>
@@ -263,7 +268,7 @@ class _ComicPageViewState extends ConsumerState<_ComicPageView> {
                 autofocus: true,
                 child: _ComicReaderStage(
                   desktop: widget.desktop,
-                  child: reader,
+                  child: ReaderClockContentInset(child: reader),
                 ),
               ),
             ),
@@ -381,12 +386,18 @@ class _ComicPageViewState extends ConsumerState<_ComicPageView> {
   final _imageKeys = <int, GlobalKey<_ComicImageState>>{};
 
   void _showContents() {
+    final pageCount = widget.session.document.pages.length;
     showReaderPanel(
       context,
       desktopKey: const Key('comic-reader-desktop-contents'),
       panel: ReaderPanel.contents,
       child: ReaderContentsPanel(
-        itemCount: widget.session.document.pages.length,
+        itemCount: pageCount,
+        selectedIndex: pageCount == 0 ? null : _currentPage,
+        currentPosition: pageCount == 0
+            ? null
+            : AppLocalizations.of(context)
+                  .pageProgress(_currentPage + 1, pageCount),
         itemBuilder: (context, index) => ListTile(
           key: Key('comic-toc-$index'),
           selected: index == _currentPage,
@@ -892,15 +903,23 @@ class _ComicPageControls extends StatelessWidget {
                 child: Row(
                   children: [
                     SizedBox(
-                      width: 72,
-                      child: Text(
-                        pageLabel,
-                        key: const Key('comic-page-label'),
-                        textAlign: TextAlign.right,
-                        style: TextStyle(
-                          fontSize: 12,
-                          color: Colors.white.withValues(alpha: .65),
-                        ),
+                      width: 56,
+                      child: ReaderPageInput(
+                        currentPage: currentPage + 1,
+                        pageCount: pageCount,
+                        onPageSelected: (page) => onPageSelected(page - 1),
+                        foregroundColor: Colors.white,
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    Text(
+                      lastVisiblePage == currentPage
+                          ? '/ $pageCount'
+                          : '–${lastVisiblePage + 1} / $pageCount',
+                      key: const Key('comic-page-label'),
+                      style: TextStyle(
+                        fontSize: 12,
+                        color: Colors.white.withValues(alpha: .65),
                       ),
                     ),
                     const SizedBox(width: 16),
@@ -1244,205 +1263,182 @@ class _ComicReadingSettingsPanelState
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final vertical = preferences.mode == ComicReadingMode.vertical;
-    return Material(
-      key: const Key('comic-reading-settings-surface'),
-      color: theme.colorScheme.surface,
-      child: SafeArea(
-        top: false,
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(24, 12, 24, 24),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Row(
-                children: [
-                  Expanded(
-                    child: Text(
-                      AppLocalizations.of(context).readingSettings,
-                      style: theme.textTheme.titleMedium?.copyWith(
-                        fontWeight: FontWeight.w700,
+    return ReaderSettingsPanel(
+      surfaceKey: const Key('comic-reading-settings-surface'),
+      children: [
+        const ReaderTimeSetting(),
+        const SizedBox(height: 16),
+        ReaderSettingsField(
+          label: AppLocalizations.of(context).readingMode,
+          child: SegmentedButton<ComicReadingMode>(
+            key: const Key('comic-reading-direction'),
+            showSelectedIcon: false,
+            expandedInsets: EdgeInsets.zero,
+            style: const ButtonStyle(
+              padding: WidgetStatePropertyAll(
+                EdgeInsets.symmetric(horizontal: 6, vertical: 10),
+              ),
+            ),
+            segments: [
+              for (final mode in ComicReadingMode.values)
+                ButtonSegment(
+                  value: mode,
+                  tooltip: _modeLabel(context, mode),
+                  label: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(switch (mode) {
+                        ComicReadingMode.leftToRight => Icons.chevron_right,
+                        ComicReadingMode.rightToLeft => Icons.chevron_left,
+                        ComicReadingMode.vertical => Icons.keyboard_arrow_down,
+                      }, size: 18),
+                      const SizedBox(height: 2),
+                      Text(
+                        _modeLabel(context, mode),
+                        textAlign: TextAlign.center,
+                        maxLines: 2,
+                        style: const TextStyle(fontSize: 12),
                       ),
-                    ),
-                  ),
-                  IconButton(
-                    tooltip: AppLocalizations.of(context).closeSettings,
-                    onPressed: () => Navigator.of(context).pop(),
-                    icon: const Icon(Icons.close),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 16),
-              Text(
-                AppLocalizations.of(context).readingMode,
-                style: theme.textTheme.bodySmall?.copyWith(
-                  color: theme.colorScheme.onSurfaceVariant,
-                ),
-              ),
-              const SizedBox(height: 8),
-              SegmentedButton<ComicReadingMode>(
-                key: const Key('comic-reading-direction'),
-                showSelectedIcon: false,
-                style: const ButtonStyle(
-                  padding: WidgetStatePropertyAll(
-                    EdgeInsets.symmetric(horizontal: 6, vertical: 10),
+                    ],
                   ),
                 ),
-                segments: [
-                  for (final mode in ComicReadingMode.values)
-                    ButtonSegment(
-                      value: mode,
-                      tooltip: _modeLabel(context, mode),
-                      label: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Icon(switch (mode) {
-                            ComicReadingMode.leftToRight => Icons.chevron_right,
-                            ComicReadingMode.rightToLeft => Icons.chevron_left,
-                            ComicReadingMode.vertical =>
-                              Icons.keyboard_arrow_down,
-                          }, size: 18),
-                          const SizedBox(height: 2),
-                          Text(
-                            _modeLabel(context, mode),
-                            textAlign: TextAlign.center,
-                            maxLines: 2,
-                            style: const TextStyle(fontSize: 12),
-                          ),
-                        ],
-                      ),
-                    ),
-                ],
-                selected: {preferences.mode},
-                onSelectionChanged: (selection) =>
-                    _update(preferences.copyWith(mode: selection.single)),
-              ),
-              const Padding(
-                padding: EdgeInsets.symmetric(vertical: 24),
-                child: Divider(),
-              ),
-              Text(
-                AppLocalizations.of(context).doublePageSpread,
-                style: theme.textTheme.bodySmall?.copyWith(
-                  color: theme.colorScheme.onSurfaceVariant,
-                ),
-              ),
-              const SizedBox(height: 8),
-              SegmentedButton<bool>(
-                key: const Key('comic-reading-page-layout'),
-                showSelectedIcon: false,
-                segments: [
-                  ButtonSegment(
-                    value: false,
-                    label: Text(AppLocalizations.of(context).singlePage),
-                    icon: Icon(Icons.view_carousel_outlined),
-                  ),
-                  ButtonSegment(
-                    value: true,
-                    label: Text(AppLocalizations.of(context).doublePage),
-                    icon: Icon(Icons.view_column_outlined),
-                  ),
-                ],
-                selected: {preferences.doublePage},
-                onSelectionChanged: vertical
-                    ? null
-                    : (selection) => _update(
-                        preferences.copyWith(doublePage: selection.single),
-                      ),
-              ),
-              if (vertical) ...[
-                const SizedBox(height: 8),
-                Text(
-                  'Available in horizontal reading modes.',
-                  style: theme.textTheme.bodySmall?.copyWith(
-                    color: theme.colorScheme.onSurfaceVariant,
-                  ),
-                ),
-              ],
-              const Padding(
-                padding: EdgeInsets.symmetric(vertical: 24),
-                child: Divider(),
-              ),
-              DropdownButtonFormField<ComicReaderBackground>(
-                initialValue: preferences.background,
-                decoration: InputDecoration(
-                  labelText: AppLocalizations.of(context).readerBackground,
-                ),
-                items: [
-                  for (final background in ComicReaderBackground.values)
-                    DropdownMenuItem(
-                      value: background,
-                      child: Text(switch (background) {
-                        ComicReaderBackground.black => AppLocalizations.of(
-                          context,
-                        ).readerBackgroundBlack,
-                        ComicReaderBackground.gray => AppLocalizations.of(
-                          context,
-                        ).readerBackgroundGray,
-                        ComicReaderBackground.sepia => AppLocalizations.of(
-                          context,
-                        ).readerBackgroundSepia,
-                      }),
-                    ),
-                ],
-                onChanged: (value) {
-                  if (value != null) {
-                    _update(preferences.copyWith(background: value));
-                  }
-                },
-              ),
-              const SizedBox(height: 20),
-              Text(AppLocalizations.of(context).readerPageGap),
-              Slider(
-                key: const Key('comic-page-gap'),
-                value: preferences.pageGap,
-                min: 0,
-                max: 32,
-                divisions: 16,
-                label: '${preferences.pageGap.round()}',
-                onChanged: vertical
-                    ? (value) => setState(
-                        () =>
-                            preferences = preferences.copyWith(pageGap: value),
-                      )
-                    : null,
-                onChangeEnd: vertical
-                    ? (value) => _update(preferences.copyWith(pageGap: value))
-                    : null,
-              ),
-              const SizedBox(height: 20),
-              DropdownButtonFormField<ComicArchiveFileNameEncoding>(
-                key: ValueKey(fileNameEncoding),
-                initialValue: fileNameEncoding,
-                isExpanded: true,
-                decoration: const InputDecoration(
-                  labelText: 'Archive file name encoding',
-                ),
-                items: [
-                  for (final encoding in ComicArchiveFileNameEncoding.values)
-                    DropdownMenuItem(
-                      value: encoding,
-                      enabled: encoding.available,
-                      child: Text(encoding.displayName),
-                    ),
-                ],
-                onChanged: (value) {
-                  if (value != null) _updateFileNameEncoding(value);
-                },
-              ),
             ],
+            selected: {preferences.mode},
+            onSelectionChanged: (selection) =>
+                _update(preferences.copyWith(mode: selection.single)),
           ),
         ),
-      ),
+        const SizedBox(height: 16),
+        ReaderSettingsField(
+          label: AppLocalizations.of(context).doublePageSpread,
+          child: SegmentedButton<bool>(
+            key: const Key('comic-reading-page-layout'),
+            showSelectedIcon: false,
+            expandedInsets: EdgeInsets.zero,
+            segments: [
+              ButtonSegment(
+                value: false,
+                label: Text(AppLocalizations.of(context).singlePage),
+                icon: Icon(Icons.view_carousel_outlined),
+              ),
+              ButtonSegment(
+                value: true,
+                label: Text(AppLocalizations.of(context).doublePage),
+                icon: Icon(Icons.view_column_outlined),
+              ),
+            ],
+            selected: {preferences.doublePage},
+            onSelectionChanged: vertical
+                ? null
+                : (selection) => _update(
+                    preferences.copyWith(doublePage: selection.single),
+                  ),
+          ),
+        ),
+        if (vertical) ...[
+          const SizedBox(height: 8),
+          Text(
+            AppLocalizations.of(context).comicDoublePageHorizontalOnly,
+            style: theme.textTheme.bodySmall?.copyWith(
+              color: theme.colorScheme.onSurfaceVariant,
+            ),
+          ),
+        ],
+        const SizedBox(height: 16),
+        ReaderSettingsField(
+          label: AppLocalizations.of(context).readerBackground,
+          child: DropdownButtonFormField<ComicReaderBackground>(
+            isExpanded: true,
+            initialValue: preferences.background,
+            decoration: const InputDecoration(),
+            items: [
+              for (final background in ComicReaderBackground.values)
+                DropdownMenuItem(
+                  value: background,
+                  child: Text(switch (background) {
+                    ComicReaderBackground.black => AppLocalizations.of(
+                      context,
+                    ).readerBackgroundBlack,
+                    ComicReaderBackground.gray => AppLocalizations.of(
+                      context,
+                    ).readerBackgroundGray,
+                    ComicReaderBackground.sepia => AppLocalizations.of(
+                      context,
+                    ).readerBackgroundSepia,
+                  }),
+                ),
+            ],
+            onChanged: (value) {
+              if (value != null) {
+                _update(preferences.copyWith(background: value));
+              }
+            },
+          ),
+        ),
+        const SizedBox(height: 16),
+        ReaderSettingsField(
+          label: AppLocalizations.of(context).readerPageGap,
+          valueLabel: '${preferences.pageGap.round()}',
+          child: Slider(
+            key: const Key('comic-page-gap'),
+            value: preferences.pageGap,
+            min: 0,
+            max: 32,
+            divisions: 16,
+            label: '${preferences.pageGap.round()}',
+            onChanged: vertical
+                ? (value) => setState(
+                    () => preferences = preferences.copyWith(pageGap: value),
+                  )
+                : null,
+            onChangeEnd: vertical
+                ? (value) => _update(preferences.copyWith(pageGap: value))
+                : null,
+          ),
+        ),
+        const SizedBox(height: 16),
+        ReaderSettingsField(
+          label: AppLocalizations.of(context).comicArchiveFileNameEncoding,
+          child: DropdownButtonFormField<ComicArchiveFileNameEncoding>(
+            key: ValueKey(fileNameEncoding),
+            initialValue: fileNameEncoding,
+            isExpanded: true,
+            decoration: const InputDecoration(),
+            items: [
+              for (final encoding in ComicArchiveFileNameEncoding.values)
+                DropdownMenuItem(
+                  value: encoding,
+                  enabled: encoding.available,
+                  child: Text(switch (encoding) {
+                    ComicArchiveFileNameEncoding.auto => AppLocalizations.of(
+                      context,
+                    ).comicEncodingAutomatic,
+                    ComicArchiveFileNameEncoding.eucKr => AppLocalizations.of(
+                      context,
+                    ).comicEncodingEucKrUnavailable,
+                    ComicArchiveFileNameEncoding.cp737 => AppLocalizations.of(
+                      context,
+                    ).comicEncodingCp737Greek,
+                    _ => encoding.displayName,
+                  }),
+                ),
+            ],
+            onChanged: (value) {
+              if (value != null) _updateFileNameEncoding(value);
+            },
+          ),
+        ),
+      ],
     );
   }
 }
 
 String _modeLabel(BuildContext context, ComicReadingMode mode) {
+  final l10n = AppLocalizations.of(context);
   return switch (mode) {
-    ComicReadingMode.leftToRight => 'Left to right',
-    ComicReadingMode.rightToLeft => 'Right to left',
-    ComicReadingMode.vertical => 'Vertical scroll',
+    ComicReadingMode.leftToRight => l10n.comicLeftToRight,
+    ComicReadingMode.rightToLeft => l10n.comicRightToLeft,
+    ComicReadingMode.vertical => l10n.comicVerticalScroll,
   };
 }
 

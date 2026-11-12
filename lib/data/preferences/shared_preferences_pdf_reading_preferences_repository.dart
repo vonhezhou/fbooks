@@ -7,6 +7,7 @@ class SharedPreferencesPdfReadingPreferencesRepository
   Future<PdfReadingPreferences> load() async {
     final storage = await SharedPreferences.getInstance();
     return PdfReadingPreferences(
+      doublePage: storage.getBool('pdf-double-page') ?? false,
       fit: PdfPageFit.values.firstWhere(
         (value) => value.name == storage.getString('pdf-page-fit'),
         orElse: () => PdfPageFit.page,
@@ -28,6 +29,7 @@ class SharedPreferencesPdfReadingPreferencesRepository
   @override
   Future<void> save(PdfReadingPreferences preferences) async {
     final storage = await SharedPreferences.getInstance();
+    await storage.setBool('pdf-double-page', preferences.doublePage);
     await storage.setString('pdf-page-fit', preferences.fit.name);
     await storage.setString('pdf-scroll-direction', preferences.direction.name);
     await storage.setString('pdf-background', preferences.background.name);

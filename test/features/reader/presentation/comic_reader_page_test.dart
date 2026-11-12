@@ -26,6 +26,7 @@ import 'package:fbooks/domain/reading/reading_progress.dart';
 import 'package:fbooks/domain/reading/reading_locator.dart';
 import 'package:fbooks/domain/reading/reading_progress_repository.dart';
 import 'package:fbooks/features/reader/presentation/comic_reader_page.dart';
+import 'package:fbooks/features/reader/presentation/reader_chrome.dart';
 import 'package:fbooks/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -58,13 +59,14 @@ void main() {
         await tester.tapAt(
           tester.getCenter(find.byKey(const Key('comic-reader-stage-gesture'))),
         );
+        await tester.pump(kDoubleTapTimeout);
         await tester.pumpAndSettle();
         await tester.tap(find.byTooltip('Table of contents'));
         await tester.pumpAndSettle();
         expect(find.text('3.png'), findsOneWidget);
         await tester.tap(find.byKey(const Key('comic-toc-2')));
         await tester.pumpAndSettle();
-        expect(find.text('3 / 3'), findsOneWidget);
+        expect(_pagePosition('3 / 3'), findsOneWidget);
         expect(
           find.text('You have reached the end of the book'),
           findsOneWidget,
@@ -74,6 +76,267 @@ void main() {
       },
     );
   }
+
+  for (final size in [
+    const Size(390, 844),
+    const Size(800, 1000),
+    const Size(1200, 820),
+  ]) {
+    testWidgets(
+      'comic outline opens at the restored page and follows page jumps at $size',
+      (tester) async {
+        await _setWindow(tester, size);
+        final progress = _ReadingProgressRepository(
+          ReadingProgress(
+            publicationId: 'bobby',
+            locator: const ComicPageLocator(180),
+            updatedAt: DateTime(2026),
+          ),
+        );
+        await _pumpReader(
+          tester,
+          session: const _LongComicReaderSession(),
+          progress: progress,
+        );
+        await tester.tap(find.byTooltip('Table of contents'));
+        await tester.pumpAndSettle();
+        final current = find.byKey(const Key('comic-toc-180'));
+        expect(current.hitTestable(), findsOneWidget);
+        expect(tester.widget<ListTile>(current).selected, isTrue);
+        expect(find.text('Current position · Page 181 of 200'), findsOneWidget);
+        await tester.tap(find.byKey(const Key('comic-toc-181')));
+        await tester.pumpAndSettle();
+        await tester.tap(find.byTooltip('Table of contents'));
+        await tester.pumpAndSettle();
+        expect(
+          tester
+              .widget<ListTile>(find.byKey(const Key('comic-toc-181')))
+              .selected,
+          isTrue,
+        );
+        expect(find.text('Current position · Page 182 of 200'), findsOneWidget);
+        expect(tester.takeException(), isNull);
+      },
+    );
+  }
+
+  for (final mode in ComicReadingMode.values) {
+    for (final doublePage in [false, true]) {
+      testWidgets('comic side taps follow $mode with doublePage=$doublePage', (
+        tester,
+      ) async {
+        await _setWindow(tester, const Size(800, 1000));
+        final progress = _ReadingProgressRepository(
+          ReadingProgress(
+            publicationId: 'bobby',
+            locator: const ComicPageLocator(1),
+            updatedAt: DateTime(2026),
+          ),
+        );
+        await _pumpReader(
+          tester,
+          showControls: false,
+          session: const _ManyComicReaderSession(),
+          progress: progress,
+          preferences: _ComicReadingPreferencesRepository(
+            ComicReadingPreferences(mode: mode, doublePage: doublePage),
+          ),
+        );
+        final rtl = mode == ComicReadingMode.rightToLeft;
+        await tester.tapAt(Offset(rtl ? 800 / 6 : 800 * 5 / 6, 400));
+        await tester.pump(kDoubleTapTimeout);
+        await tester.pumpAndSettle();
+        expect(
+          (progress.saved.last.locator as ComicPageLocator).pageIndex,
+          doublePage && mode != ComicReadingMode.vertical ? 3 : 2,
+        );
+        expect(
+          tester
+              .widget<AnimatedOpacity>(
+                find.byKey(const Key('comic-reader-toolbar-visibility')),
+              )
+              .opacity,
+          0,
+        );
+        await tester.tapAt(Offset(rtl ? 800 * 5 / 6 : 800 / 6, 400));
+        await tester.pump(kDoubleTapTimeout);
+        await tester.pumpAndSettle();
+        expect((progress.saved.last.locator as ComicPageLocator).pageIndex, 1);
+        await tester.tapAt(const Offset(400, 400));
+        await tester.pump(kDoubleTapTimeout);
+        await tester.pumpAndSettle();
+        expect(
+          tester
+              .widget<AnimatedOpacity>(
+                find.byKey(const Key('comic-reader-toolbar-visibility')),
+              )
+              .opacity,
+          1,
+        );
+        expect(tester.takeException(), isNull);
+      });
+    }
+  }
+
+  for (final mode in ComicReadingMode.values) {
+    testWidgets('double tap resets zoom without toggling controls in $mode', (
+      tester,
+    ) async {
+      await _setWindow(tester, const Size(390, 844));
+      final session = _CountingComicReaderSession();
+      await _pumpReader(
+        tester,
+        session: session,
+        showControls: false,
+        preferences: _ComicReadingPreferencesRepository(
+          ComicReadingPreferences(mode: mode),
+        ),
+      );
+      final viewerFinder = find.byType(InteractiveViewer).first;
+      final transform = tester
+          .widget<InteractiveViewer>(viewerFinder)
+          .transformationController!;
+      final reads = session.readCalls;
+      transform.value = Matrix4.diagonal3Values(2, 2, 1);
+      await tester.pumpAndSettle();
+      final point = tester.getTopLeft(viewerFinder) + const Offset(100, 80);
+      await tester.tapAt(point);
+      await tester.pump(const Duration(milliseconds: 100));
+      await tester.tapAt(point);
+      await tester.pump(kDoubleTapTimeout);
+      await tester.pumpAndSettle();
+      expect(transform.value, Matrix4.identity());
+      expect(find.byKey(const Key('comic-reset-zoom')), findsNothing);
+      expect(
+        tester
+            .widget<AnimatedOpacity>(
+              find.byKey(const Key('comic-reader-toolbar-visibility')),
+            )
+            .opacity,
+        0,
+      );
+      expect(session.readCalls, reads);
+      if (mode != ComicReadingMode.vertical) {
+        expect(
+          tester
+              .widget<PageCurlViewport>(find.byType(PageCurlViewport))
+              .enabled,
+          isTrue,
+        );
+      }
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('page input validates and saves jumps in $mode', (
+      tester,
+    ) async {
+      await _setWindow(tester, const Size(390, 844));
+      final progress = _ReadingProgressRepository();
+      await _pumpReader(
+        tester,
+        progress: progress,
+        preferences: _ComicReadingPreferencesRepository(
+          ComicReadingPreferences(mode: mode),
+        ),
+      );
+      final input = find.byKey(const Key('reader-page-input'));
+      for (final invalid in ['0', '4', '']) {
+        await tester.enterText(input, invalid);
+        await tester.testTextInput.receiveAction(TextInputAction.done);
+        await tester.pumpAndSettle();
+        expect(tester.widget<TextField>(input).controller!.text, '1');
+        expect(progress.saved, isEmpty);
+      }
+      await tester.enterText(input, '3');
+      await tester.testTextInput.receiveAction(TextInputAction.done);
+      await tester.pumpAndSettle();
+      expect(_pagePosition('3 / 3'), findsOneWidget);
+      expect(tester.widget<TextField>(input).controller!.text, '3');
+      expect((progress.saved.last.locator as ComicPageLocator).pageIndex, 2);
+      await tester.enterText(input, '1');
+      await tester.testTextInput.receiveAction(TextInputAction.done);
+      await tester.pumpAndSettle();
+      expect(_pagePosition('1 / 3'), findsOneWidget);
+      expect((progress.saved.last.locator as ComicPageLocator).pageIndex, 0);
+      expect(tester.takeException(), isNull);
+    });
+  }
+
+  for (final size in [
+    const Size(390, 844),
+    const Size(800, 1000),
+    const Size(1200, 820),
+  ]) {
+    testWidgets('Chinese comic settings are localized at $size', (
+      tester,
+    ) async {
+      await _setWindow(tester, size);
+      await _pumpReader(tester, locale: const Locale('zh'));
+      await tester.tap(find.byTooltip('阅读设置'));
+      await tester.pumpAndSettle();
+      expect(find.text('从左向右'), findsOneWidget);
+      expect(find.text('从右向左'), findsOneWidget);
+      expect(find.text('垂直滚动'), findsOneWidget);
+      expect(find.text('压缩包文件名编码'), findsOneWidget);
+      expect(find.text('自动识别'), findsOneWidget);
+      await tester.tap(find.text('垂直滚动'));
+      await tester.pumpAndSettle();
+      expect(find.text('仅在横向阅读模式下可用。'), findsOneWidget);
+      final encoding = find.byType(
+        DropdownButtonFormField<ComicArchiveFileNameEncoding>,
+      );
+      await tester.ensureVisible(encoding);
+      await tester.tap(encoding);
+      await tester.pumpAndSettle();
+      expect(find.text('EUC-KR（不可用）').last, findsOneWidget);
+      expect(find.text('CP737（希腊文）').last, findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
+  }
+
+  testWidgets('page input maps a selected page to its double-page spread', (
+    tester,
+  ) async {
+    await _setWindow(tester, const Size(800, 1000));
+    final progress = _ReadingProgressRepository();
+    await _pumpReader(
+      tester,
+      progress: progress,
+      preferences: _ComicReadingPreferencesRepository(
+        const ComicReadingPreferences(doublePage: true),
+      ),
+    );
+    final input = find.byKey(const Key('reader-page-input'));
+    await tester.enterText(input, '3');
+    await tester.testTextInput.receiveAction(TextInputAction.done);
+    await tester.pumpAndSettle();
+    expect(_pagePosition('2–3 / 3'), findsOneWidget);
+    expect(tester.widget<TextField>(input).controller!.text, '2');
+    expect((progress.saved.last.locator as ComicPageLocator).pageIndex, 1);
+    await tester.enterText(input, '3');
+    await tester.testTextInput.receiveAction(TextInputAction.done);
+    await tester.pumpAndSettle();
+    expect(tester.widget<TextField>(input).controller!.text, '2');
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('a side tap turns a zoomed comic while a double tap resets it', (
+    tester,
+  ) async {
+    await _setWindow(tester, const Size(800, 1000));
+    final progress = _ReadingProgressRepository();
+    await _pumpReader(tester, showControls: false, progress: progress);
+    final transform = tester
+        .widget<InteractiveViewer>(find.byType(InteractiveViewer))
+        .transformationController!;
+    transform.value = Matrix4.diagonal3Values(2, 2, 1);
+    await tester.pumpAndSettle();
+    await tester.tapAt(const Offset(700, 400));
+    await tester.pump(kDoubleTapTimeout);
+    await tester.pumpAndSettle();
+    expect((progress.saved.last.locator as ComicPageLocator).pageIndex, 1);
+    expect(tester.takeException(), isNull);
+  });
 
   testWidgets('resets a zoomed comic with the quick action and Ctrl+0', (
     tester,
@@ -130,11 +393,11 @@ void main() {
       await _pumpReader(tester, session: session, progress: progress);
       await tester.tap(find.byKey(const Key('comic-turn-right')));
       await tester.pumpAndSettle();
-      expect(find.text('1 / 3'), findsOneWidget);
+      expect(_pagePosition('1 / 3'), findsOneWidget);
       expect(progress.saved, isEmpty);
       await tester.tap(find.byKey(const Key('comic-turn-right')));
       await tester.pumpAndSettle();
-      expect(find.text('2 / 3'), findsOneWidget);
+      expect(_pagePosition('2 / 3'), findsOneWidget);
       expect((progress.saved.single.locator as ComicPageLocator).pageIndex, 1);
       expect(session.failures, 1);
       expect(tester.takeException(), isNull);
@@ -167,7 +430,7 @@ void main() {
           ),
         ),
       );
-      expect(find.text('2–3 / 8'), findsOneWidget);
+      expect(_pagePosition('2–3 / 8'), findsOneWidget);
       final rect = tester.getRect(find.byType(PageCurlViewport));
       final start = Offset(
         rtl ? rect.left + 24 : rect.right - 24,
@@ -189,10 +452,10 @@ void main() {
               as CurlPainter;
       expect(painter.spread, isTrue);
       expect(painter.images, hasLength(4));
-      expect(find.text('2–3 / 8'), findsOneWidget);
+      expect(_pagePosition('2–3 / 8'), findsOneWidget);
       await drag.up();
       await tester.pumpAndSettle();
-      expect(find.text('4–5 / 8'), findsOneWidget);
+      expect(_pagePosition('4–5 / 8'), findsOneWidget);
       expect((progress.saved.last.locator as ComicPageLocator).pageIndex, 3);
       expect(tester.takeException(), isNull);
     });
@@ -229,16 +492,16 @@ void main() {
       await drag.moveTo(end);
       await tester.pumpAndSettle();
       expect(find.byKey(const Key('reader-page-curl')), findsOneWidget);
-      expect(find.text('1 / 3'), findsOneWidget);
+      expect(_pagePosition('1 / 3'), findsOneWidget);
       await drag.up();
       await tester.pumpAndSettle();
-      expect(find.text('2 / 3'), findsOneWidget);
+      expect(_pagePosition('2 / 3'), findsOneWidget);
       expect((progress.saved.last.locator as ComicPageLocator).pageIndex, 1);
       await tester.sendKeyEvent(
         rtl ? LogicalKeyboardKey.arrowLeft : LogicalKeyboardKey.arrowRight,
       );
       await tester.pumpAndSettle();
-      expect(find.text('3 / 3'), findsOneWidget);
+      expect(_pagePosition('3 / 3'), findsOneWidget);
       expect((progress.saved.last.locator as ComicPageLocator).pageIndex, 2);
       expect(tester.takeException(), isNull);
     });
@@ -277,7 +540,7 @@ void main() {
       );
       await tester.dragFrom(center, const Offset(-100, 0));
       await tester.pumpAndSettle();
-      expect(find.text('1 / 3'), findsOneWidget);
+      expect(_pagePosition('1 / 3'), findsOneWidget);
       expect(find.byKey(const Key('reader-page-curl')), findsNothing);
       viewer.transformationController!.value = Matrix4.identity();
       await tester.pumpAndSettle();
@@ -312,7 +575,7 @@ void main() {
           tester.getTopLeft(find.byKey(const Key('comic-reader-toolbar'))),
           Offset.zero,
         );
-        expect(find.text('1 / 3'), findsOneWidget);
+        expect(_pagePosition('1 / 3'), findsOneWidget);
         expect(find.byTooltip('Reading settings'), findsOneWidget);
         expect(
           tester.widget<Image>(find.byType(Image).first).fit,
@@ -385,7 +648,7 @@ void main() {
     expect(preferences.preferences.doublePage, isTrue);
     await tester.tap(find.byTooltip('Close settings'));
     await tester.pumpAndSettle();
-    expect(find.text('1 / 3'), findsOneWidget);
+    expect(_pagePosition('1 / 3'), findsOneWidget);
     expect(
       tester.widget<PageCurlViewport>(find.byType(PageCurlViewport)).rtl,
       isTrue,
@@ -409,10 +672,11 @@ void main() {
           ),
         ),
       );
-      expect(find.text('2 / 3'), findsOneWidget);
+      expect(_pagePosition('2 / 3'), findsOneWidget);
       final reads = session.readCalls;
 
       await tester.tapAt(const Offset(600, 400));
+      await tester.pump(kDoubleTapTimeout);
       await tester.pumpAndSettle();
       expect(
         tester
@@ -437,6 +701,7 @@ void main() {
       expect(session.readCalls, reads);
 
       await tester.tapAt(const Offset(600, 400));
+      await tester.pump(kDoubleTapTimeout);
       await tester.pumpAndSettle();
       expect(
         tester
@@ -446,7 +711,7 @@ void main() {
             .opacity,
         1,
       );
-      expect(find.text('2 / 3'), findsOneWidget);
+      expect(_pagePosition('2 / 3'), findsOneWidget);
       expect(session.readCalls, reads);
     },
   );
@@ -476,10 +741,10 @@ void main() {
 
     await tester.tap(find.byKey(const Key('comic-turn-left')));
     await tester.pumpAndSettle();
-    expect(find.text('2 / 3'), findsOneWidget);
+    expect(_pagePosition('2 / 3'), findsOneWidget);
     await tester.tap(find.byKey(const Key('comic-turn-left')));
     await tester.pumpAndSettle();
-    expect(find.text('3 / 3'), findsOneWidget);
+    expect(_pagePosition('3 / 3'), findsOneWidget);
     expect(_turnButton(tester, 'comic-turn-left').onPressed, isNull);
     expect((progress.saved.last.locator as ComicPageLocator).pageIndex, 2);
     expect(
@@ -514,7 +779,7 @@ void main() {
         ),
       ),
     );
-    expect(find.text('2–3 / 3'), findsOneWidget);
+    expect(_pagePosition('2–3 / 3'), findsOneWidget);
     await tester.tap(find.byTooltip('Reading settings'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Vertical scroll'));
@@ -528,7 +793,7 @@ void main() {
     await tester.tap(find.byTooltip('Close settings'));
     await tester.pumpAndSettle();
     expect(find.byType(PageView), findsNothing);
-    expect(find.text('2 / 3'), findsOneWidget);
+    expect(_pagePosition('2 / 3'), findsOneWidget);
 
     await tester.tap(find.byTooltip('Reading settings'));
     await tester.pumpAndSettle();
@@ -536,7 +801,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.byTooltip('Close settings'));
     await tester.pumpAndSettle();
-    expect(find.text('2–3 / 3'), findsOneWidget);
+    expect(_pagePosition('2–3 / 3'), findsOneWidget);
     expect(
       tester.widget<PageCurlViewport>(find.byType(PageCurlViewport)).rtl,
       isTrue,
@@ -582,6 +847,25 @@ void main() {
   });
 }
 
+Finder _pagePosition(String label) {
+  final parts = label.split(' / ');
+  final pages = parts.first.split('–');
+  final suffix = pages.length == 1
+      ? '/ ${parts.last}'
+      : '–${pages.last} / ${parts.last}';
+  return find.byWidgetPredicate(
+    (widget) =>
+        widget is Row &&
+        widget.children.any((child) => child is Text && child.data == suffix) &&
+        widget.children.whereType<SizedBox>().any(
+          (box) =>
+              box.child is ReaderPageInput &&
+              (box.child! as ReaderPageInput).currentPage ==
+                  int.parse(pages.first),
+        ),
+  );
+}
+
 Future<void> _setWindow(WidgetTester tester, Size size) async {
   tester.view.devicePixelRatio = 1;
   tester.view.physicalSize = size;
@@ -610,6 +894,7 @@ Future<void> _pumpReader(
   _ReadingProgressRepository? progress,
   _BookCollectionRepository? collections,
   bool showControls = true,
+  Locale? locale,
 }) async {
   const publication = Publication(
     id: 'bobby',
@@ -643,10 +928,11 @@ Future<void> _pumpReader(
           collections ?? _BookCollectionRepository(),
         ),
       ],
-      child: const MaterialApp(
+      child: MaterialApp(
+        locale: locale,
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
-        home: ComicReaderPage(
+        home: const ComicReaderPage(
           publicationId: 'bobby',
           title: 'Bobby Make-Believe',
           curlDecoder: _testDecode,
@@ -659,6 +945,7 @@ Future<void> _pumpReader(
     await tester.tapAt(
       tester.getCenter(find.byKey(const Key('comic-reader-stage-gesture'))),
     );
+    await tester.pump(kDoubleTapTimeout);
     await tester.pumpAndSettle();
   }
 }
@@ -948,6 +1235,18 @@ class _ManyComicReaderSession extends _ComicReaderSession {
     publicationId: 'bobby',
     pages: [
       for (var i = 0; i < 8; i++) ComicPageDescriptor(index: i, name: '$i.png'),
+    ],
+  );
+}
+
+class _LongComicReaderSession extends _ComicReaderSession {
+  const _LongComicReaderSession();
+  @override
+  ComicDocument get document => ComicDocument(
+    publicationId: 'bobby',
+    pages: [
+      for (var index = 0; index < 200; index++)
+        ComicPageDescriptor(index: index, name: '$index.png'),
     ],
   );
 }

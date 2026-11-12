@@ -38,7 +38,7 @@ class FlowPageSnapshotController {
     await _ready.future;
     final state = _state;
     if (state == null || !state.mounted || !state._ready) return null;
-    final page = fromEnd ? state._breaks.length - 2 : 0;
+    final page = state._spreadStart(fromEnd ? state._breaks.length - 2 : 0);
     state._showSnapshotPage(page);
     await WidgetsBinding.instance.endOfFrame;
     if (_state != state || !state.mounted) return null;
@@ -79,6 +79,8 @@ class FlowContentViewport extends StatefulWidget {
     this.controlsBuilder,
     this.onPaginationChanged,
     this.pagePadding = EdgeInsets.zero,
+    this.doublePage = false,
+    this.rightPageChild,
     this.paperColor = Colors.white,
     this.contentRevision = 0,
     this.prepareChapter,
@@ -89,10 +91,12 @@ class FlowContentViewport extends StatefulWidget {
 
   final TextOffsetLocator position;
   final TextReadingMode mode;
+  final bool doublePage;
   final ValueChanged<TextOffsetLocator> onPositionChanged;
   final VoidCallback? onPreviousChapter;
   final VoidCallback? onNextChapter;
   final Widget child;
+  final Widget? rightPageChild;
   final EdgeInsets pagePadding;
   final Color paperColor;
   final Object contentRevision;
@@ -111,6 +115,7 @@ class FlowContentViewport extends StatefulWidget {
 class _FlowContentViewportState extends State<FlowContentViewport> {
   final _contentKey = GlobalKey();
   final _scroll = ScrollController();
+  final _rightScroll = ScrollController();
   late TextOffsetLocator _position = widget.position;
   List<double> _breaks = [0, 1];
   List<RenderParagraph> _paragraphs = [];
@@ -126,6 +131,9 @@ class _FlowContentViewportState extends State<FlowContentViewport> {
   final _previewKey = GlobalKey();
 
   bool get _paged => widget.mode == TextReadingMode.paged;
+  bool get _doublePage => _paged && widget.doublePage;
+  int get _pagesPerView => _doublePage ? 2 : 1;
+  int _spreadStart(int page) => page ~/ _pagesPerView * _pagesPerView;
   RenderBox? get _content =>
       _contentKey.currentContext?.findRenderObject() as RenderBox?;
 
@@ -153,6 +161,7 @@ class _FlowContentViewportState extends State<FlowContentViewport> {
     }
     if (oldWidget.contentRevision != widget.contentRevision ||
         oldWidget.mode != widget.mode ||
+        oldWidget.doublePage != widget.doublePage ||
         oldWidget.paperColor != widget.paperColor) {
       _revision++;
       _clearPreview();
@@ -173,6 +182,7 @@ class _FlowContentViewportState extends State<FlowContentViewport> {
     _clearPreview();
     widget.snapshotController?.cancelPending();
     _scroll.dispose();
+    _rightScroll.dispose();
     super.dispose();
   }
 
@@ -292,7 +302,7 @@ class _FlowContentViewportState extends State<FlowContentViewport> {
             2;
       }
     }
-    _page = _pageFor(offset);
+    _page = _spreadStart(_pageFor(offset));
     final target = _paged ? _breaks[_page] : offset;
     _scroll.jumpTo(target.clamp(0, _scroll.position.maxScrollExtent));
     _ready = true;
@@ -320,7 +330,7 @@ class _FlowContentViewportState extends State<FlowContentViewport> {
 
   void _scrolled() {
     if (_measuring || !_ready) return;
-    _page = _pageFor(_scroll.offset);
+    _page = _spreadStart(_pageFor(_scroll.offset));
     _reportPosition();
     _reportPagination();
   }
@@ -383,8 +393,8 @@ class _FlowContentViewportState extends State<FlowContentViewport> {
   }
 
   void _showSnapshotPage(int page) {
-    setState(() => _page = page);
-    _scroll.jumpTo(_breaks[page]);
+    setState(() => _page = _spreadStart(page));
+    _scroll.jumpTo(_breaks[_page]);
     _reportPagination();
   }
 
@@ -393,11 +403,6 @@ class _FlowContentViewportState extends State<FlowContentViewport> {
     final content = _content as _RenderPageContentBoundary;
     final padding = widget.pagePadding;
     final ratio = _textureRatio;
-    final height = math.min(_height, _breaks[page + 1] - _breaks[page]);
-    final image = content.capture(
-      Rect.fromLTWH(0, _breaks[page], content.size.width, height),
-      pixelRatio: ratio,
-    );
     final recorder = ui.PictureRecorder();
     final canvas = Canvas(recorder)..scale(ratio);
     canvas.drawRect(
@@ -411,21 +416,42 @@ class _FlowContentViewportState extends State<FlowContentViewport> {
         ..color = widget.paperColor
         ..isAntiAlias = false,
     );
-    canvas.drawImageRect(
-      image,
-      Rect.fromLTWH(0, 0, image.width.toDouble(), image.height.toDouble()),
-      Rect.fromLTWH(padding.left, padding.top, content.size.width, height),
-      Paint(),
-    );
-    final picture = recorder.endRecording();
+    final images = <ui.Image>[];
     try {
-      return picture.toImageSync(
-        (_pageSize.width * ratio).ceil(),
-        (_pageSize.height * ratio).ceil(),
-      );
+      for (var column = 0; column < _pagesPerView; column++) {
+        final index = page + column;
+        if (index >= _breaks.length - 1) break;
+        final height = math.min(_height, _breaks[index + 1] - _breaks[index]);
+        final image = content.capture(
+          Rect.fromLTWH(0, _breaks[index], content.size.width, height),
+          pixelRatio: ratio,
+        );
+        images.add(image);
+        canvas.drawImageRect(
+          image,
+          Rect.fromLTWH(0, 0, image.width.toDouble(), image.height.toDouble()),
+          Rect.fromLTWH(
+            column * _pageSize.width / _pagesPerView + padding.left,
+            padding.top,
+            content.size.width,
+            height,
+          ),
+          Paint(),
+        );
+      }
+      final picture = recorder.endRecording();
+      try {
+        return picture.toImageSync(
+          (_pageSize.width * ratio).ceil(),
+          (_pageSize.height * ratio).ceil(),
+        );
+      } finally {
+        picture.dispose();
+      }
     } finally {
-      picture.dispose();
-      image.dispose();
+      for (final image in images) {
+        image.dispose();
+      }
     }
   }
 
@@ -440,7 +466,7 @@ class _FlowContentViewportState extends State<FlowContentViewport> {
 
   Future<CurlTurnPages?> _prepareTurn(int direction) async {
     if (!_ready) return null;
-    final page = _page + direction;
+    final page = _page + direction * _pagesPerView;
     final chapterTurn = page < 0 || page >= _breaks.length - 1;
     if (chapterTurn &&
         ((widget.prepareChapter == null && widget.captureChapterPage == null) ||
@@ -488,6 +514,23 @@ class _FlowContentViewportState extends State<FlowContentViewport> {
                 as RenderRepaintBoundary;
         target = boundary.toImageSync(pixelRatio: _textureRatio);
       }
+      if (_doublePage) {
+        final faces = <ui.Image>[];
+        try {
+          for (final image
+              in direction > 0 ? [current, target] : [target, current]) {
+            for (var half = 0; half < 2; half++) {
+              faces.add(_captureFace(image, half));
+            }
+          }
+          return CurlTurnPages.spread(faces);
+        } catch (_) {
+          for (final image in faces) {
+            image.dispose();
+          }
+          rethrow;
+        }
+      }
       final result = CurlTurnPages(current: current, target: target);
       current = target = null;
       return result;
@@ -500,9 +543,47 @@ class _FlowContentViewportState extends State<FlowContentViewport> {
     }
   }
 
+  ui.Image _captureFace(ui.Image image, int half) {
+    final width = image.width / 2;
+    final recorder = ui.PictureRecorder();
+    Canvas(recorder).drawImageRect(
+      image,
+      Rect.fromLTWH(half * width, 0, width, image.height.toDouble()),
+      Rect.fromLTWH(0, 0, width.ceilToDouble(), image.height.toDouble()),
+      Paint(),
+    );
+    final picture = recorder.endRecording();
+    try {
+      return picture.toImageSync(width.ceil(), image.height);
+    } finally {
+      picture.dispose();
+    }
+  }
+
   void _turn(int delta) {
     if (!_ready) return;
-    final next = _page + delta;
+    if (!_paged) {
+      final current = _scroll.offset;
+      final target = (current + delta * _height).clamp(
+        0.0,
+        _scroll.position.maxScrollExtent,
+      );
+      if (target != current) {
+        unawaited(
+          _scroll.animateTo(
+            target,
+            duration: const Duration(milliseconds: 200),
+            curve: Curves.easeOut,
+          ),
+        );
+      } else if (delta < 0) {
+        widget.onPreviousChapter?.call();
+      } else {
+        widget.onNextChapter?.call();
+      }
+      return;
+    }
+    final next = _page + delta * _pagesPerView;
     _revision++;
     _clearPreview();
     if (next < 0) {
@@ -519,10 +600,12 @@ class _FlowContentViewportState extends State<FlowContentViewport> {
   FlowPagination get _pagination => FlowPagination(
     pageIndex: _page,
     pageCount: _breaks.length - 1,
-    canGoBack: _page > 0 || widget.onPreviousChapter != null,
+    canGoBack:
+        (_paged ? _page > 0 : _scroll.hasClients && _scroll.offset > 1) ||
+        widget.onPreviousChapter != null,
     canGoForward:
         (_paged
-            ? _page < _breaks.length - 2
+            ? _page + _pagesPerView < _breaks.length - 1
             : _scroll.hasClients && _scroll.position.extentAfter > 1) ||
         widget.onNextChapter != null,
     onPreviousPage: () => _turn(-1),
@@ -531,7 +614,7 @@ class _FlowContentViewportState extends State<FlowContentViewport> {
       if (!_ready) return;
       _revision++;
       _clearPreview();
-      setState(() => _page = index.clamp(0, _breaks.length - 2));
+      setState(() => _page = _spreadStart(index.clamp(0, _breaks.length - 2)));
       _scroll.jumpTo(_breaks[_page]);
       _reportPagination();
     },
@@ -566,18 +649,25 @@ class _FlowContentViewportState extends State<FlowContentViewport> {
                 _height = height;
                 _scheduleMeasure();
               }
-              final visibleHeight = _paged && _ready
-                  ? math.min(_height, _breaks[_page + 1] - _breaks[_page])
-                  : _height;
-              Widget viewport = ClipRect(
-                clipper: _PageClipper(visibleHeight),
-                child: SingleChildScrollView(
-                  key: const Key('flow-content-scroll'),
-                  controller: _scroll,
-                  physics: _paged ? const NeverScrollableScrollPhysics() : null,
-                  // Allow the final page to start at its own boundary.
-                  padding: EdgeInsets.only(bottom: _paged ? _height : 0),
-                  child: NotificationListener<SizeChangedLayoutNotification>(
+              Widget pageViewport({required bool right}) {
+                final page = _page + (right ? 1 : 0);
+                if (right && (!_ready || page >= _breaks.length - 1)) {
+                  return ColoredBox(color: widget.paperColor);
+                }
+                final visibleHeight = _paged && _ready
+                    ? math.min(_height, _breaks[page + 1] - _breaks[page])
+                    : _height;
+                Widget content = SizedBox(
+                  width: math.max(
+                    1,
+                    size.width / _pagesPerView - padding.horizontal,
+                  ),
+                  child: right
+                      ? (widget.rightPageChild ?? widget.child)
+                      : widget.child,
+                );
+                if (!right) {
+                  content = NotificationListener<SizeChangedLayoutNotification>(
                     onNotification: (_) {
                       _scheduleMeasure();
                       return true;
@@ -585,22 +675,58 @@ class _FlowContentViewportState extends State<FlowContentViewport> {
                     child: SizeChangedLayoutNotifier(
                       child: _PageContentBoundary(
                         key: _contentKey,
-                        child: SizedBox(
-                          width: math.max(
-                            1,
-                            constraints.maxWidth - padding.horizontal,
-                          ),
-                          child: widget.child,
+                        child: content,
+                      ),
+                    ),
+                  );
+                }
+                return ColoredBox(
+                  color: widget.paperColor,
+                  child: Padding(
+                    padding: padding,
+                    child: ClipRect(
+                      clipper: _PageClipper(visibleHeight),
+                      child: SingleChildScrollView(
+                        key: Key(
+                          right
+                              ? 'flow-content-right-page'
+                              : 'flow-content-scroll',
                         ),
+                        controller: right ? _rightScroll : _scroll,
+                        physics: _paged
+                            ? const NeverScrollableScrollPhysics()
+                            : null,
+                        padding: EdgeInsets.only(bottom: _paged ? _height : 0),
+                        child: content,
                       ),
                     ),
                   ),
-                ),
-              );
-              viewport = ColoredBox(
-                color: widget.paperColor,
-                child: Padding(padding: padding, child: viewport),
-              );
+                );
+              }
+
+              Widget viewport = pageViewport(right: false);
+              if (_doublePage) {
+                viewport = Row(
+                  children: [
+                    Expanded(child: viewport),
+                    Expanded(child: pageViewport(right: true)),
+                  ],
+                );
+                WidgetsBinding.instance.addPostFrameCallback((_) {
+                  if (!mounted ||
+                      !_rightScroll.hasClients ||
+                      _page + 1 >= _breaks.length - 1) {
+                    return;
+                  }
+                  final offset = _breaks[_page + 1].clamp(
+                    0.0,
+                    _rightScroll.position.maxScrollExtent,
+                  );
+                  if (_rightScroll.offset != offset) {
+                    _rightScroll.jumpTo(offset);
+                  }
+                });
+              }
               if (_paged) {
                 {
                   viewport = PageCurlViewport(

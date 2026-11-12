@@ -7,6 +7,7 @@ enum PdfReaderBackground { gray, black, sepia }
 class PdfReadingPreferences {
   const PdfReadingPreferences({
     this.fit = PdfPageFit.page,
+    this.doublePage = false,
     this.direction = PdfScrollDirection.vertical,
     this.background = PdfReaderBackground.gray,
     this.pageGap = 8,
@@ -17,11 +18,13 @@ class PdfReadingPreferences {
   final PdfPageFit fit;
   final PdfScrollDirection direction;
   final PdfReaderBackground background;
+  final bool doublePage;
   final double pageGap;
   final bool pageShadow;
   final bool invertColors;
 
   PdfReadingPreferences copyWith({
+    bool? doublePage,
     PdfPageFit? fit,
     PdfScrollDirection? direction,
     PdfReaderBackground? background,
@@ -29,6 +32,7 @@ class PdfReadingPreferences {
     bool? pageShadow,
     bool? invertColors,
   }) => PdfReadingPreferences(
+    doublePage: doublePage ?? this.doublePage,
     fit: fit ?? this.fit,
     direction: direction ?? this.direction,
     background: background ?? this.background,

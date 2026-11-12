@@ -15,6 +15,7 @@ void main() {
       expect(preferences.direction, PdfScrollDirection.vertical);
       expect(preferences.pageGap, 8);
       expect(preferences.invertColors, isFalse);
+      expect(preferences.doublePage, isFalse);
     },
   );
 
@@ -32,6 +33,7 @@ void main() {
           pageGap: 24,
           pageShadow: false,
           invertColors: true,
+          doublePage: true,
         ),
       );
       final preferences = await repository.load();
@@ -41,6 +43,7 @@ void main() {
       expect(preferences.pageGap, 24);
       expect(preferences.pageShadow, isFalse);
       expect(preferences.invertColors, isTrue);
+      expect(preferences.doublePage, isTrue);
       expect(
         (await SharedPreferences.getInstance()).getString('comic-reading-mode'),
         'rightToLeft',

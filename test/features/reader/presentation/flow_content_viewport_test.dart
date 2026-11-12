@@ -1,6 +1,7 @@
 import 'dart:ui' as ui;
 
 import 'package:fbooks/features/reader/presentation/page_curl/curl_painter.dart';
+import 'package:fbooks/features/reader/presentation/page_curl/page_curl_viewport.dart';
 import 'package:fbooks/domain/reading/flow_document.dart';
 import 'package:fbooks/domain/reading/reading_locator.dart';
 import 'package:fbooks/domain/reading/text_reading_preferences.dart';
@@ -13,6 +14,167 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:fbooks/l10n/app_localizations.dart';
 
 void main() {
+  testWidgets(
+    'double pages render adjacent content, capture four faces and turn by two',
+    (tester) async {
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetDevicePixelRatio);
+      FlowPagination? pagination;
+      final positions = <TextOffsetLocator>[];
+      const colors = [
+        Colors.red,
+        Colors.blue,
+        Colors.green,
+        Colors.amber,
+        Colors.purple,
+      ];
+      await tester.pumpWidget(
+        MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: Align(
+            alignment: Alignment.topLeft,
+            child: SizedBox(
+              width: 600,
+              height: 300,
+              child: FlowContentViewport(
+                position: const TextOffsetLocator(chapterIndex: 0, offset: 0),
+                mode: TextReadingMode.paged,
+                doublePage: true,
+                onPositionChanged: positions.add,
+                onPaginationChanged: (value) => pagination = value,
+                controlsBuilder: (_, _) => const SizedBox.shrink(),
+                child: Column(
+                  children: [
+                    for (final color in colors)
+                      SizedBox(
+                        height: 300,
+                        child: ColoredBox(
+                          color: color,
+                          child: const SizedBox.expand(),
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      final right = find.byKey(const Key('flow-content-right-page'));
+      expect(tester.getSize(right).width, 300);
+      expect(
+        tester.widget<SingleChildScrollView>(right).controller!.offset,
+        300,
+      );
+      expect(pagination!.pageCount, 5);
+      final curl = tester.widget<PageCurlViewport>(
+        find.byType(PageCurlViewport),
+      );
+      final pages = await curl.prepareTurn(1);
+      expect(pages!.spread, isTrue);
+      expect(pages.images, hasLength(4));
+      for (var index = 0; index < 4; index++) {
+        final image = pages.images[index];
+        expect((image.width, image.height), (300, 300));
+        final data = await tester.runAsync(
+          () => image.toByteData(format: ui.ImageByteFormat.rawRgba),
+        );
+        final color = colors[index];
+        expect(data!.buffer.asUint8List().sublist(0, 4), [
+          (color.r * 255).round(),
+          (color.g * 255).round(),
+          (color.b * 255).round(),
+          255,
+        ]);
+      }
+      pages.dispose();
+      pagination!.onNextPage();
+      await tester.pumpAndSettle();
+      expect(pagination!.pageIndex, 2);
+      expect(
+        tester.widget<SingleChildScrollView>(right).controller!.offset,
+        900,
+      );
+      expect(positions.last.offset, 600);
+      pagination!.onNextPage();
+      await tester.pumpAndSettle();
+      expect(pagination!.pageIndex, 4);
+      expect(pagination!.canGoForward, isFalse);
+      expect(right, findsNothing);
+      pagination!.onPreviousPage();
+      await tester.pumpAndSettle();
+      expect(pagination!.pageIndex, 2);
+      pagination!.onPageSelected(3);
+      await tester.pumpAndSettle();
+      expect(pagination!.pageIndex, 2);
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets(
+    'previous chapter snapshots include both pages of its final spread',
+    (tester) async {
+      final controller = FlowPageSnapshotController();
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Align(
+            alignment: Alignment.topLeft,
+            child: SizedBox(
+              width: 600,
+              height: 300,
+              child: FlowContentViewport(
+                snapshotController: controller,
+                previewOnly: true,
+                position: const TextOffsetLocator(chapterIndex: 0, offset: 0),
+                mode: TextReadingMode.paged,
+                doublePage: true,
+                onPositionChanged: (_) {},
+                controlsBuilder: (_, _) => const SizedBox.shrink(),
+                child: Column(
+                  children: [
+                    for (final color in [
+                      Colors.red,
+                      Colors.blue,
+                      Colors.green,
+                      Colors.amber,
+                    ])
+                      SizedBox(
+                        height: 300,
+                        child: ColoredBox(
+                          color: color,
+                          child: const SizedBox.expand(),
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      final pending = controller.captureBoundary(fromEnd: true);
+      await tester.pump();
+      await tester.pumpAndSettle();
+      final image = await pending;
+      final data = await tester.runAsync(
+        () => image!.toByteData(format: ui.ImageByteFormat.rawRgba),
+      );
+      final bytes = data!.buffer.asUint8List();
+      expect(bytes.sublist(0, 4), [76, 175, 80, 255]);
+      expect(bytes.sublist(image!.width * 2, image.width * 2 + 4), [
+        255,
+        193,
+        7,
+        255,
+      ]);
+      image.dispose();
+      expect(tester.takeException(), isNull);
+    },
+  );
+
   testWidgets('direct navigation during release invalidates the old commit', (
     tester,
   ) async {
@@ -155,7 +317,7 @@ void main() {
                 chapterIndex: 0,
                 offset: 0,
               ),
-              preferences: TextReadingPreferences.defaults,
+              preferences: const TextReadingPreferences(doublePage: true),
               onPositionChanged: positions.add,
               onChapterSelected: (_) {},
               onNextChapter: () => commits++,
@@ -355,6 +517,47 @@ void main() {
         },
       );
     }
+  }
+
+  for (final width in [390.0, 800.0, 1200.0]) {
+    testWidgets('EPUB double pages reflow and preserve the anchor at $width', (
+      tester,
+    ) async {
+      await tester.binding.setSurfaceSize(Size(width, 700));
+      addTearDown(() => tester.binding.setSurfaceSize(null));
+      await tester.pumpWidget(reader(html: true));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byTooltip('Next page'));
+      await tester.pumpAndSettle();
+      final anchor = saved!;
+      await tester.pumpWidget(
+        reader(
+          html: true,
+          preferences: const TextReadingPreferences(doublePage: true),
+        ),
+      );
+      await tester.pumpAndSettle();
+      final right = find.byKey(const Key('flow-content-right-page'));
+      expect(tester.getSize(right).width, width / 2 - 48);
+      expect(saved!.paragraphIndex, anchor.paragraphIndex);
+      expect(saved!.characterOffset, anchor.characterOffset);
+      final position = saved!;
+      await tester.pumpWidget(const SizedBox());
+      await tester.pumpWidget(
+        reader(
+          html: true,
+          position: position,
+          preferences: const TextReadingPreferences(doublePage: true),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(saved!.paragraphIndex, position.paragraphIndex);
+      expect(saved!.characterOffset, position.characterOffset);
+      await tester.tap(find.byTooltip('Next page'));
+      await tester.pumpAndSettle();
+      expect(saved!.offset, greaterThan(position.offset));
+      expect(tester.takeException(), isNull);
+    });
   }
 
   testWidgets('reflows, switches modes and restores a text anchor', (

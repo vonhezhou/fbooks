@@ -1071,31 +1071,58 @@ class AppLocalizationsEn extends AppLocalizations {
   String get unknownAuthor => 'Unknown author';
 
   @override
-  String get viewLocalLibrary => 'View local books';
+  String get comicLeftToRight => 'Left to right';
 
+  @override
+  String get comicRightToLeft => 'Right to left';
+
+  @override
+  String get comicVerticalScroll => 'Vertical scroll';
+
+  @override
+  String get comicDoublePageHorizontalOnly =>
+      'Available in horizontal reading modes.';
+
+  @override
+  String get comicArchiveFileNameEncoding => 'Archive file name encoding';
+
+  @override
+  String get comicEncodingAutomatic => 'Automatic';
+
+  @override
+  String get comicEncodingEucKrUnavailable => 'EUC-KR (unavailable)';
+
+  @override
+  String get comicEncodingCp737Greek => 'CP737 (Greek)';
+
+  @override
+  String get showTimeInFullscreen => 'Show time in fullscreen';
+
+  @override
+  String get viewLocalLibrary => 'View local books';
 
   @override
   String get catalogListLoadFailed => 'Unable to load configured catalogs.';
 
-
   @override
   String get catalogSaveFailed => 'Unable to update the catalog. Please retry.';
-
 
   @override
   String get catalogCredentialsLoadFailed =>
       'Unable to load credentials. Retry before editing.';
 
-
   @override
   String get catalogAlreadyExists =>
       'This catalog is already configured. Edit the existing entry.';
 
-
   @override
   String get catalogConnectionSucceeded => 'Connection succeeded';
 
-
   @override
   String get testCatalogConnection => 'Test connection';
+
+  @override
+  String currentReadingPosition(String position) {
+    return 'Current position · $position';
+  }
 }

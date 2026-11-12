@@ -16,10 +16,209 @@ import 'package:fbooks/features/reader/presentation/flow_reader_page.dart';
 import 'package:fbooks/features/reader/presentation/reader_chrome.dart';
 import 'package:fbooks/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/gestures.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+  for (final size in [
+    const Size(390, 844),
+    const Size(800, 1000),
+    const Size(1200, 820),
+  ]) {
+    testWidgets(
+      'text outline reveals the restored chapter and updates after selection at $size',
+      (tester) async {
+        await _setWindowSize(tester, size);
+        final progress = _ReadingProgressRepository(
+          pending: Future.value(
+            ReadingProgress(
+              publicationId: _publicationId,
+              locator: const TextOffsetLocator(chapterIndex: 180, offset: 0),
+              updatedAt: DateTime(2026),
+            ),
+          ),
+        );
+        await tester.pumpWidget(
+          _readerApp(
+            FlowDocument(
+              publicationId: _publicationId,
+              chapters: [
+                for (var index = 0; index < 200; index++)
+                  FlowChapter(
+                    index: index,
+                    title: 'Chapter ${index + 1}',
+                    text: 'Body ${index + 1}',
+                  ),
+              ],
+            ),
+            progressRepository: progress,
+          ),
+        );
+        await tester.pumpAndSettle();
+        await _showReaderControls(tester);
+        await tester.tap(find.byTooltip('Table of contents'));
+        await tester.pumpAndSettle();
+        final current = find.byKey(const Key('text-reader-toc-180'));
+        expect(current.hitTestable(), findsOneWidget);
+        expect(tester.widget<ListTile>(current).selected, isTrue);
+        expect(
+          find.text('Current position · Chapter 181 of 200'),
+          findsOneWidget,
+        );
+        await tester.tap(find.byKey(const Key('text-reader-toc-181')));
+        await tester.pumpAndSettle();
+        await tester.tap(find.byTooltip('Table of contents'));
+        await tester.pumpAndSettle();
+        expect(
+          tester
+              .widget<ListTile>(find.byKey(const Key('text-reader-toc-181')))
+              .selected,
+          isTrue,
+        );
+        expect(
+          find.text('Current position · Chapter 182 of 200'),
+          findsOneWidget,
+        );
+        expect(tester.takeException(), isNull);
+        await tester.pumpWidget(const SizedBox());
+      },
+    );
+  }
+
+  testWidgets('sparse outline marks the entry containing the current chapter', (
+    tester,
+  ) async {
+    final progress = _ReadingProgressRepository(
+      pending: Future.value(
+        ReadingProgress(
+          publicationId: _publicationId,
+          locator: const TextOffsetLocator(chapterIndex: 2, offset: 0),
+          updatedAt: DateTime(2026),
+        ),
+      ),
+    );
+    await tester.pumpWidget(
+      _readerApp(
+        FlowDocument(
+          publicationId: _publicationId,
+          chapters: [
+            for (var index = 0; index < 5; index++)
+              FlowChapter(
+                index: index,
+                title: 'Chapter $index',
+                text: 'Body $index',
+              ),
+          ],
+          tableOfContents: const [
+            FlowTableOfContentsEntry(title: 'Part one', chapterIndex: 0),
+            FlowTableOfContentsEntry(title: 'Part two', chapterIndex: 3),
+          ],
+        ),
+        progressRepository: progress,
+      ),
+    );
+    await tester.pumpAndSettle();
+    await _showReaderControls(tester);
+    await tester.tap(find.byTooltip('Table of contents'));
+    await tester.pumpAndSettle();
+    expect(
+      tester
+          .widget<ListTile>(find.byKey(const Key('text-reader-toc-0')))
+          .selected,
+      isTrue,
+    );
+    expect(
+      tester
+          .widget<ListTile>(find.byKey(const Key('text-reader-toc-1')))
+          .selected,
+      isFalse,
+    );
+    expect(find.text('Current position · Chapter 3 of 5'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  for (final preferences in [
+    const TextReadingPreferences(),
+    const TextReadingPreferences(doublePage: true),
+    const TextReadingPreferences(mode: TextReadingMode.scroll),
+  ]) {
+    testWidgets(
+      'text side taps navigate ${preferences.mode} doublePage=${preferences.doublePage}',
+      (tester) async {
+        await _setWindowSize(tester, const Size(800, 1000));
+        final progress = _ReadingProgressRepository();
+        await tester.pumpWidget(
+          _readerApp(
+            FlowDocument(
+              publicationId: _publicationId,
+              chapters: [
+                FlowChapter(
+                  index: 0,
+                  title: 'Long chapter',
+                  text: List.filled(
+                    100,
+                    'Read the next line and keep the text anchor.\n',
+                  ).join(),
+                ),
+              ],
+            ),
+            preferences: preferences,
+            progressRepository: progress,
+          ),
+        );
+        await tester.pumpAndSettle();
+        if (preferences.mode == TextReadingMode.scroll) {
+          await tester.drag(
+            find.byKey(const Key('flow-content-scroll')),
+            const Offset(0, -150),
+          );
+          await tester.pumpAndSettle();
+          await tester.tapAt(const Offset(100, 400));
+          await tester.pump(kDoubleTapTimeout);
+          await tester.pumpAndSettle();
+          await tester.pump(const Duration(milliseconds: 500));
+          expect((progress.saved!.locator as TextOffsetLocator).offset, 0);
+        }
+        await tester.tapAt(const Offset(700, 400));
+        await tester.pump(kDoubleTapTimeout);
+        await tester.pumpAndSettle();
+        await tester.pump(const Duration(milliseconds: 500));
+        expect(
+          (progress.saved!.locator as TextOffsetLocator).offset,
+          greaterThan(0),
+        );
+        expect(
+          tester
+              .widget<AnimatedOpacity>(
+                find.byKey(const Key('text-reader-toolbar-visibility')),
+              )
+              .opacity,
+          0,
+        );
+        await tester.tapAt(const Offset(100, 400));
+        await tester.pump(kDoubleTapTimeout);
+        await tester.pumpAndSettle();
+        await tester.pump(const Duration(milliseconds: 500));
+        expect((progress.saved!.locator as TextOffsetLocator).offset, 0);
+        await tester.tapAt(const Offset(400, 400));
+        await tester.pump(kDoubleTapTimeout);
+        await tester.pumpAndSettle();
+        expect(
+          tester
+              .widget<AnimatedOpacity>(
+                find.byKey(const Key('text-reader-toolbar-visibility')),
+              )
+              .opacity,
+          1,
+        );
+        expect(tester.takeException(), isNull);
+        await tester.pumpWidget(const SizedBox());
+      },
+    );
+  }
+
   testWidgets(
     'book page input jumps across unloaded chapters and signals the end',
     (tester) async {
@@ -55,7 +254,8 @@ void main() {
       var navigation = tester.widget<ReaderPageNavigation>(
         find.byType(ReaderPageNavigation),
       );
-      expect(navigation.estimated, isTrue);
+      expect(find.textContaining('≈'), findsNothing);
+      expect(find.textContaining('about'), findsNothing);
       final input = find.byKey(const Key('reader-page-input'));
       await tester.enterText(input, navigation.pageCount.toString());
       await tester.testTextInput.receiveAction(TextInputAction.done);
@@ -112,12 +312,14 @@ void main() {
         final stage = find.byKey(const Key('text-reader-stage-gesture'));
         expect(tester.getSize(stage), size);
         await tester.tapAt(tester.getCenter(stage));
+        await tester.pump(kDoubleTapTimeout);
         await tester.pumpAndSettle();
         expect(
           find.byTooltip('Reading settings').hitTestable(),
           findsOneWidget,
         );
         await tester.tapAt(tester.getCenter(stage));
+        await tester.pump(kDoubleTapTimeout);
         await tester.pumpAndSettle();
         expect(find.byTooltip('Reading settings').hitTestable(), findsNothing);
         expect(tester.getSize(stage), size);
@@ -770,6 +972,106 @@ void main() {
     );
   }
 
+  for (final size in [
+    const Size(390, 844),
+    const Size(800, 1000),
+    const Size(1200, 820),
+  ]) {
+    testWidgets(
+      'text settings persist double pages and keep the choice across modes at $size',
+      (tester) async {
+        await _setWindowSize(tester, size);
+        final preferences = _TextReadingPreferencesRepository(
+          TextReadingPreferences.defaults,
+        );
+        await tester.pumpWidget(
+          _readerApp(
+            _documentWithTableOfContents,
+            preferencesRepository: preferences,
+          ),
+        );
+        await tester.pumpAndSettle();
+        await _showReaderControls(tester);
+        await tester.tap(find.byTooltip('Reading settings').hitTestable());
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('Double page'));
+        await tester.pumpAndSettle();
+        expect(preferences.preferences.doublePage, isTrue);
+        await tester.tap(find.byType(DropdownButtonFormField<TextReadingMode>));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('Continuous scroll').last);
+        await tester.pumpAndSettle();
+        final layout = tester.widget<SegmentedButton<bool>>(
+          find.byKey(const Key('text-reading-page-layout')),
+        );
+        expect(layout.onSelectionChanged, isNull);
+        expect(preferences.preferences.doublePage, isTrue);
+        await tester.tap(find.byType(DropdownButtonFormField<TextReadingMode>));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('Horizontal pages').last);
+        await tester.pumpAndSettle();
+        expect(
+          tester
+              .widget<SegmentedButton<bool>>(
+                find.byKey(const Key('text-reading-page-layout')),
+              )
+              .selected,
+          {true},
+        );
+        await tester.tap(find.byTooltip('Close settings'));
+        await tester.pumpAndSettle();
+        await tester.tap(find.byTooltip('Reading settings').hitTestable());
+        await tester.pumpAndSettle();
+        expect(
+          tester
+              .widget<SegmentedButton<bool>>(
+                find.byKey(const Key('text-reading-page-layout')),
+              )
+              .selected,
+          {true},
+        );
+        expect(tester.takeException(), isNull);
+        await tester.pumpWidget(const SizedBox());
+      },
+    );
+  }
+
+  testWidgets(
+    'failed text layout saves restore the previous choice and allow retry',
+    (tester) async {
+      final preferences = _TextReadingPreferencesRepository(
+        TextReadingPreferences.defaults,
+      )..fail = true;
+      await tester.pumpWidget(
+        _readerApp(
+          _documentWithTableOfContents,
+          preferencesRepository: preferences,
+        ),
+      );
+      await tester.pumpAndSettle();
+      await _showReaderControls(tester);
+      await tester.tap(find.byTooltip('Reading settings').hitTestable());
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Double page'));
+      await tester.pumpAndSettle();
+      expect(preferences.preferences.doublePage, isFalse);
+      expect(
+        tester
+            .widget<SegmentedButton<bool>>(
+              find.byKey(const Key('text-reading-page-layout')),
+            )
+            .selected,
+        {false},
+      );
+      preferences.fail = false;
+      await tester.tap(find.text('Double page'));
+      await tester.pumpAndSettle();
+      expect(preferences.preferences.doublePage, isTrue);
+      expect(tester.takeException(), isNull);
+      await tester.pumpWidget(const SizedBox());
+    },
+  );
+
   testWidgets(
     'settings switch to continuous reading without discarding the text anchor',
     (tester) async {
@@ -1004,12 +1306,14 @@ class _TextReadingPreferencesRepository
   _TextReadingPreferencesRepository(this.preferences);
 
   TextReadingPreferences preferences;
+  bool fail = false;
 
   @override
   Future<TextReadingPreferences> load() async => preferences;
 
   @override
   Future<void> save(TextReadingPreferences preferences) async {
+    if (fail) throw StateError('Preferences unavailable');
     this.preferences = preferences;
   }
 }
@@ -1019,6 +1323,7 @@ Future<void> _showReaderControls(WidgetTester tester) async {
     await tester.tapAt(
       tester.getCenter(find.byKey(const Key('text-reader-stage-gesture'))),
     );
+    await tester.pump(kDoubleTapTimeout);
     await tester.pumpAndSettle();
   }
 }

@@ -24,6 +24,7 @@ class ReaderAppearanceOption extends StatelessWidget {
     child: OutlinedButton(
       onPressed: onPressed,
       style: OutlinedButton.styleFrom(
+        padding: const EdgeInsets.symmetric(horizontal: 8),
         backgroundColor: backgroundColor,
         foregroundColor: foregroundColor,
         side: BorderSide(
@@ -43,7 +44,7 @@ class ReaderAppearanceOption extends StatelessWidget {
               child: Text('Aa', style: TextStyle(fontSize: 24)),
             ),
             const SizedBox(height: 4),
-            Text(label),
+            Text(label, textAlign: TextAlign.center),
           ],
         ),
       ),

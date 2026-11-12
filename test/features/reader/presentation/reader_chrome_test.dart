@@ -1,12 +1,218 @@
 import 'package:fbooks/app/providers.dart';
+import 'package:fbooks/domain/reading/reader_display_preferences.dart';
 import 'package:fbooks/app/window/window_controller.dart';
 import 'package:fbooks/features/reader/presentation/reader_chrome.dart';
 import 'package:fbooks/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/gestures.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+  for (final width in [390.0, 800.0, 1200.0]) {
+    for (final rtl in [false, true]) {
+      testWidgets(
+        'three tap zones map physical sides with rtl=$rtl at $width',
+        (tester) async {
+          await tester.binding.setSurfaceSize(Size(width, 844));
+          addTearDown(() => tester.binding.setSurfaceSize(null));
+          var previous = 0, next = 0, toggles = 0;
+          await tester.pumpWidget(
+            MaterialApp(
+              home: ReaderTapRegion(
+                rightToLeft: rtl,
+                onTap: () => toggles++,
+                onPrevious: () => previous++,
+                onNext: () => next++,
+                child: const SizedBox.expand(),
+              ),
+            ),
+          );
+          await tester.tapAt(Offset(width / 6, 300));
+          await tester.pump(kDoubleTapTimeout);
+          expect(previous, rtl ? 0 : 1);
+          expect(next, rtl ? 1 : 0);
+          expect(toggles, 0);
+          await tester.tapAt(Offset(width / 2, 300));
+          await tester.pump(kDoubleTapTimeout);
+          expect(toggles, 1);
+          await tester.tapAt(Offset(width * 5 / 6, 300));
+          await tester.pump(kDoubleTapTimeout);
+          expect(previous, 1);
+          expect(next, 1);
+          expect(toggles, 1);
+        },
+      );
+    }
+  }
+
+  for (final width in [390.0, 800.0, 1200.0]) {
+    testWidgets(
+      'clock footer stays clear of content and preserves its size at $width',
+      (tester) async {
+        await tester.binding.setSurfaceSize(Size(width, 844));
+        addTearDown(() => tester.binding.setSurfaceSize(null));
+        final repository = _DisplayPreferencesRepository()
+          ..preferences = const ReaderDisplayPreferences(
+            showTimeInFullscreen: true,
+          );
+        var controlsVisible = false;
+        late StateSetter update;
+        const contentKey = Key('clock-inset-content');
+        await tester.pumpWidget(
+          ProviderScope(
+            overrides: [
+              readerDisplayPreferencesRepositoryProvider.overrideWithValue(
+                repository,
+              ),
+            ],
+            child: MaterialApp(
+              home: MediaQuery(
+                data: MediaQueryData(
+                  size: Size(width, 844),
+                  padding: const EdgeInsets.only(bottom: 34),
+                  textScaler: const TextScaler.linear(2),
+                ),
+                child: StatefulBuilder(
+                  builder: (context, setState) {
+                    update = setState;
+                    return Scaffold(
+                      body: Stack(
+                        fit: StackFit.expand,
+                        children: [
+                          const Positioned.fill(
+                            child: ReaderClockContentInset(
+                              child: ColoredBox(
+                                key: contentKey,
+                                color: Colors.white,
+                              ),
+                            ),
+                          ),
+                          ReaderFullscreenClock(
+                            controlsVisible: controlsVisible,
+                          ),
+                        ],
+                      ),
+                    );
+                  },
+                ),
+              ),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+        final bounds = tester.getRect(find.byKey(contentKey));
+        final clock = tester.getRect(
+          find.byKey(const Key('reader-fullscreen-clock')),
+        );
+        expect(bounds.bottom, lessThan(clock.top));
+        update(() => controlsVisible = true);
+        await tester.pumpAndSettle();
+        expect(tester.getRect(find.byKey(contentKey)), bounds);
+        expect(find.byKey(const Key('reader-fullscreen-clock')), findsNothing);
+        await tester.pumpWidget(const SizedBox());
+        expect(tester.takeException(), isNull);
+      },
+    );
+  }
+
+  testWidgets('body links consume a side tap before region navigation', (
+    tester,
+  ) async {
+    var turns = 0, links = 0;
+    await tester.pumpWidget(
+      MaterialApp(
+        home: ReaderTapRegion(
+          onTap: () {},
+          onNext: () => turns++,
+          onPrevious: () => turns++,
+          child: Builder(
+            builder: (context) => GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: () {
+                ReaderTapRegion.consumeTap(context);
+                links++;
+              },
+              child: const SizedBox.expand(),
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.tapAt(const Offset(100, 300));
+    await tester.pump(kDoubleTapTimeout);
+    expect(links, 1);
+    expect(turns, 0);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets(
+    'clock setting controls hidden-toolbar and desktop fullscreen displays and retries failed saves',
+    (tester) async {
+      final repository = _DisplayPreferencesRepository();
+      final window = _WindowController();
+      addTearDown(window.dispose);
+      var controlsVisible = false;
+      late StateSetter update;
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            readerDisplayPreferencesRepositoryProvider.overrideWithValue(
+              repository,
+            ),
+            appWindowControllerProvider.overrideWithValue(window),
+          ],
+          child: MaterialApp(
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            home: StatefulBuilder(
+              builder: (context, setState) {
+                update = setState;
+                return Scaffold(
+                  body: Stack(
+                    children: [
+                      ReaderFullscreenClock(controlsVisible: controlsVisible),
+                      const Align(
+                        alignment: Alignment.topLeft,
+                        child: ReaderTimeSetting(),
+                      ),
+                    ],
+                  ),
+                );
+              },
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      final clock = find.byKey(const Key('reader-fullscreen-clock'));
+      final setting = find.byKey(const Key('reader-show-time-setting'));
+      expect(clock, findsNothing);
+      repository.fail = true;
+      await tester.tap(setting);
+      await tester.pumpAndSettle();
+      expect(tester.widget<SwitchListTile>(setting).value, isFalse);
+      expect(clock, findsNothing);
+      repository.fail = false;
+      await tester.tap(setting);
+      await tester.pumpAndSettle();
+      expect(repository.preferences.showTimeInFullscreen, isTrue);
+      expect(clock, findsOneWidget);
+      update(() => controlsVisible = true);
+      await tester.pumpAndSettle();
+      expect(clock, findsNothing);
+      await window.setFullScreen(true);
+      await tester.pumpAndSettle();
+      expect(clock, findsOneWidget);
+      await tester.tap(setting);
+      await tester.pumpAndSettle();
+      expect(clock, findsNothing);
+      expect(repository.preferences.showTimeInFullscreen, isFalse);
+      await tester.pumpWidget(const SizedBox());
+      expect(tester.takeException(), isNull);
+    },
+  );
+
   testWidgets(
     'shared reader overlays absorb taps and release focus when hidden',
     (tester) async {
@@ -53,6 +259,7 @@ void main() {
       );
       expect(find.byType(TextField).hitTestable(), findsNothing);
       await tester.tapAt(const Offset(300, 300));
+      await tester.pump(kDoubleTapTimeout);
       await tester.pumpAndSettle();
       expect(find.byType(TextField).hitTestable(), findsOneWidget);
       final opacity = tester.widget<AnimatedOpacity>(
@@ -68,6 +275,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(focus.hasFocus, isTrue);
       await tester.tapAt(const Offset(300, 300));
+      await tester.pump(kDoubleTapTimeout);
       await tester.pumpAndSettle();
       expect(visible, isFalse);
       expect(focus.hasFocus, isFalse);
@@ -93,17 +301,18 @@ void main() {
           ),
         ),
       );
-      await tester.tapAt(const Offset(100, 100));
+      await tester.tapAt(const Offset(400, 300));
+      await tester.pump(kDoubleTapTimeout);
       expect(taps, 1);
       expect(childTaps, 1);
-      await tester.dragFrom(const Offset(100, 100), const Offset(100, 0));
+      await tester.dragFrom(const Offset(400, 300), const Offset(100, 0));
       expect(taps, 1);
-      final hold = await tester.startGesture(const Offset(100, 100));
+      final hold = await tester.startGesture(const Offset(400, 300));
       await tester.pump(const Duration(milliseconds: 500));
       await hold.up(timeStamp: const Duration(milliseconds: 500));
       expect(taps, 1);
       final first = await tester.startGesture(
-        const Offset(100, 100),
+        const Offset(400, 300),
         pointer: 1,
       );
       final second = await tester.startGesture(
@@ -118,7 +327,53 @@ void main() {
       await second.up();
       await first.up();
       expect(taps, 1);
-      await tester.tapAt(const Offset(100, 100));
+      await tester.tapAt(const Offset(400, 300));
+      await tester.pump(kDoubleTapTimeout);
+      expect(taps, 2);
+    },
+  );
+
+  testWidgets(
+    'double tap keeps single taps distinct and filters long presses and multiple pointers',
+    (tester) async {
+      var taps = 0;
+      var doubleTaps = 0;
+      await tester.pumpWidget(
+        MaterialApp(
+          home: ReaderTapRegion(
+            onTap: () => taps++,
+            onDoubleTap: () => doubleTaps++,
+            child: const SizedBox.expand(),
+          ),
+        ),
+      );
+      const point = Offset(400, 300);
+      await tester.tapAt(point);
+      await tester.pump(kDoubleTapTimeout);
+      expect(taps, 1);
+      await tester.tapAt(point);
+      await tester.pump(const Duration(milliseconds: 100));
+      await tester.tapAt(point);
+      await tester.pump(kDoubleTapTimeout);
+      expect(taps, 1);
+      expect(doubleTaps, 1);
+      final hold = await tester.startGesture(point);
+      await tester.pump(const Duration(milliseconds: 400));
+      await hold.up(timeStamp: const Duration(milliseconds: 400));
+      await tester.pump(kDoubleTapTimeout);
+      expect(taps, 1);
+      final first = await tester.startGesture(point, pointer: 1);
+      final second = await tester.startGesture(
+        point + const Offset(100, 0),
+        pointer: 2,
+      );
+      await second.up();
+      await first.up();
+      await tester.pump(kDoubleTapTimeout);
+      expect(taps, 1);
+      expect(doubleTaps, 1);
+      await tester.tapAt(point);
+      await tester.pump(kDoubleTapTimeout);
       expect(taps, 2);
     },
   );
@@ -294,5 +549,18 @@ class _WindowController extends NoopWindowController {
     fullScreenRequests.add(value);
     _fullScreen = value;
     notifyListeners();
+  }
+}
+
+class _DisplayPreferencesRepository
+    implements ReaderDisplayPreferencesRepository {
+  var preferences = const ReaderDisplayPreferences();
+  bool fail = false;
+  @override
+  Future<ReaderDisplayPreferences> load() async => preferences;
+  @override
+  Future<void> save(ReaderDisplayPreferences value) async {
+    if (fail) throw StateError('Preferences unavailable');
+    preferences = value;
   }
 }

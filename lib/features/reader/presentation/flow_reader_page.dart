@@ -111,7 +111,8 @@ class _FlowReaderFrame extends StatelessWidget {
     backgroundColor: _backgroundColor(appearance),
     body: Stack(
       children: [
-        Positioned.fill(child: child),
+        Positioned.fill(child: ReaderClockContentInset(child: child)),
+        ReaderFullscreenClock(controlsVisible: controlsVisible),
         Align(
           alignment: Alignment.topCenter,
           child: ReaderControlsVisibility(
@@ -181,10 +182,20 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager> {
     final size = MediaQuery.sizeOf(context);
     final scale = MediaQuery.textScalerOf(context);
     final preferences = widget.preferences;
+    final showTime =
+        ref
+            .watch(readerDisplayPreferencesProvider)
+            .asData
+            ?.value
+            .showTimeInFullscreen ??
+        false;
+    final clockInset = showTime ? readerClockBottomInset(context) : 0.0;
     final key = (
+      clockInset,
       size,
       scale,
       preferences.fontSize,
+      preferences.usesDoublePage,
       preferences.lineHeight,
       preferences.horizontalPadding,
       preferences.appearance,
@@ -196,8 +207,9 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager> {
     _pagination.value = null;
     _pendingPage = null;
     final fontSize = scale.scale(preferences.fontSize);
-    final width = math.max(1.0, size.width - 2 * preferences.horizontalPadding);
-    final height = math.max(1.0, size.height - 24);
+    final pageWidth = size.width / (preferences.usesDoublePage ? 2 : 1);
+    final width = math.max(1.0, pageWidth - 2 * preferences.horizontalPadding);
+    final height = math.max(1.0, size.height - 24 - clockInset);
     _pageIndex =
         _pageIndexes.remove(key) ??
         FlowPageIndex(
@@ -327,11 +339,6 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager> {
                     : _bookPagination(pagination);
                 final pageLabel = book == null
                     ? ''
-                    : _pageIndex.isEstimated
-                    ? l10n.estimatedPageProgress(
-                        book.pageIndex + 1,
-                        book.pageCount,
-                      )
                     : l10n.pageProgress(book.pageIndex + 1, book.pageCount);
                 return Text(
                   !widget.desktop ||
@@ -385,6 +392,14 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager> {
           child: ReaderTapRegion(
             key: const Key('text-reader-stage-gesture'),
             onTap: () => setState(() => _controlsVisible = !_controlsVisible),
+            onPrevious: () {
+              final pagination = _pagination.value;
+              if (pagination?.canGoBack == true) pagination!.onPreviousPage();
+            },
+            onNext: () {
+              final pagination = _pagination.value;
+              if (pagination?.canGoForward == true) pagination!.onNextPage();
+            },
             child: Stack(
               fit: StackFit.expand,
               children: [
@@ -466,7 +481,6 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager> {
                 pagination: widget.preferences.mode == TextReadingMode.paged
                     ? (pagination == null ? null : _bookPagination(pagination))
                     : null,
-                estimated: _pageIndex.isEstimated,
                 paged: widget.preferences.mode == TextReadingMode.paged,
                 currentChapter: _currentChapter,
                 chapterCount: chapterCount,
@@ -558,7 +572,6 @@ class _FlowReaderControls extends StatelessWidget {
     super.key,
     required this.pagination,
     required this.paged,
-    this.estimated = false,
     required this.currentChapter,
     required this.chapterCount,
     required this.onChapterSelected,
@@ -566,7 +579,6 @@ class _FlowReaderControls extends StatelessWidget {
 
   final FlowPagination? pagination;
   final bool paged;
-  final bool estimated;
   final int currentChapter;
   final int chapterCount;
   final ValueChanged<int> onChapterSelected;
@@ -585,7 +597,6 @@ class _FlowReaderControls extends StatelessWidget {
         child: ReaderPageNavigation(
           currentPage: pagination == null ? 1 : pagination.pageIndex + 1,
           pageCount: pagination?.pageCount ?? 1,
-          estimated: estimated,
           onPrevious: pagination?.canGoBack == true
               ? pagination!.onPreviousPage
               : null,
@@ -645,32 +656,40 @@ Future<void> _showTableOfContents(
   ValueChanged<int> onSelected, {
   required int currentChapter,
   required int chapterCount,
-}) => showReaderPanel(
-  context,
-  panel: ReaderPanel.contents,
-  desktopKey: const Key('text-reader-desktop-table-of-contents'),
-  child: ReaderContentsPanel(
-    key: const Key('text-reader-table-of-contents-surface'),
-    itemCount: entries.length,
-    itemBuilder: (context, index) {
-      final entry = entries[index];
-      return ListTile(
-        key: Key('text-reader-toc-$index'),
-        selected: entry.chapterIndex == currentChapter,
-        title: Text(entry.title),
-        trailing: Tooltip(
-          message: AppLocalizations.of(context)
-              .chapterProgress(entry.chapterIndex + 1, chapterCount),
-          child: Text('${entry.chapterIndex + 1}'),
-        ),
-        onTap: () {
-          Navigator.of(context).pop();
-          onSelected(entry.chapterIndex);
-        },
-      );
-    },
-  ),
-);
+}) {
+  final selectedIndex = readerContentsIndexForPosition([
+    for (final entry in entries) entry.chapterIndex,
+  ], currentChapter);
+  return showReaderPanel(
+    context,
+    panel: ReaderPanel.contents,
+    desktopKey: const Key('text-reader-desktop-table-of-contents'),
+    child: ReaderContentsPanel(
+      key: const Key('text-reader-table-of-contents-surface'),
+      itemCount: entries.length,
+      selectedIndex: selectedIndex,
+      currentPosition: AppLocalizations.of(context)
+          .chapterProgress(currentChapter + 1, chapterCount),
+      itemBuilder: (context, index) {
+        final entry = entries[index];
+        return ListTile(
+          key: Key('text-reader-toc-$index'),
+          selected: index == selectedIndex,
+          title: Text(entry.title),
+          trailing: Tooltip(
+            message: AppLocalizations.of(context)
+                .chapterProgress(entry.chapterIndex + 1, chapterCount),
+            child: Text('${entry.chapterIndex + 1}'),
+          ),
+          onTap: () {
+            Navigator.of(context).pop();
+            onSelected(entry.chapterIndex);
+          },
+        );
+      },
+    ),
+  );
+}
 
 class _DeferredFlowChapterView extends StatefulWidget {
   const _DeferredFlowChapterView({
@@ -811,7 +830,7 @@ class FlowChapterRenderer extends StatefulWidget {
 class _FlowChapterRendererState extends State<FlowChapterRenderer> {
   final _linkRecognizers = <int, TapGestureRecognizer>{};
   Object? _bodyRevision;
-  Widget? _body;
+  final _bodies = <bool, Widget>{};
 
   @override
   void dispose() {
@@ -825,11 +844,18 @@ class _FlowChapterRendererState extends State<FlowChapterRenderer> {
   Widget build(BuildContext context) {
     return LayoutBuilder(
       builder: (context, constraints) {
+        final pageWidth =
+            constraints.maxWidth / (widget.preferences.usesDoublePage ? 2 : 1);
         final horizontalPadding = widget.preferences.horizontalPadding.clamp(
           0.0,
-          constraints.maxWidth / 4,
+          pageWidth / 4,
+        );
+        final pageConstraints = BoxConstraints.tightFor(
+          width: pageWidth,
+          height: constraints.maxHeight,
         );
         return FlowContentViewport(
+          doublePage: widget.preferences.usesDoublePage,
           pagePadding: EdgeInsets.fromLTRB(
             horizontalPadding,
             16,
@@ -876,7 +902,15 @@ class _FlowChapterRendererState extends State<FlowChapterRenderer> {
           controlsBuilder: widget.onPaginationChanged == null
               ? null
               : (context, pagination) => const SizedBox.shrink(),
-          child: _chapterBody(context, constraints, horizontalPadding),
+          rightPageChild: widget.preferences.usesDoublePage
+              ? _chapterBody(
+                  context,
+                  pageConstraints,
+                  horizontalPadding,
+                  right: true,
+                )
+              : null,
+          child: _chapterBody(context, pageConstraints, horizontalPadding),
         );
       },
     );
@@ -885,8 +919,9 @@ class _FlowChapterRendererState extends State<FlowChapterRenderer> {
   Widget _chapterBody(
     BuildContext context,
     BoxConstraints constraints,
-    double horizontalPadding,
-  ) {
+    double horizontalPadding, {
+    bool right = false,
+  }) {
     final revision = (
       widget.chapter,
       constraints,
@@ -899,7 +934,12 @@ class _FlowChapterRendererState extends State<FlowChapterRenderer> {
     );
     if (_bodyRevision != revision) {
       _bodyRevision = revision;
-      _body = Column(
+      _bodies.clear();
+    }
+    // Html 自带 GlobalKey，左右正文各持有自己的 Widget 实例。
+    return _bodies.putIfAbsent(
+      right,
+      () => Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Text(
@@ -938,6 +978,7 @@ class _FlowChapterRendererState extends State<FlowChapterRenderer> {
                 const TableHtmlExtension(),
               ],
               onLinkTap: (url, attributes, element) {
+                ReaderTapRegion.consumeTap(context);
                 final uri = url == null ? null : Uri.tryParse(url);
                 final chapterIndex = int.tryParse(
                   uri?.pathSegments.singleOrNull ?? '',
@@ -982,9 +1023,8 @@ class _FlowChapterRendererState extends State<FlowChapterRenderer> {
               ),
             ),
         ],
-      );
-    }
-    return _body!;
+      ),
+    );
   }
 
   TapGestureRecognizer _linkRecognizerFor(int chapterIndex) {
@@ -992,7 +1032,10 @@ class _FlowChapterRendererState extends State<FlowChapterRenderer> {
       chapterIndex,
       TapGestureRecognizer.new,
     );
-    recognizer.onTap = () => widget.onChapterSelected(chapterIndex);
+    recognizer.onTap = () {
+      ReaderTapRegion.consumeTap(context);
+      widget.onChapterSelected(chapterIndex);
+    };
     return recognizer;
   }
 }
@@ -1126,6 +1169,7 @@ class _TextReadingSettingsPanel extends StatefulWidget {
 
 class _TextReadingSettingsPanelState extends State<_TextReadingSettingsPanel> {
   late TextReadingPreferences preferences;
+  var _saving = false;
 
   @override
   void initState() {
@@ -1136,150 +1180,171 @@ class _TextReadingSettingsPanelState extends State<_TextReadingSettingsPanel> {
   }
 
   Future<void> _update(TextReadingPreferences next) async {
-    setState(() => preferences = next);
-    await widget.ref.read(textReadingPreferencesRepositoryProvider).save(next);
-    widget.ref.invalidate(textReadingPreferencesProvider);
+    if (_saving) return;
+    final container = ProviderScope.containerOf(context, listen: false);
+    final previous = preferences;
+    setState(() {
+      preferences = next;
+      _saving = true;
+    });
+    try {
+      await container.read(textReadingPreferencesRepositoryProvider).save(next);
+      container.invalidate(textReadingPreferencesProvider);
+      await container.read(textReadingPreferencesProvider.future);
+    } catch (error) {
+      if (mounted) {
+        setState(() => preferences = previous);
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text('$error')));
+      }
+    } finally {
+      if (mounted) setState(() => _saving = false);
+    }
   }
 
   @override
-  Widget build(BuildContext context) {
-    final appearance = preferences.appearance;
-    final theme = _textReaderTheme(appearance);
-    return Theme(
-      data: theme,
-      child: Material(
-        key: const Key('text-reading-settings-surface'),
-        color: theme.colorScheme.surface,
-        child: SafeArea(
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.all(24),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  children: [
-                    Expanded(
-                      child: Text(
-                        AppLocalizations.of(context).readingSettings,
-                        style: TextStyle(
-                          fontSize: 20,
-                          fontWeight: FontWeight.w600,
-                          color: theme.colorScheme.onSurface,
-                        ),
-                      ),
-                    ),
-                    IconButton(
-                      tooltip: AppLocalizations.of(context).closeSettings,
-                      onPressed: () => Navigator.of(context).pop(),
-                      icon: const Icon(Icons.close),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 20),
-                DropdownButtonFormField<TextReadingMode>(
-                  isExpanded: true,
-                  initialValue: preferences.mode,
-                  decoration: InputDecoration(
-                    labelText: AppLocalizations.of(context).readingMode,
-                  ),
-                  items: [
-                    DropdownMenuItem(
-                      value: TextReadingMode.paged,
-                      child: Text(AppLocalizations.of(context).textPagedMode),
-                    ),
-                    DropdownMenuItem(
-                      value: TextReadingMode.scroll,
-                      child: Text(AppLocalizations.of(context).textScrollMode),
-                    ),
-                  ],
-                  onChanged: (mode) {
-                    if (mode != null) _update(preferences.copyWith(mode: mode));
+  Widget build(BuildContext context) => Theme(
+    data: _textReaderTheme(preferences.appearance),
+    child: ReaderSettingsPanel(
+      surfaceKey: const Key('text-reading-settings-surface'),
+      children: [
+        const ReaderTimeSetting(),
+        const SizedBox(height: 16),
+        ReaderSettingsField(
+          label: AppLocalizations.of(context).readingMode,
+          child: DropdownButtonFormField<TextReadingMode>(
+            isExpanded: true,
+            key: ValueKey(preferences.mode),
+            initialValue: preferences.mode,
+            decoration: const InputDecoration(),
+            items: [
+              DropdownMenuItem(
+                value: TextReadingMode.paged,
+                child: Text(AppLocalizations.of(context).textPagedMode),
+              ),
+              DropdownMenuItem(
+                value: TextReadingMode.scroll,
+                child: Text(AppLocalizations.of(context).textScrollMode),
+              ),
+            ],
+            onChanged: _saving
+                ? null
+                : (mode) {
+                    if (mode != null) {
+                      _update(preferences.copyWith(mode: mode));
+                    }
                   },
-                ),
-                const SizedBox(height: 20),
-                _TextPreferenceSlider(
-                  label: AppLocalizations.of(context).textSize,
-                  valueLabel: '${preferences.fontSize.round()} pt',
-                  value: preferences.fontSize,
-                  min: 14,
-                  max: 28,
-                  divisions: 14,
-                  onChanged: (value) =>
-                      _update(preferences.copyWith(fontSize: value)),
-                ),
-                const SizedBox(height: 12),
-                _TextPreferenceSlider(
-                  label: AppLocalizations.of(context).lineHeight,
-                  valueLabel: preferences.lineHeight.toStringAsFixed(1),
-                  value: preferences.lineHeight,
-                  min: 1.3,
-                  max: 2.1,
-                  divisions: 8,
-                  onChanged: (value) =>
-                      _update(preferences.copyWith(lineHeight: value)),
-                ),
-                const SizedBox(height: 12),
-                _TextPreferenceSlider(
-                  label: AppLocalizations.of(context).pageMargins,
-                  valueLabel: '${preferences.horizontalPadding.round()} px',
-                  value: preferences.horizontalPadding,
-                  min: 16,
-                  max: 64,
-                  divisions: 6,
-                  onChanged: (value) =>
-                      _update(preferences.copyWith(horizontalPadding: value)),
-                ),
-                const SizedBox(height: 16),
-                Text(
-                  AppLocalizations.of(context).readerAppearance,
-                  style: theme.textTheme.titleSmall,
-                ),
-                const SizedBox(height: 8),
-                LayoutBuilder(
-                  builder: (context, constraints) => Wrap(
-                    spacing: 8,
-                    runSpacing: 8,
-                    children: [
-                      for (final (appearance, label) in [
-                        (
-                          TextReadingAppearance.light,
-                          AppLocalizations.of(context).light,
-                        ),
-                        (
-                          TextReadingAppearance.sepia,
-                          AppLocalizations.of(context).sepia,
-                        ),
-                        (
-                          TextReadingAppearance.dark,
-                          AppLocalizations.of(context).dark,
-                        ),
-                      ])
-                        SizedBox(
-                          width: constraints.maxWidth >= 360
-                              ? (constraints.maxWidth - 16) / 3
-                              : (constraints.maxWidth - 8) / 2,
-                          child: ReaderAppearanceOption(
-                            key: Key('text-appearance-${appearance.name}'),
-                            label: label,
-                            backgroundColor: _backgroundColor(appearance),
-                            foregroundColor: _foregroundColor(appearance),
-                            selected: preferences.appearance == appearance,
-                            onPressed: () => _update(
-                              preferences.copyWith(appearance: appearance),
-                            ),
-                          ),
-                        ),
-                    ],
+          ),
+        ),
+        const SizedBox(height: 16),
+        ReaderSettingsField(
+          label: AppLocalizations.of(context).doublePageSpread,
+          child: SegmentedButton<bool>(
+            key: const Key('text-reading-page-layout'),
+            showSelectedIcon: false,
+            expandedInsets: EdgeInsets.zero,
+            segments: [
+              ButtonSegment(
+                value: false,
+                label: Text(AppLocalizations.of(context).singlePage),
+              ),
+              ButtonSegment(
+                value: true,
+                label: Text(AppLocalizations.of(context).doublePage),
+              ),
+            ],
+            selected: {preferences.doublePage},
+            onSelectionChanged:
+                !_saving && preferences.mode == TextReadingMode.paged
+                ? (selection) => _update(
+                    preferences.copyWith(doublePage: selection.single),
+                  )
+                : null,
+          ),
+        ),
+        if (preferences.mode == TextReadingMode.scroll) ...[
+          const SizedBox(height: 8),
+          Text(AppLocalizations.of(context).comicDoublePageHorizontalOnly),
+        ],
+        const SizedBox(height: 16),
+        _TextPreferenceSlider(
+          label: AppLocalizations.of(context).textSize,
+          valueLabel: '${preferences.fontSize.round()} pt',
+          value: preferences.fontSize,
+          min: 14,
+          max: 28,
+          divisions: 14,
+          onChanged: _saving
+              ? null
+              : (value) => _update(preferences.copyWith(fontSize: value)),
+        ),
+        const SizedBox(height: 16),
+        _TextPreferenceSlider(
+          label: AppLocalizations.of(context).lineHeight,
+          valueLabel: preferences.lineHeight.toStringAsFixed(1),
+          value: preferences.lineHeight,
+          min: 1.3,
+          max: 2.1,
+          divisions: 8,
+          onChanged: _saving
+              ? null
+              : (value) => _update(preferences.copyWith(lineHeight: value)),
+        ),
+        const SizedBox(height: 16),
+        _TextPreferenceSlider(
+          label: AppLocalizations.of(context).pageMargins,
+          valueLabel: '${preferences.horizontalPadding.round()} px',
+          value: preferences.horizontalPadding,
+          min: 16,
+          max: 64,
+          divisions: 6,
+          onChanged: _saving
+              ? null
+              : (value) =>
+                    _update(preferences.copyWith(horizontalPadding: value)),
+        ),
+        const SizedBox(height: 16),
+        ReaderSettingsField(
+          label: AppLocalizations.of(context).readerAppearance,
+          child: IntrinsicHeight(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                for (final (appearance, label) in [
+                  (
+                    TextReadingAppearance.light,
+                    AppLocalizations.of(context).light,
                   ),
-                ),
+                  (
+                    TextReadingAppearance.sepia,
+                    AppLocalizations.of(context).sepia,
+                  ),
+                  (
+                    TextReadingAppearance.dark,
+                    AppLocalizations.of(context).dark,
+                  ),
+                ]) ...[
+                  if (appearance != TextReadingAppearance.light)
+                    const SizedBox(width: 8),
+                  Expanded(
+                    child: ReaderAppearanceOption(
+                      key: Key('text-appearance-${appearance.name}'),
+                      label: label,
+                      backgroundColor: _backgroundColor(appearance),
+                      foregroundColor: _foregroundColor(appearance),
+                      selected: preferences.appearance == appearance,
+                      onPressed: () =>
+                          _update(preferences.copyWith(appearance: appearance)),
+                    ),
+                  ),
+                ],
               ],
             ),
           ),
         ),
-      ),
-    );
-  }
+      ],
+    ),
+  );
 }
 
 class _TextPreferenceSlider extends StatelessWidget {
@@ -1299,22 +1364,20 @@ class _TextPreferenceSlider extends StatelessWidget {
   final double min;
   final double max;
   final int divisions;
-  final ValueChanged<double> onChanged;
+  final ValueChanged<double>? onChanged;
 
   @override
-  Widget build(BuildContext context) => Column(
-    crossAxisAlignment: CrossAxisAlignment.start,
-    children: [
-      Text('$label: $valueLabel', style: Theme.of(context).textTheme.bodySmall),
-      Slider(
-        value: value,
-        min: min,
-        max: max,
-        divisions: divisions,
-        label: valueLabel,
-        onChanged: onChanged,
-      ),
-    ],
+  Widget build(BuildContext context) => ReaderSettingsField(
+    label: label,
+    valueLabel: valueLabel,
+    child: Slider(
+      value: value,
+      min: min,
+      max: max,
+      divisions: divisions,
+      label: valueLabel,
+      onChanged: onChanged,
+    ),
   );
 }
 

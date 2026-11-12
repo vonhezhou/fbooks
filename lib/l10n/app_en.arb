@@ -528,11 +528,22 @@
   },
   "continueReading": "Continue reading",
   "unknownAuthor": "Unknown author",
+  "comicLeftToRight": "Left to right",
+  "comicRightToLeft": "Right to left",
+  "comicVerticalScroll": "Vertical scroll",
+  "comicDoublePageHorizontalOnly": "Available in horizontal reading modes.",
+  "comicArchiveFileNameEncoding": "Archive file name encoding",
+  "comicEncodingAutomatic": "Automatic",
+  "comicEncodingEucKrUnavailable": "EUC-KR (unavailable)",
+  "comicEncodingCp737Greek": "CP737 (Greek)",
+  "showTimeInFullscreen": "Show time in fullscreen",
   "viewLocalLibrary": "View local books",
   "catalogListLoadFailed": "Unable to load configured catalogs.",
   "catalogSaveFailed": "Unable to update the catalog. Please retry.",
   "catalogCredentialsLoadFailed": "Unable to load credentials. Retry before editing.",
   "catalogAlreadyExists": "This catalog is already configured. Edit the existing entry.",
   "catalogConnectionSucceeded": "Connection succeeded",
-  "testCatalogConnection": "Test connection"
+  "testCatalogConnection": "Test connection",
+  "currentReadingPosition": "Current position · {position}",
+  "@currentReadingPosition": {"placeholders": {"position": {"type": "String"}}}
 }

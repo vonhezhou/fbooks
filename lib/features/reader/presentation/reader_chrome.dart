@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:fbooks/app/providers.dart';
+import 'package:fbooks/domain/reading/reader_display_preferences.dart';
 import 'package:fbooks/app/window/window_caption.dart';
 import 'package:fbooks/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
@@ -172,7 +173,7 @@ class ReaderFullscreenButton extends ConsumerWidget {
   }
 }
 
-class ReaderPageNavigation extends StatefulWidget {
+class ReaderPageNavigation extends StatelessWidget {
   const ReaderPageNavigation({
     super.key,
     required this.currentPage,
@@ -182,10 +183,8 @@ class ReaderPageNavigation extends StatefulWidget {
     this.onNext,
     this.backgroundColor,
     this.foregroundColor,
-    this.estimated = false,
   });
 
-  final bool estimated;
   final int currentPage;
   final int pageCount;
   final ValueChanged<int> onPageSelected;
@@ -195,32 +194,11 @@ class ReaderPageNavigation extends StatefulWidget {
   final Color? foregroundColor;
 
   @override
-  State<ReaderPageNavigation> createState() => _ReaderPageNavigationState();
-}
-
-class _ReaderPageNavigationState extends State<ReaderPageNavigation> {
-  late final _input = TextEditingController(text: '${widget.currentPage}');
-
-  @override
-  void didUpdateWidget(covariant ReaderPageNavigation oldWidget) {
-    super.didUpdateWidget(oldWidget);
-    if (oldWidget.currentPage != widget.currentPage) {
-      _input.text = '${widget.currentPage}';
-    }
-  }
-
-  @override
-  void dispose() {
-    _input.dispose();
-    super.dispose();
-  }
-
-  @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final compact = MediaQuery.sizeOf(context).width < 600;
     return Material(
-      color: widget.backgroundColor ?? Theme.of(context).colorScheme.surface,
+      color: backgroundColor ?? Theme.of(context).colorScheme.surface,
       elevation: 0,
       child: SafeArea(
         top: false,
@@ -235,17 +213,17 @@ class _ReaderPageNavigationState extends State<ReaderPageNavigation> {
                   if (compact)
                     IconButton(
                       tooltip: l10n.previousPage,
-                      onPressed: widget.onPrevious,
-                      color: widget.foregroundColor,
+                      onPressed: onPrevious,
+                      color: foregroundColor,
                       icon: const Icon(Icons.chevron_left),
                     )
                   else
                     Tooltip(
                       message: l10n.previousPage,
                       child: TextButton.icon(
-                        onPressed: widget.onPrevious,
+                        onPressed: onPrevious,
                         style: TextButton.styleFrom(
-                          foregroundColor: widget.foregroundColor,
+                          foregroundColor: foregroundColor,
                         ),
                         icon: const Icon(Icons.chevron_left),
                         label: Text(l10n.previousPage),
@@ -254,53 +232,33 @@ class _ReaderPageNavigationState extends State<ReaderPageNavigation> {
                   const Spacer(),
                   SizedBox(
                     width: 72,
-                    child: TextField(
-                      key: const Key('reader-page-input'),
-                      controller: _input,
-                      textAlign: TextAlign.center,
-                      keyboardType: TextInputType.number,
-                      inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-                      style: TextStyle(color: widget.foregroundColor),
-                      decoration: InputDecoration(
-                        isDense: true,
-                        contentPadding: const EdgeInsets.symmetric(vertical: 8),
-                        border: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                      ),
-                      onSubmitted: (value) {
-                        final page = int.tryParse(value);
-                        if (page != null &&
-                            page >= 1 &&
-                            page <= widget.pageCount) {
-                          widget.onPageSelected(page);
-                          FocusScope.of(context).unfocus();
-                        } else {
-                          _input.text = '${widget.currentPage}';
-                        }
-                      },
+                    child: ReaderPageInput(
+                      currentPage: currentPage,
+                      pageCount: pageCount,
+                      onPageSelected: onPageSelected,
+                      foregroundColor: foregroundColor,
                     ),
                   ),
                   const SizedBox(width: 8),
                   Text(
-                    '/ ${widget.estimated ? '≈ ' : ''}${widget.pageCount}',
-                    style: TextStyle(color: widget.foregroundColor),
+                    '/ $pageCount',
+                    style: TextStyle(color: foregroundColor),
                   ),
                   const Spacer(),
                   if (compact)
                     IconButton(
                       tooltip: l10n.nextPage,
-                      onPressed: widget.onNext,
-                      color: widget.foregroundColor,
+                      onPressed: onNext,
+                      color: foregroundColor,
                       icon: const Icon(Icons.chevron_right),
                     )
                   else
                     Tooltip(
                       message: l10n.nextPage,
                       child: TextButton.icon(
-                        onPressed: widget.onNext,
+                        onPressed: onNext,
                         style: TextButton.styleFrom(
-                          foregroundColor: widget.foregroundColor,
+                          foregroundColor: foregroundColor,
                         ),
                         iconAlignment: IconAlignment.end,
                         icon: const Icon(Icons.chevron_right),
@@ -313,6 +271,67 @@ class _ReaderPageNavigationState extends State<ReaderPageNavigation> {
           ),
         ),
       ),
+    );
+  }
+}
+
+class ReaderPageInput extends StatefulWidget {
+  const ReaderPageInput({
+    super.key,
+    required this.currentPage,
+    required this.pageCount,
+    required this.onPageSelected,
+    this.foregroundColor,
+  });
+
+  final int currentPage;
+  final int pageCount;
+  final ValueChanged<int> onPageSelected;
+  final Color? foregroundColor;
+
+  @override
+  State<ReaderPageInput> createState() => _ReaderPageInputState();
+}
+
+class _ReaderPageInputState extends State<ReaderPageInput> {
+  late final _input = TextEditingController(text: '${widget.currentPage}');
+
+  @override
+  void didUpdateWidget(covariant ReaderPageInput oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.currentPage != widget.currentPage) {
+      _input.text = '${widget.currentPage}';
+    }
+  }
+
+  @override
+  void dispose() {
+    _input.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return TextField(
+      key: const Key('reader-page-input'),
+      controller: _input,
+      textAlign: TextAlign.center,
+      keyboardType: TextInputType.number,
+      inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+      style: TextStyle(color: widget.foregroundColor),
+      decoration: InputDecoration(
+        isDense: true,
+        contentPadding: const EdgeInsets.symmetric(vertical: 8),
+        border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
+      ),
+      onSubmitted: (value) {
+        final page = int.tryParse(value);
+        if (page != null && page >= 1 && page <= widget.pageCount) {
+          widget.onPageSelected(page);
+          FocusScope.of(context).unfocus();
+        }
+        _input.text = '${widget.currentPage}';
+      },
     );
   }
 }
@@ -352,12 +371,30 @@ class ReaderControlsVisibility extends StatelessWidget {
   );
 }
 
-// 正文选中与翻页手势仍由子组件处理，仅识别短距离单击。
+// 使用原始指针识别短点击，正文的选择、拖动和缩放继续由子组件处理。
 class ReaderTapRegion extends StatefulWidget {
-  const ReaderTapRegion({super.key, required this.onTap, required this.child});
+  const ReaderTapRegion({
+    super.key,
+    required this.onTap,
+    this.onPrevious,
+    this.onNext,
+    this.rightToLeft = false,
+    this.onDoubleTap,
+    required this.child,
+  });
 
   final VoidCallback onTap;
+  final VoidCallback? onPrevious;
+  final VoidCallback? onNext;
+  final bool rightToLeft;
+  final VoidCallback? onDoubleTap;
   final Widget child;
+
+  // 链接的手势在指针分发后处理，阻止同一次点击再触发区域翻页。
+  static void consumeTap(BuildContext context) {
+    context.findAncestorStateOfType<_ReaderTapRegionState>()?._tapConsumed =
+        true;
+  }
 
   @override
   State<ReaderTapRegion> createState() => _ReaderTapRegionState();
@@ -366,14 +403,55 @@ class ReaderTapRegion extends StatefulWidget {
 class _ReaderTapRegionState extends State<ReaderTapRegion> {
   PointerDownEvent? _start;
   final _pointers = <int>{};
+  Timer? _pendingTap;
+  Offset? _pendingPosition;
+  bool _tapConsumed = false;
+
+  @override
+  void dispose() {
+    _pendingTap?.cancel();
+    super.dispose();
+  }
+
+  void _dispatchTap(Offset position) {
+    final fraction = position.dx / context.size!.width;
+    if (fraction < 1 / 3) {
+      (widget.rightToLeft ? widget.onNext : widget.onPrevious)?.call();
+    } else if (fraction >= 2 / 3) {
+      (widget.rightToLeft ? widget.onPrevious : widget.onNext)?.call();
+    } else {
+      widget.onTap();
+    }
+  }
+
+  void _queueTap(Offset position) {
+    final previous = _pendingPosition;
+    if (_pendingTap?.isActive == true && previous != null) {
+      _pendingTap!.cancel();
+      _pendingPosition = null;
+      if ((position - previous).distance <= kDoubleTapSlop) {
+        widget.onDoubleTap?.call();
+        return;
+      }
+      _dispatchTap(previous);
+    }
+    _pendingPosition = position;
+    // 等待双击窗口，避免缩放或双击选词同时触发翻页。
+    _pendingTap = Timer(kDoubleTapTimeout, () {
+      _pendingPosition = null;
+      if (mounted) _dispatchTap(position);
+    });
+  }
 
   @override
   Widget build(BuildContext context) => Listener(
     behavior: HitTestBehavior.translucent,
     onPointerDown: (event) {
       _pointers.add(event.pointer);
+      _tapConsumed = false;
       if (_pointers.length != 1 || event.buttons != kPrimaryMouseButton) {
         _start = null;
+        _pendingTap?.cancel();
         return;
       }
       _start = event;
@@ -387,6 +465,7 @@ class _ReaderTapRegionState extends State<ReaderTapRegion> {
     onPointerCancel: (event) {
       _pointers.remove(event.pointer);
       _start = null;
+      _pendingTap?.cancel();
     },
     onPointerUp: (event) {
       _pointers.remove(event.pointer);
@@ -396,10 +475,167 @@ class _ReaderTapRegionState extends State<ReaderTapRegion> {
           start.pointer == event.pointer &&
           event.timeStamp - start.timeStamp <
               const Duration(milliseconds: 300)) {
-        widget.onTap();
+        scheduleMicrotask(() {
+          if (mounted && !_tapConsumed) _queueTap(start.localPosition);
+        });
       }
     },
     child: widget.child,
+  );
+}
+
+class ReaderTimeSetting extends ConsumerStatefulWidget {
+  const ReaderTimeSetting({super.key});
+
+  @override
+  ConsumerState<ReaderTimeSetting> createState() => _ReaderTimeSettingState();
+}
+
+class _ReaderTimeSettingState extends ConsumerState<ReaderTimeSetting> {
+  bool _saving = false;
+
+  Future<void> _save(bool value) async {
+    final container = ProviderScope.containerOf(context, listen: false);
+    setState(() => _saving = true);
+    try {
+      await container
+          .read(readerDisplayPreferencesRepositoryProvider)
+          .save(ReaderDisplayPreferences(showTimeInFullscreen: value));
+      container.invalidate(readerDisplayPreferencesProvider);
+      await container.read(readerDisplayPreferencesProvider.future);
+    } catch (error) {
+      if (mounted) {
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text('$error')));
+      }
+    } finally {
+      if (mounted) setState(() => _saving = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final preferences = ref.watch(readerDisplayPreferencesProvider);
+    return SwitchListTile(
+      key: const Key('reader-show-time-setting'),
+      contentPadding: EdgeInsets.zero,
+      title: Text(AppLocalizations.of(context).showTimeInFullscreen),
+      value: preferences.asData?.value.showTimeInFullscreen ?? false,
+      onChanged: _saving || preferences.isLoading ? null : _save,
+    );
+  }
+}
+
+// 时间开启后预留稳定页脚，避免遮挡正文或因工具栏显隐反复重排。
+double readerClockBottomInset(BuildContext context) =>
+    MediaQuery.textScalerOf(context).scale(12) * 1.3 +
+    MediaQuery.paddingOf(context).bottom.clamp(16.0, double.infinity) +
+    16;
+
+class ReaderClockContentInset extends ConsumerWidget {
+  const ReaderClockContentInset({super.key, required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final enabled =
+        ref
+            .watch(readerDisplayPreferencesProvider)
+            .asData
+            ?.value
+            .showTimeInFullscreen ??
+        false;
+    return Padding(
+      padding: EdgeInsets.only(
+        bottom: enabled ? readerClockBottomInset(context) : 0,
+      ),
+      child: child,
+    );
+  }
+}
+
+class ReaderFullscreenClock extends ConsumerWidget {
+  const ReaderFullscreenClock({super.key, required this.controlsVisible});
+
+  final bool controlsVisible;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final enabled =
+        ref
+            .watch(readerDisplayPreferencesProvider)
+            .asData
+            ?.value
+            .showTimeInFullscreen ??
+        false;
+    final window = ref.watch(appWindowControllerProvider);
+    return AnimatedBuilder(
+      animation: window,
+      builder: (context, _) =>
+          enabled && (!controlsVisible || window.isFullScreen)
+          ? Align(
+              alignment: Alignment.bottomRight,
+              child: IgnorePointer(
+                child: SafeArea(
+                  minimum: EdgeInsets.fromLTRB(
+                    16,
+                    16,
+                    16,
+                    controlsVisible ? 96 : 16,
+                  ),
+                  child: const _ReaderClock(),
+                ),
+              ),
+            )
+          : const SizedBox.shrink(),
+    );
+  }
+}
+
+class _ReaderClock extends StatefulWidget {
+  const _ReaderClock();
+
+  @override
+  State<_ReaderClock> createState() => _ReaderClockState();
+}
+
+class _ReaderClockState extends State<_ReaderClock> {
+  late final Timer _timer;
+  DateTime _now = DateTime.now();
+
+  @override
+  void initState() {
+    super.initState();
+    _timer = Timer.periodic(const Duration(seconds: 1), (_) {
+      final now = DateTime.now();
+      if (now.hour != _now.hour || now.minute != _now.minute) {
+        setState(() => _now = now);
+      }
+    });
+  }
+
+  @override
+  void dispose() {
+    _timer.cancel();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => Material(
+    key: const Key('reader-fullscreen-clock'),
+    color: Theme.of(context).colorScheme.surface.withValues(alpha: .85),
+    borderRadius: BorderRadius.circular(8),
+    child: Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+      child: Text(
+        MaterialLocalizations.of(context).formatTimeOfDay(
+          TimeOfDay.fromDateTime(_now),
+          alwaysUse24HourFormat: MediaQuery.alwaysUse24HourFormatOf(context),
+        ),
+        style: const TextStyle(fontSize: 12, height: 1.3),
+      ),
+    ),
   );
 }
 
