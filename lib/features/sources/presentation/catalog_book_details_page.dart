@@ -223,12 +223,7 @@ class _CatalogBookDetailsPageState
     ref.invalidate(comicReaderSessionProvider(publication.id));
     ref.invalidate(flowReadingSessionProvider(publication.id));
     if (!mounted) return;
-    await Navigator.push(
-      context,
-      MaterialPageRoute<void>(
-        builder: (_) => ReaderWorkspacePage(publication: publication),
-      ),
-    );
+    await openReaderWorkspace(context, publication);
   }
 
   Future<void> _download(CatalogBook book) async {

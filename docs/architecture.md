@@ -184,6 +184,11 @@ OPDS、搜索、书签、批注、统计与备份。格式分别存为 `mobi`、
 FB2 通过严格 XML 编码和单书 ZIP 校验，共用后台会话与脚注解析。首次解析的整书内存边界、
 固定解析器版本及依赖兼容措施见[流式核心](flow-reading-core.md)。
 
+Markdown 与受限 HTML 使用文件夹加入口选择器，`LocalPublicationCandidate.resourceRoot`
+由可替换的 `LocalDocumentFolderPicker` 提供。`LocalPublicationAssetWriter` 在 data 层
+生成自包含文档包，复用托管文件和备份。application 只编排资产写入与持久化，
+包内文档、CSS、字体和图片的解析归属独立适配器。格式契约见[流式核心](flow-reading-core.md)。
+
 ## 统一书源与搜索
 
 - 主导航提供书库、搜索、收藏、书源与设置。书源按用户配置的实例组织，

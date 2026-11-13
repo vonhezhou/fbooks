@@ -1,6 +1,7 @@
 {
   "readerCurlRenderer": "仿真翻页渲染",
   "@@locale": "zh",
+  "importDocumentFolder": "导入文档文件夹",
   "appTitle": "fBooks",
   "library": "书库",
   "collections": "书单",
@@ -154,7 +155,7 @@
   "enabled": "已启用",
   "notAvailable": "不可用",
   "pluginsDescription": "管理本地导入和已配置的 OPDS 目录。",
-  "localFilesDescription": "导入并阅读储存在此设备上的 CBZ、EPUB、PDF、TXT、MOBI/KF8 和 FB2 文件。",
+  "localFilesDescription": "导入本机的 CBZ、EPUB、PDF、TXT、MOBI/KF8、FB2 文件，或选择 Markdown/HTML 文件夹及入口文档。",
   "localLibraryBookCount": "{count, plural, =0{本地书库暂无书籍} other{本地书库有 {count} 本书}}",
   "opdsCatalogues": "OPDS 目录",
   "opdsCataloguesDescription": "浏览 OPDS 1 和 OPDS 2 目录，并将可阅读书籍添加到书库。",

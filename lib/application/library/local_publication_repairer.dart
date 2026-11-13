@@ -24,6 +24,7 @@ class LocalPublicationRepairer {
     required this.comicArchiveFileNameEncodingRepository,
     this.publicationFormatInspector,
     this.publicationCoverStore,
+    this.assetWriter,
     Uuid? uuid,
   }) : _uuid = uuid ?? const Uuid();
 
@@ -33,6 +34,7 @@ class LocalPublicationRepairer {
   comicArchiveFileNameEncodingRepository;
   final PublicationFormatInspector? publicationFormatInspector;
   final PublicationCoverStore? publicationCoverStore;
+  final LocalPublicationAssetWriter? assetWriter;
   final Uuid _uuid;
 
   Future<Publication> repair({
@@ -78,14 +80,24 @@ class LocalPublicationRepairer {
     final previousAsset = publication.assets[assetIndex];
     final managedAssetId = _uuid.v4();
     final managedLocations = <Uri>[];
+    var committed = false;
     try {
-      final managedLocation = await _managedAssetStore.save(
-        assetId: managedAssetId,
-        fileName: replacement.fileName,
-        bytes: File.fromUri(replacement.location)
-            .openRead()
-            .map(Uint8List.fromList),
-      );
+      if (replacement.resourceRoot != null && assetWriter == null) {
+        throw UnsupportedError('Folder documents require an asset writer');
+      }
+      final managedLocation =
+          await (assetWriter?.save(
+                assetId: managedAssetId,
+                candidate: replacement,
+                format: publication.format,
+              ) ??
+              _managedAssetStore.save(
+                assetId: managedAssetId,
+                fileName: replacement.fileName,
+                bytes: File.fromUri(replacement.location)
+                    .openRead()
+                    .map(Uint8List.fromList),
+              ));
       managedLocations.add(managedLocation);
       final inspection = await publicationFormatInspector?.inspect(
         format: publication.format,
@@ -150,6 +162,7 @@ class LocalPublicationRepairer {
         repaired = publicationCoverStore!.replace(repaired, coverAsset);
       }
       await _repository.save(repaired);
+      committed = true;
       await comicArchiveFileNameEncodingRepository.delete(publicationId);
       if (previousAsset.kind.isManagedByFbooks) {
         try {
@@ -186,7 +199,8 @@ class LocalPublicationRepairer {
         null,
         stackTrace,
       );
-      for (final managedLocation in managedLocations.reversed) {
+      for (final managedLocation
+          in committed ? <Uri>[] : managedLocations.reversed) {
         try {
           await _managedAssetStore.delete(managedLocation);
         } catch (cleanupError, cleanupStackTrace) {

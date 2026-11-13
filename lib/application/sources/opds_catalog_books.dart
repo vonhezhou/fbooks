@@ -7,6 +7,8 @@ import 'package:fbooks/domain/publication/publication.dart';
 PublicationFormat? acquisitionFormat(OpdsAcquisition acquisition) =>
     switch (acquisition.mediaType?.split(';').first.trim().toLowerCase()) {
       'application/epub+zip' => PublicationFormat.epub,
+      'text/markdown' => PublicationFormat.markdown,
+      'text/html' => PublicationFormat.html,
       'application/x-fictionbook+xml' ||
       'application/fb2+zip' ||
       'application/x-zip-compressed-fb2' => PublicationFormat.fb2,

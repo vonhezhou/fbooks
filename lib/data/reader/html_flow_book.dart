@@ -16,6 +16,7 @@ class HtmlFlowBook {
     required this.inspection,
     this.resources = const {},
     this.styles = const {},
+    this.resolvePath = resolveEpubPath,
     List<({String title, String reference})> navigation = const [],
   }) : _files = List.unmodifiable(files) {
     if (_files.isEmpty) throw const FormatException('No readable content');
@@ -45,6 +46,7 @@ class HtmlFlowBook {
   final PublicationInspection inspection;
   final Map<String, EpubStyleResource> resources;
   final Map<String, String> styles;
+  final String? Function(String?, String?) resolvePath;
   final _chapterPaths = <String, int>{};
   final _contents = <FlowTableOfContentsEntry>[];
 
@@ -77,7 +79,7 @@ class HtmlFlowBook {
     final uri = Uri.tryParse(reference);
     if (uri == null) return null;
     try {
-      final targetPath = resolveEpubPath(source, reference);
+      final targetPath = resolvePath(source, reference);
       final index = _chapterPaths[targetPath];
       if (index == null) return null;
       return FlowLinkTarget(
@@ -100,10 +102,11 @@ class HtmlFlowBook {
         .resolve(document, file.key);
     final content = parseFlowHtml(
       document.outerHtml,
+      includeImages: resources,
       resolveLink: (reference) => link(file.key, reference),
       resolveImage: resources
           ? (reference) {
-              final target = resolveEpubPath(file.key, reference);
+              final target = resolvePath(file.key, reference);
               return _resource(target)?.bytes;
             }
           : null,
@@ -114,6 +117,7 @@ class HtmlFlowBook {
   EpubStyleResource? _resource(String? target) => resources[target];
 
   EpubStyleResolver _styles({required bool resources}) => EpubStyleResolver(
+    resolvePath: resolvePath,
     readCss: (target) async => styles[target],
     readResource: (target) async => resources ? _resource(target) : null,
   );

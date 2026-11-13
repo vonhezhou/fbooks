@@ -233,9 +233,15 @@ class _FlowContentViewportState extends State<FlowContentViewport> {
     _measuring = true;
     final intervals = <({double top, double bottom})>[];
     _paragraphs = [];
-    void visit(RenderObject object) {
+    void visit(RenderObject object, {bool imageContent = false}) {
+      final isImage =
+          imageContent ||
+          (object is RenderSemanticsAnnotations &&
+              object.properties.image == true);
       if (object is RenderParagraph && object.hasSize) {
-        if (object.text.toPlainText().replaceAll('￼', '').trim().isNotEmpty) {
+        // 图片失败占位图标使用字形绘制，不属于可定位正文。
+        if (!isImage &&
+            object.text.toPlainText().replaceAll('￼', '').trim().isNotEmpty) {
           _paragraphs.add(object);
         }
         final origin = object.localToGlobal(Offset.zero, ancestor: content);
@@ -270,7 +276,7 @@ class _FlowContentViewportState extends State<FlowContentViewport> {
         final top = object.localToGlobal(Offset.zero, ancestor: content).dy;
         intervals.add((top: top, bottom: top + object.size.height));
       }
-      object.visitChildren(visit);
+      object.visitChildren((child) => visit(child, imageContent: isImage));
     }
 
     visit(content);

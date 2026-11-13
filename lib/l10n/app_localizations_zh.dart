@@ -13,6 +13,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get readerCurlRenderer => '仿真翻页渲染';
 
   @override
+  String get importDocumentFolder => '导入文档文件夹';
+
+  @override
   String get appTitle => 'fBooks';
 
   @override
@@ -512,7 +515,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get localFilesDescription =>
-      '导入并阅读储存在此设备上的 CBZ、EPUB、PDF、TXT、MOBI/KF8 和 FB2 文件。';
+      '导入本机的 CBZ、EPUB、PDF、TXT、MOBI/KF8、FB2 文件，或选择 Markdown/HTML 文件夹及入口文档。';
 
   @override
   String localLibraryBookCount(num count) {

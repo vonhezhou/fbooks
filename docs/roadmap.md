@@ -23,7 +23,14 @@ active basic-reading milestone.
   稳定范围，复用搜索、批注、统计和备份。2026-11-13 已覆盖声明编码、章节
   重排、坏文件清理、备份恢复，以及 macOS 三份样本的三尺寸、脚注、SQLite
   失败重试和全新进程恢复。静态分析、全量 851 项测试与 macOS Release 构建
-  通过，移动真机待验收。Markdown/受限 HTML 的配套资源导入方式待确定。
+  通过，移动真机待验收。
+
+- [x] Markdown/受限 HTML 采用文件夹导入并选择入口，引用章节、图片、CSS 与字体
+  托管为文档包，复用阅读、搜索、稳定范围及备份。2026-11-13 已验证三尺寸、
+  脚注、原目录删除、修复、SQLite 失败重试、ZIP 恢复及新进程续读。静态分析、
+  全量 879 项测试及 macOS Release 构建通过。首次打开整包读取，
+  移动真机与系统双面板操作待验收，
+  详细资源/定位契约及注入范围见[流式核心](flow-reading-core.md)。
 
 - [x] 为 TXT/EPUB 增加版本化文本范围与规范正文坐标，兼容旧像素、段落和在线
   章节进度。覆盖章节重排、重开、字号/窗口变化、分页/滚动切换和定位失效后的
@@ -113,8 +120,8 @@ Fbooks is a local-first reader for comics and ebooks.
 
 | Source | Readable now | Deliberately not offered yet |
 | --- | --- | --- |
-| Local import | CBZ, EPUB, PDF, TXT, unencrypted MOBI/KF7/KF8, FB2 | CBR, CBT, CB7 |
-| OPDS acquisition | CBZ, EPUB, PDF, TXT, MOBI/KF8, FB2 when detectable | Unrecognised formats |
+| Local import | CBZ, EPUB, PDF, TXT, unencrypted MOBI/KF7/KF8, FB2, Markdown/HTML folders | CBR, CBT, CB7 |
+| OPDS acquisition | CBZ, EPUB, PDF, TXT, MOBI/KF8, FB2, single-file Markdown/HTML when detectable | Unrecognised formats |
 
 ## Design implementation (active)
 
@@ -356,7 +363,7 @@ complete.
   2026-11-13 三尺寸 Widget 与 macOS 原生排版、正文完整对应、字体重排和模式
   切换已验证，原生驱动采用指针注入与受控帧调度。静态分析、全量 829 项测试和
   macOS Release 构建通过。EPUB 适配器转换与新格式接入继续推进。
-- [ ] Evaluate a maintained, cross-platform parser for unencrypted MOBI/KF7/KF8
+- [x] Evaluate a maintained, cross-platform parser for unencrypted MOBI/KF7/KF8
   only after the flow core can represent its extracted reflowable content.
 
 ## After performance: extensible book sources

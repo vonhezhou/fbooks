@@ -21,6 +21,8 @@ void main() {
         'application/vnd.amazon.mobi8-ebook; charset=binary':
             PublicationFormat.mobi,
         'application/x-fictionbook+xml': PublicationFormat.fb2,
+        'text/markdown; charset=utf-8': PublicationFormat.markdown,
+        'text/html': PublicationFormat.html,
         'application/fb2+zip': PublicationFormat.fb2,
       }.entries) {
         final acquisition = OpdsAcquisition(

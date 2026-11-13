@@ -2,6 +2,8 @@ import 'package:fbooks/features/reader/presentation/reader_assistance.dart';
 
 import 'dart:ui' as ui;
 
+import 'package:fbooks/application/reader/flow_text_index.dart';
+
 import 'package:fbooks/features/reader/presentation/page_curl/curl_painter.dart';
 import 'package:fbooks/features/reader/presentation/page_curl/page_curl_viewport.dart';
 import 'package:fbooks/domain/reading/flow_document.dart';
@@ -17,6 +19,48 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:fbooks/l10n/app_localizations.dart';
 
 void main() {
+  testWidgets('missing image glyphs preserve stable text mapping', (
+    tester,
+  ) async {
+    const chapter = FlowChapter(
+      index: 0,
+      title: 'Chapter',
+      text: 'Before\nAfter',
+      sourceKey: 'chapter',
+      blocks: [
+        FlowBlock.text([FlowInline(text: 'Before')]),
+        FlowBlock.image(null, alternativeText: 'Missing image'),
+        FlowBlock.text([FlowInline(text: 'After')]),
+      ],
+    );
+    final range = FlowTextIndex(chapter).range(6, 6);
+    TextOffsetLocator? saved;
+    await tester.pumpWidget(
+      MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: Scaffold(
+          body: FlowChapterRenderer(
+            chapter: chapter,
+            initialPosition: TextOffsetLocator(
+              chapterIndex: 0,
+              offset: 0,
+              textRange: range,
+            ),
+            preferences: TextReadingPreferences.defaults,
+            onPositionChanged: (value) => saved = value,
+            onChapterSelected: (_) {},
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.byIcon(Icons.broken_image_outlined), findsOneWidget);
+    expect(find.textContaining('could not be restored'), findsNothing);
+    expect(saved?.textRange?.chapterKey, 'chapter');
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets(
     'auto scroll moves real content, stops at the end and requests one chapter transition',
     (tester) async {

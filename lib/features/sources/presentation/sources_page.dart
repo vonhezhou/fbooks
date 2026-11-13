@@ -17,8 +17,10 @@ class SourcesPage extends ConsumerStatefulWidget {
     required this.onImport,
     required this.onLocalLibrary,
     this.isImporting = false,
+    this.onImportFolder,
   });
   final VoidCallback onImport;
+  final VoidCallback? onImportFolder;
   final VoidCallback onLocalLibrary;
   final bool isImporting;
 
@@ -129,12 +131,27 @@ class _SourcesPageState extends ConsumerState<SourcesPage> {
                         title: Text(l10n.sourceLocal),
                         subtitle: Text(l10n.localLibraryBookCount(count)),
                         onTap: widget.onLocalLibrary,
-                        trailing: IconButton(
-                          onPressed: widget.isImporting
-                              ? null
-                              : widget.onImport,
-                          tooltip: l10n.addBooks,
-                          icon: const Icon(Icons.add),
+                        trailing: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            if (widget.onImportFolder != null)
+                              IconButton(
+                                onPressed: widget.isImporting
+                                    ? null
+                                    : widget.onImportFolder,
+                                tooltip: l10n.importDocumentFolder,
+                                icon: const Icon(
+                                  Icons.drive_folder_upload_outlined,
+                                ),
+                              ),
+                            IconButton(
+                              onPressed: widget.isImporting
+                                  ? null
+                                  : widget.onImport,
+                              tooltip: l10n.addBooks,
+                              icon: const Icon(Icons.add),
+                            ),
+                          ],
                         ),
                       ),
                     ),

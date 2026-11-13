@@ -10,7 +10,12 @@ class FilePickerLocalPublicationPicker implements LocalPublicationPicker {
     final result = await FilePicker.platform.pickFiles(
       initialDirectory: initialDirectory,
       type: FileType.custom,
-      allowedExtensions: PublicationFormatDetector.supportedExtensions,
+      allowedExtensions: PublicationFormatDetector.supportedExtensions
+          .where(
+            (extension) => !PublicationFormatDetector.documentFolderExtensions
+                .contains(extension),
+          )
+          .toList(),
       allowMultiple: true,
     );
     if (result == null) {

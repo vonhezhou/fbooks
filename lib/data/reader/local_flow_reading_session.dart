@@ -36,7 +36,9 @@ class LocalFlowReadingSessionFactory implements FlowReadingSessionFactory {
 
   @override
   Future<FlowReadingSession> open(Publication publication) async {
-    if (publication.format != PublicationFormat.fb2 &&
+    if (publication.format != PublicationFormat.markdown &&
+        publication.format != PublicationFormat.html &&
+        publication.format != PublicationFormat.fb2 &&
         publication.format != PublicationFormat.mobi &&
         publication.format != PublicationFormat.epub &&
         publication.format != PublicationFormat.text) {
@@ -60,7 +62,9 @@ class LocalFlowReadingSessionFactory implements FlowReadingSessionFactory {
 
     return switch (publication.format) {
       PublicationFormat.mobi ||
-      PublicationFormat.fb2 => await PackagedFlowReadingSession.open(
+      PublicationFormat.fb2 ||
+      PublicationFormat.markdown ||
+      PublicationFormat.html => await PackagedFlowReadingSession.open(
         format: publication.format,
         publicationId: publication.id,
         filePath: filePath,

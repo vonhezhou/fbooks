@@ -29,12 +29,14 @@ void main() {
   late MemoryMansouPublications publications;
   late MemoryMansouTokens tokens;
   int imports = 0;
+  int folderImports = 0;
   int localViews = 0;
   setUp(() {
     sources = FakeLibrarySourceRepository();
     publications = MemoryMansouPublications();
     tokens = MemoryMansouTokens();
     imports = 0;
+    folderImports = 0;
     localViews = 0;
   });
   tearDown(() => publications.close());
@@ -68,6 +70,7 @@ void main() {
             child: Scaffold(
               body: SourcesPage(
                 onImport: () => imports++,
+                onImportFolder: () => folderImports++,
                 onLocalLibrary: () => localViews++,
               ),
             ),
@@ -77,6 +80,21 @@ void main() {
     );
     await tester.pumpAndSettle();
   }
+
+  testWidgets(
+    'document folder action stays usable in phone tablet and desktop layouts',
+    (tester) async {
+      for (final width in [390.0, 800.0, 1280.0]) {
+        await pump(tester, width, Brightness.light);
+        await tester.tap(find.byTooltip('导入文档文件夹'));
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull);
+      }
+      expect(folderImports, 3);
+      expect(imports, 0);
+      expect(localViews, 0);
+    },
+  );
 
   testWidgets(
     'save reports credential storage failure and retries the blank-token NUC configuration',

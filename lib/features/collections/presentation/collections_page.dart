@@ -1175,17 +1175,14 @@ bool _isReadable(Publication publication) => switch (publication.format) {
   PublicationFormat.epub ||
   PublicationFormat.mobi ||
   PublicationFormat.fb2 ||
+  PublicationFormat.markdown ||
+  PublicationFormat.html ||
   PublicationFormat.pdf ||
   PublicationFormat.text => true,
 };
 
 void _openPublication(BuildContext context, Publication publication) {
-  if (!canOpenPublicationReader(publication)) return;
-  Navigator.of(context).push(
-    MaterialPageRoute<void>(
-      builder: (_) => ReaderWorkspacePage(publication: publication),
-    ),
-  );
+  openReaderWorkspace(context, publication);
 }
 
 String _formatDate(BuildContext context, DateTime date) =>
@@ -1198,6 +1195,8 @@ String _formatName(BuildContext context, PublicationFormat format) =>
       PublicationFormat.epub => 'EPUB',
       PublicationFormat.mobi => 'MOBI/KF8',
       PublicationFormat.fb2 => 'FB2',
+      PublicationFormat.markdown => 'Markdown',
+      PublicationFormat.html => 'HTML',
       PublicationFormat.text => AppLocalizations.of(context).textFormat,
       PublicationFormat.pdf => 'PDF',
     };

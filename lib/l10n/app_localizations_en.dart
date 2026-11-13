@@ -13,6 +13,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get readerCurlRenderer => 'Paper curl renderer';
 
   @override
+  String get importDocumentFolder => 'Import document folder';
+
+  @override
   String get appTitle => 'fBooks';
 
   @override
@@ -530,7 +533,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get localFilesDescription =>
-      'Import and read CBZ, EPUB, PDF, TXT, MOBI/KF8, and FB2 files stored on this device.';
+      'Import local CBZ, EPUB, PDF, TXT, MOBI/KF8, and FB2 files, or choose a Markdown/HTML folder and its entry document.';
 
   @override
   String localLibraryBookCount(num count) {

@@ -104,6 +104,12 @@ abstract class AppLocalizations {
   /// **'Paper curl renderer'**
   String get readerCurlRenderer;
 
+  /// No description provided for @importDocumentFolder.
+  ///
+  /// In en, this message translates to:
+  /// **'Import document folder'**
+  String get importDocumentFolder;
+
   /// The application name displayed in the system window and task switcher.
   ///
   /// In en, this message translates to:
@@ -1025,7 +1031,7 @@ abstract class AppLocalizations {
   /// No description provided for @localFilesDescription.
   ///
   /// In en, this message translates to:
-  /// **'Import and read CBZ, EPUB, PDF, TXT, MOBI/KF8, and FB2 files stored on this device.'**
+  /// **'Import local CBZ, EPUB, PDF, TXT, MOBI/KF8, and FB2 files, or choose a Markdown/HTML folder and its entry document.'**
   String get localFilesDescription;
 
   /// The number of books currently in the local library.

@@ -25,6 +25,8 @@ enum PublicationFormatFilter {
   pdf,
   mobi,
   fb2,
+  markdown,
+  html,
   text;
 
   String label(AppLocalizations l10n) => switch (this) {
@@ -35,6 +37,8 @@ enum PublicationFormatFilter {
     pdf => 'PDF',
     mobi => 'MOBI/KF8',
     fb2 => 'FB2',
+    markdown => 'Markdown',
+    html => 'HTML',
     text => l10n.textFormat,
   };
 }
@@ -89,12 +93,18 @@ List<Publication> filterPublications(
         publication.format == PublicationFormat.epub ||
             publication.format == PublicationFormat.mobi ||
             publication.format == PublicationFormat.fb2 ||
+            publication.format == PublicationFormat.markdown ||
+            publication.format == PublicationFormat.html ||
             publication.format == PublicationFormat.pdf ||
             publication.format == PublicationFormat.text,
       PublicationFormatFilter.epub =>
         publication.format == PublicationFormat.epub,
       PublicationFormatFilter.pdf =>
         publication.format == PublicationFormat.pdf,
+      PublicationFormatFilter.markdown =>
+        publication.format == PublicationFormat.markdown,
+      PublicationFormatFilter.html =>
+        publication.format == PublicationFormat.html,
       PublicationFormatFilter.fb2 =>
         publication.format == PublicationFormat.fb2,
       PublicationFormatFilter.mobi =>

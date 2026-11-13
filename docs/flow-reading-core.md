@@ -241,6 +241,37 @@ MOBI 与 FB2 共用 `HtmlFlowBook` 和后台会话，复用语义块、链接、
 [Alice 样本](https://github.com/KaiqueFarias09/unseal/blob/4cdca298b44ed20b08985497cdd7d64f2a707e47/test/resources/fb2/alice.fb2)
 [Wolne Lektury 样本](https://github.com/KaiqueFarias09/unseal/blob/4cdca298b44ed20b08985497cdd7d64f2a707e47/test/resources/books/fb2/dziwna-historia-wolnelektury.fb2)
 
+## Markdown 与受限 HTML 文件夹
+
+本地入口先选文件夹，再选该目录内的 `.md`、`.markdown`、`.html` 或 `.htm`。
+Markdown 使用 `markdown 7.3.0` 的 GFM 转换，支持任务状态、标题目录和脚注引用。
+HTML 元数据使用 title 与 author，缺少标题 ID 时生成可持久化的 Unicode 锚点。
+两种格式均经 `MarkupDocument`、`HtmlFlowBook` 和后台会话进入同一语义块阅读器。
+
+`LocalDocumentAssetWriter` 将入口、沿本地链接可达的文档、图片、CSS 导入与 URL
+资源复制为单一 `.fbooksdoc` ZIP。每个文件先快照，再从快照发现引用和打包，
+使内容与配套资源保持一致。包保留原文件字节，`fbooks-document.json` v1 记录
+入口、格式、文档顺序和样式表清单。扩展名缺失的样式表也通过该清单恢复。
+未引用文件留在原目录。包直接复用托管资源删除、修复和书籍文件备份流程。
+
+路径以选定目录为根，`/images/a.png` 也从该根解析。URI 解码和 realpath 校验
+阻止目录外路径与符号链接外读。ZIP 加载校验重复条目、路径、符号链接和 manifest。
+HTML/CSS 声明编码参与严格解码，Markdown 按正文编码解码。脚本与 template 被
+清除，呈现能力遵守既有受控 CSS/语义块配置，网络引用使用缺失资源后备。
+OPDS 单文件 Markdown/HTML 复用该阅读器，内嵌 data URI 支持常用栅格图像。
+
+章节键分别为 `markdown:<包内路径>` 和 `html:<包内路径>`，继续使用规范正文
+`TextRange`。缺图占位图标保留图片语义，其绘制字形从正文坐标中排除。各个阅读
+入口共用 `openReaderWorkspace`，在建立路由前刷新持久化进度，在退出动画完成后
+刷新书库，避免窗口尺寸变化卸载原书库组件后访问旧 WidgetRef。
+
+2026-11-13 macOS 隔离实例已验证真实 UI 导入回调、取消、失败、去重、两种入口、
+目录/跨文档中文锚点、脚注原文与返回、搜索、字体重排、分页与滚动切换、三尺寸、
+原目录删除后的阅读、SQLite 只读失败重试、修复和三本书 ZIP 恢复。新进程恢复
+已核对真实持久化文本锚点与包内字体。验收注入文件选择结果、UI 回调、生命周期
+及单调帧调度。系统双面板操作与 Android/iOS 真机仍待验证。首次打开在工作 isolate
+中整包读取，超大资源包的内存与首开性能仍需进一步采样。
+
 ## 格式适配
 
 | 格式 | 适配策略 | 进入核心的条件 |
@@ -249,7 +280,7 @@ MOBI 与 FB2 共用 `HtmlFlowBook` 和后台会话，复用语义块、链接、
 | EPUB reflowable | 解析 spine XHTML、包内资源和受支持 CSS，再按 [EPUB 阅读呈现配置](epub-rendering-profile.md) 转为流式节点。 | 不包含需要固定版式、脚本或未支持媒体才能表达的内容。 |
 | MOBI / KF7 / KF8 | 使用维护良好的、跨平台的解析器读取未加密内容，再转换为流式节点。 | 解析器可稳定提供文本、目录、图片和内部链接；DRM、固定版式和格式专属交互不进入核心。 |
 | FB2 | 解析 XML、section、binary 图片及本地锚点，再生成受控语义块。 | 正文有效，压缩包内 FB2 唯一，使用受支持编码。 |
-| HTML 导入（若未来支持） | 先清洗为同一中间表示。 | 只接受本地、受限的可重排内容；不作为网页浏览功能。 |
+| Markdown / 受限 HTML | 文件夹入口及可达文档转换为受控语义块，引用资源随包托管。 | 入口位于选定目录内，支持本地可重排内容和包内资源。 |
 
 MOBI 不是 EPUB 的别名。Kindle 的 MOBI 与 KF8 有不同的格式和 CSS 行为；
 KF8 虽然 HTML/CSS 导向，仍必须经独立解析和受控转换后才能进入核心。

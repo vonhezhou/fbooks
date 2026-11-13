@@ -15,7 +15,12 @@ final _logger = Logger('reader.epub_styles');
 typedef EpubStyleResource = ({Uint8List bytes, String mimeType});
 
 class EpubStyleResolver {
-  EpubStyleResolver({required this.readCss, required this.readResource});
+  EpubStyleResolver({
+    required this.readCss,
+    required this.readResource,
+    this.resolvePath = resolveEpubPath,
+  });
+  final String? Function(String?, String?) resolvePath;
   final Future<String?> Function(String path) readCss;
   final Future<EpubStyleResource?> Function(String path) readResource;
 
@@ -45,7 +50,7 @@ class EpubStyleResolver {
       var origin = sourcePath;
       String? source = element.text;
       if (isLink) {
-        final target = resolveEpubPath(sourcePath, element.attributes['href']);
+        final target = resolvePath(sourcePath, element.attributes['href']);
         source = target == null ? null : await _optional(() => readCss(target));
         if (target != null) origin = target;
       }
@@ -130,7 +135,7 @@ class EpubStyleResolver {
                   query.expressions.isEmpty &&
                   (!query.hasUnary || query.unary == 'ONLY'),
             );
-        final target = resolveEpubPath(origin, node.import);
+        final target = resolvePath(origin, node.import);
         if (!applies ||
             target == null ||
             stack.contains(target) ||
@@ -172,7 +177,7 @@ class EpubStyleResolver {
     final urls = _UrlCollector();
     declarations['src']?.expression?.visit(urls);
     for (final url in urls.urls) {
-      final target = resolveEpubPath(origin, url.text);
+      final target = resolvePath(origin, url.text);
       if (target == null) continue;
       final resource = await _optional(() => readResource(target));
       if (resource == null) continue;
@@ -195,7 +200,7 @@ class EpubStyleResolver {
       final urls = _UrlCollector();
       declaration.expression?.visit(urls);
       for (final url in urls.urls) {
-        final target = resolveEpubPath(origin, url.text);
+        final target = resolvePath(origin, url.text);
         final resource = target == null
             ? null
             : await _optional(() => readResource(target));

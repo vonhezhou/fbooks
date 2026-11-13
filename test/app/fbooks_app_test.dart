@@ -26,6 +26,76 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 void main() {
   testWidgets(
+    'folder import action forwards the selected entry and recovers from cancel and picker failure',
+    (tester) async {
+      final picker = _DocumentFolderPicker();
+      final importer = _DocumentImporter();
+      for (final width in [390.0, 800.0, 1280.0]) {
+        await _setWindowSize(tester, Size(width, 844));
+        await tester.pumpWidget(
+          ProviderScope(
+            overrides: [
+              publicationRepositoryProvider.overrideWithValue(
+                _EmptyPublicationRepository(),
+              ),
+              bookCollectionRepositoryProvider.overrideWithValue(
+                _EmptyBookCollectionRepository(),
+              ),
+              appSettingsRepositoryProvider.overrideWithValue(
+                const _FixedAppSettingsRepository(AppSettings()),
+              ),
+              localDocumentFolderPickerProvider.overrideWithValue(picker),
+              localPublicationImporterProvider.overrideWithValue(importer),
+            ],
+            child: const FbooksApp(),
+          ),
+        );
+        await tester.pumpAndSettle();
+        await tester.tap(find.byTooltip('Import document folder'));
+        await tester.pumpAndSettle();
+        expect(
+          tester
+              .widget<IconButton>(
+                find.widgetWithIcon(
+                  IconButton,
+                  Icons.drive_folder_upload_outlined,
+                ),
+              )
+              .onPressed,
+          isNotNull,
+        );
+        expect(tester.takeException(), isNull);
+      }
+      expect(picker.calls, 3);
+      expect(importer.received, isEmpty);
+      picker.candidate = LocalPublicationCandidate(
+        fileName: 'index.md',
+        location: Uri.file('/selected/index.md'),
+        resourceRoot: Uri.directory('/selected'),
+      );
+      await tester.tap(find.byTooltip('Import document folder'));
+      await tester.pumpAndSettle();
+      expect(importer.received.single.single, picker.candidate);
+      picker.fail = true;
+      await tester.tap(find.byTooltip('Import document folder'));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('folder picker unavailable'), findsOneWidget);
+      expect(
+        tester
+            .widget<IconButton>(
+              find.widgetWithIcon(
+                IconButton,
+                Icons.drive_folder_upload_outlined,
+              ),
+            )
+            .onPressed,
+        isNotNull,
+      );
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets(
     'unified source navigation preserves search across tabs and responsive shells',
     (tester) async {
       final server = LibrarySource(
@@ -1484,4 +1554,33 @@ class _CancelledPublicationPicker implements LocalPublicationPicker {
   Future<LocalPublicationCandidate?> pickReplacement(
     PublicationFormat format,
   ) async => null;
+}
+
+class _DocumentFolderPicker implements LocalDocumentFolderPicker {
+  int calls = 0;
+  bool fail = false;
+  LocalPublicationCandidate? candidate;
+  @override
+  Future<LocalPublicationCandidate?> pick({PublicationFormat? format}) async {
+    calls++;
+    if (fail) throw StateError('folder picker unavailable');
+    return candidate;
+  }
+}
+
+class _DocumentImporter implements LocalPublicationImporter {
+  final received = <List<LocalPublicationCandidate>>[];
+  @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+  @override
+  Future<LocalPublicationImportResult> importCandidates(
+    List<LocalPublicationCandidate> candidates,
+  ) async {
+    received.add(candidates);
+    return const LocalPublicationImportResult(
+      imported: [],
+      duplicates: [],
+      unsupported: [],
+    );
+  }
 }

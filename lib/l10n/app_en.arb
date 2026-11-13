@@ -1,6 +1,7 @@
 {
   "readerCurlRenderer": "Paper curl renderer",
   "@@locale": "en",
+  "importDocumentFolder": "Import document folder",
   "appTitle": "fBooks",
   "@appTitle": {
     "description": "The application name displayed in the system window and task switcher."
@@ -178,7 +179,7 @@
   "enabled": "Enabled",
   "notAvailable": "Not available",
   "pluginsDescription": "Manage local imports and your configured OPDS catalogs.",
-  "localFilesDescription": "Import and read CBZ, EPUB, PDF, TXT, MOBI/KF8, and FB2 files stored on this device.",
+  "localFilesDescription": "Import local CBZ, EPUB, PDF, TXT, MOBI/KF8, and FB2 files, or choose a Markdown/HTML folder and its entry document.",
   "localLibraryBookCount": "{count, plural, =0{No books in your local library} =1{1 book in your local library} other{{count} books in your local library}}",
   "@localLibraryBookCount": { "description": "The number of books currently in the local library.", "placeholders": { "count": { "type": "num" } } },
   "opdsCatalogues": "OPDS catalogues",

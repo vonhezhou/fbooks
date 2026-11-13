@@ -3,6 +3,7 @@ import 'package:fbooks/features/library/presentation/publication_browser_control
 import 'package:fbooks/features/library/presentation/publication_list.dart';
 import 'package:fbooks/features/collections/presentation/collection_label.dart';
 import 'package:fbooks/app/providers.dart';
+import 'package:fbooks/application/library/local_publication_importer.dart';
 import 'package:fbooks/app/page_layout.dart';
 import 'package:fbooks/app/window/window_caption.dart';
 import 'package:fbooks/features/opds/presentation/opds_source_actions.dart';
@@ -132,6 +133,9 @@ class _LibraryLandingPageState extends ConsumerState<LibraryLandingPage> {
                 onConnectOpds: _connectOpdsCatalog,
                 onBrowseOpds: _showOpdsCatalogs,
                 onImport: _isImporting ? null : _importLocalPublications,
+                onImportFolder: _isImporting
+                    ? null
+                    : () => _importLocalPublications(documentFolder: true),
               )
             : libraryBody,
       _AppSection.search => const SearchPage(),
@@ -146,6 +150,7 @@ class _LibraryLandingPageState extends ConsumerState<LibraryLandingPage> {
       _AppSection.sources => SourcesPage(
         isImporting: _isImporting,
         onImport: _importLocalPublications,
+        onImportFolder: () => _importLocalPublications(documentFolder: true),
         onLocalLibrary: () => setState(() {
           _section = _AppSection.library;
           _sourceFilter = PublicationSourceFilter.local;
@@ -381,6 +386,13 @@ class _LibraryLandingPageState extends ConsumerState<LibraryLandingPage> {
 
   List<Widget> _compactActions(BuildContext context) => [
     IconButton(
+      tooltip: AppLocalizations.of(context).importDocumentFolder,
+      onPressed: _isImporting
+          ? null
+          : () => _importLocalPublications(documentFolder: true),
+      icon: const Icon(Icons.drive_folder_upload_outlined),
+    ),
+    IconButton(
       tooltip: AppLocalizations.of(context).connectOpdsCatalog,
       onPressed: _connectOpdsCatalog,
       icon: const Icon(Icons.add_to_queue_outlined),
@@ -400,10 +412,19 @@ class _LibraryLandingPageState extends ConsumerState<LibraryLandingPage> {
     _AppSection.settings => AppLocalizations.of(context).settings,
   };
 
-  Future<void> _importLocalPublications() async {
+  Future<void> _importLocalPublications({bool documentFolder = false}) async {
     setState(() => _isImporting = true);
+    ScaffoldMessenger.of(context).clearSnackBars();
     try {
-      final candidates = await ref.read(localPublicationPickerProvider).pick();
+      final List<LocalPublicationCandidate> candidates;
+      if (documentFolder) {
+        final candidate = await ref
+            .read(localDocumentFolderPickerProvider)
+            .pick();
+        candidates = candidate == null ? [] : [candidate];
+      } else {
+        candidates = await ref.read(localPublicationPickerProvider).pick();
+      }
       if (candidates.isEmpty || !mounted) {
         return;
       }
@@ -907,11 +928,13 @@ class _DesktopHeader extends StatelessWidget {
     required this.onConnectOpds,
     required this.onBrowseOpds,
     required this.onImport,
+    required this.onImportFolder,
   });
 
   final VoidCallback onConnectOpds;
   final VoidCallback onBrowseOpds;
   final VoidCallback? onImport;
+  final VoidCallback? onImportFolder;
 
   @override
   Widget build(BuildContext context) {
@@ -939,6 +962,11 @@ class _DesktopHeader extends StatelessWidget {
             icon: const Icon(Icons.add),
           ),
           IconButton(
+            tooltip: AppLocalizations.of(context).importDocumentFolder,
+            onPressed: onImportFolder,
+            icon: const Icon(Icons.drive_folder_upload_outlined),
+          ),
+          IconButton(
             tooltip: AppLocalizations.of(context).browseOpdsCatalogs,
             onPressed: onBrowseOpds,
             icon: const Icon(Icons.cloud_outlined),
@@ -964,12 +992,14 @@ class _DesktopLibraryPage extends StatelessWidget {
     required this.onConnectOpds,
     required this.onBrowseOpds,
     required this.onImport,
+    required this.onImportFolder,
   });
 
   final Widget body;
   final VoidCallback onConnectOpds;
   final VoidCallback onBrowseOpds;
   final VoidCallback? onImport;
+  final VoidCallback? onImportFolder;
 
   @override
   Widget build(BuildContext context) => _DesktopLibraryLayout(
@@ -986,6 +1016,7 @@ class _DesktopLibraryPage extends StatelessWidget {
             onConnectOpds: onConnectOpds,
             onBrowseOpds: onBrowseOpds,
             onImport: onImport,
+            onImportFolder: onImportFolder,
           ),
         ),
         Expanded(child: body),

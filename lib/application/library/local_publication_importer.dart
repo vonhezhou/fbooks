@@ -18,10 +18,24 @@ class LocalPublicationCandidate {
   const LocalPublicationCandidate({
     required this.fileName,
     required this.location,
+    this.resourceRoot,
   });
 
   final String fileName;
   final Uri location;
+  final Uri? resourceRoot;
+}
+
+abstract interface class LocalPublicationAssetWriter {
+  Future<Uri> save({
+    required String assetId,
+    required LocalPublicationCandidate candidate,
+    required PublicationFormat format,
+  });
+}
+
+abstract interface class LocalDocumentFolderPicker {
+  Future<LocalPublicationCandidate?> pick({PublicationFormat? format});
 }
 
 abstract interface class LocalPublicationPicker {
@@ -48,6 +62,7 @@ class LocalPublicationImporter {
     this._managedAssetStore, {
     this.publicationFormatInspector,
     this.publicationCoverStore,
+    this.assetWriter,
     Uuid? uuid,
   }) : _uuid = uuid ?? const Uuid();
 
@@ -61,6 +76,7 @@ class LocalPublicationImporter {
   final ManagedAssetStore _managedAssetStore;
   final PublicationFormatInspector? publicationFormatInspector;
   final PublicationCoverStore? publicationCoverStore;
+  final LocalPublicationAssetWriter? assetWriter;
   final Uuid _uuid;
 
   Future<LocalPublicationImportResult> importCandidates(
@@ -87,13 +103,22 @@ class LocalPublicationImporter {
       final managedAssetId = _uuid.v4();
       final managedLocations = <Uri>[];
       try {
-        final managedLocation = await _managedAssetStore.save(
-          assetId: managedAssetId,
-          fileName: candidate.fileName,
-          bytes: File.fromUri(candidate.location)
-              .openRead()
-              .map(Uint8List.fromList),
-        );
+        if (candidate.resourceRoot != null && assetWriter == null) {
+          throw UnsupportedError('Folder documents require an asset writer');
+        }
+        final managedLocation =
+            await (assetWriter?.save(
+                  assetId: managedAssetId,
+                  candidate: candidate,
+                  format: format,
+                ) ??
+                _managedAssetStore.save(
+                  assetId: managedAssetId,
+                  fileName: candidate.fileName,
+                  bytes: File.fromUri(candidate.location)
+                      .openRead()
+                      .map(Uint8List.fromList),
+                ));
         managedLocations.add(managedLocation);
         var publication = Publication(
           id: publicationId,
@@ -189,7 +214,9 @@ class PublicationFormatDetector {
     'fb2',
     'fbz',
     'zip',
+    ...documentFolderExtensions,
   ];
+  static const documentFolderExtensions = ['md', 'markdown', 'html', 'htm'];
 
   static PublicationFormat? fromFileName(String fileName) {
     if (fileName.toLowerCase().endsWith('.fb2.zip')) {
@@ -202,6 +229,8 @@ class PublicationFormatDetector {
       '.txt' => PublicationFormat.text,
       '.mobi' || '.azw3' => PublicationFormat.mobi,
       '.fb2' || '.fbz' => PublicationFormat.fb2,
+      '.md' || '.markdown' => PublicationFormat.markdown,
+      '.html' || '.htm' => PublicationFormat.html,
       _ => null,
     };
   }
@@ -215,6 +244,8 @@ class PublicationFormatDetector {
       PublicationFormat.text => 'text/plain',
       PublicationFormat.mobi => 'application/x-mobipocket-ebook',
       PublicationFormat.fb2 => 'application/x-fictionbook+xml',
+      PublicationFormat.markdown => 'text/markdown',
+      PublicationFormat.html => 'text/html',
     };
   }
 
@@ -226,6 +257,8 @@ class PublicationFormatDetector {
       PublicationFormat.text => 'txt',
       PublicationFormat.mobi => 'mobi',
       PublicationFormat.fb2 => 'fb2',
+      PublicationFormat.markdown => 'md',
+      PublicationFormat.html => 'html',
       PublicationFormat.comicDirectory => throw ArgumentError.value(
         format,
         'format',

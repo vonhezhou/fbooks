@@ -21,6 +21,26 @@ bool canOpenPublicationReader(Publication book) {
       book.assets.any((asset) => asset.kind.isReadableLocalFile);
 }
 
+Future<void> openReaderWorkspace(
+  BuildContext context,
+  Publication publication,
+) async {
+  if (!canOpenPublicationReader(publication)) return;
+  final container = ProviderScope.containerOf(context, listen: false);
+  final navigator = Navigator.of(context);
+  // 各入口可能仍持有旧进度，在建立阅读器前重新读取持久化位置。
+  container.invalidate(readingProgressProvider(publication.id));
+  final route = MaterialPageRoute<void>(
+    builder: (_) => ReaderWorkspacePage(publication: publication),
+  );
+  await navigator.push(route);
+  await route.completed;
+  // 阅读中窗口尺寸变化可能卸载原书库组件，导航容器仍可刷新返回后的进度。
+  if (navigator.mounted) {
+    container.invalidate(readingProgressProvider(publication.id));
+  }
+}
+
 /// 在同一路由内保留阅读器，切换布局或关闭另一本书时保留存活实例。
 class ReaderWorkspacePage extends ConsumerStatefulWidget {
   const ReaderWorkspacePage({super.key, required this.publication});
@@ -96,6 +116,8 @@ class _ReaderWorkspacePageState extends ConsumerState<ReaderWorkspacePage> {
     PublicationFormat.epub ||
     PublicationFormat.mobi ||
     PublicationFormat.fb2 ||
+    PublicationFormat.markdown ||
+    PublicationFormat.html ||
     PublicationFormat.text => FlowReaderPage(
       publicationId: book.id,
       title: book.title,

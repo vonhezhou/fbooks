@@ -4,6 +4,9 @@ import 'dart:io';
 
 import 'package:fbooks/data/reader/mobi_publication_inspector.dart';
 import 'package:fbooks/data/reader/fb2_publication_inspector.dart';
+import 'package:fbooks/data/import/file_picker_document_folder_picker.dart';
+import 'package:fbooks/data/import/local_document_asset_writer.dart';
+import 'package:fbooks/data/reader/local_document_publication_inspector.dart';
 import 'package:fbooks/data/preferences/shared_preferences_page_reading_override_repository.dart';
 import 'package:fbooks/domain/reading/reading_preference_override_repository.dart';
 import 'package:fbooks/application/statistics/reading_statistics_clock.dart';
@@ -369,6 +372,7 @@ final publicationFormatInspectorProvider = Provider<PublicationFormatInspector>(
     EpubPublicationInspector(),
     MobiPublicationInspector(),
     Fb2PublicationInspector(),
+    LocalDocumentPublicationInspector(),
     PdfPublicationInspector(),
     TextPublicationInspector(),
   ]),
@@ -387,6 +391,14 @@ final localPublicationPickerProvider = Provider<LocalPublicationPicker>((ref) {
   return FilePickerLocalPublicationPicker();
 });
 
+final localDocumentFolderPickerProvider = Provider<LocalDocumentFolderPicker>(
+  (ref) => FilePickerDocumentFolderPicker(),
+);
+final localPublicationAssetWriterProvider =
+    Provider<LocalPublicationAssetWriter>(
+      (ref) => LocalDocumentAssetWriter(ref.watch(managedAssetStoreProvider)),
+    );
+
 final localPublicationImporterProvider = Provider<LocalPublicationImporter>((
   ref,
 ) {
@@ -395,6 +407,7 @@ final localPublicationImporterProvider = Provider<LocalPublicationImporter>((
     ref.watch(managedAssetStoreProvider),
     publicationFormatInspector: ref.watch(publicationFormatInspectorProvider),
     publicationCoverStore: ref.watch(publicationCoverStoreProvider),
+    assetWriter: ref.watch(localPublicationAssetWriterProvider),
   );
 });
 
@@ -415,6 +428,7 @@ final localPublicationRepairerProvider = Provider<LocalPublicationRepairer>(
     ),
     publicationFormatInspector: ref.watch(publicationFormatInspectorProvider),
     publicationCoverStore: ref.watch(publicationCoverStoreProvider),
+    assetWriter: ref.watch(localPublicationAssetWriterProvider),
   ),
 );
 
@@ -537,6 +551,8 @@ final publicationContentInfoProvider =
         PublicationFormat.epub ||
         PublicationFormat.mobi ||
         PublicationFormat.fb2 ||
+        PublicationFormat.markdown ||
+        PublicationFormat.html ||
         PublicationFormat.text => _flowContentInfo(ref, publication),
         PublicationFormat.pdf => _pdfContentInfo(publication),
         PublicationFormat.comicDirectory => null,

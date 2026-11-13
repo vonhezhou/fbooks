@@ -11,6 +11,8 @@ enum PublicationFormat {
   text,
   mobi,
   fb2,
+  markdown,
+  html,
 }
 
 /// A user-visible publication independent of its database or file-system form.

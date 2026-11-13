@@ -1,5 +1,7 @@
 import 'dart:isolate';
 
+import 'package:fbooks/data/reader/local_document_bundle.dart';
+
 import 'package:fbooks/domain/publication/publication.dart';
 import 'package:fbooks/data/reader/fb2_flow_book.dart';
 import 'package:fbooks/data/reader/html_flow_book.dart';
@@ -148,6 +150,11 @@ Future<void> _runWorker(SendPort control) async {
           book = switch (format) {
             PublicationFormat.mobi => await MobiFlowBook.open(filePath),
             PublicationFormat.fb2 => await openFb2FlowBook(filePath),
+            PublicationFormat.markdown ||
+            PublicationFormat.html => await openLocalDocumentBundle(
+              filePath,
+              isMarkdown: format == PublicationFormat.markdown,
+            ),
             _ => throw UnsupportedError('Unsupported packaged text format'),
           };
           result = book.document(id);

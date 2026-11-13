@@ -207,25 +207,7 @@ class PublicationSliver extends ConsumerWidget {
       );
       return;
     }
-    if (!canOpenPublicationReader(publication)) return;
-    _openReader(
-      context,
-      ref,
-      publication.id,
-      MaterialPageRoute<void>(
-        builder: (_) => ReaderWorkspacePage(publication: publication),
-      ),
-    );
-  }
-
-  Future<void> _openReader(
-    BuildContext context,
-    WidgetRef ref,
-    PublicationId publicationId,
-    Route<void> route,
-  ) async {
-    await Navigator.of(context).push(route);
-    ref.invalidate(readingProgressProvider(publicationId));
+    openReaderWorkspace(context, publication);
   }
 
   void _showPublicationDetails(BuildContext context, Publication publication) {
@@ -243,6 +225,8 @@ class PublicationSliver extends ConsumerWidget {
       PublicationFormat.epub => 'EPUB',
       PublicationFormat.mobi => 'MOBI/KF8',
       PublicationFormat.fb2 => 'FB2',
+      PublicationFormat.markdown => 'Markdown',
+      PublicationFormat.html => 'HTML',
       PublicationFormat.pdf => 'PDF',
       PublicationFormat.text => 'TXT',
     };

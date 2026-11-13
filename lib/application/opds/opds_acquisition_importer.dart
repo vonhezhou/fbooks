@@ -232,6 +232,8 @@ class OpdsAcquisitionImporter {
         .toLowerCase()) {
       'application/vnd.comicbook+zip' => PublicationFormat.comicArchive,
       'application/epub+zip' => PublicationFormat.epub,
+      'text/markdown' => PublicationFormat.markdown,
+      'text/html' => PublicationFormat.html,
       'application/x-fictionbook+xml' ||
       'application/fb2+zip' ||
       'application/x-zip-compressed-fb2' => PublicationFormat.fb2,

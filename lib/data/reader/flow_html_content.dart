@@ -20,9 +20,15 @@ FlowHtmlContent parseFlowHtml(
   String source, {
   FlowLinkTarget? Function(String reference)? resolveLink,
   Uint8List? Function(String reference)? resolveImage,
+  bool includeImages = true,
 }) {
   final document = html.parse(source);
-  return _FlowHtmlParser(document, resolveLink, resolveImage).parse();
+  return _FlowHtmlParser(
+    document,
+    resolveLink,
+    resolveImage,
+    includeImages,
+  ).parse();
 }
 
 const _ignored = {
@@ -103,7 +109,13 @@ class _ListContext {
 }
 
 class _FlowHtmlParser {
-  _FlowHtmlParser(this.document, this.resolveLink, this.resolveImage);
+  _FlowHtmlParser(
+    this.document,
+    this.resolveLink,
+    this.resolveImage,
+    this.includeImages,
+  );
+  final bool includeImages;
   final dom.Document document;
   final FlowLinkTarget? Function(String)? resolveLink;
   final Uint8List? Function(String)? resolveImage;
@@ -305,9 +317,11 @@ class _FlowHtmlParser {
             .firstOrNull
             ?.value;
     return FlowBlock.image(
-      source != null && _localReference(source)
+      !includeImages || source == null
+          ? null
+          : _localReference(source)
           ? resolveImage?.call(source)
-          : null,
+          : _inlineImage(source),
       alternativeText:
           node.attributes['alt'] ?? node.querySelector('title')?.text ?? '',
     );
@@ -460,6 +474,26 @@ class _FlowHtmlParser {
         }
       }
     }
+  }
+}
+
+Uint8List? _inlineImage(String source) {
+  try {
+    final uri = Uri.tryParse(source);
+    if (uri?.scheme != 'data') return null;
+    final data = uri!.data!;
+    if (!const {
+      'image/png',
+      'image/jpeg',
+      'image/gif',
+      'image/webp',
+      'image/bmp',
+    }.contains(data.mimeType.toLowerCase())) {
+      return null;
+    }
+    return data.contentAsBytes();
+  } on FormatException {
+    return null;
   }
 }
 

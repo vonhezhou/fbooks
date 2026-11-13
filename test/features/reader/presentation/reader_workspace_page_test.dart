@@ -1,4 +1,9 @@
 import 'package:fbooks/app/providers.dart';
+import 'package:fbooks/application/reader/flow_text_index.dart';
+import 'package:fbooks/domain/reading/reading_locator.dart';
+import 'package:fbooks/features/library/presentation/publication_list.dart';
+import 'package:fbooks/features/library/presentation/publication_browser_controls.dart';
+import 'package:fbooks/features/reader/presentation/flow_reader_page.dart';
 import 'package:fbooks/application/reader/flow_reading_session.dart';
 import 'package:fbooks/application/statistics/reading_timer.dart';
 import 'package:fbooks/domain/library/library_source.dart';
@@ -118,6 +123,7 @@ void main() {
   Future<void> pump(
     WidgetTester tester, {
     Size size = const Size(1280, 820),
+    Widget? home,
   }) async {
     tester.view.physicalSize = size;
     tester.view.devicePixelRatio = 1;
@@ -153,7 +159,7 @@ void main() {
         child: MaterialApp(
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
-          home: const ReaderWorkspacePage(publication: first),
+          home: home ?? const ReaderWorkspacePage(publication: first),
         ),
       ),
     );
@@ -204,6 +210,81 @@ void main() {
     await tester.tap(find.byKey(ValueKey('reader-companion-$to')));
     await tester.pumpAndSettle();
   }
+
+  testWidgets(
+    'reopens from fresh progress after the launching library is unmounted',
+    (tester) async {
+      final visible = ValueNotifier(true);
+      addTearDown(visible.dispose);
+      await pump(
+        tester,
+        home: ValueListenableBuilder<bool>(
+          valueListenable: visible,
+          builder: (context, show, _) => Scaffold(
+            body: show
+                ? CustomScrollView(
+                    slivers: [
+                      PublicationSliver(
+                        publications: const [first],
+                        viewMode: PublicationViewMode.cards,
+                        selectionMode: false,
+                        selectedPublicationIds: const {},
+                        onSelectionChanged: (_) {},
+                        onSelectionStarted: (_) {},
+                      ),
+                    ],
+                  )
+                : const Text('Rebuilt library'),
+          ),
+        ),
+      );
+      final index = FlowTextIndex(Session(first.id).document.chapters.single);
+      progress.values[first.id] = ReadingProgress(
+        publicationId: first.id,
+        locator: TextOffsetLocator(
+          chapterIndex: 0,
+          offset: 0,
+          textRange: index.range(400, 400),
+        ),
+        updatedAt: DateTime(2026),
+      );
+      await tester.tap(find.byKey(const ValueKey('publication-card-first')));
+      await tester.pumpAndSettle();
+      expect(
+        tester
+            .widget<FlowChapterRenderer>(find.byType(FlowChapterRenderer))
+            .initialPosition
+            .textRange
+            ?.start,
+        400,
+      );
+      visible.value = false;
+      await tester.pumpAndSettle();
+      final nav = navigation(tester, first.id);
+      nav.onPageSelected(4);
+      await tester.pumpAndSettle();
+      tester.state<NavigatorState>(find.byType(Navigator).first).pop();
+      await tester.pumpAndSettle();
+      expect(find.text('Rebuilt library'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+      final container = ProviderScope.containerOf(
+        tester.element(find.text('Rebuilt library')),
+      );
+      final latest = await container.read(
+        readingProgressProvider(first.id).future,
+      );
+      expect(
+        (latest!.locator as TextOffsetLocator).textRange?.start,
+        (progress.values[first.id]!.locator as TextOffsetLocator)
+            .textRange
+            ?.start,
+      );
+      expect(
+        (latest.locator as TextOffsetLocator).textRange!.start,
+        greaterThan(400),
+      );
+    },
+  );
 
   testWidgets(
     'focus transfers timing and keys, closing one book retains its companion',

@@ -284,15 +284,18 @@ Future<void> repairLocalPublication(
   Publication publication, {
   bool closePageOnSuccess = true,
 }) async {
-  final replacement = await ref
-      .read(localPublicationPickerProvider)
-      .pickReplacement(publication.format);
-  if (!context.mounted || replacement == null) {
-    return;
-  }
-
   final messenger = ScaffoldMessenger.of(context);
   try {
+    final replacement =
+        publication.format == PublicationFormat.markdown ||
+            publication.format == PublicationFormat.html
+        ? await ref
+              .read(localDocumentFolderPickerProvider)
+              .pick(format: publication.format)
+        : await ref
+              .read(localPublicationPickerProvider)
+              .pickReplacement(publication.format);
+    if (!context.mounted || replacement == null) return;
     await ref
         .read(localPublicationRepairerProvider)
         .repair(publicationId: publication.id, replacement: replacement);
@@ -462,18 +465,15 @@ bool _isReadable(Publication publication) => switch (publication.format) {
   PublicationFormat.epub ||
   PublicationFormat.mobi ||
   PublicationFormat.fb2 ||
+  PublicationFormat.markdown ||
+  PublicationFormat.html ||
   PublicationFormat.pdf ||
   PublicationFormat.text => true,
   PublicationFormat.comicDirectory => false,
 };
 
 void _openReader(BuildContext context, Publication publication) {
-  if (!canOpenPublicationReader(publication)) return;
-  Navigator.of(context).push(
-    MaterialPageRoute<void>(
-      builder: (_) => ReaderWorkspacePage(publication: publication),
-    ),
-  );
+  openReaderWorkspace(context, publication);
 }
 
 String _formatLabel(BuildContext context, PublicationFormat format) =>
@@ -485,6 +485,8 @@ String _formatLabel(BuildContext context, PublicationFormat format) =>
       PublicationFormat.epub => AppLocalizations.of(context).epubEbook,
       PublicationFormat.mobi => 'MOBI/KF8',
       PublicationFormat.fb2 => 'FB2',
+      PublicationFormat.markdown => 'Markdown',
+      PublicationFormat.html => 'HTML',
       PublicationFormat.pdf => AppLocalizations.of(context).pdfDocument,
       PublicationFormat.text => AppLocalizations.of(context).plainText,
     };
