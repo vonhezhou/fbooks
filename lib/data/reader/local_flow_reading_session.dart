@@ -6,6 +6,7 @@ import 'dart:isolate';
 import 'dart:typed_data';
 
 import 'package:fbooks/data/reader/epub_resource_path.dart';
+import 'package:fbooks/data/reader/mobi_reading_session.dart';
 import 'package:fbooks/data/reader/epub_style_resolver.dart';
 import 'package:fbooks/data/fonts/runtime_font_loader.dart';
 
@@ -35,7 +36,8 @@ class LocalFlowReadingSessionFactory implements FlowReadingSessionFactory {
 
   @override
   Future<FlowReadingSession> open(Publication publication) async {
-    if (publication.format != PublicationFormat.epub &&
+    if (publication.format != PublicationFormat.mobi &&
+        publication.format != PublicationFormat.epub &&
         publication.format != PublicationFormat.text) {
       throw UnsupportedError(
         '${publication.format.name} is not reflowable text',
@@ -56,6 +58,11 @@ class LocalFlowReadingSessionFactory implements FlowReadingSessionFactory {
     }
 
     return switch (publication.format) {
+      PublicationFormat.mobi => await MobiReadingSession.open(
+        publicationId: publication.id,
+        filePath: filePath,
+        registerFont: _registerFont,
+      ),
       PublicationFormat.epub => await _openEpub(publication.id, filePath),
       PublicationFormat.text => _LocalFlowReadingSession(
         FlowDocument(

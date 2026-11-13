@@ -15,6 +15,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../support/minimal_font_fixture.dart';
+import '../../support/mobi_fixture.dart';
+
+import 'package:fbooks/data/reader/mobi_flow_book.dart';
 
 class FailingPreferences implements SharedPreferences {
   FailingPreferences(this.delegate);
@@ -119,6 +122,31 @@ void main() {
     )..where((row) => row.id.equals('$id-file'))).getSingle();
     return File.fromUri(Uri.parse(asset.location));
   }
+
+  test(
+    'MOBI files and format survive backup restore and remain readable',
+    () async {
+      final bytes = mobiFixture();
+      await book.writeAsBytes(bytes);
+      await source.customStatement(
+        "UPDATE stored_publications SET format = 'mobi'",
+      );
+      final archive = await exporter.create(includeBooks: true);
+      final plan = await importer.inspect(archive);
+      await importer.restore(plan.id);
+      final publication = await target
+          .select(target.storedPublications)
+          .getSingle();
+      expect(publication.format, 'mobi');
+      final file = await restoredFile('book');
+      expect(await file.readAsBytes(), bytes);
+      final restoredBook = await MobiFlowBook.open(file.path);
+      expect(
+        (await restoredBook.chapter(0)).text,
+        contains('第二段 😀 stable text.'),
+      );
+    },
+  );
 
   test(
     'round trip retains library tables, files, fonts and book preferences',

@@ -240,7 +240,8 @@ class AppLocalizationsZh extends AppLocalizations {
   String get libraryEmptyTitle => '你的书库还是空的';
 
   @override
-  String get libraryEmptyDescription => '导入 CBZ、EPUB、PDF 或 TXT 文件后即可开始阅读。';
+  String get libraryEmptyDescription =>
+      '导入 CBZ、EPUB、PDF、TXT 或 MOBI/KF8 文件后即可开始阅读。';
 
   @override
   String get importBooks => '导入书籍';
@@ -510,7 +511,8 @@ class AppLocalizationsZh extends AppLocalizations {
   String get pluginsDescription => '管理本地导入和已配置的 OPDS 目录。';
 
   @override
-  String get localFilesDescription => '导入并阅读储存在此设备上的 CBZ、EPUB、PDF 和 TXT 文件。';
+  String get localFilesDescription =>
+      '导入并阅读储存在此设备上的 CBZ、EPUB、PDF、TXT 和 MOBI/KF8 文件。';
 
   @override
   String localLibraryBookCount(num count) {

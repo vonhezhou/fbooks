@@ -10,7 +10,7 @@ HTML5、EPUB3 或 Kindle 渲染系统。
 ## 架构边界
 
 ```text
-格式适配器（TXT / EPUB / future MOBI）
+格式适配器（TXT / EPUB / MOBI-KF8）
               ↓
       FlowReadingSession（应用层）
               ↓
@@ -161,8 +161,8 @@ Release 构建通过。
 - `unseal 1.3.0` 提供 MIT 许可的独立 MOBI API 与渐进会话。隔离实验使用
   旧 MOBI、独立 KF8、双格式混合容器及两种简单压缩样本，共 7 份，独立 API
   返回正文、目录、图片和字体清单。其渐进会话的 EPUB/XML 代码使用 XML 7 API，
-  与当前项目的 XML 6 冲突，候选的 HTML 依赖同时要求 0.15.7。正式接入继续验证
-  当前版本约束下的独立 API、解析开销与应用层适配。样本实验保存在仓库外。
+  与当前项目的 XML 6 冲突，候选的 HTML 依赖同时要求 0.15.7。正式接入采用下方
+  固定版本 MOBI 模块边界。样本实验保存在仓库外。
   [包说明](https://pub.dev/packages/unseal)
 - `kindle_unpack 0.2.0` 的公开接口提供 MOBI/KF8 内容提取和 EPUB 打包，许可为
   GPL-3.0。当前已检查接口与依赖说明，应用接入验证待后续取舍。
@@ -170,6 +170,44 @@ Release 构建通过。
 - `dart_mobi 1.0.2` 是 LGPL-3.0 的 libmobi Dart 移植，作者说明测试覆盖有限。
   当前已检查说明与依赖契约。
   [包说明](https://pub.dev/packages/dart_mobi)
+
+## MOBI/KF7/KF8 接入
+
+本地导入、修复和 OPDS 下载支持 `.mobi` 与 `.azw3`，持久化格式为 `mobi`。
+独立 KF8 与 MOBI6/KF8 混合容器优先读取 KF8，原始托管文件保持可备份。
+导入检查执行完整容器解析，DRM、截断正文记录和声明固定版式的文件拒绝导入，
+失败沿用托管副本清理与旧书库状态保护。
+
+`MobiReadingSession` 在独立 isolate 中保存解析容器，按需生成章节和链接目标。
+当前解析器首次打开会解压整书正文并提取资源，内存开销随书籍大小增长，
+章节语义转换与字体注册按需执行。MOBI6 通常只有一个 HTML 流，因此其长章
+仍受整章排版边界约束。七份公开样本的完整适配、搜索正文及目录校验约耗时
+0.003–1.2 秒，此数据来自本机诊断脚本，包含重复读取各章与目录检查。
+
+受控 HTML 转换器输出标题、段落、引用、列表、代码、图片、纯文本表格与
+分隔线，保留基础行内样式和有限 CSS 级联。CSS 和嵌入字体沿用
+`EpubStyleResolver`，支持 SVG 包装的包内栅格图。脚本、事件、网络、绝对文件
+引用与未支持媒体无法触发资源访问。复杂 SVG、固定版式、浮动和高级 CSS
+继续按受控语义降级。
+
+稳定章节键为 `mobi:<规范包内 HTML 路径>`，规范正文由 `flowBlocksText` 生成，
+沿用版本 1 `TextRange`。搜索与正文使用同一转换过程。目录可指向同章锚点，
+重复和缺失锚点返回不可定位状态，导航保持原位置。搜索、书签、批注、字体、
+单书偏好、双书工作区、计时和备份复用现有流程，无数据库 schema 变更。
+
+依赖精确固定为 MIT 许可的 `unseal 1.3.0`，仅引用 MOBI 模块。为兼容现有
+EPUB 栈，项目保留 `html 0.15.6`、`xml 6.6.1` overrides，根入口的 XML 7
+模块未接入。该版本公开整书接口在建立 KF8 目录前删除 aid，导致部分目录失效。
+`mobi_parser.dart` 集中装配固定版本的内部组件，在生成标记前先收集目录和跨章
+链接目标。升级依赖时须同时运行 KF8 锚点、旧 EPUB 样式和全量回归。
+[上游 MOBI 装配器](https://github.com/KaiqueFarias09/unseal/blob/4cdca298b44ed20b08985497cdd7d64f2a707e47/lib/src/features/mobi/reader/mobi8_markup.dart)
+
+回归文件 `test/fixtures/mobi/kf8-navigation.azw3` 来源于上游公开的 Alice 样本，
+保留公版文字与 KF8 索引，将 28 条图片和字体资源记录替换为空内容并重建 PDB
+偏移表，保留可复现的目录锚点问题。原样本 SHA-256 为
+`7a97102cea9f1dab5f8372857a4e699f455725cddea5e66d23bfcee2ce64f2fc`。
+其他测试使用自生成 MOBI6 容器，完整字体样本仅在仓库外用于本机验收。
+[上游样本](https://github.com/KaiqueFarias09/unseal/blob/4cdca298b44ed20b08985497cdd7d64f2a707e47/test/resources/mobi/alice-kf8.azw3)
 
 ## 格式适配
 

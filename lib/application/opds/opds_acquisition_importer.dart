@@ -225,9 +225,11 @@ class OpdsAcquisitionImporter {
     if (fromFileName != null) {
       return fromFileName;
     }
-    return switch (acquisition.mediaType?.toLowerCase()) {
+    return switch (acquisition.mediaType?.split(';').first.trim().toLowerCase()) {
       'application/vnd.comicbook+zip' => PublicationFormat.comicArchive,
       'application/epub+zip' => PublicationFormat.epub,
+      'application/x-mobipocket-ebook' ||
+      'application/vnd.amazon.mobi8-ebook' => PublicationFormat.mobi,
       'application/pdf' => PublicationFormat.pdf,
       'text/plain' => PublicationFormat.text,
       _ => null,

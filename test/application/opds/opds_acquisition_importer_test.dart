@@ -10,8 +10,37 @@ import 'package:fbooks/domain/publication/publication.dart';
 import 'package:fbooks/domain/publication/publication_id.dart';
 import 'package:fbooks/domain/publication/publication_repository.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:fbooks/application/sources/opds_catalog_books.dart';
 
 void main() {
+  test('OPDS browsing and download agree on MOBI/KF8 media types', () async {
+    for (final mediaType in [
+      'application/x-mobipocket-ebook',
+      'application/vnd.amazon.mobi8-ebook; charset=binary',
+    ]) {
+      final acquisition = OpdsAcquisition(
+        href: Uri.parse('https://books.example.org/download'),
+        mediaType: mediaType,
+      );
+      expect(acquisitionFormat(acquisition), PublicationFormat.mobi);
+      final importer = OpdsAcquisitionImporter(
+        _MemoryPublicationRepository(),
+        _FakeRemoteAssetFetcher(),
+        _FakeManagedAssetStore(),
+        credentialsRepository: _FixedCredentialsRepository(),
+      );
+      final result = await importer.acquire(
+        source: _source,
+        publication: const OpdsPublication(
+          title: 'MOBI',
+          authors: [],
+          acquisitions: [],
+        ),
+        acquisition: acquisition,
+      );
+      expect(result.format, PublicationFormat.mobi);
+    }
+  });
   test(
     'downloads an OPDS acquisition and retains remote and local assets',
     () async {

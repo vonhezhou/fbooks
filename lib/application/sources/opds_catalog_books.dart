@@ -5,8 +5,10 @@ import 'package:fbooks/domain/library/library_source.dart';
 import 'package:fbooks/domain/publication/publication.dart';
 
 PublicationFormat? acquisitionFormat(OpdsAcquisition acquisition) =>
-    switch (acquisition.mediaType?.split(';').first.trim()) {
+    switch (acquisition.mediaType?.split(';').first.trim().toLowerCase()) {
       'application/epub+zip' => PublicationFormat.epub,
+      'application/x-mobipocket-ebook' ||
+      'application/vnd.amazon.mobi8-ebook' => PublicationFormat.mobi,
       'application/pdf' => PublicationFormat.pdf,
       'application/vnd.comicbook+zip' ||
       'application/x-cbz' => PublicationFormat.comicArchive,

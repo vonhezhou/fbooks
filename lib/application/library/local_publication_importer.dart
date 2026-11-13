@@ -179,7 +179,14 @@ class LocalPublicationImporter {
 class PublicationFormatDetector {
   const PublicationFormatDetector._();
 
-  static const supportedExtensions = <String>['cbz', 'epub', 'pdf', 'txt'];
+  static const supportedExtensions = <String>[
+    'cbz',
+    'epub',
+    'pdf',
+    'txt',
+    'mobi',
+    'azw3',
+  ];
 
   static PublicationFormat? fromFileName(String fileName) {
     return switch (path.extension(fileName).toLowerCase()) {
@@ -187,6 +194,7 @@ class PublicationFormatDetector {
       '.epub' => PublicationFormat.epub,
       '.pdf' => PublicationFormat.pdf,
       '.txt' => PublicationFormat.text,
+      '.mobi' || '.azw3' => PublicationFormat.mobi,
       _ => null,
     };
   }
@@ -198,6 +206,7 @@ class PublicationFormatDetector {
       PublicationFormat.epub => 'application/epub+zip',
       PublicationFormat.pdf => 'application/pdf',
       PublicationFormat.text => 'text/plain',
+      PublicationFormat.mobi => 'application/x-mobipocket-ebook',
     };
   }
 
@@ -207,6 +216,7 @@ class PublicationFormatDetector {
       PublicationFormat.epub => 'epub',
       PublicationFormat.pdf => 'pdf',
       PublicationFormat.text => 'txt',
+      PublicationFormat.mobi => 'mobi',
       PublicationFormat.comicDirectory => throw ArgumentError.value(
         format,
         'format',

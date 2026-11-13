@@ -515,7 +515,18 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager>
               onPressed: () => _showTableOfContents(
                 context,
                 _tableOfContents,
-                _goToChapter,
+                (entry) {
+                  if (entry.anchor?.isNotEmpty == true) {
+                    _followLink(
+                      FlowLinkTarget(
+                        chapterIndex: entry.chapterIndex,
+                        anchor: entry.anchor,
+                      ),
+                    );
+                  } else {
+                    _goToChapter(entry.chapterIndex);
+                  }
+                },
                 currentChapter: _currentChapter,
                 chapterCount: chapterCount,
               ),
@@ -1017,7 +1028,7 @@ class _FlowReaderControls extends StatelessWidget {
 Future<void> _showTableOfContents(
   BuildContext context,
   List<FlowTableOfContentsEntry> entries,
-  ValueChanged<int> onSelected, {
+  ValueChanged<FlowTableOfContentsEntry> onSelected, {
   required int currentChapter,
   required int chapterCount,
 }) {
@@ -1047,7 +1058,7 @@ Future<void> _showTableOfContents(
           ),
           onTap: () {
             Navigator.of(context).pop();
-            onSelected(entry.chapterIndex);
+            onSelected(entry);
           },
         );
       },

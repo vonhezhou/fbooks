@@ -12,6 +12,13 @@ for the 2026-11-11 Readest comparison, follow-up tasks, dependencies, and
 acceptance criteria. Its P1–P3 ordering guides feature expansion after the
 active basic-reading milestone.
 
+- [x] 未加密 MOBI/KF7/KF8 导入、修复、OPDS、受控语义块阅读及稳定范围定位。
+  复用搜索、书签、批注、单书偏好、计时、双书和备份。2026-11-13 七份公开
+  样本解析与全部目录校验通过，macOS 三份样本的三尺寸、图片字体、搜索重排、
+  SQLite 失败重试及进程重启恢复通过。静态分析、全量 844 项测试与 Release
+  构建通过，移动真机待验收。整书内存解析及固定依赖边界见
+  [流式核心](flow-reading-core.md)。FB2、Markdown 和受限 HTML 继续推进。
+
 - [x] 为 TXT/EPUB 增加版本化文本范围与规范正文坐标，兼容旧像素、段落和在线
   章节进度。覆盖章节重排、重开、字号/窗口变化、分页/滚动切换和定位失效后的
   进度保护。2026-11-12 已检查 390/800/1280 宽度明暗主题提示截图，物理真机
@@ -100,8 +107,8 @@ Fbooks is a local-first reader for comics and ebooks.
 
 | Source | Readable now | Deliberately not offered yet |
 | --- | --- | --- |
-| Local import | CBZ, EPUB, PDF, TXT | CBR, CBT, CB7 |
-| OPDS acquisition | CBZ, EPUB, PDF, TXT when detectable | Unrecognised formats |
+| Local import | CBZ, EPUB, PDF, TXT, unencrypted MOBI/KF7/KF8 | CBR, CBT, CB7 |
+| OPDS acquisition | CBZ, EPUB, PDF, TXT, MOBI/KF8 when detectable | Unrecognised formats |
 
 ## Design implementation (active)
 

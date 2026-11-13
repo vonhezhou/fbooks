@@ -521,7 +521,7 @@ abstract class AppLocalizations {
   /// No description provided for @libraryEmptyDescription.
   ///
   /// In en, this message translates to:
-  /// **'Import CBZ, EPUB, PDF, or TXT files to start reading.'**
+  /// **'Import CBZ, EPUB, PDF, TXT, or MOBI/KF8 files to start reading.'**
   String get libraryEmptyDescription;
 
   /// No description provided for @importBooks.
@@ -1025,7 +1025,7 @@ abstract class AppLocalizations {
   /// No description provided for @localFilesDescription.
   ///
   /// In en, this message translates to:
-  /// **'Import and read CBZ, EPUB, PDF, and TXT files stored on this device.'**
+  /// **'Import and read CBZ, EPUB, PDF, TXT, and MOBI/KF8 files stored on this device.'**
   String get localFilesDescription;
 
   /// The number of books currently in the local library.

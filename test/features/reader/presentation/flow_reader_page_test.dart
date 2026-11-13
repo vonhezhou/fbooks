@@ -49,6 +49,45 @@ import '../../../support/reader_settings_expectations.dart';
 
 void main() {
   testWidgets(
+    'table of contents forwards same-chapter anchors to link resolution',
+    (tester) async {
+      final session = _ControlledLinkSession();
+      await tester.pumpWidget(
+        _readerApp(
+          session.document,
+          sessionFactory: _FixedSessionFactory(session),
+        ),
+      );
+      await tester.pumpAndSettle();
+      await _showReaderControls(tester);
+      await tapReaderAction(tester, 'Table of contents');
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Middle of first'));
+      await tester.pumpAndSettle();
+      expect(session.targets.single.chapterIndex, 0);
+      expect(session.targets.single.anchor, 'middle');
+      final chapter = session.document.chapters.first;
+      session.pending[0]!.complete(
+        FlowLinkContent(
+          locator: TextOffsetLocator(
+            chapterIndex: 0,
+            offset: 0,
+            textRange: FlowTextIndex(chapter).range(3, 3),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(
+        find.byKey(const Key('text-reader-table-of-contents-surface')),
+        findsNothing,
+      );
+      expect(tester.takeException(), isNull);
+      await tester.pumpWidget(const SizedBox());
+      await tester.pumpAndSettle();
+    },
+  );
+
+  testWidgets(
     'book preference write and reset failures preserve visible scope and saved settings for retry',
     (tester) async {
       final repository = _BookPreferences();
@@ -2330,9 +2369,17 @@ class _TrackingLinkSession
 class _ControlledLinkSession
     implements FlowReadingSession, FlowLinkReadingSession {
   final pending = <int, Completer<FlowLinkContent?>>{};
+  final targets = <FlowLinkTarget>[];
   @override
   final document = const FlowDocument(
     publicationId: _publicationId,
+    tableOfContents: [
+      FlowTableOfContentsEntry(
+        title: 'Middle of first',
+        chapterIndex: 0,
+        anchor: 'middle',
+      ),
+    ],
     chapters: [
       FlowChapter(
         index: 0,
@@ -2351,8 +2398,12 @@ class _ControlledLinkSession
   @override
   Future<FlowChapter> loadChapter(int index) async => document.chapters[index];
   @override
-  Future<FlowLinkContent?> loadLinkContent(FlowLinkTarget target) =>
-      (pending[target.chapterIndex] = Completer<FlowLinkContent?>()).future;
+  Future<FlowLinkContent?> loadLinkContent(FlowLinkTarget target) {
+    targets.add(target);
+    return (pending[target.chapterIndex] = Completer<FlowLinkContent?>())
+        .future;
+  }
+
   @override
   Future<void> close() async {}
 }

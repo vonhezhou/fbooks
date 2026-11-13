@@ -10,8 +10,59 @@ import 'package:fbooks/domain/publication/publication_asset.dart';
 import 'package:fbooks/domain/publication/publication_id.dart';
 import 'package:fbooks/domain/publication/publication_repository.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:fbooks/data/reader/mobi_publication_inspector.dart';
+import 'package:fbooks/data/persistence/drift_publication_repository.dart';
+import 'package:fbooks/data/persistence/local_database.dart';
+import 'package:drift/native.dart';
+
+import '../../support/mobi_fixture.dart';
 
 void main() {
+  test(
+    'MOBI import validates managed bytes, deduplicates and cleans DRM failures',
+    () async {
+      final root = await Directory.systemTemp.createTemp('fbooks-mobi-import-');
+      final database = LocalDatabase.forTesting(NativeDatabase.memory());
+      addTearDown(() async {
+        await database.close();
+        await root.delete(recursive: true);
+      });
+      final store = _DirectoryAssetStore(Directory('${root.path}/managed'));
+      final repository = DriftPublicationRepository(database);
+      final importer = LocalPublicationImporter(
+        repository,
+        store,
+        publicationFormatInspector: MobiPublicationInspector(),
+      );
+      final file = await File('${root.path}/sample.AZW3')
+          .writeAsBytes(mobiFixture());
+      final candidate = LocalPublicationCandidate(
+        fileName: 'sample.AZW3',
+        location: file.uri,
+      );
+      final result = await importer.importCandidates([candidate]);
+      expect(result.imported.single.format, PublicationFormat.mobi);
+      expect(result.imported.single.title, 'MOBI Fixture');
+      expect((await importer.importCandidates([candidate])).duplicates, [
+        candidate,
+      ]);
+      final before = await store.root.list().length;
+      final drm = await File('${root.path}/encrypted.mobi')
+          .writeAsBytes(mobiFixture(encrypted: true));
+      await expectLater(
+        importer.importCandidates([
+          LocalPublicationCandidate(
+            fileName: 'encrypted.mobi',
+            location: drm.uri,
+          ),
+        ]),
+        throwsA(anything),
+      );
+      expect(await store.root.list().length, before);
+      expect(await repository.listPublications(), hasLength(1));
+    },
+  );
+
   test(
     'imports a supported local publication with a managed-file asset',
     () async {
@@ -166,6 +217,27 @@ void main() {
       'Comic.cbr',
     ]);
   });
+}
+
+class _DirectoryAssetStore implements ManagedAssetStore {
+  _DirectoryAssetStore(this.root);
+  final Directory root;
+  @override
+  Future<Uri> save({
+    required String assetId,
+    required String fileName,
+    required Stream<Uint8List> bytes,
+  }) async {
+    await root.create(recursive: true);
+    final target = File('${root.path}/$assetId-$fileName');
+    final sink = target.openWrite();
+    await sink.addStream(bytes);
+    await sink.close();
+    return target.uri;
+  }
+
+  @override
+  Future<void> delete(Uri location) => File.fromUri(location).delete();
 }
 
 class _MemoryPublicationRepository implements PublicationRepository {

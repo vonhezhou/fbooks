@@ -23,6 +23,7 @@ enum PublicationFormatFilter {
   ebook,
   epub,
   pdf,
+  mobi,
   text;
 
   String label(AppLocalizations l10n) => switch (this) {
@@ -31,6 +32,7 @@ enum PublicationFormatFilter {
     ebook => l10n.ebookFormat,
     epub => l10n.epubFormat,
     pdf => 'PDF',
+    mobi => 'MOBI/KF8',
     text => l10n.textFormat,
   };
 }
@@ -83,12 +85,15 @@ List<Publication> filterPublications(
             publication.format == PublicationFormat.comicDirectory,
       PublicationFormatFilter.ebook =>
         publication.format == PublicationFormat.epub ||
+            publication.format == PublicationFormat.mobi ||
             publication.format == PublicationFormat.pdf ||
             publication.format == PublicationFormat.text,
       PublicationFormatFilter.epub =>
         publication.format == PublicationFormat.epub,
       PublicationFormatFilter.pdf =>
         publication.format == PublicationFormat.pdf,
+      PublicationFormatFilter.mobi =>
+        publication.format == PublicationFormat.mobi,
       PublicationFormatFilter.text =>
         publication.format == PublicationFormat.text,
     };

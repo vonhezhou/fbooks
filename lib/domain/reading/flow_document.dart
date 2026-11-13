@@ -20,10 +20,12 @@ class FlowTableOfContentsEntry {
   const FlowTableOfContentsEntry({
     required this.title,
     required this.chapterIndex,
+    this.anchor,
   });
 
   final String title;
   final int chapterIndex;
+  final String? anchor;
 }
 
 class FlowChapter {

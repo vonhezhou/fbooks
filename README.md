@@ -8,7 +8,7 @@ TTS reserved as later extensions.
 
 This repository is a clean implementation with a working first reading slice:
 
-- import and read local CBZ, EPUB, PDF, and TXT publications;
+- import and read local CBZ, EPUB, PDF, TXT, and unencrypted MOBI/KF7/KF8 publications;
 - browse OPDS 1 / OPDS 2 catalogs and download readable acquisitions;
 - resume comics by page and text publications by chapter and scroll position;
 - see the last reading position from the local library;
