@@ -28,8 +28,73 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
+  testWidgets(
+    'theme selection persists across restart and tracks system changes',
+    (tester) async {
+      SharedPreferences.setMockInitialValues({'app.locale': 'en'});
+      final platform = tester.binding.platformDispatcher;
+      addTearDown(platform.clearPlatformBrightnessTestValue);
+      platform.platformBrightnessTestValue = Brightness.dark;
+      await _setWindowSize(tester, const Size(1280, 820));
+
+      Future<void> startApp() async {
+        await tester.pumpWidget(
+          ProviderScope(
+            overrides: [
+              publicationRepositoryProvider.overrideWithValue(
+                _EmptyPublicationRepository(),
+              ),
+              bookCollectionRepositoryProvider.overrideWithValue(
+                _EmptyBookCollectionRepository(),
+              ),
+              pendingBackupRestoresProvider.overrideWith(
+                (ref) => Stream.value(0),
+              ),
+              appLogDirectoryProvider.overrideWithValue(
+                '/diagnostics/fbooks/logs',
+              ),
+            ],
+            child: const FbooksApp(),
+          ),
+        );
+        await tester.pumpAndSettle();
+      }
+
+      await startApp();
+      _expectDarkTheme(tester, find.text('Your library'));
+      platform.platformBrightnessTestValue = Brightness.light;
+      await tester.pumpAndSettle();
+      expect(
+        Theme.of(tester.element(find.text('Your library'))).brightness,
+        Brightness.light,
+      );
+
+      await tester.tap(find.text('Settings').first);
+      await tester.pumpAndSettle();
+      await tester.ensureVisible(find.text('Dark'));
+      await tester.tap(find.text('Dark'));
+      await tester.pumpAndSettle();
+      _expectDarkTheme(tester, find.text('Settings').last);
+      expect(
+        (await SharedPreferences.getInstance()).getString('app.theme-mode'),
+        'dark',
+      );
+
+      await tester.pumpWidget(const SizedBox());
+      await tester.pumpAndSettle();
+      await startApp();
+      _expectDarkTheme(tester, find.text('Your library'));
+      expect(
+        tester.widget<MaterialApp>(find.byType(MaterialApp)).themeMode,
+        ThemeMode.dark,
+      );
+      expect(tester.takeException(), isNull);
+    },
+  );
+
   testWidgets(
     'external multiple files select the library and clear its prior filter',
     (tester) async {

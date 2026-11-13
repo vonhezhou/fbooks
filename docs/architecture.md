@@ -331,6 +331,9 @@ Markdown 与受限 HTML 使用文件夹加入口选择器，`LocalPublicationCan
 
 - 正式入口与独立原生验收入口共用 `initializeDesktopWindow`，隐藏系统标题栏及
   系统按钮，并注入 `DesktopWindowController`。
+- 独立验收入口复用 `FbooksApp`，隔离存储通过 Provider overrides 注入，截图边界
+  放在应用外层。主题、语言和设置刷新沿用正式应用装配。验收需覆盖跟随系统、
+  手动明暗切换及重启后的偏好恢复，并记录实际生效的主题。
 - macOS 使用左侧关闭、最小化、缩放按钮。书库有侧栏时由侧栏左上角承载，窄窗、
   独立页面与单书阅读器由各自顶栏承载。全屏及双书窗格沿用共享工作区窗口控制。
 - Windows 与 Linux 沿用右侧窗口控件。回归检查同时覆盖按钮位置、顺序、实际操作、
