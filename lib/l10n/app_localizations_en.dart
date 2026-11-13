@@ -13,6 +13,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get readerCurlRenderer => 'Paper curl renderer';
 
   @override
+  String get dropPublications =>
+      'Drop book files or a document folder to import';
+
+  @override
   String get importDocumentFolder => 'Import document folder';
 
   @override

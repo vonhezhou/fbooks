@@ -83,6 +83,11 @@ active basic-reading milestone.
   实际选文创建批注、模式切换、恢复全局、新进程恢复和三尺寸设置检查通过。
   移动端触摸与软键盘待真机验收。
 
+- [x] 桌面文件与文档文件夹拖放，保留 macOS 访问授权直到托管复制结束，复用
+  去重与失败清理。静态分析、全量 888 项测试、macOS 三尺寸原生通道验收与
+  Release 构建通过，Finder 实拖及 Windows/Linux 原生操作待补，详见[架构](architecture.md)。
+  系统打开后的单个/多个文件阅读行为待用户决定，随后继续其他导入渠道。
+
 ## Product boundary
 
 Fbooks is a local-first reader for comics and ebooks.

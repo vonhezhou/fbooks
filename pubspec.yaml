@@ -42,6 +42,7 @@ dependencies:
   csslib: ^1.0.2
   charset: ^2.0.1
   dart_big5: ^0.0.5
+  desktop_drop: ^0.7.1
   drift: ^2.30.0
   drift_flutter: ^0.2.7
   file_picker: ^10.3.3

@@ -104,6 +104,12 @@ abstract class AppLocalizations {
   /// **'Paper curl renderer'**
   String get readerCurlRenderer;
 
+  /// No description provided for @dropPublications.
+  ///
+  /// In en, this message translates to:
+  /// **'Drop book files or a document folder to import'**
+  String get dropPublications;
+
   /// No description provided for @importDocumentFolder.
   ///
   /// In en, this message translates to:

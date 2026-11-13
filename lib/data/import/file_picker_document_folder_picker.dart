@@ -25,8 +25,12 @@ class FilePickerDocumentFolderPicker implements LocalDocumentFolderPicker {
   ))?.files.singleOrNull?.path;
 
   @override
-  Future<LocalPublicationCandidate?> pick({PublicationFormat? format}) async {
-    final chosen = await _chooseDirectory();
+  Future<LocalPublicationCandidate?> pick({
+    PublicationFormat? format,
+    Uri? directory,
+    Uri? entry,
+  }) async {
+    final chosen = directory?.toFilePath() ?? await _chooseDirectory();
     if (chosen == null) return null;
     final root = await Directory(chosen).resolveSymbolicLinks();
     final extensions = PublicationFormatDetector.documentFolderExtensions
@@ -37,11 +41,12 @@ class FilePickerDocumentFolderPicker implements LocalDocumentFolderPicker {
                   format,
         )
         .toList();
-    final selected = await _chooseEntry(root, extensions);
+    final selected =
+        entry?.toFilePath() ?? await _chooseEntry(root, extensions);
     if (selected == null) return null;
-    final entry = await File(selected).resolveSymbolicLinks();
-    final detected = PublicationFormatDetector.fromFileName(entry);
-    if (!path.isWithin(root, entry) ||
+    final resolvedEntry = await File(selected).resolveSymbolicLinks();
+    final detected = PublicationFormatDetector.fromFileName(resolvedEntry);
+    if (!path.isWithin(root, resolvedEntry) ||
         detected != PublicationFormat.markdown &&
             detected != PublicationFormat.html ||
         format != null && detected != format) {
@@ -50,8 +55,8 @@ class FilePickerDocumentFolderPicker implements LocalDocumentFolderPicker {
       );
     }
     return LocalPublicationCandidate(
-      fileName: path.relative(entry, from: root),
-      location: File(entry).uri,
+      fileName: path.relative(resolvedEntry, from: root),
+      location: File(resolvedEntry).uri,
       resourceRoot: Directory(root).uri,
     );
   }

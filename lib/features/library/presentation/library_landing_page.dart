@@ -1,4 +1,5 @@
 import 'package:fbooks/features/shared/presentation/fbooks_dialog.dart';
+import 'package:fbooks/features/library/presentation/publication_drop_target.dart';
 import 'package:fbooks/features/library/presentation/publication_browser_controls.dart';
 import 'package:fbooks/features/library/presentation/publication_list.dart';
 import 'package:fbooks/features/collections/presentation/collection_label.dart';
@@ -183,7 +184,7 @@ class _LibraryLandingPageState extends ConsumerState<LibraryLandingPage> {
             leading: BackButton(onPressed: _showCollectionsOverview),
             title: Text(collectionLabel(context, collection)),
           );
-    return LayoutBuilder(
+    final layout = LayoutBuilder(
       builder: (context, constraints) {
         final sidebarCollapsed =
             _sidebarCollapsed ?? constraints.maxWidth < 1200;
@@ -299,6 +300,13 @@ class _LibraryLandingPageState extends ConsumerState<LibraryLandingPage> {
         );
       },
     );
+    return PublicationDropTarget(
+      enabled: !_isImporting,
+      onDrop: (drops) => _runImport(
+        () => ref.read(localPublicationDropImporterProvider).import(drops),
+      ),
+      child: layout,
+    );
   }
 
   void _showCollectionsOverview() => setState(() {
@@ -412,27 +420,32 @@ class _LibraryLandingPageState extends ConsumerState<LibraryLandingPage> {
     _AppSection.settings => AppLocalizations.of(context).settings,
   };
 
-  Future<void> _importLocalPublications({bool documentFolder = false}) async {
+  Future<void> _importLocalPublications({bool documentFolder = false}) =>
+      _runImport(() async {
+        final List<LocalPublicationCandidate> candidates;
+        if (documentFolder) {
+          final candidate = await ref
+              .read(localDocumentFolderPickerProvider)
+              .pick();
+          candidates = candidate == null ? [] : [candidate];
+        } else {
+          candidates = await ref.read(localPublicationPickerProvider).pick();
+        }
+        if (candidates.isEmpty || !mounted) return null;
+        return ref
+            .read(localPublicationImporterProvider)
+            .importCandidates(candidates);
+      });
+
+  Future<void> _runImport(
+    Future<LocalPublicationImportResult?> Function() operation,
+  ) async {
+    if (_isImporting) return;
     setState(() => _isImporting = true);
     ScaffoldMessenger.of(context).clearSnackBars();
     try {
-      final List<LocalPublicationCandidate> candidates;
-      if (documentFolder) {
-        final candidate = await ref
-            .read(localDocumentFolderPickerProvider)
-            .pick();
-        candidates = candidate == null ? [] : [candidate];
-      } else {
-        candidates = await ref.read(localPublicationPickerProvider).pick();
-      }
-      if (candidates.isEmpty || !mounted) {
-        return;
-      }
-
-      final result = await ref
-          .read(localPublicationImporterProvider)
-          .importCandidates(candidates);
-      if (!mounted) {
+      final result = await operation();
+      if (!mounted || result == null) {
         return;
       }
 

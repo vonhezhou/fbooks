@@ -35,7 +35,11 @@ abstract interface class LocalPublicationAssetWriter {
 }
 
 abstract interface class LocalDocumentFolderPicker {
-  Future<LocalPublicationCandidate?> pick({PublicationFormat? format});
+  Future<LocalPublicationCandidate?> pick({
+    PublicationFormat? format,
+    Uri? directory,
+    Uri? entry,
+  });
 }
 
 abstract interface class LocalPublicationPicker {

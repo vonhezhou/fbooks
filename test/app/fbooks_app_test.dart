@@ -1,3 +1,7 @@
+import 'dart:async';
+
+import 'package:fbooks/application/library/local_publication_drop_importer.dart';
+import 'package:fbooks/features/library/presentation/publication_drop_target.dart';
 import 'package:fbooks/application/sources/source_catalog.dart';
 
 import '../support/source_catalog_fakes.dart';
@@ -25,6 +29,57 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 void main() {
+  testWidgets('drop and picker imports share a single in-flight operation', (
+    tester,
+  ) async {
+    final drop = _DropImporter();
+    final picker = _DocumentFolderPicker();
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          publicationRepositoryProvider.overrideWithValue(
+            _EmptyPublicationRepository(),
+          ),
+          bookCollectionRepositoryProvider.overrideWithValue(
+            _EmptyBookCollectionRepository(),
+          ),
+          localPublicationDropImporterProvider.overrideWithValue(drop),
+          localDocumentFolderPickerProvider.overrideWithValue(picker),
+        ],
+        child: const FbooksApp(),
+      ),
+    );
+    await tester.pumpAndSettle();
+    final folderButton = tester.widget<IconButton>(
+      find.widgetWithIcon(IconButton, Icons.drive_folder_upload_outlined),
+    );
+    final target = tester.widget<PublicationDropTarget>(
+      find.byType(PublicationDropTarget),
+    );
+    target.onDrop([LocalPublicationDrop(location: Uri.file('/tmp/drop.txt'))]);
+    target.onDrop([LocalPublicationDrop(location: Uri.file('/tmp/other.txt'))]);
+    folderButton.onPressed!();
+    await tester.pump();
+    expect(drop.calls, 1);
+    expect(
+      tester
+          .widget<PublicationDropTarget>(find.byType(PublicationDropTarget))
+          .enabled,
+      false,
+    );
+    expect(picker.calls, 0);
+    drop.result.complete(null);
+    await tester.pumpAndSettle();
+    expect(
+      tester
+          .widget<PublicationDropTarget>(find.byType(PublicationDropTarget))
+          .enabled,
+      true,
+    );
+    expect(find.textContaining('Added'), findsNothing);
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets(
     'folder import action forwards the selected entry and recovers from cancel and picker failure',
     (tester) async {
@@ -1561,7 +1616,11 @@ class _DocumentFolderPicker implements LocalDocumentFolderPicker {
   bool fail = false;
   LocalPublicationCandidate? candidate;
   @override
-  Future<LocalPublicationCandidate?> pick({PublicationFormat? format}) async {
+  Future<LocalPublicationCandidate?> pick({
+    PublicationFormat? format,
+    Uri? directory,
+    Uri? entry,
+  }) async {
     calls++;
     if (fail) throw StateError('folder picker unavailable');
     return candidate;
@@ -1582,5 +1641,17 @@ class _DocumentImporter implements LocalPublicationImporter {
       duplicates: [],
       unsupported: [],
     );
+  }
+}
+
+class _DropImporter implements LocalPublicationDropImporter {
+  int calls = 0;
+  final result = Completer<LocalPublicationImportResult?>();
+  @override
+  Future<LocalPublicationImportResult?> import(
+    List<LocalPublicationDrop> drops,
+  ) {
+    calls++;
+    return result.future;
   }
 }

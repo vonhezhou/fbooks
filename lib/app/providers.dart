@@ -2,6 +2,9 @@ import 'dart:async';
 
 import 'dart:io';
 
+import 'package:fbooks/application/library/local_publication_drop_importer.dart';
+import 'package:fbooks/data/import/desktop_publication_drop_importer.dart';
+
 import 'package:fbooks/data/reader/mobi_publication_inspector.dart';
 import 'package:fbooks/data/reader/fb2_publication_inspector.dart';
 import 'package:fbooks/data/import/file_picker_document_folder_picker.dart';
@@ -418,6 +421,14 @@ final libraryPublicationRemoverProvider = Provider<LibraryPublicationRemover>(
     ref.watch(comicArchiveFileNameEncodingRepositoryProvider),
   ),
 );
+
+final localPublicationDropImporterProvider =
+    Provider<LocalPublicationDropImporter>(
+      (ref) => DesktopPublicationDropImporter(
+        ref.watch(localPublicationImporterProvider),
+        ref.watch(localDocumentFolderPickerProvider),
+      ),
+    );
 
 final localPublicationRepairerProvider = Provider<LocalPublicationRepairer>(
   (ref) => LocalPublicationRepairer(

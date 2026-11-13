@@ -10,7 +10,8 @@ This repository is a clean implementation with a working first reading slice:
 
 - import and read local CBZ, EPUB, PDF, TXT, unencrypted MOBI/KF7/KF8, and FB2 publications;
 - import a Markdown or restricted HTML folder by selecting its entry document,
-  with referenced chapters, images, CSS, and fonts copied into managed storage;
+  with referenced chapters, images, CSS, and fonts copied into managed storage.
+- drag book files or document folders into the desktop library to import.
 - browse OPDS 1 / OPDS 2 catalogs and download readable acquisitions;
 - resume comics by page and text publications by chapter and scroll position;
 - see the last reading position from the local library;
