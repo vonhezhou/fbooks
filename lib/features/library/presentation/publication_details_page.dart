@@ -1,3 +1,4 @@
+import 'package:fbooks/features/reader/presentation/reader_workspace_page.dart';
 import 'package:fbooks/features/shared/presentation/fbooks_dialog.dart';
 import 'package:fbooks/application/sources/catalog_library.dart';
 import 'package:fbooks/domain/publication/publication_asset.dart';
@@ -11,9 +12,6 @@ import 'package:fbooks/domain/library/library_source.dart';
 import 'package:fbooks/domain/publication/publication.dart';
 import 'package:fbooks/domain/reading/reading_locator.dart';
 import 'package:fbooks/domain/reading/reading_progress.dart';
-import 'package:fbooks/features/reader/presentation/comic_reader_page.dart';
-import 'package:fbooks/features/reader/presentation/pdf_reader_page.dart';
-import 'package:fbooks/features/reader/presentation/flow_reader_page.dart';
 import 'package:fbooks/features/library/presentation/publication_cover.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -468,30 +466,12 @@ bool _isReadable(Publication publication) => switch (publication.format) {
 };
 
 void _openReader(BuildContext context, Publication publication) {
-  final route = switch (publication.format) {
-    PublicationFormat.comicArchive => MaterialPageRoute<void>(
-      builder: (context) => ComicReaderPage(
-        publicationId: publication.id,
-        title: publication.title,
-      ),
+  if (!canOpenPublicationReader(publication)) return;
+  Navigator.of(context).push(
+    MaterialPageRoute<void>(
+      builder: (_) => ReaderWorkspacePage(publication: publication),
     ),
-    PublicationFormat.epub || PublicationFormat.text => MaterialPageRoute<void>(
-      builder: (context) => FlowReaderPage(
-        publicationId: publication.id,
-        title: publication.title,
-      ),
-    ),
-    PublicationFormat.pdf => MaterialPageRoute<void>(
-      builder: (context) => PdfReaderPage(
-        publicationId: publication.id,
-        title: publication.title,
-      ),
-    ),
-    PublicationFormat.comicDirectory => null,
-  };
-  if (route != null) {
-    Navigator.of(context).push(route);
-  }
+  );
 }
 
 String _formatLabel(BuildContext context, PublicationFormat format) =>

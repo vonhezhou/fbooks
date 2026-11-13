@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:fbooks/features/reader/presentation/reader_pane_scope.dart';
 import 'package:fbooks/app/providers.dart';
 import 'package:fbooks/application/statistics/reading_statistics_coordinator.dart';
 import 'package:fbooks/application/statistics/reading_statistics_clock.dart';
@@ -39,13 +40,15 @@ class ReaderStatisticsState extends ConsumerState<ReaderStatistics>
   ReadingStatisticsPreferences _preferences =
       const ReadingStatisticsPreferences();
   bool _visible = false;
+  bool _paneActive = true;
   bool _lifecycleVisible = true;
   bool _loadFailed = false;
   bool _positionReady = false;
   int _observedGeneration = 0;
   int _seconds = 0;
   ReadingTimer? get timer => _core;
-  ReadingSessionRecord? get record => _core?.snapshot(_clock.elapsed, _clock.now);
+  ReadingSessionRecord? get record =>
+      _core?.snapshot(_clock.elapsed, _clock.now);
 
   @override
   void initState() {
@@ -174,14 +177,20 @@ class ReaderStatisticsState extends ConsumerState<ReaderStatistics>
   }
 
   void _visibility() {
-    _visible = _lifecycleVisible && ModalRoute.of(context)?.isCurrent != false;
+    _visible =
+        _lifecycleVisible &&
+        _paneActive &&
+        ModalRoute.of(context)?.isCurrent != false;
     _core?.visibility(_visible, _clock.elapsed, _clock.now);
   }
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
+    final wasActive = _paneActive;
+    _paneActive = ReaderPaneScope.isActive(context);
     _visibility();
+    if (!wasActive && _paneActive && _visible) activity();
   }
 
   @override

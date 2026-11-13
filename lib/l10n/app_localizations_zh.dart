@@ -1711,4 +1711,16 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get readingStatsUnavailable => '统计不可用，点此重试';
+
+  @override
+  String get parallelReading => '双书阅读';
+
+  @override
+  String get openCompanionBook => '并排打开另一本书';
+
+  @override
+  String get closeActiveBook => '关闭当前书籍';
+
+  @override
+  String get noCompanionBooks => '没有其他可阅读的书籍';
 }

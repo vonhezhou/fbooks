@@ -1,0 +1,366 @@
+import 'package:fbooks/app/providers.dart';
+import 'package:fbooks/application/reader/flow_reading_session.dart';
+import 'package:fbooks/application/statistics/reading_timer.dart';
+import 'package:fbooks/domain/library/library_source.dart';
+import 'package:fbooks/domain/publication/publication.dart';
+import 'package:fbooks/domain/reading/flow_document.dart';
+import 'package:fbooks/domain/reading/reading_progress.dart';
+import 'package:fbooks/domain/reading/reading_progress_repository.dart';
+import 'package:fbooks/domain/reading/text_reading_preferences.dart';
+import 'package:fbooks/features/reader/presentation/reader_chrome.dart';
+import 'package:fbooks/features/reader/presentation/reader_font_settings.dart';
+import 'package:fbooks/features/reader/presentation/reader_statistics.dart';
+import 'package:fbooks/features/reader/presentation/reader_workspace_page.dart';
+import 'package:fbooks/l10n/app_localizations.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import '../../../support/memory_reading_annotations.dart';
+import '../../../support/memory_reading_statistics.dart';
+
+const source = LibrarySource(
+  id: 'local',
+  kind: LibrarySourceKind.local,
+  name: 'Local',
+);
+const first = Publication(
+  id: 'first',
+  source: source,
+  title: 'First book',
+  format: PublicationFormat.text,
+);
+const second = Publication(
+  id: 'second',
+  source: source,
+  title: 'Second book',
+  format: PublicationFormat.epub,
+);
+
+class Session implements FlowReadingSession {
+  Session(String id)
+    : document = FlowDocument(
+        publicationId: id,
+        chapters: [
+          FlowChapter(
+            index: 0,
+            title: 'Body',
+            sourceKey: '$id:body',
+            text: List.generate(
+              120,
+              (i) =>
+                  'Paragraph $i. This text exercises independent pages and stable reading positions. 中文阅读。',
+            ).join('\n'),
+          ),
+        ],
+      );
+  @override
+  final FlowDocument document;
+  @override
+  Future<FlowChapter> loadChapter(int index) async => document.chapters[index];
+  @override
+  Future<void> close() async {}
+}
+
+class Progress implements ReadingProgressRepository {
+  final values = <String, ReadingProgress>{};
+  bool fail = false;
+  @override
+  Future<ReadingProgress?> load(String publicationId) async =>
+      values[publicationId];
+  @override
+  Future<void> save(ReadingProgress progress) async {
+    if (fail) throw StateError('write failed');
+    values[progress.publicationId] = progress;
+  }
+}
+
+void main() {
+  late TestReadingStatisticsClock clock;
+  late MemoryReadingStatistics statistics;
+  late Progress progress;
+  late Map<String, int> opens;
+  var libraryError = false;
+  setUp(() {
+    SharedPreferences.setMockInitialValues({});
+    clock = TestReadingStatisticsClock();
+    statistics = MemoryReadingStatistics();
+    progress = Progress();
+    opens = {};
+    libraryError = false;
+  });
+  tearDown(() => statistics.close());
+
+  Finder pane(String id) => find.byKey(ValueKey(id), skipOffstage: false);
+  ReaderStatisticsState timer(WidgetTester tester, String id) => tester.state(
+    find.descendant(
+      of: pane(id),
+      matching: find.byType(ReaderStatistics, skipOffstage: false),
+      skipOffstage: false,
+    ),
+  );
+  ReaderPageNavigation navigation(WidgetTester tester, String id) =>
+      tester.widget(
+        find.descendant(
+          of: pane(id),
+          matching: find.byType(ReaderPageNavigation, skipOffstage: false),
+          skipOffstage: false,
+        ),
+      );
+  Future<void> advance(WidgetTester tester, int seconds) async {
+    clock.advance(Duration(seconds: seconds));
+    await tester.pump(Duration(seconds: seconds));
+    await tester.pump();
+  }
+
+  Future<void> pump(
+    WidgetTester tester, {
+    Size size = const Size(1280, 820),
+  }) async {
+    tester.view.physicalSize = size;
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          libraryPublicationsProvider.overrideWith(
+            (ref) => libraryError
+                ? Stream<List<Publication>>.error(StateError('library'))
+                : Stream.value([first, second]),
+          ),
+          flowReadingSessionProvider.overrideWith((ref, id) async {
+            opens.update(id, (value) => value + 1, ifAbsent: () => 1);
+            return Session(id);
+          }),
+          readingProgressRepositoryProvider.overrideWithValue(progress),
+          readingAnnotationRepositoryProvider.overrideWithValue(
+            MemoryReadingAnnotations(),
+          ),
+          readerFontsProvider.overrideWith((ref) async => []),
+          textReadingPreferencesProvider.overrideWith(
+            (ref) async =>
+                const TextReadingPreferences(mode: TextReadingMode.horizontal),
+          ),
+          readingStatisticsRepositoryProvider.overrideWithValue(statistics),
+          readingStatisticsPreferencesRepositoryProvider.overrideWithValue(
+            MemoryReadingStatisticsPreferences(),
+          ),
+          readingStatisticsClockProvider.overrideWithValue(clock),
+        ],
+        child: MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: const ReaderWorkspacePage(publication: first),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+  }
+
+  Future<void> showControls(WidgetTester tester, String id) async {
+    if (find
+        .descendant(of: pane(id), matching: find.byTooltip('Reading settings'))
+        .hitTestable()
+        .evaluate()
+        .isNotEmpty) {
+      return;
+    }
+    final region = find.descendant(
+      of: pane(id),
+      matching: find.byKey(const Key('text-reader-stage-gesture')),
+    );
+    await tester.tapAt(tester.getCenter(region));
+    await tester.pump(const Duration(milliseconds: 350));
+    await tester.pumpAndSettle();
+  }
+
+  Future<void> pair(
+    WidgetTester tester, {
+    String from = 'first',
+    String to = 'second',
+  }) async {
+    await showControls(tester, from);
+    final toolbar = tester.widget<ReaderToolbar>(
+      find.descendant(of: pane(from), matching: find.byType(ReaderToolbar)),
+    );
+    // 通过真实工具栏菜单打开选择器。
+    final menu = find.descendant(
+      of: pane(from),
+      matching: find.byTooltip('Reading actions'),
+    );
+    if (menu.evaluate().isNotEmpty) {
+      await tester.tap(menu);
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Open another book alongside'));
+    } else {
+      expect(toolbar.title, from == 'first' ? 'First book' : 'Second book');
+      await tester.tap(find.byTooltip('Open another book alongside'));
+    }
+    await tester.pumpAndSettle();
+    expect(find.byKey(ValueKey('reader-companion-$from')), findsNothing);
+    await tester.tap(find.byKey(ValueKey('reader-companion-$to')));
+    await tester.pumpAndSettle();
+  }
+
+  testWidgets(
+    'focus transfers timing and keys, closing one book retains its companion',
+    (tester) async {
+      await pump(tester);
+      await advance(tester, 4);
+      final left = timer(tester, 'first');
+      final leftId = left.record!.id;
+      await pair(tester);
+      expect(identical(timer(tester, 'first'), left), isTrue);
+      expect(left.record!.id, leftId);
+      final leftDuration = left.record!.durationMs;
+      final right = timer(tester, 'second');
+      await advance(tester, 4);
+      expect(left.record!.durationMs, leftDuration);
+      expect(right.record!.durationMs, 4000);
+      final leftPage = navigation(tester, 'first').currentPage;
+      final rightPage = navigation(tester, 'second').currentPage;
+      await tester.sendKeyEvent(LogicalKeyboardKey.arrowRight);
+      await tester.pumpAndSettle();
+      expect(navigation(tester, 'first').currentPage, leftPage);
+      expect(navigation(tester, 'second').currentPage, rightPage + 1);
+      await tester.tap(find.byKey(const ValueKey('reader-select-first')));
+      await tester.pumpAndSettle();
+      await advance(tester, 4);
+      expect(left.record!.durationMs, leftDuration + 4000);
+      expect(right.timer!.status, ReadingTimerStatus.waiting);
+      await tester.tap(find.byKey(const Key('reader-close-active-pane')));
+      await tester.pumpAndSettle();
+      expect(identical(timer(tester, 'second'), right), isTrue);
+      expect(opens, {'first': 1, 'second': 1});
+      expect(progress.values.keys, containsAll(['first', 'second']));
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets(
+    'book selection can be cancelled and library failures can be retried',
+    (tester) async {
+      await pump(tester);
+      await showControls(tester, 'first');
+      final open = find.byTooltip('Open another book alongside');
+      libraryError = true;
+      await tester.tap(open);
+      await tester.pumpAndSettle();
+      expect(find.text('Retry'), findsOneWidget);
+      libraryError = false;
+      await tester.tap(find.text('Retry'));
+      await tester.pumpAndSettle();
+      expect(
+        find.byKey(const ValueKey('reader-companion-second')),
+        findsOneWidget,
+      );
+      await tester.tap(find.byTooltip('Close').last);
+      await tester.pumpAndSettle();
+      expect(opens, {'first': 1});
+      expect(find.byKey(const Key('reader-close-active-pane')), findsNothing);
+    },
+  );
+
+  testWidgets(
+    'both readers retry their own failed progress on background flush',
+    (tester) async {
+      await pump(tester);
+      await pair(tester);
+      progress.fail = true;
+      for (final id in ['first', 'second']) {
+        await tester.tap(find.byKey(ValueKey('reader-select-$id')));
+        await tester.pumpAndSettle();
+        navigation(tester, id).onPageSelected(3);
+        await tester.pumpAndSettle();
+        await tester.pump(const Duration(milliseconds: 400));
+      }
+      progress.fail = false;
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.hidden);
+      await tester.pumpAndSettle();
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+      await tester.pumpAndSettle();
+      expect(progress.values['first']!.progression, greaterThan(0));
+      expect(progress.values['second']!.progression, greaterThan(0));
+      expect(progress.values['first']!.publicationId, 'first');
+      expect(progress.values['second']!.publicationId, 'second');
+    },
+  );
+
+  testWidgets('reopening a closed book reads its last saved progress', (
+    tester,
+  ) async {
+    await pump(tester);
+    await pair(tester);
+    await tester.tap(find.byKey(const ValueKey('reader-select-first')));
+    await tester.pumpAndSettle();
+    navigation(tester, 'first').onPageSelected(4);
+    await tester.pumpAndSettle();
+    await tester.pump(const Duration(milliseconds: 500));
+    expect(progress.values['first']!.progression, greaterThan(0));
+    await tester.tap(find.byKey(const Key('reader-close-active-pane')));
+    await tester.pumpAndSettle();
+    await pair(tester, from: 'second', to: 'first');
+    expect(navigation(tester, 'first').currentPage, greaterThan(1));
+    expect(opens['first'], 2);
+  });
+
+  for (final width in [390.0, 800.0, 1280.0]) {
+    testWidgets(
+      'window $width preserves both instances, manual pause and separate settings',
+      (tester) async {
+        await pump(tester, size: Size(width, 820));
+        await pair(tester);
+        final left = timer(tester, 'first');
+        final right = timer(tester, 'second');
+        right.pause();
+        await tester.tap(find.byKey(const ValueKey('reader-select-first')));
+        await tester.pumpAndSettle();
+        final settings = find.descendant(
+          of: pane('first'),
+          matching: find.byTooltip('Reading settings'),
+        );
+        if (settings.hitTestable().evaluate().isEmpty) {
+          await showControls(tester, 'first');
+        }
+        await tester.tap(settings);
+        await tester.pumpAndSettle();
+        final font = tester.widget<ReaderFontSettings>(
+          find.byType(ReaderFontSettings),
+        );
+        await font.onChanged!(font.preferences.copyWith(fontSize: 26));
+        await tester.pumpAndSettle();
+        await tester.tap(find.byTooltip('Close settings'));
+        await tester.pumpAndSettle();
+        final container = ProviderScope.containerOf(
+          tester.element(pane('first')),
+        );
+        expect(
+          (await container.read(
+            effectiveTextReadingPreferencesProvider('first').future,
+          )).fontSize,
+          26,
+        );
+        expect(
+          (await container.read(
+            effectiveTextReadingPreferencesProvider('second').future,
+          )).fontSize,
+          18,
+        );
+        tester.view.physicalSize = Size(width == 1280 ? 390 : 1280, 820);
+        await tester.pumpAndSettle();
+        await tester.tap(find.byKey(const ValueKey('reader-select-second')));
+        await tester.pumpAndSettle();
+        expect(identical(timer(tester, 'first'), left), isTrue);
+        expect(identical(timer(tester, 'second'), right), isTrue);
+        expect(right.timer!.status, ReadingTimerStatus.manualPause);
+        expect(opens, {'first': 1, 'second': 1});
+        expect(tester.takeException(), isNull);
+      },
+    );
+  }
+}

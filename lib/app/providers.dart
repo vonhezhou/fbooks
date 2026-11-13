@@ -1,6 +1,8 @@
 import 'dart:async';
 import 'dart:io';
 
+import 'package:fbooks/data/preferences/shared_preferences_page_reading_override_repository.dart';
+import 'package:fbooks/domain/reading/reading_preference_override_repository.dart';
 import 'package:fbooks/application/statistics/reading_statistics_clock.dart';
 import 'package:fbooks/application/statistics/reading_statistics_writer.dart';
 import 'package:fbooks/application/statistics/reading_statistics_coordinator.dart';
@@ -734,3 +736,45 @@ final readingStatisticsClockProvider = Provider<ReadingStatisticsClock>(
 final readingStatisticsWriteErrorsProvider = StreamProvider.autoDispose<bool>(
   (ref) => ref.watch(readingStatisticsWriterProvider).watchFailures(),
 );
+
+final comicReadingOverrideRepositoryProvider =
+    Provider<ReadingPreferenceOverrideRepository<ComicReadingPreferences>>(
+      (ref) => SharedPreferencesPageReadingOverrideRepository(
+        prefix: 'comic-book-preferences.',
+        decode: decodeComicBookPreferences,
+        encode: encodeComicBookPreferences,
+      ),
+    );
+final pdfReadingOverrideRepositoryProvider =
+    Provider<ReadingPreferenceOverrideRepository<PdfReadingPreferences>>(
+      (ref) => SharedPreferencesPageReadingOverrideRepository(
+        prefix: 'pdf-book-preferences.',
+        decode: decodePdfBookPreferences,
+        encode: encodePdfBookPreferences,
+      ),
+    );
+final comicReadingOverrideProvider =
+    FutureProvider.family<ComicReadingPreferences?, String>(
+      (ref, id) => ref.watch(comicReadingOverrideRepositoryProvider).load(id),
+    );
+final pdfReadingOverrideProvider =
+    FutureProvider.family<PdfReadingPreferences?, String>(
+      (ref, id) => ref.watch(pdfReadingOverrideRepositoryProvider).load(id),
+    );
+final effectiveComicReadingPreferencesProvider =
+    FutureProvider.family<ComicReadingPreferences, String>((ref, id) async {
+      final global = ref.watch(comicReadingPreferencesProvider.future);
+      final book = ref.watch(comicReadingOverrideProvider(id).future);
+      final values = await Future.wait<ComicReadingPreferences?>([
+        global,
+        book,
+      ]);
+      return values[1] ?? values[0]!;
+    });
+final effectivePdfReadingPreferencesProvider =
+    FutureProvider.family<PdfReadingPreferences, String>((ref, id) async {
+      final global = ref.watch(pdfReadingPreferencesProvider.future);
+      final book = ref.watch(pdfReadingOverrideProvider(id).future);
+      final values = await Future.wait<PdfReadingPreferences?>([global, book]);
+      return values[1] ?? values[0]!;
+    });

@@ -1,3 +1,5 @@
+import 'package:fbooks/features/reader/presentation/reader_pane_scope.dart';
+
 import 'dart:async';
 import 'dart:io';
 import 'dart:ui' as ui;
@@ -66,9 +68,20 @@ class _ComicReaderPageState extends ConsumerState<ComicReaderPage> {
   Widget build(BuildContext context) {
     final desktop = MediaQuery.sizeOf(context).width >= 900;
     final session = ref.watch(comicReaderSessionProvider(widget.publicationId));
+    final preferenceState = ref.watch(
+      effectiveComicReadingPreferencesProvider(widget.publicationId),
+    );
+    if (preferenceState.hasError) {
+      return ReaderPreferencesFailure(
+        title: widget.title,
+        onRetry: () {
+          ref.invalidate(comicReadingOverrideProvider(widget.publicationId));
+          ref.invalidate(comicReadingPreferencesProvider);
+        },
+      );
+    }
     final preferences =
-        ref.watch(comicReadingPreferencesProvider).value ??
-        ComicReadingPreferences.defaults;
+        preferenceState.value ?? ComicReadingPreferences.defaults;
     if (session.asData?.value case final value?) {
       if (!identical(value, _keySession)) {
         _keySession = value;
@@ -1515,7 +1528,11 @@ Future<void> _showComicReadingSettings(
   return showReaderPanel(
     context,
     desktopKey: const Key('comic-reader-desktop-settings'),
-    child: _ComicReadingSettingsPanel(ref: ref, publicationId: publicationId),
+    child: _ComicReadingSettingsPanel(
+      ref: ref,
+      publicationId: publicationId,
+      forceBookOnly: ReaderPaneScope.maybeOf(context)?.paired == true,
+    ),
   );
 }
 
@@ -1523,10 +1540,12 @@ class _ComicReadingSettingsPanel extends StatefulWidget {
   const _ComicReadingSettingsPanel({
     required this.ref,
     required this.publicationId,
+    required this.forceBookOnly,
   });
 
   final WidgetRef ref;
   final PublicationId publicationId;
+  final bool forceBookOnly;
 
   @override
   State<_ComicReadingSettingsPanel> createState() =>
@@ -1536,13 +1555,27 @@ class _ComicReadingSettingsPanel extends StatefulWidget {
 class _ComicReadingSettingsPanelState
     extends State<_ComicReadingSettingsPanel> {
   late ComicReadingPreferences preferences;
+  bool get _bookOnly =>
+      widget.forceBookOnly ||
+      widget.ref
+              .read(comicReadingOverrideProvider(widget.publicationId))
+              .asData
+              ?.value !=
+          null;
+  String? _saveError;
+  bool _saving = false;
   var fileNameEncoding = ComicArchiveFileNameEncoding.auto;
 
   @override
   void initState() {
     super.initState();
     preferences =
-        widget.ref.read(comicReadingPreferencesProvider).asData?.value ??
+        widget.ref
+            .read(
+              effectiveComicReadingPreferencesProvider(widget.publicationId),
+            )
+            .asData
+            ?.value ??
         ComicReadingPreferences.defaults;
     _loadFileNameEncoding();
   }
@@ -1560,9 +1593,37 @@ class _ComicReadingSettingsPanelState
   }
 
   Future<void> _update(ComicReadingPreferences next) async {
-    setState(() => preferences = next);
-    await widget.ref.read(comicReadingPreferencesRepositoryProvider).save(next);
-    widget.ref.invalidate(comicReadingPreferencesProvider);
+    if (_saving) return;
+    final previous = preferences;
+    setState(() {
+      preferences = next;
+      _saving = true;
+      _saveError = null;
+    });
+    try {
+      if (_bookOnly) {
+        await widget.ref
+            .read(comicReadingOverrideRepositoryProvider)
+            .save(widget.publicationId, next);
+        widget.ref.invalidate(
+          comicReadingOverrideProvider(widget.publicationId),
+        );
+      } else {
+        await widget.ref
+            .read(comicReadingPreferencesRepositoryProvider)
+            .save(next);
+        widget.ref.invalidate(comicReadingPreferencesProvider);
+      }
+    } catch (error) {
+      if (mounted) {
+        setState(() {
+          preferences = previous;
+          _saveError = '$error';
+        });
+      }
+    } finally {
+      if (mounted) setState(() => _saving = false);
+    }
   }
 
   Future<void> _updateFileNameEncoding(
@@ -1579,6 +1640,17 @@ class _ComicReadingSettingsPanelState
   Widget build(BuildContext context) {
     final vertical = preferences.readingMode == ReadingMode.verticalScroll;
     return ReaderSettingsPanel(
+      scopeSetting: Column(
+        children: [
+          if (_bookOnly)
+            Text(AppLocalizations.of(context).readerBookOverrideHint),
+          if (_saveError != null)
+            Text(
+              _saveError!,
+              style: TextStyle(color: Theme.of(context).colorScheme.error),
+            ),
+        ],
+      ),
       surfaceKey: const Key('comic-reading-settings-surface'),
       readingMode: ReaderSettingsReadingMode(
         value: preferences.readingMode,

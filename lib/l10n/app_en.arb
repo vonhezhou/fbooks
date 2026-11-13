@@ -818,5 +818,9 @@
       }
     }
   },
-  "readingStatsUnavailable": "Statistics unavailable"
+  "readingStatsUnavailable": "Statistics unavailable",
+  "parallelReading": "Parallel reading",
+  "openCompanionBook": "Open another book alongside",
+  "closeActiveBook": "Close active book",
+  "noCompanionBooks": "No other readable books"
 }

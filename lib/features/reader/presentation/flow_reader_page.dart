@@ -1,3 +1,5 @@
+import 'package:fbooks/features/reader/presentation/reader_pane_scope.dart';
+
 import 'dart:async';
 
 import 'package:fbooks/application/statistics/reading_timer.dart';
@@ -1730,7 +1732,11 @@ Future<void> _showTextReadingSettings(
   return showReaderPanel(
     context,
     desktopKey: const Key('text-reader-desktop-settings'),
-    child: _TextReadingSettingsPanel(ref: ref, publicationId: publicationId),
+    child: _TextReadingSettingsPanel(
+      ref: ref,
+      publicationId: publicationId,
+      forceBookOnly: ReaderPaneScope.maybeOf(context)?.paired == true,
+    ),
   );
 }
 
@@ -1738,10 +1744,12 @@ class _TextReadingSettingsPanel extends StatefulWidget {
   const _TextReadingSettingsPanel({
     required this.ref,
     required this.publicationId,
+    required this.forceBookOnly,
   });
 
   final WidgetRef ref;
   final PublicationId publicationId;
+  final bool forceBookOnly;
 
   @override
   State<_TextReadingSettingsPanel> createState() =>
@@ -1763,10 +1771,11 @@ class _TextReadingSettingsPanelState extends State<_TextReadingSettingsPanel> {
             .value ??
         TextReadingPreferences.defaults;
     _bookOnly =
+        widget.forceBookOnly ||
         widget.ref
-            .read(textReadingOverrideProvider(widget.publicationId))
-            .value !=
-        null;
+                .read(textReadingOverrideProvider(widget.publicationId))
+                .value !=
+            null;
   }
 
   Future<void> _update(TextReadingPreferences next) async {
@@ -1850,7 +1859,7 @@ class _TextReadingSettingsPanelState extends State<_TextReadingSettingsPanel> {
                   : AppLocalizations.of(context).readerGlobalHint,
             ),
             value: _bookOnly,
-            onChanged: _saving ? null : _setBookOnly,
+            onChanged: _saving || widget.forceBookOnly ? null : _setBookOnly,
           ),
           if (_settingsError != null)
             Text(

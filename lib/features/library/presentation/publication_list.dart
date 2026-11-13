@@ -1,3 +1,4 @@
+import 'package:fbooks/features/reader/presentation/reader_workspace_page.dart';
 import 'package:fbooks/application/sources/catalog_library.dart';
 import 'package:fbooks/domain/publication/publication_asset.dart';
 import 'package:fbooks/features/sources/presentation/catalog_book_details_page.dart';
@@ -13,9 +14,6 @@ import 'package:fbooks/features/collections/presentation/collection_membership_m
 import 'package:fbooks/features/library/presentation/publication_details_page.dart';
 import 'package:fbooks/features/library/presentation/publication_card_grid_delegate.dart';
 import 'package:fbooks/features/library/presentation/publication_cover.dart';
-import 'package:fbooks/features/reader/presentation/comic_reader_page.dart';
-import 'package:fbooks/features/reader/presentation/pdf_reader_page.dart';
-import 'package:fbooks/features/reader/presentation/flow_reader_page.dart';
 import 'package:fbooks/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -209,49 +207,15 @@ class PublicationSliver extends ConsumerWidget {
       );
       return;
     }
-    switch (publication.format) {
-      case PublicationFormat.comicArchive:
-        _openReader(
-          context,
-          ref,
-          publication.id,
-          MaterialPageRoute<void>(
-            builder: (context) => ComicReaderPage(
-              publicationId: publication.id,
-              title: publication.title,
-            ),
-          ),
-        );
-        return;
-      case PublicationFormat.epub || PublicationFormat.text:
-        _openReader(
-          context,
-          ref,
-          publication.id,
-          MaterialPageRoute<void>(
-            builder: (context) => FlowReaderPage(
-              publicationId: publication.id,
-              title: publication.title,
-            ),
-          ),
-        );
-        return;
-      case PublicationFormat.pdf:
-        _openReader(
-          context,
-          ref,
-          publication.id,
-          MaterialPageRoute<void>(
-            builder: (context) => PdfReaderPage(
-              publicationId: publication.id,
-              title: publication.title,
-            ),
-          ),
-        );
-        return;
-      default:
-        return;
-    }
+    if (!canOpenPublicationReader(publication)) return;
+    _openReader(
+      context,
+      ref,
+      publication.id,
+      MaterialPageRoute<void>(
+        builder: (_) => ReaderWorkspacePage(publication: publication),
+      ),
+    );
   }
 
   Future<void> _openReader(

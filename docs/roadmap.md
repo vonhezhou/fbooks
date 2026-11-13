@@ -313,6 +313,18 @@ complete.
   On 2026-11-13, analysis and all 816 tests passed; macOS Release built.
 - [ ] Android/iOS physical-device lifecycle and touch acceptance remain pending.
 
+## Parallel reading
+
+- [x] 2026-11-13 用户确认双书模式仅为当前操作窗格计时，焦点切换转移计时，各书
+  独立保存记录。四格式共用工作区，宽度达到 900 时并排，窄窗切换并保留实例。
+  隔离导航、设置与进度，关闭其中一本保留另一本。正文设置持久化为单书快照并
+  纳入备份。跨书同步需要章节与内容对应关系，当前采用独立导航。
+- [x] 静态分析、全量 825 项测试与 macOS Release 构建通过。macOS 隔离验收覆盖
+  TXT/EPUB、漫画/PDF、双漫画、双 PDF 三尺寸，焦点计时、手动暂停、独立设置、
+  SQLite 失败恢复、关闭一侧与新进程恢复。驱动注入 UI 回调、生命周期、单调帧
+  调度与时间偏移。
+- [ ] Android/iOS 真机触摸与生命周期验收待补。
+
 ## Next: shared reflowable reading core
 
 - [x] Extract the first format-neutral flow-document/session model and shared

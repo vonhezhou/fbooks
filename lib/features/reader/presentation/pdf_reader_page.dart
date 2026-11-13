@@ -1,3 +1,5 @@
+import 'package:fbooks/features/reader/presentation/reader_pane_scope.dart';
+
 import 'dart:async';
 import 'dart:io';
 import 'dart:math' as math;
@@ -136,7 +138,18 @@ class _PdfReaderPageState extends ConsumerState<PdfReaderPage>
   Widget build(BuildContext context) {
     final progress = ref.watch(readingProgressProvider(widget.publicationId));
     final colors = Theme.of(context).colorScheme;
-    final preferenceState = ref.watch(pdfReadingPreferencesProvider);
+    final preferenceState = ref.watch(
+      effectivePdfReadingPreferencesProvider(widget.publicationId),
+    );
+    if (preferenceState.hasError) {
+      return ReaderPreferencesFailure(
+        title: widget.title,
+        onRetry: () {
+          ref.invalidate(pdfReadingOverrideProvider(widget.publicationId));
+          ref.invalidate(pdfReadingPreferencesProvider);
+        },
+      );
+    }
     final preferences =
         preferenceState.asData?.value ?? const PdfReadingPreferences();
     final background = switch (preferences.background) {
@@ -524,7 +537,10 @@ class _PdfReaderPageState extends ConsumerState<PdfReaderPage>
   }) {
     if (!_viewer.isReady) return;
     final preferences =
-        ref.read(pdfReadingPreferencesProvider).asData?.value ??
+        ref
+            .read(effectivePdfReadingPreferencesProvider(widget.publicationId))
+            .asData
+            ?.value ??
         const PdfReadingPreferences();
     final layouts = _viewer.layout.pageLayouts;
     final first = preferences.doublePage ? (page - 1) ~/ 2 * 2 : page - 1;
@@ -703,6 +719,8 @@ class _PdfReaderPageState extends ConsumerState<PdfReaderPage>
       context,
       desktopKey: const Key('pdf-reader-desktop-settings'),
       child: _PdfReadingSettingsPanel(
+        publicationId: widget.publicationId,
+        forceBookOnly: ReaderPaneScope.maybeOf(context)?.paired == true,
         onChanged: (previous, next) {
           if (previous.fit != next.fit ||
               previous.direction != next.direction ||
@@ -751,7 +769,10 @@ class _PdfReaderPageState extends ConsumerState<PdfReaderPage>
 
   void _turnPage(int direction) {
     final preferences =
-        ref.read(pdfReadingPreferencesProvider).asData?.value ??
+        ref
+            .read(effectivePdfReadingPreferencesProvider(widget.publicationId))
+            .asData
+            ?.value ??
         const PdfReadingPreferences();
     final step = preferences.doublePage ? 2 : 1;
     final first = (_page - 1) ~/ step * step + 1;
@@ -771,7 +792,10 @@ class _PdfReaderPageState extends ConsumerState<PdfReaderPage>
   void _reportStatisticsPage(int page) {
     if (!mounted || _pageCount == 0) return;
     final preferences =
-        ref.read(pdfReadingPreferencesProvider).asData?.value ??
+        ref
+            .read(effectivePdfReadingPreferencesProvider(widget.publicationId))
+            .asData
+            ?.value ??
         const PdfReadingPreferences();
     final spread = preferences.doublePage && !_zoomed;
     final first = spread ? (page - 1) ~/ 2 * 2 : page - 1;
@@ -835,7 +859,13 @@ class _PdfReaderError extends StatelessWidget {
 }
 
 class _PdfReadingSettingsPanel extends ConsumerStatefulWidget {
-  const _PdfReadingSettingsPanel({required this.onChanged});
+  const _PdfReadingSettingsPanel({
+    required this.onChanged,
+    required this.publicationId,
+    required this.forceBookOnly,
+  });
+  final PublicationId publicationId;
+  final bool forceBookOnly;
 
   final void Function(PdfReadingPreferences, PdfReadingPreferences) onChanged;
 
@@ -853,23 +883,47 @@ class _PdfReadingSettingsPanelState
   void initState() {
     super.initState();
     _preferences =
-        ref.read(pdfReadingPreferencesProvider).asData?.value ??
+        ref
+            .read(effectivePdfReadingPreferencesProvider(widget.publicationId))
+            .asData
+            ?.value ??
         const PdfReadingPreferences();
   }
 
   Future<void> _update(PdfReadingPreferences next) async {
     final container = ProviderScope.containerOf(context, listen: false);
     final previous =
-        container.read(pdfReadingPreferencesProvider).asData?.value ??
+        container
+            .read(effectivePdfReadingPreferencesProvider(widget.publicationId))
+            .asData
+            ?.value ??
         _preferences;
     setState(() {
       _saving = true;
       _preferences = next;
     });
     try {
-      await container.read(pdfReadingPreferencesRepositoryProvider).save(next);
-      container.invalidate(pdfReadingPreferencesProvider);
-      await container.read(pdfReadingPreferencesProvider.future);
+      final bookOnly =
+          widget.forceBookOnly ||
+          container
+                  .read(pdfReadingOverrideProvider(widget.publicationId))
+                  .asData
+                  ?.value !=
+              null;
+      if (bookOnly) {
+        await container
+            .read(pdfReadingOverrideRepositoryProvider)
+            .save(widget.publicationId, next);
+        container.invalidate(pdfReadingOverrideProvider(widget.publicationId));
+      } else {
+        await container
+            .read(pdfReadingPreferencesRepositoryProvider)
+            .save(next);
+        container.invalidate(pdfReadingPreferencesProvider);
+      }
+      await container.read(
+        effectivePdfReadingPreferencesProvider(widget.publicationId).future,
+      );
       widget.onChanged(previous, next);
     } catch (error) {
       if (mounted) {
@@ -886,6 +940,15 @@ class _PdfReadingSettingsPanelState
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     return ReaderSettingsPanel(
+      scopeSetting:
+          widget.forceBookOnly ||
+              ref
+                      .watch(pdfReadingOverrideProvider(widget.publicationId))
+                      .asData
+                      ?.value !=
+                  null
+          ? Text(l10n.readerBookOverrideHint)
+          : null,
       surfaceKey: const Key('pdf-reading-settings-surface'),
       readingMode: ReaderSettingsReadingMode(
         value: _preferences.readingMode,

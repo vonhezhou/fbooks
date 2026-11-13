@@ -1,3 +1,7 @@
+import 'package:fbooks/data/preferences/shared_preferences_page_reading_override_repository.dart';
+import 'package:fbooks/domain/reading/comic_reading_preferences.dart';
+import 'package:fbooks/domain/reading/pdf_reading_preferences.dart';
+
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
@@ -117,8 +121,20 @@ void main() {
   }
 
   test(
-    'round trip retains eight tables, files, fonts and permitted preferences',
+    'round trip retains library tables, files, fonts and book preferences',
     () async {
+      await preferences.setString(
+        'comic-book-preferences.book',
+        encodeComicBookPreferences(
+          const ComicReadingPreferences(doublePage: true),
+        ),
+      );
+      await preferences.setString(
+        'pdf-book-preferences.book',
+        encodePdfBookPreferences(
+          const PdfReadingPreferences(invertColors: true),
+        ),
+      );
       final bytes = containerFont();
       final digest = sha256.convert(bytes).toString();
       final fontRoot = Directory('${directory.path}/source/fonts/$digest');
@@ -136,6 +152,18 @@ void main() {
       final result = await importer.restore(plan.id);
       expect(result.addedBooks, 1);
       expect(result.settingsPending, false);
+      expect(
+        decodeComicBookPreferences(
+          preferences.getString('comic-book-preferences.book')!,
+        ).doublePage,
+        true,
+      );
+      expect(
+        decodePdfBookPreferences(
+          preferences.getString('pdf-book-preferences.book')!,
+        ).invertColors,
+        true,
+      );
       expect(
         (await target.select(target.storedPublications).get()).single.title,
         'Book book',

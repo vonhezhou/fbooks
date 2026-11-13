@@ -1,3 +1,5 @@
+import 'package:fbooks/features/reader/presentation/reader_workspace_page.dart';
+
 import 'dart:io';
 import 'dart:ui' as ui;
 
@@ -18,9 +20,6 @@ import 'package:fbooks/domain/publication/publication.dart';
 import 'package:fbooks/features/library/presentation/publication_cover.dart';
 import 'package:fbooks/domain/publication/publication_id.dart';
 import 'package:fbooks/features/collections/presentation/collection_membership_manager.dart';
-import 'package:fbooks/features/reader/presentation/comic_reader_page.dart';
-import 'package:fbooks/features/reader/presentation/pdf_reader_page.dart';
-import 'package:fbooks/features/reader/presentation/flow_reader_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:uuid/uuid.dart';
@@ -1179,20 +1178,12 @@ bool _isReadable(Publication publication) => switch (publication.format) {
 };
 
 void _openPublication(BuildContext context, Publication publication) {
-  final page = switch (publication.format) {
-    PublicationFormat.comicArchive || PublicationFormat.comicDirectory =>
-      ComicReaderPage(publicationId: publication.id, title: publication.title),
-    PublicationFormat.epub || PublicationFormat.text => FlowReaderPage(
-      publicationId: publication.id,
-      title: publication.title,
+  if (!canOpenPublicationReader(publication)) return;
+  Navigator.of(context).push(
+    MaterialPageRoute<void>(
+      builder: (_) => ReaderWorkspacePage(publication: publication),
     ),
-    PublicationFormat.pdf => PdfReaderPage(
-      publicationId: publication.id,
-      title: publication.title,
-    ),
-  };
-  Navigator.of(context)
-      .push(MaterialPageRoute<void>(builder: (context) => page));
+  );
 }
 
 String _formatDate(BuildContext context, DateTime date) =>

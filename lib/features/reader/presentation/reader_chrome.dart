@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:fbooks/features/reader/presentation/reader_pane_scope.dart';
 import 'package:fbooks/features/reader/presentation/reader_assistance.dart';
 import 'package:fbooks/app/providers.dart';
 import 'package:fbooks/features/reader/presentation/reader_settings_surface.dart';
@@ -21,6 +22,27 @@ class ReaderToolbarAction {
   final String label;
   final IconData icon;
   final VoidCallback? onPressed;
+}
+
+class ReaderPreferencesFailure extends StatelessWidget {
+  const ReaderPreferencesFailure({
+    super.key,
+    required this.title,
+    required this.onRetry,
+  });
+  final String title;
+  final VoidCallback onRetry;
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+    appBar: ReaderToolbar(title: title),
+    body: Center(
+      child: TextButton(
+        onPressed: onRetry,
+        child: Text(AppLocalizations.of(context).readerPreferencesRetry),
+      ),
+    ),
+  );
 }
 
 class ReaderToolbar extends ConsumerWidget implements PreferredSizeWidget {
@@ -57,8 +79,15 @@ class ReaderToolbar extends ConsumerWidget implements PreferredSizeWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final assistance = ReaderAssistance.of(context);
+    final pane = ReaderPaneScope.maybeOf(context);
     final effectiveActions = [
       ...readingActions,
+      if (pane?.onOpenCompanion != null)
+        ReaderToolbarAction(
+          label: AppLocalizations.of(context).openCompanionBook,
+          icon: Icons.vertical_split_outlined,
+          onPressed: pane!.onOpenCompanion,
+        ),
       if (assistance != null)
         ReaderToolbarAction(
           label: AppLocalizations.of(context).readerAssistance,
@@ -130,8 +159,9 @@ class ReaderToolbar extends ConsumerWidget implements PreferredSizeWidget {
                                 await window.setFullScreen(false);
                               }
                               if (!context.mounted) return;
-                              if (onClose != null) {
-                                onClose!();
+                              final close = onClose ?? pane?.onClose;
+                              if (close != null) {
+                                close();
                               } else {
                                 Navigator.of(context).maybePop();
                               }
@@ -171,7 +201,9 @@ class ReaderToolbar extends ConsumerWidget implements PreferredSizeWidget {
                           const SizedBox(width: 8),
                           Expanded(
                             child:
-                                isDesktopTargetPlatform && !window.isFullScreen
+                                isDesktopTargetPlatform &&
+                                    !window.isFullScreen &&
+                                    pane?.paired != true
                                 ? DragToMoveArea(child: titleText)
                                 : titleText,
                           ),
@@ -182,7 +214,9 @@ class ReaderToolbar extends ConsumerWidget implements PreferredSizeWidget {
                             const SizedBox(width: 8),
                           ],
                           ...actions,
-                          if (isDesktopTargetPlatform && !window.isFullScreen)
+                          if (isDesktopTargetPlatform &&
+                              !window.isFullScreen &&
+                              pane?.paired != true)
                             DesktopWindowControls(
                               brightness: overlay ? Brightness.dark : null,
                             ),

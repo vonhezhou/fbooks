@@ -1787,4 +1787,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get readingStatsUnavailable => 'Statistics unavailable';
+
+  @override
+  String get parallelReading => 'Parallel reading';
+
+  @override
+  String get openCompanionBook => 'Open another book alongside';
+
+  @override
+  String get closeActiveBook => 'Close active book';
+
+  @override
+  String get noCompanionBooks => 'No other readable books';
 }

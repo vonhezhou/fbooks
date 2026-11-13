@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:fbooks/features/reader/presentation/reader_pane_scope.dart';
 import 'package:fbooks/features/reader/presentation/reader_statistics.dart';
 import 'package:fbooks/app/providers.dart';
 import 'package:fbooks/domain/reading/reader_assistance_preferences.dart';
@@ -148,6 +149,7 @@ class ReaderAssistanceState extends ConsumerState<ReaderAssistance>
     final size = MediaQuery.sizeOf(context);
     if (_viewportSize != null && _viewportSize != size) pause();
     _viewportSize = size;
+    if (!ReaderPaneScope.isActive(context)) pause();
   }
 
   @override
@@ -178,7 +180,9 @@ class ReaderAssistanceState extends ConsumerState<ReaderAssistance>
   }
 
   void _tick(Duration elapsed) {
-    if (ModalRoute.of(context)?.isCurrent == false || _editing) {
+    if (ModalRoute.of(context)?.isCurrent == false ||
+        _editing ||
+        !ReaderPaneScope.isActive(context)) {
       pause();
       return;
     }
@@ -287,7 +291,9 @@ class ReaderAssistanceState extends ConsumerState<ReaderAssistance>
   }
 
   KeyEventResult _earlyKey(KeyEvent event) {
-    if (!_focusNode.hasFocus) return KeyEventResult.ignored;
+    if (!_focusNode.hasFocus || !ReaderPaneScope.isActive(context)) {
+      return KeyEventResult.ignored;
+    }
     final shortcut = shortcutForEvent(event);
     final autoKey = readerShortcuts(
       preferences,
@@ -321,6 +327,7 @@ class ReaderAssistanceState extends ConsumerState<ReaderAssistance>
 
   KeyEventResult _key(FocusNode node, KeyEvent event) {
     if (_editing ||
+        !ReaderPaneScope.isActive(context) ||
         ModalRoute.of(context)?.isCurrent == false ||
         event is KeyUpEvent) {
       return KeyEventResult.ignored;

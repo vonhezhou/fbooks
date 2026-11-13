@@ -789,5 +789,9 @@
       }
     }
   },
-  "readingStatsUnavailable": "统计不可用，点此重试"
+  "readingStatsUnavailable": "统计不可用，点此重试",
+  "parallelReading": "双书阅读",
+  "openCompanionBook": "并排打开另一本书",
+  "closeActiveBook": "关闭当前书籍",
+  "noCompanionBooks": "没有其他可阅读的书籍"
 }

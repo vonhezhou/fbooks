@@ -3247,6 +3247,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Statistics unavailable'**
   String get readingStatsUnavailable;
+
+  /// No description provided for @parallelReading.
+  ///
+  /// In en, this message translates to:
+  /// **'Parallel reading'**
+  String get parallelReading;
+
+  /// No description provided for @openCompanionBook.
+  ///
+  /// In en, this message translates to:
+  /// **'Open another book alongside'**
+  String get openCompanionBook;
+
+  /// No description provided for @closeActiveBook.
+  ///
+  /// In en, this message translates to:
+  /// **'Close active book'**
+  String get closeActiveBook;
+
+  /// No description provided for @noCompanionBooks.
+  ///
+  /// In en, this message translates to:
+  /// **'No other readable books'**
+  String get noCompanionBooks;
 }
 
 class _AppLocalizationsDelegate

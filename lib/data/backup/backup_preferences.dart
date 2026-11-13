@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:fbooks/data/preferences/shared_preferences_page_reading_override_repository.dart';
 import 'package:fbooks/data/preferences/shared_preferences_reader_assistance_repository.dart';
 import 'package:fbooks/data/preferences/shared_preferences_reading_statistics_repository.dart';
 import 'package:fbooks/data/preferences/text_reading_preferences_codec.dart';
@@ -42,7 +43,13 @@ const _exact = {
 };
 
 bool isBackupPreference(String key) =>
-    _exact.contains(key) || key.startsWith('text-book-preferences.');
+    _exact.contains(key) || _bookPreferencePrefix(key) != null;
+
+String? _bookPreferencePrefix(String key) => const [
+  'text-book-preferences.',
+  'comic-book-preferences.',
+  'pdf-book-preferences.',
+].where(key.startsWith).firstOrNull;
 
 Map<String, Object> readBackupPreferences(SharedPreferences preferences) => {
   for (final key in preferences.getKeys())
@@ -51,7 +58,7 @@ Map<String, Object> readBackupPreferences(SharedPreferences preferences) => {
 };
 
 String _group(String key) {
-  if (key.startsWith('text-book-preferences.') ||
+  if (_bookPreferencePrefix(key) != null ||
       key == 'comic-archive-file-name-encodings') {
     return key;
   }
@@ -83,10 +90,9 @@ Map<String, Object?> selectBackupPreferences(
       if (values.isNotEmpty) result[entry.key] = jsonEncode(values);
       continue;
     }
-    if (entry.key.startsWith('text-book-preferences.') &&
-        existingBooks.contains(
-          entry.key.substring('text-book-preferences.'.length),
-        )) {
+    final bookPrefix = _bookPreferencePrefix(entry.key);
+    if (bookPrefix != null &&
+        existingBooks.contains(entry.key.substring(bookPrefix.length))) {
       continue;
     }
     if (protected.contains(_group(entry.key))) continue;
@@ -188,6 +194,12 @@ Map<String, Object?> validateBackupPreferences(Map<String, Object?> values) {
       }
       if (key == readingStatisticsPreferencesKey) {
         decodeReadingStatisticsPreferences(value);
+      }
+      if (key.startsWith('comic-book-preferences.')) {
+        decodeComicBookPreferences(value);
+      }
+      if (key.startsWith('pdf-book-preferences.')) {
+        decodePdfBookPreferences(value);
       }
       if (key == readerAssistanceKey) decodeReaderAssistance(value);
       if (key == 'app.locale' && value.isEmpty) {

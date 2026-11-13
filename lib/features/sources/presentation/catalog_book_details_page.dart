@@ -1,3 +1,5 @@
+import 'package:fbooks/features/reader/presentation/reader_workspace_page.dart';
+
 import 'dart:async';
 
 import 'package:fbooks/app/providers.dart';
@@ -11,8 +13,6 @@ import 'package:fbooks/domain/reading/reading_locator.dart';
 import 'package:fbooks/domain/reading/reading_progress.dart';
 import 'package:fbooks/features/library/presentation/publication_cover.dart';
 import 'package:fbooks/features/library/presentation/publication_details_page.dart';
-import 'package:fbooks/features/reader/presentation/comic_reader_page.dart';
-import 'package:fbooks/features/reader/presentation/flow_reader_page.dart';
 import 'package:fbooks/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -226,15 +226,7 @@ class _CatalogBookDetailsPageState
     await Navigator.push(
       context,
       MaterialPageRoute<void>(
-        builder: (_) => book.isComic
-            ? ComicReaderPage(
-                publicationId: publication.id,
-                title: publication.title,
-              )
-            : FlowReaderPage(
-                publicationId: publication.id,
-                title: publication.title,
-              ),
+        builder: (_) => ReaderWorkspacePage(publication: publication),
       ),
     );
   }
