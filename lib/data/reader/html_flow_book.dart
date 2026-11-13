@@ -75,13 +75,18 @@ class HtmlFlowBook {
 
   FlowLinkTarget? link(String source, String reference) {
     final uri = Uri.tryParse(reference);
-    final targetPath = resolveEpubPath(source, reference);
-    final index = _chapterPaths[targetPath];
-    if (uri == null || index == null) return null;
-    return FlowLinkTarget(
-      chapterIndex: index,
-      anchor: uri.fragment.isEmpty ? null : uri.fragment,
-    );
+    if (uri == null) return null;
+    try {
+      final targetPath = resolveEpubPath(source, reference);
+      final index = _chapterPaths[targetPath];
+      if (index == null) return null;
+      return FlowLinkTarget(
+        chapterIndex: index,
+        anchor: uri.fragment.isEmpty ? null : Uri.decodeComponent(uri.fragment),
+      );
+    } on FormatException {
+      return null;
+    }
   }
 
   Future<(FlowHtmlContent, List<FlowEmbeddedFont>)> _content(

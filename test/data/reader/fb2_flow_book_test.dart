@@ -20,6 +20,45 @@ import '../../support/fb2_fixture.dart';
 
 void main() {
   test(
+    'FB2 resolves encoded Unicode section and binary image identifiers',
+    () async {
+      final source = utf8
+          .decode(fb2Fixture())
+          .replaceAll('id="first"', 'id="章节"')
+          .replaceAll(
+            'l:href="#first"',
+            'l:href="#${Uri.encodeComponent('章节')}"',
+          )
+          .replaceAll('id="pixel"', 'id="封面图"')
+          .replaceAll(
+            'l:href="#pixel"',
+            'l:href="#${Uri.encodeComponent('封面图')}"',
+          );
+      final book = parseFb2ForFlow(Uint8List.fromList(utf8.encode(source)));
+      expect(book.inspection.cover?.bytes, isNotEmpty);
+      final first = await book.chapter(1);
+      expect(
+        first.blocks.any((block) => block.imageBytes?.isNotEmpty == true),
+        true,
+      );
+      expect(book.document('fb2').tableOfContents.first.anchor, '章节');
+      expect(
+        await book.linkContent(
+          const FlowLinkTarget(chapterIndex: 1, anchor: '章节'),
+        ),
+        isNotNull,
+      );
+      final second = await book.chapter(2);
+      final back = second.blocks
+          .expand((block) => block.inlines)
+          .firstWhere((run) => run.text == 'Return')
+          .linkTarget!;
+      expect(back.anchor, '章节');
+      expect(await book.linkContent(back), isNotNull);
+    },
+  );
+
+  test(
     'FB2 metadata, sections, binary images, footnotes and stable coordinates',
     () async {
       final book = parseFb2ForFlow(fb2Fixture());

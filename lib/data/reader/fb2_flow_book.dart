@@ -88,6 +88,16 @@ String? _href(XmlElement element) => element.attributes
     .firstOrNull
     ?.value;
 
+String? _fragment(String? reference) {
+  if (reference == null || !reference.startsWith('#')) return null;
+  try {
+    final uri = Uri.tryParse(reference);
+    return uri == null ? null : Uri.decodeComponent(uri.fragment);
+  } on FormatException {
+    return null;
+  }
+}
+
 typedef _Fb2Chapter = ({String path, List<XmlNode> nodes});
 
 class _Fb2Parser {
@@ -219,12 +229,11 @@ class _Fb2Parser {
   }
 
   String? _reference(String? value) {
-    if (value == null || !value.startsWith('#')) return null;
-    final uri = Uri.tryParse(value);
-    if (uri == null) return null;
-    final paths = _locations[uri.fragment];
+    final fragment = _fragment(value);
+    if (fragment == null) return null;
+    final paths = _locations[fragment];
     if (paths == null || paths.length != 1) return null;
-    return '${paths.single}#${Uri.encodeComponent(uri.fragment)}';
+    return '${paths.single}#${Uri.encodeComponent(fragment)}';
   }
 
   List<dom.Node> _render(
@@ -295,10 +304,7 @@ class _Fb2Parser {
       }
     }
     if (tag == 'image') {
-      final reference = _href(node);
-      final source = reference?.startsWith('#') == true
-          ? _images[reference!.substring(1)]
-          : null;
+      final source = _images[_fragment(_href(node))];
       if (source != null) element.attributes['src'] = source;
       element.attributes['alt'] = node.getAttribute('alt') ?? '';
     } else {
@@ -337,10 +343,8 @@ class _Fb2Parser {
         ? null
         : _children(info, 'coverpage').firstOrNull;
     final image = cover == null ? null : _children(cover, 'image').firstOrNull;
-    final reference = image == null ? null : _href(image);
-    final resource = reference?.startsWith('#') == true
-        ? _resources[_images[reference!.substring(1)]]
-        : null;
+    final imageId = image == null ? null : _fragment(_href(image));
+    final resource = _resources[_images[imageId]];
     final date = info == null ? null : _children(info, 'date').firstOrNull;
     return PublicationInspection(
       metadata: PublicationMetadataPatch(
