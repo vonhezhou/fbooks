@@ -144,6 +144,12 @@ presentation -> application -> domain <- data / infrastructure
 - 当前字体引擎注册驻留至进程结束，CSS 背景/列表图像及高级字体选择语义的
   支持范围见呈现配置。实际原始 EPUB 与持久化书库数据保持独立生命周期。
 
+## 选文查询接入边界
+
+后续查词、百科与翻译复用 `FlowTextSelection` 的选文菜单、`FlowTextIndex` 的范围
+解析和原文提取，以及版本化 `TextRange`。2026-11-13 用户确认实现方式另行讨论，
+当前在路线图保留该项，继续推进备份与恢复。
+
 ## Local diagnostics
 
 - The app records structured local diagnostics in the application-support
