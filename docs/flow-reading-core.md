@@ -117,30 +117,59 @@ UTF-16 位置通过 `FlowTextIndex.selectionRange` 映射，完整正文及所�
 
 ## 受控中间表示
 
-核心应以如下概念建模，具体 Dart 类型在实施时确定：
+`FlowChapter.blocks` 已接入原生渲染，供新格式适配器输出受控语义内容。
+当前类型如下。
 
 ```text
 FlowDocument
   - publicationId
-  - chapters: FlowChapterManifest[]
+  - chapters: FlowChapter[]
 
 FlowChapter
-  - id, title
+  - index, sourceKey, title, text
   - blocks: FlowBlock[]
 
 FlowBlock
-  - heading(level), paragraph, quote, code, list, image, table, divider
+  - paragraph, heading(level), quote, preformatted, listItem(marker, depth)
+  - image(bytes, alternativeText), table(FlowTable), divider
 
 FlowInline
-  - text, emphasis, strong, strike, code, subscript, superscript, link
-
-FlowResourceRef
-  - stable packaged-resource id, mime type, alternative text
+  - text, emphasized, strong, underlined, struckThrough, monospace
+  - script, fontFamily, linkTarget
 ```
 
-样式只能使用核心明确支持的语义化属性，例如强调、对齐、前景色、有限
-间距和表格单元格跨度。原始 CSS、脚本、DOM 事件、任意 URL 和任意 Widget
-都不能穿过适配器边界。
+适配器通过 `flowBlocksText` 生成与渲染顺序一致的规范正文，段间以换行分隔，
+列表标记属于正文，表格按行与单元格顺序拼接。图片替代说明用于无障碍，正文
+坐标沿用原来的 UTF-16 规范化规则。原生块共用分页、选择、批注与稳定范围；
+图片保留自然尺寸并按视口缩小，预格式化内容与宽表格可横向滚动。表格当前
+使用二维纯文本单元格，复杂合并与单元格内行内结构属于后续扩展。
+
+样式字段限定为上述语义、块对齐与文字方向。字体、字号、行高、字距、段距和
+主题继续使用阅读偏好，显式用户字体优先于适配器字体族。链接保存章节与锚点
+目标。跨层数据由这些受控类型构成，CSS、脚本、事件和资源路径在适配器内完成
+清洗与解析。字体注册和资源读取继续由格式适配器负责，资源引用去重模型
+留待后续缓存工作。EPUB 的过渡 HTML 迁移继续按其兼容性验收条件推进。
+
+2026-11-13 已覆盖三尺寸完整正文对应、选文引文、字体/窗口重排、链接锚点与
+用户字体优先级。macOS 独立实例检查标题、行内样式、列表、代码、图片、表格、
+分页和滚动，并验证正文修订与位置。原生驱动使用受控单调帧调度。
+链接点击通过 Flutter 指针事件分发验证。静态分析、全量 829 项测试和 macOS
+Release 构建通过。
+
+## MOBI 解析候选评估
+
+- `unseal 1.3.0` 提供 MIT 许可的独立 MOBI API 与渐进会话。隔离实验使用
+  旧 MOBI、独立 KF8、双格式混合容器及两种简单压缩样本，共 7 份，独立 API
+  返回正文、目录、图片和字体清单。其渐进会话的 EPUB/XML 代码使用 XML 7 API，
+  与当前项目的 XML 6 冲突，候选的 HTML 依赖同时要求 0.15.7。正式接入继续验证
+  当前版本约束下的独立 API、解析开销与应用层适配。样本实验保存在仓库外。
+  [包说明](https://pub.dev/packages/unseal)
+- `kindle_unpack 0.2.0` 的公开接口提供 MOBI/KF8 内容提取和 EPUB 打包，许可为
+  GPL-3.0。当前已检查接口与依赖说明，应用接入验证待后续取舍。
+  [包说明](https://pub.dev/packages/kindle_unpack)
+- `dart_mobi 1.0.2` 是 LGPL-3.0 的 libmobi Dart 移植，作者说明测试覆盖有限。
+  当前已检查说明与依赖契约。
+  [包说明](https://pub.dev/packages/dart_mobi)
 
 ## 格式适配
 

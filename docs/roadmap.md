@@ -334,6 +334,15 @@ complete.
 - [ ] Keep parsing, sanitization, resource resolution and format-specific
   progress mapping in adapters while replacing EPUB's temporary HTML adapter
   with controlled flow blocks.
+  2026-11-13 开始为新格式补齐受控语义块与原生排版。MOBI 候选 unseal 1.3.0 的
+  独立 MOBI 入口已验证七份公开样本；其渐进会话入口需要 XML 7，当前 EPUB
+  使用 XML 6，HTML 渲染器同时固定 html 0.15.6。兼容实验放在隔离目录，
+  新格式通过语义模型接入，沿用原有正文范围与定位契约。
+- [x] 受控语义块与原生渲染基础，覆盖标题、段落、列表、引用、代码、图片、表格、
+  行内样式和锚点链接。原生块沿用现有规范坐标、选文与重排位置，图片保留自然尺寸。
+  2026-11-13 三尺寸 Widget 与 macOS 原生排版、正文完整对应、字体重排和模式
+  切换已验证，原生驱动采用指针注入与受控帧调度。静态分析、全量 829 项测试和
+  macOS Release 构建通过。EPUB 适配器转换与新格式接入继续推进。
 - [ ] Evaluate a maintained, cross-platform parser for unencrypted MOBI/KF7/KF8
   only after the flow core can represent its extracted reflowable content.
 

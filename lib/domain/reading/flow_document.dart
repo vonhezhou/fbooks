@@ -1,5 +1,6 @@
 import 'dart:typed_data';
 
+import 'package:fbooks/domain/reading/flow_link.dart';
 import 'package:fbooks/domain/publication/publication_id.dart';
 
 /// Extracted, reflowable content shared by every flow-reading format.
@@ -35,6 +36,7 @@ class FlowChapter {
     this.estimatedCharacterCount,
     this.sourceKey,
     this.embeddedFonts = const [],
+    this.blocks = const [],
   });
 
   final int index;
@@ -42,6 +44,7 @@ class FlowChapter {
   final String text;
   final String? sourceKey;
   final List<FlowEmbeddedFont> embeddedFonts;
+  final List<FlowBlock> blocks;
   final List<FlowInline> inlines;
 
   /// 轻量目录索引中的字符数，估算分页时无需加载图片和样式。
@@ -66,6 +69,13 @@ class FlowInline {
     this.imageBytes,
     this.imageMimeType,
     this.table,
+    this.strong = false,
+    this.underlined = false,
+    this.struckThrough = false,
+    this.monospace = false,
+    this.script = FlowInlineScript.normal,
+    this.fontFamily,
+    this.linkTarget,
   });
 
   final String text;
@@ -78,16 +88,119 @@ class FlowInline {
   final Uint8List? imageBytes;
   final String? imageMimeType;
   final FlowTable? table;
+  final bool strong;
+  final bool underlined;
+  final bool struckThrough;
+  final bool monospace;
+  final FlowInlineScript script;
+  final String? fontFamily;
+  final FlowLinkTarget? linkTarget;
 
   bool get isImage => imageBytes != null;
   bool get isTable => table != null;
+
+  String get plainText => isImage ? '' : table?.text ?? text;
 }
+
+enum FlowInlineScript { normal, superscript, subscript }
+
+enum FlowBlockKind {
+  paragraph,
+  heading,
+  quote,
+  preformatted,
+  listItem,
+  image,
+  table,
+  divider,
+}
+
+enum FlowBlockAlignment { start, center, end, justify }
+
+/// 格式适配器输出的受控内容，正文坐标由 [text] 的顺序拼接得到。
+class FlowBlock {
+  const FlowBlock.text(
+    this.inlines, {
+    this.kind = FlowBlockKind.paragraph,
+    this.headingLevel = 1,
+    this.depth = 0,
+    this.marker,
+    this.alignment,
+    this.rightToLeft = false,
+  }) : assert(
+         kind != FlowBlockKind.image &&
+             kind != FlowBlockKind.table &&
+             kind != FlowBlockKind.divider,
+       ),
+       assert(headingLevel >= 1 && headingLevel <= 6),
+       assert(depth >= 0),
+       imageBytes = null,
+       alternativeText = '',
+       table = null;
+
+  const FlowBlock.image(this.imageBytes, {this.alternativeText = ''})
+    : kind = FlowBlockKind.image,
+      inlines = const [],
+      headingLevel = 1,
+      depth = 0,
+      marker = null,
+      alignment = null,
+      rightToLeft = false,
+      table = null;
+
+  const FlowBlock.table(FlowTable value)
+    : table = value,
+      kind = FlowBlockKind.table,
+      inlines = const [],
+      headingLevel = 1,
+      depth = 0,
+      marker = null,
+      alignment = null,
+      rightToLeft = false,
+      imageBytes = null,
+      alternativeText = '';
+
+  const FlowBlock.divider()
+    : kind = FlowBlockKind.divider,
+      inlines = const [],
+      headingLevel = 1,
+      depth = 0,
+      marker = null,
+      alignment = null,
+      rightToLeft = false,
+      imageBytes = null,
+      alternativeText = '',
+      table = null;
+
+  final FlowBlockKind kind;
+  final List<FlowInline> inlines;
+  final int headingLevel;
+  final int depth;
+  final String? marker;
+  final FlowBlockAlignment? alignment;
+  final bool rightToLeft;
+  final Uint8List? imageBytes;
+  final String alternativeText;
+  final FlowTable? table;
+
+  String get text => switch (kind) {
+    FlowBlockKind.image || FlowBlockKind.divider => '',
+    FlowBlockKind.table => table!.text,
+    _ =>
+      '${marker == null ? '' : '$marker '}${inlines.map((run) => run.plainText).join()}',
+  };
+}
+
+String flowBlocksText(List<FlowBlock> blocks) =>
+    blocks.map((block) => block.text).join('\n');
 
 /// A reflowable table extracted from an EPUB spine document.
 class FlowTable {
   const FlowTable({required this.rows});
 
   final List<List<String>> rows;
+
+  String get text => rows.map((row) => row.join('\t')).join('\n');
 }
 
 class FlowEmbeddedFont {

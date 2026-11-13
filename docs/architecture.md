@@ -172,6 +172,12 @@ sanitization and format-specific locator mapping; the shared Flutter renderer
 only consumes the controlled flow-document model. Page-based formats such as
 comics and PDF remain outside this core.
 
+`FlowChapter.blocks` 提供原生语义块入口，覆盖标题、段落、引用、预格式化文字、
+列表、图片、文本表格与分隔线。适配器通过 `flowBlocksText` 保持规范正文与渲染
+顺序一致，现有范围映射负责选择与重排。行内样式和章节/锚点链接使用领域字段，
+字体、资源与输入清洗归属格式适配器。详细字段、图片尺寸与当前格式迁移范围见
+[流式核心](flow-reading-core.md)。
+
 ## 统一书源与搜索
 
 - 主导航提供书库、搜索、收藏、书源与设置。书源按用户配置的实例组织，

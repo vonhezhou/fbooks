@@ -1192,6 +1192,11 @@ class _DeferredFlowChapterViewState extends State<_DeferredFlowChapterView> {
         );
 }
 
+typedef _FlowLinkRecognizer = TapGestureRecognizer Function(
+  FlowLinkTarget target, {
+  bool legacy,
+});
+
 class FlowChapterRenderer extends StatefulWidget {
   const FlowChapterRenderer({
     super.key,
@@ -1242,7 +1247,7 @@ class FlowChapterRenderer extends StatefulWidget {
 }
 
 class _FlowChapterRendererState extends State<FlowChapterRenderer> {
-  final _linkRecognizers = <int, TapGestureRecognizer>{};
+  final _linkRecognizers = <(int, String?, bool, bool), TapGestureRecognizer>{};
   FlowChapter? _indexedChapter;
   FlowTextIndex? _textIndex;
   Object? _bodyRevision;
@@ -1410,7 +1415,19 @@ class _FlowChapterRendererState extends State<FlowChapterRenderer> {
           const SizedBox(height: 28),
           // EPUB currently supplies this transitional adapter. The
           // semantic FlowBlock renderer will replace it in a follow-up.
-          if (widget.chapter.hasTransitionalHtml)
+          if (widget.chapter.blocks.isNotEmpty)
+            ..._flowBlockWidgets(
+              context,
+              widget.chapter.blocks,
+              widget.preferences,
+              _linkRecognizerFor,
+              maxImageWidth: constraints.maxWidth - horizontalPadding * 2,
+              maxImageHeight: (constraints.maxHeight - 96).clamp(
+                48,
+                double.infinity,
+              ),
+            )
+          else if (widget.chapter.hasTransitionalHtml)
             Html(
               data: _typesetHtml(
                 widget.chapter.transitionalHtml!,
@@ -1515,14 +1532,23 @@ class _FlowChapterRendererState extends State<FlowChapterRenderer> {
     );
   }
 
-  TapGestureRecognizer _linkRecognizerFor(int chapterIndex) {
-    final recognizer = _linkRecognizers.putIfAbsent(
-      chapterIndex,
-      TapGestureRecognizer.new,
-    );
+  TapGestureRecognizer _linkRecognizerFor(
+    FlowLinkTarget target, {
+    bool legacy = false,
+  }) {
+    final recognizer = _linkRecognizers.putIfAbsent((
+      target.chapterIndex,
+      target.anchor,
+      target.isFootnote,
+      legacy,
+    ), TapGestureRecognizer.new);
     recognizer.onTap = () {
       ReaderTapRegion.consumeTap(context);
-      widget.onChapterSelected(chapterIndex);
+      if (!legacy && widget.onLinkSelected != null) {
+        widget.onLinkSelected!(target);
+      } else {
+        widget.onChapterSelected(target.chapterIndex);
+      }
     };
     return recognizer;
   }
@@ -1568,7 +1594,7 @@ List<Widget> _typesetText(
   BuildContext context,
   FlowChapter chapter,
   TextReadingPreferences preferences,
-  TapGestureRecognizer Function(int) linkRecognizerFor,
+  _FlowLinkRecognizer linkRecognizerFor,
 ) {
   final paragraphs = <List<InlineSpan>>[[]];
   for (final span in _chapterTextSpans(
@@ -1618,17 +1644,33 @@ List<InlineSpan> _chapterTextSpans(
   BuildContext context,
   FlowChapter chapter,
   TextReadingPreferences preferences,
-  TapGestureRecognizer Function(int chapterIndex) linkRecognizerFor,
+  _FlowLinkRecognizer linkRecognizerFor,
 ) {
-  final baseStyle = Theme.of(context).textTheme.bodyLarge?.copyWith(
-    color: _foregroundColor(preferences.appearance),
-    fontSize: preferences.fontSize,
-    height: preferences.lineHeight,
-    letterSpacing: preferences.letterSpacing,
+  return _flowInlineSpans(
+    context,
+    chapter.inlines.isEmpty
+        ? [FlowInline(text: chapter.text)]
+        : chapter.inlines,
+    preferences,
+    linkRecognizerFor,
   );
-  final segments = chapter.inlines.isEmpty
-      ? [FlowInline(text: chapter.text)]
-      : chapter.inlines;
+}
+
+List<InlineSpan> _flowInlineSpans(
+  BuildContext context,
+  List<FlowInline> segments,
+  TextReadingPreferences preferences,
+  _FlowLinkRecognizer linkRecognizerFor, {
+  TextStyle? style,
+}) {
+  final baseStyle =
+      style ??
+      Theme.of(context).textTheme.bodyLarge?.copyWith(
+        color: _foregroundColor(preferences.appearance),
+        fontSize: preferences.fontSize,
+        height: preferences.lineHeight,
+        letterSpacing: preferences.letterSpacing,
+      );
   return [
     for (final segment in segments)
       if (segment.isImage)
@@ -1644,25 +1686,125 @@ List<InlineSpan> _chapterTextSpans(
       else
         TextSpan(
           text: segment.text,
-          style: _segmentTextStyle(baseStyle, segment),
-          recognizer: switch (segment.linkTargetChapterIndex) {
-            final chapterIndex? => linkRecognizerFor(chapterIndex),
-            null => null,
-          },
+          style: _segmentTextStyle(baseStyle, segment, preferences),
+          recognizer: segment.linkTarget != null
+              ? linkRecognizerFor(segment.linkTarget!)
+              : segment.linkTargetChapterIndex != null
+              ? linkRecognizerFor(
+                  FlowLinkTarget(chapterIndex: segment.linkTargetChapterIndex!),
+                  legacy: true,
+                )
+              : null,
         ),
   ];
 }
 
+List<Widget> _flowBlockWidgets(
+  BuildContext context,
+  List<FlowBlock> blocks,
+  TextReadingPreferences preferences,
+  _FlowLinkRecognizer linkRecognizerFor, {
+  required double maxImageWidth,
+  required double maxImageHeight,
+}) => [
+  for (final block in blocks)
+    switch (block.kind) {
+      FlowBlockKind.image => Semantics(
+        label: block.alternativeText,
+        image: true,
+        child: block.imageBytes == null
+            ? const Icon(Icons.broken_image_outlined)
+            : Align(
+                child: _InlineEpubImage(
+                  bytes: block.imageBytes!,
+                  maxWidth: maxImageWidth,
+                  maxHeight: maxImageHeight,
+                ),
+              ),
+      ),
+      FlowBlockKind.table => _InlineEpubTable(table: block.table!),
+      FlowBlockKind.divider => const Divider(),
+      _ => _flowTextBlock(context, block, preferences, linkRecognizerFor),
+    },
+];
+
+Widget _flowTextBlock(
+  BuildContext context,
+  FlowBlock block,
+  TextReadingPreferences preferences,
+  _FlowLinkRecognizer linkRecognizerFor,
+) {
+  final heading = block.kind == FlowBlockKind.heading;
+  final preformatted = block.kind == FlowBlockKind.preformatted;
+  final scale = heading
+      ? const [2.0, 1.5, 1.17, 1.0, .83, .67][block.headingLevel - 1]
+      : 1.0;
+  final baseStyle = Theme.of(context).textTheme.bodyLarge?.copyWith(
+    color: _foregroundColor(preferences.appearance),
+    fontSize: preferences.fontSize * scale,
+    height: preferences.lineHeight,
+    letterSpacing: preferences.letterSpacing,
+    fontWeight: heading ? FontWeight.bold : null,
+    fontFamily: preformatted && preferences.fontId.isEmpty ? 'monospace' : null,
+  );
+  final alignment =
+      _textAlignment(preferences.alignment) ??
+      switch (block.alignment) {
+        FlowBlockAlignment.start || null => TextAlign.start,
+        FlowBlockAlignment.center => TextAlign.center,
+        FlowBlockAlignment.end => TextAlign.end,
+        FlowBlockAlignment.justify => TextAlign.justify,
+      };
+  final text = Text.rich(
+    TextSpan(
+      style: baseStyle,
+      children: [
+        if (block.marker != null) TextSpan(text: '${block.marker} '),
+        if (block.kind == FlowBlockKind.paragraph &&
+            preferences.firstLineIndent > 0)
+          _indentSpan(context, preferences),
+        ..._flowInlineSpans(
+          context,
+          block.inlines,
+          preferences,
+          linkRecognizerFor,
+          style: baseStyle,
+        ),
+      ],
+    ),
+    textAlign: alignment,
+    textDirection: block.rightToLeft ? TextDirection.rtl : TextDirection.ltr,
+    softWrap: !preformatted,
+  );
+  return Padding(
+    padding: EdgeInsetsDirectional.only(
+      start: (block.depth * 20.0 + (block.kind == FlowBlockKind.quote ? 16 : 0))
+          .clamp(0, MediaQuery.sizeOf(context).width / 4),
+      top: heading ? 12 : 0,
+      bottom: heading ? 12 : preferences.paragraphSpacing,
+    ),
+    child: preformatted
+        ? SingleChildScrollView(scrollDirection: Axis.horizontal, child: text)
+        : text,
+  );
+}
+
 class _InlineEpubImage extends StatelessWidget {
-  const _InlineEpubImage({required this.bytes});
+  const _InlineEpubImage({
+    required this.bytes,
+    this.maxWidth = 300,
+    this.maxHeight = 320,
+  });
 
   final Uint8List bytes;
+  final double maxWidth;
+  final double maxHeight;
 
   @override
   Widget build(BuildContext context) => Padding(
     padding: const EdgeInsets.symmetric(vertical: 8),
     child: ConstrainedBox(
-      constraints: const BoxConstraints(maxWidth: 300, maxHeight: 320),
+      constraints: BoxConstraints(maxWidth: maxWidth, maxHeight: maxHeight),
       child: Image.memory(
         bytes,
         fit: BoxFit.contain,
@@ -1712,16 +1854,33 @@ class _InlineEpubTable extends StatelessWidget {
   }
 }
 
-TextStyle? _segmentTextStyle(TextStyle? baseStyle, FlowInline segment) {
-  final emphasizedStyle = segment.emphasized
-      ? baseStyle?.copyWith(fontStyle: FontStyle.italic)
-      : baseStyle;
-  return segment.linkTargetChapterIndex == null
-      ? emphasizedStyle
-      : emphasizedStyle?.copyWith(
-          color: emphasizedStyle.color?.withValues(alpha: 0.8),
-          decoration: TextDecoration.underline,
-        );
+TextStyle? _segmentTextStyle(
+  TextStyle? baseStyle,
+  FlowInline segment,
+  TextReadingPreferences preferences,
+) {
+  final linked =
+      segment.linkTarget != null || segment.linkTargetChapterIndex != null;
+  final decorations = [
+    if (segment.underlined || linked) TextDecoration.underline,
+    if (segment.struckThrough) TextDecoration.lineThrough,
+  ];
+  return baseStyle?.copyWith(
+    fontStyle: segment.emphasized ? FontStyle.italic : null,
+    fontWeight: segment.strong ? FontWeight.bold : null,
+    fontFamily: preferences.fontId.isEmpty
+        ? (segment.monospace ? 'monospace' : segment.fontFamily)
+        : null,
+    fontFeatures: switch (segment.script) {
+      FlowInlineScript.normal => null,
+      FlowInlineScript.superscript => const [ui.FontFeature.superscripts()],
+      FlowInlineScript.subscript => const [ui.FontFeature.subscripts()],
+    },
+    color: linked ? baseStyle.color?.withValues(alpha: .8) : null,
+    decoration: decorations.isEmpty
+        ? null
+        : TextDecoration.combine(decorations),
+  );
 }
 
 Future<void> _showTextReadingSettings(

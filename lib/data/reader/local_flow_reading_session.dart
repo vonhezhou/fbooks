@@ -163,6 +163,7 @@ class _LazyEpubFlowReadingSession
           title: chapter.title,
           text: chapter.text,
           inlines: chapter.inlines,
+          blocks: chapter.blocks,
           sourceKey: chapter.sourceKey,
           estimatedCharacterCount: chapter.estimatedCharacterCount,
           transitionalHtml: chapter.transitionalHtml,
