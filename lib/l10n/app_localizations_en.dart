@@ -1585,4 +1585,77 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get readerFontDefault => 'Publication / system default';
+
+  @override
+  String get dataManagement => 'Data management';
+
+  @override
+  String get backupRestore => 'Backup and restore';
+
+  @override
+  String get backupContents =>
+      'Includes library metadata, progress, collections, bookmarks, annotations, reading settings and fonts.';
+
+  @override
+  String get backupIncludeBooks => 'Include available local book files';
+
+  @override
+  String get backupMergePolicy =>
+      'Restores merge data and keep local records on conflicts. Credentials held in secure storage need to be entered again.';
+
+  @override
+  String get backupExport => 'Export to a folder or system share sheet';
+
+  @override
+  String get backupChoose => 'Choose and validate a backup';
+
+  @override
+  String get backupApply => 'Merge and restore';
+
+  @override
+  String get backupCreating => 'Creating backup…';
+
+  @override
+  String get backupChecking => 'Validating backup…';
+
+  @override
+  String get backupRestoring => 'Restoring…';
+
+  @override
+  String get backupSaved => 'Backup saved to the selected folder.';
+
+  @override
+  String get backupShared => 'Backup handed to the system share sheet.';
+
+  @override
+  String get backupSettingsPending =>
+      'The library is preserved. Some settings still need recovery.';
+
+  @override
+  String get backupRecoveryDone => 'Pending recovery completed.';
+
+  @override
+  String get backupRelinkHint =>
+      'Books without packaged files retain source hints. Relink them using Repair in the library.';
+
+  @override
+  String backupFailed(String error) {
+    return 'Backup operation failed. $error';
+  }
+
+  @override
+  String backupRestored(int added, int kept) {
+    return 'Added $added books and kept $kept local books.';
+  }
+
+  @override
+  String backupPreview(
+    int books,
+    int bookmarks,
+    int notes,
+    int files,
+    int missing,
+  ) {
+    return '$books books · $bookmarks bookmarks · $notes annotations\n$files packaged files · $missing unpackaged or unavailable files';
+  }
 }

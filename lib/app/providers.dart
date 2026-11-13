@@ -1,6 +1,10 @@
 import 'dart:async';
 import 'dart:io';
 
+import 'package:fbooks/application/backup/library_backup.dart';
+import 'package:fbooks/data/backup/local_library_backup.dart';
+import 'package:fbooks/data/backup/platform_backup_file_exchange.dart';
+
 import 'package:fbooks/data/preferences/shared_preferences_text_reading_override_repository.dart';
 
 import 'package:fbooks/domain/reading/reader_font.dart';
@@ -659,3 +663,17 @@ final effectiveTextReadingPreferencesProvider =
       final values = await Future.wait<TextReadingPreferences?>([global, book]);
       return values[1] ?? values[0]!;
     });
+
+final libraryBackupProvider = Provider<LibraryBackup>(
+  (ref) => LocalLibraryBackup(ref.watch(localDatabaseProvider)),
+);
+final backupFileExchangeProvider = Provider<BackupFileExchange>(
+  (ref) => PlatformBackupFileExchange(),
+);
+final pendingBackupRestoresProvider = StreamProvider<int>(
+  (ref) => ref
+      .watch(localDatabaseProvider)
+      .select(ref.watch(localDatabaseProvider).storedBackupRestores)
+      .watch()
+      .map((rows) => rows.length),
+);

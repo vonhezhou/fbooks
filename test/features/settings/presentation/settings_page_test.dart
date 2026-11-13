@@ -22,6 +22,9 @@ void main() {
       await tester.pumpWidget(
         ProviderScope(
           overrides: [
+            pendingBackupRestoresProvider.overrideWith(
+              (ref) => Stream.value(0),
+            ),
             appSettingsRepositoryProvider.overrideWithValue(repository),
           ],
           child: Consumer(

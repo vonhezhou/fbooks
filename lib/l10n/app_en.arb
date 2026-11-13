@@ -701,5 +701,60 @@
   "readerAlignJustify": "Justified",
   "readerAlignCenter": "Centered",
   "readerAlignDefault": "Default",
-  "readerFontDefault": "Publication / system default"
+  "readerFontDefault": "Publication / system default",
+  "dataManagement": "Data management",
+  "backupRestore": "Backup and restore",
+  "backupContents": "Includes library metadata, progress, collections, bookmarks, annotations, reading settings and fonts.",
+  "backupIncludeBooks": "Include available local book files",
+  "backupMergePolicy": "Restores merge data and keep local records on conflicts. Credentials held in secure storage need to be entered again.",
+  "backupExport": "Export to a folder or system share sheet",
+  "backupChoose": "Choose and validate a backup",
+  "backupApply": "Merge and restore",
+  "backupCreating": "Creating backup…",
+  "backupChecking": "Validating backup…",
+  "backupRestoring": "Restoring…",
+  "backupSaved": "Backup saved to the selected folder.",
+  "backupShared": "Backup handed to the system share sheet.",
+  "backupSettingsPending": "The library is preserved. Some settings still need recovery.",
+  "backupRecoveryDone": "Pending recovery completed.",
+  "backupRelinkHint": "Books without packaged files retain source hints. Relink them using Repair in the library.",
+  "backupFailed": "Backup operation failed. {error}",
+  "backupRestored": "Added {added} books and kept {kept} local books.",
+  "backupPreview": "{books} books · {bookmarks} bookmarks · {notes} annotations\n{files} packaged files · {missing} unpackaged or unavailable files",
+  "@backupFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "@backupRestored": {
+    "placeholders": {
+      "added": {
+        "type": "int"
+      },
+      "kept": {
+        "type": "int"
+      }
+    }
+  },
+  "@backupPreview": {
+    "placeholders": {
+      "books": {
+        "type": "int"
+      },
+      "bookmarks": {
+        "type": "int"
+      },
+      "notes": {
+        "type": "int"
+      },
+      "files": {
+        "type": "int"
+      },
+      "missing": {
+        "type": "int"
+      }
+    }
+  }
 }

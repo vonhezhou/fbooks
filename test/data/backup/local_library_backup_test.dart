@@ -1,0 +1,447 @@
+import 'dart:async';
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:archive/archive_io.dart';
+import 'package:crypto/crypto.dart';
+import 'package:drift/native.dart';
+import 'package:fbooks/data/backup/local_library_backup.dart';
+import 'package:fbooks/data/persistence/local_database.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import '../../support/minimal_font_fixture.dart';
+
+class FailingPreferences implements SharedPreferences {
+  FailingPreferences(this.delegate);
+  final SharedPreferences delegate;
+  bool fail = true;
+  @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+  @override
+  Future<void> reload() => delegate.reload();
+  @override
+  bool containsKey(String key) => delegate.containsKey(key);
+  @override
+  Set<String> getKeys() => delegate.getKeys();
+  @override
+  Object? get(String key) => delegate.get(key);
+  @override
+  Future<bool> setString(String key, String value) async =>
+      fail ? false : delegate.setString(key, value);
+}
+
+Future<void> seed(LocalDatabase db, File book, {String id = 'book'}) async {
+  await db.customStatement(
+    "INSERT OR IGNORE INTO stored_library_sources VALUES ('local','local','Local',NULL,0)",
+  );
+  await db.customStatement(
+    'INSERT INTO stored_publications (id,source_id,title,format,created_at,updated_at) VALUES (?, ?, ?, ?, 0, 0)',
+    [id, 'local', 'Book $id', 'text'],
+  );
+  await db.customStatement(
+    'INSERT INTO stored_publication_assets VALUES (?, ?, ?, ?, NULL, 0)',
+    ['$id-file', id, 'managedFile', book.uri.toString()],
+  );
+  await db.customStatement(
+    'INSERT INTO stored_reading_progresses VALUES (?, ?, ?, ?, 0)',
+    [id, 'text-offset', '0:24', .5],
+  );
+  await db.customStatement(
+    'INSERT INTO stored_reading_bookmarks VALUES (?, ?, ?, ?, ?, 0)',
+    ['$id-bookmark', id, 'A bookmark', 'text-offset', '0:24'],
+  );
+  await db.customStatement(
+    'INSERT INTO stored_reading_annotations VALUES (?, ?, ?, ?, ?, ?, ?, 0, 0)',
+    ['$id-note', id, 'text-offset', '0:24', '原文', 'pink', '笔记'],
+  );
+  await db.customStatement(
+    "INSERT OR IGNORE INTO stored_book_collections (id,name,kind,created_at,updated_at) VALUES ('collection','Collection','custom',0,0)",
+  );
+  await db.customStatement(
+    "INSERT INTO stored_collection_publications VALUES ('collection',?,0)",
+    [id],
+  );
+}
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+  late Directory directory;
+  late LocalDatabase source;
+  late LocalDatabase target;
+  late File book;
+  late LocalLibraryBackup exporter;
+  late LocalLibraryBackup importer;
+  late SharedPreferences preferences;
+  late Directory restored;
+
+  setUp(() async {
+    directory = await Directory.systemTemp.createTemp('fbooks-backup-test-');
+    source = LocalDatabase.forTesting(NativeDatabase.memory());
+    target = LocalDatabase.forTesting(NativeDatabase.memory());
+    book = await File('${directory.path}/original.txt')
+        .writeAsString('正文\nStable passage');
+    await seed(source, book);
+    SharedPreferences.setMockInitialValues({
+      'app.theme-mode': 'dark',
+      'search.history': <String>['原文'],
+      'secret-token': 'never export',
+    });
+    preferences = await SharedPreferences.getInstance();
+    restored = Directory('${directory.path}/restored');
+    exporter = LocalLibraryBackup(
+      source,
+      root: () async => Directory('${directory.path}/source'),
+      temporary: () async => directory,
+      preferences: () async => preferences,
+    );
+    importer = LocalLibraryBackup(
+      target,
+      root: () async => restored,
+      temporary: () async => directory,
+      preferences: () async => preferences,
+    );
+  });
+  tearDown(() async {
+    await source.close();
+    await target.close();
+    await directory.delete(recursive: true);
+  });
+
+  Future<void> clearPreferences() async => preferences.clear();
+  Future<File> restoredFile(String id) async {
+    final asset = await (target.select(
+      target.storedPublicationAssets,
+    )..where((row) => row.id.equals('$id-file'))).getSingle();
+    return File.fromUri(Uri.parse(asset.location));
+  }
+
+  test(
+    'round trip retains eight tables, files, fonts and permitted preferences',
+    () async {
+      final bytes = containerFont();
+      final digest = sha256.convert(bytes).toString();
+      final fontRoot = Directory('${directory.path}/source/fonts/$digest');
+      await fontRoot.create(recursive: true);
+      await File('${fontRoot.path}/font.bin').writeAsBytes(bytes);
+      await File('${fontRoot.path}/name.json')
+          .writeAsString(jsonEncode('Test font'));
+      final archive = await exporter.create(includeBooks: true);
+      await clearPreferences();
+      final plan = await importer.inspect(archive);
+      expect(plan.summary.publications, 1);
+      expect(plan.summary.bookmarks, 1);
+      expect(plan.summary.annotations, 1);
+      expect(plan.summary.files, 2);
+      final result = await importer.restore(plan.id);
+      expect(result.addedBooks, 1);
+      expect(result.settingsPending, false);
+      expect(
+        (await target.select(target.storedPublications).get()).single.title,
+        'Book book',
+      );
+      expect(
+        (await target.select(target.storedReadingProgresses).get())
+            .single
+            .progression,
+        .5,
+      );
+      expect(
+        (await target.select(target.storedReadingBookmarks).get()).single.name,
+        'A bookmark',
+      );
+      expect(
+        (await target.select(target.storedReadingAnnotations).get())
+            .single
+            .note,
+        '笔记',
+      );
+      expect(
+        await target.select(target.storedCollectionPublications).get(),
+        hasLength(1),
+      );
+      final file = await restoredFile('book');
+      expect(file.uri, isNot(book.uri));
+      expect(await file.readAsBytes(), await book.readAsBytes());
+      expect(
+        await File('${restored.path}/fonts/$digest/font.bin').readAsBytes(),
+        bytes,
+      );
+      expect(preferences.getString('app.theme-mode'), 'dark');
+      expect(preferences.getStringList('search.history'), ['原文']);
+      expect(preferences.containsKey('secret-token'), false);
+      expect(await target.select(target.storedBackupRestores).get(), isEmpty);
+      await importer.recover();
+      expect(await file.exists(), true);
+      await exporter.discardExport(archive);
+      expect(await File.fromUri(archive).exists(), false);
+    },
+  );
+
+  test(
+    'metadata-only restore keeps repair hint and never reuses original file',
+    () async {
+      final plan = await importer.inspect(
+        await exporter.create(includeBooks: false),
+      );
+      expect(plan.summary.missingFiles, 1);
+      await importer.restore(plan.id);
+      expect(await (await restoredFile('book')).exists(), false);
+      final hints = await (target.select(
+        target.storedPublicationAssets,
+      )..where((row) => row.kind.equals('importedSource'))).get();
+      expect(hints.single.location, book.uri.toString());
+      expect(await book.exists(), true);
+    },
+  );
+
+  test(
+    'deduplicated ZIP restores independent files for each publication',
+    () async {
+      await seed(source, book, id: 'second');
+      final plan = await importer.inspect(
+        await exporter.create(includeBooks: true),
+      );
+      expect(plan.summary.files, 1);
+      await importer.restore(plan.id);
+      final first = await restoredFile('book');
+      final second = await restoredFile('second');
+      expect(first.path, isNot(second.path));
+      await first.delete();
+      expect(await second.readAsString(), await book.readAsString());
+    },
+  );
+
+  test(
+    'conflicts retain local records and remap source identity idempotently',
+    () async {
+      await seed(target, book);
+      await target.customStatement(
+        "UPDATE stored_publications SET title = 'Local title'",
+      );
+      await target.customStatement(
+        "UPDATE stored_library_sources SET kind = 'opds', endpoint = 'https://local.invalid'",
+      );
+      await seed(source, book, id: 'second');
+      final archive = await exporter.create(includeBooks: true);
+      for (var i = 0; i < 2; i++) {
+        final plan = await importer.inspect(archive);
+        final result = await importer.restore(plan.id);
+        expect(result.keptBooks, i == 0 ? 1 : 2);
+      }
+      final books = await target.select(target.storedPublications).get();
+      expect(books.singleWhere((row) => row.id == 'book').title, 'Local title');
+      expect(
+        books.singleWhere((row) => row.id == 'second').sourceId,
+        startsWith('restored-'),
+      );
+      expect(
+        await target.select(target.storedLibrarySources).get(),
+        hasLength(2),
+      );
+      expect(
+        await target.select(target.storedPublicationAssets).get(),
+        hasLength(3),
+      );
+    },
+  );
+
+  test(
+    'database failure rolls back all records and the plan remains retryable',
+    () async {
+      final plan = await importer.inspect(
+        await exporter.create(includeBooks: true),
+      );
+      await target.customStatement(
+        "CREATE TRIGGER fail_notes BEFORE INSERT ON stored_reading_annotations BEGIN SELECT RAISE(ABORT,'disk failure'); END",
+      );
+      await expectLater(importer.restore(plan.id), throwsA(anything));
+      expect(await target.select(target.storedLibrarySources).get(), isEmpty);
+      expect(await target.select(target.storedPublications).get(), isEmpty);
+      expect(await target.select(target.storedBackupRestores).get(), isEmpty);
+      await target.customStatement('DROP TRIGGER fail_notes');
+      expect((await importer.restore(plan.id)).addedBooks, 1);
+    },
+  );
+
+  test(
+    'settings failure leaves durable work and fresh service recovers it',
+    () async {
+      final archive = await exporter.create(includeBooks: true);
+      await clearPreferences();
+      final failing = FailingPreferences(preferences);
+      final service = LocalLibraryBackup(
+        target,
+        root: () async => restored,
+        preferences: () async => failing,
+      );
+      final plan = await service.inspect(archive);
+      final result = await service.restore(plan.id);
+      expect(result.settingsPending, true);
+      expect(
+        await target.select(target.storedPublications).get(),
+        hasLength(1),
+      );
+      expect(
+        await target.select(target.storedBackupRestores).get(),
+        hasLength(1),
+      );
+      await importer.recover();
+      expect(preferences.getString('app.theme-mode'), 'dark');
+      expect(await target.select(target.storedBackupRestores).get(), isEmpty);
+    },
+  );
+
+  test(
+    'prepared copy tampering is rejected before any database write',
+    () async {
+      final plan = await importer.inspect(
+        await exporter.create(includeBooks: true),
+      );
+      final files = await restored
+          .list(recursive: true)
+          .where(
+            (entity) => entity is File && entity.path.contains('/library/'),
+          )
+          .toList();
+      await (files.single as File).writeAsString('tampered');
+      await expectLater(importer.restore(plan.id), throwsFormatException);
+      expect(await target.select(target.storedPublications).get(), isEmpty);
+      await importer.discardPlan(plan.id);
+      expect(
+        await Directory('${restored.path}/backup-restores/${plan.id}').exists(),
+        false,
+      );
+    },
+  );
+
+  test(
+    'cancel and process recovery remove orphan files but retain preview plans',
+    () async {
+      final plan = await importer.inspect(
+        await exporter.create(includeBooks: true),
+      );
+      await importer.recover();
+      final root = Directory('${restored.path}/backup-restores/${plan.id}');
+      expect(await root.exists(), true);
+      final newService = LocalLibraryBackup(
+        target,
+        root: () async => restored,
+        preferences: () async => preferences,
+      );
+      await newService.recover();
+      expect(await root.exists(), false);
+    },
+  );
+
+  test(
+    'concurrent operations are rejected during an active operation',
+    () async {
+      final gate = Completer<Directory>();
+      final service = LocalLibraryBackup(target, root: () => gate.future);
+      final running = service.recover();
+      await expectLater(service.discardPlan('anything'), throwsStateError);
+      gate.complete(restored);
+      await running;
+    },
+  );
+
+  test(
+    'schema 9 upgrade retains user data and adds durable restore journal',
+    () async {
+      final file = File('${directory.path}/v9.sqlite');
+      final old = LocalDatabase.forTesting(NativeDatabase(file));
+      await seed(old, book);
+      await old.customStatement('DROP TABLE stored_backup_restores');
+      await old.customStatement('PRAGMA user_version = 9');
+      await old.close();
+      final migrated = LocalDatabase.forTesting(NativeDatabase(file));
+      try {
+        expect(
+          await migrated.select(migrated.storedPublications).get(),
+          hasLength(1),
+        );
+        expect(
+          await migrated.select(migrated.storedReadingAnnotations).get(),
+          hasLength(1),
+        );
+        expect(
+          await migrated.select(migrated.storedBackupRestores).get(),
+          isEmpty,
+        );
+        expect(
+          (await migrated.customSelect('PRAGMA user_version').getSingle())
+              .data['user_version'],
+          10,
+        );
+      } finally {
+        await migrated.close();
+      }
+    },
+  );
+
+  test('duplicate ZIP directory entries are rejected', () async {
+    final stream = OutputMemoryStream();
+    final encoder = ZipEncoder()..startEncode(stream);
+    encoder.add(ArchiveFile('manifest.json', 2, utf8.encode('{}')));
+    encoder.add(ArchiveFile('manifest.json', 2, utf8.encode('{}')));
+    encoder.endEncode();
+    final file = await File('${directory.path}/duplicate.zip')
+        .writeAsBytes(stream.getBytes());
+    await expectLater(importer.inspect(file.uri), throwsFormatException);
+    expect(await target.select(target.storedPublications).get(), isEmpty);
+  });
+
+  for (final corruption in [
+    'version',
+    'checksum',
+    'reference',
+    'preference',
+    'path',
+    'link',
+  ]) {
+    test(
+      'invalid $corruption archive fails without changing the library',
+      () async {
+        final uri = await exporter.create(includeBooks: true);
+        final archive = ZipDecoder().decodeBytes(
+          await File.fromUri(uri).readAsBytes(),
+        );
+        final manifest = jsonDecode(
+          utf8.decode(archive.findFile('manifest.json')!.content),
+        ) as Map<String, dynamic>;
+        switch (corruption) {
+          case 'version':
+            manifest['version'] = 999;
+          case 'checksum':
+            final file = archive.files.firstWhere(
+              (file) => file.name.startsWith('files/'),
+            );
+            archive.removeFile(file);
+            archive.addFile(
+              ArchiveFile(file.name, file.size, List<int>.filled(file.size, 0)),
+            );
+          case 'reference':
+            (manifest['tables']['stored_publications'] as List)
+                    .first['sourceId'] =
+                'absent';
+          case 'preference':
+            manifest['settings']['secret-token'] = 'bad';
+          case 'path':
+            archive.addFile(ArchiveFile('../escape.txt', 1, [1]));
+          case 'link':
+            final link = ArchiveFile('evil', 1, [1])
+              ..symbolicLink = '/tmp/escape';
+            archive.addFile(link);
+        }
+        archive.removeFile(archive.findFile('manifest.json')!);
+        final content = utf8.encode(jsonEncode(manifest));
+        archive.addFile(ArchiveFile('manifest.json', content.length, content));
+        final bad = await File('${directory.path}/bad.zip')
+            .writeAsBytes(ZipEncoder().encode(archive));
+        await expectLater(importer.inspect(bad.uri), throwsA(anything));
+        expect(await target.select(target.storedPublications).get(), isEmpty);
+      },
+    );
+  }
+}

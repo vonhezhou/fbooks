@@ -1,0 +1,166 @@
+import 'dart:convert';
+
+import 'package:drift/drift.dart';
+import 'package:fbooks/data/persistence/reading_locator_codec.dart';
+import 'package:fbooks/domain/library/library_source.dart';
+import 'package:fbooks/domain/collection/book_collection.dart';
+import 'package:fbooks/domain/publication/publication.dart';
+import 'package:fbooks/domain/publication/publication_asset.dart';
+import 'package:fbooks/domain/reading/reading_annotation.dart';
+import 'package:fbooks/data/persistence/local_database.dart';
+
+abstract interface class BackupTable {
+  String get name;
+  List<String> get keys;
+  Future<List<Map<String, dynamic>>> read(LocalDatabase database);
+  Map<String, dynamic> normalize(Map<String, dynamic> row);
+  Future<void> insert(LocalDatabase database, Map<String, dynamic> row);
+}
+
+class _BackupTable<T extends DataClass> implements BackupTable {
+  _BackupTable(this.table, this.decode, this.keys);
+  final TableInfo<Table, T> table;
+  final T Function(Map<String, dynamic>) decode;
+  @override
+  final List<String> keys;
+  @override
+  String get name => table.actualTableName;
+  @override
+  Future<List<Map<String, dynamic>>> read(LocalDatabase database) async =>
+      (await database.select(table).get()).map((row) => row.toJson()).toList();
+  @override
+  Map<String, dynamic> normalize(Map<String, dynamic> row) =>
+      decode(row).toJson();
+  @override
+  Future<void> insert(LocalDatabase database, Map<String, dynamic> row) async {
+    await database
+        .into(table)
+        .insert(decode(row) as Insertable<T>, mode: InsertMode.insertOrIgnore);
+  }
+}
+
+List<BackupTable> backupTables(LocalDatabase db) => [
+  _BackupTable(db.storedLibrarySources, StoredLibrarySource.fromJson, ['id']),
+  _BackupTable(db.storedPublications, StoredPublication.fromJson, ['id']),
+  _BackupTable(db.storedPublicationAssets, StoredPublicationAsset.fromJson, [
+    'id',
+  ]),
+  _BackupTable(
+    db.storedReadingProgresses,
+    StoredReadingProgressesData.fromJson,
+    ['publicationId'],
+  ),
+  _BackupTable(db.storedReadingBookmarks, StoredReadingBookmark.fromJson, [
+    'id',
+  ]),
+  _BackupTable(db.storedReadingAnnotations, StoredReadingAnnotation.fromJson, [
+    'id',
+  ]),
+  _BackupTable(db.storedBookCollections, StoredBookCollection.fromJson, ['id']),
+  _BackupTable(
+    db.storedCollectionPublications,
+    StoredCollectionPublication.fromJson,
+    ['collectionId', 'publicationId'],
+  ),
+];
+
+Map<String, List<Map<String, dynamic>>> validateBackupTables(
+  Map<String, dynamic> manifest,
+  List<BackupTable> definitions,
+  int schema,
+) {
+  if (manifest['app'] != 'fbooks' ||
+      manifest['schema'] is! int ||
+      manifest['schema'] > schema ||
+      manifest['schema'] < 9) {
+    throw const FormatException('Unsupported backup database version');
+  }
+  final input = Map<String, dynamic>.from(manifest['tables'] as Map);
+  if (input.length != definitions.length ||
+      definitions.any((table) => !input.containsKey(table.name))) {
+    throw const FormatException('Invalid backup tables');
+  }
+  final normalized = <String, List<Map<String, dynamic>>>{};
+  for (final table in definitions) {
+    final seen = <String>{};
+    normalized[table.name] = [
+      for (final row in input[table.name] as List)
+        table.normalize(Map<String, dynamic>.from(row as Map)),
+    ];
+    for (final row in normalized[table.name]!) {
+      final key = table.keys.map((key) => row[key]).join('\u0000');
+      if (!seen.add(key)) {
+        throw const FormatException('Duplicate backup record');
+      }
+    }
+  }
+  for (final row in normalized['stored_library_sources']!) {
+    LibrarySourceKind.values.byName(row['kind'] as String);
+  }
+  for (final row in normalized['stored_publications']!) {
+    PublicationFormat.values.byName(row['format'] as String);
+    for (final field in ['authorsJson', 'tagsJson']) {
+      final values = jsonDecode(row[field] as String);
+      if (values is! List || values.any((value) => value is! String)) {
+        throw const FormatException('Invalid publication metadata');
+      }
+    }
+  }
+  for (final row in normalized['stored_book_collections']!) {
+    BookCollectionKind.values.byName(row['kind'] as String);
+  }
+  for (final row in normalized['stored_reading_annotations']!) {
+    AnnotationColor.values.byName(row['color'] as String);
+  }
+  for (final row in normalized['stored_publication_assets']!) {
+    final kind = PublicationAssetKind.values.byName(row['kind'] as String);
+    if ((kind.isReadableLocalFile || kind == PublicationAssetKind.coverImage) &&
+        Uri.tryParse(row['location'] as String)?.scheme != 'file') {
+      throw const FormatException('Invalid local asset URI');
+    }
+  }
+  for (final name in [
+    'stored_reading_progresses',
+    'stored_reading_bookmarks',
+    'stored_reading_annotations',
+  ]) {
+    for (final row in normalized[name]!) {
+      ReadingLocatorCodec.decode(
+        type: row['locatorType'] as String,
+        value: row['locatorValue'] as String,
+      );
+    }
+  }
+  final sources = normalized['stored_library_sources']!
+      .map((row) => row['id'])
+      .toSet();
+  final books = normalized['stored_publications']!
+      .map((row) => row['id'])
+      .toSet();
+  final collections = normalized['stored_book_collections']!
+      .map((row) => row['id'])
+      .toSet();
+  for (final row in normalized['stored_publications']!) {
+    if (!sources.contains(row['sourceId'])) {
+      throw const FormatException('Missing backup source');
+    }
+  }
+  for (final name in [
+    'stored_publication_assets',
+    'stored_reading_progresses',
+    'stored_reading_bookmarks',
+    'stored_reading_annotations',
+    'stored_collection_publications',
+  ]) {
+    for (final row in normalized[name]!) {
+      if (!books.contains(row['publicationId'])) {
+        throw const FormatException('Missing backup publication');
+      }
+      if (name == 'stored_collection_publications' &&
+          !collections.contains(row['collectionId'])) {
+        throw const FormatException('Missing backup collection');
+      }
+    }
+  }
+  return normalized;
+}

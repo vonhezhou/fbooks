@@ -251,6 +251,27 @@ complete.
   静态分析、全量 735 项测试及 macOS Debug/Release 构建通过，原生实际字体、
   选词批注、三尺寸、重开及进程重启验收通过。移动端真机验收待补。
 
+## Local backup and restore
+
+- [x] Versioned ZIP v1 covers eight library tables, permitted settings, fonts
+  and covers, with optional local book files. Validate checksums, references
+  and settings before a confirmed merge. Keep local records on conflicts and
+  remap conflicting source identities consistently across repeated restores.
+- [x] Rewrite local assets to independently owned managed copies. Preserve
+  source hints for unpackaged files and reuse the library Repair action.
+- [x] Explicit schema 9→10 migration adds a durable restore journal. Database
+  failures roll back the merge. Settings/font failures preserve committed
+  library data and resume through retry or the next launch.
+- [x] Automated coverage includes real file round trips, metadata-only repair,
+  duplicate content ownership, conflict handling, malformed archives, prepared
+  file changes, transaction rollback, pending recovery, migration, selection
+  boundary cancellation and failure cleanup, and responsive UI confirmation.
+  On 2026-11-13, analysis and all 767 tests passed. macOS Release built.
+  Native acceptance verified actual directory selection, exported ZIP bytes,
+  file selection and restore preview, confirmed merge, all four readers,
+  bookmarks/annotations, fonts and a new process, at three window sizes.
+- [ ] Android/iOS system sharing and physical-device acceptance remain pending.
+
 ## Next: shared reflowable reading core
 
 - [x] Extract the first format-neutral flow-document/session model and shared

@@ -3609,6 +3609,277 @@ class StoredCollectionPublicationsCompanion
   }
 }
 
+class $StoredBackupRestoresTable extends StoredBackupRestores
+    with TableInfo<$StoredBackupRestoresTable, StoredBackupRestore> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $StoredBackupRestoresTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _pendingJsonMeta = const VerificationMeta(
+    'pendingJson',
+  );
+  @override
+  late final GeneratedColumn<String> pendingJson = GeneratedColumn<String>(
+    'pending_json',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [id, pendingJson, createdAt];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'stored_backup_restores';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<StoredBackupRestore> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('pending_json')) {
+      context.handle(
+        _pendingJsonMeta,
+        pendingJson.isAcceptableOrUnknown(
+          data['pending_json']!,
+          _pendingJsonMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_pendingJsonMeta);
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  StoredBackupRestore map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return StoredBackupRestore(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      pendingJson: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}pending_json'],
+      )!,
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}created_at'],
+      )!,
+    );
+  }
+
+  @override
+  $StoredBackupRestoresTable createAlias(String alias) {
+    return $StoredBackupRestoresTable(attachedDatabase, alias);
+  }
+}
+
+class StoredBackupRestore extends DataClass
+    implements Insertable<StoredBackupRestore> {
+  final String id;
+  final String pendingJson;
+  final DateTime createdAt;
+  const StoredBackupRestore({
+    required this.id,
+    required this.pendingJson,
+    required this.createdAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['pending_json'] = Variable<String>(pendingJson);
+    map['created_at'] = Variable<DateTime>(createdAt);
+    return map;
+  }
+
+  StoredBackupRestoresCompanion toCompanion(bool nullToAbsent) {
+    return StoredBackupRestoresCompanion(
+      id: Value(id),
+      pendingJson: Value(pendingJson),
+      createdAt: Value(createdAt),
+    );
+  }
+
+  factory StoredBackupRestore.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return StoredBackupRestore(
+      id: serializer.fromJson<String>(json['id']),
+      pendingJson: serializer.fromJson<String>(json['pendingJson']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'pendingJson': serializer.toJson<String>(pendingJson),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+    };
+  }
+
+  StoredBackupRestore copyWith({
+    String? id,
+    String? pendingJson,
+    DateTime? createdAt,
+  }) => StoredBackupRestore(
+    id: id ?? this.id,
+    pendingJson: pendingJson ?? this.pendingJson,
+    createdAt: createdAt ?? this.createdAt,
+  );
+  StoredBackupRestore copyWithCompanion(StoredBackupRestoresCompanion data) {
+    return StoredBackupRestore(
+      id: data.id.present ? data.id.value : this.id,
+      pendingJson: data.pendingJson.present
+          ? data.pendingJson.value
+          : this.pendingJson,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('StoredBackupRestore(')
+          ..write('id: $id, ')
+          ..write('pendingJson: $pendingJson, ')
+          ..write('createdAt: $createdAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, pendingJson, createdAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is StoredBackupRestore &&
+          other.id == this.id &&
+          other.pendingJson == this.pendingJson &&
+          other.createdAt == this.createdAt);
+}
+
+class StoredBackupRestoresCompanion
+    extends UpdateCompanion<StoredBackupRestore> {
+  final Value<String> id;
+  final Value<String> pendingJson;
+  final Value<DateTime> createdAt;
+  final Value<int> rowid;
+  const StoredBackupRestoresCompanion({
+    this.id = const Value.absent(),
+    this.pendingJson = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  StoredBackupRestoresCompanion.insert({
+    required String id,
+    required String pendingJson,
+    required DateTime createdAt,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       pendingJson = Value(pendingJson),
+       createdAt = Value(createdAt);
+  static Insertable<StoredBackupRestore> custom({
+    Expression<String>? id,
+    Expression<String>? pendingJson,
+    Expression<DateTime>? createdAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (pendingJson != null) 'pending_json': pendingJson,
+      if (createdAt != null) 'created_at': createdAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  StoredBackupRestoresCompanion copyWith({
+    Value<String>? id,
+    Value<String>? pendingJson,
+    Value<DateTime>? createdAt,
+    Value<int>? rowid,
+  }) {
+    return StoredBackupRestoresCompanion(
+      id: id ?? this.id,
+      pendingJson: pendingJson ?? this.pendingJson,
+      createdAt: createdAt ?? this.createdAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (pendingJson.present) {
+      map['pending_json'] = Variable<String>(pendingJson.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('StoredBackupRestoresCompanion(')
+          ..write('id: $id, ')
+          ..write('pendingJson: $pendingJson, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$LocalDatabase extends GeneratedDatabase {
   _$LocalDatabase(QueryExecutor e) : super(e);
   $LocalDatabaseManager get managers => $LocalDatabaseManager(this);
@@ -3628,6 +3899,8 @@ abstract class _$LocalDatabase extends GeneratedDatabase {
       $StoredBookCollectionsTable(this);
   late final $StoredCollectionPublicationsTable storedCollectionPublications =
       $StoredCollectionPublicationsTable(this);
+  late final $StoredBackupRestoresTable storedBackupRestores =
+      $StoredBackupRestoresTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -3641,6 +3914,7 @@ abstract class _$LocalDatabase extends GeneratedDatabase {
     storedPublicationAssets,
     storedBookCollections,
     storedCollectionPublications,
+    storedBackupRestores,
   ];
 }
 
@@ -5649,6 +5923,186 @@ typedef $$StoredCollectionPublicationsTableProcessedTableManager =
       StoredCollectionPublication,
       PrefetchHooks Function()
     >;
+typedef $$StoredBackupRestoresTableCreateCompanionBuilder =
+    StoredBackupRestoresCompanion Function({
+      required String id,
+      required String pendingJson,
+      required DateTime createdAt,
+      Value<int> rowid,
+    });
+typedef $$StoredBackupRestoresTableUpdateCompanionBuilder =
+    StoredBackupRestoresCompanion Function({
+      Value<String> id,
+      Value<String> pendingJson,
+      Value<DateTime> createdAt,
+      Value<int> rowid,
+    });
+
+class $$StoredBackupRestoresTableFilterComposer
+    extends Composer<_$LocalDatabase, $StoredBackupRestoresTable> {
+  $$StoredBackupRestoresTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get pendingJson => $composableBuilder(
+    column: $table.pendingJson,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$StoredBackupRestoresTableOrderingComposer
+    extends Composer<_$LocalDatabase, $StoredBackupRestoresTable> {
+  $$StoredBackupRestoresTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get pendingJson => $composableBuilder(
+    column: $table.pendingJson,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$StoredBackupRestoresTableAnnotationComposer
+    extends Composer<_$LocalDatabase, $StoredBackupRestoresTable> {
+  $$StoredBackupRestoresTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get pendingJson => $composableBuilder(
+    column: $table.pendingJson,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+}
+
+class $$StoredBackupRestoresTableTableManager
+    extends
+        RootTableManager<
+          _$LocalDatabase,
+          $StoredBackupRestoresTable,
+          StoredBackupRestore,
+          $$StoredBackupRestoresTableFilterComposer,
+          $$StoredBackupRestoresTableOrderingComposer,
+          $$StoredBackupRestoresTableAnnotationComposer,
+          $$StoredBackupRestoresTableCreateCompanionBuilder,
+          $$StoredBackupRestoresTableUpdateCompanionBuilder,
+          (
+            StoredBackupRestore,
+            BaseReferences<
+              _$LocalDatabase,
+              $StoredBackupRestoresTable,
+              StoredBackupRestore
+            >,
+          ),
+          StoredBackupRestore,
+          PrefetchHooks Function()
+        > {
+  $$StoredBackupRestoresTableTableManager(
+    _$LocalDatabase db,
+    $StoredBackupRestoresTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$StoredBackupRestoresTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$StoredBackupRestoresTableOrderingComposer(
+                $db: db,
+                $table: table,
+              ),
+          createComputedFieldComposer: () =>
+              $$StoredBackupRestoresTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> pendingJson = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => StoredBackupRestoresCompanion(
+                id: id,
+                pendingJson: pendingJson,
+                createdAt: createdAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String pendingJson,
+                required DateTime createdAt,
+                Value<int> rowid = const Value.absent(),
+              }) => StoredBackupRestoresCompanion.insert(
+                id: id,
+                pendingJson: pendingJson,
+                createdAt: createdAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$StoredBackupRestoresTableProcessedTableManager =
+    ProcessedTableManager<
+      _$LocalDatabase,
+      $StoredBackupRestoresTable,
+      StoredBackupRestore,
+      $$StoredBackupRestoresTableFilterComposer,
+      $$StoredBackupRestoresTableOrderingComposer,
+      $$StoredBackupRestoresTableAnnotationComposer,
+      $$StoredBackupRestoresTableCreateCompanionBuilder,
+      $$StoredBackupRestoresTableUpdateCompanionBuilder,
+      (
+        StoredBackupRestore,
+        BaseReferences<
+          _$LocalDatabase,
+          $StoredBackupRestoresTable,
+          StoredBackupRestore
+        >,
+      ),
+      StoredBackupRestore,
+      PrefetchHooks Function()
+    >;
 
 class $LocalDatabaseManager {
   final _$LocalDatabase _db;
@@ -5685,4 +6139,6 @@ class $LocalDatabaseManager {
         _db,
         _db.storedCollectionPublications,
       );
+  $$StoredBackupRestoresTableTableManager get storedBackupRestores =>
+      $$StoredBackupRestoresTableTableManager(_db, _db.storedBackupRestores);
 }

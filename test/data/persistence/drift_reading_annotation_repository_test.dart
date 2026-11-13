@@ -64,6 +64,7 @@ void main() {
         createdAt: DateTime(2026),
       ),
     );
+    await old.customStatement('DROP TABLE stored_backup_restores');
     await old.customStatement('DROP TABLE stored_reading_annotations');
     await old.customStatement('PRAGMA user_version = 8');
     await old.close();
@@ -82,7 +83,7 @@ void main() {
     expect(
       (await database.customSelect('PRAGMA user_version').getSingle())
           .data['user_version'],
-      9,
+      10,
     );
     await database.close();
     final reopened = LocalDatabase.forTesting(NativeDatabase(file));

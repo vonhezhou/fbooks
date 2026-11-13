@@ -8,12 +8,14 @@ class FbooksDialog extends StatelessWidget {
     required this.content,
     this.actions = const [],
     this.destructive = false,
+    this.canClose = true,
   });
 
   final Widget title;
   final Widget content;
   final List<Widget> actions;
   final bool destructive;
+  final bool canClose;
 
   @override
   Widget build(BuildContext context) {
@@ -92,7 +94,9 @@ class FbooksDialog extends StatelessWidget {
             Expanded(child: title),
             IconButton(
               tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
-              onPressed: () => Navigator.of(context).maybePop(),
+              onPressed: canClose
+                  ? () => Navigator.of(context).maybePop()
+                  : null,
               icon: const Icon(Icons.close, size: 20),
               style: IconButton.styleFrom(
                 foregroundColor: colors.onSurfaceVariant,

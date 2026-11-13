@@ -2899,6 +2899,126 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Publication / system default'**
   String get readerFontDefault;
+
+  /// No description provided for @dataManagement.
+  ///
+  /// In en, this message translates to:
+  /// **'Data management'**
+  String get dataManagement;
+
+  /// No description provided for @backupRestore.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup and restore'**
+  String get backupRestore;
+
+  /// No description provided for @backupContents.
+  ///
+  /// In en, this message translates to:
+  /// **'Includes library metadata, progress, collections, bookmarks, annotations, reading settings and fonts.'**
+  String get backupContents;
+
+  /// No description provided for @backupIncludeBooks.
+  ///
+  /// In en, this message translates to:
+  /// **'Include available local book files'**
+  String get backupIncludeBooks;
+
+  /// No description provided for @backupMergePolicy.
+  ///
+  /// In en, this message translates to:
+  /// **'Restores merge data and keep local records on conflicts. Credentials held in secure storage need to be entered again.'**
+  String get backupMergePolicy;
+
+  /// No description provided for @backupExport.
+  ///
+  /// In en, this message translates to:
+  /// **'Export to a folder or system share sheet'**
+  String get backupExport;
+
+  /// No description provided for @backupChoose.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose and validate a backup'**
+  String get backupChoose;
+
+  /// No description provided for @backupApply.
+  ///
+  /// In en, this message translates to:
+  /// **'Merge and restore'**
+  String get backupApply;
+
+  /// No description provided for @backupCreating.
+  ///
+  /// In en, this message translates to:
+  /// **'Creating backup…'**
+  String get backupCreating;
+
+  /// No description provided for @backupChecking.
+  ///
+  /// In en, this message translates to:
+  /// **'Validating backup…'**
+  String get backupChecking;
+
+  /// No description provided for @backupRestoring.
+  ///
+  /// In en, this message translates to:
+  /// **'Restoring…'**
+  String get backupRestoring;
+
+  /// No description provided for @backupSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup saved to the selected folder.'**
+  String get backupSaved;
+
+  /// No description provided for @backupShared.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup handed to the system share sheet.'**
+  String get backupShared;
+
+  /// No description provided for @backupSettingsPending.
+  ///
+  /// In en, this message translates to:
+  /// **'The library is preserved. Some settings still need recovery.'**
+  String get backupSettingsPending;
+
+  /// No description provided for @backupRecoveryDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending recovery completed.'**
+  String get backupRecoveryDone;
+
+  /// No description provided for @backupRelinkHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Books without packaged files retain source hints. Relink them using Repair in the library.'**
+  String get backupRelinkHint;
+
+  /// No description provided for @backupFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup operation failed. {error}'**
+  String backupFailed(String error);
+
+  /// No description provided for @backupRestored.
+  ///
+  /// In en, this message translates to:
+  /// **'Added {added} books and kept {kept} local books.'**
+  String backupRestored(int added, int kept);
+
+  /// No description provided for @backupPreview.
+  ///
+  /// In en, this message translates to:
+  /// **'{books} books · {bookmarks} bookmarks · {notes} annotations\n{files} packaged files · {missing} unpackaged or unavailable files'**
+  String backupPreview(
+    int books,
+    int bookmarks,
+    int notes,
+    int files,
+    int missing,
+  );
 }
 
 class _AppLocalizationsDelegate

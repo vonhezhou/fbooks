@@ -1,3 +1,4 @@
+import 'package:fbooks/features/settings/presentation/backup_settings.dart';
 import 'package:fbooks/features/shared/presentation/fbooks_dialog.dart';
 import 'package:fbooks/app/providers.dart';
 import 'package:fbooks/app/page_layout.dart';
@@ -60,6 +61,11 @@ class SettingsPage extends ConsumerWidget {
               _LogDirectoryTile(directory: logDirectory),
             ],
           ),
+        ),
+        const SizedBox(height: 16),
+        _SettingsSection(
+          title: l10n.dataManagement,
+          child: const BackupSettingsTile(),
         ),
         const SizedBox(height: 16),
         _SettingsSection(

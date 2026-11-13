@@ -104,6 +104,15 @@ class StoredCollectionPublications extends Table {
   Set<Column<Object>> get primaryKey => {collectionId, publicationId};
 }
 
+class StoredBackupRestores extends Table {
+  TextColumn get id => text()();
+  TextColumn get pendingJson => text()();
+  DateTimeColumn get createdAt => dateTime()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {id};
+}
+
 @DriftDatabase(
   tables: [
     StoredLibrarySources,
@@ -114,6 +123,7 @@ class StoredCollectionPublications extends Table {
     StoredPublicationAssets,
     StoredBookCollections,
     StoredCollectionPublications,
+    StoredBackupRestores,
   ],
 )
 class LocalDatabase extends _$LocalDatabase {
@@ -122,13 +132,13 @@ class LocalDatabase extends _$LocalDatabase {
   LocalDatabase.forTesting(super.executor);
 
   @override
-  int get schemaVersion => 9;
+  int get schemaVersion => 10;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
     onCreate: (migrator) => migrator.createAll(),
     onUpgrade: (migrator, from, to) async {
-      if (from < 1 || from > 8) {
+      if (from < 1 || from > 9) {
         throw StateError('Unsupported database migration: $from -> $to.');
       }
       if (from == 1) {
@@ -173,6 +183,9 @@ class LocalDatabase extends _$LocalDatabase {
       }
       if (from <= 8) {
         await migrator.createTable(storedReadingAnnotations);
+      }
+      if (from <= 9) {
+        await migrator.createTable(storedBackupRestores);
       }
     },
     beforeOpen: (details) async {

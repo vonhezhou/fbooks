@@ -1520,4 +1520,73 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get readerFontDefault => '出版物 / 系统默认';
+
+  @override
+  String get dataManagement => '数据管理';
+
+  @override
+  String get backupRestore => '备份与恢复';
+
+  @override
+  String get backupContents => '包含书库、进度、集合、书签、批注、阅读设置与字体。';
+
+  @override
+  String get backupIncludeBooks => '打包可用的本地书籍文件';
+
+  @override
+  String get backupMergePolicy => '恢复采用合并，冲突记录保留本机数据。安全存储的账号凭据需重新填写。';
+
+  @override
+  String get backupExport => '导出到文件夹或系统分享';
+
+  @override
+  String get backupChoose => '选择备份并校验';
+
+  @override
+  String get backupApply => '合并恢复';
+
+  @override
+  String get backupCreating => '正在生成备份…';
+
+  @override
+  String get backupChecking => '正在校验备份…';
+
+  @override
+  String get backupRestoring => '正在恢复…';
+
+  @override
+  String get backupSaved => '备份已保存到所选文件夹。';
+
+  @override
+  String get backupShared => '备份已交给系统分享。';
+
+  @override
+  String get backupSettingsPending => '书库已保留，部分设置恢复待重试。';
+
+  @override
+  String get backupRecoveryDone => '待完成的恢复已处理。';
+
+  @override
+  String get backupRelinkHint => '未打包或不可用的书籍保留来源提示，可从书库的修复入口重新选择文件。';
+
+  @override
+  String backupFailed(String error) {
+    return '备份操作失败，$error';
+  }
+
+  @override
+  String backupRestored(int added, int kept) {
+    return '新增 $added 本书，保留本机 $kept 本书。';
+  }
+
+  @override
+  String backupPreview(
+    int books,
+    int bookmarks,
+    int notes,
+    int files,
+    int missing,
+  ) {
+    return '$books 本书 · $bookmarks 个书签 · $notes 条批注\n$files 个打包文件 · $missing 个未打包或不可用的文件';
+  }
 }

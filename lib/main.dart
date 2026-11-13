@@ -6,6 +6,7 @@ import 'package:fbooks/app/logging/app_provider_observer.dart';
 import 'package:fbooks/app/providers.dart';
 import 'package:fbooks/app/window/window_caption.dart';
 import 'package:fbooks/app/window/window_controller.dart';
+import 'package:fbooks/data/persistence/local_database.dart';
 import 'package:fbooks/data/preferences/shared_preferences_app_settings_repository.dart';
 import 'package:fbooks/domain/settings/app_settings.dart';
 import 'package:flutter/foundation.dart';
@@ -19,6 +20,7 @@ void main() {
     () async {
       WidgetsFlutterBinding.ensureInitialized();
       await _initializeDesktopWindow();
+      await _recoverBackups();
       final appSettings = await _loadInitialAppSettings();
       final logHandle = await initializeAppLogging(
         appVersion: const String.fromEnvironment(
@@ -81,5 +83,20 @@ Future<AppSettings> _loadInitialAppSettings() async {
     return await SharedPreferencesAppSettingsRepository().load();
   } catch (_) {
     return const AppSettings();
+  }
+}
+
+Future<void> _recoverBackups() async {
+  final database = LocalDatabase();
+  final container = ProviderContainer(
+    overrides: [localDatabaseProvider.overrideWithValue(database)],
+  );
+  try {
+    await container.read(libraryBackupProvider).recover();
+  } catch (_) {
+    debugPrint('Backup recovery remains pending.');
+  } finally {
+    container.dispose();
+    await database.close();
   }
 }
