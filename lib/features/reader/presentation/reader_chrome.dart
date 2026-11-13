@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:fbooks/features/reader/presentation/reader_assistance.dart';
 import 'package:fbooks/app/providers.dart';
 import 'package:fbooks/features/reader/presentation/reader_settings_surface.dart';
 import 'package:fbooks/domain/reading/reader_display_preferences.dart';
@@ -55,6 +56,16 @@ class ReaderToolbar extends ConsumerWidget implements PreferredSizeWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final assistance = ReaderAssistance.of(context);
+    final effectiveActions = [
+      ...readingActions,
+      if (assistance != null)
+        ReaderToolbarAction(
+          label: AppLocalizations.of(context).readerAssistance,
+          icon: Icons.accessibility_new,
+          onPressed: assistance.showSettings,
+        ),
+    ];
     final window = ref.watch(appWindowControllerProvider);
     final colors = Theme.of(context).colorScheme;
     final foreground =
@@ -127,15 +138,15 @@ class ReaderToolbar extends ConsumerWidget implements PreferredSizeWidget {
                             },
                           ),
                           ...leadingActions,
-                          if (readingActions.isNotEmpty &&
-                              MediaQuery.sizeOf(context).width < 600)
+                          if (effectiveActions.isNotEmpty &&
+                              MediaQuery.sizeOf(context).width < 800)
                             PopupMenuButton<ReaderToolbarAction>(
                               tooltip: AppLocalizations.of(context)
                                   .readingActions,
                               icon: const Icon(Icons.more_horiz),
                               onSelected: (action) => action.onPressed?.call(),
                               itemBuilder: (context) => [
-                                for (final action in readingActions)
+                                for (final action in effectiveActions)
                                   PopupMenuItem(
                                     value: action,
                                     enabled: action.onPressed != null,
@@ -150,7 +161,7 @@ class ReaderToolbar extends ConsumerWidget implements PreferredSizeWidget {
                               ],
                             )
                           else
-                            for (final action in readingActions)
+                            for (final action in effectiveActions)
                               IconButton(
                                 tooltip: action.label,
                                 color: foreground,

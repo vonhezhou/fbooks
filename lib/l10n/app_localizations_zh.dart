@@ -1589,4 +1589,59 @@ class AppLocalizationsZh extends AppLocalizations {
   ) {
     return '$books 本书 · $bookmarks 个书签 · $notes 条批注\n$files 个打包文件 · $missing 个未打包或不可用的文件';
   }
+
+  @override
+  String get readerAssistance => '阅读辅助与按键';
+
+  @override
+  String get readerAutoScroll => '自动滚动';
+
+  @override
+  String get readerAutoScrollHint =>
+      '适用于连续滚动模式。手动操作、打开面板或进入后台后暂停，恢复需重新启动。漫画到当前章末暂停。';
+
+  @override
+  String get readerRuler => '阅读尺';
+
+  @override
+  String get readerFocusBand => '焦点阅读带';
+
+  @override
+  String get readerStartScroll => '开始自动滚动';
+
+  @override
+  String get readerPauseScroll => '暂停自动滚动';
+
+  @override
+  String get readerAutoScrollFailed => '滚动失败，请重新启动。';
+
+  @override
+  String get readerAssistanceSaveFailed => '辅助设置保存失败，请重试。';
+
+  @override
+  String get readerGuidePosition => '阅读带位置';
+
+  @override
+  String get readerFocusHeight => '阅读带高度';
+
+  @override
+  String get readerInputBindings => '阅读按键';
+
+  @override
+  String get readerInputHint => '点击动作后按下新按键或组合键。文本输入与弹出面板保留自身按键。部分设备按键由系统接管。';
+
+  @override
+  String get readerPressShortcut => '按下要绑定的按键或组合键，Esc 取消。';
+
+  @override
+  String get readerShortcutConflict => '该按键已用于其他阅读动作，请选择其他按键。';
+
+  @override
+  String get readerShortcutDisabled => '已禁用';
+
+  @override
+  String get readerDisableShortcut => '禁用此按键';
+
+  @override
+  String get readerResetShortcuts => '恢复默认阅读按键';
 }

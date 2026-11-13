@@ -1,3 +1,5 @@
+import 'package:fbooks/features/reader/presentation/reader_assistance.dart';
+
 import 'dart:ui' as ui;
 
 import 'package:fbooks/features/reader/presentation/page_curl/curl_painter.dart';
@@ -15,6 +17,48 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:fbooks/l10n/app_localizations.dart';
 
 void main() {
+  testWidgets(
+    'auto scroll moves real content, stops at the end and requests one chapter transition',
+    (tester) async {
+      FlowPagination? pagination;
+      final positions = <TextOffsetLocator>[];
+      var requests = 0;
+      Widget reader({bool next = false}) => MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: FlowContentViewport(
+          key: ValueKey(next),
+          position: const TextOffsetLocator(chapterIndex: 0, offset: 0),
+          mode: TextReadingMode.scroll,
+          onPositionChanged: positions.add,
+          onPaginationChanged: (value) => pagination = value,
+          onNextChapter: next ? () => requests++ : null,
+          child: Column(
+            children: [
+              for (var i = 0; i < 30; i++)
+                SizedBox(height: 100, child: Text('Paragraph $i')),
+            ],
+          ),
+        ),
+      );
+      await tester.pumpWidget(reader());
+      await tester.pumpAndSettle();
+      expect(pagination!.scrollBy!(100), ReaderScrollResult.moved);
+      await tester.pumpAndSettle();
+      expect(positions.last.offset, greaterThan(0));
+      pagination!.scrollBy!(100000);
+      await tester.pumpAndSettle();
+      expect(pagination!.scrollBy!(10), ReaderScrollResult.end);
+      await tester.pumpWidget(reader(next: true));
+      await tester.pumpAndSettle();
+      pagination!.scrollBy!(100000);
+      await tester.pumpAndSettle();
+      expect(pagination!.scrollBy!(10), ReaderScrollResult.waiting);
+      expect(pagination!.scrollBy!(10), ReaderScrollResult.waiting);
+      expect(requests, 1);
+    },
+  );
+
   testWidgets(
     'double pages render adjacent content, capture four faces and turn by two',
     (tester) async {

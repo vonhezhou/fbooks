@@ -272,6 +272,26 @@ complete.
   bookmarks/annotations, fonts and a new process, at three window sizes.
 - [ ] Android/iOS system sharing and physical-device acceptance remain pending.
 
+## Reading assistance and input
+
+- [x] Shared CBZ/TXT/EPUB/PDF assistance includes continuous auto scrolling,
+  a movable reading ruler, a focus band, configurable keys and chords, conflict
+  detection, disable/reset, and versioned settings included in local backups.
+- [x] Manual navigation, panels, backgrounding, viewport reflow and mode changes
+  pause scrolling. Resuming requires an explicit start. Text can advance across
+  chapters; comics pause at the end of the current chapter. Text fields and
+  panels keep their keys, existing zoom shortcuts remain available, and custom
+  navigation preserves its meaning across RTL changes.
+- [x] Automated coverage includes real text scrolling, chapter boundaries,
+  suspension, end/error handling, input isolation, priority, rebindings,
+  conflicting aliases, settings failures and responsive layouts. Analysis and
+  all 785 tests passed on 2026-11-13. macOS Release built. Native acceptance
+  covered four formats, three sizes, background/panel/reflow pauses and a new
+  process. Chords used full Flutter key dispatch injection; single-key events
+  also used Cocoa injection.
+- [ ] Mobile touch and device-key acceptance remain pending. Operating-system
+  owned volume keys need platform-specific follow-up.
+
 ## Next: shared reflowable reading core
 
 - [x] Extract the first format-neutral flow-document/session model and shared

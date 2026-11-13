@@ -756,5 +756,23 @@
         "type": "int"
       }
     }
-  }
+  },
+  "readerAssistance": "Reading assistance and keys",
+  "readerAutoScroll": "Auto scroll",
+  "readerAutoScrollHint": "Available in continuous scroll mode. Manual input, panels and backgrounding pause scrolling. Start again to resume. Comics pause at the end of the current chapter.",
+  "readerRuler": "Reading ruler",
+  "readerFocusBand": "Focus band",
+  "readerStartScroll": "Start scrolling",
+  "readerPauseScroll": "Pause scrolling",
+  "readerAutoScrollFailed": "Scrolling failed. Start again to retry.",
+  "readerAssistanceSaveFailed": "Could not save assistance settings. Try again.",
+  "readerGuidePosition": "Guide position",
+  "readerFocusHeight": "Focus band height",
+  "readerInputBindings": "Reading keys",
+  "readerInputHint": "Select an action and press a key or chord. Text fields and panels retain their own keys. Some device keys are handled by the operating system.",
+  "readerPressShortcut": "Press a key or chord. Escape cancels.",
+  "readerShortcutConflict": "This key is assigned to another reading action. Choose another key.",
+  "readerShortcutDisabled": "Disabled",
+  "readerDisableShortcut": "Disable this key",
+  "readerResetShortcuts": "Reset reading keys"
 }

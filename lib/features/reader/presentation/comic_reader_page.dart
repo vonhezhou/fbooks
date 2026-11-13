@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:io';
 import 'dart:ui' as ui;
 
+import 'package:fbooks/features/reader/presentation/reader_assistance.dart';
 import 'package:fbooks/features/reader/presentation/reader_bookmarks_panel.dart';
 import 'package:fbooks/domain/reading/reader_display_preferences.dart';
 import 'package:fbooks/domain/reading/reading_mode.dart';
@@ -82,92 +83,110 @@ class _ComicReaderPageState extends ConsumerState<ComicReaderPage> {
         session.isLoading ||
         session.hasError ||
         session.asData?.value.document.pages.isEmpty == true;
-    return CallbackShortcuts(
-      bindings: {
-        const SingleActivator(LogicalKeyboardKey.digit0, control: true): () =>
-            _pageViewKey.currentState?._resetZoom(),
-        const SingleActivator(LogicalKeyboardKey.digit0, meta: true): () =>
-            _pageViewKey.currentState?._resetZoom(),
-      },
-      child: Scaffold(
-        backgroundColor: comicReaderBackgroundColor(preferences.background),
-        body: Stack(
-          children: [
-            Positioned.fill(
-              child: session.when(
-                data: (value) => _ComicPageView(
-                  key: _pageViewKey,
-                  curlDecoder: widget.curlDecoder,
-                  publicationId: widget.publicationId,
-                  session: value,
-                  preferences: preferences,
-                  desktop: desktop,
-                  controlsVisible: _controlsVisible,
-                  onToggleControls: () =>
-                      setState(() => _controlsVisible = !_controlsVisible),
-                ),
-                error: (error, stackTrace) => _ReaderErrorView(error: error),
-                loading: () => const Center(
-                  child: CircularProgressIndicator(color: Colors.white70),
-                ),
-              ),
-            ),
-            const ReaderFullscreenClock(),
-            Align(
-              alignment: Alignment.topCenter,
-              child: ReaderClockContentInset(
-                child: ReaderControlsVisibility(
-                  visible: showControls,
-                  visibilityKey: const Key('comic-reader-toolbar-visibility'),
-                  child: ReaderToolbar(
-                    key: const Key('comic-reader-toolbar'),
-                    title: widget.title,
-                    overlay: true,
-                    height: MediaQuery.sizeOf(context).width < 600 ? 56 : 64,
-                    readingActions: [
-                      ReaderToolbarAction(
-                        label: AppLocalizations.of(context).bookmarks,
-                        icon: Icons.bookmarks_outlined,
-                        onPressed: () => showReaderBookmarks(
-                          context,
-                          publicationId: widget.publicationId,
-                          currentLocator: () =>
-                              _pageViewKey.currentState?._bookmarkLocator(),
-                          defaultName: () => AppLocalizations.of(context)
-                              .pageProgress(
-                                (_pageViewKey.currentState?._currentPage ?? 0) +
-                                    1,
-                                _keySession?.document.pages.length ?? 0,
-                              ),
-                          onSelected: (locator) =>
-                              _pageViewKey.currentState?._goToBookmark(locator),
-                        ),
-                      ),
-                      ReaderToolbarAction(
-                        label: AppLocalizations.of(context).tableOfContents,
-                        icon: Icons.toc,
-                        onPressed: () =>
-                            _pageViewKey.currentState?._showContents(),
-                      ),
-                    ],
-                    actions: [
-                      const ReaderFullscreenButton(color: Colors.white),
-                      IconButton(
-                        tooltip: AppLocalizations.of(context).readingSettings,
-                        color: Colors.white,
-                        onPressed: () => _showComicReadingSettings(
-                          context,
-                          ref,
-                          publicationId: widget.publicationId,
-                        ),
-                        icon: const Icon(Icons.settings),
-                      ),
-                    ],
+    return ReaderAssistance(
+      controlsVisible: showControls,
+      onResetZoom: () => _pageViewKey.currentState?._resetZoom(),
+      layoutIdentity: (
+        preferences.mode,
+        preferences.readingMode,
+        preferences.usesDoublePage,
+      ),
+      rightToLeft: preferences.mode == ComicReadingMode.rightToLeft,
+      onPrevious: () => unawaited(_pageViewKey.currentState?._goToPrevious()),
+      onNext: () => unawaited(_pageViewKey.currentState?._goToNext()),
+      scrollBy: preferences.readingMode == ReadingMode.verticalScroll
+          ? (distance) =>
+                _pageViewKey.currentState?._autoScroll(distance) ??
+                ReaderScrollResult.waiting
+          : null,
+      child: CallbackShortcuts(
+        bindings: {
+          const SingleActivator(LogicalKeyboardKey.digit0, control: true): () =>
+              _pageViewKey.currentState?._resetZoom(),
+          const SingleActivator(LogicalKeyboardKey.digit0, meta: true): () =>
+              _pageViewKey.currentState?._resetZoom(),
+        },
+        child: Scaffold(
+          backgroundColor: comicReaderBackgroundColor(preferences.background),
+          body: Stack(
+            children: [
+              Positioned.fill(
+                child: session.when(
+                  data: (value) => _ComicPageView(
+                    key: _pageViewKey,
+                    curlDecoder: widget.curlDecoder,
+                    publicationId: widget.publicationId,
+                    session: value,
+                    preferences: preferences,
+                    desktop: desktop,
+                    controlsVisible: _controlsVisible,
+                    onToggleControls: () =>
+                        setState(() => _controlsVisible = !_controlsVisible),
+                  ),
+                  error: (error, stackTrace) => _ReaderErrorView(error: error),
+                  loading: () => const Center(
+                    child: CircularProgressIndicator(color: Colors.white70),
                   ),
                 ),
               ),
-            ),
-          ],
+              const ReaderFullscreenClock(),
+              Align(
+                alignment: Alignment.topCenter,
+                child: ReaderClockContentInset(
+                  child: ReaderControlsVisibility(
+                    visible: showControls,
+                    visibilityKey: const Key('comic-reader-toolbar-visibility'),
+                    child: ReaderToolbar(
+                      key: const Key('comic-reader-toolbar'),
+                      title: widget.title,
+                      overlay: true,
+                      height: MediaQuery.sizeOf(context).width < 600 ? 56 : 64,
+                      readingActions: [
+                        ReaderToolbarAction(
+                          label: AppLocalizations.of(context).bookmarks,
+                          icon: Icons.bookmarks_outlined,
+                          onPressed: () => showReaderBookmarks(
+                            context,
+                            publicationId: widget.publicationId,
+                            currentLocator: () =>
+                                _pageViewKey.currentState?._bookmarkLocator(),
+                            defaultName: () => AppLocalizations.of(context)
+                                .pageProgress(
+                                  (_pageViewKey.currentState?._currentPage ??
+                                          0) +
+                                      1,
+                                  _keySession?.document.pages.length ?? 0,
+                                ),
+                            onSelected: (locator) => _pageViewKey.currentState
+                                ?._goToBookmark(locator),
+                          ),
+                        ),
+                        ReaderToolbarAction(
+                          label: AppLocalizations.of(context).tableOfContents,
+                          icon: Icons.toc,
+                          onPressed: () =>
+                              _pageViewKey.currentState?._showContents(),
+                        ),
+                      ],
+                      actions: [
+                        const ReaderFullscreenButton(color: Colors.white),
+                        IconButton(
+                          tooltip: AppLocalizations.of(context).readingSettings,
+                          color: Colors.white,
+                          onPressed: () => _showComicReadingSettings(
+                            context,
+                            ref,
+                            publicationId: widget.publicationId,
+                          ),
+                          icon: const Icon(Icons.settings),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );
@@ -292,6 +311,23 @@ class _ComicPageViewState extends ConsumerState<_ComicPageView>
     });
   }
 
+  ReaderScrollResult _autoScroll(double distance) {
+    if (!_hasRestoredPosition ||
+        !_verticalScrollController.hasClients ||
+        _changingChapter) {
+      return ReaderScrollResult.waiting;
+    }
+    if (_zoomedPages.isNotEmpty || _positionRecoveryFailed) {
+      return ReaderScrollResult.end;
+    }
+    final position = _verticalScrollController.position;
+    if (position.extentAfter <= .5) return ReaderScrollResult.end;
+    _verticalScrollController.jumpTo(
+      (position.pixels + distance).clamp(0, position.maxScrollExtent),
+    );
+    return ReaderScrollResult.moved;
+  }
+
   @override
   Widget build(BuildContext context) {
     final progress = ref.watch(readingProgressProvider(widget.publicationId));
@@ -333,23 +369,11 @@ class _ComicPageViewState extends ConsumerState<_ComicPageView>
             rightToLeft: rightToLeft,
             onPrevious: canGoBack ? _goToPrevious : null,
             onNext: canGoForward ? _goToNext : null,
-            child: CallbackShortcuts(
-              bindings: {
-                const SingleActivator(LogicalKeyboardKey.arrowLeft): () =>
-                    unawaited(rightToLeft ? _goToNext() : _goToPrevious()),
-                const SingleActivator(LogicalKeyboardKey.arrowRight): () =>
-                    unawaited(rightToLeft ? _goToPrevious() : _goToNext()),
-                const SingleActivator(LogicalKeyboardKey.pageUp): () =>
-                    unawaited(_goToPrevious()),
-                const SingleActivator(LogicalKeyboardKey.pageDown): () =>
-                    unawaited(_goToNext()),
-              },
-              child: Focus(
-                autofocus: true,
-                child: _ComicReaderStage(
-                  desktop: widget.desktop,
-                  child: ReaderClockContentInset(child: reader),
-                ),
+            child: Focus(
+              autofocus: true,
+              child: _ComicReaderStage(
+                desktop: widget.desktop,
+                child: ReaderClockContentInset(child: reader),
               ),
             ),
           ),

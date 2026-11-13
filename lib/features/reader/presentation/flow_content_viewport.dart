@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:math' as math;
 import 'dart:ui' as ui;
 
+import 'package:fbooks/features/reader/presentation/reader_assistance.dart';
 import 'package:fbooks/domain/reading/reading_annotation.dart';
 import 'package:fbooks/features/reader/presentation/annotation_colors.dart';
 import 'package:fbooks/features/reader/presentation/flow_text_selection.dart';
@@ -61,12 +62,14 @@ class FlowPagination {
     required this.onNextPage,
     required this.onPageSelected,
     this.progression,
+    this.scrollBy,
   });
 
   final int pageIndex;
   final int pageCount;
   // 当前章节已显示内容的比例，用于计算全书阅读进度。
   final double? progression;
+  final ReaderScrollResult Function(double)? scrollBy;
   final bool canGoBack;
   final bool canGoForward;
   final VoidCallback onPreviousPage;
@@ -682,6 +685,29 @@ class _FlowContentViewportState extends State<FlowContentViewport> {
     }
   }
 
+  bool _autoChapterRequested = false;
+  ReaderScrollResult _autoScroll(double distance) {
+    if (!mounted || !_ready || !_scroll.hasClients || _measuring) {
+      return ReaderScrollResult.waiting;
+    }
+    if (_restoreStatus != TextRangeStatus.resolved) {
+      return ReaderScrollResult.end;
+    }
+    final position = _scroll.position;
+    if (position.extentAfter <= .5) {
+      if (widget.onNextChapter == null) return ReaderScrollResult.end;
+      if (!_autoChapterRequested) {
+        _autoChapterRequested = true;
+        widget.onNextChapter!();
+      }
+      return ReaderScrollResult.waiting;
+    }
+    _scroll.jumpTo(
+      (_scroll.offset + distance).clamp(0, position.maxScrollExtent),
+    );
+    return ReaderScrollResult.moved;
+  }
+
   void _turn(int delta) {
     if (!_ready) return;
     if (!_paged) {
@@ -738,6 +764,7 @@ class _FlowContentViewportState extends State<FlowContentViewport> {
             ? _page + _pagesPerView < _breaks.length - 1
             : _scroll.hasClients && _scroll.position.extentAfter > 1) ||
         widget.onNextChapter != null,
+    scrollBy: _paged ? null : _autoScroll,
     onPreviousPage: () => _turn(-1),
     onNextPage: () => _turn(1),
     onPageSelected: (index) {
@@ -930,23 +957,27 @@ class _FlowContentViewportState extends State<FlowContentViewport> {
                     ),
                   );
                 }
-                viewport = CallbackShortcuts(
-                  bindings: {
-                    const SingleActivator(LogicalKeyboardKey.arrowRight): () =>
-                        _turn(1),
-                    const SingleActivator(LogicalKeyboardKey.pageDown): () =>
-                        _turn(1),
-                    const SingleActivator(LogicalKeyboardKey.arrowLeft): () =>
-                        _turn(-1),
-                    const SingleActivator(LogicalKeyboardKey.pageUp): () =>
-                        _turn(-1),
-                  },
-                  child: Focus(
-                    autofocus: !widget.previewOnly,
-                    canRequestFocus: !widget.previewOnly,
-                    child: viewport,
-                  ),
-                );
+                if (ReaderAssistance.of(context) == null) {
+                  viewport = CallbackShortcuts(
+                    bindings: {
+                      const SingleActivator(
+                        LogicalKeyboardKey.arrowRight,
+                      ): () =>
+                          _turn(1),
+                      const SingleActivator(LogicalKeyboardKey.pageDown): () =>
+                          _turn(1),
+                      const SingleActivator(LogicalKeyboardKey.arrowLeft): () =>
+                          _turn(-1),
+                      const SingleActivator(LogicalKeyboardKey.pageUp): () =>
+                          _turn(-1),
+                    },
+                    child: Focus(
+                      autofocus: !widget.previewOnly,
+                      canRequestFocus: !widget.previewOnly,
+                      child: viewport,
+                    ),
+                  );
+                }
               }
               return SelectionArea(child: viewport);
             },

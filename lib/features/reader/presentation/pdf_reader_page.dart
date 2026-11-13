@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:io';
 import 'dart:math' as math;
 
+import 'package:fbooks/features/reader/presentation/reader_assistance.dart';
 import 'package:fbooks/features/reader/presentation/reader_bookmarks_panel.dart';
 import 'package:fbooks/application/reader/book_text_search.dart';
 import 'package:fbooks/features/reader/presentation/reader_search_panel.dart';
@@ -146,123 +147,132 @@ class _PdfReaderPageState extends ConsumerState<PdfReaderPage>
     final pageStep = preferences.doublePage ? 2 : 1;
     final firstPage = (_page - 1) ~/ pageStep * pageStep + 1;
     final lastPage = math.min(firstPage + pageStep - 1, _pageCount);
-    return Scaffold(
-      backgroundColor: background,
-      body: CallbackShortcuts(
-        bindings: {
-          if (preferences.readingMode == ReadingMode.paperCurl && !_zoomed) ...{
-            const SingleActivator(LogicalKeyboardKey.arrowRight): () =>
-                _turnPage(1),
-            const SingleActivator(LogicalKeyboardKey.pageDown): () =>
-                _turnPage(1),
-            const SingleActivator(LogicalKeyboardKey.arrowLeft): () =>
-                _turnPage(-1),
-            const SingleActivator(LogicalKeyboardKey.pageUp): () =>
-                _turnPage(-1),
+    return ReaderAssistance(
+      controlsVisible: _controlsVisible || _pageCount == 0,
+      onResetZoom: _resetZoom,
+      layoutIdentity: (
+        preferences.readingMode,
+        preferences.doublePage,
+        preferences.pageGap,
+        preferences.fit,
+      ),
+      onPrevious: () => _turnPage(-1),
+      onNext: () => _turnPage(1),
+      scrollBy: preferences.readingMode == ReadingMode.verticalScroll
+          ? _autoScroll
+          : null,
+      child: Scaffold(
+        backgroundColor: background,
+        body: CallbackShortcuts(
+          bindings: {
+            const SingleActivator(LogicalKeyboardKey.digit0, control: true):
+                _resetZoom,
+            const SingleActivator(LogicalKeyboardKey.digit0, meta: true):
+                _resetZoom,
           },
-          const SingleActivator(LogicalKeyboardKey.digit0, control: true):
-              _resetZoom,
-          const SingleActivator(LogicalKeyboardKey.digit0, meta: true):
-              _resetZoom,
-        },
-        child: Focus(
-          autofocus: true,
-          child: Stack(
-            children: [
-              Positioned.fill(
-                child: ReaderClockContentInset(
-                  child: _buildDocument(
-                    progress,
-                    preferences,
-                    background,
-                    !preferenceState.hasValue && preferenceState.isLoading,
-                  ),
-                ),
-              ),
-              const ReaderFullscreenClock(),
-              Align(
-                alignment: Alignment.topCenter,
-                child: ReaderClockContentInset(
-                  child: ReaderControlsVisibility(
-                    visible: _controlsVisible || _pageCount == 0,
-                    visibilityKey: const Key('pdf-reader-toolbar-visibility'),
-                    child: ReaderToolbar(
-                      title: widget.title,
-                      height: MediaQuery.sizeOf(context).width < 600 ? 56 : 64,
-                      readingActions: [
-                        ReaderToolbarAction(
-                          label: l10n.bookmarks,
-                          icon: Icons.bookmarks_outlined,
-                          onPressed: () => showReaderBookmarks(
-                            context,
-                            publicationId: widget.publicationId,
-                            currentLocator: () =>
-                                _pageCount > 0 && _viewer.isReady
-                                ? PdfPageLocator(_page)
-                                : null,
-                            defaultName: () =>
-                                l10n.pageProgress(_page, _pageCount),
-                            onSelected: (locator) {
-                              if (locator is PdfPageLocator) {
-                                _goToPage(locator.pageNumber);
-                              }
-                            },
-                          ),
-                        ),
-                        ReaderToolbarAction(
-                          label: l10n.searchInBook,
-                          icon: Icons.search,
-                          onPressed: _pageCount > 0 ? _showSearch : null,
-                        ),
-                        ReaderToolbarAction(
-                          label: l10n.tableOfContents,
-                          icon: Icons.toc,
-                          onPressed: _pageCount > 0 ? _showContents : null,
-                        ),
-                      ],
-                      progress: _pageCount > 0
-                          ? Text('$_page / $_pageCount')
-                          : null,
-                      actions: [
-                        IconButton(
-                          tooltip: l10n.resetZoom,
-                          onPressed: _pageCount > 0 ? _resetZoom : null,
-                          icon: const Icon(Icons.center_focus_strong),
-                        ),
-                        const ReaderFullscreenButton(),
-                        IconButton(
-                          tooltip: l10n.readingSettings,
-                          onPressed: _showSettings,
-                          icon: const Icon(Icons.settings_outlined),
-                        ),
-                      ],
+          child: Focus(
+            autofocus: true,
+            child: Stack(
+              children: [
+                Positioned.fill(
+                  child: ReaderClockContentInset(
+                    child: _buildDocument(
+                      progress,
+                      preferences,
+                      background,
+                      !preferenceState.hasValue && preferenceState.isLoading,
                     ),
                   ),
                 ),
-              ),
-              ReaderEndNotice(
-                visible: _pageCount > 0 && lastPage == _pageCount,
-              ),
-              if (_pageCount > 0)
+                const ReaderFullscreenClock(),
                 Align(
-                  alignment: Alignment.bottomCenter,
-                  child: ReaderControlsVisibility(
-                    visible: _controlsVisible,
-                    visibilityKey: const Key('pdf-reader-progress-visibility'),
-                    child: ReaderPageNavigation(
-                      currentPage: firstPage,
-                      pageCount: _pageCount,
-                      onPageSelected: _goToPage,
-                      onPrevious: firstPage > 1
-                          ? () => _goToPage(firstPage - pageStep)
-                          : null,
-                      onNext: lastPage < _pageCount
-                          ? () => _goToPage(firstPage + pageStep)
-                          : null,
+                  alignment: Alignment.topCenter,
+                  child: ReaderClockContentInset(
+                    child: ReaderControlsVisibility(
+                      visible: _controlsVisible || _pageCount == 0,
+                      visibilityKey: const Key('pdf-reader-toolbar-visibility'),
+                      child: ReaderToolbar(
+                        title: widget.title,
+                        height: MediaQuery.sizeOf(context).width < 600
+                            ? 56
+                            : 64,
+                        readingActions: [
+                          ReaderToolbarAction(
+                            label: l10n.bookmarks,
+                            icon: Icons.bookmarks_outlined,
+                            onPressed: () => showReaderBookmarks(
+                              context,
+                              publicationId: widget.publicationId,
+                              currentLocator: () =>
+                                  _pageCount > 0 && _viewer.isReady
+                                  ? PdfPageLocator(_page)
+                                  : null,
+                              defaultName: () =>
+                                  l10n.pageProgress(_page, _pageCount),
+                              onSelected: (locator) {
+                                if (locator is PdfPageLocator) {
+                                  _goToPage(locator.pageNumber);
+                                }
+                              },
+                            ),
+                          ),
+                          ReaderToolbarAction(
+                            label: l10n.searchInBook,
+                            icon: Icons.search,
+                            onPressed: _pageCount > 0 ? _showSearch : null,
+                          ),
+                          ReaderToolbarAction(
+                            label: l10n.tableOfContents,
+                            icon: Icons.toc,
+                            onPressed: _pageCount > 0 ? _showContents : null,
+                          ),
+                        ],
+                        progress: _pageCount > 0
+                            ? Text('$_page / $_pageCount')
+                            : null,
+                        actions: [
+                          IconButton(
+                            tooltip: l10n.resetZoom,
+                            onPressed: _pageCount > 0 ? _resetZoom : null,
+                            icon: const Icon(Icons.center_focus_strong),
+                          ),
+                          const ReaderFullscreenButton(),
+                          IconButton(
+                            tooltip: l10n.readingSettings,
+                            onPressed: _showSettings,
+                            icon: const Icon(Icons.settings_outlined),
+                          ),
+                        ],
+                      ),
                     ),
                   ),
                 ),
-            ],
+                ReaderEndNotice(
+                  visible: _pageCount > 0 && lastPage == _pageCount,
+                ),
+                if (_pageCount > 0)
+                  Align(
+                    alignment: Alignment.bottomCenter,
+                    child: ReaderControlsVisibility(
+                      visible: _controlsVisible,
+                      visibilityKey: const Key(
+                        'pdf-reader-progress-visibility',
+                      ),
+                      child: ReaderPageNavigation(
+                        currentPage: firstPage,
+                        pageCount: _pageCount,
+                        onPageSelected: _goToPage,
+                        onPrevious: firstPage > 1
+                            ? () => _goToPage(firstPage - pageStep)
+                            : null,
+                        onNext: lastPage < _pageCount
+                            ? () => _goToPage(firstPage + pageStep)
+                            : null,
+                      ),
+                    ),
+                  ),
+              ],
+            ),
           ),
         ),
       ),
@@ -318,6 +328,10 @@ class _PdfReaderPageState extends ConsumerState<PdfReaderPage>
             enabled:
                 preferences.readingMode != ReadingMode.paperCurl || _zoomed,
           ),
+          onKey: (_, key, _) =>
+              ReaderAssistance.of(context)?.propagatePdfKey(key) == true
+              ? false
+              : null,
           pageAnchor: PdfPageAnchor.all,
           // 渐进加载会更新不同纸张的尺寸，独立缩放下限可避免把整页适配误判为文档总览。
           sizeDelegateProvider: const PdfViewerSizeDelegateProviderLegacy(
@@ -703,6 +717,33 @@ class _PdfReaderPageState extends ConsumerState<PdfReaderPage>
         },
       ),
     );
+  }
+
+  bool _autoScrollFailed = false;
+  ReaderScrollResult _autoScroll(double distance) {
+    if (_autoScrollFailed) {
+      _autoScrollFailed = false;
+      throw StateError('PDF scrolling failed');
+    }
+    if (!_viewer.isReady) return ReaderScrollResult.waiting;
+    if (_zoomed) return ReaderScrollResult.end;
+    final visible = _viewer.visibleRect;
+    if (visible.bottom >= _viewer.documentSize.height - .5) {
+      return ReaderScrollResult.end;
+    }
+    unawaited(
+      _viewer
+          .goToPosition(
+            documentOffset: Offset(
+              visible.left,
+              visible.top + distance / _viewer.currentZoom,
+            ),
+          )
+          .catchError((Object _) {
+            _autoScrollFailed = true;
+          }),
+    );
+    return ReaderScrollResult.moved;
   }
 
   void _turnPage(int direction) {

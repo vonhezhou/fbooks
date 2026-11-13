@@ -1658,4 +1658,63 @@ class AppLocalizationsEn extends AppLocalizations {
   ) {
     return '$books books · $bookmarks bookmarks · $notes annotations\n$files packaged files · $missing unpackaged or unavailable files';
   }
+
+  @override
+  String get readerAssistance => 'Reading assistance and keys';
+
+  @override
+  String get readerAutoScroll => 'Auto scroll';
+
+  @override
+  String get readerAutoScrollHint =>
+      'Available in continuous scroll mode. Manual input, panels and backgrounding pause scrolling. Start again to resume. Comics pause at the end of the current chapter.';
+
+  @override
+  String get readerRuler => 'Reading ruler';
+
+  @override
+  String get readerFocusBand => 'Focus band';
+
+  @override
+  String get readerStartScroll => 'Start scrolling';
+
+  @override
+  String get readerPauseScroll => 'Pause scrolling';
+
+  @override
+  String get readerAutoScrollFailed =>
+      'Scrolling failed. Start again to retry.';
+
+  @override
+  String get readerAssistanceSaveFailed =>
+      'Could not save assistance settings. Try again.';
+
+  @override
+  String get readerGuidePosition => 'Guide position';
+
+  @override
+  String get readerFocusHeight => 'Focus band height';
+
+  @override
+  String get readerInputBindings => 'Reading keys';
+
+  @override
+  String get readerInputHint =>
+      'Select an action and press a key or chord. Text fields and panels retain their own keys. Some device keys are handled by the operating system.';
+
+  @override
+  String get readerPressShortcut => 'Press a key or chord. Escape cancels.';
+
+  @override
+  String get readerShortcutConflict =>
+      'This key is assigned to another reading action. Choose another key.';
+
+  @override
+  String get readerShortcutDisabled => 'Disabled';
+
+  @override
+  String get readerDisableShortcut => 'Disable this key';
+
+  @override
+  String get readerResetShortcuts => 'Reset reading keys';
 }

@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:fbooks/features/reader/presentation/reader_assistance.dart';
 import 'package:html/parser.dart' as html_parser;
 import 'package:html/dom.dart' as html_dom;
 
@@ -341,10 +342,17 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager>
     if (changed) setState(() {});
   }
 
+  final _failedChapters = <int>{};
   Future<FlowChapter> _loadChapter(int index) async {
-    final chapter = await widget.session.loadChapter(index);
-    _loadedChapters[index] = chapter;
-    return chapter;
+    try {
+      final chapter = await widget.session.loadChapter(index);
+      _failedChapters.remove(index);
+      _loadedChapters[index] = chapter;
+      return chapter;
+    } catch (_) {
+      _failedChapters.add(index);
+      rethrow;
+    }
   }
 
   @override
@@ -416,86 +424,107 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager>
       _currentChapter + 1,
       chapterCount,
     );
-    return _FlowReaderFrame(
-      title: widget.title,
+    return ReaderAssistance(
       controlsVisible: _controlsVisible || chapterCount == 0,
-      appearance: widget.preferences.appearance,
-      onShowSettings: widget.onShowSettings,
-      readingActions: [
-        ReaderToolbarAction(
-          label: l10n.annotations,
-          icon: Icons.edit_note,
-          onPressed: () => showReaderAnnotations(
-            context,
-            publicationId: widget.publicationId,
-            onSelected: _goToTextLocator,
-          ),
-        ),
-        if (_linkHistory.isNotEmpty)
-          ReaderToolbarAction(
-            label: l10n.returnToReference,
-            icon: Icons.arrow_back,
-            onPressed: () => _goToTextLocator(_linkHistory.removeLast()),
-          ),
-        ReaderToolbarAction(
-          label: l10n.bookmarks,
-          icon: Icons.bookmarks_outlined,
-          onPressed: () => showReaderBookmarks(
-            context,
-            publicationId: widget.publicationId,
-            currentLocator: () => _bookmarkPosition,
-            defaultName: () => chapterLabel,
-            onSelected: _goToTextLocator,
-          ),
-        ),
-        if (chapterCount > 0) ...[
-          ReaderToolbarAction(
-            label: l10n.searchInBook,
-            icon: Icons.search,
-            onPressed: () => showReaderSearch(
-              context,
-              controller: _search,
-              onSelected: _goToSearchHit,
-            ),
-          ),
-          ReaderToolbarAction(
-            label: l10n.tableOfContents,
-            icon: Icons.toc,
-            onPressed: () => _showTableOfContents(
-              context,
-              _tableOfContents,
-              _goToChapter,
-              currentChapter: _currentChapter,
-              chapterCount: chapterCount,
-            ),
-          ),
-        ],
-      ],
-      progress: chapterCount > 0
-          ? ValueListenableBuilder<FlowPagination?>(
-              valueListenable: _pagination,
-              builder: (context, pagination, _) {
-                final book = pagination == null
-                    ? null
-                    : _bookPagination(pagination);
-                final pageLabel = book == null
-                    ? ''
-                    : l10n.pageProgress(book.pageIndex + 1, book.pageCount);
-                return Text(
-                  !widget.desktop ||
-                          book == null ||
-                          widget.preferences.mode == TextReadingMode.scroll
-                      ? chapterLabel
-                      : '$chapterLabel · $pageLabel',
-                  key: const Key('text-reader-position'),
-                  style: Theme.of(context).textTheme.bodySmall,
-                );
-              },
-            )
+      layoutIdentity: _layoutKey,
+      onPrevious: () {
+        final p = _pagination.value;
+        if (p?.canGoBack == true) p!.onPreviousPage();
+      },
+      onNext: () {
+        final p = _pagination.value;
+        if (p?.canGoForward == true) p!.onNextPage();
+      },
+      scrollBy: widget.preferences.mode == TextReadingMode.scroll
+          ? (distance) {
+              if (_failedChapters.contains(_currentChapter)) {
+                throw StateError('Chapter unavailable');
+              }
+              return _pagination.value?.scrollBy?.call(distance) ??
+                  ReaderScrollResult.waiting;
+            }
           : null,
-      child: !_hasRestoredPosition && progress.isLoading
-          ? const Center(child: CircularProgressIndicator())
-          : _buildReader(context, chapterCount, annotations),
+      child: _FlowReaderFrame(
+        title: widget.title,
+        controlsVisible: _controlsVisible || chapterCount == 0,
+        appearance: widget.preferences.appearance,
+        onShowSettings: widget.onShowSettings,
+        readingActions: [
+          ReaderToolbarAction(
+            label: l10n.annotations,
+            icon: Icons.edit_note,
+            onPressed: () => showReaderAnnotations(
+              context,
+              publicationId: widget.publicationId,
+              onSelected: _goToTextLocator,
+            ),
+          ),
+          if (_linkHistory.isNotEmpty)
+            ReaderToolbarAction(
+              label: l10n.returnToReference,
+              icon: Icons.arrow_back,
+              onPressed: () => _goToTextLocator(_linkHistory.removeLast()),
+            ),
+          ReaderToolbarAction(
+            label: l10n.bookmarks,
+            icon: Icons.bookmarks_outlined,
+            onPressed: () => showReaderBookmarks(
+              context,
+              publicationId: widget.publicationId,
+              currentLocator: () => _bookmarkPosition,
+              defaultName: () => chapterLabel,
+              onSelected: _goToTextLocator,
+            ),
+          ),
+          if (chapterCount > 0) ...[
+            ReaderToolbarAction(
+              label: l10n.searchInBook,
+              icon: Icons.search,
+              onPressed: () => showReaderSearch(
+                context,
+                controller: _search,
+                onSelected: _goToSearchHit,
+              ),
+            ),
+            ReaderToolbarAction(
+              label: l10n.tableOfContents,
+              icon: Icons.toc,
+              onPressed: () => _showTableOfContents(
+                context,
+                _tableOfContents,
+                _goToChapter,
+                currentChapter: _currentChapter,
+                chapterCount: chapterCount,
+              ),
+            ),
+          ],
+        ],
+        progress: chapterCount > 0
+            ? ValueListenableBuilder<FlowPagination?>(
+                valueListenable: _pagination,
+                builder: (context, pagination, _) {
+                  final book = pagination == null
+                      ? null
+                      : _bookPagination(pagination);
+                  final pageLabel = book == null
+                      ? ''
+                      : l10n.pageProgress(book.pageIndex + 1, book.pageCount);
+                  return Text(
+                    !widget.desktop ||
+                            book == null ||
+                            widget.preferences.mode == TextReadingMode.scroll
+                        ? chapterLabel
+                        : '$chapterLabel · $pageLabel',
+                    key: const Key('text-reader-position'),
+                    style: Theme.of(context).textTheme.bodySmall,
+                  );
+                },
+              )
+            : null,
+        child: !_hasRestoredPosition && progress.isLoading
+            ? const Center(child: CircularProgressIndicator())
+            : _buildReader(context, chapterCount, annotations),
+      ),
     );
   }
 

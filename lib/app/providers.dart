@@ -1,6 +1,8 @@
 import 'dart:async';
 import 'dart:io';
 
+import 'package:fbooks/domain/reading/reader_assistance_preferences.dart';
+import 'package:fbooks/data/preferences/shared_preferences_reader_assistance_repository.dart';
 import 'package:fbooks/application/backup/library_backup.dart';
 import 'package:fbooks/data/backup/local_library_backup.dart';
 import 'package:fbooks/data/backup/platform_backup_file_exchange.dart';
@@ -677,3 +679,12 @@ final pendingBackupRestoresProvider = StreamProvider<int>(
       .watch()
       .map((rows) => rows.length),
 );
+
+final readerAssistanceRepositoryProvider =
+    Provider<ReaderAssistancePreferencesRepository>(
+      (ref) => SharedPreferencesReaderAssistanceRepository(),
+    );
+final readerAssistancePreferencesProvider =
+    FutureProvider<ReaderAssistancePreferences>(
+      (ref) => ref.watch(readerAssistanceRepositoryProvider).load(),
+    );

@@ -3019,6 +3019,114 @@ abstract class AppLocalizations {
     int files,
     int missing,
   );
+
+  /// No description provided for @readerAssistance.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading assistance and keys'**
+  String get readerAssistance;
+
+  /// No description provided for @readerAutoScroll.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto scroll'**
+  String get readerAutoScroll;
+
+  /// No description provided for @readerAutoScrollHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Available in continuous scroll mode. Manual input, panels and backgrounding pause scrolling. Start again to resume. Comics pause at the end of the current chapter.'**
+  String get readerAutoScrollHint;
+
+  /// No description provided for @readerRuler.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading ruler'**
+  String get readerRuler;
+
+  /// No description provided for @readerFocusBand.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus band'**
+  String get readerFocusBand;
+
+  /// No description provided for @readerStartScroll.
+  ///
+  /// In en, this message translates to:
+  /// **'Start scrolling'**
+  String get readerStartScroll;
+
+  /// No description provided for @readerPauseScroll.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause scrolling'**
+  String get readerPauseScroll;
+
+  /// No description provided for @readerAutoScrollFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Scrolling failed. Start again to retry.'**
+  String get readerAutoScrollFailed;
+
+  /// No description provided for @readerAssistanceSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save assistance settings. Try again.'**
+  String get readerAssistanceSaveFailed;
+
+  /// No description provided for @readerGuidePosition.
+  ///
+  /// In en, this message translates to:
+  /// **'Guide position'**
+  String get readerGuidePosition;
+
+  /// No description provided for @readerFocusHeight.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus band height'**
+  String get readerFocusHeight;
+
+  /// No description provided for @readerInputBindings.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading keys'**
+  String get readerInputBindings;
+
+  /// No description provided for @readerInputHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Select an action and press a key or chord. Text fields and panels retain their own keys. Some device keys are handled by the operating system.'**
+  String get readerInputHint;
+
+  /// No description provided for @readerPressShortcut.
+  ///
+  /// In en, this message translates to:
+  /// **'Press a key or chord. Escape cancels.'**
+  String get readerPressShortcut;
+
+  /// No description provided for @readerShortcutConflict.
+  ///
+  /// In en, this message translates to:
+  /// **'This key is assigned to another reading action. Choose another key.'**
+  String get readerShortcutConflict;
+
+  /// No description provided for @readerShortcutDisabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Disabled'**
+  String get readerShortcutDisabled;
+
+  /// No description provided for @readerDisableShortcut.
+  ///
+  /// In en, this message translates to:
+  /// **'Disable this key'**
+  String get readerDisableShortcut;
+
+  /// No description provided for @readerResetShortcuts.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset reading keys'**
+  String get readerResetShortcuts;
 }
 
 class _AppLocalizationsDelegate

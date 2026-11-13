@@ -1,10 +1,12 @@
 import 'dart:convert';
 
+import 'package:fbooks/data/preferences/shared_preferences_reader_assistance_repository.dart';
 import 'package:fbooks/data/preferences/text_reading_preferences_codec.dart';
 
 import 'package:shared_preferences/shared_preferences.dart';
 
 const _exact = {
+  readerAssistanceKey,
   'app.theme-mode',
   'app.locale',
   'app.log-level',
@@ -182,6 +184,7 @@ Map<String, Object?> validateBackupPreferences(Map<String, Object?> values) {
           throw const FormatException('Invalid archive encoding preferences');
         }
       }
+      if (key == readerAssistanceKey) decodeReaderAssistance(value);
       if (key == 'app.locale' && value.isEmpty) {
         throw const FormatException('Invalid locale');
       }
