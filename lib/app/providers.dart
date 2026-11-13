@@ -2,6 +2,9 @@ import 'dart:async';
 
 import 'dart:io';
 
+import 'package:fbooks/application/library/publication_import_coordinator.dart';
+import 'package:fbooks/application/library/system_file_open.dart';
+import 'package:fbooks/features/library/presentation/library_navigation.dart';
 import 'package:fbooks/application/library/local_publication_drop_importer.dart';
 import 'package:fbooks/data/import/desktop_publication_drop_importer.dart';
 
@@ -419,6 +422,24 @@ final libraryPublicationRemoverProvider = Provider<LibraryPublicationRemover>(
     ref.watch(publicationRepositoryProvider),
     ref.watch(managedAssetStoreProvider),
     ref.watch(comicArchiveFileNameEncodingRepositoryProvider),
+  ),
+);
+
+final libraryNavigationControllerProvider =
+    NotifierProvider<LibraryNavigationController, int>(
+      LibraryNavigationController.new,
+    );
+
+final systemFileOpenSourceProvider = Provider<SystemFileOpenSource>(
+  (ref) => const EmptySystemFileOpenSource(),
+);
+final publicationImportCoordinatorProvider = Provider(
+  (ref) => PublicationImportCoordinator(),
+);
+final openSystemPublicationsProvider = Provider(
+  (ref) => OpenSystemPublications(
+    ref.watch(localPublicationDropImporterProvider),
+    ref.watch(publicationRepositoryProvider),
   ),
 );
 

@@ -53,6 +53,18 @@ class _LibraryLandingPageState extends ConsumerState<LibraryLandingPage> {
 
   @override
   Widget build(BuildContext context) {
+    ref.listen(libraryNavigationControllerProvider, (_, _) {
+      setState(() {
+        _section = _AppSection.library;
+        _selectedCollection = null;
+        _query = '';
+        _sourceFilter = PublicationSourceFilter.all;
+        _sourceId = null;
+        _formatFilter = PublicationFormatFilter.all;
+        _selectionMode = false;
+        _selectedPublicationIds.clear();
+      });
+    });
     final colorScheme = Theme.of(context).colorScheme;
     final publications = ref.watch(libraryPublicationsProvider);
     final libraryBody = publications.when(
@@ -444,7 +456,9 @@ class _LibraryLandingPageState extends ConsumerState<LibraryLandingPage> {
     setState(() => _isImporting = true);
     ScaffoldMessenger.of(context).clearSnackBars();
     try {
-      final result = await operation();
+      final result = await ref
+          .read(publicationImportCoordinatorProvider)
+          .run(operation);
       if (!mounted || result == null) {
         return;
       }
@@ -1185,6 +1199,54 @@ class _LibraryContent extends StatelessWidget {
   );
 }
 
+class _LibrarySearchField extends StatefulWidget {
+  const _LibrarySearchField({required this.query, required this.onChanged});
+  final String query;
+  final ValueChanged<String> onChanged;
+
+  @override
+  State<_LibrarySearchField> createState() => _LibrarySearchFieldState();
+}
+
+class _LibrarySearchFieldState extends State<_LibrarySearchField> {
+  late final _controller = TextEditingController(text: widget.query);
+
+  @override
+  void didUpdateWidget(_LibrarySearchField oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (_controller.text != widget.query) {
+      _controller.value = TextEditingValue(
+        text: widget.query,
+        selection: TextSelection.collapsed(offset: widget.query.length),
+      );
+    }
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => TextFormField(
+    controller: _controller,
+    onChanged: widget.onChanged,
+    style: const TextStyle(fontSize: 16, height: 1.4375),
+    decoration: InputDecoration(
+      hintText: AppLocalizations.of(context).searchBooks,
+      prefixIcon: const Icon(Icons.search),
+      suffixIcon: widget.query.isEmpty
+          ? null
+          : IconButton(
+              tooltip: AppLocalizations.of(context).clearSearch,
+              onPressed: () => widget.onChanged(''),
+              icon: const Icon(Icons.clear),
+            ),
+    ),
+  );
+}
+
 class _LibraryFilterBar extends StatelessWidget {
   const _LibraryFilterBar({
     required this.query,
@@ -1246,21 +1308,9 @@ class _LibraryFilterBar extends StatelessWidget {
           child: LayoutBuilder(
             key: const Key('library-filter-controls'),
             builder: (context, constraints) {
-              final search = TextFormField(
-                initialValue: query,
+              final search = _LibrarySearchField(
+                query: query,
                 onChanged: onQueryChanged,
-                style: const TextStyle(fontSize: 16, height: 1.4375),
-                decoration: InputDecoration(
-                  hintText: l10n.searchBooks,
-                  prefixIcon: const Icon(Icons.search),
-                  suffixIcon: query.isEmpty
-                      ? null
-                      : IconButton(
-                          tooltip: AppLocalizations.of(context).clearSearch,
-                          onPressed: () => onQueryChanged(''),
-                          icon: const Icon(Icons.clear),
-                        ),
-                ),
               );
               final controls = PublicationBrowserControls(
                 sourceFilter: sourceFilter,

@@ -11,6 +11,7 @@ class MainFlutterWindow: NSWindow {
     self.setFrame(windowFrame, display: true)
 
     RegisterGeneratedPlugins(registry: flutterViewController)
+    SystemFileOpenBridge.shared.attach(flutterViewController.engine.binaryMessenger)
 
     let credentials = FlutterMethodChannel(
       name: "fbooks/credentials", binaryMessenger: flutterViewController.engine.binaryMessenger)

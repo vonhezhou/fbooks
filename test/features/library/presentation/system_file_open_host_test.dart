@@ -1,0 +1,240 @@
+import 'dart:async';
+
+import 'package:fbooks/app/providers.dart';
+import 'package:fbooks/application/library/local_publication_drop_importer.dart';
+import 'package:fbooks/application/library/local_publication_importer.dart';
+import 'package:fbooks/application/library/system_file_open.dart';
+import 'package:fbooks/domain/library/library_source.dart';
+import 'package:fbooks/domain/publication/publication.dart';
+import 'package:fbooks/features/library/presentation/system_file_open_host.dart';
+import 'package:fbooks/features/reader/presentation/reader_workspace_page.dart';
+import 'package:fbooks/l10n/app_localizations.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import '../../../support/opds_fakes.dart';
+
+class _Source implements SystemFileOpenSource {
+  final pending = <SystemFileOpenRequest>[];
+  final finished = <String>[];
+  final events = StreamController<void>.broadcast(sync: true);
+  @override
+  Stream<void> get changes => events.stream;
+  void add(String id, List<Uri> files) {
+    pending.add(SystemFileOpenRequest(id: id, locations: files));
+    events.add(null);
+  }
+
+  @override
+  Future<List<SystemFileOpenRequest>> takePending() async {
+    final result = List.of(pending);
+    pending.clear();
+    return result;
+  }
+
+  @override
+  Future<void> finish(String id) async => finished.add(id);
+}
+
+class _Importer implements LocalPublicationDropImporter {
+  Future<LocalPublicationImportResult?> Function(Uri)? action;
+  @override
+  Future<LocalPublicationImportResult?> import(
+    List<LocalPublicationDrop> files,
+  ) async {
+    final uri = files.single.location;
+    return action?.call(uri) ??
+        LocalPublicationImportResult(
+          imported: [
+            Publication(
+              id: uri.toString(),
+              title: uri.pathSegments.last,
+              format: PublicationFormat.text,
+              source: const LibrarySource(
+                id: 'local',
+                kind: LibrarySourceKind.local,
+                name: 'Local',
+              ),
+            ),
+          ],
+          duplicates: [],
+          unsupported: [],
+        );
+  }
+}
+
+void main() {
+  late _Source source;
+  late _Importer importer;
+  final first = Uri.file('/tmp/first.txt');
+  final second = Uri.file('/tmp/second.txt');
+  setUp(() {
+    SharedPreferences.setMockInitialValues({});
+    source = _Source();
+    importer = _Importer();
+  });
+  tearDown(() => source.events.close());
+
+  Future<void> pump(WidgetTester tester) async {
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          systemFileOpenSourceProvider.overrideWithValue(source),
+          openSystemPublicationsProvider.overrideWithValue(
+            OpenSystemPublications(importer, FakePublicationRepository()),
+          ),
+          // 本组只验证请求路由，正文会话由已有阅读器与原生验收覆盖。
+          flowReadingSessionProvider.overrideWith(
+            (ref, id) async => throw StateError('Reader boundary'),
+          ),
+        ],
+        child: MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: const SystemFileOpenHost(
+            child: Scaffold(body: Text('Library')),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+  }
+
+  testWidgets(
+    'cold single request opens reading and a subsequent multiple request returns to the library',
+    (tester) async {
+      source.pending.add(SystemFileOpenRequest(id: 'cold', locations: [first]));
+      await pump(tester);
+      expect(
+        tester
+            .widget<ReaderWorkspacePage>(find.byType(ReaderWorkspacePage))
+            .publication
+            .id,
+        first.toString(),
+      );
+      expect(source.finished, ['cold']);
+      source.add('multi', [first, second]);
+      await tester.pumpAndSettle();
+      expect(find.byType(ReaderWorkspacePage), findsNothing);
+      expect(find.text('Library'), findsOneWidget);
+      expect(
+        find.text('2 added, 0 already in library, 0 unsupported.'),
+        findsOneWidget,
+      );
+      expect(source.finished, ['cold', 'multi']);
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets(
+    'notifications received while importing drain serially and release each request',
+    (tester) async {
+      await pump(tester);
+      final gate = Completer<LocalPublicationImportResult?>();
+      importer.action = (_) => gate.future;
+      source.add('first', [first]);
+      await tester.pump();
+      await tester.pump();
+      expect(source.finished, isEmpty);
+      source.add('second', [second]);
+      importer.action = null;
+      gate.complete(null);
+      await tester.pumpAndSettle();
+      expect(source.finished, ['first', 'second']);
+      expect(
+        tester
+            .widget<ReaderWorkspacePage>(find.byType(ReaderWorkspacePage))
+            .publication
+            .id,
+        second.toString(),
+      );
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets(
+    'failed copying releases access and the next system request can retry',
+    (tester) async {
+      await pump(tester);
+      source.add('batch', [first, second]);
+      await tester.pumpAndSettle();
+      importer.action = (_) async => throw StateError('copy failed');
+      source.add('failure', [first]);
+      await tester.pumpAndSettle();
+      expect(source.finished, ['batch', 'failure']);
+      expect(find.byType(ReaderWorkspacePage), findsNothing);
+      expect(find.textContaining('copy failed'), findsOneWidget);
+      expect(
+        find.text('2 added, 0 already in library, 0 unsupported.'),
+        findsNothing,
+      );
+      importer.action = null;
+      source.add('retry', [first]);
+      await tester.pumpAndSettle();
+      expect(source.finished, ['batch', 'failure', 'retry']);
+      expect(find.byType(ReaderWorkspacePage), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets(
+    'external opening waits for the current dialog to save its draft',
+    (tester) async {
+      await pump(tester);
+      final controller = TextEditingController();
+      addTearDown(controller.dispose);
+      String? saved;
+      unawaited(
+        showDialog<void>(
+          context: tester.element(find.text('Library')),
+          builder: (context) => AlertDialog(
+            content: TextField(controller: controller),
+            actions: [
+              TextButton(
+                onPressed: () {
+                  saved = controller.text;
+                  Navigator.of(context).pop();
+                },
+                child: const Text('Save draft'),
+              ),
+            ],
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byType(TextField), 'Unsaved note');
+      source.add('dialog', [first]);
+      await tester.pumpAndSettle();
+      expect(find.byType(AlertDialog), findsOneWidget);
+      expect(controller.text, 'Unsaved note');
+      expect(saved, isNull);
+      expect(source.finished, isEmpty);
+      expect(find.byType(ReaderWorkspacePage), findsNothing);
+      await tester.tap(find.text('Save draft'));
+      await tester.pumpAndSettle();
+      expect(saved, 'Unsaved note');
+      expect(source.finished, ['dialog']);
+      expect(find.byType(ReaderWorkspacePage), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets(
+    'unmounting the host during import still releases native access',
+    (tester) async {
+      await pump(tester);
+      final gate = Completer<LocalPublicationImportResult?>();
+      importer.action = (_) => gate.future;
+      source.add('closing', [first]);
+      await tester.pump();
+      await tester.pump();
+      await tester.pumpWidget(const SizedBox());
+      gate.complete(null);
+      await tester.pumpAndSettle();
+      expect(source.finished, ['closing']);
+      expect(tester.takeException(), isNull);
+    },
+  );
+}

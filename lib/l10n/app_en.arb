@@ -1,6 +1,7 @@
 {
   "readerCurlRenderer": "Paper curl renderer",
   "@@locale": "en",
+  "openingFiles": "Opening files…",
   "dropPublications": "Drop book files or a document folder to import",
   "importDocumentFolder": "Import document folder",
   "appTitle": "fBooks",

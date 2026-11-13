@@ -1,6 +1,7 @@
 {
   "readerCurlRenderer": "仿真翻页渲染",
   "@@locale": "zh",
+  "openingFiles": "正在打开文件…",
   "dropPublications": "松开以导入书籍文件或文档文件夹",
   "importDocumentFolder": "导入文档文件夹",
   "appTitle": "fBooks",

@@ -12,6 +12,8 @@ This repository is a clean implementation with a working first reading slice:
 - import a Markdown or restricted HTML folder by selecting its entry document,
   with referenced chapters, images, CSS, and fonts copied into managed storage.
 - drag book files or document folders into the desktop library to import.
+- receive document-open requests on macOS/iOS, resume a single book, and keep
+  multiple-file imports in the library, with desktop startup arguments supported.
 - browse OPDS 1 / OPDS 2 catalogs and download readable acquisitions;
 - resume comics by page and text publications by chapter and scroll position;
 - see the last reading position from the local library;

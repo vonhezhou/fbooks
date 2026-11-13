@@ -1,0 +1,217 @@
+import 'dart:async';
+
+import 'package:fbooks/application/library/local_publication_drop_importer.dart';
+import 'package:fbooks/application/library/local_publication_importer.dart';
+import 'package:fbooks/application/library/publication_import_coordinator.dart';
+import 'package:fbooks/application/library/system_file_open.dart';
+import 'package:fbooks/domain/library/library_source.dart';
+import 'package:fbooks/domain/publication/publication.dart';
+import 'package:fbooks/domain/publication/publication_asset.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+import '../../support/opds_fakes.dart';
+
+class _Repository extends FakePublicationRepository {
+  @override
+  Future<Publication?> findByAssetLocation(Uri location) async => items
+      .where((book) => book.assets.any((asset) => asset.location == location))
+      .firstOrNull;
+}
+
+Publication _book(Uri location) => Publication(
+  id: location.toString(),
+  source: const LibrarySource(
+    id: 'local',
+    kind: LibrarySourceKind.local,
+    name: 'Local',
+  ),
+  title: 'Book',
+  format: PublicationFormat.text,
+  assets: [
+    PublicationAsset(
+      id: 'asset',
+      publicationId: location.toString(),
+      kind: PublicationAssetKind.managedFile,
+      location: location,
+    ),
+  ],
+);
+
+class _Importer implements LocalPublicationDropImporter {
+  final received = <Uri>[];
+  Future<LocalPublicationImportResult?> Function(Uri)? action;
+  @override
+  Future<LocalPublicationImportResult?> import(
+    List<LocalPublicationDrop> drops,
+  ) async {
+    received.add(drops.single.location);
+    return action?.call(drops.single.location) ??
+        LocalPublicationImportResult(
+          imported: [_book(drops.single.location)],
+          duplicates: [],
+          unsupported: [],
+        );
+  }
+}
+
+void main() {
+  late _Repository repository;
+  late _Importer importer;
+  late OpenSystemPublications open;
+  final first = Uri.file('/tmp/中文 book.txt');
+  final second = Uri.file('/tmp/second.txt');
+  setUp(() {
+    repository = _Repository();
+    importer = _Importer();
+    open = OpenSystemPublications(importer, repository);
+  });
+  SystemFileOpenRequest request(List<Uri> files) =>
+      SystemFileOpenRequest(id: 'request', locations: files);
+
+  test(
+    'a cover image location does not resume its owning publication',
+    () async {
+      final cover = Uri.file('/tmp/cover.png');
+      repository.items.add(
+        Publication(
+          id: 'cover-owner',
+          title: 'Cover owner',
+          format: PublicationFormat.text,
+          source: _book(first).source,
+          assets: [
+            PublicationAsset(
+              id: 'cover',
+              publicationId: 'cover-owner',
+              kind: PublicationAssetKind.coverImage,
+              location: cover,
+            ),
+          ],
+        ),
+      );
+      importer.action = (uri) async => LocalPublicationImportResult(
+        imported: [],
+        duplicates: [],
+        unsupported: [
+          LocalPublicationCandidate(fileName: 'cover.png', location: uri),
+        ],
+      );
+      final result = await open.open(request([cover]));
+      expect(result!.publication, isNull);
+      expect(result.summary.unsupported, hasLength(1));
+      expect(importer.received, [cover]);
+    },
+  );
+
+  test('single new file opens its imported publication and multiple files remain in the library', () async {
+    expect(
+      (await open.open(request([first])))!.publication!.id,
+      first.toString(),
+    );
+    final batch = await open.open(request([first, second]));
+    expect(batch!.publication, isNull);
+    expect(batch.summary.imported, hasLength(2));
+  });
+
+  test(
+    'an existing document resumes without invoking a resource directory picker',
+    () async {
+      repository.items.add(_book(first));
+      final result = await open.open(request([first]));
+      expect(result!.publication, same(repository.items.single));
+      expect(result.summary.duplicates.single.location, first);
+      expect(importer.received, isEmpty);
+      expect((await open.open(request([first, first])))!.publication, isNull);
+    },
+  );
+
+  test('cancellation, unsupported content and a partial batch never auto-open another file', () async {
+    importer.action = (uri) async => uri == first
+        ? null
+        : LocalPublicationImportResult(
+            imported: [_book(uri)],
+            duplicates: [],
+            unsupported: [],
+          );
+    expect(await open.open(request([first])), isNull);
+    final partial = await open.open(request([first, second]));
+    expect(partial!.summary.imported, hasLength(1));
+    expect(partial.publication, isNull);
+    importer.action = (uri) async => LocalPublicationImportResult(
+      imported: [],
+      duplicates: [],
+      unsupported: [
+        LocalPublicationCandidate(fileName: 'unsupported', location: uri),
+      ],
+    );
+    final unsupported = await open.open(request([first]));
+    expect(unsupported!.publication, isNull);
+    expect(unsupported.summary.unsupported, hasLength(1));
+  });
+
+  test('a selected directory entry duplicate resolves to its actual existing publication', () async {
+    repository.items.add(_book(second));
+    importer.action = (_) async => LocalPublicationImportResult(
+      imported: [],
+      duplicates: [
+        LocalPublicationCandidate(fileName: 'entry.md', location: second),
+      ],
+      unsupported: [],
+    );
+    expect(
+      (await open.open(request([first])))!.publication,
+      same(repository.items.single),
+    );
+    await expectLater(
+      open.open(request([Uri.parse('https://example.org/book.txt')])),
+      throwsFormatException,
+    );
+  });
+
+  test(
+    'copy failure can be retried without losing an earlier committed file',
+    () async {
+      importer.action = (uri) async {
+        if (uri == second) throw StateError('copy failed');
+        final book = _book(uri);
+        repository.items.add(book);
+        return LocalPublicationImportResult(
+          imported: [book],
+          duplicates: [],
+          unsupported: [],
+        );
+      };
+      await expectLater(open.open(request([first, second])), throwsStateError);
+      importer.action = null;
+      final result = await open.open(request([first, second]));
+      expect(result!.summary.duplicates.single.location, first);
+      expect(result.summary.imported.single.id, second.toString());
+    },
+  );
+
+  test(
+    'manual import and external opening serialize and recover after a failure',
+    () async {
+      final coordinator = PublicationImportCoordinator();
+      final gate = Completer<void>();
+      final started = Completer<void>();
+      final events = <String>[];
+      final manual = coordinator.run(() async {
+        events.add('manual');
+        started.complete();
+        await gate.future;
+        throw StateError('failure');
+      });
+      final expectation = expectLater(manual, throwsStateError);
+      final external = coordinator.run(() async {
+        events.add('external');
+        return 42;
+      });
+      await started.future;
+      expect(events, ['manual']);
+      gate.complete();
+      await expectation;
+      expect(await external, 42);
+      expect(events, ['manual', 'external']);
+    },
+  );
+}

@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:fbooks/application/library/system_file_open.dart';
 import 'package:fbooks/application/library/local_publication_drop_importer.dart';
 import 'package:fbooks/features/library/presentation/publication_drop_target.dart';
 import 'package:fbooks/application/sources/source_catalog.dart';
@@ -29,6 +30,83 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 void main() {
+  testWidgets(
+    'external multiple files select the library and clear its prior filter',
+    (tester) async {
+      await _setWindowSize(tester, const Size(1280, 820));
+      final source = _SystemOpenSource();
+      addTearDown(source.events.close);
+      final drop = _DropImporter();
+      drop.action = (files) async => LocalPublicationImportResult(
+        imported: [
+          Publication(
+            id: files.single.location.toString(),
+            title: 'External book',
+            format: PublicationFormat.text,
+            source: const LibrarySource(
+              id: 'local',
+              kind: LibrarySourceKind.local,
+              name: 'Local',
+            ),
+          ),
+        ],
+        duplicates: [],
+        unsupported: [],
+      );
+      final repository = _EmptyPublicationRepository();
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            publicationRepositoryProvider.overrideWithValue(repository),
+            bookCollectionRepositoryProvider.overrideWithValue(
+              _EmptyBookCollectionRepository(),
+            ),
+            appLogDirectoryProvider.overrideWithValue(
+              '/diagnostics/fbooks/logs',
+            ),
+            appSettingsRepositoryProvider.overrideWithValue(
+              const _FixedAppSettingsRepository(AppSettings()),
+            ),
+            systemFileOpenSourceProvider.overrideWithValue(source),
+            openSystemPublicationsProvider.overrideWithValue(
+              OpenSystemPublications(drop, repository),
+            ),
+          ],
+          child: const FbooksApp(),
+        ),
+      );
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byType(TextField).first, 'prior filter');
+      await tester.tap(find.text('Settings'));
+      await tester.pumpAndSettle();
+      expect(find.text('Your library'), findsNothing);
+      source.pending.add(
+        SystemFileOpenRequest(
+          id: 'multi',
+          locations: [Uri.file('/tmp/one.txt'), Uri.file('/tmp/two.txt')],
+        ),
+      );
+      source.events.add(null);
+      await tester.pumpAndSettle();
+      expect(source.events.hasListener, true);
+      expect(source.pending, isEmpty);
+      expect(drop.calls, 2);
+      expect(find.text('Your library'), findsOneWidget);
+      expect(
+        tester.widget<TextField>(find.byType(TextField).first).controller!.text,
+        isEmpty,
+      );
+      expect(
+        tester
+            .widget<EditableText>(find.byType(EditableText).first)
+            .focusNode
+            .hasFocus,
+        false,
+      );
+      expect(tester.takeException(), isNull);
+    },
+  );
+
   testWidgets('drop and picker imports share a single in-flight operation', (
     tester,
   ) async {
@@ -1450,8 +1528,7 @@ class _EmptyPublicationRepository implements PublicationRepository {
   Future<Publication?> findById(PublicationId id) => throw UnimplementedError();
 
   @override
-  Future<Publication?> findByAssetLocation(Uri location) =>
-      throw UnimplementedError();
+  Future<Publication?> findByAssetLocation(Uri location) async => null;
 
   @override
   Future<List<Publication>> listPublications() => Future.value(const []);
@@ -1647,11 +1724,29 @@ class _DocumentImporter implements LocalPublicationImporter {
 class _DropImporter implements LocalPublicationDropImporter {
   int calls = 0;
   final result = Completer<LocalPublicationImportResult?>();
+  Future<LocalPublicationImportResult?> Function(List<LocalPublicationDrop>)?
+  action;
   @override
   Future<LocalPublicationImportResult?> import(
     List<LocalPublicationDrop> drops,
   ) {
     calls++;
-    return result.future;
+    return action?.call(drops) ?? result.future;
   }
+}
+
+class _SystemOpenSource implements SystemFileOpenSource {
+  final pending = <SystemFileOpenRequest>[];
+  final events = StreamController<void>.broadcast(sync: true);
+  @override
+  Stream<void> get changes => events.stream;
+  @override
+  Future<List<SystemFileOpenRequest>> takePending() async {
+    final result = List.of(pending);
+    pending.clear();
+    return result;
+  }
+
+  @override
+  Future<void> finish(String id) async {}
 }

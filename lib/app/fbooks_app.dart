@@ -1,4 +1,5 @@
 import 'package:fbooks/app/providers.dart';
+import 'package:fbooks/features/library/presentation/system_file_open_host.dart';
 import 'package:fbooks/app/theme.dart';
 import 'package:fbooks/app/logging/app_logging.dart';
 import 'package:fbooks/features/library/presentation/library_landing_page.dart';
@@ -31,7 +32,7 @@ class FbooksApp extends ConsumerWidget {
       locale: locale,
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
-      home: const LibraryLandingPage(),
+      home: const SystemFileOpenHost(child: LibraryLandingPage()),
       onUnknownRoute: (settings) => MaterialPageRoute<void>(
         settings: settings,
         builder: (context) => NotFoundPage(routeName: settings.name),

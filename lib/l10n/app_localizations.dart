@@ -104,6 +104,12 @@ abstract class AppLocalizations {
   /// **'Paper curl renderer'**
   String get readerCurlRenderer;
 
+  /// No description provided for @openingFiles.
+  ///
+  /// In en, this message translates to:
+  /// **'Opening files…'**
+  String get openingFiles;
+
   /// No description provided for @dropPublications.
   ///
   /// In en, this message translates to:

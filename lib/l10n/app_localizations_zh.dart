@@ -13,6 +13,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get readerCurlRenderer => '仿真翻页渲染';
 
   @override
+  String get openingFiles => '正在打开文件…';
+
+  @override
   String get dropPublications => '松开以导入书籍文件或文档文件夹';
 
   @override

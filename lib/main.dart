@@ -6,6 +6,8 @@ import 'package:fbooks/app/logging/app_provider_observer.dart';
 import 'package:fbooks/app/providers.dart';
 import 'package:fbooks/app/window/window_caption.dart';
 import 'package:fbooks/app/window/window_controller.dart';
+import 'package:fbooks/application/library/system_file_open.dart';
+import 'package:fbooks/data/import/system_file_open_source.dart';
 import 'package:fbooks/data/persistence/local_database.dart';
 import 'package:fbooks/data/preferences/shared_preferences_app_settings_repository.dart';
 import 'package:fbooks/domain/settings/app_settings.dart';
@@ -14,7 +16,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:pdfrx/pdfrx.dart';
 
-void main() {
+void main(List<String> arguments) {
   runZonedGuarded<Future<void>>(
     () async {
       WidgetsFlutterBinding.ensureInitialized();
@@ -44,10 +46,16 @@ void main() {
       final AppWindowController appWindowController = isDesktopTargetPlatform
           ? DesktopWindowController()
           : NoopWindowController();
+      final SystemFileOpenSource fileOpenSource =
+          defaultTargetPlatform == TargetPlatform.macOS ||
+              defaultTargetPlatform == TargetPlatform.iOS
+          ? MethodChannelSystemFileOpenSource()
+          : CommandLineSystemFileOpenSource(arguments);
       runApp(
         ProviderScope(
           observers: const [AppProviderObserver()],
           overrides: [
+            systemFileOpenSourceProvider.overrideWithValue(fileOpenSource),
             appWindowControllerProvider.overrideWithValue(appWindowController),
             appLogDirectoryProvider.overrideWithValue(
               logHandle?.directory.path,
