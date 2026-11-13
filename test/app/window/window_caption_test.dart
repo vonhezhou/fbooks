@@ -8,6 +8,47 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+  tearDown(() => debugDefaultTargetPlatformOverride = null);
+
+  for (final appBar in [false, true]) {
+    testWidgets('macOS controls stay on the left with native order ($appBar)', (
+      tester,
+    ) async {
+      debugDefaultTargetPlatformOverride = TargetPlatform.macOS;
+      final controller = _FakeWindowController();
+      await tester.pumpWidget(
+        _CaptionTestApp(
+          controller: controller,
+          caption: appBar
+              ? fbooksAppBar(title: const Text('Page title'))
+              : const DesktopWindowCaption(),
+        ),
+      );
+      final close = find.byKey(const Key('window-close'));
+      final minimize = find.byKey(const Key('window-minimize'));
+      final maximize = find.byKey(const Key('window-maximize'));
+      expect(tester.getCenter(close).dx, lessThan(40));
+      expect(
+        tester.getCenter(close).dx,
+        lessThan(tester.getCenter(minimize).dx),
+      );
+      expect(
+        tester.getCenter(minimize).dx,
+        lessThan(tester.getCenter(maximize).dx),
+      );
+      await tester.tap(minimize);
+      await tester.tap(maximize);
+      await tester.tap(close);
+      await tester.pump();
+      expect(controller.closeCalls, 1);
+      expect(controller.minimizeCalls, 1);
+      expect(controller.maximizeToggleCalls, 1);
+      expect(find.byKey(const Key('window-restore')), findsOneWidget);
+      expect(tester.takeException(), isNull);
+      debugDefaultTargetPlatformOverride = null;
+    });
+  }
+
   testWidgets('renders and delegates desktop window controls', (tester) async {
     debugDefaultTargetPlatformOverride = TargetPlatform.windows;
     final controller = _FakeWindowController();

@@ -149,6 +149,13 @@ class ReaderToolbar extends ConsumerWidget implements PreferredSizeWidget {
                       padding: const EdgeInsets.symmetric(horizontal: 12),
                       child: Row(
                         children: [
+                          if (isDesktopTargetPlatform &&
+                              usesMacOSWindowControls &&
+                              !window.isFullScreen &&
+                              pane?.paired != true)
+                            DesktopWindowControls(
+                              brightness: overlay ? Brightness.dark : null,
+                            ),
                           IconButton(
                             tooltip: MaterialLocalizations.of(context)
                                 .closeButtonTooltip,
@@ -215,6 +222,7 @@ class ReaderToolbar extends ConsumerWidget implements PreferredSizeWidget {
                           ],
                           ...actions,
                           if (isDesktopTargetPlatform &&
+                              !usesMacOSWindowControls &&
                               !window.isFullScreen &&
                               pane?.paired != true)
                             DesktopWindowControls(

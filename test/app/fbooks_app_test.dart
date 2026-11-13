@@ -231,6 +231,61 @@ void main() {
     }
   });
 
+  testWidgets('keeps macOS controls at the left window edge across widths', (
+    tester,
+  ) async {
+    debugDefaultTargetPlatformOverride = TargetPlatform.macOS;
+    try {
+      await _setWindowSize(tester, const Size(1199, 800));
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            publicationRepositoryProvider.overrideWithValue(
+              _EmptyPublicationRepository(),
+            ),
+            bookCollectionRepositoryProvider.overrideWithValue(
+              _EmptyBookCollectionRepository(),
+            ),
+          ],
+          child: const FbooksApp(),
+        ),
+      );
+
+      for (final width in [1199.0, 1200.0, 1600.0, 1024.0, 800.0, 390.0]) {
+        await _setWindowSize(tester, Size(width, 800));
+        await tester.pumpAndSettle();
+        final close = find.byKey(const Key('window-close'));
+        final browse = find.byTooltip('Browse OPDS catalogs');
+        expect(close, findsOneWidget);
+        expect(browse, findsOneWidget);
+        expect(tester.getCenter(browse).dy, tester.getCenter(close).dy);
+        expect(tester.getRect(close).left, lessThan(30));
+        expect(tester.getRect(close).top, 8);
+        expect(
+          tester.getCenter(close).dx,
+          lessThan(
+            tester.getCenter(find.byKey(const Key('window-minimize'))).dx,
+          ),
+        );
+        expect(
+          tester.getCenter(find.byKey(const Key('window-minimize'))).dx,
+          lessThan(
+            tester.getCenter(find.byKey(const Key('window-maximize'))).dx,
+          ),
+        );
+        if (width >= 1200) {
+          expect(
+            tester.getCenter(find.byTooltip('Add books')).dy,
+            tester.getCenter(close).dy,
+          );
+        }
+        expect(tester.takeException(), isNull);
+      }
+    } finally {
+      debugDefaultTargetPlatformOverride = null;
+    }
+  });
+
   testWidgets('switches between desktop and compact library layouts', (
     tester,
   ) async {

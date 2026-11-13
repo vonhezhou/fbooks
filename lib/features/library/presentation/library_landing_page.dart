@@ -169,9 +169,12 @@ class _LibraryLandingPageState extends ConsumerState<LibraryLandingPage> {
     final collection = _section == _AppSection.collections
         ? _selectedCollection
         : null;
+    final sidebarOwnsWindowControls =
+        usesMacOSWindowControls && MediaQuery.sizeOf(context).width >= 600;
     final collectionAppBar = collection == null
         ? null
         : fbooksAppBar(
+            showWindowControls: !sidebarOwnsWindowControls,
             leading: BackButton(onPressed: _showCollectionsOverview),
             title: Text(collectionLabel(context, collection)),
           );
@@ -202,6 +205,7 @@ class _LibraryLandingPageState extends ConsumerState<LibraryLandingPage> {
             appBar:
                 collectionAppBar ??
                 fbooksAppBar(
+                  showWindowControls: !sidebarOwnsWindowControls,
                   title: Text(
                     _section == _AppSection.library
                         ? AppLocalizations.of(context).library
@@ -272,7 +276,9 @@ class _LibraryLandingPageState extends ConsumerState<LibraryLandingPage> {
                         child: collectionAppBar,
                       )
                     else if (_section != _AppSection.library)
-                      const DesktopWindowCaption(),
+                      DesktopWindowCaption(
+                        showControls: !sidebarOwnsWindowControls,
+                      ),
                     Expanded(
                       child: Material(
                         key: const Key('primary-content-surface'),
@@ -545,6 +551,16 @@ class _DesktopSidebar extends ConsumerWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
+              if (usesMacOSWindowControls)
+                SizedBox(
+                  height: 48,
+                  child: Row(
+                    children: [
+                      DesktopWindowControls(compact: collapsed),
+                      Expanded(child: DragToMoveArea(child: SizedBox.expand())),
+                    ],
+                  ),
+                ),
               Expanded(
                 child: ListView(
                   padding: const EdgeInsets.symmetric(
@@ -934,7 +950,8 @@ class _DesktopHeader extends StatelessWidget {
             icon: const Icon(Icons.add_to_queue_outlined),
             visualDensity: VisualDensity.compact,
           ),
-          if (isDesktopTargetPlatform) const DesktopWindowControls(),
+          if (isDesktopTargetPlatform && !usesMacOSWindowControls)
+            const DesktopWindowControls(),
         ],
       ),
     );

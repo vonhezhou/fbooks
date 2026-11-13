@@ -13,13 +13,12 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:pdfrx/pdfrx.dart';
-import 'package:window_manager/window_manager.dart';
 
 void main() {
   runZonedGuarded<Future<void>>(
     () async {
       WidgetsFlutterBinding.ensureInitialized();
-      await _initializeDesktopWindow();
+      await initializeDesktopWindow();
       await _recoverBackups();
       final appSettings = await _loadInitialAppSettings();
       final logHandle = await initializeAppLogging(
@@ -60,21 +59,6 @@ void main() {
     },
     (error, stackTrace) =>
         reportUnhandledError('Unhandled zone error.', error, stackTrace),
-  );
-}
-
-Future<void> _initializeDesktopWindow() async {
-  if (!isDesktopTargetPlatform) return;
-  await windowManager.ensureInitialized();
-  await windowManager.waitUntilReadyToShow(
-    const WindowOptions(
-      titleBarStyle: TitleBarStyle.hidden,
-      windowButtonVisibility: false,
-    ),
-    () async {
-      await windowManager.show();
-      await windowManager.focus();
-    },
   );
 }
 
