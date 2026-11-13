@@ -142,6 +142,8 @@ class _BackupSettingsDialogState extends ConsumerState<BackupSettingsDialog> {
     ref.invalidate(pdfReadingPreferencesProvider);
     ref.invalidate(readerDisplayPreferencesProvider);
     ref.invalidate(readerAssistancePreferencesProvider);
+    ref.invalidate(readingStatisticsPreferencesProvider);
+    ref.invalidate(readingSessionsProvider);
     ref.invalidate(readerFontsProvider);
     ref.invalidate(readingProgressProvider);
     ref.invalidate(readingBookmarksProvider);

@@ -10,6 +10,7 @@ import 'package:fbooks/data/backup/backup_tables.dart';
 import 'package:fbooks/data/fonts/font_validation.dart';
 import 'package:fbooks/data/fonts/local_reader_font_repository.dart';
 import 'package:fbooks/data/persistence/local_database.dart';
+import 'package:fbooks/data/statistics/drift_reading_statistics_repository.dart';
 import 'package:fbooks/domain/publication/publication_asset.dart';
 import 'package:path/path.dart' as path;
 import 'package:path_provider/path_provider.dart';
@@ -361,9 +362,15 @@ class LocalLibraryBackup implements LibraryBackup {
         newBooks.add(id);
         added++;
       }
+      final statisticsGeneration = await DriftReadingStatisticsRepository(
+        database,
+      ).generation();
       for (final definition in definitions.skip(2)) {
         for (final row in input[definition.name]!) {
           final data = Map<String, dynamic>.from(row);
+          if (definition.name == 'stored_reading_sessions') {
+            data['generation'] = statisticsGeneration;
+          }
           if (definition.name == 'stored_publication_assets') {
             if (!newBooks.contains(row['publicationId'])) continue;
             final kind = PublicationAssetKind.values.byName(

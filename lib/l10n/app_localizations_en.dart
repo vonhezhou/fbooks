@@ -1594,7 +1594,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get backupContents =>
-      'Includes library metadata, progress, collections, bookmarks, annotations, reading settings and fonts.';
+      'Includes library metadata, progress, collections, bookmarks, annotations, reading statistics, settings and fonts.';
 
   @override
   String get backupIncludeBooks => 'Include available local book files';
@@ -1717,4 +1717,74 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get readerResetShortcuts => 'Reset reading keys';
+
+  @override
+  String get readingStatistics => 'Reading statistics';
+
+  @override
+  String get readingTimerPreparing => 'Waiting for content';
+
+  @override
+  String get readingTimerCounting => 'Timing';
+
+  @override
+  String get readingTimerIdle => 'Idle';
+
+  @override
+  String get readingTimerManualPause => 'Paused';
+
+  @override
+  String get readingTimerWaiting => 'Waiting for activity';
+
+  @override
+  String get readingTimerPause => 'Pause timer';
+
+  @override
+  String get readingTimerResume => 'Resume timer';
+
+  @override
+  String get readingStatsSavePending => 'Statistics pending';
+
+  @override
+  String get readingStatsOperationFailed =>
+      'Statistics operation failed. Try again.';
+
+  @override
+  String get readingStatsPolicy =>
+      'Reading input resumes timing. Idle timeout, backgrounding and panels pause it. Resume manual pauses explicitly. Page visits count after 3 seconds, including rereading. Text pages depend on layout.';
+
+  @override
+  String get readingIdleTimeout => 'Idle timeout';
+
+  @override
+  String readingIdleMinutes(int minutes) {
+    return '$minutes minutes';
+  }
+
+  @override
+  String readingStatsTotals(String duration, int pages) {
+    return 'Active time $duration · $pages page visits';
+  }
+
+  @override
+  String readingEstimatedRemaining(String duration) {
+    return 'Estimated remaining $duration (current page count)';
+  }
+
+  @override
+  String get readingEstimateUnavailable =>
+      'Remaining-time estimate needs at least 3 qualified page visits.';
+
+  @override
+  String get readingStatsEmpty => 'No reading records yet.';
+
+  @override
+  String get readingStatsClear => 'Clear all statistics';
+
+  @override
+  String get readingStatsClearConfirm =>
+      'Clear reading statistics and history for all books. Active sessions restart from zero.';
+
+  @override
+  String get readingStatsUnavailable => 'Statistics unavailable';
 }

@@ -62,6 +62,7 @@ List<BackupTable> backupTables(LocalDatabase db) => [
     StoredCollectionPublication.fromJson,
     ['collectionId', 'publicationId'],
   ),
+  _BackupTable(db.storedReadingSessions, StoredReadingSession.fromJson, ['id']),
 ];
 
 Map<String, List<Map<String, dynamic>>> validateBackupTables(
@@ -76,6 +77,12 @@ Map<String, List<Map<String, dynamic>>> validateBackupTables(
     throw const FormatException('Unsupported backup database version');
   }
   final input = Map<String, dynamic>.from(manifest['tables'] as Map);
+  if (manifest['schema'] < 11) {
+    if (input.containsKey('stored_reading_sessions')) {
+      throw const FormatException('Unexpected statistics in legacy backup');
+    }
+    input['stored_reading_sessions'] = <dynamic>[];
+  }
   if (input.length != definitions.length ||
       definitions.any((table) => !input.containsKey(table.name))) {
     throw const FormatException('Invalid backup tables');
@@ -131,6 +138,18 @@ Map<String, List<Map<String, dynamic>>> validateBackupTables(
       );
     }
   }
+  for (final row in normalized['stored_reading_sessions']!) {
+    if ((row['durationMs'] as int) < 0 ||
+        (row['pagesRead'] as int) < 0 ||
+        (row['generation'] as int) < 0 ||
+        (row['pageIndex'] != null && (row['pageIndex'] as int) < 0) ||
+        (row['pageCount'] != null &&
+            ((row['pageCount'] as int) < 1 ||
+                row['pageIndex'] == null ||
+                row['pageIndex'] >= row['pageCount']))) {
+      throw const FormatException('Invalid reading statistics');
+    }
+  }
   final sources = normalized['stored_library_sources']!
       .map((row) => row['id'])
       .toSet();
@@ -151,6 +170,7 @@ Map<String, List<Map<String, dynamic>>> validateBackupTables(
     'stored_reading_bookmarks',
     'stored_reading_annotations',
     'stored_collection_publications',
+    'stored_reading_sessions',
   ]) {
     for (final row in normalized[name]!) {
       if (!books.contains(row['publicationId'])) {

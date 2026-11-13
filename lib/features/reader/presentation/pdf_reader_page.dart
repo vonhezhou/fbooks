@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:io';
 import 'dart:math' as math;
 
+import 'package:fbooks/application/statistics/reading_timer.dart';
 import 'package:fbooks/features/reader/presentation/reader_assistance.dart';
 import 'package:fbooks/features/reader/presentation/reader_bookmarks_panel.dart';
 import 'package:fbooks/application/reader/book_text_search.dart';
@@ -126,6 +127,7 @@ class _PdfReaderPageState extends ConsumerState<PdfReaderPage>
       final currentZoomed = _viewer.currentZoom > _fittedZoom! * 1.01;
       if (currentZoomed != _zoomed) {
         setState(() => _zoomed = currentZoomed);
+        _reportStatisticsPage(_page);
       }
     });
   }
@@ -148,6 +150,7 @@ class _PdfReaderPageState extends ConsumerState<PdfReaderPage>
     final firstPage = (_page - 1) ~/ pageStep * pageStep + 1;
     final lastPage = math.min(firstPage + pageStep - 1, _pageCount);
     return ReaderAssistance(
+      publicationId: widget.publicationId,
       controlsVisible: _controlsVisible || _pageCount == 0,
       onResetZoom: _resetZoom,
       layoutIdentity: (
@@ -765,8 +768,30 @@ class _PdfReaderPageState extends ConsumerState<PdfReaderPage>
     }
   }
 
+  void _reportStatisticsPage(int page) {
+    if (!mounted || _pageCount == 0) return;
+    final preferences =
+        ref.read(pdfReadingPreferencesProvider).asData?.value ??
+        const PdfReadingPreferences();
+    final spread = preferences.doublePage && !_zoomed;
+    final first = spread ? (page - 1) ~/ 2 * 2 : page - 1;
+    final visiblePages = spread ? math.min(2, _pageCount - first) : 1;
+    ref
+        .read(readingStatisticsCoordinatorProvider)
+        .position(
+          widget.publicationId,
+          ReadingStatisticsPosition(
+            key: 'pdf:$first:$visiblePages',
+            pageIndex: first + visiblePages - 1,
+            pageCount: _pageCount,
+            visiblePages: visiblePages,
+          ),
+        );
+  }
+
   void _savePage(int? pageNumber) {
     if (pageNumber == null) return;
+    _reportStatisticsPage(pageNumber);
     if (mounted) setState(() => _page = pageNumber);
     _pendingSave?.cancel();
     _unsavedProgress = ReadingProgress(

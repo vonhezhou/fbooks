@@ -675,7 +675,7 @@
   "readerFontDefault": "出版物 / 系统默认",
   "dataManagement": "数据管理",
   "backupRestore": "备份与恢复",
-  "backupContents": "包含书库、进度、集合、书签、批注、阅读设置与字体。",
+  "backupContents": "包含书库、进度、集合、书签、批注、阅读统计、设置与字体。",
   "backupIncludeBooks": "打包可用的本地书籍文件",
   "backupMergePolicy": "恢复采用合并，冲突记录保留本机数据。安全存储的账号凭据需重新填写。",
   "backupExport": "导出到文件夹或系统分享",
@@ -745,5 +745,49 @@
   "readerShortcutConflict": "该按键已用于其他阅读动作，请选择其他按键。",
   "readerShortcutDisabled": "已禁用",
   "readerDisableShortcut": "禁用此按键",
-  "readerResetShortcuts": "恢复默认阅读按键"
+  "readerResetShortcuts": "恢复默认阅读按键",
+  "readingStatistics": "阅读统计",
+  "readingTimerPreparing": "等待正文",
+  "readingTimerCounting": "计时中",
+  "readingTimerIdle": "闲置暂停",
+  "readingTimerManualPause": "手动暂停",
+  "readingTimerWaiting": "等待阅读操作",
+  "readingTimerPause": "暂停计时",
+  "readingTimerResume": "继续计时",
+  "readingStatsSavePending": "统计待保存",
+  "readingStatsOperationFailed": "统计操作失败，请重试。",
+  "readingStatsPolicy": "阅读操作会恢复计时，闲置超时、后台和面板会暂停。手动暂停后需点继续。页面停留满3秒计入页次，重复阅读重新计入，文字页数随排版变化。",
+  "readingIdleTimeout": "闲置超时",
+  "readingIdleMinutes": "{minutes} 分钟",
+  "readingStatsTotals": "有效时长 {duration} · 阅读 {pages} 页次",
+  "readingEstimatedRemaining": "预计剩余约 {duration}（按当前页数估算）",
+  "readingEstimateUnavailable": "预计剩余时间需要至少 3 个有效页次。",
+  "readingStatsEmpty": "暂无阅读记录。",
+  "readingStatsClear": "清除全部统计",
+  "readingStatsClearConfirm": "清除所有书籍的阅读统计与历史，正在阅读的会话从零重新累计。",
+  "@readingIdleMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "@readingStatsTotals": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      },
+      "pages": {
+        "type": "int"
+      }
+    }
+  },
+  "@readingEstimatedRemaining": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "readingStatsUnavailable": "统计不可用，点此重试"
 }

@@ -1,6 +1,12 @@
 import 'dart:async';
 import 'dart:io';
 
+import 'package:fbooks/application/statistics/reading_statistics_clock.dart';
+import 'package:fbooks/application/statistics/reading_statistics_writer.dart';
+import 'package:fbooks/application/statistics/reading_statistics_coordinator.dart';
+import 'package:fbooks/domain/statistics/reading_statistics.dart';
+import 'package:fbooks/data/statistics/drift_reading_statistics_repository.dart';
+import 'package:fbooks/data/preferences/shared_preferences_reading_statistics_repository.dart';
 import 'package:fbooks/domain/reading/reader_assistance_preferences.dart';
 import 'package:fbooks/data/preferences/shared_preferences_reader_assistance_repository.dart';
 import 'package:fbooks/application/backup/library_backup.dart';
@@ -688,3 +694,43 @@ final readerAssistancePreferencesProvider =
     FutureProvider<ReaderAssistancePreferences>(
       (ref) => ref.watch(readerAssistanceRepositoryProvider).load(),
     );
+
+final readingStatisticsRepositoryProvider =
+    Provider<ReadingStatisticsRepository>(
+      (ref) =>
+          DriftReadingStatisticsRepository(ref.watch(localDatabaseProvider)),
+    );
+final readingStatisticsPreferencesRepositoryProvider =
+    Provider<ReadingStatisticsPreferencesRepository>(
+      (ref) => SharedPreferencesReadingStatisticsRepository(),
+    );
+final readingStatisticsPreferencesProvider =
+    FutureProvider<ReadingStatisticsPreferences>(
+      (ref) => ref.watch(readingStatisticsPreferencesRepositoryProvider).load(),
+    );
+final readingStatisticsCoordinatorProvider =
+    Provider<ReadingStatisticsCoordinator>(
+      (ref) => ReadingStatisticsCoordinator(),
+    );
+final readingSessionsProvider =
+    StreamProvider.autoDispose<List<ReadingSessionRecord>>(
+      (ref) => ref.watch(readingStatisticsRepositoryProvider).watchSessions(),
+    );
+
+final readingStatisticsWriterProvider = Provider<ReadingStatisticsWriter>((
+  ref,
+) {
+  final writer = ReadingStatisticsWriter(
+    ref.watch(readingStatisticsRepositoryProvider),
+  );
+  ref.onDispose(writer.close);
+  return writer;
+});
+
+final readingStatisticsClockProvider = Provider<ReadingStatisticsClock>(
+  (ref) => MonotonicReadingStatisticsClock(),
+);
+
+final readingStatisticsWriteErrorsProvider = StreamProvider.autoDispose<bool>(
+  (ref) => ref.watch(readingStatisticsWriterProvider).watchFailures(),
+);

@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:fbooks/features/reader/presentation/reader_statistics.dart';
 import 'package:fbooks/app/providers.dart';
 import 'package:fbooks/domain/reading/reader_assistance_preferences.dart';
 import 'package:fbooks/features/reader/presentation/reader_settings_surface.dart';
@@ -88,6 +89,7 @@ class ReaderAssistance extends ConsumerStatefulWidget {
     this.layoutIdentity,
     this.onResetZoom,
     this.controlsVisible = false,
+    this.publicationId,
   });
   final Widget child;
   final VoidCallback onPrevious;
@@ -97,6 +99,7 @@ class ReaderAssistance extends ConsumerStatefulWidget {
   final Object? layoutIdentity;
   final VoidCallback? onResetZoom;
   final bool controlsVisible;
+  final String? publicationId;
 
   static ReaderAssistanceState? of(BuildContext context) =>
       context.dependOnInheritedWidgetOfExactType<_AssistanceScope>()?.state;
@@ -186,8 +189,9 @@ class ReaderAssistanceState extends ConsumerState<ReaderAssistance>
         ((elapsed - previous).inMicroseconds / Duration.microsecondsPerSecond)
             .clamp(0.0, .1);
     try {
-      if (widget.scrollBy?.call(seconds * preferences.speed) ==
-          ReaderScrollResult.end) {
+      final outcome = widget.scrollBy?.call(seconds * preferences.speed);
+      if (outcome == ReaderScrollResult.moved) _notifyReadingActivity();
+      if (outcome == ReaderScrollResult.end) {
         pause();
       }
     } catch (_) {
@@ -196,6 +200,11 @@ class ReaderAssistanceState extends ConsumerState<ReaderAssistance>
         () => _error = AppLocalizations.of(context).readerAutoScrollFailed,
       );
     }
+  }
+
+  void _notifyReadingActivity() {
+    final id = widget.publicationId;
+    if (id != null) ref.read(readingStatisticsCoordinatorProvider).activity(id);
   }
 
   bool propagatePdfKey(LogicalKeyboardKey key) {
@@ -321,6 +330,7 @@ class ReaderAssistanceState extends ConsumerState<ReaderAssistance>
         (shortcut.control || shortcut.meta) &&
         widget.onResetZoom != null) {
       pause();
+      _notifyReadingActivity();
       widget.onResetZoom!();
       return KeyEventResult.handled;
     }
@@ -336,6 +346,7 @@ class ReaderAssistanceState extends ConsumerState<ReaderAssistance>
         command != ReaderCommand.next) {
       return KeyEventResult.handled;
     }
+    _notifyReadingActivity();
     switch (command) {
       case ReaderCommand.previous:
         pause();
@@ -366,7 +377,7 @@ class ReaderAssistanceState extends ConsumerState<ReaderAssistance>
   Widget build(BuildContext context) {
     ref.watch(readerAssistancePreferencesProvider);
     final value = preferences;
-    return _AssistanceScope(
+    final child = _AssistanceScope(
       state: this,
       child: Focus(
         focusNode: _focusNode,
@@ -520,6 +531,13 @@ class ReaderAssistanceState extends ConsumerState<ReaderAssistance>
         ),
       ),
     );
+    return widget.publicationId == null
+        ? child
+        : ReaderStatistics(
+            key: ValueKey('statistics-${widget.publicationId}'),
+            publicationId: widget.publicationId!,
+            child: child,
+          );
   }
 }
 

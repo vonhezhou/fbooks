@@ -1528,7 +1528,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get backupRestore => '备份与恢复';
 
   @override
-  String get backupContents => '包含书库、进度、集合、书签、批注、阅读设置与字体。';
+  String get backupContents => '包含书库、进度、集合、书签、批注、阅读统计、设置与字体。';
 
   @override
   String get backupIncludeBooks => '打包可用的本地书籍文件';
@@ -1644,4 +1644,71 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get readerResetShortcuts => '恢复默认阅读按键';
+
+  @override
+  String get readingStatistics => '阅读统计';
+
+  @override
+  String get readingTimerPreparing => '等待正文';
+
+  @override
+  String get readingTimerCounting => '计时中';
+
+  @override
+  String get readingTimerIdle => '闲置暂停';
+
+  @override
+  String get readingTimerManualPause => '手动暂停';
+
+  @override
+  String get readingTimerWaiting => '等待阅读操作';
+
+  @override
+  String get readingTimerPause => '暂停计时';
+
+  @override
+  String get readingTimerResume => '继续计时';
+
+  @override
+  String get readingStatsSavePending => '统计待保存';
+
+  @override
+  String get readingStatsOperationFailed => '统计操作失败，请重试。';
+
+  @override
+  String get readingStatsPolicy =>
+      '阅读操作会恢复计时，闲置超时、后台和面板会暂停。手动暂停后需点继续。页面停留满3秒计入页次，重复阅读重新计入，文字页数随排版变化。';
+
+  @override
+  String get readingIdleTimeout => '闲置超时';
+
+  @override
+  String readingIdleMinutes(int minutes) {
+    return '$minutes 分钟';
+  }
+
+  @override
+  String readingStatsTotals(String duration, int pages) {
+    return '有效时长 $duration · 阅读 $pages 页次';
+  }
+
+  @override
+  String readingEstimatedRemaining(String duration) {
+    return '预计剩余约 $duration（按当前页数估算）';
+  }
+
+  @override
+  String get readingEstimateUnavailable => '预计剩余时间需要至少 3 个有效页次。';
+
+  @override
+  String get readingStatsEmpty => '暂无阅读记录。';
+
+  @override
+  String get readingStatsClear => '清除全部统计';
+
+  @override
+  String get readingStatsClearConfirm => '清除所有书籍的阅读统计与历史，正在阅读的会话从零重新累计。';
+
+  @override
+  String get readingStatsUnavailable => '统计不可用，点此重试';
 }

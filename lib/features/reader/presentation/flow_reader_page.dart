@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:fbooks/application/statistics/reading_timer.dart';
 import 'package:fbooks/features/reader/presentation/reader_assistance.dart';
 import 'package:html/parser.dart' as html_parser;
 import 'package:html/dom.dart' as html_dom;
@@ -331,6 +332,25 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager>
         value.onPageSelected(pending!.page);
         return;
       }
+      final range = _bookmarkPosition?.textRange;
+      final bookPagination = _bookPagination(value);
+      final visiblePages =
+          widget.preferences.doublePage &&
+              widget.preferences.mode != TextReadingMode.scroll
+          ? math.min(2, value.pageCount - value.pageIndex)
+          : 1;
+      ref
+          .read(readingStatisticsCoordinatorProvider)
+          .position(
+            widget.publicationId,
+            ReadingStatisticsPosition(
+              key:
+                  'flow:${range?.chapterKey ?? index}:${range?.revision}:${value.pageIndex}',
+              pageIndex: bookPagination.pageIndex + visiblePages - 1,
+              pageCount: bookPagination.pageCount,
+              visiblePages: visiblePages,
+            ),
+          );
       final previous = _pagination.value;
       if (previous?.pageIndex != value.pageIndex ||
           previous?.pageCount != value.pageCount ||
@@ -425,6 +445,7 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager>
       chapterCount,
     );
     return ReaderAssistance(
+      publicationId: widget.publicationId,
       controlsVisible: _controlsVisible || chapterCount == 0,
       layoutIdentity: _layoutKey,
       onPrevious: () {
@@ -727,6 +748,9 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager>
         offset: fromEnd ? 1 << 31 : 0,
       );
     }
+    ref
+        .read(readingStatisticsCoordinatorProvider)
+        .unavailable(widget.publicationId);
     _linkRequest++;
     _bookmarkPosition = null;
     setState(() {

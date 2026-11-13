@@ -178,6 +178,44 @@ void main() {
     },
   );
 
+  test('statistics restore uses the target clear generation', () async {
+    await source.customStatement(
+      "INSERT INTO stored_reading_sessions VALUES ('stats','book',0,0,5,5000,1,0,10)",
+    );
+    await target.customStatement(
+      'INSERT INTO stored_reading_statistics_states VALUES (0,3)',
+    );
+    final plan = await importer.inspect(
+      await exporter.create(includeBooks: true),
+    );
+    await importer.restore(plan.id);
+    final record =
+        (await target.select(target.storedReadingSessions).get()).single;
+    expect(record.generation, 3);
+    expect(record.durationMs, 5000);
+    expect(record.pagesRead, 1);
+  });
+  test('schema 10 ZIP remains restorable after adding statistics', () async {
+    final uri = await exporter.create(includeBooks: true);
+    final archive = ZipDecoder().decodeBytes(
+      await File.fromUri(uri).readAsBytes(),
+    );
+    final header = archive.findFile('manifest.json')!;
+    final manifest =
+        jsonDecode(utf8.decode(header.content)) as Map<String, dynamic>;
+    manifest['schema'] = 10;
+    (manifest['tables'] as Map).remove('stored_reading_sessions');
+    archive.removeFile(header);
+    final bytes = utf8.encode(jsonEncode(manifest));
+    archive.addFile(ArchiveFile('manifest.json', bytes.length, bytes));
+    final legacy = await File('${directory.path}/legacy-v10.zip')
+        .writeAsBytes(ZipEncoder().encode(archive));
+    final plan = await importer.inspect(legacy.uri);
+    await importer.restore(plan.id);
+    expect(await target.select(target.storedPublications).get(), hasLength(1));
+    expect(await target.select(target.storedReadingSessions).get(), isEmpty);
+  });
+
   test(
     'metadata-only restore keeps repair hint and never reuses original file',
     () async {
@@ -352,6 +390,8 @@ void main() {
       final file = File('${directory.path}/v9.sqlite');
       final old = LocalDatabase.forTesting(NativeDatabase(file));
       await seed(old, book);
+      await old.customStatement('DROP TABLE stored_reading_sessions');
+      await old.customStatement('DROP TABLE stored_reading_statistics_states');
       await old.customStatement('DROP TABLE stored_backup_restores');
       await old.customStatement('PRAGMA user_version = 9');
       await old.close();
@@ -372,7 +412,7 @@ void main() {
         expect(
           (await migrated.customSelect('PRAGMA user_version').getSingle())
               .data['user_version'],
-          10,
+          11,
         );
       } finally {
         await migrated.close();

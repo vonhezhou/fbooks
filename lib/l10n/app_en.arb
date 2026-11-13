@@ -704,7 +704,7 @@
   "readerFontDefault": "Publication / system default",
   "dataManagement": "Data management",
   "backupRestore": "Backup and restore",
-  "backupContents": "Includes library metadata, progress, collections, bookmarks, annotations, reading settings and fonts.",
+  "backupContents": "Includes library metadata, progress, collections, bookmarks, annotations, reading statistics, settings and fonts.",
   "backupIncludeBooks": "Include available local book files",
   "backupMergePolicy": "Restores merge data and keep local records on conflicts. Credentials held in secure storage need to be entered again.",
   "backupExport": "Export to a folder or system share sheet",
@@ -774,5 +774,49 @@
   "readerShortcutConflict": "This key is assigned to another reading action. Choose another key.",
   "readerShortcutDisabled": "Disabled",
   "readerDisableShortcut": "Disable this key",
-  "readerResetShortcuts": "Reset reading keys"
+  "readerResetShortcuts": "Reset reading keys",
+  "readingStatistics": "Reading statistics",
+  "readingTimerPreparing": "Waiting for content",
+  "readingTimerCounting": "Timing",
+  "readingTimerIdle": "Idle",
+  "readingTimerManualPause": "Paused",
+  "readingTimerWaiting": "Waiting for activity",
+  "readingTimerPause": "Pause timer",
+  "readingTimerResume": "Resume timer",
+  "readingStatsSavePending": "Statistics pending",
+  "readingStatsOperationFailed": "Statistics operation failed. Try again.",
+  "readingStatsPolicy": "Reading input resumes timing. Idle timeout, backgrounding and panels pause it. Resume manual pauses explicitly. Page visits count after 3 seconds, including rereading. Text pages depend on layout.",
+  "readingIdleTimeout": "Idle timeout",
+  "readingIdleMinutes": "{minutes} minutes",
+  "readingStatsTotals": "Active time {duration} · {pages} page visits",
+  "readingEstimatedRemaining": "Estimated remaining {duration} (current page count)",
+  "readingEstimateUnavailable": "Remaining-time estimate needs at least 3 qualified page visits.",
+  "readingStatsEmpty": "No reading records yet.",
+  "readingStatsClear": "Clear all statistics",
+  "readingStatsClearConfirm": "Clear reading statistics and history for all books. Active sessions restart from zero.",
+  "@readingIdleMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "@readingStatsTotals": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      },
+      "pages": {
+        "type": "int"
+      }
+    }
+  },
+  "@readingEstimatedRemaining": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "readingStatsUnavailable": "Statistics unavailable"
 }

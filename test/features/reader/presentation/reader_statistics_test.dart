@@ -1,0 +1,296 @@
+import 'package:fbooks/app/providers.dart';
+import 'package:fbooks/application/statistics/reading_statistics_coordinator.dart';
+import 'package:fbooks/application/statistics/reading_timer.dart';
+import 'package:fbooks/domain/reading/reader_assistance_preferences.dart';
+import 'package:fbooks/features/reader/presentation/reader_assistance.dart';
+import 'package:fbooks/features/reader/presentation/reader_statistics.dart';
+import 'package:fbooks/l10n/app_localizations.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+import '../../../support/memory_reading_statistics.dart';
+
+void main() {
+  late MemoryReadingStatistics repository;
+  late MemoryReadingStatisticsPreferences preferences;
+  late TestReadingStatisticsClock clock;
+  late ReadingStatisticsCoordinator coordinator;
+  setUp(() {
+    repository = MemoryReadingStatistics();
+    preferences = MemoryReadingStatisticsPreferences();
+    clock = TestReadingStatisticsClock();
+    coordinator = ReadingStatisticsCoordinator();
+  });
+  tearDown(() => repository.close());
+  ReaderStatisticsState state(WidgetTester tester) =>
+      tester.state<ReaderStatisticsState>(find.byType(ReaderStatistics));
+  void position([int index = 0]) => coordinator.position(
+    'book',
+    ReadingStatisticsPosition(
+      key: 'page-$index',
+      pageIndex: index,
+      pageCount: 10,
+    ),
+  );
+  Future<void> pump(WidgetTester tester, {ScrollController? scroll}) async {
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          readingStatisticsRepositoryProvider.overrideWithValue(repository),
+          readingStatisticsPreferencesRepositoryProvider.overrideWithValue(
+            preferences,
+          ),
+          readingStatisticsClockProvider.overrideWithValue(clock),
+          readingStatisticsCoordinatorProvider.overrideWithValue(coordinator),
+          libraryPublicationsProvider.overrideWith((ref) => Stream.value([])),
+          readerAssistancePreferencesProvider.overrideWith(
+            (ref) async => const ReaderAssistancePreferences(),
+          ),
+        ],
+        child: MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: Builder(
+            builder: (context) => Scaffold(
+              body: TextButton(
+                onPressed: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => scroll != null
+                        ? ReaderAssistance(
+                            publicationId: 'book',
+                            onPrevious: () {},
+                            onNext: () {},
+                            scrollBy: (distance) {
+                              scroll.jumpTo(scroll.offset + distance);
+                              return ReaderScrollResult.moved;
+                            },
+                            child: SingleChildScrollView(
+                              controller: scroll,
+                              child: const SizedBox(height: 20000),
+                            ),
+                          )
+                        : const ReaderStatistics(
+                            publicationId: 'book',
+                            child: Scaffold(
+                              body: Center(child: Text('Content')),
+                            ),
+                          ),
+                  ),
+                ),
+                child: const Text('Open reader'),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.tap(find.text('Open reader'));
+    await tester.pumpAndSettle();
+    position();
+    await tester.pump(const Duration(seconds: 1));
+  }
+
+  Future<void> advance(WidgetTester tester, int seconds) async {
+    clock.advance(Duration(seconds: seconds));
+    await tester.pump(Duration(seconds: seconds));
+    await tester.pump();
+  }
+
+  testWidgets('visible timer, idle recovery and explicit manual resume', (
+    tester,
+  ) async {
+    await pump(tester);
+    await advance(tester, 5);
+    expect(find.text('Timing 00:05'), findsOneWidget);
+    await tester.tap(find.byKey(const Key('reading-timer-toggle')));
+    await tester.pump();
+    expect(state(tester).timer!.status, ReadingTimerStatus.manualPause);
+    await advance(tester, 400);
+    coordinator.activity('book');
+    await tester.pump(const Duration(seconds: 1));
+    expect(state(tester).record!.durationMs, 5000);
+    await tester.tap(find.byKey(const Key('reading-timer-toggle')));
+    await tester.pump();
+    await advance(tester, 5);
+    expect(state(tester).record!.durationMs, 10000);
+    await advance(tester, 400);
+    expect(state(tester).timer!.status, ReadingTimerStatus.idle);
+    final duration = state(tester).record!.durationMs;
+    coordinator.activity('book');
+    await advance(tester, 4);
+    expect(state(tester).record!.durationMs, duration + 4000);
+  });
+  testWidgets('moving auto scroll renews activity and preserves manual pause', (
+    tester,
+  ) async {
+    final scroll = ScrollController();
+    addTearDown(scroll.dispose);
+    await pump(tester, scroll: scroll);
+    final assistance = tester.state<ReaderAssistanceState>(
+      find.byType(ReaderAssistance),
+    );
+    assistance.toggleScroll();
+    await tester.pump();
+    for (var second = 0; second < 310; second++) {
+      await advance(tester, 1);
+    }
+    expect(scroll.offset, greaterThan(0));
+    expect(state(tester).timer!.status, ReadingTimerStatus.counting);
+    expect(state(tester).record!.durationMs, 310000);
+    state(tester).pause();
+    final offset = scroll.offset;
+    await advance(tester, 5);
+    expect(scroll.offset, greaterThan(offset));
+    expect(state(tester).record!.durationMs, 310000);
+    expect(state(tester).timer!.status, ReadingTimerStatus.manualPause);
+    assistance.pause();
+  });
+  testWidgets(
+    'background waits for input and failed saves retry after closing',
+    (tester) async {
+      await pump(tester);
+      await advance(tester, 4);
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+      await tester.pump();
+      await advance(tester, 200);
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+      await tester.pump();
+      expect(state(tester).timer!.status, ReadingTimerStatus.waiting);
+      expect(state(tester).record!.durationMs, 4000);
+      coordinator.activity('book');
+      await advance(tester, 4);
+      repository.failSave = true;
+      state(tester).pause();
+      await tester.pumpAndSettle();
+      await tester.pump(const Duration(seconds: 1));
+      expect(find.textContaining('Statistics pending'), findsOneWidget);
+      final container = ProviderScope.containerOf(
+        tester.element(find.byType(ReaderStatistics)),
+      );
+      final writer = container.read(readingStatisticsWriterProvider);
+      Navigator.of(tester.element(find.byType(ReaderStatistics))).pop();
+      await tester.pumpAndSettle();
+      // 页面关闭的最终快照仍交给应用级写入队列。
+      repository.failSave = false;
+      await writer.flush();
+      expect(repository.records.values.single.durationMs, 8000);
+    },
+  );
+  testWidgets('clear resets a live timer and preserves a manual pause', (
+    tester,
+  ) async {
+    await pump(tester);
+    await advance(tester, 5);
+    state(tester).pause();
+    await tester.pumpAndSettle();
+    final oldId = state(tester).record!.id;
+    await repository.clear();
+    await tester.pumpAndSettle();
+    expect(state(tester).record!.id, isNot(oldId));
+    expect(state(tester).record!.durationMs, 0);
+    expect(state(tester).timer!.status, ReadingTimerStatus.manualPause);
+    await advance(tester, 10);
+    expect(state(tester).record!.durationMs, 0);
+  });
+  testWidgets('failed timeout save keeps the committed choice and retries', (
+    tester,
+  ) async {
+    await pump(tester);
+    await advance(tester, 4);
+    await tester.tap(find.byKey(const Key('reading-timer-status')));
+    await tester.pumpAndSettle();
+    preferences.failSave = true;
+    await tester.tap(find.byKey(const Key('reading-idle-timeout')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('2 minutes').last);
+    await tester.pumpAndSettle();
+    expect(preferences.value.idleMinutes, 5);
+    expect(
+      tester
+          .widget<DropdownButton<int>>(
+            find.byKey(const Key('reading-idle-timeout')),
+          )
+          .value,
+      5,
+    );
+    expect(
+      find.text('Statistics operation failed. Try again.'),
+      findsOneWidget,
+    );
+    preferences.failSave = false;
+    await tester.tap(find.byKey(const Key('reading-idle-timeout')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('2 minutes').last);
+    await tester.pumpAndSettle();
+    expect(preferences.value.idleMinutes, 2);
+  });
+  testWidgets(
+    'unavailable preferences expose retry without preventing reading',
+    (tester) async {
+      preferences.failLoad = true;
+      await pump(tester);
+      expect(find.text('Content'), findsOneWidget);
+      expect(find.textContaining('Statistics unavailable'), findsOneWidget);
+      preferences.failLoad = false;
+      await tester.tap(find.byKey(const Key('reading-timer-status')));
+      await tester.pumpAndSettle();
+      await advance(tester, 4);
+      expect(state(tester).record!.durationMs, 4000);
+    },
+  );
+
+  testWidgets(
+    'clear confirmation supports cancellation and resets the active record',
+    (tester) async {
+      await pump(tester);
+      await advance(tester, 5);
+      final oldId = state(tester).record!.id;
+      await tester.tap(find.byKey(const Key('reading-timer-status')));
+      await tester.pumpAndSettle();
+      final clear = find.byKey(const Key('reading-statistics-clear'));
+      await tester.ensureVisible(clear);
+      await tester.tap(clear);
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Cancel'));
+      await tester.pumpAndSettle();
+      expect(repository.records.containsKey(oldId), true);
+      await tester.ensureVisible(clear);
+      await tester.tap(clear);
+      await tester.pumpAndSettle();
+      await tester.tap(
+        find.byKey(const Key('reading-statistics-clear-confirm')),
+      );
+      await tester.pumpAndSettle();
+      expect(repository.records, isEmpty);
+      expect(state(tester).record!.id, isNot(oldId));
+      expect(state(tester).record!.generation, 1);
+    },
+  );
+
+  for (final size in [
+    const Size(390, 760),
+    const Size(800, 1000),
+    const Size(1280, 820),
+  ]) {
+    testWidgets('status, configuration and history fit $size', (tester) async {
+      tester.view.physicalSize = size;
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      await pump(tester);
+      await advance(tester, 5);
+      await tester.tap(find.byKey(const Key('reading-timer-status')));
+      await tester.pumpAndSettle();
+      expect(state(tester).timer!.status, ReadingTimerStatus.waiting);
+      final dropdown = find.byKey(const Key('reading-idle-timeout'));
+      await tester.ensureVisible(dropdown);
+      await tester.tap(dropdown);
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('2 minutes').last);
+      await tester.pumpAndSettle();
+      expect(preferences.value.idleMinutes, 2);
+      expect(tester.takeException(), isNull);
+    });
+  }
+}

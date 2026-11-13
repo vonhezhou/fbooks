@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:io';
 import 'dart:ui' as ui;
 
+import 'package:fbooks/application/statistics/reading_timer.dart';
 import 'package:fbooks/features/reader/presentation/reader_assistance.dart';
 import 'package:fbooks/features/reader/presentation/reader_bookmarks_panel.dart';
 import 'package:fbooks/domain/reading/reader_display_preferences.dart';
@@ -84,6 +85,7 @@ class _ComicReaderPageState extends ConsumerState<ComicReaderPage> {
         session.hasError ||
         session.asData?.value.document.pages.isEmpty == true;
     return ReaderAssistance(
+      publicationId: widget.publicationId,
       controlsVisible: showControls,
       onResetZoom: () => _pageViewKey.currentState?._resetZoom(),
       layoutIdentity: (
@@ -596,6 +598,9 @@ class _ComicPageViewState extends ConsumerState<_ComicPageView>
   }) async {
     if (_changingChapter) return;
     _changingChapter = true;
+    ref
+        .read(readingStatisticsCoordinatorProvider)
+        .unavailable(widget.publicationId);
     try {
       await _flushProgress();
       if (!mounted) return;
@@ -664,6 +669,32 @@ class _ComicPageViewState extends ConsumerState<_ComicPageView>
     });
   }
 
+  void _reportStatisticsPage() {
+    final document = widget.session.document;
+    if (!mounted || !_hasRestoredPosition || document.pages.isEmpty) return;
+    if (_imageKeys[_currentPage]?.currentState?._readySent != true) {
+      ref
+          .read(readingStatisticsCoordinatorProvider)
+          .unavailable(widget.publicationId);
+      return;
+    }
+    final visiblePages = widget.preferences.usesDoublePage && _currentPage > 0
+        ? (document.pages.length - _currentPage).clamp(1, 2)
+        : 1;
+    ref
+        .read(readingStatisticsCoordinatorProvider)
+        .position(
+          widget.publicationId,
+          ReadingStatisticsPosition(
+            key:
+                'comic:${document.chapterId}:${document.revision}:$_currentPage',
+            pageIndex: _currentPage + visiblePages - 1,
+            pageCount: document.pages.length,
+            visiblePages: visiblePages,
+          ),
+        );
+  }
+
   void _savePosition(int pageIndex) {
     if (_changingChapter) return;
     _positionRecoveryFailed = false;
@@ -679,6 +710,7 @@ class _ComicPageViewState extends ConsumerState<_ComicPageView>
         _landingPage = null;
       }
     });
+    _reportStatisticsPage();
     final keep = <int>{};
     final viewer = _viewerIndexForPage(pageIndex);
     for (var i = viewer - 1; i <= viewer + 1; i++) {
@@ -863,6 +895,7 @@ class _ComicPageViewState extends ConsumerState<_ComicPageView>
     if (!visible.contains(page)) return;
     _readyPages.add(page);
     if (!visible.every(_readyPages.contains)) return;
+    _reportStatisticsPage();
     if (_landingImage != null) {
       setState(() {
         _landingImage?.dispose();
@@ -929,6 +962,7 @@ class _ComicPageViewState extends ConsumerState<_ComicPageView>
             () => GlobalKey<_ComicImageState>(),
           ),
           gap: widget.preferences.pageGap,
+          onReady: () => _onPageReady(index),
           onZoomChanged: (zoomed) => setState(() {
             if (zoomed) {
               _zoomedPages.add(index);
@@ -1315,6 +1349,7 @@ class _VerticalComicPage extends StatelessWidget {
     required this.imageKey,
     required this.gap,
     required this.onZoomChanged,
+    required this.onReady,
   });
 
   final ComicReaderSession session;
@@ -1322,6 +1357,7 @@ class _VerticalComicPage extends StatelessWidget {
   final GlobalKey<_ComicImageState> imageKey;
   final double gap;
   final ValueChanged<bool> onZoomChanged;
+  final VoidCallback onReady;
 
   @override
   Widget build(BuildContext context) => Padding(
@@ -1331,6 +1367,7 @@ class _VerticalComicPage extends StatelessWidget {
       session: session,
       pageIndex: pageIndex,
       fitWidth: true,
+      onReady: onReady,
       onZoomChanged: onZoomChanged,
     ),
   );

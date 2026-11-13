@@ -1,3 +1,4 @@
+import '../../../support/memory_reading_statistics.dart';
 import '../../../support/memory_reading_annotations.dart';
 
 import 'package:fbooks/domain/reading/reader_font.dart';
@@ -962,7 +963,13 @@ void main() {
           findsNothing,
         );
         final stage = find.byKey(const Key('text-reader-stage-gesture'));
-        expect(tester.getSize(stage), size);
+        expect(
+          tester.getSize(stage),
+          Size(
+            size.width,
+            tester.getTopLeft(find.byKey(const Key('reading-timer-bar'))).dy,
+          ),
+        );
         await tester.tapAt(tester.getCenter(stage));
         await tester.pump(kDoubleTapTimeout);
         await tester.pumpAndSettle();
@@ -974,7 +981,13 @@ void main() {
         await tester.pump(kDoubleTapTimeout);
         await tester.pumpAndSettle();
         expect(find.byTooltip('Reading settings').hitTestable(), findsNothing);
-        expect(tester.getSize(stage), size);
+        expect(
+          tester.getSize(stage),
+          Size(
+            size.width,
+            tester.getTopLeft(find.byKey(const Key('reading-timer-bar'))).dy,
+          ),
+        );
         expect(tester.takeException(), isNull);
       },
     );
@@ -1638,14 +1651,20 @@ void main() {
       );
       expect(footer.left, 0);
       expect(footer.right, 1200);
-      expect(footer.bottom, 820);
+      expect(
+        footer.bottom,
+        tester.getTopLeft(find.byKey(const Key('reading-timer-bar'))).dy,
+      );
       expect(
         find.byKey(const Key('text-reader-desktop-table-of-contents')),
         findsNothing,
       );
       expect(
         tester.getSize(find.byKey(const Key('text-reader-content'))),
-        const Size(1200, 820),
+        Size(
+          1200,
+          tester.getTopLeft(find.byKey(const Key('reading-timer-bar'))).dy,
+        ),
       );
       expect(find.byTooltip('Reading settings').hitTestable(), findsOneWidget);
       expect(tester.takeException(), isNull);
@@ -2122,6 +2141,14 @@ Widget _readerApp(
   TextReadingOverrideRepository? overrideRepository,
 }) => ProviderScope(
   overrides: [
+    readingStatisticsRepositoryProvider.overrideWith((ref) {
+      final repository = MemoryReadingStatistics();
+      ref.onDispose(repository.close);
+      return repository;
+    }),
+    readingStatisticsPreferencesRepositoryProvider.overrideWithValue(
+      MemoryReadingStatisticsPreferences(),
+    ),
     if (overrideRepository != null)
       textReadingOverrideRepositoryProvider.overrideWithValue(
         overrideRepository,

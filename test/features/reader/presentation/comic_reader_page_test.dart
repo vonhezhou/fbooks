@@ -1,3 +1,5 @@
+import '../../../support/memory_reading_statistics.dart';
+
 import 'dart:ui' as ui;
 import 'dart:async';
 import 'dart:convert';
@@ -817,7 +819,16 @@ void main() {
                 : 'comic-reader-compact-stage',
           ),
         );
-        expect(tester.getRect(stage), Offset.zero & size);
+        expect(
+          tester.getRect(stage),
+          Offset.zero &
+              Size(
+                size.width,
+                tester
+                    .getTopLeft(find.byKey(const Key('reading-timer-bar')))
+                    .dy,
+              ),
+        );
         expect(
           tester.getTopLeft(find.byKey(const Key('comic-reader-toolbar'))),
           Offset.zero,
@@ -1199,6 +1210,14 @@ Future<void> _pumpReader(
   await tester.pumpWidget(
     ProviderScope(
       overrides: [
+        readingStatisticsRepositoryProvider.overrideWith((ref) {
+          final repository = MemoryReadingStatistics();
+          ref.onDispose(repository.close);
+          return repository;
+        }),
+        readingStatisticsPreferencesRepositoryProvider.overrideWithValue(
+          MemoryReadingStatisticsPreferences(),
+        ),
         publicationRepositoryProvider.overrideWithValue(
           const _PublicationRepository(publication),
         ),

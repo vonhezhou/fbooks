@@ -2915,7 +2915,7 @@ abstract class AppLocalizations {
   /// No description provided for @backupContents.
   ///
   /// In en, this message translates to:
-  /// **'Includes library metadata, progress, collections, bookmarks, annotations, reading settings and fonts.'**
+  /// **'Includes library metadata, progress, collections, bookmarks, annotations, reading statistics, settings and fonts.'**
   String get backupContents;
 
   /// No description provided for @backupIncludeBooks.
@@ -3127,6 +3127,126 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Reset reading keys'**
   String get readerResetShortcuts;
+
+  /// No description provided for @readingStatistics.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading statistics'**
+  String get readingStatistics;
+
+  /// No description provided for @readingTimerPreparing.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for content'**
+  String get readingTimerPreparing;
+
+  /// No description provided for @readingTimerCounting.
+  ///
+  /// In en, this message translates to:
+  /// **'Timing'**
+  String get readingTimerCounting;
+
+  /// No description provided for @readingTimerIdle.
+  ///
+  /// In en, this message translates to:
+  /// **'Idle'**
+  String get readingTimerIdle;
+
+  /// No description provided for @readingTimerManualPause.
+  ///
+  /// In en, this message translates to:
+  /// **'Paused'**
+  String get readingTimerManualPause;
+
+  /// No description provided for @readingTimerWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for activity'**
+  String get readingTimerWaiting;
+
+  /// No description provided for @readingTimerPause.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause timer'**
+  String get readingTimerPause;
+
+  /// No description provided for @readingTimerResume.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume timer'**
+  String get readingTimerResume;
+
+  /// No description provided for @readingStatsSavePending.
+  ///
+  /// In en, this message translates to:
+  /// **'Statistics pending'**
+  String get readingStatsSavePending;
+
+  /// No description provided for @readingStatsOperationFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Statistics operation failed. Try again.'**
+  String get readingStatsOperationFailed;
+
+  /// No description provided for @readingStatsPolicy.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading input resumes timing. Idle timeout, backgrounding and panels pause it. Resume manual pauses explicitly. Page visits count after 3 seconds, including rereading. Text pages depend on layout.'**
+  String get readingStatsPolicy;
+
+  /// No description provided for @readingIdleTimeout.
+  ///
+  /// In en, this message translates to:
+  /// **'Idle timeout'**
+  String get readingIdleTimeout;
+
+  /// No description provided for @readingIdleMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} minutes'**
+  String readingIdleMinutes(int minutes);
+
+  /// No description provided for @readingStatsTotals.
+  ///
+  /// In en, this message translates to:
+  /// **'Active time {duration} · {pages} page visits'**
+  String readingStatsTotals(String duration, int pages);
+
+  /// No description provided for @readingEstimatedRemaining.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated remaining {duration} (current page count)'**
+  String readingEstimatedRemaining(String duration);
+
+  /// No description provided for @readingEstimateUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Remaining-time estimate needs at least 3 qualified page visits.'**
+  String get readingEstimateUnavailable;
+
+  /// No description provided for @readingStatsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No reading records yet.'**
+  String get readingStatsEmpty;
+
+  /// No description provided for @readingStatsClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear all statistics'**
+  String get readingStatsClear;
+
+  /// No description provided for @readingStatsClearConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear reading statistics and history for all books. Active sessions restart from zero.'**
+  String get readingStatsClearConfirm;
+
+  /// No description provided for @readingStatsUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Statistics unavailable'**
+  String get readingStatsUnavailable;
 }
 
 class _AppLocalizationsDelegate

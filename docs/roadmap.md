@@ -253,7 +253,7 @@ complete.
 
 ## Local backup and restore
 
-- [x] Versioned ZIP v1 covers eight library tables, permitted settings, fonts
+- [x] Versioned ZIP v1 covers nine library tables, permitted settings, fonts
   and covers, with optional local book files. Validate checksums, references
   and settings before a confirmed merge. Keep local records on conflicts and
   remap conflicting source identities consistently across repeated restores.
@@ -291,6 +291,27 @@ complete.
   also used Cocoa injection.
 - [ ] Mobile touch and device-key acceptance remain pending. Operating-system
   owned volume keys need platform-specific follow-up.
+
+## Reading statistics
+
+- [x] CBZ/TXT/EPUB/PDF share continuous active-time accounting with a default
+  five-minute configurable idle timeout and a visible timer state. User input
+  resumes idle timing; manual pause requires explicit resume. Closing settles
+  the current session. Background, panels and loading suspend counting.
+- [x] Settings show history, totals and per-book approximate remaining time.
+  Page visits qualify after three seconds; spreads count visible pages. Text
+  page counts follow the current layout. Schema 10→11 explicitly adds sessions
+  and a local clear generation. Checkpoints retry after the reader closes;
+  clearing rejects delayed writes. Backups include statistics and preferences,
+  remap the clear generation and accept older schema 9/10 ZIP v1 backups.
+- [x] macOS isolated acceptance covered four readers, real SQLite failures and
+  retry after closing, a new process, idle boundaries and clear generations.
+  Final status bars and statistics panels were checked at 390/800/1280 widths.
+  Idle boundary checks use a controlled monotonic clock; final layout checks
+  also inject foreground lifecycle state. Auto-scroll activity and manual
+  pause are covered by a repeatable widget regression beyond five minutes.
+  On 2026-11-13, analysis and all 816 tests passed; macOS Release built.
+- [ ] Android/iOS physical-device lifecycle and touch acceptance remain pending.
 
 ## Next: shared reflowable reading core
 

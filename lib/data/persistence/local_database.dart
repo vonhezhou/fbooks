@@ -113,6 +113,27 @@ class StoredBackupRestores extends Table {
   Set<Column<Object>> get primaryKey => {id};
 }
 
+class StoredReadingSessions extends Table {
+  TextColumn get id => text()();
+  TextColumn get publicationId => text().references(StoredPublications, #id)();
+  IntColumn get generation => integer()();
+  DateTimeColumn get startedAt => dateTime()();
+  DateTimeColumn get updatedAt => dateTime()();
+  IntColumn get durationMs => integer()();
+  IntColumn get pagesRead => integer()();
+  IntColumn get pageIndex => integer().nullable()();
+  IntColumn get pageCount => integer().nullable()();
+  @override
+  Set<Column<Object>> get primaryKey => {id};
+}
+
+class StoredReadingStatisticsStates extends Table {
+  IntColumn get id => integer()();
+  IntColumn get generation => integer()();
+  @override
+  Set<Column<Object>> get primaryKey => {id};
+}
+
 @DriftDatabase(
   tables: [
     StoredLibrarySources,
@@ -124,6 +145,8 @@ class StoredBackupRestores extends Table {
     StoredBookCollections,
     StoredCollectionPublications,
     StoredBackupRestores,
+    StoredReadingSessions,
+    StoredReadingStatisticsStates,
   ],
 )
 class LocalDatabase extends _$LocalDatabase {
@@ -132,13 +155,13 @@ class LocalDatabase extends _$LocalDatabase {
   LocalDatabase.forTesting(super.executor);
 
   @override
-  int get schemaVersion => 10;
+  int get schemaVersion => 11;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
     onCreate: (migrator) => migrator.createAll(),
     onUpgrade: (migrator, from, to) async {
-      if (from < 1 || from > 9) {
+      if (from < 1 || from > 10) {
         throw StateError('Unsupported database migration: $from -> $to.');
       }
       if (from == 1) {
@@ -186,6 +209,10 @@ class LocalDatabase extends _$LocalDatabase {
       }
       if (from <= 9) {
         await migrator.createTable(storedBackupRestores);
+      }
+      if (from <= 10) {
+        await migrator.createTable(storedReadingSessions);
+        await migrator.createTable(storedReadingStatisticsStates);
       }
     },
     beforeOpen: (details) async {

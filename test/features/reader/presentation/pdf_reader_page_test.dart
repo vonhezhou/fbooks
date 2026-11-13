@@ -1,3 +1,5 @@
+import '../../../support/memory_reading_statistics.dart';
+
 import 'dart:async';
 import 'dart:io';
 
@@ -388,6 +390,14 @@ Widget _app(
   _ProgressRepository? progressRepository,
 }) => ProviderScope(
   overrides: [
+    readingStatisticsRepositoryProvider.overrideWith((ref) {
+      final repository = MemoryReadingStatistics();
+      ref.onDispose(repository.close);
+      return repository;
+    }),
+    readingStatisticsPreferencesRepositoryProvider.overrideWithValue(
+      MemoryReadingStatisticsPreferences(),
+    ),
     publicationRepositoryProvider.overrideWithValue(repository),
     pdfReadingPreferencesRepositoryProvider.overrideWithValue(
       preferences ?? _PdfPreferencesRepository(),

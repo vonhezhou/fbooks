@@ -3880,6 +3880,794 @@ class StoredBackupRestoresCompanion
   }
 }
 
+class $StoredReadingSessionsTable extends StoredReadingSessions
+    with TableInfo<$StoredReadingSessionsTable, StoredReadingSession> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $StoredReadingSessionsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _publicationIdMeta = const VerificationMeta(
+    'publicationId',
+  );
+  @override
+  late final GeneratedColumn<String> publicationId = GeneratedColumn<String>(
+    'publication_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _generationMeta = const VerificationMeta(
+    'generation',
+  );
+  @override
+  late final GeneratedColumn<int> generation = GeneratedColumn<int>(
+    'generation',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _startedAtMeta = const VerificationMeta(
+    'startedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> startedAt = GeneratedColumn<DateTime>(
+    'started_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _durationMsMeta = const VerificationMeta(
+    'durationMs',
+  );
+  @override
+  late final GeneratedColumn<int> durationMs = GeneratedColumn<int>(
+    'duration_ms',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _pagesReadMeta = const VerificationMeta(
+    'pagesRead',
+  );
+  @override
+  late final GeneratedColumn<int> pagesRead = GeneratedColumn<int>(
+    'pages_read',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _pageIndexMeta = const VerificationMeta(
+    'pageIndex',
+  );
+  @override
+  late final GeneratedColumn<int> pageIndex = GeneratedColumn<int>(
+    'page_index',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _pageCountMeta = const VerificationMeta(
+    'pageCount',
+  );
+  @override
+  late final GeneratedColumn<int> pageCount = GeneratedColumn<int>(
+    'page_count',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    publicationId,
+    generation,
+    startedAt,
+    updatedAt,
+    durationMs,
+    pagesRead,
+    pageIndex,
+    pageCount,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'stored_reading_sessions';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<StoredReadingSession> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('publication_id')) {
+      context.handle(
+        _publicationIdMeta,
+        publicationId.isAcceptableOrUnknown(
+          data['publication_id']!,
+          _publicationIdMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_publicationIdMeta);
+    }
+    if (data.containsKey('generation')) {
+      context.handle(
+        _generationMeta,
+        generation.isAcceptableOrUnknown(data['generation']!, _generationMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_generationMeta);
+    }
+    if (data.containsKey('started_at')) {
+      context.handle(
+        _startedAtMeta,
+        startedAt.isAcceptableOrUnknown(data['started_at']!, _startedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_startedAtMeta);
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_updatedAtMeta);
+    }
+    if (data.containsKey('duration_ms')) {
+      context.handle(
+        _durationMsMeta,
+        durationMs.isAcceptableOrUnknown(data['duration_ms']!, _durationMsMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_durationMsMeta);
+    }
+    if (data.containsKey('pages_read')) {
+      context.handle(
+        _pagesReadMeta,
+        pagesRead.isAcceptableOrUnknown(data['pages_read']!, _pagesReadMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_pagesReadMeta);
+    }
+    if (data.containsKey('page_index')) {
+      context.handle(
+        _pageIndexMeta,
+        pageIndex.isAcceptableOrUnknown(data['page_index']!, _pageIndexMeta),
+      );
+    }
+    if (data.containsKey('page_count')) {
+      context.handle(
+        _pageCountMeta,
+        pageCount.isAcceptableOrUnknown(data['page_count']!, _pageCountMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  StoredReadingSession map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return StoredReadingSession(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      publicationId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}publication_id'],
+      )!,
+      generation: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}generation'],
+      )!,
+      startedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}started_at'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}updated_at'],
+      )!,
+      durationMs: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}duration_ms'],
+      )!,
+      pagesRead: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}pages_read'],
+      )!,
+      pageIndex: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}page_index'],
+      ),
+      pageCount: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}page_count'],
+      ),
+    );
+  }
+
+  @override
+  $StoredReadingSessionsTable createAlias(String alias) {
+    return $StoredReadingSessionsTable(attachedDatabase, alias);
+  }
+}
+
+class StoredReadingSession extends DataClass
+    implements Insertable<StoredReadingSession> {
+  final String id;
+  final String publicationId;
+  final int generation;
+  final DateTime startedAt;
+  final DateTime updatedAt;
+  final int durationMs;
+  final int pagesRead;
+  final int? pageIndex;
+  final int? pageCount;
+  const StoredReadingSession({
+    required this.id,
+    required this.publicationId,
+    required this.generation,
+    required this.startedAt,
+    required this.updatedAt,
+    required this.durationMs,
+    required this.pagesRead,
+    this.pageIndex,
+    this.pageCount,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['publication_id'] = Variable<String>(publicationId);
+    map['generation'] = Variable<int>(generation);
+    map['started_at'] = Variable<DateTime>(startedAt);
+    map['updated_at'] = Variable<DateTime>(updatedAt);
+    map['duration_ms'] = Variable<int>(durationMs);
+    map['pages_read'] = Variable<int>(pagesRead);
+    if (!nullToAbsent || pageIndex != null) {
+      map['page_index'] = Variable<int>(pageIndex);
+    }
+    if (!nullToAbsent || pageCount != null) {
+      map['page_count'] = Variable<int>(pageCount);
+    }
+    return map;
+  }
+
+  StoredReadingSessionsCompanion toCompanion(bool nullToAbsent) {
+    return StoredReadingSessionsCompanion(
+      id: Value(id),
+      publicationId: Value(publicationId),
+      generation: Value(generation),
+      startedAt: Value(startedAt),
+      updatedAt: Value(updatedAt),
+      durationMs: Value(durationMs),
+      pagesRead: Value(pagesRead),
+      pageIndex: pageIndex == null && nullToAbsent
+          ? const Value.absent()
+          : Value(pageIndex),
+      pageCount: pageCount == null && nullToAbsent
+          ? const Value.absent()
+          : Value(pageCount),
+    );
+  }
+
+  factory StoredReadingSession.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return StoredReadingSession(
+      id: serializer.fromJson<String>(json['id']),
+      publicationId: serializer.fromJson<String>(json['publicationId']),
+      generation: serializer.fromJson<int>(json['generation']),
+      startedAt: serializer.fromJson<DateTime>(json['startedAt']),
+      updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
+      durationMs: serializer.fromJson<int>(json['durationMs']),
+      pagesRead: serializer.fromJson<int>(json['pagesRead']),
+      pageIndex: serializer.fromJson<int?>(json['pageIndex']),
+      pageCount: serializer.fromJson<int?>(json['pageCount']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'publicationId': serializer.toJson<String>(publicationId),
+      'generation': serializer.toJson<int>(generation),
+      'startedAt': serializer.toJson<DateTime>(startedAt),
+      'updatedAt': serializer.toJson<DateTime>(updatedAt),
+      'durationMs': serializer.toJson<int>(durationMs),
+      'pagesRead': serializer.toJson<int>(pagesRead),
+      'pageIndex': serializer.toJson<int?>(pageIndex),
+      'pageCount': serializer.toJson<int?>(pageCount),
+    };
+  }
+
+  StoredReadingSession copyWith({
+    String? id,
+    String? publicationId,
+    int? generation,
+    DateTime? startedAt,
+    DateTime? updatedAt,
+    int? durationMs,
+    int? pagesRead,
+    Value<int?> pageIndex = const Value.absent(),
+    Value<int?> pageCount = const Value.absent(),
+  }) => StoredReadingSession(
+    id: id ?? this.id,
+    publicationId: publicationId ?? this.publicationId,
+    generation: generation ?? this.generation,
+    startedAt: startedAt ?? this.startedAt,
+    updatedAt: updatedAt ?? this.updatedAt,
+    durationMs: durationMs ?? this.durationMs,
+    pagesRead: pagesRead ?? this.pagesRead,
+    pageIndex: pageIndex.present ? pageIndex.value : this.pageIndex,
+    pageCount: pageCount.present ? pageCount.value : this.pageCount,
+  );
+  StoredReadingSession copyWithCompanion(StoredReadingSessionsCompanion data) {
+    return StoredReadingSession(
+      id: data.id.present ? data.id.value : this.id,
+      publicationId: data.publicationId.present
+          ? data.publicationId.value
+          : this.publicationId,
+      generation: data.generation.present
+          ? data.generation.value
+          : this.generation,
+      startedAt: data.startedAt.present ? data.startedAt.value : this.startedAt,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+      durationMs: data.durationMs.present
+          ? data.durationMs.value
+          : this.durationMs,
+      pagesRead: data.pagesRead.present ? data.pagesRead.value : this.pagesRead,
+      pageIndex: data.pageIndex.present ? data.pageIndex.value : this.pageIndex,
+      pageCount: data.pageCount.present ? data.pageCount.value : this.pageCount,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('StoredReadingSession(')
+          ..write('id: $id, ')
+          ..write('publicationId: $publicationId, ')
+          ..write('generation: $generation, ')
+          ..write('startedAt: $startedAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('durationMs: $durationMs, ')
+          ..write('pagesRead: $pagesRead, ')
+          ..write('pageIndex: $pageIndex, ')
+          ..write('pageCount: $pageCount')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    publicationId,
+    generation,
+    startedAt,
+    updatedAt,
+    durationMs,
+    pagesRead,
+    pageIndex,
+    pageCount,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is StoredReadingSession &&
+          other.id == this.id &&
+          other.publicationId == this.publicationId &&
+          other.generation == this.generation &&
+          other.startedAt == this.startedAt &&
+          other.updatedAt == this.updatedAt &&
+          other.durationMs == this.durationMs &&
+          other.pagesRead == this.pagesRead &&
+          other.pageIndex == this.pageIndex &&
+          other.pageCount == this.pageCount);
+}
+
+class StoredReadingSessionsCompanion
+    extends UpdateCompanion<StoredReadingSession> {
+  final Value<String> id;
+  final Value<String> publicationId;
+  final Value<int> generation;
+  final Value<DateTime> startedAt;
+  final Value<DateTime> updatedAt;
+  final Value<int> durationMs;
+  final Value<int> pagesRead;
+  final Value<int?> pageIndex;
+  final Value<int?> pageCount;
+  final Value<int> rowid;
+  const StoredReadingSessionsCompanion({
+    this.id = const Value.absent(),
+    this.publicationId = const Value.absent(),
+    this.generation = const Value.absent(),
+    this.startedAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.durationMs = const Value.absent(),
+    this.pagesRead = const Value.absent(),
+    this.pageIndex = const Value.absent(),
+    this.pageCount = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  StoredReadingSessionsCompanion.insert({
+    required String id,
+    required String publicationId,
+    required int generation,
+    required DateTime startedAt,
+    required DateTime updatedAt,
+    required int durationMs,
+    required int pagesRead,
+    this.pageIndex = const Value.absent(),
+    this.pageCount = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       publicationId = Value(publicationId),
+       generation = Value(generation),
+       startedAt = Value(startedAt),
+       updatedAt = Value(updatedAt),
+       durationMs = Value(durationMs),
+       pagesRead = Value(pagesRead);
+  static Insertable<StoredReadingSession> custom({
+    Expression<String>? id,
+    Expression<String>? publicationId,
+    Expression<int>? generation,
+    Expression<DateTime>? startedAt,
+    Expression<DateTime>? updatedAt,
+    Expression<int>? durationMs,
+    Expression<int>? pagesRead,
+    Expression<int>? pageIndex,
+    Expression<int>? pageCount,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (publicationId != null) 'publication_id': publicationId,
+      if (generation != null) 'generation': generation,
+      if (startedAt != null) 'started_at': startedAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (durationMs != null) 'duration_ms': durationMs,
+      if (pagesRead != null) 'pages_read': pagesRead,
+      if (pageIndex != null) 'page_index': pageIndex,
+      if (pageCount != null) 'page_count': pageCount,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  StoredReadingSessionsCompanion copyWith({
+    Value<String>? id,
+    Value<String>? publicationId,
+    Value<int>? generation,
+    Value<DateTime>? startedAt,
+    Value<DateTime>? updatedAt,
+    Value<int>? durationMs,
+    Value<int>? pagesRead,
+    Value<int?>? pageIndex,
+    Value<int?>? pageCount,
+    Value<int>? rowid,
+  }) {
+    return StoredReadingSessionsCompanion(
+      id: id ?? this.id,
+      publicationId: publicationId ?? this.publicationId,
+      generation: generation ?? this.generation,
+      startedAt: startedAt ?? this.startedAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+      durationMs: durationMs ?? this.durationMs,
+      pagesRead: pagesRead ?? this.pagesRead,
+      pageIndex: pageIndex ?? this.pageIndex,
+      pageCount: pageCount ?? this.pageCount,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (publicationId.present) {
+      map['publication_id'] = Variable<String>(publicationId.value);
+    }
+    if (generation.present) {
+      map['generation'] = Variable<int>(generation.value);
+    }
+    if (startedAt.present) {
+      map['started_at'] = Variable<DateTime>(startedAt.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<DateTime>(updatedAt.value);
+    }
+    if (durationMs.present) {
+      map['duration_ms'] = Variable<int>(durationMs.value);
+    }
+    if (pagesRead.present) {
+      map['pages_read'] = Variable<int>(pagesRead.value);
+    }
+    if (pageIndex.present) {
+      map['page_index'] = Variable<int>(pageIndex.value);
+    }
+    if (pageCount.present) {
+      map['page_count'] = Variable<int>(pageCount.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('StoredReadingSessionsCompanion(')
+          ..write('id: $id, ')
+          ..write('publicationId: $publicationId, ')
+          ..write('generation: $generation, ')
+          ..write('startedAt: $startedAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('durationMs: $durationMs, ')
+          ..write('pagesRead: $pagesRead, ')
+          ..write('pageIndex: $pageIndex, ')
+          ..write('pageCount: $pageCount, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $StoredReadingStatisticsStatesTable extends StoredReadingStatisticsStates
+    with
+        TableInfo<
+          $StoredReadingStatisticsStatesTable,
+          StoredReadingStatisticsState
+        > {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $StoredReadingStatisticsStatesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _generationMeta = const VerificationMeta(
+    'generation',
+  );
+  @override
+  late final GeneratedColumn<int> generation = GeneratedColumn<int>(
+    'generation',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [id, generation];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'stored_reading_statistics_states';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<StoredReadingStatisticsState> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('generation')) {
+      context.handle(
+        _generationMeta,
+        generation.isAcceptableOrUnknown(data['generation']!, _generationMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_generationMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  StoredReadingStatisticsState map(
+    Map<String, dynamic> data, {
+    String? tablePrefix,
+  }) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return StoredReadingStatisticsState(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      generation: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}generation'],
+      )!,
+    );
+  }
+
+  @override
+  $StoredReadingStatisticsStatesTable createAlias(String alias) {
+    return $StoredReadingStatisticsStatesTable(attachedDatabase, alias);
+  }
+}
+
+class StoredReadingStatisticsState extends DataClass
+    implements Insertable<StoredReadingStatisticsState> {
+  final int id;
+  final int generation;
+  const StoredReadingStatisticsState({
+    required this.id,
+    required this.generation,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['generation'] = Variable<int>(generation);
+    return map;
+  }
+
+  StoredReadingStatisticsStatesCompanion toCompanion(bool nullToAbsent) {
+    return StoredReadingStatisticsStatesCompanion(
+      id: Value(id),
+      generation: Value(generation),
+    );
+  }
+
+  factory StoredReadingStatisticsState.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return StoredReadingStatisticsState(
+      id: serializer.fromJson<int>(json['id']),
+      generation: serializer.fromJson<int>(json['generation']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'generation': serializer.toJson<int>(generation),
+    };
+  }
+
+  StoredReadingStatisticsState copyWith({int? id, int? generation}) =>
+      StoredReadingStatisticsState(
+        id: id ?? this.id,
+        generation: generation ?? this.generation,
+      );
+  StoredReadingStatisticsState copyWithCompanion(
+    StoredReadingStatisticsStatesCompanion data,
+  ) {
+    return StoredReadingStatisticsState(
+      id: data.id.present ? data.id.value : this.id,
+      generation: data.generation.present
+          ? data.generation.value
+          : this.generation,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('StoredReadingStatisticsState(')
+          ..write('id: $id, ')
+          ..write('generation: $generation')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, generation);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is StoredReadingStatisticsState &&
+          other.id == this.id &&
+          other.generation == this.generation);
+}
+
+class StoredReadingStatisticsStatesCompanion
+    extends UpdateCompanion<StoredReadingStatisticsState> {
+  final Value<int> id;
+  final Value<int> generation;
+  const StoredReadingStatisticsStatesCompanion({
+    this.id = const Value.absent(),
+    this.generation = const Value.absent(),
+  });
+  StoredReadingStatisticsStatesCompanion.insert({
+    this.id = const Value.absent(),
+    required int generation,
+  }) : generation = Value(generation);
+  static Insertable<StoredReadingStatisticsState> custom({
+    Expression<int>? id,
+    Expression<int>? generation,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (generation != null) 'generation': generation,
+    });
+  }
+
+  StoredReadingStatisticsStatesCompanion copyWith({
+    Value<int>? id,
+    Value<int>? generation,
+  }) {
+    return StoredReadingStatisticsStatesCompanion(
+      id: id ?? this.id,
+      generation: generation ?? this.generation,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (generation.present) {
+      map['generation'] = Variable<int>(generation.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('StoredReadingStatisticsStatesCompanion(')
+          ..write('id: $id, ')
+          ..write('generation: $generation')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$LocalDatabase extends GeneratedDatabase {
   _$LocalDatabase(QueryExecutor e) : super(e);
   $LocalDatabaseManager get managers => $LocalDatabaseManager(this);
@@ -3901,6 +4689,10 @@ abstract class _$LocalDatabase extends GeneratedDatabase {
       $StoredCollectionPublicationsTable(this);
   late final $StoredBackupRestoresTable storedBackupRestores =
       $StoredBackupRestoresTable(this);
+  late final $StoredReadingSessionsTable storedReadingSessions =
+      $StoredReadingSessionsTable(this);
+  late final $StoredReadingStatisticsStatesTable storedReadingStatisticsStates =
+      $StoredReadingStatisticsStatesTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -3915,6 +4707,8 @@ abstract class _$LocalDatabase extends GeneratedDatabase {
     storedBookCollections,
     storedCollectionPublications,
     storedBackupRestores,
+    storedReadingSessions,
+    storedReadingStatisticsStates,
   ];
 }
 
@@ -6103,6 +6897,465 @@ typedef $$StoredBackupRestoresTableProcessedTableManager =
       StoredBackupRestore,
       PrefetchHooks Function()
     >;
+typedef $$StoredReadingSessionsTableCreateCompanionBuilder =
+    StoredReadingSessionsCompanion Function({
+      required String id,
+      required String publicationId,
+      required int generation,
+      required DateTime startedAt,
+      required DateTime updatedAt,
+      required int durationMs,
+      required int pagesRead,
+      Value<int?> pageIndex,
+      Value<int?> pageCount,
+      Value<int> rowid,
+    });
+typedef $$StoredReadingSessionsTableUpdateCompanionBuilder =
+    StoredReadingSessionsCompanion Function({
+      Value<String> id,
+      Value<String> publicationId,
+      Value<int> generation,
+      Value<DateTime> startedAt,
+      Value<DateTime> updatedAt,
+      Value<int> durationMs,
+      Value<int> pagesRead,
+      Value<int?> pageIndex,
+      Value<int?> pageCount,
+      Value<int> rowid,
+    });
+
+class $$StoredReadingSessionsTableFilterComposer
+    extends Composer<_$LocalDatabase, $StoredReadingSessionsTable> {
+  $$StoredReadingSessionsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get publicationId => $composableBuilder(
+    column: $table.publicationId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get generation => $composableBuilder(
+    column: $table.generation,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get startedAt => $composableBuilder(
+    column: $table.startedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get durationMs => $composableBuilder(
+    column: $table.durationMs,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get pagesRead => $composableBuilder(
+    column: $table.pagesRead,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get pageIndex => $composableBuilder(
+    column: $table.pageIndex,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get pageCount => $composableBuilder(
+    column: $table.pageCount,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$StoredReadingSessionsTableOrderingComposer
+    extends Composer<_$LocalDatabase, $StoredReadingSessionsTable> {
+  $$StoredReadingSessionsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get publicationId => $composableBuilder(
+    column: $table.publicationId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get generation => $composableBuilder(
+    column: $table.generation,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get startedAt => $composableBuilder(
+    column: $table.startedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get durationMs => $composableBuilder(
+    column: $table.durationMs,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get pagesRead => $composableBuilder(
+    column: $table.pagesRead,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get pageIndex => $composableBuilder(
+    column: $table.pageIndex,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get pageCount => $composableBuilder(
+    column: $table.pageCount,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$StoredReadingSessionsTableAnnotationComposer
+    extends Composer<_$LocalDatabase, $StoredReadingSessionsTable> {
+  $$StoredReadingSessionsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get publicationId => $composableBuilder(
+    column: $table.publicationId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get generation => $composableBuilder(
+    column: $table.generation,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get startedAt =>
+      $composableBuilder(column: $table.startedAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  GeneratedColumn<int> get durationMs => $composableBuilder(
+    column: $table.durationMs,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get pagesRead =>
+      $composableBuilder(column: $table.pagesRead, builder: (column) => column);
+
+  GeneratedColumn<int> get pageIndex =>
+      $composableBuilder(column: $table.pageIndex, builder: (column) => column);
+
+  GeneratedColumn<int> get pageCount =>
+      $composableBuilder(column: $table.pageCount, builder: (column) => column);
+}
+
+class $$StoredReadingSessionsTableTableManager
+    extends
+        RootTableManager<
+          _$LocalDatabase,
+          $StoredReadingSessionsTable,
+          StoredReadingSession,
+          $$StoredReadingSessionsTableFilterComposer,
+          $$StoredReadingSessionsTableOrderingComposer,
+          $$StoredReadingSessionsTableAnnotationComposer,
+          $$StoredReadingSessionsTableCreateCompanionBuilder,
+          $$StoredReadingSessionsTableUpdateCompanionBuilder,
+          (
+            StoredReadingSession,
+            BaseReferences<
+              _$LocalDatabase,
+              $StoredReadingSessionsTable,
+              StoredReadingSession
+            >,
+          ),
+          StoredReadingSession,
+          PrefetchHooks Function()
+        > {
+  $$StoredReadingSessionsTableTableManager(
+    _$LocalDatabase db,
+    $StoredReadingSessionsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$StoredReadingSessionsTableFilterComposer(
+                $db: db,
+                $table: table,
+              ),
+          createOrderingComposer: () =>
+              $$StoredReadingSessionsTableOrderingComposer(
+                $db: db,
+                $table: table,
+              ),
+          createComputedFieldComposer: () =>
+              $$StoredReadingSessionsTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> publicationId = const Value.absent(),
+                Value<int> generation = const Value.absent(),
+                Value<DateTime> startedAt = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<int> durationMs = const Value.absent(),
+                Value<int> pagesRead = const Value.absent(),
+                Value<int?> pageIndex = const Value.absent(),
+                Value<int?> pageCount = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => StoredReadingSessionsCompanion(
+                id: id,
+                publicationId: publicationId,
+                generation: generation,
+                startedAt: startedAt,
+                updatedAt: updatedAt,
+                durationMs: durationMs,
+                pagesRead: pagesRead,
+                pageIndex: pageIndex,
+                pageCount: pageCount,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String publicationId,
+                required int generation,
+                required DateTime startedAt,
+                required DateTime updatedAt,
+                required int durationMs,
+                required int pagesRead,
+                Value<int?> pageIndex = const Value.absent(),
+                Value<int?> pageCount = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => StoredReadingSessionsCompanion.insert(
+                id: id,
+                publicationId: publicationId,
+                generation: generation,
+                startedAt: startedAt,
+                updatedAt: updatedAt,
+                durationMs: durationMs,
+                pagesRead: pagesRead,
+                pageIndex: pageIndex,
+                pageCount: pageCount,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$StoredReadingSessionsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$LocalDatabase,
+      $StoredReadingSessionsTable,
+      StoredReadingSession,
+      $$StoredReadingSessionsTableFilterComposer,
+      $$StoredReadingSessionsTableOrderingComposer,
+      $$StoredReadingSessionsTableAnnotationComposer,
+      $$StoredReadingSessionsTableCreateCompanionBuilder,
+      $$StoredReadingSessionsTableUpdateCompanionBuilder,
+      (
+        StoredReadingSession,
+        BaseReferences<
+          _$LocalDatabase,
+          $StoredReadingSessionsTable,
+          StoredReadingSession
+        >,
+      ),
+      StoredReadingSession,
+      PrefetchHooks Function()
+    >;
+typedef $$StoredReadingStatisticsStatesTableCreateCompanionBuilder =
+    StoredReadingStatisticsStatesCompanion Function({
+      Value<int> id,
+      required int generation,
+    });
+typedef $$StoredReadingStatisticsStatesTableUpdateCompanionBuilder =
+    StoredReadingStatisticsStatesCompanion Function({
+      Value<int> id,
+      Value<int> generation,
+    });
+
+class $$StoredReadingStatisticsStatesTableFilterComposer
+    extends Composer<_$LocalDatabase, $StoredReadingStatisticsStatesTable> {
+  $$StoredReadingStatisticsStatesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get generation => $composableBuilder(
+    column: $table.generation,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$StoredReadingStatisticsStatesTableOrderingComposer
+    extends Composer<_$LocalDatabase, $StoredReadingStatisticsStatesTable> {
+  $$StoredReadingStatisticsStatesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get generation => $composableBuilder(
+    column: $table.generation,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$StoredReadingStatisticsStatesTableAnnotationComposer
+    extends Composer<_$LocalDatabase, $StoredReadingStatisticsStatesTable> {
+  $$StoredReadingStatisticsStatesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<int> get generation => $composableBuilder(
+    column: $table.generation,
+    builder: (column) => column,
+  );
+}
+
+class $$StoredReadingStatisticsStatesTableTableManager
+    extends
+        RootTableManager<
+          _$LocalDatabase,
+          $StoredReadingStatisticsStatesTable,
+          StoredReadingStatisticsState,
+          $$StoredReadingStatisticsStatesTableFilterComposer,
+          $$StoredReadingStatisticsStatesTableOrderingComposer,
+          $$StoredReadingStatisticsStatesTableAnnotationComposer,
+          $$StoredReadingStatisticsStatesTableCreateCompanionBuilder,
+          $$StoredReadingStatisticsStatesTableUpdateCompanionBuilder,
+          (
+            StoredReadingStatisticsState,
+            BaseReferences<
+              _$LocalDatabase,
+              $StoredReadingStatisticsStatesTable,
+              StoredReadingStatisticsState
+            >,
+          ),
+          StoredReadingStatisticsState,
+          PrefetchHooks Function()
+        > {
+  $$StoredReadingStatisticsStatesTableTableManager(
+    _$LocalDatabase db,
+    $StoredReadingStatisticsStatesTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$StoredReadingStatisticsStatesTableFilterComposer(
+                $db: db,
+                $table: table,
+              ),
+          createOrderingComposer: () =>
+              $$StoredReadingStatisticsStatesTableOrderingComposer(
+                $db: db,
+                $table: table,
+              ),
+          createComputedFieldComposer: () =>
+              $$StoredReadingStatisticsStatesTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<int> generation = const Value.absent(),
+              }) => StoredReadingStatisticsStatesCompanion(
+                id: id,
+                generation: generation,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                required int generation,
+              }) => StoredReadingStatisticsStatesCompanion.insert(
+                id: id,
+                generation: generation,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$StoredReadingStatisticsStatesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$LocalDatabase,
+      $StoredReadingStatisticsStatesTable,
+      StoredReadingStatisticsState,
+      $$StoredReadingStatisticsStatesTableFilterComposer,
+      $$StoredReadingStatisticsStatesTableOrderingComposer,
+      $$StoredReadingStatisticsStatesTableAnnotationComposer,
+      $$StoredReadingStatisticsStatesTableCreateCompanionBuilder,
+      $$StoredReadingStatisticsStatesTableUpdateCompanionBuilder,
+      (
+        StoredReadingStatisticsState,
+        BaseReferences<
+          _$LocalDatabase,
+          $StoredReadingStatisticsStatesTable,
+          StoredReadingStatisticsState
+        >,
+      ),
+      StoredReadingStatisticsState,
+      PrefetchHooks Function()
+    >;
 
 class $LocalDatabaseManager {
   final _$LocalDatabase _db;
@@ -6141,4 +7394,12 @@ class $LocalDatabaseManager {
       );
   $$StoredBackupRestoresTableTableManager get storedBackupRestores =>
       $$StoredBackupRestoresTableTableManager(_db, _db.storedBackupRestores);
+  $$StoredReadingSessionsTableTableManager get storedReadingSessions =>
+      $$StoredReadingSessionsTableTableManager(_db, _db.storedReadingSessions);
+  $$StoredReadingStatisticsStatesTableTableManager
+  get storedReadingStatisticsStates =>
+      $$StoredReadingStatisticsStatesTableTableManager(
+        _db,
+        _db.storedReadingStatisticsStates,
+      );
 }
