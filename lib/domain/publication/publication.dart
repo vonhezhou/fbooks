@@ -3,7 +3,15 @@ import 'package:fbooks/domain/publication/publication_asset.dart';
 import 'package:fbooks/domain/publication/publication_id.dart';
 
 /// The file family determines which reader and reading locator can be used.
-enum PublicationFormat { comicArchive, comicDirectory, epub, pdf, text, mobi }
+enum PublicationFormat {
+  comicArchive,
+  comicDirectory,
+  epub,
+  pdf,
+  text,
+  mobi,
+  fb2,
+}
 
 /// A user-visible publication independent of its database or file-system form.
 class Publication {

@@ -241,7 +241,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get libraryEmptyDescription =>
-      '导入 CBZ、EPUB、PDF、TXT 或 MOBI/KF8 文件后即可开始阅读。';
+      '导入 CBZ、EPUB、PDF、TXT、MOBI/KF8 或 FB2 文件后即可开始阅读。';
 
   @override
   String get importBooks => '导入书籍';
@@ -512,7 +512,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get localFilesDescription =>
-      '导入并阅读储存在此设备上的 CBZ、EPUB、PDF、TXT 和 MOBI/KF8 文件。';
+      '导入并阅读储存在此设备上的 CBZ、EPUB、PDF、TXT、MOBI/KF8 和 FB2 文件。';
 
   @override
   String localLibraryBookCount(num count) {

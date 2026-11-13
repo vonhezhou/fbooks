@@ -67,7 +67,7 @@ presentation -> application -> domain <- data
 
 - 坚持本地优先：本地文件库和 OPDS 目录都是同等的书库来源。
 - 未具备可用阅读器的格式不得出现在导入或 OPDS 下载入口。目前支持 CBZ、EPUB、PDF、
-  TXT、未加密 MOBI/KF7/KF8；CBR、CBT、CB7 仍处于延后范围。
+  TXT、未加密 MOBI/KF7/KF8、FB2；CBR、CBT、CB7 仍处于延后范围。
 - 阅读进度必须使用格式专属的 `ReadingLocator`。漫画页码不可作为 EPUB、TXT 或 PDF
   的阅读位置。
 - 出版物元数据与可读文件具有独立生命周期。导入、删除、修复和下载失败的流程必须

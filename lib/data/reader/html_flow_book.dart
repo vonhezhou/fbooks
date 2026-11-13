@@ -1,0 +1,186 @@
+import 'package:fbooks/application/library/publication_format_inspector.dart';
+import 'package:fbooks/application/reader/flow_text_index.dart';
+import 'package:fbooks/data/reader/epub_resource_path.dart';
+import 'package:fbooks/data/reader/epub_style_resolver.dart';
+import 'package:fbooks/data/reader/flow_html_content.dart';
+import 'package:fbooks/domain/reading/flow_document.dart';
+import 'package:fbooks/domain/reading/flow_link.dart';
+import 'package:fbooks/domain/reading/reading_locator.dart';
+import 'package:html/parser.dart' as html;
+
+/// 包内容经格式适配器解析后，共用语义转换、目录、搜索与链接坐标。
+class HtmlFlowBook {
+  HtmlFlowBook({
+    required this.formatKey,
+    required List<MapEntry<String, String>> files,
+    required this.inspection,
+    this.resources = const {},
+    this.styles = const {},
+    List<({String title, String reference})> navigation = const [],
+  }) : _files = List.unmodifiable(files) {
+    if (_files.isEmpty) throw const FormatException('No readable content');
+    for (final (index, file) in _files.indexed) {
+      final key = normalizeEpubPath(file.key);
+      if (_chapterPaths.containsKey(key)) {
+        throw const FormatException('Duplicate content paths');
+      }
+      _chapterPaths[key] = index;
+    }
+    for (final point in navigation) {
+      final target = link(_files.first.key, point.reference);
+      if (target != null) {
+        _contents.add(
+          FlowTableOfContentsEntry(
+            title: point.title,
+            chapterIndex: target.chapterIndex,
+            anchor: target.anchor,
+          ),
+        );
+      }
+    }
+  }
+
+  final String formatKey;
+  final List<MapEntry<String, String>> _files;
+  final PublicationInspection inspection;
+  final Map<String, EpubStyleResource> resources;
+  final Map<String, String> styles;
+  final _chapterPaths = <String, int>{};
+  final _contents = <FlowTableOfContentsEntry>[];
+
+  FlowDocument document(String publicationId) => FlowDocument(
+    publicationId: publicationId,
+    chapters: [
+      for (final (index, file) in _files.indexed)
+        FlowChapter(
+          index: index,
+          title: _title(index),
+          text: '',
+          sourceKey: _key(index),
+          estimatedCharacterCount: file.value.length ~/ 2,
+        ),
+    ],
+    tableOfContents: List.unmodifiable(_contents),
+  );
+
+  String _key(int index) =>
+      '$formatKey:${normalizeEpubPath(_files[index].key)}';
+
+  String _title(int index) =>
+      _contents
+          .where((entry) => entry.chapterIndex == index)
+          .firstOrNull
+          ?.title ??
+      'Chapter ${index + 1}';
+
+  FlowLinkTarget? link(String source, String reference) {
+    final uri = Uri.tryParse(reference);
+    final targetPath = resolveEpubPath(source, reference);
+    final index = _chapterPaths[targetPath];
+    if (uri == null || index == null) return null;
+    return FlowLinkTarget(
+      chapterIndex: index,
+      anchor: uri.fragment.isEmpty ? null : uri.fragment,
+    );
+  }
+
+  Future<(FlowHtmlContent, List<FlowEmbeddedFont>)> _content(
+    int index, {
+    required bool resources,
+  }) async {
+    final file = _files[index];
+    final document = html.parse(file.value);
+    // 样式可能影响正文空白，搜索与阅读均执行同一 CSS 转换。
+    final fonts = await _styles(resources: resources)
+        .resolve(document, file.key);
+    final content = parseFlowHtml(
+      document.outerHtml,
+      resolveLink: (reference) => link(file.key, reference),
+      resolveImage: resources
+          ? (reference) {
+              final target = resolveEpubPath(file.key, reference);
+              return _resource(target)?.bytes;
+            }
+          : null,
+    );
+    return (content, fonts);
+  }
+
+  EpubStyleResource? _resource(String? target) => resources[target];
+
+  EpubStyleResolver _styles({required bool resources}) => EpubStyleResolver(
+    readCss: (target) async => styles[target],
+    readResource: (target) async => resources ? _resource(target) : null,
+  );
+
+  Future<FlowChapter> chapter(int index, {bool textOnly = false}) async {
+    final (content, fonts) = await _content(index, resources: !textOnly);
+    return FlowChapter(
+      index: index,
+      title: _title(index),
+      sourceKey: _key(index),
+      text: content.text,
+      blocks: textOnly ? const [] : content.blocks,
+      embeddedFonts: fonts,
+    );
+  }
+
+  Future<FlowLinkContent?> linkContent(FlowLinkTarget target) async {
+    if (target.chapterIndex < 0 || target.chapterIndex >= _files.length) {
+      return null;
+    }
+    if (target.isFootnote && target.anchor?.isNotEmpty != true) return null;
+    final (content, _) = await _content(target.chapterIndex, resources: false);
+    var offset = 0;
+    if (target.anchor case final anchor? when anchor.isNotEmpty) {
+      final positions = content.anchors[anchor];
+      if (positions == null || positions.length != 1) return null;
+      offset = positions.single;
+    }
+    final index = FlowTextIndex(
+      FlowChapter(
+        index: target.chapterIndex,
+        title: '',
+        text: content.text,
+        sourceKey: _key(target.chapterIndex),
+      ),
+    );
+    FlowFootnote? footnote;
+    if (target.isFootnote) {
+      final source = _files[target.chapterIndex];
+      final document = html.parse(source.value);
+      final selected = document.body
+          ?.querySelectorAll('[id], a[name]')
+          .where(
+            (element) =>
+                element.id == target.anchor ||
+                element.localName == 'a' &&
+                    element.attributes['name'] == target.anchor,
+          )
+          .firstOrNull;
+      if (selected == null) return null;
+      final note = parseFlowHtml(
+        selected.outerHtml,
+        resolveLink: (reference) => link(source.key, reference),
+      );
+      footnote = FlowFootnote(
+        text: note.text,
+        links: [
+          for (final block in note.blocks)
+            for (final run in block.inlines)
+              if (run.linkTarget case final destination?)
+                FlowFootnoteLink(label: run.text.trim(), target: destination),
+        ],
+      );
+    }
+    return FlowLinkContent(
+      footnote: footnote,
+      locator: TextOffsetLocator(
+        chapterIndex: target.chapterIndex,
+        offset: 0,
+        chapterId: index.chapterKey,
+        textRange: index.range(offset, offset),
+      ),
+    );
+  }
+}

@@ -39,8 +39,9 @@ class FilePickerLocalPublicationPicker implements LocalPublicationPicker {
       allowedExtensions: PublicationFormatDetector.supportedExtensions
           .where(
             (extension) =>
+                format == PublicationFormat.fb2 && extension == 'zip' ||
                 PublicationFormatDetector.fromFileName('book.$extension') ==
-                format,
+                    format,
           )
           .toList(growable: false),
     );

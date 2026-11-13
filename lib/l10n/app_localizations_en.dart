@@ -249,7 +249,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get libraryEmptyDescription =>
-      'Import CBZ, EPUB, PDF, TXT, or MOBI/KF8 files to start reading.';
+      'Import CBZ, EPUB, PDF, TXT, MOBI/KF8, or FB2 files to start reading.';
 
   @override
   String get importBooks => 'Import books';
@@ -530,7 +530,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get localFilesDescription =>
-      'Import and read CBZ, EPUB, PDF, TXT, and MOBI/KF8 files stored on this device.';
+      'Import and read CBZ, EPUB, PDF, TXT, MOBI/KF8, and FB2 files stored on this device.';
 
   @override
   String localLibraryBookCount(num count) {

@@ -186,15 +186,22 @@ class PublicationFormatDetector {
     'txt',
     'mobi',
     'azw3',
+    'fb2',
+    'fbz',
+    'zip',
   ];
 
   static PublicationFormat? fromFileName(String fileName) {
+    if (fileName.toLowerCase().endsWith('.fb2.zip')) {
+      return PublicationFormat.fb2;
+    }
     return switch (path.extension(fileName).toLowerCase()) {
       '.cbz' => PublicationFormat.comicArchive,
       '.epub' => PublicationFormat.epub,
       '.pdf' => PublicationFormat.pdf,
       '.txt' => PublicationFormat.text,
       '.mobi' || '.azw3' => PublicationFormat.mobi,
+      '.fb2' || '.fbz' => PublicationFormat.fb2,
       _ => null,
     };
   }
@@ -207,6 +214,7 @@ class PublicationFormatDetector {
       PublicationFormat.pdf => 'application/pdf',
       PublicationFormat.text => 'text/plain',
       PublicationFormat.mobi => 'application/x-mobipocket-ebook',
+      PublicationFormat.fb2 => 'application/x-fictionbook+xml',
     };
   }
 
@@ -217,6 +225,7 @@ class PublicationFormatDetector {
       PublicationFormat.pdf => 'pdf',
       PublicationFormat.text => 'txt',
       PublicationFormat.mobi => 'mobi',
+      PublicationFormat.fb2 => 'fb2',
       PublicationFormat.comicDirectory => throw ArgumentError.value(
         format,
         'format',

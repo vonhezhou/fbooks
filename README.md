@@ -8,12 +8,12 @@ TTS reserved as later extensions.
 
 This repository is a clean implementation with a working first reading slice:
 
-- import and read local CBZ, EPUB, PDF, TXT, and unencrypted MOBI/KF7/KF8 publications;
+- import and read local CBZ, EPUB, PDF, TXT, unencrypted MOBI/KF7/KF8, and FB2 publications;
 - browse OPDS 1 / OPDS 2 catalogs and download readable acquisitions;
 - resume comics by page and text publications by chapter and scroll position;
 - see the last reading position from the local library;
-- search within TXT/EPUB and PDF text, save bookmarks in all four formats, and
-  highlight or annotate stable TXT/EPUB passages.
+- search within reflowable publications and PDF text, save bookmarks in supported
+  formats, and highlight or annotate stable text passages.
 - use Sources to import local files and manage named OPDS catalogs, including browsing,
   editing credentials, testing connections, and removing unused catalogs.
 - search the library, searchable OPDS catalogs, and Mansou comic/novel sources.

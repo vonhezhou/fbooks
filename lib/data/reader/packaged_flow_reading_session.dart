@@ -1,21 +1,26 @@
 import 'dart:isolate';
 
+import 'package:fbooks/domain/publication/publication.dart';
+import 'package:fbooks/data/reader/fb2_flow_book.dart';
+import 'package:fbooks/data/reader/html_flow_book.dart';
+
 import 'package:fbooks/application/reader/flow_reading_session.dart';
 import 'package:fbooks/data/reader/mobi_flow_book.dart';
 import 'package:fbooks/domain/reading/flow_document.dart';
 import 'package:fbooks/domain/reading/flow_link.dart';
 import 'package:logging/logging.dart';
 
-final _logger = Logger('reader.mobi');
+final _logger = Logger('reader.packaged_flow');
 
-class MobiReadingSession
+class PackagedFlowReadingSession
     implements
         FlowReadingSession,
         FlowSearchReadingSession,
         FlowLinkReadingSession {
-  MobiReadingSession._(this._isolate, this._port, this._registerFont);
+  PackagedFlowReadingSession._(this._isolate, this._port, this._registerFont);
 
-  static Future<MobiReadingSession> open({
+  static Future<PackagedFlowReadingSession> open({
+    required PublicationFormat format,
     required String publicationId,
     required String filePath,
     required Future<void> Function(FlowEmbeddedFont) registerFont,
@@ -24,15 +29,15 @@ class MobiReadingSession
     final isolate = await Isolate.spawn(
       _runWorker,
       control.sendPort,
-      debugName: 'mobi-reader',
+      debugName: 'packaged-text-reader',
     );
     final port = await control.first as SendPort;
     control.close();
-    final session = MobiReadingSession._(isolate, port, registerFont);
+    final session = PackagedFlowReadingSession._(isolate, port, registerFont);
     try {
       session.document = await session._request<FlowDocument>((
         operation: 'open',
-        value: (publicationId, filePath),
+        value: (publicationId, filePath, format),
       ));
       return session;
     } catch (_) {
@@ -53,7 +58,7 @@ class MobiReadingSession
 
   @override
   Future<FlowChapter> loadChapter(int index) {
-    if (_closed) throw StateError('MOBI session is closed');
+    if (_closed) throw StateError('Text session is closed');
     return _chapters.putIfAbsent(index, () async {
       try {
         final chapter = await _request<FlowChapter>((
@@ -67,9 +72,7 @@ class MobiReadingSession
               try {
                 await _registerFont(font);
               } catch (_) {
-                _logger.warning(
-                  'MOBI embedded font unavailable; using fallback.',
-                );
+                _logger.warning('Embedded font unavailable; using fallback.');
               }
               return font;
             }),
@@ -99,14 +102,14 @@ class MobiReadingSession
       _request((operation: 'link', value: target));
 
   Future<T> _request<T>(({String operation, Object value}) request) async {
-    if (_closed) throw StateError('MOBI session is closed');
+    if (_closed) throw StateError('Text session is closed');
     final response = ReceivePort();
     _responses.add(response);
     try {
       _port.send((request, response.sendPort));
       final result = await response.first as (bool, Object?);
       if (!result.$1) {
-        throw const FormatException('Unable to read MOBI content');
+        throw const FormatException('Unable to read packaged text content');
       }
       return result.$2 as T;
     } finally {
@@ -121,7 +124,7 @@ class MobiReadingSession
     _closed = true;
     _chapters.clear();
     _fonts.clear();
-    for (final response in _responses) {
+    for (final response in _responses.toList(growable: false)) {
       response.close();
     }
     _responses.clear();
@@ -132,7 +135,7 @@ class MobiReadingSession
 Future<void> _runWorker(SendPort control) async {
   final commands = ReceivePort();
   control.send(commands.sendPort);
-  MobiFlowBook? book;
+  HtmlFlowBook? book;
   await for (final message in commands) {
     final (request, response) =
         message as (({String operation, Object value}), SendPort);
@@ -140,8 +143,13 @@ Future<void> _runWorker(SendPort control) async {
       final Object? result;
       switch (request.operation) {
         case 'open':
-          final (id, filePath) = request.value as (String, String);
-          book = await MobiFlowBook.open(filePath);
+          final (id, filePath, format) =
+              request.value as (String, String, PublicationFormat);
+          book = switch (format) {
+            PublicationFormat.mobi => await MobiFlowBook.open(filePath),
+            PublicationFormat.fb2 => await openFb2FlowBook(filePath),
+            _ => throw UnsupportedError('Unsupported packaged text format'),
+          };
           result = book.document(id);
         case 'chapter':
           result = await book!.chapter(request.value as int);
@@ -150,7 +158,7 @@ Future<void> _runWorker(SendPort control) async {
         case 'link':
           result = await book!.linkContent(request.value as FlowLinkTarget);
         default:
-          throw StateError('Unknown MOBI request');
+          throw StateError('Unknown text request');
       }
       response.send((true, result));
     } catch (_) {

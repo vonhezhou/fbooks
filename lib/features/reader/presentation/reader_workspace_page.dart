@@ -95,6 +95,7 @@ class _ReaderWorkspacePageState extends ConsumerState<ReaderWorkspacePage> {
     ),
     PublicationFormat.epub ||
     PublicationFormat.mobi ||
+    PublicationFormat.fb2 ||
     PublicationFormat.text => FlowReaderPage(
       publicationId: book.id,
       title: book.title,

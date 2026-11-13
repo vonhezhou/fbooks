@@ -242,6 +242,7 @@ class PublicationSliver extends ConsumerWidget {
       PublicationFormat.comicDirectory => 'Comic',
       PublicationFormat.epub => 'EPUB',
       PublicationFormat.mobi => 'MOBI/KF8',
+      PublicationFormat.fb2 => 'FB2',
       PublicationFormat.pdf => 'PDF',
       PublicationFormat.text => 'TXT',
     };

@@ -6,7 +6,7 @@ import 'dart:isolate';
 import 'dart:typed_data';
 
 import 'package:fbooks/data/reader/epub_resource_path.dart';
-import 'package:fbooks/data/reader/mobi_reading_session.dart';
+import 'package:fbooks/data/reader/packaged_flow_reading_session.dart';
 import 'package:fbooks/data/reader/epub_style_resolver.dart';
 import 'package:fbooks/data/fonts/runtime_font_loader.dart';
 
@@ -36,7 +36,8 @@ class LocalFlowReadingSessionFactory implements FlowReadingSessionFactory {
 
   @override
   Future<FlowReadingSession> open(Publication publication) async {
-    if (publication.format != PublicationFormat.mobi &&
+    if (publication.format != PublicationFormat.fb2 &&
+        publication.format != PublicationFormat.mobi &&
         publication.format != PublicationFormat.epub &&
         publication.format != PublicationFormat.text) {
       throw UnsupportedError(
@@ -58,7 +59,9 @@ class LocalFlowReadingSessionFactory implements FlowReadingSessionFactory {
     }
 
     return switch (publication.format) {
-      PublicationFormat.mobi => await MobiReadingSession.open(
+      PublicationFormat.mobi ||
+      PublicationFormat.fb2 => await PackagedFlowReadingSession.open(
+        format: publication.format,
         publicationId: publication.id,
         filePath: filePath,
         registerFont: _registerFont,

@@ -1174,6 +1174,7 @@ bool _isReadable(Publication publication) => switch (publication.format) {
   PublicationFormat.comicDirectory ||
   PublicationFormat.epub ||
   PublicationFormat.mobi ||
+  PublicationFormat.fb2 ||
   PublicationFormat.pdf ||
   PublicationFormat.text => true,
 };
@@ -1196,6 +1197,7 @@ String _formatName(BuildContext context, PublicationFormat format) =>
         AppLocalizations.of(context).comicFormat,
       PublicationFormat.epub => 'EPUB',
       PublicationFormat.mobi => 'MOBI/KF8',
+      PublicationFormat.fb2 => 'FB2',
       PublicationFormat.text => AppLocalizations.of(context).textFormat,
       PublicationFormat.pdf => 'PDF',
     };

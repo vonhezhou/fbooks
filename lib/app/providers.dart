@@ -3,6 +3,7 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:fbooks/data/reader/mobi_publication_inspector.dart';
+import 'package:fbooks/data/reader/fb2_publication_inspector.dart';
 import 'package:fbooks/data/preferences/shared_preferences_page_reading_override_repository.dart';
 import 'package:fbooks/domain/reading/reading_preference_override_repository.dart';
 import 'package:fbooks/application/statistics/reading_statistics_clock.dart';
@@ -367,6 +368,7 @@ final publicationFormatInspectorProvider = Provider<PublicationFormatInspector>(
     ArchiveComicPublicationInspector(),
     EpubPublicationInspector(),
     MobiPublicationInspector(),
+    Fb2PublicationInspector(),
     PdfPublicationInspector(),
     TextPublicationInspector(),
   ]),
@@ -534,6 +536,7 @@ final publicationContentInfoProvider =
         PublicationFormat.comicArchive => _comicContentInfo(ref, publication),
         PublicationFormat.epub ||
         PublicationFormat.mobi ||
+        PublicationFormat.fb2 ||
         PublicationFormat.text => _flowContentInfo(ref, publication),
         PublicationFormat.pdf => _pdfContentInfo(publication),
         PublicationFormat.comicDirectory => null,

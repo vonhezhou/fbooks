@@ -461,6 +461,7 @@ bool _isReadable(Publication publication) => switch (publication.format) {
   PublicationFormat.comicArchive ||
   PublicationFormat.epub ||
   PublicationFormat.mobi ||
+  PublicationFormat.fb2 ||
   PublicationFormat.pdf ||
   PublicationFormat.text => true,
   PublicationFormat.comicDirectory => false,
@@ -483,6 +484,7 @@ String _formatLabel(BuildContext context, PublicationFormat format) =>
       ).comicDirectory,
       PublicationFormat.epub => AppLocalizations.of(context).epubEbook,
       PublicationFormat.mobi => 'MOBI/KF8',
+      PublicationFormat.fb2 => 'FB2',
       PublicationFormat.pdf => AppLocalizations.of(context).pdfDocument,
       PublicationFormat.text => AppLocalizations.of(context).plainText,
     };

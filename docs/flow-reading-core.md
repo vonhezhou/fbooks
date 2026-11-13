@@ -10,7 +10,7 @@ HTML5、EPUB3 或 Kindle 渲染系统。
 ## 架构边界
 
 ```text
-格式适配器（TXT / EPUB / MOBI-KF8）
+格式适配器（TXT / EPUB / MOBI-KF8 / FB2）
               ↓
       FlowReadingSession（应用层）
               ↓
@@ -178,7 +178,7 @@ Release 构建通过。
 导入检查执行完整容器解析，DRM、截断正文记录和声明固定版式的文件拒绝导入，
 失败沿用托管副本清理与旧书库状态保护。
 
-`MobiReadingSession` 在独立 isolate 中保存解析容器，按需生成章节和链接目标。
+`PackagedFlowReadingSession` 在独立 isolate 中保存解析容器，按需生成章节和链接目标。
 当前解析器首次打开会解压整书正文并提取资源，内存开销随书籍大小增长，
 章节语义转换与字体注册按需执行。MOBI6 通常只有一个 HTML 流，因此其长章
 仍受整章排版边界约束。七份公开样本的完整适配、搜索正文及目录校验约耗时
@@ -209,6 +209,33 @@ EPUB 栈，项目保留 `html 0.15.6`、`xml 6.6.1` overrides，根入口的 XML
 其他测试使用自生成 MOBI6 容器，完整字体样本仅在仓库外用于本机验收。
 [上游样本](https://github.com/KaiqueFarias09/unseal/blob/4cdca298b44ed20b08985497cdd7d64f2a707e47/test/resources/mobi/alice-kf8.azw3)
 
+## FB2 接入
+
+FB2 使用现有 XML 6 与 ZIP 依赖解析，支持 `.fb2`、`.fbz` 和 `.fb2.zip`。
+压缩包须包含唯一的 FB2 文件，读取在内存中完成。XML 声明的编码通过严格往返
+转换校验，Unicode BOM 优先；无声明时默认 UTF-8。已覆盖 Windows-1251 与
+UTF-16。损坏 XML、无正文或压缩包内多本书拒绝导入，损坏的可选图片使用占位。
+
+顶层 section 与正文前言分别成为章节，嵌套 section 保留同章锚点，命名 notes
+正文进入独立章节。唯一原始 section ID 派生为稳定章节文件名，缺少或重复 ID
+时使用结构序号，章节键为 `fb2:<派生路径>`。目录来自 section 标题，未声明标题
+的书籍沿用阅读器的章节清单。引用存在多个目标时保留原文并禁用歧义链接。
+
+转换保留标题、段落、引用、诗节、基本强调、上下标、表格与内嵌图片，根级
+stylesheet 进入受控 CSS 处理。脚注支持弹窗、内部回链、查看原文与返回阅读位置。
+远程引用无法读取资源；binary 中的受支持栅格图片可用于正文和封面。FB2 XML
+及图片随原始托管文件备份，首次打开仍为整书 XML 解析。
+
+MOBI 与 FB2 共用 `HtmlFlowBook` 和后台会话，复用语义块、链接、字体、搜索与
+稳定范围。关闭会话时先快照待响应端口，再终止工作 isolate，避免同步清理回调
+修改正在遍历的集合。回归覆盖正在搜索时关闭、章节重排、导入失败清理和备份。
+
+公开样本包括带图 Alice 与 Wolne Lektury 的 Dziwna historia，分别解析为 13 个
+章节，正文/搜索一致，Alice 提取 24 个正文图像。样本未显式声明 section 标题，
+沿用章节清单。带标题与跨章脚注的目录另以自生成样本回归。
+[Alice 样本](https://github.com/KaiqueFarias09/unseal/blob/4cdca298b44ed20b08985497cdd7d64f2a707e47/test/resources/fb2/alice.fb2)
+[Wolne Lektury 样本](https://github.com/KaiqueFarias09/unseal/blob/4cdca298b44ed20b08985497cdd7d64f2a707e47/test/resources/books/fb2/dziwna-historia-wolnelektury.fb2)
+
 ## 格式适配
 
 | 格式 | 适配策略 | 进入核心的条件 |
@@ -216,6 +243,7 @@ EPUB 栈，项目保留 `html 0.15.6`、`xml 6.6.1` overrides，根入口的 XML
 | TXT | 直接按段落和换行生成 `FlowChapter`。 | 始终可转换。 |
 | EPUB reflowable | 解析 spine XHTML、包内资源和受支持 CSS，再按 [EPUB 阅读呈现配置](epub-rendering-profile.md) 转为流式节点。 | 不包含需要固定版式、脚本或未支持媒体才能表达的内容。 |
 | MOBI / KF7 / KF8 | 使用维护良好的、跨平台的解析器读取未加密内容，再转换为流式节点。 | 解析器可稳定提供文本、目录、图片和内部链接；DRM、固定版式和格式专属交互不进入核心。 |
+| FB2 | 解析 XML、section、binary 图片及本地锚点，再生成受控语义块。 | 正文有效，压缩包内 FB2 唯一，使用受支持编码。 |
 | HTML 导入（若未来支持） | 先清洗为同一中间表示。 | 只接受本地、受限的可重排内容；不作为网页浏览功能。 |
 
 MOBI 不是 EPUB 的别名。Kindle 的 MOBI 与 KF8 有不同的格式和 CSS 行为；

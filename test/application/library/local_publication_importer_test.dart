@@ -16,8 +16,58 @@ import 'package:fbooks/data/persistence/local_database.dart';
 import 'package:drift/native.dart';
 
 import '../../support/mobi_fixture.dart';
+import '../../support/fb2_fixture.dart';
+
+import 'package:fbooks/data/reader/fb2_publication_inspector.dart';
+import 'package:archive/archive.dart';
 
 void main() {
+  test(
+    'FB2 ZIP imports through managed storage and malformed XML rolls back',
+    () async {
+      final root = await Directory.systemTemp.createTemp('fbooks-fb2-import-');
+      final database = LocalDatabase.forTesting(NativeDatabase.memory());
+      addTearDown(() async {
+        await database.close();
+        await root.delete(recursive: true);
+      });
+      final store = _DirectoryAssetStore(Directory('${root.path}/managed'));
+      final repository = DriftPublicationRepository(database);
+      final importer = LocalPublicationImporter(
+        repository,
+        store,
+        publicationFormatInspector: Fb2PublicationInspector(),
+      );
+      final bytes = fb2Fixture();
+      final zip = ZipEncoder().encode(
+        Archive()..addFile(ArchiveFile('book.fb2', bytes.length, bytes)),
+      );
+      final file = await File('${root.path}/sample.fb2.zip').writeAsBytes(zip);
+      final result = await importer.importCandidates([
+        LocalPublicationCandidate(
+          fileName: 'sample.fb2.zip',
+          location: file.uri,
+        ),
+      ]);
+      expect(result.imported.single.format, PublicationFormat.fb2);
+      expect(result.imported.single.title, 'FB2 Fixture 中文');
+      final before = await store.root.list().length;
+      final invalid = await File('${root.path}/invalid.fb2')
+          .writeAsString('<FictionBook>');
+      await expectLater(
+        importer.importCandidates([
+          LocalPublicationCandidate(
+            fileName: 'invalid.fb2',
+            location: invalid.uri,
+          ),
+        ]),
+        throwsA(anything),
+      );
+      expect(await store.root.list().length, before);
+      expect(await repository.listPublications(), hasLength(1));
+    },
+  );
+
   test(
     'MOBI import validates managed bytes, deduplicates and cleans DRM failures',
     () async {

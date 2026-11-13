@@ -18,6 +18,9 @@ import '../../support/minimal_font_fixture.dart';
 import '../../support/mobi_fixture.dart';
 
 import 'package:fbooks/data/reader/mobi_flow_book.dart';
+import 'package:fbooks/data/reader/fb2_flow_book.dart';
+
+import '../../support/fb2_fixture.dart';
 
 class FailingPreferences implements SharedPreferences {
   FailingPreferences(this.delegate);
@@ -147,6 +150,30 @@ void main() {
       );
     },
   );
+
+  test('FB2 format and embedded resources survive backup restore', () async {
+    final bytes = fb2Fixture();
+    await book.writeAsBytes(bytes);
+    await source.customStatement(
+      "UPDATE stored_publications SET format = 'fb2'",
+    );
+    final plan = await importer.inspect(
+      await exporter.create(includeBooks: true),
+    );
+    await importer.restore(plan.id);
+    expect(
+      (await target.select(target.storedPublications).getSingle()).format,
+      'fb2',
+    );
+    final restored = await restoredFile('book');
+    expect(await restored.readAsBytes(), bytes);
+    final content = await (await openFb2FlowBook(restored.path)).chapter(1);
+    expect(
+      content.blocks.any((block) => block.imageBytes?.isNotEmpty == true),
+      true,
+    );
+    expect(content.text, contains('中文 😀 Привет'));
+  });
 
   test(
     'round trip retains library tables, files, fonts and book preferences',
