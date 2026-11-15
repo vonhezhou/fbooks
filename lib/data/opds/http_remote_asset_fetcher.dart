@@ -1,4 +1,5 @@
 import 'dart:typed_data';
+import 'dart:io';
 
 import 'package:fbooks/application/opds/opds_acquisition_importer.dart';
 import 'package:fbooks/application/opds/opds_credentials.dart';
@@ -9,9 +10,10 @@ import 'package:path/path.dart' as path;
 final _logger = Logger('opds.download');
 
 class HttpRemoteAssetFetcher implements RemoteAssetFetcher {
-  HttpRemoteAssetFetcher(this._client);
+  HttpRemoteAssetFetcher(this._client, {this.abortTrigger});
 
   final http.Client _client;
+  final Future<void>? abortTrigger;
 
   @override
   Future<RemoteAssetResponse> fetch(
@@ -20,7 +22,9 @@ class HttpRemoteAssetFetcher implements RemoteAssetFetcher {
   }) async {
     _logger.info('OPDS download request started.');
     try {
-      final request = http.Request('GET', uri);
+      final request = abortTrigger == null
+          ? http.Request('GET', uri)
+          : http.AbortableRequest('GET', uri, abortTrigger: abortTrigger);
       if (credentials != null) {
         request.headers['Authorization'] = credentials.authorizationHeader;
       }
@@ -53,10 +57,28 @@ class HttpRemoteAssetFetcher implements RemoteAssetFetcher {
   }
 
   String _fileName(String? contentDisposition, Uri uri) {
-    final match = RegExp(
-      r'filename="?([^";]+)"?',
-      caseSensitive: false,
-    ).firstMatch(contentDisposition ?? '');
-    return match?.group(1) ?? path.basename(uri.path);
+    if (contentDisposition != null) {
+      try {
+        final parameters = HeaderValue.parse(contentDisposition).parameters;
+        final encoded = parameters['filename*'];
+        if (encoded != null) {
+          final parts = encoded.split("'");
+          if (parts.length == 3 && parts.first.toLowerCase() == 'utf-8') {
+            try {
+              return Uri.decodeComponent(parts.last);
+            } on FormatException {
+              // 无效扩展参数仍可使用普通 filename。
+            }
+          }
+        }
+        final name = parameters['filename'];
+        if (name != null && name.isNotEmpty) return name;
+      } on FormatException {
+        // 畸形文件名参数回退到 URL，后续仍按支持的格式校验。
+      } on HttpException {
+        // 忽略不可解析的外部响应头。
+      }
+    }
+    return path.basename(uri.path);
   }
 }

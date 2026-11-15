@@ -19,11 +19,15 @@ class LocalPublicationCandidate {
     required this.fileName,
     required this.location,
     this.resourceRoot,
+    this.sourceLocation,
   });
 
   final String fileName;
   final Uri location;
   final Uri? resourceRoot;
+
+  // 从临时副本导入时持久化原始来源，读取文件仍使用 location。
+  final Uri? sourceLocation;
 }
 
 abstract interface class LocalPublicationAssetWriter {
@@ -98,6 +102,12 @@ class LocalPublicationImporter {
         continue;
       }
 
+      if (candidate.sourceLocation?.userInfo.isNotEmpty == true) {
+        throw const FormatException(
+          'Store credentials separately from the source URL',
+        );
+      }
+
       if (await _repository.findByAssetLocation(candidate.location) != null) {
         duplicates.add(candidate);
         continue;
@@ -124,6 +134,7 @@ class LocalPublicationImporter {
                       .map(Uint8List.fromList),
                 ));
         managedLocations.add(managedLocation);
+        final sourceLocation = candidate.sourceLocation ?? candidate.location;
         var publication = Publication(
           id: publicationId,
           source: _localSource,
@@ -133,8 +144,12 @@ class LocalPublicationImporter {
             PublicationAsset(
               id: _uuid.v4(),
               publicationId: publicationId,
-              kind: PublicationAssetKind.importedSource,
-              location: candidate.location,
+              kind:
+                  sourceLocation.scheme == 'http' ||
+                      sourceLocation.scheme == 'https'
+                  ? PublicationAssetKind.remoteAcquisition
+                  : PublicationAssetKind.importedSource,
+              location: sourceLocation,
               mediaType: PublicationFormatDetector.mediaTypeFor(format),
             ),
             PublicationAsset(
@@ -252,6 +267,23 @@ class PublicationFormatDetector {
       PublicationFormat.html => 'text/html',
     };
   }
+
+  static PublicationFormat? fromMediaType(String? mediaType) =>
+      switch (mediaType?.split(';').first.trim().toLowerCase()) {
+        'application/vnd.comicbook+zip' ||
+        'application/x-cbz' => PublicationFormat.comicArchive,
+        'application/epub+zip' => PublicationFormat.epub,
+        'text/markdown' => PublicationFormat.markdown,
+        'text/html' => PublicationFormat.html,
+        'application/x-fictionbook+xml' ||
+        'application/fb2+zip' ||
+        'application/x-zip-compressed-fb2' => PublicationFormat.fb2,
+        'application/x-mobipocket-ebook' ||
+        'application/vnd.amazon.mobi8-ebook' => PublicationFormat.mobi,
+        'application/pdf' => PublicationFormat.pdf,
+        'text/plain' => PublicationFormat.text,
+        _ => null,
+      };
 
   static String extensionFor(PublicationFormat format) {
     return switch (format) {

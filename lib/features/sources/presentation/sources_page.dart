@@ -18,9 +18,11 @@ class SourcesPage extends ConsumerStatefulWidget {
     required this.onLocalLibrary,
     this.isImporting = false,
     this.onImportFolder,
+    this.onImportUrl,
   });
   final VoidCallback onImport;
   final VoidCallback? onImportFolder;
+  final VoidCallback? onImportUrl;
   final VoidCallback onLocalLibrary;
   final bool isImporting;
 
@@ -134,6 +136,14 @@ class _SourcesPageState extends ConsumerState<SourcesPage> {
                         trailing: Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [
+                            if (widget.onImportUrl != null)
+                              IconButton(
+                                onPressed: widget.isImporting
+                                    ? null
+                                    : widget.onImportUrl,
+                                tooltip: l10n.urlImportTitle,
+                                icon: const Icon(Icons.link_outlined),
+                              ),
                             if (widget.onImportFolder != null)
                               IconButton(
                                 onPressed: widget.isImporting

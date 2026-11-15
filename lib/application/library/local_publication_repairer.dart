@@ -5,6 +5,7 @@ import 'package:fbooks/application/managed_asset_store.dart';
 import 'package:fbooks/application/library/local_publication_importer.dart';
 import 'package:fbooks/application/library/publication_cover_store.dart';
 import 'package:fbooks/application/library/publication_format_inspector.dart';
+import 'package:fbooks/application/library/shared_publication_identity.dart';
 import 'package:fbooks/domain/library/library_source.dart';
 import 'package:fbooks/domain/publication/publication.dart';
 import 'package:fbooks/domain/publication/publication_asset.dart';
@@ -25,6 +26,7 @@ class LocalPublicationRepairer {
     this.publicationFormatInspector,
     this.publicationCoverStore,
     this.assetWriter,
+    this.sharedIdentity,
     Uuid? uuid,
   }) : _uuid = uuid ?? const Uuid();
 
@@ -35,6 +37,7 @@ class LocalPublicationRepairer {
   final PublicationFormatInspector? publicationFormatInspector;
   final PublicationCoverStore? publicationCoverStore;
   final LocalPublicationAssetWriter? assetWriter;
+  final SharedPublicationIdentity? sharedIdentity;
   final Uuid _uuid;
 
   Future<Publication> repair({
@@ -107,10 +110,16 @@ class LocalPublicationRepairer {
           .where((asset) => asset.kind == PublicationAssetKind.coverImage)
           .toList(growable: false);
       final repairedAssets = publication.assets
-          .where((asset) => !asset.kind.isReadableLocalFile)
+          .where(
+            (asset) =>
+                !asset.kind.isReadableLocalFile &&
+                asset.location.scheme != 'fbooks-shared',
+          )
           .toList();
       final sourceAssetIndex = repairedAssets.indexWhere(
-        (asset) => asset.kind == PublicationAssetKind.importedSource,
+        (asset) =>
+            asset.kind == PublicationAssetKind.importedSource &&
+            asset.location.scheme == 'file',
       );
       final sourceAsset = PublicationAsset(
         id: sourceAssetIndex < 0
@@ -135,6 +144,21 @@ class LocalPublicationRepairer {
           mediaType: PublicationFormatDetector.mediaTypeFor(replacementFormat),
         ),
       );
+      if (publication.assets.any(
+        (asset) => asset.location.scheme == 'fbooks-shared',
+      )) {
+        final identity = await sharedIdentity?.identify(managedLocation);
+        if (identity != null) {
+          repairedAssets.add(
+            PublicationAsset(
+              id: 'shared-content-${publication.id}',
+              publicationId: publication.id,
+              kind: PublicationAssetKind.importedSource,
+              location: identity,
+            ),
+          );
+        }
+      }
       var repaired = Publication(
         id: publication.id,
         source: publication.source,

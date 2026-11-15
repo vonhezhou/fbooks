@@ -1,0 +1,325 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:crypto/crypto.dart';
+import 'package:fbooks/application/library/local_publication_importer.dart';
+import 'package:fbooks/application/library/local_publication_repairer.dart';
+import 'package:fbooks/application/library/publication_url_importer.dart';
+import 'package:fbooks/application/library/system_file_open.dart';
+import 'package:fbooks/application/opds/opds_credentials.dart';
+import 'package:fbooks/data/opds/http_remote_asset_fetcher.dart';
+import 'package:fbooks/domain/library/library_source.dart';
+import 'package:fbooks/domain/publication/publication.dart';
+import 'package:fbooks/domain/publication/publication_asset.dart';
+import 'package:fbooks/domain/publication/publication_repository.dart';
+import 'package:http/http.dart' as http;
+import 'package:logging/logging.dart';
+import 'package:path/path.dart' as path;
+
+final _logger = Logger('library.url_import');
+
+class HttpPublicationUrlImporter implements PublicationUrlImporter {
+  HttpPublicationUrlImporter({
+    required this.opener,
+    required this.repository,
+    required this.repairer,
+    http.Client Function()? createClient,
+    Future<Directory> Function()? temporary,
+  }) : _createClient = createClient ?? http.Client.new,
+       _temporary = temporary ?? (() async => Directory.systemTemp);
+
+  final OpenSystemPublications opener;
+  final PublicationRepository repository;
+  final LocalPublicationRepairer repairer;
+  final http.Client Function() _createClient;
+  final Future<Directory> Function() _temporary;
+
+  @override
+  Future<LocalPublicationImportResult> import(
+    Uri uri, {
+    UrlImportCancellation? cancellation,
+    void Function(UrlImportProgress)? onProgress,
+  }) async {
+    final parsed = parsePublicationUrl(uri.toString());
+    final source = parsed.replace(userInfo: '');
+    final credentials = parsed.userInfo.split(':');
+    final username = Uri.decodeComponent(credentials.first);
+    final sourceKey = parsed.userInfo.isEmpty
+        ? source
+        : Uri(
+            scheme: 'fbooks-url-account',
+            host: 'sha256',
+            path: '/${sha256.convert(utf8.encode('$source\n$username'))}',
+          );
+    final token = cancellation ?? UrlImportCancellation();
+    _checkCancelled(token);
+    // 帐号通过摘要区分，避免同一 URL 在不同帐号下混用已有文件。
+    final existing = await _existing(sourceKey);
+    if (existing != null && await _available(existing)) {
+      _checkCancelled(token);
+      onProgress?.call(const UrlImportProgress(importing: true));
+      _checkCancelled(token);
+      final cached = await _ensureIdentity(existing);
+      await _rememberSource(cached, source, sourceKey);
+      return LocalPublicationImportResult(
+        imported: [],
+        duplicates: [_candidate(source)],
+        unsupported: [],
+      );
+    }
+    _checkCancelled(token);
+    final client = _createClient();
+    Directory? staging;
+    var committing = false;
+    try {
+      final response =
+          await HttpRemoteAssetFetcher(
+            client,
+            abortTrigger: token.whenCancelled,
+          ).fetch(
+            source,
+            credentials: parsed.userInfo.isEmpty
+                ? null
+                : OpdsCredentials(
+                    username: username,
+                    password: Uri.decodeComponent(
+                      credentials.skip(1).join(':'),
+                    ),
+                  ),
+          );
+      _checkCancelled(token);
+      final mimeFormat = PublicationFormatDetector.fromMediaType(
+        response.mediaType,
+      );
+      final format = mimeFormat == PublicationFormat.html
+          ? mimeFormat
+          : PublicationFormatDetector.fromFileName(response.fileName) ??
+                mimeFormat;
+      if (format == PublicationFormat.html ||
+          format == PublicationFormat.markdown) {
+        throw const WebDocumentImportRequired();
+      }
+      if (format == null) {
+        throw const FormatException(
+          'A supported book-file download is required',
+        );
+      }
+      staging = await (await _temporary()).createTemp('fbooks-url-import-');
+      final name = _safeName(response.fileName, format);
+      final file = File(path.join(staging.path, name));
+      var received = 0;
+      await response.bytes
+          .map<List<int>>((chunk) {
+            _checkCancelled(token);
+            received += chunk.length;
+            onProgress?.call(
+              UrlImportProgress(
+                receivedBytes: received,
+                totalBytes: response.contentLength,
+              ),
+            );
+            return chunk;
+          })
+          .pipe(file.openWrite());
+      _checkCancelled(token);
+      onProgress?.call(
+        UrlImportProgress(
+          receivedBytes: received,
+          totalBytes: response.contentLength,
+          importing: true,
+        ),
+      );
+      _checkCancelled(token);
+      committing = true;
+      final LocalPublicationImportResult summary;
+      Publication? book;
+      if (existing != null &&
+          existing.source.kind == LibrarySourceKind.local &&
+          existing.format == format) {
+        book = await repairer.repair(
+          publicationId: existing.id,
+          replacement: LocalPublicationCandidate(
+            fileName: name,
+            location: file.uri,
+          ),
+        );
+        summary = LocalPublicationImportResult(
+          imported: [],
+          duplicates: [_candidate(source)],
+          unsupported: [],
+        );
+      } else {
+        final result = await opener.open(
+          SystemFileOpenRequest(
+            id: staging.path,
+            locations: [file.uri],
+            persistent: true,
+            sourceLocations: {file.uri: sourceKey},
+          ),
+        );
+        if (result == null) {
+          throw const FormatException('No book was imported');
+        }
+        summary = result.summary;
+        book = result.publication;
+        if (book != null &&
+            !await _available(book) &&
+            book.source.kind == LibrarySourceKind.local) {
+          book = await repairer.repair(
+            publicationId: book.id,
+            replacement: LocalPublicationCandidate(
+              fileName: name,
+              location: file.uri,
+            ),
+          );
+        }
+      }
+      if (book != null) {
+        await _rememberSource(book, source, sourceKey);
+      }
+      return LocalPublicationImportResult(
+        imported: summary.imported,
+        duplicates: [for (final _ in summary.duplicates) _candidate(source)],
+        unsupported: summary.unsupported,
+      );
+    } catch (error) {
+      if (token.isCancelled && !committing) {
+        throw const UrlImportCancelled();
+      }
+      rethrow;
+    } finally {
+      client.close();
+      if (staging != null) {
+        try {
+          await staging.delete(recursive: true);
+        } catch (error) {
+          _logger.warning(
+            'URL import temporary cleanup failed: ${error.runtimeType}.',
+          );
+        }
+      }
+    }
+  }
+
+  Future<Publication?> _existing(Uri source) async {
+    final first = await repository.findByAssetLocation(source);
+    if (first == null || await _available(first)) {
+      return first;
+    }
+    for (final book in await repository.listPublications()) {
+      if (book.id != first.id &&
+          book.assets.any((asset) => asset.location == source) &&
+          await _available(book)) {
+        return book;
+      }
+    }
+    return first;
+  }
+
+  Future<bool> _available(Publication book) async {
+    for (final asset in book.assets.where(
+      (asset) =>
+          asset.kind.isReadableLocalFile && asset.location.scheme == 'file',
+    )) {
+      if (await File.fromUri(asset.location).exists()) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  Future<Publication> _ensureIdentity(Publication book) async {
+    if (book.source.kind != LibrarySourceKind.local ||
+        book.assets.any((asset) => asset.location.scheme == 'fbooks-shared')) {
+      return book;
+    }
+    for (final asset in book.assets.where(
+      (asset) =>
+          asset.kind.isReadableLocalFile && asset.location.scheme == 'file',
+    )) {
+      if (await File.fromUri(asset.location).exists()) {
+        final result = await opener.open(
+          SystemFileOpenRequest(
+            id: 'url-cache-${book.id}',
+            locations: [asset.location],
+            persistent: true,
+          ),
+        );
+        return result?.publication ?? book;
+      }
+    }
+    return book;
+  }
+
+  Future<void> _rememberSource(
+    Publication book,
+    Uri source,
+    Uri sourceKey,
+  ) async {
+    final missing = {source, sourceKey}
+        .where((uri) => !book.assets.any((asset) => asset.location == uri))
+        .toList();
+    if (missing.isEmpty) return;
+    await repository.save(
+      Publication(
+        id: book.id,
+        source: book.source,
+        title: book.title,
+        authors: book.authors,
+        format: book.format,
+        description: book.description,
+        coverUri: book.coverUri,
+        publishedAt: book.publishedAt,
+        tags: book.tags,
+        addedAt: book.addedAt,
+        lastReadAt: book.lastReadAt,
+        assets: [
+          ...book.assets,
+          for (final uri in missing)
+            PublicationAsset(
+              id: 'url-source-${book.id}-${sha256.convert(utf8.encode(uri.toString()))}',
+              publicationId: book.id,
+              kind: uri == source
+                  ? PublicationAssetKind.remoteAcquisition
+                  : PublicationAssetKind.importedSource,
+              location: uri,
+              mediaType: PublicationFormatDetector.mediaTypeFor(book.format),
+            ),
+        ],
+      ),
+    );
+  }
+
+  LocalPublicationCandidate _candidate(Uri source) => LocalPublicationCandidate(
+    fileName: path.basename(source.path),
+    location: source,
+  );
+
+  void _checkCancelled(UrlImportCancellation token) {
+    if (token.isCancelled) {
+      throw const UrlImportCancelled();
+    }
+  }
+
+  String _safeName(String input, PublicationFormat format) {
+    var name = input
+        .replaceAll('\\', '/')
+        .split('/')
+        .last
+        .replaceAll(RegExp(r'[\x00-\x1f<>:"|?*]'), '_')
+        .replaceFirst(RegExp(r'[. ]+$'), '');
+    if (name.isEmpty) {
+      name = 'download';
+    }
+    if (RegExp(
+      r'^(CON|PRN|AUX|NUL|COM[1-9]|LPT[1-9])(?:\.|$)',
+      caseSensitive: false,
+    ).hasMatch(name)) {
+      name = 'download-$name';
+    }
+    if (PublicationFormatDetector.fromFileName(name) != format) {
+      name = '$name.${PublicationFormatDetector.extensionFor(format)}';
+    }
+    return name;
+  }
+}

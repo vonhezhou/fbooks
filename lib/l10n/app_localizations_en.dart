@@ -1813,4 +1813,20 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get sharedImportRetained =>
       'Shared files remain in the import queue. Retry now or reopen the app.';
+
+  @override
+  String get urlImportTitle => 'Import from URL';
+
+  @override
+  String get urlImportAddress => 'Book URL';
+
+  @override
+  String get urlImportInvalid => 'Enter an HTTP or HTTPS URL.';
+
+  @override
+  String get urlImportDownloading => 'Downloading…';
+
+  @override
+  String get urlImportWebDocument =>
+      'This link returns a web document. Enter a direct book-file URL or import its document folder.';
 }

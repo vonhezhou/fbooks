@@ -225,24 +225,7 @@ class OpdsAcquisitionImporter {
     if (fromFileName != null) {
       return fromFileName;
     }
-    return switch (acquisition.mediaType
-        ?.split(';')
-        .first
-        .trim()
-        .toLowerCase()) {
-      'application/vnd.comicbook+zip' => PublicationFormat.comicArchive,
-      'application/epub+zip' => PublicationFormat.epub,
-      'text/markdown' => PublicationFormat.markdown,
-      'text/html' => PublicationFormat.html,
-      'application/x-fictionbook+xml' ||
-      'application/fb2+zip' ||
-      'application/x-zip-compressed-fb2' => PublicationFormat.fb2,
-      'application/x-mobipocket-ebook' ||
-      'application/vnd.amazon.mobi8-ebook' => PublicationFormat.mobi,
-      'application/pdf' => PublicationFormat.pdf,
-      'text/plain' => PublicationFormat.text,
-      _ => null,
-    };
+    return PublicationFormatDetector.fromMediaType(acquisition.mediaType);
   }
 
   String _safeFileName(String fileName, Uri source) {

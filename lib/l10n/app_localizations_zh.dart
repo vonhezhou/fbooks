@@ -1737,4 +1737,19 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get sharedImportRetained => '分享文件已保留在待导入队列，可重试或下次打开应用时继续。';
+
+  @override
+  String get urlImportTitle => '从链接导入';
+
+  @override
+  String get urlImportAddress => '书籍链接';
+
+  @override
+  String get urlImportInvalid => '请输入 HTTP 或 HTTPS 链接。';
+
+  @override
+  String get urlImportDownloading => '正在下载…';
+
+  @override
+  String get urlImportWebDocument => '该链接返回网页文档，请使用书籍文件直链，或通过文档文件夹导入。';
 }

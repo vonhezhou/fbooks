@@ -7,11 +7,13 @@ class LocalPublicationDrop {
     required this.location,
     this.appleBookmark,
     this.fromShare = false,
+    this.sourceLocation,
   });
 
   final Uri location;
   final Uint8List? appleBookmark;
   final bool fromShare;
+  final Uri? sourceLocation;
 }
 
 abstract interface class LocalPublicationDropImporter {

@@ -1,3 +1,4 @@
+import 'package:fbooks/features/library/presentation/url_import_dialog.dart';
 import 'package:fbooks/features/shared/presentation/fbooks_dialog.dart';
 import 'package:fbooks/features/library/presentation/publication_drop_target.dart';
 import 'package:fbooks/features/library/presentation/publication_browser_controls.dart';
@@ -146,6 +147,7 @@ class _LibraryLandingPageState extends ConsumerState<LibraryLandingPage> {
                 onConnectOpds: _connectOpdsCatalog,
                 onBrowseOpds: _showOpdsCatalogs,
                 onImport: _isImporting ? null : _importLocalPublications,
+                onImportUrl: _isImporting ? null : _importUrl,
                 onImportFolder: _isImporting
                     ? null
                     : () => _importLocalPublications(documentFolder: true),
@@ -164,6 +166,7 @@ class _LibraryLandingPageState extends ConsumerState<LibraryLandingPage> {
         isImporting: _isImporting,
         onImport: _importLocalPublications,
         onImportFolder: () => _importLocalPublications(documentFolder: true),
+        onImportUrl: _importUrl,
         onLocalLibrary: () => setState(() {
           _section = _AppSection.library;
           _sourceFilter = PublicationSourceFilter.local;
@@ -406,6 +409,11 @@ class _LibraryLandingPageState extends ConsumerState<LibraryLandingPage> {
 
   List<Widget> _compactActions(BuildContext context) => [
     IconButton(
+      tooltip: AppLocalizations.of(context).urlImportTitle,
+      onPressed: _isImporting ? null : _importUrl,
+      icon: const Icon(Icons.link_outlined),
+    ),
+    IconButton(
       tooltip: AppLocalizations.of(context).importDocumentFolder,
       onPressed: _isImporting
           ? null
@@ -448,6 +456,8 @@ class _LibraryLandingPageState extends ConsumerState<LibraryLandingPage> {
             .read(localPublicationImporterProvider)
             .importCandidates(candidates);
       });
+
+  Future<void> _importUrl() => _runImport(() => showUrlImportDialog(context));
 
   Future<void> _runImport(
     Future<LocalPublicationImportResult?> Function() operation,
@@ -956,12 +966,14 @@ class _DesktopHeader extends StatelessWidget {
     required this.onBrowseOpds,
     required this.onImport,
     required this.onImportFolder,
+    required this.onImportUrl,
   });
 
   final VoidCallback onConnectOpds;
   final VoidCallback onBrowseOpds;
   final VoidCallback? onImport;
   final VoidCallback? onImportFolder;
+  final VoidCallback? onImportUrl;
 
   @override
   Widget build(BuildContext context) {
@@ -982,6 +994,11 @@ class _DesktopHeader extends StatelessWidget {
             child: isDesktopTargetPlatform
                 ? DragToMoveArea(child: title)
                 : title,
+          ),
+          IconButton(
+            tooltip: AppLocalizations.of(context).urlImportTitle,
+            onPressed: onImportUrl,
+            icon: const Icon(Icons.link_outlined),
           ),
           IconButton(
             tooltip: AppLocalizations.of(context).addBooks,
@@ -1020,6 +1037,7 @@ class _DesktopLibraryPage extends StatelessWidget {
     required this.onBrowseOpds,
     required this.onImport,
     required this.onImportFolder,
+    required this.onImportUrl,
   });
 
   final Widget body;
@@ -1027,6 +1045,7 @@ class _DesktopLibraryPage extends StatelessWidget {
   final VoidCallback onBrowseOpds;
   final VoidCallback? onImport;
   final VoidCallback? onImportFolder;
+  final VoidCallback? onImportUrl;
 
   @override
   Widget build(BuildContext context) => _DesktopLibraryLayout(
@@ -1044,6 +1063,7 @@ class _DesktopLibraryPage extends StatelessWidget {
             onBrowseOpds: onBrowseOpds,
             onImport: onImport,
             onImportFolder: onImportFolder,
+            onImportUrl: onImportUrl,
           ),
         ),
         Expanded(child: body),

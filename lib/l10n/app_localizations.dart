@@ -3295,6 +3295,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Shared files remain in the import queue. Retry now or reopen the app.'**
   String get sharedImportRetained;
+
+  /// No description provided for @urlImportTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Import from URL'**
+  String get urlImportTitle;
+
+  /// No description provided for @urlImportAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Book URL'**
+  String get urlImportAddress;
+
+  /// No description provided for @urlImportInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an HTTP or HTTPS URL.'**
+  String get urlImportInvalid;
+
+  /// No description provided for @urlImportDownloading.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloading…'**
+  String get urlImportDownloading;
+
+  /// No description provided for @urlImportWebDocument.
+  ///
+  /// In en, this message translates to:
+  /// **'This link returns a web document. Enter a direct book-file URL or import its document folder.'**
+  String get urlImportWebDocument;
 }
 
 class _AppLocalizationsDelegate

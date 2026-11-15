@@ -797,5 +797,10 @@
   "openCompanionBook": "并排打开另一本书",
   "closeActiveBook": "关闭当前书籍",
   "noCompanionBooks": "没有其他可阅读的书籍",
-  "sharedImportRetained": "分享文件已保留在待导入队列，可重试或下次打开应用时继续。"
+  "sharedImportRetained": "分享文件已保留在待导入队列，可重试或下次打开应用时继续。",
+  "urlImportTitle": "从链接导入",
+  "urlImportAddress": "书籍链接",
+  "urlImportInvalid": "请输入 HTTP 或 HTTPS 链接。",
+  "urlImportDownloading": "正在下载…",
+  "urlImportWebDocument": "该链接返回网页文档，请使用书籍文件直链，或通过文档文件夹导入。"
 }

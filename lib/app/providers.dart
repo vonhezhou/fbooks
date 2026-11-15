@@ -2,6 +2,9 @@ import 'dart:async';
 
 import 'dart:io';
 
+import 'package:fbooks/application/library/publication_url_importer.dart';
+import 'package:fbooks/data/import/http_publication_url_importer.dart';
+
 import 'package:fbooks/data/import/file_shared_publication_identity.dart';
 import 'package:fbooks/application/library/publication_import_coordinator.dart';
 import 'package:fbooks/application/library/system_file_open.dart';
@@ -445,6 +448,14 @@ final openSystemPublicationsProvider = Provider(
   ),
 );
 
+final publicationUrlImporterProvider = Provider<PublicationUrlImporter>(
+  (ref) => HttpPublicationUrlImporter(
+    opener: ref.watch(openSystemPublicationsProvider),
+    repository: ref.watch(publicationRepositoryProvider),
+    repairer: ref.watch(localPublicationRepairerProvider),
+  ),
+);
+
 final localPublicationDropImporterProvider =
     Provider<LocalPublicationDropImporter>(
       (ref) => DesktopPublicationDropImporter(
@@ -457,6 +468,7 @@ final localPublicationRepairerProvider = Provider<LocalPublicationRepairer>(
   (ref) => LocalPublicationRepairer(
     ref.watch(publicationRepositoryProvider),
     ref.watch(managedAssetStoreProvider),
+    sharedIdentity: const FileSharedPublicationIdentity(),
     comicArchiveFileNameEncodingRepository: ref.watch(
       comicArchiveFileNameEncodingRepositoryProvider,
     ),

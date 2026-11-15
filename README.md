@@ -16,6 +16,8 @@ This repository is a clean implementation with a working first reading slice:
   multiple-file imports in the library, with desktop startup arguments supported.
 - receive shared book files on iOS and Android through a persistent import queue,
   retaining failed batches for retry and recognizing repeated shared files.
+- download supported book files from HTTP(S) links into managed storage, with
+  cancellation, duplicate detection, and missing-file recovery.
 - browse OPDS 1 / OPDS 2 catalogs and download readable acquisitions;
 - resume comics by page and text publications by chapter and scroll position;
 - see the last reading position from the local library;

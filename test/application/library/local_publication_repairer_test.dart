@@ -3,6 +3,7 @@ import 'dart:typed_data';
 import 'package:fbooks/application/managed_asset_store.dart';
 import 'package:fbooks/application/library/local_publication_importer.dart';
 import 'package:fbooks/application/library/local_publication_repairer.dart';
+import 'package:fbooks/application/library/shared_publication_identity.dart';
 import 'package:fbooks/application/library/publication_cover_store.dart';
 import 'package:fbooks/application/library/publication_format_inspector.dart';
 import 'package:fbooks/domain/library/library_source.dart';
@@ -13,8 +14,75 @@ import 'package:fbooks/domain/publication/publication_repository.dart';
 import 'package:fbooks/domain/reading/comic_archive_file_name_encoding_repository.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+class _SharedIdentity implements SharedPublicationIdentity {
+  @override
+  Future<Uri?> identify(Uri location) async =>
+      Uri.parse('fbooks-shared://sha256/epub/repaired');
+}
+
 void main() {
   group('LocalPublicationRepairer', () {
+    for (final rehash in [false, true]) {
+      test(
+        'repaired shared books replace stale content identity rehash=$rehash',
+        () async {
+          final book = _localEpub();
+          final stale = Uri.parse('fbooks-shared://sha256/epub/original');
+          final origin = Uri.parse('fbooks-url-account://sha256/account');
+          final original = Publication(
+            id: book.id,
+            source: book.source,
+            title: book.title,
+            format: book.format,
+            assets: [
+              ...book.assets,
+              PublicationAsset(
+                id: 'url-origin',
+                publicationId: book.id,
+                kind: PublicationAssetKind.importedSource,
+                location: origin,
+              ),
+              PublicationAsset(
+                id: 'shared-content-${book.id}',
+                publicationId: book.id,
+                kind: PublicationAssetKind.importedSource,
+                location: stale,
+              ),
+            ],
+          );
+          final repository = _MemoryPublicationRepository([original]);
+          final repairer = LocalPublicationRepairer(
+            repository,
+            _FakeManagedAssetStore(),
+            comicArchiveFileNameEncodingRepository: _EncodingRepository(),
+            sharedIdentity: rehash ? _SharedIdentity() : null,
+          );
+          final repaired = await repairer.repair(
+            publicationId: book.id,
+            replacement: LocalPublicationCandidate(
+              fileName: 'Replacement.epub',
+              location: Uri.file('/replacement/Replacement.epub'),
+            ),
+          );
+          expect(
+            repaired.assets.any((asset) => asset.location == stale),
+            false,
+          );
+          expect(
+            repaired.assets
+                .where((asset) => asset.location.scheme == 'fbooks-shared')
+                .map((asset) => asset.location.toString()),
+            rehash ? ['fbooks-shared://sha256/epub/repaired'] : isEmpty,
+          );
+          expect((await repository.findById(book.id))!.id, book.id);
+          expect(
+            repaired.assets.any((asset) => asset.location == origin),
+            true,
+          );
+        },
+      );
+    }
+
     test(
       'repoints a local publication without changing its metadata',
       () async {

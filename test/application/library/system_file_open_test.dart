@@ -158,6 +158,94 @@ void main() {
     );
   });
 
+  test('an exact file association keeps its book when another book has the same content identity', () async {
+    final identity = Uri.parse('fbooks-shared://sha256/text/same-content');
+    final exact = _book(first);
+    repository.items.addAll([
+      Publication(
+        id: 'other-book',
+        source: exact.source,
+        title: 'Other',
+        format: exact.format,
+        assets: [
+          PublicationAsset(
+            id: 'other-identity',
+            publicationId: 'other-book',
+            kind: PublicationAssetKind.importedSource,
+            location: identity,
+          ),
+        ],
+      ),
+      exact,
+    ]);
+    open = OpenSystemPublications(
+      importer,
+      repository,
+      sharedIdentity: _SharedIdentity(),
+    );
+    final result = await open.open(
+      SystemFileOpenRequest(id: 'exact', locations: [first], persistent: true),
+    );
+    expect(result!.publication!.id, exact.id);
+    expect(importer.received, isEmpty);
+  });
+
+  test(
+    'shared content lookup prefers local books over matching catalog metadata',
+    () async {
+      final identity = Uri.parse('fbooks-shared://sha256/text/same-content');
+      final local = _book(first);
+      repository.items.addAll([
+        Publication(
+          id: 'catalog-book',
+          source: const LibrarySource(
+            id: 'catalog',
+            kind: LibrarySourceKind.opds,
+            name: 'Catalog',
+          ),
+          title: 'Catalog',
+          format: PublicationFormat.text,
+          assets: [
+            PublicationAsset(
+              id: 'catalog-identity',
+              publicationId: 'catalog-book',
+              kind: PublicationAssetKind.importedSource,
+              location: identity,
+            ),
+          ],
+        ),
+        Publication(
+          id: 'local-book',
+          source: local.source,
+          title: 'Local',
+          format: local.format,
+          assets: [
+            PublicationAsset(
+              id: 'local-identity',
+              publicationId: 'local-book',
+              kind: PublicationAssetKind.importedSource,
+              location: identity,
+            ),
+          ],
+        ),
+      ]);
+      open = OpenSystemPublications(
+        importer,
+        repository,
+        sharedIdentity: _SharedIdentity(),
+      );
+      final result = await open.open(
+        SystemFileOpenRequest(
+          id: 'new-path',
+          locations: [second],
+          persistent: true,
+        ),
+      );
+      expect(result!.publication!.id, 'local-book');
+      expect(importer.received, isEmpty);
+    },
+  );
+
   test(
     'a cover image location does not resume its owning publication',
     () async {

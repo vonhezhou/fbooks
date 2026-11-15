@@ -84,6 +84,7 @@ class DesktopPublicationDropImporter implements LocalPublicationDropImporter {
           candidate = LocalPublicationCandidate(
             fileName: path.basename(filePath),
             location: location,
+            sourceLocation: drop.sourceLocation,
           );
         }
         if (candidate == null) continue;

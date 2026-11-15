@@ -1,3 +1,6 @@
+import 'package:fbooks/application/library/publication_url_importer.dart';
+import 'package:fbooks/features/library/presentation/url_import_dialog.dart';
+
 import 'dart:async';
 
 import 'package:fbooks/application/library/system_file_open.dart';
@@ -31,6 +34,51 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
+  testWidgets('library and source URL actions use the import dialog', (
+    tester,
+  ) async {
+    await _setWindowSize(tester, const Size(1280, 820));
+    final importer = _UrlImporter();
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          publicationRepositoryProvider.overrideWithValue(
+            _EmptyPublicationRepository(),
+          ),
+          bookCollectionRepositoryProvider.overrideWithValue(
+            _EmptyBookCollectionRepository(),
+          ),
+          librarySourcesProvider.overrideWith((ref) async => []),
+          appSettingsRepositoryProvider.overrideWithValue(
+            _FixedAppSettingsRepository(const AppSettings()),
+          ),
+          publicationUrlImporterProvider.overrideWithValue(importer),
+        ],
+        child: const FbooksApp(),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Import from URL'));
+    await tester.pumpAndSettle();
+    await tester.enterText(
+      find.byType(TextField).last,
+      'https://example.org/book.txt',
+    );
+    await tester.tap(find.text('Import books'));
+    await tester.pumpAndSettle();
+    expect(importer.received, [Uri.parse('https://example.org/book.txt')]);
+    expect(find.byType(UrlImportDialog), findsNothing);
+    await tester.tap(find.text('Sources').first);
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Import from URL'));
+    await tester.pumpAndSettle();
+    expect(find.byType(UrlImportDialog), findsOneWidget);
+    await tester.tap(find.text('Cancel'));
+    await tester.pumpAndSettle();
+    expect(find.byType(UrlImportDialog), findsNothing);
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets(
     'theme selection persists across restart and tracks system changes',
     (tester) async {
@@ -1816,4 +1864,21 @@ class _SystemOpenSource implements SystemFileOpenSource {
   Future<void> finish(String id, {bool succeeded = true}) async {}
   @override
   Future<void> retryPending() async {}
+}
+
+class _UrlImporter implements PublicationUrlImporter {
+  final received = <Uri>[];
+  @override
+  Future<LocalPublicationImportResult> import(
+    Uri uri, {
+    UrlImportCancellation? cancellation,
+    void Function(UrlImportProgress)? onProgress,
+  }) async {
+    received.add(uri);
+    return LocalPublicationImportResult(
+      imported: [],
+      duplicates: [],
+      unsupported: [],
+    );
+  }
 }

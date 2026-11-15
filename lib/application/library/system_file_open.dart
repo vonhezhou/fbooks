@@ -1,6 +1,7 @@
 import 'package:fbooks/application/library/local_publication_drop_importer.dart';
 import 'package:fbooks/application/library/local_publication_importer.dart';
 import 'package:fbooks/application/library/shared_publication_identity.dart';
+import 'package:fbooks/domain/library/library_source.dart';
 import 'package:fbooks/domain/publication/publication.dart';
 import 'package:fbooks/domain/publication/publication_asset.dart';
 import 'package:fbooks/domain/publication/publication_repository.dart';
@@ -10,11 +11,13 @@ class SystemFileOpenRequest {
     required this.id,
     required this.locations,
     this.persistent = false,
+    this.sourceLocations = const {},
   });
 
   final String id;
   final List<Uri> locations;
   final bool persistent;
+  final Map<Uri, Uri> sourceLocations;
 }
 
 abstract interface class SystemFileOpenSource {
@@ -67,11 +70,16 @@ class OpenSystemPublications {
       final identity = request.persistent
           ? await sharedIdentity?.identify(location)
           : null;
+      final exact = await repository.findByAssetLocation(location);
       final existing =
-          (identity == null
-              ? null
-              : await repository.findByAssetLocation(identity)) ??
-          await repository.findByAssetLocation(location);
+          exact != null &&
+              exact.assets.any(
+                (asset) =>
+                    asset.location == location &&
+                    asset.kind != PublicationAssetKind.coverImage,
+              )
+          ? exact
+          : await _findLocalIdentity(identity);
       if (existing != null &&
           existing.format != PublicationFormat.comicDirectory &&
           existing.assets.any(
@@ -89,7 +97,11 @@ class OpenSystemPublications {
         continue;
       }
       final result = await importer.import([
-        LocalPublicationDrop(location: location, fromShare: request.persistent),
+        LocalPublicationDrop(
+          location: location,
+          fromShare: request.persistent,
+          sourceLocation: request.sourceLocations[location],
+        ),
       ]);
       if (result == null) continue;
       imported.addAll(result.imported);
@@ -98,10 +110,13 @@ class OpenSystemPublications {
       single = result.imported.firstOrNull;
       if (single == null && result.duplicates.length == 1) {
         single = await repository.findByAssetLocation(
-          result.duplicates.single.location,
+          result.duplicates.single.sourceLocation ??
+              result.duplicates.single.location,
         );
       }
-      if (single != null) single = await _rememberIdentity(single, identity);
+      if (single != null && result.imported.isNotEmpty) {
+        single = await _rememberIdentity(single, identity);
+      }
     }
     if (imported.isEmpty && duplicates.isEmpty && unsupported.isEmpty) {
       return null;
@@ -121,6 +136,7 @@ class OpenSystemPublications {
     Uri? identity,
   ) async {
     if (identity == null ||
+        publication.source.kind != LibrarySourceKind.local ||
         publication.assets.any((asset) => asset.location == identity)) {
       return publication;
     }
@@ -148,5 +164,22 @@ class OpenSystemPublications {
     );
     await repository.save(updated);
     return updated;
+  }
+
+  Future<Publication?> _findLocalIdentity(Uri? identity) async {
+    if (identity == null) {
+      return null;
+    }
+    final first = await repository.findByAssetLocation(identity);
+    if (first == null || first.source.kind == LibrarySourceKind.local) {
+      return first;
+    }
+    return (await repository.listPublications())
+        .where(
+          (book) =>
+              book.source.kind == LibrarySourceKind.local &&
+              book.assets.any((asset) => asset.location == identity),
+        )
+        .firstOrNull;
   }
 }
