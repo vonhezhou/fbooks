@@ -23,6 +23,38 @@ void main() {
   tearDown(() => database.close());
 
   test(
+    'merged books can share a content identity without breaking lookup',
+    () async {
+      final identity = Uri.parse('fbooks-shared://sha256/text/same-content');
+      for (final id in ['book-one', 'book-two']) {
+        await publicationRepository.save(
+          Publication(
+            id: id,
+            source: const LibrarySource(
+              id: 'local',
+              kind: LibrarySourceKind.local,
+              name: 'Local',
+            ),
+            title: id,
+            format: PublicationFormat.text,
+            assets: [
+              PublicationAsset(
+                id: 'shared-$id',
+                publicationId: id,
+                kind: PublicationAssetKind.importedSource,
+                location: identity,
+              ),
+            ],
+          ),
+        );
+      }
+      final found = await publicationRepository.findByAssetLocation(identity);
+      expect(found?.id, isIn(['book-one', 'book-two']));
+      expect(await publicationRepository.listPublications(), hasLength(2));
+    },
+  );
+
+  test(
     'deletes a publication with its progress, assets, and memberships',
     () async {
       final publication = Publication(

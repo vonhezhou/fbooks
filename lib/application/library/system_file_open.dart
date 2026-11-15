@@ -1,20 +1,27 @@
 import 'package:fbooks/application/library/local_publication_drop_importer.dart';
 import 'package:fbooks/application/library/local_publication_importer.dart';
+import 'package:fbooks/application/library/shared_publication_identity.dart';
 import 'package:fbooks/domain/publication/publication.dart';
 import 'package:fbooks/domain/publication/publication_asset.dart';
 import 'package:fbooks/domain/publication/publication_repository.dart';
 
 class SystemFileOpenRequest {
-  const SystemFileOpenRequest({required this.id, required this.locations});
+  const SystemFileOpenRequest({
+    required this.id,
+    required this.locations,
+    this.persistent = false,
+  });
 
   final String id;
   final List<Uri> locations;
+  final bool persistent;
 }
 
 abstract interface class SystemFileOpenSource {
   Stream<void> get changes;
   Future<List<SystemFileOpenRequest>> takePending();
-  Future<void> finish(String id);
+  Future<void> finish(String id, {bool succeeded = true});
+  Future<void> retryPending();
 }
 
 class EmptySystemFileOpenSource implements SystemFileOpenSource {
@@ -25,7 +32,9 @@ class EmptySystemFileOpenSource implements SystemFileOpenSource {
   @override
   Future<List<SystemFileOpenRequest>> takePending() async => const [];
   @override
-  Future<void> finish(String id) async {}
+  Future<void> finish(String id, {bool succeeded = true}) async {}
+  @override
+  Future<void> retryPending() async {}
 }
 
 class SystemFileOpenResult {
@@ -36,10 +45,15 @@ class SystemFileOpenResult {
 }
 
 class OpenSystemPublications {
-  const OpenSystemPublications(this.importer, this.repository);
+  const OpenSystemPublications(
+    this.importer,
+    this.repository, {
+    this.sharedIdentity,
+  });
 
   final LocalPublicationDropImporter importer;
   final PublicationRepository repository;
+  final SharedPublicationIdentity? sharedIdentity;
 
   Future<SystemFileOpenResult?> open(SystemFileOpenRequest request) async {
     final imported = <Publication>[];
@@ -50,12 +64,19 @@ class OpenSystemPublications {
       if (location.scheme != 'file' || location.path.isEmpty) {
         throw const FormatException('System opening requires local files');
       }
-      final existing = await repository.findByAssetLocation(location);
+      final identity = request.persistent
+          ? await sharedIdentity?.identify(location)
+          : null;
+      final existing =
+          (identity == null
+              ? null
+              : await repository.findByAssetLocation(identity)) ??
+          await repository.findByAssetLocation(location);
       if (existing != null &&
           existing.format != PublicationFormat.comicDirectory &&
           existing.assets.any(
             (asset) =>
-                asset.location == location &&
+                (asset.location == location || asset.location == identity) &&
                 asset.kind != PublicationAssetKind.coverImage,
           )) {
         duplicates.add(
@@ -64,11 +85,11 @@ class OpenSystemPublications {
             location: location,
           ),
         );
-        single = existing;
+        single = await _rememberIdentity(existing, identity);
         continue;
       }
       final result = await importer.import([
-        LocalPublicationDrop(location: location),
+        LocalPublicationDrop(location: location, fromShare: request.persistent),
       ]);
       if (result == null) continue;
       imported.addAll(result.imported);
@@ -80,6 +101,7 @@ class OpenSystemPublications {
           result.duplicates.single.location,
         );
       }
+      if (single != null) single = await _rememberIdentity(single, identity);
     }
     if (imported.isEmpty && duplicates.isEmpty && unsupported.isEmpty) {
       return null;
@@ -92,5 +114,39 @@ class OpenSystemPublications {
       ),
       publication: request.locations.length == 1 ? single : null,
     );
+  }
+
+  Future<Publication> _rememberIdentity(
+    Publication publication,
+    Uri? identity,
+  ) async {
+    if (identity == null ||
+        publication.assets.any((asset) => asset.location == identity)) {
+      return publication;
+    }
+    final updated = Publication(
+      id: publication.id,
+      source: publication.source,
+      title: publication.title,
+      authors: publication.authors,
+      format: publication.format,
+      description: publication.description,
+      coverUri: publication.coverUri,
+      publishedAt: publication.publishedAt,
+      tags: publication.tags,
+      addedAt: publication.addedAt,
+      lastReadAt: publication.lastReadAt,
+      assets: [
+        ...publication.assets,
+        PublicationAsset(
+          id: 'shared-content-${publication.id}',
+          publicationId: publication.id,
+          kind: PublicationAssetKind.importedSource,
+          location: identity,
+        ),
+      ],
+    );
+    await repository.save(updated);
+    return updated;
   }
 }

@@ -57,7 +57,7 @@ class _SystemFileOpenHostState extends ConsumerState<SystemFileOpenHost> {
         }
       }
     } catch (error) {
-      _showError(error);
+      _showError(error, retry: true);
     } finally {
       _draining = false;
     }
@@ -66,6 +66,7 @@ class _SystemFileOpenHostState extends ConsumerState<SystemFileOpenHost> {
   Future<void> _process(SystemFileOpenRequest request) =>
       _coordinator.run(() async {
         SystemFileOpenResult? result;
+        Object? failure;
         try {
           if (!mounted) return;
           final navigator = Navigator.of(context);
@@ -121,15 +122,27 @@ class _SystemFileOpenHostState extends ConsumerState<SystemFileOpenHost> {
             }
           }
         } catch (error) {
-          _showError(error);
+          failure = error;
         } finally {
           try {
-            await _source.finish(request.id);
+            await _source.finish(request.id, succeeded: result != null);
           } catch (error) {
             _logger.warning(
               'System file access cleanup failed: ${error.runtimeType}.',
             );
           }
+        }
+        if (failure != null) {
+          _showError(failure, retry: request.persistent);
+          return;
+        }
+        if (mounted && result == null && request.persistent) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text(AppLocalizations.of(context).sharedImportRetained),
+              action: _retryAction(),
+            ),
+          );
         }
         if (!mounted || result == null) return;
         if (result.publication case final publication?) {
@@ -151,11 +164,24 @@ class _SystemFileOpenHostState extends ConsumerState<SystemFileOpenHost> {
         }
       });
 
-  void _showError(Object error) {
+  SnackBarAction _retryAction() => SnackBarAction(
+    label: AppLocalizations.of(context).retry,
+    onPressed: () async {
+      try {
+        await _source.retryPending();
+        await _drain();
+      } catch (error) {
+        _showError(error, retry: true);
+      }
+    },
+  );
+
+  void _showError(Object error, {bool retry = false}) {
     _logger.warning('System file opening failed: ${error.runtimeType}.');
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
+        action: retry ? _retryAction() : null,
         content: Text(
           AppLocalizations.of(context)
               .unableToAddPublications(error.toString()),

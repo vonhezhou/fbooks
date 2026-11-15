@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'dart:io';
 
+import 'package:fbooks/data/import/file_shared_publication_identity.dart';
 import 'package:fbooks/application/library/publication_import_coordinator.dart';
 import 'package:fbooks/application/library/system_file_open.dart';
 import 'package:fbooks/features/library/presentation/library_navigation.dart';
@@ -440,6 +441,7 @@ final openSystemPublicationsProvider = Provider(
   (ref) => OpenSystemPublications(
     ref.watch(localPublicationDropImporterProvider),
     ref.watch(publicationRepositoryProvider),
+    sharedIdentity: const FileSharedPublicationIdentity(),
   ),
 );
 

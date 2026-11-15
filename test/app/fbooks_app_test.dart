@@ -1813,5 +1813,7 @@ class _SystemOpenSource implements SystemFileOpenSource {
   }
 
   @override
-  Future<void> finish(String id) async {}
+  Future<void> finish(String id, {bool succeeded = true}) async {}
+  @override
+  Future<void> retryPending() async {}
 }

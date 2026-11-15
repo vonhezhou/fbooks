@@ -48,7 +48,8 @@ void main(List<String> arguments) {
           : NoopWindowController();
       final SystemFileOpenSource fileOpenSource =
           defaultTargetPlatform == TargetPlatform.macOS ||
-              defaultTargetPlatform == TargetPlatform.iOS
+              defaultTargetPlatform == TargetPlatform.iOS ||
+              defaultTargetPlatform == TargetPlatform.android
           ? MethodChannelSystemFileOpenSource()
           : CommandLineSystemFileOpenSource(arguments);
       runApp(

@@ -2,6 +2,7 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:desktop_drop/desktop_drop.dart';
+import 'package:crypto/crypto.dart';
 import 'package:fbooks/application/library/local_publication_drop_importer.dart';
 import 'package:fbooks/application/library/local_publication_importer.dart';
 import 'package:fbooks/domain/publication/publication.dart';
@@ -61,7 +62,24 @@ class DesktopPublicationDropImporter implements LocalPublicationDropImporter {
         } else if (format == PublicationFormat.markdown ||
             format == PublicationFormat.html) {
           // 文档文件已确定入口，仍由用户选定资源目录以授予完整访问权限。
-          candidate = await folderPicker.pick(entry: location);
+          candidate = await folderPicker.pick(
+            format: format,
+            entry: drop.fromShare ? null : location,
+          );
+          if (drop.fromShare && candidate != null) {
+            // 分享复制改变了入口路径，重新选择原资源目录及入口并核对内容。
+            final shared = await sha256
+                .bind(File.fromUri(location).openRead())
+                .first;
+            final selected = await sha256
+                .bind(File.fromUri(candidate.location).openRead())
+                .first;
+            if (shared != selected) {
+              throw const FormatException(
+                'Select the shared document within its resource folder',
+              );
+            }
+          }
         } else {
           candidate = LocalPublicationCandidate(
             fileName: path.basename(filePath),

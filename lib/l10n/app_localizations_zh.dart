@@ -1734,4 +1734,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get noCompanionBooks => '没有其他可阅读的书籍';
+
+  @override
+  String get sharedImportRetained => '分享文件已保留在待导入队列，可重试或下次打开应用时继续。';
 }

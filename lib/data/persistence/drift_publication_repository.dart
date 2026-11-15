@@ -56,7 +56,8 @@ class DriftPublicationRepository implements PublicationRepository {
   Future<Publication?> findByAssetLocation(Uri location) async {
     final asset =
         await (_database.select(_database.storedPublicationAssets)
-              ..where((row) => row.location.equals(location.toString())))
+              ..where((row) => row.location.equals(location.toString()))
+              ..limit(1))
             .getSingleOrNull();
     return asset == null ? null : findById(asset.publicationId);
   }

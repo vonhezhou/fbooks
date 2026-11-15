@@ -3289,6 +3289,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No other readable books'**
   String get noCompanionBooks;
+
+  /// No description provided for @sharedImportRetained.
+  ///
+  /// In en, this message translates to:
+  /// **'Shared files remain in the import queue. Retry now or reopen the app.'**
+  String get sharedImportRetained;
 }
 
 class _AppLocalizationsDelegate

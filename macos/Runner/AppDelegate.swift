@@ -37,7 +37,9 @@ final class SystemFileOpenBridge {
         let requests = self.pending.filter { !self.delivered.contains($0["id"] as! String) }
         for request in requests { self.delivered.insert(request["id"] as! String) }
         result(requests)
-      case "finish":
+      case "retryPending":
+        result(nil)
+      case "finish", "defer":
         guard let id = call.arguments as? String else {
           result(FlutterError(code: "invalid_request", message: "A request ID is required", details: nil))
           return

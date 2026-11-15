@@ -19,11 +19,15 @@ import '../../../support/opds_fakes.dart';
 class _Source implements SystemFileOpenSource {
   final pending = <SystemFileOpenRequest>[];
   final finished = <String>[];
+  final completion = <String, bool>{};
+  VoidCallback? retryAction;
   final events = StreamController<void>.broadcast(sync: true);
   @override
   Stream<void> get changes => events.stream;
-  void add(String id, List<Uri> files) {
-    pending.add(SystemFileOpenRequest(id: id, locations: files));
+  void add(String id, List<Uri> files, {bool persistent = false}) {
+    pending.add(
+      SystemFileOpenRequest(id: id, locations: files, persistent: persistent),
+    );
     events.add(null);
   }
 
@@ -35,7 +39,15 @@ class _Source implements SystemFileOpenSource {
   }
 
   @override
-  Future<void> finish(String id) async => finished.add(id);
+  Future<void> finish(String id, {bool succeeded = true}) async {
+    finished.add(id);
+    completion[id] = succeeded;
+  }
+
+  @override
+  Future<void> retryPending() async {
+    retryAction?.call();
+  }
 }
 
 class _Importer implements LocalPublicationDropImporter {
@@ -216,6 +228,26 @@ void main() {
       await tester.pumpAndSettle();
       expect(saved, 'Unsaved note');
       expect(source.finished, ['dialog']);
+      expect(find.byType(ReaderWorkspacePage), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets(
+    'persistent sharing failure retains its batch and retry can succeed',
+    (tester) async {
+      await pump(tester);
+      importer.action = (_) async => throw StateError('copy failed');
+      source.add('share-one', [first], persistent: true);
+      await tester.pumpAndSettle();
+      expect(source.completion['share-one'], false);
+      expect(find.text('Retry'), findsOneWidget);
+      importer.action = null;
+      source.retryAction = () =>
+          source.add('share-one', [first], persistent: true);
+      await tester.tap(find.text('Retry'));
+      await tester.pumpAndSettle();
+      expect(source.completion['share-one'], true);
       expect(find.byType(ReaderWorkspacePage), findsOneWidget);
       expect(tester.takeException(), isNull);
     },

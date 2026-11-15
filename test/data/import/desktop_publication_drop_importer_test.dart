@@ -43,6 +43,40 @@ void main() {
   });
   tearDown(() => root.delete(recursive: true));
 
+  test('shared document reselects its resource folder and verifies the entry bytes', () async {
+    final queued = await File('${root.path}/queued.md')
+        .writeAsString('# Entry');
+    var entries = 0;
+    final picker = FilePickerDocumentFolderPicker(
+      chooseDirectory: () async => root.path,
+      chooseEntry: (directory, extensions) async {
+        entries++;
+        return document.path;
+      },
+    );
+    final drop = DesktopPublicationDropImporter(importer, picker);
+    await drop.import([
+      LocalPublicationDrop(location: queued.uri, fromShare: true),
+    ]);
+    expect(entries, 1);
+    expect(
+      importer.received.single.location,
+      File(await document.resolveSymbolicLinks()).uri,
+    );
+    expect(
+      importer.received.single.resourceRoot,
+      Directory(await root.resolveSymbolicLinks()).uri,
+    );
+    await queued.writeAsString('# Different document');
+    await expectLater(
+      drop.import([
+        LocalPublicationDrop(location: queued.uri, fromShare: true),
+      ]),
+      throwsFormatException,
+    );
+    expect(importer.received, hasLength(1));
+  });
+
   test(
     'folder and document drops retain the selected resource root and entry',
     () async {

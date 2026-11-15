@@ -796,5 +796,6 @@
   "parallelReading": "双书阅读",
   "openCompanionBook": "并排打开另一本书",
   "closeActiveBook": "关闭当前书籍",
-  "noCompanionBooks": "没有其他可阅读的书籍"
+  "noCompanionBooks": "没有其他可阅读的书籍",
+  "sharedImportRetained": "分享文件已保留在待导入队列，可重试或下次打开应用时继续。"
 }

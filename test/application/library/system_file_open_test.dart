@@ -4,6 +4,7 @@ import 'package:fbooks/application/library/local_publication_drop_importer.dart'
 import 'package:fbooks/application/library/local_publication_importer.dart';
 import 'package:fbooks/application/library/publication_import_coordinator.dart';
 import 'package:fbooks/application/library/system_file_open.dart';
+import 'package:fbooks/application/library/shared_publication_identity.dart';
 import 'package:fbooks/domain/library/library_source.dart';
 import 'package:fbooks/domain/publication/publication.dart';
 import 'package:fbooks/domain/publication/publication_asset.dart';
@@ -12,6 +13,19 @@ import 'package:flutter_test/flutter_test.dart';
 import '../../support/opds_fakes.dart';
 
 class _Repository extends FakePublicationRepository {
+  bool failIdentity = false;
+  @override
+  Future<void> save(Publication publication) async {
+    if (failIdentity &&
+        publication.assets.any(
+          (asset) => asset.location.scheme == 'fbooks-shared',
+        )) {
+      throw StateError('identity write failed');
+    }
+    items.removeWhere((book) => book.id == publication.id);
+    await super.save(publication);
+  }
+
   @override
   Future<Publication?> findByAssetLocation(Uri location) async => items
       .where((book) => book.assets.any((asset) => asset.location == location))
@@ -36,6 +50,12 @@ Publication _book(Uri location) => Publication(
     ),
   ],
 );
+
+class _SharedIdentity implements SharedPublicationIdentity {
+  @override
+  Future<Uri?> identify(Uri location) async =>
+      Uri.parse('fbooks-shared://sha256/text/same-content');
+}
 
 class _Importer implements LocalPublicationDropImporter {
   final received = <Uri>[];
@@ -67,6 +87,76 @@ void main() {
   });
   SystemFileOpenRequest request(List<Uri> files) =>
       SystemFileOpenRequest(id: 'request', locations: files);
+
+  test(
+    'repeated sharing with a different queued path resumes the same book',
+    () async {
+      open = OpenSystemPublications(
+        importer,
+        repository,
+        sharedIdentity: _SharedIdentity(),
+      );
+      final firstResult = await open.open(
+        SystemFileOpenRequest(
+          id: 'share-one',
+          locations: [first],
+          persistent: true,
+        ),
+      );
+      final repeated = await open.open(
+        SystemFileOpenRequest(
+          id: 'share-two',
+          locations: [second],
+          persistent: true,
+        ),
+      );
+      expect(repeated!.publication!.id, firstResult!.publication!.id);
+      expect(repeated.summary.duplicates.length, 1);
+      expect(importer.received, [first]);
+      expect(
+        repository.items.single.assets
+            .where((asset) => asset.location.scheme == 'fbooks-shared')
+            .length,
+        1,
+      );
+    },
+  );
+
+  test('identity write failure retains the imported book and retry avoids another copy', () async {
+    importer.action = (location) async {
+      final book = _book(location);
+      await repository.save(book);
+      return LocalPublicationImportResult(
+        imported: [book],
+        duplicates: [],
+        unsupported: [],
+      );
+    };
+    open = OpenSystemPublications(
+      importer,
+      repository,
+      sharedIdentity: _SharedIdentity(),
+    );
+    final shared = SystemFileOpenRequest(
+      id: 'share-one',
+      locations: [first],
+      persistent: true,
+    );
+    repository.failIdentity = true;
+    await expectLater(open.open(shared), throwsStateError);
+    expect(repository.items.length, 1);
+    repository.failIdentity = false;
+    final retried = await open.open(shared);
+    expect(retried!.publication!.id, first.toString());
+    expect(retried.summary.duplicates.length, 1);
+    expect(importer.received, [first]);
+    expect(
+      repository.items.single.assets.any(
+        (asset) => asset.location.scheme == 'fbooks-shared',
+      ),
+      true,
+    );
+  });
 
   test(
     'a cover image location does not resume its owning publication',

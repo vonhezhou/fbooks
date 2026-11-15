@@ -93,7 +93,16 @@ active basic-reading milestone.
   冷启动及跨主页面回库通过，12 种已声明扩展名的应用匹配已核对。当前对话框
   完成后再处理系统请求，保留未保存草稿。静态分析、全量 904 项测试和 macOS
   Release、iOS 模拟器构建通过，移动设备和 Windows/Linux 原生操作待验收。
-  完整移动分享扩展及其他导入渠道继续评估。
+  其他导入渠道继续推进。
+
+- [x] iOS 分享扩展与 App Group、Android 单任务分享接收及持久化待导入队列。
+  复制完成后原子发布，失败和取消保留文件，重复分享恢复既有书籍，进程重启可
+  继续导入。两端模拟器的真实 TXT 单文件/多文件分享、去重、SQLite 失败保留
+  与新进程恢复通过。静态分析、913 项 Flutter 测试、8 项 iOS 原生队列测试及
+  Android Debug、iOS 模拟器、macOS Release 构建通过。物理设备、第三方提供方
+  和移动端文档资源目录选择待验收，详见[架构](architecture.md)。
+- Wi-Fi 传书已按用户要求排在其余清单功能之后，临时局域网 HTTP 上传与队列复用
+  方案见[架构](architecture.md)。
 
 ## Product boundary
 

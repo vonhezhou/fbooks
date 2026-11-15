@@ -825,5 +825,6 @@
   "parallelReading": "Parallel reading",
   "openCompanionBook": "Open another book alongside",
   "closeActiveBook": "Close active book",
-  "noCompanionBooks": "No other readable books"
+  "noCompanionBooks": "No other readable books",
+  "sharedImportRetained": "Shared files remain in the import queue. Retry now or reopen the app."
 }

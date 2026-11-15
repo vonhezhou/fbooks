@@ -1809,4 +1809,8 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get noCompanionBooks => 'No other readable books';
+
+  @override
+  String get sharedImportRetained =>
+      'Shared files remain in the import queue. Retry now or reopen the app.';
 }

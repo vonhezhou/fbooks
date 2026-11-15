@@ -14,6 +14,8 @@ This repository is a clean implementation with a working first reading slice:
 - drag book files or document folders into the desktop library to import.
 - receive document-open requests on macOS/iOS, resume a single book, and keep
   multiple-file imports in the library, with desktop startup arguments supported.
+- receive shared book files on iOS and Android through a persistent import queue,
+  retaining failed batches for retry and recognizing repeated shared files.
 - browse OPDS 1 / OPDS 2 catalogs and download readable acquisitions;
 - resume comics by page and text publications by chapter and scroll position;
 - see the last reading position from the local library;

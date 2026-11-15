@@ -20,7 +20,12 @@ class MethodChannelSystemFileOpenSource implements SystemFileOpenSource {
 
   @override
   Future<List<SystemFileOpenRequest>> takePending() async {
-    await (_connection ??= _channel.invokeMethod<void>('connect'));
+    try {
+      await (_connection ??= _channel.invokeMethod<void>('connect'));
+    } catch (_) {
+      _connection = null;
+      rethrow;
+    }
     final pending =
         await _channel.invokeListMethod<Object?>('takePending') ?? [];
     final requests = <SystemFileOpenRequest>[];
@@ -36,12 +41,20 @@ class MethodChannelSystemFileOpenSource implements SystemFileOpenSource {
             locations.any((uri) => uri.scheme != 'file' || uri.path.isEmpty)) {
           throw const FormatException('Invalid system file locations');
         }
-        requests.add(SystemFileOpenRequest(id: id, locations: locations));
+        requests.add(
+          SystemFileOpenRequest(
+            id: id,
+            locations: locations,
+            persistent: row['persistent'] == true,
+          ),
+        );
       }
     } catch (_) {
       // 整批校验失败时，释放已取走的全部原生访问权。
       for (final row in pending.whereType<Map>()) {
-        if (row['id'] case final String id) await finish(id);
+        if (row['id'] case final String id) {
+          await finish(id, succeeded: row['persistent'] != true);
+        }
       }
       rethrow;
     }
@@ -49,7 +62,11 @@ class MethodChannelSystemFileOpenSource implements SystemFileOpenSource {
   }
 
   @override
-  Future<void> finish(String id) => _channel.invokeMethod<void>('finish', id);
+  Future<void> finish(String id, {bool succeeded = true}) =>
+      _channel.invokeMethod<void>(succeeded ? 'finish' : 'defer', id);
+
+  @override
+  Future<void> retryPending() => _channel.invokeMethod<void>('retryPending');
 
   Future<void> close() async {
     _channel.setMethodCallHandler(null);
@@ -91,5 +108,7 @@ class CommandLineSystemFileOpenSource implements SystemFileOpenSource {
   }
 
   @override
-  Future<void> finish(String id) async {}
+  Future<void> finish(String id, {bool succeeded = true}) async {}
+  @override
+  Future<void> retryPending() async {}
 }
