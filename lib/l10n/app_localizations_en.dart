@@ -1829,4 +1829,7 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get urlImportWebDocument =>
       'Markdown documents require their resources. Import the document folder.';
+
+  @override
+  String get readerFormulaUnavailable => 'Formula unavailable';
 }

@@ -69,6 +69,13 @@ class FlowTextIndex {
     var selectableOffset = 0;
     var canonicalOffset = 0;
     for (final paragraph in paragraphs) {
+      // Text.rich 的段落选择代理会归一化内部片段偏移，直接 RichText
+      // 仍可能报告段落内偏移。只保留能与实际选文唯一对应的坐标候选。
+      final selectableText = paragraph.replaceAll('\ufffc', '');
+      final local = offset - selectableOffset;
+      if (local >= 0 && local <= selectableText.length) {
+        result.add(canonicalOffset + normalizedOffset(selectableText, local));
+      }
       var fragmentStart = 0;
       // Flutter 将占位前后的文字注册为不同片段。端点使用整段偏移，
       // 前序片段长度只累计可选文字，因此不能直接删掉占位后截取字符串。

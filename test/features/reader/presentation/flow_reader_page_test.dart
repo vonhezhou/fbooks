@@ -1,3 +1,10 @@
+import 'package:fbooks/data/reader/flow_html_content.dart';
+import 'package:fbooks/application/reader/flow_formula_codec.dart';
+import 'package:fbooks/data/reader/mathml_formula.dart';
+import 'package:fbooks/features/reader/presentation/reader_formula.dart';
+import 'package:html/parser.dart' as math_html;
+import 'package:html/dom.dart' as math_dom;
+
 import 'dart:convert';
 
 import 'package:flutter_svg/flutter_svg.dart';
@@ -1670,6 +1677,53 @@ void main() {
     expect(find.byType(Image), findsOneWidget);
     expect(find.text('Sales'), findsOneWidget);
   });
+
+  for (final epub in [false, true]) {
+    testWidgets(
+      '${epub ? 'EPUB' : 'semantic'} formula entry preserves text and renders fenced matrices in tables',
+      (tester) async {
+        await _setWindowSize(tester, const Size(390, 844));
+        final source =
+            '<math><mfenced open="[" close="]"><mtable><mtr><mtd><mi>a</mi></mtd><mtd><mi>b</mi></mtd></mtr><mtr><mtd><mi>c</mi></mtd><mtd><mi>d</mi></mtd></mtr></mtable></mfenced></math>';
+        final parsed = parseFlowHtml(
+          '<p>Before${source}After</p><table><tr><td>Matrix</td><td>$source</td></tr></table>',
+        );
+        final formula = parseMathMlFormula(
+          math_html.parse(source).querySelector('math')!,
+        );
+        final element = math_dom.Element.tag(flowFormulaTag)
+          ..attributes.addAll(encodeFlowFormula(formula));
+        await tester.pumpWidget(
+          _readerApp(
+            FlowDocument(
+              publicationId: _publicationId,
+              chapters: [
+                FlowChapter(
+                  index: 0,
+                  title: 'Math',
+                  text: 'BeforeAfterMatrix',
+                  blocks: epub ? const [] : parsed.blocks,
+                  transitionalHtml: epub
+                      ? '<p>Before${element.outerHtml}After</p><table><tr><td>Matrix</td><td>${element.outerHtml}</td></tr></table>'
+                      : null,
+                ),
+              ],
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+        expect(find.byType(ReaderFormula), findsWidgets);
+        for (final formula in find.byType(ReaderFormula).evaluate()) {
+          final box = formula.findRenderObject()! as RenderBox;
+          expect(box.size.width, greaterThan(1));
+          expect(box.size.height, greaterThan(10));
+        }
+        expect(find.text('Formula unavailable'), findsNothing);
+        expect(find.textContaining('Before', findRichText: true), findsWidgets);
+        expect(tester.takeException(), isNull);
+      },
+    );
+  }
 
   testWidgets(
     'EPUB SVG images render through the HTML entry without losing nearby text',

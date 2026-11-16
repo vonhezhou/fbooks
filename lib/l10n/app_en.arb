@@ -831,5 +831,6 @@
   "urlImportAddress": "Book or article URL",
   "urlImportInvalid": "Enter an HTTP or HTTPS URL.",
   "urlImportDownloading": "Downloading…",
-  "urlImportWebDocument": "Markdown documents require their resources. Import the document folder."
+  "urlImportWebDocument": "Markdown documents require their resources. Import the document folder.",
+  "readerFormulaUnavailable": "Formula unavailable"
 }

@@ -1752,4 +1752,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get urlImportWebDocument => 'Markdown 链接需要配套资源，请通过文档文件夹导入。';
+
+  @override
+  String get readerFormulaUnavailable => '公式暂不支持';
 }

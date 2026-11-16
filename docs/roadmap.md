@@ -119,7 +119,14 @@ active basic-reading milestone.
   EPUB 阅读、搜索及链接位置保持一致。静态分析、全量 970 项测试与 macOS Release
   构建通过。macOS 原生三类入口的图形、真实选文批注、搜索、三尺寸及 ZIP 恢复通过，
   删除源样本和关闭 HTTP 服务后，新进程恢复三本书的 SVG 与原文本锚点。
-  配置与失败边界见[呈现配置 v4](epub-rendering-profile.md#svg-图形)，移动真机待验收。
+  配置与失败边界见[呈现配置 v5](epub-rendering-profile.md#svg-图形)，移动真机待验收。
+- [x] 受控 Presentation MathML 覆盖 EPUB、托管文档及网页剪藏，公式使用离线字体，
+  行内/独立公式与表格矩阵共用组件。公式内部暂不参与普通选文、搜索和稳定范围，
+  周围正文保持映射，未知结构显示失败提示。实际鼠标选文覆盖 Flutter 两种段落
+  偏移表示，规范正文与引文继续要求唯一对应。静态分析、全量 986 项测试和 macOS
+  Release 构建通过。macOS EPUB/HTML 的三尺寸、真实高亮、搜索、字号重排、ZIP
+  恢复和删除源样本后的冷启动通过，两书均恢复到锚点 1388，移动真机待验收。
+  范围与预算见[呈现配置 v5](epub-rendering-profile.md#mathml-公式)。
 - Wi-Fi 传书已按用户要求排在其余清单功能之后，临时局域网 HTTP 上传与队列复用
   方案见[架构](architecture.md)。
 
@@ -307,7 +314,7 @@ complete.
   renderer can apply them. Keep unsupported CSS explicit rather than silently
   claiming browser-level fidelity.
   2026-11-13 已实现包内导入图、相对 URL、TTF/OTF 族名映射与变体注册；多章共用
-  字体字节，默认继承出版物，显式用户字体优先。范围与降级见呈现配置 v4。
+  字体字节，默认继承出版物，显式用户字体优先。范围与降级见呈现配置 v5。
   静态分析、全量 735 项测试及 macOS Debug/Release 构建通过，原生实际字体、
   选词批注、三尺寸、重开及进程重启验收通过。移动端真机验收待补。
 

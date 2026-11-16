@@ -802,5 +802,6 @@
   "urlImportAddress": "书籍或文章链接",
   "urlImportInvalid": "请输入 HTTP 或 HTTPS 链接。",
   "urlImportDownloading": "正在下载…",
-  "urlImportWebDocument": "Markdown 链接需要配套资源，请通过文档文件夹导入。"
+  "urlImportWebDocument": "Markdown 链接需要配套资源，请通过文档文件夹导入。",
+  "readerFormulaUnavailable": "公式暂不支持"
 }

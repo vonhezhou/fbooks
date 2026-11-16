@@ -1,3 +1,5 @@
+import 'package:fbooks/application/reader/flow_formula_codec.dart';
+import 'package:fbooks/features/reader/presentation/reader_formula.dart';
 import 'package:fbooks/features/reader/presentation/reader_pane_scope.dart';
 
 import 'dart:async';
@@ -1447,6 +1449,20 @@ class _FlowChapterRendererState extends State<FlowChapterRenderer> {
                 widget.preferences,
               ),
               extensions: [
+                TagExtension.inline(
+                  tagsToExtend: const {flowFormulaTag},
+                  builder: (formula) => WidgetSpan(
+                    alignment: PlaceholderAlignment.middle,
+                    child: ReaderFormula(
+                      tableCell: _isFormulaTableCell(formula.element),
+                      formula: decodeFlowFormula(formula.attributes),
+                      style: formula.style?.generateTextStyle().copyWith(
+                        color: _foregroundColor(widget.preferences.appearance),
+                      ),
+                      maxWidth: constraints.maxWidth - horizontalPadding * 2,
+                    ),
+                  ),
+                ),
                 MatcherExtension(
                   matcher: (image) =>
                       image.elementName == 'img' &&
@@ -1614,6 +1630,13 @@ TextAlign? _textAlignment(TextReadingAlignment alignment) =>
       TextReadingAlignment.center => TextAlign.center,
     };
 
+bool _isFormulaTableCell(html_dom.Element? element) {
+  for (var parent = element?.parent; parent != null; parent = parent.parent) {
+    if (parent.localName == 'td' || parent.localName == 'th') return true;
+  }
+  return false;
+}
+
 String _typesetHtml(String source, TextReadingPreferences preferences) {
   if (preferences.firstLineIndent == 0) return source;
   final document = html_parser.parse(source);
@@ -1714,6 +1737,7 @@ List<InlineSpan> _flowInlineSpans(
   TextReadingPreferences preferences,
   _FlowLinkRecognizer linkRecognizerFor, {
   TextStyle? style,
+  bool formulaTableCell = false,
 }) {
   final baseStyle =
       style ??
@@ -1725,7 +1749,16 @@ List<InlineSpan> _flowInlineSpans(
       );
   return [
     for (final segment in segments)
-      if (segment.isImage)
+      if (segment.formula != null)
+        WidgetSpan(
+          alignment: PlaceholderAlignment.middle,
+          child: ReaderFormula(
+            formula: segment.formula!,
+            style: baseStyle,
+            tableCell: formulaTableCell,
+          ),
+        )
+      else if (segment.isImage)
         WidgetSpan(
           alignment: PlaceholderAlignment.middle,
           child: _InlineEpubImage(bytes: segment.imageBytes!),
@@ -1733,7 +1766,11 @@ List<InlineSpan> _flowInlineSpans(
       else if (segment.isTable)
         WidgetSpan(
           alignment: PlaceholderAlignment.middle,
-          child: _InlineEpubTable(table: segment.table!),
+          child: _InlineEpubTable(
+            table: segment.table!,
+            preferences: preferences,
+            linkRecognizerFor: linkRecognizerFor,
+          ),
         )
       else
         TextSpan(
@@ -1777,7 +1814,21 @@ List<Widget> _flowBlockWidgets(
                 ),
               ),
       ),
-      FlowBlockKind.table => _InlineEpubTable(table: block.table!),
+      FlowBlockKind.formula => Align(
+        child: ReaderFormula(
+          formula: block.formula!,
+          style: TextStyle(
+            color: _foregroundColor(preferences.appearance),
+            fontSize: preferences.fontSize,
+          ),
+          maxWidth: maxImageWidth,
+        ),
+      ),
+      FlowBlockKind.table => _InlineEpubTable(
+        table: block.table!,
+        preferences: preferences,
+        linkRecognizerFor: linkRecognizerFor,
+      ),
       FlowBlockKind.divider => const Divider(),
       _ => _flowTextBlock(context, block, preferences, linkRecognizerFor),
     },
@@ -1879,9 +1930,15 @@ class _InlineEpubImage extends StatelessWidget {
 }
 
 class _InlineEpubTable extends StatelessWidget {
-  const _InlineEpubTable({required this.table});
+  const _InlineEpubTable({
+    required this.table,
+    required this.preferences,
+    required this.linkRecognizerFor,
+  });
 
   final FlowTable table;
+  final TextReadingPreferences preferences;
+  final _FlowLinkRecognizer linkRecognizerFor;
 
   @override
   Widget build(BuildContext context) {
@@ -1900,13 +1957,31 @@ class _InlineEpubTable extends StatelessWidget {
           ),
           defaultColumnWidth: const IntrinsicColumnWidth(),
           children: [
-            for (final row in table.rows)
+            for (var rowIndex = 0; rowIndex < table.rows.length; rowIndex++)
               TableRow(
                 children: [
                   for (var index = 0; index < columnCount; index++)
                     Padding(
                       padding: const EdgeInsets.all(8),
-                      child: Text(index < row.length ? row[index] : ''),
+                      child:
+                          rowIndex < table.cellInlines.length &&
+                              index < table.cellInlines[rowIndex].length
+                          ? Text.rich(
+                              TextSpan(
+                                children: _flowInlineSpans(
+                                  context,
+                                  table.cellInlines[rowIndex][index],
+                                  preferences,
+                                  linkRecognizerFor,
+                                  formulaTableCell: true,
+                                ),
+                              ),
+                            )
+                          : Text(
+                              index < table.rows[rowIndex].length
+                                  ? table.rows[rowIndex][index]
+                                  : '',
+                            ),
                     ),
                 ],
               ),

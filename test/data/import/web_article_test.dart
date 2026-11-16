@@ -1,3 +1,5 @@
+import 'package:fbooks/data/reader/flow_html_content.dart';
+
 import 'dart:convert';
 import 'dart:typed_data';
 
@@ -40,6 +42,22 @@ void main() {
     for (final removed in ['导航文本', '推荐文字', '侧栏', '页脚', '危险脚本', '登录表单']) {
       expect(result.document.body!.text, isNot(contains(removed)));
     }
+  });
+
+  test('clipping preserves standard and namespace-prefixed MathML while removing behaviors', () {
+    final result = extract(
+      '<article xmlns:m="http://www.w3.org/1998/Math/MathML"><h1>Math</h1><p>$paragraph</p><math onclick="run()"><semantics><mfrac><mi>a</mi><mi>b</mi></mfrac><annotation>secret</annotation></semantics></math><m:math><m:mi>x</m:mi></m:math></article>',
+    );
+    expect(result.document.outerHtml, isNot(contains('onclick')));
+    expect(result.document.outerHtml, isNot(contains('secret')));
+    final parsed = parseFlowHtml(result.document.outerHtml);
+    final formulas = parsed.blocks
+        .expand((b) => b.inlines)
+        .where((r) => r.formula != null)
+        .toList();
+    expect(formulas, hasLength(2));
+    expect(formulas.first.formula!.tex, r'\frac{a}{b}');
+    expect(formulas.last.formula!.tex, 'x');
   });
 
   test('generic containers preserve sibling paragraphs and recover a title', () {

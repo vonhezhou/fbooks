@@ -7,6 +7,8 @@ import 'dart:typed_data';
 
 import 'package:fbooks/data/reader/epub_resource_path.dart';
 import 'package:fbooks/data/reader/local_svg_image.dart';
+import 'package:fbooks/application/reader/flow_formula_codec.dart';
+import 'package:fbooks/data/reader/mathml_formula.dart';
 import 'package:fbooks/data/reader/packaged_flow_reading_session.dart';
 import 'package:fbooks/data/reader/epub_style_resolver.dart';
 import 'package:fbooks/data/fonts/runtime_font_loader.dart';
@@ -478,10 +480,11 @@ Future<FlowChapter> _readEpubChapter(
   final chapter = chapters[index];
   final document = html.parse(await chapter.readHtmlContent());
   document.querySelectorAll('script').forEach((element) => element.remove());
+  _prepareMathMl(document, textOnly: textOnly);
   _moveBodyStyleSheets(document);
   final heading = document.querySelector('h1, h2, h3');
   final title = heading?.text.trim();
-  heading?.remove();
+  if (heading?.querySelector(flowFormulaTag) == null) heading?.remove();
   _wrapBodyInlineRuns(document.body);
 
   final sourceFileName = chapter.contentFileName;
@@ -502,6 +505,33 @@ Future<FlowChapter> _readEpubChapter(
     transitionalHtml: textOnly ? null : document.outerHtml,
     embeddedFonts: fonts,
   );
+}
+
+// 自定义呈现标签仅由本适配器生成，原书中的同名标签先展开为普通内容。
+void _prepareMathMl(dom.Document document, {required bool textOnly}) {
+  for (final element in document.querySelectorAll(flowFormulaTag)) {
+    element.replaceWith(dom.Text(element.text));
+  }
+  final roots = document.querySelectorAll('*').where(isMathMlRoot).toList();
+  for (final root in roots) {
+    final replacement = dom.Element.tag(flowFormulaTag);
+    if (root.id.isNotEmpty) replacement.id = root.id;
+    final display =
+        root.attributes['display'] == 'block' ||
+        root.attributes['displaystyle'] == 'true';
+    if (display) {
+      replacement.attributes.addAll({
+        'style': 'display: block',
+        'data-display': 'true',
+      });
+    }
+    if (!textOnly) {
+      replacement.attributes.addAll(
+        encodeFlowFormula(parseMathMlFormula(root)),
+      );
+    }
+    root.replaceWith(replacement);
+  }
 }
 
 String _epubBodyText(dom.Document document) {
@@ -552,12 +582,16 @@ void _wrapBodyInlineRuns(dom.Element? body) {
     'table',
     'ul',
   };
-  if (!body.children.any((element) => blocks.contains(element.localName))) {
+  bool isBlock(dom.Element element) =>
+      blocks.contains(element.localName) ||
+      element.localName == flowFormulaTag &&
+          element.attributes['data-display'] == 'true';
+  if (!body.children.any(isBlock)) {
     return;
   }
   dom.Element? paragraph;
   for (final node in body.nodes.toList()) {
-    if (node is dom.Element && blocks.contains(node.localName)) {
+    if (node is dom.Element && isBlock(node)) {
       paragraph = null;
       continue;
     }
@@ -732,6 +766,7 @@ Future<FlowLinkContent?> _readEpubLink(
   final chapter = chapters[target.chapterIndex];
   final document = html.parse(await chapter.readHtmlContent());
   document.querySelectorAll('script').forEach((element) => element.remove());
+  _prepareMathMl(document, textOnly: true);
   _moveBodyStyleSheets(document);
   for (final svg in document.querySelectorAll('svg')) {
     svg.nodes.clear();
@@ -742,10 +777,11 @@ Future<FlowLinkContent?> _readEpubLink(
       fragment != null &&
       (element.id == fragment ||
           (element.localName == 'a' && element.attributes['name'] == fragment));
-  final headingMatches = heading == null
+  final removeHeading = heading?.querySelector(flowFormulaTag) == null;
+  final headingMatches = heading == null || !removeHeading
       ? 0
       : [heading, ...heading.querySelectorAll('*')].where(matches).length;
-  heading?.remove();
+  if (removeHeading) heading?.remove();
   final body = document.body;
   if (body == null) return null;
   var offset = 0;

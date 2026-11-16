@@ -7,6 +7,7 @@ import 'package:fbooks/application/reader/flow_text_index.dart';
 import 'package:fbooks/domain/reading/flow_document.dart';
 import 'package:fbooks/domain/reading/flow_link.dart';
 import 'package:fbooks/data/reader/local_svg_image.dart';
+import 'package:fbooks/data/reader/mathml_formula.dart';
 import 'package:html/dom.dart' as dom;
 import 'package:html/parser.dart' as html;
 
@@ -213,6 +214,17 @@ class _FlowHtmlParser {
     _record(node);
     final properties = _properties(node, inherited);
     final tag = node.localName;
+    if (isMathMlRoot(node)) {
+      final formula = parseMathMlFormula(node);
+      if (formula.displayStyle) {
+        _flush();
+        _blocks.add(FlowBlock.formula(formula));
+      } else {
+        _ensure(context);
+        _part!.runs.add(FlowInline(text: '', formula: formula));
+      }
+      return;
+    }
     if (tag == 'br') {
       _ensure(context);
       _append(_part!.runs, '\n', properties, preserve: true);
@@ -455,6 +467,7 @@ class _FlowHtmlParser {
 
   void _table(dom.Element table, Map<String, String> properties) {
     final rows = <List<String>>[];
+    final cellInlines = <List<List<FlowInline>>>[];
     final images = <FlowBlock>[];
     for (final caption in table.children.where(
       (element) => element.localName == 'caption',
@@ -472,14 +485,19 @@ class _FlowHtmlParser {
       final own = _properties(element, inherited);
       if (element.localName == 'tr') {
         final cells = <String>[];
+        final contents = <List<FlowInline>>[];
         for (final cell in element.children.where(
           (child) => child.localName == 'td' || child.localName == 'th',
         )) {
           final runs = <FlowInline>[];
           _cell(cell, own, runs, images);
-          cells.add(runs.map((run) => run.text).join());
+          cells.add(runs.map((run) => run.plainText).join());
+          contents.add(List.unmodifiable(runs));
         }
-        if (cells.isNotEmpty) rows.add(List.unmodifiable(cells));
+        if (cells.isNotEmpty) {
+          rows.add(List.unmodifiable(cells));
+          cellInlines.add(List.unmodifiable(contents));
+        }
         return;
       }
       for (final child in element.children) {
@@ -491,7 +509,14 @@ class _FlowHtmlParser {
       visit(child, properties);
     }
     if (rows.isNotEmpty) {
-      _blocks.add(FlowBlock.table(FlowTable(rows: List.unmodifiable(rows))));
+      _blocks.add(
+        FlowBlock.table(
+          FlowTable(
+            rows: List.unmodifiable(rows),
+            cellInlines: List.unmodifiable(cellInlines),
+          ),
+        ),
+      );
     }
     _blocks.addAll(images);
   }
@@ -507,7 +532,9 @@ class _FlowHtmlParser {
     } else if (node is dom.Element && !_ignored.contains(node.localName)) {
       _record(node);
       final properties = _properties(node, inherited);
-      if (node.localName == 'img') {
+      if (isMathMlRoot(node)) {
+        runs.add(FlowInline(text: '', formula: parseMathMlFormula(node)));
+      } else if (node.localName == 'img') {
         images.add(_image(node));
       } else if (node.localName == 'br') {
         _append(runs, '\n', properties, preserve: true);

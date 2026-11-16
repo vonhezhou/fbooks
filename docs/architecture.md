@@ -135,7 +135,7 @@ presentation -> application -> domain <- data / infrastructure
 
 - 包内 CSS 导入、相对资源、字体族映射和失败降级由 `EpubStyleResolver` 在
   EPUB 工作 isolate 处理，沿用规范包内路径查询。样式保持文档级联顺序，
-  循环、缺失、损坏及远程资源按[呈现配置 v4](epub-rendering-profile.md)降级。
+  循环、缺失、损坏及远程资源按[呈现配置 v5](epub-rendering-profile.md)降级。
 - `FlowChapter.embeddedFonts` 携带已校验的字体族和变体字节，主 isolate 在
   章节返回前注册。会话按内容族名共用字体对象和字节，避免章节缓存重复持有
   完整字体副本。用户导入字体和 EPUB 字体共用运行时加载及 sfnt 校验。
@@ -459,7 +459,7 @@ Markdown 与受限 HTML 使用文件夹加入口选择器，`LocalPublicationCan
 
 ## SVG 图形与定位
 
-- SVG 的当前图形、资源与失败配置见[EPUB 呈现配置 v4](epub-rendering-profile.md#svg-图形)。
+- SVG 的当前图形、资源与失败配置见[EPUB 呈现配置 v5](epub-rendering-profile.md#svg-图形)。
   `LocalSvgImage` 在图片进入 Flutter 呈现前规范化与校验，包内章节在阅读工作 isolate
   中处理。文档包快照包含 SVG 引用的包内栅格图片，备份直接复用现有文件打包。
 - `FlowBlock.image` 增加可选媒体类型和固有尺寸，保留既有栅格图片调用方式。
@@ -483,3 +483,19 @@ Markdown 与受限 HTML 使用文件夹加入口选择器，`LocalPublicationCan
 - 接入前验证手机与电脑的同网连通、AP 隔离、多网卡地址选择、iOS 本地网络授权、
   后台挂起、流式上传、取消及磁盘空间不足。服务启停和连接反馈由应用明确显示，
   最终端口、后台行为和认证交互在接入时确定。
+
+
+## MathML 公式与选文
+
+- `mathml_formula.dart` 在 data 层将受控 Presentation MathML 转换为 `FlowFormula`。
+  语义文档使用公式块、行内对象和表格单元格内容，EPUB 过渡 HTML 使用适配器生成的
+  专用标签，两条路径共用 `ReaderFormula` 与离线字体。结构、预算与降级见
+  [呈现配置 v5](epub-rendering-profile.md#mathml-公式)。
+- 公式的图像语义容器同时承担分页整体测量和内部字形排除。未知结构显示公式失败
+  提示，公式内部暂不进入普通正文选文、搜索与稳定范围，周围文字继续保持定位。
+  EPUB 含公式的首标题保留正文，阅读、搜索与链接解析采用同一提取规则。
+- Flutter 的 `Text.rich` 段落代理与直接 `RichText` 可能报告不同的行内对象偏移。
+  `FlowTextIndex` 同时生成片段原始偏移和已去除占位符的段落偏移候选，继续要求
+  完整规范正文一致、原文相符且候选范围唯一。重复文字无法唯一确认时拒绝写入。
+- MathML 伸缩围栏、根式依赖布局阶段计算。公式表格提供有限列宽，避免固有宽度
+  查询下探到 `LayoutBuilder`。源码与备份保留原文，公式字体随应用发布。

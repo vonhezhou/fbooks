@@ -1,6 +1,7 @@
 import 'dart:typed_data';
 
 import 'package:fbooks/domain/reading/flow_link.dart';
+import 'package:fbooks/domain/reading/flow_formula.dart';
 import 'package:fbooks/domain/publication/publication_id.dart';
 
 /// Extracted, reflowable content shared by every flow-reading format.
@@ -78,6 +79,7 @@ class FlowInline {
     this.script = FlowInlineScript.normal,
     this.fontFamily,
     this.linkTarget,
+    this.formula,
   });
 
   final String text;
@@ -97,11 +99,12 @@ class FlowInline {
   final FlowInlineScript script;
   final String? fontFamily;
   final FlowLinkTarget? linkTarget;
+  final FlowFormula? formula;
 
   bool get isImage => imageBytes != null;
   bool get isTable => table != null;
 
-  String get plainText => isImage ? '' : table?.text ?? text;
+  String get plainText => isImage || formula != null ? '' : table?.text ?? text;
 }
 
 enum FlowInlineScript { normal, superscript, subscript }
@@ -115,6 +118,7 @@ enum FlowBlockKind {
   image,
   table,
   divider,
+  formula,
 }
 
 enum FlowBlockAlignment { start, center, end, justify }
@@ -132,11 +136,13 @@ class FlowBlock {
   }) : assert(
          kind != FlowBlockKind.image &&
              kind != FlowBlockKind.table &&
-             kind != FlowBlockKind.divider,
+             kind != FlowBlockKind.divider &&
+             kind != FlowBlockKind.formula,
        ),
        assert(headingLevel >= 1 && headingLevel <= 6),
        assert(depth >= 0),
        imageBytes = null,
+       formula = null,
        imageMediaType = null,
        imageWidth = null,
        imageHeight = null,
@@ -156,6 +162,7 @@ class FlowBlock {
        marker = null,
        alignment = null,
        rightToLeft = false,
+       formula = null,
        table = null;
 
   const FlowBlock.table(FlowTable value)
@@ -167,6 +174,7 @@ class FlowBlock {
       marker = null,
       alignment = null,
       rightToLeft = false,
+      formula = null,
       imageBytes = null,
       imageMediaType = null,
       imageWidth = null,
@@ -175,6 +183,23 @@ class FlowBlock {
 
   const FlowBlock.divider()
     : kind = FlowBlockKind.divider,
+      inlines = const [],
+      headingLevel = 1,
+      depth = 0,
+      marker = null,
+      alignment = null,
+      rightToLeft = false,
+      formula = null,
+      imageBytes = null,
+      imageMediaType = null,
+      imageWidth = null,
+      imageHeight = null,
+      alternativeText = '',
+      table = null;
+
+  const FlowBlock.formula(FlowFormula value)
+    : formula = value,
+      kind = FlowBlockKind.formula,
       inlines = const [],
       headingLevel = 1,
       depth = 0,
@@ -201,9 +226,10 @@ class FlowBlock {
   final double? imageHeight;
   final String alternativeText;
   final FlowTable? table;
+  final FlowFormula? formula;
 
   String get text => switch (kind) {
-    FlowBlockKind.image || FlowBlockKind.divider => '',
+    FlowBlockKind.image || FlowBlockKind.divider || FlowBlockKind.formula => '',
     FlowBlockKind.table => table!.text,
     _ =>
       '${marker == null ? '' : '$marker '}${inlines.map((run) => run.plainText).join()}',
@@ -215,9 +241,10 @@ String flowBlocksText(List<FlowBlock> blocks) =>
 
 /// A reflowable table extracted from an EPUB spine document.
 class FlowTable {
-  const FlowTable({required this.rows});
+  const FlowTable({required this.rows, this.cellInlines = const []});
 
   final List<List<String>> rows;
+  final List<List<List<FlowInline>>> cellInlines;
 
   String get text => rows.map((row) => row.join('\t')).join('\n');
 }

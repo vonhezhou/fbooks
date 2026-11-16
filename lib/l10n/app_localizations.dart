@@ -3325,6 +3325,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Markdown documents require their resources. Import the document folder.'**
   String get urlImportWebDocument;
+
+  /// No description provided for @readerFormulaUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Formula unavailable'**
+  String get readerFormulaUnavailable;
 }
 
 class _AppLocalizationsDelegate

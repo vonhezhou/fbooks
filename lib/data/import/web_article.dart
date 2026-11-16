@@ -4,6 +4,7 @@ import 'dart:typed_data';
 import 'package:charset/charset.dart';
 import 'package:fbooks/data/reader/markup_document.dart';
 import 'package:fbooks/data/reader/strict_codec.dart';
+import 'package:fbooks/data/reader/mathml_formula.dart';
 import 'package:html/dom.dart' as dom;
 import 'package:html/parser.dart' as html;
 
@@ -152,6 +153,40 @@ WebArticle extractWebArticle(Uint8List bytes, Uri source, {String? charset}) {
     }
     if (node is! dom.Element) return;
     final tag = node.localName!;
+    if (isMathMlRoot(node)) {
+      final formula = node.clone(true);
+      if (tag.contains(':')) {
+        formula.attributes['xmlns:${tag.split(':').first}'] =
+            'http://www.w3.org/1998/Math/MathML';
+      }
+      for (final ignored in formula.querySelectorAll(
+        'script, style, annotation, annotation-xml',
+      )) {
+        ignored.remove();
+      }
+      for (final element in [formula, ...formula.querySelectorAll('*')]) {
+        element.attributes.removeWhere(
+          (key, _) =>
+              !const {
+                'id',
+                'alttext',
+                'display',
+                'displaystyle',
+                'mathvariant',
+                'open',
+                'close',
+                'separators',
+                'accent',
+                'accentunder',
+                'linethickness',
+                'notation',
+              }.contains(key.toString()) &&
+              !key.toString().startsWith('xmlns'),
+        );
+      }
+      parent.append(formula);
+      return;
+    }
     if (tag == 'svg') {
       final image = dom.Element.tag('img');
       image.attributes['alt'] = node.querySelector('title')?.text ?? '';
