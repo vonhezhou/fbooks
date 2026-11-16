@@ -127,6 +127,10 @@ active basic-reading milestone.
   Release 构建通过。macOS EPUB/HTML 的三尺寸、真实高亮、搜索、字号重排、ZIP
   恢复和删除源样本后的冷启动通过，两书均恢复到锚点 1388，移动真机待验收。
   范围与预算见[呈现配置 v5](epub-rendering-profile.md#mathml-公式)。
+- [ ] 固定版式、CJK 竖排与 RTL 的剩余兼容性。macOS 独立 EPUB 样本确认现有
+  路径未保留固定坐标与竖排列序，后端路线和支持范围待用户决定。方向优先级已
+  确认为单书显式设置、书内声明、全局默认。验收条件见
+  [呈现配置](epub-rendering-profile.md#固定版式与竖排评估)。
 - Wi-Fi 传书已按用户要求排在其余清单功能之后，临时局域网 HTTP 上传与队列复用
   方案见[架构](architecture.md)。
 
