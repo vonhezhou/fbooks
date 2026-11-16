@@ -1,3 +1,4 @@
+import 'package:fbooks/domain/reading/flow_reading_direction.dart';
 import 'package:fbooks/domain/reading/reading_mode.dart';
 
 enum TextReadingAppearance { light, dark, sepia, gray }
@@ -13,6 +14,7 @@ class TextReadingPreferences {
     this.fallbackFontId = '',
     this.mode = TextReadingMode.paged,
     this.doublePage = false,
+    this.direction = FlowReadingDirection.automatic,
     this.lineHeight = 1.7,
     this.horizontalPadding = 24,
     this.topPadding = 16,
@@ -28,6 +30,7 @@ class TextReadingPreferences {
 
   final TextReadingMode mode;
   final bool doublePage;
+  final FlowReadingDirection direction;
   final double fontSize;
   final String fontId;
   final String fallbackFontId;
@@ -41,6 +44,8 @@ class TextReadingPreferences {
   final TextReadingAlignment alignment;
   final TextReadingAppearance appearance;
 
+  bool get rightToLeft => direction == FlowReadingDirection.rightToLeft;
+
   ReadingMode get readingMode => switch (mode) {
     TextReadingMode.paged => ReadingMode.paperCurl,
     TextReadingMode.scroll => ReadingMode.verticalScroll,
@@ -53,6 +58,7 @@ class TextReadingPreferences {
     TextReadingMode? mode,
     ReadingMode? readingMode,
     bool? doublePage,
+    FlowReadingDirection? direction,
     double? fontSize,
     String? fontId,
     String? fallbackFontId,
@@ -75,6 +81,7 @@ class TextReadingPreferences {
               ReadingMode.horizontalScroll => TextReadingMode.horizontal,
             },
       doublePage: doublePage ?? this.doublePage,
+      direction: direction ?? this.direction,
       fontSize: fontSize ?? this.fontSize,
       fontId: fontId ?? this.fontId,
       fallbackFontId: fallbackFontId ?? this.fallbackFontId,

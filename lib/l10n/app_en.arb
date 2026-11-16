@@ -832,5 +832,9 @@
   "urlImportInvalid": "Enter an HTTP or HTTPS URL.",
   "urlImportDownloading": "Downloading…",
   "urlImportWebDocument": "Markdown documents require their resources. Import the document folder.",
-  "readerFormulaUnavailable": "Formula unavailable"
+  "readerFormulaUnavailable": "Formula unavailable",
+  "readerDirection": "Reading direction",
+  "readerDirectionAutomatic": "Book declaration / global default",
+  "readerDirectionLtr": "Left to right",
+  "readerDirectionRtl": "Right to left"
 }

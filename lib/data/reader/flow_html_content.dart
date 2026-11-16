@@ -460,7 +460,11 @@ class _FlowHtmlParser {
           'justify' => FlowBlockAlignment.justify,
           _ => null,
         },
-        rightToLeft: part.context.properties['direction'] == 'rtl',
+        rightToLeft: switch (part.context.properties['direction']) {
+          'rtl' => true,
+          'ltr' => false,
+          _ => null,
+        },
       ),
     );
   }

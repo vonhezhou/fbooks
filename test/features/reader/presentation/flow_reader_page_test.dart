@@ -1,3 +1,6 @@
+import 'package:flutter/services.dart';
+import 'package:fbooks/features/reader/presentation/reader_assistance.dart';
+import 'package:fbooks/domain/reading/flow_reading_direction.dart';
 import 'package:fbooks/data/reader/flow_html_content.dart';
 import 'package:fbooks/application/reader/flow_formula_codec.dart';
 import 'package:fbooks/data/reader/mathml_formula.dart';
@@ -60,6 +63,191 @@ import 'package:flutter_test/flutter_test.dart';
 import '../../../support/reader_settings_expectations.dart';
 
 void main() {
+  testWidgets('RTL keyboard and side taps retain logical page numbers', (
+    tester,
+  ) async {
+    final text = List.generate(
+      100,
+      (i) => 'Stable paragraph $i. 中文阅读保持正常顺序。',
+    ).join('\n');
+    await tester.pumpWidget(
+      _readerApp(
+        FlowDocument(
+          publicationId: _publicationId,
+          pageDirection: FlowReadingDirection.rightToLeft,
+          chapters: [FlowChapter(index: 0, title: 'RTL', text: text)],
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await _showReaderControls(tester);
+    int page() => tester
+        .widget<ReaderPageInput>(find.byType(ReaderPageInput))
+        .currentPage;
+    expect(page(), 1);
+    final navigation = find.byType(ReaderPageNavigation);
+    final total = find.descendant(
+      of: navigation,
+      matching: find.byWidgetPredicate(
+        (widget) => widget is Text && widget.data?.startsWith('/ ') == true,
+      ),
+    );
+    expect(
+      tester.getCenter(find.byType(ReaderPageInput)).dx,
+      lessThan(tester.getCenter(total).dx),
+    );
+    expect(
+      tester.getCenter(find.byTooltip('Previous page').hitTestable()).dx,
+      greaterThan(
+        tester.getCenter(find.byTooltip('Next page').hitTestable()).dx,
+      ),
+    );
+    for (final (key, expected) in [
+      (LogicalKeyboardKey.arrowLeft, 2),
+      (LogicalKeyboardKey.arrowRight, 1),
+      (LogicalKeyboardKey.pageDown, 2),
+      (LogicalKeyboardKey.pageUp, 1),
+    ]) {
+      await tester.sendKeyEvent(key);
+      await tester.pumpAndSettle();
+      expect(page(), expected);
+    }
+    final rect = tester.getRect(
+      find.byKey(const Key('text-reader-stage-gesture')),
+    );
+    await tester.tapAt(Offset(rect.left + 3, rect.center.dy));
+    await tester.pump(kDoubleTapTimeout);
+    await tester.pumpAndSettle();
+    expect(page(), 2);
+    await tester.tapAt(Offset(rect.right - 3, rect.center.dy));
+    await tester.pump(kDoubleTapTimeout);
+    await tester.pumpAndSettle();
+    expect(page(), 1);
+    expect(tester.takeException(), isNull);
+  });
+
+  for (final (global, book, declared, expected) in [
+    (
+      FlowReadingDirection.leftToRight,
+      null,
+      FlowReadingDirection.rightToLeft,
+      true,
+    ),
+    (
+      FlowReadingDirection.rightToLeft,
+      FlowReadingDirection.leftToRight,
+      FlowReadingDirection.rightToLeft,
+      false,
+    ),
+    (
+      FlowReadingDirection.rightToLeft,
+      FlowReadingDirection.automatic,
+      FlowReadingDirection.automatic,
+      true,
+    ),
+  ]) {
+    testWidgets(
+      'reader direction priority global=$global book=$book declared=$declared',
+      (tester) async {
+        final overrides = _BookPreferences()
+          ..value = book == null
+              ? null
+              : TextReadingPreferences(direction: book);
+        await tester.pumpWidget(
+          _readerApp(
+            FlowDocument(
+              publicationId: _publicationId,
+              pageDirection: declared,
+              chapters: const [
+                FlowChapter(index: 0, title: 'Direction', text: 'Reading text'),
+              ],
+            ),
+            preferences: TextReadingPreferences(direction: global),
+            overrideRepository: overrides,
+          ),
+        );
+        await tester.pumpAndSettle();
+        expect(
+          tester
+              .widget<FlowChapterRenderer>(find.byType(FlowChapterRenderer))
+              .preferences
+              .rightToLeft,
+          expected,
+        );
+        expect(
+          tester.widget<PageCurlViewport>(find.byType(PageCurlViewport)).rtl,
+          expected,
+        );
+        expect(
+          tester
+              .widget<ReaderAssistance>(find.byType(ReaderAssistance))
+              .rightToLeft,
+          expected,
+        );
+        expect(tester.takeException(), isNull);
+      },
+    );
+  }
+
+  testWidgets(
+    'book direction save failure restores selection and retries without changing global',
+    (tester) async {
+      final book = _BookPreferences()..value = const TextReadingPreferences();
+      const document = FlowDocument(
+        publicationId: _publicationId,
+        pageDirection: FlowReadingDirection.rightToLeft,
+        chapters: [
+          FlowChapter(index: 0, title: 'RTL', text: 'Stable reading text'),
+        ],
+      );
+      final global = _TextReadingPreferencesRepository(
+        TextReadingPreferences.defaults,
+      );
+      await tester.pumpWidget(
+        _readerApp(
+          document,
+          preferencesRepository: global,
+          overrideRepository: book,
+        ),
+      );
+      await tester.pumpAndSettle();
+      await _showReaderControls(tester);
+      await tapReaderAction(tester, 'Reading settings');
+      await tester.pumpAndSettle();
+      Future<void> pick(String label) async {
+        final field = find.byType(DropdownButton<FlowReadingDirection>);
+        await tester.ensureVisible(field);
+        await tester.tap(field);
+        await tester.pumpAndSettle();
+        await tester.tap(find.text(label).last);
+        await tester.pumpAndSettle();
+      }
+
+      book.fail = true;
+      await pick('Left to right');
+      expect(book.value!.direction, FlowReadingDirection.automatic);
+      expect(
+        tester
+            .widget<DropdownButton<FlowReadingDirection>>(
+              find.byType(DropdownButton<FlowReadingDirection>),
+            )
+            .value,
+        FlowReadingDirection.automatic,
+      );
+      book.fail = false;
+      await pick('Left to right');
+      expect(book.value!.direction, FlowReadingDirection.leftToRight);
+      expect(global.preferences.direction, FlowReadingDirection.automatic);
+      await tester.tap(find.byTooltip('Close settings'));
+      await tester.pumpAndSettle();
+      expect(
+        tester.widget<PageCurlViewport>(find.byType(PageCurlViewport)).rtl,
+        isFalse,
+      );
+      expect(tester.takeException(), isNull);
+    },
+  );
+
   testWidgets(
     'table of contents forwards same-chapter anchors to link resolution',
     (tester) async {

@@ -18,6 +18,8 @@ import 'package:fbooks/application/reader/flow_text_index.dart';
 import 'package:fbooks/domain/reading/flow_link.dart';
 import 'package:fbooks/domain/reading/reading_locator.dart';
 import 'package:epub_pro/epub_pro.dart';
+import 'package:fbooks/domain/reading/flow_reading_direction.dart';
+import 'package:fbooks/data/reader/epub_reading_direction.dart';
 import 'package:fbooks/application/reader/flow_reading_session.dart';
 import 'package:fbooks/domain/publication/publication.dart';
 import 'package:fbooks/domain/publication/publication_asset.dart';
@@ -367,7 +369,11 @@ Future<void> _runEpubWorker(SendPort controlPort) async {
           }
           command.responsePort.send(
             _EpubWorkerSuccess(
-              _buildEpubDocumentIndex(publicationId, chapters),
+              _buildEpubDocumentIndex(
+                publicationId,
+                chapters,
+                epubReadingDirection(book),
+              ),
             ),
           );
         case _LoadEpubChapterWorkerRequest(:final index, :final textOnly):
@@ -406,6 +412,7 @@ Future<void> _runEpubWorker(SendPort controlPort) async {
 _EpubDocumentIndex _buildEpubDocumentIndex(
   String publicationId,
   List<EpubChapterRef> chapters,
+  FlowReadingDirection direction,
 ) {
   final characterCounts = <int>[];
   for (final chapter in chapters) {
@@ -427,6 +434,7 @@ _EpubDocumentIndex _buildEpubDocumentIndex(
   return _EpubDocumentIndex(
     document: FlowDocument(
       publicationId: publicationId,
+      pageDirection: direction,
       chapters: [
         for (final reference in references)
           FlowChapter(

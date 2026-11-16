@@ -3331,6 +3331,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Formula unavailable'**
   String get readerFormulaUnavailable;
+
+  /// No description provided for @readerDirection.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading direction'**
+  String get readerDirection;
+
+  /// No description provided for @readerDirectionAutomatic.
+  ///
+  /// In en, this message translates to:
+  /// **'Book declaration / global default'**
+  String get readerDirectionAutomatic;
+
+  /// No description provided for @readerDirectionLtr.
+  ///
+  /// In en, this message translates to:
+  /// **'Left to right'**
+  String get readerDirectionLtr;
+
+  /// No description provided for @readerDirectionRtl.
+  ///
+  /// In en, this message translates to:
+  /// **'Right to left'**
+  String get readerDirectionRtl;
 }
 
 class _AppLocalizationsDelegate

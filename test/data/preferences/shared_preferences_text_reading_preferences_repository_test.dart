@@ -1,9 +1,29 @@
+import 'package:fbooks/domain/reading/flow_reading_direction.dart';
+import 'package:fbooks/data/preferences/text_reading_preferences_codec.dart';
 import 'package:fbooks/data/preferences/shared_preferences_text_reading_preferences_repository.dart';
 import 'package:fbooks/domain/reading/text_reading_preferences.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
+  test('direction round-trips while old and unknown values keep automatic inheritance', () async {
+    SharedPreferences.setMockInitialValues({});
+    final repository = SharedPreferencesTextReadingPreferencesRepository();
+    for (final direction in FlowReadingDirection.values) {
+      await repository.save(TextReadingPreferences(direction: direction));
+      expect((await repository.load()).direction, direction);
+    }
+    expect(
+      decodeTextReadingPreferences('{"version":1}').direction,
+      FlowReadingDirection.automatic,
+    );
+    expect(
+      decodeTextReadingPreferences('{"version":1,"direction":"unknown"}')
+          .direction,
+      FlowReadingDirection.automatic,
+    );
+  });
+
   test('round-trips every supported reader background', () async {
     SharedPreferences.setMockInitialValues({});
     final repository = SharedPreferencesTextReadingPreferencesRepository();

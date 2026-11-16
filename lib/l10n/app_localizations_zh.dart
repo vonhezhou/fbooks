@@ -1755,4 +1755,16 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get readerFormulaUnavailable => '公式暂不支持';
+
+  @override
+  String get readerDirection => '阅读方向';
+
+  @override
+  String get readerDirectionAutomatic => '书内声明 / 全局默认';
+
+  @override
+  String get readerDirectionLtr => '从左向右';
+
+  @override
+  String get readerDirectionRtl => '从右向左';
 }

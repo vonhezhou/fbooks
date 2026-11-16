@@ -186,7 +186,7 @@ Release 构建通过。
 
 受控 HTML 转换器输出标题、段落、引用、列表、代码、图片、纯文本表格与
 分隔线，保留基础行内样式和有限 CSS 级联。CSS 和嵌入字体沿用
-`EpubStyleResolver`，支持受控 SVG 图形与包内栅格引用，详见呈现配置 v5。脚本、事件、网络、绝对文件
+`EpubStyleResolver`，支持受控 SVG 图形与包内栅格引用，详见呈现配置 v6。脚本、事件、网络、绝对文件
 引用与未支持媒体无法触发资源访问。复杂 SVG、固定版式、浮动和高级 CSS
 继续按受控语义降级。
 
@@ -368,3 +368,12 @@ TXT/EPUB 单书偏好使用完整快照，关闭覆盖后恢复当前全局值�
 公式不增加 `plainText` 和规范正文偏移，分页按图形整体测量。公式内部选文、搜索、
 批注与锚点暂未接入，周围文字仍用版本 1 范围。详细边界见
 [呈现配置](epub-rendering-profile.md#mathml-公式)。
+
+
+## 逻辑页序与文字方向
+
+`FlowDocument.pageDirection` 保存书内页序声明，`FlowReadingDirection.automatic`
+保留回退语义。单书显式选择优先于书内声明，其次采用全局方向，最终回退到 LTR。
+规范正文、章节索引和逻辑页码继续按源顺序保存，RTL 只改变物理页位及相关输入。
+`FlowBlock.rightToLeft` 的空值表示继承，明确 false/true 分别保留局部 LTR/RTL。
+方向参与布局及纸张快照身份，稳定 locator 的版本和内容修订规则继续沿用。

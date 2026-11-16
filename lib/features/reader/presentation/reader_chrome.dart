@@ -277,11 +277,13 @@ class ReaderPageNavigation extends StatelessWidget {
     required this.pageCount,
     required this.onPageSelected,
     this.onPrevious,
+    this.rightToLeft = false,
     this.onNext,
     this.backgroundColor,
     this.foregroundColor,
   });
 
+  final bool rightToLeft;
   final int currentPage;
   final int pageCount;
   final ValueChanged<int> onPageSelected;
@@ -306,13 +308,18 @@ class ReaderPageNavigation extends StatelessWidget {
             child: ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 600),
               child: Row(
+                textDirection: rightToLeft
+                    ? TextDirection.rtl
+                    : TextDirection.ltr,
                 children: [
                   if (compact)
                     IconButton(
                       tooltip: l10n.previousPage,
                       onPressed: onPrevious,
                       color: foregroundColor,
-                      icon: const Icon(Icons.chevron_left),
+                      icon: Icon(
+                        rightToLeft ? Icons.chevron_right : Icons.chevron_left,
+                      ),
                     )
                   else
                     Tooltip(
@@ -322,24 +329,34 @@ class ReaderPageNavigation extends StatelessWidget {
                         style: TextButton.styleFrom(
                           foregroundColor: foregroundColor,
                         ),
-                        icon: const Icon(Icons.chevron_left),
+                        icon: Icon(
+                          rightToLeft
+                              ? Icons.chevron_right
+                              : Icons.chevron_left,
+                        ),
                         label: Text(l10n.previousPage),
                       ),
                     ),
                   const Spacer(),
-                  SizedBox(
-                    width: 72,
-                    child: ReaderPageInput(
-                      currentPage: currentPage,
-                      pageCount: pageCount,
-                      onPageSelected: onPageSelected,
-                      foregroundColor: foregroundColor,
-                    ),
-                  ),
-                  const SizedBox(width: 8),
-                  Text(
-                    '/ $pageCount',
-                    style: TextStyle(color: foregroundColor),
+                  Row(
+                    mainAxisSize: MainAxisSize.min,
+                    textDirection: TextDirection.ltr,
+                    children: [
+                      SizedBox(
+                        width: 72,
+                        child: ReaderPageInput(
+                          currentPage: currentPage,
+                          pageCount: pageCount,
+                          onPageSelected: onPageSelected,
+                          foregroundColor: foregroundColor,
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      Text(
+                        '/ $pageCount',
+                        style: TextStyle(color: foregroundColor),
+                      ),
+                    ],
                   ),
                   const Spacer(),
                   if (compact)
@@ -347,7 +364,9 @@ class ReaderPageNavigation extends StatelessWidget {
                       tooltip: l10n.nextPage,
                       onPressed: onNext,
                       color: foregroundColor,
-                      icon: const Icon(Icons.chevron_right),
+                      icon: Icon(
+                        rightToLeft ? Icons.chevron_left : Icons.chevron_right,
+                      ),
                     )
                   else
                     Tooltip(
@@ -358,7 +377,11 @@ class ReaderPageNavigation extends StatelessWidget {
                           foregroundColor: foregroundColor,
                         ),
                         iconAlignment: IconAlignment.end,
-                        icon: const Icon(Icons.chevron_right),
+                        icon: Icon(
+                          rightToLeft
+                              ? Icons.chevron_left
+                              : Icons.chevron_right,
+                        ),
                         label: Text(l10n.nextPage),
                       ),
                     ),

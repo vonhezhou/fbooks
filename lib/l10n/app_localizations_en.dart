@@ -1832,4 +1832,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get readerFormulaUnavailable => 'Formula unavailable';
+
+  @override
+  String get readerDirection => 'Reading direction';
+
+  @override
+  String get readerDirectionAutomatic => 'Book declaration / global default';
+
+  @override
+  String get readerDirectionLtr => 'Left to right';
+
+  @override
+  String get readerDirectionRtl => 'Right to left';
 }

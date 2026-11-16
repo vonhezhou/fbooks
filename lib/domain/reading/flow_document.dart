@@ -1,6 +1,7 @@
 import 'dart:typed_data';
 
 import 'package:fbooks/domain/reading/flow_link.dart';
+import 'package:fbooks/domain/reading/flow_reading_direction.dart';
 import 'package:fbooks/domain/reading/flow_formula.dart';
 import 'package:fbooks/domain/publication/publication_id.dart';
 
@@ -10,9 +11,11 @@ class FlowDocument {
     required this.publicationId,
     required this.chapters,
     this.tableOfContents = const [],
+    this.pageDirection = FlowReadingDirection.automatic,
   });
 
   final PublicationId publicationId;
+  final FlowReadingDirection pageDirection;
   final List<FlowChapter> chapters;
   final List<FlowTableOfContentsEntry> tableOfContents;
 }
@@ -132,7 +135,7 @@ class FlowBlock {
     this.depth = 0,
     this.marker,
     this.alignment,
-    this.rightToLeft = false,
+    this.rightToLeft,
   }) : assert(
          kind != FlowBlockKind.image &&
              kind != FlowBlockKind.table &&
@@ -219,7 +222,7 @@ class FlowBlock {
   final int depth;
   final String? marker;
   final FlowBlockAlignment? alignment;
-  final bool rightToLeft;
+  final bool? rightToLeft;
   final Uint8List? imageBytes;
   final String? imageMediaType;
   final double? imageWidth;

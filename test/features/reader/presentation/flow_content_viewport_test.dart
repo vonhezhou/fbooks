@@ -1,3 +1,4 @@
+import 'package:fbooks/domain/reading/flow_reading_direction.dart';
 import 'package:fbooks/features/reader/presentation/reader_assistance.dart';
 
 import 'dart:ui' as ui;
@@ -159,128 +160,134 @@ void main() {
     },
   );
 
-  testWidgets(
-    'double pages render adjacent content, capture four faces and turn by two',
-    (tester) async {
-      tester.view.devicePixelRatio = 1;
-      addTearDown(tester.view.resetDevicePixelRatio);
-      FlowPagination? pagination;
-      final positions = <TextOffsetLocator>[];
-      const colors = [
-        Colors.red,
-        Colors.blue,
-        Colors.green,
-        Colors.amber,
-        Colors.purple,
-      ];
-      await tester.pumpWidget(
-        MaterialApp(
-          localizationsDelegates: AppLocalizations.localizationsDelegates,
-          supportedLocales: AppLocalizations.supportedLocales,
-          home: Align(
-            alignment: Alignment.topLeft,
-            child: SizedBox(
-              width: 600,
-              height: 300,
-              child: RepaintBoundary(
-                key: const Key('spread-paint'),
-                child: FlowContentViewport(
-                  position: const TextOffsetLocator(chapterIndex: 0, offset: 0),
-                  mode: TextReadingMode.paged,
-                  doublePage: true,
-                  onPositionChanged: positions.add,
-                  onPaginationChanged: (value) => pagination = value,
-                  controlsBuilder: (_, _) => const SizedBox.shrink(),
-                  child: Column(
-                    children: [
-                      for (final color in colors)
-                        SizedBox(
-                          height: 300,
-                          child: ColoredBox(
-                            color: color,
-                            child: const SizedBox.expand(),
+  for (final rtl in [false, true]) {
+    testWidgets(
+      'double pages rtl=$rtl render adjacent content, capture four faces and turn by two',
+      (tester) async {
+        tester.view.devicePixelRatio = 1;
+        addTearDown(tester.view.resetDevicePixelRatio);
+        FlowPagination? pagination;
+        final positions = <TextOffsetLocator>[];
+        const colors = [
+          Colors.red,
+          Colors.blue,
+          Colors.green,
+          Colors.amber,
+          Colors.purple,
+        ];
+        await tester.pumpWidget(
+          MaterialApp(
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            home: Align(
+              alignment: Alignment.topLeft,
+              child: SizedBox(
+                width: 600,
+                height: 300,
+                child: RepaintBoundary(
+                  key: const Key('spread-paint'),
+                  child: FlowContentViewport(
+                    position: const TextOffsetLocator(
+                      chapterIndex: 0,
+                      offset: 0,
+                    ),
+                    mode: TextReadingMode.paged,
+                    doublePage: true,
+                    rightToLeft: rtl,
+                    onPositionChanged: positions.add,
+                    onPaginationChanged: (value) => pagination = value,
+                    controlsBuilder: (_, _) => const SizedBox.shrink(),
+                    child: Column(
+                      children: [
+                        for (final color in colors)
+                          SizedBox(
+                            height: 300,
+                            child: ColoredBox(
+                              color: color,
+                              child: const SizedBox.expand(),
+                            ),
                           ),
-                        ),
-                    ],
+                      ],
+                    ),
                   ),
                 ),
               ),
             ),
           ),
-        ),
-      );
-      await tester.pumpAndSettle();
-      final right = find.byKey(const Key('flow-content-right-page'));
-      expect(tester.getSize(right).width, 300);
-      expect(pagination!.pageCount, 5);
-      final curl = tester.widget<PageCurlViewport>(
-        find.byType(PageCurlViewport),
-      );
-      final pages = await curl.prepareTurn(1);
-      expect(pages!.spread, isTrue);
-      expect(pages.images, hasLength(4));
-      for (var index = 0; index < 4; index++) {
-        final image = pages.images[index];
-        expect((image.width, image.height), (300, 300));
-        final data = await tester.runAsync(
-          () => image.toByteData(format: ui.ImageByteFormat.rawRgba),
         );
-        final color = colors[index];
-        expect(data!.buffer.asUint8List().sublist(0, 4), [
-          (color.r * 255).round(),
-          (color.g * 255).round(),
-          (color.b * 255).round(),
-          255,
-        ]);
-      }
-      pages.dispose();
-      Future<void> expectPaintedRightPage(Color color) async {
-        final boundary = tester.renderObject<RenderRepaintBoundary>(
-          find.byKey(const Key('spread-paint')),
+        await tester.pumpAndSettle();
+        final right = find.byKey(const Key('flow-content-right-page'));
+        expect(tester.getSize(right).width, 300);
+        expect(pagination!.pageCount, 5);
+        final curl = tester.widget<PageCurlViewport>(
+          find.byType(PageCurlViewport),
         );
-        final image = boundary.toImageSync();
-        final data = await tester.runAsync(
-          () => image.toByteData(format: ui.ImageByteFormat.rawRgba),
-        );
-        final pixel = (150 * image.width + 450) * 4;
-        expect(data!.buffer.asUint8List().sublist(pixel, pixel + 4), [
-          (color.r * 255).round(),
-          (color.g * 255).round(),
-          (color.b * 255).round(),
-          255,
-        ]);
-        image.dispose();
-      }
+        final pages = await curl.prepareTurn(1);
+        expect(pages!.spread, isTrue);
+        expect(pages.images, hasLength(4));
+        for (var index = 0; index < 4; index++) {
+          final image = pages.images[index];
+          expect((image.width, image.height), (300, 300));
+          final data = await tester.runAsync(
+            () => image.toByteData(format: ui.ImageByteFormat.rawRgba),
+          );
+          final color = colors[index];
+          expect(data!.buffer.asUint8List().sublist(0, 4), [
+            (color.r * 255).round(),
+            (color.g * 255).round(),
+            (color.b * 255).round(),
+            255,
+          ]);
+        }
+        pages.dispose();
+        Future<void> expectPaintedRightPage(Color color) async {
+          final boundary = tester.renderObject<RenderRepaintBoundary>(
+            find.byKey(const Key('spread-paint')),
+          );
+          final image = boundary.toImageSync();
+          final data = await tester.runAsync(
+            () => image.toByteData(format: ui.ImageByteFormat.rawRgba),
+          );
+          final pixel = (150 * image.width + 450) * 4;
+          expect(data!.buffer.asUint8List().sublist(pixel, pixel + 4), [
+            (color.r * 255).round(),
+            (color.g * 255).round(),
+            (color.b * 255).round(),
+            255,
+          ]);
+          image.dispose();
+        }
 
-      await expectPaintedRightPage(Colors.blue);
-      pagination!.onNextPage();
-      await tester.pump();
-      await expectPaintedRightPage(Colors.amber);
-      await tester.pumpAndSettle();
-      expect(pagination!.pageIndex, 2);
-      expect(positions.last.offset, 600);
-      pagination!.onNextPage();
-      await tester.pumpAndSettle();
-      expect(pagination!.pageIndex, 4);
-      expect(pagination!.canGoForward, isFalse);
-      expect(right, findsNothing);
-      pagination!.onPreviousPage();
-      await tester.pump();
-      await expectPaintedRightPage(Colors.amber);
-      await tester.pumpAndSettle();
-      expect(pagination!.pageIndex, 2);
-      pagination!.onPreviousPage();
-      await tester.pump();
-      await expectPaintedRightPage(Colors.blue);
-      await tester.pumpAndSettle();
-      pagination!.onPageSelected(3);
-      await tester.pump();
-      await expectPaintedRightPage(Colors.amber);
-      await tester.pumpAndSettle();
-      expect(pagination!.pageIndex, 2);
-      expect(tester.takeException(), isNull);
-    },
-  );
+        await expectPaintedRightPage(rtl ? Colors.red : Colors.blue);
+        pagination!.onNextPage();
+        await tester.pump();
+        await expectPaintedRightPage(rtl ? Colors.green : Colors.amber);
+        await tester.pumpAndSettle();
+        expect(pagination!.pageIndex, 2);
+        expect(positions.last.offset, 600);
+        pagination!.onNextPage();
+        await tester.pumpAndSettle();
+        expect(pagination!.pageIndex, 4);
+        expect(pagination!.canGoForward, isFalse);
+        expect(right, findsNothing);
+        pagination!.onPreviousPage();
+        await tester.pump();
+        await expectPaintedRightPage(rtl ? Colors.green : Colors.amber);
+        await tester.pumpAndSettle();
+        expect(pagination!.pageIndex, 2);
+        pagination!.onPreviousPage();
+        await tester.pump();
+        await expectPaintedRightPage(rtl ? Colors.red : Colors.blue);
+        await tester.pumpAndSettle();
+        pagination!.onPageSelected(3);
+        await tester.pump();
+        await expectPaintedRightPage(rtl ? Colors.green : Colors.amber);
+        await tester.pumpAndSettle();
+        expect(pagination!.pageIndex, 2);
+        expect(tester.takeException(), isNull);
+      },
+    );
+  }
 
   for (final mode in [TextReadingMode.paged, TextReadingMode.horizontal]) {
     for (final doublePage in [false, true]) {
@@ -540,63 +547,73 @@ void main() {
     },
   );
 
-  testWidgets(
-    'failed adjacent chapter preparation preserves the source and allows retry',
-    (tester) async {
-      var attempts = 0, commits = 0;
-      final positions = <TextOffsetLocator>[];
-      await tester.pumpWidget(
-        MaterialApp(
-          localizationsDelegates: AppLocalizations.localizationsDelegates,
-          supportedLocales: AppLocalizations.supportedLocales,
-          home: SizedBox.expand(
-            child: FlowChapterRenderer(
-              chapter: const FlowChapter(
-                index: 0,
-                title: 'Source',
-                text: 'Original',
+  for (final rtl in [false, true]) {
+    testWidgets(
+      'rtl=$rtl failed adjacent chapter preparation preserves the source and allows retry',
+      (tester) async {
+        var attempts = 0, commits = 0;
+        final positions = <TextOffsetLocator>[];
+        await tester.pumpWidget(
+          MaterialApp(
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            home: SizedBox.expand(
+              child: FlowChapterRenderer(
+                chapter: const FlowChapter(
+                  index: 0,
+                  title: 'Source',
+                  text: 'Original',
+                ),
+                initialPosition: const TextOffsetLocator(
+                  chapterIndex: 0,
+                  offset: 0,
+                ),
+                preferences: TextReadingPreferences(
+                  doublePage: true,
+                  direction: rtl
+                      ? FlowReadingDirection.rightToLeft
+                      : FlowReadingDirection.leftToRight,
+                ),
+                onPositionChanged: positions.add,
+                onChapterSelected: (_) {},
+                onNextChapter: () => commits++,
+                onPaginationChanged: (_) {},
+                loadAdjacentChapter: (_) async {
+                  if (++attempts == 1) throw StateError('unavailable');
+                  return const FlowChapter(
+                    index: 1,
+                    title: 'Target',
+                    text: 'Loaded',
+                  );
+                },
               ),
-              initialPosition: const TextOffsetLocator(
-                chapterIndex: 0,
-                offset: 0,
-              ),
-              preferences: const TextReadingPreferences(doublePage: true),
-              onPositionChanged: positions.add,
-              onChapterSelected: (_) {},
-              onNextChapter: () => commits++,
-              onPaginationChanged: (_) {},
-              loadAdjacentChapter: (_) async {
-                if (++attempts == 1) throw StateError('unavailable');
-                return const FlowChapter(
-                  index: 1,
-                  title: 'Target',
-                  text: 'Loaded',
-                );
-              },
             ),
           ),
-        ),
-      );
-      await tester.pumpAndSettle();
-      await tester.dragFrom(const Offset(740, 300), const Offset(-600, 20));
-      await tester.pumpAndSettle();
-      expect(commits, 0);
-      expect(
-        positions.every((p) => p.chapterIndex == 0 && p.offset == 0),
-        isTrue,
-      );
-      final retry = await tester.startGesture(const Offset(740, 300));
-      await retry.moveTo(const Offset(140, 320));
-      await tester.pumpAndSettle();
-      expect(find.byKey(const Key('reader-page-curl')), findsOneWidget);
-      expect(commits, 0);
-      await retry.up();
-      await tester.pumpAndSettle();
-      expect(commits, 1);
-      expect(attempts, 2);
-      expect(tester.takeException(), isNull);
-    },
-  );
+        );
+        await tester.pumpAndSettle();
+        await tester.dragFrom(
+          Offset(rtl ? 60 : 740, 300),
+          Offset(rtl ? 600 : -600, 20),
+        );
+        await tester.pumpAndSettle();
+        expect(commits, 0);
+        expect(
+          positions.every((p) => p.chapterIndex == 0 && p.offset == 0),
+          isTrue,
+        );
+        final retry = await tester.startGesture(Offset(rtl ? 60 : 740, 300));
+        await retry.moveTo(Offset(rtl ? 660 : 140, 320));
+        await tester.pumpAndSettle();
+        expect(find.byKey(const Key('reader-page-curl')), findsOneWidget);
+        expect(commits, 0);
+        await retry.up();
+        await tester.pumpAndSettle();
+        expect(commits, 1);
+        expect(attempts, 2);
+        expect(tester.takeException(), isNull);
+      },
+    );
+  }
 
   testWidgets(
     'EPUB typography preferences override chapter CSS during reflow',

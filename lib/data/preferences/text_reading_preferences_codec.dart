@@ -1,3 +1,5 @@
+import 'package:fbooks/domain/reading/flow_reading_direction.dart';
+
 import 'dart:convert';
 
 import 'package:fbooks/domain/reading/text_reading_preferences.dart';
@@ -7,6 +9,7 @@ String encodeTextReadingPreferences(TextReadingPreferences value) =>
       'version': 1,
       'mode': value.mode.name,
       'doublePage': value.doublePage,
+      'direction': value.direction.name,
       'fontSize': value.fontSize,
       'fontId': value.fontId,
       'fallbackFontId': value.fallbackFontId,
@@ -40,6 +43,11 @@ TextReadingPreferences decodeTextReadingPreferences(String encoded) {
             .firstOrNull ??
         TextReadingMode.paged,
     doublePage: value['doublePage'] == true,
+    direction:
+        FlowReadingDirection.values
+            .where((direction) => direction.name == value['direction'])
+            .firstOrNull ??
+        FlowReadingDirection.automatic,
     fontSize: number('fontSize', 18, 14, 28),
     fontId: value['fontId'] is String ? value['fontId'] as String : '',
     fallbackFontId: value['fallbackFontId'] is String

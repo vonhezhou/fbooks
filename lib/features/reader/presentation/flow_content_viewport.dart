@@ -94,6 +94,7 @@ class FlowContentViewport extends StatefulWidget {
     this.onPaginationChanged,
     this.pagePadding = EdgeInsets.zero,
     this.doublePage = false,
+    this.rightToLeft = false,
     this.renderer = PageCurlRenderer.mesh,
     this.rightPageChild,
     this.paperColor = Colors.white,
@@ -114,6 +115,7 @@ class FlowContentViewport extends StatefulWidget {
   final int leadingNonContentParagraphs;
   final TextReadingMode mode;
   final bool doublePage;
+  final bool rightToLeft;
   final PageCurlRenderer renderer;
   final ValueChanged<TextOffsetLocator> onPositionChanged;
   final VoidCallback? onPreviousChapter;
@@ -191,6 +193,7 @@ class _FlowContentViewportState extends State<FlowContentViewport> {
     if (oldWidget.contentRevision != widget.contentRevision ||
         oldWidget.mode != widget.mode ||
         oldWidget.doublePage != widget.doublePage ||
+        oldWidget.rightToLeft != widget.rightToLeft ||
         oldWidget.paperColor != widget.paperColor) {
       _revision++;
       _clearPreview();
@@ -565,7 +568,10 @@ class _FlowContentViewportState extends State<FlowContentViewport> {
           image,
           Rect.fromLTWH(0, 0, image.width.toDouble(), image.height.toDouble()),
           Rect.fromLTWH(
-            column * _pageSize.width / _pagesPerView + padding.left,
+            (widget.rightToLeft ? _pagesPerView - column - 1 : column) *
+                    _pageSize.width /
+                    _pagesPerView +
+                padding.left,
             padding.top,
             content.size.width,
             height,
@@ -654,7 +660,9 @@ class _FlowContentViewportState extends State<FlowContentViewport> {
           for (final image
               in direction > 0 ? [current, target] : [target, current]) {
             for (var half = 0; half < 2; half++) {
-              faces.add(_captureFace(image, half));
+              faces.add(
+                _captureFace(image, widget.rightToLeft ? 1 - half : half),
+              );
             }
           }
           return CurlTurnPages.spread(faces);
@@ -926,6 +934,9 @@ class _FlowContentViewportState extends State<FlowContentViewport> {
               Widget viewport = pageViewport(right: false);
               if (_doublePage) {
                 viewport = Row(
+                  textDirection: widget.rightToLeft
+                      ? TextDirection.rtl
+                      : TextDirection.ltr,
                   children: [
                     Expanded(child: viewport),
                     Expanded(child: pageViewport(right: true)),
@@ -936,6 +947,7 @@ class _FlowContentViewportState extends State<FlowContentViewport> {
                 {
                   viewport = PageCurlViewport(
                     renderer: widget.renderer,
+                    rtl: widget.rightToLeft,
                     slide: widget.mode == TextReadingMode.horizontal,
                     enabled: !widget.previewOnly,
                     revision: (_revision, _page, widget.paperColor),
@@ -972,11 +984,11 @@ class _FlowContentViewportState extends State<FlowContentViewport> {
                       const SingleActivator(
                         LogicalKeyboardKey.arrowRight,
                       ): () =>
-                          _turn(1),
+                          _turn(widget.rightToLeft ? -1 : 1),
                       const SingleActivator(LogicalKeyboardKey.pageDown): () =>
                           _turn(1),
                       const SingleActivator(LogicalKeyboardKey.arrowLeft): () =>
-                          _turn(-1),
+                          _turn(widget.rightToLeft ? 1 : -1),
                       const SingleActivator(LogicalKeyboardKey.pageUp): () =>
                           _turn(-1),
                     },
@@ -997,6 +1009,7 @@ class _FlowContentViewportState extends State<FlowContentViewport> {
             widget.controlsBuilder!(context, _pagination)
           else
             Row(
+              textDirection: widget.rightToLeft ? TextDirection.rtl : TextDirection.ltr,
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 IconButton(
@@ -1004,7 +1017,7 @@ class _FlowContentViewportState extends State<FlowContentViewport> {
                   onPressed: _page > 0 || widget.onPreviousChapter != null
                       ? () => _turn(-1)
                       : null,
-                  icon: const Icon(Icons.chevron_left),
+                  icon: Icon(widget.rightToLeft ? Icons.chevron_right : Icons.chevron_left),
                 ),
                 Text(
                   AppLocalizations.of(context)
@@ -1017,7 +1030,7 @@ class _FlowContentViewportState extends State<FlowContentViewport> {
                       _page < _breaks.length - 2 || widget.onNextChapter != null
                       ? () => _turn(1)
                       : null,
-                  icon: const Icon(Icons.chevron_right),
+                  icon: Icon(widget.rightToLeft ? Icons.chevron_left : Icons.chevron_right),
                 ),
               ],
             ),

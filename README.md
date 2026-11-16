@@ -20,6 +20,8 @@ This repository is a clean implementation with a working first reading slice:
   cancellation, duplicate detection, and missing-file recovery.
 - clip a static web article and its supported raster/SVG images from the same URL entry into
   an offline document, retaining search, annotations, reading progress, and backups.
+- follow EPUB page-progression declarations, with per-book direction overrides,
+  RTL spreads and navigation, and mixed RTL/LTR text selection.
 - render supported Presentation MathML formulas in EPUB, managed documents, and
   clipped articles using bundled offline fonts.
 - render supported SVG illustrations in EPUB and managed text documents, including

@@ -1,3 +1,5 @@
+import 'package:fbooks/domain/reading/flow_reading_direction.dart';
+import 'package:fbooks/application/reader/flow_reading_direction.dart';
 import 'package:fbooks/application/reader/flow_formula_codec.dart';
 import 'package:fbooks/features/reader/presentation/reader_formula.dart';
 import 'package:fbooks/features/reader/presentation/reader_pane_scope.dart';
@@ -110,7 +112,23 @@ class FlowReaderPage extends ConsumerWidget {
                 publicationId: publicationId,
                 title: title,
                 session: value,
-                preferences: preferences,
+                preferences: preferences.copyWith(
+                  direction: resolveFlowReadingDirection(
+                    global:
+                        ref
+                            .watch(textReadingPreferencesProvider)
+                            .value
+                            ?.direction ??
+                        FlowReadingDirection.automatic,
+                    book:
+                        ref
+                            .watch(textReadingOverrideProvider(publicationId))
+                            .value
+                            ?.direction ??
+                        FlowReadingDirection.automatic,
+                    declared: value.document.pageDirection,
+                  ),
+                ),
                 desktop: desktop,
                 onShowSettings: showSettings,
               ),
@@ -272,6 +290,7 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager>
       preferences.letterSpacing,
       preferences.alignment,
       preferences.appearance,
+      preferences.direction,
       Localizations.localeOf(context),
       Theme.of(context).textTheme,
     );
@@ -454,6 +473,7 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager>
       publicationId: widget.publicationId,
       controlsVisible: _controlsVisible || chapterCount == 0,
       layoutIdentity: _layoutKey,
+      rightToLeft: widget.preferences.rightToLeft,
       onPrevious: () {
         final p = _pagination.value;
         if (p?.canGoBack == true) p!.onPreviousPage();
@@ -598,6 +618,7 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager>
           key: const Key('text-reader-content'),
           child: ReaderTapRegion(
             key: const Key('text-reader-stage-gesture'),
+            rightToLeft: widget.preferences.rightToLeft,
             onTap: () => setState(() => _controlsVisible = !_controlsVisible),
             onPrevious: () {
               final pagination = _pagination.value;
@@ -698,6 +719,7 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager>
                 pagination: widget.preferences.mode != TextReadingMode.scroll
                     ? (pagination == null ? null : _bookPagination(pagination))
                     : null,
+                rightToLeft: widget.preferences.rightToLeft,
                 paged: widget.preferences.mode != TextReadingMode.scroll,
                 currentChapter: _currentChapter,
                 chapterCount: chapterCount,
@@ -951,6 +973,7 @@ class _FlowReaderControls extends StatelessWidget {
     super.key,
     required this.pagination,
     required this.paged,
+    required this.rightToLeft,
     required this.currentChapter,
     required this.chapterCount,
     required this.onChapterSelected,
@@ -958,6 +981,7 @@ class _FlowReaderControls extends StatelessWidget {
 
   final FlowPagination? pagination;
   final bool paged;
+  final bool rightToLeft;
   final int currentChapter;
   final int chapterCount;
   final ValueChanged<int> onChapterSelected;
@@ -974,6 +998,7 @@ class _FlowReaderControls extends StatelessWidget {
         maintainAnimation: true,
         maintainSize: true,
         child: ReaderPageNavigation(
+          rightToLeft: rightToLeft,
           currentPage: pagination == null ? 1 : pagination.pageIndex + 1,
           pageCount: pagination?.pageCount ?? 1,
           onPrevious: pagination?.canGoBack == true
@@ -1319,6 +1344,7 @@ class _FlowChapterRendererState extends State<FlowChapterRenderer> {
           textIndex: _textIndex,
           leadingNonContentParagraphs: 1,
           doublePage: widget.preferences.usesDoublePage,
+          rightToLeft: widget.preferences.rightToLeft,
           pagePadding: EdgeInsets.fromLTRB(
             horizontalPadding,
             widget.preferences.topPadding,
@@ -1337,6 +1363,7 @@ class _FlowChapterRendererState extends State<FlowChapterRenderer> {
             widget.preferences.firstLineIndent,
             widget.preferences.letterSpacing,
             widget.preferences.alignment,
+            widget.preferences.direction,
             Theme.of(context).textTheme,
             widget.preferences.appearance,
             MediaQuery.textScalerOf(context),
@@ -1406,6 +1433,7 @@ class _FlowChapterRendererState extends State<FlowChapterRenderer> {
       widget.preferences.letterSpacing,
       widget.preferences.alignment,
       widget.preferences.appearance,
+      widget.preferences.direction,
       Theme.of(context).textTheme,
       MediaQuery.textScalerOf(context),
     );
@@ -1414,7 +1442,7 @@ class _FlowChapterRendererState extends State<FlowChapterRenderer> {
       _bodies.clear();
     }
     // Html 自带 GlobalKey，左右正文各持有自己的 Widget 实例。
-    return _bodies.putIfAbsent(
+    final body = _bodies.putIfAbsent(
       right,
       () => Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -1598,6 +1626,12 @@ class _FlowChapterRendererState extends State<FlowChapterRenderer> {
         ],
       ),
     );
+    return Directionality(
+      textDirection: widget.preferences.rightToLeft
+          ? TextDirection.rtl
+          : TextDirection.ltr,
+      child: body,
+    );
   }
 
   TapGestureRecognizer _linkRecognizerFor(
@@ -1638,8 +1672,18 @@ bool _isFormulaTableCell(html_dom.Element? element) {
 }
 
 String _typesetHtml(String source, TextReadingPreferences preferences) {
-  if (preferences.firstLineIndent == 0) return source;
+  if (preferences.firstLineIndent == 0 && !source.contains('dir=')) {
+    return source;
+  }
   final document = html_parser.parse(source);
+  for (final element in document.querySelectorAll('[dir]')) {
+    final direction = element.attributes['dir']?.toLowerCase();
+    if (direction == 'rtl' || direction == 'ltr') {
+      element.attributes['style'] =
+          'direction: $direction;${element.attributes['style'] ?? ''}';
+    }
+  }
+  if (preferences.firstLineIndent == 0) return document.outerHtml;
   for (final paragraph in document.querySelectorAll('p')) {
     if (paragraph.text.trim().isNotEmpty) {
       final prefix = html_dom.Element.tag('fbooks-reading-indent');
@@ -1879,7 +1923,9 @@ Widget _flowTextBlock(
       ],
     ),
     textAlign: alignment,
-    textDirection: block.rightToLeft ? TextDirection.rtl : TextDirection.ltr,
+    textDirection: (block.rightToLeft ?? preferences.rightToLeft)
+        ? TextDirection.rtl
+        : TextDirection.ltr,
     softWrap: !preformatted,
   );
   return Padding(
@@ -2073,6 +2119,15 @@ class _TextReadingSettingsPanelState extends State<_TextReadingSettingsPanel> {
                 .read(textReadingOverrideProvider(widget.publicationId))
                 .value !=
             null;
+    if (widget.forceBookOnly &&
+        widget.ref
+                .read(textReadingOverrideProvider(widget.publicationId))
+                .value ==
+            null) {
+      preferences = preferences.copyWith(
+        direction: FlowReadingDirection.automatic,
+      );
+    }
   }
 
   Future<void> _update(TextReadingPreferences next) async {
@@ -2117,11 +2172,11 @@ class _TextReadingSettingsPanelState extends State<_TextReadingSettingsPanel> {
     });
     try {
       final restored = value
-          ? preferences
+          ? preferences.copyWith(direction: FlowReadingDirection.automatic)
           : await container.read(textReadingPreferencesProvider.future);
       final repository = container.read(textReadingOverrideRepositoryProvider);
       if (value) {
-        await repository.save(widget.publicationId, preferences);
+        await repository.save(widget.publicationId, restored);
       } else {
         await repository.clear(widget.publicationId);
       }
@@ -2196,6 +2251,47 @@ class _TextReadingSettingsPanelState extends State<_TextReadingSettingsPanel> {
           : null,
       timeSetting: const ReaderTimeSetting(),
       children: [
+        InputDecorator(
+          decoration: InputDecoration(
+            labelText: AppLocalizations.of(context).readerDirection,
+          ),
+          child: DropdownButtonHideUnderline(
+            child: DropdownButton<FlowReadingDirection>(
+              key: const Key('text-reading-direction'),
+              isExpanded: true,
+              isDense: true,
+              value: preferences.direction,
+              items: [
+                for (final direction in FlowReadingDirection.values)
+                  DropdownMenuItem(
+                    value: direction,
+                    child: Text(
+                      switch (direction) {
+                        FlowReadingDirection.automatic => AppLocalizations.of(
+                          context,
+                        ).readerDirectionAutomatic,
+                        FlowReadingDirection.leftToRight => AppLocalizations.of(
+                          context,
+                        ).readerDirectionLtr,
+                        FlowReadingDirection.rightToLeft => AppLocalizations.of(
+                          context,
+                        ).readerDirectionRtl,
+                      },
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ),
+              ],
+              onChanged: _saving
+                  ? null
+                  : (direction) {
+                      if (direction != null) {
+                        _update(preferences.copyWith(direction: direction));
+                      }
+                    },
+            ),
+          ),
+        ),
         ReaderFontSettings(
           preferences: preferences,
           onChanged: _saving ? null : _update,
@@ -2290,20 +2386,24 @@ class _TextReadingSettingsPanelState extends State<_TextReadingSettingsPanel> {
             for (final value in TextReadingAlignment.values)
               DropdownMenuItem(
                 value: value,
-                child: Text(switch (value) {
-                  TextReadingAlignment.inherit => AppLocalizations.of(
-                    context,
-                  ).readerAlignDefault,
-                  TextReadingAlignment.start => AppLocalizations.of(
-                    context,
-                  ).readerAlignStart,
-                  TextReadingAlignment.justify => AppLocalizations.of(
-                    context,
-                  ).readerAlignJustify,
-                  TextReadingAlignment.center => AppLocalizations.of(
-                    context,
-                  ).readerAlignCenter,
-                }),
+                child: Text(
+                  switch (value) {
+                    TextReadingAlignment.inherit => AppLocalizations.of(
+                      context,
+                    ).readerAlignDefault,
+                    TextReadingAlignment.start => AppLocalizations.of(
+                      context,
+                    ).readerAlignStart,
+                    TextReadingAlignment.justify => AppLocalizations.of(
+                      context,
+                    ).readerAlignJustify,
+                    TextReadingAlignment.center => AppLocalizations.of(
+                      context,
+                    ).readerAlignCenter,
+                  },
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
               ),
           ],
           onChanged: _saving
