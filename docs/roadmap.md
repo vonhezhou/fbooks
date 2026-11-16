@@ -114,6 +114,12 @@ active basic-reading milestone.
   搜索目录、三尺寸和明暗主题通过，停服后的全新进程恢复锚点 524 和正文图片，
   ZIP 恢复后的图片与批注范围有效。公开英文文章实际剪藏与阅读通过，MDN/中文
   周刊完成提取核对。SVG、动态网页和平台验收边界见[架构](architecture.md#网页正文剪藏)。
+- [x] 受控 SVG 图形覆盖 EPUB、托管 HTML/Markdown、网页剪藏与本地 SVG 封面，
+  支持包内栅格引用托管。SVG 固有视口在解码前确定，图形文字排除于正文坐标，
+  EPUB 阅读、搜索及链接位置保持一致。静态分析、全量 970 项测试与 macOS Release
+  构建通过。macOS 原生三类入口的图形、真实选文批注、搜索、三尺寸及 ZIP 恢复通过，
+  删除源样本和关闭 HTTP 服务后，新进程恢复三本书的 SVG 与原文本锚点。
+  配置与失败边界见[呈现配置 v4](epub-rendering-profile.md#svg-图形)，移动真机待验收。
 - Wi-Fi 传书已按用户要求排在其余清单功能之后，临时局域网 HTTP 上传与队列复用
   方案见[架构](architecture.md)。
 
@@ -301,7 +307,7 @@ complete.
   renderer can apply them. Keep unsupported CSS explicit rather than silently
   claiming browser-level fidelity.
   2026-11-13 已实现包内导入图、相对 URL、TTF/OTF 族名映射与变体注册；多章共用
-  字体字节，默认继承出版物，显式用户字体优先。范围与降级见呈现配置 v3。
+  字体字节，默认继承出版物，显式用户字体优先。范围与降级见呈现配置 v4。
   静态分析、全量 735 项测试及 macOS Debug/Release 构建通过，原生实际字体、
   选词批注、三尺寸、重开及进程重启验收通过。移动端真机验收待补。
 

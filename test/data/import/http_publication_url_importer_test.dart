@@ -26,6 +26,7 @@ import 'package:http/testing.dart';
 import 'package:path/path.dart' as path;
 
 import '../../support/opds_fakes.dart';
+import '../../support/svg_fixture.dart';
 
 class _Repository extends FakePublicationRepository {
   bool failIdentity = false;
@@ -690,7 +691,7 @@ void main() {
     );
     expect((await importer.import(uri)).imported, hasLength(1));
     imageSource =
-        'data:image/svg+xml;base64,${base64Encode(utf8.encode('<svg/>'))}';
+        'data:image/svg+xml;base64,${base64Encode(utf8.encode('<svg><foreignObject/></svg>'))}';
     await expectLater(
       importer.import(uri.replace(path: '/svg')),
       throwsFormatException,
@@ -889,6 +890,62 @@ void main() {
       expect(await temporary.list().toList(), isEmpty);
     },
   );
+
+  test('clips inline SVG and redirected SVG with nested raster resources into one offline snapshot', () async {
+    final requests = <Uri>[];
+    final importer = service(
+      client: () => MockClient((request) async {
+        requests.add(request.url);
+        if (request.url.path == '/figure') {
+          return http.Response(
+            '',
+            302,
+            headers: {'location': '/assets/figure.svg'},
+          );
+        }
+        if (request.url.path == '/assets/figure.svg') {
+          return http.Response(
+            '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 8"><image href="photo.png" width="12" height="8"/></svg>',
+            200,
+          );
+        }
+        if (request.url.path == '/assets/photo.png') {
+          return http.Response.bytes(png, 200);
+        }
+        return http.Response(
+          article(images: '$svgFixture<img src="/figure">'),
+          200,
+          headers: {'content-type': 'text/html; charset=utf-8'},
+        );
+      }),
+    );
+    final book = (await importer.import(uri)).imported.single;
+    final managed = book.assets
+        .singleWhere((asset) => asset.kind.isReadableLocalFile)
+        .location;
+    final flow = await openLocalDocumentBundle(
+      managed.toFilePath(),
+      isMarkdown: false,
+    );
+    final chapter = await flow.chapter(0);
+    final images = chapter.blocks
+        .where((block) => block.imageMediaType == 'image/svg+xml')
+        .toList();
+    expect(images, hasLength(2));
+    expect(
+      utf8.decode(images.last.imageBytes!),
+      contains('data:image/png;base64,'),
+    );
+    expect(requests.map((uri) => uri.path), [
+      '/download',
+      '/figure',
+      '/assets/figure.svg',
+      '/assets/photo.png',
+    ]);
+    expect(chapter.text, isNot(contains('SVG 123')));
+    expect(chapter.text, (await flow.chapter(0, textOnly: true)).text);
+    expect(await temporary.list().toList(), isEmpty);
+  });
 
   test(
     'invalid protocols and pre-cancelled operations never start a download',

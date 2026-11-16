@@ -71,6 +71,7 @@ dependencies:
     git:
       url: https://github.com/vonhezhou/uchardet.git
       ref: main
+  flutter_svg: ^2.4.0
 
 # 仅使用 unseal 的 MOBI 模块。已在现有 EPUB 的 HTML/XML 版本下验证。
 # 根入口的 XML 7 模块不属于当前接入范围。

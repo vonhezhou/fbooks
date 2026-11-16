@@ -7,6 +7,7 @@ import 'package:fbooks/data/reader/epub_style_resolver.dart';
 import 'package:fbooks/data/reader/html_flow_book.dart';
 import 'package:fbooks/data/reader/markdown_flow_book.dart';
 import 'package:fbooks/data/reader/markup_document.dart';
+import 'package:fbooks/data/reader/local_svg_image.dart';
 import 'package:path/path.dart' as path;
 
 const _manifestName = 'fbooks-document.json';
@@ -99,7 +100,23 @@ Future<String> createLocalDocumentBundle({
               .firstOrNull
               ?.value;
       final resource = resolveDocumentPath(name, reference);
-      if (resource != null && resource != name) await read(resource);
+      if (resource != null && resource != name) {
+        final bytes = await read(resource);
+        if (bytes != null &&
+            (documentResourceMime(resource) == 'image/svg+xml' ||
+                looksLikeSvg(bytes))) {
+          try {
+            for (final reference in LocalSvgImage(
+              bytes,
+            ).rasterReferences.toSet()) {
+              final nested = resolveDocumentPath(resource, reference);
+              if (nested != null) await read(nested);
+            }
+          } on FormatException {
+            // 原始资源仍随包保留，阅读时显示明确的图片失败状态。
+          }
+        }
+      }
     }
     for (final link in content.document.body!.querySelectorAll('a[href]')) {
       final target = resolveDocumentPath(name, link.attributes['href']);

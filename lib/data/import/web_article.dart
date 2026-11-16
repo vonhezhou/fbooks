@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:charset/charset.dart';
@@ -152,9 +153,16 @@ WebArticle extractWebArticle(Uint8List bytes, Uri source, {String? charset}) {
     if (node is! dom.Element) return;
     final tag = node.localName!;
     if (tag == 'svg') {
-      throw const FormatException(
-        'Inline SVG article images are not supported yet',
+      final image = dom.Element.tag('img');
+      image.attributes['alt'] = node.querySelector('title')?.text ?? '';
+      final uri = Uri.dataFromString(
+        node.outerHtml,
+        mimeType: 'image/svg+xml',
+        encoding: utf8,
       );
+      images.putIfAbsent(uri, () => []).add(image);
+      parent.append(image);
+      return;
     }
     if (tag == 'img') {
       // 常见延迟加载属性优先于占位 src，picture 的首个可用 source 作为回退。
@@ -170,6 +178,7 @@ WebArticle extractWebArticle(Uint8List bytes, Uri source, {String? charset}) {
               'image/gif',
               'image/webp',
               'image/bmp',
+              'image/svg+xml',
             }.contains(type);
       }).firstOrNull;
       final sourceSet =

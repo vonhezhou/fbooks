@@ -8,6 +8,7 @@ import 'package:fbooks/domain/publication/publication.dart';
 import 'package:fbooks/domain/publication/publication_asset.dart';
 import 'package:fbooks/gen/assets.gen.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 
 /// Renders a publication's generated local, remote, or built-in cover.
 class PublicationCover extends StatelessWidget {
@@ -54,6 +55,20 @@ class PublicationCover extends StatelessWidget {
       return _fallback();
     }
     final location = locations[index];
+    final svg =
+        location.path.toLowerCase().endsWith('.svg') ||
+        publication.assets.any(
+          (asset) =>
+              asset.location == location &&
+              asset.mediaType?.split(';').first.trim().toLowerCase() ==
+                  'image/svg+xml',
+        );
+    if (location.scheme == 'file' && svg) {
+      return _LocalSvgCover(
+        location: location,
+        fallback: () => _coverFor(locations, index + 1),
+      );
+    }
     final endpoint = publication.source.endpoint;
     if (endpoint != null &&
         ['http', 'https'].contains(location.scheme) &&
@@ -86,6 +101,29 @@ class PublicationCover extends StatelessWidget {
     width: width,
     height: height,
   );
+}
+
+class _LocalSvgCover extends ConsumerWidget {
+  const _LocalSvgCover({required this.location, required this.fallback});
+  final Uri location;
+  final Widget Function() fallback;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) => ref
+      .watch(localSvgImageProvider(location))
+      .when(
+        data: (image) => SvgPicture.memory(
+          image.bytes,
+          fit: BoxFit.cover,
+          theme: SvgTheme(
+            currentColor:
+                DefaultTextStyle.of(context).style.color ?? Colors.black,
+          ),
+          errorBuilder: (_, _, _) => fallback(),
+        ),
+        loading: fallback,
+        error: (_, _) => fallback(),
+      );
 }
 
 class _SourceCover extends ConsumerWidget {

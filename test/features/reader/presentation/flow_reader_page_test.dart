@@ -1,3 +1,8 @@
+import 'dart:convert';
+
+import 'package:flutter_svg/flutter_svg.dart';
+
+import '../../../support/svg_fixture.dart';
 import '../../../support/memory_reading_statistics.dart';
 import '../../../support/memory_reading_annotations.dart';
 
@@ -1665,6 +1670,33 @@ void main() {
     expect(find.byType(Image), findsOneWidget);
     expect(find.text('Sales'), findsOneWidget);
   });
+
+  testWidgets(
+    'EPUB SVG images render through the HTML entry without losing nearby text',
+    (tester) async {
+      final data = base64Encode(utf8.encode(svgFixture));
+      await tester.pumpWidget(
+        _readerApp(
+          FlowDocument(
+            publicationId: _publicationId,
+            chapters: [
+              FlowChapter(
+                index: 0,
+                title: 'Vector',
+                text: 'BeforeAfter',
+                transitionalHtml:
+                    '<p>Before</p><img src="data:image/svg+xml;base64,$data" data-fbooks-width="480" data-fbooks-height="240"><p>After</p>',
+              ),
+            ],
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.byType(SvgPicture), findsWidgets);
+      expect(find.textContaining('Before', findRichText: true), findsWidgets);
+      expect(tester.takeException(), isNull);
+    },
+  );
 
   testWidgets(
     'showing controls keeps the full viewport and leaves contents closed',

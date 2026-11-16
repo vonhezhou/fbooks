@@ -6,6 +6,7 @@ import 'dart:isolate';
 import 'dart:typed_data';
 
 import 'package:fbooks/data/reader/epub_resource_path.dart';
+import 'package:fbooks/data/reader/local_svg_image.dart';
 import 'package:fbooks/data/reader/packaged_flow_reading_session.dart';
 import 'package:fbooks/data/reader/epub_style_resolver.dart';
 import 'package:fbooks/data/fonts/runtime_font_loader.dart';
@@ -497,10 +498,19 @@ Future<FlowChapter> _readEpubChapter(
     title: title == null || title.isEmpty
         ? _chapterTitle(chapter, index)
         : title,
-    text: document.body?.text.trim() ?? '',
+    text: _epubBodyText(document),
     transitionalHtml: textOnly ? null : document.outerHtml,
     embeddedFonts: fonts,
   );
+}
+
+String _epubBodyText(dom.Document document) {
+  final body = document.body?.clone(true);
+  if (body == null) return '';
+  for (final svg in body.querySelectorAll('svg')) {
+    svg.nodes.clear();
+  }
+  return body.text.trim();
 }
 
 void _moveBodyStyleSheets(dom.Document document) {
@@ -591,6 +601,16 @@ Future<void> _inlineImages(
   EpubBookRef book,
 ) async {
   for (final image in document.querySelectorAll('img[src]')) {
+    final source = image.attributes['src']!;
+    if (source.toLowerCase().startsWith('data:image/svg+xml')) {
+      try {
+        final data = Uri.parse(source).data!;
+        await _setEpubSvg(image, data.contentAsBytes(), sourceFileName, book);
+      } on FormatException {
+        await _setEpubSvg(image, Uint8List(0), sourceFileName, book);
+      }
+      continue;
+    }
     final imagePath = resolveEpubPath(sourceFileName, image.attributes['src']);
     if (imagePath == null) {
       continue;
@@ -602,9 +622,62 @@ Future<void> _inlineImages(
     if (resource == null) {
       continue;
     }
-    final bytes = await resource.readContent();
+    final bytes = Uint8List.fromList(await resource.readContent());
     final mimeType = resource.contentMimeType ?? 'application/octet-stream';
+    if (mimeType == 'image/svg+xml' || looksLikeSvg(bytes)) {
+      await _setEpubSvg(image, bytes, imagePath, book);
+      continue;
+    }
     image.attributes['src'] = 'data:$mimeType;base64,${base64Encode(bytes)}';
+  }
+  for (final svg in document.querySelectorAll('svg')) {
+    final replacement = dom.Element.tag('img');
+    replacement.attributes['alt'] = svg.querySelector('title')?.text ?? '';
+    if (svg.id.isNotEmpty) replacement.id = svg.id;
+    await _setEpubSvg(
+      replacement,
+      Uint8List.fromList(utf8.encode(svg.outerHtml)),
+      sourceFileName,
+      book,
+    );
+    svg.replaceWith(replacement);
+  }
+}
+
+Future<void> _setEpubSvg(
+  dom.Element image,
+  Uint8List bytes,
+  String? source,
+  EpubBookRef book,
+) async {
+  try {
+    final svg = LocalSvgImage(bytes);
+    final resources = <String, Uint8List>{};
+    for (final reference in svg.rasterReferences.toSet()) {
+      final target = resolveEpubPath(source, reference);
+      if (target == null) continue;
+      final file = _findByNormalizedPath(
+        book.content?.images ?? const {},
+        target,
+      );
+      if (file != null) {
+        resources[reference] = Uint8List.fromList(await file.readContent());
+      }
+    }
+    final prepared = svg.prepare(
+      resolveRaster: (reference) => resources[reference],
+    );
+    image.attributes.addAll({
+      'src': 'data:image/svg+xml;base64,${base64Encode(prepared.bytes)}',
+      'data-fbooks-width': '${prepared.width}',
+      'data-fbooks-height': '${prepared.height}',
+    });
+  } on FormatException {
+    image.attributes.addAll({
+      'src': 'data:image/svg+xml;base64,',
+      'data-fbooks-width': '24',
+      'data-fbooks-height': '24',
+    });
   }
 }
 
@@ -660,6 +733,9 @@ Future<FlowLinkContent?> _readEpubLink(
   final document = html.parse(await chapter.readHtmlContent());
   document.querySelectorAll('script').forEach((element) => element.remove());
   _moveBodyStyleSheets(document);
+  for (final svg in document.querySelectorAll('svg')) {
+    svg.nodes.clear();
+  }
   final heading = document.querySelector('h1, h2, h3');
   final fragment = target.anchor?.isNotEmpty == true ? target.anchor : null;
   bool matches(dom.Element element) =>

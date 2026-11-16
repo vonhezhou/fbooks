@@ -8,6 +8,7 @@ import 'package:fbooks/application/opds/opds_acquisition_importer.dart';
 import 'package:fbooks/application/opds/opds_credentials.dart';
 import 'package:fbooks/data/opds/http_remote_asset_fetcher.dart';
 import 'package:fbooks/data/import/web_article.dart';
+import 'package:fbooks/data/reader/local_svg_image.dart';
 import 'package:http/http.dart' as http;
 import 'package:image/image.dart' as image;
 
@@ -30,6 +31,8 @@ class HttpWebArticleClipper {
   static const _imageLimit = 16 * 1024 * 1024;
   static const _totalLimit = 64 * 1024 * 1024;
   var _received = 0;
+  final _images = <Uri, Uint8List>{};
+  final _imageSources = <Uri, Uri>{};
 
   Future<LocalPublicationCandidate> clip({
     required RemoteAssetResponse response,
@@ -52,20 +55,31 @@ class HttpWebArticleClipper {
     var index = 0;
     for (final entry in article.images.entries) {
       _checkCancelled();
-      final Uint8List imageBytes;
-      if (entry.key.scheme == 'data') {
-        final data = entry.key.data;
-        if (data == null || !data.mimeType.startsWith('image/')) {
-          throw const FormatException('Invalid inline article image');
+      var imageBytes = await _loadImage(entry.key);
+      final String extension;
+      if (looksLikeSvg(imageBytes) ||
+          entry.key.path.endsWith('.svg') ||
+          entry.key.scheme == 'data' &&
+              entry.key.data?.mimeType == 'image/svg+xml') {
+        final svgBytes = imageBytes;
+        final references = await _svgReferences(svgBytes);
+        final resources = <String, Uint8List>{};
+        for (final reference in references) {
+          if (entry.key.scheme == 'data') {
+            throw const FormatException(
+              'Inline SVG must embed its raster images',
+            );
+          }
+          final base = _imageSources[entry.key] ?? entry.key;
+          final bytes = await _loadImage(base.resolve(reference));
+          await _imageExtension(bytes);
+          resources[reference] = bytes;
         }
-        imageBytes = await _read(
-          Stream.value(data.contentAsBytes()),
-          _imageLimit,
-        );
+        imageBytes = await _prepareSvg(svgBytes, resources);
+        extension = 'svg';
       } else {
-        imageBytes = await _downloadImage(entry.key);
+        extension = await _imageExtension(imageBytes);
       }
-      final extension = await _imageExtension(imageBytes);
       _checkCancelled();
       final name = 'image-${index++}.$extension';
       await File('${directory.path}/$name').writeAsBytes(imageBytes);
@@ -84,6 +98,27 @@ class HttpWebArticleClipper {
     );
   }
 
+  Future<Uint8List> _loadImage(Uri uri) async {
+    if (_images[uri] case final existing?) return existing;
+    if (_images.length >= 100) {
+      throw const FormatException(
+        'An article can contain up to 100 distinct images',
+      );
+    }
+    final Uint8List bytes;
+    if (uri.scheme == 'data') {
+      final data = uri.data;
+      if (data == null || !data.mimeType.startsWith('image/')) {
+        throw const FormatException('Invalid inline article image');
+      }
+      bytes = await _read(Stream.value(data.contentAsBytes()), _imageLimit);
+    } else {
+      bytes = await _downloadImage(uri);
+    }
+    _images[uri] = bytes;
+    return bytes;
+  }
+
   Future<Uint8List> _downloadImage(Uri initial) async {
     final response =
         await HttpRemoteAssetFetcher(
@@ -95,6 +130,7 @@ class HttpWebArticleClipper {
               ? credentials
               : null,
         );
+    _imageSources[initial] = response.effectiveUri ?? initial;
     return _read(response.bytes, _imageLimit);
   }
 
@@ -141,3 +177,16 @@ Future<String> _imageExtension(Uint8List bytes) => Isolate.run(() {
   }
   return extension!;
 });
+
+Future<List<String>> _svgReferences(Uint8List bytes) =>
+    Isolate.run(() => LocalSvgImage(bytes).rasterReferences.toSet().toList());
+
+Future<Uint8List> _prepareSvg(
+  Uint8List bytes,
+  Map<String, Uint8List> resources,
+) => Isolate.run(
+  () =>
+      LocalSvgImage(bytes)
+          .prepare(resolveRaster: (reference) => resources[reference])
+          .bytes,
+);

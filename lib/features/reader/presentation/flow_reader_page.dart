@@ -2,6 +2,8 @@ import 'package:fbooks/features/reader/presentation/reader_pane_scope.dart';
 
 import 'dart:async';
 
+import 'package:fbooks/features/reader/presentation/reader_image.dart';
+
 import 'package:fbooks/application/statistics/reading_timer.dart';
 import 'package:fbooks/features/reader/presentation/reader_assistance.dart';
 import 'package:html/parser.dart' as html_parser;
@@ -1445,6 +1447,45 @@ class _FlowChapterRendererState extends State<FlowChapterRenderer> {
                 widget.preferences,
               ),
               extensions: [
+                MatcherExtension(
+                  matcher: (image) =>
+                      image.elementName == 'img' &&
+                      image.attributes['src']?.startsWith(
+                            'data:image/svg+xml',
+                          ) ==
+                          true,
+                  builder: (image) {
+                    try {
+                      final data = Uri.tryParse(image.attributes['src'] ?? '')
+                          ?.data;
+                      if (data == null) {
+                        return const Icon(Icons.broken_image_outlined);
+                      }
+                      return Semantics(
+                        image: true,
+                        label: image.attributes['alt'],
+                        child: ReaderImage(
+                          bytes: data.contentAsBytes(),
+                          mediaType: 'image/svg+xml',
+                          intrinsicWidth: double.tryParse(
+                            image.attributes['data-fbooks-width'] ?? '',
+                          ),
+                          intrinsicHeight: double.tryParse(
+                            image.attributes['data-fbooks-height'] ?? '',
+                          ),
+                          maxWidth:
+                              constraints.maxWidth - horizontalPadding * 2,
+                          maxHeight: (constraints.maxHeight - 96).clamp(
+                            48,
+                            double.infinity,
+                          ),
+                        ),
+                      );
+                    } on FormatException {
+                      return const Icon(Icons.broken_image_outlined);
+                    }
+                  },
+                ),
                 TagExtension.inline(
                   tagsToExtend: const {'fbooks-reading-indent'},
                   builder: (_) => _indentSpan(context, widget.preferences),
@@ -1728,6 +1769,9 @@ List<Widget> _flowBlockWidgets(
             : Align(
                 child: _InlineEpubImage(
                   bytes: block.imageBytes!,
+                  mediaType: block.imageMediaType,
+                  intrinsicWidth: block.imageWidth,
+                  intrinsicHeight: block.imageHeight,
                   maxWidth: maxImageWidth,
                   maxHeight: maxImageHeight,
                 ),
@@ -1805,22 +1849,30 @@ class _InlineEpubImage extends StatelessWidget {
     required this.bytes,
     this.maxWidth = 300,
     this.maxHeight = 320,
+    this.mediaType,
+    this.intrinsicWidth,
+    this.intrinsicHeight,
   });
 
   final Uint8List bytes;
   final double maxWidth;
   final double maxHeight;
+  final String? mediaType;
+  final double? intrinsicWidth;
+  final double? intrinsicHeight;
 
   @override
   Widget build(BuildContext context) => Padding(
     padding: const EdgeInsets.symmetric(vertical: 8),
     child: ConstrainedBox(
       constraints: BoxConstraints(maxWidth: maxWidth, maxHeight: maxHeight),
-      child: Image.memory(
-        bytes,
-        fit: BoxFit.contain,
-        errorBuilder: (context, error, stackTrace) =>
-            const Icon(Icons.broken_image_outlined),
+      child: ReaderImage(
+        bytes: bytes,
+        mediaType: mediaType,
+        intrinsicWidth: intrinsicWidth,
+        intrinsicHeight: intrinsicHeight,
+        maxWidth: maxWidth,
+        maxHeight: maxHeight,
       ),
     ),
   );

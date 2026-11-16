@@ -137,18 +137,26 @@ class FlowBlock {
        assert(headingLevel >= 1 && headingLevel <= 6),
        assert(depth >= 0),
        imageBytes = null,
+       imageMediaType = null,
+       imageWidth = null,
+       imageHeight = null,
        alternativeText = '',
        table = null;
 
-  const FlowBlock.image(this.imageBytes, {this.alternativeText = ''})
-    : kind = FlowBlockKind.image,
-      inlines = const [],
-      headingLevel = 1,
-      depth = 0,
-      marker = null,
-      alignment = null,
-      rightToLeft = false,
-      table = null;
+  const FlowBlock.image(
+    this.imageBytes, {
+    this.alternativeText = '',
+    this.imageMediaType,
+    this.imageWidth,
+    this.imageHeight,
+  }) : kind = FlowBlockKind.image,
+       inlines = const [],
+       headingLevel = 1,
+       depth = 0,
+       marker = null,
+       alignment = null,
+       rightToLeft = false,
+       table = null;
 
   const FlowBlock.table(FlowTable value)
     : table = value,
@@ -160,6 +168,9 @@ class FlowBlock {
       alignment = null,
       rightToLeft = false,
       imageBytes = null,
+      imageMediaType = null,
+      imageWidth = null,
+      imageHeight = null,
       alternativeText = '';
 
   const FlowBlock.divider()
@@ -171,6 +182,9 @@ class FlowBlock {
       alignment = null,
       rightToLeft = false,
       imageBytes = null,
+      imageMediaType = null,
+      imageWidth = null,
+      imageHeight = null,
       alternativeText = '',
       table = null;
 
@@ -182,6 +196,9 @@ class FlowBlock {
   final FlowBlockAlignment? alignment;
   final bool rightToLeft;
   final Uint8List? imageBytes;
+  final String? imageMediaType;
+  final double? imageWidth;
+  final double? imageHeight;
   final String alternativeText;
   final FlowTable? table;
 

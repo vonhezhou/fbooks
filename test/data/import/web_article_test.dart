@@ -123,10 +123,10 @@ void main() {
     },
   );
 
-  test('invalid image schemes and inline SVG produce an explicit failure', () {
+  test('invalid image schemes produce an explicit failure', () {
     for (final image in [
       '<img src="file:///private/image.png">',
-      '<svg><path d="x"/></svg>',
+      '<img src="javascript:image()">',
     ]) {
       expect(
         () => extract('<article><p>$paragraph</p>$image</article>'),

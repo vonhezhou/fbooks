@@ -3,6 +3,7 @@ import 'package:fbooks/application/reader/flow_text_index.dart';
 import 'package:fbooks/data/reader/epub_resource_path.dart';
 import 'package:fbooks/data/reader/epub_style_resolver.dart';
 import 'package:fbooks/data/reader/flow_html_content.dart';
+import 'package:fbooks/data/reader/local_svg_image.dart';
 import 'package:fbooks/domain/reading/flow_document.dart';
 import 'package:fbooks/domain/reading/flow_link.dart';
 import 'package:fbooks/domain/reading/reading_locator.dart';
@@ -107,7 +108,22 @@ class HtmlFlowBook {
       resolveImage: resources
           ? (reference) {
               final target = resolvePath(file.key, reference);
-              return _resource(target)?.bytes;
+              final resource = _resource(target);
+              if (resource == null) return null;
+              if (resource.mimeType == 'image/svg+xml' ||
+                  looksLikeSvg(resource.bytes)) {
+                try {
+                  return LocalSvgImage(resource.bytes)
+                      .prepare(
+                        resolveRaster: (reference) =>
+                            _resource(resolvePath(target, reference))?.bytes,
+                      )
+                      .bytes;
+                } on FormatException {
+                  return null;
+                }
+              }
+              return resource.bytes;
             }
           : null,
     );

@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:csslib/parser.dart' as css;
@@ -5,6 +6,7 @@ import 'package:csslib/visitor.dart' as css;
 import 'package:fbooks/application/reader/flow_text_index.dart';
 import 'package:fbooks/domain/reading/flow_document.dart';
 import 'package:fbooks/domain/reading/flow_link.dart';
+import 'package:fbooks/data/reader/local_svg_image.dart';
 import 'package:html/dom.dart' as dom;
 import 'package:html/parser.dart' as html;
 
@@ -304,27 +306,68 @@ class _FlowHtmlParser {
   }
 
   FlowBlock _image(dom.Element node) {
-    final wrapped = node.localName == 'svg'
-        ? node.querySelector('image')
-        : null;
-    final source =
-        node.attributes['src'] ??
-        wrapped?.attributes.entries
+    final alternativeText =
+        node.attributes['alt'] ?? node.querySelector('title')?.text ?? '';
+    if (!includeImages) {
+      return FlowBlock.image(null, alternativeText: alternativeText);
+    }
+    if (node.localName == 'svg') {
+      final wrapped =
+          node.children.length == 1 && node.children.single.localName == 'image'
+          ? node.children.single
+          : null;
+      if (wrapped != null &&
+          !node.attributes.keys.any(
+            (key) => const {'viewBox', 'width', 'height'}.contains(key),
+          )) {
+        final reference = wrapped.attributes.entries
             .where(
               (entry) =>
                   entry.key.toString() == 'xlink:href' || entry.key == 'href',
             )
             .firstOrNull
             ?.value;
-    return FlowBlock.image(
-      !includeImages || source == null
-          ? null
-          : _localReference(source)
-          ? resolveImage?.call(source)
-          : _inlineImage(source),
-      alternativeText:
-          node.attributes['alt'] ?? node.querySelector('title')?.text ?? '',
-    );
+        if (reference != null && _localReference(reference)) {
+          return FlowBlock.image(
+            resolveImage?.call(reference),
+            alternativeText: alternativeText,
+          );
+        }
+      }
+      return _svgImage(
+        Uint8List.fromList(utf8.encode(node.outerHtml)),
+        alternativeText,
+      );
+    }
+    final source = node.attributes['src'];
+    final bytes = source == null
+        ? null
+        : _localReference(source)
+        ? resolveImage?.call(source)
+        : _inlineImage(source);
+    if (bytes != null &&
+        (looksLikeSvg(bytes) ||
+            Uri.tryParse(source!)?.path.toLowerCase().endsWith('.svg') ==
+                true ||
+            source.startsWith('data:image/svg+xml'))) {
+      return _svgImage(bytes, alternativeText);
+    }
+    return FlowBlock.image(bytes, alternativeText: alternativeText);
+  }
+
+  FlowBlock _svgImage(Uint8List bytes, String alternativeText) {
+    try {
+      final image = LocalSvgImage(bytes).prepare(resolveRaster: resolveImage);
+      return FlowBlock.image(
+        image.bytes,
+        alternativeText: alternativeText,
+        imageMediaType: 'image/svg+xml',
+        imageWidth: image.width,
+        imageHeight: image.height,
+      );
+    } on FormatException {
+      return FlowBlock.image(null, alternativeText: alternativeText);
+    }
   }
 
   void _append(
@@ -488,6 +531,7 @@ Uint8List? _inlineImage(String source) {
       'image/gif',
       'image/webp',
       'image/bmp',
+      'image/svg+xml',
     }.contains(data.mimeType.toLowerCase())) {
       return null;
     }

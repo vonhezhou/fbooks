@@ -4,6 +4,8 @@ import 'dart:typed_data';
 import 'package:epub_pro/epub_pro.dart';
 import 'package:fbooks/application/library/publication_format_inspector.dart';
 import 'package:fbooks/domain/publication/publication.dart';
+import 'package:fbooks/data/reader/local_svg_image.dart';
+import 'package:fbooks/data/reader/epub_resource_path.dart';
 import 'package:logging/logging.dart';
 import 'package:path/path.dart' as path;
 
@@ -103,14 +105,38 @@ class EpubPublicationInspector implements PublicationFormatInspector {
     final selected = manifestItem == null
         ? images.entries.first
         : _entryForHref(images, manifestItem.href) ?? images.entries.first;
-    final bytes = Uint8List.fromList(await selected.value.readContentAsBytes());
+    var bytes = Uint8List.fromList(await selected.value.readContentAsBytes());
     if (bytes.isEmpty) {
       return null;
+    }
+    final mediaType = manifestItem?.mediaType ?? selected.value.contentMimeType;
+    if (mediaType == 'image/svg+xml' ||
+        selected.key.toLowerCase().endsWith('.svg') ||
+        looksLikeSvg(bytes)) {
+      try {
+        final svg = LocalSvgImage(bytes);
+        final resources = <String, Uint8List>{};
+        for (final reference in svg.rasterReferences.toSet()) {
+          final target = resolveEpubPath(selected.key, reference);
+          if (target == null) continue;
+          final resource = _entryForHref(images, target)?.value;
+          if (resource != null) {
+            resources[reference] = Uint8List.fromList(
+              await resource.readContentAsBytes(),
+            );
+          }
+        }
+        bytes = svg
+            .prepare(resolveRaster: (reference) => resources[reference])
+            .bytes;
+      } on FormatException {
+        return null;
+      }
     }
     return CoverPayload(
       fileName: path.basename(selected.key),
       bytes: bytes,
-      mediaType: manifestItem?.mediaType ?? selected.value.contentMimeType,
+      mediaType: mediaType,
     );
   }
 

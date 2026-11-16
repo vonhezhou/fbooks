@@ -100,6 +100,7 @@ import 'package:fbooks/data/reader/archive_comic_reader_session.dart';
 import 'package:fbooks/data/reader/archive_comic_publication_inspector.dart';
 import 'package:fbooks/data/reader/epub_publication_inspector.dart';
 import 'package:fbooks/data/reader/local_flow_reading_session.dart';
+import 'package:fbooks/data/reader/local_svg_image.dart';
 import 'package:fbooks/data/reader/pdf_publication_inspector.dart';
 import 'package:fbooks/data/reader/text_publication_inspector.dart';
 import 'package:fbooks/data/storage/managed_asset_store.dart';
@@ -391,6 +392,11 @@ final publicationFormatInspectorProvider = Provider<PublicationFormatInspector>(
 final publicationCoverStoreProvider = Provider<PublicationCoverStore>(
   (ref) => PublicationCoverStore(ref.watch(managedAssetStoreProvider)),
 );
+
+final localSvgImageProvider = FutureProvider.autoDispose
+    .family<PreparedSvgImage, Uri>(
+      (ref, location) => readLocalSvgImage(location),
+    );
 
 final textReadingPreferencesRepositoryProvider =
     Provider<TextReadingPreferencesRepository>((ref) {
