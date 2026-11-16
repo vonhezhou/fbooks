@@ -3305,7 +3305,7 @@ abstract class AppLocalizations {
   /// No description provided for @urlImportAddress.
   ///
   /// In en, this message translates to:
-  /// **'Book URL'**
+  /// **'Book or article URL'**
   String get urlImportAddress;
 
   /// No description provided for @urlImportInvalid.
@@ -3323,7 +3323,7 @@ abstract class AppLocalizations {
   /// No description provided for @urlImportWebDocument.
   ///
   /// In en, this message translates to:
-  /// **'This link returns a web document. Enter a direct book-file URL or import its document folder.'**
+  /// **'Markdown documents require their resources. Import the document folder.'**
   String get urlImportWebDocument;
 }
 

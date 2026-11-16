@@ -22,14 +22,36 @@ class HttpRemoteAssetFetcher implements RemoteAssetFetcher {
   }) async {
     _logger.info('OPDS download request started.');
     try {
-      final request = abortTrigger == null
-          ? http.Request('GET', uri)
-          : http.AbortableRequest('GET', uri, abortTrigger: abortTrigger);
-      if (credentials != null) {
-        request.headers['Authorization'] = credentials.authorizationHeader;
+      var current = uri;
+      late http.StreamedResponse response;
+      for (var redirects = 0; ; redirects++) {
+        final request = abortTrigger == null
+            ? http.Request('GET', current)
+            : http.AbortableRequest('GET', current, abortTrigger: abortTrigger);
+        request.followRedirects = false;
+        if (credentials != null && current.origin == uri.origin) {
+          request.headers['Authorization'] = credentials.authorizationHeader;
+        }
+        response = await _client.send(request);
+        if (!const {301, 302, 303, 307, 308}.contains(response.statusCode)) {
+          break;
+        }
+        await response.stream.listen(null).cancel();
+        final location = response.headers['location'];
+        final next = location == null ? null : current.resolve(location);
+        if (redirects >= 5 ||
+            next == null ||
+            (next.scheme != 'http' && next.scheme != 'https') ||
+            next.userInfo.isNotEmpty) {
+          throw http.ClientException(
+            'Invalid or excessive download redirects',
+            uri,
+          );
+        }
+        current = next.removeFragment();
       }
-      final response = await _client.send(request);
       if (response.statusCode < 200 || response.statusCode >= 300) {
+        await response.stream.listen(null).cancel();
         _logger.warning(
           'OPDS download request returned status=${response.statusCode}.',
         );
@@ -42,9 +64,11 @@ class HttpRemoteAssetFetcher implements RemoteAssetFetcher {
       _logger.info('OPDS download request accepted.');
       return RemoteAssetResponse(
         bytes: response.stream.map(Uint8List.fromList),
-        fileName: _fileName(response.headers['content-disposition'], uri),
+        fileName: _fileName(response.headers['content-disposition'], current),
         mediaType: response.headers['content-type']?.split(';').first.trim(),
         contentLength: int.tryParse(response.headers['content-length'] ?? ''),
+        effectiveUri: current,
+        charset: _charset(response.headers['content-type']),
       );
     } catch (error, stackTrace) {
       _logger.severe(
@@ -53,6 +77,17 @@ class HttpRemoteAssetFetcher implements RemoteAssetFetcher {
         stackTrace,
       );
       Error.throwWithStackTrace(error, stackTrace);
+    }
+  }
+
+  String? _charset(String? value) {
+    if (value == null) return null;
+    try {
+      return HeaderValue.parse(value).parameters['charset'];
+    } on FormatException {
+      return null;
+    } on HttpException {
+      return null;
     }
   }
 

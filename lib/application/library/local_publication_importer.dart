@@ -274,7 +274,7 @@ class PublicationFormatDetector {
         'application/x-cbz' => PublicationFormat.comicArchive,
         'application/epub+zip' => PublicationFormat.epub,
         'text/markdown' => PublicationFormat.markdown,
-        'text/html' => PublicationFormat.html,
+        'text/html' || 'application/xhtml+xml' => PublicationFormat.html,
         'application/x-fictionbook+xml' ||
         'application/fb2+zip' ||
         'application/x-zip-compressed-fb2' => PublicationFormat.fb2,

@@ -21,12 +21,16 @@ class RemoteAssetResponse {
     required this.fileName,
     this.mediaType,
     this.contentLength,
+    this.effectiveUri,
+    this.charset,
   });
 
   final Stream<Uint8List> bytes;
   final String fileName;
   final String? mediaType;
   final int? contentLength;
+  final Uri? effectiveUri;
+  final String? charset;
 }
 
 class OpdsDownloadProgress {

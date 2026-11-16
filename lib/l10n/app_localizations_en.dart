@@ -1818,7 +1818,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get urlImportTitle => 'Import from URL';
 
   @override
-  String get urlImportAddress => 'Book URL';
+  String get urlImportAddress => 'Book or article URL';
 
   @override
   String get urlImportInvalid => 'Enter an HTTP or HTTPS URL.';
@@ -1828,5 +1828,5 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get urlImportWebDocument =>
-      'This link returns a web document. Enter a direct book-file URL or import its document folder.';
+      'Markdown documents require their resources. Import the document folder.';
 }

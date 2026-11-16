@@ -44,6 +44,11 @@ class LocalPublicationRepairer {
     required PublicationId publicationId,
     required LocalPublicationCandidate replacement,
   }) async {
+    if (replacement.sourceLocation?.userInfo.isNotEmpty == true) {
+      throw const FormatException(
+        'Store credentials separately from the source URL',
+      );
+    }
     final publication = await _repository.findById(publicationId);
     if (publication == null) {
       throw StateError('Publication $publicationId was not found');
@@ -118,16 +123,22 @@ class LocalPublicationRepairer {
           .toList();
       final sourceAssetIndex = repairedAssets.indexWhere(
         (asset) =>
+            replacement.sourceLocation != null &&
+                asset.location == replacement.sourceLocation ||
             asset.kind == PublicationAssetKind.importedSource &&
-            asset.location.scheme == 'file',
+                asset.location.scheme == 'file',
       );
       final sourceAsset = PublicationAsset(
         id: sourceAssetIndex < 0
             ? _uuid.v4()
             : repairedAssets[sourceAssetIndex].id,
         publicationId: publication.id,
-        kind: PublicationAssetKind.importedSource,
-        location: replacement.location,
+        kind:
+            replacement.sourceLocation?.scheme == 'http' ||
+                replacement.sourceLocation?.scheme == 'https'
+            ? PublicationAssetKind.remoteAcquisition
+            : PublicationAssetKind.importedSource,
+        location: replacement.sourceLocation ?? replacement.location,
         mediaType: PublicationFormatDetector.mediaTypeFor(replacementFormat),
       );
       if (sourceAssetIndex < 0) {

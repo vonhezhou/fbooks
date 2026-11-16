@@ -1742,7 +1742,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get urlImportTitle => '从链接导入';
 
   @override
-  String get urlImportAddress => '书籍链接';
+  String get urlImportAddress => '书籍或文章链接';
 
   @override
   String get urlImportInvalid => '请输入 HTTP 或 HTTPS 链接。';
@@ -1751,5 +1751,5 @@ class AppLocalizationsZh extends AppLocalizations {
   String get urlImportDownloading => '正在下载…';
 
   @override
-  String get urlImportWebDocument => '该链接返回网页文档，请使用书籍文件直链，或通过文档文件夹导入。';
+  String get urlImportWebDocument => 'Markdown 链接需要配套资源，请通过文档文件夹导入。';
 }

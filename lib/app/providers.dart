@@ -453,6 +453,7 @@ final publicationUrlImporterProvider = Provider<PublicationUrlImporter>(
     opener: ref.watch(openSystemPublicationsProvider),
     repository: ref.watch(publicationRepositoryProvider),
     repairer: ref.watch(localPublicationRepairerProvider),
+    documentImporter: ref.watch(localPublicationImporterProvider),
   ),
 );
 

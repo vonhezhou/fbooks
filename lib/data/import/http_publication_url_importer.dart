@@ -8,6 +8,7 @@ import 'package:fbooks/application/library/publication_url_importer.dart';
 import 'package:fbooks/application/library/system_file_open.dart';
 import 'package:fbooks/application/opds/opds_credentials.dart';
 import 'package:fbooks/data/opds/http_remote_asset_fetcher.dart';
+import 'package:fbooks/data/import/http_web_article_clipper.dart';
 import 'package:fbooks/domain/library/library_source.dart';
 import 'package:fbooks/domain/publication/publication.dart';
 import 'package:fbooks/domain/publication/publication_asset.dart';
@@ -23,6 +24,7 @@ class HttpPublicationUrlImporter implements PublicationUrlImporter {
     required this.opener,
     required this.repository,
     required this.repairer,
+    required this.documentImporter,
     http.Client Function()? createClient,
     Future<Directory> Function()? temporary,
   }) : _createClient = createClient ?? http.Client.new,
@@ -31,6 +33,7 @@ class HttpPublicationUrlImporter implements PublicationUrlImporter {
   final OpenSystemPublications opener;
   final PublicationRepository repository;
   final LocalPublicationRepairer repairer;
+  final LocalPublicationImporter documentImporter;
   final http.Client Function() _createClient;
   final Future<Directory> Function() _temporary;
 
@@ -95,8 +98,7 @@ class HttpPublicationUrlImporter implements PublicationUrlImporter {
           ? mimeFormat
           : PublicationFormatDetector.fromFileName(response.fileName) ??
                 mimeFormat;
-      if (format == PublicationFormat.html ||
-          format == PublicationFormat.markdown) {
+      if (format == PublicationFormat.markdown) {
         throw const WebDocumentImportRequired();
       }
       if (format == null) {
@@ -105,30 +107,60 @@ class HttpPublicationUrlImporter implements PublicationUrlImporter {
         );
       }
       staging = await (await _temporary()).createTemp('fbooks-url-import-');
-      final name = _safeName(response.fileName, format);
-      final file = File(path.join(staging.path, name));
-      var received = 0;
-      await response.bytes
-          .map<List<int>>((chunk) {
-            _checkCancelled(token);
-            received += chunk.length;
-            onProgress?.call(
-              UrlImportProgress(
-                receivedBytes: received,
-                totalBytes: response.contentLength,
-              ),
+      final LocalPublicationCandidate candidate;
+      if (format == PublicationFormat.html) {
+        candidate =
+            await HttpWebArticleClipper(
+              client: client,
+              cancellation: token,
+              authenticationOrigin: source,
+              credentials: parsed.userInfo.isEmpty
+                  ? null
+                  : OpdsCredentials(
+                      username: username,
+                      password: Uri.decodeComponent(
+                        credentials.skip(1).join(':'),
+                      ),
+                    ),
+              onProgress: onProgress,
+            ).clip(
+              response: response,
+              source: source,
+              sourceKey: sourceKey,
+              directory: staging,
             );
-            return chunk;
-          })
-          .pipe(file.openWrite());
-      _checkCancelled(token);
-      onProgress?.call(
-        UrlImportProgress(
-          receivedBytes: received,
-          totalBytes: response.contentLength,
-          importing: true,
-        ),
-      );
+        onProgress?.call(const UrlImportProgress(importing: true));
+      } else {
+        final name = _safeName(response.fileName, format);
+        final file = File(path.join(staging.path, name));
+        var received = 0;
+        await response.bytes
+            .map<List<int>>((chunk) {
+              _checkCancelled(token);
+              received += chunk.length;
+              onProgress?.call(
+                UrlImportProgress(
+                  receivedBytes: received,
+                  totalBytes: response.contentLength,
+                ),
+              );
+              return chunk;
+            })
+            .pipe(file.openWrite());
+        candidate = LocalPublicationCandidate(
+          fileName: name,
+          location: file.uri,
+          sourceLocation: sourceKey,
+        );
+        _checkCancelled(token);
+        onProgress?.call(
+          UrlImportProgress(
+            receivedBytes: received,
+            totalBytes: response.contentLength,
+            importing: true,
+          ),
+        );
+      }
       _checkCancelled(token);
       committing = true;
       final LocalPublicationImportResult summary;
@@ -138,23 +170,23 @@ class HttpPublicationUrlImporter implements PublicationUrlImporter {
           existing.format == format) {
         book = await repairer.repair(
           publicationId: existing.id,
-          replacement: LocalPublicationCandidate(
-            fileName: name,
-            location: file.uri,
-          ),
+          replacement: candidate,
         );
         summary = LocalPublicationImportResult(
           imported: [],
           duplicates: [_candidate(source)],
           unsupported: [],
         );
+      } else if (format == PublicationFormat.html) {
+        summary = await documentImporter.importCandidates([candidate]);
+        book = summary.imported.firstOrNull;
       } else {
         final result = await opener.open(
           SystemFileOpenRequest(
             id: staging.path,
-            locations: [file.uri],
+            locations: [candidate.location],
             persistent: true,
-            sourceLocations: {file.uri: sourceKey},
+            sourceLocations: {candidate.location: sourceKey},
           ),
         );
         if (result == null) {
@@ -167,10 +199,7 @@ class HttpPublicationUrlImporter implements PublicationUrlImporter {
             book.source.kind == LibrarySourceKind.local) {
           book = await repairer.repair(
             publicationId: book.id,
-            replacement: LocalPublicationCandidate(
-              fileName: name,
-              location: file.uri,
-            ),
+            replacement: candidate,
           );
         }
       }
@@ -229,7 +258,9 @@ class HttpPublicationUrlImporter implements PublicationUrlImporter {
   }
 
   Future<Publication> _ensureIdentity(Publication book) async {
-    if (book.source.kind != LibrarySourceKind.local ||
+    if (book.format == PublicationFormat.html ||
+        book.format == PublicationFormat.markdown ||
+        book.source.kind != LibrarySourceKind.local ||
         book.assets.any((asset) => asset.location.scheme == 'fbooks-shared')) {
       return book;
     }

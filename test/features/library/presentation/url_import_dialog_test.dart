@@ -162,7 +162,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(
         find.text(
-          'This link returns a web document. Enter a direct book-file URL or import its document folder.',
+          'Markdown documents require their resources. Import the document folder.',
         ),
         findsOneWidget,
       );

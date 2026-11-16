@@ -19,6 +19,12 @@ import '../../support/mobi_fixture.dart';
 
 import 'package:fbooks/data/reader/mobi_flow_book.dart';
 import 'package:fbooks/data/reader/fb2_flow_book.dart';
+import 'package:fbooks/data/reader/local_document_bundle.dart';
+import 'package:fbooks/data/import/web_article.dart';
+import 'package:fbooks/application/reader/flow_text_index.dart';
+import 'package:fbooks/data/persistence/reading_locator_codec.dart';
+import 'package:fbooks/domain/reading/reading_locator.dart';
+import 'package:image/image.dart' as image;
 
 import '../../support/fb2_fixture.dart';
 
@@ -173,6 +179,88 @@ void main() {
       true,
     );
     expect(content.text, contains('中文 😀 Привет'));
+  });
+
+  test('clipped HTML, image resources and stable annotation ranges survive backup restore', () async {
+    final text = List.filled(8, 'Article passage. 中文剪藏备份恢复。').join();
+    final url = Uri.parse('https://example.org/article');
+    final folder = await Directory('${directory.path}/article').create();
+    final article = extractWebArticle(
+      utf8.encode(
+        '<title>网页文章</title><article><p>$text</p><img src="photo.png"></article>',
+      ),
+      url,
+    );
+    article.images.values.single.single.attributes['src'] = 'image.png';
+    await File('${folder.path}/image.png')
+        .writeAsBytes(image.encodePng(image.Image(width: 8, height: 6)));
+    final entry = await File('${folder.path}/article.html')
+        .writeAsString(article.document.outerHtml);
+    final bundle = await createLocalDocumentBundle(
+      rootPath: folder.path,
+      entryPath: entry.path,
+      temporaryPath: '${directory.path}/staging',
+    );
+    await book.writeAsBytes(await File(bundle).readAsBytes());
+    final original = await openLocalDocumentBundle(
+      book.path,
+      isMarkdown: false,
+    );
+    final index = FlowTextIndex(await original.chapter(0));
+    final locator = TextOffsetLocator(
+      chapterIndex: 0,
+      offset: 0,
+      textRange: index.range(5, 20),
+    );
+    final stored = ReadingLocatorCodec.encode(locator);
+    await source.customStatement(
+      "UPDATE stored_publications SET format = 'html'",
+    );
+    await source.customStatement(
+      'UPDATE stored_reading_annotations SET locator_type = ?, locator_value = ?, quote = ?',
+      [stored.type, stored.value, index.textFor(locator.textRange!)],
+    );
+    await source.customStatement(
+      'INSERT INTO stored_publication_assets VALUES (?, ?, ?, ?, NULL, 0)',
+      ['web-source', 'book', 'remoteAcquisition', url.toString()],
+    );
+    final plan = await importer.inspect(
+      await exporter.create(includeBooks: true),
+    );
+    await folder.delete(recursive: true);
+    await book.delete();
+    await importer.restore(plan.id);
+    final restoredBook = await openLocalDocumentBundle(
+      (await restoredFile('book')).path,
+      isMarkdown: false,
+    );
+    final chapter = await restoredBook.chapter(0);
+    expect(chapter.text, contains(text));
+    expect(
+      chapter.blocks.any((block) => block.imageBytes?.isNotEmpty == true),
+      true,
+    );
+    final note = await target
+        .select(target.storedReadingAnnotations)
+        .getSingle();
+    final restoredLocator = ReadingLocatorCodec.decode(
+      type: note.locatorType,
+      value: note.locatorValue,
+    ) as TextOffsetLocator;
+    expect(
+      FlowTextIndex(chapter).validate(restoredLocator.textRange!),
+      TextRangeStatus.resolved,
+    );
+    expect(
+      FlowTextIndex(chapter).textFor(restoredLocator.textRange!),
+      note.quote,
+    );
+    expect(
+      (await target.select(target.storedPublicationAssets).get()).any(
+        (asset) => asset.location == url.toString(),
+      ),
+      true,
+    );
   });
 
   test(

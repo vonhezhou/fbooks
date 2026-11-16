@@ -828,8 +828,8 @@
   "noCompanionBooks": "No other readable books",
   "sharedImportRetained": "Shared files remain in the import queue. Retry now or reopen the app.",
   "urlImportTitle": "Import from URL",
-  "urlImportAddress": "Book URL",
+  "urlImportAddress": "Book or article URL",
   "urlImportInvalid": "Enter an HTTP or HTTPS URL.",
   "urlImportDownloading": "Downloading…",
-  "urlImportWebDocument": "This link returns a web document. Enter a direct book-file URL or import its document folder."
+  "urlImportWebDocument": "Markdown documents require their resources. Import the document folder."
 }

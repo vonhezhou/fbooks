@@ -18,6 +18,8 @@ This repository is a clean implementation with a working first reading slice:
   retaining failed batches for retry and recognizing repeated shared files.
 - download supported book files from HTTP(S) links into managed storage, with
   cancellation, duplicate detection, and missing-file recovery.
+- clip a static web article and its raster images from the same URL entry into
+  an offline document, retaining search, annotations, reading progress, and backups.
 - browse OPDS 1 / OPDS 2 catalogs and download readable acquisitions;
 - resume comics by page and text publications by chapter and scroll position;
 - see the last reading position from the local library;
