@@ -19,6 +19,62 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:fbooks/l10n/app_localizations.dart';
 
 void main() {
+  testWidgets('vector image semantics keep the entire graphic on one page', (
+    tester,
+  ) async {
+    FlowPagination? pagination;
+    TextOffsetLocator? saved;
+    await tester.pumpWidget(
+      MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: Align(
+          alignment: Alignment.topLeft,
+          child: SizedBox(
+            width: 300,
+            height: 320,
+            child: FlowContentViewport(
+              position: const TextOffsetLocator(chapterIndex: 0, offset: 0),
+              mode: TextReadingMode.horizontal,
+              onPositionChanged: (value) => saved = value,
+              onPaginationChanged: (value) => pagination = value,
+              controlsBuilder: (_, _) => const SizedBox.shrink(),
+              child: Column(
+                children: [
+                  const SizedBox(
+                    height: 200,
+                    child: Align(
+                      alignment: Alignment.bottomLeft,
+                      child: Text('Before'),
+                    ),
+                  ),
+                  Semantics(
+                    image: true,
+                    child: const SizedBox(
+                      key: Key('vector-graphic'),
+                      width: 300,
+                      height: 240,
+                      child: ColoredBox(color: Colors.blue),
+                    ),
+                  ),
+                  const SizedBox(height: 120, child: Text('After')),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    pagination!.onNextPage();
+    await tester.pumpAndSettle();
+    expect(saved!.offset, 200);
+    final graphic = tester.getRect(find.byKey(const Key('vector-graphic')));
+    final viewport = tester.getRect(find.byType(FlowContentViewport));
+    expect(graphic.top, closeTo(viewport.top, .01));
+    expect(graphic.bottom, lessThanOrEqualTo(viewport.bottom));
+  });
+
   testWidgets('missing image glyphs preserve stable text mapping', (
     tester,
   ) async {

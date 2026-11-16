@@ -233,15 +233,18 @@ class _FlowContentViewportState extends State<FlowContentViewport> {
     _measuring = true;
     final intervals = <({double top, double bottom})>[];
     _paragraphs = [];
-    void visit(RenderObject object, {bool imageContent = false}) {
-      final isImage =
-          imageContent ||
-          (object is RenderSemanticsAnnotations &&
-              object.properties.image == true);
+    void visit(RenderObject object) {
+      if (object is RenderSemanticsAnnotations &&
+          object.properties.image == true) {
+        // 矢量图与位图共用图像语义边界，图内字形不参与正文坐标或断页。
+        if (object.hasSize) {
+          final top = object.localToGlobal(Offset.zero, ancestor: content).dy;
+          intervals.add((top: top, bottom: top + object.size.height));
+        }
+        return;
+      }
       if (object is RenderParagraph && object.hasSize) {
-        // 图片失败占位图标使用字形绘制，不属于可定位正文。
-        if (!isImage &&
-            object.text.toPlainText().replaceAll('￼', '').trim().isNotEmpty) {
+        if (object.text.toPlainText().replaceAll('￼', '').trim().isNotEmpty) {
           _paragraphs.add(object);
         }
         final origin = object.localToGlobal(Offset.zero, ancestor: content);
@@ -276,7 +279,7 @@ class _FlowContentViewportState extends State<FlowContentViewport> {
         final top = object.localToGlobal(Offset.zero, ancestor: content).dy;
         intervals.add((top: top, bottom: top + object.size.height));
       }
-      object.visitChildren((child) => visit(child, imageContent: isImage));
+      object.visitChildren(visit);
     }
 
     visit(content);
