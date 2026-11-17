@@ -3,9 +3,11 @@ import 'dart:async';
 import 'package:fbooks/app/providers.dart';
 import 'package:fbooks/application/library/publication_import_coordinator.dart';
 import 'package:fbooks/application/library/system_file_open.dart';
+import 'package:fbooks/application/library/wifi_transfer.dart';
 import 'package:fbooks/features/reader/presentation/reader_workspace_page.dart';
 import 'package:fbooks/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:logging/logging.dart';
 
@@ -19,8 +21,10 @@ class SystemFileOpenHost extends ConsumerStatefulWidget {
   ConsumerState<SystemFileOpenHost> createState() => _SystemFileOpenHostState();
 }
 
-class _SystemFileOpenHostState extends ConsumerState<SystemFileOpenHost> {
+class _SystemFileOpenHostState extends ConsumerState<SystemFileOpenHost>
+    with WidgetsBindingObserver {
   late final SystemFileOpenSource _source;
+  late final WifiTransfer _wifi;
   late final OpenSystemPublications _open;
   late final PublicationImportCoordinator _coordinator;
   late final StreamSubscription<void> _subscription;
@@ -30,7 +34,9 @@ class _SystemFileOpenHostState extends ConsumerState<SystemFileOpenHost> {
   @override
   void initState() {
     super.initState();
-    _source = ref.read(systemFileOpenSourceProvider);
+    WidgetsBinding.instance.addObserver(this);
+    _source = ref.read(pendingFileOpenSourceProvider);
+    _wifi = ref.read(wifiTransferProvider);
     _open = ref.read(openSystemPublicationsProvider);
     _coordinator = ref.read(publicationImportCoordinatorProvider);
     _subscription = _source.changes.listen((_) => unawaited(_drain()));
@@ -41,8 +47,26 @@ class _SystemFileOpenHostState extends ConsumerState<SystemFileOpenHost> {
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     unawaited(_subscription.cancel());
     super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    final mobile =
+        defaultTargetPlatform == TargetPlatform.iOS ||
+        defaultTargetPlatform == TargetPlatform.android;
+    if (state == AppLifecycleState.detached ||
+        mobile &&
+            (state == AppLifecycleState.hidden ||
+                state == AppLifecycleState.paused)) {
+      unawaited(
+        _wifi.stop().catchError((Object error) {
+          _logger.warning('Wi-Fi transfer stop failed: ${error.runtimeType}.');
+        }),
+      );
+    }
   }
 
   Future<void> _drain() async {
@@ -145,7 +169,8 @@ class _SystemFileOpenHostState extends ConsumerState<SystemFileOpenHost> {
           );
         }
         if (!mounted || result == null) return;
-        if (result.publication case final publication?) {
+        if (result.publication case final publication?
+            when request.openAfterImport) {
           unawaited(openReaderWorkspace(context, publication));
         } else {
           ref.read(libraryNavigationControllerProvider.notifier).showLibrary();

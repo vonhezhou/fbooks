@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:fbooks/application/library/local_publication_drop_importer.dart';
 import 'package:fbooks/application/library/local_publication_importer.dart';
 import 'package:fbooks/application/library/shared_publication_identity.dart';
@@ -12,12 +14,14 @@ class SystemFileOpenRequest {
     required this.locations,
     this.persistent = false,
     this.sourceLocations = const {},
+    this.openAfterImport = true,
   });
 
   final String id;
   final List<Uri> locations;
   final bool persistent;
   final Map<Uri, Uri> sourceLocations;
+  final bool openAfterImport;
 }
 
 abstract interface class SystemFileOpenSource {
@@ -38,6 +42,73 @@ class EmptySystemFileOpenSource implements SystemFileOpenSource {
   Future<void> finish(String id, {bool succeeded = true}) async {}
   @override
   Future<void> retryPending() async {}
+}
+
+/// 各来源保持独立的确认与失败队列，前缀防止批次身份冲突。
+class CompositeSystemFileOpenSource implements SystemFileOpenSource {
+  CompositeSystemFileOpenSource(this.sources) {
+    for (final source in sources.values) {
+      _subscriptions.add(source.changes.listen((_) => _changes.add(null)));
+    }
+  }
+  final Map<String, SystemFileOpenSource> sources;
+  final _changes = StreamController<void>.broadcast(sync: true);
+  final _subscriptions = <StreamSubscription<void>>[];
+  @override
+  Stream<void> get changes => _changes.stream;
+  @override
+  Future<List<SystemFileOpenRequest>> takePending() async {
+    final requests = <SystemFileOpenRequest>[];
+    Object? failure;
+    for (final entry in sources.entries) {
+      try {
+        for (final request in await entry.value.takePending()) {
+          requests.add(
+            SystemFileOpenRequest(
+              id: '${entry.key}:${request.id}',
+              locations: request.locations,
+              persistent: request.persistent,
+              sourceLocations: request.sourceLocations,
+              openAfterImport: request.openAfterImport,
+            ),
+          );
+        }
+      } catch (error) {
+        failure = error;
+      }
+    }
+    if (requests.isEmpty && failure != null) throw failure;
+    return requests;
+  }
+
+  @override
+  Future<void> finish(String id, {bool succeeded = true}) {
+    final split = id.indexOf(':');
+    final source = split < 0 ? null : sources[id.substring(0, split)];
+    if (source == null) throw ArgumentError('Unknown import source');
+    return source.finish(id.substring(split + 1), succeeded: succeeded);
+  }
+
+  @override
+  Future<void> retryPending() async {
+    Object? failure;
+    for (final source in sources.values) {
+      try {
+        await source.retryPending();
+      } catch (error) {
+        failure = error;
+      }
+    }
+    _changes.add(null);
+    if (failure != null) throw failure;
+  }
+
+  Future<void> close() async {
+    for (final subscription in _subscriptions) {
+      await subscription.cancel();
+    }
+    await _changes.close();
+  }
 }
 
 class SystemFileOpenResult {

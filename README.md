@@ -16,6 +16,10 @@ This repository is a clean implementation with a working first reading slice:
   multiple-file imports in the library, with desktop startup arguments supported.
 - receive shared book files on iOS and Android through a persistent import queue,
   retaining failed batches for retry and recognizing repeated shared files.
+- receive CBZ, EPUB, PDF, TXT, MOBI and FB2 files through a manually enabled
+  Wi-Fi browser upload page, with a session code and a durable import queue.
+- read flow publications aloud using installed offline system voices, with a
+  durable queue, passage highlighting and background media controls.
 - download supported book files from HTTP(S) links into managed storage, with
   cancellation, duplicate detection, and missing-file recovery.
 - clip a static web article and its supported raster/SVG images from the same URL entry into

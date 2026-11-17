@@ -1,4 +1,5 @@
 import 'package:fbooks/features/library/presentation/url_import_dialog.dart';
+import 'package:fbooks/features/library/presentation/wifi_transfer_dialog.dart';
 import 'package:fbooks/features/shared/presentation/fbooks_dialog.dart';
 import 'package:fbooks/features/library/presentation/publication_drop_target.dart';
 import 'package:fbooks/features/library/presentation/publication_browser_controls.dart';
@@ -408,6 +409,7 @@ class _LibraryLandingPageState extends ConsumerState<LibraryLandingPage> {
   );
 
   List<Widget> _compactActions(BuildContext context) => [
+    const WifiTransferButton(),
     IconButton(
       tooltip: AppLocalizations.of(context).urlImportTitle,
       onPressed: _isImporting ? null : _importUrl,
@@ -995,6 +997,7 @@ class _DesktopHeader extends StatelessWidget {
                 ? DragToMoveArea(child: title)
                 : title,
           ),
+          const WifiTransferButton(),
           IconButton(
             tooltip: AppLocalizations.of(context).urlImportTitle,
             onPressed: onImportUrl,

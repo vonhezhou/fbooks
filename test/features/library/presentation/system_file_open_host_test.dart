@@ -1,3 +1,5 @@
+import '../../../support/memory_wifi_transfer.dart';
+
 import 'dart:async';
 
 import 'package:fbooks/app/providers.dart';
@@ -10,6 +12,7 @@ import 'package:fbooks/features/library/presentation/system_file_open_host.dart'
 import 'package:fbooks/features/reader/presentation/reader_workspace_page.dart';
 import 'package:fbooks/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -93,6 +96,7 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
+          memoryWifiTransferOverride,
           systemFileOpenSourceProvider.overrideWithValue(source),
           openSystemPublicationsProvider.overrideWithValue(
             OpenSystemPublications(importer, FakePublicationRepository()),
@@ -112,6 +116,44 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
+  }
+
+  testWidgets('queued Wi-Fi files retain the library after a single import', (
+    tester,
+  ) async {
+    source.pending.add(
+      SystemFileOpenRequest(
+        id: 'wifi-file',
+        locations: [first],
+        persistent: true,
+        openAfterImport: false,
+      ),
+    );
+    await pump(tester);
+    expect(find.byType(ReaderWorkspacePage), findsNothing);
+    expect(find.text('Library'), findsOneWidget);
+    expect(source.completion['wifi-file'], isTrue);
+  });
+
+  for (final platform in [TargetPlatform.android, TargetPlatform.macOS]) {
+    testWidgets('Wi-Fi background behavior for $platform', (tester) async {
+      debugDefaultTargetPlatformOverride = platform;
+      addTearDown(() => debugDefaultTargetPlatformOverride = null);
+      await pump(tester);
+      final container = ProviderScope.containerOf(
+        tester.element(find.byType(SystemFileOpenHost)),
+      );
+      final wifi = container.read(wifiTransferProvider) as MemoryWifiTransfer;
+      await wifi.start((await wifi.addresses()).first);
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.hidden);
+      await tester.pump();
+      expect(wifi.state.running, platform == TargetPlatform.macOS);
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+      await tester.pumpWidget(const SizedBox());
+      debugDefaultTargetPlatformOverride = null;
+    });
   }
 
   testWidgets(

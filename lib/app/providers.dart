@@ -1,4 +1,6 @@
 import 'package:fbooks/application/speech/speech_controller.dart';
+import 'package:fbooks/application/library/wifi_transfer.dart';
+import 'package:fbooks/data/import/local_wifi_transfer.dart';
 import 'package:fbooks/domain/speech/speech_playback.dart';
 import 'package:fbooks/data/speech/shared_preferences_speech_repository.dart';
 import 'package:fbooks/data/speech/system_speech_engine.dart';
@@ -449,6 +451,26 @@ final libraryNavigationControllerProvider =
 final systemFileOpenSourceProvider = Provider<SystemFileOpenSource>(
   (ref) => const EmptySystemFileOpenSource(),
 );
+final wifiTransferProvider = Provider<WifiTransfer>((ref) {
+  final transfer = LocalWifiTransfer();
+  ref.onDispose(() => unawaited(transfer.close()));
+  return transfer;
+});
+final wifiTransferStateProvider = StreamProvider<WifiTransferState>((
+  ref,
+) async* {
+  final transfer = ref.watch(wifiTransferProvider);
+  yield transfer.state;
+  yield* transfer.states;
+});
+final pendingFileOpenSourceProvider = Provider<SystemFileOpenSource>((ref) {
+  final source = CompositeSystemFileOpenSource({
+    'system': ref.watch(systemFileOpenSourceProvider),
+    'wifi': ref.watch(wifiTransferProvider),
+  });
+  ref.onDispose(() => unawaited(source.close()));
+  return source;
+});
 final publicationImportCoordinatorProvider = Provider(
   (ref) => PublicationImportCoordinator(),
 );

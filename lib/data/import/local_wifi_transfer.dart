@@ -1,0 +1,433 @@
+import 'dart:async';
+import 'dart:convert';
+import 'dart:io';
+import 'dart:math';
+
+import 'package:fbooks/application/library/local_publication_importer.dart';
+import 'package:fbooks/application/library/system_file_open.dart';
+import 'package:fbooks/application/library/wifi_transfer.dart';
+import 'package:fbooks/data/import/wifi_upload_page.dart';
+import 'package:fbooks/domain/publication/publication.dart';
+import 'package:path_provider/path_provider.dart';
+import 'package:uuid/uuid.dart';
+
+const wifiMaximumFileBytes = 2 * 1024 * 1024 * 1024;
+
+bool isWifiBookFileName(String name) {
+  if (name.isEmpty ||
+      name.trim() != name ||
+      name.endsWith('.') ||
+      RegExp(r'[\x00-\x1f/\\:*?"<>|]').hasMatch(name)) {
+    return false;
+  }
+  final format = PublicationFormatDetector.fromFileName(name);
+  return format != null &&
+      format != PublicationFormat.markdown &&
+      format != PublicationFormat.html;
+}
+
+class LocalWifiTransfer implements WifiTransfer {
+  LocalWifiTransfer({
+    Future<Directory> Function()? directory,
+    this.maximumFileBytes = wifiMaximumFileBytes,
+    DateTime Function()? now,
+  }) : _directory =
+           directory ??
+           (() async => Directory(
+             '${(await getApplicationSupportDirectory()).path}/wifi-inbox',
+           )),
+       _now = now ?? DateTime.now;
+  final Future<Directory> Function() _directory;
+  final int maximumFileBytes;
+  final DateTime Function() _now;
+  final _updates = StreamController<WifiTransferState>.broadcast(sync: true);
+  final _changes = StreamController<void>.broadcast(sync: true);
+  final _entries = <String, SystemFileOpenRequest>{};
+  final _inFlight = <String>{};
+  final _deferred = <String>{};
+  Directory? _root;
+  Future<void>? _initialization;
+  Future<void> _operations = Future.value();
+  HttpServer? _server;
+  Uri? _url;
+  String? _code;
+  String? _fileName;
+  int _received = 0;
+  int? _total;
+  Object? _error;
+  Future<void>? _upload;
+  StreamIterator<List<int>>? _body;
+  int _generation = 0;
+  int _authFailures = 0;
+  DateTime? _authWindow;
+  bool _closed = false;
+
+  @override
+  WifiTransferState get state => WifiTransferState(
+    url: _url,
+    code: _code,
+    fileName: _fileName,
+    receivedBytes: _received,
+    totalBytes: _total,
+    pendingCount: _entries.length,
+    error: _error,
+  );
+  @override
+  Stream<WifiTransferState> get states => _updates.stream;
+  @override
+  Stream<void> get changes => _changes.stream;
+  void _publish() {
+    if (!_closed) _updates.add(state);
+  }
+
+  Future<void> _initialize() async {
+    try {
+      await (_initialization ??= _loadInbox());
+    } catch (_) {
+      _initialization = null;
+      rethrow;
+    }
+  }
+
+  Future<void> _loadInbox() async {
+    final root = _root = await _directory();
+    await root.create(recursive: true);
+    await for (final entity in root.list(followLinks: false)) {
+      if (entity is! Directory) continue;
+      final name = entity.uri.pathSegments.where((p) => p.isNotEmpty).last;
+      if (name.startsWith('.partial-') || name.startsWith('.finished-')) {
+        await entity.delete(recursive: true);
+      } else if (name.startsWith('batch-')) {
+        try {
+          final manifest = jsonDecode(
+            await File('${entity.path}/manifest.json').readAsString(),
+          ) as Map<String, dynamic>;
+          final fileName = manifest['fileName'] as String;
+          if (manifest['version'] != 1 || !isWifiBookFileName(fileName)) {
+            throw const FormatException('Invalid Wi-Fi batch');
+          }
+          final file = File('${entity.path}/$fileName');
+          if (await FileSystemEntity.type(file.path, followLinks: false) !=
+              FileSystemEntityType.file) {
+            throw const FormatException('Missing Wi-Fi batch file');
+          }
+          _entries[name] = SystemFileOpenRequest(
+            id: name,
+            locations: [file.uri],
+            persistent: true,
+            openAfterImport: false,
+          );
+          if (await File('${entity.path}/deferred').exists()) {
+            _deferred.add(name);
+          }
+        } catch (error) {
+          _error = error;
+        }
+      }
+    }
+    _publish();
+  }
+
+  @override
+  Future<List<WifiTransferAddress>> addresses() async => [
+    for (final network in await NetworkInterface.list(
+      type: InternetAddressType.IPv4,
+    ))
+      for (final address in network.addresses)
+        if (!address.isLoopback && !address.isLinkLocal)
+          WifiTransferAddress(address: address.address, name: network.name),
+  ];
+
+  Future<void> _operation(Future<void> Function() operation) {
+    _operations = _operations
+        .catchError((Object _) {})
+        .then((_) => operation());
+    return _operations;
+  }
+
+  @override
+  Future<void> start(WifiTransferAddress address) => _operation(() async {
+    await _initialize();
+    await _stop();
+    if (_closed) return;
+    try {
+      final ip = InternetAddress(address.address);
+      if (ip.type != InternetAddressType.IPv4 || ip.address == '0.0.0.0') {
+        throw ArgumentError('Select a local IPv4 address');
+      }
+      final server = await HttpServer.bind(ip, 0);
+      _server = server;
+      _url = Uri(scheme: 'http', host: ip.address, port: server.port);
+      _code = (10000000 + Random.secure().nextInt(90000000)).toString();
+      _authWindow = null;
+      _authFailures = 0;
+      _error = null;
+      server.idleTimeout = const Duration(seconds: 30);
+      server.listen(
+        (request) {
+          unawaited(
+            _handle(request).catchError((Object error) {
+              if (_server == server) {
+                _error = error;
+                _publish();
+              }
+            }),
+          );
+        },
+        onError: (Object error) {
+          _error = error;
+          _publish();
+        },
+      );
+      _publish();
+    } catch (error) {
+      await _stop();
+      _error = error;
+      _publish();
+      rethrow;
+    }
+  });
+
+  Future<void> _reply(
+    HttpRequest request,
+    int status,
+    String body, {
+    bool html = false,
+  }) async {
+    request.response.statusCode = status;
+    request.response.persistentConnection = false;
+    request.response.headers.contentType = html
+        ? ContentType.html
+        : ContentType.json;
+    request.response.headers.set('Cache-Control', 'no-store');
+    request.response.headers.set('X-Content-Type-Options', 'nosniff');
+    request.response.headers.set(
+      'Content-Security-Policy',
+      "default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'; base-uri 'none'; frame-ancestors 'none'",
+    );
+    request.response.write(body);
+    await request.response.close();
+  }
+
+  Future<void> _handle(HttpRequest request) async {
+    final url = _url;
+    if (url == null ||
+        request.headers.value('host') != url.authority ||
+        (request.headers.value('origin') != null &&
+            request.headers.value('origin') != url.origin)) {
+      await _reply(request, HttpStatus.forbidden, '{"error":"origin"}');
+      return;
+    }
+    if (request.method == 'GET' && request.uri.path == '/') {
+      await _reply(request, HttpStatus.ok, wifiUploadPage, html: true);
+      return;
+    }
+    if (request.method != 'POST' || request.uri.path != '/upload') {
+      await _reply(request, HttpStatus.notFound, '{"error":"route"}');
+      return;
+    }
+    final now = _now();
+    if (_authWindow == null ||
+        now.difference(_authWindow!) >= const Duration(minutes: 1)) {
+      _authWindow = now;
+      _authFailures = 0;
+    }
+    if (_authFailures >= 10) {
+      await _reply(request, HttpStatus.tooManyRequests, '{"error":"rate"}');
+      return;
+    }
+    if (request.headers.value('X-Fbooks-Code') != _code) {
+      _authFailures++;
+      await _reply(request, HttpStatus.unauthorized, '{"error":"code"}');
+      return;
+    }
+    final fileName = request.uri.queryParameters['name'] ?? '';
+    if (!isWifiBookFileName(fileName)) {
+      await _reply(
+        request,
+        HttpStatus.unsupportedMediaType,
+        '{"error":"format"}',
+      );
+      return;
+    }
+    if (request.contentLength > maximumFileBytes) {
+      await _reply(
+        request,
+        HttpStatus.requestEntityTooLarge,
+        '{"error":"size"}',
+      );
+      return;
+    }
+    if (_upload != null) {
+      await _reply(request, HttpStatus.conflict, '{"error":"busy"}');
+      return;
+    }
+    final upload = _receive(request, fileName, _generation);
+    _upload = upload;
+    try {
+      await upload;
+    } finally {
+      if (identical(_upload, upload)) _upload = null;
+    }
+  }
+
+  Future<void> _receive(HttpRequest request, String fileName, int token) async {
+    final id = const Uuid().v4();
+    final partial = Directory('${_root!.path}/.partial-$id');
+    var committed = false;
+    var status = HttpStatus.accepted;
+    var response = '{"queued":true}';
+    RandomAccessFile? file;
+    final body = StreamIterator(request.timeout(const Duration(seconds: 30)));
+    _body = body;
+    _fileName = fileName;
+    _received = 0;
+    _total = request.contentLength >= 0 ? request.contentLength : null;
+    _error = null;
+    _publish();
+    try {
+      await partial.create();
+      file = await File('${partial.path}/$fileName')
+          .open(mode: FileMode.writeOnly);
+      var reported = 0;
+      while (await body.moveNext()) {
+        if (token != _generation) throw const HttpException('Upload cancelled');
+        _received += body.current.length;
+        if (_received > maximumFileBytes) throw const _UploadTooLarge();
+        await file.writeFrom(body.current);
+        if (_received - reported >= 64 * 1024) {
+          reported = _received;
+          _publish();
+        }
+      }
+      if (token != _generation || (_total != null && _received != _total)) {
+        throw const HttpException('Upload incomplete');
+      }
+      await file.flush();
+      await file.close();
+      file = null;
+      await File('${partial.path}/manifest.json').writeAsString(
+        jsonEncode({'version': 1, 'fileName': fileName}),
+        flush: true,
+      );
+      final batch = await partial.rename('${_root!.path}/batch-$id');
+      committed = true;
+      _entries['batch-$id'] = SystemFileOpenRequest(
+        id: 'batch-$id',
+        locations: [File('${batch.path}/$fileName').uri],
+        persistent: true,
+        openAfterImport: false,
+      );
+      _changes.add(null);
+    } catch (error) {
+      if (token == _generation) _error = error;
+      status = error is _UploadTooLarge
+          ? HttpStatus.requestEntityTooLarge
+          : HttpStatus.internalServerError;
+      response = error is _UploadTooLarge
+          ? '{"error":"size"}'
+          : '{"error":"upload"}';
+    } finally {
+      try {
+        await Future.wait<void>([
+          body.cancel(),
+          if (file != null) file.close(),
+        ]);
+      } catch (error) {
+        _error ??= error;
+      }
+      if (identical(_body, body)) _body = null;
+      try {
+        if (!committed && await partial.exists()) {
+          await partial.delete(recursive: true);
+        }
+      } catch (error) {
+        // 中间目录由启动恢复继续清理，当前请求仍及时返回失败。
+        _error ??= error;
+      }
+      _fileName = null;
+      _total = null;
+      _publish();
+    }
+    // 先完成落盘与清理再回复，浏览器收到响应后可立即上传下一本。
+    _upload = null;
+    try {
+      await _reply(request, status, response);
+    } catch (_) {
+      /* 断开连接后已提交的待导入批次继续保留。 */
+    }
+  }
+
+  @override
+  Future<List<SystemFileOpenRequest>> takePending() async {
+    await _initialize();
+    final ready = _entries.values
+        .where((e) => !_inFlight.contains(e.id) && !_deferred.contains(e.id))
+        .toList();
+    _inFlight.addAll(ready.map((e) => e.id));
+    return ready;
+  }
+
+  @override
+  Future<void> finish(String id, {bool succeeded = true}) async {
+    await _initialize();
+    if (!_entries.containsKey(id)) return;
+    final batch = Directory('${_root!.path}/$id');
+    try {
+      if (succeeded) {
+        // 重命名提交已完成状态，清理中断后下次启动继续删除。
+        final finished = await batch.rename('${_root!.path}/.finished-$id');
+        _entries.remove(id);
+        _deferred.remove(id);
+        await finished.delete(recursive: true);
+      } else {
+        await File('${batch.path}/deferred').writeAsString('1', flush: true);
+        _deferred.add(id);
+      }
+    } catch (error) {
+      _error = error;
+      rethrow;
+    } finally {
+      _inFlight.remove(id);
+      _publish();
+    }
+  }
+
+  @override
+  Future<void> retryPending() async {
+    await _initialize();
+    for (final id in _deferred.toList()) {
+      final marker = File('${_root!.path}/$id/deferred');
+      if (await marker.exists()) await marker.delete();
+      _deferred.remove(id);
+    }
+    _changes.add(null);
+    _publish();
+  }
+
+  Future<void> _stop() async {
+    ++_generation;
+    final server = _server;
+    _server = null;
+    _url = null;
+    _code = null;
+    await _body?.cancel();
+    await server?.close(force: true);
+    await _upload;
+    _publish();
+  }
+
+  @override
+  Future<void> stop() => _operation(_stop);
+  @override
+  Future<void> close() async {
+    await stop();
+    _closed = true;
+    await _updates.close();
+    await _changes.close();
+  }
+}
+
+class _UploadTooLarge implements Exception {
+  const _UploadTooLarge();
+}

@@ -498,6 +498,26 @@ complete.
   continues to expose supported reading formats. Scope, source contracts and
   pending runtime checks are in the [evaluation](audiobook-follow-evaluation.md).
 
+### Wi-Fi book transfer
+
+- [x] Manual IPv4 listener with an ephemeral port and an eight-digit session
+  code, bilingual browser upload, progress and cancellation. One upload at a
+  time, with a 2 GiB file limit. Durable versioned batches reuse managed import,
+  content deduplication, the import coordinator and retry after failure.
+- [x] Mobile backgrounding stops reception and cleans unfinished uploads.
+  Returning to the foreground requires explicit activation. Desktop reception
+  remains active until stopped. Apple hosts declare local-network usage and
+  the macOS Release sandbox allows inbound connections.
+- [x] 2026-11-17 macOS/Edge acceptance covered three native window sizes,
+  multi-file transfer, deduplication and actual database-failure recovery in a
+  new process. Physical Android acceptance covered computer-to-phone TXT/EPUB
+  transfer, normal readers, an empty file, cancellation after 81,920 bytes,
+  background interruption after 512 KiB and a durable failed-batch cold restart.
+  Analysis and all 1072 tests passed. macOS Release, Android Debug and unsigned
+  iOS Debug builds were verified.
+- [ ] iOS network permission, Windows/Linux runtime, AP isolation and full-disk
+  acceptance remain pending. Receiver services were stopped after acceptance.
+
 ### Contextual AI questions
 
 - [ ] Extracted-content index keyed by publication revision and locator.

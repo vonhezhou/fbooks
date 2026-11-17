@@ -1,3 +1,5 @@
+import '../support/memory_wifi_transfer.dart';
+
 import 'package:fbooks/application/library/publication_url_importer.dart';
 import 'package:fbooks/application/speech/speech_controller.dart';
 import 'package:fbooks/features/speech/presentation/speech_player.dart';
@@ -55,6 +57,7 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
+          memoryWifiTransferOverride,
           speechControllerProvider.overrideWithValue(controller),
           publicationRepositoryProvider.overrideWithValue(
             _EmptyPublicationRepository(),
@@ -97,6 +100,7 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
+          memoryWifiTransferOverride,
           publicationRepositoryProvider.overrideWithValue(
             _EmptyPublicationRepository(),
           ),
@@ -147,6 +151,7 @@ void main() {
         await tester.pumpWidget(
           ProviderScope(
             overrides: [
+              memoryWifiTransferOverride,
               publicationRepositoryProvider.overrideWithValue(
                 _EmptyPublicationRepository(),
               ),
@@ -225,6 +230,7 @@ void main() {
       await tester.pumpWidget(
         ProviderScope(
           overrides: [
+            memoryWifiTransferOverride,
             publicationRepositoryProvider.overrideWithValue(repository),
             bookCollectionRepositoryProvider.overrideWithValue(
               _EmptyBookCollectionRepository(),
@@ -283,6 +289,7 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
+          memoryWifiTransferOverride,
           publicationRepositoryProvider.overrideWithValue(
             _EmptyPublicationRepository(),
           ),
@@ -336,6 +343,7 @@ void main() {
         await tester.pumpWidget(
           ProviderScope(
             overrides: [
+              memoryWifiTransferOverride,
               publicationRepositoryProvider.overrideWithValue(
                 _EmptyPublicationRepository(),
               ),
@@ -426,6 +434,7 @@ void main() {
       await tester.pumpWidget(
         ProviderScope(
           overrides: [
+            memoryWifiTransferOverride,
             librarySourcesProvider.overrideWith((ref) async => [server]),
             publicationRepositoryProvider.overrideWithValue(
               _EmptyPublicationRepository(),
@@ -484,6 +493,7 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
+          memoryWifiTransferOverride,
           publicationRepositoryProvider.overrideWithValue(
             _EmptyPublicationRepository(),
           ),
@@ -508,6 +518,7 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
+          memoryWifiTransferOverride,
           publicationRepositoryProvider.overrideWithValue(
             _EmptyPublicationRepository(),
           ),
@@ -537,6 +548,7 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
+          memoryWifiTransferOverride,
           publicationRepositoryProvider.overrideWithValue(
             _EmptyPublicationRepository(),
           ),
@@ -565,6 +577,7 @@ void main() {
       await tester.pumpWidget(
         ProviderScope(
           overrides: [
+            memoryWifiTransferOverride,
             publicationRepositoryProvider.overrideWithValue(
               _EmptyPublicationRepository(),
             ),
@@ -611,6 +624,7 @@ void main() {
       await tester.pumpWidget(
         ProviderScope(
           overrides: [
+            memoryWifiTransferOverride,
             publicationRepositoryProvider.overrideWithValue(
               _EmptyPublicationRepository(),
             ),
@@ -667,6 +681,7 @@ void main() {
       await tester.pumpWidget(
         ProviderScope(
           overrides: [
+            memoryWifiTransferOverride,
             publicationRepositoryProvider.overrideWithValue(
               _EmptyPublicationRepository(),
             ),
@@ -764,6 +779,7 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
+          memoryWifiTransferOverride,
           publicationRepositoryProvider.overrideWithValue(
             _EmptyPublicationRepository(),
           ),
@@ -810,6 +826,7 @@ void main() {
       await tester.pumpWidget(
         ProviderScope(
           overrides: [
+            memoryWifiTransferOverride,
             librarySourcesProvider.overrideWith((ref) async => []),
             publicationRepositoryProvider.overrideWithValue(
               _EmptyPublicationRepository(),
@@ -882,6 +899,7 @@ void main() {
       await tester.pumpWidget(
         ProviderScope(
           overrides: [
+            memoryWifiTransferOverride,
             librarySourcesProvider.overrideWith((ref) async => []),
             publicationRepositoryProvider.overrideWithValue(
               _EmptyPublicationRepository(),
@@ -937,6 +955,7 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
+          memoryWifiTransferOverride,
           librarySourcesProvider.overrideWith((ref) async => []),
           publicationRepositoryProvider.overrideWithValue(
             _EmptyPublicationRepository(),
@@ -1004,6 +1023,7 @@ void main() {
       await tester.pumpWidget(
         ProviderScope(
           overrides: [
+            memoryWifiTransferOverride,
             publicationRepositoryProvider.overrideWithValue(
               _FixedPublicationRepository(const [book]),
             ),
@@ -1150,6 +1170,7 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
+          memoryWifiTransferOverride,
           publicationRepositoryProvider.overrideWithValue(
             _FixedPublicationRepository(const [
               Publication(
@@ -1196,6 +1217,7 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
+          memoryWifiTransferOverride,
           publicationRepositoryProvider.overrideWithValue(
             _FixedPublicationRepository(const [book]),
           ),
@@ -1236,6 +1258,7 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
+          memoryWifiTransferOverride,
           publicationRepositoryProvider.overrideWithValue(
             _FixedPublicationRepository(const [book]),
           ),
@@ -1270,6 +1293,7 @@ void main() {
       await tester.pumpWidget(
         ProviderScope(
           overrides: [
+            memoryWifiTransferOverride,
             publicationRepositoryProvider.overrideWithValue(
               _FixedPublicationRepository(const [
                 Publication(
@@ -1369,6 +1393,7 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
+          memoryWifiTransferOverride,
           publicationRepositoryProvider.overrideWithValue(
             _FixedPublicationRepository(const [
               Publication(
@@ -1434,6 +1459,7 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
+          memoryWifiTransferOverride,
           publicationRepositoryProvider.overrideWithValue(
             _EmptyPublicationRepository(),
           ),
@@ -1454,6 +1480,7 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
+          memoryWifiTransferOverride,
           publicationRepositoryProvider.overrideWithValue(
             _FixedPublicationRepository(const [
               Publication(
@@ -1543,6 +1570,7 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
+          memoryWifiTransferOverride,
           publicationRepositoryProvider.overrideWithValue(
             _FixedPublicationRepository(books),
           ),
@@ -1638,6 +1666,7 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
+          memoryWifiTransferOverride,
           librarySourcesProvider.overrideWith((ref) async => []),
           publicationRepositoryProvider.overrideWithValue(
             _FixedPublicationRepository(books),

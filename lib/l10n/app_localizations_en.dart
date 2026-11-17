@@ -1911,4 +1911,47 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get speechQueue => 'Playback queue';
+
+  @override
+  String get wifiTransferTitle => 'Wi-Fi transfer';
+
+  @override
+  String get wifiTransferHelp =>
+      'Connect your computer to the same local network. Open the address in a browser and enter the connection code. Supports CBZ, EPUB, PDF, TXT, MOBI and FB2 files, up to 2 GiB each.';
+
+  @override
+  String get wifiCopyAddress => 'Copy address';
+
+  @override
+  String get wifiConnectionCode => 'Connection code';
+
+  @override
+  String get wifiTransferRunning =>
+      'Receiving is enabled. On mobile, keep Fbooks in the foreground. Close this window to continue importing.';
+
+  @override
+  String get wifiNoAddress =>
+      'No local IPv4 address found. Connect to Wi-Fi and retry.';
+
+  @override
+  String get wifiNetworkAddress => 'Network address';
+
+  @override
+  String get wifiQueueHelp =>
+      'Uploaded files are retained until import succeeds. Close this window to import or retry failed files.';
+
+  @override
+  String get wifiTransferError =>
+      'Transfer failed. Check the local network and available storage, then retry.';
+
+  @override
+  String get wifiStopTransfer => 'Stop receiving';
+
+  @override
+  String get wifiStartTransfer => 'Start receiving';
+
+  @override
+  String wifiPendingFiles(int count) {
+    return '$count files pending import';
+  }
 }

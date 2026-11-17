@@ -857,5 +857,18 @@
   "speechRate": "Speech rate",
   "speechVoice": "Offline voice",
   "speechSystemVoice": "System language voice",
-  "speechQueue": "Playback queue"
+  "speechQueue": "Playback queue",
+  "wifiTransferTitle": "Wi-Fi transfer",
+  "wifiTransferHelp": "Connect your computer to the same local network. Open the address in a browser and enter the connection code. Supports CBZ, EPUB, PDF, TXT, MOBI and FB2 files, up to 2 GiB each.",
+  "wifiCopyAddress": "Copy address",
+  "wifiConnectionCode": "Connection code",
+  "wifiTransferRunning": "Receiving is enabled. On mobile, keep Fbooks in the foreground. Close this window to continue importing.",
+  "wifiNoAddress": "No local IPv4 address found. Connect to Wi-Fi and retry.",
+  "wifiNetworkAddress": "Network address",
+  "wifiQueueHelp": "Uploaded files are retained until import succeeds. Close this window to import or retry failed files.",
+  "wifiTransferError": "Transfer failed. Check the local network and available storage, then retry.",
+  "wifiStopTransfer": "Stop receiving",
+  "wifiStartTransfer": "Start receiving",
+  "wifiPendingFiles": "{count} files pending import",
+  "@wifiPendingFiles": {"placeholders": {"count": {"type": "int"}}}
 }

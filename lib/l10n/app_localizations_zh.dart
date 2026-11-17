@@ -1831,4 +1831,43 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get speechQueue => '播放队列';
+
+  @override
+  String get wifiTransferTitle => 'Wi-Fi 传书';
+
+  @override
+  String get wifiTransferHelp =>
+      '电脑连接同一局域网，在浏览器打开地址并输入连接口令。支持 CBZ、EPUB、PDF、TXT、MOBI 和 FB2，单文件最大 2 GiB。';
+
+  @override
+  String get wifiCopyAddress => '复制地址';
+
+  @override
+  String get wifiConnectionCode => '连接口令';
+
+  @override
+  String get wifiTransferRunning => '已开启接收。手机端请保持 Fbooks 在前台。关闭此窗口后继续导入。';
+
+  @override
+  String get wifiNoAddress => '未找到局域网 IPv4 地址，请连接 Wi-Fi 后重试。';
+
+  @override
+  String get wifiNetworkAddress => '网络地址';
+
+  @override
+  String get wifiQueueHelp => '已上传文件会保留到导入成功。关闭此窗口后导入，失败文件可重试。';
+
+  @override
+  String get wifiTransferError => '传书失败，请检查局域网连接和存储空间后重试。';
+
+  @override
+  String get wifiStopTransfer => '停止接收';
+
+  @override
+  String get wifiStartTransfer => '开启接收';
+
+  @override
+  String wifiPendingFiles(int count) {
+    return '$count 个文件待导入';
+  }
 }

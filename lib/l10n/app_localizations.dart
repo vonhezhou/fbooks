@@ -3481,6 +3481,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Playback queue'**
   String get speechQueue;
+
+  /// No description provided for @wifiTransferTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Wi-Fi transfer'**
+  String get wifiTransferTitle;
+
+  /// No description provided for @wifiTransferHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect your computer to the same local network. Open the address in a browser and enter the connection code. Supports CBZ, EPUB, PDF, TXT, MOBI and FB2 files, up to 2 GiB each.'**
+  String get wifiTransferHelp;
+
+  /// No description provided for @wifiCopyAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy address'**
+  String get wifiCopyAddress;
+
+  /// No description provided for @wifiConnectionCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Connection code'**
+  String get wifiConnectionCode;
+
+  /// No description provided for @wifiTransferRunning.
+  ///
+  /// In en, this message translates to:
+  /// **'Receiving is enabled. On mobile, keep Fbooks in the foreground. Close this window to continue importing.'**
+  String get wifiTransferRunning;
+
+  /// No description provided for @wifiNoAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'No local IPv4 address found. Connect to Wi-Fi and retry.'**
+  String get wifiNoAddress;
+
+  /// No description provided for @wifiNetworkAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Network address'**
+  String get wifiNetworkAddress;
+
+  /// No description provided for @wifiQueueHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Uploaded files are retained until import succeeds. Close this window to import or retry failed files.'**
+  String get wifiQueueHelp;
+
+  /// No description provided for @wifiTransferError.
+  ///
+  /// In en, this message translates to:
+  /// **'Transfer failed. Check the local network and available storage, then retry.'**
+  String get wifiTransferError;
+
+  /// No description provided for @wifiStopTransfer.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop receiving'**
+  String get wifiStopTransfer;
+
+  /// No description provided for @wifiStartTransfer.
+  ///
+  /// In en, this message translates to:
+  /// **'Start receiving'**
+  String get wifiStartTransfer;
+
+  /// No description provided for @wifiPendingFiles.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} files pending import'**
+  String wifiPendingFiles(int count);
 }
 
 class _AppLocalizationsDelegate
