@@ -39,6 +39,7 @@ import 'package:fbooks/domain/settings/app_settings_repository.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -1679,6 +1680,95 @@ void main() {
     expect(find.text('Ocean Stories'), findsOneWidget);
   });
 
+  for (final locale in ['zh', 'en']) {
+    testWidgets('library category labels fit and remain reachable in $locale', (
+      tester,
+    ) async {
+      SharedPreferences.setMockInitialValues({});
+      await _setWindowSize(tester, const Size(390, 844));
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            memoryWifiTransferOverride,
+            mediaOverlayPlaybackProvider.overrideWith(
+              (ref) => Stream.value(const MediaOverlayPlayback()),
+            ),
+            audioPlaybackProvider.overrideWith(
+              (ref) => Stream.value(const AudioPlayback()),
+            ),
+            publicationRepositoryProvider.overrideWithValue(
+              _EmptyPublicationRepository(),
+            ),
+            bookCollectionRepositoryProvider.overrideWithValue(
+              _EmptyBookCollectionRepository(),
+            ),
+            librarySourcesProvider.overrideWith((ref) async => []),
+            appSettingsRepositoryProvider.overrideWithValue(
+              _FixedAppSettingsRepository(AppSettings(locale: Locale(locale))),
+            ),
+          ],
+          child: const FbooksApp(),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      for (final width in [320.0, 390.0, 800.0, 1280.0, 390.0]) {
+        await _setWindowSize(tester, Size(width, 844));
+        await tester.pumpAndSettle();
+        final labels = locale == 'zh'
+            ? ['全部', '漫画', '电子书', '有声书']
+            : ['All', 'Comic', 'Ebooks', 'Audiobook'];
+        final dropdown = find.byKey(const Key('library-category-dropdown'));
+        if (width <= 390) {
+          expect(dropdown, findsOneWidget);
+          expect(find.byType(TabBar), findsNothing);
+        }
+        if (width == 1280) {
+          expect(dropdown, findsNothing);
+          expect(find.byType(TabBar), findsOneWidget);
+        }
+        for (var index = 0; index < labels.length; index++) {
+          if (dropdown.evaluate().isNotEmpty) {
+            await tester.tap(dropdown);
+            await tester.pumpAndSettle();
+            final item = find.text(labels[index]).last;
+            final paragraph = tester.renderObject<RenderParagraph>(
+              find.descendant(of: item, matching: find.byType(RichText)),
+            );
+            expect(
+              paragraph.getMaxIntrinsicWidth(double.infinity),
+              lessThanOrEqualTo(paragraph.size.width + 0.01),
+              reason: '${labels[index]} at width $width',
+            );
+            await tester.tap(item);
+            await tester.pumpAndSettle();
+            expect(tester.widget<DropdownButton<int>>(dropdown).value, index);
+            expect(tester.takeException(), isNull);
+            continue;
+          }
+          final tab = find.widgetWithText(Tab, labels[index]);
+          final label = find.descendant(
+            of: tab,
+            matching: find.byType(RichText),
+          );
+          final paragraph = tester.renderObject<RenderParagraph>(label);
+          expect(
+            paragraph.getMaxIntrinsicWidth(double.infinity),
+            lessThanOrEqualTo(paragraph.size.width + 0.01),
+            reason: '${labels[index]} at width $width',
+          );
+          await tester.ensureVisible(tab);
+          await tester.pumpAndSettle();
+          expect(tab.hitTestable(), findsOneWidget);
+          await tester.tap(tab);
+          await tester.pumpAndSettle();
+          expect(DefaultTabController.of(tester.element(tab)).index, index);
+          expect(tester.takeException(), isNull);
+        }
+      }
+    });
+  }
+
   testWidgets('combines library categories and exact formats with search', (
     tester,
   ) async {
@@ -1791,6 +1881,21 @@ void main() {
     expect(
       tester.widget<TextField>(find.byType(TextField)).controller?.text,
       'shared',
+    );
+    final dropdown = find.byKey(const Key('library-category-dropdown'));
+    expect(tester.widget<DropdownButton<int>>(dropdown).value, 2);
+    await tester.tap(dropdown);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Comic').last);
+    await tester.pumpAndSettle();
+    expectBooks({'shared-comic'});
+    await _setWindowSize(tester, const Size(1440, 1000));
+    await tester.pumpAndSettle();
+    expectBooks({'shared-comic'});
+    expect(
+      DefaultTabController.of(tester.element(find.widgetWithText(Tab, 'Comic')))
+          .index,
+      1,
     );
     expect(tester.takeException(), isNull);
   });

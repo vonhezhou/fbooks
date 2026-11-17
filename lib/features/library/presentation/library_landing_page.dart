@@ -1313,6 +1313,18 @@ class _LibraryFilterBar extends StatelessWidget {
     final mobile = MediaQuery.sizeOf(context).width < 1200;
     final horizontal = pageHorizontalPadding(context);
     final l10n = AppLocalizations.of(context);
+    const categories = [
+      PublicationFormatFilter.all,
+      PublicationFormatFilter.comic,
+      PublicationFormatFilter.ebook,
+      PublicationFormatFilter.audio,
+    ];
+    final categoryLabels = [
+      l10n.allPublications,
+      l10n.comicFormat,
+      l10n.ebookFormat,
+      l10n.audioTitle,
+    ];
     final tabIndex = switch (formatFilter) {
       PublicationFormatFilter.all => 0,
       PublicationFormatFilter.comic => 1,
@@ -1369,44 +1381,57 @@ class _LibraryFilterBar extends StatelessWidget {
                   Row(
                     children: [
                       Expanded(
-                        child: DefaultTabController(
-                          key: ValueKey(tabIndex),
-                          length: 4,
-                          initialIndex: tabIndex,
-                          child: TabBar(
-                            isScrollable: !mobile,
-                            tabAlignment: mobile
-                                ? TabAlignment.fill
-                                : TabAlignment.start,
-                            dividerColor: Colors.transparent,
-                            indicatorSize: TabBarIndicatorSize.tab,
-                            labelPadding: EdgeInsets.symmetric(
-                              horizontal: mobile ? 8 : 16,
-                            ),
-                            onTap: (index) => onFormatFilterChanged(
-                              [
-                                PublicationFormatFilter.all,
-                                PublicationFormatFilter.comic,
-                                PublicationFormatFilter.ebook,
-                                PublicationFormatFilter.audio,
-                              ][index],
-                            ),
-                            tabs: [
-                              Tab(
-                                height: 44,
-                                child: ConstrainedBox(
-                                  constraints: BoxConstraints(
-                                    minWidth: mobile ? 0 : 58,
+                        child: constraints.maxWidth < 600
+                            ? DropdownButtonHideUnderline(
+                                child: DropdownButton<int>(
+                                  key: const Key('library-category-dropdown'),
+                                  value: tabIndex,
+                                  isExpanded: true,
+                                  style: Theme.of(context).textTheme.labelLarge,
+                                  items: [
+                                    for (var i = 0; i < categories.length; i++)
+                                      DropdownMenuItem(
+                                        value: i,
+                                        child: Text(categoryLabels[i]),
+                                      ),
+                                  ],
+                                  onChanged: (index) {
+                                    if (index != null) {
+                                      onFormatFilterChanged(categories[index]);
+                                    }
+                                  },
+                                ),
+                              )
+                            : DefaultTabController(
+                                key: ValueKey(tabIndex),
+                                length: 4,
+                                initialIndex: tabIndex,
+                                child: TabBar(
+                                  isScrollable: true,
+                                  tabAlignment: TabAlignment.start,
+                                  dividerColor: Colors.transparent,
+                                  indicatorSize: TabBarIndicatorSize.tab,
+                                  labelPadding: EdgeInsets.symmetric(
+                                    horizontal: mobile ? 8 : 16,
                                   ),
-                                  child: Text(l10n.allPublications),
+                                  onTap: (index) =>
+                                      onFormatFilterChanged(categories[index]),
+                                  tabs: [
+                                    Tab(
+                                      height: 44,
+                                      child: ConstrainedBox(
+                                        constraints: BoxConstraints(
+                                          minWidth: mobile ? 0 : 58,
+                                        ),
+                                        child: Text(l10n.allPublications),
+                                      ),
+                                    ),
+                                    Tab(height: 44, text: l10n.comicFormat),
+                                    Tab(height: 44, text: l10n.ebookFormat),
+                                    Tab(height: 44, text: l10n.audioTitle),
+                                  ],
                                 ),
                               ),
-                              Tab(height: 44, text: l10n.comicFormat),
-                              Tab(height: 44, text: l10n.ebookFormat),
-                              Tab(height: 44, text: l10n.audioTitle),
-                            ],
-                          ),
-                        ),
                       ),
                       if (constraints.maxWidth < 600) controls,
                     ],
