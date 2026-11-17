@@ -1,3 +1,10 @@
+import 'package:fbooks/application/audio/audio_controller.dart';
+import 'package:fbooks/application/audio/local_audio_importer.dart';
+import 'package:fbooks/data/audio/drift_audio_track_repository.dart';
+import 'package:fbooks/data/audio/just_audio_engine.dart';
+import 'package:fbooks/data/audio/file_picker_audio_picker.dart';
+import 'package:fbooks/data/audio/shared_preferences_audio_selection.dart';
+import 'package:fbooks/domain/audio/audio_playback.dart';
 import 'package:fbooks/domain/reading/reader_hardware_keys.dart';
 import 'package:fbooks/data/reader/platform_reader_hardware_keys.dart';
 import 'package:fbooks/application/speech/speech_controller.dart';
@@ -896,16 +903,82 @@ final speechEngineProvider = Provider<SpeechEngine>(
 final speechPlaybackRepositoryProvider = Provider<SpeechPlaybackRepository>(
   (ref) => SharedPreferencesSpeechRepository(),
 );
-final speechMediaProvider = Provider<SpeechMedia>((ref) => SystemSpeechMedia());
+final Provider<SystemSpeechMedia> sharedPlaybackMediaProvider =
+    Provider<SystemSpeechMedia>((ref) {
+      final media = SystemSpeechMedia();
+      ref.onDispose(() => unawaited(media.close()));
+      return media;
+    });
+final speechMediaProvider = Provider<SpeechMedia>(
+  (ref) => ref.watch(sharedPlaybackMediaProvider),
+);
+final audioMediaProvider = Provider<AudioMedia>(
+  (ref) => ref.watch(sharedPlaybackMediaProvider),
+);
+final audioTrackRepositoryProvider = Provider<AudioTrackRepository>(
+  (ref) => DriftAudioTrackRepository(ref.watch(localDatabaseProvider)),
+);
+final audioFileInspectorProvider = Provider<AudioFileInspector>(
+  (ref) => JustAudioFileInspector(),
+);
+final audioPickerProvider = Provider<LocalAudioPicker>(
+  (ref) => FilePickerAudioPicker(),
+);
+final audioSelectionRepositoryProvider = Provider<AudioSelectionRepository>(
+  (ref) => SharedPreferencesAudioSelection(),
+);
+final audioEngineProvider = Provider<AudioEngine>((ref) => JustAudioEngine());
+final localAudioImporterProvider = Provider<LocalAudioImporter>(
+  (ref) => LocalAudioImporter(
+    tracks: ref.watch(audioTrackRepositoryProvider),
+    files: ref.watch(managedAssetStoreProvider),
+    inspector: ref.watch(audioFileInspectorProvider),
+  ),
+);
+final audioTracksProvider = StreamProvider.autoDispose
+    .family<List<AudioTrack>, String>(
+      (ref, id) => ref.watch(audioTrackRepositoryProvider).watch(id),
+    );
+final audioControllerProvider = Provider<AudioController>((ref) {
+  final controller = AudioController(
+    engine: ref.watch(audioEngineProvider),
+    tracks: ref.watch(audioTrackRepositoryProvider),
+    selection: ref.watch(audioSelectionRepositoryProvider),
+    inspector: ref.watch(audioFileInspectorProvider),
+    publications: ref.watch(publicationRepositoryProvider),
+    media: ref.watch(audioMediaProvider),
+  );
+  final media = ref.watch(sharedPlaybackMediaProvider);
+  final interrupt = controller.interrupt;
+  media.interruptAudio = interrupt;
+  ref.onDispose(() {
+    if (media.interruptAudio == interrupt) media.interruptAudio = null;
+    unawaited(controller.close());
+  });
+  return controller;
+});
+final audioPlaybackProvider = StreamProvider<AudioPlayback>((ref) async* {
+  final controller = ref.watch(audioControllerProvider);
+  await controller.initialize();
+  yield controller.state;
+  yield* controller.changes;
+});
 final speechControllerProvider = Provider<SpeechController>((ref) {
   final controller = SpeechController(
     engine: ref.watch(speechEngineProvider),
     repository: ref.watch(speechPlaybackRepositoryProvider),
     media: ref.watch(speechMediaProvider),
+    closeMediaOnDispose: false,
     publications: ref.watch(publicationRepositoryProvider),
     sessions: ref.watch(flowReadingSessionFactoryProvider),
   );
-  ref.onDispose(() => unawaited(controller.close()));
+  final media = ref.watch(sharedPlaybackMediaProvider);
+  final interrupt = controller.interrupt;
+  media.interruptSpeech = interrupt;
+  ref.onDispose(() {
+    if (media.interruptSpeech == interrupt) media.interruptSpeech = null;
+    unawaited(controller.close());
+  });
   return controller;
 });
 final speechPlaybackProvider = StreamProvider<SpeechPlayback>((ref) async* {

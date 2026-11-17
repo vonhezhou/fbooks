@@ -1,3 +1,4 @@
+import 'package:fbooks/features/audio/presentation/audio_player.dart';
 import 'package:fbooks/app/providers.dart';
 import 'package:fbooks/domain/speech/speech_playback.dart';
 import 'package:fbooks/l10n/app_localizations.dart';
@@ -18,13 +19,16 @@ class SpeechPlaybackHost extends ConsumerWidget {
     super.key,
     required this.child,
     required this.onOpen,
+    this.onAudioOpen,
   });
   final Widget child;
   final VoidCallback onOpen;
+  final void Function(String publicationId, String title)? onAudioOpen;
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final value = ref.watch(speechPlaybackProvider).asData?.value;
     final current = value?.current;
+    final audio = ref.watch(audioPlaybackProvider).asData?.value;
     final l10n = AppLocalizations.of(context);
     return Column(
       children: [
@@ -36,7 +40,15 @@ class SpeechPlaybackHost extends ConsumerWidget {
             ),
           ),
         ),
-        if (current != null)
+        if (audio != null &&
+            audio.track != null &&
+            (audio.running || value?.running != true))
+          AudioMiniPlayer(
+            value: audio,
+            onOpen: () =>
+                onAudioOpen?.call(audio.track!.publicationId, audio.bookTitle),
+          )
+        else if (current != null)
           Material(
             color: Theme.of(context).colorScheme.surfaceContainer,
             child: SafeArea(

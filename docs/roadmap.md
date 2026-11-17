@@ -338,7 +338,7 @@ complete.
 
 ## Local backup and restore
 
-- [x] Versioned ZIP v1 covers nine library tables, permitted settings, fonts
+- [x] Versioned ZIP v1 covers library tables, permitted settings, fonts
   and covers, with optional local book files. Validate checksums, references
   and settings before a confirmed merge. Keep local records on conflicts and
   remap conflicting source identities consistently across repeated restores.
@@ -513,6 +513,28 @@ complete.
   canonical text range [21, 43) in a new process. The production import picker
   continues to expose supported reading formats. Scope, source contracts and
   pending runtime checks are in the [evaluation](audiobook-follow-evaluation.md).
+
+### Local paired audio playback
+
+- [x] MP3/M4A/M4B import from the reader toolbar explicitly pairs managed tracks
+  with an existing book. Ordered tracks retain independent clocks, speed and
+  paused restart recovery. SHA-256 deduplication, batch rollback and reimport
+  repair preserve track identities and progress. Schema 11→12 is explicit.
+- [x] TTS and audio share one media handler and mutually exclusive engines.
+  Playback supports seeking, speed, track navigation and automatic advancement.
+  Versioned ZIP backups retain audio files and clocks, accept schema 9–11 ZIPs,
+  and preserve local pairings for existing publications.
+- [x] 2026-11-17 macOS acceptance covered actual MP3/M4A/M4B decoding and playback,
+  seek/speed, shared TTS ownership, injected media callbacks, missing/corrupt file
+  repair, SQLite failure recovery, real ZIP restore and three window sizes.
+  A new process restored 20043 ms paused and resumed after source files were
+  removed. The 45-book library, two PDFs, dark theme and left window controls
+  were preserved. Analysis and all 1133 tests passed. macOS Release, Android
+  Debug and unsigned iOS Debug builds passed.
+- [ ] Mobile physical-device playback, lock-screen/headset interruptions and
+  Windows/Linux runtime acceptance remain pending. File selection was injected
+  through the picker port during native acceptance. Standalone audio-library
+  import, EPUB Media Overlays and Audiobookshelf integration continue separately.
 
 ### Wi-Fi book transfer
 

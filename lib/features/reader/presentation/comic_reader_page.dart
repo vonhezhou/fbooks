@@ -154,6 +154,7 @@ class _ComicReaderPageState extends ConsumerState<ComicReaderPage> {
                     visible: showControls,
                     visibilityKey: const Key('comic-reader-toolbar-visibility'),
                     child: ReaderToolbar(
+                      publicationId: widget.publicationId,
                       key: const Key('comic-reader-toolbar'),
                       title: widget.title,
                       overlay: true,

@@ -225,6 +225,7 @@ class _PdfReaderPageState extends ConsumerState<PdfReaderPage>
                       visible: _controlsVisible || _pageCount == 0,
                       visibilityKey: const Key('pdf-reader-toolbar-visibility'),
                       child: ReaderToolbar(
+                        publicationId: widget.publicationId,
                         title: widget.title,
                         height: MediaQuery.sizeOf(context).width < 600
                             ? 56

@@ -68,6 +68,7 @@ void main() {
     await old.customStatement('DROP TABLE stored_reading_statistics_states');
     await old.customStatement('DROP TABLE stored_backup_restores');
     await old.customStatement('DROP TABLE stored_reading_annotations');
+    await old.customStatement('DROP TABLE IF EXISTS stored_audio_tracks');
     await old.customStatement('PRAGMA user_version = 8');
     await old.close();
     final database = LocalDatabase.forTesting(NativeDatabase(file));
@@ -85,7 +86,7 @@ void main() {
     expect(
       (await database.customSelect('PRAGMA user_version').getSingle())
           .data['user_version'],
-      11,
+      12,
     );
     await database.close();
     final reopened = LocalDatabase.forTesting(NativeDatabase(file));

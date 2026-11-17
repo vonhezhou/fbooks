@@ -1,3 +1,5 @@
+import 'package:fbooks/domain/audio/audio_playback.dart';
+
 import '../support/memory_wifi_transfer.dart';
 
 import 'package:fbooks/application/library/publication_url_importer.dart';
@@ -58,6 +60,9 @@ void main() {
       ProviderScope(
         overrides: [
           memoryWifiTransferOverride,
+          audioPlaybackProvider.overrideWith(
+            (ref) => Stream.value(const AudioPlayback()),
+          ),
           speechControllerProvider.overrideWithValue(controller),
           publicationRepositoryProvider.overrideWithValue(
             _EmptyPublicationRepository(),
@@ -101,6 +106,9 @@ void main() {
       ProviderScope(
         overrides: [
           memoryWifiTransferOverride,
+          audioPlaybackProvider.overrideWith(
+            (ref) => Stream.value(const AudioPlayback()),
+          ),
           publicationRepositoryProvider.overrideWithValue(
             _EmptyPublicationRepository(),
           ),
@@ -152,6 +160,9 @@ void main() {
           ProviderScope(
             overrides: [
               memoryWifiTransferOverride,
+              audioPlaybackProvider.overrideWith(
+                (ref) => Stream.value(const AudioPlayback()),
+              ),
               publicationRepositoryProvider.overrideWithValue(
                 _EmptyPublicationRepository(),
               ),
@@ -231,6 +242,9 @@ void main() {
         ProviderScope(
           overrides: [
             memoryWifiTransferOverride,
+            audioPlaybackProvider.overrideWith(
+              (ref) => Stream.value(const AudioPlayback()),
+            ),
             publicationRepositoryProvider.overrideWithValue(repository),
             bookCollectionRepositoryProvider.overrideWithValue(
               _EmptyBookCollectionRepository(),
@@ -290,6 +304,9 @@ void main() {
       ProviderScope(
         overrides: [
           memoryWifiTransferOverride,
+          audioPlaybackProvider.overrideWith(
+            (ref) => Stream.value(const AudioPlayback()),
+          ),
           publicationRepositoryProvider.overrideWithValue(
             _EmptyPublicationRepository(),
           ),
@@ -344,6 +361,9 @@ void main() {
           ProviderScope(
             overrides: [
               memoryWifiTransferOverride,
+              audioPlaybackProvider.overrideWith(
+                (ref) => Stream.value(const AudioPlayback()),
+              ),
               publicationRepositoryProvider.overrideWithValue(
                 _EmptyPublicationRepository(),
               ),
@@ -435,6 +455,9 @@ void main() {
         ProviderScope(
           overrides: [
             memoryWifiTransferOverride,
+            audioPlaybackProvider.overrideWith(
+              (ref) => Stream.value(const AudioPlayback()),
+            ),
             librarySourcesProvider.overrideWith((ref) async => [server]),
             publicationRepositoryProvider.overrideWithValue(
               _EmptyPublicationRepository(),
@@ -494,6 +517,9 @@ void main() {
       ProviderScope(
         overrides: [
           memoryWifiTransferOverride,
+          audioPlaybackProvider.overrideWith(
+            (ref) => Stream.value(const AudioPlayback()),
+          ),
           publicationRepositoryProvider.overrideWithValue(
             _EmptyPublicationRepository(),
           ),
@@ -519,6 +545,9 @@ void main() {
       ProviderScope(
         overrides: [
           memoryWifiTransferOverride,
+          audioPlaybackProvider.overrideWith(
+            (ref) => Stream.value(const AudioPlayback()),
+          ),
           publicationRepositoryProvider.overrideWithValue(
             _EmptyPublicationRepository(),
           ),
@@ -549,6 +578,9 @@ void main() {
       ProviderScope(
         overrides: [
           memoryWifiTransferOverride,
+          audioPlaybackProvider.overrideWith(
+            (ref) => Stream.value(const AudioPlayback()),
+          ),
           publicationRepositoryProvider.overrideWithValue(
             _EmptyPublicationRepository(),
           ),
@@ -578,6 +610,9 @@ void main() {
         ProviderScope(
           overrides: [
             memoryWifiTransferOverride,
+            audioPlaybackProvider.overrideWith(
+              (ref) => Stream.value(const AudioPlayback()),
+            ),
             publicationRepositoryProvider.overrideWithValue(
               _EmptyPublicationRepository(),
             ),
@@ -625,6 +660,9 @@ void main() {
         ProviderScope(
           overrides: [
             memoryWifiTransferOverride,
+            audioPlaybackProvider.overrideWith(
+              (ref) => Stream.value(const AudioPlayback()),
+            ),
             publicationRepositoryProvider.overrideWithValue(
               _EmptyPublicationRepository(),
             ),
@@ -682,6 +720,9 @@ void main() {
         ProviderScope(
           overrides: [
             memoryWifiTransferOverride,
+            audioPlaybackProvider.overrideWith(
+              (ref) => Stream.value(const AudioPlayback()),
+            ),
             publicationRepositoryProvider.overrideWithValue(
               _EmptyPublicationRepository(),
             ),
@@ -780,6 +821,9 @@ void main() {
       ProviderScope(
         overrides: [
           memoryWifiTransferOverride,
+          audioPlaybackProvider.overrideWith(
+            (ref) => Stream.value(const AudioPlayback()),
+          ),
           publicationRepositoryProvider.overrideWithValue(
             _EmptyPublicationRepository(),
           ),
@@ -827,6 +871,9 @@ void main() {
         ProviderScope(
           overrides: [
             memoryWifiTransferOverride,
+            audioPlaybackProvider.overrideWith(
+              (ref) => Stream.value(const AudioPlayback()),
+            ),
             librarySourcesProvider.overrideWith((ref) async => []),
             publicationRepositoryProvider.overrideWithValue(
               _EmptyPublicationRepository(),
@@ -900,6 +947,9 @@ void main() {
         ProviderScope(
           overrides: [
             memoryWifiTransferOverride,
+            audioPlaybackProvider.overrideWith(
+              (ref) => Stream.value(const AudioPlayback()),
+            ),
             librarySourcesProvider.overrideWith((ref) async => []),
             publicationRepositoryProvider.overrideWithValue(
               _EmptyPublicationRepository(),
@@ -956,6 +1006,9 @@ void main() {
       ProviderScope(
         overrides: [
           memoryWifiTransferOverride,
+          audioPlaybackProvider.overrideWith(
+            (ref) => Stream.value(const AudioPlayback()),
+          ),
           librarySourcesProvider.overrideWith((ref) async => []),
           publicationRepositoryProvider.overrideWithValue(
             _EmptyPublicationRepository(),
@@ -1024,6 +1077,9 @@ void main() {
         ProviderScope(
           overrides: [
             memoryWifiTransferOverride,
+            audioPlaybackProvider.overrideWith(
+              (ref) => Stream.value(const AudioPlayback()),
+            ),
             publicationRepositoryProvider.overrideWithValue(
               _FixedPublicationRepository(const [book]),
             ),
@@ -1171,6 +1227,9 @@ void main() {
       ProviderScope(
         overrides: [
           memoryWifiTransferOverride,
+          audioPlaybackProvider.overrideWith(
+            (ref) => Stream.value(const AudioPlayback()),
+          ),
           publicationRepositoryProvider.overrideWithValue(
             _FixedPublicationRepository(const [
               Publication(
@@ -1218,6 +1277,9 @@ void main() {
       ProviderScope(
         overrides: [
           memoryWifiTransferOverride,
+          audioPlaybackProvider.overrideWith(
+            (ref) => Stream.value(const AudioPlayback()),
+          ),
           publicationRepositoryProvider.overrideWithValue(
             _FixedPublicationRepository(const [book]),
           ),
@@ -1259,6 +1321,9 @@ void main() {
       ProviderScope(
         overrides: [
           memoryWifiTransferOverride,
+          audioPlaybackProvider.overrideWith(
+            (ref) => Stream.value(const AudioPlayback()),
+          ),
           publicationRepositoryProvider.overrideWithValue(
             _FixedPublicationRepository(const [book]),
           ),
@@ -1294,6 +1359,9 @@ void main() {
         ProviderScope(
           overrides: [
             memoryWifiTransferOverride,
+            audioPlaybackProvider.overrideWith(
+              (ref) => Stream.value(const AudioPlayback()),
+            ),
             publicationRepositoryProvider.overrideWithValue(
               _FixedPublicationRepository(const [
                 Publication(
@@ -1394,6 +1462,9 @@ void main() {
       ProviderScope(
         overrides: [
           memoryWifiTransferOverride,
+          audioPlaybackProvider.overrideWith(
+            (ref) => Stream.value(const AudioPlayback()),
+          ),
           publicationRepositoryProvider.overrideWithValue(
             _FixedPublicationRepository(const [
               Publication(
@@ -1460,6 +1531,9 @@ void main() {
       ProviderScope(
         overrides: [
           memoryWifiTransferOverride,
+          audioPlaybackProvider.overrideWith(
+            (ref) => Stream.value(const AudioPlayback()),
+          ),
           publicationRepositoryProvider.overrideWithValue(
             _EmptyPublicationRepository(),
           ),
@@ -1481,6 +1555,9 @@ void main() {
       ProviderScope(
         overrides: [
           memoryWifiTransferOverride,
+          audioPlaybackProvider.overrideWith(
+            (ref) => Stream.value(const AudioPlayback()),
+          ),
           publicationRepositoryProvider.overrideWithValue(
             _FixedPublicationRepository(const [
               Publication(
@@ -1571,6 +1648,9 @@ void main() {
       ProviderScope(
         overrides: [
           memoryWifiTransferOverride,
+          audioPlaybackProvider.overrideWith(
+            (ref) => Stream.value(const AudioPlayback()),
+          ),
           publicationRepositoryProvider.overrideWithValue(
             _FixedPublicationRepository(books),
           ),
@@ -1667,6 +1747,9 @@ void main() {
       ProviderScope(
         overrides: [
           memoryWifiTransferOverride,
+          audioPlaybackProvider.overrideWith(
+            (ref) => Stream.value(const AudioPlayback()),
+          ),
           librarySourcesProvider.overrideWith((ref) async => []),
           publicationRepositoryProvider.overrideWithValue(
             _FixedPublicationRepository(books),

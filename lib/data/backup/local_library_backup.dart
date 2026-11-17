@@ -97,8 +97,7 @@ class LocalLibraryBackup implements LibraryBackup {
         final kind = PublicationAssetKind.values.byName(
           asset['kind'] as String,
         );
-        if (kind.isReadableLocalFile ||
-            kind == PublicationAssetKind.coverImage) {
+        if (kind.isReadableLocalFile || kind.isManagedByFbooks) {
           await collect(
             asset['location'] as String,
             include: includeBooks || kind == PublicationAssetKind.coverImage,
@@ -265,7 +264,7 @@ class LocalLibraryBackup implements LibraryBackup {
     final tables = manifest['tables'] as Map;
     for (final row in tables['stored_publication_assets'] as List) {
       final kind = PublicationAssetKind.values.byName(row['kind'] as String);
-      if (kind.isReadableLocalFile || kind == PublicationAssetKind.coverImage) {
+      if (kind.isReadableLocalFile || kind.isManagedByFbooks) {
         await copy('book:${row['publicationId']}', row['location'] as String);
       }
     }
@@ -368,6 +367,10 @@ class LocalLibraryBackup implements LibraryBackup {
       for (final definition in definitions.skip(2)) {
         for (final row in input[definition.name]!) {
           final data = Map<String, dynamic>.from(row);
+          if (definition.name == 'stored_audio_tracks' &&
+              !newBooks.contains(row['publicationId'])) {
+            continue;
+          }
           if (definition.name == 'stored_reading_sessions') {
             data['generation'] = statisticsGeneration;
           }
@@ -376,8 +379,7 @@ class LocalLibraryBackup implements LibraryBackup {
             final kind = PublicationAssetKind.values.byName(
               row['kind'] as String,
             );
-            if (kind.isReadableLocalFile ||
-                kind == PublicationAssetKind.coverImage) {
+            if (kind.isReadableLocalFile || kind.isManagedByFbooks) {
               data['location'] = _location(
                 'book:${row['publicationId']}',
                 row['location'] as String,
@@ -513,7 +515,7 @@ class LocalLibraryBackup implements LibraryBackup {
     for (final row
         in await database.select(database.storedPublicationAssets).get()) {
       if (PublicationAssetKind.values.byName(row.kind).isReadableLocalFile ||
-          row.kind == PublicationAssetKind.coverImage.name) {
+          PublicationAssetKind.values.byName(row.kind).isManagedByFbooks) {
         references.add(row.location);
       }
     }

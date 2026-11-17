@@ -76,6 +76,10 @@ dependencies:
   flutter_tts: ^4.2.5
   audio_service: ^0.18.19
   audio_session: ^0.2.4
+  just_audio: ^0.10.6
+  just_audio_media_kit: ^2.1.0
+  media_kit_libs_linux: ^1.2.1
+  media_kit_libs_windows_audio: ^1.0.9
 
 # 仅使用 unseal 的 MOBI 模块。已在现有 EPUB 的 HTML/XML 版本下验证。
 # 根入口的 XML 7 模块不属于当前接入范围。

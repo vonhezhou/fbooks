@@ -1,3 +1,5 @@
+import 'package:fbooks/features/audio/presentation/audio_player.dart';
+
 import 'dart:async';
 
 import 'package:fbooks/features/reader/presentation/reader_pane_scope.dart';
@@ -49,6 +51,7 @@ class ReaderToolbar extends ConsumerWidget implements PreferredSizeWidget {
   const ReaderToolbar({
     super.key,
     required this.title,
+    this.publicationId,
     this.overlay = false,
     this.backgroundColor,
     this.foregroundColor,
@@ -62,6 +65,7 @@ class ReaderToolbar extends ConsumerWidget implements PreferredSizeWidget {
   });
 
   final String title;
+  final String? publicationId;
   final bool overlay;
   final Color? backgroundColor;
   final Color? foregroundColor;
@@ -82,6 +86,16 @@ class ReaderToolbar extends ConsumerWidget implements PreferredSizeWidget {
     final pane = ReaderPaneScope.maybeOf(context);
     final effectiveActions = [
       ...readingActions,
+      if (publicationId != null)
+        ReaderToolbarAction(
+          label: AppLocalizations.of(context).audioTitle,
+          icon: Icons.headphones_outlined,
+          onPressed: () => showAudioPlayer(
+            context,
+            publicationId: publicationId!,
+            title: title,
+          ),
+        ),
       if (pane?.onOpenCompanion != null)
         ReaderToolbarAction(
           label: AppLocalizations.of(context).openCompanionBook,

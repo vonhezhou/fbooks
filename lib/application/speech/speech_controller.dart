@@ -28,12 +28,14 @@ class SpeechController {
     required this.publications,
     required this.sessions,
     this.media,
+    this.closeMediaOnDispose = true,
   });
   final SpeechEngine engine;
   final SpeechPlaybackRepository repository;
   final PublicationRepository publications;
   final FlowReadingSessionFactory sessions;
   final SpeechMedia? media;
+  final bool closeMediaOnDispose;
   final _changes = StreamController<SpeechPlayback>.broadcast(sync: true);
   SpeechPlayback _state = const SpeechPlayback();
   SpeechPlayback get state => _state;
@@ -413,13 +415,28 @@ class SpeechController {
     if (_valid(token)) await _save();
   }
 
+  /// 共享媒体会话切换时直接失效旧任务，避免等待相互嵌套的播放命令。
+  Future<void> interrupt() async {
+    ++_epoch;
+    await engine.stop();
+    if (_closed) return;
+    if (_state.current != null) _emit(SpeechPlaybackStatus.paused);
+    await media?.setActive(false);
+    await _save();
+  }
+
   Future<void> close() async {
     _closed = true;
     ++_epoch;
     await _commands;
     await engine.stop();
     await _writes.catchError((Object _) {});
-    await media?.close();
+    if (closeMediaOnDispose) {
+      await media?.close();
+    } else {
+      media?.update(const SpeechPlayback());
+      await media?.setActive(false);
+    }
     await _changes.close();
   }
 }

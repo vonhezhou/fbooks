@@ -1,3 +1,5 @@
+import 'package:fbooks/data/audio/drift_audio_track_repository.dart';
+import 'package:fbooks/domain/audio/audio_playback.dart';
 import 'package:fbooks/data/preferences/shared_preferences_page_reading_override_repository.dart';
 import 'package:fbooks/domain/reading/comic_reading_preferences.dart';
 import 'package:fbooks/domain/reading/pdf_reading_preferences.dart';
@@ -122,6 +124,111 @@ void main() {
     await source.close();
     await target.close();
     await directory.delete(recursive: true);
+  });
+
+  Future<AudioTrack> seedAudio(LocalDatabase db, String name) async {
+    final file = await File('${directory.path}/$name.mp3')
+        .writeAsString('audio-$name');
+    final track = AudioTrack(
+      id: name,
+      publicationId: 'book',
+      title: name,
+      location: file.uri,
+      sourceLocation: file.uri,
+      revision: sha256.convert(await file.readAsBytes()).toString(),
+      duration: const Duration(seconds: 60),
+    );
+    final repository = DriftAudioTrackRepository(db);
+    await repository.add([track]);
+    await repository.saveProgress(
+      name,
+      revision: track.revision,
+      position: const Duration(seconds: 14),
+      duration: track.duration,
+      rate: 1.5,
+    );
+    return track;
+  }
+
+  test(
+    'paired audio bytes and independent clock survive backup restore',
+    () async {
+      final original = await seedAudio(source, 'audio-first');
+      final plan = await importer.inspect(
+        await exporter.create(includeBooks: true),
+      );
+      await importer.restore(plan.id);
+      final track = (await DriftAudioTrackRepository(target).list('book'))
+          .single;
+      expect(track.position, const Duration(seconds: 14));
+      expect(track.rate, 1.5);
+      expect(track.revision, original.revision);
+      expect(track.location, isNot(original.location));
+      expect(
+        await File.fromUri(track.location!).readAsString(),
+        'audio-audio-first',
+      );
+      expect(
+        (await target.select(target.storedReadingProgresses).getSingle())
+            .locatorValue,
+        '0:24',
+      );
+    },
+  );
+
+  test(
+    'metadata audio restore retains clock and source hint for repair',
+    () async {
+      final original = await seedAudio(source, 'audio-metadata');
+      final plan = await importer.inspect(
+        await exporter.create(includeBooks: false),
+      );
+      await importer.restore(plan.id);
+      final track = (await DriftAudioTrackRepository(target).list('book'))
+          .single;
+      expect(track.position, const Duration(seconds: 14));
+      expect(track.sourceLocation, original.sourceLocation);
+      expect(await File.fromUri(track.location!).exists(), false);
+    },
+  );
+
+  test(
+    'restore keeps locally paired audio when the publication already exists',
+    () async {
+      await seedAudio(source, 'audio-exported');
+      await seed(target, book);
+      await seedAudio(target, 'audio-local');
+      final plan = await importer.inspect(
+        await exporter.create(includeBooks: true),
+      );
+      await importer.restore(plan.id);
+      expect(
+        (await DriftAudioTrackRepository(target).list('book'))
+            .map((track) => track.id),
+        ['audio-local'],
+      );
+    },
+  );
+
+  test('schema 11 backup restores with an empty audio track table', () async {
+    final archive = ZipDecoder().decodeBytes(
+      await File.fromUri(await exporter.create(includeBooks: true))
+          .readAsBytes(),
+    );
+    final header = archive.findFile('manifest.json')!;
+    final manifest =
+        jsonDecode(utf8.decode(header.content)) as Map<String, dynamic>;
+    manifest['schema'] = 11;
+    (manifest['tables'] as Map).remove('stored_audio_tracks');
+    archive.removeFile(header);
+    final bytes = utf8.encode(jsonEncode(manifest));
+    archive.addFile(ArchiveFile('manifest.json', bytes.length, bytes));
+    final legacy = await File('${directory.path}/legacy-v11.zip')
+        .writeAsBytes(ZipEncoder().encode(archive));
+    final plan = await importer.inspect(legacy.uri);
+    await importer.restore(plan.id);
+    expect(await target.select(target.storedPublications).get(), hasLength(1));
+    expect(await target.select(target.storedAudioTracks).get(), isEmpty);
   });
 
   Future<void> clearPreferences() async => preferences.clear();
@@ -405,6 +512,7 @@ void main() {
         jsonDecode(utf8.decode(header.content)) as Map<String, dynamic>;
     manifest['schema'] = 10;
     (manifest['tables'] as Map).remove('stored_reading_sessions');
+    (manifest['tables'] as Map).remove('stored_audio_tracks');
     archive.removeFile(header);
     final bytes = utf8.encode(jsonEncode(manifest));
     archive.addFile(ArchiveFile('manifest.json', bytes.length, bytes));
@@ -593,6 +701,7 @@ void main() {
       await old.customStatement('DROP TABLE stored_reading_sessions');
       await old.customStatement('DROP TABLE stored_reading_statistics_states');
       await old.customStatement('DROP TABLE stored_backup_restores');
+      await old.customStatement('DROP TABLE IF EXISTS stored_audio_tracks');
       await old.customStatement('PRAGMA user_version = 9');
       await old.close();
       final migrated = LocalDatabase.forTesting(NativeDatabase(file));
@@ -612,7 +721,7 @@ void main() {
         expect(
           (await migrated.customSelect('PRAGMA user_version').getSingle())
               .data['user_version'],
-          11,
+          12,
         );
       } finally {
         await migrated.close();

@@ -3422,6 +3422,96 @@ abstract class AppLocalizations {
   /// **'This chapter declares fixed layout and vertical writing. It is displayed as horizontal reflowable content, so text, image positions, and column order may change.'**
   String get readerFixedAndVerticalLayoutNotice;
 
+  /// No description provided for @audioPlaying.
+  ///
+  /// In en, this message translates to:
+  /// **'Playing'**
+  String get audioPlaying;
+
+  /// No description provided for @audioPaused.
+  ///
+  /// In en, this message translates to:
+  /// **'Paused'**
+  String get audioPaused;
+
+  /// No description provided for @audioCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Playback finished'**
+  String get audioCompleted;
+
+  /// No description provided for @audioFailedStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Playback failed'**
+  String get audioFailedStatus;
+
+  /// No description provided for @audioPlay.
+  ///
+  /// In en, this message translates to:
+  /// **'Play'**
+  String get audioPlay;
+
+  /// No description provided for @audioPause.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause'**
+  String get audioPause;
+
+  /// No description provided for @audioStop.
+  ///
+  /// In en, this message translates to:
+  /// **'End playback'**
+  String get audioStop;
+
+  /// No description provided for @audioPreviousTrack.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous track'**
+  String get audioPreviousTrack;
+
+  /// No description provided for @audioNextTrack.
+  ///
+  /// In en, this message translates to:
+  /// **'Next track'**
+  String get audioNextTrack;
+
+  /// No description provided for @audioTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Audiobook'**
+  String get audioTitle;
+
+  /// No description provided for @audioImport.
+  ///
+  /// In en, this message translates to:
+  /// **'Import audio files'**
+  String get audioImport;
+
+  /// No description provided for @audioPairingHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Import MP3, M4A or M4B tracks for this book. Audio and text resume independently. Import the original file again to repair a missing track.'**
+  String get audioPairingHint;
+
+  /// No description provided for @audioEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No audio tracks paired with this book.'**
+  String get audioEmpty;
+
+  /// No description provided for @audioFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Audio unavailable. Retry playback or import the original file again.'**
+  String get audioFailed;
+
+  /// No description provided for @audioRestart.
+  ///
+  /// In en, this message translates to:
+  /// **'Play from the beginning'**
+  String get audioRestart;
+
   /// No description provided for @speechTitle.
   ///
   /// In en, this message translates to:

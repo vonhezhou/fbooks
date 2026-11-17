@@ -591,3 +591,24 @@ Markdown 与受限 HTML 使用文件夹加入口选择器，`LocalPublicationCan
 继续消费规范正文。版式声明由托管原文派生，原始文件和备份负责恢复该信息。
 本轮按既有原生可重排方案完成兼容性评估及提示，完整固定版式/竖排后端进入
 扩展讨论，后续清单按已授权范围继续推进。
+
+## 本地配对音频
+
+- 阅读器工具栏为现有书籍导入 MP3/M4A/M4B，多音轨按选择顺序排列。音轨独立于
+  `ReadingLocator`，保存 SHA-256 修订、轨内毫秒位置、实际时长和速率。第一阶段
+  以现有电子书配对为入口，独立音频书库与包内 SMIL 跟随继续单独推进。
+- `AudioController` 通过 `AudioEngine`、`AudioTrackRepository`、`AudioMedia`、
+  `AudioFileInspector` 和 `AudioSelectionRepository` 编排。单一播放器串行执行命令，
+  失效过期加载，每两秒和暂停/切换时保存，进程恢复为暂停。系统媒体仲裁通过独立
+  中断失效另一引擎的命令，Provider 装配注册回调，避免反向读取控制器形成循环依赖。
+- `SystemSpeechMedia` 统一持有 TTS 与音频的 `audio_service` handler、移动焦点与
+  耳机中断订阅。Android/iOS/macOS 提供原生媒体控制，Windows/Linux 提供应用内
+  控制。本地播放使用 `just_audio`，Windows/Linux 后端使用 `just_audio_media_kit`
+  及平台解码库。初始化失败可重试并保留已创建的 handler。
+- schema 11→12 显式创建 `StoredAudioTracks`，每条轨道与同 ID 的 `managedAudio`
+  资产配对，正文解析入口仅选可阅读文件。导入先复制并实际解码整批音频，全部有效
+  后事务提交，失败清理副本。内容去重，原文件重导入可修复丢失或被改写的资产，
+  保留轨道身份与进度，修复事务比较旧 URI 以保护并发替换。
+- 书籍编辑保存保留数据库当前音频资产，旧快照无法复活已删除音轨。删除书籍显式
+  清理音轨记录。ZIP v1 加入音轨表及托管音频，schema 9–11 旧包补空轨道表，
+  元数据备份保留音频修复提示，恢复既有书籍时保留本机配对和独立时钟。

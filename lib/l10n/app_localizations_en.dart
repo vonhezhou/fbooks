@@ -1885,6 +1885,53 @@ class AppLocalizationsEn extends AppLocalizations {
       'This chapter declares fixed layout and vertical writing. It is displayed as horizontal reflowable content, so text, image positions, and column order may change.';
 
   @override
+  String get audioPlaying => 'Playing';
+
+  @override
+  String get audioPaused => 'Paused';
+
+  @override
+  String get audioCompleted => 'Playback finished';
+
+  @override
+  String get audioFailedStatus => 'Playback failed';
+
+  @override
+  String get audioPlay => 'Play';
+
+  @override
+  String get audioPause => 'Pause';
+
+  @override
+  String get audioStop => 'End playback';
+
+  @override
+  String get audioPreviousTrack => 'Previous track';
+
+  @override
+  String get audioNextTrack => 'Next track';
+
+  @override
+  String get audioTitle => 'Audiobook';
+
+  @override
+  String get audioImport => 'Import audio files';
+
+  @override
+  String get audioPairingHint =>
+      'Import MP3, M4A or M4B tracks for this book. Audio and text resume independently. Import the original file again to repair a missing track.';
+
+  @override
+  String get audioEmpty => 'No audio tracks paired with this book.';
+
+  @override
+  String get audioFailed =>
+      'Audio unavailable. Retry playback or import the original file again.';
+
+  @override
+  String get audioRestart => 'Play from the beginning';
+
+  @override
   String get speechTitle => 'Read aloud';
 
   @override

@@ -17,6 +17,9 @@ class DriftPublicationRepository implements PublicationRepository {
   Future<void> delete(PublicationId id) async {
     await _database.transaction(() async {
       await (_database.delete(
+        _database.storedAudioTracks,
+      )..where((row) => row.publicationId.equals(id))).go();
+      await (_database.delete(
         _database.storedReadingSessions,
       )..where((row) => row.publicationId.equals(id))).go();
       await (_database.delete(
@@ -107,11 +110,31 @@ class DriftPublicationRepository implements PublicationRepository {
             ),
           );
 
+      // 音轨拥有独立生命周期，旧的书籍编辑快照保留当前音频资源。
+      final audioAssets =
+          await (_database.select(_database.storedPublicationAssets)..where(
+                (row) =>
+                    row.publicationId.equals(publication.id) &
+                    row.kind.equals(PublicationAssetKind.managedAudio.name),
+              ))
+              .get();
+      final assets = {
+        for (final asset in publication.assets)
+          if (asset.kind != PublicationAssetKind.managedAudio) asset.id: asset,
+        for (final row in audioAssets)
+          row.id: PublicationAsset(
+            id: row.id,
+            publicationId: row.publicationId,
+            kind: PublicationAssetKind.managedAudio,
+            location: Uri.parse(row.location),
+            mediaType: row.mediaType,
+          ),
+      };
       await (_database.delete(
         _database.storedPublicationAssets,
       )..where((asset) => asset.publicationId.equals(publication.id))).go();
       await _database.batch((batch) {
-        for (final asset in publication.assets) {
+        for (final asset in assets.values) {
           if (asset.publicationId != publication.id) {
             throw ArgumentError.value(
               asset.publicationId,

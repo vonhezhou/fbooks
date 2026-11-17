@@ -12,6 +12,7 @@ enum PublicationAssetKind {
   remoteContent,
   remoteDownload,
   coverImage,
+  managedAudio,
 }
 
 extension PublicationAssetKindX on PublicationAssetKind {
@@ -21,7 +22,8 @@ extension PublicationAssetKindX on PublicationAssetKind {
 
   bool get isManagedByFbooks =>
       this == PublicationAssetKind.managedFile ||
-      this == PublicationAssetKind.coverImage;
+      this == PublicationAssetKind.coverImage ||
+      this == PublicationAssetKind.managedAudio;
 }
 
 class PublicationAsset {

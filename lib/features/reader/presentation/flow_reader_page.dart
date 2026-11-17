@@ -168,6 +168,7 @@ class FlowReaderPage extends ConsumerWidget {
 class _FlowReaderFrame extends StatelessWidget {
   const _FlowReaderFrame({
     required this.title,
+    this.publicationId,
     required this.onShowSettings,
     required this.appearance,
     required this.child,
@@ -177,6 +178,7 @@ class _FlowReaderFrame extends StatelessWidget {
   });
 
   final String title;
+  final String? publicationId;
   final VoidCallback onShowSettings;
   final TextReadingAppearance appearance;
   final Widget child;
@@ -198,6 +200,7 @@ class _FlowReaderFrame extends StatelessWidget {
               visible: controlsVisible,
               visibilityKey: const Key('text-reader-toolbar-visibility'),
               child: ReaderToolbar(
+                publicationId: publicationId,
                 title: title,
                 height: MediaQuery.sizeOf(context).width < 600 ? 56 : 64,
                 readingActions: readingActions,
@@ -533,6 +536,7 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager>
             }
           : null,
       child: _FlowReaderFrame(
+        publicationId: widget.publicationId,
         title: widget.title,
         controlsVisible: _controlsVisible || chapterCount == 0,
         appearance: widget.preferences.appearance,

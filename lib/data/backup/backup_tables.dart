@@ -63,6 +63,7 @@ List<BackupTable> backupTables(LocalDatabase db) => [
     ['collectionId', 'publicationId'],
   ),
   _BackupTable(db.storedReadingSessions, StoredReadingSession.fromJson, ['id']),
+  _BackupTable(db.storedAudioTracks, StoredAudioTrack.fromJson, ['id']),
 ];
 
 Map<String, List<Map<String, dynamic>>> validateBackupTables(
@@ -82,6 +83,12 @@ Map<String, List<Map<String, dynamic>>> validateBackupTables(
       throw const FormatException('Unexpected statistics in legacy backup');
     }
     input['stored_reading_sessions'] = <dynamic>[];
+  }
+  if (manifest['schema'] < 12) {
+    if (input.containsKey('stored_audio_tracks')) {
+      throw const FormatException('Unexpected audio tracks in legacy backup');
+    }
+    input['stored_audio_tracks'] = <dynamic>[];
   }
   if (input.length != definitions.length ||
       definitions.any((table) => !input.containsKey(table.name))) {
@@ -121,7 +128,7 @@ Map<String, List<Map<String, dynamic>>> validateBackupTables(
   }
   for (final row in normalized['stored_publication_assets']!) {
     final kind = PublicationAssetKind.values.byName(row['kind'] as String);
-    if ((kind.isReadableLocalFile || kind == PublicationAssetKind.coverImage) &&
+    if ((kind.isReadableLocalFile || kind.isManagedByFbooks) &&
         Uri.tryParse(row['location'] as String)?.scheme != 'file') {
       throw const FormatException('Invalid local asset URI');
     }
@@ -136,6 +143,29 @@ Map<String, List<Map<String, dynamic>>> validateBackupTables(
         type: row['locatorType'] as String,
         value: row['locatorValue'] as String,
       );
+    }
+  }
+  final audioKeys = <String>{};
+  for (final row in normalized['stored_audio_tracks']!) {
+    final asset = normalized['stored_publication_assets']!
+        .where((asset) => asset['id'] == row['id'])
+        .firstOrNull;
+    if (asset == null ||
+        asset['publicationId'] != row['publicationId'] ||
+        asset['kind'] != PublicationAssetKind.managedAudio.name ||
+        !audioKeys.add('${row['publicationId']}:${row['revision']}') ||
+        !RegExp(r'^[a-f0-9]{64}$').hasMatch(row['revision'] as String) ||
+        (row['title'] as String).trim().isEmpty ||
+        (row['sortIndex'] as int) < 0 ||
+        (row['durationMs'] as int) <= 0 ||
+        (row['positionMs'] as int) < 0 ||
+        row['positionMs'] > row['durationMs'] ||
+        !(row['rate'] as num).isFinite ||
+        row['rate'] < .5 ||
+        row['rate'] > 3 ||
+        (row['sourceLocation'] != null &&
+            Uri.parse(row['sourceLocation'] as String).userInfo.isNotEmpty)) {
+      throw const FormatException('Invalid audio track');
     }
   }
   for (final row in normalized['stored_reading_sessions']!) {
@@ -171,6 +201,7 @@ Map<String, List<Map<String, dynamic>>> validateBackupTables(
     'stored_reading_annotations',
     'stored_collection_publications',
     'stored_reading_sessions',
+    'stored_audio_tracks',
   ]) {
     for (final row in normalized[name]!) {
       if (!books.contains(row['publicationId'])) {

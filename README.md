@@ -18,6 +18,8 @@ This repository is a clean implementation with a working first reading slice:
   retaining failed batches for retry and recognizing repeated shared files.
 - receive CBZ, EPUB, PDF, TXT, MOBI and FB2 files through a manually enabled
   Wi-Fi browser upload page, with a session code and a durable import queue.
+- pair local MP3/M4A/M4B tracks with an existing book, with managed files,
+  independent playback progress, speed, media controls and backup support.
 - read flow publications aloud using installed offline system voices, with a
   durable queue, passage highlighting and background media controls.
 - download supported book files from HTTP(S) links into managed storage, with

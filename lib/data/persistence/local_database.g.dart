@@ -4668,6 +4668,676 @@ class StoredReadingStatisticsStatesCompanion
   }
 }
 
+class $StoredAudioTracksTable extends StoredAudioTracks
+    with TableInfo<$StoredAudioTracksTable, StoredAudioTrack> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $StoredAudioTracksTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _publicationIdMeta = const VerificationMeta(
+    'publicationId',
+  );
+  @override
+  late final GeneratedColumn<String> publicationId = GeneratedColumn<String>(
+    'publication_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _titleMeta = const VerificationMeta('title');
+  @override
+  late final GeneratedColumn<String> title = GeneratedColumn<String>(
+    'title',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _sourceLocationMeta = const VerificationMeta(
+    'sourceLocation',
+  );
+  @override
+  late final GeneratedColumn<String> sourceLocation = GeneratedColumn<String>(
+    'source_location',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _revisionMeta = const VerificationMeta(
+    'revision',
+  );
+  @override
+  late final GeneratedColumn<String> revision = GeneratedColumn<String>(
+    'revision',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _sortIndexMeta = const VerificationMeta(
+    'sortIndex',
+  );
+  @override
+  late final GeneratedColumn<int> sortIndex = GeneratedColumn<int>(
+    'sort_index',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _durationMsMeta = const VerificationMeta(
+    'durationMs',
+  );
+  @override
+  late final GeneratedColumn<int> durationMs = GeneratedColumn<int>(
+    'duration_ms',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _positionMsMeta = const VerificationMeta(
+    'positionMs',
+  );
+  @override
+  late final GeneratedColumn<int> positionMs = GeneratedColumn<int>(
+    'position_ms',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _rateMeta = const VerificationMeta('rate');
+  @override
+  late final GeneratedColumn<double> rate = GeneratedColumn<double>(
+    'rate',
+    aliasedName,
+    false,
+    type: DriftSqlType.double,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(1),
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    publicationId,
+    title,
+    sourceLocation,
+    revision,
+    sortIndex,
+    durationMs,
+    positionMs,
+    rate,
+    createdAt,
+    updatedAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'stored_audio_tracks';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<StoredAudioTrack> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('publication_id')) {
+      context.handle(
+        _publicationIdMeta,
+        publicationId.isAcceptableOrUnknown(
+          data['publication_id']!,
+          _publicationIdMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_publicationIdMeta);
+    }
+    if (data.containsKey('title')) {
+      context.handle(
+        _titleMeta,
+        title.isAcceptableOrUnknown(data['title']!, _titleMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_titleMeta);
+    }
+    if (data.containsKey('source_location')) {
+      context.handle(
+        _sourceLocationMeta,
+        sourceLocation.isAcceptableOrUnknown(
+          data['source_location']!,
+          _sourceLocationMeta,
+        ),
+      );
+    }
+    if (data.containsKey('revision')) {
+      context.handle(
+        _revisionMeta,
+        revision.isAcceptableOrUnknown(data['revision']!, _revisionMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_revisionMeta);
+    }
+    if (data.containsKey('sort_index')) {
+      context.handle(
+        _sortIndexMeta,
+        sortIndex.isAcceptableOrUnknown(data['sort_index']!, _sortIndexMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_sortIndexMeta);
+    }
+    if (data.containsKey('duration_ms')) {
+      context.handle(
+        _durationMsMeta,
+        durationMs.isAcceptableOrUnknown(data['duration_ms']!, _durationMsMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_durationMsMeta);
+    }
+    if (data.containsKey('position_ms')) {
+      context.handle(
+        _positionMsMeta,
+        positionMs.isAcceptableOrUnknown(data['position_ms']!, _positionMsMeta),
+      );
+    }
+    if (data.containsKey('rate')) {
+      context.handle(
+        _rateMeta,
+        rate.isAcceptableOrUnknown(data['rate']!, _rateMeta),
+      );
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_updatedAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  List<Set<GeneratedColumn>> get uniqueKeys => [
+    {publicationId, revision},
+  ];
+  @override
+  StoredAudioTrack map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return StoredAudioTrack(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      publicationId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}publication_id'],
+      )!,
+      title: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}title'],
+      )!,
+      sourceLocation: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}source_location'],
+      ),
+      revision: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}revision'],
+      )!,
+      sortIndex: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}sort_index'],
+      )!,
+      durationMs: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}duration_ms'],
+      )!,
+      positionMs: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}position_ms'],
+      )!,
+      rate: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}rate'],
+      )!,
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}created_at'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}updated_at'],
+      )!,
+    );
+  }
+
+  @override
+  $StoredAudioTracksTable createAlias(String alias) {
+    return $StoredAudioTracksTable(attachedDatabase, alias);
+  }
+}
+
+class StoredAudioTrack extends DataClass
+    implements Insertable<StoredAudioTrack> {
+  final String id;
+  final String publicationId;
+  final String title;
+  final String? sourceLocation;
+  final String revision;
+  final int sortIndex;
+  final int durationMs;
+  final int positionMs;
+  final double rate;
+  final DateTime createdAt;
+  final DateTime updatedAt;
+  const StoredAudioTrack({
+    required this.id,
+    required this.publicationId,
+    required this.title,
+    this.sourceLocation,
+    required this.revision,
+    required this.sortIndex,
+    required this.durationMs,
+    required this.positionMs,
+    required this.rate,
+    required this.createdAt,
+    required this.updatedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['publication_id'] = Variable<String>(publicationId);
+    map['title'] = Variable<String>(title);
+    if (!nullToAbsent || sourceLocation != null) {
+      map['source_location'] = Variable<String>(sourceLocation);
+    }
+    map['revision'] = Variable<String>(revision);
+    map['sort_index'] = Variable<int>(sortIndex);
+    map['duration_ms'] = Variable<int>(durationMs);
+    map['position_ms'] = Variable<int>(positionMs);
+    map['rate'] = Variable<double>(rate);
+    map['created_at'] = Variable<DateTime>(createdAt);
+    map['updated_at'] = Variable<DateTime>(updatedAt);
+    return map;
+  }
+
+  StoredAudioTracksCompanion toCompanion(bool nullToAbsent) {
+    return StoredAudioTracksCompanion(
+      id: Value(id),
+      publicationId: Value(publicationId),
+      title: Value(title),
+      sourceLocation: sourceLocation == null && nullToAbsent
+          ? const Value.absent()
+          : Value(sourceLocation),
+      revision: Value(revision),
+      sortIndex: Value(sortIndex),
+      durationMs: Value(durationMs),
+      positionMs: Value(positionMs),
+      rate: Value(rate),
+      createdAt: Value(createdAt),
+      updatedAt: Value(updatedAt),
+    );
+  }
+
+  factory StoredAudioTrack.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return StoredAudioTrack(
+      id: serializer.fromJson<String>(json['id']),
+      publicationId: serializer.fromJson<String>(json['publicationId']),
+      title: serializer.fromJson<String>(json['title']),
+      sourceLocation: serializer.fromJson<String?>(json['sourceLocation']),
+      revision: serializer.fromJson<String>(json['revision']),
+      sortIndex: serializer.fromJson<int>(json['sortIndex']),
+      durationMs: serializer.fromJson<int>(json['durationMs']),
+      positionMs: serializer.fromJson<int>(json['positionMs']),
+      rate: serializer.fromJson<double>(json['rate']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+      updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'publicationId': serializer.toJson<String>(publicationId),
+      'title': serializer.toJson<String>(title),
+      'sourceLocation': serializer.toJson<String?>(sourceLocation),
+      'revision': serializer.toJson<String>(revision),
+      'sortIndex': serializer.toJson<int>(sortIndex),
+      'durationMs': serializer.toJson<int>(durationMs),
+      'positionMs': serializer.toJson<int>(positionMs),
+      'rate': serializer.toJson<double>(rate),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+      'updatedAt': serializer.toJson<DateTime>(updatedAt),
+    };
+  }
+
+  StoredAudioTrack copyWith({
+    String? id,
+    String? publicationId,
+    String? title,
+    Value<String?> sourceLocation = const Value.absent(),
+    String? revision,
+    int? sortIndex,
+    int? durationMs,
+    int? positionMs,
+    double? rate,
+    DateTime? createdAt,
+    DateTime? updatedAt,
+  }) => StoredAudioTrack(
+    id: id ?? this.id,
+    publicationId: publicationId ?? this.publicationId,
+    title: title ?? this.title,
+    sourceLocation: sourceLocation.present
+        ? sourceLocation.value
+        : this.sourceLocation,
+    revision: revision ?? this.revision,
+    sortIndex: sortIndex ?? this.sortIndex,
+    durationMs: durationMs ?? this.durationMs,
+    positionMs: positionMs ?? this.positionMs,
+    rate: rate ?? this.rate,
+    createdAt: createdAt ?? this.createdAt,
+    updatedAt: updatedAt ?? this.updatedAt,
+  );
+  StoredAudioTrack copyWithCompanion(StoredAudioTracksCompanion data) {
+    return StoredAudioTrack(
+      id: data.id.present ? data.id.value : this.id,
+      publicationId: data.publicationId.present
+          ? data.publicationId.value
+          : this.publicationId,
+      title: data.title.present ? data.title.value : this.title,
+      sourceLocation: data.sourceLocation.present
+          ? data.sourceLocation.value
+          : this.sourceLocation,
+      revision: data.revision.present ? data.revision.value : this.revision,
+      sortIndex: data.sortIndex.present ? data.sortIndex.value : this.sortIndex,
+      durationMs: data.durationMs.present
+          ? data.durationMs.value
+          : this.durationMs,
+      positionMs: data.positionMs.present
+          ? data.positionMs.value
+          : this.positionMs,
+      rate: data.rate.present ? data.rate.value : this.rate,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('StoredAudioTrack(')
+          ..write('id: $id, ')
+          ..write('publicationId: $publicationId, ')
+          ..write('title: $title, ')
+          ..write('sourceLocation: $sourceLocation, ')
+          ..write('revision: $revision, ')
+          ..write('sortIndex: $sortIndex, ')
+          ..write('durationMs: $durationMs, ')
+          ..write('positionMs: $positionMs, ')
+          ..write('rate: $rate, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    publicationId,
+    title,
+    sourceLocation,
+    revision,
+    sortIndex,
+    durationMs,
+    positionMs,
+    rate,
+    createdAt,
+    updatedAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is StoredAudioTrack &&
+          other.id == this.id &&
+          other.publicationId == this.publicationId &&
+          other.title == this.title &&
+          other.sourceLocation == this.sourceLocation &&
+          other.revision == this.revision &&
+          other.sortIndex == this.sortIndex &&
+          other.durationMs == this.durationMs &&
+          other.positionMs == this.positionMs &&
+          other.rate == this.rate &&
+          other.createdAt == this.createdAt &&
+          other.updatedAt == this.updatedAt);
+}
+
+class StoredAudioTracksCompanion extends UpdateCompanion<StoredAudioTrack> {
+  final Value<String> id;
+  final Value<String> publicationId;
+  final Value<String> title;
+  final Value<String?> sourceLocation;
+  final Value<String> revision;
+  final Value<int> sortIndex;
+  final Value<int> durationMs;
+  final Value<int> positionMs;
+  final Value<double> rate;
+  final Value<DateTime> createdAt;
+  final Value<DateTime> updatedAt;
+  final Value<int> rowid;
+  const StoredAudioTracksCompanion({
+    this.id = const Value.absent(),
+    this.publicationId = const Value.absent(),
+    this.title = const Value.absent(),
+    this.sourceLocation = const Value.absent(),
+    this.revision = const Value.absent(),
+    this.sortIndex = const Value.absent(),
+    this.durationMs = const Value.absent(),
+    this.positionMs = const Value.absent(),
+    this.rate = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  StoredAudioTracksCompanion.insert({
+    required String id,
+    required String publicationId,
+    required String title,
+    this.sourceLocation = const Value.absent(),
+    required String revision,
+    required int sortIndex,
+    required int durationMs,
+    this.positionMs = const Value.absent(),
+    this.rate = const Value.absent(),
+    required DateTime createdAt,
+    required DateTime updatedAt,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       publicationId = Value(publicationId),
+       title = Value(title),
+       revision = Value(revision),
+       sortIndex = Value(sortIndex),
+       durationMs = Value(durationMs),
+       createdAt = Value(createdAt),
+       updatedAt = Value(updatedAt);
+  static Insertable<StoredAudioTrack> custom({
+    Expression<String>? id,
+    Expression<String>? publicationId,
+    Expression<String>? title,
+    Expression<String>? sourceLocation,
+    Expression<String>? revision,
+    Expression<int>? sortIndex,
+    Expression<int>? durationMs,
+    Expression<int>? positionMs,
+    Expression<double>? rate,
+    Expression<DateTime>? createdAt,
+    Expression<DateTime>? updatedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (publicationId != null) 'publication_id': publicationId,
+      if (title != null) 'title': title,
+      if (sourceLocation != null) 'source_location': sourceLocation,
+      if (revision != null) 'revision': revision,
+      if (sortIndex != null) 'sort_index': sortIndex,
+      if (durationMs != null) 'duration_ms': durationMs,
+      if (positionMs != null) 'position_ms': positionMs,
+      if (rate != null) 'rate': rate,
+      if (createdAt != null) 'created_at': createdAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  StoredAudioTracksCompanion copyWith({
+    Value<String>? id,
+    Value<String>? publicationId,
+    Value<String>? title,
+    Value<String?>? sourceLocation,
+    Value<String>? revision,
+    Value<int>? sortIndex,
+    Value<int>? durationMs,
+    Value<int>? positionMs,
+    Value<double>? rate,
+    Value<DateTime>? createdAt,
+    Value<DateTime>? updatedAt,
+    Value<int>? rowid,
+  }) {
+    return StoredAudioTracksCompanion(
+      id: id ?? this.id,
+      publicationId: publicationId ?? this.publicationId,
+      title: title ?? this.title,
+      sourceLocation: sourceLocation ?? this.sourceLocation,
+      revision: revision ?? this.revision,
+      sortIndex: sortIndex ?? this.sortIndex,
+      durationMs: durationMs ?? this.durationMs,
+      positionMs: positionMs ?? this.positionMs,
+      rate: rate ?? this.rate,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (publicationId.present) {
+      map['publication_id'] = Variable<String>(publicationId.value);
+    }
+    if (title.present) {
+      map['title'] = Variable<String>(title.value);
+    }
+    if (sourceLocation.present) {
+      map['source_location'] = Variable<String>(sourceLocation.value);
+    }
+    if (revision.present) {
+      map['revision'] = Variable<String>(revision.value);
+    }
+    if (sortIndex.present) {
+      map['sort_index'] = Variable<int>(sortIndex.value);
+    }
+    if (durationMs.present) {
+      map['duration_ms'] = Variable<int>(durationMs.value);
+    }
+    if (positionMs.present) {
+      map['position_ms'] = Variable<int>(positionMs.value);
+    }
+    if (rate.present) {
+      map['rate'] = Variable<double>(rate.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<DateTime>(updatedAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('StoredAudioTracksCompanion(')
+          ..write('id: $id, ')
+          ..write('publicationId: $publicationId, ')
+          ..write('title: $title, ')
+          ..write('sourceLocation: $sourceLocation, ')
+          ..write('revision: $revision, ')
+          ..write('sortIndex: $sortIndex, ')
+          ..write('durationMs: $durationMs, ')
+          ..write('positionMs: $positionMs, ')
+          ..write('rate: $rate, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$LocalDatabase extends GeneratedDatabase {
   _$LocalDatabase(QueryExecutor e) : super(e);
   $LocalDatabaseManager get managers => $LocalDatabaseManager(this);
@@ -4693,6 +5363,8 @@ abstract class _$LocalDatabase extends GeneratedDatabase {
       $StoredReadingSessionsTable(this);
   late final $StoredReadingStatisticsStatesTable storedReadingStatisticsStates =
       $StoredReadingStatisticsStatesTable(this);
+  late final $StoredAudioTracksTable storedAudioTracks =
+      $StoredAudioTracksTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -4709,6 +5381,7 @@ abstract class _$LocalDatabase extends GeneratedDatabase {
     storedBackupRestores,
     storedReadingSessions,
     storedReadingStatisticsStates,
+    storedAudioTracks,
   ];
 }
 
@@ -7356,6 +8029,341 @@ typedef $$StoredReadingStatisticsStatesTableProcessedTableManager =
       StoredReadingStatisticsState,
       PrefetchHooks Function()
     >;
+typedef $$StoredAudioTracksTableCreateCompanionBuilder =
+    StoredAudioTracksCompanion Function({
+      required String id,
+      required String publicationId,
+      required String title,
+      Value<String?> sourceLocation,
+      required String revision,
+      required int sortIndex,
+      required int durationMs,
+      Value<int> positionMs,
+      Value<double> rate,
+      required DateTime createdAt,
+      required DateTime updatedAt,
+      Value<int> rowid,
+    });
+typedef $$StoredAudioTracksTableUpdateCompanionBuilder =
+    StoredAudioTracksCompanion Function({
+      Value<String> id,
+      Value<String> publicationId,
+      Value<String> title,
+      Value<String?> sourceLocation,
+      Value<String> revision,
+      Value<int> sortIndex,
+      Value<int> durationMs,
+      Value<int> positionMs,
+      Value<double> rate,
+      Value<DateTime> createdAt,
+      Value<DateTime> updatedAt,
+      Value<int> rowid,
+    });
+
+class $$StoredAudioTracksTableFilterComposer
+    extends Composer<_$LocalDatabase, $StoredAudioTracksTable> {
+  $$StoredAudioTracksTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get publicationId => $composableBuilder(
+    column: $table.publicationId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get title => $composableBuilder(
+    column: $table.title,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get sourceLocation => $composableBuilder(
+    column: $table.sourceLocation,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get revision => $composableBuilder(
+    column: $table.revision,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get sortIndex => $composableBuilder(
+    column: $table.sortIndex,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get durationMs => $composableBuilder(
+    column: $table.durationMs,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get positionMs => $composableBuilder(
+    column: $table.positionMs,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get rate => $composableBuilder(
+    column: $table.rate,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$StoredAudioTracksTableOrderingComposer
+    extends Composer<_$LocalDatabase, $StoredAudioTracksTable> {
+  $$StoredAudioTracksTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get publicationId => $composableBuilder(
+    column: $table.publicationId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get title => $composableBuilder(
+    column: $table.title,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get sourceLocation => $composableBuilder(
+    column: $table.sourceLocation,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get revision => $composableBuilder(
+    column: $table.revision,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get sortIndex => $composableBuilder(
+    column: $table.sortIndex,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get durationMs => $composableBuilder(
+    column: $table.durationMs,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get positionMs => $composableBuilder(
+    column: $table.positionMs,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get rate => $composableBuilder(
+    column: $table.rate,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$StoredAudioTracksTableAnnotationComposer
+    extends Composer<_$LocalDatabase, $StoredAudioTracksTable> {
+  $$StoredAudioTracksTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get publicationId => $composableBuilder(
+    column: $table.publicationId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get title =>
+      $composableBuilder(column: $table.title, builder: (column) => column);
+
+  GeneratedColumn<String> get sourceLocation => $composableBuilder(
+    column: $table.sourceLocation,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get revision =>
+      $composableBuilder(column: $table.revision, builder: (column) => column);
+
+  GeneratedColumn<int> get sortIndex =>
+      $composableBuilder(column: $table.sortIndex, builder: (column) => column);
+
+  GeneratedColumn<int> get durationMs => $composableBuilder(
+    column: $table.durationMs,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get positionMs => $composableBuilder(
+    column: $table.positionMs,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<double> get rate =>
+      $composableBuilder(column: $table.rate, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+}
+
+class $$StoredAudioTracksTableTableManager
+    extends
+        RootTableManager<
+          _$LocalDatabase,
+          $StoredAudioTracksTable,
+          StoredAudioTrack,
+          $$StoredAudioTracksTableFilterComposer,
+          $$StoredAudioTracksTableOrderingComposer,
+          $$StoredAudioTracksTableAnnotationComposer,
+          $$StoredAudioTracksTableCreateCompanionBuilder,
+          $$StoredAudioTracksTableUpdateCompanionBuilder,
+          (
+            StoredAudioTrack,
+            BaseReferences<
+              _$LocalDatabase,
+              $StoredAudioTracksTable,
+              StoredAudioTrack
+            >,
+          ),
+          StoredAudioTrack,
+          PrefetchHooks Function()
+        > {
+  $$StoredAudioTracksTableTableManager(
+    _$LocalDatabase db,
+    $StoredAudioTracksTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$StoredAudioTracksTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$StoredAudioTracksTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$StoredAudioTracksTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> publicationId = const Value.absent(),
+                Value<String> title = const Value.absent(),
+                Value<String?> sourceLocation = const Value.absent(),
+                Value<String> revision = const Value.absent(),
+                Value<int> sortIndex = const Value.absent(),
+                Value<int> durationMs = const Value.absent(),
+                Value<int> positionMs = const Value.absent(),
+                Value<double> rate = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => StoredAudioTracksCompanion(
+                id: id,
+                publicationId: publicationId,
+                title: title,
+                sourceLocation: sourceLocation,
+                revision: revision,
+                sortIndex: sortIndex,
+                durationMs: durationMs,
+                positionMs: positionMs,
+                rate: rate,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String publicationId,
+                required String title,
+                Value<String?> sourceLocation = const Value.absent(),
+                required String revision,
+                required int sortIndex,
+                required int durationMs,
+                Value<int> positionMs = const Value.absent(),
+                Value<double> rate = const Value.absent(),
+                required DateTime createdAt,
+                required DateTime updatedAt,
+                Value<int> rowid = const Value.absent(),
+              }) => StoredAudioTracksCompanion.insert(
+                id: id,
+                publicationId: publicationId,
+                title: title,
+                sourceLocation: sourceLocation,
+                revision: revision,
+                sortIndex: sortIndex,
+                durationMs: durationMs,
+                positionMs: positionMs,
+                rate: rate,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$StoredAudioTracksTableProcessedTableManager =
+    ProcessedTableManager<
+      _$LocalDatabase,
+      $StoredAudioTracksTable,
+      StoredAudioTrack,
+      $$StoredAudioTracksTableFilterComposer,
+      $$StoredAudioTracksTableOrderingComposer,
+      $$StoredAudioTracksTableAnnotationComposer,
+      $$StoredAudioTracksTableCreateCompanionBuilder,
+      $$StoredAudioTracksTableUpdateCompanionBuilder,
+      (
+        StoredAudioTrack,
+        BaseReferences<
+          _$LocalDatabase,
+          $StoredAudioTracksTable,
+          StoredAudioTrack
+        >,
+      ),
+      StoredAudioTrack,
+      PrefetchHooks Function()
+    >;
 
 class $LocalDatabaseManager {
   final _$LocalDatabase _db;
@@ -7402,4 +8410,6 @@ class $LocalDatabaseManager {
         _db,
         _db.storedReadingStatisticsStates,
       );
+  $$StoredAudioTracksTableTableManager get storedAudioTracks =>
+      $$StoredAudioTracksTableTableManager(_db, _db.storedAudioTracks);
 }

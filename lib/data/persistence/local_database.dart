@@ -81,6 +81,28 @@ class StoredPublicationAssets extends Table {
   Set<Column<Object>> get primaryKey => {id};
 }
 
+class StoredAudioTracks extends Table {
+  TextColumn get id => text()();
+  TextColumn get publicationId =>
+      text().references(StoredPublications, #id, onDelete: KeyAction.cascade)();
+  TextColumn get title => text()();
+  TextColumn get sourceLocation => text().nullable()();
+  TextColumn get revision => text()();
+  IntColumn get sortIndex => integer()();
+  IntColumn get durationMs => integer()();
+  IntColumn get positionMs => integer().withDefault(const Constant(0))();
+  RealColumn get rate => real().withDefault(const Constant(1))();
+  DateTimeColumn get createdAt => dateTime()();
+  DateTimeColumn get updatedAt => dateTime()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {id};
+  @override
+  List<Set<Column<Object>>> get uniqueKeys => [
+    {publicationId, revision},
+  ];
+}
+
 class StoredBookCollections extends Table {
   TextColumn get id => text()();
   TextColumn get name => text()();
@@ -147,6 +169,7 @@ class StoredReadingStatisticsStates extends Table {
     StoredBackupRestores,
     StoredReadingSessions,
     StoredReadingStatisticsStates,
+    StoredAudioTracks,
   ],
 )
 class LocalDatabase extends _$LocalDatabase {
@@ -155,13 +178,13 @@ class LocalDatabase extends _$LocalDatabase {
   LocalDatabase.forTesting(super.executor);
 
   @override
-  int get schemaVersion => 11;
+  int get schemaVersion => 12;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
     onCreate: (migrator) => migrator.createAll(),
     onUpgrade: (migrator, from, to) async {
-      if (from < 1 || from > 10) {
+      if (from < 1 || from > 11) {
         throw StateError('Unsupported database migration: $from -> $to.');
       }
       if (from == 1) {
@@ -213,6 +236,9 @@ class LocalDatabase extends _$LocalDatabase {
       if (from <= 10) {
         await migrator.createTable(storedReadingSessions);
         await migrator.createTable(storedReadingStatisticsStates);
+      }
+      if (from <= 11) {
+        await migrator.createTable(storedAudioTracks);
       }
     },
     beforeOpen: (details) async {

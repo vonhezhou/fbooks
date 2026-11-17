@@ -1803,6 +1803,52 @@ class AppLocalizationsZh extends AppLocalizations {
       '本章声明固定版式和竖排。当前按可重排横排显示，图文位置与列序可能改变。';
 
   @override
+  String get audioPlaying => '正在播放';
+
+  @override
+  String get audioPaused => '已暂停';
+
+  @override
+  String get audioCompleted => '播放结束';
+
+  @override
+  String get audioFailedStatus => '播放失败';
+
+  @override
+  String get audioPlay => '播放';
+
+  @override
+  String get audioPause => '暂停';
+
+  @override
+  String get audioStop => '结束播放';
+
+  @override
+  String get audioPreviousTrack => '上一音轨';
+
+  @override
+  String get audioNextTrack => '下一音轨';
+
+  @override
+  String get audioTitle => '有声书';
+
+  @override
+  String get audioImport => '导入音频文件';
+
+  @override
+  String get audioPairingHint =>
+      '为本书导入 MP3、M4A 或 M4B 音轨，音频与正文分别续播续读。音轨缺失时可重新导入源文件修复。';
+
+  @override
+  String get audioEmpty => '本书尚未配对音频。';
+
+  @override
+  String get audioFailed => '音频操作失败，请重试播放或重新导入源文件。';
+
+  @override
+  String get audioRestart => '从头播放';
+
+  @override
   String get speechTitle => '朗读';
 
   @override
