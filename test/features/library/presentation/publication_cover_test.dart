@@ -84,32 +84,115 @@ void main() {
     },
   );
 
-  testWidgets('uses the generated default-cover asset when no cover exists', (
-    tester,
-  ) async {
-    await tester.pumpWidget(
-      const MaterialApp(
-        home: Scaffold(
-          body: SizedBox(
-            width: 120,
-            height: 180,
-            child: PublicationCover(
-              publication: Publication(
-                id: 'without-cover',
-                source: source,
-                title: 'Without cover',
-                format: PublicationFormat.epub,
+  testWidgets(
+    'uses the ink background with current title and authors when no cover exists',
+    (tester) async {
+      await tester.pumpWidget(
+        const MaterialApp(
+          home: Scaffold(
+            body: SizedBox(
+              width: 120,
+              height: 180,
+              child: PublicationCover(
+                publication: Publication(
+                  id: 'without-cover',
+                  source: source,
+                  title: '寒江诗集',
+                  authors: ['柳宗元'],
+                  format: PublicationFormat.epub,
+                ),
               ),
             ),
           ),
         ),
-      ),
-    );
+      );
 
-    final image = tester.widget<Image>(find.byType(Image));
+      final image = tester.widget<Image>(find.byType(Image));
 
-    expect(image.image, isA<AssetImage>());
-  });
+      expect(image.image, isA<AssetImage>());
+      expect(
+        (image.image as AssetImage).assetName,
+        'assets/images/default_book_cover.png',
+      );
+      expect(find.text('寒江诗集', findRichText: true), findsOneWidget);
+      expect(find.text('柳宗元', findRichText: true), findsOneWidget);
+    },
+  );
+
+  testWidgets(
+    'existing TXT placeholders fall back while supplied covers remain usable',
+    (tester) async {
+      final legacyCover = Uri.file('/managed/old-uuid.png');
+      final remoteCover = Uri.parse('https://example.test/cover.jpg');
+      for (final coverUri in [null, legacyCover, remoteCover]) {
+        await tester.pumpWidget(
+          MaterialApp(
+            home: Scaffold(
+              body: PublicationCover(
+                width: 120,
+                height: 160,
+                publication: Publication(
+                  id: 'legacy-text',
+                  source: source,
+                  title: '江雪',
+                  format: PublicationFormat.text,
+                  coverUri: coverUri,
+                  assets: [
+                    PublicationAsset(
+                      id: 'legacy-cover',
+                      publicationId: 'legacy-text',
+                      kind: PublicationAssetKind.coverImage,
+                      location: legacyCover,
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        );
+        final image = tester.widget<Image>(find.byType(Image));
+        if (coverUri == remoteCover) {
+          expect(image.image, isA<NetworkImage>());
+        } else {
+          expect(image.image, isA<AssetImage>());
+          expect(find.text('江雪', findRichText: true), findsOneWidget);
+        }
+      }
+    },
+  );
+
+  testWidgets(
+    'missing covers render at thumbnail, phone, tablet and desktop sizes',
+    (tester) async {
+      for (final size in [
+        const Size(36, 48),
+        const Size(120, 160),
+        const Size(240, 320),
+        const Size(360, 480),
+      ]) {
+        await tester.pumpWidget(
+          MaterialApp(
+            theme: ThemeData.dark(),
+            home: Scaffold(
+              body: PublicationCover(
+                width: size.width,
+                height: size.height,
+                publication: const Publication(
+                  id: 'long-title',
+                  source: source,
+                  title: '一个很长很长的书名 Long Book Title 测试水墨封面的多行排版',
+                  authors: ['作者甲', '作者乙', '  '],
+                  format: PublicationFormat.comicArchive,
+                ),
+              ),
+            ),
+          ),
+        );
+        expect(find.text('作者甲 · 作者乙', findRichText: true), findsOneWidget);
+        expect(tester.takeException(), isNull);
+      }
+    },
+  );
 
   testWidgets('prefers a generated cover asset over the remote cover URI', (
     tester,

@@ -38,13 +38,24 @@ class PublicationCover extends StatelessWidget {
   }
 
   List<Uri> _coverLocations() {
+    // 旧版 TXT 的托管封面全是彩色占位图，文件名已被替换为 UUID。
+    final legacyTextCovers = publication.format == PublicationFormat.text
+        ? publication.assets
+              .where((asset) => asset.kind == PublicationAssetKind.coverImage)
+              .map((asset) => asset.location)
+              .toSet()
+        : const <Uri>{};
     final locations = <Uri>{
       ...publication.assets
-          .where((asset) => asset.kind == PublicationAssetKind.coverImage)
+          .where(
+            (asset) =>
+                asset.kind == PublicationAssetKind.coverImage &&
+                !legacyTextCovers.contains(asset.location),
+          )
           .map((asset) => asset.location),
     };
     final coverUri = publication.coverUri;
-    if (coverUri != null) {
+    if (coverUri != null && !legacyTextCovers.contains(coverUri)) {
       locations.add(coverUri);
     }
     return locations.toList(growable: false);
@@ -96,10 +107,82 @@ class PublicationCover extends StatelessWidget {
     _ => null,
   };
 
-  Widget _fallback() => Assets.images.defaultBookCover.image(
-    fit: BoxFit.cover,
-    width: width,
-    height: height,
+  Widget _fallback() => Stack(
+    fit: StackFit.expand,
+    children: [
+      Assets.images.defaultBookCover.image(fit: BoxFit.cover),
+      // 使用统一画幅缩放题字，小缩略图与详情封面保持相同排版。
+      ExcludeSemantics(
+        child: FittedBox(
+          child: SizedBox(
+            width: 300,
+            height: 400,
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(30, 116, 30, 180),
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: SizedBox(
+                  width: 240,
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      RichText(
+                        text: TextSpan(
+                          text: publication.title.trim(),
+                          style: const TextStyle(
+                            fontFamily: 'serif',
+                            fontFamilyFallback: [
+                              'Songti SC',
+                              'Noto Serif CJK SC',
+                            ],
+                            fontSize: 28,
+                            height: 1.35,
+                            letterSpacing: 2,
+                            fontWeight: FontWeight.w600,
+                            color: Color(0xFF292D2B),
+                          ),
+                        ),
+                        textAlign: TextAlign.center,
+                        maxLines: 3,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                      if (publication.authors.any(
+                        (name) => name.trim().isNotEmpty,
+                      ))
+                        Padding(
+                          padding: const EdgeInsets.only(top: 12),
+                          child: RichText(
+                            text: TextSpan(
+                              text: publication.authors
+                                  .map((name) => name.trim())
+                                  .where((name) => name.isNotEmpty)
+                                  .join(' · '),
+                              style: const TextStyle(
+                                fontFamily: 'serif',
+                                fontFamilyFallback: [
+                                  'Songti SC',
+                                  'Noto Serif CJK SC',
+                                ],
+                                fontSize: 12,
+                                height: 1.5,
+                                letterSpacing: 1,
+                                color: Color(0xFF555B56),
+                              ),
+                            ),
+                            textAlign: TextAlign.center,
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    ],
   );
 }
 
