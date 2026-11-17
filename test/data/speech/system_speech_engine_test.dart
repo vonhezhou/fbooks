@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:io';
 
 import 'package:fbooks/data/speech/system_speech_engine.dart';
 import 'package:flutter/services.dart';
@@ -6,6 +7,15 @@ import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+  if (Platform.isLinux) {
+    test('Linux reports unavailable system speech', () async {
+      await expectLater(
+        SystemSpeechEngine().initialize(),
+        throwsA(isA<UnsupportedError>()),
+      );
+    });
+    return;
+  }
   const channel = MethodChannel('flutter_tts');
   final messenger =
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
