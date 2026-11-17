@@ -1,0 +1,275 @@
+import 'package:fbooks/app/providers.dart';
+import 'package:fbooks/domain/speech/speech_playback.dart';
+import 'package:fbooks/l10n/app_localizations.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+Future<void> showSpeechPlayer(BuildContext context, {SpeechQueueItem? start}) =>
+    showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      useSafeArea: true,
+      constraints: const BoxConstraints(maxWidth: 640),
+      builder: (_) => SpeechPlayer(start: start),
+    );
+
+class SpeechPlaybackHost extends ConsumerWidget {
+  const SpeechPlaybackHost({
+    super.key,
+    required this.child,
+    required this.onOpen,
+  });
+  final Widget child;
+  final VoidCallback onOpen;
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final value = ref.watch(speechPlaybackProvider).asData?.value;
+    final current = value?.current;
+    final l10n = AppLocalizations.of(context);
+    return Column(
+      children: [
+        Expanded(
+          child: LayoutBuilder(
+            builder: (context, constraints) => MediaQuery(
+              data: MediaQuery.of(context).copyWith(size: constraints.biggest),
+              child: child,
+            ),
+          ),
+        ),
+        if (current != null)
+          Material(
+            color: Theme.of(context).colorScheme.surfaceContainer,
+            child: SafeArea(
+              top: false,
+              child: SizedBox(
+                height: 52,
+                child: Row(
+                  children: [
+                    const SizedBox(width: 8),
+                    IconButton(
+                      tooltip: value!.running
+                          ? l10n.speechPause
+                          : l10n.speechPlay,
+                      icon: Icon(
+                        value.running ? Icons.pause : Icons.play_arrow,
+                      ),
+                      onPressed: () => value.running
+                          ? ref.read(speechControllerProvider).pause()
+                          : ref.read(speechControllerProvider).play(),
+                    ),
+                    Expanded(
+                      child: InkWell(
+                        onTap: onOpen,
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(vertical: 8),
+                          child: Text(
+                            '${speechStatus(context, value)} · ${current.title}',
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ),
+                      ),
+                    ),
+                    IconButton(
+                      tooltip: l10n.speechStop,
+                      icon: const Icon(Icons.close),
+                      onPressed: () =>
+                          ref.read(speechControllerProvider).stop(),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+      ],
+    );
+  }
+}
+
+String speechStatus(BuildContext context, SpeechPlayback value) {
+  final l10n = AppLocalizations.of(context);
+  return switch (value.status) {
+    SpeechPlaybackStatus.idle => l10n.speechTitle,
+    SpeechPlaybackStatus.loading => l10n.loading,
+    SpeechPlaybackStatus.playing => l10n.speechPlaying,
+    SpeechPlaybackStatus.paused => l10n.speechPaused,
+    SpeechPlaybackStatus.completed => l10n.speechCompleted,
+    SpeechPlaybackStatus.failed => l10n.speechFailed,
+  };
+}
+
+class SpeechPlayer extends ConsumerWidget {
+  const SpeechPlayer({super.key, this.start});
+  final SpeechQueueItem? start;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final controller = ref.watch(speechControllerProvider);
+    final state =
+        ref.watch(speechPlaybackProvider).asData?.value ?? controller.state;
+    final l10n = AppLocalizations.of(context);
+    return SizedBox(
+      height: MediaQuery.sizeOf(context).height * .8,
+      child: Material(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(20, 8, 8, 0),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      l10n.speechTitle,
+                      style: Theme.of(context).textTheme.titleLarge,
+                    ),
+                  ),
+                  IconButton(
+                    tooltip: l10n.close,
+                    onPressed: () => Navigator.pop(context),
+                    icon: const Icon(Icons.close),
+                  ),
+                ],
+              ),
+            ),
+            Expanded(
+              child: ListView(
+                padding: const EdgeInsets.all(20),
+                children: [
+                  if (start case final item?) ...[
+                    FilledButton.icon(
+                      onPressed: () => controller.add(item, play: true),
+                      icon: const Icon(Icons.record_voice_over),
+                      label: Text(l10n.speechFromHere),
+                    ),
+                    TextButton.icon(
+                      onPressed: () => controller.add(item),
+                      icon: const Icon(Icons.playlist_add),
+                      label: Text(l10n.speechAddQueue),
+                    ),
+                  ],
+                  Text(speechStatus(context, state)),
+                  if (state.error != null)
+                    Padding(
+                      padding: const EdgeInsets.only(top: 8),
+                      child: Text(
+                        '${l10n.speechErrorHint}\n${state.error}',
+                        key: const Key('speech-error'),
+                      ),
+                    ),
+                  if (state.current != null) ...[
+                    const SizedBox(height: 8),
+                    Text(
+                      state.current!.title,
+                      style: Theme.of(context).textTheme.titleMedium,
+                    ),
+                    if (state.passage.isNotEmpty)
+                      Padding(
+                        padding: const EdgeInsets.only(top: 8),
+                        child: Text(
+                          state.passage,
+                          key: const Key('speech-passage'),
+                        ),
+                      ),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        IconButton(
+                          tooltip: l10n.speechPrevious,
+                          onPressed: controller.previous,
+                          icon: const Icon(Icons.skip_previous),
+                        ),
+                        IconButton(
+                          tooltip: state.running
+                              ? l10n.speechPause
+                              : l10n.speechPlay,
+                          onPressed: state.running
+                              ? controller.pause
+                              : controller.play,
+                          icon: Icon(
+                            state.running
+                                ? Icons.pause_circle
+                                : Icons.play_circle,
+                          ),
+                          iconSize: 40,
+                        ),
+                        IconButton(
+                          tooltip: l10n.speechNext,
+                          onPressed: controller.next,
+                          icon: const Icon(Icons.skip_next),
+                        ),
+                        IconButton(
+                          tooltip: l10n.speechStop,
+                          onPressed: controller.stop,
+                          icon: const Icon(Icons.stop),
+                        ),
+                      ],
+                    ),
+                  ],
+                  SwitchListTile(
+                    contentPadding: EdgeInsets.zero,
+                    title: Text(l10n.speechFollow),
+                    value: controller.follow,
+                    onChanged: controller.setFollow,
+                  ),
+                  Text(l10n.speechRate),
+                  Slider(
+                    value: state.checkpoint.rate,
+                    min: .1,
+                    max: 1,
+                    divisions: 9,
+                    label: state.checkpoint.rate.toStringAsFixed(1),
+                    onChanged: (rate) => controller.configure(rate: rate),
+                  ),
+                  if (state.voices.isNotEmpty)
+                    DropdownButtonFormField<String>(
+                      key: ValueKey(state.checkpoint.voiceId),
+                      isExpanded: true,
+                      initialValue:
+                          state.voices.any(
+                            (v) => v.id == state.checkpoint.voiceId,
+                          )
+                          ? state.checkpoint.voiceId
+                          : null,
+                      decoration: InputDecoration(labelText: l10n.speechVoice),
+                      hint: Text(l10n.speechSystemVoice),
+                      items: [
+                        for (final voice in state.voices)
+                          DropdownMenuItem(
+                            value: voice.id,
+                            child: Text(
+                              '${voice.locale} · ${voice.name}',
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          ),
+                      ],
+                      onChanged: (id) {
+                        if (id != null) controller.configure(voiceId: id);
+                      },
+                    ),
+                  const SizedBox(height: 16),
+                  Text(
+                    l10n.speechQueue,
+                    style: Theme.of(context).textTheme.titleMedium,
+                  ),
+                  for (var i = 0; i < state.checkpoint.queue.length; i++)
+                    ListTile(
+                      contentPadding: EdgeInsets.zero,
+                      selected: i == state.checkpoint.index,
+                      leading: Icon(
+                        i == state.checkpoint.index
+                            ? Icons.volume_up
+                            : Icons.menu_book,
+                      ),
+                      title: Text(state.checkpoint.queue[i].title),
+                      onTap: () => controller.select(i),
+                    ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

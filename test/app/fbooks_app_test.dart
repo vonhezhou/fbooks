@@ -1,4 +1,9 @@
 import 'package:fbooks/application/library/publication_url_importer.dart';
+import 'package:fbooks/application/speech/speech_controller.dart';
+import 'package:fbooks/features/speech/presentation/speech_player.dart';
+
+import '../application/speech/speech_controller_test.dart' as speech_support;
+
 import 'package:fbooks/features/library/presentation/url_import_dialog.dart';
 
 import 'dart:async';
@@ -34,6 +39,56 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
+  testWidgets('global speech controls have an overlay and open the player', (
+    tester,
+  ) async {
+    SharedPreferences.setMockInitialValues({});
+    await _setWindowSize(tester, const Size(1280, 820));
+    final controller = SpeechController(
+      engine: speech_support.SpeechTestEngine(),
+      repository: speech_support.SpeechTestStore(),
+      publications: speech_support.SpeechTestPublications(),
+      sessions: speech_support.SpeechTestSessions(),
+    );
+    await controller.initialize();
+    await controller.add(speech_support.book('one'));
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          speechControllerProvider.overrideWithValue(controller),
+          publicationRepositoryProvider.overrideWithValue(
+            _EmptyPublicationRepository(),
+          ),
+          bookCollectionRepositoryProvider.overrideWithValue(
+            _EmptyBookCollectionRepository(),
+          ),
+          librarySourcesProvider.overrideWith((ref) async => []),
+          appSettingsRepositoryProvider.overrideWithValue(
+            _FixedAppSettingsRepository(
+              const AppSettings(
+                locale: Locale('en'),
+                themeMode: ThemeMode.dark,
+              ),
+            ),
+          ),
+        ],
+        child: const FbooksApp(),
+      ),
+    );
+    await tester.pumpAndSettle();
+    final mouse = await tester.createGesture(kind: PointerDeviceKind.mouse);
+    await mouse.addPointer(location: Offset.zero);
+    await mouse.moveTo(tester.getCenter(find.byTooltip('Resume')));
+    await tester.pump(const Duration(seconds: 1));
+    expect(tester.takeException(), isNull);
+    await mouse.removePointer();
+    await tester.tap(find.text('Paused · one'));
+    await tester.pumpAndSettle();
+    expect(find.byType(SpeechPlayer), findsOneWidget);
+    expect(tester.takeException(), isNull);
+    await tester.pumpWidget(const SizedBox());
+    await controller.close();
+  });
   testWidgets('library and source URL actions use the import dialog', (
     tester,
   ) async {

@@ -76,8 +76,8 @@ presentation -> application -> domain <- data
 - OPDS 凭据使用安全存储，禁止写入 Drift/SQLite。
 - 调整数据库 schema 时，必须先实现并测试显式 Drift migration，再提高 schema
   version；不得以清库等破坏性方式迁移用户书库。
-- AI 与 TTS 尚未进入当前里程碑。除非需求明确要求，不引入相关依赖或入口；未来接入
-  必须能通过稳定 locator 追溯内容来源。
+- AI 尚未进入当前里程碑。除非需求明确要求，不引入相关依赖或入口。系统离线 TTS
+  已按阅读清单接入，朗读和未来 AI 必须通过稳定 locator 追溯内容来源。
 
 ## 实现约定
 

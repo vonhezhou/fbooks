@@ -1,8 +1,8 @@
 # Fbooks
 
 Fbooks is a local-first reader for comics and ebooks. It is designed around
-local libraries and OPDS catalogs, with contextual AI questions and background
-TTS reserved as later extensions.
+local libraries and OPDS catalogs, system offline read-aloud playback, and
+contextual AI questions reserved as a later extension.
 
 ## Status
 
@@ -39,7 +39,7 @@ This repository is a clean implementation with a working first reading slice:
 - read Mansou chapters online or create server downloads and import CBZ/EPUB
   exports for offline reading, retaining chapter identities when available.
 
-CBR, CBT, and CB7 remain deferred. AI and TTS are planned for later milestones.
+CBR, CBT, and CB7 remain deferred. Contextual AI is planned for a later milestone.
 Sources also connects to Mansou servers using an optional Bearer API Token
 stored in secure storage. Open Completed downloads to import comic CBZ files or
 novel EPUB/TXT files, then open the imported book from its details or the library.

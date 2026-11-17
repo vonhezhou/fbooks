@@ -1,4 +1,10 @@
 import 'package:flutter/services.dart';
+import 'package:fbooks/application/speech/speech_controller.dart';
+import 'package:fbooks/domain/speech/speech_playback.dart';
+
+import '../../../application/speech/speech_controller_test.dart'
+    as speech_support;
+
 import 'package:fbooks/features/reader/presentation/reader_assistance.dart';
 import 'package:fbooks/domain/reading/flow_reading_direction.dart';
 import 'package:fbooks/data/reader/flow_html_content.dart';
@@ -63,6 +69,48 @@ import 'package:flutter_test/flutter_test.dart';
 import '../../../support/reader_settings_expectations.dart';
 
 void main() {
+  for (final follow in [true, false]) {
+    testWidgets('speech passage highlight and chapter following $follow', (
+      tester,
+    ) async {
+      const document = FlowDocument(
+        publicationId: _publicationId,
+        chapters: speech_support.chapters,
+      );
+      final engine = speech_support.SpeechTestEngine();
+      final controller = SpeechController(
+        engine: engine,
+        repository: speech_support.SpeechTestStore(),
+        publications: speech_support.SpeechTestPublications(),
+        sessions: speech_support.SpeechTestSessions(),
+      );
+      await controller.initialize();
+      controller.setFollow(follow);
+      await tester.pumpWidget(
+        _readerApp(document, speechController: controller),
+      );
+      await tester.pumpAndSettle();
+      await controller.add(speech_support.book(_publicationId), play: true);
+      await tester.pumpAndSettle();
+      engine.finish();
+      await tester.pumpAndSettle();
+      engine.finish();
+      await tester.pumpAndSettle();
+      final current = tester
+          .widgetList<FlowChapterRenderer>(find.byType(FlowChapterRenderer))
+          .where((view) => !view.previewOnly)
+          .single;
+      expect(current.chapter.index, follow ? 2 : 0);
+      expect(
+        current.annotations.any((item) => item.id == 'speech-passage'),
+        isTrue,
+      );
+      expect(controller.state.status, SpeechPlaybackStatus.playing);
+      expect(tester.takeException(), isNull);
+      await tester.pumpWidget(const SizedBox());
+      await controller.close();
+    });
+  }
   testWidgets('RTL keyboard and side taps retain logical page numbers', (
     tester,
   ) async {
@@ -2452,8 +2500,11 @@ Widget _readerApp(
   FlowReadingSessionFactory? sessionFactory,
   ReadingAnnotationRepository? annotationRepository,
   TextReadingOverrideRepository? overrideRepository,
+  SpeechController? speechController,
 }) => ProviderScope(
   overrides: [
+    if (speechController != null)
+      speechControllerProvider.overrideWithValue(speechController),
     readingStatisticsRepositoryProvider.overrideWith((ref) {
       final repository = MemoryReadingStatistics();
       ref.onDispose(repository.close);

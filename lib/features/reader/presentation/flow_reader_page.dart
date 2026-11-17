@@ -1,3 +1,5 @@
+import 'package:fbooks/features/speech/presentation/speech_player.dart';
+import 'package:fbooks/domain/speech/speech_playback.dart';
 import 'package:fbooks/features/reader/presentation/flow_layout_notice.dart';
 import 'package:fbooks/domain/reading/flow_reading_direction.dart';
 import 'package:fbooks/application/reader/flow_reading_direction.dart';
@@ -257,6 +259,9 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager>
   final _pagination = ValueNotifier<FlowPagination?>(null);
   final _loadedChapters = <int, FlowChapter>{};
   final _chapterSnapshots = <int, FlowPageSnapshotController>{};
+  List<ReadingAnnotation>? _speechBaseAnnotations;
+  TextOffsetLocator? _speechLocator;
+  List<ReadingAnnotation> _speechAnnotations = const [];
 
   static final _sessionPageIndexes = Expando<Map<Object, FlowPageIndex>>();
   late final Map<Object, FlowPageIndex> _pageIndexes;
@@ -465,6 +470,34 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager>
             .asData
             ?.value ??
         const <ReadingAnnotation>[];
+    final speech = ref.watch(speechPlaybackProvider).asData?.value;
+    ref.listen(speechPlaybackProvider, (previous, next) {
+      final value = next.asData?.value;
+      final old = previous?.asData?.value.current?.locator.textRange;
+      final current = value?.current;
+      final range = current?.locator.textRange;
+      if (value?.status == SpeechPlaybackStatus.playing &&
+          current?.publicationId == widget.publicationId &&
+          range != null &&
+          (previous?.asData?.value.status != SpeechPlaybackStatus.playing ||
+              old?.chapterKey != range.chapterKey ||
+              old?.start != range.start ||
+              old?.revision != range.revision) &&
+          ref.read(speechControllerProvider).follow &&
+          ReaderPaneScope.isActive(context)) {
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (mounted &&
+              ReaderPaneScope.isActive(context) &&
+              identical(
+                ref.read(speechControllerProvider).state.current?.locator,
+                current!.locator,
+              )) {
+            _goToTextLocator(current.locator, showControls: false);
+          }
+        });
+      }
+    });
+    final visibleAnnotations = _withSpeechAnnotation(annotations, speech);
     final chapterCount = widget.session.document.chapters.length;
     final chapterLabel = l10n.chapterProgress(
       _currentChapter + 1,
@@ -498,6 +531,21 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager>
         appearance: widget.preferences.appearance,
         onShowSettings: widget.onShowSettings,
         readingActions: [
+          ReaderToolbarAction(
+            label: l10n.speechTitle,
+            icon: Icons.record_voice_over,
+            onPressed: () => showSpeechPlayer(
+              context,
+              start: SpeechQueueItem(
+                publicationId: widget.publicationId,
+                title: widget.title,
+                locator:
+                    _bookmarkPosition ??
+                    _chapterPositions[_currentChapter] ??
+                    TextOffsetLocator(chapterIndex: _currentChapter, offset: 0),
+              ),
+            ),
+          ),
           ReaderToolbarAction(
             label: l10n.annotations,
             icon: Icons.edit_note,
@@ -582,9 +630,43 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager>
             : null,
         child: !_hasRestoredPosition && progress.isLoading
             ? const Center(child: CircularProgressIndicator())
-            : _buildReader(context, chapterCount, annotations),
+            : _buildReader(context, chapterCount, visibleAnnotations),
       ),
     );
+  }
+
+  List<ReadingAnnotation> _withSpeechAnnotation(
+    List<ReadingAnnotation> annotations,
+    SpeechPlayback? speech,
+  ) {
+    final current = speech?.current;
+    final range = current?.locator.textRange;
+    if (current?.publicationId != widget.publicationId ||
+        speech?.status != SpeechPlaybackStatus.playing ||
+        range == null ||
+        range.start == range.end) {
+      return annotations;
+    }
+    // 相同段落复用列表，避免普通重建使已准备的翻页快照失效。
+    if (!identical(_speechBaseAnnotations, annotations) ||
+        !identical(_speechLocator, current!.locator)) {
+      _speechBaseAnnotations = annotations;
+      _speechLocator = current!.locator;
+      _speechAnnotations = [
+        ...annotations,
+        ReadingAnnotation(
+          id: 'speech-passage',
+          publicationId: widget.publicationId,
+          locator: current.locator,
+          quote: speech!.passage,
+          color: AnnotationColor.blue,
+          note: '',
+          createdAt: DateTime(2000),
+          updatedAt: DateTime(2000),
+        ),
+      ];
+    }
+    return _speechAnnotations;
   }
 
   Widget _buildReader(
@@ -892,7 +974,7 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager>
 
   void _goToSearchHit(BookSearchHit hit) => _goToTextLocator(hit.locator);
 
-  void _goToTextLocator(ReadingLocator position) {
+  void _goToTextLocator(ReadingLocator position, {bool showControls = true}) {
     _linkRequest++;
     if (position is! TextOffsetLocator) return;
     final chapters = widget.session.document.chapters;
@@ -919,7 +1001,7 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager>
       _chapterPositions[index] = locator;
       _currentChapter = index;
       _pagination.value = null;
-      _controlsVisible = true;
+      if (showControls) _controlsVisible = true;
     });
   }
 

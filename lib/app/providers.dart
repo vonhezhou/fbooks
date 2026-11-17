@@ -1,3 +1,9 @@
+import 'package:fbooks/application/speech/speech_controller.dart';
+import 'package:fbooks/domain/speech/speech_playback.dart';
+import 'package:fbooks/data/speech/shared_preferences_speech_repository.dart';
+import 'package:fbooks/data/speech/system_speech_engine.dart';
+import 'package:fbooks/data/speech/system_speech_media.dart';
+
 import 'dart:async';
 
 import 'dart:io';
@@ -854,3 +860,27 @@ final effectivePdfReadingPreferencesProvider =
       final values = await Future.wait<PdfReadingPreferences?>([global, book]);
       return values[1] ?? values[0]!;
     });
+final speechEngineProvider = Provider<SpeechEngine>(
+  (ref) => SystemSpeechEngine(),
+);
+final speechPlaybackRepositoryProvider = Provider<SpeechPlaybackRepository>(
+  (ref) => SharedPreferencesSpeechRepository(),
+);
+final speechMediaProvider = Provider<SpeechMedia>((ref) => SystemSpeechMedia());
+final speechControllerProvider = Provider<SpeechController>((ref) {
+  final controller = SpeechController(
+    engine: ref.watch(speechEngineProvider),
+    repository: ref.watch(speechPlaybackRepositoryProvider),
+    media: ref.watch(speechMediaProvider),
+    publications: ref.watch(publicationRepositoryProvider),
+    sessions: ref.watch(flowReadingSessionFactoryProvider),
+  );
+  ref.onDispose(() => unawaited(controller.close()));
+  return controller;
+});
+final speechPlaybackProvider = StreamProvider<SpeechPlayback>((ref) async* {
+  final controller = ref.watch(speechControllerProvider);
+  await controller.initialize();
+  yield controller.state;
+  yield* controller.changes;
+});

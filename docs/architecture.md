@@ -12,9 +12,8 @@ presentation -> application -> domain <- data / infrastructure
 
 - `domain` contains stable concepts and repository ports. It must not import
   Flutter, Drift, HTTP, file-system, or TTS/AI SDK types.
-- `application` coordinates import, download, and format-specific reading
-  progress through domain ports. Playback and contextual questions are later
-  extensions.
+- `application` coordinates import, download, format-specific reading progress,
+  and speech playback through domain ports. Contextual questions remain a later extension.
 - `data` and `infrastructure` will implement those ports for SQLite, local
   files, OPDS, TTS, and AI providers.
 - `features/*/presentation` contains widgets and feature-local state only.
@@ -25,8 +24,8 @@ presentation -> application -> domain <- data / infrastructure
   is never used as an EPUB position.
 - The readable asset and the metadata record have independent lifecycles, so
   import and delete workflows can recover from partial failures.
-- Future AI answers and TTS will consume extracted content with an originating
-  locator, allowing the app to cite and resume at the referenced passage.
+- Speech playback consumes extracted content with an originating locator.
+  Future AI answers will use the same boundary for citations and passage jumps.
 - Database schema changes require an explicit migration before the schema
   version changes; an unimplemented migration fails loudly instead of risking
   the user's library data.
@@ -53,6 +52,30 @@ presentation -> application -> domain <- data / infrastructure
 - 初次恢复等待本轮进度读取完成，刷新期间携带的旧缓存不得锁定恢复位置。
   文字分页锚点跳过上一段尾部空白，确保字符恢复仍落在当前页。PDF 导航完成
   后以最新请求目标页打破相同可见面积的平局，过期导航结果不提交位置。
+
+## 后台系统朗读
+
+- 文字阅读工具栏从当前位置建立朗读队列，共用 TXT、EPUB、MOBI、FB2、Markdown
+  与受限 HTML 的 `FlowReadingSession`。漫画和 PDF 暂无该入口。系统语音和持久化
+  经 `SpeechEngine`、`SpeechPlaybackRepository` 装配，媒体控制经 `SpeechMedia` 装配。
+- `speechPassages` 保留原文空白，在句末、换行和约 280 个 UTF-16 单元处分段，
+  长度边界避开代理对。每段使用 `FlowTextIndex` 的章节身份、修订和规范范围。
+  从光标所在段开始，暂停和进程恢复重播当前段，已完成段落保存结束光标。
+- 队列、当前书、文字范围、离线语音身份和语速写入单个 `speech-playback.v1` JSON。
+  写入串行执行，当前段保存成功后才朗读。重启恢复为暂停，书籍缺失、正文修订、
+  离线语音消失和持久化失败均保留队列，用户可修复后重试或从阅读页重新开始。
+  该键属于设备播放状态，当前 ZIP 备份范围沿用既有白名单。
+- 播放会话独立于阅读页，按需加载搜索正文或当前章，结束后关闭会话。传输命令
+  使用代次取消，迟到的章节和语音结果不推进新队列。系统停止等待原生取消信号，
+  三秒内未确认时显示失败并保留当前段，避免旧回调接管下一次朗读。
+- `flutter_tts` 使用已安装的系统语音，Android 排除声明需要网络的语音。Android、
+  iOS、macOS 接入 `audio_service` 的播放、暂停、前后段与结束控制，Windows 提供
+  应用内控制，Linux 显示系统朗读不可用。Android/iOS 使用语音音频焦点，来电、
+  其他音频中断和耳机拔出后暂停，用户主动继续。Android 暂停期间保留前台服务，
+  点击结束释放服务。iOS 开启后台音频模式，插件通过 CocoaPods 与既有 SPM 共存。
+- 全局播放条支持离开阅读页后的续播和结束。正文复用范围投影绘制临时蓝色高亮，
+  同一段复用批注列表以保留翻页快照。可关闭自动跟随，双书模式仅定位当前操作
+  窗格。自动朗读和定位不注入用户活动，阅读统计沿用已确认的闲置规则。
 
 ## 阅读书签
 

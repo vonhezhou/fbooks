@@ -1777,4 +1777,58 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String get readerFixedAndVerticalLayoutNotice =>
       '本章声明固定版式和竖排。当前按可重排横排显示，图文位置与列序可能改变。';
+
+  @override
+  String get speechTitle => '朗读';
+
+  @override
+  String get speechPause => '暂停朗读';
+
+  @override
+  String get speechPlay => '继续朗读';
+
+  @override
+  String get speechStop => '结束播放并清空队列';
+
+  @override
+  String get speechPlaying => '正在朗读';
+
+  @override
+  String get speechPaused => '朗读已暂停';
+
+  @override
+  String get speechCompleted => '朗读已结束';
+
+  @override
+  String get speechFailed => '朗读失败';
+
+  @override
+  String get speechFromHere => '从当前位置朗读';
+
+  @override
+  String get speechAddQueue => '加入朗读队列';
+
+  @override
+  String get speechErrorHint => '请检查已安装的离线语音和书籍文件后重试。';
+
+  @override
+  String get speechPrevious => '上一段';
+
+  @override
+  String get speechNext => '下一段';
+
+  @override
+  String get speechFollow => '跟随朗读段落';
+
+  @override
+  String get speechRate => '语速';
+
+  @override
+  String get speechVoice => '离线语音';
+
+  @override
+  String get speechSystemVoice => '系统语言语音';
+
+  @override
+  String get speechQueue => '播放队列';
 }

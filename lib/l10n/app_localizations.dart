@@ -3373,6 +3373,114 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This chapter declares fixed layout and vertical writing. It is displayed as horizontal reflowable content, so text, image positions, and column order may change.'**
   String get readerFixedAndVerticalLayoutNotice;
+
+  /// No description provided for @speechTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Read aloud'**
+  String get speechTitle;
+
+  /// No description provided for @speechPause.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause'**
+  String get speechPause;
+
+  /// No description provided for @speechPlay.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume'**
+  String get speechPlay;
+
+  /// No description provided for @speechStop.
+  ///
+  /// In en, this message translates to:
+  /// **'End playback and clear queue'**
+  String get speechStop;
+
+  /// No description provided for @speechPlaying.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading aloud'**
+  String get speechPlaying;
+
+  /// No description provided for @speechPaused.
+  ///
+  /// In en, this message translates to:
+  /// **'Paused'**
+  String get speechPaused;
+
+  /// No description provided for @speechCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Playback finished'**
+  String get speechCompleted;
+
+  /// No description provided for @speechFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Playback failed'**
+  String get speechFailed;
+
+  /// No description provided for @speechFromHere.
+  ///
+  /// In en, this message translates to:
+  /// **'Read from current position'**
+  String get speechFromHere;
+
+  /// No description provided for @speechAddQueue.
+  ///
+  /// In en, this message translates to:
+  /// **'Add book to queue'**
+  String get speechAddQueue;
+
+  /// No description provided for @speechErrorHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Check installed offline voices and book files, then retry.'**
+  String get speechErrorHint;
+
+  /// No description provided for @speechPrevious.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous passage'**
+  String get speechPrevious;
+
+  /// No description provided for @speechNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next passage'**
+  String get speechNext;
+
+  /// No description provided for @speechFollow.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow the spoken passage'**
+  String get speechFollow;
+
+  /// No description provided for @speechRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Speech rate'**
+  String get speechRate;
+
+  /// No description provided for @speechVoice.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline voice'**
+  String get speechVoice;
+
+  /// No description provided for @speechSystemVoice.
+  ///
+  /// In en, this message translates to:
+  /// **'System language voice'**
+  String get speechSystemVoice;
+
+  /// No description provided for @speechQueue.
+  ///
+  /// In en, this message translates to:
+  /// **'Playback queue'**
+  String get speechQueue;
 }
 
 class _AppLocalizationsDelegate

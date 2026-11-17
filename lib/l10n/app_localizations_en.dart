@@ -1856,4 +1856,59 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get readerFixedAndVerticalLayoutNotice =>
       'This chapter declares fixed layout and vertical writing. It is displayed as horizontal reflowable content, so text, image positions, and column order may change.';
+
+  @override
+  String get speechTitle => 'Read aloud';
+
+  @override
+  String get speechPause => 'Pause';
+
+  @override
+  String get speechPlay => 'Resume';
+
+  @override
+  String get speechStop => 'End playback and clear queue';
+
+  @override
+  String get speechPlaying => 'Reading aloud';
+
+  @override
+  String get speechPaused => 'Paused';
+
+  @override
+  String get speechCompleted => 'Playback finished';
+
+  @override
+  String get speechFailed => 'Playback failed';
+
+  @override
+  String get speechFromHere => 'Read from current position';
+
+  @override
+  String get speechAddQueue => 'Add book to queue';
+
+  @override
+  String get speechErrorHint =>
+      'Check installed offline voices and book files, then retry.';
+
+  @override
+  String get speechPrevious => 'Previous passage';
+
+  @override
+  String get speechNext => 'Next passage';
+
+  @override
+  String get speechFollow => 'Follow the spoken passage';
+
+  @override
+  String get speechRate => 'Speech rate';
+
+  @override
+  String get speechVoice => 'Offline voice';
+
+  @override
+  String get speechSystemVoice => 'System language voice';
+
+  @override
+  String get speechQueue => 'Playback queue';
 }

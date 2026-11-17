@@ -467,9 +467,27 @@ complete.
 
 ### Background TTS
 
-- [ ] Playback queue and durable playback state.
-- [ ] Platform background audio integration and media controls.
-- [ ] Sentence/passage locator mapping so playback and reading remain synced.
+- [x] System offline speech for the shared flow reader, with a persistent book
+  queue, passage cursor, installed voice and rate. Restart restores paused state.
+  Commands cancel stale work, writes are serialized, and content revisions,
+  missing books/voices and storage errors retain a retryable queue.
+- [x] Android/iOS/macOS background media controls and mobile audio focus.
+  Calls, audio interruptions and headphone removal pause playback until an
+  explicit resume. Windows has in-app controls; Linux reports speech unavailable.
+- [x] Sentence/passage mapping uses canonical `TextRange` identities and
+  temporary blue highlighting. Optional following targets the active pane only.
+  Automatic playback retains the existing reading-statistics idle policy.
+- [x] 2026-11-17 macOS acceptance covered actual TXT, EPUB and HTML speech,
+  pause/resume, media callback dispatch, chapter and book advancement, completion,
+  three window sizes and new-process paused-position recovery. A malformed
+  generated EPUB retained its queue, then resumed after the normal Repair use
+  case. Source sample removal preserved managed playback. The dark library,
+  left window controls, 40 books and the existing PDF were checked.
+  Analysis and all 1049 tests passed. macOS Release, Android Debug and unsigned
+  iOS Debug builds passed.
+- [ ] Physical Android/iOS lock-screen, headset, call and long-background
+  acceptance remains pending. macOS media callbacks used plugin-channel
+  injection. Windows/Linux runtime acceptance remains pending.
 
 ### Contextual AI questions
 

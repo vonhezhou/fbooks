@@ -1,3 +1,4 @@
+import 'package:fbooks/features/speech/presentation/speech_player.dart';
 import 'package:fbooks/app/providers.dart';
 import 'package:fbooks/features/library/presentation/system_file_open_host.dart';
 import 'package:fbooks/app/theme.dart';
@@ -8,11 +9,18 @@ import 'package:fbooks/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-class FbooksApp extends ConsumerWidget {
+class FbooksApp extends ConsumerStatefulWidget {
   const FbooksApp({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<FbooksApp> createState() => _FbooksAppState();
+}
+
+class _FbooksAppState extends ConsumerState<FbooksApp> {
+  final _navigator = GlobalKey<NavigatorState>();
+
+  @override
+  Widget build(BuildContext context) {
     ref.listen(appSettingsProvider, (_, next) {
       final settings = next.asData?.value;
       if (settings != null) {
@@ -24,12 +32,19 @@ class FbooksApp extends ConsumerWidget {
         ThemeMode.system;
     final locale = ref.watch(appSettingsProvider).asData?.value.locale;
     return MaterialApp(
+      navigatorKey: _navigator,
       onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
       debugShowCheckedModeBanner: false,
       theme: buildFbooksTheme(Brightness.light),
       darkTheme: buildFbooksTheme(Brightness.dark),
       themeMode: themeMode,
       locale: locale,
+      builder: (context, child) => Overlay.wrap(
+        child: SpeechPlaybackHost(
+          onOpen: () => showSpeechPlayer(_navigator.currentContext!),
+          child: child!,
+        ),
+      ),
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
       home: const SystemFileOpenHost(child: LibraryLandingPage()),
