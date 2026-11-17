@@ -1,3 +1,7 @@
+import '../../../support/memory_reader_hardware_keys.dart';
+
+import 'package:fbooks/domain/reading/reader_hardware_keys.dart';
+
 import 'dart:async';
 
 import 'package:fbooks/app/providers.dart';
@@ -30,12 +34,14 @@ class AssistanceRepository implements ReaderAssistancePreferencesRepository {
 }
 
 void main() {
+  late MemoryReaderHardwareKeys hardware;
   late AssistanceRepository repository;
   int previous = 0;
   int next = 0;
   double distance = 0;
   ReaderScrollResult result = ReaderScrollResult.moved;
   setUp(() {
+    hardware = MemoryReaderHardwareKeys();
     repository = AssistanceRepository();
     previous = 0;
     next = 0;
@@ -54,6 +60,7 @@ void main() {
       ProviderScope(
         overrides: [
           readerAssistanceRepositoryProvider.overrideWithValue(repository),
+          readerHardwareKeysProvider.overrideWithValue(hardware),
         ],
         child: MaterialApp(
           localizationsDelegates: AppLocalizations.localizationsDelegates,
@@ -98,6 +105,44 @@ void main() {
     await tester.pump(const Duration(milliseconds: 400));
     await tester.pump(const Duration(milliseconds: 100));
   }
+
+  testWidgets(
+    'volume keys are opt-in, release for panels and editing, and resume on return',
+    (tester) async {
+      await pump(tester);
+      hardware.press(ReaderVolumeKey.down);
+      expect(next, 0);
+      await open(tester);
+      final setting = find.byKey(const Key('reader-volume-keys'));
+      await tester.ensureVisible(setting);
+      await tester.tap(setting);
+      await tester.pumpAndSettle();
+      expect(repository.value.volumeKeys, true);
+      expect(hardware.handlers, isEmpty);
+      Navigator.of(tester.element(setting)).pop();
+      await tester.pumpAndSettle();
+      hardware.press(ReaderVolumeKey.down);
+      hardware.press(ReaderVolumeKey.up);
+      expect(next, 1);
+      expect(previous, 1);
+      await tester.tap(find.byKey(const Key('input')));
+      await tester.pumpAndSettle();
+      expect(hardware.handlers, isEmpty);
+      tester.binding.focusManager.primaryFocus!.unfocus();
+      await tester.pumpAndSettle();
+      expect(hardware.handlers, hasLength(1));
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+      await tester.pump();
+      expect(hardware.handlers, isEmpty);
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+      await tester.pumpAndSettle();
+      hardware.press(ReaderVolumeKey.down);
+      expect(next, 2);
+      await tester.pumpWidget(const SizedBox());
+      await tester.pump();
+      expect(hardware.handlers, isEmpty);
+    },
+  );
 
   testWidgets('default navigation honors RTL and text editing owns its keys', (
     tester,

@@ -1725,6 +1725,17 @@ class AppLocalizationsEn extends AppLocalizations {
   String get readerInputBindings => 'Reading keys';
 
   @override
+  String get readerVolumeKeys => 'Volume keys to turn pages';
+
+  @override
+  String get readerVolumeKeysHint =>
+      'Volume up goes back, volume down goes forward. One page per press.';
+
+  @override
+  String get readerVolumeKeysFailed =>
+      'Unable to configure volume keys. Turn this setting off and on to retry.';
+
+  @override
   String get readerInputHint =>
       'Select an action and press a key or chord. Text fields and panels retain their own keys. Some device keys are handled by the operating system.';
 

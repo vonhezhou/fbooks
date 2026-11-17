@@ -1,3 +1,5 @@
+import 'package:fbooks/domain/reading/reader_hardware_keys.dart';
+import 'package:fbooks/data/reader/platform_reader_hardware_keys.dart';
 import 'package:fbooks/application/speech/speech_controller.dart';
 import 'package:fbooks/application/library/wifi_transfer.dart';
 import 'package:fbooks/data/import/local_wifi_transfer.dart';
@@ -791,6 +793,12 @@ final pendingBackupRestoresProvider = StreamProvider<int>(
       .watch()
       .map((rows) => rows.length),
 );
+
+final readerHardwareKeysProvider = Provider<ReaderHardwareKeys>((ref) {
+  final input = PlatformReaderHardwareKeys();
+  ref.onDispose(() => unawaited(input.dispose()));
+  return input;
+});
 
 final readerAssistanceRepositoryProvider =
     Provider<ReaderAssistancePreferencesRepository>(

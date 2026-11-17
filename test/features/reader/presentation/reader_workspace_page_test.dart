@@ -1,3 +1,9 @@
+import 'package:fbooks/domain/reading/reader_hardware_keys.dart';
+import 'package:fbooks/domain/reading/reader_assistance_preferences.dart';
+import 'package:fbooks/data/preferences/shared_preferences_reader_assistance_repository.dart';
+
+import '../../../support/memory_reader_hardware_keys.dart';
+
 import 'package:fbooks/app/providers.dart';
 import 'package:fbooks/application/reader/flow_text_index.dart';
 import 'package:fbooks/domain/reading/reading_locator.dart';
@@ -124,6 +130,7 @@ void main() {
     WidgetTester tester, {
     Size size = const Size(1280, 820),
     Widget? home,
+    MemoryReaderHardwareKeys? hardware,
   }) async {
     tester.view.physicalSize = size;
     tester.view.devicePixelRatio = 1;
@@ -132,6 +139,8 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
+          if (hardware != null)
+            readerHardwareKeysProvider.overrideWithValue(hardware),
           libraryPublicationsProvider.overrideWith(
             (ref) => libraryError
                 ? Stream<List<Publication>>.error(StateError('library'))
@@ -210,6 +219,39 @@ void main() {
     await tester.tap(find.byKey(ValueKey('reader-companion-$to')));
     await tester.pumpAndSettle();
   }
+
+  testWidgets(
+    'volume keys follow the active pane and release after leaving the workspace',
+    (tester) async {
+      final preferences = await SharedPreferences.getInstance();
+      await preferences.setString(
+        readerAssistanceKey,
+        encodeReaderAssistance(
+          const ReaderAssistancePreferences(volumeKeys: true),
+        ),
+      );
+      final hardware = MemoryReaderHardwareKeys();
+      await pump(tester, hardware: hardware);
+      await pair(tester);
+      expect(hardware.handlers, hasLength(1));
+      final left = navigation(tester, first.id).currentPage;
+      final right = navigation(tester, second.id).currentPage;
+      hardware.press(ReaderVolumeKey.down);
+      await tester.pumpAndSettle();
+      expect(navigation(tester, first.id).currentPage, left);
+      expect(navigation(tester, second.id).currentPage, right + 1);
+      await tester.tap(find.byKey(const ValueKey('reader-select-first')));
+      await tester.pumpAndSettle();
+      expect(hardware.handlers, hasLength(1));
+      hardware.press(ReaderVolumeKey.down);
+      await tester.pumpAndSettle();
+      expect(navigation(tester, first.id).currentPage, left + 1);
+      expect(navigation(tester, second.id).currentPage, right + 1);
+      await tester.pumpWidget(const SizedBox());
+      await tester.pump();
+      expect(hardware.handlers, isEmpty);
+    },
+  );
 
   testWidgets(
     'opt-in linked navigation follows both directions and stops when disabled',

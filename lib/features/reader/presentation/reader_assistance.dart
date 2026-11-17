@@ -1,3 +1,6 @@
+import 'package:fbooks/domain/reading/reader_hardware_keys.dart';
+import 'package:logging/logging.dart';
+
 import 'dart:async';
 
 import 'package:fbooks/features/reader/presentation/reader_pane_scope.dart';
@@ -90,6 +93,7 @@ class ReaderAssistance extends ConsumerStatefulWidget {
     this.layoutIdentity,
     this.onResetZoom,
     this.controlsVisible = false,
+    this.canNavigate = true,
     this.publicationId,
   });
   final Widget child;
@@ -100,6 +104,7 @@ class ReaderAssistance extends ConsumerStatefulWidget {
   final Object? layoutIdentity;
   final VoidCallback? onResetZoom;
   final bool controlsVisible;
+  final bool canNavigate;
   final String? publicationId;
 
   static ReaderAssistanceState? of(BuildContext context) =>
@@ -110,6 +115,10 @@ class ReaderAssistance extends ConsumerStatefulWidget {
 
 class ReaderAssistanceState extends ConsumerState<ReaderAssistance>
     with SingleTickerProviderStateMixin, WidgetsBindingObserver {
+  late final ReaderHardwareKeys _hardware;
+  ModalRoute<dynamic>? _readerRoute;
+  bool _hardwareSyncScheduled = false;
+  bool _hardwareErrorShown = false;
   late final Ticker _ticker;
   final _focusNode = FocusNode();
   Duration? _lastTick;
@@ -129,7 +138,9 @@ class ReaderAssistanceState extends ConsumerState<ReaderAssistance>
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+    _hardware = ref.read(readerHardwareKeysProvider);
     _ticker = createTicker(_tick);
+    FocusManager.instance.addListener(_scheduleHardwareSync);
     FocusManager.instance.addEarlyKeyEventHandler(_earlyKey);
   }
 
@@ -137,6 +148,16 @@ class ReaderAssistanceState extends ConsumerState<ReaderAssistance>
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
     FocusManager.instance.removeEarlyKeyEventHandler(_earlyKey);
+    FocusManager.instance.removeListener(_scheduleHardwareSync);
+    unawaited(
+      _hardware.setVolumeKeyHandler(this, null).catchError((
+        Object error,
+        StackTrace stack,
+      ) {
+        Logger('ReaderAssistance')
+            .warning('Unable to release volume keys', error.runtimeType, stack);
+      }),
+    );
     _focusNode.dispose();
     _ticker.dispose();
     super.dispose();
@@ -146,6 +167,8 @@ class ReaderAssistanceState extends ConsumerState<ReaderAssistance>
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
+    _readerRoute = ModalRoute.of(context);
+    _scheduleHardwareSync();
     final size = MediaQuery.sizeOf(context);
     if (_viewportSize != null && _viewportSize != size) pause();
     _viewportSize = size;
@@ -164,6 +187,67 @@ class ReaderAssistanceState extends ConsumerState<ReaderAssistance>
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state != AppLifecycleState.resumed) pause();
+    _syncHardware();
+  }
+
+  bool get _volumeKeysEligible =>
+      mounted &&
+      _hardware.supportsVolumeKeys &&
+      loaded &&
+      preferences.volumeKeys &&
+      widget.canNavigate &&
+      ReaderPaneScope.isActive(context) &&
+      _readerRoute?.isCurrent != false &&
+      !_editing &&
+      (WidgetsBinding.instance.lifecycleState == null ||
+          WidgetsBinding.instance.lifecycleState == AppLifecycleState.resumed);
+
+  void _scheduleHardwareSync() {
+    if (_hardwareSyncScheduled || !mounted) return;
+    _hardwareSyncScheduled = true;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _hardwareSyncScheduled = false;
+      if (mounted) _syncHardware();
+    });
+  }
+
+  void _syncHardware() {
+    unawaited(
+      _hardware
+          .setVolumeKeyHandler(this, _volumeKeysEligible ? _volumeKey : null)
+          .then((_) {
+            _hardwareErrorShown = false;
+          })
+          .catchError((Object error, StackTrace stack) {
+            Logger('ReaderAssistance').warning(
+              'Unable to configure volume keys',
+              error.runtimeType,
+              stack,
+            );
+            if (mounted && !_hardwareErrorShown) {
+              _hardwareErrorShown = true;
+              ScaffoldMessenger.of(context).showSnackBar(
+                SnackBar(
+                  content: Text(
+                    AppLocalizations.of(context).readerVolumeKeysFailed,
+                  ),
+                ),
+              );
+            }
+          }),
+    );
+  }
+
+  void _volumeKey(ReaderVolumeKey key) {
+    if (!_volumeKeysEligible) return;
+    pause();
+    _notifyReadingActivity();
+    switch (key) {
+      case ReaderVolumeKey.up:
+        widget.onPrevious();
+      case ReaderVolumeKey.down:
+        widget.onNext();
+    }
   }
 
   void pause() {
@@ -383,6 +467,12 @@ class ReaderAssistanceState extends ConsumerState<ReaderAssistance>
   @override
   Widget build(BuildContext context) {
     ref.watch(readerAssistancePreferencesProvider);
+    ref.listen(readerAssistancePreferencesProvider, (_, next) {
+      final value = next.asData?.value;
+      if (!next.isLoading && value != null) _saved = value;
+      _scheduleHardwareSync();
+    });
+    _scheduleHardwareSync();
     final value = preferences;
     final child = _AssistanceScope(
       state: this,
@@ -820,6 +910,19 @@ class _AssistanceSettingsState extends ConsumerState<_AssistanceSettings> {
                       style: Theme.of(context).textTheme.titleMedium,
                     ),
                     Text(l10n.readerInputHint),
+                    if (ref.read(readerHardwareKeysProvider).supportsVolumeKeys)
+                      SwitchListTile(
+                        key: const Key('reader-volume-keys'),
+                        contentPadding: EdgeInsets.zero,
+                        title: Text(l10n.readerVolumeKeys),
+                        subtitle: Text(l10n.readerVolumeKeysHint),
+                        value: _value.volumeKeys,
+                        onChanged: _blocked
+                            ? null
+                            : (enabled) => _save(
+                                (value) => value.copyWith(volumeKeys: enabled),
+                              ),
+                      ),
                     for (final command in ReaderCommand.values)
                       ListTile(
                         contentPadding: EdgeInsets.zero,

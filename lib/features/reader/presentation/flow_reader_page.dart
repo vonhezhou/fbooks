@@ -510,6 +510,7 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager>
       chapterCount,
     );
     return ReaderAssistance(
+      canNavigate: _loadedChapters.containsKey(_currentChapter),
       publicationId: widget.publicationId,
       controlsVisible: _controlsVisible || chapterCount == 0,
       layoutIdentity: _layoutKey,

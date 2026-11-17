@@ -10,6 +10,7 @@ String encodeReaderAssistance(ReaderAssistancePreferences value) => jsonEncode({
   'speed': value.speed,
   'ruler': value.ruler,
   'focus': value.focus,
+  'volumeKeys': value.volumeKeys,
   'position': value.position,
   'bandHeight': value.bandHeight,
   'shortcuts': {
@@ -65,6 +66,7 @@ ReaderAssistancePreferences decodeReaderAssistance(String encoded) {
     bandHeight: number('bandHeight', 40, 300),
     ruler: value['ruler'] as bool,
     focus: value['focus'] as bool,
+    volumeKeys: value['volumeKeys'] as bool? ?? false,
     shortcuts: Map.unmodifiable(shortcuts),
   );
 }

@@ -3140,6 +3140,24 @@ abstract class AppLocalizations {
   /// **'Reading keys'**
   String get readerInputBindings;
 
+  /// No description provided for @readerVolumeKeys.
+  ///
+  /// In en, this message translates to:
+  /// **'Volume keys to turn pages'**
+  String get readerVolumeKeys;
+
+  /// No description provided for @readerVolumeKeysHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Volume up goes back, volume down goes forward. One page per press.'**
+  String get readerVolumeKeysHint;
+
+  /// No description provided for @readerVolumeKeysFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to configure volume keys. Turn this setting off and on to retry.'**
+  String get readerVolumeKeysFailed;
+
   /// No description provided for @readerInputHint.
   ///
   /// In en, this message translates to:

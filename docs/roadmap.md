@@ -374,8 +374,14 @@ complete.
   covered four formats, three sizes, background/panel/reflow pauses and a new
   process. Chords used full Flutter key dispatch injection; single-key events
   also used Cocoa injection.
-- [ ] Mobile touch and device-key acceptance remain pending. Operating-system
-  owned volume keys need platform-specific follow-up.
+- [x] Android volume-key page turning is opt-in, shared across reader formats,
+  and follows the active pane. Release capture for panels, editing, background
+  and the library. Consume repeats and matching key-up for one page per press.
+  Versioned settings retain compatibility and backup support. Android physical
+  device acceptance uses ADB key injection and actual touch, checking page counts,
+  system volume, background return and process restart. Analysis, all 1107 tests
+  and the Android Debug build passed.
+- [ ] Remaining mobile touch, iOS and external page-turner acceptance is pending.
 
 ## Reading statistics
 

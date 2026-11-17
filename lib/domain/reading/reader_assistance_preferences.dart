@@ -31,6 +31,7 @@ class ReaderAssistancePreferences {
     this.speed = 30,
     this.ruler = false,
     this.focus = false,
+    this.volumeKeys = false,
     this.position = .45,
     this.bandHeight = 120,
     this.shortcuts = const {},
@@ -38,6 +39,7 @@ class ReaderAssistancePreferences {
   final double speed;
   final bool ruler;
   final bool focus;
+  final bool volumeKeys;
   final double position;
   final double bandHeight;
   // 未覆盖的命令沿用平台默认键，空列表显式禁用。
@@ -47,6 +49,7 @@ class ReaderAssistancePreferences {
     double? speed,
     bool? ruler,
     bool? focus,
+    bool? volumeKeys,
     double? position,
     double? bandHeight,
     Map<ReaderCommand, List<ReaderShortcut>>? shortcuts,
@@ -54,6 +57,7 @@ class ReaderAssistancePreferences {
     speed: speed ?? this.speed,
     ruler: ruler ?? this.ruler,
     focus: focus ?? this.focus,
+    volumeKeys: volumeKeys ?? this.volumeKeys,
     position: position ?? this.position,
     bandHeight: bandHeight ?? this.bandHeight,
     shortcuts: shortcuts ?? this.shortcuts,

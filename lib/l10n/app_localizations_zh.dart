@@ -1654,6 +1654,15 @@ class AppLocalizationsZh extends AppLocalizations {
   String get readerInputBindings => '阅读按键';
 
   @override
+  String get readerVolumeKeys => '音量键翻页';
+
+  @override
+  String get readerVolumeKeysHint => '音量上键上一页，下键下一页，每次按下翻一页。';
+
+  @override
+  String get readerVolumeKeysFailed => '音量键设置失败，请关闭后重新开启以重试。';
+
+  @override
   String get readerInputHint => '点击动作后按下新按键或组合键。文本输入与弹出面板保留自身按键。部分设备按键由系统接管。';
 
   @override

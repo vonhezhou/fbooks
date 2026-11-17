@@ -178,6 +178,7 @@ class _PdfReaderPageState extends ConsumerState<PdfReaderPage>
     final firstPage = (_page - 1) ~/ pageStep * pageStep + 1;
     final lastPage = math.min(firstPage + pageStep - 1, _pageCount);
     return ReaderAssistance(
+      canNavigate: _pageCount > 0 && _viewer.isReady,
       publicationId: widget.publicationId,
       controlsVisible: _controlsVisible || _pageCount == 0,
       onResetZoom: _resetZoom,

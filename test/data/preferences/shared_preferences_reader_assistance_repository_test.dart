@@ -5,6 +5,21 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
+  test('legacy assistance settings default volume keys off', () {
+    final data = encodeReaderAssistance(const ReaderAssistancePreferences());
+    expect(
+      decodeReaderAssistance(data.replaceFirst(',"volumeKeys":false', ''))
+          .volumeKeys,
+      false,
+    );
+    expect(
+      () => decodeReaderAssistance(
+        data.replaceFirst('"volumeKeys":false', '"volumeKeys":"yes"'),
+      ),
+      throwsA(isA<TypeError>()),
+    );
+  });
+
   TestWidgetsFlutterBinding.ensureInitialized();
   setUp(() => SharedPreferences.setMockInitialValues({}));
   test(
@@ -16,6 +31,7 @@ void main() {
         speed: 65,
         ruler: true,
         focus: true,
+        volumeKeys: true,
         position: .7,
         bandHeight: 80,
         shortcuts: {
@@ -29,6 +45,7 @@ void main() {
       expect(restored.speed, 65);
       expect(restored.ruler, true);
       expect(restored.focus, true);
+      expect(restored.volumeKeys, true);
       expect(restored.position, .7);
       expect(restored.bandHeight, 80);
       expect(restored.shortcuts[ReaderCommand.next], [

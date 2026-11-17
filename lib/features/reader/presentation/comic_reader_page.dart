@@ -99,6 +99,7 @@ class _ComicReaderPageState extends ConsumerState<ComicReaderPage> {
         session.hasError ||
         session.asData?.value.document.pages.isEmpty == true;
     return ReaderAssistance(
+      canNavigate: session.asData?.value.document.pages.isNotEmpty == true,
       publicationId: widget.publicationId,
       controlsVisible: showControls,
       onResetZoom: () => _pageViewKey.currentState?._resetZoom(),
