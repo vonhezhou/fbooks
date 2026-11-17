@@ -274,8 +274,13 @@ P1 优先补齐核心阅读能力，P2 完善阅读体验与数据流转，P3 �
   和新进程恢复通过；保留 40 本书及既有 PDF。macOS Release、Android Debug、
   iOS 未签名 Debug 构建、静态分析与全量 1049 项测试通过。媒体回调采用插件通道
   注入，移动真机仍待验收。
-- [ ] **有声书与跟读**。评估本地有声书、Audiobookshelf 与 EPUB Media Overlays，
+- [x] **有声书与跟读**。评估本地有声书、Audiobookshelf 与 EPUB Media Overlays，
   明确音频和电子书配对方式，验证播放进度与文本位置恢复。
+  2026-11-17 已完成[配对与恢复评估](../docs/audiobook-follow-evaluation.md)。独立音频
+  显式绑定书籍并分别续播续读，SMIL 提供精确时间映射，Audiobookshelf 完成接口和
+  当前进度源码核对。隔离 macOS 原型以真实 M4A 播放器及正式 EPUB 定位链验证
+  4685 ms 与规范范围 [21, 43) 的新进程暂停恢复。正式音频导入、Media Overlays
+  播放及 Audiobookshelf 来源尚待后续接入，真实服务端与移动设备验收待补。
 - [ ] **Wi-Fi 传书**。用户要求在其他功能完成后接入。评估同一局域网下由阅读器
   临时启动 HTTP 上传服务，电脑浏览器打开地址后上传书籍，复用托管导入、去重与
   待导入队列。服务仅在用户开启期间运行，界面显示地址、连接口令和传输状态，

@@ -489,6 +489,15 @@ complete.
   acceptance remains pending. macOS media callbacks used plugin-channel
   injection. Windows/Linux runtime acceptance remains pending.
 
+### Audiobooks and synchronized reading evaluation
+
+- [x] Evaluate local audio, Audiobookshelf and EPUB Media Overlays, with explicit
+  book pairing and independent audio/text progress unless a validated timeline
+  maps audio to text. The isolated macOS M4A/SMIL prototype restored 4685 ms and
+  canonical text range [21, 43) in a new process. The production import picker
+  continues to expose supported reading formats. Scope, source contracts and
+  pending runtime checks are in the [evaluation](audiobook-follow-evaluation.md).
+
 ### Contextual AI questions
 
 - [ ] Extracted-content index keyed by publication revision and locator.
