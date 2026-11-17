@@ -1,3 +1,4 @@
+import '../../../support/memory_reading_annotations.dart';
 import '../../../support/memory_reading_statistics.dart';
 
 import 'dart:async';
@@ -390,6 +391,9 @@ Widget _app(
   _ProgressRepository? progressRepository,
 }) => ProviderScope(
   overrides: [
+    readingAnnotationRepositoryProvider.overrideWithValue(
+      MemoryReadingAnnotations(),
+    ),
     readingStatisticsRepositoryProvider.overrideWith((ref) {
       final repository = MemoryReadingStatistics();
       ref.onDispose(repository.close);

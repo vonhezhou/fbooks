@@ -1,3 +1,8 @@
+import 'package:fbooks/data/reader/pdf_annotation_ranges.dart';
+import 'package:fbooks/domain/reading/reading_annotation.dart';
+import 'package:fbooks/features/reader/presentation/pdf_annotations_layer.dart';
+import 'package:fbooks/features/reader/presentation/reader_annotations_panel.dart';
+import 'package:uuid/uuid.dart';
 import 'package:fbooks/features/reader/presentation/reader_pane_scope.dart';
 
 import 'dart:async';
@@ -55,6 +60,7 @@ class _PdfReaderPageState extends ConsumerState<PdfReaderPage>
   final _curl = PageCurlController();
   final _pdfFrame = GlobalKey();
   var _zoomed = false;
+  var _selectingText = false;
   double? _fittedZoom;
 
   late Future<Publication?> _publication;
@@ -92,6 +98,7 @@ class _PdfReaderPageState extends ConsumerState<PdfReaderPage>
       _latestProgress = null;
       _outline = null;
       _controlsVisible = false;
+      _selectingText = false;
       _page = 1;
       _pageCount = 0;
       _publication = ref
@@ -137,6 +144,12 @@ class _PdfReaderPageState extends ConsumerState<PdfReaderPage>
   @override
   Widget build(BuildContext context) {
     final progress = ref.watch(readingProgressProvider(widget.publicationId));
+    final annotations =
+        ref
+            .watch(readingAnnotationsProvider(widget.publicationId))
+            .asData
+            ?.value ??
+        const <ReadingAnnotation>[];
     final colors = Theme.of(context).colorScheme;
     final preferenceState = ref.watch(
       effectivePdfReadingPreferencesProvider(widget.publicationId),
@@ -194,6 +207,7 @@ class _PdfReaderPageState extends ConsumerState<PdfReaderPage>
                   child: ReaderClockContentInset(
                     child: _buildDocument(
                       progress,
+                      annotations,
                       preferences,
                       background,
                       !preferenceState.hasValue && preferenceState.isLoading,
@@ -233,6 +247,15 @@ class _PdfReaderPageState extends ConsumerState<PdfReaderPage>
                             ),
                           ),
                           ReaderToolbarAction(
+                            label: l10n.annotations,
+                            icon: Icons.edit_note,
+                            onPressed: () => showReaderAnnotations(
+                              context,
+                              publicationId: widget.publicationId,
+                              onSelected: _goToAnnotation,
+                            ),
+                          ),
+                          ReaderToolbarAction(
                             label: l10n.searchInBook,
                             icon: Icons.search,
                             onPressed: _pageCount > 0 ? _showSearch : null,
@@ -247,6 +270,27 @@ class _PdfReaderPageState extends ConsumerState<PdfReaderPage>
                             ? Text('$_page / $_pageCount')
                             : null,
                         actions: [
+                          if (preferences.readingMode == ReadingMode.paperCurl)
+                            IconButton(
+                              tooltip: _selectingText
+                                  ? l10n.pdfFinishSelection
+                                  : l10n.pdfSelectText,
+                              isSelected: _selectingText,
+                              onPressed: _pageCount == 0
+                                  ? null
+                                  : () {
+                                      setState(
+                                        () => _selectingText = !_selectingText,
+                                      );
+                                      if (!_selectingText && _viewer.isReady) {
+                                        unawaited(
+                                          _viewer.textSelectionDelegate
+                                              .clearTextSelection(),
+                                        );
+                                      }
+                                    },
+                              icon: const Icon(Icons.text_fields),
+                            ),
                           IconButton(
                             tooltip: l10n.resetZoom,
                             onPressed: _pageCount > 0 ? _resetZoom : null,
@@ -297,6 +341,7 @@ class _PdfReaderPageState extends ConsumerState<PdfReaderPage>
 
   Widget _buildDocument(
     AsyncValue<ReadingProgress?> progress,
+    List<ReadingAnnotation> annotations,
     PdfReadingPreferences preferences,
     Color background,
     bool preferencesLoading,
@@ -326,6 +371,10 @@ class _PdfReaderPageState extends ConsumerState<PdfReaderPage>
       }
       final page = progress.asData?.value?.locator;
       final initialPage = page is PdfPageLocator ? page.pageNumber : 1;
+      final curling =
+          preferences.readingMode == ReadingMode.paperCurl &&
+          !_zoomed &&
+          !_selectingText;
       final viewer = PdfViewer.file(
         filePath,
         key: ValueKey(widget.publicationId),
@@ -333,17 +382,38 @@ class _PdfReaderPageState extends ConsumerState<PdfReaderPage>
         initialPageNumber: initialPage,
         params: PdfViewerParams(
           backgroundColor: background,
-          panAxis: preferences.readingMode == ReadingMode.paperCurl && !_zoomed
-              ? PanAxis.vertical
-              : PanAxis.free,
-          scrollByMouseWheel:
-              preferences.readingMode == ReadingMode.paperCurl && !_zoomed
-              ? null
-              : .2,
-          keyHandlerParams: PdfViewerKeyHandlerParams(
-            enabled:
-                preferences.readingMode != ReadingMode.paperCurl || _zoomed,
+          textSelectionParams: const PdfTextSelectionParams(
+            showContextMenuAutomatically: true,
           ),
+          customizeContextMenuItems: (params, items) {
+            final delegate = params.textSelectionDelegate;
+            if (!delegate.isCopyAllowed || !delegate.hasSelectedText) return;
+            final l10n = AppLocalizations.of(context);
+            items.addAll([
+              ContextMenuButtonItem(
+                label: l10n.highlightSelection,
+                onPressed: () => _createPdfAnnotation(params, false),
+              ),
+              ContextMenuButtonItem(
+                label: l10n.addNote,
+                onPressed: () => _createPdfAnnotation(params, true),
+              ),
+            ]);
+          },
+          pageOverlaysBuilder: (context, rect, page) {
+            if (annotations.isEmpty) return [];
+            return [
+              Positioned.fill(
+                child: PdfAnnotationsLayer(
+                  page: page,
+                  annotations: annotations,
+                ),
+              ),
+            ];
+          },
+          panAxis: curling ? PanAxis.vertical : PanAxis.free,
+          scrollByMouseWheel: curling ? null : .2,
+          keyHandlerParams: PdfViewerKeyHandlerParams(enabled: !curling),
           onKey: (_, key, _) =>
               ReaderAssistance.of(context)?.propagatePdfKey(key) == true
               ? false
@@ -428,7 +498,7 @@ class _PdfReaderPageState extends ConsumerState<PdfReaderPage>
               PageCurlRenderer.mesh,
           controller: _curl,
           rawDrag: true,
-          enabled: preferences.readingMode == ReadingMode.paperCurl && !_zoomed,
+          enabled: curling,
           revision: (
             widget.publicationId,
             preferences.readingMode,
@@ -438,6 +508,7 @@ class _PdfReaderPageState extends ConsumerState<PdfReaderPage>
             preferences.pageGap,
             preferences.background,
             preferences.pageShadow,
+            _selectingText,
           ),
           paperColor: Colors.white,
           prepareTurn: (direction) async {
@@ -599,6 +670,136 @@ class _PdfReaderPageState extends ConsumerState<PdfReaderPage>
             );
           }),
     );
+  }
+
+  Future<void> _createPdfAnnotation(
+    PdfViewerContextMenuBuilderParams params,
+    bool withNote,
+  ) async {
+    final publicationId = widget.publicationId;
+    final delegate = params.textSelectionDelegate;
+    if (!delegate.isCopyAllowed) return;
+    final List<PdfPageTextRange> selections;
+    try {
+      selections = await delegate.getSelectedTextRanges();
+    } catch (error, stack) {
+      Logger('PdfReaderPage')
+          .warning('Unable to read PDF selection', error.runtimeType, stack);
+      if (!mounted || publicationId != widget.publicationId) return;
+      final l10n = AppLocalizations.of(context);
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(l10n.selectionPositionUnavailable),
+          action: SnackBarAction(
+            label: l10n.retry,
+            onPressed: () => _createPdfAnnotation(params, withNote),
+          ),
+        ),
+      );
+      return;
+    }
+    if (!mounted ||
+        publicationId != widget.publicationId ||
+        selections.isEmpty) {
+      return;
+    }
+    final quote = selections.map((selection) => selection.text).join('\n');
+    if (quote.trim().isEmpty) return;
+    final now = DateTime.now();
+    final annotation = ReadingAnnotation(
+      id: const Uuid().v4(),
+      publicationId: publicationId,
+      locator: pdfSelectionLocator(selections),
+      quote: quote,
+      color: AnnotationColor.yellow,
+      note: '',
+      createdAt: now,
+      updatedAt: now,
+    );
+    params.dismissContextMenu();
+    final repository = ref.read(readingAnnotationRepositoryProvider);
+    if (withNote) {
+      final saved = await editReadingAnnotation(
+        context,
+        annotation,
+        repository,
+      );
+      if (mounted && saved == true) {
+        ref.invalidate(readingAnnotationsProvider(publicationId));
+        if (publicationId == widget.publicationId && _viewer.isReady) {
+          await delegate.clearTextSelection();
+        }
+      }
+      return;
+    }
+    Future<void> save() async {
+      try {
+        await repository.save(annotation);
+        if (mounted) {
+          ref.invalidate(readingAnnotationsProvider(publicationId));
+          if (publicationId == widget.publicationId && _viewer.isReady) {
+            await delegate.clearTextSelection();
+          }
+        }
+      } catch (_) {
+        if (!mounted) return;
+        final l10n = AppLocalizations.of(context);
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(l10n.annotationWriteFailed),
+            action: SnackBarAction(label: l10n.retry, onPressed: save),
+          ),
+        );
+      }
+    }
+
+    await save();
+  }
+
+  Future<void> _goToAnnotation(ReadingLocator locator) async {
+    if (locator is! PdfPageLocator || !_viewer.isReady) return;
+    final request = ++_pageNavigationRequest;
+    final pageNumber = locator.pageNumber;
+    try {
+      if (pageNumber > _viewer.document.pages.length ||
+          locator.textRanges.isEmpty) {
+        throw StateError('PDF annotation page unavailable');
+      }
+      // 跳转前校验跨页选区，失效时保留当前阅读位置。
+      PdfPageTextRange? first;
+      for (final range in locator.textRanges) {
+        if (range.pageNumber > _viewer.document.pages.length) {
+          throw StateError('PDF page unavailable');
+        }
+        final text = await _viewer.document.pages[range.pageNumber - 1]
+            .loadStructuredText();
+        if (!mounted || !_viewer.isReady || request != _pageNavigationRequest) {
+          return;
+        }
+        final resolved = resolvePdfTextRange(range, text);
+        if (resolved == null) throw StateError('PDF annotation text changed');
+        first ??= resolved;
+      }
+      final page = _viewer.document.pages[pageNumber - 1];
+      final layout = _viewer.layout.pageLayouts[pageNumber - 1];
+      final rect = first!.bounds
+          .toRect(page: page, scaledPageSize: layout.size)
+          .translate(layout.left, layout.top);
+      await _viewer.goToArea(rect: rect.inflate(24), duration: Duration.zero);
+      if (mounted && request == _pageNavigationRequest) _savePage(pageNumber);
+    } catch (error, stack) {
+      Logger(
+        'PdfReaderPage',
+      ).warning('Unable to resolve PDF annotation', error.runtimeType, stack);
+      if (!mounted || request != _pageNavigationRequest) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            AppLocalizations.of(context).selectionPositionUnavailable,
+          ),
+        ),
+      );
+    }
   }
 
   void _showSearch() {

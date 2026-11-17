@@ -639,6 +639,8 @@
   "noAnnotations": "暂无批注",
   "annotationsLoadFailed": "批注加载失败，点击重试",
   "annotationWriteFailed": "批注保存失败，请重试",
+  "pdfSelectText": "选择文本",
+  "pdfFinishSelection": "结束选文",
   "selectionPositionUnavailable": "当前选文无法映射到稳定文本范围。",
   "highlightYellow": "黄色",
   "highlightGreen": "绿色",

@@ -27,9 +27,36 @@ class EpubCfiLocator extends ReadingLocator {
 }
 
 class PdfPageLocator extends ReadingLocator {
-  const PdfPageLocator(this.pageNumber) : assert(pageNumber >= 1);
+  const PdfPageLocator(this.pageNumber, {this.textRanges = const []})
+    : assert(pageNumber >= 1);
 
   final int pageNumber;
+  final List<PdfTextRange> textRanges;
+}
+
+/// PDF 文本层的页内 UTF-16 半开范围，revision 标识该页完整文本。
+class PdfTextRange {
+  PdfTextRange({
+    required this.pageNumber,
+    required this.revision,
+    required this.start,
+    required this.end,
+    this.version = 1,
+  }) {
+    if (pageNumber < 1 ||
+        revision.isEmpty ||
+        start < 0 ||
+        end <= start ||
+        version != 1) {
+      throw ArgumentError("Invalid PDF text range");
+    }
+  }
+
+  final int pageNumber;
+  final String revision;
+  final int start;
+  final int end;
+  final int version;
 }
 
 class TextOffsetLocator extends ReadingLocator {

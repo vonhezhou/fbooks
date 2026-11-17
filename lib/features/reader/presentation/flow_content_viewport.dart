@@ -1074,8 +1074,11 @@ class _AnnotationPainter extends CustomPainter {
     }
     final ranges = annotations.reversed.where(
       (annotation) =>
-          index.validate(annotation.locator.textRange!) ==
-          TextRangeStatus.resolved,
+          annotation.locator is TextOffsetLocator &&
+          index.validate(
+                (annotation.locator as TextOffsetLocator).textRange!,
+              ) ==
+              TextRangeStatus.resolved,
     );
     final clip = canvas.getLocalClipBounds();
     for (var i = 0; i < paragraphs.length; i++) {
@@ -1088,7 +1091,7 @@ class _AnnotationPainter extends CustomPainter {
       final text = paragraph.text.toPlainText();
       final end = start + FlowTextIndex.normalize(text).length;
       for (final annotation in ranges) {
-        final range = annotation.locator.textRange!;
+        final range = (annotation.locator as TextOffsetLocator).textRange!;
         final from = math.max(start, range.start);
         final to = math.min(end, range.end);
         if (from >= to) continue;

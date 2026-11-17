@@ -181,6 +181,35 @@ void main() {
     expect(content.text, contains('中文 😀 Привет'));
   });
 
+  test('multi-page PDF annotation ranges survive backup restore', () async {
+    final stored = ReadingLocatorCodec.encode(
+      PdfPageLocator(
+        2,
+        textRanges: [
+          PdfTextRange(pageNumber: 2, revision: 'pdf-page2', start: 3, end: 12),
+          PdfTextRange(pageNumber: 3, revision: 'pdf-page3', start: 0, end: 8),
+        ],
+      ),
+    );
+    await source.customStatement(
+      'UPDATE stored_reading_annotations SET locator_type = ?, locator_value = ?',
+      [stored.type, stored.value],
+    );
+    final plan = await importer.inspect(
+      await exporter.create(includeBooks: true),
+    );
+    await importer.restore(plan.id);
+    final row =
+        (await target.select(target.storedReadingAnnotations).get()).single;
+    final locator = ReadingLocatorCodec.decode(
+      type: row.locatorType,
+      value: row.locatorValue,
+    ) as PdfPageLocator;
+    expect(locator.textRanges.map((r) => r.pageNumber), [2, 3]);
+    expect(locator.textRanges.first.revision, 'pdf-page2');
+    expect(locator.textRanges.last.end, 8);
+  });
+
   test('clipped HTML, image resources and stable annotation ranges survive backup restore', () async {
     final text = List.filled(8, 'Article passage. 中文剪藏备份恢复。').join();
     final url = Uri.parse('https://example.org/article');

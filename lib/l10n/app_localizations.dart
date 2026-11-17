@@ -2696,6 +2696,18 @@ abstract class AppLocalizations {
   /// **'Could not save the annotation. Please retry.'**
   String get annotationWriteFailed;
 
+  /// No description provided for @pdfSelectText.
+  ///
+  /// In en, this message translates to:
+  /// **'Select text'**
+  String get pdfSelectText;
+
+  /// No description provided for @pdfFinishSelection.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish selecting text'**
+  String get pdfFinishSelection;
+
   /// No description provided for @selectionPositionUnavailable.
   ///
   /// In en, this message translates to:

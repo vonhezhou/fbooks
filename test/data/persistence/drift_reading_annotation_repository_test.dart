@@ -94,7 +94,7 @@ void main() {
       reopened,
     ).list('book')).single;
     expect(restored.quote, '原文\n片段');
-    expect(restored.locator.textRange!.start, 2);
+    expect((restored.locator as TextOffsetLocator).textRange!.start, 2);
   });
 
   group('annotation repository', () {
@@ -106,6 +106,46 @@ void main() {
       await DriftPublicationRepository(database).save(book);
     });
     tearDown(() => database.close());
+
+    test(
+      'PDF ranges retain one multi-page annotation through edits and retries',
+      () async {
+        final now = DateTime(2026);
+        final original = ReadingAnnotation(
+          id: 'pdf-range',
+          publicationId: book.id,
+          locator: PdfPageLocator(
+            2,
+            textRanges: [
+              PdfTextRange(pageNumber: 2, revision: 'page2', start: 3, end: 15),
+              PdfTextRange(pageNumber: 3, revision: 'page3', start: 0, end: 9),
+            ],
+          ),
+          quote: 'PDF text',
+          color: AnnotationColor.yellow,
+          note: '',
+          createdAt: now,
+          updatedAt: now,
+        );
+        await repository.save(original);
+        await repository.save(original);
+        await repository.save(
+          original.edit(
+            color: AnnotationColor.pink,
+            note: 'PDF note',
+            updatedAt: DateTime(2026, 11),
+          ),
+        );
+        final restored = (await repository.list(book.id)).single;
+        final locator = restored.locator as PdfPageLocator;
+        expect(locator.textRanges.map((r) => r.pageNumber), [2, 3]);
+        expect(locator.textRanges.first.start, 3);
+        expect(restored.note, 'PDF note');
+        expect(restored.color, AnnotationColor.pink);
+        await repository.delete(book.id, restored.id);
+        expect(await repository.list(book.id), isEmpty);
+      },
+    );
 
     test('save retries are idempotent and edits preserve the source and creation time', () async {
       final original = annotation();
@@ -123,7 +163,7 @@ void main() {
       expect(restored.color, AnnotationColor.blue);
       expect(restored.note, 'A note\nSecond line');
       expect(restored.createdAt, original.createdAt);
-      expect(restored.locator.textRange!.start, 2);
+      expect((restored.locator as TextOffsetLocator).textRange!.start, 2);
     });
 
     test(

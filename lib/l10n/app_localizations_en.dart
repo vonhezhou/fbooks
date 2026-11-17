@@ -1479,6 +1479,12 @@ class AppLocalizationsEn extends AppLocalizations {
       'Could not save the annotation. Please retry.';
 
   @override
+  String get pdfSelectText => 'Select text';
+
+  @override
+  String get pdfFinishSelection => 'Finish selecting text';
+
+  @override
   String get selectionPositionUnavailable =>
       'This selection cannot be mapped to a stable text range.';
 

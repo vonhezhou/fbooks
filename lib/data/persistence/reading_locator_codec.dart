@@ -13,6 +13,25 @@ class ReadingLocatorCodec {
   const ReadingLocatorCodec._();
 
   static StoredReadingLocator encode(ReadingLocator locator) {
+    if (locator case PdfPageLocator(:final pageNumber, :final textRanges)
+        when textRanges.isNotEmpty) {
+      return StoredReadingLocator(
+        type: 'pdf-text-range',
+        value: jsonEncode({
+          'page': pageNumber,
+          'ranges': [
+            for (final range in textRanges)
+              {
+                'page': range.pageNumber,
+                'revision': range.revision,
+                'start': range.start,
+                'end': range.end,
+                'version': range.version,
+              },
+          ],
+        }),
+      );
+    }
     if (locator case ComicPageLocator(
       pageFingerprint: final String fingerprint,
     )) {
@@ -90,6 +109,31 @@ class ReadingLocatorCodec {
   }
 
   static ReadingLocator decode({required String type, required String value}) {
+    if (type == 'pdf-text-range') {
+      final data = jsonDecode(value) as Map<String, dynamic>;
+      final ranges = [
+        for (final item in data['ranges'] as List<dynamic>)
+          PdfTextRange(
+            pageNumber: item['page'] as int,
+            revision: item['revision'] as String,
+            start: item['start'] as int,
+            end: item['end'] as int,
+            version: item['version'] as int,
+          ),
+      ];
+      final page = data['page'] as int;
+      if (page < 1 ||
+          ranges.isEmpty ||
+          ranges.first.pageNumber != page ||
+          ranges.indexed.any(
+            (entry) =>
+                entry.$1 > 0 &&
+                ranges[entry.$1 - 1].pageNumber >= entry.$2.pageNumber,
+          )) {
+        throw const FormatException('Invalid PDF range locator');
+      }
+      return PdfPageLocator(page, textRanges: List.unmodifiable(ranges));
+    }
     if (type == 'comic-fingerprint') {
       final data = jsonDecode(value) as Map<String, dynamic>;
       return ComicPageLocator(

@@ -3,7 +3,6 @@ import 'package:fbooks/data/persistence/local_database.dart';
 import 'package:fbooks/data/persistence/reading_locator_codec.dart';
 import 'package:fbooks/domain/publication/publication_id.dart';
 import 'package:fbooks/domain/reading/reading_annotation.dart';
-import 'package:fbooks/domain/reading/reading_locator.dart';
 
 class DriftReadingAnnotationRepository implements ReadingAnnotationRepository {
   DriftReadingAnnotationRepository(this._database);
@@ -27,7 +26,7 @@ class DriftReadingAnnotationRepository implements ReadingAnnotationRepository {
           locator: ReadingLocatorCodec.decode(
             type: row.locatorType,
             value: row.locatorValue,
-          ) as TextOffsetLocator,
+          ),
           quote: row.quote,
           color: AnnotationColor.values.byName(row.color),
           note: row.note,

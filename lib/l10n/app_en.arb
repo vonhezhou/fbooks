@@ -668,6 +668,8 @@
   "noAnnotations": "No annotations yet",
   "annotationsLoadFailed": "Could not load annotations. Tap to retry.",
   "annotationWriteFailed": "Could not save the annotation. Please retry.",
+  "pdfSelectText": "Select text",
+  "pdfFinishSelection": "Finish selecting text",
   "selectionPositionUnavailable": "This selection cannot be mapped to a stable text range.",
   "highlightYellow": "Yellow",
   "highlightGreen": "Green",

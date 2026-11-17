@@ -1421,6 +1421,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get annotationWriteFailed => '批注保存失败，请重试';
 
   @override
+  String get pdfSelectText => '选择文本';
+
+  @override
+  String get pdfFinishSelection => '结束选文';
+
+  @override
   String get selectionPositionUnavailable => '当前选文无法映射到稳定文本范围。';
 
   @override

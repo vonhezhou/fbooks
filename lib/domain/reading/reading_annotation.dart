@@ -14,15 +14,27 @@ class ReadingAnnotation {
     required this.createdAt,
     required this.updatedAt,
   }) {
-    final range = locator.textRange;
-    if (range == null || range.start == range.end || quote.isEmpty) {
+    final validRange = switch (locator) {
+      TextOffsetLocator(textRange: final TextRange range) =>
+        range.start < range.end,
+      PdfPageLocator(:final pageNumber, :final textRanges) =>
+        textRanges.isNotEmpty &&
+            textRanges.first.pageNumber == pageNumber &&
+            textRanges.indexed.every(
+              (entry) =>
+                  entry.$1 == 0 ||
+                  textRanges[entry.$1 - 1].pageNumber < entry.$2.pageNumber,
+            ),
+      _ => false,
+    };
+    if (!validRange || quote.isEmpty) {
       throw ArgumentError('Annotations require a nonempty stable text range');
     }
   }
 
   final String id;
   final PublicationId publicationId;
-  final TextOffsetLocator locator;
+  final ReadingLocator locator;
   final String quote;
   final AnnotationColor color;
   final String note;

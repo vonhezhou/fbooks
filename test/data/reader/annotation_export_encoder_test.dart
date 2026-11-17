@@ -45,6 +45,46 @@ ReadingAnnotation mark({String publicationId = 'book'}) => ReadingAnnotation(
 );
 
 void main() {
+  test('PDF JSON and Markdown preserve multi-page range identity', () {
+    final now = DateTime(2026);
+    final annotation = ReadingAnnotation(
+      id: 'pdf',
+      publicationId: book.id,
+      locator: PdfPageLocator(
+        2,
+        textRanges: [
+          PdfTextRange(pageNumber: 2, revision: 'page2', start: 3, end: 12),
+          PdfTextRange(pageNumber: 3, revision: 'page3', start: 0, end: 8),
+        ],
+      ),
+      quote: 'PDF text',
+      color: AnnotationColor.green,
+      note: 'PDF note',
+      createdAt: now,
+      updatedAt: now,
+    );
+    final json = jsonDecode(
+      utf8.decode(
+        encodeAnnotations(book, [
+          annotation,
+        ], AnnotationExportFormat.json).bytes,
+      ),
+    );
+    final encoded = json['annotations'][0]['locator'];
+    final restored = ReadingLocatorCodec.decode(
+      type: encoded['type'],
+      value: jsonEncode(encoded['value']),
+    ) as PdfPageLocator;
+    expect(restored.textRanges.map((r) => r.pageNumber), [2, 3]);
+    final markdown = utf8.decode(
+      encodeAnnotations(book, [
+        annotation,
+      ], AnnotationExportFormat.markdown).bytes,
+    );
+    expect(markdown, contains('pdf-text-range'));
+    expect(markdown, contains('PDF note'));
+  });
+
   test(
     'JSON retains metadata, quotes, notes and a restorable versioned locator',
     () {
