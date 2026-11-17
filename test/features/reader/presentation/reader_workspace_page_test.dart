@@ -212,6 +212,46 @@ void main() {
   }
 
   testWidgets(
+    'opt-in linked navigation follows both directions and stops when disabled',
+    (tester) async {
+      await pump(tester);
+      await pair(tester);
+      await tester.tap(find.byKey(const ValueKey('reader-select-first')));
+      await tester.pumpAndSettle();
+      navigation(tester, first.id).onPageSelected(4);
+      await tester.pumpAndSettle();
+      final independent = navigation(tester, second.id).currentPage;
+      expect(independent, 1);
+      await tester.tap(find.byKey(const Key('reader-pair-navigation')));
+      await tester.pumpAndSettle();
+      expect(
+        navigation(tester, second.id).currentPage,
+        greaterThan(independent),
+      );
+      final activeDuration = timer(tester, first.id).record!.durationMs;
+      final followerDuration = timer(tester, second.id).record!.durationMs;
+      await advance(tester, 4);
+      expect(timer(tester, first.id).record!.durationMs, activeDuration + 4000);
+      expect(timer(tester, second.id).record!.durationMs, followerDuration);
+      await tester.tap(find.byKey(const ValueKey('reader-select-second')));
+      await tester.pumpAndSettle();
+      navigation(tester, second.id).onPageSelected(7);
+      await tester.pumpAndSettle();
+      expect(navigation(tester, first.id).currentPage, greaterThan(4));
+      await tester.tap(find.byKey(const Key('reader-pair-navigation')));
+      await tester.pumpAndSettle();
+      final unlinked = navigation(tester, first.id).currentPage;
+      navigation(tester, second.id).onPageSelected(2);
+      await tester.pumpAndSettle();
+      expect(navigation(tester, first.id).currentPage, unlinked);
+      expect(opens, {'first': 1, 'second': 1});
+      expect(tester.takeException(), isNull);
+      await tester.pumpWidget(const SizedBox());
+      await tester.pump();
+    },
+  );
+
+  testWidgets(
     'reopens from fresh progress after the launching library is unmounted',
     (tester) async {
       final visible = ValueNotifier(true);

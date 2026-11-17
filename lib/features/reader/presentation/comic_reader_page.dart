@@ -1,3 +1,4 @@
+import 'package:fbooks/features/reader/presentation/reader_pair_navigation.dart';
 import 'package:fbooks/features/reader/presentation/reader_pane_scope.dart';
 
 import 'dart:async';
@@ -233,7 +234,7 @@ class _ComicPageView extends ConsumerStatefulWidget {
 }
 
 class _ComicPageViewState extends ConsumerState<_ComicPageView>
-    with WidgetsBindingObserver {
+    with WidgetsBindingObserver, ReaderPairNavigationState<_ComicPageView> {
   final _curl = PageCurlController();
   final _pageBytes = <int, Future<Uint8List>>{};
   final _readyPages = <int>{};
@@ -608,6 +609,7 @@ class _ComicPageViewState extends ConsumerState<_ComicPageView>
     String id, {
     bool fromEnd = false,
     ComicPageLocator? position,
+    bool Function()? isCurrent,
   }) async {
     if (_changingChapter) return;
     _changingChapter = true;
@@ -616,7 +618,7 @@ class _ComicPageViewState extends ConsumerState<_ComicPageView>
         .unavailable(widget.publicationId);
     try {
       await _flushProgress();
-      if (!mounted) return;
+      if (!mounted || isCurrent?.call() == false) return;
       await _progressRepository.save(
         ReadingProgress(
           publicationId: widget.publicationId,
@@ -691,6 +693,8 @@ class _ComicPageViewState extends ConsumerState<_ComicPageView>
           .unavailable(widget.publicationId);
       return;
     }
+    _reportPairedComicPosition();
+    refreshPairedNavigation();
     final visiblePages = widget.preferences.usesDoublePage && _currentPage > 0
         ? (document.pages.length - _currentPage).clamp(1, 2)
         : 1;
@@ -706,6 +710,89 @@ class _ComicPageViewState extends ConsumerState<_ComicPageView>
             visiblePages: visiblePages,
           ),
         );
+  }
+
+  @override
+  bool get pairedNavigationReady =>
+      _hasRestoredPosition &&
+      !_changingChapter &&
+      widget.session.document.pages.isNotEmpty;
+
+  void _reportPairedComicPosition() {
+    final count = widget.session.document.pages.length;
+    if (count == 0) return;
+    var fraction = count < 2 ? 0.0 : _currentPage / (count - 1);
+    if (widget.preferences.readingMode == ReadingMode.verticalScroll) {
+      final center = MediaQuery.sizeOf(context).height / 2;
+      for (final entry in _verticalPageKeys.entries) {
+        final box = entry.value.currentContext?.findRenderObject();
+        if (box is! RenderBox || !box.attached || box.size.height <= 0) {
+          continue;
+        }
+        final top = box
+            .localToGlobal(Offset.zero, ancestor: context.findRenderObject())
+            .dy;
+        final within = (center - top) / box.size.height;
+        if (within >= 0 && within <= 1) {
+          fraction = (entry.key + within) / count;
+          break;
+        }
+      }
+    }
+    final chapters = widget.session.document.chapters;
+    reportPairedPosition(
+      _chapterIndex < 0 || chapters.isEmpty
+          ? fraction
+          : (_chapterIndex + fraction) / chapters.length,
+    );
+  }
+
+  @override
+  Future<void> goToPairedPosition(
+    double progression,
+    bool Function() isCurrent,
+  ) async {
+    if (!pairedNavigationReady || !isCurrent()) return;
+    final chapters = widget.session.document.chapters;
+    var fraction = progression;
+    if (chapters.isNotEmpty) {
+      final offset = progression * chapters.length;
+      final chapter = offset.floor().clamp(0, chapters.length - 1);
+      fraction = (offset - chapter).clamp(0.0, 1.0);
+      if (chapter != _chapterIndex) {
+        await _goToChapter(chapters[chapter].id, isCurrent: isCurrent);
+        return;
+      }
+    }
+    final count = widget.session.document.pages.length;
+    if (widget.preferences.readingMode != ReadingMode.verticalScroll) {
+      if (isCurrent()) await _goToPage((fraction * (count - 1)).round());
+      return;
+    }
+    final offset = fraction * count;
+    final target = offset.floor().clamp(0, count - 1);
+    await _goToVerticalPage(target, animate: false);
+    if (!mounted || !isCurrent()) return;
+    final box = _verticalPageKeys[target]?.currentContext?.findRenderObject();
+    if (box is! RenderBox ||
+        !box.attached ||
+        !_verticalScrollController.hasClients) {
+      return;
+    }
+    final top = box
+        .localToGlobal(Offset.zero, ancestor: context.findRenderObject())
+        .dy;
+    final delta =
+        top +
+        (offset - target).clamp(0.0, 1.0) * box.size.height -
+        MediaQuery.sizeOf(context).height / 2;
+    final scroll = _verticalScrollController.position;
+    _verticalScrollController.jumpTo(
+      (scroll.pixels + delta).clamp(
+        scroll.minScrollExtent,
+        scroll.maxScrollExtent,
+      ),
+    );
   }
 
   void _savePosition(int pageIndex) {
@@ -1030,6 +1117,7 @@ class _ComicPageViewState extends ConsumerState<_ComicPageView>
     if (nearestPage != _currentPage) {
       _savePosition(nearestPage);
     }
+    _reportPairedComicPosition();
   }
 
   Future<void> _goToVerticalPage(

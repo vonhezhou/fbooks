@@ -2,6 +2,31 @@ import 'package:fbooks/application/reader/flow_page_index.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+  test('relative book positions invert character-weighted progress across empty chapters', () {
+    final index = FlowPageIndex(
+      characterCounts: [100, 0, 900],
+      charactersPerPage: 200,
+    );
+    for (final chapter in [0, 1, 2]) {
+      for (final fraction in [.1, .5, .9]) {
+        final target = index.locateProgression(
+          index.progression(chapter, fraction),
+        );
+        expect(target.chapter, chapter);
+        expect(target.progression, closeTo(fraction, 1e-10));
+      }
+    }
+    expect(index.locateProgression(-1), (chapter: 0, progression: 0));
+    expect(index.locateProgression(2), (chapter: 2, progression: 1));
+    expect(
+      FlowPageIndex(
+        characterCounts: [],
+        charactersPerPage: 200,
+      ).locateProgression(.5),
+      (chapter: 0, progression: 0),
+    );
+  });
+
   test('estimated book pages locate chapters and clamp out of range input', () {
     final index = FlowPageIndex(
       characterCounts: [1000, 0, 2500],

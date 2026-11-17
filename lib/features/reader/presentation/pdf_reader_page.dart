@@ -1,3 +1,4 @@
+import 'package:fbooks/features/reader/presentation/reader_pair_navigation.dart';
 import 'package:fbooks/data/reader/pdf_annotation_ranges.dart';
 import 'package:fbooks/domain/reading/reading_annotation.dart';
 import 'package:fbooks/features/reader/presentation/pdf_annotations_layer.dart';
@@ -54,7 +55,7 @@ class PdfReaderPage extends ConsumerStatefulWidget {
 }
 
 class _PdfReaderPageState extends ConsumerState<PdfReaderPage>
-    with WidgetsBindingObserver {
+    with WidgetsBindingObserver, ReaderPairNavigationState<PdfReaderPage> {
   ReaderSearchController? _search;
   final _viewer = PdfViewerController();
   final _curl = PageCurlController();
@@ -129,6 +130,7 @@ class _PdfReaderPageState extends ConsumerState<PdfReaderPage>
 
   void _onTransformChanged() {
     if (!mounted || !_viewer.isReady || _fittedZoom == null) return;
+    _reportPairedPdfPosition();
     final zoomed = _viewer.currentZoom > _fittedZoom! * 1.01;
     if (zoomed == _zoomed) return;
     WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -483,6 +485,8 @@ class _PdfReaderPageState extends ConsumerState<PdfReaderPage>
                   initialPage.clamp(1, _pageCount),
                   duration: Duration.zero,
                 );
+                _reportPairedPdfPosition();
+                refreshPairedNavigation();
               }
             });
           },
@@ -1014,10 +1018,48 @@ class _PdfReaderPageState extends ConsumerState<PdfReaderPage>
         );
   }
 
+  @override
+  bool get pairedNavigationReady => _pageCount > 0 && _viewer.isReady;
+
+  void _reportPairedPdfPosition() {
+    if (!pairedNavigationReady) return;
+    final pages = _viewer.layout.pageLayouts;
+    final top = _viewer.visibleRect.top;
+    var index = (_page - 1).clamp(0, _pageCount - 1);
+    if (top < pages[index].top || top >= pages[index].bottom) {
+      final first = pages.indexWhere((page) => page.bottom > top);
+      index = first < 0 ? _pageCount - 1 : first;
+    }
+    final page = pages[index];
+    final fraction = ((top - page.top) / page.height).clamp(0.0, 1.0);
+    reportPairedPosition((index + fraction) / _pageCount);
+  }
+
+  @override
+  Future<void> goToPairedPosition(
+    double progression,
+    bool Function() isCurrent,
+  ) async {
+    if (!pairedNavigationReady || !isCurrent()) return;
+    _pageNavigationRequest++;
+    final offset = progression * _pageCount;
+    final pageIndex = offset.floor().clamp(0, _pageCount - 1);
+    final page = _viewer.layout.pageLayouts[pageIndex];
+    final fraction = (offset - pageIndex).clamp(0.0, 1.0);
+    final top = page.top + page.height * fraction;
+    await _viewer.goToPosition(
+      documentOffset: Offset(_viewer.visibleRect.left, top),
+      zoom: _viewer.currentZoom,
+      duration: Duration.zero,
+    );
+  }
+
   void _savePage(int? pageNumber) {
     if (pageNumber == null) return;
     _reportStatisticsPage(pageNumber);
     if (mounted) setState(() => _page = pageNumber);
+    _reportPairedPdfPosition();
+    refreshPairedNavigation();
     _pendingSave?.cancel();
     _unsavedProgress = ReadingProgress(
       publicationId: widget.publicationId,

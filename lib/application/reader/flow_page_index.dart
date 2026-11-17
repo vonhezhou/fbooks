@@ -41,6 +41,23 @@ class FlowPageIndex {
         .clamp(0.0, 1.0);
   }
 
+  ({int chapter, double progression}) locateProgression(double progression) {
+    if (characterCounts.isEmpty) return (chapter: 0, progression: 0);
+    final weights = characterCounts.map((count) => math.max(1, count)).toList();
+    final total = weights.fold(0, (sum, count) => sum + count);
+    var offset = progression.clamp(0.0, 1.0) * total;
+    for (var chapter = 0; chapter < weights.length; chapter++) {
+      if (offset < weights[chapter] || chapter == weights.length - 1) {
+        return (
+          chapter: chapter,
+          progression: (offset / weights[chapter]).clamp(0.0, 1.0),
+        );
+      }
+      offset -= weights[chapter];
+    }
+    return (chapter: 0, progression: 0);
+  }
+
   int pageCount(int chapter) =>
       _measured[chapter] ??
       math.max(1, (characterCounts[chapter] / _estimatedDensity).ceil());

@@ -2696,6 +2696,24 @@ abstract class AppLocalizations {
   /// **'Could not save the annotation. Please retry.'**
   String get annotationWriteFailed;
 
+  /// No description provided for @pairedNavigationEnable.
+  ///
+  /// In en, this message translates to:
+  /// **'Link reading positions'**
+  String get pairedNavigationEnable;
+
+  /// No description provided for @pairedNavigationDisable.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlink reading positions'**
+  String get pairedNavigationDisable;
+
+  /// No description provided for @pairedNavigationFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to follow the other book. Try linking again.'**
+  String get pairedNavigationFailed;
+
   /// No description provided for @pdfSelectText.
   ///
   /// In en, this message translates to:

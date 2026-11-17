@@ -1,3 +1,4 @@
+import 'package:fbooks/features/reader/presentation/reader_pair_navigation.dart';
 import 'package:fbooks/app/providers.dart';
 import 'package:fbooks/app/window/window_caption.dart';
 import 'package:fbooks/application/sources/catalog_library.dart';
@@ -55,9 +56,11 @@ class _ReaderWorkspacePageState extends ConsumerState<ReaderWorkspacePage> {
   late final List<Publication> _books = [widget.publication];
   late String _active = widget.publication.id;
   final _focus = <String, FocusScopeNode>{};
+  late final _navigation = ReaderPairNavigation(widget.publication.id);
 
   @override
   void dispose() {
+    _navigation.dispose();
     for (final node in _focus.values) {
       node.dispose();
     }
@@ -66,6 +69,7 @@ class _ReaderWorkspacePageState extends ConsumerState<ReaderWorkspacePage> {
 
   void _activate(String id) {
     if (_active == id) return;
+    _navigation.activate(id);
     setState(() => _active = id);
     _focus[id]?.requestFocus();
   }
@@ -79,6 +83,8 @@ class _ReaderWorkspacePageState extends ConsumerState<ReaderWorkspacePage> {
       _books.removeWhere((book) => book.id == id);
       if (_active == id) _active = _books.single.id;
     });
+    if (_navigation.enabled) _navigation.toggle();
+    _navigation.activate(_active);
     final closedFocus = _focus.remove(id);
     WidgetsBinding.instance.addPostFrameCallback((_) => closedFocus?.dispose());
     _focus[_active]?.requestFocus();
@@ -98,6 +104,7 @@ class _ReaderWorkspacePageState extends ConsumerState<ReaderWorkspacePage> {
     setState(() {
       _books.add(book);
       _active = book.id;
+      _navigation.activate(book.id);
     });
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) _focus[book.id]?.requestFocus();
@@ -137,6 +144,20 @@ class _ReaderWorkspacePageState extends ConsumerState<ReaderWorkspacePage> {
           ? fbooksAppBar(
               title: Text(l10n.parallelReading),
               actions: [
+                ListenableBuilder(
+                  listenable: _navigation,
+                  builder: (context, _) => IconButton(
+                    key: const Key('reader-pair-navigation'),
+                    tooltip: _navigation.enabled
+                        ? l10n.pairedNavigationDisable
+                        : l10n.pairedNavigationEnable,
+                    isSelected: _navigation.enabled,
+                    icon: Icon(
+                      _navigation.enabled ? Icons.link : Icons.link_off,
+                    ),
+                    onPressed: _navigation.toggle,
+                  ),
+                ),
                 IconButton(
                   key: const Key('reader-close-active-pane'),
                   tooltip: l10n.closeActiveBook,
@@ -208,6 +229,8 @@ class _ReaderWorkspacePageState extends ConsumerState<ReaderWorkspacePage> {
                                   size: Size(paneWidth, body.maxHeight),
                                 ),
                                 child: ReaderPaneScope(
+                                  navigation: _navigation,
+                                  publicationId: book.id,
                                   active: _active == book.id,
                                   paired: paired,
                                   onClose: () => _close(book.id),

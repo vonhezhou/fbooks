@@ -1479,6 +1479,16 @@ class AppLocalizationsEn extends AppLocalizations {
       'Could not save the annotation. Please retry.';
 
   @override
+  String get pairedNavigationEnable => 'Link reading positions';
+
+  @override
+  String get pairedNavigationDisable => 'Unlink reading positions';
+
+  @override
+  String get pairedNavigationFailed =>
+      'Unable to follow the other book. Try linking again.';
+
+  @override
   String get pdfSelectText => 'Select text';
 
   @override

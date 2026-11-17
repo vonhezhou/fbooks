@@ -1,9 +1,12 @@
+import 'package:fbooks/features/reader/presentation/reader_pair_navigation.dart';
 import 'package:flutter/widgets.dart';
 
 /// 将窗格焦点与阅读器实例绑定，普通单书入口保持默认激活。
 class ReaderPaneScope extends InheritedWidget {
   const ReaderPaneScope({
     super.key,
+    this.navigation,
+    this.publicationId,
     required this.active,
     required this.paired,
     required this.onClose,
@@ -11,6 +14,8 @@ class ReaderPaneScope extends InheritedWidget {
     required super.child,
   });
 
+  final ReaderPairNavigation? navigation;
+  final String? publicationId;
   final bool active;
   final bool paired;
   final VoidCallback onClose;
@@ -24,5 +29,8 @@ class ReaderPaneScope extends InheritedWidget {
 
   @override
   bool updateShouldNotify(ReaderPaneScope oldWidget) =>
-      active != oldWidget.active || paired != oldWidget.paired;
+      active != oldWidget.active ||
+      paired != oldWidget.paired ||
+      publicationId != oldWidget.publicationId ||
+      navigation != oldWidget.navigation;
 }

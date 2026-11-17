@@ -1,3 +1,4 @@
+import 'package:fbooks/features/reader/presentation/reader_pair_navigation.dart';
 import 'package:fbooks/features/speech/presentation/speech_player.dart';
 import 'package:fbooks/domain/speech/speech_playback.dart';
 import 'package:fbooks/features/reader/presentation/flow_layout_notice.dart';
@@ -241,7 +242,7 @@ class _FlowChapterPager extends ConsumerStatefulWidget {
 }
 
 class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager>
-    with WidgetsBindingObserver {
+    with WidgetsBindingObserver, ReaderPairNavigationState<_FlowChapterPager> {
   late final ReadingProgressRepository _progressRepository;
   late final ReaderSearchController _search;
   bool _hasRestoredPosition = false;
@@ -251,6 +252,7 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager>
   TextOffsetLocator? _pendingPosition;
   Future<void> _progressWrites = Future.value();
   final _chapterProgressions = <int, double>{};
+  final _syncChapterLengths = <int, int>{};
   int _linkRequest = 0;
   final _linkHistory = <TextOffsetLocator>[];
   int _positionRequest = 0;
@@ -390,6 +392,7 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager>
         _pagination.value = value;
       }
     }
+    refreshPairedNavigation();
     if (changed) setState(() {});
   }
 
@@ -398,6 +401,9 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager>
     try {
       final chapter = await widget.session.loadChapter(index);
       _failedChapters.remove(index);
+      if (!identical(_loadedChapters[index], chapter)) {
+        _syncChapterLengths.remove(index);
+      }
       _loadedChapters[index] = chapter;
       return chapter;
     } catch (_) {
@@ -1005,9 +1011,50 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager>
     });
   }
 
+  @override
+  bool get pairedNavigationReady => _hasRestoredPosition && _layoutKey != null;
+
+  @override
+  Future<void> goToPairedPosition(
+    double progression,
+    bool Function() isCurrent,
+  ) async {
+    final target = _pageIndex.locateProgression(progression);
+    final chapter = await _loadChapter(target.chapter);
+    if (!isCurrent()) return;
+    final index = FlowTextIndex(chapter);
+    final offset = (target.progression * index.text.length).round().clamp(
+      0,
+      index.text.length,
+    );
+    _goToTextLocator(
+      TextOffsetLocator(
+        chapterIndex: target.chapter,
+        offset: 0,
+        chapterId: chapter.sourceKey,
+        textRange: index.range(offset, offset),
+      ),
+      showControls: false,
+    );
+  }
+
   void _queuePositionPersist(TextOffsetLocator position) {
     _pendingProgressWrite?.cancel();
     _pendingPosition = position;
+    final range = position.textRange;
+    final chapter = _loadedChapters[position.chapterIndex];
+    if (range != null && chapter != null) {
+      final length = _syncChapterLengths.putIfAbsent(
+        position.chapterIndex,
+        () => FlowTextIndex(chapter).text.length,
+      );
+      reportPairedPosition(
+        _pageIndex.progression(
+          position.chapterIndex,
+          range.start / math.max(1, length),
+        ),
+      );
+    }
     _pendingProgressWrite = Timer(const Duration(milliseconds: 400), () {
       _pendingPosition = null;
       unawaited(_persistPosition(position));

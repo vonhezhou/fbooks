@@ -1421,6 +1421,15 @@ class AppLocalizationsZh extends AppLocalizations {
   String get annotationWriteFailed => '批注保存失败，请重试';
 
   @override
+  String get pairedNavigationEnable => '联动阅读位置';
+
+  @override
+  String get pairedNavigationDisable => '停止位置联动';
+
+  @override
+  String get pairedNavigationFailed => '无法跟随另一本书，请重新开启联动重试。';
+
+  @override
   String get pdfSelectText => '选择文本';
 
   @override
