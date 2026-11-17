@@ -1,3 +1,7 @@
+import 'package:crypto/crypto.dart';
+import 'package:fbooks/data/reader/epub_media_overlays.dart';
+import 'package:fbooks/domain/audio/media_overlay.dart';
+
 import 'dart:async';
 
 import 'dart:convert';
@@ -105,6 +109,7 @@ class LocalFlowReadingSessionFactory implements FlowReadingSessionFactory {
     return _LazyEpubFlowReadingSession(
       document: opened.index.document,
       chapters: opened.index.chapters,
+      hasMediaOverlay: opened.index.hasMediaOverlay,
       worker: opened.worker,
       registerFont: _registerFont,
     );
@@ -112,10 +117,15 @@ class LocalFlowReadingSessionFactory implements FlowReadingSessionFactory {
 }
 
 class _EpubDocumentIndex {
-  const _EpubDocumentIndex({required this.document, required this.chapters});
+  const _EpubDocumentIndex({
+    required this.document,
+    required this.chapters,
+    required this.hasMediaOverlay,
+  });
 
   final FlowDocument document;
   final List<_EpubChapterReference> chapters;
+  final bool hasMediaOverlay;
 }
 
 class _EpubChapterReference {
@@ -136,18 +146,22 @@ class _LazyEpubFlowReadingSession
     implements
         FlowReadingSession,
         FlowSearchReadingSession,
-        FlowLinkReadingSession {
+        FlowLinkReadingSession,
+        FlowMediaOverlayReadingSession {
   _LazyEpubFlowReadingSession({
     required this.document,
     required this.chapters,
     required this.worker,
     required this.registerFont,
+    required this.hasMediaOverlay,
   });
 
   @override
   final FlowDocument document;
   final List<_EpubChapterReference> chapters;
   final _EpubWorkerClient worker;
+  @override
+  final bool hasMediaOverlay;
   final Future<void> Function(FlowEmbeddedFont) registerFont;
   final _chapterCache = <int, Future<FlowChapter>>{};
   final _fonts = <String, Future<FlowEmbeddedFont>>{};
@@ -212,6 +226,16 @@ class _LazyEpubFlowReadingSession
   }
 
   @override
+  Future<bool> isMediaOverlayCurrent() => worker.isMediaOverlayCurrent();
+
+  @override
+  Future<MediaOverlayPlan?> loadMediaOverlay() => worker.loadMediaOverlay();
+
+  @override
+  Future<Uri> prepareOverlayAudio(String resource, Uri cacheRoot) =>
+      worker.prepareOverlayAudio(resource, cacheRoot);
+
+  @override
   Future<void> close() async {
     if (_closed) {
       return;
@@ -268,6 +292,13 @@ class _EpubWorkerClient {
     if (_closed) throw StateError('The EPUB worker is closed');
     return _request<FlowLinkContent?>(_LoadEpubLinkWorkerRequest(target));
   }
+
+  Future<bool> isMediaOverlayCurrent() =>
+      _request<bool>(const _CheckOverlayRevisionWorkerRequest());
+  Future<MediaOverlayPlan?> loadMediaOverlay() =>
+      _request<MediaOverlayPlan?>(const _LoadMediaOverlayWorkerRequest());
+  Future<Uri> prepareOverlayAudio(String resource, Uri cacheRoot) =>
+      _request<Uri>(_PrepareOverlayAudioWorkerRequest(resource, cacheRoot));
 
   Future<void> close() async {
     if (_closed) {
@@ -329,6 +360,20 @@ class _LoadEpubLinkWorkerRequest extends _EpubWorkerRequest {
   final FlowLinkTarget target;
 }
 
+class _CheckOverlayRevisionWorkerRequest extends _EpubWorkerRequest {
+  const _CheckOverlayRevisionWorkerRequest();
+}
+
+class _LoadMediaOverlayWorkerRequest extends _EpubWorkerRequest {
+  const _LoadMediaOverlayWorkerRequest();
+}
+
+class _PrepareOverlayAudioWorkerRequest extends _EpubWorkerRequest {
+  const _PrepareOverlayAudioWorkerRequest(this.resource, this.cacheRoot);
+  final String resource;
+  final Uri cacheRoot;
+}
+
 class _CloseEpubWorkerRequest extends _EpubWorkerRequest {
   const _CloseEpubWorkerRequest();
 }
@@ -357,6 +402,9 @@ Future<void> _runEpubWorker(SendPort controlPort) async {
   controlPort.send(commands.sendPort);
   EpubBookRef? book;
   var chapters = const <EpubChapterRef>[];
+  String? packageRevision;
+  String? openedFilePath;
+  MediaOverlayPlan? overlayPlan;
   await for (final command in commands) {
     if (command is! _EpubWorkerCommand) {
       continue;
@@ -364,7 +412,10 @@ Future<void> _runEpubWorker(SendPort controlPort) async {
     try {
       switch (command.request) {
         case _OpenEpubWorkerRequest(:final publicationId, :final filePath):
-          book = await EpubReader.openBook(await File(filePath).readAsBytes());
+          openedFilePath = filePath;
+          final bytes = await File(filePath).readAsBytes();
+          packageRevision = sha256.convert(bytes).toString();
+          book = await EpubReader.openBook(bytes);
           chapters = _flattenChapters(book.getChapters()).toList();
           if (chapters.isEmpty) {
             throw FormatException(
@@ -377,6 +428,10 @@ Future<void> _runEpubWorker(SendPort controlPort) async {
                 publicationId,
                 chapters,
                 epubReadingDirection(book),
+                book.schema?.package?.manifest?.items.any(
+                      (item) => item.mediaOverlay?.isNotEmpty == true,
+                    ) ??
+                    false,
               ),
             ),
           );
@@ -402,6 +457,78 @@ Future<void> _runEpubWorker(SendPort controlPort) async {
           command.responsePort.send(
             _EpubWorkerSuccess(await _readEpubLink(chapters, target)),
           );
+        case _CheckOverlayRevisionWorkerRequest():
+          if (openedFilePath == null || packageRevision == null) {
+            throw StateError('EPUB session is closed');
+          }
+          final file = File(openedFilePath);
+          final current =
+              await file.exists() &&
+              (await sha256.bind(file.openRead()).first).toString() ==
+                  packageRevision;
+          command.responsePort.send(_EpubWorkerSuccess(current));
+        case _LoadMediaOverlayWorkerRequest():
+          if (book == null || packageRevision == null) {
+            throw StateError('EPUB session is closed');
+          }
+          final links = <int, Future<Map<String?, FlowLinkContent>>>{};
+          overlayPlan ??= await readEpubMediaOverlays(
+            book,
+            chapters,
+            packageRevision,
+            (target) async {
+              final chapterLinks = await links.putIfAbsent(
+                target.chapterIndex,
+                () => _readEpubOverlayLinks(
+                  chapters[target.chapterIndex],
+                  target.chapterIndex,
+                ),
+              );
+              return chapterLinks[target.anchor?.isEmpty == true
+                  ? null
+                  : target.anchor];
+            },
+          );
+          command.responsePort.send(_EpubWorkerSuccess(overlayPlan));
+        case _PrepareOverlayAudioWorkerRequest(
+          :final resource,
+          :final cacheRoot,
+        ):
+          if (book == null ||
+              packageRevision == null ||
+              overlayPlan == null ||
+              !overlayPlan.cues.any((cue) => cue.audioResource == resource) ||
+              cacheRoot.scheme != 'file') {
+            throw StateError('Media Overlay resource is unavailable');
+          }
+          final content = epubOverlayResources(book)[resource];
+          if (content == null) {
+            throw const FormatException('Missing Media Overlay audio');
+          }
+          final directory = await Directory.fromUri(
+            cacheRoot.resolve('$packageRevision/'),
+          ).create(recursive: true);
+          final name = sha256.convert(utf8.encode(resource)).toString();
+          final extension = path.posix.extension(resource);
+          final destination = File('${directory.path}/$name$extension');
+          // 可丢弃缓存由包内资源重建，通过唯一临时文件原子替换。
+          final audioBytes = await content.read();
+          final expected = sha256.convert(audioBytes).toString();
+          final valid =
+              await destination.exists() &&
+              (await sha256.bind(destination.openRead()).first).toString() ==
+                  expected;
+          if (!valid) {
+            final stagingDirectory = await directory.createTemp('overlay-');
+            final staging = File('${stagingDirectory.path}/audio.tmp');
+            try {
+              await staging.writeAsBytes(audioBytes, flush: true);
+              await staging.rename(destination.path);
+            } finally {
+              await stagingDirectory.delete(recursive: true);
+            }
+          }
+          command.responsePort.send(_EpubWorkerSuccess(destination.uri));
         case _CloseEpubWorkerRequest():
           command.responsePort.send(const _EpubWorkerSuccess(null));
           commands.close();
@@ -417,6 +544,7 @@ _EpubDocumentIndex _buildEpubDocumentIndex(
   String publicationId,
   List<EpubChapterRef> chapters,
   FlowReadingDirection direction,
+  bool hasMediaOverlay,
 ) {
   final characterCounts = <int>[];
   for (final chapter in chapters) {
@@ -436,6 +564,7 @@ _EpubDocumentIndex _buildEpubDocumentIndex(
       _EpubChapterReference(index: index, title: _chapterTitle(chapter, index)),
   ];
   return _EpubDocumentIndex(
+    hasMediaOverlay: hasMediaOverlay,
     document: FlowDocument(
       publicationId: publicationId,
       pageDirection: direction,
@@ -773,6 +902,91 @@ void _rewriteInternalLinks(
       ),
     );
   }
+}
+
+/// 一次遍历建立整章锚点范围，配音的逐词映射无需反复解析同一份 XHTML。
+Future<Map<String?, FlowLinkContent>> _readEpubOverlayLinks(
+  EpubChapterRef chapter,
+  int chapterIndex,
+) async {
+  final document = html.parse(await chapter.readHtmlContent());
+  document.querySelectorAll('script').forEach((element) => element.remove());
+  _prepareMathMl(document, textOnly: true);
+  _moveBodyStyleSheets(document);
+  for (final svg in document.querySelectorAll('svg')) {
+    svg.nodes.clear();
+  }
+  Set<String> anchors(dom.Element element) => {
+    if (element.id.isNotEmpty) element.id,
+    if (element.localName == 'a' &&
+        element.attributes['name']?.isNotEmpty == true)
+      element.attributes['name']!,
+  };
+  final targets = <String, List<({int start, int end, String text})>>{};
+  final heading = document.querySelector('h1,h2,h3');
+  if (heading != null && heading.querySelector(flowFormulaTag) == null) {
+    for (final element in [heading, ...heading.querySelectorAll('*')]) {
+      for (final anchor in anchors(element)) {
+        (targets[anchor] ??= []).add((
+          start: 0,
+          end: 0,
+          text: element.text.trim(),
+        ));
+      }
+    }
+    heading.remove();
+  }
+  final body = document.body;
+  if (body == null) return {};
+  final index = FlowTextIndex(
+    FlowChapter(
+      index: chapterIndex,
+      sourceKey: _epubChapterKey(chapter),
+      title: '',
+      text: _epubBodyText(document),
+    ),
+  );
+  var offset = 0;
+  void visit(dom.Node node) {
+    final start = offset;
+    if (node is dom.Text) offset += FlowTextIndex.normalize(node.text).length;
+    for (final child in node.nodes) {
+      visit(child);
+    }
+    if (node is dom.Element) {
+      for (final anchor in anchors(node)) {
+        (targets[anchor] ??= []).add((
+          start: start,
+          end: offset,
+          text: node.text.trim(),
+        ));
+      }
+    }
+  }
+
+  visit(body);
+  if (offset != index.text.length) {
+    throw const FormatException('Media Overlay canonical text mismatch');
+  }
+  FlowLinkContent content(int start, int end, String text) => FlowLinkContent(
+    text: text,
+    locator: TextOffsetLocator(
+      chapterIndex: chapterIndex,
+      offset: 0,
+      chapterId: index.chapterKey,
+      textRange: index.range(start, end),
+    ),
+  );
+  return {
+    null: content(0, index.text.length, body.text.trim()),
+    for (final entry in targets.entries)
+      if (entry.value.length == 1)
+        entry.key: content(
+          entry.value.single.start,
+          entry.value.single.end,
+          entry.value.single.text,
+        ),
+  };
 }
 
 Future<FlowLinkContent?> _readEpubLink(

@@ -1,3 +1,4 @@
+import 'package:fbooks/features/audio/presentation/media_overlay_player.dart';
 import 'package:fbooks/features/audio/presentation/audio_player.dart';
 import 'package:fbooks/app/providers.dart';
 import 'package:fbooks/domain/speech/speech_playback.dart';
@@ -20,15 +21,18 @@ class SpeechPlaybackHost extends ConsumerWidget {
     required this.child,
     required this.onOpen,
     this.onAudioOpen,
+    this.onOverlayOpen,
   });
   final Widget child;
   final VoidCallback onOpen;
   final void Function(String publicationId, String title)? onAudioOpen;
+  final void Function(String publicationId, String title)? onOverlayOpen;
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final value = ref.watch(speechPlaybackProvider).asData?.value;
     final current = value?.current;
     final audio = ref.watch(audioPlaybackProvider).asData?.value;
+    final overlay = ref.watch(mediaOverlayPlaybackProvider).asData?.value;
     final l10n = AppLocalizations.of(context);
     return Column(
       children: [
@@ -40,7 +44,15 @@ class SpeechPlaybackHost extends ConsumerWidget {
             ),
           ),
         ),
-        if (audio != null &&
+        if (overlay?.publicationId != null &&
+            (overlay!.running ||
+                (audio?.running != true && value?.running != true)))
+          MediaOverlayMiniPlayer(
+            value: overlay,
+            onOpen: () =>
+                onOverlayOpen?.call(overlay.publicationId!, overlay.title),
+          )
+        else if (audio != null &&
             audio.track != null &&
             (audio.running || value?.running != true))
           AudioMiniPlayer(

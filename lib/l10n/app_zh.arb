@@ -864,5 +864,10 @@
   "wifiStopTransfer": "停止接收",
   "wifiStartTransfer": "开启接收",
   "wifiPendingFiles": "{count} 个文件待导入",
-  "@wifiPendingFiles": {"placeholders": {"count": {"type": "int"}}}
+  "@wifiPendingFiles": {"placeholders": {"count": {"type": "int"}}},
+  "mediaOverlayTitle": "书内配音",
+  "mediaOverlayStart": "播放书内配音",
+  "mediaOverlayRestart": "从头播放书内配音",
+  "mediaOverlayFollow": "跟随配音段落",
+  "mediaOverlayCue": "配音片段"
 }

@@ -1,3 +1,5 @@
+import 'package:fbooks/data/audio/shared_preferences_media_overlay_progress.dart';
+import 'package:fbooks/domain/audio/media_overlay.dart';
 import 'package:fbooks/data/audio/drift_audio_track_repository.dart';
 import 'package:fbooks/domain/audio/audio_playback.dart';
 import 'package:fbooks/data/preferences/shared_preferences_page_reading_override_repository.dart';
@@ -149,6 +151,29 @@ void main() {
     );
     return track;
   }
+
+  test('Media Overlay checkpoint survives ZIP settings restore', () async {
+    final progress = SharedPreferencesMediaOverlayProgress();
+    await progress.save(
+      MediaOverlayCheckpoint(
+        publicationId: 'book',
+        revision: List.filled(64, 'a').join(),
+        cueIndex: 2,
+        position: const Duration(seconds: 14),
+        rate: 1.25,
+        follow: false,
+      ),
+    );
+    final archive = await exporter.create(includeBooks: true);
+    await preferences.remove(SharedPreferencesMediaOverlayProgress.key);
+    final plan = await importer.inspect(archive);
+    await importer.restore(plan.id);
+    final restored = (await progress.load())!;
+    expect(restored.position, const Duration(seconds: 14));
+    expect(restored.cueIndex, 2);
+    expect(restored.rate, 1.25);
+    expect(restored.follow, false);
+  });
 
   test(
     'paired audio bytes and independent clock survive backup restore',

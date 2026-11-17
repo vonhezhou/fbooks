@@ -1,3 +1,4 @@
+import 'package:fbooks/features/audio/presentation/media_overlay_player.dart';
 import 'package:fbooks/features/audio/presentation/audio_player.dart';
 import 'package:fbooks/features/speech/presentation/speech_player.dart';
 import 'package:fbooks/app/providers.dart';
@@ -43,6 +44,11 @@ class _FbooksAppState extends ConsumerState<FbooksApp> {
       builder: (context, child) => Overlay.wrap(
         child: SpeechPlaybackHost(
           onOpen: () => showSpeechPlayer(_navigator.currentContext!),
+          onOverlayOpen: (id, title) => showMediaOverlayPlayer(
+            _navigator.currentContext!,
+            publicationId: id,
+            title: title,
+          ),
           onAudioOpen: (id, title) => showAudioPlayer(
             _navigator.currentContext!,
             publicationId: id,

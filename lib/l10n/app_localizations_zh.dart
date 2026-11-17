@@ -1940,4 +1940,19 @@ class AppLocalizationsZh extends AppLocalizations {
   String wifiPendingFiles(int count) {
     return '$count 个文件待导入';
   }
+
+  @override
+  String get mediaOverlayTitle => '书内配音';
+
+  @override
+  String get mediaOverlayStart => '播放书内配音';
+
+  @override
+  String get mediaOverlayRestart => '从头播放书内配音';
+
+  @override
+  String get mediaOverlayFollow => '跟随配音段落';
+
+  @override
+  String get mediaOverlayCue => '配音片段';
 }

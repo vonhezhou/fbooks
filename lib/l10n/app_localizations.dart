@@ -3691,6 +3691,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count} files pending import'**
   String wifiPendingFiles(int count);
+
+  /// No description provided for @mediaOverlayTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'EPUB narration'**
+  String get mediaOverlayTitle;
+
+  /// No description provided for @mediaOverlayStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Play EPUB narration'**
+  String get mediaOverlayStart;
+
+  /// No description provided for @mediaOverlayRestart.
+  ///
+  /// In en, this message translates to:
+  /// **'Restart EPUB narration'**
+  String get mediaOverlayRestart;
+
+  /// No description provided for @mediaOverlayFollow.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow narrated passages'**
+  String get mediaOverlayFollow;
+
+  /// No description provided for @mediaOverlayCue.
+  ///
+  /// In en, this message translates to:
+  /// **'Narration cue'**
+  String get mediaOverlayCue;
 }
 
 class _AppLocalizationsDelegate

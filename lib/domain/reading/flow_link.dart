@@ -24,7 +24,8 @@ class FlowFootnote {
 }
 
 class FlowLinkContent {
-  const FlowLinkContent({required this.locator, this.footnote});
+  const FlowLinkContent({required this.locator, this.footnote, this.text});
   final TextOffsetLocator locator;
   final FlowFootnote? footnote;
+  final String? text;
 }

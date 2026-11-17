@@ -1,3 +1,4 @@
+import 'package:fbooks/domain/audio/media_overlay.dart';
 import 'package:fbooks/domain/audio/audio_playback.dart';
 
 import '../support/memory_wifi_transfer.dart';
@@ -60,6 +61,9 @@ void main() {
       ProviderScope(
         overrides: [
           memoryWifiTransferOverride,
+          mediaOverlayPlaybackProvider.overrideWith(
+            (ref) => Stream.value(const MediaOverlayPlayback()),
+          ),
           audioPlaybackProvider.overrideWith(
             (ref) => Stream.value(const AudioPlayback()),
           ),
@@ -106,6 +110,9 @@ void main() {
       ProviderScope(
         overrides: [
           memoryWifiTransferOverride,
+          mediaOverlayPlaybackProvider.overrideWith(
+            (ref) => Stream.value(const MediaOverlayPlayback()),
+          ),
           audioPlaybackProvider.overrideWith(
             (ref) => Stream.value(const AudioPlayback()),
           ),
@@ -160,6 +167,9 @@ void main() {
           ProviderScope(
             overrides: [
               memoryWifiTransferOverride,
+              mediaOverlayPlaybackProvider.overrideWith(
+                (ref) => Stream.value(const MediaOverlayPlayback()),
+              ),
               audioPlaybackProvider.overrideWith(
                 (ref) => Stream.value(const AudioPlayback()),
               ),
@@ -242,6 +252,9 @@ void main() {
         ProviderScope(
           overrides: [
             memoryWifiTransferOverride,
+            mediaOverlayPlaybackProvider.overrideWith(
+              (ref) => Stream.value(const MediaOverlayPlayback()),
+            ),
             audioPlaybackProvider.overrideWith(
               (ref) => Stream.value(const AudioPlayback()),
             ),
@@ -304,6 +317,9 @@ void main() {
       ProviderScope(
         overrides: [
           memoryWifiTransferOverride,
+          mediaOverlayPlaybackProvider.overrideWith(
+            (ref) => Stream.value(const MediaOverlayPlayback()),
+          ),
           audioPlaybackProvider.overrideWith(
             (ref) => Stream.value(const AudioPlayback()),
           ),
@@ -361,6 +377,9 @@ void main() {
           ProviderScope(
             overrides: [
               memoryWifiTransferOverride,
+              mediaOverlayPlaybackProvider.overrideWith(
+                (ref) => Stream.value(const MediaOverlayPlayback()),
+              ),
               audioPlaybackProvider.overrideWith(
                 (ref) => Stream.value(const AudioPlayback()),
               ),
@@ -455,6 +474,9 @@ void main() {
         ProviderScope(
           overrides: [
             memoryWifiTransferOverride,
+            mediaOverlayPlaybackProvider.overrideWith(
+              (ref) => Stream.value(const MediaOverlayPlayback()),
+            ),
             audioPlaybackProvider.overrideWith(
               (ref) => Stream.value(const AudioPlayback()),
             ),
@@ -517,6 +539,9 @@ void main() {
       ProviderScope(
         overrides: [
           memoryWifiTransferOverride,
+          mediaOverlayPlaybackProvider.overrideWith(
+            (ref) => Stream.value(const MediaOverlayPlayback()),
+          ),
           audioPlaybackProvider.overrideWith(
             (ref) => Stream.value(const AudioPlayback()),
           ),
@@ -545,6 +570,9 @@ void main() {
       ProviderScope(
         overrides: [
           memoryWifiTransferOverride,
+          mediaOverlayPlaybackProvider.overrideWith(
+            (ref) => Stream.value(const MediaOverlayPlayback()),
+          ),
           audioPlaybackProvider.overrideWith(
             (ref) => Stream.value(const AudioPlayback()),
           ),
@@ -578,6 +606,9 @@ void main() {
       ProviderScope(
         overrides: [
           memoryWifiTransferOverride,
+          mediaOverlayPlaybackProvider.overrideWith(
+            (ref) => Stream.value(const MediaOverlayPlayback()),
+          ),
           audioPlaybackProvider.overrideWith(
             (ref) => Stream.value(const AudioPlayback()),
           ),
@@ -610,6 +641,9 @@ void main() {
         ProviderScope(
           overrides: [
             memoryWifiTransferOverride,
+            mediaOverlayPlaybackProvider.overrideWith(
+              (ref) => Stream.value(const MediaOverlayPlayback()),
+            ),
             audioPlaybackProvider.overrideWith(
               (ref) => Stream.value(const AudioPlayback()),
             ),
@@ -660,6 +694,9 @@ void main() {
         ProviderScope(
           overrides: [
             memoryWifiTransferOverride,
+            mediaOverlayPlaybackProvider.overrideWith(
+              (ref) => Stream.value(const MediaOverlayPlayback()),
+            ),
             audioPlaybackProvider.overrideWith(
               (ref) => Stream.value(const AudioPlayback()),
             ),
@@ -720,6 +757,9 @@ void main() {
         ProviderScope(
           overrides: [
             memoryWifiTransferOverride,
+            mediaOverlayPlaybackProvider.overrideWith(
+              (ref) => Stream.value(const MediaOverlayPlayback()),
+            ),
             audioPlaybackProvider.overrideWith(
               (ref) => Stream.value(const AudioPlayback()),
             ),
@@ -821,6 +861,9 @@ void main() {
       ProviderScope(
         overrides: [
           memoryWifiTransferOverride,
+          mediaOverlayPlaybackProvider.overrideWith(
+            (ref) => Stream.value(const MediaOverlayPlayback()),
+          ),
           audioPlaybackProvider.overrideWith(
             (ref) => Stream.value(const AudioPlayback()),
           ),
@@ -871,6 +914,9 @@ void main() {
         ProviderScope(
           overrides: [
             memoryWifiTransferOverride,
+            mediaOverlayPlaybackProvider.overrideWith(
+              (ref) => Stream.value(const MediaOverlayPlayback()),
+            ),
             audioPlaybackProvider.overrideWith(
               (ref) => Stream.value(const AudioPlayback()),
             ),
@@ -947,6 +993,9 @@ void main() {
         ProviderScope(
           overrides: [
             memoryWifiTransferOverride,
+            mediaOverlayPlaybackProvider.overrideWith(
+              (ref) => Stream.value(const MediaOverlayPlayback()),
+            ),
             audioPlaybackProvider.overrideWith(
               (ref) => Stream.value(const AudioPlayback()),
             ),
@@ -1006,6 +1055,9 @@ void main() {
       ProviderScope(
         overrides: [
           memoryWifiTransferOverride,
+          mediaOverlayPlaybackProvider.overrideWith(
+            (ref) => Stream.value(const MediaOverlayPlayback()),
+          ),
           audioPlaybackProvider.overrideWith(
             (ref) => Stream.value(const AudioPlayback()),
           ),
@@ -1077,6 +1129,9 @@ void main() {
         ProviderScope(
           overrides: [
             memoryWifiTransferOverride,
+            mediaOverlayPlaybackProvider.overrideWith(
+              (ref) => Stream.value(const MediaOverlayPlayback()),
+            ),
             audioPlaybackProvider.overrideWith(
               (ref) => Stream.value(const AudioPlayback()),
             ),
@@ -1227,6 +1282,9 @@ void main() {
       ProviderScope(
         overrides: [
           memoryWifiTransferOverride,
+          mediaOverlayPlaybackProvider.overrideWith(
+            (ref) => Stream.value(const MediaOverlayPlayback()),
+          ),
           audioPlaybackProvider.overrideWith(
             (ref) => Stream.value(const AudioPlayback()),
           ),
@@ -1277,6 +1335,9 @@ void main() {
       ProviderScope(
         overrides: [
           memoryWifiTransferOverride,
+          mediaOverlayPlaybackProvider.overrideWith(
+            (ref) => Stream.value(const MediaOverlayPlayback()),
+          ),
           audioPlaybackProvider.overrideWith(
             (ref) => Stream.value(const AudioPlayback()),
           ),
@@ -1321,6 +1382,9 @@ void main() {
       ProviderScope(
         overrides: [
           memoryWifiTransferOverride,
+          mediaOverlayPlaybackProvider.overrideWith(
+            (ref) => Stream.value(const MediaOverlayPlayback()),
+          ),
           audioPlaybackProvider.overrideWith(
             (ref) => Stream.value(const AudioPlayback()),
           ),
@@ -1359,6 +1423,9 @@ void main() {
         ProviderScope(
           overrides: [
             memoryWifiTransferOverride,
+            mediaOverlayPlaybackProvider.overrideWith(
+              (ref) => Stream.value(const MediaOverlayPlayback()),
+            ),
             audioPlaybackProvider.overrideWith(
               (ref) => Stream.value(const AudioPlayback()),
             ),
@@ -1462,6 +1529,9 @@ void main() {
       ProviderScope(
         overrides: [
           memoryWifiTransferOverride,
+          mediaOverlayPlaybackProvider.overrideWith(
+            (ref) => Stream.value(const MediaOverlayPlayback()),
+          ),
           audioPlaybackProvider.overrideWith(
             (ref) => Stream.value(const AudioPlayback()),
           ),
@@ -1531,6 +1601,9 @@ void main() {
       ProviderScope(
         overrides: [
           memoryWifiTransferOverride,
+          mediaOverlayPlaybackProvider.overrideWith(
+            (ref) => Stream.value(const MediaOverlayPlayback()),
+          ),
           audioPlaybackProvider.overrideWith(
             (ref) => Stream.value(const AudioPlayback()),
           ),
@@ -1555,6 +1628,9 @@ void main() {
       ProviderScope(
         overrides: [
           memoryWifiTransferOverride,
+          mediaOverlayPlaybackProvider.overrideWith(
+            (ref) => Stream.value(const MediaOverlayPlayback()),
+          ),
           audioPlaybackProvider.overrideWith(
             (ref) => Stream.value(const AudioPlayback()),
           ),
@@ -1648,6 +1724,9 @@ void main() {
       ProviderScope(
         overrides: [
           memoryWifiTransferOverride,
+          mediaOverlayPlaybackProvider.overrideWith(
+            (ref) => Stream.value(const MediaOverlayPlayback()),
+          ),
           audioPlaybackProvider.overrideWith(
             (ref) => Stream.value(const AudioPlayback()),
           ),
@@ -1747,6 +1826,9 @@ void main() {
       ProviderScope(
         overrides: [
           memoryWifiTransferOverride,
+          mediaOverlayPlaybackProvider.overrideWith(
+            (ref) => Stream.value(const MediaOverlayPlayback()),
+          ),
           audioPlaybackProvider.overrideWith(
             (ref) => Stream.value(const AudioPlayback()),
           ),

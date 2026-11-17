@@ -2028,4 +2028,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String wifiPendingFiles(int count) {
     return '$count files pending import';
   }
+
+  @override
+  String get mediaOverlayTitle => 'EPUB narration';
+
+  @override
+  String get mediaOverlayStart => 'Play EPUB narration';
+
+  @override
+  String get mediaOverlayRestart => 'Restart EPUB narration';
+
+  @override
+  String get mediaOverlayFollow => 'Follow narrated passages';
+
+  @override
+  String get mediaOverlayCue => 'Narration cue';
 }

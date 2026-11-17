@@ -1,3 +1,7 @@
+import 'package:fbooks/application/audio/media_overlay_controller.dart';
+import 'package:fbooks/data/audio/shared_preferences_media_overlay_progress.dart';
+import 'package:fbooks/domain/audio/media_overlay.dart';
+import 'package:path_provider/path_provider.dart';
 import 'package:fbooks/application/audio/audio_controller.dart';
 import 'package:fbooks/application/audio/local_audio_importer.dart';
 import 'package:fbooks/data/audio/drift_audio_track_repository.dart';
@@ -959,6 +963,46 @@ final audioControllerProvider = Provider<AudioController>((ref) {
 });
 final audioPlaybackProvider = StreamProvider<AudioPlayback>((ref) async* {
   final controller = ref.watch(audioControllerProvider);
+  await controller.initialize();
+  yield controller.state;
+  yield* controller.changes;
+});
+final mediaOverlayProgressRepositoryProvider =
+    Provider<MediaOverlayProgressRepository>(
+      (ref) => SharedPreferencesMediaOverlayProgress(),
+    );
+final mediaOverlayEngineProvider = Provider<AudioEngine>(
+  (ref) => JustAudioEngine(),
+);
+final mediaOverlayCacheRootProvider = Provider<Future<Uri> Function()>(
+  (ref) =>
+      () async => Directory(
+        '${(await getTemporaryDirectory()).path}/fbooks/media-overlays',
+      ).uri,
+);
+final mediaOverlayControllerProvider = Provider<MediaOverlayController>((ref) {
+  final shared = ref.watch(sharedPlaybackMediaProvider);
+  final controller = MediaOverlayController(
+    engine: ref.watch(mediaOverlayEngineProvider),
+    inspector: ref.watch(audioFileInspectorProvider),
+    progress: ref.watch(mediaOverlayProgressRepositoryProvider),
+    publications: ref.watch(publicationRepositoryProvider),
+    sessions: ref.watch(flowReadingSessionFactoryProvider),
+    media: shared.overlay,
+    cacheRoot: ref.watch(mediaOverlayCacheRootProvider),
+  );
+  final interrupt = controller.interrupt;
+  shared.interruptOverlay = interrupt;
+  ref.onDispose(() {
+    if (shared.interruptOverlay == interrupt) shared.interruptOverlay = null;
+    unawaited(controller.close());
+  });
+  return controller;
+});
+final mediaOverlayPlaybackProvider = StreamProvider<MediaOverlayPlayback>((
+  ref,
+) async* {
+  final controller = ref.watch(mediaOverlayControllerProvider);
   await controller.initialize();
   yield controller.state;
   yield* controller.changes;

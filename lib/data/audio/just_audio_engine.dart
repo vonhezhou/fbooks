@@ -42,20 +42,26 @@ class JustAudioFileInspector implements AudioFileInspector {
 
 class JustAudioEngine implements AudioEngine {
   AudioPlayer? _audio;
+  Duration _clipStart = Duration.zero;
   final _changes = StreamController<AudioEngineState>.broadcast(sync: true);
   final _subscriptions = <StreamSubscription<dynamic>>[];
   @override
   Stream<AudioEngineState> get changes => _changes.stream;
   @override
   AudioEngineState get state => AudioEngineState(
-    position: _audio?.position ?? Duration.zero,
-    duration: _audio?.duration ?? Duration.zero,
+    position: (_audio?.position ?? Duration.zero) + _clipStart,
+    duration: (_audio?.duration ?? Duration.zero) + _clipStart,
     playing: _audio?.playing ?? false,
     completed: _audio?.processingState == ProcessingState.completed,
   );
 
   @override
-  Future<Duration> load(Uri file, Duration position) async {
+  Future<Duration> load(
+    Uri file,
+    Duration position, {
+    Duration? clipStart,
+    Duration? clipEnd,
+  }) async {
     if (_audio == null) {
       final player = _audio = _player();
       void emit() {
@@ -84,14 +90,18 @@ class JustAudioEngine implements AudioEngine {
         }),
       ]);
     }
-    final duration = await _audio!.setFilePath(
-      file.toFilePath(),
-      initialPosition: position,
+    _clipStart = clipStart ?? Duration.zero;
+    final source = AudioSource.uri(file);
+    final duration = await _audio!.setAudioSource(
+      clipStart == null && clipEnd == null
+          ? source
+          : ClippingAudioSource(child: source, start: clipStart, end: clipEnd),
+      initialPosition: position - _clipStart,
     );
     if (duration == null || duration <= Duration.zero) {
       throw StateError('Audio duration unavailable');
     }
-    return duration;
+    return duration + _clipStart;
   }
 
   @override
@@ -115,7 +125,8 @@ class JustAudioEngine implements AudioEngine {
   @override
   Future<void> pause() async => _audio?.pause();
   @override
-  Future<void> seek(Duration position) async => _audio?.seek(position);
+  Future<void> seek(Duration position) async =>
+      _audio?.seek(position - _clipStart);
   @override
   Future<void> setRate(double rate) async => _audio?.setSpeed(rate);
   @override

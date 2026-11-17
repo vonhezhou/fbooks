@@ -893,5 +893,10 @@
   "wifiStopTransfer": "Stop receiving",
   "wifiStartTransfer": "Start receiving",
   "wifiPendingFiles": "{count} files pending import",
-  "@wifiPendingFiles": {"placeholders": {"count": {"type": "int"}}}
+  "@wifiPendingFiles": {"placeholders": {"count": {"type": "int"}}},
+  "mediaOverlayTitle": "EPUB narration",
+  "mediaOverlayStart": "Play EPUB narration",
+  "mediaOverlayRestart": "Restart EPUB narration",
+  "mediaOverlayFollow": "Follow narrated passages",
+  "mediaOverlayCue": "Narration cue"
 }

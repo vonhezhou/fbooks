@@ -129,7 +129,9 @@ class TestAudioEngine implements AudioEngine {
   void at(Duration position, {bool playing = true, bool completed = false}) {
     state = AudioEngineState(
       position: position,
-      duration: const Duration(seconds: 30),
+      duration: state.duration > Duration.zero
+          ? state.duration
+          : const Duration(seconds: 30),
       playing: playing,
       completed: completed,
     );
@@ -137,11 +139,16 @@ class TestAudioEngine implements AudioEngine {
   }
 
   @override
-  Future<Duration> load(Uri file, Duration position) async {
+  Future<Duration> load(
+    Uri file,
+    Duration position, {
+    Duration? clipStart,
+    Duration? clipEnd,
+  }) async {
     await loadGate?.future;
     state = AudioEngineState(
       position: position,
-      duration: const Duration(seconds: 30),
+      duration: clipEnd ?? const Duration(seconds: 30),
       playing: false,
     );
     return state.duration;

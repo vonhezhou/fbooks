@@ -1,3 +1,4 @@
+import 'package:fbooks/domain/audio/media_overlay.dart';
 import 'package:fbooks/domain/reading/flow_link.dart';
 import 'package:fbooks/domain/publication/publication.dart';
 import 'package:fbooks/domain/reading/flow_document.dart';
@@ -27,4 +28,12 @@ abstract interface class FlowSearchReadingSession {
 /// 按需解析出版物链接目标，重复或缺失锚点返回空值。
 abstract interface class FlowLinkReadingSession {
   Future<FlowLinkContent?> loadLinkContent(FlowLinkTarget target);
+}
+
+/// 包内同步配音的时间映射和按需音频缓存。
+abstract interface class FlowMediaOverlayReadingSession {
+  bool get hasMediaOverlay;
+  Future<bool> isMediaOverlayCurrent();
+  Future<MediaOverlayPlan?> loadMediaOverlay();
+  Future<Uri> prepareOverlayAudio(String resource, Uri cacheRoot);
 }

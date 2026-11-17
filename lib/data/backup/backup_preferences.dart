@@ -1,3 +1,5 @@
+import 'package:fbooks/data/audio/shared_preferences_media_overlay_progress.dart';
+
 import 'dart:convert';
 
 import 'package:fbooks/data/preferences/shared_preferences_page_reading_override_repository.dart';
@@ -8,6 +10,7 @@ import 'package:fbooks/data/preferences/text_reading_preferences_codec.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 const _exact = {
+  SharedPreferencesMediaOverlayProgress.key,
   readingStatisticsPreferencesKey,
   readerAssistanceKey,
   'app.theme-mode',
@@ -171,6 +174,11 @@ Map<String, Object?> validateBackupPreferences(Map<String, Object?> values) {
       }
       result[key] = value.toDouble();
       continue;
+    } else if (key == SharedPreferencesMediaOverlayProgress.key) {
+      if (value is! String) {
+        throw const FormatException('Invalid narration checkpoint');
+      }
+      SharedPreferencesMediaOverlayProgress.validate(value);
     } else if (key == 'search.history' || key == 'search.source-ids') {
       if (value is! List || !value.every((item) => item is String)) {
         throw const FormatException('Invalid list preference');

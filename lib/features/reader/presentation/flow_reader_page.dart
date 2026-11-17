@@ -1,3 +1,6 @@
+import 'package:fbooks/domain/audio/audio_playback.dart';
+import 'package:fbooks/domain/audio/media_overlay.dart';
+import 'package:fbooks/features/audio/presentation/media_overlay_player.dart';
 import 'package:fbooks/features/reader/presentation/reader_pair_navigation.dart';
 import 'package:fbooks/features/speech/presentation/speech_player.dart';
 import 'package:fbooks/domain/speech/speech_playback.dart';
@@ -264,6 +267,9 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager>
   final _pagination = ValueNotifier<FlowPagination?>(null);
   final _loadedChapters = <int, FlowChapter>{};
   final _chapterSnapshots = <int, FlowPageSnapshotController>{};
+  List<ReadingAnnotation>? _overlayBaseAnnotations;
+  TextOffsetLocator? _overlayLocator;
+  List<ReadingAnnotation> _overlayAnnotations = const [];
   List<ReadingAnnotation>? _speechBaseAnnotations;
   TextOffsetLocator? _speechLocator;
   List<ReadingAnnotation> _speechAnnotations = const [];
@@ -506,7 +512,37 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager>
         });
       }
     });
-    final visibleAnnotations = _withSpeechAnnotation(annotations, speech);
+    final overlay = ref.watch(mediaOverlayPlaybackProvider).asData?.value;
+    ref.listen(mediaOverlayPlaybackProvider, (previous, next) {
+      final value = next.asData?.value;
+      final cue = value?.cue;
+      final old = previous?.asData?.value.cue?.locator.textRange;
+      final range = cue?.locator.textRange;
+      if (value?.status == AudioPlaybackStatus.playing &&
+          value?.publicationId == widget.publicationId &&
+          value?.follow == true &&
+          range != null &&
+          ReaderPaneScope.isActive(context) &&
+          (previous?.asData?.value.status != AudioPlaybackStatus.playing ||
+              previous?.asData?.value.follow != true ||
+              old?.chapterKey != range.chapterKey ||
+              old?.start != range.start ||
+              old?.revision != range.revision)) {
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          final active = ref.read(mediaOverlayControllerProvider).state;
+          if (mounted &&
+              ReaderPaneScope.isActive(context) &&
+              active.status == AudioPlaybackStatus.playing &&
+              identical(active.cue?.locator, cue!.locator)) {
+            _goToTextLocator(cue.locator, showControls: false);
+          }
+        });
+      }
+    });
+    final visibleAnnotations = _withOverlayAnnotation(
+      _withSpeechAnnotation(annotations, speech),
+      overlay,
+    );
     final chapterCount = widget.session.document.chapters.length;
     final chapterLabel = l10n.chapterProgress(
       _currentChapter + 1,
@@ -542,6 +578,18 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager>
         appearance: widget.preferences.appearance,
         onShowSettings: widget.onShowSettings,
         readingActions: [
+          if (widget.session is FlowMediaOverlayReadingSession &&
+              (widget.session as FlowMediaOverlayReadingSession)
+                  .hasMediaOverlay)
+            ReaderToolbarAction(
+              label: l10n.mediaOverlayTitle,
+              icon: Icons.spatial_audio_off,
+              onPressed: () => showMediaOverlayPlayer(
+                context,
+                publicationId: widget.publicationId,
+                title: widget.title,
+              ),
+            ),
           ReaderToolbarAction(
             label: l10n.speechTitle,
             icon: Icons.record_voice_over,
@@ -680,6 +728,39 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager>
     return _speechAnnotations;
   }
 
+  List<ReadingAnnotation> _withOverlayAnnotation(
+    List<ReadingAnnotation> annotations,
+    MediaOverlayPlayback? playback,
+  ) {
+    final locator = playback?.cue?.locator;
+    final range = locator?.textRange;
+    if (playback?.publicationId != widget.publicationId ||
+        playback?.status != AudioPlaybackStatus.playing ||
+        range == null ||
+        range.start == range.end) {
+      return annotations;
+    }
+    if (!identical(_overlayBaseAnnotations, annotations) ||
+        !identical(_overlayLocator, locator)) {
+      _overlayBaseAnnotations = annotations;
+      _overlayLocator = locator;
+      _overlayAnnotations = [
+        ...annotations,
+        ReadingAnnotation(
+          id: 'media-overlay-passage',
+          publicationId: widget.publicationId,
+          locator: locator!,
+          quote: playback!.cue!.text,
+          color: AnnotationColor.blue,
+          note: '',
+          createdAt: DateTime(2000),
+          updatedAt: DateTime(2000),
+        ),
+      ];
+    }
+    return _overlayAnnotations;
+  }
+
   Widget _buildReader(
     BuildContext context,
     int chapterCount,
@@ -706,6 +787,7 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager>
       );
     }
     final layoutKey = _layoutKey;
+    final positionRequest = _positionRequest;
     return Stack(
       children: [
         Positioned.fill(
@@ -747,7 +829,7 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager>
                         child: _DeferredFlowChapterView(
                           annotations: annotations,
                           onAnnotate: _createAnnotation,
-                          positionRequest: _positionRequest,
+                          positionRequest: positionRequest,
                           renderer:
                               ref
                                   .watch(readerDisplayPreferencesProvider)
@@ -778,11 +860,19 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager>
                           onNextChapter: index < chapterCount - 1
                               ? () => _goToChapter(index + 1, fromStart: true)
                               : null,
-                          onPositionChanged: _savePosition,
+                          // 跳转后旧帧的测量回调不得覆盖新请求的正文锚点。
+                          onPositionChanged: (position) {
+                            if (positionRequest == _positionRequest) {
+                              _savePosition(position);
+                            }
+                          },
                           onChapterSelected: _goToChapter,
                           onLinkSelected: _followLink,
-                          onPaginationChanged: (value) =>
-                              _updatePagination(index, value, layoutKey),
+                          onPaginationChanged: (value) {
+                            if (positionRequest == _positionRequest) {
+                              _updatePagination(index, value, layoutKey);
+                            }
+                          },
                           preferences: widget.preferences,
                         ),
                       ),

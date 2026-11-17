@@ -7,7 +7,7 @@ import 'package:fbooks/application/speech/speech_controller.dart';
 import 'package:fbooks/domain/audio/audio_playback.dart';
 import 'package:fbooks/domain/speech/speech_playback.dart';
 
-enum _MediaOwner { speech, audio }
+enum _MediaOwner { speech, audio, overlay }
 
 class _MediaCommands {
   const _MediaCommands({
@@ -29,16 +29,18 @@ class SystemSpeechMedia implements SpeechMedia, AudioMedia {
   SystemSpeechMedia({
     this.interruptSpeech,
     this.interruptAudio,
+    this.interruptOverlay,
     bool? nativeMedia,
   }) : _nativeMedia =
            nativeMedia ??
            (Platform.isAndroid || Platform.isIOS || Platform.isMacOS);
   final bool _nativeMedia;
-  Future<void> Function()? interruptSpeech, interruptAudio;
+  Future<void> Function()? interruptSpeech, interruptAudio, interruptOverlay;
+  late final AudioMedia overlay = _OverlayMedia(this);
   _SharedAudioHandler? _handler;
-  _MediaCommands? _speech, _audio;
+  _MediaCommands? _speech, _audio, _overlay;
   SpeechPlayback? _speechState;
-  AudioPlayback? _audioState;
+  AudioPlayback? _audioState, _overlayState;
   _MediaOwner? _owner, _requestedOwner;
   AudioSession? _session;
   Future<void>? _initialization;
@@ -50,9 +52,12 @@ class SystemSpeechMedia implements SpeechMedia, AudioMedia {
 
   _MediaCommands? get _commands => _closed
       ? null
-      : _owner == _MediaOwner.audio
-      ? _audio
-      : _speech;
+      : switch (_owner) {
+          _MediaOwner.speech => _speech,
+          _MediaOwner.audio => _audio,
+          _MediaOwner.overlay => _overlay,
+          null => null,
+        };
 
   @override
   Future<void> initialize({
@@ -180,17 +185,22 @@ class SystemSpeechMedia implements SpeechMedia, AudioMedia {
     return _activation;
   }
 
-  Future<void> _interruptSource(_MediaOwner owner) =>
-      owner == _MediaOwner.speech
-      ? (interruptSpeech?.call() ?? _speech?.pause() ?? Future.value())
-      : (interruptAudio?.call() ?? _audio?.pause() ?? Future.value());
+  Future<void> _interruptSource(_MediaOwner owner) => switch (owner) {
+    _MediaOwner.speech =>
+      interruptSpeech?.call() ?? _speech?.pause() ?? Future.value(),
+    _MediaOwner.audio =>
+      interruptAudio?.call() ?? _audio?.pause() ?? Future.value(),
+    _MediaOwner.overlay =>
+      interruptOverlay?.call() ?? _overlay?.pause() ?? Future.value(),
+  };
 
   void _publish() {
     if (_closed) return;
-    if (_owner == _MediaOwner.audio) {
-      if (_audioState case final value?) _handler?.updateAudio(value);
-    } else {
+    if (_owner == _MediaOwner.speech) {
       if (_speechState case final value?) _handler?.updateSpeech(value);
+    } else {
+      final value = _owner == _MediaOwner.overlay ? _overlayState : _audioState;
+      if (value != null) _handler?.updateAudio(value);
     }
   }
 
@@ -219,6 +229,41 @@ class SystemSpeechMedia implements SpeechMedia, AudioMedia {
     _handler?.playbackState.add(
       PlaybackState(processingState: AudioProcessingState.idle),
     );
+  }
+}
+
+class _OverlayMedia implements AudioMedia {
+  _OverlayMedia(this.parent);
+  final SystemSpeechMedia parent;
+  @override
+  Future<void> initializeAudio({
+    required Future<void> Function() play,
+    required Future<void> Function() pause,
+    required Future<void> Function() stop,
+    required Future<void> Function() next,
+    required Future<void> Function() previous,
+    required Future<void> Function(int) select,
+    required Future<void> Function(Duration) seek,
+  }) {
+    parent._overlay = _MediaCommands(
+      play: play,
+      pause: pause,
+      stop: stop,
+      next: next,
+      previous: previous,
+      select: select,
+      seek: seek,
+    );
+    return parent._ensureInitialized();
+  }
+
+  @override
+  Future<void> setAudioActive(bool active) =>
+      parent._setActive(_MediaOwner.overlay, active);
+  @override
+  void updateAudio(AudioPlayback value) {
+    parent._overlayState = value;
+    if (parent._owner == _MediaOwner.overlay) parent._publish();
   }
 }
 

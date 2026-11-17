@@ -534,7 +534,29 @@ complete.
 - [ ] Mobile physical-device playback, lock-screen/headset interruptions and
   Windows/Linux runtime acceptance remain pending. File selection was injected
   through the picker port during native acceptance. Standalone audio-library
-  import, EPUB Media Overlays and Audiobookshelf integration continue separately.
+  import and Audiobookshelf integration continue separately.
+
+### EPUB Media Overlays
+
+- [x] Packaged SMIL narration uses the EPUB worker, explicit per-book clocks and
+  native audio clipping. Full canonical element ranges drive temporary passage
+  highlighting and optional active-pane following. Nested seq/par, clock forms,
+  missing end bounds, encoded paths and bad-source failures are covered.
+- [x] TTS, local audio and narration share one system media handler. Per-book
+  JSON v2 history retains clocks after switching books or closing the player,
+  accepts the earlier v1 checkpoint and is included in ZIP settings backups.
+  Revised EPUBs retain old clocks until repair or an explicit narration restart.
+- [x] 2026-11-17 macOS acceptance covered actual M4A clipping and advancement,
+  seek/rate, follow on/off, same-chapter page jumps, temporary highlights, shared
+  media callbacks, source revision rejection and the ordinary Repair use case,
+  cache corruption recovery, ZIP restore and three window sizes. A new process
+  restored 25453 ms paused at 1.5× and rebuilt corrupt cache after source files
+  were removed, retaining range [4790, 4870). The library retained 46 books and
+  both PDFs. Analysis, all 1165 tests, macOS Release, Android Debug and unsigned
+  iOS Debug builds passed.
+- [ ] Mobile physical-device and Windows/Linux runtime acceptance remain pending.
+  Narration uses supported text/audio par structures. Standalone audio-library
+  import and Audiobookshelf integration continue separately.
 
 ### Wi-Fi book transfer
 

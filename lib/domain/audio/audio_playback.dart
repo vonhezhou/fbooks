@@ -87,7 +87,12 @@ class AudioEngineState {
 abstract interface class AudioEngine {
   AudioEngineState get state;
   Stream<AudioEngineState> get changes;
-  Future<Duration> load(Uri file, Duration position);
+  Future<Duration> load(
+    Uri file,
+    Duration position, {
+    Duration? clipStart,
+    Duration? clipEnd,
+  });
   Future<void> play();
   Future<void> pause();
   Future<void> seek(Duration position);

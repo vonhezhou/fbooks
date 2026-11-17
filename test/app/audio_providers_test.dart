@@ -1,3 +1,5 @@
+import '../support/media_overlay_fakes.dart';
+
 import 'package:fbooks/app/providers.dart';
 import 'package:fbooks/data/speech/system_speech_media.dart';
 import 'package:fbooks/domain/audio/audio_playback.dart';
@@ -20,6 +22,14 @@ void main() {
             (ref) => SystemSpeechMedia(nativeMedia: false),
           ),
           audioTrackRepositoryProvider.overrideWithValue(tracks),
+          mediaOverlayProgressRepositoryProvider.overrideWith(
+            (ref) => MemoryOverlayProgress(),
+          ),
+          mediaOverlayEngineProvider.overrideWith((ref) => TestAudioEngine()),
+          mediaOverlayCacheRootProvider.overrideWith(
+            (ref) =>
+                () async => Uri.directory('/tmp/overlay-cache'),
+          ),
           audioEngineProvider.overrideWith((ref) => TestAudioEngine()),
           audioFileInspectorProvider.overrideWith(
             (ref) => TestAudioInspector(),
@@ -32,16 +42,17 @@ void main() {
             (ref) => speech.SpeechTestStore(),
           ),
           publicationRepositoryProvider.overrideWith(
-            (ref) => speech.SpeechTestPublications(),
+            (ref) => TestOverlayPublications(),
           ),
           flowReadingSessionFactoryProvider.overrideWith(
-            (ref) => speech.SpeechTestSessions(),
+            (ref) => TestOverlaySessions(),
           ),
         ],
       );
       final audio = container.read(audioControllerProvider);
       final tts = container.read(speechControllerProvider);
       final media = container.read(sharedPlaybackMediaProvider);
+      final overlay = container.read(mediaOverlayControllerProvider);
       try {
         await audio.select('first');
         await tts.add(speech.book('book'), play: true);
@@ -51,7 +62,15 @@ void main() {
         await audio.play();
         expect(tts.state.status, SpeechPlaybackStatus.paused);
         expect(audio.state.status, AudioPlaybackStatus.playing);
+        await overlay.start('overlay-book');
+        expect(audio.state.status, AudioPlaybackStatus.paused);
+        expect(overlay.state.status, AudioPlaybackStatus.playing);
+        await tts.play();
+        await speech.speechTick();
+        expect(overlay.state.status, AudioPlaybackStatus.paused);
+        expect(tts.state.status, SpeechPlaybackStatus.playing);
       } finally {
+        await overlay.close();
         await audio.close();
         await tts.close();
         await media.close();

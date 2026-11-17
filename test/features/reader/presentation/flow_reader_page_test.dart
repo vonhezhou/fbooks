@@ -1,3 +1,9 @@
+import 'package:fbooks/application/audio/media_overlay_controller.dart';
+import 'package:fbooks/domain/audio/media_overlay.dart';
+
+import '../../../support/audio_fakes.dart';
+import '../../../support/media_overlay_fakes.dart';
+
 import 'package:flutter/services.dart';
 import 'package:fbooks/application/speech/speech_controller.dart';
 import 'package:fbooks/domain/speech/speech_playback.dart';
@@ -111,6 +117,185 @@ void main() {
       await controller.close();
     });
   }
+  for (final follow in [true, false]) {
+    testWidgets(
+      'EPUB narration highlights canonical passages and follows chapters $follow',
+      (tester) async {
+        const document = FlowDocument(
+          publicationId: _publicationId,
+          chapters: speech_support.chapters,
+        );
+        final index = FlowTextIndex(document.chapters[2]);
+        final plan = MediaOverlayPlan(
+          revision: overlayRevision,
+          cues: [
+            MediaOverlayCue(
+              audioResource: 'book.m4a',
+              begin: Duration.zero,
+              end: const Duration(seconds: 8),
+              text: index.sourceText,
+              locator: TextOffsetLocator(
+                chapterIndex: 2,
+                offset: 0,
+                chapterId: index.chapterKey,
+                textRange: index.range(0, index.text.length),
+              ),
+            ),
+          ],
+        );
+        final factory = _OverlaySessionFactory(document, plan);
+        final controller = MediaOverlayController(
+          engine: TestAudioEngine(),
+          inspector: TestAudioInspector(),
+          progress: MemoryOverlayProgress(),
+          publications: _PublicationRepository(
+            Publication(
+              id: _publicationId,
+              source: _publication.source,
+              title: 'Narrated EPUB',
+              format: PublicationFormat.epub,
+            ),
+          ),
+          sessions: factory,
+          media: TestAudioMedia(),
+          cacheRoot: () async => Uri.directory('/tmp/overlay-cache'),
+        );
+        await controller.initialize();
+        await controller.setFollow(follow);
+        await tester.pumpWidget(
+          _readerApp(
+            document,
+            overlayController: controller,
+            sessionFactory: factory,
+          ),
+        );
+        await tester.pumpAndSettle();
+        final started = controller.start(_publicationId);
+        await tester.pumpAndSettle();
+        await started;
+        await tester.pumpAndSettle();
+        final current = tester
+            .widgetList<FlowChapterRenderer>(find.byType(FlowChapterRenderer))
+            .where((view) => !view.previewOnly)
+            .single;
+        expect(current.chapter.index, follow ? 2 : 0);
+        expect(
+          current.annotations.any(
+            (annotation) => annotation.id == 'media-overlay-passage',
+          ),
+          true,
+        );
+        final paused = controller.pause();
+        await tester.pumpAndSettle();
+        await paused;
+        final pausedView = tester
+            .widgetList<FlowChapterRenderer>(find.byType(FlowChapterRenderer))
+            .where((view) => !view.previewOnly)
+            .single;
+        expect(
+          pausedView.annotations.any(
+            (annotation) => annotation.id == 'media-overlay-passage',
+          ),
+          false,
+        );
+        expect(tester.takeException(), isNull);
+        await tester.pumpWidget(const SizedBox());
+        final closing = controller.close();
+        await tester.runAsync(() async {});
+        await tester.pump();
+        await tester.runAsync(() async {});
+        await tester.pump();
+        await closing;
+      },
+    );
+  }
+  testWidgets('EPUB narration follows a later range within the same chapter', (
+    tester,
+  ) async {
+    final paragraphs = List.generate(
+      90,
+      (i) =>
+          'Narrated passage $i. Stable source mapping follows the packaged audio timeline. 中文配音范围保持稳定。',
+    );
+    final chapter = FlowChapter(
+      index: 0,
+      title: 'Narration',
+      text: paragraphs.join(),
+      sourceKey: 'epub:body.xhtml#',
+      transitionalHtml:
+          '<html><body>${paragraphs.map((text) => '<p>$text</p>').join()}</body></html>',
+    );
+    final document = FlowDocument(
+      publicationId: _publicationId,
+      chapters: [chapter],
+    );
+    final index = FlowTextIndex(chapter);
+    final later = index.text.indexOf(FlowTextIndex.normalize(paragraphs[60]));
+    final plan = MediaOverlayPlan(
+      revision: overlayRevision,
+      cues: [
+        for (final start in [0, later])
+          MediaOverlayCue(
+            audioResource: 'book.m4a',
+            begin: Duration.zero,
+            end: const Duration(seconds: 8),
+            text: 'Passage',
+            locator: TextOffsetLocator(
+              chapterIndex: 0,
+              offset: 0,
+              chapterId: index.chapterKey,
+              textRange: index.range(start, start + 20),
+            ),
+          ),
+      ],
+    );
+    final factory = _OverlaySessionFactory(document, plan);
+    final controller = MediaOverlayController(
+      engine: TestAudioEngine(),
+      inspector: TestAudioInspector(),
+      progress: MemoryOverlayProgress(),
+      publications: _PublicationRepository(
+        Publication(
+          id: _publicationId,
+          source: _publication.source,
+          title: 'Narration',
+          format: PublicationFormat.epub,
+        ),
+      ),
+      sessions: factory,
+      media: TestAudioMedia(),
+      cacheRoot: () async => Uri.directory('/tmp/overlay-cache'),
+    );
+    await tester.pumpWidget(
+      _readerApp(
+        document,
+        overlayController: controller,
+        sessionFactory: factory,
+      ),
+    );
+    await tester.pumpAndSettle();
+    final started = controller.start(_publicationId);
+    await tester.pumpAndSettle();
+    await started;
+    final next = controller.nextCue();
+    await tester.pumpAndSettle();
+    await next;
+    await tester.pumpAndSettle();
+    expect(
+      tester.widget<ReaderPageInput>(find.byType(ReaderPageInput)).currentPage,
+      greaterThan(1),
+    );
+    final paused = controller.pause();
+    await tester.pumpAndSettle();
+    await paused;
+    await tester.pumpWidget(const SizedBox());
+    final closing = controller.close();
+    await tester.runAsync(() async {});
+    await tester.pump();
+    await tester.runAsync(() async {});
+    await tester.pump();
+    await closing;
+  });
   testWidgets('RTL keyboard and side taps retain logical page numbers', (
     tester,
   ) async {
@@ -2501,8 +2686,15 @@ Widget _readerApp(
   ReadingAnnotationRepository? annotationRepository,
   TextReadingOverrideRepository? overrideRepository,
   SpeechController? speechController,
+  MediaOverlayController? overlayController,
 }) => ProviderScope(
   overrides: [
+    if (overlayController != null)
+      mediaOverlayControllerProvider.overrideWithValue(overlayController)
+    else
+      mediaOverlayPlaybackProvider.overrideWith(
+        (ref) => Stream.value(const MediaOverlayPlayback()),
+      ),
     if (speechController != null)
       speechControllerProvider.overrideWithValue(speechController),
     readingStatisticsRepositoryProvider.overrideWith((ref) {
@@ -2752,4 +2944,34 @@ class _BookPreferences implements TextReadingOverrideRepository {
     if (fail) throw StateError('preferences unavailable');
     value = null;
   }
+}
+
+class _OverlaySessionFactory implements FlowReadingSessionFactory {
+  const _OverlaySessionFactory(this.document, this.plan);
+  final FlowDocument document;
+  final MediaOverlayPlan plan;
+  @override
+  Future<FlowReadingSession> open(Publication publication) async =>
+      _OverlaySession(document, plan);
+}
+
+class _OverlaySession
+    implements FlowReadingSession, FlowMediaOverlayReadingSession {
+  const _OverlaySession(this.document, this.plan);
+  @override
+  final FlowDocument document;
+  final MediaOverlayPlan plan;
+  @override
+  Future<bool> isMediaOverlayCurrent() async => true;
+  @override
+  bool get hasMediaOverlay => true;
+  @override
+  Future<FlowChapter> loadChapter(int index) async => document.chapters[index];
+  @override
+  Future<MediaOverlayPlan?> loadMediaOverlay() async => plan;
+  @override
+  Future<Uri> prepareOverlayAudio(String resource, Uri cacheRoot) async =>
+      Uri.file('/tmp/book.m4a');
+  @override
+  Future<void> close() async {}
 }
