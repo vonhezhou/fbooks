@@ -150,14 +150,20 @@ class LocalPublicationImporter {
                   ? PublicationAssetKind.remoteAcquisition
                   : PublicationAssetKind.importedSource,
               location: sourceLocation,
-              mediaType: PublicationFormatDetector.mediaTypeFor(format),
+              mediaType: PublicationFormatDetector.mediaTypeFor(
+                format,
+                fileName: candidate.fileName,
+              ),
             ),
             PublicationAsset(
               id: managedAssetId,
               publicationId: publicationId,
               kind: PublicationAssetKind.managedFile,
               location: managedLocation,
-              mediaType: PublicationFormatDetector.mediaTypeFor(format),
+              mediaType: PublicationFormatDetector.mediaTypeFor(
+                format,
+                fileName: candidate.fileName,
+              ),
             ),
           ],
         );
@@ -224,6 +230,9 @@ class PublicationFormatDetector {
   const PublicationFormatDetector._();
 
   static const supportedExtensions = <String>[
+    'mp3',
+    'm4a',
+    'm4b',
     'cbz',
     'epub',
     'pdf',
@@ -242,6 +251,7 @@ class PublicationFormatDetector {
       return PublicationFormat.fb2;
     }
     return switch (path.extension(fileName).toLowerCase()) {
+      '.mp3' || '.m4a' || '.m4b' => PublicationFormat.audio,
       '.cbz' => PublicationFormat.comicArchive,
       '.epub' => PublicationFormat.epub,
       '.pdf' => PublicationFormat.pdf,
@@ -254,8 +264,12 @@ class PublicationFormatDetector {
     };
   }
 
-  static String mediaTypeFor(PublicationFormat format) {
+  static String mediaTypeFor(PublicationFormat format, {String? fileName}) {
     return switch (format) {
+      PublicationFormat.audio =>
+        fileName?.toLowerCase().endsWith('.mp3') == true
+            ? 'audio/mpeg'
+            : 'audio/mp4',
       PublicationFormat.comicArchive => 'application/vnd.comicbook+zip',
       PublicationFormat.comicDirectory => 'application/x-comic-directory',
       PublicationFormat.epub => 'application/epub+zip',
@@ -270,6 +284,11 @@ class PublicationFormatDetector {
 
   static PublicationFormat? fromMediaType(String? mediaType) =>
       switch (mediaType?.split(';').first.trim().toLowerCase()) {
+        'audio/mpeg' ||
+        'audio/mp4' ||
+        'audio/x-m4a' ||
+        'audio/x-m4b' ||
+        'audio/m4b' => PublicationFormat.audio,
         'application/vnd.comicbook+zip' ||
         'application/x-cbz' => PublicationFormat.comicArchive,
         'application/epub+zip' => PublicationFormat.epub,
@@ -285,8 +304,22 @@ class PublicationFormatDetector {
         _ => null,
       };
 
-  static String extensionFor(PublicationFormat format) {
+  static String _audioExtension(String? fileName, String? mediaType) {
+    if (fromFileName(fileName ?? '') == PublicationFormat.audio) {
+      return path.extension(fileName!).substring(1).toLowerCase();
+    }
+    return mediaType?.split(';').first.trim().toLowerCase() == 'audio/mpeg'
+        ? 'mp3'
+        : 'm4a';
+  }
+
+  static String extensionFor(
+    PublicationFormat format, {
+    String? mediaType,
+    String? fileName,
+  }) {
     return switch (format) {
+      PublicationFormat.audio => _audioExtension(fileName, mediaType),
       PublicationFormat.comicArchive => 'cbz',
       PublicationFormat.epub => 'epub',
       PublicationFormat.pdf => 'pdf',

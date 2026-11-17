@@ -235,6 +235,83 @@ void main() {
     },
   );
 
+  test(
+    'schema 12 paired audio backup restores with explicit asset identities',
+    () async {
+      final original = await seedAudio(source, 'legacy-audio');
+      final archive = ZipDecoder().decodeBytes(
+        await File.fromUri(await exporter.create(includeBooks: true))
+            .readAsBytes(),
+      );
+      final header = archive.findFile('manifest.json')!;
+      final manifest =
+          jsonDecode(utf8.decode(header.content)) as Map<String, dynamic>;
+      manifest['schema'] = 12;
+      for (final row in (manifest['tables']['stored_audio_tracks'] as List)) {
+        (row as Map).remove('assetId');
+      }
+      archive.removeFile(header);
+      final bytes = utf8.encode(jsonEncode(manifest));
+      archive.addFile(ArchiveFile('manifest.json', bytes.length, bytes));
+      final legacy = await File('${directory.path}/legacy-v12.zip')
+          .writeAsBytes(ZipEncoder().encode(archive));
+      final plan = await importer.inspect(legacy.uri);
+      await importer.restore(plan.id);
+      final track = (await DriftAudioTrackRepository(target).list('book'))
+          .single;
+      expect(track.assetId, original.id);
+      expect(track.position, const Duration(seconds: 14));
+      expect(track.rate, 1.5);
+    },
+  );
+
+  test(
+    'standalone primary audio asset and clock survive ZIP round trip',
+    () async {
+      await source.customStatement(
+        "UPDATE stored_publications SET format='audio' WHERE id='book'",
+      );
+      final tracks = DriftAudioTrackRepository(source);
+      final revision = sha256.convert(await book.readAsBytes()).toString();
+      final primary = await tracks.attachPrimary(
+        AudioTrack(
+          id: 'primary-audio',
+          assetId: 'book-file',
+          publicationId: 'book',
+          title: 'Audio book',
+          location: book.uri,
+          revision: revision,
+          duration: const Duration(seconds: 60),
+          isPrimary: true,
+        ),
+      );
+      await tracks.saveProgress(
+        primary.id,
+        revision: revision,
+        position: const Duration(seconds: 17),
+        duration: primary.duration,
+        rate: 1.5,
+      );
+      final plan = await importer.inspect(
+        await exporter.create(includeBooks: true),
+      );
+      await importer.restore(plan.id);
+      final restored = (await DriftAudioTrackRepository(target)
+          .find(primary.id))!;
+      expect(restored.assetId, 'book-file');
+      expect(restored.isPrimary, true);
+      expect(restored.position, const Duration(seconds: 17));
+      expect(
+        await File.fromUri(restored.location!).readAsBytes(),
+        await book.readAsBytes(),
+      );
+      expect(
+        (await target.select(target.storedPublications).getSingle()).format,
+        'audio',
+      );
+    },
+  );
+
   test('schema 11 backup restores with an empty audio track table', () async {
     final archive = ZipDecoder().decodeBytes(
       await File.fromUri(await exporter.create(includeBooks: true))
@@ -746,7 +823,7 @@ void main() {
         expect(
           (await migrated.customSelect('PRAGMA user_version').getSingle())
               .data['user_version'],
-          12,
+          13,
         );
       } finally {
         await migrated.close();

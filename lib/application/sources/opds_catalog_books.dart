@@ -6,6 +6,11 @@ import 'package:fbooks/domain/publication/publication.dart';
 
 PublicationFormat? acquisitionFormat(OpdsAcquisition acquisition) =>
     switch (acquisition.mediaType?.split(';').first.trim().toLowerCase()) {
+      'audio/mpeg' ||
+      'audio/mp4' ||
+      'audio/x-m4a' ||
+      'audio/x-m4b' ||
+      'audio/m4b' => PublicationFormat.audio,
       'application/epub+zip' => PublicationFormat.epub,
       'text/markdown' => PublicationFormat.markdown,
       'text/html' => PublicationFormat.html,

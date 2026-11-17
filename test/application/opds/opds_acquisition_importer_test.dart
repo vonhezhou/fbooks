@@ -14,9 +14,11 @@ import 'package:fbooks/application/sources/opds_catalog_books.dart';
 
 void main() {
   test(
-    'OPDS browsing and download agree on packaged text media types',
+    'OPDS browsing and download agree on supported publication media types',
     () async {
       for (final entry in {
+        'audio/mpeg': PublicationFormat.audio,
+        'audio/mp4': PublicationFormat.audio,
         'application/x-mobipocket-ebook': PublicationFormat.mobi,
         'application/vnd.amazon.mobi8-ebook; charset=binary':
             PublicationFormat.mobi,

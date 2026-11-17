@@ -536,6 +536,35 @@ complete.
   through the picker port during native acceptance. Standalone audio-library
   import and Audiobookshelf integration continue separately.
 
+### Standalone audiobooks
+
+- [x] Add MP3/M4A/M4B to ordinary import and download entry points with a dedicated
+  audio publication type and player. Reuse the existing managed-file lifetime,
+  audio decoder, paired tracks and ZIP support. Retain stable track clocks when
+  the primary file is repaired, with an explicit audio reading locator.
+- [x] Separate track identity from asset identity through schema 12→13, retaining
+  existing paired-audio data. Opening an audio publication prepares its primary
+  track without starting playback. Additional tracks use the existing panel.
+- [x] Verify import, missing-file repair, failure recovery, library filtering,
+  source entry points, native playback and new-process restoration.
+
+- [x] 2026-11-17 analysis, all 1177 tests, macOS Release, Android Debug and
+  unsigned iOS Debug builds passed. macOS acceptance covered actual three-format
+  decoding, seek/rate, additional tracks, missing-file Repair, content revisions,
+  explicit restart, SQLite write failure/retry, ZIP restore and three sizes in
+  both themes. A new process restored 23476 ms paused at 1.25× after generated
+  source files were removed. All 49 books and both PDFs were retained.
+- [ ] Mobile physical-device and Windows/Linux runtime acceptance remain pending.
+  Native file selection used the replaceable picker boundary. M4B embedded chapter
+  navigation remains separate.
+
+### Audiobookshelf source
+
+- [ ] Connect authenticated libraries, browsing/search, item details and managed
+  offline audio downloads through the shared Sources UI and audio-book player.
+  2026-11-17 用户确认无现成实例，先使用本地测试服务覆盖协议与失败恢复。
+  跨设备进度同步继续延期，真实 Audiobookshelf 实例验收单独保留。
+
 ### EPUB Media Overlays
 
 - [x] Packaged SMIL narration uses the EPUB worker, explicit per-book clocks and

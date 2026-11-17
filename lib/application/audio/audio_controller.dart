@@ -124,6 +124,34 @@ class AudioController {
     return _writes;
   }
 
+  Future<void> preparePublication(String publicationId) async {
+    await initialize();
+    if (_state.track?.publicationId == publicationId) return;
+    await _command((token) async {
+      await _captureProgress();
+      final book = await publications.findById(publicationId);
+      final queue = await tracks.list(publicationId);
+      if (!_valid(token)) return;
+      if (book == null || queue.isEmpty) {
+        throw StateError('Audio publication has no playable tracks');
+      }
+      final track = await tracks.resumeTrack(publicationId) ?? queue.first;
+      if (!_valid(token)) return;
+      _emit(
+        AudioPlaybackStatus.paused,
+        track: track,
+        queue: queue,
+        bookTitle: book.title,
+        position: track.position,
+        duration: track.duration,
+        rate: track.rate,
+      );
+      await selection.save(track.id);
+      _watch(track);
+      await media.setAudioActive(false);
+    });
+  }
+
   Future<void> select(String id, {bool fromStart = false}) =>
       _command((token) async {
         await _captureProgress();
@@ -167,9 +195,15 @@ class AudioController {
         'Audio content changed. Import the replacement as a new track.',
       );
     }
-    final start = _state.position >= _state.duration
+    final currentPosition = _state.track?.revision == current.revision
+        ? _state.position
+        : current.position;
+    final currentDuration = _state.track?.revision == current.revision
+        ? _state.duration
+        : current.duration;
+    final start = currentPosition >= currentDuration
         ? Duration.zero
-        : _state.position;
+        : currentPosition;
     _loadedTrackId = null;
     final duration = await engine.load(current.location!, start);
     if (!_valid(token)) return;
@@ -206,7 +240,9 @@ class AudioController {
 
   Future<void> _captureProgress() async {
     final id = _state.track?.id;
-    if (id == null || await tracks.find(id) == null) return;
+    if (id == null) return;
+    final stored = await tracks.find(id);
+    if (stored == null || stored.revision != _state.track?.revision) return;
     final latest = engine.state;
     // 尚未加载的恢复记录保留数据库位置。
     if (_loadedTrackId == _state.track?.id && latest.duration > Duration.zero) {

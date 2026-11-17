@@ -1316,6 +1316,7 @@ class _LibraryFilterBar extends StatelessWidget {
     final tabIndex = switch (formatFilter) {
       PublicationFormatFilter.all => 0,
       PublicationFormatFilter.comic => 1,
+      PublicationFormatFilter.audio => 3,
       _ => 2,
     };
     return Column(
@@ -1370,7 +1371,7 @@ class _LibraryFilterBar extends StatelessWidget {
                       Expanded(
                         child: DefaultTabController(
                           key: ValueKey(tabIndex),
-                          length: 3,
+                          length: 4,
                           initialIndex: tabIndex,
                           child: TabBar(
                             isScrollable: !mobile,
@@ -1387,6 +1388,7 @@ class _LibraryFilterBar extends StatelessWidget {
                                 PublicationFormatFilter.all,
                                 PublicationFormatFilter.comic,
                                 PublicationFormatFilter.ebook,
+                                PublicationFormatFilter.audio,
                               ][index],
                             ),
                             tabs: [
@@ -1401,6 +1403,7 @@ class _LibraryFilterBar extends StatelessWidget {
                               ),
                               Tab(height: 44, text: l10n.comicFormat),
                               Tab(height: 44, text: l10n.ebookFormat),
+                              Tab(height: 44, text: l10n.audioTitle),
                             ],
                           ),
                         ),

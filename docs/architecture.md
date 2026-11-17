@@ -596,7 +596,7 @@ Markdown 与受限 HTML 使用文件夹加入口选择器，`LocalPublicationCan
 
 - 阅读器工具栏为现有书籍导入 MP3/M4A/M4B，多音轨按选择顺序排列。音轨独立于
   `ReadingLocator`，保存 SHA-256 修订、轨内毫秒位置、实际时长和速率。第一阶段
-  以现有电子书配对为入口，独立音频书库与包内 SMIL 跟随继续单独推进。
+  以现有电子书配对为入口，独立音频书和 EPUB 包内 SMIL 配音共用媒体仲裁。
 - `AudioController` 通过 `AudioEngine`、`AudioTrackRepository`、`AudioMedia`、
   `AudioFileInspector` 和 `AudioSelectionRepository` 编排。单一播放器串行执行命令，
   失效过期加载，每两秒和暂停/切换时保存，进程恢复为暂停。系统媒体仲裁通过独立
@@ -605,7 +605,7 @@ Markdown 与受限 HTML 使用文件夹加入口选择器，`LocalPublicationCan
   耳机中断订阅。Android/iOS/macOS 提供原生媒体控制，Windows/Linux 提供应用内
   控制。本地播放使用 `just_audio`，Windows/Linux 后端使用 `just_audio_media_kit`
   及平台解码库。初始化失败可重试并保留已创建的 handler。
-- schema 11→12 显式创建 `StoredAudioTracks`，每条轨道与同 ID 的 `managedAudio`
+- schema 11→12 显式创建 `StoredAudioTracks`，普通配对轨道与同 ID 的 `managedAudio`
   资产配对，正文解析入口仅选可阅读文件。导入先复制并实际解码整批音频，全部有效
   后事务提交，失败清理副本。内容去重，原文件重导入可修复丢失或被改写的资产，
   保留轨道身份与进度，修复事务比较旧 URI 以保护并发替换。
@@ -629,3 +629,20 @@ Markdown 与受限 HTML 使用文件夹加入口选择器，`LocalPublicationCan
   普通修复恢复相同包后可继续原时钟。音频资源从 EPUB 按需写入可丢弃缓存，路径
   包含包 SHA-256 与资源路径散列，校验缓存内容并使用独立临时目录原子替换。
   既有 EPUB 容器仍由 `epub_pro` 在 worker 中持有，未更换 ZIP 读取后端。
+
+## 独立有声书
+
+- `PublicationFormat.audio` 将 MP3/M4A/M4B 接入普通文件、URL、OPDS、分享、系统打开
+  与 Wi-Fi 导入。`AudioPublicationInspector` 复用真实解码校验，沿用托管主文件生命周期。
+  专用播放页复用阅读工具栏、桌面窗口初始化、主题和音轨面板。音频书从双书正文候选中排除。
+- schema 12→13 为音轨显式增加独立 `assetId`，旧配对数据填充同 ID，早期版本沿迁移链
+  直接建立最新表。`AudioPublicationTracks.prepare` 首次打开创建稳定主轨，直接引用
+  `managedFile`，打开恢复为暂停。额外音轨继续使用 `managedAudio`，主轨通过删除书籍清理。
+- 普通 Repair 在书籍保存事务内重绑主轨资产，保留轨道身份、修订和旧时钟。播放前核对
+  文件 SHA-256，内容变化时保留进度并提示，显式从头播放才更新修订并归零。旧控制器
+  快照写入前检查修订，避免覆盖新的时钟。相同书籍正在播放时重新打开保留播放状态。
+- 音频书的 `AudioLocator` 使用 `audio-clock` 编码，包含轨道、修订和毫秒位置。
+  音轨和书库进度同事务提交，全书比例按音轨时长累计，续播优先读取该定位以避免时间戳
+  同秒时误选轨道。配对电子书的音轨继续保存独立时钟，正文进度沿用本书 locator。
+- ZIP v1 支持主轨引用和 schema 12 旧音轨资产补齐，恢复时复用主文件副本，核对引用、
+  修订与时钟。元数据备份沿用普通文件 Repair。Audiobookshelf 将接入此音频书入口。

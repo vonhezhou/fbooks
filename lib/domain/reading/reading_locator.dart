@@ -59,6 +59,17 @@ class PdfTextRange {
   final int version;
 }
 
+class AudioLocator extends ReadingLocator {
+  const AudioLocator({
+    required this.trackId,
+    required this.revision,
+    required this.position,
+  });
+  final String trackId;
+  final String revision;
+  final Duration position;
+}
+
 class TextOffsetLocator extends ReadingLocator {
   const TextOffsetLocator({
     required this.chapterIndex,

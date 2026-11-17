@@ -4683,6 +4683,17 @@ class $StoredAudioTracksTable extends StoredAudioTracks
     type: DriftSqlType.string,
     requiredDuringInsert: true,
   );
+  static const VerificationMeta _assetIdMeta = const VerificationMeta(
+    'assetId',
+  );
+  @override
+  late final GeneratedColumn<String> assetId = GeneratedColumn<String>(
+    'asset_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
   static const VerificationMeta _publicationIdMeta = const VerificationMeta(
     'publicationId',
   );
@@ -4794,6 +4805,7 @@ class $StoredAudioTracksTable extends StoredAudioTracks
   @override
   List<GeneratedColumn> get $columns => [
     id,
+    assetId,
     publicationId,
     title,
     sourceLocation,
@@ -4821,6 +4833,12 @@ class $StoredAudioTracksTable extends StoredAudioTracks
       context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
     } else if (isInserting) {
       context.missing(_idMeta);
+    }
+    if (data.containsKey('asset_id')) {
+      context.handle(
+        _assetIdMeta,
+        assetId.isAcceptableOrUnknown(data['asset_id']!, _assetIdMeta),
+      );
     }
     if (data.containsKey('publication_id')) {
       context.handle(
@@ -4919,6 +4937,10 @@ class $StoredAudioTracksTable extends StoredAudioTracks
         DriftSqlType.string,
         data['${effectivePrefix}id'],
       )!,
+      assetId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}asset_id'],
+      ),
       publicationId: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
         data['${effectivePrefix}publication_id'],
@@ -4971,6 +4993,7 @@ class $StoredAudioTracksTable extends StoredAudioTracks
 class StoredAudioTrack extends DataClass
     implements Insertable<StoredAudioTrack> {
   final String id;
+  final String? assetId;
   final String publicationId;
   final String title;
   final String? sourceLocation;
@@ -4983,6 +5006,7 @@ class StoredAudioTrack extends DataClass
   final DateTime updatedAt;
   const StoredAudioTrack({
     required this.id,
+    this.assetId,
     required this.publicationId,
     required this.title,
     this.sourceLocation,
@@ -4998,6 +5022,9 @@ class StoredAudioTrack extends DataClass
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
     map['id'] = Variable<String>(id);
+    if (!nullToAbsent || assetId != null) {
+      map['asset_id'] = Variable<String>(assetId);
+    }
     map['publication_id'] = Variable<String>(publicationId);
     map['title'] = Variable<String>(title);
     if (!nullToAbsent || sourceLocation != null) {
@@ -5016,6 +5043,9 @@ class StoredAudioTrack extends DataClass
   StoredAudioTracksCompanion toCompanion(bool nullToAbsent) {
     return StoredAudioTracksCompanion(
       id: Value(id),
+      assetId: assetId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(assetId),
       publicationId: Value(publicationId),
       title: Value(title),
       sourceLocation: sourceLocation == null && nullToAbsent
@@ -5038,6 +5068,7 @@ class StoredAudioTrack extends DataClass
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return StoredAudioTrack(
       id: serializer.fromJson<String>(json['id']),
+      assetId: serializer.fromJson<String?>(json['assetId']),
       publicationId: serializer.fromJson<String>(json['publicationId']),
       title: serializer.fromJson<String>(json['title']),
       sourceLocation: serializer.fromJson<String?>(json['sourceLocation']),
@@ -5055,6 +5086,7 @@ class StoredAudioTrack extends DataClass
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return <String, dynamic>{
       'id': serializer.toJson<String>(id),
+      'assetId': serializer.toJson<String?>(assetId),
       'publicationId': serializer.toJson<String>(publicationId),
       'title': serializer.toJson<String>(title),
       'sourceLocation': serializer.toJson<String?>(sourceLocation),
@@ -5070,6 +5102,7 @@ class StoredAudioTrack extends DataClass
 
   StoredAudioTrack copyWith({
     String? id,
+    Value<String?> assetId = const Value.absent(),
     String? publicationId,
     String? title,
     Value<String?> sourceLocation = const Value.absent(),
@@ -5082,6 +5115,7 @@ class StoredAudioTrack extends DataClass
     DateTime? updatedAt,
   }) => StoredAudioTrack(
     id: id ?? this.id,
+    assetId: assetId.present ? assetId.value : this.assetId,
     publicationId: publicationId ?? this.publicationId,
     title: title ?? this.title,
     sourceLocation: sourceLocation.present
@@ -5098,6 +5132,7 @@ class StoredAudioTrack extends DataClass
   StoredAudioTrack copyWithCompanion(StoredAudioTracksCompanion data) {
     return StoredAudioTrack(
       id: data.id.present ? data.id.value : this.id,
+      assetId: data.assetId.present ? data.assetId.value : this.assetId,
       publicationId: data.publicationId.present
           ? data.publicationId.value
           : this.publicationId,
@@ -5123,6 +5158,7 @@ class StoredAudioTrack extends DataClass
   String toString() {
     return (StringBuffer('StoredAudioTrack(')
           ..write('id: $id, ')
+          ..write('assetId: $assetId, ')
           ..write('publicationId: $publicationId, ')
           ..write('title: $title, ')
           ..write('sourceLocation: $sourceLocation, ')
@@ -5140,6 +5176,7 @@ class StoredAudioTrack extends DataClass
   @override
   int get hashCode => Object.hash(
     id,
+    assetId,
     publicationId,
     title,
     sourceLocation,
@@ -5156,6 +5193,7 @@ class StoredAudioTrack extends DataClass
       identical(this, other) ||
       (other is StoredAudioTrack &&
           other.id == this.id &&
+          other.assetId == this.assetId &&
           other.publicationId == this.publicationId &&
           other.title == this.title &&
           other.sourceLocation == this.sourceLocation &&
@@ -5170,6 +5208,7 @@ class StoredAudioTrack extends DataClass
 
 class StoredAudioTracksCompanion extends UpdateCompanion<StoredAudioTrack> {
   final Value<String> id;
+  final Value<String?> assetId;
   final Value<String> publicationId;
   final Value<String> title;
   final Value<String?> sourceLocation;
@@ -5183,6 +5222,7 @@ class StoredAudioTracksCompanion extends UpdateCompanion<StoredAudioTrack> {
   final Value<int> rowid;
   const StoredAudioTracksCompanion({
     this.id = const Value.absent(),
+    this.assetId = const Value.absent(),
     this.publicationId = const Value.absent(),
     this.title = const Value.absent(),
     this.sourceLocation = const Value.absent(),
@@ -5197,6 +5237,7 @@ class StoredAudioTracksCompanion extends UpdateCompanion<StoredAudioTrack> {
   });
   StoredAudioTracksCompanion.insert({
     required String id,
+    this.assetId = const Value.absent(),
     required String publicationId,
     required String title,
     this.sourceLocation = const Value.absent(),
@@ -5218,6 +5259,7 @@ class StoredAudioTracksCompanion extends UpdateCompanion<StoredAudioTrack> {
        updatedAt = Value(updatedAt);
   static Insertable<StoredAudioTrack> custom({
     Expression<String>? id,
+    Expression<String>? assetId,
     Expression<String>? publicationId,
     Expression<String>? title,
     Expression<String>? sourceLocation,
@@ -5232,6 +5274,7 @@ class StoredAudioTracksCompanion extends UpdateCompanion<StoredAudioTrack> {
   }) {
     return RawValuesInsertable({
       if (id != null) 'id': id,
+      if (assetId != null) 'asset_id': assetId,
       if (publicationId != null) 'publication_id': publicationId,
       if (title != null) 'title': title,
       if (sourceLocation != null) 'source_location': sourceLocation,
@@ -5248,6 +5291,7 @@ class StoredAudioTracksCompanion extends UpdateCompanion<StoredAudioTrack> {
 
   StoredAudioTracksCompanion copyWith({
     Value<String>? id,
+    Value<String?>? assetId,
     Value<String>? publicationId,
     Value<String>? title,
     Value<String?>? sourceLocation,
@@ -5262,6 +5306,7 @@ class StoredAudioTracksCompanion extends UpdateCompanion<StoredAudioTrack> {
   }) {
     return StoredAudioTracksCompanion(
       id: id ?? this.id,
+      assetId: assetId ?? this.assetId,
       publicationId: publicationId ?? this.publicationId,
       title: title ?? this.title,
       sourceLocation: sourceLocation ?? this.sourceLocation,
@@ -5281,6 +5326,9 @@ class StoredAudioTracksCompanion extends UpdateCompanion<StoredAudioTrack> {
     final map = <String, Expression>{};
     if (id.present) {
       map['id'] = Variable<String>(id.value);
+    }
+    if (assetId.present) {
+      map['asset_id'] = Variable<String>(assetId.value);
     }
     if (publicationId.present) {
       map['publication_id'] = Variable<String>(publicationId.value);
@@ -5322,6 +5370,7 @@ class StoredAudioTracksCompanion extends UpdateCompanion<StoredAudioTrack> {
   String toString() {
     return (StringBuffer('StoredAudioTracksCompanion(')
           ..write('id: $id, ')
+          ..write('assetId: $assetId, ')
           ..write('publicationId: $publicationId, ')
           ..write('title: $title, ')
           ..write('sourceLocation: $sourceLocation, ')
@@ -8032,6 +8081,7 @@ typedef $$StoredReadingStatisticsStatesTableProcessedTableManager =
 typedef $$StoredAudioTracksTableCreateCompanionBuilder =
     StoredAudioTracksCompanion Function({
       required String id,
+      Value<String?> assetId,
       required String publicationId,
       required String title,
       Value<String?> sourceLocation,
@@ -8047,6 +8097,7 @@ typedef $$StoredAudioTracksTableCreateCompanionBuilder =
 typedef $$StoredAudioTracksTableUpdateCompanionBuilder =
     StoredAudioTracksCompanion Function({
       Value<String> id,
+      Value<String?> assetId,
       Value<String> publicationId,
       Value<String> title,
       Value<String?> sourceLocation,
@@ -8071,6 +8122,11 @@ class $$StoredAudioTracksTableFilterComposer
   });
   ColumnFilters<String> get id => $composableBuilder(
     column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get assetId => $composableBuilder(
+    column: $table.assetId,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -8139,6 +8195,11 @@ class $$StoredAudioTracksTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<String> get assetId => $composableBuilder(
+    column: $table.assetId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<String> get publicationId => $composableBuilder(
     column: $table.publicationId,
     builder: (column) => ColumnOrderings(column),
@@ -8201,6 +8262,9 @@ class $$StoredAudioTracksTableAnnotationComposer
   });
   GeneratedColumn<String> get id =>
       $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get assetId =>
+      $composableBuilder(column: $table.assetId, builder: (column) => column);
 
   GeneratedColumn<String> get publicationId => $composableBuilder(
     column: $table.publicationId,
@@ -8282,6 +8346,7 @@ class $$StoredAudioTracksTableTableManager
           updateCompanionCallback:
               ({
                 Value<String> id = const Value.absent(),
+                Value<String?> assetId = const Value.absent(),
                 Value<String> publicationId = const Value.absent(),
                 Value<String> title = const Value.absent(),
                 Value<String?> sourceLocation = const Value.absent(),
@@ -8295,6 +8360,7 @@ class $$StoredAudioTracksTableTableManager
                 Value<int> rowid = const Value.absent(),
               }) => StoredAudioTracksCompanion(
                 id: id,
+                assetId: assetId,
                 publicationId: publicationId,
                 title: title,
                 sourceLocation: sourceLocation,
@@ -8310,6 +8376,7 @@ class $$StoredAudioTracksTableTableManager
           createCompanionCallback:
               ({
                 required String id,
+                Value<String?> assetId = const Value.absent(),
                 required String publicationId,
                 required String title,
                 Value<String?> sourceLocation = const Value.absent(),
@@ -8323,6 +8390,7 @@ class $$StoredAudioTracksTableTableManager
                 Value<int> rowid = const Value.absent(),
               }) => StoredAudioTracksCompanion.insert(
                 id: id,
+                assetId: assetId,
                 publicationId: publicationId,
                 title: title,
                 sourceLocation: sourceLocation,

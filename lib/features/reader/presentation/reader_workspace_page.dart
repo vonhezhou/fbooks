@@ -1,3 +1,4 @@
+import 'package:fbooks/features/audio/presentation/audio_book_page.dart';
 import 'package:fbooks/features/reader/presentation/reader_pair_navigation.dart';
 import 'package:fbooks/app/providers.dart';
 import 'package:fbooks/app/window/window_caption.dart';
@@ -112,6 +113,10 @@ class _ReaderWorkspacePageState extends ConsumerState<ReaderWorkspacePage> {
   }
 
   Widget _reader(Publication book) => switch (book.format) {
+    PublicationFormat.audio => AudioBookPage(
+      publicationId: book.id,
+      title: book.title,
+    ),
     PublicationFormat.comicArchive => ComicReaderPage(
       publicationId: book.id,
       title: book.title,
@@ -234,7 +239,9 @@ class _ReaderWorkspacePageState extends ConsumerState<ReaderWorkspacePage> {
                                   active: _active == book.id,
                                   paired: paired,
                                   onClose: () => _close(book.id),
-                                  onOpenCompanion: paired
+                                  onOpenCompanion:
+                                      paired ||
+                                          book.format == PublicationFormat.audio
                                       ? null
                                       : _openCompanion,
                                   child: FocusScope(
@@ -318,6 +325,7 @@ class _CompanionPickerState extends ConsumerState<_CompanionPicker> {
                       .where(
                         (book) =>
                             !widget.excluded.contains(book.id) &&
+                            book.format != PublicationFormat.audio &&
                             canOpenPublicationReader(book) &&
                             '${book.title} ${book.authors.join(' ')}'
                                 .toLowerCase()

@@ -1,3 +1,5 @@
+import 'package:fbooks/application/audio/audio_publication_tracks.dart';
+import 'package:fbooks/data/audio/audio_publication_inspector.dart';
 import 'package:fbooks/application/audio/media_overlay_controller.dart';
 import 'package:fbooks/data/audio/shared_preferences_media_overlay_progress.dart';
 import 'package:fbooks/domain/audio/media_overlay.dart';
@@ -407,6 +409,7 @@ final publicationFormatInspectorProvider = Provider<PublicationFormatInspector>(
     LocalDocumentPublicationInspector(),
     PdfPublicationInspector(),
     TextPublicationInspector(),
+    AudioPublicationInspector(ref.watch(audioFileInspectorProvider)),
   ]),
 );
 
@@ -649,7 +652,7 @@ final publicationContentInfoProvider =
         PublicationFormat.html ||
         PublicationFormat.text => _flowContentInfo(ref, publication),
         PublicationFormat.pdf => _pdfContentInfo(publication),
-        PublicationFormat.comicDirectory => null,
+        PublicationFormat.comicDirectory || PublicationFormat.audio => null,
       };
     });
 
@@ -936,6 +939,13 @@ final localAudioImporterProvider = Provider<LocalAudioImporter>(
   (ref) => LocalAudioImporter(
     tracks: ref.watch(audioTrackRepositoryProvider),
     files: ref.watch(managedAssetStoreProvider),
+    inspector: ref.watch(audioFileInspectorProvider),
+  ),
+);
+final audioPublicationTracksProvider = Provider<AudioPublicationTracks>(
+  (ref) => AudioPublicationTracks(
+    publications: ref.watch(publicationRepositoryProvider),
+    tracks: ref.watch(audioTrackRepositoryProvider),
     inspector: ref.watch(audioFileInspectorProvider),
   ),
 );

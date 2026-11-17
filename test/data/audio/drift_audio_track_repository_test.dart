@@ -129,6 +129,38 @@ void main() {
     expect(concurrent.single.location, track('repair').location);
   });
 
+  test('schema 12 migration separates asset references without losing paired clocks', () async {
+    final directory = await Directory.systemTemp.createTemp(
+      'fbooks-audio-schema12-',
+    );
+    addTearDown(() => directory.delete(recursive: true));
+    final file = File('${directory.path}/library.sqlite');
+    final old = LocalDatabase.forTesting(NativeDatabase(file));
+    await DriftPublicationRepository(old).save(book);
+    final legacy = DriftAudioTrackRepository(old);
+    await legacy.add([track('legacy')]);
+    await legacy.saveProgress(
+      'legacy',
+      revision: track('legacy').revision,
+      position: const Duration(seconds: 9),
+      duration: const Duration(seconds: 30),
+      rate: 1.5,
+    );
+    await old.customStatement(
+      'ALTER TABLE stored_audio_tracks DROP COLUMN asset_id',
+    );
+    await old.customStatement('PRAGMA user_version=12');
+    await old.close();
+    final migrated = LocalDatabase.forTesting(NativeDatabase(file));
+    addTearDown(migrated.close);
+    final restored = (await DriftAudioTrackRepository(migrated)
+        .find('legacy'))!;
+    expect(restored.assetId, 'legacy');
+    expect(restored.position, const Duration(seconds: 9));
+    expect(restored.rate, 1.5);
+    expect(restored.location, track('legacy').location);
+  });
+
   test(
     'schema 11 migration retains existing publications and progress',
     () async {
@@ -153,7 +185,7 @@ void main() {
       expect(
         (await migrated.customSelect('PRAGMA user_version').getSingle())
             .data['user_version'],
-        12,
+        13,
       );
     },
   );

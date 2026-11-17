@@ -87,9 +87,11 @@ class AudioPlayerPanel extends ConsumerStatefulWidget {
     super.key,
     required this.publicationId,
     required this.title,
+    this.embedded = false,
   });
   final String publicationId;
   final String title;
+  final bool embedded;
   @override
   ConsumerState<AudioPlayerPanel> createState() => _AudioPlayerPanelState();
 }
@@ -116,6 +118,27 @@ class _AudioPlayerPanelState extends ConsumerState<AudioPlayerPanel> {
             .read(localAudioImporterProvider)
             .import(widget.publicationId, candidates);
       }
+    } catch (error) {
+      if (mounted) setState(() => _error = error);
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  Future<void> _restart(AudioTrack track) async {
+    setState(() {
+      _busy = true;
+      _error = null;
+    });
+    try {
+      final controller = ref.read(audioControllerProvider);
+      if (track.isPrimary) {
+        await controller.stop();
+        await ref
+            .read(audioPublicationTracksProvider)
+            .prepare(widget.publicationId, restart: true);
+      }
+      await controller.select(track.id, fromStart: true);
     } catch (error) {
       if (mounted) setState(() => _error = error);
     } finally {
@@ -167,37 +190,39 @@ class _AudioPlayerPanelState extends ConsumerState<AudioPlayerPanel> {
       state.rate,
     }.toList()..sort();
     return SizedBox(
-      height: MediaQuery.sizeOf(context).height * .85,
+      height: widget.embedded ? null : MediaQuery.sizeOf(context).height * .85,
       child: Material(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Padding(
-              padding: const EdgeInsets.fromLTRB(20, 8, 8, 0),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: Text(
-                      l10n.audioTitle,
-                      style: Theme.of(context).textTheme.titleLarge,
+            if (!widget.embedded)
+              Padding(
+                padding: const EdgeInsets.fromLTRB(20, 8, 8, 0),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        l10n.audioTitle,
+                        style: Theme.of(context).textTheme.titleLarge,
+                      ),
                     ),
-                  ),
-                  IconButton(
-                    tooltip: l10n.close,
-                    onPressed: () => Navigator.pop(context),
-                    icon: const Icon(Icons.close),
-                  ),
-                ],
+                    IconButton(
+                      tooltip: l10n.close,
+                      onPressed: () => Navigator.pop(context),
+                      icon: const Icon(Icons.close),
+                    ),
+                  ],
+                ),
               ),
-            ),
             Expanded(
               child: ListView(
                 padding: const EdgeInsets.all(20),
                 children: [
-                  Text(
-                    widget.title,
-                    style: Theme.of(context).textTheme.titleMedium,
-                  ),
+                  if (!widget.embedded)
+                    Text(
+                      widget.title,
+                      style: Theme.of(context).textTheme.titleMedium,
+                    ),
                   const SizedBox(height: 12),
                   FilledButton.icon(
                     key: const Key('audio-import'),
@@ -321,10 +346,7 @@ class _AudioPlayerPanelState extends ConsumerState<AudioPlayerPanel> {
                                     enabled: !_busy,
                                     onSelected: (value) {
                                       if (value == 'restart') {
-                                        controller.select(
-                                          track.id,
-                                          fromStart: true,
-                                        );
+                                        _restart(track);
                                       } else {
                                         _delete(track);
                                       }
@@ -334,10 +356,11 @@ class _AudioPlayerPanelState extends ConsumerState<AudioPlayerPanel> {
                                         value: 'restart',
                                         child: Text(l10n.audioRestart),
                                       ),
-                                      PopupMenuItem(
-                                        value: 'delete',
-                                        child: Text(l10n.delete),
-                                      ),
+                                      if (!track.isPrimary)
+                                        PopupMenuItem(
+                                          value: 'delete',
+                                          child: Text(l10n.delete),
+                                        ),
                                     ],
                                   ),
                                 ),

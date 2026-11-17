@@ -39,6 +39,24 @@ class MemoryAudioTracks implements AudioTrackRepository {
     controller.onCancel = subscription.cancel;
   });
   @override
+  Future<AudioTrack?> resumeTrack(String publicationId) async => items.values
+      .where(
+        (track) =>
+            track.publicationId == publicationId &&
+            track.position > Duration.zero,
+      )
+      .lastOrNull;
+  @override
+  Future<AudioTrack> attachPrimary(
+    AudioTrack track, {
+    bool restart = false,
+  }) async {
+    items[track.id] = track;
+    changes.add(items.values.toList());
+    return track;
+  }
+
+  @override
   Future<List<AudioTrack>> add(
     List<AudioTrack> tracks, {
     Map<String, Uri?> repairLocations = const {},
@@ -68,6 +86,8 @@ class MemoryAudioTracks implements AudioTrackRepository {
       publicationId: old.publicationId,
       title: old.title,
       location: old.location,
+      assetId: old.assetId,
+      isPrimary: old.isPrimary,
       revision: old.revision,
       duration: duration,
       position: position,

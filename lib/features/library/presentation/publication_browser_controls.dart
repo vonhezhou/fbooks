@@ -21,6 +21,7 @@ enum PublicationFormatFilter {
   all,
   comic,
   ebook,
+  audio,
   epub,
   pdf,
   mobi,
@@ -33,6 +34,7 @@ enum PublicationFormatFilter {
     all => l10n.allFormats,
     comic => l10n.comicFormat,
     ebook => l10n.ebookFormat,
+    audio => l10n.audioTitle,
     epub => l10n.epubFormat,
     pdf => 'PDF',
     mobi => 'MOBI/KF8',
@@ -97,6 +99,8 @@ List<Publication> filterPublications(
             publication.format == PublicationFormat.html ||
             publication.format == PublicationFormat.pdf ||
             publication.format == PublicationFormat.text,
+      PublicationFormatFilter.audio =>
+        publication.format == PublicationFormat.audio,
       PublicationFormatFilter.epub =>
         publication.format == PublicationFormat.epub,
       PublicationFormatFilter.pdf =>

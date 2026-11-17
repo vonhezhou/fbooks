@@ -139,7 +139,10 @@ class LocalPublicationRepairer {
             ? PublicationAssetKind.remoteAcquisition
             : PublicationAssetKind.importedSource,
         location: replacement.sourceLocation ?? replacement.location,
-        mediaType: PublicationFormatDetector.mediaTypeFor(replacementFormat),
+        mediaType: PublicationFormatDetector.mediaTypeFor(
+          replacementFormat,
+          fileName: replacement.fileName,
+        ),
       );
       if (sourceAssetIndex < 0) {
         repairedAssets.add(sourceAsset);
@@ -152,7 +155,10 @@ class LocalPublicationRepairer {
           publicationId: publication.id,
           kind: PublicationAssetKind.managedFile,
           location: managedLocation,
-          mediaType: PublicationFormatDetector.mediaTypeFor(replacementFormat),
+          mediaType: PublicationFormatDetector.mediaTypeFor(
+            replacementFormat,
+            fileName: replacement.fileName,
+          ),
         ),
       );
       if (publication.assets.any(

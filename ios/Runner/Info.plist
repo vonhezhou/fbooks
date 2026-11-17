@@ -83,6 +83,9 @@
 			<string>Alternate</string>
 			<key>LSItemContentTypes</key>
 			<array>
+				<string>public.mp3</string>
+				<string>com.apple.m4a-audio</string>
+				<string>com.apple.protected-mpeg-4-audio-b</string>
 				<string>org.idpf.epub-container</string>
 				<string>com.adobe.pdf</string>
 				<string>public.plain-text</string>

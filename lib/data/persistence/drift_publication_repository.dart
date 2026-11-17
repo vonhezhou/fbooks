@@ -110,6 +110,18 @@ class DriftPublicationRepository implements PublicationRepository {
             ),
           );
 
+      final previousPrimaryIds = publication.format == PublicationFormat.audio
+          ? (await (_database.select(_database.storedPublicationAssets)..where(
+                      (row) =>
+                          row.publicationId.equals(publication.id) &
+                          row.kind.equals(
+                            PublicationAssetKind.managedFile.name,
+                          ),
+                    ))
+                    .get())
+                .map((row) => row.id)
+                .toList()
+          : const <String>[];
       // 音轨拥有独立生命周期，旧的书籍编辑快照保留当前音频资源。
       final audioAssets =
           await (_database.select(_database.storedPublicationAssets)..where(
@@ -155,6 +167,22 @@ class DriftPublicationRepository implements PublicationRepository {
           );
         }
       });
+      final primary = assets.values
+          .where((asset) => asset.kind == PublicationAssetKind.managedFile)
+          .firstOrNull;
+      if (primary != null && previousPrimaryIds.isNotEmpty) {
+        await (_database.update(_database.storedAudioTracks)..where(
+              (row) =>
+                  row.publicationId.equals(publication.id) &
+                  row.assetId.isIn(previousPrimaryIds),
+            ))
+            .write(
+              StoredAudioTracksCompanion(
+                assetId: Value(primary.id),
+                title: Value(publication.title),
+              ),
+            );
+      }
     });
   }
 

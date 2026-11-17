@@ -81,6 +81,15 @@ class ReadingLocatorCodec {
       );
     }
     return switch (locator) {
+      AudioLocator(:final trackId, :final revision, :final position) =>
+        StoredReadingLocator(
+          type: 'audio-clock',
+          value: jsonEncode({
+            'track': trackId,
+            'revision': revision,
+            'positionMs': position.inMilliseconds,
+          }),
+        ),
       ComicPageLocator(:final pageIndex) => StoredReadingLocator(
         type: 'comic-page',
         value: '$pageIndex',
@@ -109,6 +118,22 @@ class ReadingLocatorCodec {
   }
 
   static ReadingLocator decode({required String type, required String value}) {
+    if (type == 'audio-clock') {
+      final data = jsonDecode(value) as Map<String, dynamic>;
+      final track = data['track'] as String;
+      final revision = data['revision'] as String;
+      final position = data['positionMs'] as int;
+      if (track.isEmpty ||
+          !RegExp(r'^[a-f0-9]{64}$').hasMatch(revision) ||
+          position < 0) {
+        throw const FormatException('Invalid audio reading locator');
+      }
+      return AudioLocator(
+        trackId: track,
+        revision: revision,
+        position: Duration(milliseconds: position),
+      );
+    }
     if (type == 'pdf-text-range') {
       final data = jsonDecode(value) as Map<String, dynamic>;
       final ranges = [

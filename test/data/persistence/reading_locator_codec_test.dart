@@ -3,6 +3,30 @@ import 'package:fbooks/domain/reading/reading_locator.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+  test('audio clocks round trip stable track identity independently of text and page locators', () {
+    final locator = AudioLocator(
+      trackId: 'audio-track',
+      revision: List.filled(64, 'a').join(),
+      position: const Duration(milliseconds: 12345),
+    );
+    final stored = ReadingLocatorCodec.encode(locator);
+    expect(stored.type, 'audio-clock');
+    final restored = ReadingLocatorCodec.decode(
+      type: stored.type,
+      value: stored.value,
+    ) as AudioLocator;
+    expect(restored.trackId, locator.trackId);
+    expect(restored.revision, locator.revision);
+    expect(restored.position, locator.position);
+    expect(
+      () => ReadingLocatorCodec.decode(
+        type: 'audio-clock',
+        value: '{"track":"x","revision":"invalid","positionMs":-1}',
+      ),
+      throwsFormatException,
+    );
+  });
+
   test(
     'round-trips comic content identity alongside remote chapter identity',
     () {

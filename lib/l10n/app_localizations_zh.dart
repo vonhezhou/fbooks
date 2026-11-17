@@ -250,7 +250,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get libraryEmptyDescription =>
-      '导入 CBZ、EPUB、PDF、TXT、MOBI/KF8 或 FB2 文件后即可开始阅读。';
+      '导入 CBZ、EPUB、PDF、TXT、MOBI/KF8、FB2、MP3、M4A 或 M4B 文件后即可开始阅读或收听。';
 
   @override
   String get importBooks => '导入书籍';
@@ -521,7 +521,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get localFilesDescription =>
-      '导入本机的 CBZ、EPUB、PDF、TXT、MOBI/KF8、FB2 文件，或选择 Markdown/HTML 文件夹及入口文档。';
+      '导入本机的 CBZ、EPUB、PDF、TXT、MOBI/KF8、FB2、MP3、M4A、M4B 文件，或选择 Markdown/HTML 文件夹及入口文档。';
 
   @override
   String localLibraryBookCount(num count) {
@@ -1907,7 +1907,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get wifiTransferHelp =>
-      '电脑连接同一局域网，在浏览器打开地址并输入连接口令。支持 CBZ、EPUB、PDF、TXT、MOBI 和 FB2，单文件最大 2 GiB。';
+      '电脑连接同一局域网，在浏览器打开地址并输入连接口令。支持 CBZ、EPUB、PDF、TXT、MOBI、FB2、MP3、M4A 和 M4B，单文件最大 2 GiB。';
 
   @override
   String get wifiCopyAddress => '复制地址';
@@ -1955,4 +1955,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get mediaOverlayCue => '配音片段';
+
+  @override
+  String get audioOpenPlayer => '打开播放器';
 }

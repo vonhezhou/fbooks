@@ -13,6 +13,7 @@ enum PublicationFormat {
   fb2,
   markdown,
   html,
+  audio,
 }
 
 /// A user-visible publication independent of its database or file-system form.

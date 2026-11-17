@@ -109,9 +109,20 @@ class OpdsAcquisitionImporter {
     );
     Uri? localLocation;
     try {
+      var fileName = _safeFileName(response.fileName, acquisition.href);
+      if (format == PublicationFormat.audio &&
+          PublicationFormatDetector.fromFileName(fileName) != format) {
+        final mediaType =
+            PublicationFormatDetector.fromMediaType(response.mediaType) ==
+                PublicationFormat.audio
+            ? response.mediaType
+            : acquisition.mediaType;
+        fileName =
+            '$fileName.${PublicationFormatDetector.extensionFor(format, mediaType: mediaType, fileName: acquisition.href.path)}';
+      }
       localLocation = await _managedAssetStore.save(
         assetId: localAssetId,
-        fileName: _safeFileName(response.fileName, acquisition.href),
+        fileName: fileName,
         bytes: _reportProgress(
           response.bytes,
           totalBytes: response.contentLength,

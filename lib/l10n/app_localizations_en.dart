@@ -259,7 +259,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get libraryEmptyDescription =>
-      'Import CBZ, EPUB, PDF, TXT, MOBI/KF8, or FB2 files to start reading.';
+      'Import CBZ, EPUB, PDF, TXT, MOBI/KF8, FB2, MP3, M4A or M4B files to start reading or listening.';
 
   @override
   String get importBooks => 'Import books';
@@ -540,7 +540,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get localFilesDescription =>
-      'Import local CBZ, EPUB, PDF, TXT, MOBI/KF8, and FB2 files, or choose a Markdown/HTML folder and its entry document.';
+      'Import local CBZ, EPUB, PDF, TXT, MOBI/KF8, FB2, MP3, M4A and M4B files, or choose a Markdown/HTML folder and its entry document.';
 
   @override
   String localLibraryBookCount(num count) {
@@ -1991,7 +1991,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get wifiTransferHelp =>
-      'Connect your computer to the same local network. Open the address in a browser and enter the connection code. Supports CBZ, EPUB, PDF, TXT, MOBI and FB2 files, up to 2 GiB each.';
+      'Connect your computer to the same local network. Open the address in a browser and enter the connection code. Supports CBZ, EPUB, PDF, TXT, MOBI, FB2, MP3, M4A and M4B files, up to 2 GiB each.';
 
   @override
   String get wifiCopyAddress => 'Copy address';
@@ -2043,4 +2043,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get mediaOverlayCue => 'Narration cue';
+
+  @override
+  String get audioOpenPlayer => 'Open player';
 }

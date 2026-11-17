@@ -9,6 +9,8 @@ class AudioTrack {
     required this.revision,
     required this.duration,
     this.sourceLocation,
+    this.assetId,
+    this.isPrimary = false,
     this.position = Duration.zero,
     this.rate = 1,
   });
@@ -18,6 +20,8 @@ class AudioTrack {
   final Uri? location;
   final Uri? sourceLocation;
   final String revision;
+  final String? assetId;
+  final bool isPrimary;
   final Duration duration;
   final Duration position;
   final double rate;
@@ -27,6 +31,8 @@ abstract interface class AudioTrackRepository {
   Future<List<AudioTrack>> list(String publicationId);
   Stream<List<AudioTrack>> watch(String publicationId);
   Future<AudioTrack?> find(String id);
+  Future<AudioTrack?> resumeTrack(String publicationId);
+  Future<AudioTrack> attachPrimary(AudioTrack track, {bool restart = false});
 
   /// 整批提交资源与配对关系，同一本书按内容去重并保持导入顺序。
   Future<List<AudioTrack>> add(

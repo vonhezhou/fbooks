@@ -88,7 +88,7 @@
   "removeBookFromCollection": "Remove from collection",
   "addBookToCollection": "Add to collection",
   "libraryEmptyTitle": "Your library is empty",
-  "libraryEmptyDescription": "Import CBZ, EPUB, PDF, TXT, MOBI/KF8, or FB2 files to start reading.",
+  "libraryEmptyDescription": "Import CBZ, EPUB, PDF, TXT, MOBI/KF8, FB2, MP3, M4A or M4B files to start reading or listening.",
   "importBooks": "Import books",
   "importingBooks": "Importing…",
   "searchBooks": "Search books",
@@ -181,7 +181,7 @@
   "enabled": "Enabled",
   "notAvailable": "Not available",
   "pluginsDescription": "Manage local imports and your configured OPDS catalogs.",
-  "localFilesDescription": "Import local CBZ, EPUB, PDF, TXT, MOBI/KF8, and FB2 files, or choose a Markdown/HTML folder and its entry document.",
+  "localFilesDescription": "Import local CBZ, EPUB, PDF, TXT, MOBI/KF8, FB2, MP3, M4A and M4B files, or choose a Markdown/HTML folder and its entry document.",
   "localLibraryBookCount": "{count, plural, =0{No books in your local library} =1{1 book in your local library} other{{count} books in your local library}}",
   "@localLibraryBookCount": { "description": "The number of books currently in the local library.", "placeholders": { "count": { "type": "num" } } },
   "opdsCatalogues": "OPDS catalogues",
@@ -882,7 +882,7 @@
   "speechSystemVoice": "System language voice",
   "speechQueue": "Playback queue",
   "wifiTransferTitle": "Wi-Fi transfer",
-  "wifiTransferHelp": "Connect your computer to the same local network. Open the address in a browser and enter the connection code. Supports CBZ, EPUB, PDF, TXT, MOBI and FB2 files, up to 2 GiB each.",
+  "wifiTransferHelp": "Connect your computer to the same local network. Open the address in a browser and enter the connection code. Supports CBZ, EPUB, PDF, TXT, MOBI, FB2, MP3, M4A and M4B files, up to 2 GiB each.",
   "wifiCopyAddress": "Copy address",
   "wifiConnectionCode": "Connection code",
   "wifiTransferRunning": "Receiving is enabled. On mobile, keep Fbooks in the foreground. Close this window to continue importing.",
@@ -898,5 +898,6 @@
   "mediaOverlayStart": "Play EPUB narration",
   "mediaOverlayRestart": "Restart EPUB narration",
   "mediaOverlayFollow": "Follow narrated passages",
-  "mediaOverlayCue": "Narration cue"
+  "mediaOverlayCue": "Narration cue",
+  "audioOpenPlayer": "Open player"
 }

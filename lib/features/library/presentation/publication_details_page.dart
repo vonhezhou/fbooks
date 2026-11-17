@@ -1,3 +1,4 @@
+import 'package:fbooks/features/audio/presentation/audio_player.dart';
 import 'package:fbooks/features/reader/presentation/reader_workspace_page.dart';
 import 'package:fbooks/features/shared/presentation/fbooks_dialog.dart';
 import 'package:fbooks/application/sources/catalog_library.dart';
@@ -116,10 +117,16 @@ class _PublicationDetailsContent extends StatelessWidget {
                   )
                 : _openReader(context, publication)
           : null,
-      icon: const Icon(Icons.menu_book_outlined),
+      icon: Icon(
+        publication.format == PublicationFormat.audio
+            ? Icons.headphones_outlined
+            : Icons.menu_book_outlined,
+      ),
       label: Text(
         needsDownload
             ? AppLocalizations.of(context).downloadToDevice
+            : publication.format == PublicationFormat.audio
+            ? AppLocalizations.of(context).audioOpenPlayer
             : progress.asData?.value == null
             ? AppLocalizations.of(context).startReading
             : AppLocalizations.of(context).continueReading,
@@ -461,6 +468,7 @@ class _DetailRow extends StatelessWidget {
 }
 
 bool _isReadable(Publication publication) => switch (publication.format) {
+  PublicationFormat.audio ||
   PublicationFormat.comicArchive ||
   PublicationFormat.epub ||
   PublicationFormat.mobi ||
@@ -482,6 +490,7 @@ String _formatLabel(BuildContext context, PublicationFormat format) =>
       PublicationFormat.comicDirectory => AppLocalizations.of(
         context,
       ).comicDirectory,
+      PublicationFormat.audio => AppLocalizations.of(context).audioTitle,
       PublicationFormat.epub => AppLocalizations.of(context).epubEbook,
       PublicationFormat.mobi => 'MOBI/KF8',
       PublicationFormat.fb2 => 'FB2',
@@ -541,6 +550,7 @@ String _readingPositionLabel(
       total == null
           ? l10n.chapterNumber(chapterIndex + 1)
           : l10n.chapterOfTotal(chapterIndex + 1, total),
+    AudioLocator(:final position) => audioTime(position),
     EpubCfiLocator() => l10n.savedReadingPosition,
     null => l10n.notOpenedYet,
   };

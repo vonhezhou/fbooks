@@ -16,10 +16,12 @@ This repository is a clean implementation with a working first reading slice:
   multiple-file imports in the library, with desktop startup arguments supported.
 - receive shared book files on iOS and Android through a persistent import queue,
   retaining failed batches for retry and recognizing repeated shared files.
-- receive CBZ, EPUB, PDF, TXT, MOBI and FB2 files through a manually enabled
+- receive CBZ, EPUB, PDF, TXT, MOBI, FB2 and MP3/M4A/M4B files through a manually enabled
   Wi-Fi browser upload page, with a session code and a durable import queue.
 - play EPUB Media Overlays with packaged audio, canonical passage highlighting,
   optional text following, per-book clocks and paused restart recovery.
+- import MP3/M4A/M4B as standalone audiobooks, with a dedicated player,
+  library filter, format-specific progress and repairable primary tracks.
 - pair local MP3/M4A/M4B tracks with an existing book, with managed files,
   independent playback progress, speed, media controls and backup support.
 - read flow publications aloud using installed offline system voices, with a

@@ -87,7 +87,10 @@ class PublicationSliver extends ConsumerWidget {
                       _openPublication(context, ref, publications[index]),
                   onDetails: () =>
                       _showPublicationDetails(context, publications[index]),
-                  formatLabel: _formatLabel(publications[index].format),
+                  formatLabel: _formatLabel(
+                    context,
+                    publications[index].format,
+                  ),
                   selected: selectedPublicationIds.contains(
                     publications[index].id,
                   ),
@@ -157,7 +160,7 @@ class PublicationSliver extends ConsumerWidget {
                   trailing: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Text(_formatLabel(publication.format)),
+                      Text(_formatLabel(context, publication.format)),
                       if (collectionId != null)
                         IconButton(
                           tooltip: AppLocalizations.of(context)
@@ -218,10 +221,11 @@ class PublicationSliver extends ConsumerWidget {
     );
   }
 
-  String _formatLabel(PublicationFormat format) {
+  String _formatLabel(BuildContext context, PublicationFormat format) {
     return switch (format) {
       PublicationFormat.comicArchive => 'CBZ',
       PublicationFormat.comicDirectory => 'Comic',
+      PublicationFormat.audio => AppLocalizations.of(context).audioTitle,
       PublicationFormat.epub => 'EPUB',
       PublicationFormat.mobi => 'MOBI/KF8',
       PublicationFormat.fb2 => 'FB2',
@@ -649,6 +653,7 @@ class _PublicationSubtitle extends StatelessWidget {
       TextOffsetLocator(:final chapterIndex) => AppLocalizations.of(
         context,
       ).resumeChapterNumber(chapterIndex + 1),
+      AudioLocator() => AppLocalizations.of(context).audioPlay,
       EpubCfiLocator() => AppLocalizations.of(context).continueReading,
       null => null,
     };

@@ -1170,6 +1170,7 @@ void _openFirstReadable(BuildContext context, List<Publication> books) {
 }
 
 bool _isReadable(Publication publication) => switch (publication.format) {
+  PublicationFormat.audio ||
   PublicationFormat.comicArchive ||
   PublicationFormat.comicDirectory ||
   PublicationFormat.epub ||
@@ -1192,6 +1193,7 @@ String _formatName(BuildContext context, PublicationFormat format) =>
     switch (format) {
       PublicationFormat.comicArchive || PublicationFormat.comicDirectory =>
         AppLocalizations.of(context).comicFormat,
+      PublicationFormat.audio => AppLocalizations.of(context).audioTitle,
       PublicationFormat.epub => 'EPUB',
       PublicationFormat.mobi => 'MOBI/KF8',
       PublicationFormat.fb2 => 'FB2',

@@ -73,7 +73,7 @@
   "removeBookFromCollection": "从书单中移除",
   "addBookToCollection": "添加到书单",
   "libraryEmptyTitle": "你的书库还是空的",
-  "libraryEmptyDescription": "导入 CBZ、EPUB、PDF、TXT、MOBI/KF8 或 FB2 文件后即可开始阅读。",
+  "libraryEmptyDescription": "导入 CBZ、EPUB、PDF、TXT、MOBI/KF8、FB2、MP3、M4A 或 M4B 文件后即可开始阅读或收听。",
   "importBooks": "导入书籍",
   "importingBooks": "正在导入…",
   "searchBooks": "搜索书籍",
@@ -157,7 +157,7 @@
   "enabled": "已启用",
   "notAvailable": "不可用",
   "pluginsDescription": "管理本地导入和已配置的 OPDS 目录。",
-  "localFilesDescription": "导入本机的 CBZ、EPUB、PDF、TXT、MOBI/KF8、FB2 文件，或选择 Markdown/HTML 文件夹及入口文档。",
+  "localFilesDescription": "导入本机的 CBZ、EPUB、PDF、TXT、MOBI/KF8、FB2、MP3、M4A、M4B 文件，或选择 Markdown/HTML 文件夹及入口文档。",
   "localLibraryBookCount": "{count, plural, =0{本地书库暂无书籍} other{本地书库有 {count} 本书}}",
   "opdsCatalogues": "OPDS 目录",
   "opdsCataloguesDescription": "浏览 OPDS 1 和 OPDS 2 目录，并将可阅读书籍添加到书库。",
@@ -853,7 +853,7 @@
   "speechSystemVoice": "系统语言语音",
   "speechQueue": "播放队列",
   "wifiTransferTitle": "Wi-Fi 传书",
-  "wifiTransferHelp": "电脑连接同一局域网，在浏览器打开地址并输入连接口令。支持 CBZ、EPUB、PDF、TXT、MOBI 和 FB2，单文件最大 2 GiB。",
+  "wifiTransferHelp": "电脑连接同一局域网，在浏览器打开地址并输入连接口令。支持 CBZ、EPUB、PDF、TXT、MOBI、FB2、MP3、M4A 和 M4B，单文件最大 2 GiB。",
   "wifiCopyAddress": "复制地址",
   "wifiConnectionCode": "连接口令",
   "wifiTransferRunning": "已开启接收。手机端请保持 Fbooks 在前台。关闭此窗口后继续导入。",
@@ -869,5 +869,6 @@
   "mediaOverlayStart": "播放书内配音",
   "mediaOverlayRestart": "从头播放书内配音",
   "mediaOverlayFollow": "跟随配音段落",
-  "mediaOverlayCue": "配音片段"
+  "mediaOverlayCue": "配音片段",
+  "audioOpenPlayer": "打开播放器"
 }

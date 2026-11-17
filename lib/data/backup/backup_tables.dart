@@ -90,6 +90,11 @@ Map<String, List<Map<String, dynamic>>> validateBackupTables(
     }
     input['stored_audio_tracks'] = <dynamic>[];
   }
+  if (manifest['schema'] < 13) {
+    for (final row in input['stored_audio_tracks'] as List) {
+      row['assetId'] = row['id'];
+    }
+  }
   if (input.length != definitions.length ||
       definitions.any((table) => !input.containsKey(table.name))) {
     throw const FormatException('Invalid backup tables');
@@ -148,15 +153,23 @@ Map<String, List<Map<String, dynamic>>> validateBackupTables(
   final audioKeys = <String>{};
   for (final row in normalized['stored_audio_tracks']!) {
     final asset = normalized['stored_publication_assets']!
-        .where((asset) => asset['id'] == row['id'])
+        .where((asset) => asset['id'] == row['assetId'])
         .firstOrNull;
     if (asset == null ||
         asset['publicationId'] != row['publicationId'] ||
-        asset['kind'] != PublicationAssetKind.managedAudio.name ||
+        (asset['kind'] != PublicationAssetKind.managedAudio.name &&
+            !(asset['kind'] == PublicationAssetKind.managedFile.name &&
+                normalized['stored_publications']!.any(
+                  (book) =>
+                      book['id'] == row['publicationId'] &&
+                      book['format'] == PublicationFormat.audio.name,
+                ))) ||
         !audioKeys.add('${row['publicationId']}:${row['revision']}') ||
         !RegExp(r'^[a-f0-9]{64}$').hasMatch(row['revision'] as String) ||
         (row['title'] as String).trim().isEmpty ||
-        (row['sortIndex'] as int) < 0 ||
+        ((row['sortIndex'] as int) < 0 &&
+            !(row['sortIndex'] == -1 &&
+                asset['kind'] == PublicationAssetKind.managedFile.name)) ||
         (row['durationMs'] as int) <= 0 ||
         (row['positionMs'] as int) < 0 ||
         row['positionMs'] > row['durationMs'] ||

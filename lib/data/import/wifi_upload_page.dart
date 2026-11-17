@@ -43,7 +43,7 @@ const wifiUploadPage = r'''<!doctype html>
   <label for="code" id="code-label"></label>
   <input id="code" inputmode="numeric" maxlength="8" autocomplete="off">
   <label for="files" id="files-label"></label>
-  <input id="files" type="file" multiple accept=".cbz,.epub,.pdf,.txt,.mobi,.azw3,.fb2,.fbz,.fb2.zip">
+  <input id="files" type="file" multiple accept=".mp3,.m4a,.m4b,.cbz,.epub,.pdf,.txt,.mobi,.azw3,.fb2,.fbz,.fb2.zip">
   <button id="send"></button>
   <button id="cancel" disabled></button>
   <progress id="progress" max="1" value="0" hidden></progress>

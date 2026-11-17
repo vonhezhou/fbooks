@@ -539,7 +539,7 @@ abstract class AppLocalizations {
   /// No description provided for @libraryEmptyDescription.
   ///
   /// In en, this message translates to:
-  /// **'Import CBZ, EPUB, PDF, TXT, MOBI/KF8, or FB2 files to start reading.'**
+  /// **'Import CBZ, EPUB, PDF, TXT, MOBI/KF8, FB2, MP3, M4A or M4B files to start reading or listening.'**
   String get libraryEmptyDescription;
 
   /// No description provided for @importBooks.
@@ -1043,7 +1043,7 @@ abstract class AppLocalizations {
   /// No description provided for @localFilesDescription.
   ///
   /// In en, this message translates to:
-  /// **'Import local CBZ, EPUB, PDF, TXT, MOBI/KF8, and FB2 files, or choose a Markdown/HTML folder and its entry document.'**
+  /// **'Import local CBZ, EPUB, PDF, TXT, MOBI/KF8, FB2, MP3, M4A and M4B files, or choose a Markdown/HTML folder and its entry document.'**
   String get localFilesDescription;
 
   /// The number of books currently in the local library.
@@ -3629,7 +3629,7 @@ abstract class AppLocalizations {
   /// No description provided for @wifiTransferHelp.
   ///
   /// In en, this message translates to:
-  /// **'Connect your computer to the same local network. Open the address in a browser and enter the connection code. Supports CBZ, EPUB, PDF, TXT, MOBI and FB2 files, up to 2 GiB each.'**
+  /// **'Connect your computer to the same local network. Open the address in a browser and enter the connection code. Supports CBZ, EPUB, PDF, TXT, MOBI, FB2, MP3, M4A and M4B files, up to 2 GiB each.'**
   String get wifiTransferHelp;
 
   /// No description provided for @wifiCopyAddress.
@@ -3721,6 +3721,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Narration cue'**
   String get mediaOverlayCue;
+
+  /// No description provided for @audioOpenPlayer.
+  ///
+  /// In en, this message translates to:
+  /// **'Open player'**
+  String get audioOpenPlayer;
 }
 
 class _AppLocalizationsDelegate

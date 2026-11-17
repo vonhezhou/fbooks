@@ -131,7 +131,12 @@ class HttpPublicationUrlImporter implements PublicationUrlImporter {
             );
         onProgress?.call(const UrlImportProgress(importing: true));
       } else {
-        final name = _safeName(response.fileName, format);
+        final name = _safeName(
+          response.fileName,
+          format,
+          response.mediaType,
+          source,
+        );
         final file = File(path.join(staging.path, name));
         var received = 0;
         await response.bytes
@@ -332,7 +337,12 @@ class HttpPublicationUrlImporter implements PublicationUrlImporter {
     }
   }
 
-  String _safeName(String input, PublicationFormat format) {
+  String _safeName(
+    String input,
+    PublicationFormat format,
+    String? mediaType,
+    Uri source,
+  ) {
     var name = input
         .replaceAll('\\', '/')
         .split('/')
@@ -349,7 +359,8 @@ class HttpPublicationUrlImporter implements PublicationUrlImporter {
       name = 'download-$name';
     }
     if (PublicationFormatDetector.fromFileName(name) != format) {
-      name = '$name.${PublicationFormatDetector.extensionFor(format)}';
+      name =
+          '$name.${PublicationFormatDetector.extensionFor(format, mediaType: mediaType, fileName: source.path)}';
     }
     return name;
   }

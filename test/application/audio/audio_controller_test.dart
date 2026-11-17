@@ -140,6 +140,26 @@ void main() {
     expect(controller.state.status, AudioPlaybackStatus.paused);
   });
 
+  test('a newer stored audio revision prevents stale clock writes and resumes its reset position', () async {
+    await controller.select('first');
+    engine.at(const Duration(seconds: 7));
+    await controller.pause();
+    final old = tracks.items['first']!;
+    tracks.items['first'] = AudioTrack(
+      id: old.id,
+      publicationId: old.publicationId,
+      title: old.title,
+      location: old.location,
+      revision: List.filled(64, 'c').join(),
+      duration: old.duration,
+    );
+    inspector.changed = true;
+    await controller.pause();
+    expect(tracks.items['first']!.position, Duration.zero);
+    await controller.play();
+    expect(controller.state.status, AudioPlaybackStatus.playing);
+    expect(controller.state.position, Duration.zero);
+  });
   test(
     'completed audio advances tracks and retains each separate position',
     () async {

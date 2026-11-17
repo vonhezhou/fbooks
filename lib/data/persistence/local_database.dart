@@ -83,6 +83,7 @@ class StoredPublicationAssets extends Table {
 
 class StoredAudioTracks extends Table {
   TextColumn get id => text()();
+  TextColumn get assetId => text().nullable()();
   TextColumn get publicationId =>
       text().references(StoredPublications, #id, onDelete: KeyAction.cascade)();
   TextColumn get title => text()();
@@ -178,13 +179,13 @@ class LocalDatabase extends _$LocalDatabase {
   LocalDatabase.forTesting(super.executor);
 
   @override
-  int get schemaVersion => 12;
+  int get schemaVersion => 13;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
     onCreate: (migrator) => migrator.createAll(),
     onUpgrade: (migrator, from, to) async {
-      if (from < 1 || from > 11) {
+      if (from < 1 || from > 12) {
         throw StateError('Unsupported database migration: $from -> $to.');
       }
       if (from == 1) {
@@ -239,6 +240,10 @@ class LocalDatabase extends _$LocalDatabase {
       }
       if (from <= 11) {
         await migrator.createTable(storedAudioTracks);
+      }
+      if (from == 12) {
+        await migrator.addColumn(storedAudioTracks, storedAudioTracks.assetId);
+        await customStatement('UPDATE stored_audio_tracks SET asset_id = id');
       }
     },
     beforeOpen: (details) async {
