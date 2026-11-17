@@ -1,7 +1,9 @@
 import 'package:fbooks/domain/reading/reading_locator.dart';
+import 'package:fbooks/features/reader/presentation/page_curl/page_curl_viewport.dart';
 import 'package:fbooks/features/reader/presentation/reader_chrome.dart';
 import 'package:fbooks/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 class FlowTextSelection extends StatefulWidget {
   const FlowTextSelection({
@@ -12,7 +14,7 @@ class FlowTextSelection extends StatefulWidget {
   });
   final TextRange? Function(int start, int end, String selectedText)
   resolveRange;
-  final void Function(TextRange range, bool withNote) onAnnotate;
+  final void Function(TextRange range, bool withNote)? onAnnotate;
   final Widget child;
 
   @override
@@ -22,6 +24,7 @@ class FlowTextSelection extends StatefulWidget {
 class _FlowTextSelectionState extends State<FlowTextSelection> {
   final _selection = SelectionListenerNotifier();
   String _selectedText = '';
+  int? _modifierPointer;
 
   @override
   void dispose() {
@@ -56,27 +59,45 @@ class _FlowTextSelectionState extends State<FlowTextSelection> {
           return;
         }
         state.clearSelection();
-        widget.onAnnotate(range, withNote);
+        widget.onAnnotate!(range, withNote);
       }
 
       return AdaptiveTextSelectionToolbar.buttonItems(
         anchors: state.contextMenuAnchors,
         buttonItems: [
           ...state.contextMenuButtonItems,
-          ContextMenuButtonItem(
-            label: l10n.highlightSelection,
-            onPressed: () => annotate(false),
-          ),
-          ContextMenuButtonItem(
-            label: l10n.addNote,
-            onPressed: () => annotate(true),
-          ),
+          if (widget.onAnnotate != null)
+            ContextMenuButtonItem(
+              label: l10n.highlightSelection,
+              onPressed: () => annotate(false),
+            ),
+          if (widget.onAnnotate != null)
+            ContextMenuButtonItem(
+              label: l10n.addNote,
+              onPressed: () => annotate(true),
+            ),
         ],
       );
     },
     child: SelectionListener(
       selectionNotifier: _selection,
-      child: widget.child,
+      child: Listener(
+        onPointerDown: (event) {
+          if (HardwareKeyboard.instance.isAltPressed) {
+            _modifierPointer = event.pointer;
+          }
+        },
+        onPointerUp: (event) {
+          if (_modifierPointer == event.pointer) {
+            ReaderTapRegion.consumeTap(context);
+            _modifierPointer = null;
+          }
+        },
+        onPointerCancel: (event) {
+          if (_modifierPointer == event.pointer) _modifierPointer = null;
+        },
+        child: PageCurlDragRegion(child: widget.child),
+      ),
     ),
   );
 }

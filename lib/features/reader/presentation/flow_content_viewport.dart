@@ -855,7 +855,7 @@ class _FlowContentViewportState extends State<FlowContentViewport> {
                       ? (widget.rightPageChild ?? widget.child)
                       : widget.child,
                 );
-                if (!widget.previewOnly && widget.onAnnotate != null) {
+                if (!widget.previewOnly) {
                   content = FlowTextSelection(
                     resolveRange: (start, end, selectedText) =>
                         widget.textIndex?.selectionRange(
@@ -869,7 +869,7 @@ class _FlowContentViewportState extends State<FlowContentViewport> {
                           end,
                           selectedText,
                         ),
-                    onAnnotate: widget.onAnnotate!,
+                    onAnnotate: widget.onAnnotate,
                     child: content,
                   );
                 }
@@ -950,6 +950,7 @@ class _FlowContentViewportState extends State<FlowContentViewport> {
                     rtl: widget.rightToLeft,
                     slide: widget.mode == TextReadingMode.horizontal,
                     enabled: !widget.previewOnly,
+                    reserveSelectionModifier: true,
                     revision: (_revision, _page, widget.paperColor),
                     paperColor: widget.paperColor,
                     prepareTurn: _prepareTurn,
@@ -1000,7 +1001,7 @@ class _FlowContentViewportState extends State<FlowContentViewport> {
                   );
                 }
               }
-              return SelectionArea(child: viewport);
+              return viewport;
             },
           ),
         ),

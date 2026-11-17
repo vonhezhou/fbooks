@@ -10,6 +10,7 @@ import 'package:fbooks/features/reader/presentation/page_curl/curl_painter.dart'
 import 'package:flutter/gestures.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 // 一个手势持有单页／双页卷曲贴图及可选落页图，取消和卸载时统一释放。
 class CurlTurnPages {
@@ -63,6 +64,7 @@ class PageCurlViewport extends StatefulWidget {
     this.enabled = true,
     this.rtl = false,
     this.rawDrag = false,
+    this.reserveSelectionModifier = false,
     this.slide = false,
     this.renderer = PageCurlRenderer.mesh,
     this.controller,
@@ -71,6 +73,7 @@ class PageCurlViewport extends StatefulWidget {
   final Object revision;
   final bool enabled;
   final bool rtl, rawDrag;
+  final bool reserveSelectionModifier;
   final bool slide;
   final PageCurlRenderer renderer;
   final PageCurlController? controller;
@@ -109,6 +112,7 @@ class _PageCurlViewportState extends State<PageCurlViewport>
   int _direction = 0, _token = 0;
   int? _pointer;
   bool _canceled = false;
+  bool _outerDragging = false;
   bool _dragging = false, _loading = false;
   double _slop = kTouchSlop;
 
@@ -176,6 +180,7 @@ class _PageCurlViewportState extends State<PageCurlViewport>
   }
 
   void _reset() {
+    _outerDragging = false;
     _token++;
     _animation.stop();
     _release = null;
@@ -547,27 +552,45 @@ class _PageCurlViewportState extends State<PageCurlViewport>
         onPointerPanZoomStart: _panZoomStart,
         onPointerPanZoomUpdate: _panZoomUpdate,
         onPointerPanZoomEnd: _panZoomEnd,
-        child: GestureDetector(
-          supportedDevices: const {
-            ui.PointerDeviceKind.touch,
-            ui.PointerDeviceKind.mouse,
-            ui.PointerDeviceKind.stylus,
-            ui.PointerDeviceKind.invertedStylus,
-          },
+        child: RawGestureDetector(
           behavior: HitTestBehavior.opaque,
-          dragStartBehavior: DragStartBehavior.down,
-          onHorizontalDragStart: widget.enabled && !widget.rawDrag
-              ? _start
-              : null,
-          onHorizontalDragUpdate: widget.enabled && !widget.rawDrag
-              ? _update
-              : null,
-          onHorizontalDragEnd: widget.enabled && !widget.rawDrag
-              ? (details) => unawaited(_finish(details.primaryVelocity ?? 0))
-              : null,
-          onHorizontalDragCancel: widget.enabled && !widget.rawDrag
-              ? () => unawaited(_finish(null))
-              : null,
+          gestures: {
+            if (widget.enabled && !widget.rawDrag)
+              HorizontalDragGestureRecognizer:
+                  GestureRecognizerFactoryWithHandlers<
+                    HorizontalDragGestureRecognizer
+                  >(
+                    () => HorizontalDragGestureRecognizer(
+                      supportedDevices: const {
+                        ui.PointerDeviceKind.touch,
+                        ui.PointerDeviceKind.mouse,
+                        ui.PointerDeviceKind.stylus,
+                        ui.PointerDeviceKind.invertedStylus,
+                      },
+                      allowedButtonsFilter: (buttons) =>
+                          buttons == kPrimaryMouseButton &&
+                          (!widget.reserveSelectionModifier ||
+                              !HardwareKeyboard.instance.isAltPressed),
+                    ),
+                    (recognizer) => recognizer
+                      ..dragStartBehavior = DragStartBehavior.down
+                      ..onStart = (details) {
+                        _outerDragging = true;
+                        _start(details);
+                      }
+                      ..onUpdate = _update
+                      ..onEnd = (details) {
+                        _outerDragging = false;
+                        unawaited(_finish(details.primaryVelocity ?? 0));
+                      }
+                      ..onCancel = () {
+                        // 输掉手势竞争时，不能取消正文识别器正在处理的翻页。
+                        if (!_outerDragging) return;
+                        _outerDragging = false;
+                        unawaited(_finish(null));
+                      },
+                  ),
+          },
           child: Stack(
             fit: StackFit.expand,
             children: [
@@ -709,4 +732,121 @@ class _SlidePainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_SlidePainter oldDelegate) => true;
+}
+
+// 放在选择容器内，普通拖动交给翻页，长按或 Alt/Option 拖动交给外层选文。
+class PageCurlDragRegion extends StatelessWidget {
+  const PageCurlDragRegion({super.key, required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final viewport = context.findAncestorStateOfType<_PageCurlViewportState>();
+    void configure(BaseTapAndDragGestureRecognizer recognizer) {
+      var dragging = false;
+      recognizer
+        ..dragStartBehavior = DragStartBehavior.down
+        ..onTapUp = (_) {}
+        ..onDragStart = (details) {
+          dragging = true;
+          if (viewport == null || !viewport.widget.enabled) return;
+          final box = viewport.context.findRenderObject()! as RenderBox;
+          viewport._start(
+            DragStartDetails(
+              globalPosition: details.globalPosition,
+              localPosition: box.globalToLocal(details.globalPosition),
+              sourceTimeStamp: details.sourceTimeStamp,
+              kind: details.kind,
+            ),
+          );
+        }
+        ..onDragUpdate = (details) {
+          if (viewport == null || !viewport.widget.enabled) return;
+          final box = viewport.context.findRenderObject()! as RenderBox;
+          viewport._update(
+            DragUpdateDetails(
+              globalPosition: details.globalPosition,
+              localPosition: box.globalToLocal(details.globalPosition),
+              delta: details.delta,
+              sourceTimeStamp: details.sourceTimeStamp,
+            ),
+          );
+        }
+        ..onDragEnd = (details) {
+          dragging = false;
+          if (viewport == null || !viewport.widget.enabled) return;
+          unawaited(viewport._finish(details.velocity.pixelsPerSecond.dx));
+        }
+        ..onCancel = () {
+          if (!dragging) return;
+          dragging = false;
+          if (viewport == null || !viewport.widget.enabled) return;
+          unawaited(viewport._finish(null));
+        };
+    }
+
+    return RawGestureDetector(
+      behavior: HitTestBehavior.translucent,
+      gestures: {
+        _ReadingMouseGestureRecognizer:
+            GestureRecognizerFactoryWithHandlers<
+              _ReadingMouseGestureRecognizer
+            >(() => _ReadingMouseGestureRecognizer(), configure),
+        TapAndHorizontalDragGestureRecognizer:
+            GestureRecognizerFactoryWithHandlers<
+              TapAndHorizontalDragGestureRecognizer
+            >(
+              () => TapAndHorizontalDragGestureRecognizer(
+                supportedDevices: const {
+                  ui.PointerDeviceKind.touch,
+                  ui.PointerDeviceKind.stylus,
+                  ui.PointerDeviceKind.invertedStylus,
+                },
+              ),
+              configure,
+            ),
+      },
+      child: child,
+    );
+  }
+}
+
+class _ReadingMouseGestureRecognizer extends TapAndPanGestureRecognizer {
+  _ReadingMouseGestureRecognizer()
+    : super(supportedDevices: const {ui.PointerDeviceKind.mouse});
+
+  Timer? _longPressTimer;
+
+  @override
+  bool isPointerAllowed(PointerEvent event) =>
+      !HardwareKeyboard.instance.isAltPressed && super.isPointerAllowed(event);
+
+  @override
+  void addAllowedPointer(PointerDownEvent event) {
+    super.addAllowedPointer(event);
+    _longPressTimer?.cancel();
+    // 长按后让原有选择识别器继续处理同一指针，保留按下位置作为选文起点。
+    _longPressTimer = Timer(kLongPressTimeout, () {
+      resolve(GestureDisposition.rejected);
+    });
+  }
+
+  @override
+  void acceptGesture(int pointer) {
+    _longPressTimer?.cancel();
+    super.acceptGesture(pointer);
+  }
+
+  @override
+  void didStopTrackingLastPointer(int pointer) {
+    _longPressTimer?.cancel();
+    super.didStopTrackingLastPointer(pointer);
+  }
+
+  @override
+  void dispose() {
+    _longPressTimer?.cancel();
+    super.dispose();
+  }
 }

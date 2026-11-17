@@ -20,6 +20,163 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:fbooks/l10n/app_localizations.dart';
 
 void main() {
+  for (final width in [390.0, 800.0, 1280.0]) {
+    for (final kind in [PointerDeviceKind.touch, PointerDeviceKind.mouse]) {
+      testWidgets('ordinary $kind drag turns text pages at $width', (
+        tester,
+      ) async {
+        tester.view.physicalSize = Size(width, 700);
+        tester.view.devicePixelRatio = 1;
+        addTearDown(tester.view.resetPhysicalSize);
+        addTearDown(tester.view.resetDevicePixelRatio);
+        final text = List.filled(
+          100,
+          'Reading text with selectable words.\n',
+        ).join();
+        FlowPagination? pagination;
+        await tester.pumpWidget(
+          MaterialApp(
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            home: Scaffold(
+              body: FlowContentViewport(
+                position: const TextOffsetLocator(chapterIndex: 0, offset: 0),
+                mode: TextReadingMode.horizontal,
+                textIndex: FlowTextIndex(
+                  FlowChapter(index: 0, title: '', text: text),
+                ),
+                onAnnotate: (_, _) {},
+                onPositionChanged: (_) {},
+                onPaginationChanged: (value) => pagination = value,
+                controlsBuilder: (_, _) => const SizedBox.shrink(),
+                child: Text(text),
+              ),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+        final canceled = await tester.startGesture(
+          Offset(width * .7, 20),
+          kind: kind,
+        );
+        await canceled.moveBy(Offset(-width * .6, 0));
+        await tester.pumpAndSettle();
+        await canceled.cancel();
+        await tester.pumpAndSettle();
+        expect(pagination!.pageIndex, 0);
+        final drag = await tester.startGesture(
+          Offset(width * .7, 20),
+          kind: kind,
+        );
+        await drag.moveBy(Offset(-width * .6, 0));
+        await tester.pumpAndSettle();
+        await drag.up();
+        await tester.pumpAndSettle();
+        expect(pagination!.pageIndex, 1);
+        final listener = tester.widget<SelectionListener>(
+          find.byType(SelectionListener),
+        );
+        expect(listener.selectionNotifier.selection.range, isNull);
+        expect(find.text('Copy'), findsNothing);
+      });
+    }
+  }
+
+  for (final (operation, kind, modifier) in [
+    ('touch long press', PointerDeviceKind.touch, false),
+    ('mouse modifier', PointerDeviceKind.mouse, true),
+    ('mouse long press', PointerDeviceKind.mouse, false),
+  ]) {
+    testWidgets(
+      '$operation selection keeps the page and restores normal dragging',
+      (tester) async {
+        final text = List.filled(
+          100,
+          'Reading text with selectable words.\n',
+        ).join();
+        FlowPagination? pagination;
+        await tester.pumpWidget(
+          MaterialApp(
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            home: Scaffold(
+              body: FlowContentViewport(
+                position: const TextOffsetLocator(chapterIndex: 0, offset: 0),
+                mode: TextReadingMode.horizontal,
+                textIndex: FlowTextIndex(
+                  FlowChapter(index: 0, title: '', text: text),
+                ),
+                onAnnotate: (_, _) {},
+                onPositionChanged: (_) {},
+                onPaginationChanged: (value) => pagination = value,
+                controlsBuilder: (_, _) => const SizedBox.shrink(),
+                child: Text(text),
+              ),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+        final paragraph = tester.renderObject<RenderParagraph>(
+          find.byType(RichText).first,
+        );
+        final box = paragraph
+            .getBoxesForSelection(
+              const TextSelection(baseOffset: 1, extentOffset: 5),
+            )
+            .single;
+        final origin = paragraph.localToGlobal(box.toRect().center);
+        if (modifier) {
+          await tester.sendKeyDownEvent(LogicalKeyboardKey.altLeft);
+        }
+        final selection = await tester.startGesture(origin, kind: kind);
+        if (!modifier) {
+          await tester.pump(
+            kLongPressTimeout + const Duration(milliseconds: 50),
+          );
+        }
+        await selection.moveBy(const Offset(180, 0));
+        await tester.pump();
+        await selection.up();
+        if (modifier) {
+          await tester.sendKeyUpEvent(LogicalKeyboardKey.altLeft);
+        }
+        await tester.pumpAndSettle();
+        expect(pagination!.pageIndex, 0);
+        final listener = tester.widget<SelectionListener>(
+          find.byType(SelectionListener),
+        );
+        final range = listener.selectionNotifier.selection.range!;
+        expect(range.endOffset, greaterThan(range.startOffset));
+        final area = tester.state<SelectionAreaState>(
+          find.byType(SelectionArea),
+        );
+        expect(
+          area.selectableRegion.contextMenuButtonItems.any(
+            (item) => item.kind == ContextMenuButtonKind.copy,
+          ),
+          isTrue,
+        );
+        area.selectableRegion.hideToolbar();
+        area.selectableRegion.clearSelection();
+        await tester.pumpAndSettle();
+        final drag = await tester.startGesture(
+          const Offset(600, 20),
+          kind: kind,
+        );
+        await drag.moveBy(const Offset(-500, 0));
+        await tester.pumpAndSettle();
+        await drag.up();
+        await tester.pumpAndSettle();
+        expect(pagination!.pageIndex, 1);
+      },
+      variant: TargetPlatformVariant({
+        TargetPlatform.android,
+        TargetPlatform.iOS,
+        TargetPlatform.macOS,
+      }),
+    );
+  }
+
   testWidgets('vector image semantics keep the entire graphic on one page', (
     tester,
   ) async {

@@ -1,4 +1,6 @@
 import 'package:flutter/gestures.dart';
+import 'package:flutter/services.dart';
+import 'package:fbooks/features/reader/presentation/reader_chrome.dart';
 import 'package:flutter/rendering.dart';
 import 'package:fbooks/application/reader/flow_text_index.dart';
 import 'package:fbooks/domain/reading/flow_document.dart';
@@ -9,6 +11,49 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+  testWidgets('modifier clicks consume reading taps even on empty text space', (
+    tester,
+  ) async {
+    var turns = 0;
+    await tester.pumpWidget(
+      MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: Scaffold(
+          body: ReaderTapRegion(
+            onTap: () {},
+            onNext: () => turns++,
+            child: FlowTextSelection(
+              resolveRange: (_, _, _) => null,
+              onAnnotate: (_, _) {},
+              child: const SizedBox.expand(child: Text('Selectable text')),
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.sendKeyDownEvent(LogicalKeyboardKey.altLeft);
+    final pointer = await tester.startGesture(
+      const Offset(720, 200),
+      kind: PointerDeviceKind.mouse,
+    );
+    await tester.sendKeyUpEvent(LogicalKeyboardKey.altLeft);
+    await pointer.up();
+    await tester.pump(kDoubleTapTimeout);
+    await tester.pumpAndSettle();
+    expect(turns, 0);
+    await tester.tapAt(const Offset(720, 200), kind: PointerDeviceKind.mouse);
+    await tester.pump(kDoubleTapTimeout);
+    await tester.pumpAndSettle();
+    expect(turns, 1);
+    final listener = tester.widget<SelectionListener>(
+      find.byType(SelectionListener),
+    );
+    final range = listener.selectionNotifier.selection.range;
+    expect(range?.startOffset, range?.endOffset);
+  });
+
   testWidgets(
     'real selection after leading inline indents maps the second repeated word',
     (tester) async {
