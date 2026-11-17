@@ -531,10 +531,15 @@ complete.
   removed. The 45-book library, two PDFs, dark theme and left window controls
   were preserved. Analysis and all 1133 tests passed. macOS Release, Android
   Debug and unsigned iOS Debug builds passed.
-- [ ] Mobile physical-device playback, lock-screen/headset interruptions and
-  Windows/Linux runtime acceptance remain pending. File selection was injected
+- [x] 2026-11-17 Android physical-device acceptance covered MP3/M4A/M4B decoding,
+  seek/rate, ordered extra tracks, real system previous/next/play/pause, background
+  timing, locked-screen controls, automatic track advancement and queue completion.
+  New-process recovery restored 7489 ms paused at 1.25× and resumed to 10959 ms.
+  Test files were bundled in an isolated host and imported through the normal use cases.
+- [ ] Physical headset/call interruptions, extended power-saving conditions, iOS
+  and Windows/Linux runtime acceptance remain pending. File selection was injected
   through the picker port during native acceptance. Standalone audio-library
-  import and Audiobookshelf integration continue separately.
+  and Audiobookshelf acceptance are recorded below.
 
 ### Standalone audiobooks
 
@@ -554,7 +559,12 @@ complete.
   explicit restart, SQLite write failure/retry, ZIP restore and three sizes in
   both themes. A new process restored 23476 ms paused at 1.25× after generated
   source files were removed. All 49 books and both PDFs were retained.
-- [ ] Mobile physical-device and Windows/Linux runtime acceptance remain pending.
+- [x] Android physical-device playback, background/locked system controls and
+  new-process paused clock/rate recovery passed on 2026-11-17, sharing the local
+  audio acceptance above. Locked-screen VM disconnection was handled with native
+  media-session sampling and app-written checkpoints, followed by foreground resume.
+- [ ] iOS, physical headset/call interruptions, extended power-saving conditions
+  and Windows/Linux runtime acceptance remain pending.
   Native file selection used the replaceable picker boundary. M4B embedded chapter
   navigation remains separate.
 
@@ -575,7 +585,14 @@ complete.
   24902 ms、1.25× 暂停并成功离线续播，保留 50 本书与两本 PDF。
   静态分析通过，当前工作区全量 1196 项测试通过，macOS Release、Android Debug
   和 unsigned iOS Debug 构建通过。界面驱动通过 RPC 调用正式控件回调。
-- [ ] Real Audiobookshelf server and mobile physical-device acceptance remain
+- [x] 2026-11-17 Android physical-device acceptance used the local contract server
+  through an ADB USB port forward. Actual secure credentials, authenticated library
+  browsing/search, three-track downloads and playback passed. After stopping the
+  server and removing the forward, a new process restored 22206 ms paused at 1.5×,
+  then played offline to 26419 ms. Checks called production use cases and wrote
+  their results inside the isolated app, while the earlier player checks used UI
+  callbacks and real Android media keys.
+- [ ] Real Audiobookshelf server and iOS physical-device acceptance remain
   pending. Search returns up to 100 matches per library. Playback sessions,
   ebookFile pairing and server progress synchronization remain later extensions.
   跨设备同步继续按用户决定延期。

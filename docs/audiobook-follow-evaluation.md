@@ -157,3 +157,26 @@ macOS 使用实际安全存储与正式应用组件，验证三格式下载播�
 全工作区静态分析与 1196 项测试通过，macOS Release、Android Debug 和 unsigned
 iOS Debug 构建通过。真实服务端、移动媒体专项、服务端播放会话和 ebookFile 配对
 继续保留后续验收范围。跨设备同步沿用已延期决定。
+
+## Android 真机专项
+
+2026-11-17 在独立验收包与独立数据库目录中完成 MP3/M4A/M4B 实际解码、seek、
+倍速、附加轨道、系统前后轨和播放/暂停、后台时钟、锁屏运行、自动跨轨与队列结束。
+页面复用 `FbooksApp` 和正式播放器，首轮通过控件回调驱动，系统媒体命令使用 ADB
+注入真实 Android 媒体键。暂停保持期间的多次采样位置一致，恢复后时钟继续推进。
+手机实际暗色播放页已检查。
+
+锁屏期间 Flutter 调试连接断开，随后使用 Android `dumpsys media_session` 核对状态，
+并由验收入口将启动检查直接写入隔离数据目录。安全锁屏下的后台冷启播放请求被系统
+拒绝音频焦点，保留 6536 ms 旧时钟；解锁后从正式页面继续播放成功。再次以新进程
+恢复 7489 ms、1.25× 暂停，实际续播至 10959 ms。正式冷启动约定为暂停。
+
+Audiobookshelf 使用本地契约服务与 ADB USB 端口转发。手机实际安全存储、认证书库、
+分页首批 30 本、搜索和整本三轨下载通过，下载后的主轨实际解码并以 1.5× 播放。
+停止服务并移除端口转发后，新进程 PID 8990 恢复 22206 ms 暂停，离线续播推进到
+26419 ms。此段验收自动调用正式客户端、导入和播放用例，并将结果落盘。
+
+结果在仓库外 `/tmp/fbooks-audio-device-*.jsonl`、`/tmp/fbooks-audio-device-cold-foreground-auto.json`、
+`/tmp/fbooks-abs-device-result.json` 与 `/tmp/fbooks-abs-device-offline-result.json`。
+物理耳机插拔、真实来电、长时间省电限制、iOS 及 Windows/Linux 继续单独验收。
+本轮只更新验收记录，仓库业务代码沿用现有实现。
