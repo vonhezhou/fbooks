@@ -184,7 +184,8 @@ v6 为 EPUB 保存原始 OPF `spine` 的 `page-progression-direction`。明确 `
 高度，当前页面仍按横排呈现。两份样本的规范正文可映射，坐标和方向呈现尚未支持。
 
 v7 按当前原生范围交付声明识别与明确的降级提示。完整固定版式和 CJK 竖排呈现
-保留为后续扩展讨论，新增后端的选型随该扩展评估。
+保留为后续扩展。2026-11-17 用户明确自研阅读器属于 Fbooks 的产品目标，
+固定版式与竖排均采用纯 Flutter 自研呈现，后续按文档与 CSS 支持范围分阶段实现。
 
 - EPUB 固定版式从原始 OPF 解析全书 `rendition:layout`、单项
   `rendition:layout-pre-paginated/reflowable`、refines 声明及旧式
