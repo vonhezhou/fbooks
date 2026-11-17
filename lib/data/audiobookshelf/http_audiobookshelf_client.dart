@@ -1,0 +1,273 @@
+import 'dart:async';
+import 'dart:convert';
+
+import 'package:fbooks/application/audiobookshelf/audiobookshelf_client.dart';
+import 'package:fbooks/application/library/local_publication_importer.dart';
+import 'package:fbooks/application/mansou/mansou_client.dart';
+import 'package:fbooks/application/mansou/mansou_token_repository.dart';
+import 'package:fbooks/application/opds/opds_catalog.dart';
+import 'package:fbooks/application/sources/source_catalog.dart';
+import 'package:fbooks/domain/library/library_source.dart';
+import 'package:fbooks/domain/publication/publication.dart';
+import 'package:http/http.dart' as http;
+
+class HttpAudiobookshelfClient implements AudiobookshelfClient {
+  const HttpAudiobookshelfClient(this.httpClient, this.tokens);
+  final http.Client httpClient;
+  final MansouTokenRepository tokens;
+
+  Uri endpoint(
+    LibrarySource source,
+    List<String> segments, {
+    Map<String, String>? query,
+  }) {
+    if (segments.any(
+      (segment) => segment.isEmpty || segment == '.' || segment == '..',
+    )) {
+      throw const FormatException('Invalid Audiobookshelf identifier');
+    }
+    final base = normalizeAudiobookshelfEndpoint(source.endpoint.toString());
+    return base.replace(
+      pathSegments: [
+        ...base.pathSegments.where((s) => s.isNotEmpty),
+        'api',
+        ...segments,
+      ],
+      queryParameters: query,
+    );
+  }
+
+  Future<http.StreamedResponse> request(
+    LibrarySource source,
+    Uri uri,
+    MansouImportCancellation cancellation,
+  ) async {
+    cancellation.check();
+    final base = normalizeAudiobookshelfEndpoint(source.endpoint.toString());
+    if (uri.origin != base.origin ||
+        !uri.path.startsWith('${base.path}api/') ||
+        uri.userInfo.isNotEmpty ||
+        uri.hasFragment) {
+      throw const FormatException('Invalid Audiobookshelf resource');
+    }
+    final token = await tokens.load(source.id);
+    cancellation.check();
+    final timeoutAbort = Completer<void>();
+    final request =
+        http.AbortableRequest(
+            'GET',
+            uri,
+            abortTrigger: Future.any([
+              cancellation.whenCancelled,
+              timeoutAbort.future,
+            ]),
+          )
+          ..followRedirects = false
+          ..headers['Authorization'] = 'Bearer ${token ?? ''}';
+    try {
+      final response = await httpClient
+          .send(request)
+          .timeout(
+            const Duration(seconds: 30),
+            onTimeout: () {
+              timeoutAbort.complete();
+              throw TimeoutException('Audiobookshelf request timed out');
+            },
+          );
+      if (response.statusCode != 200) {
+        await response.stream.drain<void>().timeout(
+          const Duration(seconds: 30),
+        );
+        throw MansouRequestException(response.statusCode);
+      }
+      return response;
+    } on http.RequestAbortedException {
+      throw const MansouImportCancelled();
+    }
+  }
+
+  Future<Map<String, dynamic>> _json(
+    LibrarySource source,
+    List<String> segments,
+    MansouImportCancellation cancellation, {
+    Map<String, String>? query,
+  }) async {
+    final response = await request(
+      source,
+      endpoint(source, segments, query: query),
+      cancellation,
+    );
+    final bytes = await response.stream
+        .timeout(const Duration(seconds: 30))
+        .transform(utf8.decoder)
+        .join();
+    cancellation.check();
+    return jsonDecode(bytes) as Map<String, dynamic>;
+  }
+
+  @override
+  Future<List<AudiobookshelfLibrary>> libraries(
+    LibrarySource source,
+    MansouImportCancellation cancellation,
+  ) async {
+    final json = await _json(source, ['libraries'], cancellation);
+    return [
+      for (final row in json['libraries'] as List)
+        if (row['mediaType'] == 'book')
+          AudiobookshelfLibrary(
+            id: row['id'] as String,
+            name: row['name'] as String,
+          ),
+    ];
+  }
+
+  @override
+  Future<AudiobookshelfPage> browse(
+    LibrarySource source,
+    String libraryId,
+    MansouImportCancellation cancellation, {
+    int page = 0,
+  }) async {
+    if (page < 0) throw ArgumentError.value(page);
+    final json = await _json(
+      source,
+      ['libraries', libraryId, 'items'],
+      cancellation,
+      query: {
+        'page': '$page',
+        'limit': '30',
+        'expanded': '1',
+        'sort': 'media.metadata.title',
+      },
+    );
+    final books = <CatalogBook>[];
+    for (final row in json['results'] as List) {
+      final book = _book(source, row as Map<String, dynamic>);
+      if (book != null) books.add(book);
+    }
+    final total = (json['total'] as num).toInt();
+    return AudiobookshelfPage(
+      books,
+      next: (page + 1) * 30 < total ? page + 1 : null,
+    );
+  }
+
+  @override
+  Future<List<CatalogBook>> search(
+    LibrarySource source,
+    String keyword,
+    MansouImportCancellation cancellation,
+  ) async {
+    final books = <CatalogBook>[];
+    for (final library in await libraries(source, cancellation)) {
+      final json = await _json(
+        source,
+        ['libraries', library.id, 'search'],
+        cancellation,
+        query: {'q': keyword, 'limit': '100'},
+      );
+      for (final row in json['book'] as List? ?? const []) {
+        final book = _book(source, row['libraryItem'] as Map<String, dynamic>);
+        if (book != null) books.add(book);
+      }
+    }
+    return books;
+  }
+
+  @override
+  Future<CatalogBook> details(
+    CatalogBook book,
+    MansouImportCancellation cancellation,
+  ) async {
+    final json = await _json(
+      book.source,
+      ['items', book.key],
+      cancellation,
+      query: {'expanded': '1'},
+    );
+    final result = _book(book.source, json);
+    if (result == null ||
+        result.key != book.key ||
+        result.sourceKey != book.sourceKey) {
+      throw const FormatException(
+        'Audiobook unavailable or unsupported audio format',
+      );
+    }
+    return result;
+  }
+
+  CatalogBook? _book(LibrarySource source, Map<String, dynamic> item) {
+    if (item['mediaType'] != 'book' ||
+        item['isMissing'] == true ||
+        item['isInvalid'] == true) {
+      return null;
+    }
+    final media = item['media'] as Map<String, dynamic>;
+    final metadata = media['metadata'] as Map<String, dynamic>;
+    final rawFiles = media['audioFiles'] as List?;
+    final files = rawFiles?.where((f) => f['exclude'] != true).toList();
+    if ((files != null && files.isEmpty) ||
+        (files == null && (media['numAudioFiles'] as num? ?? 0) <= 0)) {
+      return null;
+    }
+    files?.sort((a, b) => (a['index'] as num).compareTo(b['index'] as num));
+    final tracks = <CatalogAudioTrack>[];
+    if (files != null) {
+      for (final file in files) {
+        final fileMetadata = file['metadata'] as Map<String, dynamic>?;
+        // 搜索接口可能仅返回 inode 与序号，详情请求再获取完整文件信息。
+        if (fileMetadata == null) continue;
+        final name = fileMetadata['filename'] as String;
+        if (PublicationFormatDetector.fromFileName(name) !=
+                PublicationFormat.audio ||
+            file['error'] != null) {
+          return null;
+        }
+        final key = file['ino'].toString();
+        if (tracks.any((t) => t.key == key)) {
+          throw const FormatException('Duplicate audio file');
+        }
+        tracks.add(
+          CatalogAudioTrack(
+            key: key,
+            fileName: name,
+            acquisition: OpdsAcquisition(
+              href: endpoint(source, [
+                'items',
+                item['id'] as String,
+                'file',
+                key,
+                'download',
+              ]),
+              mediaType: PublicationFormatDetector.mediaTypeFor(
+                PublicationFormat.audio,
+                fileName: name,
+              ),
+            ),
+          ),
+        );
+      }
+    }
+    final authors = metadata['authors'] as List?;
+    return CatalogBook(
+      source: source,
+      key: item['id'] as String,
+      sourceKey: item['libraryId'] as String,
+      title: metadata['title'] as String,
+      format: PublicationFormat.audio,
+      authors: authors == null
+          ? [
+              if (metadata['authorName'] is String)
+                metadata['authorName'] as String,
+            ]
+          : [for (final author in authors) author['name'] as String],
+      description: metadata['description'] as String?,
+      cover: media['coverPath'] == null
+          ? null
+          : endpoint(source, ['items', item['id'] as String, 'cover']),
+      tags: (media['tags'] as List? ?? const []).cast<String>(),
+      acquisitions: tracks.map((t) => t.acquisition).toList(),
+      audioTracks: tracks,
+    );
+  }
+}

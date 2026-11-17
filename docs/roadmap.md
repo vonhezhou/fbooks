@@ -560,10 +560,25 @@ complete.
 
 ### Audiobookshelf source
 
-- [ ] Connect authenticated libraries, browsing/search, item details and managed
-  offline audio downloads through the shared Sources UI and audio-book player.
-  2026-11-17 用户确认无现成实例，先使用本地测试服务覆盖协议与失败恢复。
-  跨设备进度同步继续延期，真实 Audiobookshelf 实例验收单独保留。
+- [x] API-token source configuration with secure storage and credential rollback,
+  authenticated connection tests, library browsing with pagination, search and
+  shared item details. Preserve reverse-proxy path prefixes and source/library/item
+  identities. Download supported MP3/M4A/M4B tracks into managed local storage.
+- [x] Validate all files before one database transaction. Partial downloads,
+  cancellation, decoding and persistence failures retain retryable metadata and
+  clean staged files. Re-download repairs missing files while preserving clocks.
+  Revised audio/track lists retain prior downloads, and concurrent deletion or
+  repair invalidates stale transfers. Reuse the existing offline player and ZIPs.
+- [x] 2026-11-17 用户确认无现成实例，使用本地测试服务推进。macOS 验收通过正式
+  编辑器与实际安全存储验证 Token、认证失败恢复、浏览搜索、三格式多轨下载、
+  中途失败重试、缺失轨道修复、ZIP 和三尺寸明暗界面。停止服务后新进程恢复
+  24902 ms、1.25× 暂停并成功离线续播，保留 50 本书与两本 PDF。
+  静态分析通过，当前工作区全量 1196 项测试通过，macOS Release、Android Debug
+  和 unsigned iOS Debug 构建通过。界面驱动通过 RPC 调用正式控件回调。
+- [ ] Real Audiobookshelf server and mobile physical-device acceptance remain
+  pending. Search returns up to 100 matches per library. Playback sessions,
+  ebookFile pairing and server progress synchronization remain later extensions.
+  跨设备同步继续按用户决定延期。
 
 ### EPUB Media Overlays
 

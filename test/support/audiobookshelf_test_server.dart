@@ -1,0 +1,124 @@
+import 'dart:async';
+import 'dart:convert';
+import 'dart:io';
+
+/// 可控本地契约服务，使用官方 libraries/items/file 路径和响应字段。
+class AudiobookshelfTestServer {
+  late HttpServer server;
+  int? failDownload;
+  int? truncateDownload;
+  bool malformed = false;
+  bool changed = false;
+  bool omitSecond = false;
+  bool unsupported = false;
+  bool redirect = false;
+  Completer<void>? waitDownload;
+  Completer<void>? downloadStarted;
+  final requests = <String>[];
+  Uri get endpoint => Uri.parse('http://127.0.0.1:${server.port}/abs/');
+
+  Future<void> start() async {
+    server = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
+    server.listen(_handle);
+  }
+
+  Map<String, dynamic> item({bool compact = false}) => {
+    'id': 'item-1',
+    'libraryId': 'library-1',
+    'mediaType': 'book',
+    'isMissing': false,
+    'media': {
+      'metadata': {
+        'title': 'Local audiobook',
+        'authors': [
+          {'name': 'Author'},
+        ],
+        'description': 'Local contract sample',
+      },
+      'tags': ['Sample'],
+      'audioFiles': [
+        for (final i in (omitSecond ? [1] : [2, 1]))
+          {
+            'index': i,
+            'ino': 'file-$i',
+            'exclude': false,
+            if (!compact)
+              'metadata': {'filename': unsupported ? '$i.flac' : '$i.mp3'},
+          },
+      ],
+    },
+  };
+
+  Future<void> _handle(HttpRequest request) async {
+    try {
+      requests.add('${request.method} ${request.uri}');
+      if (request.headers.value('authorization') != 'Bearer test-token') {
+        request.response.statusCode = 401;
+      } else if (request.uri.path.endsWith('/libraries')) {
+        request.response.write(
+          jsonEncode({
+            'libraries': [
+              {'id': 'library-1', 'name': 'Local audio', 'mediaType': 'book'},
+              {'id': 'podcasts', 'name': 'Podcast', 'mediaType': 'podcast'},
+            ],
+          }),
+        );
+      } else if (request.uri.path.endsWith('/items')) {
+        request.response.write(
+          jsonEncode({
+            'results': [item()],
+            'total': 31,
+          }),
+        );
+      } else if (request.uri.path.endsWith('/search')) {
+        request.response.write(
+          jsonEncode({
+            'book': [
+              {'libraryItem': item(compact: true)},
+            ],
+          }),
+        );
+      } else if (request.uri.path.endsWith('/items/item-1')) {
+        request.response.write(malformed ? '{' : jsonEncode(item()));
+      } else if (request.uri.path.endsWith('/download')) {
+        final index = request.uri.path.contains('file-1') ? 1 : 2;
+        if (downloadStarted?.isCompleted == false) downloadStarted!.complete();
+        await waitDownload?.future;
+        if (redirect) {
+          request.response.statusCode = 302;
+          request.response.headers.set('location', 'http://127.0.0.1:1/secret');
+        } else if (failDownload == index) {
+          request.response.statusCode = 503;
+        } else {
+          final bytes = [changed ? index + 10 : index, 2, 3, 4];
+          if (truncateDownload == index) {
+            final socket = await request.response.detachSocket(
+              writeHeaders: false,
+            );
+            socket.add(
+              utf8.encode(
+                'HTTP/1.1 200 OK\r\nContent-Length: 4\r\nConnection: close\r\n\r\n',
+              ),
+            );
+            socket.add(bytes.take(2).toList());
+            await socket.flush();
+            socket.destroy();
+            return;
+          }
+          request.response.contentLength = bytes.length;
+          request.response.add(bytes);
+        }
+      } else {
+        request.response.statusCode = 404;
+      }
+      await request.response.close();
+    } catch (_) {
+      /* 客户端主动取消可能关闭连接。 */
+    }
+  }
+
+  Future<void> close() async {
+    if (waitDownload?.isCompleted == false) waitDownload!.complete();
+    await server.close(force: true);
+  }
+}

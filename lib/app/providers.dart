@@ -1,3 +1,8 @@
+import 'package:fbooks/application/audiobookshelf/audiobookshelf_client.dart';
+import 'package:fbooks/application/audiobookshelf/audiobookshelf_source_manager.dart';
+import 'package:fbooks/data/audiobookshelf/http_audiobookshelf_client.dart';
+import 'package:fbooks/data/audiobookshelf/local_audiobookshelf_importer.dart';
+import 'package:fbooks/data/audiobookshelf/secure_audiobookshelf_token_repository.dart';
 import 'package:fbooks/application/audio/audio_publication_tracks.dart';
 import 'package:fbooks/data/audio/audio_publication_inspector.dart';
 import 'package:fbooks/application/audio/media_overlay_controller.dart';
@@ -198,12 +203,41 @@ final mansouCatalogProvider = Provider<HttpMansouCatalog>(
   ),
 );
 
+final audiobookshelfTokenRepositoryProvider = Provider<MansouTokenRepository>(
+  (ref) => SecureAudiobookshelfTokenRepository(),
+);
+final audiobookshelfClientProvider = Provider<HttpAudiobookshelfClient>(
+  (ref) => HttpAudiobookshelfClient(
+    ref.watch(mansouHttpClientProvider),
+    ref.watch(audiobookshelfTokenRepositoryProvider),
+  ),
+);
+final audiobookshelfSourceManagerProvider =
+    Provider<AudiobookshelfSourceManager>(
+      (ref) => AudiobookshelfSourceManager(
+        ref.watch(librarySourceRepositoryProvider),
+        ref.watch(audiobookshelfTokenRepositoryProvider),
+        ref.watch(publicationRepositoryProvider),
+      ),
+    );
+final audiobookshelfImporterProvider = Provider<AudiobookshelfImporter>(
+  (ref) => LocalAudiobookshelfImporter(
+    client: ref.watch(audiobookshelfClientProvider),
+    database: ref.watch(localDatabaseProvider),
+    publications: ref.watch(publicationRepositoryProvider),
+    tracks: ref.watch(audioTrackRepositoryProvider),
+    assets: ref.watch(managedAssetStoreProvider),
+    inspector: ref.watch(audioFileInspectorProvider),
+  ),
+);
+
 final sourceCatalogProvider = Provider<SourceCatalog>(
   (ref) => HttpSourceCatalog(
     ref.watch(mansouCatalogProvider),
     ref.watch(opdsCatalogClientProvider),
     ref.watch(opdsCredentialsRepositoryProvider),
     ref.watch(opdsHttpClientProvider),
+    audiobookshelf: ref.watch(audiobookshelfClientProvider),
   ),
 );
 
@@ -257,6 +291,14 @@ final sourceCoverHeadersProvider =
       ref,
       source,
     ) async {
+      if (source.kind == LibrarySourceKind.audiobookshelf) {
+        final token = await ref
+            .watch(audiobookshelfTokenRepositoryProvider)
+            .load(source.id);
+        return {
+          if (token?.isNotEmpty == true) 'Authorization': 'Bearer $token',
+        };
+      }
       if (source.kind == LibrarySourceKind.mansou) {
         final token = await ref
             .watch(mansouTokenRepositoryProvider)

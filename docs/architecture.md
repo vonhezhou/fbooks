@@ -646,3 +646,26 @@ Markdown 与受限 HTML 使用文件夹加入口选择器，`LocalPublicationCan
   同秒时误选轨道。配对电子书的音轨继续保存独立时钟，正文进度沿用本书 locator。
 - ZIP v1 支持主轨引用和 schema 12 旧音轨资产补齐，恢复时复用主文件副本，核对引用、
   修订与时钟。元数据备份沿用普通文件 Repair。Audiobookshelf 将接入此音频书入口。
+
+## Audiobookshelf 来源
+
+- `LibrarySourceKind.audiobookshelf` 沿用书源仓储和共享作品详情。书源身份与 library/item
+  身份共同生成稳定作品 URI，保存入库、下载重试和重新打开详情共用此身份。内部书库
+  使用 `GET /api/libraries`，仅展示 book 类型。浏览使用分页 expanded items，搜索
+  使用各书库 search API，每库最多返回 100 条匹配；完整列表通过书库分页浏览。
+- API Token 通过独立 `fbooks.audiobookshelf` 安全存储命名空间保存，复用已有 Token
+  仓储端口与平台安全存储。源配置失败回滚原 Token，包含书籍的实例保留删除保护。
+  连接测试访问认证业务接口。支持反向代理路径前缀，API 与封面通过 Authorization
+  请求头认证，文件下载拒绝重定向。凭据与播放服务进度均保持当前既有本地边界。
+- `HttpAudiobookshelfClient` 将 expanded audioFiles 按 index 转为受控音轨目录，保留
+  inode 与文件名。排除失效、缺失、播客和不可播放的音频格式，当前支持 MP3/M4A/M4B。
+  搜索的紧凑文件记录由详情请求补齐。请求与数据流支持取消和超时。
+- `LocalAudiobookshelfImporter` 先保存可恢复的作品元数据，再逐轨下载到独立托管文件，
+  核对响应长度、真实解码和 SHA-256。全部成功后在同一 Drift 事务中保存主文件、
+  稳定主轨及附加音轨。整本传输串行去重，取消、断流、解码与数据库失败清理本轮副本。
+- 重下载保留每轨时钟与速率。远端内容或已下载轨道列表变化时保留现有文件并提示失败。
+  提交前重新核对书籍、主资产与音轨修订，下载期间的删除、修复和轨道修改使旧请求
+  失效。主文件与音轨继续使用 schema 13，ZIP 复用既有来源与托管文件契约。
+- 首版通过整本下载接入本地音频播放器。服务端播放会话、进度同步、ebookFile 配对与
+  M4B 内嵌章节分别保留后续范围。2026-11-17 用户确认使用本地契约服务进行接入验收，
+  真实 Audiobookshelf 实例和移动真机验证单独跟踪。

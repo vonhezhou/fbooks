@@ -1,0 +1,401 @@
+import 'dart:async';
+import 'dart:io';
+import 'dart:typed_data';
+
+import 'package:crypto/crypto.dart';
+import 'package:drift/native.dart';
+import 'package:fbooks/application/audiobookshelf/audiobookshelf_source_manager.dart';
+import 'package:fbooks/application/managed_asset_store.dart';
+import 'package:fbooks/application/mansou/mansou_client.dart';
+import 'package:fbooks/application/sources/catalog_library.dart';
+import 'package:fbooks/application/sources/source_catalog.dart';
+import 'package:fbooks/data/audiobookshelf/http_audiobookshelf_client.dart';
+import 'package:fbooks/data/audiobookshelf/local_audiobookshelf_importer.dart';
+import 'package:fbooks/data/audio/drift_audio_track_repository.dart';
+import 'package:fbooks/data/persistence/drift_library_source_repository.dart';
+import 'package:fbooks/data/persistence/drift_publication_repository.dart';
+import 'package:fbooks/data/persistence/local_database.dart';
+import 'package:fbooks/domain/audio/audio_playback.dart';
+import 'package:fbooks/domain/library/library_source.dart';
+import 'package:fbooks/domain/publication/publication.dart';
+import 'package:fbooks/domain/publication/publication_asset.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:http/http.dart' as http;
+
+import '../../support/audiobookshelf_test_server.dart';
+import '../../support/mansou_fakes.dart';
+
+class _Files implements ManagedAssetStore {
+  _Files(this.directory);
+  final Directory directory;
+  @override
+  Future<Uri> save({
+    required String assetId,
+    required String fileName,
+    required Stream<Uint8List> bytes,
+  }) async {
+    final file = File('${directory.path}/$assetId.mp3');
+    final sink = file.openWrite();
+    try {
+      await for (final chunk in bytes) {
+        sink.add(chunk);
+      }
+      await sink.close();
+      return file.uri;
+    } catch (_) {
+      await sink.close();
+      if (await file.exists()) await file.delete();
+      rethrow;
+    }
+  }
+
+  @override
+  Future<void> delete(Uri location) => File.fromUri(location).delete();
+}
+
+class _Inspector implements AudioFileInspector {
+  @override
+  Future<Duration> inspect(Uri file) async => const Duration(seconds: 60);
+  @override
+  Future<String> revision(Uri file) async =>
+      (await sha256.bind(File.fromUri(file).openRead()).first).toString();
+}
+
+void main() {
+  late AudiobookshelfTestServer server;
+  late http.Client transport;
+  late HttpAudiobookshelfClient client;
+  late LocalDatabase database;
+  late DriftPublicationRepository books;
+  late DriftAudioTrackRepository tracks;
+  late LocalAudiobookshelfImporter importer;
+  late Directory directory;
+  late LibrarySource source;
+  late CatalogBook book;
+  late MemoryMansouTokens tokens;
+  setUp(() async {
+    server = AudiobookshelfTestServer();
+    await server.start();
+    transport = http.Client();
+    tokens = MemoryMansouTokens();
+    source = LibrarySource(
+      id: 'abs',
+      kind: LibrarySourceKind.audiobookshelf,
+      name: 'ABS',
+      endpoint: server.endpoint,
+    );
+    await tokens.save(source.id, 'test-token');
+    client = HttpAudiobookshelfClient(transport, tokens);
+    database = LocalDatabase.forTesting(NativeDatabase.memory());
+    books = DriftPublicationRepository(database);
+    tracks = DriftAudioTrackRepository(database);
+    directory = await Directory.systemTemp.createTemp('fbooks-abs-test-');
+    importer = LocalAudiobookshelfImporter(
+      client: client,
+      database: database,
+      publications: books,
+      tracks: tracks,
+      assets: _Files(directory),
+      inspector: _Inspector(),
+    );
+    book = CatalogBook(
+      source: source,
+      key: 'item-1',
+      sourceKey: 'library-1',
+      title: 'Local audiobook',
+      format: PublicationFormat.audio,
+    );
+  });
+  tearDown(() async {
+    transport.close();
+    await server.close();
+    await database.close();
+    await directory.delete(recursive: true);
+  });
+
+  test('authenticated libraries, paging, compact search and ordered details preserve prefix', () async {
+    final cancellation = MansouImportCancellation();
+    expect((await client.libraries(source, cancellation)).map((l) => l.id), [
+      'library-1',
+    ]);
+    final page = await client.browse(source, 'library-1', cancellation);
+    expect(page.next, 1);
+    expect(page.books.single.audioTracks.map((t) => t.key), [
+      'file-1',
+      'file-2',
+    ]);
+    expect(
+      (await client.search(source, 'hello 中文', cancellation)).single.key,
+      book.key,
+    );
+    final details = await client.details(book, cancellation);
+    expect(
+      details.audioTracks.first.acquisition.href.path,
+      '/abs/api/items/item-1/file/file-1/download',
+    );
+    expect(server.requests.every((r) => r.startsWith('GET /abs/api/')), isTrue);
+    expect(server.requests.any((r) => r.contains('expanded=1')), isTrue);
+    await tokens.save(source.id, 'wrong');
+    await expectLater(
+      client.libraries(source, cancellation),
+      throwsA(isA<MansouRequestException>()),
+    );
+  });
+
+  test(
+    'unsupported, malformed and mismatched items keep download unavailable',
+    () async {
+      server.unsupported = true;
+      expect(
+        (await client.browse(
+          source,
+          'library-1',
+          MansouImportCancellation(),
+        )).books,
+        isEmpty,
+      );
+      await expectLater(
+        client.details(book, MansouImportCancellation()),
+        throwsFormatException,
+      );
+      server.malformed = true;
+      await expectLater(
+        client.details(book, MansouImportCancellation()),
+        throwsFormatException,
+      );
+    },
+  );
+
+  test('multi-track import, stable identity, repeated repair and clocks use one transaction', () async {
+    final first = await importer.acquire(book, MansouImportCancellation());
+    expect(first.source.kind, LibrarySourceKind.audiobookshelf);
+    final saved = await tracks.list(first.id);
+    expect(saved.length, 2);
+    expect(saved.first.isPrimary, isTrue);
+    expect(
+      first.assets
+          .where((a) => a.kind == PublicationAssetKind.managedFile)
+          .length,
+      1,
+    );
+    await tracks.saveProgress(
+      saved.last.id,
+      revision: saved.last.revision,
+      position: const Duration(seconds: 17),
+      duration: saved.last.duration,
+      rate: 1.5,
+    );
+    final restored = catalogBookFromPublication(
+      (await books.findById(first.id))!,
+    )!;
+    expect(restored.identity, book.identity);
+    await File.fromUri(saved.first.location!).delete();
+    final second = await importer.acquire(restored, MansouImportCancellation());
+    final repaired = await tracks.list(second.id);
+    expect(second.id, first.id);
+    expect(repaired.map((t) => t.id), saved.map((t) => t.id));
+    expect(repaired.last.position.inSeconds, 17);
+    expect(repaired.last.rate, 1.5);
+    expect((await directory.list().toList()).length, 2);
+  });
+
+  test(
+    'failed second file removes staged assets and retry reuses metadata',
+    () async {
+      server.failDownload = 2;
+      await expectLater(
+        importer.acquire(book, MansouImportCancellation()),
+        throwsA(isA<MansouRequestException>()),
+      );
+      final metadata = (await books.listPublications()).single;
+      expect(metadata.assets.any((a) => a.kind.isReadableLocalFile), isFalse);
+      expect(await directory.list().toList(), isEmpty);
+      server.failDownload = null;
+      final retry = await importer.acquire(book, MansouImportCancellation());
+      expect(retry.id, metadata.id);
+      expect((await tracks.list(retry.id)).length, 2);
+    },
+  );
+
+  test(
+    'truncated HTTP audio rolls back staged files and retries cleanly',
+    () async {
+      server.truncateDownload = 2;
+      await expectLater(
+        importer.acquire(book, MansouImportCancellation()),
+        throwsA(anything),
+      );
+      expect(await directory.list().toList(), isEmpty);
+      server.truncateDownload = null;
+      expect(
+        await importer.acquire(book, MansouImportCancellation()),
+        isA<Publication>(),
+      );
+    },
+  );
+
+  test('source save failure restores prior secure token and source removal protects books', () async {
+    final sources = DriftLibrarySourceRepository(database);
+    final manager = AudiobookshelfSourceManager(sources, tokens, books);
+    final configured = await manager.save(
+      server.endpoint.toString(),
+      'test-token',
+    );
+    await database.customStatement(
+      "CREATE TRIGGER fail_source BEFORE INSERT ON stored_library_sources BEGIN SELECT RAISE(ABORT, 'source failure'); END",
+    );
+    await expectLater(
+      manager.save(
+        server.endpoint.toString(),
+        'replacement',
+        previous: configured,
+      ),
+      throwsA(anything),
+    );
+    expect(await tokens.load(configured.id), 'test-token');
+    await database.customStatement('DROP TRIGGER fail_source');
+    await books.save(
+      Publication(
+        id: 'protected',
+        source: configured,
+        title: 'Protected',
+        format: PublicationFormat.audio,
+      ),
+    );
+    await expectLater(manager.remove(configured), throwsStateError);
+    expect(await tokens.load(configured.id), 'test-token');
+  });
+
+  test(
+    'removed server track retains the complete existing audiobook',
+    () async {
+      final result = await importer.acquire(book, MansouImportCancellation());
+      server.omitSecond = true;
+      await expectLater(
+        importer.acquire(book, MansouImportCancellation()),
+        throwsStateError,
+      );
+      expect((await tracks.list(result.id)).length, 2);
+      expect((await directory.list().toList()).length, 2);
+    },
+  );
+
+  test(
+    'deletion during transfer cannot recreate a removed publication',
+    () async {
+      final result = await importer.acquire(book, MansouImportCancellation());
+      server.downloadStarted = Completer<void>();
+      server.waitDownload = Completer<void>();
+      final expectation = expectLater(
+        importer.acquire(book, MansouImportCancellation()),
+        throwsStateError,
+      );
+      await server.downloadStarted!.future;
+      await books.delete(result.id);
+      server.waitDownload!.complete();
+      await expectation;
+      expect(await books.findById(result.id), isNull);
+      expect((await directory.list().toList()).length, 2);
+    },
+  );
+
+  test('revised remote content preserves prior files and clocks', () async {
+    final result = await importer.acquire(book, MansouImportCancellation());
+    final old = await tracks.list(result.id);
+    server.changed = true;
+    await expectLater(
+      importer.acquire(book, MansouImportCancellation()),
+      throwsStateError,
+    );
+    expect((await tracks.list(result.id)).first.location, old.first.location);
+    expect((await directory.list().toList()).length, 2);
+  });
+
+  test(
+    'cancelled transfer cleans files, releases same-book exclusion and retries',
+    () async {
+      server.downloadStarted = Completer<void>();
+      server.waitDownload = Completer<void>();
+      final cancellation = MansouImportCancellation();
+      final pending = importer.acquire(book, cancellation);
+      final expectation = expectLater(pending, throwsA(anything));
+      await server.downloadStarted!.future;
+      await expectLater(
+        importer.acquire(book, MansouImportCancellation()),
+        throwsStateError,
+      );
+      cancellation.isCancelled = true;
+      await expectation;
+      expect(await directory.list().toList(), isEmpty);
+      server.waitDownload!.complete();
+      expect(
+        await importer.acquire(book, MansouImportCancellation()),
+        isA<Publication>(),
+      );
+    },
+  );
+
+  test(
+    'redirected file is rejected and does not forward credentials',
+    () async {
+      server.redirect = true;
+      await expectLater(
+        importer.acquire(book, MansouImportCancellation()),
+        throwsA(isA<MansouRequestException>()),
+      );
+      expect(await directory.list().toList(), isEmpty);
+    },
+  );
+
+  test(
+    'transaction failure retains metadata and removes downloaded files',
+    () async {
+      await CatalogLibrary(books)
+          .add(await client.details(book, MansouImportCancellation()));
+      await database.customStatement(
+        "CREATE TRIGGER fail_abs BEFORE INSERT ON stored_audio_tracks BEGIN SELECT RAISE(ABORT, 'acceptance failure'); END",
+      );
+      await expectLater(
+        importer.acquire(book, MansouImportCancellation()),
+        throwsA(anything),
+      );
+      final metadata = (await books.listPublications()).single;
+      expect(metadata.assets.any((a) => a.kind.isReadableLocalFile), isFalse);
+      expect(await tracks.list(metadata.id), isEmpty);
+      expect(await directory.list().toList(), isEmpty);
+      await database.customStatement('DROP TRIGGER fail_abs');
+      expect(
+        await importer.acquire(book, MansouImportCancellation()),
+        isA<Publication>(),
+      );
+    },
+  );
+
+  test('server settings normalize paths and protect credentials', () async {
+    final sources = DriftLibrarySourceRepository(database);
+    final manager = AudiobookshelfSourceManager(sources, tokens, books);
+    final configured = await manager.save(
+      '${server.endpoint}api/',
+      'test-token',
+      name: 'Audio',
+    );
+    expect(configured.endpoint, server.endpoint);
+    expect(await tokens.load(configured.id), 'test-token');
+    await expectLater(
+      manager.save(server.endpoint.toString(), 'test-token'),
+      throwsA(isA<AudiobookshelfSourceAlreadyExists>()),
+    );
+    await expectLater(
+      manager.save('http://user:password@host/', 'token'),
+      throwsFormatException,
+    );
+    await expectLater(
+      manager.save('http://host/?token=secret', 'token'),
+      throwsFormatException,
+    );
+    await expectLater(manager.save('http://host/', ''), throwsFormatException);
+    await manager.remove(configured);
+    expect(await tokens.load(configured.id), isNull);
+    expect(await sources.listSources(), isEmpty);
+  });
+}

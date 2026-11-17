@@ -1,7 +1,7 @@
 # 有声书与跟读评估
 
 2026-11-17 按阅读清单完成兼容性与恢复原型评估。正式应用已提供系统 TTS，
-本地配对音频与 EPUB Media Overlays 已接入，Audiobookshelf 来源继续推进。
+本地配对音频与 EPUB Media Overlays 已接入，Audiobookshelf 本地契约来源已接入，真实实例验收待补。
 
 ## 配对方式
 
@@ -141,3 +141,19 @@ macOS 隔离验收覆盖三格式实际解码、播放和倍速、多轨恢复�
 
 删除本轮生成源文件后，新进程 PID 24618 恢复额外轨道 23476 ms、1.25× 暂停状态，
 实际续播推进至 24526 ms。隔离库保留 49 本书和两本 PDF，暗色主题及左侧窗口按钮正常。
+
+## Audiobookshelf 本地契约接入
+
+2026-11-17 按用户确认的本地测试服务方案完成首版来源。接口依据官方 API 文档
+以及服务端 `ApiRouter.js`、`LibraryItemController.downloadLibraryFile` 核对，使用
+`GET /api/libraries`、书库 items/search、expanded item 及按 inode 的 file/download。
+Token 保存在平台安全存储，下载权限由服务器校验。音频全部校验后事务入库，断流、
+取消、内容变化、持久化失败和并发删除保留可恢复状态。详情和离线续播沿用稳定书籍身份。
+
+本地 HTTP 契约覆盖认证、路径前缀、文件顺序、紧凑搜索、格式过滤、重定向拒绝、
+多轨修复、断流清理、凭据回滚与并发删除。三尺寸 Widget 覆盖浏览、重试和分页。
+macOS 使用实际安全存储与正式应用组件，验证三格式下载播放、失败重试、修复、ZIP、
+三尺寸明暗主题，以及停服后新进程 PID 40578 的 24902 ms、1.25× 暂停恢复和离线续播。
+全工作区静态分析与 1196 项测试通过，macOS Release、Android Debug 和 unsigned
+iOS Debug 构建通过。真实服务端、移动媒体专项、服务端播放会话和 ebookFile 配对
+继续保留后续验收范围。跨设备同步沿用已延期决定。

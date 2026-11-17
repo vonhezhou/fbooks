@@ -899,5 +899,12 @@
   "mediaOverlayRestart": "Restart EPUB narration",
   "mediaOverlayFollow": "Follow narrated passages",
   "mediaOverlayCue": "Narration cue",
-  "audioOpenPlayer": "Open player"
+  "audioOpenPlayer": "Open player",
+  "audiobookshelfAddServer": "Add Audiobookshelf server",
+  "audiobookshelfApiToken": "API Token",
+  "audiobookshelfTokenHelp": "Enter an Audiobookshelf API token. Download permission follows the server account.",
+  "audiobookshelfLibraries": "Audiobook libraries",
+  "audiobookshelfSaveFailed": "Could not save the Audiobookshelf server. Retry to continue.",
+  "audiobookshelfTokenRequired": "Enter an API token.",
+  "audiobookshelfDuplicateServer": "This Audiobookshelf server is already configured."
 }

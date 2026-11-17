@@ -870,5 +870,12 @@
   "mediaOverlayRestart": "从头播放书内配音",
   "mediaOverlayFollow": "跟随配音段落",
   "mediaOverlayCue": "配音片段",
-  "audioOpenPlayer": "打开播放器"
+  "audioOpenPlayer": "打开播放器",
+  "audiobookshelfAddServer": "添加 Audiobookshelf 服务器",
+  "audiobookshelfApiToken": "API Token",
+  "audiobookshelfTokenHelp": "填写 Audiobookshelf 的 API Token，下载权限由服务器账号决定。",
+  "audiobookshelfLibraries": "有声书书库",
+  "audiobookshelfSaveFailed": "Audiobookshelf 服务器保存失败，请重试。",
+  "audiobookshelfTokenRequired": "请填写 API Token。",
+  "audiobookshelfDuplicateServer": "该 Audiobookshelf 服务器已配置。"
 }

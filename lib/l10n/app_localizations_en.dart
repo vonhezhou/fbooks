@@ -2046,4 +2046,28 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get audioOpenPlayer => 'Open player';
+
+  @override
+  String get audiobookshelfAddServer => 'Add Audiobookshelf server';
+
+  @override
+  String get audiobookshelfApiToken => 'API Token';
+
+  @override
+  String get audiobookshelfTokenHelp =>
+      'Enter an Audiobookshelf API token. Download permission follows the server account.';
+
+  @override
+  String get audiobookshelfLibraries => 'Audiobook libraries';
+
+  @override
+  String get audiobookshelfSaveFailed =>
+      'Could not save the Audiobookshelf server. Retry to continue.';
+
+  @override
+  String get audiobookshelfTokenRequired => 'Enter an API token.';
+
+  @override
+  String get audiobookshelfDuplicateServer =>
+      'This Audiobookshelf server is already configured.';
 }

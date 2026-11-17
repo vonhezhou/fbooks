@@ -1,3 +1,4 @@
+import 'package:fbooks/domain/library/library_source.dart';
 import 'package:fbooks/features/reader/presentation/reader_workspace_page.dart';
 
 import 'dart:async';
@@ -227,6 +228,21 @@ class _CatalogBookDetailsPageState
   }
 
   Future<void> _download(CatalogBook book) async {
+    if (book.source.kind == LibrarySourceKind.audiobookshelf) {
+      final cancellation = MansouImportCancellation();
+      _transfer = cancellation;
+      final publication = await ref
+          .read(audiobookshelfImporterProvider)
+          .acquire(
+            book,
+            cancellation,
+            onProgress: (fraction) {
+              if (mounted) setState(() => _fraction = fraction);
+            },
+          );
+      _invalidateFile(publication);
+      return;
+    }
     if (book.canReadOnline) {
       _taskVersion++;
       final task = await ref.read(sourceCatalogProvider).download(book);
@@ -393,9 +409,16 @@ class _CatalogBookDetailsPageState
                             icon: const Icon(Icons.menu_book_outlined),
                             label: Text(l10n.onlineRead),
                           ),
-                        if (!downloaded)
+                        if (!downloaded ||
+                            book.source.kind ==
+                                LibrarySourceKind.audiobookshelf)
                           OutlinedButton.icon(
-                            onPressed: _busy
+                            onPressed:
+                                _busy ||
+                                    snapshot.data == null ||
+                                    (book.source.kind ==
+                                            LibrarySourceKind.audiobookshelf &&
+                                        book.audioTracks.isEmpty)
                                 ? null
                                 : () => _run(() => _download(book)),
                             icon: const Icon(Icons.download_outlined),

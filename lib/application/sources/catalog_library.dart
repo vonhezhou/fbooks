@@ -1,5 +1,7 @@
 import 'dart:convert';
 
+import 'package:fbooks/domain/library/library_source.dart';
+
 import 'package:fbooks/application/mansou/mansou_client.dart';
 import 'package:fbooks/application/opds/opds_catalog.dart';
 import 'package:fbooks/application/sources/source_catalog.dart';
@@ -182,9 +184,26 @@ CatalogBook? catalogBookFromPublication(Publication publication) {
       .where((asset) => asset.kind == PublicationAssetKind.remoteAcquisition)
       .toList();
   if (acquisitions.isEmpty) return null;
+  final identity = publication.assets
+      .where(
+        (asset) =>
+            asset.kind == PublicationAssetKind.importedSource &&
+            asset.location.scheme == 'fbooks-source',
+      )
+      .firstOrNull
+      ?.location;
   return CatalogBook(
     source: publication.source,
-    key: acquisitions.first.location.toString(),
+    key:
+        publication.source.kind == LibrarySourceKind.audiobookshelf &&
+            identity != null
+        ? identity.pathSegments.last
+        : acquisitions.first.location.toString(),
+    sourceKey:
+        publication.source.kind == LibrarySourceKind.audiobookshelf &&
+            identity != null
+        ? identity.pathSegments[1]
+        : null,
     title: publication.title,
     authors: publication.authors,
     format: publication.format,

@@ -1,3 +1,6 @@
+import 'package:fbooks/features/audiobookshelf/presentation/audiobookshelf_source_editor.dart';
+import 'package:fbooks/features/audiobookshelf/presentation/audiobookshelf_source_page.dart';
+import 'package:fbooks/application/mansou/mansou_client.dart';
 import 'package:fbooks/features/shared/presentation/fbooks_dialog.dart';
 import 'package:fbooks/app/page_layout.dart';
 import 'package:fbooks/app/providers.dart';
@@ -50,6 +53,11 @@ class _SourcesPageState extends ConsumerState<SourcesPage> {
               ),
               (LibrarySourceKind.opds, Icons.cloud_outlined, 'OPDS'),
               (LibrarySourceKind.mansou, Icons.dns_outlined, 'Mansou'),
+              (
+                LibrarySourceKind.audiobookshelf,
+                Icons.headphones,
+                'Audiobookshelf',
+              ),
             ])
               ListTile(
                 leading: Icon(entry.$2),
@@ -66,6 +74,8 @@ class _SourcesPageState extends ConsumerState<SourcesPage> {
         widget.onImport();
       case LibrarySourceKind.opds:
         await showOpdsSourceEditor(context);
+      case LibrarySourceKind.audiobookshelf:
+        await showAudiobookshelfSourceEditor(context);
       case LibrarySourceKind.mansou:
         await showMansouSourceEditor(context);
       case null:
@@ -214,6 +224,8 @@ void openSource(BuildContext context, LibrarySource source) =>
       MaterialPageRoute<void>(
         builder: (context) => source.kind == LibrarySourceKind.opds
             ? OpdsCatalogPage(source: source)
+            : source.kind == LibrarySourceKind.audiobookshelf
+            ? AudiobookshelfSourcePage(source: source)
             : MansouSourcePage(source: source),
       ),
     );
@@ -236,6 +248,8 @@ class _SourceTileState extends ConsumerState<_SourceTile> {
     if (action == 'edit') {
       if (source.kind == LibrarySourceKind.opds) {
         await showOpdsSourceEditor(context, source: source);
+      } else if (source.kind == LibrarySourceKind.audiobookshelf) {
+        await showAudiobookshelfSourceEditor(context, source: source);
       } else {
         await showMansouSourceEditor(context, source: source);
       }
@@ -254,6 +268,10 @@ class _SourceTileState extends ConsumerState<_SourceTile> {
           await ref
               .read(opdsCatalogClientProvider)
               .fetch(source.endpoint!, credentials: credentials);
+        } else if (source.kind == LibrarySourceKind.audiobookshelf) {
+          await ref
+              .read(audiobookshelfClientProvider)
+              .libraries(source, MansouImportCancellation());
         } else {
           final token = await ref
               .read(mansouTokenRepositoryProvider)
@@ -285,7 +303,11 @@ class _SourceTileState extends ConsumerState<_SourceTile> {
           ),
         );
         if (confirmed == true) {
-          await ref.read(mansouSourceManagerProvider).remove(source);
+          if (source.kind == LibrarySourceKind.audiobookshelf) {
+            await ref.read(audiobookshelfSourceManagerProvider).remove(source);
+          } else {
+            await ref.read(mansouSourceManagerProvider).remove(source);
+          }
           ref.invalidate(librarySourcesProvider);
         }
       }
@@ -320,7 +342,11 @@ class _SourceTileState extends ConsumerState<_SourceTile> {
             ),
             title: Text(source.name),
             subtitle: Text(
-              '${source.kind == LibrarySourceKind.opds ? 'OPDS' : 'Mansou'} · ${source.endpoint?.host ?? ''}',
+              '${source.kind == LibrarySourceKind.opds
+                  ? 'OPDS'
+                  : source.kind == LibrarySourceKind.audiobookshelf
+                  ? 'Audiobookshelf'
+                  : 'Mansou'} · ${source.endpoint?.host ?? ''}',
             ),
             onTap: _busy ? null : () => openSource(context, source),
             trailing: PopupMenuButton<String>(

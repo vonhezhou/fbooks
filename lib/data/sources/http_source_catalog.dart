@@ -1,3 +1,4 @@
+import 'package:fbooks/application/audiobookshelf/audiobookshelf_client.dart';
 import 'package:fbooks/application/sources/opds_catalog_books.dart';
 import 'package:fbooks/application/mansou/mansou_client.dart';
 import 'package:fbooks/application/opds/opds_catalog_client.dart';
@@ -9,11 +10,18 @@ import 'package:http/http.dart' as http;
 import 'package:xml/xml.dart';
 
 class HttpSourceCatalog implements SourceCatalog {
-  HttpSourceCatalog(this._mansou, this._opds, this._credentials, this._http);
+  HttpSourceCatalog(
+    this._mansou,
+    this._opds,
+    this._credentials,
+    this._http, {
+    this.audiobookshelf,
+  });
   final HttpMansouCatalog _mansou;
   final OpdsCatalogClient _opds;
   final OpdsCredentialsRepository _credentials;
   final http.Client _http;
+  final AudiobookshelfClient? audiobookshelf;
 
   @override
   Future<List<CatalogRemoteSource>> sources(LibrarySource source) =>
@@ -25,6 +33,21 @@ class HttpSourceCatalog implements SourceCatalog {
     MansouImportCancellation cancellation,
   ) async* {
     final source = request.source;
+    if (source.kind == LibrarySourceKind.audiobookshelf) {
+      yield CatalogSearchGroup(
+        id: source.id,
+        source: source,
+        label: source.name,
+        books: request.comics
+            ? const []
+            : await audiobookshelf!.search(
+                source,
+                request.keyword,
+                cancellation,
+              ),
+      );
+      return;
+    }
     if (source.kind == LibrarySourceKind.mansou) {
       yield* _mansou.search(request, cancellation);
       return;
@@ -107,7 +130,9 @@ class HttpSourceCatalog implements SourceCatalog {
   Future<CatalogBook> details(
     CatalogBook book,
     MansouImportCancellation cancellation,
-  ) => book.canReadOnline
+  ) => book.source.kind == LibrarySourceKind.audiobookshelf
+      ? audiobookshelf!.details(book, cancellation)
+      : book.canReadOnline
       ? _mansou.details(book, cancellation)
       : Future.value(book);
   @override

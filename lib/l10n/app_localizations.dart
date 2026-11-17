@@ -3727,6 +3727,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Open player'**
   String get audioOpenPlayer;
+
+  /// No description provided for @audiobookshelfAddServer.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Audiobookshelf server'**
+  String get audiobookshelfAddServer;
+
+  /// No description provided for @audiobookshelfApiToken.
+  ///
+  /// In en, this message translates to:
+  /// **'API Token'**
+  String get audiobookshelfApiToken;
+
+  /// No description provided for @audiobookshelfTokenHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an Audiobookshelf API token. Download permission follows the server account.'**
+  String get audiobookshelfTokenHelp;
+
+  /// No description provided for @audiobookshelfLibraries.
+  ///
+  /// In en, this message translates to:
+  /// **'Audiobook libraries'**
+  String get audiobookshelfLibraries;
+
+  /// No description provided for @audiobookshelfSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save the Audiobookshelf server. Retry to continue.'**
+  String get audiobookshelfSaveFailed;
+
+  /// No description provided for @audiobookshelfTokenRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an API token.'**
+  String get audiobookshelfTokenRequired;
+
+  /// No description provided for @audiobookshelfDuplicateServer.
+  ///
+  /// In en, this message translates to:
+  /// **'This Audiobookshelf server is already configured.'**
+  String get audiobookshelfDuplicateServer;
 }
 
 class _AppLocalizationsDelegate

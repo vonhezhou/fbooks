@@ -1958,4 +1958,26 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get audioOpenPlayer => '打开播放器';
+
+  @override
+  String get audiobookshelfAddServer => '添加 Audiobookshelf 服务器';
+
+  @override
+  String get audiobookshelfApiToken => 'API Token';
+
+  @override
+  String get audiobookshelfTokenHelp =>
+      '填写 Audiobookshelf 的 API Token，下载权限由服务器账号决定。';
+
+  @override
+  String get audiobookshelfLibraries => '有声书书库';
+
+  @override
+  String get audiobookshelfSaveFailed => 'Audiobookshelf 服务器保存失败，请重试。';
+
+  @override
+  String get audiobookshelfTokenRequired => '请填写 API Token。';
+
+  @override
+  String get audiobookshelfDuplicateServer => '该 Audiobookshelf 服务器已配置。';
 }
