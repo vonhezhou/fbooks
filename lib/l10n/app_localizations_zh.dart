@@ -1767,4 +1767,14 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get readerDirectionRtl => '从右向左';
+
+  @override
+  String get readerFixedLayoutNotice => '本章声明固定版式。当前按可重排版式显示，图文位置可能改变。';
+
+  @override
+  String get readerVerticalLayoutNotice => '本章声明竖排。当前按横排显示，原始列序尚待支持。';
+
+  @override
+  String get readerFixedAndVerticalLayoutNotice =>
+      '本章声明固定版式和竖排。当前按可重排横排显示，图文位置与列序可能改变。';
 }

@@ -86,6 +86,7 @@ class PackagedFlowReadingSession
           sourceKey: chapter.sourceKey,
           text: chapter.text,
           blocks: chapter.blocks,
+          layoutFeatures: chapter.layoutFeatures,
           embeddedFonts: List.unmodifiable(fonts),
         );
       } catch (_) {

@@ -5,6 +5,8 @@ import 'package:csslib/parser.dart' as css;
 import 'package:csslib/visitor.dart' as css;
 import 'package:fbooks/application/reader/flow_text_index.dart';
 import 'package:fbooks/domain/reading/flow_document.dart';
+import 'package:fbooks/domain/reading/flow_layout_feature.dart';
+import 'package:fbooks/application/reader/flow_formula_codec.dart';
 import 'package:fbooks/domain/reading/flow_link.dart';
 import 'package:fbooks/data/reader/local_svg_image.dart';
 import 'package:fbooks/data/reader/mathml_formula.dart';
@@ -13,8 +15,13 @@ import 'package:html/parser.dart' as html;
 
 /// 清洗后的语义正文及其规范坐标中的锚点。重复锚点保留全部候选。
 class FlowHtmlContent {
-  const FlowHtmlContent({required this.blocks, required this.anchors});
+  const FlowHtmlContent({
+    required this.blocks,
+    required this.anchors,
+    this.layoutFeatures = const {},
+  });
   final List<FlowBlock> blocks;
+  final Set<FlowLayoutFeature> layoutFeatures;
   final Map<String, List<int>> anchors;
   String get text => flowBlocksText(blocks);
 }
@@ -73,6 +80,7 @@ const _cssProperties = {
   'text-align',
   'direction',
   'white-space',
+  'writing-mode',
 };
 final _htmlWhitespace = RegExp(r'[\t\r\n\f ]+');
 
@@ -142,6 +150,7 @@ class _FlowHtmlParser {
     _flush();
     return FlowHtmlContent(
       blocks: List.unmodifiable(_blocks),
+      layoutFeatures: _layoutFeatures(document, _styles),
       anchors: Map.unmodifiable({
         for (final entry in _anchors.entries)
           entry.key: List<int>.unmodifiable(entry.value),
@@ -609,7 +618,14 @@ Map<dom.Element, Map<String, _CssValue>> _collectStyles(dom.Document document) {
     final values = result.putIfAbsent(element, () => {});
     for (final declaration
         in rule.declarationGroup.declarations.whereType<css.Declaration>()) {
-      if (!_cssProperties.contains(declaration.property)) continue;
+      final property = switch (declaration.property.toLowerCase()) {
+        'writing-mode' ||
+        '-epub-writing-mode' ||
+        '-webkit-writing-mode' ||
+        '-ms-writing-mode' => 'writing-mode',
+        _ => declaration.property,
+      };
+      if (!_cssProperties.contains(property)) continue;
       final expression = declaration.expression;
       if (expression == null) continue;
       final printer = css.CssPrinter();
@@ -620,14 +636,21 @@ Map<dom.Element, Map<String, _CssValue>> _collectStyles(dom.Document document) {
         weight,
         order++,
       );
-      final previous = values[declaration.property];
+      final previous = values[property];
       if (previous == null || value.overrides(previous)) {
-        values[declaration.property] = value;
+        values[property] = value;
       }
     }
   }
 
   for (final style in document.querySelectorAll('style')) {
+    if (!const {
+      '',
+      'all',
+      'screen',
+    }.contains((style.attributes['media'] ?? '').trim().toLowerCase())) {
+      continue;
+    }
     for (final rule
         in css.parse(style.text).topLevels.whereType<css.RuleSet>()) {
       for (final selector
@@ -666,4 +689,45 @@ Map<dom.Element, Map<String, _CssValue>> _collectStyles(dom.Document document) {
     }
   }
   return result;
+}
+
+/// 使用受控 CSS 级联识别实际正文的竖排声明，包含已展开的包内样式。
+Set<FlowLayoutFeature> flowHtmlLayoutFeatures(dom.Document document) =>
+    _layoutFeatures(document, _collectStyles(document));
+
+Set<FlowLayoutFeature> _layoutFeatures(
+  dom.Document document,
+  Map<dom.Element, Map<String, _CssValue>> styles,
+) {
+  const verticalModes = {
+    'vertical-rl',
+    'vertical-lr',
+    'sideways-rl',
+    'sideways-lr',
+    'tb-rl',
+    'tb-lr',
+    'tb',
+  };
+  bool vertical(dom.Node node, String inherited) {
+    if (node is dom.Text) {
+      return node.text.trim().isNotEmpty && verticalModes.contains(inherited);
+    }
+    if (node is! dom.Element || _ignored.contains(node.localName)) return false;
+    final declaration = styles[node]?['writing-mode']?.value.toLowerCase();
+    final mode = switch (declaration) {
+      null || 'inherit' || 'unset' => inherited,
+      'initial' || 'revert' || 'revert-layer' => 'horizontal-tb',
+      _ => declaration,
+    };
+    if ({'img', 'svg', 'math', flowFormulaTag}.contains(node.localName)) {
+      return verticalModes.contains(mode);
+    }
+    return node.nodes.any((child) => vertical(child, mode));
+  }
+
+  final root = document.documentElement;
+  return Set.unmodifiable({
+    if (root != null && vertical(root, 'horizontal-tb'))
+      FlowLayoutFeature.verticalWriting,
+  });
 }

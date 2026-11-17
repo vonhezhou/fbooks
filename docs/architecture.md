@@ -135,7 +135,7 @@ presentation -> application -> domain <- data / infrastructure
 
 - 包内 CSS 导入、相对资源、字体族映射和失败降级由 `EpubStyleResolver` 在
   EPUB 工作 isolate 处理，沿用规范包内路径查询。样式保持文档级联顺序，
-  循环、缺失、损坏及远程资源按[呈现配置 v6](epub-rendering-profile.md)降级。
+  循环、缺失、损坏及远程资源按[呈现配置 v7](epub-rendering-profile.md)降级。
 - `FlowChapter.embeddedFonts` 携带已校验的字体族和变体字节，主 isolate 在
   章节返回前注册。会话按内容族名共用字体对象和字节，避免章节缓存重复持有
   完整字体副本。用户导入字体和 EPUB 字体共用运行时加载及 sfnt 校验。
@@ -459,7 +459,7 @@ Markdown 与受限 HTML 使用文件夹加入口选择器，`LocalPublicationCan
 
 ## SVG 图形与定位
 
-- SVG 的当前图形、资源与失败配置见[EPUB 呈现配置 v6](epub-rendering-profile.md#svg-图形)。
+- SVG 的当前图形、资源与失败配置见[EPUB 呈现配置 v7](epub-rendering-profile.md#svg-图形)。
   `LocalSvgImage` 在图片进入 Flutter 呈现前规范化与校验，包内章节在阅读工作 isolate
   中处理。文档包快照包含 SVG 引用的包内栅格图片，备份直接复用现有文件打包。
 - `FlowBlock.image` 增加可选媒体类型和固有尺寸，保留既有栅格图片调用方式。
@@ -490,7 +490,7 @@ Markdown 与受限 HTML 使用文件夹加入口选择器，`LocalPublicationCan
 - `mathml_formula.dart` 在 data 层将受控 Presentation MathML 转换为 `FlowFormula`。
   语义文档使用公式块、行内对象和表格单元格内容，EPUB 过渡 HTML 使用适配器生成的
   专用标签，两条路径共用 `ReaderFormula` 与离线字体。结构、预算与降级见
-  [呈现配置 v6](epub-rendering-profile.md#mathml-公式)。
+  [呈现配置 v7](epub-rendering-profile.md#mathml-公式)。
 - 公式的图像语义容器同时承担分页整体测量和内部字形排除。未知结构显示公式失败
   提示，公式内部暂不进入普通正文选文、搜索与稳定范围，周围文字继续保持定位。
   EPUB 含公式的首标题保留正文，阅读、搜索与链接解析采用同一提取规则。
@@ -515,3 +515,17 @@ Markdown 与受限 HTML 使用文件夹加入口选择器，`LocalPublicationCan
 - 语义块方向允许继承或显式 LTR/RTL，EPUB `dir` 声明在呈现时映射为文字方向。
   真实拖动选文覆盖 EPUB、语义块和 TXT，macOS 系统字体的右键选词同时覆盖
   阿拉伯语与显式 LTR 段落。
+
+
+## 版式声明与降级提示
+
+`FlowChapter.layoutFeatures` 保存当前章的固定版式和竖排声明。EPUB 从原始 OPF
+取得全书与单项布局，`flowHtmlLayoutFeatures` 复用受控选择器和 CSS 级联，HTML
+文档在同一语义解析结果中携带声明。包内样式先展开，缺失样式时保留可用正文和
+已识别的包声明。字体装配在重建章节时继续传递声明集合。
+
+阅读器在章节开头显示单个 `FlowLayoutNotice`。其文字通过 disabled selection
+排除于选择容器，分页测量把显示标题和提示作为两个非正文段落，文字范围映射
+继续消费规范正文。版式声明由托管原文派生，原始文件和备份负责恢复该信息。
+本轮按既有原生可重排方案完成兼容性评估及提示，完整固定版式/竖排后端进入
+扩展讨论，后续清单按已授权范围继续推进。

@@ -146,6 +146,7 @@ class HtmlFlowBook {
       sourceKey: _key(index),
       text: content.text,
       blocks: textOnly ? const [] : content.blocks,
+      layoutFeatures: content.layoutFeatures,
       embeddedFonts: fonts,
     );
   }

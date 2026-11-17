@@ -1,0 +1,118 @@
+import 'dart:io';
+
+import 'package:fbooks/application/reader/flow_reading_session.dart';
+import 'package:fbooks/application/reader/flow_text_index.dart';
+import 'package:fbooks/data/reader/local_document_bundle.dart';
+import 'package:fbooks/data/reader/local_flow_reading_session.dart';
+import 'package:fbooks/domain/library/library_source.dart';
+import 'package:fbooks/domain/publication/publication.dart';
+import 'package:fbooks/domain/publication/publication_asset.dart';
+import 'package:fbooks/domain/reading/flow_layout_feature.dart';
+import 'package:fbooks/domain/reading/flow_link.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+import '../../support/layout_fixture.dart';
+
+void main() {
+  late Directory directory;
+  setUp(
+    () async => directory = await Directory.systemTemp.createTemp(
+      'fbooks-layout-session-',
+    ),
+  );
+  tearDown(() => directory.delete(recursive: true));
+
+  Future<FlowReadingSession> open(
+    String name,
+    PublicationFormat format,
+    String filePath,
+  ) => LocalFlowReadingSessionFactory().open(
+    Publication(
+      id: name,
+      title: name,
+      format: format,
+      source: const LibrarySource(
+        id: 'local',
+        name: 'Local',
+        kind: LibrarySourceKind.local,
+      ),
+      assets: [
+        PublicationAsset(
+          id: 'asset',
+          publicationId: name,
+          kind: PublicationAssetKind.managedFile,
+          location: File(filePath).uri,
+        ),
+      ],
+    ),
+  );
+
+  for (final missingCss in [false, true]) {
+    test(
+      'EPUB fixed layout and nested CSS declarations survive the worker and font adapter, missingCss=$missingCss',
+      () async {
+        final file = await File('${directory.path}/book.epub').writeAsBytes(
+          epubLayoutFixture(
+            globalLayout: 'pre-paginated',
+            body: '<h1>Layout</h1><p>Before</p><p id="after">Stable text.</p>',
+            head: '<link rel="stylesheet" href="styles/main.css"/>',
+            styles: {
+              'styles/main.css': '@import "nested/vertical.css";',
+              if (!missingCss)
+                'styles/nested/vertical.css': 'body{writing-mode:vertical-rl}',
+            },
+          ),
+        );
+        final session = await open('epub', PublicationFormat.epub, file.path);
+        addTearDown(session.close);
+        final chapter = await session.loadChapter(0);
+        expect(chapter.layoutFeatures, {
+          FlowLayoutFeature.fixedLayout,
+          if (!missingCss) FlowLayoutFeature.verticalWriting,
+        });
+        expect(
+          chapter.text,
+          (await (session as FlowSearchReadingSession).loadSearchChapter(0))
+              .text,
+        );
+        final link = await (session as FlowLinkReadingSession).loadLinkContent(
+          const FlowLinkTarget(chapterIndex: 0, anchor: 'after'),
+        );
+        final index = FlowTextIndex(chapter);
+        expect(
+          index.validate(link!.locator.textRange!),
+          TextRangeStatus.resolved,
+        );
+        expect(
+          link.locator.textRange!.start,
+          index.text.indexOf('Stabletext.'),
+        );
+      },
+    );
+  }
+
+  test('managed HTML retains the vertical declaration and canonical text after original folder deletion', () async {
+    final folder = await Directory('${directory.path}/source').create();
+    await File('${folder.path}/main.css')
+        .writeAsString('@import "vertical.css";');
+    await File('${folder.path}/vertical.css')
+        .writeAsString('body{-epub-writing-mode:vertical-rl}');
+    final entry = await File('${folder.path}/index.html').writeAsString(
+      '<title>Layout</title><link rel="stylesheet" href="main.css"><p>Stable text.</p>',
+    );
+    final output = await createLocalDocumentBundle(
+      rootPath: folder.path,
+      entryPath: entry.path,
+      temporaryPath: '${directory.path}/staging',
+    );
+    await folder.delete(recursive: true);
+    final session = await open('html', PublicationFormat.html, output);
+    addTearDown(session.close);
+    final chapter = await session.loadChapter(0);
+    expect(chapter.layoutFeatures, {FlowLayoutFeature.verticalWriting});
+    expect(
+      chapter.text,
+      (await (session as FlowSearchReadingSession).loadSearchChapter(0)).text,
+    );
+  });
+}

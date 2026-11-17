@@ -20,6 +20,9 @@ import 'package:fbooks/domain/reading/reading_locator.dart';
 import 'package:epub_pro/epub_pro.dart';
 import 'package:fbooks/domain/reading/flow_reading_direction.dart';
 import 'package:fbooks/data/reader/epub_reading_direction.dart';
+import 'package:fbooks/data/reader/epub_layout_features.dart';
+import 'package:fbooks/data/reader/flow_html_content.dart';
+import 'package:fbooks/domain/reading/flow_layout_feature.dart';
 import 'package:fbooks/application/reader/flow_reading_session.dart';
 import 'package:fbooks/domain/publication/publication.dart';
 import 'package:fbooks/domain/publication/publication_asset.dart';
@@ -186,6 +189,7 @@ class _LazyEpubFlowReadingSession
           sourceKey: chapter.sourceKey,
           estimatedCharacterCount: chapter.estimatedCharacterCount,
           transitionalHtml: chapter.transitionalHtml,
+          layoutFeatures: chapter.layoutFeatures,
           embeddedFonts: List.unmodifiable(fonts),
         );
       } catch (_) {
@@ -512,6 +516,13 @@ Future<FlowChapter> _readEpubChapter(
     text: _epubBodyText(document),
     transitionalHtml: textOnly ? null : document.outerHtml,
     embeddedFonts: fonts,
+    layoutFeatures: textOnly
+        ? const {}
+        : {
+            if (epubUsesFixedLayout(book, sourceFileName))
+              FlowLayoutFeature.fixedLayout,
+            ...flowHtmlLayoutFeatures(document),
+          },
   );
 }
 

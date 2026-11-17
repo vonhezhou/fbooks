@@ -807,5 +807,8 @@
   "readerDirection": "阅读方向",
   "readerDirectionAutomatic": "书内声明 / 全局默认",
   "readerDirectionLtr": "从左向右",
-  "readerDirectionRtl": "从右向左"
+  "readerDirectionRtl": "从右向左",
+  "readerFixedLayoutNotice": "本章声明固定版式。当前按可重排版式显示，图文位置可能改变。",
+  "readerVerticalLayoutNotice": "本章声明竖排。当前按横排显示，原始列序尚待支持。",
+  "readerFixedAndVerticalLayoutNotice": "本章声明固定版式和竖排。当前按可重排横排显示，图文位置与列序可能改变。"
 }

@@ -3355,6 +3355,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Right to left'**
   String get readerDirectionRtl;
+
+  /// No description provided for @readerFixedLayoutNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'This chapter declares a fixed layout. It is displayed as reflowable content, so text and image positions may change.'**
+  String get readerFixedLayoutNotice;
+
+  /// No description provided for @readerVerticalLayoutNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'This chapter declares vertical writing. It is currently displayed horizontally, with a different column order.'**
+  String get readerVerticalLayoutNotice;
+
+  /// No description provided for @readerFixedAndVerticalLayoutNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'This chapter declares fixed layout and vertical writing. It is displayed as horizontal reflowable content, so text, image positions, and column order may change.'**
+  String get readerFixedAndVerticalLayoutNotice;
 }
 
 class _AppLocalizationsDelegate

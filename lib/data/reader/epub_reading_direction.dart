@@ -5,24 +5,33 @@ import 'package:fbooks/data/reader/markup_document.dart';
 import 'package:fbooks/domain/reading/flow_reading_direction.dart';
 import 'package:xml/xml.dart';
 
-/// 原始 OPF 保留声明缺省与 default 的区别，epub_pro 的 ltr 布尔值会丢失该信息。
-FlowReadingDirection epubReadingDirection(EpubBookRef book) {
+/// 读取包声明，保留第三方解析器尚未暴露的原始属性。
+({String path, XmlDocument document})? readEpubPackageXml(EpubBookRef book) {
   final container = book.epubArchive.findFile('META-INF/container.xml');
-  if (container == null) return FlowReadingDirection.automatic;
+  if (container == null) return null;
   final document = XmlDocument.parse(
     decodeMarkupText(Uint8List.fromList(container.content)),
   );
   final root = document.descendants
       .whereType<XmlElement>()
-      .where((e) => e.name.local == 'rootfile')
+      .where((element) => element.name.local == 'rootfile')
       .firstOrNull;
-  final file = book.epubArchive.findFile(root?.getAttribute('full-path') ?? '');
-  if (file == null) return FlowReadingDirection.automatic;
-  final package = XmlDocument.parse(
-    decodeMarkupText(Uint8List.fromList(file.content)),
+  final sourcePath = root?.getAttribute('full-path');
+  final file = book.epubArchive.findFile(sourcePath ?? '');
+  if (sourcePath == null || file == null) return null;
+  return (
+    path: sourcePath,
+    document: XmlDocument.parse(
+      decodeMarkupText(Uint8List.fromList(file.content)),
+    ),
   );
-  final spine = package.rootElement.childElements
-      .where((e) => e.name.local == 'spine')
+}
+
+/// 原始 OPF 保留声明缺省与 default 的区别，epub_pro 的 ltr 布尔值会丢失该信息。
+FlowReadingDirection epubReadingDirection(EpubBookRef book) {
+  final package = readEpubPackageXml(book);
+  final spine = package?.document.rootElement.childElements
+      .where((element) => element.name.local == 'spine')
       .firstOrNull;
   return switch (spine
       ?.getAttribute('page-progression-direction')

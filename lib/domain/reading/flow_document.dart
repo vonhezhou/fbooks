@@ -1,6 +1,7 @@
 import 'dart:typed_data';
 
 import 'package:fbooks/domain/reading/flow_link.dart';
+import 'package:fbooks/domain/reading/flow_layout_feature.dart';
 import 'package:fbooks/domain/reading/flow_reading_direction.dart';
 import 'package:fbooks/domain/reading/flow_formula.dart';
 import 'package:fbooks/domain/publication/publication_id.dart';
@@ -43,6 +44,7 @@ class FlowChapter {
     this.sourceKey,
     this.embeddedFonts = const [],
     this.blocks = const [],
+    this.layoutFeatures = const {},
   });
 
   final int index;
@@ -51,6 +53,7 @@ class FlowChapter {
   final String? sourceKey;
   final List<FlowEmbeddedFont> embeddedFonts;
   final List<FlowBlock> blocks;
+  final Set<FlowLayoutFeature> layoutFeatures;
   final List<FlowInline> inlines;
 
   /// 轻量目录索引中的字符数，估算分页时无需加载图片和样式。

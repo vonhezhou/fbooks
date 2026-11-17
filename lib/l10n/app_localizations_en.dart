@@ -1844,4 +1844,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get readerDirectionRtl => 'Right to left';
+
+  @override
+  String get readerFixedLayoutNotice =>
+      'This chapter declares a fixed layout. It is displayed as reflowable content, so text and image positions may change.';
+
+  @override
+  String get readerVerticalLayoutNotice =>
+      'This chapter declares vertical writing. It is currently displayed horizontally, with a different column order.';
+
+  @override
+  String get readerFixedAndVerticalLayoutNotice =>
+      'This chapter declares fixed layout and vertical writing. It is displayed as horizontal reflowable content, so text, image positions, and column order may change.';
 }

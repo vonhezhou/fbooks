@@ -186,7 +186,7 @@ Release 构建通过。
 
 受控 HTML 转换器输出标题、段落、引用、列表、代码、图片、纯文本表格与
 分隔线，保留基础行内样式和有限 CSS 级联。CSS 和嵌入字体沿用
-`EpubStyleResolver`，支持受控 SVG 图形与包内栅格引用，详见呈现配置 v6。脚本、事件、网络、绝对文件
+`EpubStyleResolver`，支持受控 SVG 图形与包内栅格引用，详见呈现配置 v7。脚本、事件、网络、绝对文件
 引用与未支持媒体无法触发资源访问。复杂 SVG、固定版式、浮动和高级 CSS
 继续按受控语义降级。
 
@@ -377,3 +377,12 @@ TXT/EPUB 单书偏好使用完整快照，关闭覆盖后恢复当前全局值�
 规范正文、章节索引和逻辑页码继续按源顺序保存，RTL 只改变物理页位及相关输入。
 `FlowBlock.rightToLeft` 的空值表示继承，明确 false/true 分别保留局部 LTR/RTL。
 方向参与布局及纸张快照身份，稳定 locator 的版本和内容修订规则继续沿用。
+
+
+## 版式声明
+
+`FlowLayoutFeature` 当前覆盖 fixedLayout 与 verticalWriting。`FlowChapter.layoutFeatures`
+跨工作 isolate 和字体装配保留，展示层据此说明当前的可重排/横排降级。
+章节提示与显示标题共用明确的非正文计数，普通章为 1，带提示章为 2。
+该计数参与正文映射，提示本身排除于选文、搜索和内容修订标识。声明识别与预算
+见[呈现配置](epub-rendering-profile.md#固定版式与竖排评估)。

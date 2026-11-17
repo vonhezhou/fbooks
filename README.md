@@ -20,6 +20,8 @@ This repository is a clean implementation with a working first reading slice:
   cancellation, duplicate detection, and missing-file recovery.
 - clip a static web article and its supported raster/SVG images from the same URL entry into
   an offline document, retaining search, annotations, reading progress, and backups.
+- detect supported fixed-layout and vertical-writing declarations, showing
+  a chapter notice when content uses the reflowable horizontal fallback.
 - follow EPUB page-progression declarations, with per-book direction overrides,
   RTL spreads and navigation, and mixed RTL/LTR text selection.
 - render supported Presentation MathML formulas in EPUB, managed documents, and

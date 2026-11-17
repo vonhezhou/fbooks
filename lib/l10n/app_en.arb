@@ -836,5 +836,8 @@
   "readerDirection": "Reading direction",
   "readerDirectionAutomatic": "Book declaration / global default",
   "readerDirectionLtr": "Left to right",
-  "readerDirectionRtl": "Right to left"
+  "readerDirectionRtl": "Right to left",
+  "readerFixedLayoutNotice": "This chapter declares a fixed layout. It is displayed as reflowable content, so text and image positions may change.",
+  "readerVerticalLayoutNotice": "This chapter declares vertical writing. It is currently displayed horizontally, with a different column order.",
+  "readerFixedAndVerticalLayoutNotice": "This chapter declares fixed layout and vertical writing. It is displayed as horizontal reflowable content, so text, image positions, and column order may change."
 }

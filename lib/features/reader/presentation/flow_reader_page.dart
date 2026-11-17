@@ -1,3 +1,4 @@
+import 'package:fbooks/features/reader/presentation/flow_layout_notice.dart';
 import 'package:fbooks/domain/reading/flow_reading_direction.dart';
 import 'package:fbooks/application/reader/flow_reading_direction.dart';
 import 'package:fbooks/application/reader/flow_formula_codec.dart';
@@ -1342,7 +1343,9 @@ class _FlowChapterRendererState extends State<FlowChapterRenderer> {
                 },
           renderer: widget.renderer,
           textIndex: _textIndex,
-          leadingNonContentParagraphs: 1,
+          leadingNonContentParagraphs: widget.chapter.layoutFeatures.isEmpty
+              ? 1
+              : 2,
           doublePage: widget.preferences.usesDoublePage,
           rightToLeft: widget.preferences.rightToLeft,
           pagePadding: EdgeInsets.fromLTRB(
@@ -1456,6 +1459,8 @@ class _FlowChapterRendererState extends State<FlowChapterRenderer> {
             ),
           ),
           const SizedBox(height: 28),
+          if (widget.chapter.layoutFeatures.isNotEmpty)
+            FlowLayoutNotice(features: widget.chapter.layoutFeatures),
           // EPUB currently supplies this transitional adapter. The
           // semantic FlowBlock renderer will replace it in a follow-up.
           if (widget.chapter.blocks.isNotEmpty)
