@@ -123,9 +123,9 @@ class _ComicReaderPageState extends ConsumerState<ComicReaderPage> {
           const SingleActivator(LogicalKeyboardKey.digit0, meta: true): () =>
               _pageViewKey.currentState?._resetZoom(),
         },
-        child: Scaffold(
+        child: ReaderSurface(
           backgroundColor: comicReaderBackgroundColor(preferences.background),
-          body: Stack(
+          child: Stack(
             children: [
               Positioned.fill(
                 child: session.when(

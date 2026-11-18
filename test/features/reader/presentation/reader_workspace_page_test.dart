@@ -10,6 +10,7 @@ import 'package:fbooks/domain/reading/reading_locator.dart';
 import 'package:fbooks/features/library/presentation/publication_list.dart';
 import 'package:fbooks/features/library/presentation/publication_browser_controls.dart';
 import 'package:fbooks/features/reader/presentation/flow_reader_page.dart';
+import 'package:fbooks/features/reader/presentation/flow_content_viewport.dart';
 import 'package:fbooks/application/reader/flow_reading_session.dart';
 import 'package:fbooks/application/statistics/reading_timer.dart';
 import 'package:fbooks/domain/library/library_source.dart';
@@ -131,6 +132,9 @@ void main() {
     Size size = const Size(1280, 820),
     Widget? home,
     MemoryReaderHardwareKeys? hardware,
+    TextReadingPreferences preferences = const TextReadingPreferences(
+      mode: TextReadingMode.horizontal,
+    ),
   }) async {
     tester.view.physicalSize = size;
     tester.view.devicePixelRatio = 1;
@@ -156,8 +160,7 @@ void main() {
           ),
           readerFontsProvider.overrideWith((ref) async => []),
           textReadingPreferencesProvider.overrideWith(
-            (ref) async =>
-                const TextReadingPreferences(mode: TextReadingMode.horizontal),
+            (ref) async => preferences,
           ),
           readingStatisticsRepositoryProvider.overrideWithValue(statistics),
           readingStatisticsPreferencesRepositoryProvider.overrideWithValue(
@@ -173,6 +176,49 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
+  }
+
+  for (final landscape in [false, true]) {
+    for (final mode in [TextReadingMode.horizontal, TextReadingMode.scroll]) {
+      testWidgets(
+        'reader respects device insets and touch $mode landscape=$landscape',
+        (tester) async {
+          final size = landscape ? const Size(844, 390) : const Size(390, 844);
+          final insets = landscape
+              ? const FakeViewPadding(left: 47, right: 47, bottom: 21)
+              : const FakeViewPadding(top: 47, bottom: 34);
+          tester.view.padding = insets;
+          addTearDown(tester.view.resetPadding);
+          await pump(
+            tester,
+            size: size,
+            preferences: TextReadingPreferences(mode: mode),
+          );
+          final viewport = find.byType(FlowContentViewport).hitTestable();
+          final bounds = tester.getRect(viewport);
+          expect(bounds.top, greaterThanOrEqualTo(insets.top));
+          expect(bounds.left, greaterThanOrEqualTo(insets.left));
+          expect(bounds.right, lessThanOrEqualTo(size.width - insets.right));
+          expect(bounds.bottom, lessThanOrEqualTo(size.height - insets.bottom));
+          await tester.drag(
+            viewport,
+            mode == TextReadingMode.scroll
+                ? Offset(0, -bounds.height * .5)
+                : Offset(-bounds.width * .7, 0),
+          );
+          await tester.pumpAndSettle();
+          await tester.pump(const Duration(milliseconds: 500));
+          expect(
+            (progress.values[first.id]!.locator as TextOffsetLocator)
+                .textRange!
+                .start,
+            greaterThan(0),
+          );
+          expect(tester.takeException(), isNull);
+          await tester.pumpWidget(const SizedBox());
+        },
+      );
+    }
   }
 
   Future<void> showControls(WidgetTester tester, String id) async {
@@ -219,6 +265,23 @@ void main() {
     await tester.tap(find.byKey(ValueKey('reader-companion-$to')));
     await tester.pumpAndSettle();
   }
+
+  testWidgets('paired reader consumes the top inset only once', (tester) async {
+    tester.view.padding = const FakeViewPadding(top: 47, bottom: 34);
+    addTearDown(tester.view.resetPadding);
+    await pump(tester, size: const Size(390, 844));
+    await pair(tester);
+    final bounds = tester.getRect(
+      find.byType(FlowContentViewport).hitTestable(),
+    );
+    final tabs = tester.getRect(
+      find.byKey(const ValueKey('reader-select-second')),
+    );
+    expect(bounds.top, tabs.bottom);
+    expect(bounds.bottom, lessThanOrEqualTo(844 - 34));
+    expect(tester.takeException(), isNull);
+    await tester.pumpWidget(const SizedBox());
+  });
 
   testWidgets(
     'volume keys follow the active pane and release after leaving the workspace',

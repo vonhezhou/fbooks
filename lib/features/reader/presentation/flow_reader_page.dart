@@ -192,9 +192,9 @@ class _FlowReaderFrame extends StatelessWidget {
   final bool controlsVisible;
 
   @override
-  Widget build(BuildContext context) => Scaffold(
+  Widget build(BuildContext context) => ReaderSurface(
     backgroundColor: _backgroundColor(appearance),
-    body: Stack(
+    child: Stack(
       children: [
         Positioned.fill(child: ReaderClockContentInset(child: child)),
         const ReaderFullscreenClock(),

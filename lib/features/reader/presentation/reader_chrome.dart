@@ -15,6 +15,24 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:window_manager/window_manager.dart';
 
+// 背景铺满窗口，正文与控制层统一避开设备安全区，子控件不再重复消费边距。
+class ReaderSurface extends StatelessWidget {
+  const ReaderSurface({
+    super.key,
+    required this.backgroundColor,
+    required this.child,
+  });
+
+  final Color backgroundColor;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+    backgroundColor: backgroundColor,
+    body: SafeArea(child: child),
+  );
+}
+
 class ReaderToolbarAction {
   const ReaderToolbarAction({
     required this.label,

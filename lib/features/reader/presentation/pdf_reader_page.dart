@@ -193,9 +193,9 @@ class _PdfReaderPageState extends ConsumerState<PdfReaderPage>
       scrollBy: preferences.readingMode == ReadingMode.verticalScroll
           ? _autoScroll
           : null,
-      child: Scaffold(
+      child: ReaderSurface(
         backgroundColor: background,
-        body: CallbackShortcuts(
+        child: CallbackShortcuts(
           bindings: {
             const SingleActivator(LogicalKeyboardKey.digit0, control: true):
                 _resetZoom,

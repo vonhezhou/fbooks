@@ -164,6 +164,13 @@ active basic-reading milestone.
   分享扩展、全部公开 MOBI/KF8 与 FBZ/ZIP 样本，以及其他移动端专项。用户选择
   配置 Xcode 团队账号后继续 iOS 分享扩展真机验收；Windows/Linux 保留待环境。
 
+- [x] 2026-11-18 根据真机安全区反馈，文字/PDF/漫画改用共享 `ReaderSurface`，
+  在背景铺满的同时，为正文与控制层消费设备边距。新增竖屏、横屏、分页/滚动
+  手势与双书顶栏回归。River iPhone 12 实际 47/34 pt 安全区内，连续滚动、
+  横滑及仿真翻页真实触摸推进通过。静态分析及全量 1240 项测试通过。默认模式
+  不变，先前 UI 回调验收未覆盖的安全区和真实拖动已补；横屏物理旋转、PDF/漫画
+  真机专项仍保留。
+
 ## Product boundary
 
 Fbooks is a local-first reader for comics and ebooks.
