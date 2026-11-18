@@ -513,6 +513,7 @@ complete.
 - [x] 2026-11-18 Android API 36 模拟器通过手动暂停后实际翻页不恢复、一分钟
   可配置闲置边界与实际输入恢复、真实退到系统桌面后的暂停及返回后继续。闲置
   使用受控单调时钟，前后台采用真实系统生命周期。关闭并新进程启动后累计时长保留。
+  另通过 SQLite 只读写入失败保留、恢复可写后重试落盘，以及清除后新进程不恢复旧记录。
 - [x] 2026-11-18 iOS 模拟器通过手动暂停后实际触摸不恢复、配置一分钟闲置及
   实际触摸恢复。真实 Home 后停计时，返回等待操作；新进程历史累计 154654 ms
   保留。闲置使用受控单调时钟，后台采用真实系统生命周期。
@@ -777,6 +778,9 @@ complete.
 - [ ] Physical headset/call interruptions, extended power-saving conditions
   and Windows/Linux runtime acceptance remain pending. Narration uses supported
   text/audio par structures. Standalone audio and Audiobookshelf are recorded above.
+
+- [x] 2026-11-18 iPhone 17 模拟器通过系统“文件 → 打开方式”冷启动 PDF、EPUB、
+  CBZ，对应阅读器与正式系统交接通过。其余文件类型及多文件直接打开继续保留。
 
 ### iOS document-folder acceptance
 
