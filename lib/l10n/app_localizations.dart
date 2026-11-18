@@ -3769,6 +3769,138 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This Audiobookshelf server is already configured.'**
   String get audiobookshelfDuplicateServer;
+
+  /// No description provided for @metadataEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit book metadata'**
+  String get metadataEdit;
+
+  /// No description provided for @metadataTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Title'**
+  String get metadataTitle;
+
+  /// No description provided for @metadataAuthors.
+  ///
+  /// In en, this message translates to:
+  /// **'Authors'**
+  String get metadataAuthors;
+
+  /// No description provided for @metadataDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Description'**
+  String get metadataDescription;
+
+  /// No description provided for @metadataPublisher.
+  ///
+  /// In en, this message translates to:
+  /// **'Publisher'**
+  String get metadataPublisher;
+
+  /// No description provided for @metadataLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get metadataLanguage;
+
+  /// No description provided for @metadataIdentifier.
+  ///
+  /// In en, this message translates to:
+  /// **'ISBN / GTIN'**
+  String get metadataIdentifier;
+
+  /// No description provided for @metadataSeries.
+  ///
+  /// In en, this message translates to:
+  /// **'Series'**
+  String get metadataSeries;
+
+  /// No description provided for @metadataSeriesNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Series number'**
+  String get metadataSeriesNumber;
+
+  /// No description provided for @metadataRating.
+  ///
+  /// In en, this message translates to:
+  /// **'Rating'**
+  String get metadataRating;
+
+  /// No description provided for @metadataUnrated.
+  ///
+  /// In en, this message translates to:
+  /// **'Not rated'**
+  String get metadataUnrated;
+
+  /// No description provided for @metadataClearRating.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear rating'**
+  String get metadataClearRating;
+
+  /// No description provided for @metadataFollowSource.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore source value'**
+  String get metadataFollowSource;
+
+  /// No description provided for @metadataOnePerLine.
+  ///
+  /// In en, this message translates to:
+  /// **'One item per line'**
+  String get metadataOnePerLine;
+
+  /// No description provided for @metadataDateHint.
+  ///
+  /// In en, this message translates to:
+  /// **'YYYY-MM-DD'**
+  String get metadataDateHint;
+
+  /// No description provided for @metadataInvalidTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a title.'**
+  String get metadataInvalidTitle;
+
+  /// No description provided for @metadataInvalidDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid date as YYYY-MM-DD.'**
+  String get metadataInvalidDate;
+
+  /// No description provided for @metadataSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to save. Your edits are retained; please retry.'**
+  String get metadataSaveFailed;
+
+  /// No description provided for @metadataConflict.
+  ///
+  /// In en, this message translates to:
+  /// **'This book was edited elsewhere. Reopen the editor to load the latest changes.'**
+  String get metadataConflict;
+
+  /// No description provided for @metadataMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'This book is no longer in the library.'**
+  String get metadataMissing;
+
+  /// No description provided for @sortRating.
+  ///
+  /// In en, this message translates to:
+  /// **'Rating'**
+  String get sortRating;
+
+  /// No description provided for @metadataOverrideHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Your edits are kept when source metadata is refreshed. Use the reset icon to follow the source again.'**
+  String get metadataOverrideHint;
 }
 
 class _AppLocalizationsDelegate

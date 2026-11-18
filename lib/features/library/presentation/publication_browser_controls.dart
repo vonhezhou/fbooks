@@ -49,13 +49,15 @@ enum PublicationSort {
   title,
   author,
   lastRead,
-  added;
+  added,
+  rating;
 
   String label(AppLocalizations l10n) => switch (this) {
     title => l10n.sortTitle,
     author => l10n.sortAuthor,
     lastRead => l10n.lastOpened,
     added => l10n.sortAdded,
+    rating => l10n.sortRating,
   };
 }
 
@@ -128,7 +130,13 @@ List<Publication> filterPublications(
   }
 
   filtered.sort((left, right) {
+    if (sort == PublicationSort.rating &&
+        (left.rating == null || right.rating == null)) {
+      if (left.rating != null) return -1;
+      if (right.rating != null) return 1;
+    }
     final result = switch (sort) {
+      PublicationSort.rating => (left.rating ?? 0).compareTo(right.rating ?? 0),
       PublicationSort.title => compareText(left.title, right.title),
       PublicationSort.author => compareText(
         left.authors.isEmpty ? '' : left.authors.first,

@@ -43,6 +43,8 @@ This repository is a clean implementation with a working first reading slice:
   search and download supported MP3/M4A/M4B multi-track audiobooks for offline playback;
 - resume comics by page and text publications by chapter and scroll position;
 - see the last reading position from the local library;
+- rate books and edit their metadata with per-field source overrides, keeping user
+  edits across source refreshes and backups, and sort the library by rating;
 - search within reflowable publications and PDF text, save bookmarks in supported
   formats, and highlight or annotate stable text passages.
 - use Sources to import local files and manage named OPDS catalogs, including browsing,

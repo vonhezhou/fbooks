@@ -8,6 +8,7 @@ import 'package:fbooks/domain/publication/publication.dart';
 import 'package:fbooks/domain/publication/publication_asset.dart';
 import 'package:fbooks/domain/reading/reading_annotation.dart';
 import 'package:fbooks/data/persistence/local_database.dart';
+import 'package:fbooks/data/persistence/publication_metadata_codec.dart';
 
 abstract interface class BackupTable {
   String get name;
@@ -95,6 +96,12 @@ Map<String, List<Map<String, dynamic>>> validateBackupTables(
       row['assetId'] = row['id'];
     }
   }
+  if (manifest['schema'] < 14) {
+    for (final row in input['stored_publications'] as List) {
+      row.putIfAbsent('metadataJson', () => '{}');
+      row.putIfAbsent('userMetadataJson', () => '{}');
+    }
+  }
   if (input.length != definitions.length ||
       definitions.any((table) => !input.containsKey(table.name))) {
     throw const FormatException('Invalid backup tables');
@@ -118,6 +125,8 @@ Map<String, List<Map<String, dynamic>>> validateBackupTables(
   }
   for (final row in normalized['stored_publications']!) {
     PublicationFormat.values.byName(row['format'] as String);
+    PublicationMetadataCodec.decodeSource(row['metadataJson'] as String);
+    PublicationMetadataCodec.decode(row['userMetadataJson'] as String);
     for (final field in ['authorsJson', 'tagsJson']) {
       final values = jsonDecode(row[field] as String);
       if (values is! List || values.any((value) => value is! String)) {

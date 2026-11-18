@@ -314,15 +314,17 @@ focused commit and pass `flutter analyze` plus `flutter test`.
   and added-time sorting in both directions; single and batch collection
   actions. System collections are Read later, Favorites, and Finished.
 
-- [ ] Extend library management with user-owned publication annotations:
-  editable rating and rating-based sorting; editable rich metadata (publisher,
-  publication date, GTIN, series and series number, language, and related
-  fields); sharing a publication file or its metadata; and, on desktop,
-  revealing the resolved local publication asset in the system file manager.
-  Design user edits as overrides of source metadata so OPDS refreshes do not
-  silently discard them. The publication details page remains read-only until
-  this override model is implemented; distinguish original local files from
-  app-managed downloads when revealing or sharing a file.
+- [x] 2026-11-18 书籍评分与元数据编辑。详情页支持可清除的 1–5 星、书名、作者、
+  简介、出版日期、标签、出版社、语言、ISBN/GTIN、丛书与序号；书库支持评分双向
+  排序，未评分始终排末。用户修改独立于书源值，未修改字段跟随刷新，已修改字段
+  可逐项恢复来源；明确清空与跟随来源分别保存。取消不落盘，失败保留草稿并可重试，
+  并发编辑冲突不覆盖新值。资产修复、封面替换和来源追加保留字段所有权。
+  先验证显式迁移再升级 schema 13→14；ZIP 包含新字段且兼容旧版备份。静态分析
+  无问题，全量 1265 项测试通过。隔离 macOS 正式根组件与真实 SQLite 验收通过
+  390/800/1280 三尺寸、明暗主题、失败重试、来源刷新、逐字段恢复、实际 ZIP 和
+  新进程恢复；驱动使用正式控件回调与受控帧调度。本轮未做 Android/iOS 原生验收。
+- [ ] 分享书籍文件或元数据，以及在桌面系统文件管理器中定位实际本地资产。
+  区分原始本地文件与应用托管下载。
 
 - [x] Publication details: cover, authors, description, source, format, and
   last-opened state.

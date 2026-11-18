@@ -30,12 +30,35 @@ presentation -> application -> domain <- data / infrastructure
   version changes; an unimplemented migration fails loudly instead of risking
   the user's library data.
 
+## 书籍评分与元数据所有权
+
+- `Publication` 的标题、作者、简介、日期、标签与扩展字段对 UI 返回有效值；
+  `withoutMetadataOverrides()` 返回原始来源快照。构造参数仍使用 `title`、
+  `authors` 等公开名称，私有字段命名参数由项目要求的 Dart 3.13 SDK 支持。
+- schema 13→14 显式新增 `stored_publications.metadata_json`（来源扩展字段）与
+  `user_metadata_json`（用户覆盖和 1–5 星评分），默认 `{}`。原有来源字段仍保留。
+  正常 `PublicationRepository.save` 更新来源和资产，但既有书籍的用户列保持不变；
+  `PublicationMetadataRepository` 只更新用户列，避免旧详情快照覆盖刷新或修复结果。
+- `PublicationMetadataOverrides` 缺少字段表示跟随来源；存在但值为空或空列表
+  表示明确清除。标题禁止为空，作者/标签按行修剪去重；评分可清除。元数据日期
+  使用完整年月日，编辑器校验真实日历日期。评分排序的未评分书在两个方向都排末。
+- 编辑器比较打开时的用户快照，冲突时保留草稿并提示重新载入。来源刷新不构成
+  用户编辑冲突。成功保存后重复提交同一结果可幂等返回，失败可重试；已删除书籍
+  不会被编辑器重新创建。单字段恢复仅移除对应覆盖，保留其他字段和评分。
+- 资产修复、嵌入元数据检查、封面替换、系统打开身份追加与下载来源追加复制来源
+  原值并携带覆盖，避免将有效值写成来源值。OPDS 刷新写新来源后返回仓储有效值。
+- ZIP 导出包含两列；schema 9–13 的旧备份补空对象后沿用既有合并与数据保护。
+  新字段经过白名单、类型、日期和评分校验，畸形数据在恢复计划提交前拒绝。
+- 2026-11-18 隔离 macOS 通过三尺寸及明暗主题、真实 SQLite 写入失败/重试、
+  来源刷新与逐字段恢复、实际 ZIP 往返及新进程恢复。系统窗口复用正式无标题栏
+  初始化，交互采用正式 UI 回调与受控帧调度；移动原生窗口与软键盘专项未运行。
+
 ## iOS 沙盒目录迁移
 
 - iOS 更新安装可能改变 `Containers/Data/Application/<UUID>`。数据库保存的文件
   URI 在容器整体移动后需要重新绑定，否则文件仍在新沙盒中，阅读器却报告缺失。
 - `LocalDatabase` 在 iOS 的 `beforeOpen` 中执行托管引用事务迁移，先于书库读取与
-  备份恢复清理；schema 保持 13，不改表结构。测试与独立验收库通过
+  备份恢复清理；目录重绑定本身不改表结构，当前 schema 为 14。测试与独立验收库通过
   `relocationRoot` 注入实际托管根目录，其他平台默认不运行此迁移。
 - 仅匹配旧 iOS 沙盒 `Library/Application Support/fbooks/library` 与
   `backup-restores` 下的引用。旧位置已缺失、新位置存在普通文件且实际路径仍在
@@ -769,7 +792,7 @@ HTML、SVG 和 CSS，排除未引用文件。两阶段取消、错误格式拒�
   稳定主轨及附加音轨。整本传输串行去重，取消、断流、解码与数据库失败清理本轮副本。
 - 重下载保留每轨时钟与速率。远端内容或已下载轨道列表变化时保留现有文件并提示失败。
   提交前重新核对书籍、主资产与音轨修订，下载期间的删除、修复和轨道修改使旧请求
-  失效。主文件与音轨继续使用 schema 13，ZIP 复用既有来源与托管文件契约。
+  失效。主文件与音轨沿用 schema 13 引入的资产契约；当前 schema 14 的 ZIP 仍复用既有来源与托管文件约定。
 - 首版通过整本下载接入本地音频播放器。服务端播放会话、进度同步、ebookFile 配对与
   M4B 内嵌章节分别保留后续范围。2026-11-17 用户确认使用本地契约服务进行接入验收，
   真实 Audiobookshelf 实例和移动真机验证单独跟踪。

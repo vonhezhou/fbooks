@@ -2070,4 +2070,73 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get audiobookshelfDuplicateServer =>
       'This Audiobookshelf server is already configured.';
+
+  @override
+  String get metadataEdit => 'Edit book metadata';
+
+  @override
+  String get metadataTitle => 'Title';
+
+  @override
+  String get metadataAuthors => 'Authors';
+
+  @override
+  String get metadataDescription => 'Description';
+
+  @override
+  String get metadataPublisher => 'Publisher';
+
+  @override
+  String get metadataLanguage => 'Language';
+
+  @override
+  String get metadataIdentifier => 'ISBN / GTIN';
+
+  @override
+  String get metadataSeries => 'Series';
+
+  @override
+  String get metadataSeriesNumber => 'Series number';
+
+  @override
+  String get metadataRating => 'Rating';
+
+  @override
+  String get metadataUnrated => 'Not rated';
+
+  @override
+  String get metadataClearRating => 'Clear rating';
+
+  @override
+  String get metadataFollowSource => 'Restore source value';
+
+  @override
+  String get metadataOnePerLine => 'One item per line';
+
+  @override
+  String get metadataDateHint => 'YYYY-MM-DD';
+
+  @override
+  String get metadataInvalidTitle => 'Enter a title.';
+
+  @override
+  String get metadataInvalidDate => 'Enter a valid date as YYYY-MM-DD.';
+
+  @override
+  String get metadataSaveFailed =>
+      'Unable to save. Your edits are retained; please retry.';
+
+  @override
+  String get metadataConflict =>
+      'This book was edited elsewhere. Reopen the editor to load the latest changes.';
+
+  @override
+  String get metadataMissing => 'This book is no longer in the library.';
+
+  @override
+  String get sortRating => 'Rating';
+
+  @override
+  String get metadataOverrideHint =>
+      'Your edits are kept when source metadata is refreshed. Use the reset icon to follow the source again.';
 }

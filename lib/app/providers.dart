@@ -1,3 +1,5 @@
+import 'package:fbooks/domain/publication/publication_metadata_repository.dart';
+import 'package:fbooks/data/persistence/drift_publication_metadata_repository.dart';
 import 'package:fbooks/data/import/android_document_folder_picker.dart';
 import 'package:fbooks/data/import/ios_document_folder_picker.dart';
 import 'package:fbooks/application/audiobookshelf/audiobookshelf_client.dart';
@@ -171,6 +173,12 @@ final localDatabaseProvider = Provider<LocalDatabase>((ref) {
 final publicationRepositoryProvider = Provider<PublicationRepository>((ref) {
   return DriftPublicationRepository(ref.watch(localDatabaseProvider));
 });
+
+final publicationMetadataRepositoryProvider =
+    Provider<PublicationMetadataRepository>(
+      (ref) =>
+          DriftPublicationMetadataRepository(ref.watch(localDatabaseProvider)),
+    );
 
 final librarySourceRepositoryProvider = Provider<LibrarySourceRepository>(
   (ref) => DriftLibrarySourceRepository(ref.watch(localDatabaseProvider)),

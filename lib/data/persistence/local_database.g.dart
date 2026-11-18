@@ -459,6 +459,30 @@ class $StoredPublicationsTable extends StoredPublications
     requiredDuringInsert: false,
     defaultValue: const Constant('[]'),
   );
+  static const VerificationMeta _metadataJsonMeta = const VerificationMeta(
+    'metadataJson',
+  );
+  @override
+  late final GeneratedColumn<String> metadataJson = GeneratedColumn<String>(
+    'metadata_json',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('{}'),
+  );
+  static const VerificationMeta _userMetadataJsonMeta = const VerificationMeta(
+    'userMetadataJson',
+  );
+  @override
+  late final GeneratedColumn<String> userMetadataJson = GeneratedColumn<String>(
+    'user_metadata_json',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('{}'),
+  );
   static const VerificationMeta _createdAtMeta = const VerificationMeta(
     'createdAt',
   );
@@ -492,6 +516,8 @@ class $StoredPublicationsTable extends StoredPublications
     coverUri,
     publishedAt,
     tagsJson,
+    metadataJson,
+    userMetadataJson,
     createdAt,
     updatedAt,
   ];
@@ -575,6 +601,24 @@ class $StoredPublicationsTable extends StoredPublications
         tagsJson.isAcceptableOrUnknown(data['tags_json']!, _tagsJsonMeta),
       );
     }
+    if (data.containsKey('metadata_json')) {
+      context.handle(
+        _metadataJsonMeta,
+        metadataJson.isAcceptableOrUnknown(
+          data['metadata_json']!,
+          _metadataJsonMeta,
+        ),
+      );
+    }
+    if (data.containsKey('user_metadata_json')) {
+      context.handle(
+        _userMetadataJsonMeta,
+        userMetadataJson.isAcceptableOrUnknown(
+          data['user_metadata_json']!,
+          _userMetadataJsonMeta,
+        ),
+      );
+    }
     if (data.containsKey('created_at')) {
       context.handle(
         _createdAtMeta,
@@ -636,6 +680,14 @@ class $StoredPublicationsTable extends StoredPublications
         DriftSqlType.string,
         data['${effectivePrefix}tags_json'],
       )!,
+      metadataJson: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}metadata_json'],
+      )!,
+      userMetadataJson: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}user_metadata_json'],
+      )!,
       createdAt: attachedDatabase.typeMapping.read(
         DriftSqlType.dateTime,
         data['${effectivePrefix}created_at'],
@@ -664,6 +716,8 @@ class StoredPublication extends DataClass
   final String? coverUri;
   final DateTime? publishedAt;
   final String tagsJson;
+  final String metadataJson;
+  final String userMetadataJson;
   final DateTime createdAt;
   final DateTime updatedAt;
   const StoredPublication({
@@ -676,6 +730,8 @@ class StoredPublication extends DataClass
     this.coverUri,
     this.publishedAt,
     required this.tagsJson,
+    required this.metadataJson,
+    required this.userMetadataJson,
     required this.createdAt,
     required this.updatedAt,
   });
@@ -697,6 +753,8 @@ class StoredPublication extends DataClass
       map['published_at'] = Variable<DateTime>(publishedAt);
     }
     map['tags_json'] = Variable<String>(tagsJson);
+    map['metadata_json'] = Variable<String>(metadataJson);
+    map['user_metadata_json'] = Variable<String>(userMetadataJson);
     map['created_at'] = Variable<DateTime>(createdAt);
     map['updated_at'] = Variable<DateTime>(updatedAt);
     return map;
@@ -719,6 +777,8 @@ class StoredPublication extends DataClass
           ? const Value.absent()
           : Value(publishedAt),
       tagsJson: Value(tagsJson),
+      metadataJson: Value(metadataJson),
+      userMetadataJson: Value(userMetadataJson),
       createdAt: Value(createdAt),
       updatedAt: Value(updatedAt),
     );
@@ -739,6 +799,8 @@ class StoredPublication extends DataClass
       coverUri: serializer.fromJson<String?>(json['coverUri']),
       publishedAt: serializer.fromJson<DateTime?>(json['publishedAt']),
       tagsJson: serializer.fromJson<String>(json['tagsJson']),
+      metadataJson: serializer.fromJson<String>(json['metadataJson']),
+      userMetadataJson: serializer.fromJson<String>(json['userMetadataJson']),
       createdAt: serializer.fromJson<DateTime>(json['createdAt']),
       updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
     );
@@ -756,6 +818,8 @@ class StoredPublication extends DataClass
       'coverUri': serializer.toJson<String?>(coverUri),
       'publishedAt': serializer.toJson<DateTime?>(publishedAt),
       'tagsJson': serializer.toJson<String>(tagsJson),
+      'metadataJson': serializer.toJson<String>(metadataJson),
+      'userMetadataJson': serializer.toJson<String>(userMetadataJson),
       'createdAt': serializer.toJson<DateTime>(createdAt),
       'updatedAt': serializer.toJson<DateTime>(updatedAt),
     };
@@ -771,6 +835,8 @@ class StoredPublication extends DataClass
     Value<String?> coverUri = const Value.absent(),
     Value<DateTime?> publishedAt = const Value.absent(),
     String? tagsJson,
+    String? metadataJson,
+    String? userMetadataJson,
     DateTime? createdAt,
     DateTime? updatedAt,
   }) => StoredPublication(
@@ -783,6 +849,8 @@ class StoredPublication extends DataClass
     coverUri: coverUri.present ? coverUri.value : this.coverUri,
     publishedAt: publishedAt.present ? publishedAt.value : this.publishedAt,
     tagsJson: tagsJson ?? this.tagsJson,
+    metadataJson: metadataJson ?? this.metadataJson,
+    userMetadataJson: userMetadataJson ?? this.userMetadataJson,
     createdAt: createdAt ?? this.createdAt,
     updatedAt: updatedAt ?? this.updatedAt,
   );
@@ -803,6 +871,12 @@ class StoredPublication extends DataClass
           ? data.publishedAt.value
           : this.publishedAt,
       tagsJson: data.tagsJson.present ? data.tagsJson.value : this.tagsJson,
+      metadataJson: data.metadataJson.present
+          ? data.metadataJson.value
+          : this.metadataJson,
+      userMetadataJson: data.userMetadataJson.present
+          ? data.userMetadataJson.value
+          : this.userMetadataJson,
       createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
       updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
     );
@@ -820,6 +894,8 @@ class StoredPublication extends DataClass
           ..write('coverUri: $coverUri, ')
           ..write('publishedAt: $publishedAt, ')
           ..write('tagsJson: $tagsJson, ')
+          ..write('metadataJson: $metadataJson, ')
+          ..write('userMetadataJson: $userMetadataJson, ')
           ..write('createdAt: $createdAt, ')
           ..write('updatedAt: $updatedAt')
           ..write(')'))
@@ -837,6 +913,8 @@ class StoredPublication extends DataClass
     coverUri,
     publishedAt,
     tagsJson,
+    metadataJson,
+    userMetadataJson,
     createdAt,
     updatedAt,
   );
@@ -853,6 +931,8 @@ class StoredPublication extends DataClass
           other.coverUri == this.coverUri &&
           other.publishedAt == this.publishedAt &&
           other.tagsJson == this.tagsJson &&
+          other.metadataJson == this.metadataJson &&
+          other.userMetadataJson == this.userMetadataJson &&
           other.createdAt == this.createdAt &&
           other.updatedAt == this.updatedAt);
 }
@@ -867,6 +947,8 @@ class StoredPublicationsCompanion extends UpdateCompanion<StoredPublication> {
   final Value<String?> coverUri;
   final Value<DateTime?> publishedAt;
   final Value<String> tagsJson;
+  final Value<String> metadataJson;
+  final Value<String> userMetadataJson;
   final Value<DateTime> createdAt;
   final Value<DateTime> updatedAt;
   final Value<int> rowid;
@@ -880,6 +962,8 @@ class StoredPublicationsCompanion extends UpdateCompanion<StoredPublication> {
     this.coverUri = const Value.absent(),
     this.publishedAt = const Value.absent(),
     this.tagsJson = const Value.absent(),
+    this.metadataJson = const Value.absent(),
+    this.userMetadataJson = const Value.absent(),
     this.createdAt = const Value.absent(),
     this.updatedAt = const Value.absent(),
     this.rowid = const Value.absent(),
@@ -894,6 +978,8 @@ class StoredPublicationsCompanion extends UpdateCompanion<StoredPublication> {
     this.coverUri = const Value.absent(),
     this.publishedAt = const Value.absent(),
     this.tagsJson = const Value.absent(),
+    this.metadataJson = const Value.absent(),
+    this.userMetadataJson = const Value.absent(),
     required DateTime createdAt,
     required DateTime updatedAt,
     this.rowid = const Value.absent(),
@@ -913,6 +999,8 @@ class StoredPublicationsCompanion extends UpdateCompanion<StoredPublication> {
     Expression<String>? coverUri,
     Expression<DateTime>? publishedAt,
     Expression<String>? tagsJson,
+    Expression<String>? metadataJson,
+    Expression<String>? userMetadataJson,
     Expression<DateTime>? createdAt,
     Expression<DateTime>? updatedAt,
     Expression<int>? rowid,
@@ -927,6 +1015,8 @@ class StoredPublicationsCompanion extends UpdateCompanion<StoredPublication> {
       if (coverUri != null) 'cover_uri': coverUri,
       if (publishedAt != null) 'published_at': publishedAt,
       if (tagsJson != null) 'tags_json': tagsJson,
+      if (metadataJson != null) 'metadata_json': metadataJson,
+      if (userMetadataJson != null) 'user_metadata_json': userMetadataJson,
       if (createdAt != null) 'created_at': createdAt,
       if (updatedAt != null) 'updated_at': updatedAt,
       if (rowid != null) 'rowid': rowid,
@@ -943,6 +1033,8 @@ class StoredPublicationsCompanion extends UpdateCompanion<StoredPublication> {
     Value<String?>? coverUri,
     Value<DateTime?>? publishedAt,
     Value<String>? tagsJson,
+    Value<String>? metadataJson,
+    Value<String>? userMetadataJson,
     Value<DateTime>? createdAt,
     Value<DateTime>? updatedAt,
     Value<int>? rowid,
@@ -957,6 +1049,8 @@ class StoredPublicationsCompanion extends UpdateCompanion<StoredPublication> {
       coverUri: coverUri ?? this.coverUri,
       publishedAt: publishedAt ?? this.publishedAt,
       tagsJson: tagsJson ?? this.tagsJson,
+      metadataJson: metadataJson ?? this.metadataJson,
+      userMetadataJson: userMetadataJson ?? this.userMetadataJson,
       createdAt: createdAt ?? this.createdAt,
       updatedAt: updatedAt ?? this.updatedAt,
       rowid: rowid ?? this.rowid,
@@ -993,6 +1087,12 @@ class StoredPublicationsCompanion extends UpdateCompanion<StoredPublication> {
     if (tagsJson.present) {
       map['tags_json'] = Variable<String>(tagsJson.value);
     }
+    if (metadataJson.present) {
+      map['metadata_json'] = Variable<String>(metadataJson.value);
+    }
+    if (userMetadataJson.present) {
+      map['user_metadata_json'] = Variable<String>(userMetadataJson.value);
+    }
     if (createdAt.present) {
       map['created_at'] = Variable<DateTime>(createdAt.value);
     }
@@ -1017,6 +1117,8 @@ class StoredPublicationsCompanion extends UpdateCompanion<StoredPublication> {
           ..write('coverUri: $coverUri, ')
           ..write('publishedAt: $publishedAt, ')
           ..write('tagsJson: $tagsJson, ')
+          ..write('metadataJson: $metadataJson, ')
+          ..write('userMetadataJson: $userMetadataJson, ')
           ..write('createdAt: $createdAt, ')
           ..write('updatedAt: $updatedAt, ')
           ..write('rowid: $rowid')
@@ -5661,6 +5763,8 @@ typedef $$StoredPublicationsTableCreateCompanionBuilder =
       Value<String?> coverUri,
       Value<DateTime?> publishedAt,
       Value<String> tagsJson,
+      Value<String> metadataJson,
+      Value<String> userMetadataJson,
       required DateTime createdAt,
       required DateTime updatedAt,
       Value<int> rowid,
@@ -5676,6 +5780,8 @@ typedef $$StoredPublicationsTableUpdateCompanionBuilder =
       Value<String?> coverUri,
       Value<DateTime?> publishedAt,
       Value<String> tagsJson,
+      Value<String> metadataJson,
+      Value<String> userMetadataJson,
       Value<DateTime> createdAt,
       Value<DateTime> updatedAt,
       Value<int> rowid,
@@ -5732,6 +5838,16 @@ class $$StoredPublicationsTableFilterComposer
 
   ColumnFilters<String> get tagsJson => $composableBuilder(
     column: $table.tagsJson,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get metadataJson => $composableBuilder(
+    column: $table.metadataJson,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get userMetadataJson => $composableBuilder(
+    column: $table.userMetadataJson,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -5800,6 +5916,16 @@ class $$StoredPublicationsTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<String> get metadataJson => $composableBuilder(
+    column: $table.metadataJson,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get userMetadataJson => $composableBuilder(
+    column: $table.userMetadataJson,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<DateTime> get createdAt => $composableBuilder(
     column: $table.createdAt,
     builder: (column) => ColumnOrderings(column),
@@ -5852,6 +5978,16 @@ class $$StoredPublicationsTableAnnotationComposer
 
   GeneratedColumn<String> get tagsJson =>
       $composableBuilder(column: $table.tagsJson, builder: (column) => column);
+
+  GeneratedColumn<String> get metadataJson => $composableBuilder(
+    column: $table.metadataJson,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get userMetadataJson => $composableBuilder(
+    column: $table.userMetadataJson,
+    builder: (column) => column,
+  );
 
   GeneratedColumn<DateTime> get createdAt =>
       $composableBuilder(column: $table.createdAt, builder: (column) => column);
@@ -5909,6 +6045,8 @@ class $$StoredPublicationsTableTableManager
                 Value<String?> coverUri = const Value.absent(),
                 Value<DateTime?> publishedAt = const Value.absent(),
                 Value<String> tagsJson = const Value.absent(),
+                Value<String> metadataJson = const Value.absent(),
+                Value<String> userMetadataJson = const Value.absent(),
                 Value<DateTime> createdAt = const Value.absent(),
                 Value<DateTime> updatedAt = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
@@ -5922,6 +6060,8 @@ class $$StoredPublicationsTableTableManager
                 coverUri: coverUri,
                 publishedAt: publishedAt,
                 tagsJson: tagsJson,
+                metadataJson: metadataJson,
+                userMetadataJson: userMetadataJson,
                 createdAt: createdAt,
                 updatedAt: updatedAt,
                 rowid: rowid,
@@ -5937,6 +6077,8 @@ class $$StoredPublicationsTableTableManager
                 Value<String?> coverUri = const Value.absent(),
                 Value<DateTime?> publishedAt = const Value.absent(),
                 Value<String> tagsJson = const Value.absent(),
+                Value<String> metadataJson = const Value.absent(),
+                Value<String> userMetadataJson = const Value.absent(),
                 required DateTime createdAt,
                 required DateTime updatedAt,
                 Value<int> rowid = const Value.absent(),
@@ -5950,6 +6092,8 @@ class $$StoredPublicationsTableTableManager
                 coverUri: coverUri,
                 publishedAt: publishedAt,
                 tagsJson: tagsJson,
+                metadataJson: metadataJson,
+                userMetadataJson: userMetadataJson,
                 createdAt: createdAt,
                 updatedAt: updatedAt,
                 rowid: rowid,

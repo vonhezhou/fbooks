@@ -149,6 +149,12 @@ void main() {
     await old.customStatement(
       'ALTER TABLE stored_audio_tracks DROP COLUMN asset_id',
     );
+    await old.customStatement(
+      'ALTER TABLE stored_publications DROP COLUMN metadata_json',
+    );
+    await old.customStatement(
+      'ALTER TABLE stored_publications DROP COLUMN user_metadata_json',
+    );
     await old.customStatement('PRAGMA user_version=12');
     await old.close();
     final migrated = LocalDatabase.forTesting(NativeDatabase(file));
@@ -172,6 +178,12 @@ void main() {
       final old = LocalDatabase.forTesting(NativeDatabase(file));
       await DriftPublicationRepository(old).save(book);
       await old.customStatement('DROP TABLE stored_audio_tracks');
+      await old.customStatement(
+        'ALTER TABLE stored_publications DROP COLUMN metadata_json',
+      );
+      await old.customStatement(
+        'ALTER TABLE stored_publications DROP COLUMN user_metadata_json',
+      );
       await old.customStatement('PRAGMA user_version=11');
       await old.close();
       final migrated = LocalDatabase.forTesting(NativeDatabase(file));
@@ -185,7 +197,7 @@ void main() {
       expect(
         (await migrated.customSelect('PRAGMA user_version').getSingle())
             .data['user_version'],
-        13,
+        14,
       );
     },
   );

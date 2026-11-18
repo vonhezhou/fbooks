@@ -296,17 +296,24 @@ class HttpPublicationUrlImporter implements PublicationUrlImporter {
         .where((uri) => !book.assets.any((asset) => asset.location == uri))
         .toList();
     if (missing.isEmpty) return;
+    final sourceMetadata = book.withoutMetadataOverrides();
     await repository.save(
       Publication(
+        userMetadata: book.userMetadata,
+        publisher: sourceMetadata.publisher,
+        language: sourceMetadata.language,
+        identifier: sourceMetadata.identifier,
+        series: sourceMetadata.series,
+        seriesNumber: sourceMetadata.seriesNumber,
         id: book.id,
         source: book.source,
-        title: book.title,
-        authors: book.authors,
+        title: sourceMetadata.title,
+        authors: sourceMetadata.authors,
         format: book.format,
-        description: book.description,
+        description: sourceMetadata.description,
         coverUri: book.coverUri,
-        publishedAt: book.publishedAt,
-        tags: book.tags,
+        publishedAt: sourceMetadata.publishedAt,
+        tags: sourceMetadata.tags,
         addedAt: book.addedAt,
         lastReadAt: book.lastReadAt,
         assets: [

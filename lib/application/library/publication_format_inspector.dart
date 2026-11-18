@@ -26,20 +26,29 @@ class PublicationMetadataPatch {
   final DateTime? publishedAt;
   final List<String>? tags;
 
-  Publication applyTo(Publication publication) => Publication(
-    id: publication.id,
-    source: publication.source,
-    title: title ?? publication.title,
-    authors: authors ?? publication.authors,
-    format: publication.format,
-    description: description ?? publication.description,
-    coverUri: publication.coverUri,
-    publishedAt: publishedAt ?? publication.publishedAt,
-    tags: tags ?? publication.tags,
-    assets: publication.assets,
-    addedAt: publication.addedAt,
-    lastReadAt: publication.lastReadAt,
-  );
+  Publication applyTo(Publication publication) {
+    final sourceMetadata = publication.withoutMetadataOverrides();
+    return Publication(
+      userMetadata: publication.userMetadata,
+      publisher: sourceMetadata.publisher,
+      language: sourceMetadata.language,
+      identifier: sourceMetadata.identifier,
+      series: sourceMetadata.series,
+      seriesNumber: sourceMetadata.seriesNumber,
+      id: publication.id,
+      source: publication.source,
+      title: title ?? sourceMetadata.title,
+      authors: authors ?? sourceMetadata.authors,
+      format: publication.format,
+      description: description ?? sourceMetadata.description,
+      coverUri: publication.coverUri,
+      publishedAt: publishedAt ?? sourceMetadata.publishedAt,
+      tags: tags ?? sourceMetadata.tags,
+      assets: publication.assets,
+      addedAt: publication.addedAt,
+      lastReadAt: publication.lastReadAt,
+    );
+  }
 }
 
 /// A cover image extracted or rendered by a format-specific inspector.

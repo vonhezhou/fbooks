@@ -1980,4 +1980,70 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get audiobookshelfDuplicateServer => '该 Audiobookshelf 服务器已配置。';
+
+  @override
+  String get metadataEdit => '编辑书籍信息';
+
+  @override
+  String get metadataTitle => '书名';
+
+  @override
+  String get metadataAuthors => '作者';
+
+  @override
+  String get metadataDescription => '简介';
+
+  @override
+  String get metadataPublisher => '出版社';
+
+  @override
+  String get metadataLanguage => '语言';
+
+  @override
+  String get metadataIdentifier => 'ISBN / GTIN';
+
+  @override
+  String get metadataSeries => '丛书';
+
+  @override
+  String get metadataSeriesNumber => '丛书序号';
+
+  @override
+  String get metadataRating => '评分';
+
+  @override
+  String get metadataUnrated => '未评分';
+
+  @override
+  String get metadataClearRating => '清除评分';
+
+  @override
+  String get metadataFollowSource => '恢复来源值';
+
+  @override
+  String get metadataOnePerLine => '每行填写一项';
+
+  @override
+  String get metadataDateHint => 'YYYY-MM-DD';
+
+  @override
+  String get metadataInvalidTitle => '请填写书名。';
+
+  @override
+  String get metadataInvalidDate => '请按 YYYY-MM-DD 填写有效日期。';
+
+  @override
+  String get metadataSaveFailed => '保存失败，已保留编辑内容，请重试。';
+
+  @override
+  String get metadataConflict => '书籍信息已在其他位置修改，请重新打开编辑器载入最新内容。';
+
+  @override
+  String get metadataMissing => '此书已不在书库中。';
+
+  @override
+  String get sortRating => '评分';
+
+  @override
+  String get metadataOverrideHint => '编辑后的字段会保留，不被书源刷新覆盖。点击字段旁的恢复按钮可重新跟随来源。';
 }

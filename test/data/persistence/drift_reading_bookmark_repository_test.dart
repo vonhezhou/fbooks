@@ -58,6 +58,12 @@ void main() {
       await old.customStatement('DROP TABLE stored_reading_annotations');
       await old.customStatement('DROP TABLE stored_reading_bookmarks');
       await old.customStatement('DROP TABLE IF EXISTS stored_audio_tracks');
+      await old.customStatement(
+        'ALTER TABLE stored_publications DROP COLUMN metadata_json',
+      );
+      await old.customStatement(
+        'ALTER TABLE stored_publications DROP COLUMN user_metadata_json',
+      );
       await old.customStatement('PRAGMA user_version = 7');
       await old.close();
       final migrated = LocalDatabase.forTesting(NativeDatabase(file));
@@ -77,7 +83,7 @@ void main() {
       expect(
         (await migrated.customSelect('PRAGMA user_version').getSingle())
             .data['user_version'],
-        13,
+        14,
       );
       await migrated.close();
       final reopened = LocalDatabase.forTesting(NativeDatabase(file));

@@ -1,3 +1,5 @@
+import 'package:fbooks/features/library/presentation/publication_metadata_editor.dart';
+import 'package:fbooks/domain/publication/publication_metadata.dart';
 import 'package:fbooks/features/audio/presentation/audio_player.dart';
 import 'package:fbooks/features/reader/presentation/reader_workspace_page.dart';
 import 'package:fbooks/features/shared/presentation/fbooks_dialog.dart';
@@ -21,13 +23,50 @@ import 'package:logging/logging.dart';
 final _logger = Logger('ui.publication_details');
 
 /// Displays the metadata and saved reading state for a library publication.
-class PublicationDetailsPage extends ConsumerWidget {
+class PublicationDetailsPage extends ConsumerStatefulWidget {
   const PublicationDetailsPage({super.key, required this.publication});
 
   final Publication publication;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<PublicationDetailsPage> createState() =>
+      _PublicationDetailsPageState();
+}
+
+class _PublicationDetailsPageState
+    extends ConsumerState<PublicationDetailsPage> {
+  late Publication publication = widget.publication;
+
+  Future<void> _edit() async {
+    try {
+      final latest = await ref
+          .read(publicationRepositoryProvider)
+          .findById(publication.id);
+      if (!mounted) return;
+      if (latest == null) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(AppLocalizations.of(context).metadataMissing)),
+        );
+        return;
+      }
+      final updated = await showDialog<Publication>(
+        context: context,
+        barrierDismissible: false,
+        builder: (_) => PublicationMetadataEditor(publication: latest),
+      );
+      if (updated != null && mounted) setState(() => publication = updated);
+    } catch (_) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(AppLocalizations.of(context).metadataSaveFailed),
+        ),
+      );
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final progress = ref.watch(readingProgressProvider(publication.id));
     final contentInfo = ref.watch(
       publicationContentInfoProvider(publication.id),
@@ -36,6 +75,12 @@ class PublicationDetailsPage extends ConsumerWidget {
       appBar: fbooksAppBar(
         title: Text(AppLocalizations.of(context).publicationDetails),
         actions: [
+          IconButton(
+            key: const Key('publication-edit-metadata'),
+            tooltip: AppLocalizations.of(context).metadataEdit,
+            onPressed: _edit,
+            icon: const Icon(Icons.edit_outlined),
+          ),
           if (catalogBookFromPublication(publication) case final book?)
             IconButton(
               tooltip: AppLocalizations.of(context).downloadToDevice,
@@ -135,8 +180,29 @@ class _PublicationDetailsContent extends StatelessWidget {
     final details = _DetailsCard(
       children: [
         _DetailRow(
+          label: AppLocalizations.of(context).metadataRating,
+          value: publication.rating == null
+              ? AppLocalizations.of(context).metadataUnrated
+              : '${publication.rating} / 5',
+        ),
+        for (final field in [
+          PublicationMetadataField.publisher,
+          PublicationMetadataField.language,
+          PublicationMetadataField.identifier,
+          PublicationMetadataField.series,
+          PublicationMetadataField.seriesNumber,
+        ])
+          if (publication.metadataValue(field) case final String value
+              when value.isNotEmpty)
+            _DetailRow(
+              label: metadataFieldLabel(AppLocalizations.of(context), field),
+              value: value,
+            ),
+        _DetailRow(
           label: AppLocalizations.of(context).published,
-          value: _dateLabel(context, publication.publishedAt),
+          value: publication.publishedAt == null
+              ? AppLocalizations.of(context).notAvailable
+              : publicationDateText(publication.publishedAt!),
         ),
         _DetailRow(
           label: AppLocalizations.of(context).formatLabel,

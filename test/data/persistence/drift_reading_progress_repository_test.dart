@@ -108,7 +108,7 @@ void main() {
     expect(
       (await database.customSelect('PRAGMA user_version').getSingle())
           .data['user_version'],
-      13,
+      14,
     );
   });
   test(
@@ -124,6 +124,9 @@ void main() {
             raw.execute(
               "INSERT INTO stored_reading_progresses VALUES ('legacy', 'text-offset', '4:200:8:12', 0)",
             );
+            raw.execute(
+              'CREATE TABLE stored_publications (id TEXT PRIMARY KEY)',
+            );
             raw.execute('PRAGMA user_version = 6');
           },
         ),
@@ -132,7 +135,7 @@ void main() {
       expect(
         (await migrated.customSelect('PRAGMA user_version').getSingle())
             .data['user_version'],
-        13,
+        14,
       );
       final repository = DriftReadingProgressRepository(migrated);
       final progress = (await repository.load('legacy'))!;

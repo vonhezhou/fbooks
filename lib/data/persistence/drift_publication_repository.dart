@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:drift/drift.dart';
 import 'package:fbooks/data/persistence/local_database.dart';
+import 'package:fbooks/data/persistence/publication_metadata_codec.dart';
 import 'package:fbooks/domain/library/library_source.dart';
 import 'package:fbooks/domain/publication/publication.dart';
 import 'package:fbooks/domain/publication/publication_asset.dart';
@@ -80,6 +81,7 @@ class DriftPublicationRepository implements PublicationRepository {
         _database.storedPublications,
       )..where((row) => row.id.equals(publication.id))).getSingleOrNull();
       final now = DateTime.now();
+      final sourceMetadata = publication.withoutMetadataOverrides();
       await _database
           .into(_database.storedLibrarySources)
           .insertOnConflictUpdate(
@@ -98,13 +100,21 @@ class DriftPublicationRepository implements PublicationRepository {
             StoredPublicationsCompanion.insert(
               id: publication.id,
               sourceId: publication.source.id,
-              title: publication.title,
-              authorsJson: Value(jsonEncode(publication.authors)),
+              title: sourceMetadata.title,
+              authorsJson: Value(jsonEncode(sourceMetadata.authors)),
               format: publication.format.name,
-              description: Value(publication.description),
+              description: Value(sourceMetadata.description),
               coverUri: Value(publication.coverUri?.toString()),
-              publishedAt: Value(publication.publishedAt),
-              tagsJson: Value(jsonEncode(publication.tags)),
+              publishedAt: Value(sourceMetadata.publishedAt),
+              tagsJson: Value(jsonEncode(sourceMetadata.tags)),
+              metadataJson: Value(
+                PublicationMetadataCodec.encodeSource(sourceMetadata),
+              ),
+              userMetadataJson: existing == null
+                  ? Value(
+                      PublicationMetadataCodec.encode(publication.userMetadata),
+                    )
+                  : const Value.absent(),
               createdAt: existing?.createdAt ?? publication.addedAt ?? now,
               updatedAt: now,
             ),
@@ -263,7 +273,18 @@ class DriftPublicationRepository implements PublicationRepository {
     final authors = (jsonDecode(publication.authorsJson) as List<Object?>)
         .whereType<String>()
         .toList(growable: false);
+    final extra = PublicationMetadataCodec.decodeSource(
+      publication.metadataJson,
+    );
     return Publication(
+      userMetadata: PublicationMetadataCodec.decode(
+        publication.userMetadataJson,
+      ),
+      publisher: extra['publisher'],
+      language: extra['language'],
+      identifier: extra['identifier'],
+      series: extra['series'],
+      seriesNumber: extra['seriesNumber'],
       id: publication.id,
       source: LibrarySource(
         id: source.id,

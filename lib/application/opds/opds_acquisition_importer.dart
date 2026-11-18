@@ -203,7 +203,7 @@ class OpdsAcquisitionImporter {
       assets: existing.assets,
     );
     await _publicationRepository.save(refreshed);
-    return refreshed;
+    return (await _publicationRepository.findById(existing.id))!;
   }
 
   Stream<Uint8List> _reportProgress(

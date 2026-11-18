@@ -29,6 +29,8 @@ class StoredPublications extends Table {
   TextColumn get coverUri => text().nullable()();
   DateTimeColumn get publishedAt => dateTime().nullable()();
   TextColumn get tagsJson => text().withDefault(const Constant('[]'))();
+  TextColumn get metadataJson => text().withDefault(const Constant('{}'))();
+  TextColumn get userMetadataJson => text().withDefault(const Constant('{}'))();
   DateTimeColumn get createdAt => dateTime()();
   DateTimeColumn get updatedAt => dateTime()();
 
@@ -183,10 +185,7 @@ class LocalDatabase extends _$LocalDatabase {
     : _relocationRoot = Platform.isIOS ? _iosManagedRoot : null,
       super(driftDatabase(name: 'fbooks'));
 
-  LocalDatabase.forTesting(
-    super.executor, {
-    this._relocationRoot,
-  });
+  LocalDatabase.forTesting(super.executor, {this._relocationRoot});
 
   final Future<Directory> Function()? _relocationRoot;
 
@@ -195,13 +194,13 @@ class LocalDatabase extends _$LocalDatabase {
   );
 
   @override
-  int get schemaVersion => 13;
+  int get schemaVersion => 14;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
     onCreate: (migrator) => migrator.createAll(),
     onUpgrade: (migrator, from, to) async {
-      if (from < 1 || from > 12) {
+      if (from < 1 || from > 13) {
         throw StateError('Unsupported database migration: $from -> $to.');
       }
       if (from == 1) {
@@ -260,6 +259,16 @@ class LocalDatabase extends _$LocalDatabase {
       if (from == 12) {
         await migrator.addColumn(storedAudioTracks, storedAudioTracks.assetId);
         await customStatement('UPDATE stored_audio_tracks SET asset_id = id');
+      }
+      if (from <= 13) {
+        await migrator.addColumn(
+          storedPublications,
+          storedPublications.metadataJson,
+        );
+        await migrator.addColumn(
+          storedPublications,
+          storedPublications.userMetadataJson,
+        );
       }
     },
     beforeOpen: (details) async {

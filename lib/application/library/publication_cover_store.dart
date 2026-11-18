@@ -45,18 +45,25 @@ class PublicationCoverStore {
     if (cover != null) {
       assets.add(cover);
     }
+    final sourceMetadata = publication.withoutMetadataOverrides();
     return Publication(
+      userMetadata: publication.userMetadata,
+      publisher: sourceMetadata.publisher,
+      language: sourceMetadata.language,
+      identifier: sourceMetadata.identifier,
+      series: sourceMetadata.series,
+      seriesNumber: sourceMetadata.seriesNumber,
       id: publication.id,
       source: publication.source,
-      title: publication.title,
-      authors: publication.authors,
+      title: sourceMetadata.title,
+      authors: sourceMetadata.authors,
       format: publication.format,
-      description: publication.description,
+      description: sourceMetadata.description,
       coverUri: generatedCoverLocations.contains(publication.coverUri)
           ? null
           : publication.coverUri,
-      publishedAt: publication.publishedAt,
-      tags: publication.tags,
+      publishedAt: sourceMetadata.publishedAt,
+      tags: sourceMetadata.tags,
       assets: assets,
       addedAt: publication.addedAt,
       lastReadAt: publication.lastReadAt,

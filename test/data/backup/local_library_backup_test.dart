@@ -1,3 +1,6 @@
+import 'package:fbooks/data/persistence/drift_publication_repository.dart';
+import 'package:fbooks/data/persistence/drift_publication_metadata_repository.dart';
+import 'package:fbooks/domain/publication/publication_metadata.dart';
 import 'package:fbooks/data/audio/shared_preferences_media_overlay_progress.dart';
 import 'package:fbooks/domain/audio/media_overlay.dart';
 import 'package:fbooks/data/audio/drift_audio_track_repository.dart';
@@ -126,6 +129,83 @@ void main() {
     await source.close();
     await target.close();
     await directory.delete(recursive: true);
+  });
+
+  test('metadata overrides round trip separately from source and can restore source after recovery', () async {
+    final edits = PublicationMetadataOverrides(
+      rating: 4,
+      values: {
+        PublicationMetadataField.title: 'My title',
+        PublicationMetadataField.description: null,
+        PublicationMetadataField.publisher: 'My publisher',
+        PublicationMetadataField.publishedAt: DateTime(2024, 2, 29),
+      },
+    );
+    await DriftPublicationMetadataRepository(source).save(
+      publicationId: 'book',
+      expected: const PublicationMetadataOverrides.empty(),
+      updated: edits,
+    );
+    final zip = await exporter.create(includeBooks: true);
+    final plan = await importer.inspect(zip);
+    await importer.restore(plan.id);
+    var restored = (await DriftPublicationRepository(target).findById('book'))!;
+    expect(restored.title, 'My title');
+    expect(restored.rating, 4);
+    expect(restored.publisher, 'My publisher');
+    expect(restored.publishedAt, DateTime(2024, 2, 29));
+    expect(restored.withoutMetadataOverrides().title, 'Book book');
+    await DriftPublicationMetadataRepository(target).save(
+      publicationId: 'book',
+      expected: restored.userMetadata,
+      updated: const PublicationMetadataOverrides.empty(),
+    );
+    restored = (await DriftPublicationRepository(target).findById('book'))!;
+    expect(restored.title, 'Book book');
+    expect(restored.rating, isNull);
+  });
+
+  test('v13 backup without metadata columns restores source and invalid ratings are rejected before merge', () async {
+    final archive = ZipDecoder().decodeBytes(
+      await File.fromUri(await exporter.create(includeBooks: true))
+          .readAsBytes(),
+    );
+    final header = archive.findFile('manifest.json')!;
+    final manifest =
+        jsonDecode(utf8.decode(header.content)) as Map<String, dynamic>;
+    manifest['schema'] = 13;
+    for (final row in manifest['tables']['stored_publications'] as List) {
+      (row as Map).remove('metadataJson');
+      row.remove('userMetadataJson');
+    }
+    archive.removeFile(header);
+    var bytes = utf8.encode(jsonEncode(manifest));
+    archive.addFile(ArchiveFile('manifest.json', bytes.length, bytes));
+    final legacy = await File('${directory.path}/metadata-v13.zip')
+        .writeAsBytes(ZipEncoder().encode(archive));
+    final plan = await importer.inspect(legacy.uri);
+    await importer.restore(plan.id);
+    final result = (await DriftPublicationRepository(target).findById('book'))!;
+    expect(result.title, 'Book book');
+    expect(result.rating, isNull);
+    expect(result.userMetadata.values, isEmpty);
+    final oldHeader = archive.findFile('manifest.json')!;
+    archive.removeFile(oldHeader);
+    manifest['schema'] = 14;
+    for (final row in manifest['tables']['stored_publications'] as List) {
+      row['metadataJson'] = '{}';
+      row['userMetadataJson'] = '{"rating":6}';
+    }
+    bytes = utf8.encode(jsonEncode(manifest));
+    archive.addFile(ArchiveFile('manifest.json', bytes.length, bytes));
+    final invalid = await File('${directory.path}/metadata-invalid.zip')
+        .writeAsBytes(ZipEncoder().encode(archive));
+    await expectLater(importer.inspect(invalid.uri), throwsFormatException);
+    expect(
+      (await DriftPublicationRepository(target).listPublications()),
+      hasLength(1),
+    );
+    archive.clear();
   });
 
   Future<AudioTrack> seedAudio(LocalDatabase db, String name) async {
@@ -804,6 +884,12 @@ void main() {
       await old.customStatement('DROP TABLE stored_reading_statistics_states');
       await old.customStatement('DROP TABLE stored_backup_restores');
       await old.customStatement('DROP TABLE IF EXISTS stored_audio_tracks');
+      await old.customStatement(
+        'ALTER TABLE stored_publications DROP COLUMN metadata_json',
+      );
+      await old.customStatement(
+        'ALTER TABLE stored_publications DROP COLUMN user_metadata_json',
+      );
       await old.customStatement('PRAGMA user_version = 9');
       await old.close();
       final migrated = LocalDatabase.forTesting(NativeDatabase(file));
@@ -823,7 +909,7 @@ void main() {
         expect(
           (await migrated.customSelect('PRAGMA user_version').getSingle())
               .data['user_version'],
-          13,
+          14,
         );
       } finally {
         await migrated.close();

@@ -105,17 +105,24 @@ class CatalogLibrary {
 
   Future<void> attachDownload(CatalogBook book, MansouDownload download) async {
     final publication = await add(book);
+    final sourceMetadata = publication.withoutMetadataOverrides();
     await _publications.save(
       Publication(
+        userMetadata: publication.userMetadata,
+        publisher: sourceMetadata.publisher,
+        language: sourceMetadata.language,
+        identifier: sourceMetadata.identifier,
+        series: sourceMetadata.series,
+        seriesNumber: sourceMetadata.seriesNumber,
         id: publication.id,
         source: publication.source,
-        title: publication.title,
-        authors: publication.authors,
+        title: sourceMetadata.title,
+        authors: sourceMetadata.authors,
         format: publication.format,
-        description: publication.description,
+        description: sourceMetadata.description,
         coverUri: publication.coverUri,
-        publishedAt: publication.publishedAt,
-        tags: publication.tags,
+        publishedAt: sourceMetadata.publishedAt,
+        tags: sourceMetadata.tags,
         addedAt: publication.addedAt,
         assets: [
           ...publication.assets.where(

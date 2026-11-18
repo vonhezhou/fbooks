@@ -64,6 +64,7 @@ void main() {
     expect(find.text('Chapter 3 of 6'), findsOneWidget);
     expect(find.text('6 chapters'), findsOneWidget);
     expect(find.text('Fiction, Gardens'), findsOneWidget);
+    expect(find.text('2024-05-06'), findsOneWidget);
     expect(find.text('Continue reading'), findsOneWidget);
     await tester.scrollUntilVisible(
       find.text('An illustrated story about a garden.'),
