@@ -622,6 +622,17 @@ complete.
 
 ## Later distinctive features
 
+### M4A/M4B embedded chapters
+
+- [x] 2026-11-18 内嵌章节目录与跳转。支持 Nero chpl 与 QuickTime text/tx3g
+  章节轨，完整目录优先，中文标题、64 位偏移与扩展 box 长度有回归。后台仅按需
+  读取元数据和章节样本，不加载整本音频；有界读取和严格时间/路径边界拒绝损坏。
+  章节派生自原音频，跳章沿用既有时钟、播放/暂停状态与备份，无数据库结构变更。
+  目录失败独立重试，旧面板不操作切换后的音轨。静态分析及 1295 项测试通过；macOS
+  三尺寸明暗、正式控件回调、真实 ZIP 恢复、来源删除后的新进程 7000 ms 暂停
+  恢复及实际解码续播通过。移动模拟器此项未专项运行；复杂编辑列表、碎片化 MP4
+  和其他章节编码待后续样本，不恢复已延期的真实中断专项。
+
 ### Background TTS
 
 - [x] System offline speech for the shared flow reader, with a persistent book

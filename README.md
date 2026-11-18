@@ -24,6 +24,8 @@ This repository is a clean implementation with a working first reading slice:
   optional text following, per-book clocks and paused restart recovery.
 - import MP3/M4A/M4B as standalone audiobooks, with a dedicated player,
   library filter, format-specific progress and repairable primary tracks.
+- navigate supported Nero/QuickTime embedded M4A/M4B chapters, keeping the
+  current play/pause state and the same durable audio clock.
 - pair local MP3/M4A/M4B tracks with an existing book, with managed files,
   independent playback progress, speed, media controls and backup support.
 - read flow publications aloud using installed offline system voices, with a

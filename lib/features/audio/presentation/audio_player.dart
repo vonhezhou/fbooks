@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:fbooks/app/providers.dart';
 import 'package:fbooks/domain/audio/audio_playback.dart';
+import 'package:fbooks/domain/audio/audio_chapter.dart';
 import 'package:fbooks/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -311,6 +312,7 @@ class _AudioPlayerPanelState extends ConsumerState<AudioPlayerPanel> {
                         '${l10n.audioFailed}\n${state.error}',
                         key: const Key('audio-playback-error'),
                       ),
+                    AudioChapterNavigation(value: state),
                   ],
                   tracks.when(
                     loading: () =>
@@ -374,5 +376,102 @@ class _AudioPlayerPanelState extends ConsumerState<AudioPlayerPanel> {
         ),
       ),
     );
+  }
+}
+
+class AudioChapterNavigation extends ConsumerWidget {
+  const AudioChapterNavigation({super.key, required this.value});
+  final AudioPlayback value;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final track = value.track;
+    final file = track?.location;
+    if (track == null || file == null) return const SizedBox.shrink();
+    final key = (file: file, revision: track.revision);
+    final provider = audioChaptersProvider(key);
+    final l10n = AppLocalizations.of(context);
+    return ref
+        .watch(provider)
+        .when(
+          loading: () => const LinearProgressIndicator(),
+          error: (error, _) => TextButton.icon(
+            key: const Key('audio-chapters-retry'),
+            onPressed: () => ref.invalidate(provider),
+            icon: const Icon(Icons.refresh),
+            label: Text('${l10n.tableOfContents} · ${l10n.retry}'),
+          ),
+          data: (items) {
+            final chapters = items
+                .where((chapter) => chapter.start < value.duration)
+                .toList();
+            if (chapters.isEmpty) return const SizedBox.shrink();
+            final current = chapters.lastIndexWhere(
+              (chapter) => chapter.start <= value.position,
+            );
+            return OutlinedButton.icon(
+              key: const Key('audio-chapters'),
+              onPressed: value.status == AudioPlaybackStatus.loading
+                  ? null
+                  : () async {
+                      final chapter = await showModalBottomSheet<AudioChapter>(
+                        context: context,
+                        useSafeArea: true,
+                        isScrollControlled: true,
+                        constraints: const BoxConstraints(maxWidth: 640),
+                        builder: (context) => SizedBox(
+                          height: MediaQuery.sizeOf(context).height * .7,
+                          child: Column(
+                            children: [
+                              ListTile(
+                                title: Text(l10n.tableOfContents),
+                                trailing: IconButton(
+                                  tooltip: l10n.closeTableOfContents,
+                                  onPressed: () => Navigator.pop(context),
+                                  icon: const Icon(Icons.close),
+                                ),
+                              ),
+                              Expanded(
+                                child: ListView.builder(
+                                  itemCount: chapters.length,
+                                  itemBuilder: (context, index) {
+                                    final chapter = chapters[index];
+                                    return ListTile(
+                                      key: ValueKey('audio-chapter-$index'),
+                                      selected: index == current,
+                                      title: Text(
+                                        chapter.title.trim().isEmpty
+                                            ? l10n.chapterNumber(index + 1)
+                                            : chapter.title,
+                                      ),
+                                      subtitle: Text(audioTime(chapter.start)),
+                                      onTap: () =>
+                                          Navigator.pop(context, chapter),
+                                    );
+                                  },
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      );
+                      if (chapter == null || !context.mounted) return;
+                      final controller = ref.read(audioControllerProvider);
+                      if (controller.state.track?.id == track.id &&
+                          controller.state.track?.revision == track.revision) {
+                        await controller.seek(chapter.start);
+                      }
+                    },
+              icon: const Icon(Icons.list),
+              label: Text(
+                current < 0
+                    ? l10n.tableOfContents
+                    : '${l10n.tableOfContents} · ${chapters[current].title.trim().isEmpty ? l10n.chapterNumber(current + 1) : chapters[current].title}',
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+              ),
+            );
+          },
+        );
   }
 }

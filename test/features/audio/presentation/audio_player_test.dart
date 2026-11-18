@@ -2,6 +2,7 @@ import 'package:fbooks/app/providers.dart';
 import 'package:fbooks/application/audio/audio_controller.dart';
 import 'package:fbooks/application/audio/local_audio_importer.dart';
 import 'package:fbooks/domain/audio/audio_playback.dart';
+import 'package:fbooks/domain/audio/audio_chapter.dart';
 import 'package:fbooks/features/audio/presentation/audio_player.dart';
 import 'package:fbooks/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
@@ -20,6 +21,21 @@ class _Picker implements LocalAudioPicker {
   }
 }
 
+class _Chapters implements AudioChapterReader {
+  bool fail = false;
+  @override
+  Future<List<AudioChapter>> read(Uri file) async {
+    if (fail) throw const FormatException('Invalid chapter table');
+    return const [
+      AudioChapter(title: '开篇', start: Duration.zero),
+      AudioChapter(
+        title: 'Chapter two · 较长的多语言章节标题用于窄屏换行检查',
+        start: Duration(seconds: 12),
+      ),
+    ];
+  }
+}
+
 void main() {
   for (final width in [390.0, 800.0, 1280.0]) {
     testWidgets('audio controls, seek and picker retry fit width $width', (
@@ -30,7 +46,8 @@ void main() {
       addTearDown(tester.view.resetPhysicalSize);
       addTearDown(tester.view.resetDevicePixelRatio);
       final tracks = MemoryAudioTracks()
-        ..items['first'] = testAudioTrack('first');
+        ..items['first'] = testAudioTrack('first')
+        ..items['second'] = testAudioTrack('second');
       final controller = AudioController(
         engine: TestAudioEngine(),
         tracks: tracks,
@@ -40,12 +57,14 @@ void main() {
         media: TestAudioMedia(),
       );
       final picker = _Picker();
+      final chapters = _Chapters()..fail = true;
       final container = ProviderContainer(
         overrides: [
           audioControllerProvider.overrideWithValue(controller),
           audioPlaybackProvider.overrideWith((ref) => controller.changes),
           audioTrackRepositoryProvider.overrideWithValue(tracks),
           audioPickerProvider.overrideWithValue(picker),
+          audioChapterReaderProvider.overrideWithValue(chapters),
         ],
       );
       addTearDown(container.dispose);
@@ -83,6 +102,39 @@ void main() {
       await tester.pumpAndSettle();
       expect(controller.state.position, const Duration(seconds: 4));
       expect(find.text('0:00:04 / 0:00:30'), findsOneWidget);
+      // 损坏目录保留音频控制，重试后章节跳转沿用现有时钟且继续播放。
+      expect(find.byKey(const Key('audio-chapters-retry')), findsOneWidget);
+      chapters.fail = false;
+      await tester.ensureVisible(find.byKey(const Key('audio-chapters-retry')));
+      await tester.tap(find.byKey(const Key('audio-chapters-retry')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('audio-chapters')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const ValueKey('audio-chapter-1')));
+      await tester.pumpAndSettle();
+      expect(controller.state.position, const Duration(seconds: 12));
+      expect(controller.state.status, AudioPlaybackStatus.playing);
+      expect(tracks.items['first']!.position, const Duration(seconds: 12));
+      // 暂停状态选择章节不隐式播放。
+      final pauseForChapter = controller.pause();
+      await tester.pumpAndSettle();
+      await pauseForChapter;
+      await tester.tap(find.byKey(const Key('audio-chapters')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const ValueKey('audio-chapter-0')));
+      await tester.pumpAndSettle();
+      expect(controller.state.position, Duration.zero);
+      expect(controller.state.status, AudioPlaybackStatus.paused);
+      // 目录面板打开后切换音轨，旧面板结果不得跳转新音轨。
+      await tester.tap(find.byKey(const Key('audio-chapters')));
+      await tester.pumpAndSettle();
+      final switching = controller.select('second');
+      await tester.pumpAndSettle();
+      await switching;
+      await tester.tap(find.byKey(const ValueKey('audio-chapter-1')));
+      await tester.pumpAndSettle();
+      expect(controller.state.track!.id, 'second');
+      expect(controller.state.position, Duration.zero);
       expect(tester.takeException(), isNull);
       final paused = controller.pause();
       await tester.pumpAndSettle();

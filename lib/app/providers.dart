@@ -24,6 +24,8 @@ import 'package:fbooks/data/audio/just_audio_engine.dart';
 import 'package:fbooks/data/audio/file_picker_audio_picker.dart';
 import 'package:fbooks/data/audio/shared_preferences_audio_selection.dart';
 import 'package:fbooks/domain/audio/audio_playback.dart';
+import 'package:fbooks/domain/audio/audio_chapter.dart';
+import 'package:fbooks/data/audio/mp4_audio_chapter_reader.dart';
 import 'package:fbooks/domain/reading/reader_hardware_keys.dart';
 import 'package:fbooks/data/reader/platform_reader_hardware_keys.dart';
 import 'package:fbooks/application/speech/speech_controller.dart';
@@ -1006,6 +1008,13 @@ final audioTrackRepositoryProvider = Provider<AudioTrackRepository>(
 final audioFileInspectorProvider = Provider<AudioFileInspector>(
   (ref) => JustAudioFileInspector(),
 );
+final audioChapterReaderProvider = Provider<AudioChapterReader>(
+  (ref) => Mp4AudioChapterReader(),
+);
+final audioChaptersProvider = FutureProvider.autoDispose
+    .family<List<AudioChapter>, ({Uri file, String revision})>(
+      (ref, key) => ref.watch(audioChapterReaderProvider).read(key.file),
+    );
 final audioPickerProvider = Provider<LocalAudioPicker>(
   (ref) => FilePickerAudioPicker(),
 );
