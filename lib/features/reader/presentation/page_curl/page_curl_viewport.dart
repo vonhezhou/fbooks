@@ -219,9 +219,12 @@ class _PageCurlViewportState extends State<PageCurlViewport>
     if (_loading) return;
     final reserved = MediaQuery.systemGestureInsetsOf(context);
     final globalX = details.globalPosition.dx;
+    // 系统边缘属于整个 Flutter 视图，双书窗格会覆写局部 MediaQuery.size。
+    final view = View.of(context);
+    final viewWidth = view.physicalSize.width / view.devicePixelRatio;
     if (_release == null &&
-        (globalX < reserved.left ||
-            globalX > MediaQuery.sizeOf(context).width - reserved.right)) {
+        (reserved.left > 0 && globalX < reserved.left ||
+            reserved.right > 0 && globalX > viewWidth - reserved.right)) {
       _dragging = false;
       return;
     }

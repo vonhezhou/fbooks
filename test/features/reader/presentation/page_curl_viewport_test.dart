@@ -379,9 +379,51 @@ void main() {
     },
   );
 
+  for (final rawDrag in [false, true]) {
+    testWidgets('offset reader reserves window edges with rawDrag=$rawDrag', (
+      tester,
+    ) async {
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = const Size(800, 700);
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      final turns = <int>[];
+      await tester.pumpWidget(
+        _offsetViewport(turns.add, rawDrag: rawDrag, reservedEdges: 24),
+      );
+      await tester.dragFrom(const Offset(789, 300), const Offset(-280, 0));
+      await tester.pumpAndSettle();
+      expect(turns, isEmpty);
+      await tester.dragFrom(const Offset(750, 300), const Offset(-260, 0));
+      await tester.pumpAndSettle();
+      expect(turns, [1]);
+      await tester.dragFrom(const Offset(410, 300), const Offset(270, 0));
+      await tester.pumpAndSettle();
+      expect(turns, [1, -1]);
+    });
+  }
+
+  testWidgets('offset reader accepts drags without system gesture insets', (
+    tester,
+  ) async {
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = const Size(800, 700);
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    final turns = <int>[];
+    await tester.pumpWidget(_offsetViewport(turns.add));
+    await tester.dragFrom(const Offset(750, 300), const Offset(-260, 0));
+    await tester.pumpAndSettle();
+    expect(turns, [1]);
+  });
+
   testWidgets(
     'reserves Android system back edges and keeps interior page drags',
     (tester) async {
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = const Size(390, 700);
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
       final turns = <int>[];
       await tester.pumpWidget(_app(onTurn: turns.add, reservedEdges: 24));
       await tester.dragFrom(const Offset(389, 300), const Offset(-280, 10));
@@ -429,6 +471,39 @@ Widget _app({
           prepareTurn: prepare ?? (_) async => pages(),
           onTurn: onTurn,
           child: child ?? const ColoredBox(color: Colors.white),
+        ),
+      ),
+    ),
+  ),
+);
+
+Widget _offsetViewport(
+  ValueChanged<int> onTurn, {
+  bool rawDrag = false,
+  double reservedEdges = 0,
+}) => MaterialApp(
+  home: Align(
+    alignment: Alignment.topLeft,
+    child: Padding(
+      padding: const EdgeInsets.only(left: 400),
+      child: SizedBox(
+        width: 390,
+        height: 700,
+        child: MediaQuery(
+          data: MediaQueryData(
+            size: const Size(390, 700),
+            systemGestureInsets: EdgeInsets.symmetric(
+              horizontal: reservedEdges,
+            ),
+          ),
+          child: PageCurlViewport(
+            revision: 0,
+            rawDrag: rawDrag,
+            paperColor: Colors.white,
+            prepareTurn: (_) async => pages(),
+            onTurn: onTurn,
+            child: const ColoredBox(color: Colors.white),
+          ),
         ),
       ),
     ),

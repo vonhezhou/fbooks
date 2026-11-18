@@ -505,6 +505,9 @@ complete.
   also inject foreground lifecycle state. Auto-scroll activity and manual
   pause are covered by a repeatable widget regression beyond five minutes.
   On 2026-11-13, analysis and all 816 tests passed; macOS Release built.
+- [x] 2026-11-18 Android API 36 模拟器通过手动暂停后实际翻页不恢复、一分钟
+  可配置闲置边界与实际输入恢复、真实退到系统桌面后的暂停及返回后继续。闲置
+  使用受控单调时钟，前后台采用真实系统生命周期。关闭并新进程启动后累计时长保留。
 - [ ] Android/iOS physical-device lifecycle and touch acceptance remain pending.
 
 ## Parallel reading
@@ -521,6 +524,11 @@ complete.
   TXT/EPUB、漫画/PDF、双漫画、双 PDF 三尺寸，焦点计时、手动暂停、独立设置、
   SQLite 失败恢复、关闭一侧与新进程恢复。驱动注入 UI 回调、生命周期、单调帧
   调度与时间偏移。
+- [x] 2026-11-18 Android 平板尺寸模拟器通过仅活动侧计时、焦点转移、手动暂停
+  保留和窄屏双书切换。修复右侧仿真翻页误判系统边缘：全局坐标使用整个 Flutter
+  视图宽度判断，不使用被窗格覆写的 `MediaQuery.size`。三项新增回归先复现失败，
+  修复后通过；实际右侧拖动联动两书至规范位置 646，关闭一侧和新进程均保留位置。
+  Android Debug 构建、静态分析和全量 1247 项测试通过。真机边缘手势与帧耗时保留。
 - [ ] Android/iOS 真机触摸与生命周期验收待补。
 
 ## Next: shared reflowable reading core
