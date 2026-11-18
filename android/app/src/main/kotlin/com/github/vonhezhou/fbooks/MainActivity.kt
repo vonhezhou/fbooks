@@ -10,6 +10,8 @@ import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
 
 class MainActivity : AudioServiceActivity() {
+    private var documentFolders: DocumentFolderBridge? = null
+    private var documentFolderChannel: MethodChannel? = null
     private var volumeChannel: MethodChannel? = null
     private var volumeKeysEnabled = false
     private var volumeSession = 0
@@ -52,6 +54,10 @@ class MainActivity : AudioServiceActivity() {
 
     override fun cleanUpFlutterEngine(flutterEngine: FlutterEngine) {
         resetVolumeKeys()
+        documentFolderChannel?.setMethodCallHandler(null)
+        documentFolderChannel = null
+        documentFolders?.close()
+        documentFolders = null
         flutterEngine.removeEngineLifecycleListener(readerEngineListener)
         volumeChannel?.setMethodCallHandler(null)
         volumeChannel = null
@@ -66,6 +72,10 @@ class MainActivity : AudioServiceActivity() {
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
         flutterEngine.addEngineLifecycleListener(readerEngineListener)
+        documentFolders = DocumentFolderBridge(this)
+        documentFolderChannel = MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "fbooks/document_folder").apply {
+            setMethodCallHandler(documentFolders)
+        }
         volumeChannel = MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "fbooks/reader_hardware_keys").apply {
             setMethodCallHandler { call, result ->
                 if (call.method == "setVolumeKeys") {
@@ -82,6 +92,12 @@ class MainActivity : AudioServiceActivity() {
             }
         }
         ShareInbox.get(this).attach(MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "fbooks/system_file_open"))
+    }
+
+    @Suppress("DEPRECATION")
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        if (documentFolders?.onActivityResult(requestCode, resultCode, data) == true) return
+        super.onActivityResult(requestCode, resultCode, data)
     }
 
     override fun onNewIntent(intent: Intent) {

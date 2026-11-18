@@ -31,6 +31,7 @@ Future<String> createLocalDocumentBundle({
   required String rootPath,
   required String entryPath,
   required String temporaryPath,
+  Future<Uint8List?> Function(String relative)? readResource,
 }) async {
   final root = await Directory(rootPath).resolveSymbolicLinks();
   final entry = await File(entryPath).resolveSymbolicLinks();
@@ -53,6 +54,21 @@ Future<String> createLocalDocumentBundle({
     );
     if (copied.contains(relative)) return target.readAsBytes();
     try {
+      // 授权目录提供方与本地文件共用引用解析，不枚举或复制无关资源。
+      if (readResource != null) {
+        if (path.posix.isAbsolute(relative) ||
+            path.posix.normalize(relative) != relative ||
+            relative.startsWith('../') ||
+            relative.contains('\\')) {
+          return null;
+        }
+        final bytes = await readResource(relative);
+        if (bytes == null) return null;
+        await target.parent.create(recursive: true);
+        await target.writeAsBytes(bytes);
+        copied.add(relative);
+        return bytes;
+      }
       final source = await File(
         path.join(root, path.fromUri(Uri(path: relative))),
       ).resolveSymbolicLinks();
