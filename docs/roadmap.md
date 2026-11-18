@@ -554,7 +554,11 @@ complete.
   canonical-range following and actual blue highlighting passed. A new process
   restored range [723, 783) paused and resumed explicitly. Locked-screen system
   pause/resume passed with both system lock and paused lifecycle verified.
-- [ ] Physical headset/call interruptions, iOS, extended power-saving conditions
+- [x] 2026-11-18 River's iPhone 12 / iOS 27.2 Debug acceptance covered native
+  speech completion/cancellation, background passage advancement, canonical-range
+  following/highlighting and media-handler callbacks. A new process restored
+  range [121, 181) paused and explicitly resumed it.
+- [ ] Physical headset/call interruptions, extended power-saving conditions
   and Windows/Linux runtime acceptance remain pending. macOS media callbacks used
   plugin-channel injection. On 2026-11-18 the user chose to continue automation
   and lowered physical headset insertion/removal and real-call acceptance to
@@ -591,7 +595,11 @@ complete.
   timing, locked-screen controls, automatic track advancement and queue completion.
   New-process recovery restored 7489 ms paused at 1.25× and resumed to 10959 ms.
   Test files were bundled in an isolated host and imported through the normal use cases.
-- [ ] Physical headset/call interruptions, extended power-saving conditions, iOS
+- [x] 2026-11-18 iOS physical-device acceptance covered actual MP3/M4A/M4B,
+  seek/rate, automatic track advancement, background timing and media-handler
+  callbacks. New-process recovery restored the second track at 16477 ms paused,
+  1.25×, then explicitly resumed playback.
+- [ ] Physical headset/call interruptions, extended power-saving conditions
   and Windows/Linux runtime acceptance remain pending. File selection was injected
   through the picker port during native acceptance. Standalone audio-library
   and Audiobookshelf acceptance are recorded below.
@@ -618,7 +626,10 @@ complete.
   new-process paused clock/rate recovery passed on 2026-11-17, sharing the local
   audio acceptance above. Locked-screen VM disconnection was handled with native
   media-session sampling and app-written checkpoints, followed by foreground resume.
-- [ ] iOS, physical headset/call interruptions, extended power-saving conditions
+- [x] 2026-11-18 River's iPhone 12 passed standalone three-format playback,
+  actual background timing and paused new-process clock/rate recovery, sharing
+  the local audio acceptance above.
+- [ ] Physical headset/call interruptions, extended power-saving conditions
   and Windows/Linux runtime acceptance remain pending.
   Native file selection used the replaceable picker boundary. M4B embedded chapter
   navigation remains separate.
@@ -676,7 +687,15 @@ complete.
   retained one active media owner. A new process restored cue 1 at 27729 ms,
   1.25× with follow disabled, then resumed. Locked-screen system pause/resume
   passed using app-written checkpoints and verified lock/lifecycle state.
-- [ ] iOS, physical headset/call interruptions, extended power-saving conditions
+- [x] 2026-11-18 River's iPhone 12 passed native M4A clipping, automatic cues,
+  previous/next, seek/rate, follow on/off and visible range [4790, 4870).
+  Actual UIKit background state and Dart paused lifecycle accompanied progressing
+  clocks in all three engines, with one active owner across hand-offs. A new
+  process restored cue 1 at 27729 ms paused, 1.25×, follow disabled, then resumed
+  and rebuilt the canonical range. The isolated Debug host used injected picker
+  paths, UI/controller callbacks and the audio_service method channel; actual
+  Control Center/lock-screen buttons and long-duration power saving were not tested.
+- [ ] Physical headset/call interruptions, extended power-saving conditions
   and Windows/Linux runtime acceptance remain pending. Narration uses supported
   text/audio par structures. Standalone audio and Audiobookshelf are recorded above.
 
