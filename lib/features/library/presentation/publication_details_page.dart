@@ -1,3 +1,4 @@
+import 'package:fbooks/features/library/presentation/publication_file_menu.dart';
 import 'package:fbooks/features/library/presentation/publication_metadata_editor.dart';
 import 'package:fbooks/domain/publication/publication_metadata.dart';
 import 'package:fbooks/features/audio/presentation/audio_player.dart';
@@ -75,6 +76,7 @@ class _PublicationDetailsPageState
       appBar: fbooksAppBar(
         title: Text(AppLocalizations.of(context).publicationDetails),
         actions: [
+          PublicationFileMenu(publication: publication),
           IconButton(
             key: const Key('publication-edit-metadata'),
             tooltip: AppLocalizations.of(context).metadataEdit,
@@ -203,6 +205,13 @@ class _PublicationDetailsContent extends StatelessWidget {
           value: publication.publishedAt == null
               ? AppLocalizations.of(context).notAvailable
               : publicationDateText(publication.publishedAt!),
+        ),
+        _DetailRow(
+          label: AppLocalizations.of(context).publicationFileLocation,
+          value: publicationFileOwnershipLabel(
+            publication,
+            AppLocalizations.of(context),
+          ),
         ),
         _DetailRow(
           label: AppLocalizations.of(context).formatLabel,

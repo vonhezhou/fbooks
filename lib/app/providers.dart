@@ -1,3 +1,6 @@
+import 'package:fbooks/application/library/publication_file_actions.dart';
+import 'package:fbooks/data/library/local_publication_file_exporter.dart';
+import 'package:fbooks/data/library/platform_publication_file_actions.dart';
 import 'package:fbooks/domain/publication/publication_metadata_repository.dart';
 import 'package:fbooks/data/persistence/drift_publication_metadata_repository.dart';
 import 'package:fbooks/data/import/android_document_folder_picker.dart';
@@ -179,6 +182,20 @@ final publicationMetadataRepositoryProvider =
       (ref) =>
           DriftPublicationMetadataRepository(ref.watch(localDatabaseProvider)),
     );
+
+final publicationFileExporterProvider = Provider<PublicationFileExporter>(
+  (ref) => LocalPublicationFileExporter(),
+);
+final publicationFilePlatformProvider = Provider<PublicationFilePlatform>(
+  (ref) => PlatformPublicationFileActions(),
+);
+final publicationFileActionsProvider = Provider<PublicationFileActions>(
+  (ref) => PublicationFileActions(
+    publications: ref.watch(publicationRepositoryProvider),
+    tracks: ref.watch(audioTrackRepositoryProvider),
+    exporter: ref.watch(publicationFileExporterProvider),
+  ),
+);
 
 final librarySourceRepositoryProvider = Provider<LibrarySourceRepository>(
   (ref) => DriftLibrarySourceRepository(ref.watch(localDatabaseProvider)),

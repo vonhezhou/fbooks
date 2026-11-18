@@ -2046,4 +2046,43 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get metadataOverrideHint => '编辑后的字段会保留，不被书源刷新覆盖。点击字段旁的恢复按钮可重新跟随来源。';
+
+  @override
+  String get publicationShareFile => '分享书籍文件';
+
+  @override
+  String get publicationShareMetadata => '分享书籍信息';
+
+  @override
+  String get publicationSaveFile => '导出书籍副本';
+
+  @override
+  String get publicationSaveMetadata => '导出书籍信息';
+
+  @override
+  String get publicationReveal => '在文件管理器中显示';
+
+  @override
+  String get publicationFileMenu => '书籍文件操作';
+
+  @override
+  String get publicationFileBusy => '正在准备文件…';
+
+  @override
+  String get publicationFileFailed => '文件操作失败，请检查本地文件是否可用后重试。';
+
+  @override
+  String get publicationCopySaved => '副本已导出。';
+
+  @override
+  String get publicationFileLocation => '本地文件';
+
+  @override
+  String get publicationManagedFile => '应用托管文件';
+
+  @override
+  String get publicationOriginalFile => '原始本地文件';
+
+  @override
+  String get publicationNoLocalFile => '本机暂无文件';
 }

@@ -13,6 +13,19 @@ class MainFlutterWindow: NSWindow {
     RegisterGeneratedPlugins(registry: flutterViewController)
     SystemFileOpenBridge.shared.attach(flutterViewController.engine.binaryMessenger)
 
+    let files = FlutterMethodChannel(name: "fbooks/file_actions", binaryMessenger: flutterViewController.engine.binaryMessenger)
+    files.setMethodCallHandler { call, result in
+      guard call.method == "reveal" else { result(FlutterMethodNotImplemented); return }
+      guard let value = call.arguments as? String, let url = URL(string: value), url.isFileURL,
+        (url.host == nil || url.host == "" || url.host == "localhost"),
+        let attributes = try? FileManager.default.attributesOfItem(atPath: url.path),
+        attributes[.type] as? FileAttributeType == .typeRegular else {
+        result(FlutterError(code: "missing_file", message: "A local file is required", details: nil)); return
+      }
+      NSWorkspace.shared.activateFileViewerSelecting([url])
+      result(nil)
+    }
+
     let credentials = FlutterMethodChannel(
       name: "fbooks/credentials", binaryMessenger: flutterViewController.engine.binaryMessenger)
     credentials.setMethodCallHandler(Self.handleCredentialCall)

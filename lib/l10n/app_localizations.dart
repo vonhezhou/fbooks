@@ -3901,6 +3901,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your edits are kept when source metadata is refreshed. Use the reset icon to follow the source again.'**
   String get metadataOverrideHint;
+
+  /// No description provided for @publicationShareFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Share book file'**
+  String get publicationShareFile;
+
+  /// No description provided for @publicationShareMetadata.
+  ///
+  /// In en, this message translates to:
+  /// **'Share book information'**
+  String get publicationShareMetadata;
+
+  /// No description provided for @publicationSaveFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Export book copy'**
+  String get publicationSaveFile;
+
+  /// No description provided for @publicationSaveMetadata.
+  ///
+  /// In en, this message translates to:
+  /// **'Export book information'**
+  String get publicationSaveMetadata;
+
+  /// No description provided for @publicationReveal.
+  ///
+  /// In en, this message translates to:
+  /// **'Show in file manager'**
+  String get publicationReveal;
+
+  /// No description provided for @publicationFileMenu.
+  ///
+  /// In en, this message translates to:
+  /// **'Book file actions'**
+  String get publicationFileMenu;
+
+  /// No description provided for @publicationFileBusy.
+  ///
+  /// In en, this message translates to:
+  /// **'Preparing file…'**
+  String get publicationFileBusy;
+
+  /// No description provided for @publicationFileFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to complete the file action. Check that the local file is available, then retry.'**
+  String get publicationFileFailed;
+
+  /// No description provided for @publicationCopySaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy exported.'**
+  String get publicationCopySaved;
+
+  /// No description provided for @publicationFileLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Local file'**
+  String get publicationFileLocation;
+
+  /// No description provided for @publicationManagedFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Managed by Fbooks'**
+  String get publicationManagedFile;
+
+  /// No description provided for @publicationOriginalFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Original local file'**
+  String get publicationOriginalFile;
+
+  /// No description provided for @publicationNoLocalFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Not available locally'**
+  String get publicationNoLocalFile;
 }
 
 class _AppLocalizationsDelegate

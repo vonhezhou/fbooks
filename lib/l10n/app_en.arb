@@ -928,5 +928,18 @@
   "metadataConflict": "This book was edited elsewhere. Reopen the editor to load the latest changes.",
   "metadataMissing": "This book is no longer in the library.",
   "sortRating": "Rating",
-  "metadataOverrideHint": "Your edits are kept when source metadata is refreshed. Use the reset icon to follow the source again."
+  "metadataOverrideHint": "Your edits are kept when source metadata is refreshed. Use the reset icon to follow the source again.",
+  "publicationShareFile": "Share book file",
+  "publicationShareMetadata": "Share book information",
+  "publicationSaveFile": "Export book copy",
+  "publicationSaveMetadata": "Export book information",
+  "publicationReveal": "Show in file manager",
+  "publicationFileMenu": "Book file actions",
+  "publicationFileBusy": "Preparing file…",
+  "publicationFileFailed": "Unable to complete the file action. Check that the local file is available, then retry.",
+  "publicationCopySaved": "Copy exported.",
+  "publicationFileLocation": "Local file",
+  "publicationManagedFile": "Managed by Fbooks",
+  "publicationOriginalFile": "Original local file",
+  "publicationNoLocalFile": "Not available locally"
 }

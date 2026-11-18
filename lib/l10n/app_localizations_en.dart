@@ -2139,4 +2139,44 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get metadataOverrideHint =>
       'Your edits are kept when source metadata is refreshed. Use the reset icon to follow the source again.';
+
+  @override
+  String get publicationShareFile => 'Share book file';
+
+  @override
+  String get publicationShareMetadata => 'Share book information';
+
+  @override
+  String get publicationSaveFile => 'Export book copy';
+
+  @override
+  String get publicationSaveMetadata => 'Export book information';
+
+  @override
+  String get publicationReveal => 'Show in file manager';
+
+  @override
+  String get publicationFileMenu => 'Book file actions';
+
+  @override
+  String get publicationFileBusy => 'Preparing file…';
+
+  @override
+  String get publicationFileFailed =>
+      'Unable to complete the file action. Check that the local file is available, then retry.';
+
+  @override
+  String get publicationCopySaved => 'Copy exported.';
+
+  @override
+  String get publicationFileLocation => 'Local file';
+
+  @override
+  String get publicationManagedFile => 'Managed by Fbooks';
+
+  @override
+  String get publicationOriginalFile => 'Original local file';
+
+  @override
+  String get publicationNoLocalFile => 'Not available locally';
 }

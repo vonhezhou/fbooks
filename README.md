@@ -47,6 +47,8 @@ This repository is a clean implementation with a working first reading slice:
   edits across source refreshes and backups, and sort the library by rating;
 - search within reflowable publications and PDF text, save bookmarks in supported
   formats, and highlight or annotate stable text passages.
+- share book copies and effective metadata, export portable document/audio ZIPs,
+  and reveal resolved local files in the desktop file manager;
 - use Sources to import local files and manage named OPDS catalogs, including browsing,
   editing credentials, testing connections, and removing unused catalogs.
 - search the library, searchable OPDS catalogs, and Mansou comic/novel sources.

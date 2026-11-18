@@ -202,6 +202,17 @@ Future<HtmlFlowBook> openLocalDocumentBundle(
       isMarkdown: false,
     );
   }
+  final bundle = decodeLocalDocumentBundle(bytes, isMarkdown: isMarkdown);
+  return _book(
+    bundle.files,
+    bundle.documents,
+    bundle.styles,
+    isMarkdown: isMarkdown,
+  );
+}
+
+({Map<String, Uint8List> files, List<String> documents, List<String> styles})
+decodeLocalDocumentBundle(Uint8List bytes, {required bool isMarkdown}) {
   final archive = ZipDecoder().decodeBytes(bytes, verify: true);
   try {
     final seen = <String>{};
@@ -251,7 +262,7 @@ Future<HtmlFlowBook> openLocalDocumentBundle(
         )) {
       throw const FormatException('Invalid document bundle manifest');
     }
-    return _book(files, documents, styles, isMarkdown: isMarkdown);
+    return (files: files, documents: documents, styles: styles);
   } finally {
     archive.clear();
   }

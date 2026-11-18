@@ -53,6 +53,39 @@ presentation -> application -> domain <- data / infrastructure
   来源刷新与逐字段恢复、实际 ZIP 往返及新进程恢复。系统窗口复用正式无标题栏
   初始化，交互采用正式 UI 回调与受控帧调度；移动原生窗口与软键盘专项未运行。
 
+## 书籍文件分享、导出与定位
+
+- `PublicationFileActions` 每次读取最新书籍与有声书音轨快照；可替换的
+  `PublicationFileExporter` 与 `PublicationFilePlatform` 分别负责副本准备和平台交接，
+  经 Provider 装配。详情页文件菜单显示原始本地/应用托管/本机暂无文件的归属。
+- `LocalPublicationFileExporter` 仅使用阅读资产；有声书按仓储播放顺序使用全部
+  音轨。缺失主文件或任一待分享音轨明确失败，不回退到 importedSource、封面、
+  URL 或配对的附加音频。Finder 定位实际阅读资产，有声书选择首轨，不指向临时导出物。
+- 普通文件使用有效书名与格式扩展名创建副本；多轨以 001、002 等顺序编号打 ZIP。
+  Markdown/HTML 托管包复用 `decodeLocalDocumentBundle` 的版本、路径、链接和资源
+  校验，将 content 下的引用资源按原相对路径导出为普通 ZIP，解压后可选择入口
+  重新文件夹导入。普通 Markdown/HTML 保留原字节。原文件始终不改写或移动。
+- 元数据 JSON v1 只包含有效标题、作者、简介、日期、标签、出版社、语言、标识符、
+  丛书/序号、评分与格式；不包含来源记录、内部路径、凭据、阅读记录或原值覆盖模型。
+  文件分享与书库备份用途不同，当前分享 JSON 和多轨 ZIP 不提供自动恢复书库入口。
+- 分享使用 share_plus，并传入实际控件锚点供 iPad 使用。取消删除自有临时副本；
+  选中目标、未知结果或通道异常可能仍有接收方读取，保留该次快照。后续导出仅清理
+  自有缓存目录内带创建标记、超过七天且不在活动集合中的请求目录。释放幂等，准备
+  失败和页面提前退出清理；不把未知结果显示成发送成功。
+- 桌面导出选择目标目录，流式写入唯一的 .part 文件并完成重命名；取消、失败及
+  重试不覆盖旧文件。移动端通过系统分享选择保存目标，不将 Android SAF 树 URI
+  当文件系统目录使用。Linux 不提供 share_plus 不支持的文件分享，保留导出。
+- macOS `fbooks/file_actions.reveal` 仅接受存在的本地普通文件，通过
+  `NSWorkspace.activateFileViewerSelecting` 选中实际资产。Windows 使用 Explorer
+  参数数组，Linux 使用 FileManager1.ShowItems；无 shell 插值，URI 中逗号转义，
+  避免 DBus 数组拆分。非零结果和缺失文件显示失败，保留书库状态。
+- 2026-11-18 macOS 隔离正式根组件、原生无标题栏与三尺寸明暗检查通过。真实
+  NSOpenPanel 取消、系统分享弹层取消和原生 Finder 请求调用通过；成功导出使用
+  注入的专用目录，实际普通文件、有效 JSON 及含章节/图片/CSS/字体的 ZIP 核对通过。
+  目录确认和 Finder 最终选中未自动验证；Android/iOS 接收目标、Windows/Linux
+  原生运行待补。1276 项自动测试覆盖交接参数、失败清理、过期缓存、异步页面退出、
+  原文件保护、音轨顺序和既有文档阅读，不涉及向外部分享目标发送内容。
+
 ## iOS 沙盒目录迁移
 
 - iOS 更新安装可能改变 `Containers/Data/Application/<UUID>`。数据库保存的文件
