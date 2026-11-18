@@ -358,6 +358,13 @@ complete.
   this bounded EPUB rendering profile. Analysis and all 1230 tests passed.
   On 2026-11-18 the user prioritized remaining cross-platform acceptance and
   moved advanced fonts and further SVG/MathML compatibility to low priority.
+  iPhone 17 / iOS 26.5 simulator and River's physical iPhone 12 / iOS 27.2
+  acceptance then covered actual packaged list/background images, decode
+  fallback, Flutter touch long-press annotations and dark/22pt reflow. A new
+  physical-device process after another installation/container move restored
+  canonical offsets 1146/1232 with both annotations resolved. UI checks required
+  the actual resumed lifecycle. The isolated host injected picker paths and
+  callbacks; system panels and the share extension were not covered here.
 
 ## Local backup and restore
 
