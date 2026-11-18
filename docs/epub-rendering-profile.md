@@ -61,8 +61,9 @@ Widget 渲染；它尚未把所有输入物化为独立的“清洗后文档”�
 
 - JavaScript、事件属性、表单、`iframe`、`object`、`embed`、`canvas`、
   音频、视频和远程资源。
-- 超出下述 SVG 与 MathML 配置的内容、交互式媒体、固定版式、EPUB 的脚本化导航和 SMIL 媒体
-  覆盖。
+- 超出下述 SVG 与 MathML 配置的内容、交互式媒体、固定版式和 EPUB 的脚本化导航。
+- EPUB SMIL 的受控文本/音频配对通过独立书内配音能力提供，时间轴和正文范围见
+  [书内配音契约](flow-reading-core.md#epub-media-overlays-正文映射)。
 - 条件媒体查询、分页规则、多栏、动画、变换、绝对/固定定位、浮动、
   Flex/Grid 和依赖伪元素生成内容的排版。CSS 背景图与列表图片已解析包内
   引用，Flutter HTML 当前继续降级其图像呈现。

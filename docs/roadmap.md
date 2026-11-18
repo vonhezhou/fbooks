@@ -156,9 +156,8 @@ Fbooks is a local-first reader for comics and ebooks.
 - Local files and OPDS are equal library sources.
 - A format must not be offered for import or OPDS download until it can be
   opened by a reader.
-- AI and TTS are intentionally deferred. Their future integrations must use
-  extracted content and a stable `ReadingLocator` rather than presentation
-  state.
+- System TTS uses extracted content and stable `ReadingLocator` identities.
+  Contextual AI remains deferred and will use the same content and location contracts.
 
 ## Current state
 
@@ -501,9 +500,16 @@ complete.
   left window controls, 40 books and the existing PDF were checked.
   Analysis and all 1049 tests passed. macOS Release, Android Debug and unsigned
   iOS Debug builds passed.
-- [ ] Physical Android/iOS lock-screen, headset, call and long-background
-  acceptance remains pending. macOS media callbacks used plugin-channel
-  injection. Windows/Linux runtime acceptance remains pending.
+- [x] 2026-11-18 Android physical-device acceptance used the installed Xiaomi
+  speech engine and its reported offline voices. Native utterance completion and
+  cancellation, background passage advancement, system media play/pause/next,
+  canonical-range following and actual blue highlighting passed. A new process
+  restored range [723, 783) paused and resumed explicitly. Locked-screen system
+  pause/resume passed with both system lock and paused lifecycle verified.
+- [ ] Physical headset/call interruptions, iOS, extended power-saving conditions
+  and Windows/Linux runtime acceptance remain pending. macOS media callbacks used
+  plugin-channel injection. On 2026-11-18 the user chose to continue automation
+  while retaining physical headset/call checks for later cooperation.
 
 ### Audiobooks and synchronized reading evaluation
 
@@ -615,9 +621,15 @@ complete.
   were removed, retaining range [4790, 4870). The library retained 46 books and
   both PDFs. Analysis, all 1165 tests, macOS Release, Android Debug and unsigned
   iOS Debug builds passed.
-- [ ] Mobile physical-device and Windows/Linux runtime acceptance remain pending.
-  Narration uses supported text/audio par structures. Standalone audio-library
-  import and Audiobookshelf integration continue separately.
+- [x] 2026-11-18 Android physical-device acceptance covered actual clipped M4A,
+  system previous/next cues, seek/rate, automatic cue advancement, follow on/off
+  and visible highlighting of range [4790, 4870). TTS, local audio and narration
+  retained one active media owner. A new process restored cue 1 at 27729 ms,
+  1.25× with follow disabled, then resumed. Locked-screen system pause/resume
+  passed using app-written checkpoints and verified lock/lifecycle state.
+- [ ] iOS, physical headset/call interruptions, extended power-saving conditions
+  and Windows/Linux runtime acceptance remain pending. Narration uses supported
+  text/audio par structures. Standalone audio and Audiobookshelf are recorded above.
 
 ### Wi-Fi book transfer
 

@@ -180,3 +180,32 @@ Audiobookshelf 使用本地契约服务与 ADB USB 端口转发。手机实际�
 `/tmp/fbooks-abs-device-result.json` 与 `/tmp/fbooks-abs-device-offline-result.json`。
 物理耳机插拔、真实来电、长时间省电限制、iOS 及 Windows/Linux 继续单独验收。
 本轮只更新验收记录，仓库业务代码沿用现有实现。
+
+## Android 朗读与配音自动验收
+
+2026-11-18 按用户选择继续自动化验收。复用独立宿主、独立数据库、正式 `FbooksApp`
+与 Provider 装配。手机系统语音引擎为 `com.xiaomi.mibrain.speech`，应用取得四个系统
+报告为离线可用的语音。实际完成和取消回调、暂停恢复、后台段落推进，以及 Android
+系统媒体播放/暂停/下一段均通过。通过手机实际点击打开 TXT 后，规范范围 [723, 783)
+与正文蓝色高亮、自动跟随对应。
+
+EPUB 样本包含两个 20 秒 M4A 配音片段，实际完成裁剪播放、系统前后片段、片段内
+seek、倍速和自动推进。第 2 片段映射规范范围 [4790, 4870)，手机实际视口与蓝色
+高亮对应；关闭跟随保留原视口，重新开启时正确定位。朗读、音频文件和书内配音交接
+的采样均保持单一运行引擎。
+
+新进程 PID 10681 恢复朗读范围 [723, 783) 暂停，以及配音第 2 片段 27729 ms、
+1.25×、关闭跟随的状态。两者均可显式续播，配音推进至 28438 ms。
+最终锁屏轮次同时检查 `dumpsys window policy` 的实际锁定/休眠状态和应用 `paused`
+生命周期，采用系统媒体键与应用内落盘记录验证两种媒体的暂停、恢复与进度推进。
+配音在锁屏恢复后从 22148 ms 推进到 26528 ms，两种媒体最终均暂停。
+
+首次熄屏指令后的采样仍处于前台，修正验收同步条件后重新执行并通过系统锁定断言。
+每轮先清理本轮结果文件，避免读取上一轮数据。验收代码、生成样本与结果保留在仓库外，
+主要结果为 `/tmp/fbooks-android-media-cold-result.json`、`/tmp/fbooks-android-media-lock-result.json`，
+以及 `/tmp/fbooks-android-media-*.jsonl`。朗读/配音截图分别为
+`/tmp/fbooks-android-speech-follow.png` 与 `/tmp/fbooks-android-overlay-highlight.png`。
+
+隔离 Android Debug 包构建通过。本轮完成真机验证和文档更新，物理耳机、真实来电、
+iOS、其他桌面系统及长时省电限制保留后续验收。现有媒体会话采样和应用落盘方式可复用，
+无需新增技能。
