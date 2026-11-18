@@ -368,7 +368,15 @@ complete.
   pointer masking. See the [official changelog](https://pub.dev/packages/objective_c/changelog).
   Analysis, all 1230 tests and macOS existing-library/preferences/annotations
   smoke acceptance passed. Full iOS recovery then exposed stored absolute paths
-  after sandbox relocation; that separate data-lifecycle issue remains under repair.
+  after sandbox relocation; the database now atomically rebases verified owned
+  references before any library/backup access, keeping schema 13. Missing targets,
+  existing originals, external paths and symlinks remain untouched. Audio clocks,
+  source hints, annotations and metadata dates are preserved. Failure/retry and
+  backup-cleanup regression tests passed. A subsequent simulator update changed
+  the container again; a new process recovered both canonical offsets 1222/1335,
+  dark appearance, 22pt and valid touch-created annotations. Physical-device
+  acceptance is tracked separately. Analysis and all 1235 tests passed; database
+  code generation was rerun without schema/generated changes.
 
 - [x] Versioned ZIP v1 covers library tables, permitted settings, fonts
   and covers, with optional local book files. Validate checksums, references

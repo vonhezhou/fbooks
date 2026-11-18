@@ -1,5 +1,10 @@
+import 'dart:io';
+
 import 'package:drift/drift.dart';
 import 'package:drift_flutter/drift_flutter.dart';
+import 'package:fbooks/data/storage/ios_managed_asset_relocation.dart';
+import 'package:path/path.dart' as path;
+import 'package:path_provider/path_provider.dart';
 
 part 'local_database.g.dart';
 
@@ -174,9 +179,20 @@ class StoredReadingStatisticsStates extends Table {
   ],
 )
 class LocalDatabase extends _$LocalDatabase {
-  LocalDatabase() : super(driftDatabase(name: 'fbooks'));
+  LocalDatabase()
+    : _relocationRoot = Platform.isIOS ? _iosManagedRoot : null,
+      super(driftDatabase(name: 'fbooks'));
 
-  LocalDatabase.forTesting(super.executor);
+  LocalDatabase.forTesting(
+    super.executor, {
+    this._relocationRoot,
+  });
+
+  final Future<Directory> Function()? _relocationRoot;
+
+  static Future<Directory> _iosManagedRoot() async => Directory(
+    path.join((await getApplicationSupportDirectory()).path, 'fbooks'),
+  );
 
   @override
   int get schemaVersion => 13;
@@ -248,6 +264,10 @@ class LocalDatabase extends _$LocalDatabase {
     },
     beforeOpen: (details) async {
       await customStatement('PRAGMA foreign_keys = ON');
+      final root = _relocationRoot;
+      if (root != null) {
+        await relocateIosManagedAssets(this, await root());
+      }
     },
   );
 }

@@ -30,6 +30,21 @@ presentation -> application -> domain <- data / infrastructure
   version changes; an unimplemented migration fails loudly instead of risking
   the user's library data.
 
+## iOS 沙盒目录迁移
+
+- iOS 更新安装可能改变 `Containers/Data/Application/<UUID>`。数据库保存的文件
+  URI 在容器整体移动后需要重新绑定，否则文件仍在新沙盒中，阅读器却报告缺失。
+- `LocalDatabase` 在 iOS 的 `beforeOpen` 中执行托管引用事务迁移，先于书库读取与
+  备份恢复清理；schema 保持 13，不改表结构。测试与独立验收库通过
+  `relocationRoot` 注入实际托管根目录，其他平台默认不运行此迁移。
+- 仅匹配旧 iOS 沙盒 `Library/Application Support/fbooks/library` 与
+  `backup-restores` 下的引用。旧位置已缺失、新位置存在普通文件且实际路径仍在
+  当前托管根目录内时，迁移可读/托管资产、书籍封面和书单封面。符号链接、外部
+  目录、远程 URI、缺失目标及仍存在的原文件均保持原记录，不复制或删除文件。
+- 音轨通过原 `assetId` 读取新位置，轨道身份、修订、播放时钟与倍速不变；进度、
+  书签、批注、元数据时间及导入来源提示不改写。事务失败整体回滚，下次打开可重试。
+  备份恢复的自有 `localFile` 副本也在清理前更新引用，避免被误认为无人引用的文件。
+
 ## 阅读进度与漫画修订恢复
 
 - 漫画、文字与 PDF 继续使用各自的 `ReadingLocator`。本地 CBZ 额外保存页面
