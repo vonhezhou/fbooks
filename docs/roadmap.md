@@ -658,8 +658,12 @@ complete.
   then played offline to 26419 ms. Checks called production use cases and wrote
   their results inside the isolated app, while the earlier player checks used UI
   callbacks and real Android media keys.
-- [ ] Real Audiobookshelf server and iOS physical-device acceptance remain
-  pending. Search returns up to 100 matches per library. Playback sessions,
+- [x] 2026-11-18 River's iPhone 12 used the local contract server over the
+  actual LAN. Secure-token configuration, authenticated browsing/search,
+  three-track downloads and playback passed. With the server stopped, new
+  process 2211 restored 20939 ms paused at 1.5× and played offline to 23943 ms.
+  The isolated host called production use cases; no real ABS server was available.
+- [ ] Real Audiobookshelf server acceptance remains pending. Search returns up to 100 matches per library. Playback sessions,
   ebookFile pairing and server progress synchronization remain later extensions.
   跨设备同步继续按用户决定延期。
 
@@ -716,8 +720,17 @@ complete.
   background interruption after 512 KiB and a durable failed-batch cold restart.
   Analysis and all 1072 tests passed. macOS Release, Android Debug and unsigned
   iOS Debug builds were verified.
-- [ ] iOS network permission, Windows/Linux runtime, AP isolation and full-disk
-  acceptance remain pending. Receiver services were stopped after acceptance.
+- [x] 2026-11-18 River's iPhone 12 accepted actual computer-browser uploads
+  over the LAN: wrong-code rejection, two TXT files, one EPUB and duplicate
+  content passed. All three readers returned the expected source text. Switching
+  to system Settings after receiving 512 KiB stopped the receiver during the
+  actual paused lifecycle; foreground return did not restart it. A new process
+  retained all three texts and no active receiver/pending batch. The existing
+  network authorization state worked; a fresh permission prompt was not tested.
+- [ ] Fresh iOS permission grant/denial, Windows/Linux runtime, AP isolation and
+  full-disk acceptance remain pending. Receiver services were stopped after
+  acceptance. On 2026-11-18 the user confirmed no Windows/Linux environment;
+  native runtime checks remain pending an available machine or VM.
 
 ### Contextual AI questions
 
