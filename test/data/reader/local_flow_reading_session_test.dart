@@ -175,7 +175,7 @@ void main() {
     },
   );
 
-  test('opens a local text file as one chapter', () async {
+  test('managed TXT uses publication title and retains its canonical range after file renaming', () async {
     final directory = await Directory.systemTemp.createTemp(
       'fbooks-text-test-',
     );
@@ -187,8 +187,22 @@ void main() {
       _publication(id: 'text', file: file, format: PublicationFormat.text),
     );
 
-    expect(session.document.chapters.single.title, 'notes');
+    addTearDown(session.close);
+    expect(session.document.chapters.single.title, 'text');
     expect(session.document.chapters.single.text, 'A plain-text chapter.');
+    final range = FlowTextIndex(await session.loadChapter(0)).range(2, 8);
+    final managed = await file.rename(
+      '${directory.path}/be2da5df-5e07-4f3c-a72f-247bdc6ae34a.txt',
+    );
+    final reopened = await LocalFlowReadingSessionFactory().open(
+      _publication(id: 'text', file: managed, format: PublicationFormat.text),
+    );
+    addTearDown(reopened.close);
+    expect(reopened.document.chapters.single.title, 'text');
+    expect(
+      FlowTextIndex(await reopened.loadChapter(0)).validate(range),
+      TextRangeStatus.resolved,
+    );
   });
 
   test('EPUB3 NAV chapters use the shared reflowable reading path', () async {

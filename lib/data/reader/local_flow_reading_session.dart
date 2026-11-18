@@ -90,7 +90,7 @@ class LocalFlowReadingSessionFactory implements FlowReadingSessionFactory {
             FlowChapter(
               index: 0,
               sourceKey: 'text:body',
-              title: path.basenameWithoutExtension(filePath),
+              title: publication.title,
               text: await file.readAsString(),
             ),
           ],
