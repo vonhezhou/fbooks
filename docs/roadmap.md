@@ -12,6 +12,11 @@ for the 2026-11-11 Readest comparison, follow-up tasks, dependencies, and
 acceptance criteria. Its P1–P3 ordering guides feature expansion after the
 active basic-reading milestone.
 
+2026-11-18 验收优先级调整：用户将第三方云盘提供方与长期省电策略验收降为
+低优先级，保持未完成且不阻塞当前交付。此调整覆盖下文系统分享、云盘资源目录、
+系统朗读、本地有声书与 EPUB 配音中的对应待验项；其他未延期专项继续按清单推进，
+既有延期项保持原安排。
+
 - [x] 未加密 MOBI/KF7/KF8 导入、修复、OPDS、受控语义块阅读及稳定范围定位。
   复用搜索、书签、批注、单书偏好、计时、双书和备份。2026-11-13 七份公开
   样本解析与全部目录校验通过，macOS 三份样本的三尺寸、图片字体、搜索重排、
