@@ -1,3 +1,4 @@
+import 'package:fbooks/data/import/ios_document_folder_picker.dart';
 import 'package:fbooks/application/audiobookshelf/audiobookshelf_client.dart';
 import 'package:fbooks/application/audiobookshelf/audiobookshelf_source_manager.dart';
 import 'package:fbooks/data/audiobookshelf/http_audiobookshelf_client.dart';
@@ -474,7 +475,9 @@ final localPublicationPickerProvider = Provider<LocalPublicationPicker>((ref) {
 });
 
 final localDocumentFolderPickerProvider = Provider<LocalDocumentFolderPicker>(
-  (ref) => FilePickerDocumentFolderPicker(),
+  (ref) => Platform.isIOS
+      ? IosDocumentFolderPicker()
+      : FilePickerDocumentFolderPicker(),
 );
 final localPublicationAssetWriterProvider =
     Provider<LocalPublicationAssetWriter>(

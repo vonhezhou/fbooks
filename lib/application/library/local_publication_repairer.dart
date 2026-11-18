@@ -44,6 +44,20 @@ class LocalPublicationRepairer {
     required PublicationId publicationId,
     required LocalPublicationCandidate replacement,
   }) async {
+    try {
+      return await _repair(
+        publicationId: publicationId,
+        replacement: replacement,
+      );
+    } finally {
+      await replacement.access?.release();
+    }
+  }
+
+  Future<Publication> _repair({
+    required PublicationId publicationId,
+    required LocalPublicationCandidate replacement,
+  }) async {
     if (replacement.sourceLocation?.userInfo.isNotEmpty == true) {
       throw const FormatException(
         'Store credentials separately from the source URL',

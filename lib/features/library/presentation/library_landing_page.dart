@@ -453,7 +453,13 @@ class _LibraryLandingPageState extends ConsumerState<LibraryLandingPage> {
         } else {
           candidates = await ref.read(localPublicationPickerProvider).pick();
         }
-        if (candidates.isEmpty || !mounted) return null;
+        if (!mounted) {
+          for (final candidate in candidates) {
+            await candidate.access?.release();
+          }
+          return null;
+        }
+        if (candidates.isEmpty) return null;
         return ref
             .read(localPublicationImporterProvider)
             .importCandidates(candidates);

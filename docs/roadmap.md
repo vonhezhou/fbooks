@@ -735,6 +735,18 @@ complete.
   and Windows/Linux runtime acceptance remain pending. Narration uses supported
   text/audio par structures. Standalone audio and Audiobookshelf are recorded above.
 
+### iOS document-folder acceptance
+
+- [x] 2026-11-18 River iPhone 12 / iOS 27.2 系统目录与入口选择验收发现插件会将
+  入口复制到临时目录，导致目录边界校验拒绝。iOS 改用原位系统选择器，并在导入、
+  重复、修复和失败/取消后释放访问权；其他平台保留原选择器。
+- [x] XCUITest 从真实系统面板导入 Markdown 和 HTML，包含关联章节、图片及 HTML
+  CSS。删除发送端专用样本目录后，新进程保留七本隔离书籍且正文可读；从设备取回
+  的两个实际托管包包含引用资源并排除无关文件。连续两次取消目录选择后仍可重试，
+  书库保持不变。Profile 签名构建、静态分析及全量 1244 项测试通过。
+- [ ] 第三方文件提供方、入口面板交互取消及移动端文件修复的系统面板专项仍待验收；
+  失败释放和修复流程已有自动回归。Windows/Linux 保留待环境验收。
+
 ### Wi-Fi book transfer
 
 - [x] Manual IPv4 listener with an ephemeral port and an eight-digit session

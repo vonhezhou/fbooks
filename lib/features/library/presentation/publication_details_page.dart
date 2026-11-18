@@ -302,7 +302,11 @@ Future<void> repairLocalPublication(
         : await ref
               .read(localPublicationPickerProvider)
               .pickReplacement(publication.format);
-    if (!context.mounted || replacement == null) return;
+    if (replacement == null) return;
+    if (!context.mounted) {
+      await replacement.access?.release();
+      return;
+    }
     await ref
         .read(localPublicationRepairerProvider)
         .repair(publicationId: publication.id, replacement: replacement);

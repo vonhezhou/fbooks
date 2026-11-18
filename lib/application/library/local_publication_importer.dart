@@ -20,14 +20,36 @@ class LocalPublicationCandidate {
     required this.location,
     this.resourceRoot,
     this.sourceLocation,
+    this.access,
   });
 
   final String fileName;
   final Uri location;
   final Uri? resourceRoot;
+  final LocalPublicationAccess? access;
 
   // 从临时副本导入时持久化原始来源，读取文件仍使用 location。
   final Uri? sourceLocation;
+}
+
+// 文件选择器持有的临时访问权不持久化；多层调用可以安全地重复释放。
+class LocalPublicationAccess {
+  LocalPublicationAccess(this._release);
+
+  final Future<void> Function() _release;
+  Future<void>? _released;
+
+  Future<void> release() => _released ??= _finish();
+
+  Future<void> _finish() async {
+    try {
+      await _release();
+    } catch (error) {
+      _logger.warning(
+        'Selected file access cleanup failed: ${error.runtimeType}.',
+      );
+    }
+  }
 }
 
 abstract interface class LocalPublicationAssetWriter {
@@ -88,6 +110,18 @@ class LocalPublicationImporter {
   final Uuid _uuid;
 
   Future<LocalPublicationImportResult> importCandidates(
+    List<LocalPublicationCandidate> candidates,
+  ) async {
+    try {
+      return await _importCandidates(candidates);
+    } finally {
+      for (final candidate in candidates) {
+        await candidate.access?.release();
+      }
+    }
+  }
+
+  Future<LocalPublicationImportResult> _importCandidates(
     List<LocalPublicationCandidate> candidates,
   ) async {
     _logger.info('Local import started: candidates=${candidates.length}.');

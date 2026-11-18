@@ -1,5 +1,6 @@
 import Flutter
 import UIKit
+import UniformTypeIdentifiers
 
 @main
 @objc class AppDelegate: FlutterAppDelegate, FlutterImplicitEngineDelegate {
@@ -25,6 +26,7 @@ import UIKit
   func didInitializeImplicitFlutterEngine(_ engineBridge: FlutterImplicitEngineBridge) {
     GeneratedPluginRegistrant.register(with: engineBridge.pluginRegistry)
     SystemFileOpenBridge.shared.attach(engineBridge.applicationRegistrar.messenger())
+    DocumentFolderBridge.shared.attach(engineBridge.applicationRegistrar.messenger())
   }
 }
 
@@ -106,5 +108,117 @@ final class SystemFileOpenBridge {
     access[id] = files.filter { $0.startAccessingSecurityScopedResource() }
     pending.append(["id": id, "urls": files.map { $0.standardizedFileURL.absoluteString }])
     channel?.invokeMethod("filesAvailable", arguments: nil)
+  }
+}
+
+// 目录与入口均使用原位打开，访问权持有到 Dart 完成托管复制。
+final class DocumentFolderBridge: NSObject, UIDocumentPickerDelegate, UIAdaptivePresentationControllerDelegate {
+  static let shared = DocumentFolderBridge()
+  private var channel: FlutterMethodChannel?
+  private var result: FlutterResult?
+  private var root: URL?
+  private var fixedEntry: URL?
+  private var extensions = [String]()
+  private var currentAccess = [URL]()
+  private var leases = [String: [URL]]()
+
+  func attach(_ messenger: FlutterBinaryMessenger) {
+    let channel = FlutterMethodChannel(name: "fbooks/document_folder", binaryMessenger: messenger)
+    self.channel = channel
+    channel.setMethodCallHandler { [weak self] call, reply in
+      guard let self = self else { return }
+      switch call.method {
+      case "release":
+        if let token = call.arguments as? String {
+          for url in self.leases.removeValue(forKey: token) ?? [] { url.stopAccessingSecurityScopedResource() }
+        }
+        reply(nil)
+      case "pick":
+        guard self.result == nil else {
+          reply(FlutterError(code: "folder_busy", message: "A folder selection is already active", details: nil))
+          return
+        }
+        let args = call.arguments as? [String: Any] ?? [:]
+        self.extensions = args["extensions"] as? [String] ?? []
+        self.fixedEntry = (args["entry"] as? String).flatMap(URL.init(string:))
+        self.root = (args["directory"] as? String).flatMap(URL.init(string:))
+        self.result = reply
+        if let root = self.root {
+          self.acquire(root)
+          self.chooseEntry()
+        } else {
+          self.present(types: [.folder], directory: nil)
+        }
+      default: reply(FlutterMethodNotImplemented)
+      }
+    }
+  }
+
+  private func acquire(_ url: URL) {
+    if url.startAccessingSecurityScopedResource() { currentAccess.append(url) }
+  }
+
+  private func present(types: [UTType], directory: URL?) {
+    guard let scene = UIApplication.shared.connectedScenes.compactMap({ $0 as? UIWindowScene })
+      .first(where: { $0.activationState == .foregroundActive }),
+      var controller = scene.windows.first(where: { $0.isKeyWindow })?.rootViewController else {
+      finish(error: "No active window is available")
+      return
+    }
+    while let presented = controller.presentedViewController { controller = presented }
+    let picker = UIDocumentPickerViewController(forOpeningContentTypes: types, asCopy: false)
+    picker.allowsMultipleSelection = false
+    picker.directoryURL = directory
+    picker.delegate = self
+    picker.presentationController?.delegate = self
+    controller.present(picker, animated: true) { picker.presentationController?.delegate = self }
+  }
+
+  private func chooseEntry() {
+    if let entry = fixedEntry { complete(entry); return }
+    let types = extensions.compactMap { UTType(filenameExtension: $0) }
+    present(types: types.isEmpty ? [.data] : types, directory: root)
+  }
+
+  func documentPicker(_ controller: UIDocumentPickerViewController, didPickDocumentsAt urls: [URL]) {
+    guard result != nil else { return }
+    guard let selected = urls.first, selected.isFileURL else { finish(error: "A local document is required"); return }
+    acquire(selected)
+    if root == nil {
+      root = selected
+      controller.dismiss(animated: true) { self.chooseEntry() }
+    } else {
+      complete(selected)
+    }
+  }
+
+  private func complete(_ entry: URL) {
+    guard let root = root, entry.isFileURL, root.isFileURL else {
+      finish(error: "A local directory and entry are required"); return
+    }
+    let base = root.resolvingSymlinksInPath().standardizedFileURL.path
+    let file = entry.resolvingSymlinksInPath().standardizedFileURL.path
+    guard file.hasPrefix(base + "/"), extensions.contains(entry.pathExtension.lowercased()) else {
+      finish(error: "Choose an entry document within the selected directory"); return
+    }
+    let token = UUID().uuidString
+    leases[token] = currentAccess
+    currentAccess = []
+    let callback = result
+    result = nil; self.root = nil; fixedEntry = nil
+    callback?(["token": token, "directory": root.absoluteString, "entry": entry.absoluteString])
+  }
+
+  func documentPickerWasCancelled(_ controller: UIDocumentPickerViewController) { finish() }
+  func presentationControllerDidDismiss(_ presentationController: UIPresentationController) { finish() }
+
+  private func finish(error: String? = nil) {
+    for url in currentAccess { url.stopAccessingSecurityScopedResource() }
+    currentAccess = []
+    let callback = result
+    result = nil; root = nil; fixedEntry = nil
+    if let error = error {
+      callback?(FlutterError(code: "document_folder", message: error, details: nil))
+    } else { callback?(nil) }
   }
 }

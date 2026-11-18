@@ -101,6 +101,63 @@ void main() {
       .singleWhere((asset) => asset.kind == PublicationAssetKind.managedFile)
       .location;
 
+  test(
+    'folder access ends after import, duplicate detection and failed repair',
+    () async {
+      var releases = 0;
+      LocalPublicationCandidate scoped() => LocalPublicationCandidate(
+        fileName: candidate.fileName,
+        location: candidate.location,
+        resourceRoot: candidate.resourceRoot,
+        access: LocalPublicationAccess(() async {
+          releases++;
+        }),
+      );
+      final result = await importer.importCandidates([scoped()]);
+      expect(releases, 1);
+      expect(
+        (await importer.importCandidates([scoped()])).duplicates,
+        hasLength(1),
+      );
+      expect(releases, 2);
+      final repairer = LocalPublicationRepairer(
+        repository,
+        store,
+        comicArchiveFileNameEncodingRepository: _Encoding(),
+        assetWriter: writer,
+      );
+      await expectLater(
+        repairer.repair(publicationId: 'missing', replacement: scoped()),
+        throwsStateError,
+      );
+      expect(releases, 3);
+      await repairer.repair(
+        publicationId: result.imported.single.id,
+        replacement: scoped(),
+      );
+      expect(releases, 4);
+    },
+  );
+
+  test('failed import releases every acquired candidate including unprocessed entries', () async {
+    var releases = 0;
+    LocalPublicationCandidate scoped() => LocalPublicationCandidate(
+      fileName: candidate.fileName,
+      location: candidate.location,
+      resourceRoot: candidate.resourceRoot,
+      access: LocalPublicationAccess(() async {
+        releases++;
+      }),
+    );
+    store.fail = true;
+    await expectLater(
+      importer.importCandidates([scoped(), scoped()]),
+      throwsA(isA<FileSystemException>()),
+    );
+    expect(releases, 2);
+    expect(await repository.listPublications(), isEmpty);
+  });
+
   test('normal import, deduplication, source removal and backup preserve a readable document bundle', () async {
     final result = await importer.importCandidates([candidate]);
     final book = result.imported.single;

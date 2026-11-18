@@ -44,6 +44,7 @@ class DesktopPublicationDropImporter implements LocalPublicationDropImporter {
       if (scoped && !await _startAccess(bookmark)) {
         throw const FileSystemException('Unable to access dropped item');
       }
+      LocalPublicationCandidate? selected;
       try {
         final location = drop.location;
         if (location.scheme != 'file') {
@@ -66,6 +67,7 @@ class DesktopPublicationDropImporter implements LocalPublicationDropImporter {
             format: format,
             entry: drop.fromShare ? null : location,
           );
+          selected = candidate;
           if (drop.fromShare && candidate != null) {
             // 分享复制改变了入口路径，重新选择原资源目录及入口并核对内容。
             final shared = await sha256
@@ -87,12 +89,14 @@ class DesktopPublicationDropImporter implements LocalPublicationDropImporter {
             sourceLocation: drop.sourceLocation,
           );
         }
+        selected = candidate;
         if (candidate == null) continue;
         final result = await importer.importCandidates([candidate]);
         imported.addAll(result.imported);
         duplicates.addAll(result.duplicates);
         unsupported.addAll(result.unsupported);
       } finally {
+        await selected?.access?.release();
         if (scoped) {
           try {
             await _stopAccess(bookmark);
