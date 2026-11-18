@@ -356,8 +356,19 @@ complete.
   The original 50 books and both PDFs were retained. Semantic HTML/Markdown block
   backgrounds, multilayer/gradient and fixed-background behavior remain outside
   this bounded EPUB rendering profile. Analysis and all 1230 tests passed.
+  On 2026-11-18 the user prioritized remaining cross-platform acceptance and
+  moved advanced fonts and further SVG/MathML compatibility to low priority.
 
 ## Local backup and restore
+
+- 2026-11-18 Apple runtime acceptance isolated an `objective_c 9.6.3` Debug
+  validity-check failure while reading existing preferences on the arm64 iOS
+  simulator. A reader-free probe reproduced the failure. Updating only the
+  transitive lock to 9.6.4 fixed the probe; upstream corrects simulator class
+  pointer masking. See the [official changelog](https://pub.dev/packages/objective_c/changelog).
+  Analysis, all 1230 tests and macOS existing-library/preferences/annotations
+  smoke acceptance passed. Full iOS recovery then exposed stored absolute paths
+  after sandbox relocation; that separate data-lifecycle issue remains under repair.
 
 - [x] Versioned ZIP v1 covers library tables, permitted settings, fonts
   and covers, with optional local book files. Validate checksums, references
