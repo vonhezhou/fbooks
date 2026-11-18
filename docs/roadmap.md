@@ -124,14 +124,14 @@ active basic-reading milestone.
   EPUB 阅读、搜索及链接位置保持一致。静态分析、全量 970 项测试与 macOS Release
   构建通过。macOS 原生三类入口的图形、真实选文批注、搜索、三尺寸及 ZIP 恢复通过，
   删除源样本和关闭 HTTP 服务后，新进程恢复三本书的 SVG 与原文本锚点。
-  配置与失败边界见[呈现配置 v7](epub-rendering-profile.md#svg-图形)，移动真机待验收。
+  配置与失败边界见[呈现配置 v8](epub-rendering-profile.md#svg-图形)，移动真机待验收。
 - [x] 受控 Presentation MathML 覆盖 EPUB、托管文档及网页剪藏，公式使用离线字体，
   行内/独立公式与表格矩阵共用组件。公式内部暂不参与普通选文、搜索和稳定范围，
   周围正文保持映射，未知结构显示失败提示。实际鼠标选文覆盖 Flutter 两种段落
   偏移表示，规范正文与引文继续要求唯一对应。静态分析、全量 986 项测试和 macOS
   Release 构建通过。macOS EPUB/HTML 的三尺寸、真实高亮、搜索、字号重排、ZIP
   恢复和删除源样本后的冷启动通过，两书均恢复到锚点 1388，移动真机待验收。
-  范围与预算见[呈现配置 v7](epub-rendering-profile.md#mathml-公式)。
+  范围与预算见[呈现配置 v8](epub-rendering-profile.md#mathml-公式)。
 - [x] 横排 RTL 读取 EPUB 原始页序声明，按单书显式设置、书内声明、全局默认解析，
   保留缺省/default 回退。双页位置、卷曲/横滑贴图、左右键和边缘点击采用相同
   方向，逻辑页码继续递增，明确段落方向保留混排。macOS 三尺寸、方向设置、
@@ -331,9 +331,19 @@ complete.
   renderer can apply them. Keep unsupported CSS explicit rather than silently
   claiming browser-level fidelity.
   2026-11-13 已实现包内导入图、相对 URL、TTF/OTF 族名映射与变体注册；多章共用
-  字体字节，默认继承出版物，显式用户字体优先。范围与降级见呈现配置 v7。
+  字体字节，默认继承出版物，显式用户字体优先。范围与降级见呈现配置 v8。
   静态分析、全量 735 项测试及 macOS Debug/Release 构建通过，原生实际字体、
   选词批注、三尺寸、重开及进程重启验收通过。移动端真机验收待补。
+
+- [x] 2026-11-18 packaged CSS list images support inside/outside placement, nested
+  lists and RTL indentation. Raster markers stay at 1em before and after decode,
+  with ordinary-marker fallback and no network access. Decoration stays outside
+  canonical text and selection. macOS acceptance verified actual packaged images,
+  a resolved selection annotation and stable positions through three window sizes.
+  Background images, advanced fonts and further SVG/MathML remain backlog work.
+  HTML list start/value numbering is not yet supported by the HTML renderer.
+  Analysis and all 1211 tests passed. Reopening retained canonical offset 1516;
+  the acceptance library retained its original 50 books and both PDFs.
 
 ## Local backup and restore
 
@@ -509,7 +519,8 @@ complete.
 - [ ] Physical headset/call interruptions, iOS, extended power-saving conditions
   and Windows/Linux runtime acceptance remain pending. macOS media callbacks used
   plugin-channel injection. On 2026-11-18 the user chose to continue automation
-  while retaining physical headset/call checks for later cooperation.
+  and lowered physical headset insertion/removal and real-call acceptance to
+  low priority. Continue other backlog work before those cooperative checks.
 
 ### Audiobooks and synchronized reading evaluation
 

@@ -7,6 +7,29 @@ import 'package:flutter_test/flutter_test.dart';
 import '../../support/minimal_font_fixture.dart';
 
 void main() {
+  test(
+    'list image resolves a packaged WebP relative to its stylesheet',
+    () async {
+      final document = html.parse(
+        '<link rel="stylesheet" href="styles/list.css"><ol><li>正文</li></ol>',
+      );
+      final reads = <String>[];
+      await EpubStyleResolver(
+        readCss: (_) async => 'ol{list-style-image:url(../images/marker.webp)}',
+        readResource: (path) async {
+          reads.add(path);
+          return (bytes: Uint8List.fromList([1, 2]), mimeType: 'image/webp');
+        },
+      ).resolve(document, 'OPS/chapter.xhtml');
+      expect(reads, ['OPS/images/marker.webp']);
+      expect(
+        document.querySelector('style')!.text,
+        contains('data:image/webp;base64,AQI='),
+      );
+      expect(document.body!.text, '正文');
+    },
+  );
+
   test('malformed optional CSS preserves readable body content', () async {
     for (final source in [
       'p { color:',

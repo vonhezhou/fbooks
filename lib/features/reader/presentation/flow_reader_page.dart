@@ -58,6 +58,7 @@ import 'package:fbooks/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_html/flutter_html.dart';
 import 'package:flutter_html_table/flutter_html_table.dart';
+import 'package:fbooks/features/reader/presentation/reader_html_list_image.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 class FlowReaderPage extends ConsumerWidget {
@@ -1706,6 +1707,7 @@ class _FlowChapterRendererState extends State<FlowChapterRenderer> {
                 widget.preferences,
               ),
               extensions: [
+                const ReaderHtmlListImageExtension(),
                 TagExtension.inline(
                   tagsToExtend: const {flowFormulaTag},
                   builder: (formula) => WidgetSpan(

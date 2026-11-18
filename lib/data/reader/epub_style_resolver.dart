@@ -209,6 +209,7 @@ class EpubStyleResolver {
               'image/png',
               'image/jpeg',
               'image/gif',
+              'image/webp',
               'image/bmp',
             }.contains(resource.mimeType.toLowerCase())) {
           invalid.add(declaration);
