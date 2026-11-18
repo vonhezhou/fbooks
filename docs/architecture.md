@@ -86,6 +86,22 @@ presentation -> application -> domain <- data / infrastructure
   原生运行待补。1276 项自动测试覆盖交接参数、失败清理、过期缓存、异步页面退出、
   原文件保护、音轨顺序和既有文档阅读，不涉及向外部分享目标发送内容。
 
+## 图片文件夹快照导入
+
+- `LocalImageFolderPicker` 经 Provider 注入；书库先选择文档或图片文件夹，选择与导入
+  共用互斥状态。桌面通过目录选择，Android 使用 SAF tree 的 list/read 授权通道，
+  iOS 使用原位目录和 security-scoped 访问权；快照完成后释放，不持久依赖原目录。
+- `ImageFolderPicker` 递归复制漫画已支持的图片，忽略隐藏项、`__MACOSX` 和符号链接，
+  保留相对路径，复用 `ComicPageIndex` 自然页序。独立临时目录中的快照在 isolate
+  打成 CBZ，沿用普通漫画导入、阅读与备份；原目录不改写，取消、失败及完成清理临时包。
+- 文件相对名称、长度与 SHA-256 清单生成 `fbooks-image-folder://sha256/…` 身份，
+  忽略目录枚举顺序与文件时间。普通 importer 保存额外 importedSource 身份资产；
+  重复快照保留已有 ID 和进度，主文件修复移除旧快照身份。无需新表，schema 仍为 14。
+- Android/iOS 隔离模拟器通过真实目录选择、触摸翻页、重复、取消及删除来源后的
+  新进程阅读。macOS 三尺寸明暗、真实 ZIP 恢复及冷启动通过，成功目录由测试注入；
+  真机、第三方目录提供方、Windows/Linux 原生运行待补。自动回归覆盖空目录、恶意
+  路径、读取失败、数据库失败、授权释放、临时包清理、备份与修复身份替换。
+
 ## iOS 沙盒目录迁移
 
 - iOS 更新安装可能改变 `Containers/Data/Application/<UUID>`。数据库保存的文件

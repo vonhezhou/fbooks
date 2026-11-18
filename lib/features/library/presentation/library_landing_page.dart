@@ -149,9 +149,7 @@ class _LibraryLandingPageState extends ConsumerState<LibraryLandingPage> {
                 onBrowseOpds: _showOpdsCatalogs,
                 onImport: _isImporting ? null : _importLocalPublications,
                 onImportUrl: _isImporting ? null : _importUrl,
-                onImportFolder: _isImporting
-                    ? null
-                    : () => _importLocalPublications(documentFolder: true),
+                onImportFolder: _isImporting ? null : _chooseFolderImport,
               )
             : libraryBody,
       _AppSection.search => const SearchPage(),
@@ -166,7 +164,7 @@ class _LibraryLandingPageState extends ConsumerState<LibraryLandingPage> {
       _AppSection.sources => SourcesPage(
         isImporting: _isImporting,
         onImport: _importLocalPublications,
-        onImportFolder: () => _importLocalPublications(documentFolder: true),
+        onImportFolder: _chooseFolderImport,
         onImportUrl: _importUrl,
         onLocalLibrary: () => setState(() {
           _section = _AppSection.library;
@@ -416,10 +414,8 @@ class _LibraryLandingPageState extends ConsumerState<LibraryLandingPage> {
       icon: const Icon(Icons.link_outlined),
     ),
     IconButton(
-      tooltip: AppLocalizations.of(context).importDocumentFolder,
-      onPressed: _isImporting
-          ? null
-          : () => _importLocalPublications(documentFolder: true),
+      tooltip: AppLocalizations.of(context).importFolder,
+      onPressed: _isImporting ? null : _chooseFolderImport,
       icon: const Icon(Icons.drive_folder_upload_outlined),
     ),
     IconButton(
@@ -442,28 +438,71 @@ class _LibraryLandingPageState extends ConsumerState<LibraryLandingPage> {
     _AppSection.settings => AppLocalizations.of(context).settings,
   };
 
-  Future<void> _importLocalPublications({bool documentFolder = false}) =>
-      _runImport(() async {
-        final List<LocalPublicationCandidate> candidates;
-        if (documentFolder) {
-          final candidate = await ref
-              .read(localDocumentFolderPickerProvider)
-              .pick();
-          candidates = candidate == null ? [] : [candidate];
-        } else {
-          candidates = await ref.read(localPublicationPickerProvider).pick();
-        }
-        if (!mounted) {
-          for (final candidate in candidates) {
-            await candidate.access?.release();
-          }
-          return null;
-        }
-        if (candidates.isEmpty) return null;
-        return ref
-            .read(localPublicationImporterProvider)
-            .importCandidates(candidates);
-      });
+  Future<void> _chooseFolderImport() async {
+    if (_isImporting) return;
+    setState(() => _isImporting = true);
+    final l10n = AppLocalizations.of(context);
+    bool? images;
+    try {
+      images = await showDialog<bool>(
+        context: context,
+        builder: (context) => FbooksDialog(
+          title: Text(l10n.importFolder),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              ListTile(
+                leading: const Icon(Icons.description_outlined),
+                title: Text(l10n.importDocumentFolder),
+                onTap: () => Navigator.pop(context, false),
+              ),
+              ListTile(
+                leading: const Icon(Icons.photo_library_outlined),
+                title: Text(l10n.importImageFolder),
+                subtitle: Text(l10n.imageFolderDescription),
+                onTap: () => Navigator.pop(context, true),
+              ),
+            ],
+          ),
+        ),
+      );
+    } finally {
+      if (mounted) setState(() => _isImporting = false);
+    }
+    if (images == null || !mounted) return;
+    await _importLocalPublications(
+      documentFolder: !images,
+      imageFolder: images,
+    );
+  }
+
+  Future<void> _importLocalPublications({
+    bool documentFolder = false,
+    bool imageFolder = false,
+  }) => _runImport(() async {
+    final List<LocalPublicationCandidate> candidates;
+    if (imageFolder) {
+      final candidate = await ref.read(localImageFolderPickerProvider).pick();
+      candidates = candidate == null ? [] : [candidate];
+    } else if (documentFolder) {
+      final candidate = await ref
+          .read(localDocumentFolderPickerProvider)
+          .pick();
+      candidates = candidate == null ? [] : [candidate];
+    } else {
+      candidates = await ref.read(localPublicationPickerProvider).pick();
+    }
+    if (!mounted) {
+      for (final candidate in candidates) {
+        await candidate.access?.release();
+      }
+      return null;
+    }
+    if (candidates.isEmpty) return null;
+    return ref
+        .read(localPublicationImporterProvider)
+        .importCandidates(candidates);
+  });
 
   Future<void> _importUrl() => _runImport(() => showUrlImportDialog(context));
 
@@ -1015,7 +1054,7 @@ class _DesktopHeader extends StatelessWidget {
             icon: const Icon(Icons.add),
           ),
           IconButton(
-            tooltip: AppLocalizations.of(context).importDocumentFolder,
+            tooltip: AppLocalizations.of(context).importFolder,
             onPressed: onImportFolder,
             icon: const Icon(Icons.drive_folder_upload_outlined),
           ),

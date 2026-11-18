@@ -159,7 +159,7 @@ class _SourcesPageState extends ConsumerState<SourcesPage> {
                                 onPressed: widget.isImporting
                                     ? null
                                     : widget.onImportFolder,
-                                tooltip: l10n.importDocumentFolder,
+                                tooltip: l10n.importFolder,
                                 icon: const Icon(
                                   Icons.drive_folder_upload_outlined,
                                 ),

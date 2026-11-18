@@ -941,5 +941,8 @@
   "publicationFileLocation": "Local file",
   "publicationManagedFile": "Managed by Fbooks",
   "publicationOriginalFile": "Original local file",
-  "publicationNoLocalFile": "Not available locally"
+  "publicationNoLocalFile": "Not available locally",
+  "importFolder": "Import folder",
+  "importImageFolder": "Import image folder",
+  "imageFolderDescription": "Copy supported images into a comic book. The source folder is kept unchanged."
 }

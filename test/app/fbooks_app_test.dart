@@ -400,7 +400,9 @@ void main() {
           ),
         );
         await tester.pumpAndSettle();
-        await tester.tap(find.byTooltip('Import document folder'));
+        await tester.tap(find.byTooltip('Import folder'));
+        await tester.pump(const Duration(milliseconds: 350));
+        await tester.tap(find.text('Import document folder'));
         await tester.pumpAndSettle();
         expect(
           tester
@@ -422,11 +424,15 @@ void main() {
         location: Uri.file('/selected/index.md'),
         resourceRoot: Uri.directory('/selected'),
       );
-      await tester.tap(find.byTooltip('Import document folder'));
+      await tester.tap(find.byTooltip('Import folder'));
+      await tester.pump(const Duration(milliseconds: 350));
+      await tester.tap(find.text('Import document folder'));
       await tester.pumpAndSettle();
       expect(importer.received.single.single, picker.candidate);
       picker.fail = true;
-      await tester.tap(find.byTooltip('Import document folder'));
+      await tester.tap(find.byTooltip('Import folder'));
+      await tester.pump(const Duration(milliseconds: 350));
+      await tester.tap(find.text('Import document folder'));
       await tester.pumpAndSettle();
       expect(find.textContaining('folder picker unavailable'), findsOneWidget);
       expect(
@@ -440,6 +446,60 @@ void main() {
             .onPressed,
         isNotNull,
       );
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets(
+    'image-folder choice dispatches to the image picker and cancelling the chooser imports nothing',
+    (tester) async {
+      final documents = _DocumentFolderPicker();
+      final images = _DocumentFolderPicker()
+        ..candidate = LocalPublicationCandidate(
+          fileName: 'Images.cbz',
+          location: Uri.file('/temporary/Images.cbz'),
+        );
+      final importer = _DocumentImporter();
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            memoryWifiTransferOverride,
+            mediaOverlayPlaybackProvider.overrideWith(
+              (ref) => Stream.value(const MediaOverlayPlayback()),
+            ),
+            audioPlaybackProvider.overrideWith(
+              (ref) => Stream.value(const AudioPlayback()),
+            ),
+            publicationRepositoryProvider.overrideWithValue(
+              _EmptyPublicationRepository(),
+            ),
+            bookCollectionRepositoryProvider.overrideWithValue(
+              _EmptyBookCollectionRepository(),
+            ),
+            appSettingsRepositoryProvider.overrideWithValue(
+              const _FixedAppSettingsRepository(AppSettings()),
+            ),
+            localDocumentFolderPickerProvider.overrideWithValue(documents),
+            localImageFolderPickerProvider.overrideWithValue(images),
+            localPublicationImporterProvider.overrideWithValue(importer),
+          ],
+          child: const FbooksApp(),
+        ),
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.byTooltip('Import folder'));
+      await tester.pump(const Duration(milliseconds: 350));
+      await tester.tap(find.byTooltip('Close'));
+      await tester.pumpAndSettle();
+      expect(images.calls, 0);
+      expect(importer.received, isEmpty);
+      await tester.tap(find.byTooltip('Import folder'));
+      await tester.pump(const Duration(milliseconds: 350));
+      await tester.tap(find.text('Import image folder'));
+      await tester.pumpAndSettle();
+      expect(documents.calls, 0);
+      expect(images.calls, 1);
+      expect(importer.received.single.single, images.candidate);
       expect(tester.takeException(), isNull);
     },
   );
@@ -2155,7 +2215,8 @@ class _CancelledPublicationPicker implements LocalPublicationPicker {
   ) async => null;
 }
 
-class _DocumentFolderPicker implements LocalDocumentFolderPicker {
+class _DocumentFolderPicker
+    implements LocalDocumentFolderPicker, LocalImageFolderPicker {
   int calls = 0;
   bool fail = false;
   LocalPublicationCandidate? candidate;

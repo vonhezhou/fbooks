@@ -2179,4 +2179,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get publicationNoLocalFile => 'Not available locally';
+
+  @override
+  String get importFolder => 'Import folder';
+
+  @override
+  String get importImageFolder => 'Import image folder';
+
+  @override
+  String get imageFolderDescription =>
+      'Copy supported images into a comic book. The source folder is kept unchanged.';
 }

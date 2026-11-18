@@ -358,11 +358,17 @@ focused commit and pass `flutter analyze` plus `flutter test`.
 No format enters the import picker or OPDS acquisition flow before this work is
 complete.
 
-- [ ] Add lightweight image-directory import: recursively package a selected
+- [x] Add lightweight image-directory import: recursively package a selected
   local image directory into an app-managed CBZ while preserving ordinary files
   and relative paths, then reuse the CBZ import and reader flow. The original
   directory remains unchanged; do not introduce direct `comicDirectory`
   reading as a long-term format.
+  2026-11-18 已接入文件夹类型选择、递归图片快照、自然页序和后台 CBZ 打包；
+  相对路径与图片内容摘要去重，重复导入保留书籍身份及进度。修复替换旧摘要，
+  取消/失败释放目录授权并清理临时包，原目录不改写。静态分析与 1284 项测试通过。
+  Android/iOS 隔离模拟器真实目录选择、重复、实际拖动、来源删除后的冷启动阅读
+  与取消通过。macOS 三尺寸明暗、实际 ZIP 恢复和冷启动通过，目录成功路径使用
+  注入隔离目录；真机、第三方目录提供方与 Windows/Linux 运行保留待验收。
 - [x] PDF reader with an independent page locator and progress persistence,
   using cross-platform `pdfrx` rendering.
 - [ ] Defer additional comic containers (CBR, CBT, CB7). CBZ is the primary

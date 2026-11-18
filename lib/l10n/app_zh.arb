@@ -912,5 +912,8 @@
   "publicationFileLocation": "本地文件",
   "publicationManagedFile": "应用托管文件",
   "publicationOriginalFile": "原始本地文件",
-  "publicationNoLocalFile": "本机暂无文件"
+  "publicationNoLocalFile": "本机暂无文件",
+  "importFolder": "导入文件夹",
+  "importImageFolder": "导入图片文件夹",
+  "imageFolderDescription": "将受支持的图片复制为漫画，保留原文件夹。"
 }

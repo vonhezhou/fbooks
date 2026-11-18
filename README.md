@@ -11,6 +11,8 @@ This repository is a clean implementation with a working first reading slice:
 - import and read local CBZ, EPUB, PDF, TXT, unencrypted MOBI/KF7/KF8, and FB2 publications;
 - import a Markdown or restricted HTML folder by selecting its entry document,
   with referenced chapters, images, CSS, and fonts copied into managed storage.
+- import an image folder as an app-managed CBZ with natural page ordering,
+  leaving the source unchanged and preserving progress on repeated imports.
 - drag book files or document folders into the desktop library to import.
 - receive document-open requests on macOS/iOS, resume a single book, and keep
   multiple-file imports in the library, with desktop startup arguments supported.

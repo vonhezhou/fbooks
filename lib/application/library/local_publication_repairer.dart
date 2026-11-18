@@ -132,7 +132,8 @@ class LocalPublicationRepairer {
           .where(
             (asset) =>
                 !asset.kind.isReadableLocalFile &&
-                asset.location.scheme != 'fbooks-shared',
+                asset.location.scheme != 'fbooks-shared' &&
+                asset.location.scheme != 'fbooks-image-folder',
           )
           .toList();
       final sourceAssetIndex = repairedAssets.indexWhere(
@@ -162,6 +163,16 @@ class LocalPublicationRepairer {
         repairedAssets.add(sourceAsset);
       } else {
         repairedAssets[sourceAssetIndex] = sourceAsset;
+      }
+      if (replacement.contentIdentity case final identity?) {
+        repairedAssets.add(
+          PublicationAsset(
+            id: _uuid.v4(),
+            publicationId: publication.id,
+            kind: PublicationAssetKind.importedSource,
+            location: identity,
+          ),
+        );
       }
       repairedAssets.add(
         PublicationAsset(

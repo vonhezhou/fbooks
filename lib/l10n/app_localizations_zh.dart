@@ -2085,4 +2085,13 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get publicationNoLocalFile => '本机暂无文件';
+
+  @override
+  String get importFolder => '导入文件夹';
+
+  @override
+  String get importImageFolder => '导入图片文件夹';
+
+  @override
+  String get imageFolderDescription => '将受支持的图片复制为漫画，保留原文件夹。';
 }

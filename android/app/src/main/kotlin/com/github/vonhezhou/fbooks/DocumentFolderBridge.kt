@@ -15,6 +15,7 @@ class DocumentFolderBridge(private val activity: Activity) : MethodChannel.Metho
     private var pending: MethodChannel.Result? = null
     private var root: Uri? = null
     private var extensions = emptyList<String>()
+    private var imageFolder = false
     private val leases = mutableMapOf<String, Uri>()
     private val worker = Executors.newSingleThreadExecutor()
 
@@ -23,6 +24,7 @@ class DocumentFolderBridge(private val activity: Activity) : MethodChannel.Metho
             "pick" -> {
                 if (pending != null) { result.error("folder_busy", "A folder selection is already active", null); return }
                 pending = result
+                imageFolder = call.argument<String>("mode") == "imageFolder"
                 extensions = call.argument<List<String>>("extensions") ?: emptyList()
                 try {
                     activity.startActivityForResult(Intent(Intent.ACTION_OPEN_DOCUMENT_TREE)
@@ -30,6 +32,23 @@ class DocumentFolderBridge(private val activity: Activity) : MethodChannel.Metho
                 } catch (error: Exception) { finish(error = error) }
             }
             "release" -> { leases.remove(call.arguments as? String); result.success(null) }
+            "list" -> {
+                val tree = leases[call.argument<String>("token")]
+                val relative = call.argument<String>("path") ?: ""
+                if (tree == null || (relative.isNotEmpty() && relative.split('/').any { it.isEmpty() || it == "." || it == ".." || it.contains('\\') })) {
+                    result.error("document_folder", "Invalid authorized directory", null); return
+                }
+                worker.execute {
+                    try {
+                        val directory = resolve(tree, relative) ?: throw IllegalArgumentException("Missing directory")
+                        val rows = mutableListOf<Map<String, Any>>()
+                        activity.contentResolver.query(DocumentsContract.buildChildDocumentsUriUsingTree(tree, directory), arrayOf(DocumentsContract.Document.COLUMN_DISPLAY_NAME, DocumentsContract.Document.COLUMN_MIME_TYPE), null, null, null)?.use { cursor ->
+                            while (cursor.moveToNext()) rows.add(mapOf("name" to cursor.getString(0), "directory" to (cursor.getString(1) == DocumentsContract.Document.MIME_TYPE_DIR)))
+                        } ?: throw IllegalArgumentException("Unavailable directory")
+                        activity.runOnUiThread { result.success(rows) }
+                    } catch (error: Exception) { activity.runOnUiThread { result.error("document_folder", "Unable to list authorized directory", null) } }
+                }
+            }
             "read" -> {
                 val tree = leases[call.argument<String>("token")]
                 val relative = call.argument<String>("path")
@@ -57,6 +76,14 @@ class DocumentFolderBridge(private val activity: Activity) : MethodChannel.Metho
             val selected = data.data!!
             if (request == TREE) {
                 root = selected
+                if (imageFolder) {
+                    val token = UUID.randomUUID().toString()
+                    var name = "Images"
+                    activity.contentResolver.query(DocumentsContract.buildDocumentUriUsingTree(selected, DocumentsContract.getTreeDocumentId(selected)), arrayOf(DocumentsContract.Document.COLUMN_DISPLAY_NAME), null, null, null)?.use { cursor -> if (cursor.moveToFirst()) name = cursor.getString(0) }
+                    leases[token] = selected
+                    finish(mapOf("token" to token, "directory" to selected.toString(), "name" to name))
+                    return true
+                }
                 activity.startActivityForResult(Intent(Intent.ACTION_OPEN_DOCUMENT).apply {
                     type = "*/*"
                     addCategory(Intent.CATEGORY_OPENABLE)
@@ -81,9 +108,9 @@ class DocumentFolderBridge(private val activity: Activity) : MethodChannel.Metho
         return true
     }
 
-    private fun read(tree: Uri, relative: String): ByteArray? {
+    private fun resolve(tree: Uri, relative: String): String? {
         var document = DocumentsContract.getTreeDocumentId(tree)
-        for (part in relative.split('/')) {
+        for (part in if (relative.isEmpty()) emptyList() else relative.split('/')) {
             val children = DocumentsContract.buildChildDocumentsUriUsingTree(tree, document)
             var found: String? = null
             activity.contentResolver.query(children, arrayOf(DocumentsContract.Document.COLUMN_DOCUMENT_ID,
@@ -94,13 +121,18 @@ class DocumentFolderBridge(private val activity: Activity) : MethodChannel.Metho
             }
             document = found ?: return null
         }
+        return document
+    }
+
+    private fun read(tree: Uri, relative: String): ByteArray? {
+        val document = resolve(tree, relative) ?: return null
         val target = DocumentsContract.buildDocumentUriUsingTree(tree, document)
         return activity.contentResolver.openInputStream(target)?.use { it.readBytes() }
     }
 
     private fun finish(value: Any? = null, error: Exception? = null) {
         val callback = pending
-        pending = null; root = null
+        pending = null; root = null; imageFolder = false
         if (error == null) callback?.success(value)
         else callback?.error("document_folder", "Choose an entry document within the selected directory", null)
     }

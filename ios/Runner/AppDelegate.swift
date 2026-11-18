@@ -119,6 +119,7 @@ final class DocumentFolderBridge: NSObject, UIDocumentPickerDelegate, UIAdaptive
   private var root: URL?
   private var fixedEntry: URL?
   private var extensions = [String]()
+  private var imageFolder = false
   private var currentAccess = [URL]()
   private var leases = [String: [URL]]()
 
@@ -140,12 +141,13 @@ final class DocumentFolderBridge: NSObject, UIDocumentPickerDelegate, UIAdaptive
         }
         let args = call.arguments as? [String: Any] ?? [:]
         self.extensions = args["extensions"] as? [String] ?? []
+        self.imageFolder = args["mode"] as? String == "imageFolder"
         self.fixedEntry = (args["entry"] as? String).flatMap(URL.init(string:))
         self.root = (args["directory"] as? String).flatMap(URL.init(string:))
         self.result = reply
         if let root = self.root {
           self.acquire(root)
-          self.chooseEntry()
+          if self.imageFolder { self.completeFolder() } else { self.chooseEntry() }
         } else {
           self.present(types: [.folder], directory: nil)
         }
@@ -186,10 +188,21 @@ final class DocumentFolderBridge: NSObject, UIDocumentPickerDelegate, UIAdaptive
     acquire(selected)
     if root == nil {
       root = selected
-      controller.dismiss(animated: true) { self.chooseEntry() }
+      controller.dismiss(animated: true) {
+        if self.imageFolder { self.completeFolder() } else { self.chooseEntry() }
+      }
     } else {
       complete(selected)
     }
+  }
+
+  private func completeFolder() {
+    guard let root = root, root.isFileURL else { finish(error: "A local directory is required"); return }
+    let token = UUID().uuidString
+    leases[token] = currentAccess; currentAccess = []
+    let callback = result
+    result = nil; self.root = nil; fixedEntry = nil; imageFolder = false
+    callback?(["token": token, "directory": root.absoluteString, "name": root.lastPathComponent])
   }
 
   private func complete(_ entry: URL) {
@@ -205,7 +218,7 @@ final class DocumentFolderBridge: NSObject, UIDocumentPickerDelegate, UIAdaptive
     leases[token] = currentAccess
     currentAccess = []
     let callback = result
-    result = nil; self.root = nil; fixedEntry = nil
+    result = nil; self.root = nil; fixedEntry = nil; imageFolder = false
     callback?(["token": token, "directory": root.absoluteString, "entry": entry.absoluteString])
   }
 
@@ -216,7 +229,7 @@ final class DocumentFolderBridge: NSObject, UIDocumentPickerDelegate, UIAdaptive
     for url in currentAccess { url.stopAccessingSecurityScopedResource() }
     currentAccess = []
     let callback = result
-    result = nil; root = nil; fixedEntry = nil
+    result = nil; root = nil; fixedEntry = nil; imageFolder = false
     if let error = error {
       callback?(FlutterError(code: "document_folder", message: error, details: nil))
     } else { callback?(nil) }

@@ -86,7 +86,7 @@ void main() {
     (tester) async {
       for (final width in [390.0, 800.0, 1280.0]) {
         await pump(tester, width, Brightness.light);
-        await tester.tap(find.byTooltip('导入文档文件夹'));
+        await tester.tap(find.byTooltip('导入文件夹'));
         await tester.pumpAndSettle();
         expect(tester.takeException(), isNull);
       }

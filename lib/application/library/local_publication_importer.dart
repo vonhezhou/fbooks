@@ -20,6 +20,7 @@ class LocalPublicationCandidate {
     required this.location,
     this.resourceRoot,
     this.sourceLocation,
+    this.contentIdentity,
     this.access,
   });
 
@@ -30,6 +31,7 @@ class LocalPublicationCandidate {
 
   // 从临时副本导入时持久化原始来源，读取文件仍使用 location。
   final Uri? sourceLocation;
+  final Uri? contentIdentity;
 }
 
 // 文件选择器持有的临时访问权不持久化；多层调用可以安全地重复释放。
@@ -66,6 +68,10 @@ abstract interface class LocalDocumentFolderPicker {
     Uri? directory,
     Uri? entry,
   });
+}
+
+abstract interface class LocalImageFolderPicker {
+  Future<LocalPublicationCandidate?> pick({Uri? directory});
 }
 
 abstract interface class LocalPublicationPicker {
@@ -136,13 +142,17 @@ class LocalPublicationImporter {
         continue;
       }
 
-      if (candidate.sourceLocation?.userInfo.isNotEmpty == true) {
+      if (candidate.sourceLocation?.userInfo.isNotEmpty == true ||
+          candidate.contentIdentity?.userInfo.isNotEmpty == true) {
         throw const FormatException(
           'Store credentials separately from the source URL',
         );
       }
 
-      if (await _repository.findByAssetLocation(candidate.location) != null) {
+      if (await _repository.findByAssetLocation(
+            candidate.contentIdentity ?? candidate.location,
+          ) !=
+          null) {
         duplicates.add(candidate);
         continue;
       }
@@ -175,6 +185,13 @@ class LocalPublicationImporter {
           title: path.basenameWithoutExtension(candidate.fileName),
           format: format,
           assets: [
+            if (candidate.contentIdentity case final identity?)
+              PublicationAsset(
+                id: _uuid.v4(),
+                publicationId: publicationId,
+                kind: PublicationAssetKind.importedSource,
+                location: identity,
+              ),
             PublicationAsset(
               id: _uuid.v4(),
               publicationId: publicationId,

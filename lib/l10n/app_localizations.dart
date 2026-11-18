@@ -3979,6 +3979,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Not available locally'**
   String get publicationNoLocalFile;
+
+  /// No description provided for @importFolder.
+  ///
+  /// In en, this message translates to:
+  /// **'Import folder'**
+  String get importFolder;
+
+  /// No description provided for @importImageFolder.
+  ///
+  /// In en, this message translates to:
+  /// **'Import image folder'**
+  String get importImageFolder;
+
+  /// No description provided for @imageFolderDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy supported images into a comic book. The source folder is kept unchanged.'**
+  String get imageFolderDescription;
 }
 
 class _AppLocalizationsDelegate

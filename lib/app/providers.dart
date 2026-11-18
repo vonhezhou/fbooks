@@ -1,3 +1,4 @@
+import 'package:fbooks/data/import/image_folder_picker.dart';
 import 'package:fbooks/application/library/publication_file_actions.dart';
 import 'package:fbooks/data/library/local_publication_file_exporter.dart';
 import 'package:fbooks/data/library/platform_publication_file_actions.dart';
@@ -499,6 +500,10 @@ final textReadingPreferencesRepositoryProvider =
 final localPublicationPickerProvider = Provider<LocalPublicationPicker>((ref) {
   return FilePickerLocalPublicationPicker();
 });
+
+final localImageFolderPickerProvider = Provider<LocalImageFolderPicker>(
+  (ref) => ImageFolderPicker(),
+);
 
 final localDocumentFolderPickerProvider = Provider<LocalDocumentFolderPicker>(
   (ref) => Platform.isIOS

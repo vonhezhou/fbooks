@@ -529,3 +529,9 @@ P1 优先补齐核心阅读能力，P2 完善阅读体验与数据流转，P3 �
 - [Readest 个性化设置](https://readest.com/docs/customization)
 - [Readest 格式与导入](https://readest.com/docs/getting-started)
 - [Readest 功能清单](https://github.com/readest/readest#features)
+
+- [x] 2026-11-18 图片文件夹快照导入。递归图片转托管 CBZ，保留相对路径与自然
+  页序，不改原目录；内容身份去重保留进度，修复替换身份，失败/取消清理并释放授权。
+  Android/iOS 隔离模拟器真实目录选择、重复、拖动、取消、来源删除冷启动通过；
+  macOS 三尺寸明暗、实际 ZIP 恢复和冷启动通过，目录成功路径使用注入隔离目录。
+  静态分析与 1284 项测试通过；真机、第三方目录提供方及 Windows/Linux 待环境验收。
