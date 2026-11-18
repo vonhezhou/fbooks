@@ -1,0 +1,142 @@
+import 'dart:typed_data';
+
+import 'package:csslib/parser.dart' as css;
+import 'package:csslib/visitor.dart' as css;
+import 'package:html/dom.dart' as dom;
+
+class _CssValue {
+  const _CssValue(this.value, this.important, this.weight, this.order);
+  final String value;
+  final bool important;
+  final List<int> weight;
+  final int order;
+  bool overrides(_CssValue previous) {
+    if (important != previous.important) return important;
+    for (var i = 0; i < weight.length; i++) {
+      if (weight[i] != previous.weight[i]) {
+        return weight[i] > previous.weight[i];
+      }
+    }
+    return order >= previous.order;
+  }
+}
+
+/// 对已展开包内样式的 DOM 执行受控级联；调用方决定允许的属性与简写展开。
+Map<dom.Element, Map<String, String>> resolveFlowCss(
+  dom.Document document, {
+  required Set<String> properties,
+  Map<String, String> Function(String property, String value)?
+  expandDeclaration,
+}) {
+  final result = <dom.Element, Map<String, _CssValue>>{};
+  final declarations = <css.Declaration, Map<String, String>>{};
+  var order = 0;
+  void apply(dom.Element element, css.RuleSet rule, List<int> weight) {
+    final values = result.putIfAbsent(element, () => {});
+    for (final declaration
+        in rule.declarationGroup.declarations.whereType<css.Declaration>()) {
+      final expanded = declarations.putIfAbsent(declaration, () {
+        final property = switch (declaration.property.toLowerCase()) {
+          'writing-mode' ||
+          '-epub-writing-mode' ||
+          '-webkit-writing-mode' ||
+          '-ms-writing-mode' => 'writing-mode',
+          _ => declaration.property.toLowerCase(),
+        };
+        final expression = declaration.expression;
+        if (expression == null) return const {};
+        final printer = css.CssPrinter();
+        expression.visit(printer);
+        final printed = printer.toString().trim();
+        return expandDeclaration?.call(property, printed) ??
+            {property: printed};
+      });
+      for (final entry in expanded.entries) {
+        if (!properties.contains(entry.key)) continue;
+        final value = _CssValue(
+          entry.value,
+          declaration.important,
+          weight,
+          order++,
+        );
+        final previous = values[entry.key];
+        if (previous == null || value.overrides(previous)) {
+          values[entry.key] = value;
+        }
+      }
+    }
+  }
+
+  for (final style in document.querySelectorAll('style')) {
+    if (!const {
+      '',
+      'all',
+      'screen',
+    }.contains((style.attributes['media'] ?? '').trim().toLowerCase())) {
+      continue;
+    }
+    for (final rule
+        in css.parse(style.text).topLevels.whereType<css.RuleSet>()) {
+      for (final selector
+          in rule.selectorGroup?.selectors ?? <css.Selector>[]) {
+        final text = selector.span?.text;
+        if (text == null || text.contains(RegExp(r'[:\\]'))) continue;
+        final attributes = RegExp(r'\[[^\]]*\]');
+        final plain = text.replaceAll(attributes, '');
+        final weight = [
+          0,
+          RegExp(r'#[^\s.#>+~\[]+').allMatches(plain).length,
+          RegExp(r'\.[^\s.#>+~\[]+').allMatches(plain).length +
+              attributes.allMatches(text).length,
+          RegExp(r'(^|[\s>+~])([^\s.#>+~\[]+)')
+              .allMatches(plain)
+              .where((match) => match.group(2) != '*')
+              .length,
+        ];
+        try {
+          for (final element in document.querySelectorAll(text)) {
+            apply(element, rule, weight);
+          }
+        } on FormatException {
+          // 超出受控选择器范围的声明由其余可用样式和语义继承补足。
+        }
+      }
+    }
+  }
+  for (final element in document.querySelectorAll('[style]')) {
+    for (final rule
+        in css
+            .parse('x{${element.attributes['style']}}')
+            .topLevels
+            .whereType<css.RuleSet>()) {
+      apply(element, rule, const [1, 0, 0, 0]);
+    }
+  }
+  return result.map(
+    (element, values) => MapEntry(
+      element,
+      values.map((property, value) => MapEntry(property, value.value)),
+    ),
+  );
+}
+
+/// 仅解码章节适配器提供的栅格 data URI，禁止装饰触发网络或文件读取。
+Uint8List? decodeFlowCssRaster(String value) {
+  try {
+    final data = Uri.tryParse(value)?.data;
+    if (data == null ||
+        !{
+          'image/png',
+          'image/jpeg',
+          'image/gif',
+          'image/webp',
+          'image/bmp',
+        }.contains(data.mimeType.toLowerCase())) {
+      return null;
+    }
+    final bytes = data.contentAsBytes();
+    return bytes.isEmpty ? null : bytes;
+  } on FormatException {
+    return null;
+  }
+}

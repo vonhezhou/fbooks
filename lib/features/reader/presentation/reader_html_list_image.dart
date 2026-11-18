@@ -1,6 +1,7 @@
 import 'dart:typed_data';
 import 'dart:ui' as ui;
 
+import 'package:fbooks/application/reader/flow_css.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_html/flutter_html.dart';
 
@@ -40,7 +41,7 @@ class ReaderHtmlListImageExtension extends HtmlExtension {
     // copyWith 的 null 表示保留，必须显式清除以阻止库内 Image.network。
     final style = source.copyWith()..listStyleImage = null;
     final children = context.inlineSpanChildren!;
-    final bytes = _imageBytes(source.listStyleImage!.uriText);
+    final bytes = decodeFlowCssRaster(source.listStyleImage!.uriText);
     final key = AnchorKey.of(context.parser.key, context.styledElement);
     final Widget child;
     if (bytes == null) {
@@ -107,26 +108,6 @@ class ReaderHtmlListImageExtension extends HtmlExtension {
       baseline: TextBaseline.alphabetic,
       child: child,
     );
-  }
-}
-
-Uint8List? _imageBytes(String value) {
-  try {
-    final data = Uri.tryParse(value)?.data;
-    if (data == null ||
-        !const {
-          'image/png',
-          'image/jpeg',
-          'image/gif',
-          'image/webp',
-          'image/bmp',
-        }.contains(data.mimeType.toLowerCase())) {
-      return null;
-    }
-    final bytes = data.contentAsBytes();
-    return bytes.isEmpty ? null : bytes;
-  } on FormatException {
-    return null;
   }
 }
 

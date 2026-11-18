@@ -1,8 +1,7 @@
 import 'dart:convert';
 import 'dart:typed_data';
 
-import 'package:csslib/parser.dart' as css;
-import 'package:csslib/visitor.dart' as css;
+import 'package:fbooks/application/reader/flow_css.dart';
 import 'package:fbooks/application/reader/flow_text_index.dart';
 import 'package:fbooks/domain/reading/flow_document.dart';
 import 'package:fbooks/domain/reading/flow_layout_feature.dart';
@@ -134,7 +133,7 @@ class _FlowHtmlParser {
   final _anchors = <String, List<int>>{};
   final _lists = <_ListContext>[];
   final _recorded = <dom.Element>{};
-  late final _styles = _collectStyles(document);
+  late final _styles = resolveFlowCss(document, properties: _cssProperties);
   _TextPart? _part;
   int _offset = 0;
 
@@ -188,7 +187,7 @@ class _FlowHtmlParser {
       if (tag == 'sup' || tag == 'sub') '_script': tag!,
       'text-align': ?element.attributes['align'],
       'direction': ?element.attributes['dir'],
-      ...?_styles[element]?.map((key, value) => MapEntry(key, value.value)),
+      ...?_styles[element],
       if (tag == 'a' && element.attributes['href'] != null)
         '_href': element.attributes['href']!,
       if (tag == 'a' &&
@@ -594,110 +593,16 @@ String _firstFamily(String source) {
   return (match?.group(1) ?? match?.group(2) ?? match?.group(3) ?? '').trim();
 }
 
-class _CssValue {
-  const _CssValue(this.value, this.important, this.weight, this.order);
-  final String value;
-  final bool important;
-  final List<int> weight;
-  final int order;
-  bool overrides(_CssValue previous) {
-    if (important != previous.important) return important;
-    for (var i = 0; i < weight.length; i++) {
-      if (weight[i] != previous.weight[i]) {
-        return weight[i] > previous.weight[i];
-      }
-    }
-    return order >= previous.order;
-  }
-}
-
-Map<dom.Element, Map<String, _CssValue>> _collectStyles(dom.Document document) {
-  final result = <dom.Element, Map<String, _CssValue>>{};
-  var order = 0;
-  void apply(dom.Element element, css.RuleSet rule, List<int> weight) {
-    final values = result.putIfAbsent(element, () => {});
-    for (final declaration
-        in rule.declarationGroup.declarations.whereType<css.Declaration>()) {
-      final property = switch (declaration.property.toLowerCase()) {
-        'writing-mode' ||
-        '-epub-writing-mode' ||
-        '-webkit-writing-mode' ||
-        '-ms-writing-mode' => 'writing-mode',
-        _ => declaration.property,
-      };
-      if (!_cssProperties.contains(property)) continue;
-      final expression = declaration.expression;
-      if (expression == null) continue;
-      final printer = css.CssPrinter();
-      expression.visit(printer);
-      final value = _CssValue(
-        printer.toString().trim(),
-        declaration.important,
-        weight,
-        order++,
-      );
-      final previous = values[property];
-      if (previous == null || value.overrides(previous)) {
-        values[property] = value;
-      }
-    }
-  }
-
-  for (final style in document.querySelectorAll('style')) {
-    if (!const {
-      '',
-      'all',
-      'screen',
-    }.contains((style.attributes['media'] ?? '').trim().toLowerCase())) {
-      continue;
-    }
-    for (final rule
-        in css.parse(style.text).topLevels.whereType<css.RuleSet>()) {
-      for (final selector
-          in rule.selectorGroup?.selectors ?? <css.Selector>[]) {
-        final text = selector.span?.text;
-        if (text == null || text.contains(RegExp(r'[:\\]'))) continue;
-        final attributes = RegExp(r'\[[^\]]*\]');
-        final plain = text.replaceAll(attributes, '');
-        final weight = [
-          0,
-          RegExp(r'#[^\s.#>+~\[]+').allMatches(plain).length,
-          RegExp(r'\.[^\s.#>+~\[]+').allMatches(plain).length +
-              attributes.allMatches(text).length,
-          RegExp(r'(^|[\s>+~])([^\s.#>+~\[]+)')
-              .allMatches(plain)
-              .where((match) => match.group(2) != '*')
-              .length,
-        ];
-        try {
-          for (final element in document.querySelectorAll(text)) {
-            apply(element, rule, weight);
-          }
-        } on FormatException {
-          // 超出受控选择器范围的声明由其余可用样式和语义继承补足。
-        }
-      }
-    }
-  }
-  for (final element in document.querySelectorAll('[style]')) {
-    for (final rule
-        in css
-            .parse('x{${element.attributes['style']}}')
-            .topLevels
-            .whereType<css.RuleSet>()) {
-      apply(element, rule, const [1, 0, 0, 0]);
-    }
-  }
-  return result;
-}
-
 /// 使用受控 CSS 级联识别实际正文的竖排声明，包含已展开的包内样式。
 Set<FlowLayoutFeature> flowHtmlLayoutFeatures(dom.Document document) =>
-    _layoutFeatures(document, _collectStyles(document));
+    _layoutFeatures(
+      document,
+      resolveFlowCss(document, properties: _cssProperties),
+    );
 
 Set<FlowLayoutFeature> _layoutFeatures(
   dom.Document document,
-  Map<dom.Element, Map<String, _CssValue>> styles,
+  Map<dom.Element, Map<String, String>> styles,
 ) {
   const verticalModes = {
     'vertical-rl',
@@ -713,7 +618,7 @@ Set<FlowLayoutFeature> _layoutFeatures(
       return node.text.trim().isNotEmpty && verticalModes.contains(inherited);
     }
     if (node is! dom.Element || _ignored.contains(node.localName)) return false;
-    final declaration = styles[node]?['writing-mode']?.value.toLowerCase();
+    final declaration = styles[node]?['writing-mode']?.toLowerCase();
     final mode = switch (declaration) {
       null || 'inherit' || 'unset' => inherited,
       'initial' || 'revert' || 'revert-layer' => 'horizontal-tb',
