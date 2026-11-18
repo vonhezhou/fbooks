@@ -106,6 +106,11 @@ active basic-reading milestone.
   与新进程恢复通过。静态分析、913 项 Flutter 测试、8 项 iOS 原生队列测试及
   Android Debug、iOS 模拟器、macOS Release 构建通过。物理设备、第三方提供方
   和移动端文档资源目录选择待验收，详见[架构](architecture.md)。
+  2026-11-18 River iPhone 12 的真实系统分享已通过 XCUITest：同组签名授权、
+  取消、TXT/EPUB、改名重复文件、发送原文件删除及发送进程退出均已核对。
+  SQLite 只读故障时三本旧书与一条队列保留，新进程自动恢复为四本可读书籍、
+  零队列。使用独立 Profile/AOT 宿主和真实系统来源装配；第三方提供方、Android
+  真机分享与系统资源目录选择仍待验收，原签名与正式书库保持不变。
 - [x] HTTP(S) 书籍直链流式下载、取消、来源去重及缺失托管文件修复。首次入库
   原子保存持久化来源，认证信息脱敏，账号摘要隔离缓存，修复时更新内容身份。
   静态分析、全量 936 项测试与 macOS Release 构建通过。macOS 原生 TXT 下载、
