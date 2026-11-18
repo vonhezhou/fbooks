@@ -148,6 +148,22 @@ active basic-reading milestone.
 - Wi-Fi 传书已按用户要求排在其余清单功能之后，临时局域网 HTTP 上传与队列复用
   方案见[架构](architecture.md)。
 
+### 2026-11-18 iOS 格式与链接专项
+
+- [x] River 的 iPhone 12 / iOS 27.2 独立 Debug 包使用正式导入与阅读器，验证
+  自生成 MOBI6、普通 FB2、含图片的 Markdown/HTML 文档包、现有受限 SVG 与
+  MathML EPUB，以及链接 EPUB。七组真实触摸长按批注、搜索正文一致性、
+  20→22pt 重排锚点保留、关闭重开通过。SVG 图形、公式/矩阵与不支持结构的
+  降级提示已视觉核对，未扩展现有兼容范围。
+- [x] 更新安装后的新进程 2225 恢复规范锚点：MOBI 829、FB2 第 2 章 669、
+  Markdown 796、HTML 792、SVG 769、MathML 860、链接 EPUB 850。七条批注
+  均 resolved，保留暗色偏好与隔离库 16 本测试书，沙盒迁移后的资源继续可读。
+- [x] 通过 Flutter 触摸事件打开脚注与嵌套脚注，同章链接精确落到规范位置
+  7780，跨章与返回引用位置通过；缺失/重复锚点及缺失章节保持原位置。
+- [ ] 本项注入导入候选路径和分页/设置 UI 回调，未覆盖系统目录/入口文件面板、
+  分享扩展、全部公开 MOBI/KF8 与 FBZ/ZIP 样本，以及其他移动端专项。用户选择
+  配置 Xcode 团队账号后继续 iOS 分享扩展真机验收；Windows/Linux 保留待环境。
+
 ## Product boundary
 
 Fbooks is a local-first reader for comics and ebooks.
