@@ -452,7 +452,13 @@ complete.
   Native acceptance verified actual directory selection, exported ZIP bytes,
   file selection and restore preview, confirmed merge, all four readers,
   bookmarks/annotations, fonts and a new process, at three window sizes.
-- [ ] Android/iOS system sharing and physical-device acceptance remain pending.
+- [x] 2026-11-18 Android 16 / API 36 模拟器通过正式备份界面的系统分享与 ZIP
+  文件选择。独立外部接收端复制实际导出文件，ZIP 内 schema 13、五本书、三条批注、
+  三个书签及七份托管文件核对通过。系统分享/选文件取消不报告成功；删除一本文字
+  测试书后，真实 ZIP 预览与只读写入失败保持旧库，同一计划恢复可写后重试成功。
+  新进程五本书均可读，被恢复书的批注、书签与位置 100 保留。样本设置通过正式
+  用例准备，文件面板由 ADB UI 自动化操作，未替换真实备份或平台交换实现。
+- [ ] iOS 模拟器及 Android/iOS 真机备份系统面板专项继续补验。
 
 ## Reading assistance and input
 
