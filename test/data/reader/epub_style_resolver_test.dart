@@ -7,6 +7,25 @@ import 'package:flutter_test/flutter_test.dart';
 import '../../support/minimal_font_fixture.dart';
 
 void main() {
+  test('list image feature queries do not read the probe resource', () async {
+    final document = html.parse(
+      '<style>@supports (list-style-image:url(probe.png)) {p{font-weight:bold}} @supports (list-style-position:inside outside){p{background-image:url(bad.png)}}</style><p>Body</p>',
+    );
+    final reads = <String>[];
+    await EpubStyleResolver(
+      readCss: (_) async => null,
+      readResource: (path) async {
+        reads.add(path);
+        return null;
+      },
+    ).resolve(document, 'OPS/body.xhtml');
+    expect(reads, isEmpty);
+    expect(
+      document.querySelector('style')!.text,
+      contains('font-weight: bold'),
+    );
+    expect(document.body!.text, 'Body');
+  });
   test('supports boundaries preserve quoted blocks, nested tokens and rules after no-block headers', () async {
     for (final source in [
       '@supports (font-family:"A { B }; or(") {p{background-image:url(good.png)}}',

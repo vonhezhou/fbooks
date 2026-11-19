@@ -1,4 +1,5 @@
 import 'package:fbooks/application/reader/flow_css.dart';
+import 'package:fbooks/application/reader/flow_css_presentation_value.dart';
 import 'package:html/dom.dart' as dom;
 
 /// 横排配置的方向级联，根方向在章节加载后仍可由阅读偏好选择。
@@ -7,17 +8,7 @@ class FlowCssDirection {
     : _styles = resolveFlowCss(
         document,
         properties: const {'direction'},
-        expandDeclaration: (property, value) =>
-            property == 'direction' &&
-                !const {
-                  'ltr',
-                  'rtl',
-                  'inherit',
-                  'unset',
-                  'initial',
-                }.contains(value.toLowerCase())
-            ? const {}
-            : {property: value},
+        expandDeclaration: expandFlowCssPresentationDeclarations,
       );
   final Map<dom.Element, Map<String, String>> _styles;
   final _cache = <(dom.Element, bool), bool>{};

@@ -5,6 +5,10 @@ import 'package:fbooks/application/reader/flow_css_identifier.dart';
 import 'package:fbooks/application/reader/flow_css_media.dart';
 import 'package:fbooks/application/reader/flow_css_string.dart';
 import 'package:fbooks/application/reader/flow_list_marker.dart';
+import 'package:fbooks/application/reader/flow_counter_style_name.dart';
+
+export 'package:fbooks/application/reader/flow_counter_style_name.dart'
+    show parseFlowCounterStyleName;
 
 class FlowCounterRegistry {
   FlowCounterRegistry(Iterable<String> stylesheets) {
@@ -14,7 +18,7 @@ class FlowCounterRegistry {
       ).whereType<FlowCssCounterStyleRule>()) {
         final name = _canonical(rule.name);
         if (_reserved.contains(name.toLowerCase()) ||
-            _global.contains(name.toLowerCase())) {
+            flowCounterStyleGlobalKeywords.contains(name.toLowerCase())) {
           continue;
         }
         final definition = _parse(rule);
@@ -86,27 +90,7 @@ const _reserved = {
   'disclosure-open',
   'disclosure-closed',
 };
-const _global = {
-  'initial',
-  'inherit',
-  'unset',
-  'revert',
-  'revert-layer',
-  'default',
-};
-
-/// 合法引用不要求已有定义；未声明名称按规范回退 decimal。
-String? parseFlowCounterStyleName(String source) {
-  final value = parseFlowCssIdentifier(source);
-  return value == null ||
-          _global.contains(value.toLowerCase()) ||
-          value.toLowerCase() == 'none'
-      ? null
-      : _canonical(value);
-}
-
-String _canonical(String name) =>
-    flowListStyleTypes.contains(name.toLowerCase()) ? name.toLowerCase() : name;
+String _canonical(String name) => canonicalFlowCounterStyleName(name);
 
 class _Ident {
   const _Ident(this.value);
@@ -160,7 +144,7 @@ List<Object>? _tokens(css.Expression? expression) {
           decodeFlowCssStringContent(text.substring(1, text.length - 1)),
         );
       } else if (parseFlowCssIdentifier(text) case final name?
-          when !_global.contains(name.toLowerCase())) {
+          when !flowCounterStyleGlobalKeywords.contains(name.toLowerCase())) {
         result.add(_Ident(name));
       } else {
         return null;

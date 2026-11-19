@@ -5,6 +5,8 @@ import 'package:fbooks/application/reader/flow_css_identifier.dart';
 import 'package:fbooks/application/reader/flow_css_table_value.dart';
 import 'package:fbooks/application/reader/flow_css_box_edge_value.dart';
 import 'package:fbooks/application/reader/flow_css_decoration_value.dart';
+import 'package:fbooks/application/reader/flow_css_presentation_value.dart';
+import 'package:fbooks/application/reader/flow_counter_style_name.dart';
 
 const _edges = [
   'top',
@@ -54,6 +56,19 @@ bool? flowCssDeclarationSupport(String property, String value) {
   }
   if (_decorations.contains(name)) {
     return expandFlowCssDecorationDeclaration(name, value).isNotEmpty;
+  }
+  if (const {
+    'direction',
+    'text-align',
+    'vertical-align',
+    ...flowCssListStyleProperties,
+    'list-style',
+  }.contains(name)) {
+    return expandFlowCssPresentationDeclarations(
+      name,
+      value,
+      counterName: parseFlowCounterStyleName,
+    ).isNotEmpty;
   }
   final keyword = parseFlowCssIdentifier(value)?.toLowerCase();
   final global = const {'initial', 'inherit', 'unset'}.contains(keyword);

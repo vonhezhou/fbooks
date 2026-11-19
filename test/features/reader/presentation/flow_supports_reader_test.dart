@@ -33,7 +33,7 @@ void main() {
           final parsed = parseFlowHtml(
             '''<style>
           @counter-style Named {system:cyclic;symbols:"BASE";suffix:")";}
-          @supports (font-weight:700.0) and (padding-inline-start:40px) {
+          @supports (font-weight:700.0) and (padding-inline-start:40px) and (list-style-type:Named) and (text-align:start) and (direction:rtl) {
             @media screen {
               @counter-style Named {system:cyclic;symbols:"YES";suffix:")";}
               ol{padding-inline-start:40px;border:3px solid #557799;background:$background}
