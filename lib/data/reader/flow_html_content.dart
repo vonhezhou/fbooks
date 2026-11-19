@@ -5,6 +5,7 @@ import 'package:fbooks/application/reader/flow_css.dart';
 import 'package:fbooks/application/reader/flow_css_media.dart';
 import 'package:fbooks/application/reader/flow_css_table_spacing.dart';
 import 'package:fbooks/application/reader/flow_css_empty_cells.dart';
+import 'package:fbooks/application/reader/flow_css_table_border_model.dart';
 import 'package:fbooks/application/reader/flow_css_background.dart';
 import 'package:fbooks/application/reader/flow_css_padding.dart';
 import 'package:fbooks/application/reader/flow_css_margin.dart';
@@ -383,6 +384,9 @@ class _FlowHtmlParser {
       : const <dom.Element, FlowTableSpacing>{};
   late final _emptyCells = preserveBlockStyles
       ? resolveFlowCssEmptyCells(document)
+      : const <dom.Element, bool>{};
+  late final _tableBorderModels = preserveBlockStyles
+      ? resolveFlowCssTableBorderModels(document)
       : const <dom.Element, bool>{};
 
   bool get _preserveListLayout =>
@@ -968,6 +972,50 @@ class _FlowHtmlParser {
     final cellInlines = <List<List<FlowInline>>>[];
     final cellStyles = <List<FlowTableCellStyle>>[];
     final rowLayout = <FlowTableRowLayout>[];
+    final rowGroups = <FlowTableTrackLayout>[];
+    final columnLayout = <FlowTableTrackLayout>[];
+    final columnGroups = <FlowTableTrackLayout>[];
+    var declaredColumns = 0;
+    if (preserveBlockStyles) {
+      void column(dom.Element element) {
+        final span = parseFlowHtmlTableSpan(element.attributes['span']);
+        columnLayout.add(
+          FlowTableTrackLayout(
+            start: declaredColumns,
+            span: span,
+            decoration: _decorations[element],
+          ),
+        );
+        declaredColumns += span;
+      }
+
+      for (final element in table.children) {
+        if (element.localName == 'col') {
+          column(element);
+        } else if (element.localName == 'colgroup') {
+          final start = declaredColumns;
+          final columns = element.children
+              .where((child) => child.localName == 'col')
+              .toList();
+          if (columns.isEmpty) {
+            declaredColumns += parseFlowHtmlTableSpan(
+              element.attributes['span'],
+            );
+          } else {
+            for (final child in columns) {
+              column(child);
+            }
+          }
+          columnGroups.add(
+            FlowTableTrackLayout(
+              start: start,
+              span: declaredColumns - start,
+              decoration: _decorations[element],
+            ),
+          );
+        }
+      }
+    }
     var nextGroup = 0;
     final images = <FlowBlock>[];
     for (final caption in table.children.where(
@@ -983,7 +1031,13 @@ class _FlowHtmlParser {
         return;
       }
       _record(element);
-      if (const {'thead', 'tbody', 'tfoot'}.contains(element.localName)) {
+      final isRowGroup = const {
+        'thead',
+        'tbody',
+        'tfoot',
+      }.contains(element.localName);
+      final groupStart = rowLayout.length;
+      if (isRowGroup) {
         group = ++nextGroup;
       }
       final own = _properties(element, inherited);
@@ -1039,6 +1093,7 @@ class _FlowHtmlParser {
         if (preserveBlockStyles) {
           rowLayout.add(
             FlowTableRowLayout(
+              decoration: _decorations[element],
               group: group,
               sourceIndex: cells.isEmpty ? null : rows.length,
               cells: List.unmodifiable(spans),
@@ -1055,6 +1110,15 @@ class _FlowHtmlParser {
       for (final child in element.children) {
         visit(child, own, group);
       }
+      if (preserveBlockStyles && isRowGroup && rowLayout.length > groupStart) {
+        rowGroups.add(
+          FlowTableTrackLayout(
+            start: groupStart,
+            span: rowLayout.length - groupStart,
+            decoration: _decorations[element],
+          ),
+        );
+      }
     }
 
     for (final child in table.children) {
@@ -1064,6 +1128,12 @@ class _FlowHtmlParser {
       _blocks.add(
         FlowBlock.table(
           FlowTable(
+            collapsedBorders: _tableBorderModels[table] ?? false,
+            decoration: _decorations[table],
+            declaredColumns: declaredColumns,
+            columnLayout: List.unmodifiable(columnLayout),
+            columnGroups: List.unmodifiable(columnGroups),
+            rowGroups: List.unmodifiable(rowGroups),
             rowLayout: List.unmodifiable(rowLayout),
             spacing: _tableSpacings[table],
             rightToLeft: switch (properties['direction']) {

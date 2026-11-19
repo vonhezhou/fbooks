@@ -468,12 +468,27 @@ class FlowTableRowLayout {
     required this.group,
     required this.sourceIndex,
     required this.cells,
+    this.decoration,
   });
   final int group;
 
   /// 对应正文 rows 的索引；空 tr 不增加正文行，但保留布局行。
   final int? sourceIndex;
   final List<FlowTableCellSpan> cells;
+  final FlowDirectionalBoxDecoration? decoration;
+}
+
+/// 列、列组或行组的实际逻辑轨道范围，不为 span 展开重复对象。
+class FlowTableTrackLayout {
+  const FlowTableTrackLayout({
+    required this.start,
+    required this.span,
+    this.decoration,
+  }) : assert(start >= 0),
+       assert(span > 0);
+  final int start;
+  final int span;
+  final FlowDirectionalBoxDecoration? decoration;
 }
 
 class FlowTable {
@@ -484,6 +499,12 @@ class FlowTable {
     this.rightToLeft,
     this.spacing,
     this.rowLayout = const [],
+    this.collapsedBorders = false,
+    this.decoration,
+    this.declaredColumns = 0,
+    this.columnLayout = const [],
+    this.columnGroups = const [],
+    this.rowGroups = const [],
   });
 
   final List<List<String>> rows;
@@ -494,6 +515,12 @@ class FlowTable {
   /// null 表示旧格式未提供 CSS 间距，完整样式投影提供计算值。
   final FlowTableSpacing? spacing;
   final List<FlowTableRowLayout> rowLayout;
+  final bool collapsedBorders;
+  final FlowDirectionalBoxDecoration? decoration;
+  final int declaredColumns;
+  final List<FlowTableTrackLayout> columnLayout;
+  final List<FlowTableTrackLayout> columnGroups;
+  final List<FlowTableTrackLayout> rowGroups;
 
   String get text => rows.map((row) => row.join('\t')).join('\n');
 }

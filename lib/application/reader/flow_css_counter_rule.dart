@@ -231,6 +231,7 @@ css.StyleSheet parseFlowCssStyleSheet(String source) {
           property == 'text-align' ||
           property == 'border-spacing' ||
           property == 'empty-cells' ||
+          property == 'border-collapse' ||
           property == 'font-style' ||
           property == 'list-style' ||
           property == 'list-style-type' ||

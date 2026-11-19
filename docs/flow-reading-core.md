@@ -1219,3 +1219,27 @@ cell／row／row-group／column／column-group／table。颜色及透明度不�
 隔离浏览器中，较早行的跨行单元格红色下边与后续跨列单元格蓝色上边同级
 冲突，边中点实际为红色，核对块起侧优先的候选顺序。
 静态分析与串行全量 2426 项测试通过。
+
+### 已完成：边框模型与各级所属盒投影（2026-11-20）
+
+`FlowTable.collapsedBorders` 记录 border-collapse 的计算模式，支持默认 separate、
+作者 collapse、继承／初始值／unset、转义与级联。HTML table 的 UA separate
+晚于祖先继承、早于所有有效作者声明；隔离浏览器确认祖先 collapse 下默认
+table 为 separate、显式 inherit 为 collapse。当前阶段只保留计算模式。
+
+表格自身 decoration、每个 rowLayout 的所属 decoration，以及 rowGroups、
+columnLayout、columnGroups 的紧凑轨道范围保留各自完整边框身份，不把它们
+合并到单元格。行组 start／span 基于包含空 tr 的实际 rowLayout；sourceIndex
+仍连接原正文 rows。hidden／none 即使没有可见绘制也保留。
+
+列／列组 span 沿用 HTML 正整数规则和 1000 上限，不为跨度复制对象。有实际
+col 时忽略 colgroup 的 span，否则保留列组声明的轨道数。declaredColumns 单独
+保存声明列数，嵌套表格轨道不混入外层，空行组不制造轨道。列元数据读取不
+提前记录正文锚点，caption／列元素／行／单元格的旧坐标保持；旧模式不投影
+这些新字段。
+
+八项模式计算、四项所属盒／边界及真实 EPUB worker 共 18 项定向检查通过，
+覆盖逻辑边、多个行组、空行、超长 span、不可变列表、清理与旧范围。模式和
+声明列暂未参与布局，避免在共享边几何尚未接入前改变分离边框路径；下一步
+收集各级候选并生成共享边段，不将元数据识别视为合并边框呈现完成。
+静态分析与串行全量 2438 项测试通过。
