@@ -7,16 +7,34 @@ class FlowBoxColor {
   final int? argb;
 }
 
-/// 当前横排呈现配置将非 none/hidden 边框绘成实线，与 HTML 路径一致。
+enum FlowBoxBorderStyle {
+  none,
+  hidden,
+  dotted,
+  dashed,
+  solid,
+  double,
+  groove,
+  ridge,
+  inset,
+  outset,
+}
+
+/// 保留作者线型身份；当前分离边框绘制仍将可见线型呈现为实线。
 class FlowBoxBorderSide {
   const FlowBoxBorderSide({
     this.width = const FlowLength(3),
     this.color = const FlowBoxColor.current(),
-    this.visible = false,
-  });
+    bool visible = false,
+    FlowBoxBorderStyle? style,
+  }) : style =
+           style ??
+           (visible ? FlowBoxBorderStyle.solid : FlowBoxBorderStyle.none);
   final FlowLength width;
   final FlowBoxColor color;
-  final bool visible;
+  final FlowBoxBorderStyle style;
+  bool get visible =>
+      style != FlowBoxBorderStyle.none && style != FlowBoxBorderStyle.hidden;
 }
 
 class FlowBoxDecoration {

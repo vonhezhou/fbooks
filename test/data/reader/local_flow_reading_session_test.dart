@@ -2,6 +2,7 @@ import 'package:fbooks/data/reader/flow_html_content.dart';
 import 'package:fbooks/domain/reading/flow_document.dart';
 import 'package:fbooks/domain/reading/flow_text_decoration_line.dart';
 import 'package:fbooks/domain/reading/flow_box_insets.dart';
+import 'package:fbooks/domain/reading/flow_box_decoration.dart';
 import 'package:fbooks/application/reader/flow_reading_session.dart';
 import 'package:fbooks/application/reader/flow_table_grid.dart';
 
@@ -239,7 +240,7 @@ void main() {
       );
       final body = utf8.encode(
         '<html><head><style>th {padding-block:3px;padding-inline:2em 4%;border-inline:2px solid #1234;background:rgba(2,4,6,.5) url(images/pic.gif) right bottom/contain no-repeat}</style></head>'
-        '<body><h1>Body</h1><table dir="rtl" style="border-spacing:1em 3pt"><tr style="text-align:right"><th colspan="2" rowspan="0">Alpha</th><td id="beta" dir="ltr" style="padding:0;border:none;text-align:unset">Beta</td><td style="empty-cells:hide;padding:4px;border:2px solid red"></td></tr></table></body></html>',
+        '<body><h1>Body</h1><table dir="rtl" style="border-spacing:1em 3pt"><tr style="text-align:right"><th colspan="2" rowspan="0">Alpha</th><td id="beta" dir="ltr" style="padding:0;border:none;text-align:unset">Beta</td><td style="empty-cells:hide;padding:4px;border:2px hidden red"></td></tr></table></body></html>',
       );
       archive.addFile(ArchiveFile('OPS/body.xhtml', body.length, body));
       final file = File('${directory.path}/table.epub');
@@ -260,6 +261,10 @@ void main() {
       final second = table.cellStyles.single[1];
       expect(table.rows.single, ['Alpha', 'Beta', '']);
       expect(table.cellStyles.single.last.hideEmptyDecoration, isTrue);
+      expect(
+        table.cellStyles.single.last.decoration!.leftToRight.top.style,
+        FlowBoxBorderStyle.hidden,
+      );
       expect(table.spacing!.horizontal.unit, FlowLengthUnit.em);
       expect(table.spacing!.horizontal.value, 1);
       expect(table.spacing!.vertical.value, 4);

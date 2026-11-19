@@ -12,6 +12,60 @@ void main() {
     )[document.getElementById('target')]!.leftToRight;
   }
 
+  for (final style in FlowBoxBorderStyle.values) {
+    test('border style identity survives projection: ${style.name}', () {
+      final box = parse('border:2px ${style.name} red');
+      for (final side in [box.top, box.right, box.bottom, box.left]) {
+        expect(side.style, style);
+        expect(
+          side.visible,
+          style != FlowBoxBorderStyle.none &&
+              style != FlowBoxBorderStyle.hidden,
+        );
+      }
+      expect(
+        box.hasPaint,
+        style != FlowBoxBorderStyle.none && style != FlowBoxBorderStyle.hidden,
+      );
+    });
+  }
+  test('legacy visible constructor retains its solid and none behavior', () {
+    expect(
+      const FlowBoxBorderSide(visible: true).style,
+      FlowBoxBorderStyle.solid,
+    );
+    expect(const FlowBoxBorderSide().style, FlowBoxBorderStyle.none);
+    expect(
+      const FlowBoxBorderSide(style: FlowBoxBorderStyle.hidden).visible,
+      isFalse,
+    );
+  });
+  test('logical style inheritance preserves hidden and patterned identities across directions', () {
+    final document = html.parse(
+      '<div dir="ltr" style="border-left:2px hidden red;border-right:4px dotted blue"><p id="x" dir="rtl" style="border-inline:inherit">Text</p></div>',
+    );
+    final values = resolveFlowCssDecoration(document);
+    for (final rtl in [false, true]) {
+      final box = values[document.getElementById('x')]!.resolve(rtl);
+      expect(box.left.style, FlowBoxBorderStyle.dotted);
+      expect(box.right.style, FlowBoxBorderStyle.hidden);
+      expect(box.left.visible, isTrue);
+      expect(box.right.visible, isFalse);
+    }
+  });
+  test('initial and unset reset styles while invalid later declarations retain identity', () {
+    for (final value in ['initial', 'unset']) {
+      expect(
+        parse('border:3px dashed red;border-style:$value').top.style,
+        FlowBoxBorderStyle.none,
+      );
+    }
+    expect(
+      parse('border:3px dashed red;border-style:bogus').top.style,
+      FlowBoxBorderStyle.dashed,
+    );
+  });
+
   for (final (color, argb) in [
     ('#f00', 0xffff0000),
     ('#f008', 0x88ff0000),

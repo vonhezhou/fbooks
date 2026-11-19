@@ -4,9 +4,25 @@ import 'package:fbooks/application/reader/flow_text_index.dart';
 import 'package:fbooks/data/reader/flow_html_content.dart';
 import 'package:fbooks/domain/reading/flow_box_insets.dart';
 import 'package:fbooks/domain/reading/flow_document.dart';
+import 'package:fbooks/domain/reading/flow_box_decoration.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+  test(
+    'invisible cell borders retain hidden versus none for later conflicts',
+    () {
+      final table = parseFlowHtml(
+        '<table><tr><td style="border:2px hidden red"></td><td style="border:2px none blue"></td></tr></table>',
+        preserveBlockStyles: true,
+      ).blocks.single.table!;
+      final hidden = table.cellStyles.single.first.decoration!.leftToRight;
+      final none = table.cellStyles.single.last.decoration!.leftToRight;
+      expect(hidden.top.style, FlowBoxBorderStyle.hidden);
+      expect(none.top.style, FlowBoxBorderStyle.none);
+      expect(hidden.hasPaint, isFalse);
+      expect(none.hasPaint, isFalse);
+    },
+  );
   test('full tables retain computed spacing while legacy tables omit it', () {
     const source =
         '<div style="border-spacing:1em 2rem"><table style="border-spacing:inherit"><tr><td id="a">Alpha</td><td>Beta</td></tr></table></div>';

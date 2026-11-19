@@ -220,10 +220,12 @@ Map<dom.Element, FlowBoxDecoration> _resolve(
               .toLowerCase();
           final color = (values['border-$edge-color']?.value ?? 'currentcolor')
               .toLowerCase();
-          final visible = style == 'inherit'
-              ? inherited('style').visible
-              : _borderStyles.contains(style) &&
-                    !const {'none', 'hidden'}.contains(style);
+          final borderStyle = style == 'inherit'
+              ? inherited('style').style
+              : FlowBoxBorderStyle.values
+                        .where((value) => value.name == style)
+                        .firstOrNull ??
+                    FlowBoxBorderStyle.none;
           return FlowBoxBorderSide(
             width: width == 'inherit'
                 ? (inherited('width').visible
@@ -231,7 +233,7 @@ Map<dom.Element, FlowBoxDecoration> _resolve(
                       : const FlowLength(0))
                 : _width(width, scale: flowCssFontScale(element)) ??
                       const FlowLength(3),
-            visible: visible,
+            style: borderStyle,
             color: color == 'inherit'
                 ? inherited('color').color
                 : parseFlowCssColor(color) ?? const FlowBoxColor.current(),
