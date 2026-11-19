@@ -21,6 +21,7 @@ import 'package:fbooks/application/reader/flow_css_decoration.dart';
 import 'package:fbooks/application/reader/flow_text_index.dart';
 import 'package:fbooks/application/reader/flow_list_marker.dart';
 import 'package:fbooks/application/reader/flow_counter_registry.dart';
+import 'package:fbooks/application/reader/flow_counter_symbols.dart';
 import 'package:fbooks/application/reader/flow_css_presentation_value.dart';
 import 'package:fbooks/domain/reading/flow_document.dart';
 import 'package:fbooks/domain/reading/flow_box_insets.dart';
@@ -162,10 +163,11 @@ class _TextContext {
 }
 
 class _Marker {
-  _Marker(this.text, this.image, {this.separator = ' '});
+  _Marker(this.text, this.image, {this.separator = ' ', this.parts});
   final String text;
   final String separator;
   final FlowListMarkerImage? image;
+  final List<FlowListMarkerPart>? parts;
   bool used = false;
 }
 
@@ -534,6 +536,7 @@ class _FlowHtmlParser {
         final custom =
             listMarkerMode == FlowListMarkerMode.decoration &&
             _counters.contains(type);
+        final image = _markerImage(properties);
         marker = _Marker(
           listMarkerMode == FlowListMarkerMode.decoration
               ? custom
@@ -542,8 +545,9 @@ class _FlowHtmlParser {
               : list?.ordered == true
               ? '$value.'
               : '•',
-          _markerImage(properties),
+          image,
           separator: custom ? '' : ' ',
+          parts: custom && image == null ? _markerParts(value, type) : null,
         );
         if (list != null) list.next = value + list.step;
       }
@@ -590,27 +594,48 @@ class _FlowHtmlParser {
     final image = (properties['list-style-image'] ?? '').trim();
     final reference = parseFlowCssListImageReference(image);
     if (reference == null) return null;
-    final bytes = _markerImages.putIfAbsent(reference, () {
-      final inline = decodeFlowCssRaster(reference);
-      if (inline != null) return inline;
-      if (!_localReference(reference) ||
-          !RegExp(
-            r'\.(png|jpe?g|gif|webp|bmp)$',
-            caseSensitive: false,
-          ).hasMatch(Uri.parse(reference).path)) {
-        return null;
-      }
-      final resolved = resolveImage?.call(reference);
-      return resolved == null || resolved.isEmpty || looksLikeSvg(resolved)
-          ? null
-          : resolved;
-    });
+    final bytes = _markerBytes(reference);
     if (bytes == null) return null;
     return FlowListMarkerImage(
       bytes: bytes,
       inside: properties['list-style-position'] == 'inside',
     );
   }
+
+  List<FlowListMarkerPart>? _markerParts(int value, String type) {
+    if (!includeImages) return null;
+    final content = _counters.symbolMarker(value, type);
+    if (content.plainText != null) return null;
+    final parts = <FlowListMarkerPart>[];
+    for (final symbol in content.symbols) {
+      switch (symbol) {
+        case FlowCounterTextSymbol():
+          parts.add(FlowListMarkerText(symbol.text));
+        case FlowCounterImageSymbol():
+          final bytes = _markerBytes(symbol.reference);
+          if (bytes == null) return null;
+          parts.add(FlowListMarkerRaster(bytes));
+      }
+    }
+    return List.unmodifiable(parts);
+  }
+
+  Uint8List? _markerBytes(String reference) =>
+      _markerImages.putIfAbsent(reference, () {
+        final inline = decodeFlowCssRaster(reference);
+        if (inline != null) return inline;
+        if (!_localReference(reference) ||
+            !RegExp(
+              r'\.(png|jpe?g|gif|webp|bmp)$',
+              caseSensitive: false,
+            ).hasMatch(Uri.parse(reference).path)) {
+          return null;
+        }
+        final resolved = resolveImage?.call(reference);
+        return resolved == null || resolved.isEmpty || looksLikeSvg(resolved)
+            ? null
+            : resolved;
+      });
 
   void _ensure(_TextContext context) {
     if (identical(_part?.context, context)) return;
@@ -805,6 +830,7 @@ class _FlowHtmlParser {
             : null,
         markerSeparator: part.context.marker?.separator ?? ' ',
         markerImage: part.marker == null ? null : part.context.marker?.image,
+        markerParts: part.marker == null ? null : part.context.marker?.parts,
         alignment: _alignment(part.context.properties),
         rightToLeft: switch (part.context.properties['direction']) {
           'rtl' => true,

@@ -6,6 +6,7 @@ import 'package:fbooks/domain/reading/flow_reading_direction.dart';
 import 'package:fbooks/domain/reading/reading_locator.dart';
 import 'package:fbooks/domain/reading/text_reading_preferences.dart';
 import 'package:fbooks/features/reader/presentation/flow_reader_page.dart';
+import 'package:fbooks/features/reader/presentation/reader_counter_marker.dart';
 import 'package:fbooks/l10n/app_localizations.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
@@ -18,10 +19,22 @@ import '../../../support/source_visual_capture.dart';
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   setUpAll(loadSourcePreviewFonts);
+  _register(false);
+  _register(true);
+}
+
+Iterable<FlowBlock> _blocks(Iterable<FlowBlock> blocks) sync* {
+  for (final block in blocks) {
+    yield block;
+    yield* _blocks(block.children);
+  }
+}
+
+void _register(bool mixed) {
   for (final width in [390.0, 800.0, 1280.0]) {
     for (final dark in [false, true]) {
       testWidgets(
-        'assessed supports renders and preserves cross-list ranges $width dark=$dark',
+        'assessed supports and mixed=$mixed preserve cross-list ranges $width dark=$dark',
         (tester) async {
           tester.view.physicalSize = Size(width, 720);
           tester.view.devicePixelRatio = 1;
@@ -29,13 +42,18 @@ void main() {
           addTearDown(tester.view.resetDevicePixelRatio);
           final background = dark ? '#27313b' : '#eef4ff';
           const body =
-              '<p>Before</p><ol style="list-style-type:Named"><li class="entry" data-role="urn:entry]#fake.fake">Alpha</li><li class="entry" data-role="urn:entry]#fake.fake">Beta</li></ol><p>After</p>';
+              '<p>Before</p><ol start="2" style="list-style-type:Named"><li class="entry" data-role="urn:entry]#fake.fake">Alpha</li><li value="4" class="entry" data-role="urn:entry]#fake.fake">Beta</li></ol><p>After</p>';
+          const png =
+              'iVBORw0KGgoAAAANSUhEUgAAAAIAAAADCAYAAAC56t6BAAAAEUlEQVR4nGNwTOn5D8IMGAwAqiUNIaGw7yQAAAAASUVORK5CYII=';
+          final symbols = mixed
+              ? 'system:numeric;symbols:URL("data:image/png;base64,$png") "X";suffix:")";'
+              : 'system:cyclic;symbols:"YES";suffix:")";';
           final parsed = parseFlowHtml(
             '''<style>
           @counter-style Named {system:cyclic;symbols:"BASE";suffix:")";}
           @supports (font-weight:700.0) and (padding-inline-start:40px) and (list-style-type:Named) and (text-align:start) and (direction:rtl) and (text-decoration-line:underline) and (background-size:contain) and (background-position:25% 75%) and (background-image:URL(probe.png)) and (background:url(probe.png) center/contain no-repeat scroll padding-box border-box) and (not future-tech(url(probe.png))) and (not (future url(probe.png))) and selector(li/**/[data-role="urn:entry]#fake.fake"]:FIRST-CHILD) {
             @media screen {
-              @counter-style Named {system:cyclic;symbols:"YES";suffix:")";}
+              @counter-style Named {$symbols}
               ol{padding-inline-start:40px;border:6px groove #557799;background:$background}
               li/**/[data-role="urn:entry]#fake.fake"]:FIRST-CHILD, li/**/[data-role="urn:entry]#fake.fake"]:LAST-CHILD{font-weight:bold;font-style:italic;text-decoration-line:underline}
             }
@@ -52,7 +70,7 @@ void main() {
           );
           final chapter = FlowChapter(
             index: 0,
-            title: 'Supports reader',
+            title: mixed ? 'Counter symbols' : 'Supports reader',
             text: parsed.text,
             blocks: parsed.blocks,
           );
@@ -105,6 +123,23 @@ void main() {
                 ),
               ),
             );
+            if (mixed) {
+              final bytes = _blocks(parsed.blocks)
+                  .expand(
+                    (block) =>
+                        block.markerParts ?? const <FlowListMarkerPart>[],
+                  )
+                  .whereType<FlowListMarkerRaster>()
+                  .map((part) => part.bytes)
+                  .toSet();
+              final context = tester.element(find.byType(FlowChapterRenderer));
+              await tester.runAsync(
+                () => Future.wait([
+                  for (final image in bytes)
+                    precacheImage(MemoryImage(image), context),
+                ]),
+              );
+            }
             await tester.pumpAndSettle();
           }
 
@@ -112,10 +147,21 @@ void main() {
           final paragraphs = tester.renderObjectList<RenderParagraph>(
             find.byType(RichText),
           );
-          expect(
-            paragraphs.where((p) => p.text.toPlainText().contains('YES)')),
-            hasLength(2),
-          );
+          if (mixed) {
+            expect(find.byType(ReaderCounterMarker), findsNWidgets(2));
+            expect(
+              find.descendant(
+                of: find.byType(ReaderCounterMarker),
+                matching: find.byType(Image),
+              ),
+              findsNWidgets(3),
+            );
+          } else {
+            expect(
+              paragraphs.where((p) => p.text.toPlainText().contains('YES)')),
+              hasLength(2),
+            );
+          }
           expect(
             paragraphs.any(
               (p) =>
@@ -142,7 +188,7 @@ void main() {
           await captureSourcePreview(
             tester,
             const Key('supports-preview'),
-            '/tmp/fbooks-supports-reader-$width-$dark.png',
+            '/tmp/fbooks-${mixed ? 'counter-marker' : 'supports-reader'}-$width-$dark.png',
           );
           Rect word(String text) {
             final p = tester

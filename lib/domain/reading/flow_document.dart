@@ -165,6 +165,20 @@ enum FlowListMarkerMode {
   decoration,
 }
 
+sealed class FlowListMarkerPart {
+  const FlowListMarkerPart();
+}
+
+class FlowListMarkerText extends FlowListMarkerPart {
+  const FlowListMarkerText(this.text);
+  final String text;
+}
+
+class FlowListMarkerRaster extends FlowListMarkerPart {
+  const FlowListMarkerRaster(this.bytes);
+  final Uint8List bytes;
+}
+
 /// 固定一字高的栅格列表装饰；不携带 CSS、路径或框架图像类型。
 class FlowListMarkerImage {
   const FlowListMarkerImage({required this.bytes, this.inside = false});
@@ -184,6 +198,7 @@ class FlowBlock {
     this.markerMode = FlowListMarkerMode.text,
     this.markerOutside,
     this.markerImage,
+    this.markerParts,
     this.alignment,
     this.rightToLeft,
     this.boxKind,
@@ -242,6 +257,7 @@ class FlowBlock {
        fontStyle = null,
        fontFamilies = null,
        markerImage = null,
+       markerParts = null,
        alignment = null,
        rightToLeft = false,
        formula = null,
@@ -268,6 +284,7 @@ class FlowBlock {
       fontStyle = null,
       fontFamilies = null,
       markerImage = null,
+      markerParts = null,
       alignment = null,
       rightToLeft = false,
       formula = null,
@@ -297,6 +314,7 @@ class FlowBlock {
       fontStyle = null,
       fontFamilies = null,
       markerImage = null,
+      markerParts = null,
       alignment = null,
       rightToLeft = false,
       formula = null,
@@ -328,6 +346,7 @@ class FlowBlock {
       fontStyle = null,
       fontFamilies = null,
       markerImage = null,
+      markerParts = null,
       alignment = null,
       rightToLeft = false,
       imageBytes = null,
@@ -357,6 +376,7 @@ class FlowBlock {
        fontStyle = null,
        fontFamilies = null,
        markerImage = null,
+       markerParts = null,
        alignment = null,
        rightToLeft = null,
        imageBytes = null,
@@ -398,6 +418,8 @@ class FlowBlock {
 
   /// 仅在装饰标记模式下呈现，旧格式的标记正文保持不变。
   final FlowListMarkerImage? markerImage;
+  /// 正文之外的文字／本地栅格混合标记；null 沿用文字或单图像路径。
+  final List<FlowListMarkerPart>? markerParts;
   final FlowBlockAlignment? alignment;
   final bool? rightToLeft;
   final Uint8List? imageBytes;

@@ -39,7 +39,7 @@ void main() {
           ? '''@supports (font-weight:700.0) and (text-decoration-line:underline) and (background-size:contain) and (background-image:URL(probe.png)) and (background:url(probe.png) center/contain no-repeat scroll padding-box border-box) and (not future-tech(url(probe.png))) and (not (future url(probe.png))) and selector(li/**/[data-role="urn:beta]#fake.fake"]:ONLY-CHILD) {
         @media screen {
           @counter-style TextFallback {system:cyclic;symbols:"yes";}
-          @counter-style Named {system:cyclic;symbols:URL("images/missing.png");fallback:TextFallback;suffix:")";}
+          @counter-style Named {system:cyclic;symbols:URL("images/pic.gif");fallback:TextFallback;suffix:")";}
           li/**/[data-role="urn:beta]#fake.fake"]:ONLY-CHILD{font-weight:bold;font-style:italic;text-decoration-line:underline;background:inherit;background-color:rgba(2,4,6,.5);background-attachment:SCROLL;background-origin:PADDING-BOX;background-clip:BORDER-BOX}
         }
       }
@@ -82,6 +82,7 @@ void main() {
       final item = descend(projection.blocks)
           .singleWhere((b) => b.kind == FlowBlockKind.listItem);
       expect(item.marker, active ? 'yes)' : 'base)');
+      expect(item.markerParts != null, active);
       if (active) {
         expect(item.fontWeight, 700);
         expect(item.fontStyle, FlowFontStyle.italic);
@@ -94,6 +95,10 @@ void main() {
               block.background != null,
         );
         expect(decoratedItem.background!.fit, FlowBackgroundFit.contain);
+        expect(
+          item.markerParts!.whereType<FlowListMarkerRaster>().single.bytes,
+          decoratedItem.background!.bytes,
+        );
         expect(
           descend(projection.blocks).any((b) => b.background != null),
           isTrue,

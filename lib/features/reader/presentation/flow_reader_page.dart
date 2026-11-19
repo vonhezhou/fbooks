@@ -71,6 +71,7 @@ import 'package:flutter_html/flutter_html.dart';
 import 'package:flutter_html_table/flutter_html_table.dart';
 import 'package:fbooks/features/reader/presentation/reader_html_list_image.dart';
 import 'package:fbooks/features/reader/presentation/reader_list_image_marker.dart';
+import 'package:fbooks/features/reader/presentation/reader_counter_marker.dart';
 import 'package:fbooks/features/reader/presentation/reader_html_list_numbering.dart';
 import 'package:fbooks/features/reader/presentation/reader_html_background.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -2280,7 +2281,24 @@ Widget _flowTextBlock(
   bool listenToFontChanges = true,
   bool removeListIndent = false,
   double markerGutterCredit = 0,
+  double? markerAvailableWidth,
 }) {
+  if (block.markerParts != null && markerAvailableWidth == null) {
+    return LayoutBuilder(
+      builder: (context, constraints) => _flowTextBlock(
+        context,
+        block,
+        preferences,
+        linkRecognizerFor,
+        useDefaultSpacing: useDefaultSpacing,
+        removeQuoteIndent: removeQuoteIndent,
+        listenToFontChanges: listenToFontChanges,
+        removeListIndent: removeListIndent,
+        markerGutterCredit: markerGutterCredit,
+        markerAvailableWidth: constraints.maxWidth,
+      ),
+    );
+  }
   final heading = block.kind == FlowBlockKind.heading;
   final preformatted = block.kind == FlowBlockKind.preformatted;
   final scale = heading
@@ -2314,11 +2332,34 @@ Widget _flowTextBlock(
       ? TextDirection.rtl
       : TextDirection.ltr;
   final em = preferences.fontSize * scale;
+  var counterParts =
+      imageMarker == null && block.markerMode == FlowListMarkerMode.decoration
+      ? block.markerParts
+      : null;
+  final counterStyle =
+      markerStyle ?? DefaultTextStyle.of(context).style.copyWith(fontSize: em);
+  var counterWidth = 0.0;
+  if (counterParts != null) {
+    final measured = measureReaderCounterMarker(
+      counterParts,
+      style: counterStyle,
+      size: em,
+      direction: direction,
+    );
+    final factor = em == 0
+        ? 1.0
+        : MediaQuery.textScalerOf(context).scale(em) / em;
+    counterWidth = measured.width * factor;
+    final limit =
+        (markerAvailableWidth ?? double.infinity) *
+        (block.markerOutside == true ? 1 / 3 : .5);
+    if (!counterWidth.isFinite || counterWidth > limit) counterParts = null;
+  }
   final outsideTextMarker =
       imageMarker == null &&
       block.markerMode == FlowListMarkerMode.decoration &&
       block.markerOutside == true &&
-      block.marker != null;
+      (block.marker != null || counterParts != null);
   if (outsideTextMarker && listenToFontChanges) {
     return ListenableBuilder(
       listenable: PaintingBinding.instance.systemFonts,
@@ -2332,6 +2373,7 @@ Widget _flowTextBlock(
         listenToFontChanges: false,
         removeListIndent: removeListIndent,
         markerGutterCredit: markerGutterCredit,
+        markerAvailableWidth: markerAvailableWidth,
       ),
     );
   }
@@ -2339,16 +2381,20 @@ Widget _flowTextBlock(
       ? em * 1.25
       : 0.0;
   if (outsideTextMarker) {
-    final painter = TextPainter(
-      text: TextSpan(
-        text: '${block.marker}${block.markerSeparator}',
-        style: markerStyle,
-      ),
-      textDirection: direction,
-      textScaler: MediaQuery.textScalerOf(context),
-    )..layout();
-    markerGutter = math.max(em * 2, painter.width);
-    painter.dispose();
+    if (counterParts != null) {
+      markerGutter = math.max(em * 2, counterWidth);
+    } else {
+      final painter = TextPainter(
+        text: TextSpan(
+          text: '${block.marker}${block.markerSeparator}',
+          style: markerStyle,
+        ),
+        textDirection: direction,
+        textScaler: MediaQuery.textScalerOf(context),
+      )..layout();
+      markerGutter = math.max(em * 2, painter.width);
+      painter.dispose();
+    }
   }
 
   markerGutter = math.max(0, markerGutter - markerGutterCredit);
@@ -2370,6 +2416,7 @@ Widget _flowTextBlock(
         // 为缺少装饰行框的 RTL 正文保留逻辑起点；none 列表也保留同一槽。
         // 只有零宽、有效行高的槽能避免 Flutter 反向展开跨段选区。
         if (imageMarker == null &&
+            counterParts == null &&
             (block.marker == null ||
                 block.markerMode == FlowListMarkerMode.text) &&
             (direction == TextDirection.rtl ||
@@ -2403,6 +2450,22 @@ Widget _flowTextBlock(
                       ),
                     ),
                   ),
+          )
+        else if (counterParts != null)
+          WidgetSpan(
+            alignment: PlaceholderAlignment.baseline,
+            baseline: TextBaseline.alphabetic,
+            child: FlowTextDecoration(
+              outside: outsideTextMarker,
+              direction: direction,
+              child: ReaderCounterMarker(
+                parts: counterParts,
+                size: em,
+                style: counterStyle,
+                direction: direction,
+                fallback: block.marker ?? '',
+              ),
+            ),
           )
         else if (block.marker != null)
           if (block.markerMode == FlowListMarkerMode.text)
@@ -2465,7 +2528,7 @@ Widget _flowTextBlock(
               ? 12
               : preferences.paragraphSpacing,
         ).resolve(
-          imageMarker == null && !outsideTextMarker
+          imageMarker == null && counterParts == null && !outsideTextMarker
               ? Directionality.of(context)
               : direction,
         ),

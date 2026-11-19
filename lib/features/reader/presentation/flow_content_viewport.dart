@@ -1033,10 +1033,13 @@ class _FlowContentViewportState extends State<FlowContentViewport> {
                       : null,
                   icon: Icon(widget.rightToLeft ? Icons.chevron_right : Icons.chevron_left),
                 ),
-                Text(
-                  AppLocalizations.of(context)
-                      .pageProgress(_page + 1, _breaks.length - 1),
-                  key: const Key('flow-page-progress'),
+                Flexible(
+                  child: Text(
+                    AppLocalizations.of(context)
+                        .pageProgress(_page + 1, _breaks.length - 1),
+                    key: const Key('flow-page-progress'),
+                    textAlign: TextAlign.center,
+                  ),
                 ),
                 IconButton(
                   tooltip: AppLocalizations.of(context).nextPage,
