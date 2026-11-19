@@ -32,7 +32,7 @@ void main() {
       );
       final body =
           '<html><body><h1>Body</h1>'
-          '<ol dir="rtl" style="padding-block:12px 5%;padding-inline:1em 2em;border-inline:2px solid #1234;border-inline-end-width:4px;border-block:3px solid #1234;background-color:rgba(2,4,6,.5);background-image:url(images/pic.gif);list-style-image:url(images/pic.gif)" ${numbered ? 'start="4" reversed="reversed"' : ''}>'
+          '<ol type="a" dir="rtl" style="list-style-type:upper-roman;padding-block:12px 5%;padding-inline:1em 2em;border-inline:2px solid #1234;border-inline-end-width:4px;border-block:3px solid #1234;background-color:rgba(2,4,6,.5);background-image:url(images/pic.gif);list-style-image:url(images/pic.gif)" ${numbered ? 'start="4" reversed="reversed"' : ''}>'
           '<li>Alpha one.</li><li id="beta" ${numbered ? 'value="9"' : ''}>Beta two.</li>'
           '</ol></body></html>';
       final bytes = utf8.encode(body);
@@ -59,6 +59,10 @@ void main() {
           (block) => block.markerImage != null,
         ),
         hasLength(2),
+      );
+      expect(
+        projected.blocks.single.children.map((block) => block.marker),
+        numbered ? ['IV.', 'IX.'] : ['I.', 'II.'],
       );
       expect(projected.blocks.single.background, isNotNull);
       expect(

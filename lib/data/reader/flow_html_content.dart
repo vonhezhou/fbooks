@@ -6,6 +6,7 @@ import 'package:fbooks/application/reader/flow_css_background.dart';
 import 'package:fbooks/application/reader/flow_css_padding.dart';
 import 'package:fbooks/application/reader/flow_css_decoration.dart';
 import 'package:fbooks/application/reader/flow_text_index.dart';
+import 'package:fbooks/application/reader/flow_list_marker.dart';
 import 'package:fbooks/domain/reading/flow_document.dart';
 import 'package:fbooks/domain/reading/flow_box_insets.dart';
 import 'package:fbooks/domain/reading/flow_box_decoration.dart';
@@ -94,7 +95,11 @@ const _cssProperties = {
   'white-space',
   'writing-mode',
 };
-const _listImageProperties = {'list-style-image', 'list-style-position'};
+const _listStyleProperties = {
+  'list-style-image',
+  'list-style-position',
+  'list-style-type',
+};
 final _listImageUrl = RegExp(
   r'''url\(\s*(?:"([^"]*)"|'([^']*)'|([^)]*))\s*\)''',
   caseSensitive: false,
@@ -115,22 +120,97 @@ Map<String, String> _expandPresentationDeclarations(
     return const {};
   }
   if (property == 'direction') return {property: value.toLowerCase()};
-  if (property != 'list-style') return {property: value};
-  if (const {'inherit', 'unset'}.contains(value.trim().toLowerCase())) {
-    return {for (final property in _listImageProperties) property: 'inherit'};
+  final keyword = value.trim().toLowerCase();
+  if (property == 'list-style-position') {
+    return const {
+          'inside',
+          'outside',
+          'initial',
+          'inherit',
+          'unset',
+        }.contains(keyword)
+        ? {property: keyword}
+        : const {};
   }
-  // 简写重置旧图片；只保留单个 url 和受支持的标记位置。
+  if (property == 'list-style-image') {
+    if (const {'none', 'initial', 'inherit', 'unset'}.contains(keyword)) {
+      return {property: keyword};
+    }
+    final reference = value.trim();
+    final match = _listImageUrl.firstMatch(reference);
+    return match != null && match.start == 0 && match.end == reference.length
+        ? {property: reference}
+        : const {};
+  }
+  if (property == 'list-style-type') {
+    return flowListStyleTypes.contains(keyword) ||
+            const {'initial', 'inherit', 'unset'}.contains(keyword)
+        ? {property: keyword}
+        : const {};
+  }
+  if (property != 'list-style') return {property: value};
+  if (keyword.isEmpty) return const {};
+  if (const {'inherit', 'unset'}.contains(keyword)) {
+    return {for (final property in _listStyleProperties) property: 'inherit'};
+  }
+  if (keyword == 'initial') {
+    return {
+      'list-style-image': 'none',
+      'list-style-position': 'outside',
+      'list-style-type': 'disc',
+    };
+  }
   final matches = _listImageUrl.allMatches(value).toList();
+  if (matches.length > 1) return const {};
+  final image = matches.isEmpty ? null : matches.single.group(0);
+  final remainder = matches.isEmpty
+      ? value
+      : value.replaceRange(matches.single.start, matches.single.end, '');
+  String? type;
+  String? position;
+  var none = 0;
+  for (final token in remainder.trim().toLowerCase().split(RegExp(r'\s+'))) {
+    if (token.isEmpty) continue;
+    if (token == 'none') {
+      none++;
+    } else if (const {'inside', 'outside'}.contains(token)) {
+      if (position != null) return const {};
+      position = token;
+    } else if (flowListStyleTypes.contains(token)) {
+      if (type != null) return const {};
+      type = token;
+    } else {
+      return const {};
+    }
+  }
+  if (none > 2 ||
+      none > 1 && (image != null || type != null) ||
+      none > 0 && image != null && type != null) {
+    return const {};
+  }
   return {
-    'list-style-image': matches.length == 1 ? matches.single.group(0)! : 'none',
-    'list-style-position':
-        RegExp(r'\binside\b', caseSensitive: false).hasMatch(
-          matches.length == 1
-              ? value.replaceRange(matches.single.start, matches.single.end, '')
-              : value,
-        )
-        ? 'inside'
-        : 'outside',
+    'list-style-image': image ?? 'none',
+    'list-style-position': position ?? 'outside',
+    'list-style-type': type ?? (none > 0 ? 'none' : 'disc'),
+  };
+}
+
+String? _listTypeHint(dom.Element element) {
+  if (!const {'ol', 'ul', 'li'}.contains(element.localName)) return null;
+  final type = element.attributes['type'];
+  final bullet = type?.toLowerCase();
+  if (element.localName != 'ol' &&
+      const {'disc', 'circle', 'square'}.contains(bullet)) {
+    return bullet;
+  }
+  if (element.localName == 'ul') return null;
+  return switch (type) {
+    '1' => 'decimal',
+    'a' => 'lower-alpha',
+    'A' => 'upper-alpha',
+    'i' => 'lower-roman',
+    'I' => 'upper-roman',
+    _ => null,
   };
 }
 
@@ -197,7 +277,7 @@ class _FlowHtmlParser {
     properties: {
       ..._cssProperties,
       if (listMarkerMode == FlowListMarkerMode.decoration)
-        ..._listImageProperties,
+        ..._listStyleProperties,
     },
     expandDeclaration: _expandPresentationDeclarations,
   );
@@ -265,6 +345,14 @@ class _FlowHtmlParser {
         'font-family': 'monospace',
       if (tag == 'pre') 'white-space': 'pre',
       if (tag == 'sup' || tag == 'sub') '_script': tag!,
+      if (listMarkerMode == FlowListMarkerMode.decoration)
+        'list-style-type':
+            _listTypeHint(element) ??
+            (tag == 'ol'
+                ? 'decimal'
+                : tag == 'ul'
+                ? 'disc'
+                : parent['list-style-type'] ?? 'disc'),
       'text-align': ?element.attributes['align'],
       'direction': ?element.attributes['dir']?.toLowerCase(),
       ...?_styles[element],
@@ -276,15 +364,18 @@ class _FlowHtmlParser {
               element.attributes['rel'] == 'footnote'))
         '_note': '1',
     };
-    for (final key in {..._cssProperties, ..._listImageProperties}) {
+    for (final key in {..._cssProperties, ..._listStyleProperties}) {
       if (properties[key] == 'inherit' ||
-          (_listImageProperties.contains(key) || key == 'direction') &&
+          (_listStyleProperties.contains(key) || key == 'direction') &&
               properties[key] == 'unset') {
         properties.remove(key);
         if (parent[key] case final value?) {
           properties[key] = value;
         }
       }
+    }
+    if (properties['list-style-type'] == 'initial') {
+      properties['list-style-type'] = 'disc';
     }
     if (properties['direction'] == 'initial') properties['direction'] = 'ltr';
     return properties;
@@ -368,14 +459,14 @@ class _FlowHtmlParser {
     }
     if (tag == 'ul' || tag == 'ol') {
       _flush();
-      final reversed = node.attributes.containsKey('reversed');
+      final reversed = tag == 'ol' && node.attributes.containsKey('reversed');
       final count = node.children
           .where((child) => child.localName == 'li')
           .length;
       _lists.add(
         _ListContext(
           tag == 'ol',
-          int.tryParse(node.attributes['start'] ?? '') ??
+          (tag == 'ol' ? int.tryParse(node.attributes['start'] ?? '') : null) ??
               (reversed ? count : 1),
           reversed ? -1 : 1,
         ),
@@ -393,9 +484,21 @@ class _FlowHtmlParser {
       if (tag == 'li') {
         final list = _lists.lastOrNull;
         final value =
-            int.tryParse(node.attributes['value'] ?? '') ?? list?.next ?? 1;
+            (list?.ordered == true
+                ? int.tryParse(node.attributes['value'] ?? '')
+                : null) ??
+            list?.next ??
+            1;
         marker = _Marker(
-          list?.ordered == true ? '$value.' : '•',
+          listMarkerMode == FlowListMarkerMode.decoration
+              ? formatFlowListMarker(
+                  value,
+                  properties['list-style-type'] ??
+                      (list?.ordered == true ? 'decimal' : 'disc'),
+                )
+              : list?.ordered == true
+              ? '$value.'
+              : '•',
           _markerImage(properties),
         );
         if (list != null) list.next = value + list.step;
@@ -613,7 +716,7 @@ class _FlowHtmlParser {
         kind: part.context.kind,
         headingLevel: part.context.headingLevel,
         depth: part.context.depth,
-        marker: part.marker,
+        marker: part.marker?.isEmpty == true ? null : part.marker,
         markerMode: listMarkerMode,
         markerImage: part.marker == null ? null : part.context.marker?.image,
         alignment: switch (part.context.properties['text-align']) {

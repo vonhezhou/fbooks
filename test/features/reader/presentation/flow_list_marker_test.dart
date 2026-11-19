@@ -21,6 +21,78 @@ import 'package:html/parser.dart' as html;
 
 void main() {
   setUpAll(loadSourcePreviewFonts);
+  testWidgets(
+    'none list slot preserves plain paragraph glyph geometry across line heights',
+    (tester) async {
+      tester.view.physicalSize = const Size(390, 820);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      for (final height in [1.0, 1.7, 2.2]) {
+        List<Rect>? baseline;
+        for (final list in [false, true]) {
+          final source = list
+              ? '<ol dir="rtl" style="list-style-type:none"><li>Alpha one. Long paragraph wraps across several lines in a narrow viewport.</li><li>Beta two. The second paragraph keeps the same shape.</li></ol>'
+              : '<div dir="rtl"><p>Alpha one. Long paragraph wraps across several lines in a narrow viewport.</p><p>Beta two. The second paragraph keeps the same shape.</p></div>';
+          final parsed = parseFlowHtml(
+            source,
+            listMarkerMode: FlowListMarkerMode.decoration,
+          );
+          await tester.pumpWidget(
+            MaterialApp(
+              theme: sourcePreviewTheme(ThemeData()),
+              localizationsDelegates: AppLocalizations.localizationsDelegates,
+              supportedLocales: AppLocalizations.supportedLocales,
+              home: Scaffold(
+                body: FlowChapterRenderer(
+                  chapter: FlowChapter(
+                    index: 0,
+                    title: 'Geometry',
+                    text: parsed.text,
+                    blocks: parsed.blocks,
+                  ),
+                  initialPosition: const TextOffsetLocator(
+                    chapterIndex: 0,
+                    offset: 0,
+                  ),
+                  preferences: TextReadingPreferences(lineHeight: height),
+                  onPositionChanged: (_) {},
+                  onChapterSelected: (_) {},
+                ),
+              ),
+            ),
+          );
+          await tester.pumpAndSettle();
+          final rects = <Rect>[];
+          for (final word in ['Alpha', 'Beta']) {
+            final paragraph = tester
+                .renderObjectList<RenderParagraph>(find.byType(RichText))
+                .firstWhere((p) => p.text.toPlainText().contains(word));
+            final offset = paragraph.text.toPlainText().indexOf(word);
+            rects.add(paragraph.localToGlobal(Offset.zero) & paragraph.size);
+            rects.add(
+              paragraph
+                  .getBoxesForSelection(
+                    TextSelection(
+                      baseOffset: offset,
+                      extentOffset: offset + word.length,
+                    ),
+                  )
+                  .first
+                  .toRect()
+                  .shift(paragraph.localToGlobal(Offset.zero)),
+            );
+          }
+          if (!list) {
+            baseline = rects;
+          } else {
+            expect(rects, baseline);
+          }
+          expect(tester.takeException(), isNull);
+        }
+      }
+    },
+  );
   for (final width in [390.0, 800.0, 1280.0]) {
     for (final rtl in [false, true]) {
       for (final image in [
@@ -39,6 +111,11 @@ void main() {
         'border-damaged',
         'logical-border',
         'logical-border-damaged',
+        'text-alpha',
+        'text-roman',
+        'text-none',
+        'alpha-damaged',
+        'roman-damaged',
       ]) {
         testWidgets(
           'decorative numbering excludes selection and preserves reflow range width=$width rtl=$rtl image=$image',
@@ -49,9 +126,18 @@ void main() {
             addTearDown(tester.view.resetDevicePixelRatio);
             const png =
                 'iVBORw0KGgoAAAANSUhEUgAAAAIAAAADCAYAAAC56t6BAAAAEUlEQVR4nGNwTOn5D8IMGAwAqiUNIaGw7yQAAAAASUVORK5CYII=';
-            final imageStyle = image == 'none'
+            final textOnly = image == 'none' || image.startsWith('text-');
+            final counterType = switch (image) {
+              'text-alpha' || 'alpha-damaged' => 'upper-alpha',
+              'text-roman' || 'roman-damaged' => 'upper-roman',
+              'text-none' => 'none',
+              _ => null,
+            };
+            final rasterStyle = textOnly
                 ? ''
                 : 'list-style-image:url(data:image/png;base64,${image.endsWith('damaged') ? 'AQID' : png});list-style-position:${image.startsWith('inside') ? 'inside' : 'outside'}';
+            final imageStyle =
+                '$rasterStyle;${counterType == null ? '' : 'list-style-type:$counterType'}';
             final content =
                 '<ol start="7" style="$imageStyle" dir="${rtl ? 'rtl' : 'ltr'}"><li>Alpha one.</li><li value="12">Beta two.</li></ol>${List.generate(60, (i) => '<p>Tail $i. ${'A long paragraph retains stable text across pagination and font changes. ' * 3}</p>').join()}';
             final hasLogicalPadding = image.startsWith('logical-padding');
@@ -146,7 +232,7 @@ void main() {
                 ),
               );
               await tester.pumpAndSettle();
-              if (image != 'none') {
+              if (!textOnly) {
                 await tester.runAsync(() async {
                   for (final element
                       in find.byType(ReaderBackgroundImage).evaluate()) {
@@ -184,10 +270,21 @@ void main() {
               expect(logicalBorder().left.width, rtl ? 2 : 4);
               expect(logicalBorder().right.width, rtl ? 4 : 2);
             }
-            if (image == 'none') {
-              expect(find.text('7. '), findsOneWidget);
-              expect(find.text('12. '), findsOneWidget);
-              expect(find.byType(FlowTextDecoration), findsNWidgets(2));
+            if (textOnly) {
+              final markers = switch (image) {
+                'text-alpha' => ['G. ', 'L. '],
+                'text-roman' => ['VII. ', 'XII. '],
+                'text-none' => <String>[],
+                _ => ['7. ', '12. '],
+              };
+              for (final marker in markers) {
+                expect(find.text(marker), findsOneWidget);
+              }
+              expect(find.byType(Image), findsNothing);
+              expect(
+                find.byType(FlowTextDecoration),
+                findsNWidgets(markers.length),
+              );
             } else {
               expect(find.byType(Image), findsNWidgets(2));
               if (!image.endsWith('damaged')) {
@@ -230,7 +327,7 @@ void main() {
                 )
                 .first
                 .toRect();
-            if (image != 'none') {
+            if (!textOnly) {
               final markerBounds = tester.getRect(find.byType(Image).first);
               final origin = body.localToGlobal(Offset.zero);
               expect(markerBounds.left, greaterThanOrEqualTo(0));
@@ -246,6 +343,13 @@ void main() {
                   lessThanOrEqualTo(origin.dx + firstBox.left),
                 );
               }
+              await captureSourcePreview(
+                tester,
+                const Key('semantic-list-preview'),
+                '/tmp/fbooks-semantic-list-${width.toInt()}-$rtl-$image.png',
+              );
+            }
+            if (textOnly && counterType != null) {
               await captureSourcePreview(
                 tester,
                 const Key('semantic-list-preview'),

@@ -7,7 +7,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   for (final direction in TextDirection.values) {
-    for (final marker in ['12.', '-12345.', 'xviii.']) {
+    for (final marker in ['12.', '-12345.', 'xviii.', '']) {
       testWidgets(
         'damaged marker keeps complete fallback inside fixed box $direction $marker',
         (tester) async {

@@ -1,0 +1,92 @@
+import 'dart:typed_data';
+
+import 'package:fbooks/application/reader/flow_text_index.dart';
+import 'package:fbooks/data/reader/flow_html_content.dart';
+import 'package:fbooks/domain/reading/flow_document.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:html/parser.dart' as html;
+
+void main() {
+  FlowHtmlContent parse(String source) =>
+      parseFlowHtml(source, listMarkerMode: FlowListMarkerMode.decoration);
+  test('counter type hints, reversed steps and item overrides preserve anchors and old text mode', () {
+    const source =
+        '<ol type="A" start="28" reversed><li id="one">First</li><li value="4" type="i">Second</li><li>Third</li></ol>';
+    final parsed = parse(source);
+    expect(parsed.blocks.map((b) => b.marker), ['AB.', 'iv.', 'C.']);
+    expect(parsed.anchors, {
+      'one': [0],
+    });
+    expect(FlowTextIndex.normalize(parsed.text), html.parse(source).body!.text);
+    final old = parseFlowHtml(source);
+    expect(old.blocks.map((b) => b.marker), ['28.', '4.', '3.']);
+    expect(FlowTextIndex.normalize(old.text), '28.First4.Second3.Third');
+  });
+  test('CSS list styles cascade above hints, reset at nested list defaults and support explicit inheritance', () {
+    const source = '''<style>
+      ol {list-style-type:upper-roman!important}
+      li.reset {list-style-type:initial}
+    </style><ol type="a" style="list-style-type:lower-alpha"><li>One
+      <ul type="CIRCLE"><li>Nested</li><li style="list-style-type:inherit">Inherited</li></ul>
+      <ol style="list-style-type:inherit!important"><li>Ordered nested</li></ol>
+    </li><li class="reset">Reset</li></ol>''';
+    final result = parse(source);
+    expect(result.blocks.map((b) => b.marker), ['I.', '◦', '◦', 'I.', '•']);
+  });
+  test('shorthand resolves type, image and position without replacing a prior valid declaration with invalid syntax', () {
+    const source = '''<ol style="list-style:upper-alpha inside;list-style:upper-alpha lower-roman">
+      <li>A</li><li style="list-style:none">B</li><li style="list-style:initial">C</li>
+      <li style="list-style:inherit">D</li><li style="list-style-type:upper-roman;list-style-type:unsupported">E</li>
+    </ol>''';
+    expect(parse(source).blocks.map((b) => b.marker), [
+      'A.',
+      null,
+      '•',
+      'D.',
+      'V.',
+    ]);
+  });
+  test(
+    'none with a list image keeps image precedence and empty error fallback',
+    () {
+      final result = parseFlowHtml(
+        '<ul style="list-style:none url(marker.png) inside"><li>Body</li></ul>',
+        listMarkerMode: FlowListMarkerMode.decoration,
+        resolveImage: (_) => Uint8List.fromList([1, 2, 3]),
+      );
+      expect(result.blocks.single.marker, isNull);
+      expect(result.blocks.single.markerImage!.inside, isTrue);
+      expect(result.text, 'Body');
+    },
+  );
+  test('unavailable ranges use decimal without adding markers to canonical offsets', () {
+    final result = parse(
+      '<ol start="0" style="list-style-type:lower-alpha"><li>A</li><li value="-2">B</li></ol><ol start="4000" type="I"><li>C</li></ol>',
+    );
+    expect(result.blocks.map((b) => b.marker), ['0.', '-2.', '4000.']);
+    expect(FlowTextIndex.normalize(result.text), 'ABC');
+  });
+  test('invalid list type attributes keep ordered and unordered defaults', () {
+    final result = parse(
+      '<ul type="A"><li>A</li></ul><ol type="disc"><li>B</li></ol>',
+    );
+    expect(result.blocks.map((b) => b.marker), ['•', '1.']);
+  });
+
+  test('unordered numeric styling ignores ordered-only HTML attributes', () {
+    final result = parse(
+      '<ul start="9" reversed style="list-style-type:decimal"><li value="8">A</li><li>B</li></ul>',
+    );
+    expect(result.blocks.map((b) => b.marker), ['1.', '2.']);
+  });
+
+  test('image and position keywords are case insensitive and invalid values retain prior declarations', () {
+    final result = parseFlowHtml(
+      '<ol style="list-style-image:url(marker.png);list-style-position:INSIDE"><li style="list-style-image:INHERIT;list-style-position:INHERIT;list-style-position:invalid">A</li></ol>',
+      listMarkerMode: FlowListMarkerMode.decoration,
+      resolveImage: (_) => Uint8List.fromList([1, 2, 3]),
+    );
+    expect(result.blocks.single.markerImage!.inside, isTrue);
+    expect(result.blocks.single.marker, '1.');
+  });
+}
