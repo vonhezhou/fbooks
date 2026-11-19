@@ -95,6 +95,12 @@ const _global = {
 final _name = RegExp(
   r'^(?:--|[-]?[_a-zA-Z\u0080-\uFFFF])[-_a-zA-Z0-9\u0080-\uFFFF]*$',
 );
+
+/// 合法引用不要求已有定义；未声明名称按规范回退 decimal。
+bool isFlowCounterStyleName(String value) =>
+    _name.hasMatch(value) &&
+    !_global.contains(value.toLowerCase()) &&
+    value.toLowerCase() != 'none';
 String _canonical(String name) =>
     flowListStyleTypes.contains(name.toLowerCase()) ? name.toLowerCase() : name;
 

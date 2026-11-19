@@ -130,6 +130,7 @@ void main() {
         'text-custom-empty',
         'text-custom-pad',
         'text-custom-extends',
+        'text-custom-missing',
         'custom-damaged',
         'text-none',
         'alpha-damaged',
@@ -165,6 +166,7 @@ void main() {
               'text-custom-empty' => 'Empty',
               'text-custom-pad' => 'Padded',
               'text-custom-extends' => 'Extended',
+              'text-custom-missing' => 'Missing',
               'text-none' => 'none',
               _ => null,
             };
@@ -335,6 +337,7 @@ void main() {
                 'text-custom-empty' => <String>[],
                 'text-custom-pad' => ['000111:', '001100:'],
                 'text-custom-extends' => ['[000111] ', '[001100] '],
+                'text-custom-missing' => ['7. ', '12. '],
                 'text-none' => <String>[],
                 _ => ['7. ', '12. '],
               };

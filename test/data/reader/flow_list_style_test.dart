@@ -53,7 +53,7 @@ void main() {
   test('shorthand resolves type, image and position without replacing a prior valid declaration with invalid syntax', () {
     const source = '''<ol style="list-style:upper-alpha inside;list-style:upper-alpha lower-roman">
       <li>A</li><li style="list-style:none">B</li><li style="list-style:initial">C</li>
-      <li style="list-style:inherit">D</li><li style="list-style-type:upper-roman;list-style-type:unsupported">E</li>
+      <li style="list-style:inherit">D</li><li style="list-style-type:upper-roman;list-style-type:url(bad)">E</li>
     </ol>''';
     expect(parse(source).blocks.map((b) => b.marker), [
       'A.',
@@ -61,6 +61,30 @@ void main() {
       '•',
       'D.',
       'V.',
+    ]);
+  });
+  test('valid undefined names override earlier styles and hints with decimal fallback', () {
+    const source = '''<style>ol{list-style:upper-roman} @counter-style Named{system:cyclic;symbols:"x";}</style>
+      <ol type="A" start="7"><li style="list-style-type:Missing">A</li><li style="list-style:Another inside">B</li><li>C</li></ol>
+      <ol style="list-style:Named"><li style="list-style-type:named">D</li><li>E</li></ol>''';
+    final parsed = parseFlowHtml(
+      source,
+      listMarkerMode: FlowListMarkerMode.decoration,
+    );
+    expect(parsed.blocks.map((block) => block.marker), [
+      '7.',
+      '8.',
+      'IX.',
+      '1.',
+      'x. ',
+    ]);
+    expect(FlowTextIndex.normalize(parsed.text), 'ABCDE');
+    expect(parseFlowHtml(source).blocks.map((block) => block.marker), [
+      '7.',
+      '8.',
+      '9.',
+      '1.',
+      '2.',
     ]);
   });
   test(

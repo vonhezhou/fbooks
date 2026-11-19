@@ -44,6 +44,7 @@ void main() {
       ('Binary', true, ['[100]', '[1001]']),
       ('Padded', true, ['000100) ', '001001) ']),
       ('Extended', true, ['[000100]', '[001001]']),
+      ('Missing', true, ['4.', '9.']),
     ]) {
       final archive = ZipDecoder().decodeBytes(
         epubStyleFixture(containerFont()),

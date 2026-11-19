@@ -301,7 +301,7 @@ class _FlowHtmlParser {
       property,
       value,
       customType: listMarkerMode == FlowListMarkerMode.decoration
-          ? _counters.contains
+          ? isFlowCounterStyleName
           : null,
     ),
   );
