@@ -11,6 +11,8 @@ import 'package:fbooks/application/reader/flow_css_font_style.dart';
 import 'package:fbooks/application/reader/flow_css_font_family.dart';
 import 'package:fbooks/application/reader/flow_css_font_family_value.dart';
 import 'package:fbooks/application/reader/flow_css_string.dart';
+import 'package:fbooks/application/reader/flow_css_text_decoration.dart';
+import 'package:fbooks/domain/reading/flow_text_decoration_line.dart';
 import 'package:fbooks/application/reader/flow_css_decoration.dart';
 import 'package:fbooks/application/reader/flow_text_index.dart';
 import 'package:fbooks/application/reader/flow_list_marker.dart';
@@ -365,6 +367,10 @@ class _FlowHtmlParser {
       ? resolveFlowCssFontFamilies(document)
       : const <dom.Element, List<String>>{};
 
+  late final _textDecorationLines = preserveBlockStyles
+      ? resolveFlowCssTextDecorationLines(document)
+      : const <dom.Element, Set<FlowTextDecorationLine>>{};
+
   late final _fontWeights = preserveBlockStyles
       ? resolveFlowCssFontWeights(document)
       : const <dom.Element, int>{};
@@ -445,6 +451,18 @@ class _FlowHtmlParser {
         'font-family': _fontFamilies[element]!.isEmpty
             ? 'initial'
             : _fontFamilies[element]!.map(serializeFlowCssString).join(','),
+      if (preserveBlockStyles)
+        'text-decoration': _textDecorationLines[element]!.isEmpty
+            ? 'none'
+            : _textDecorationLines[element]!
+                  .map(
+                    (line) => switch (line) {
+                      FlowTextDecorationLine.underline => 'underline',
+                      FlowTextDecorationLine.overline => 'overline',
+                      FlowTextDecorationLine.lineThrough => 'line-through',
+                    },
+                  )
+                  .join(' '),
       if (tag == 'a' && element.attributes['href'] != null)
         '_href': element.attributes['href']!,
       if (tag == 'a' &&
@@ -785,6 +803,7 @@ class _FlowHtmlParser {
     final family = properties['font-family'];
     final families = _computedFontFamilies(properties);
     final weight = properties['font-weight'];
+    final decoration = properties['text-decoration'] ?? '';
     runs.add(
       FlowInline(
         text: text,
@@ -803,10 +822,18 @@ class _FlowHtmlParser {
           'italic',
           'oblique',
         }.contains(properties['font-style']),
-        underlined:
-            properties['text-decoration']?.contains('underline') == true,
-        struckThrough:
-            properties['text-decoration']?.contains('line-through') == true,
+        underlined: decoration.contains('underline'),
+        struckThrough: decoration.contains('line-through'),
+        decorationLines: preserveBlockStyles
+            ? Set.unmodifiable({
+                if (decoration.contains('underline'))
+                  FlowTextDecorationLine.underline,
+                if (decoration.contains('overline'))
+                  FlowTextDecorationLine.overline,
+                if (decoration.contains('line-through'))
+                  FlowTextDecorationLine.lineThrough,
+              })
+            : null,
         monospace: families == null
             ? family == 'monospace'
             : families.length == 1 && families.single == 'monospace',

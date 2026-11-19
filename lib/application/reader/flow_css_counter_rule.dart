@@ -233,6 +233,9 @@ css.StyleSheet parseFlowCssStyleSheet(String source) {
         repairing =
             property == 'font' ||
             property == 'font-family' ||
+            property == 'text-decoration' ||
+            property == 'text-decoration-line' ||
+            property == 'display' ||
             property == 'font-style' ||
             property == 'list-style' ||
             property == 'list-style-type' ||

@@ -9,6 +9,7 @@ import 'package:fbooks/features/reader/presentation/flow_block_margin_view.dart'
 import 'package:fbooks/features/reader/presentation/flow_text_decoration.dart';
 import 'package:fbooks/features/reader/presentation/flow_paragraph_selection.dart';
 import 'package:fbooks/domain/reading/flow_reading_direction.dart';
+import 'package:fbooks/domain/reading/flow_text_decoration_line.dart';
 import 'package:fbooks/application/reader/flow_reading_direction.dart';
 import 'package:fbooks/application/reader/flow_formula_codec.dart';
 import 'package:fbooks/features/reader/presentation/reader_formula.dart';
@@ -2596,8 +2597,16 @@ TextStyle? _segmentTextStyle(
   final linked =
       segment.linkTarget != null || segment.linkTargetChapterIndex != null;
   final decorations = [
-    if (segment.underlined || linked) TextDecoration.underline,
-    if (segment.struckThrough) TextDecoration.lineThrough,
+    if (linked ||
+        (segment.decorationLines?.contains(FlowTextDecorationLine.underline) ??
+            segment.underlined))
+      TextDecoration.underline,
+    if (segment.decorationLines?.contains(FlowTextDecorationLine.overline) ==
+        true)
+      TextDecoration.overline,
+    if (segment.decorationLines?.contains(FlowTextDecorationLine.lineThrough) ??
+        segment.struckThrough)
+      TextDecoration.lineThrough,
   ];
   return _flowFontFamilyStyle(
     baseStyle,
@@ -2620,7 +2629,7 @@ TextStyle? _segmentTextStyle(
     },
     color: linked ? baseStyle?.color?.withValues(alpha: .8) : null,
     decoration: decorations.isEmpty
-        ? null
+        ? (segment.decorationLines == null ? null : TextDecoration.none)
         : TextDecoration.combine(decorations),
   );
 }

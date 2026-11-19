@@ -1,6 +1,7 @@
 import 'dart:typed_data';
 
 import 'package:fbooks/domain/reading/flow_link.dart';
+import 'package:fbooks/domain/reading/flow_text_decoration_line.dart';
 import 'package:fbooks/domain/reading/flow_layout_feature.dart';
 import 'package:fbooks/domain/reading/flow_reading_direction.dart';
 import 'package:fbooks/domain/reading/flow_formula.dart';
@@ -87,6 +88,7 @@ class FlowInline {
     this.fontStyle,
     this.underlined = false,
     this.struckThrough = false,
+    this.decorationLines,
     this.monospace = false,
     this.script = FlowInlineScript.normal,
     this.fontFamily,
@@ -117,6 +119,9 @@ class FlowInline {
   final FlowFontStyle? fontStyle;
   final bool underlined;
   final bool struckThrough;
+
+  /// null 保留旧格式布尔规则；显式空集不绘制出版物装饰线。
+  final Set<FlowTextDecorationLine>? decorationLines;
   final bool monospace;
   final FlowInlineScript script;
   final String? fontFamily;
