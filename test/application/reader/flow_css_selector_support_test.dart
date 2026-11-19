@@ -13,6 +13,57 @@ bool applies(String source) => flowCssSupportsApplies(
 );
 
 void main() {
+  for (final (operand, matches) in <(String, List<String>)>[
+    ('word', ['exact', 'dash', 'double']),
+    ('"word"', ['exact', 'dash', 'double']),
+    ('"wor"', []),
+    ('"Word"', ['upper']),
+    ('""', ['empty', 'leading']),
+    ('"word-part"', ['dash']),
+    ('"word-"', ['double']),
+    ('"word part"', ['space']),
+    ('"urn:word]#fake.fake"', ['punct']),
+  ]) {
+    test(
+      'dash attribute selector matches exact or hyphen prefix: $operand',
+      () {
+        final selector = 'p/**/[data-kind|=$operand]';
+        expect(flowCssSupportsSelector(selector), isTrue);
+        expect(applies('selector($selector)'), isTrue);
+        final original =
+            '@supports selector($selector) {$selector{font-weight:bold}}';
+        final sheet = parseFlowCssStyleSheet(original);
+        final printed = FlowCssPrinter();
+        sheet.visit(printed);
+        final cloned = FlowCssPrinter();
+        sheet.clone().visit(cloned);
+        for (final source in [
+          original,
+          printed.toString(),
+          cloned.toString(),
+        ]) {
+          final document = html.parse(
+            '''<style>$source</style>
+          <p id="exact" data-kind="word">A</p><p id="dash" data-kind="word-part">B</p>
+          <p id="double" data-kind="word--part">C</p><p id="joined" data-kind="wordpart">D</p>
+          <p id="upper" data-kind="Word">E</p><p id="empty" data-kind="">F</p>
+          <p id="leading" data-kind="-part">G</p><p id="space" data-kind="word part">H</p>
+          <p id="punct" data-kind="urn:word]#fake.fake-more">I</p><p id="absent">J</p>''',
+          );
+          final styles = resolveFlowCss(document, properties: {'font-weight'});
+          expect(
+            [
+              for (final p in document.querySelectorAll('p'))
+                if (styles[p]?['font-weight'] == 'bold') p.id,
+            ],
+            matches,
+            reason: source,
+          );
+        }
+      },
+    );
+  }
+
   for (final (selector, ids) in <(String, List<String>)>[
     ('p', ['a', 'b', 'c']),
     ('*', ['a', 'b', 'c']),
@@ -113,7 +164,6 @@ void main() {
       ':first-child()',
       r'.n\6f te',
       '[data-kind~=word]',
-      '[data-kind|=word]',
       '[data-kind^=word]',
       '[data-kind\$=word]',
       '[data-kind*=word]',
@@ -193,6 +243,7 @@ void main() {
       ('section .note[data-x="a > b"] > p', [0, 0, 2, 2]),
       ('p/*#fake.fake*/.note', [0, 0, 1, 1]),
       ('p:FIRST-CHILD:ONLY-CHILD', [0, 0, 2, 1]),
+      ('p[data-kind|="urn:word]#fake.fake"]', [0, 0, 1, 1]),
     ]) {
       final rule =
           parseFlowCssStyleSheet('$selector{font-weight:bold}').topLevels.single

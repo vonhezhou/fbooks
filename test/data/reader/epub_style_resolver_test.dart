@@ -9,6 +9,39 @@ import '../../support/minimal_font_fixture.dart';
 
 void main() {
   test(
+    'dash matching conditions and cleanup retain the hyphen boundary',
+    () async {
+      final document = html.parse(
+        '''<style>
+      @supports selector(p/**/[data-kind|="word"]) {
+        p/**/[data-kind|="word"]{font-weight:bold;background-image:url(real.png)}
+      }
+      @supports selector(p[data-kind~="word"]) {p{background-image:url(unsupported.png)}}
+      @supports selector(p[x|kind]) {p{background-image:url(namespace.png)}}
+    </style><p data-kind="word">A</p><p data-kind="word-part">B</p><p data-kind="wordpart">C</p>''',
+      );
+      final reads = <String>[];
+      await EpubStyleResolver(
+        readCss: (_) async => null,
+        readResource: (path) async {
+          reads.add(path);
+          return (bytes: Uint8List.fromList([1]), mimeType: 'image/png');
+        },
+      ).resolve(document, 'OPS/body.xhtml');
+      expect(reads, ['OPS/real.png']);
+      final styles = resolveFlowCss(document, properties: {'font-weight'});
+      expect(
+        [
+          for (final p in document.querySelectorAll('p'))
+            styles[p]?['font-weight'],
+        ],
+        ['bold', 'bold', null],
+      );
+      expect(document.body!.text, 'ABC');
+    },
+  );
+
+  test(
     'structural selectors keep element sibling semantics through cleanup',
     () async {
       final document = html.parse(

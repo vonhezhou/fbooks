@@ -195,7 +195,7 @@ bool? flowCssSupportsSelector(String source) {
         return false;
       }
       if (simple is css.AttributeSelector) {
-        if (simple.matchOperator() != '' && simple.matchOperator() != '=') {
+        if (!const {'', '=', '|='}.contains(simple.matchOperator())) {
           return false;
         }
       } else if (simple is! css.ElementSelector &&

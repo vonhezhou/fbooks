@@ -43,7 +43,7 @@ void _register(bool mixed, {bool descriptors = false}) {
           addTearDown(tester.view.resetDevicePixelRatio);
           final background = dark ? '#27313b' : '#eef4ff';
           final body =
-              '<p>Before</p><ol start="${descriptors ? -1 : 2}" style="list-style-type:Named"><li class="entry" data-role="urn:entry]#fake.fake">Alpha</li><li value="${descriptors ? -2 : 4}" class="entry" data-role="urn:entry]#fake.fake">Beta</li></ol><p>After</p>';
+              '<p>Before</p><ol start="${descriptors ? -1 : 2}" style="list-style-type:Named"><li class="entry" data-role="urn:entry]#fake.fake-part">Alpha</li><li value="${descriptors ? -2 : 4}" class="entry" data-role="urn:entry]#fake.fake-part">Beta</li></ol><p>After</p>';
           const png =
               'iVBORw0KGgoAAAANSUhEUgAAAAIAAAADCAYAAAC56t6BAAAAEUlEQVR4nGNwTOn5D8IMGAwAqiUNIaGw7yQAAAAASUVORK5CYII=';
           final symbols = descriptors
@@ -54,11 +54,11 @@ void _register(bool mixed, {bool descriptors = false}) {
           final parsed = parseFlowHtml(
             '''<style>
           @counter-style Named {system:cyclic;symbols:"BASE";suffix:")";}
-          @supports (font-weight:700.0) and (padding-inline-start:40px) and (list-style-type:Named) and (text-align:start) and (direction:rtl) and (text-decoration-line:underline) and (background-size:contain) and (background-position:25% 75%) and (background-image:URL(probe.png)) and (background:url(probe.png) center/contain no-repeat scroll padding-box border-box) and (not future-tech(url(probe.png))) and (not (future url(probe.png))) and selector(li/**/[data-role="urn:entry]#fake.fake"]:FIRST-CHILD) {
+          @supports (font-weight:700.0) and (padding-inline-start:40px) and (list-style-type:Named) and (text-align:start) and (direction:rtl) and (text-decoration-line:underline) and (background-size:contain) and (background-position:25% 75%) and (background-image:URL(probe.png)) and (background:url(probe.png) center/contain no-repeat scroll padding-box border-box) and (not future-tech(url(probe.png))) and (not (future url(probe.png))) and selector(li/**/[data-role|="urn:entry]#fake.fake"]:FIRST-CHILD) {
             @media screen {
               @counter-style Named {$symbols}
               ol{padding-inline-start:40px;border:6px groove #557799;background:$background}
-              li/**/[data-role="urn:entry]#fake.fake"]:FIRST-CHILD, li/**/[data-role="urn:entry]#fake.fake"]:LAST-CHILD{font-weight:bold;font-style:italic;text-decoration-line:underline}
+              li/**/[data-role|="urn:entry]#fake.fake"]:FIRST-CHILD, li/**/[data-role|="urn:entry]#fake.fake"]:LAST-CHILD{font-weight:bold;font-style:italic;text-decoration-line:underline}
             }
           }
           @supports (display:grid) {@counter-style Named {symbols:"BAD";}}
