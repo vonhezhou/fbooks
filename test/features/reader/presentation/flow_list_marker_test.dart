@@ -111,6 +111,8 @@ void main() {
         'border-damaged',
         'logical-border',
         'logical-border-damaged',
+        'logical-margin',
+        'logical-margin-damaged',
         'text-alpha',
         'text-roman',
         'text-cjk',
@@ -190,7 +192,9 @@ void main() {
                 '<ol start="7" style="$imageStyle" dir="${rtl ? 'rtl' : 'ltr'}"><li>Alpha one.</li><li value="12">Beta two.</li></ol>${List.generate(60, (i) => '<p>Tail $i. ${'A long paragraph retains stable text across pagination and font changes. ' * 3}</p>').join()}';
             final hasLogicalPadding = image.startsWith('logical-padding');
             final hasLogicalBorder = image.startsWith('logical-border');
-            final hasLogical = hasLogicalPadding || hasLogicalBorder;
+            final hasMargin = image.startsWith('logical-margin');
+            final hasLogical =
+                hasLogicalPadding || hasLogicalBorder || hasMargin;
             final hasBorder = image.startsWith('border') || hasLogicalBorder;
             final hasPadding =
                 image.startsWith('padding') || hasLogical || hasBorder;
@@ -198,6 +202,9 @@ void main() {
             final paddingStyle = hasLogicalPadding
                 ? 'padding-block:18px 1em;padding-inline-start:12px;padding-inline-end:5%;'
                 : 'padding:18px 5% 1em 12px;';
+            final marginStyle = hasMargin
+                ? 'margin-block:24px -18px;margin-inline:2% -5px;'
+                : '';
             final borderColor = rtl ? '#90caf9' : '#165b96';
             final borderEdges = hasLogicalBorder
                 ? 'border-inline:4px solid $borderColor;border-inline-end-width:2px;border-block:3px solid $borderColor;'
@@ -206,7 +213,7 @@ void main() {
                 ? '${borderEdges}background-color:${rtl ? '#16324f' : '#dbeafe'};'
                 : '';
             final bodySource = hasBox
-                ? '<div style="${hasPadding ? paddingStyle : ''}background:url(data:image/png;base64,${image.endsWith('damaged') ? 'AQID' : png}) center / cover no-repeat;$borderStyle">${hasPadding ? content.replaceFirst('Alpha', '<a href="#beta">Alpha</a>') : content}</div>'
+                ? '<div style="$marginStyle${hasPadding ? paddingStyle : ''}background:url(data:image/png;base64,${image.endsWith('damaged') ? 'AQID' : png}) center / cover no-repeat;$borderStyle">${hasPadding ? content.replaceFirst('Alpha', '<a href="#beta">Alpha</a>') : content}</div>'
                 : content;
             final source = '$counterStyles$bodySource';
             final parsed = parseFlowHtml(

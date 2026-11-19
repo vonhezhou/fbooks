@@ -11,6 +11,7 @@ class FlowMarginLayout extends MultiChildRenderObjectWidget {
     required List<FlowMarginLayoutItem> children,
     this.padding = EdgeInsets.zero,
     this.decoration,
+    this.includePaintOverflow = false,
     Widget? background,
   }) : super(
          children: [
@@ -25,9 +26,17 @@ class FlowMarginLayout extends MultiChildRenderObjectWidget {
   final EdgeInsets padding;
   final BoxDecoration? decoration;
 
+  /// 仅文档根盒将后代视觉底边纳入滚动范围；嵌套盒仍使用逻辑流高度。
+  final bool includePaintOverflow;
+
   @override
   RenderObject createRenderObject(BuildContext context) =>
-      _RenderFlowMarginLayout(padding, decoration, Directionality.of(context));
+      _RenderFlowMarginLayout(
+        padding,
+        decoration,
+        Directionality.of(context),
+        includePaintOverflow,
+      );
 
   @override
   void updateRenderObject(BuildContext context, RenderObject renderObject) {
@@ -35,6 +44,7 @@ class FlowMarginLayout extends MultiChildRenderObjectWidget {
       padding,
       decoration,
       Directionality.of(context),
+      includePaintOverflow,
     );
   }
 }
@@ -90,25 +100,35 @@ class _RenderFlowMarginLayout extends RenderBox
     with
         ContainerRenderObjectMixin<RenderBox, _FlowMarginParentData>,
         RenderBoxContainerDefaultsMixin<RenderBox, _FlowMarginParentData> {
-  _RenderFlowMarginLayout(this._padding, this._decoration, this._direction);
+  _RenderFlowMarginLayout(
+    this._padding,
+    this._decoration,
+    this._direction,
+    this._includePaintOverflow,
+  );
   EdgeInsets _padding;
   BoxDecoration? _decoration;
   TextDirection _direction;
   BoxPainter? _painter;
+  bool _includePaintOverflow;
+  Rect _paintBounds = Rect.zero;
 
   void update(
     EdgeInsets padding,
     BoxDecoration? decoration,
     TextDirection direction,
+    bool includePaintOverflow,
   ) {
     if (_padding == padding &&
         _decoration == decoration &&
-        _direction == direction) {
+        _direction == direction &&
+        _includePaintOverflow == includePaintOverflow) {
       return;
     }
     _padding = padding;
     _decoration = decoration;
     _direction = direction;
+    _includePaintOverflow = includePaintOverflow;
     _painter?.dispose();
     _painter = null;
     markNeedsLayout();
@@ -140,31 +160,67 @@ class _RenderFlowMarginLayout extends RenderBox
         width: math.max(0, width - _insets.horizontal - data.left - data.right),
       );
 
-  @override
-  Size computeDryLayout(BoxConstraints constraints) {
+  Size _flowSize(
+    BoxConstraints constraints,
+    FlowMarginSequenceGeometry geometry,
+    List<Rect> childBounds,
+  ) {
+    var height = _insets.vertical + geometry.height;
+    if (_includePaintOverflow) {
+      for (var i = 0; i < childBounds.length; i++) {
+        height = math.max(
+          height,
+          _insets.top + geometry.offsets[i] + childBounds[i].bottom,
+        );
+      }
+    }
+    return constraints.constrain(Size(constraints.maxWidth, height));
+  }
+
+  ({Size size, Rect paintBounds}) _dryGeometry(BoxConstraints constraints) {
     assert(constraints.hasBoundedWidth);
     final children = _flowChildren;
+    final sizes = <Size>[];
+    final bounds = <Rect>[];
+    for (final child in children) {
+      final childConstraints = _childConstraints(
+        constraints.maxWidth,
+        child.parentData! as _FlowMarginParentData,
+      );
+      if (child is _RenderFlowMarginLayout) {
+        final geometry = child._dryGeometry(childConstraints);
+        sizes.add(geometry.size);
+        bounds.add(geometry.paintBounds);
+      } else {
+        final size = child.getDryLayout(childConstraints);
+        sizes.add(size);
+        bounds.add(Offset.zero & size);
+      }
+    }
     final geometry = layoutFlowMarginSequence(
       children
           .map((child) => (child.parentData! as _FlowMarginParentData).plan!)
           .toList(),
-      children
-          .map(
-            (child) => child
-                .getDryLayout(
-                  _childConstraints(
-                    constraints.maxWidth,
-                    child.parentData! as _FlowMarginParentData,
-                  ),
-                )
-                .height,
-          )
-          .toList(),
+      sizes.map((size) => size.height).toList(),
     );
-    return constraints.constrain(
-      Size(constraints.maxWidth, _insets.vertical + geometry.height),
-    );
+    final size = _flowSize(constraints, geometry, bounds);
+    var paintBounds = Offset.zero & size;
+    for (var i = 0; i < children.length; i++) {
+      if (!bounds[i].isEmpty) {
+        final data = children[i].parentData! as _FlowMarginParentData;
+        paintBounds = paintBounds.expandToInclude(
+          bounds[i].shift(
+            Offset(_insets.left + data.left, _insets.top + geometry.offsets[i]),
+          ),
+        );
+      }
+    }
+    return (size: size, paintBounds: paintBounds);
   }
+
+  @override
+  Size computeDryLayout(BoxConstraints constraints) =>
+      _dryGeometry(constraints).size;
 
   @override
   void performLayout() {
@@ -185,15 +241,23 @@ class _RenderFlowMarginLayout extends RenderBox
           .toList(),
       children.map((child) => child.size.height).toList(),
     );
-    size = constraints.constrain(
-      Size(constraints.maxWidth, _insets.vertical + geometry.height),
-    );
+    final childBounds = children.map((child) => child.paintBounds).toList();
+    size = _flowSize(constraints, geometry, childBounds);
     for (var i = 0; i < children.length; i++) {
       final data = children[i].parentData! as _FlowMarginParentData;
       data.offset = Offset(
         _insets.left + data.left,
         _insets.top + geometry.offsets[i],
       );
+    }
+    _paintBounds = Offset.zero & size;
+    for (var i = 0; i < children.length; i++) {
+      if (!childBounds[i].isEmpty) {
+        final data = children[i].parentData! as _FlowMarginParentData;
+        _paintBounds = _paintBounds.expandToInclude(
+          childBounds[i].shift(data.offset),
+        );
+      }
     }
     for (var child = firstChild; child != null;) {
       final data = child.parentData! as _FlowMarginParentData;
@@ -215,18 +279,7 @@ class _RenderFlowMarginLayout extends RenderBox
   }
 
   @override
-  Rect get paintBounds {
-    if (!hasSize) return Rect.zero;
-    var bounds = Offset.zero & size;
-    for (var child = firstChild; child != null;) {
-      final data = child.parentData! as _FlowMarginParentData;
-      if (child.hasSize && !child.paintBounds.isEmpty) {
-        bounds = bounds.expandToInclude(child.paintBounds.shift(data.offset));
-      }
-      child = data.nextSibling;
-    }
-    return bounds;
-  }
+  Rect get paintBounds => _paintBounds;
 
   @override
   void paint(PaintingContext context, Offset offset) {

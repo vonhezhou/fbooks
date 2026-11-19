@@ -230,15 +230,26 @@ String? _listTypeHint(dom.Element element) {
 
 final _htmlWhitespace = RegExp(r'[\t\r\n\f ]+');
 
+FlowBlockKind? _semanticBoxKind(String? tag) => switch (tag) {
+  'p' => FlowBlockKind.paragraph,
+  'h1' || 'h2' || 'h3' || 'h4' || 'h5' || 'h6' => FlowBlockKind.heading,
+  'blockquote' => FlowBlockKind.quote,
+  'pre' => FlowBlockKind.preformatted,
+  'li' => FlowBlockKind.listItem,
+  _ => null,
+};
+
 class _TextContext {
   _TextContext({
     required this.kind,
     required this.properties,
     this.headingLevel = 1,
+    this.boxKind,
     this.depth = 0,
     this.marker,
   });
   final FlowBlockKind kind;
+  final FlowBlockKind? boxKind;
   final Map<String, String> properties;
   final int headingLevel;
   final int depth;
@@ -459,6 +470,7 @@ class _FlowHtmlParser {
             background: background?.toFlowBackground(),
             padding: padding,
             margin: margin,
+            boxKind: _semanticBoxKind(node.localName),
             decoration: decoration,
           ),
         );
@@ -555,6 +567,7 @@ class _FlowHtmlParser {
       }
       final heading = const {'h1', 'h2', 'h3', 'h4', 'h5', 'h6'}.contains(tag);
       final childContext = _TextContext(
+        boxKind: _semanticBoxKind(tag),
         kind: heading
             ? FlowBlockKind.heading
             : switch (tag) {
@@ -764,6 +777,7 @@ class _FlowHtmlParser {
       FlowBlock.text(
         List.unmodifiable(part.runs),
         kind: part.context.kind,
+        boxKind: part.context.boxKind,
         headingLevel: part.context.headingLevel,
         depth: part.context.depth,
         marker: part.marker?.isEmpty == true ? null : part.marker,

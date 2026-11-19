@@ -5,6 +5,7 @@ import 'package:fbooks/features/reader/presentation/reader_pair_navigation.dart'
 import 'package:fbooks/features/speech/presentation/speech_player.dart';
 import 'package:fbooks/domain/speech/speech_playback.dart';
 import 'package:fbooks/features/reader/presentation/flow_layout_notice.dart';
+import 'package:fbooks/features/reader/presentation/flow_block_margin_view.dart';
 import 'package:fbooks/features/reader/presentation/flow_text_decoration.dart';
 import 'package:fbooks/domain/reading/flow_reading_direction.dart';
 import 'package:fbooks/application/reader/flow_reading_direction.dart';
@@ -2079,6 +2080,43 @@ List<Widget> _flowBlockWidgets(
   _FlowLinkRecognizer linkRecognizerFor, {
   required double maxImageWidth,
   required double maxImageHeight,
+}) => blocks.any(_hasFlowMargin)
+    ? [
+        FlowBlockMarginView(
+          blocks: blocks,
+          preferences: preferences,
+          foreground: _foregroundColor(preferences.appearance),
+          buildLeaf: (block, width, {required removeQuoteIndent}) =>
+              _flowBlockWidgetsWithoutMargins(
+                context,
+                [block],
+                preferences,
+                linkRecognizerFor,
+                maxImageWidth: width,
+                maxImageHeight: maxImageHeight,
+                useDefaultSpacing: false,
+                removeQuoteIndent: removeQuoteIndent,
+              ).single,
+        ),
+      ]
+    : _flowBlockWidgetsWithoutMargins(
+        context,
+        blocks,
+        preferences,
+        linkRecognizerFor,
+        maxImageWidth: maxImageWidth,
+        maxImageHeight: maxImageHeight,
+      );
+
+List<Widget> _flowBlockWidgetsWithoutMargins(
+  BuildContext context,
+  List<FlowBlock> blocks,
+  TextReadingPreferences preferences,
+  _FlowLinkRecognizer linkRecognizerFor, {
+  required double maxImageWidth,
+  required double maxImageHeight,
+  bool useDefaultSpacing = true,
+  bool removeQuoteIndent = false,
 }) => [
   for (final block in blocks)
     switch (block.kind) {
@@ -2185,16 +2223,28 @@ List<Widget> _flowBlockWidgets(
           );
         },
       ),
-      _ => _flowTextBlock(context, block, preferences, linkRecognizerFor),
+      _ => _flowTextBlock(
+        context,
+        block,
+        preferences,
+        linkRecognizerFor,
+        useDefaultSpacing: useDefaultSpacing,
+        removeQuoteIndent: removeQuoteIndent,
+      ),
     },
 ];
+
+bool _hasFlowMargin(FlowBlock block) =>
+    block.margin != null || block.children.any(_hasFlowMargin);
 
 Widget _flowTextBlock(
   BuildContext context,
   FlowBlock block,
   TextReadingPreferences preferences,
-  _FlowLinkRecognizer linkRecognizerFor,
-) {
+  _FlowLinkRecognizer linkRecognizerFor, {
+  bool useDefaultSpacing = true,
+  bool removeQuoteIndent = false,
+}) {
   final heading = block.kind == FlowBlockKind.heading;
   final preformatted = block.kind == FlowBlockKind.preformatted;
   final scale = heading
@@ -2317,11 +2367,18 @@ Widget _flowTextBlock(
   return Padding(
     padding: EdgeInsetsDirectional.only(
       start:
-          (block.depth * 20.0 + (block.kind == FlowBlockKind.quote ? 16 : 0))
+          (block.depth * 20.0 +
+                  (block.kind == FlowBlockKind.quote && !removeQuoteIndent
+                      ? 16
+                      : 0))
               .clamp(0, MediaQuery.sizeOf(context).width / 4) +
           (imageMarker != null && !imageMarker.inside ? em * 1.25 : 0),
-      top: heading ? 12 : 0,
-      bottom: heading ? 12 : preferences.paragraphSpacing,
+      top: useDefaultSpacing && heading ? 12 : 0,
+      bottom: !useDefaultSpacing
+          ? 0
+          : heading
+          ? 12
+          : preferences.paragraphSpacing,
     ).resolve(imageMarker == null ? Directionality.of(context) : direction),
     child: preformatted
         ? SingleChildScrollView(scrollDirection: Axis.horizontal, child: text)

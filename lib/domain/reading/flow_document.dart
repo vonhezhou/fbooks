@@ -163,6 +163,7 @@ class FlowBlock {
     this.markerImage,
     this.alignment,
     this.rightToLeft,
+    this.boxKind,
   }) : assert(
          kind != FlowBlockKind.image &&
              kind != FlowBlockKind.table &&
@@ -196,6 +197,7 @@ class FlowBlock {
        background = null,
        padding = null,
        margin = null,
+       boxKind = null,
        decoration = null,
        inlines = const [],
        headingLevel = 1,
@@ -215,6 +217,7 @@ class FlowBlock {
       background = null,
       padding = null,
       margin = null,
+      boxKind = null,
       decoration = null,
       kind = FlowBlockKind.table,
       inlines = const [],
@@ -239,6 +242,7 @@ class FlowBlock {
       background = null,
       padding = null,
       margin = null,
+      boxKind = null,
       decoration = null,
       inlines = const [],
       headingLevel = 1,
@@ -263,6 +267,7 @@ class FlowBlock {
       background = null,
       padding = null,
       margin = null,
+      boxKind = null,
       decoration = null,
       kind = FlowBlockKind.formula,
       inlines = const [],
@@ -286,6 +291,7 @@ class FlowBlock {
     this.background,
     this.padding,
     this.margin,
+    this.boxKind,
     this.decoration,
   }) : kind = FlowBlockKind.group,
        inlines = const [],
@@ -309,6 +315,9 @@ class FlowBlock {
   final FlowBackgroundImage? background;
   final FlowDirectionalBoxInsets? padding;
   final FlowDirectionalBoxMargin? margin;
+
+  /// 原始块语义（可与引用／列表文字样式不同）；避免重复应用默认外边距。
+  final FlowBlockKind? boxKind;
   final FlowDirectionalBoxDecoration? decoration;
   final FlowBlockKind kind;
   final List<FlowInline> inlines;

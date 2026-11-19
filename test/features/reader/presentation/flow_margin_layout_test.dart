@@ -203,6 +203,79 @@ void main() {
     },
   );
 
+  testWidgets(
+    'document root includes nested visual overflow without changing sibling flow',
+    (tester) async {
+      final plan = collapseFlowMargins(
+        FlowMarginNode(
+          value: 'root',
+          collapseStart: false,
+          collapseEnd: false,
+          children: [
+            FlowMarginNode(
+              value: 'group',
+              collapseStart: false,
+              collapseEnd: false,
+              children: [leaf('overflow', after: -50)],
+            ),
+            leaf('following', before: 10),
+          ],
+        ),
+      );
+      for (final include in [false, true, false]) {
+        await tester.pumpWidget(
+          MaterialApp(
+            home: Scaffold(
+              body: Align(
+                alignment: Alignment.topLeft,
+                child: SizedBox(
+                  width: 300,
+                  child: FlowMarginLayout(
+                    key: const Key('document'),
+                    includePaintOverflow: include,
+                    children: [
+                      FlowMarginLayoutItem(
+                        plan: plan.children.first,
+                        child: FlowMarginLayout(
+                          key: const Key('nested'),
+                          children: [
+                            FlowMarginLayoutItem(
+                              plan: plan.children.first.children.single,
+                              child: tile('overflow', 20),
+                            ),
+                          ],
+                        ),
+                      ),
+                      FlowMarginLayoutItem(
+                        plan: plan.children.last,
+                        child: tile('following', 5),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+        );
+        expect(tester.getSize(find.byKey(const Key('nested'))).height, 0);
+        expect(
+          tester.getTopLeft(find.byKey(const ValueKey('following'))).dy,
+          10,
+        );
+        final box = tester.renderObject<RenderBox>(
+          find.byKey(const Key('document')),
+        );
+        expect(box.size.height, include ? 20 : 15);
+        expect(
+          box.getDryLayout(const BoxConstraints.tightFor(width: 300)),
+          box.size,
+        );
+        expect(box.paintBounds.bottom, 20);
+        expect(tester.takeException(), isNull);
+      }
+    },
+  );
+
   for (final width in [390.0, 800.0, 1280.0]) {
     for (final brightness in Brightness.values) {
       testWidgets(

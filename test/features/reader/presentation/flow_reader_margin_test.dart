@@ -1,0 +1,259 @@
+import 'package:fbooks/data/reader/flow_html_content.dart';
+import 'package:fbooks/domain/reading/flow_document.dart';
+import 'package:fbooks/domain/reading/flow_link.dart';
+import 'package:fbooks/domain/reading/reading_locator.dart';
+import 'package:fbooks/domain/reading/text_reading_preferences.dart';
+import 'package:fbooks/features/reader/presentation/flow_reader_page.dart';
+import 'package:fbooks/features/reader/presentation/flow_content_viewport.dart';
+import 'package:fbooks/l10n/app_localizations.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+void main() {
+  Future<void> pump(
+    WidgetTester tester,
+    String source, {
+    double spacing = 0,
+    TextReadingMode mode = TextReadingMode.paged,
+    ValueChanged<FlowPagination>? onPages,
+    ValueChanged<FlowLinkTarget>? onLink,
+  }) async {
+    final parsed = parseFlowHtml(
+      source,
+      preserveBlockStyles: true,
+      resolveLink: (ref) => ref == '#end'
+          ? const FlowLinkTarget(chapterIndex: 0, anchor: 'end')
+          : null,
+    );
+    await tester.pumpWidget(
+      MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: Scaffold(
+          body: FlowChapterRenderer(
+            chapter: FlowChapter(
+              index: 0,
+              title: 'Margins',
+              text: parsed.text,
+              blocks: parsed.blocks,
+            ),
+            initialPosition: const TextOffsetLocator(
+              chapterIndex: 0,
+              offset: 0,
+            ),
+            preferences: TextReadingPreferences(
+              paragraphSpacing: spacing,
+              mode: mode,
+            ),
+            onPositionChanged: (_) {},
+            onChapterSelected: (_) {},
+            onPaginationChanged: onPages,
+            onLinkSelected: onLink,
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+  }
+
+  RenderParagraph paragraph(WidgetTester tester, String text) => tester
+      .renderObjectList<RenderParagraph>(find.byType(RichText))
+      .singleWhere((p) => p.text.toPlainText().contains(text));
+  Rect rect(WidgetTester tester, String text) {
+    final p = paragraph(tester, text);
+    return p.localToGlobal(Offset.zero) & p.size;
+  }
+
+  testWidgets(
+    'parent and empty siblings collapse signed margins in actual chapter',
+    (tester) async {
+      await pump(
+        tester,
+        '''<p style="margin-bottom:20px">Before</p>
+      <div style="margin:10px 0 8px"><p style="margin:30px 0 24px">Alpha</p></div>
+      <div style="margin:100px 0 -90px"></div><p style="margin:12px 0 0">After</p>''',
+      );
+      expect(
+        rect(tester, 'Alpha').top - rect(tester, 'Before').bottom,
+        closeTo(30, .01),
+      );
+      expect(
+        rect(tester, 'After').top - rect(tester, 'Alpha').bottom,
+        closeTo(10, .01),
+      );
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets('border and padding stop parent-child margin collapse', (
+    tester,
+  ) async {
+    await pump(tester, '''<p>Before</p><div style="margin-top:20px;padding-top:5px;border-top:3px solid red">
+      <p style="margin-top:30px">Alpha</p></div>''');
+    expect(
+      rect(tester, 'Alpha').top - rect(tester, 'Before').bottom,
+      closeTo(58, .01),
+    );
+    expect(tester.takeException(), isNull);
+  });
+
+  for (final spacing in [0.0, 7.0]) {
+    testWidgets(
+      'paragraph preference replaces publisher bottom margin at $spacing',
+      (tester) async {
+        await pump(
+          tester,
+          '<p style="margin-bottom:40px">Before</p><p style="margin-top:20px">After</p>',
+          spacing: spacing,
+        );
+        expect(
+          rect(tester, 'After').top - rect(tester, 'Before').bottom,
+          closeTo(spacing == 0 ? 40 : 20, .01),
+        );
+        expect(tester.takeException(), isNull);
+      },
+    );
+  }
+
+  testWidgets('heading author margins replace native default outer spacing', (
+    tester,
+  ) async {
+    await pump(
+      tester,
+      '<p>Before</p><h2 style="margin:4px 0 6px">Heading</h2><p>After</p>',
+    );
+    expect(
+      rect(tester, 'Heading').top - rect(tester, 'Before').bottom,
+      closeTo(4, .01),
+    );
+    expect(
+      rect(tester, 'After').top - rect(tester, 'Heading').bottom,
+      closeTo(6, .01),
+    );
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets(
+    'logical negative side margins use parent width and retain auto width',
+    (tester) async {
+      await pump(
+        tester,
+        '<div style="margin-inline:-10px auto;padding-inline:10%"><p>Wide</p></div><p>Reference</p>',
+      );
+      final reference = rect(tester, 'Reference');
+      final wide = rect(tester, 'Wide');
+      expect(
+        wide.left - reference.left,
+        closeTo(-10 + reference.width * .1, .01),
+      );
+      expect(
+        wide.width,
+        closeTo(reference.width + 10 - reference.width * .2, .01),
+      );
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets('link remains clickable outside a zero-height nested flow box', (
+    tester,
+  ) async {
+    FlowLinkTarget? target;
+    await pump(
+      tester,
+      '<p>Before</p><div style="padding-top:1px"><p style="margin:-10px 0 -1000px"><a href="#end">Link</a></p></div>',
+      onLink: (value) => target = value,
+    );
+    final p = paragraph(tester, 'Link');
+    final box = p
+        .getBoxesForSelection(
+          const TextSelection(baseOffset: 0, extentOffset: 4),
+        )
+        .first
+        .toRect();
+    await tester.tapAt(p.localToGlobal(box.center));
+    await tester.pumpAndSettle();
+    expect(target?.anchor, 'end');
+    expect(tester.takeException(), isNull);
+  });
+
+  for (final nested in [false, true]) {
+    testWidgets(
+      'quote author margins preserve nested paragraph spacing: $nested',
+      (tester) async {
+        await pump(
+          tester,
+          '<p>Before</p><blockquote style="margin:0">${nested ? '<p>Quote</p>' : 'Quote'}</blockquote><p>After</p>',
+          spacing: 7,
+        );
+        expect(
+          rect(tester, 'After').top - rect(tester, 'Quote').bottom,
+          closeTo(nested ? 7 : 0, .01),
+        );
+        expect(rect(tester, 'Quote').left, rect(tester, 'Before').left);
+        expect(tester.takeException(), isNull);
+      },
+    );
+  }
+
+  testWidgets('quote margin ownership crosses generic styled containers', (
+    tester,
+  ) async {
+    await pump(
+      tester,
+      '<p>Before</p><blockquote style="margin:0"><div style="padding:2px">Quote</div></blockquote><p>After</p>',
+      spacing: 7,
+    );
+    expect(
+      rect(tester, 'After').top - rect(tester, 'Quote').bottom,
+      closeTo(2, .01),
+    );
+    expect(
+      rect(tester, 'Quote').left - rect(tester, 'Before').left,
+      closeTo(2, .01),
+    );
+    expect(tester.takeException(), isNull);
+  });
+
+  for (final mode in [TextReadingMode.paged, TextReadingMode.scroll]) {
+    testWidgets(
+      'negative trailing margin keeps the final painted line reachable in $mode',
+      (tester) async {
+        tester.view.physicalSize = const Size(390, 820);
+        tester.view.devicePixelRatio = 1;
+        addTearDown(tester.view.resetPhysicalSize);
+        addTearDown(tester.view.resetDevicePixelRatio);
+        FlowPagination? pages;
+        await pump(
+          tester,
+          '<div style="margin-bottom:-10000px"><p>${List.generate(80, (i) => 'Tail$i<br>').join()}</p></div>',
+          mode: mode,
+          onPages: (value) => pages = value,
+        );
+        if (mode == TextReadingMode.paged) {
+          expect(pages!.pageCount, greaterThan(2));
+          pages!.onPageSelected(pages!.pageCount - 1);
+        } else {
+          final scroll = tester
+              .state<ScrollableState>(find.byType(Scrollable).first)
+              .position;
+          expect(scroll.maxScrollExtent, greaterThan(820));
+          scroll.jumpTo(scroll.maxScrollExtent);
+        }
+        await tester.pumpAndSettle();
+        final p = paragraph(tester, 'Tail79');
+        final text = p.text.toPlainText();
+        final start = text.indexOf('Tail79');
+        final box = p
+            .getBoxesForSelection(
+              TextSelection(baseOffset: start, extentOffset: start + 6),
+            )
+            .first
+            .toRect();
+        final center = p.localToGlobal(box.center);
+        expect(center.dy, inInclusiveRange(16, 812));
+        expect(tester.takeException(), isNull);
+      },
+    );
+  }
+}
