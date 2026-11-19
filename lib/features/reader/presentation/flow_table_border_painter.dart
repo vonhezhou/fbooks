@@ -4,6 +4,7 @@ import 'package:fbooks/application/reader/flow_collapsed_border.dart';
 import 'package:fbooks/application/reader/flow_collapsed_border_grid.dart';
 import 'package:fbooks/domain/reading/flow_box_decoration.dart';
 import 'package:flutter/painting.dart';
+import 'package:fbooks/features/reader/presentation/flow_border_pattern.dart';
 
 class _LineWidths {
   final segments = <FlowTableBorderSegment>[];
@@ -122,7 +123,7 @@ class FlowTableBorderPainter {
     final paint = Paint()
       ..isAntiAlias = false
       ..blendMode = BlendMode.src;
-    var marks = 8192;
+    final budget = FlowBorderPatternBudget();
     for (final edge in _edges) {
       final rect = edge.rect.shift(offset);
       final visible = rect.intersect(bounds);
@@ -130,73 +131,16 @@ class FlowTableBorderPainter {
       paint
         ..isAntiAlias = false
         ..color = edge.color;
-      final horizontal = edge.horizontal;
-      final thickness = horizontal ? rect.height : rect.width;
-      Rect band(double from, double to) => horizontal
-          ? Rect.fromLTRB(rect.left, from, rect.right, to)
-          : Rect.fromLTRB(from, rect.top, to, rect.bottom);
-      if (edge.style == FlowBoxBorderStyle.double) {
-        // 图案空隙也属于获胜边，必须先清掉较弱相交边，不能让其从缝中透出。
-        canvas.drawRect(rect, Paint()..blendMode = BlendMode.clear);
-        final start = horizontal ? rect.top : rect.left;
-        canvas.drawRect(band(start, start + thickness / 3), paint);
-        canvas.drawRect(
-          band(start + thickness * 2 / 3, start + thickness),
-          paint,
-        );
-        continue;
-      }
-      final dotted = edge.style == FlowBoxBorderStyle.dotted;
-      if (!dotted && edge.style != FlowBoxBorderStyle.dashed ||
-          thickness < .5) {
-        canvas.drawRect(rect, paint);
-        continue;
-      }
-      final length = horizontal ? rect.width : rect.height;
-      final extent = math.min(length, thickness * (dotted ? 1 : 3));
-      final countValue = (length + thickness) / (extent + thickness);
-      if (!countValue.isFinite) {
-        canvas.drawRect(rect, paint);
-        continue;
-      }
-      final count = math.max(1, countValue.floor());
-      final start = horizontal ? rect.left : rect.top;
-      final origin = start + (count == 1 ? (length - extent) / 2 : 0);
-      final step = count == 1 ? 0.0 : (length - extent) / (count - 1);
-      final first = step == 0
-          ? 0
-          : math.max(
-              0,
-              (((horizontal ? visible.left : visible.top) - origin - extent) /
-                      step)
-                  .ceil(),
-            );
-      final last = step == 0
-          ? 0
-          : math.min(
-              count - 1,
-              (((horizontal ? visible.right : visible.bottom) - origin) / step)
-                  .floor(),
-            );
-      if (last - first + 1 > marks) {
-        canvas.drawRect(rect, paint);
-        continue;
-      }
-      marks -= math.max(0, last - first + 1);
-      canvas.drawRect(rect, Paint()..blendMode = BlendMode.clear);
-      paint.isAntiAlias = dotted;
-      for (var index = first; index <= last; index++) {
-        final from = origin + index * step;
-        final mark = horizontal
-            ? Rect.fromLTWH(from, rect.top, extent, thickness)
-            : Rect.fromLTWH(rect.left, from, thickness, extent);
-        if (dotted) {
-          // 短于线宽的边段缩小圆点，避免变成椭圆。
-          canvas.drawCircle(mark.center, extent / 2, paint);
-        } else {
-          canvas.drawRect(mark, paint);
-        }
-      }
+      paintFlowBorderPattern(
+        canvas,
+        rect,
+        visible: visible,
+        horizontal: edge.horizontal,
+        style: edge.style,
+        paint: paint,
+        budget: budget,
+        replace: true,
+      );
     }
     canvas.restore();
   }

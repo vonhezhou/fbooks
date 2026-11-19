@@ -6,6 +6,7 @@ import 'package:fbooks/features/speech/presentation/speech_player.dart';
 import 'package:fbooks/domain/speech/speech_playback.dart';
 import 'package:fbooks/features/reader/presentation/flow_layout_notice.dart';
 import 'package:fbooks/features/reader/presentation/flow_block_margin_view.dart';
+import 'package:fbooks/features/reader/presentation/flow_pattern_border.dart';
 import 'package:fbooks/features/reader/presentation/flow_text_decoration.dart';
 import 'package:fbooks/features/reader/presentation/flow_paragraph_selection.dart';
 import 'package:fbooks/features/reader/presentation/flow_table_layout.dart';
@@ -2208,11 +2209,14 @@ List<Widget> _flowBlockWidgetsWithoutMargins(
                 : BorderSide.none;
           }
 
-          final border = Border(
-            top: side(decoration?.top),
-            right: side(decoration?.right),
-            bottom: side(decoration?.bottom),
-            left: side(decoration?.left),
+          final border = flowPatternBorder(
+            Border(
+              top: side(decoration?.top),
+              right: side(decoration?.right),
+              bottom: side(decoration?.bottom),
+              left: side(decoration?.left),
+            ),
+            decoration,
           );
           return Container(
             decoration: BoxDecoration(

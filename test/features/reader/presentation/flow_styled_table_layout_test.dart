@@ -185,9 +185,9 @@ void main() {
             ).join();
             final source =
                 '<table dir="$direction" style="border-spacing:.5em .25em"><tr>'
-                '<th $headerSpan style="padding:1em 1%;border:2px solid #6688aa;background:rgba(48,96,144,.5) url(cell.png) right bottom/contain no-repeat;vertical-align:top">Alpha title</th>'
-                '<td $wideSpan style="padding:.5em;border-inline-start:3px solid #884422;text-align:left;vertical-align:bottom">Start $words Omega</td></tr>'
-                '<tr><td style="$rowBackground padding:0;border:1px solid #6688aa">Three<br>Line<br>Text</td>'
+                '<th $headerSpan style="padding:1em 1%;border:2px double #6688aa;background:rgba(48,96,144,.5) url(cell.png) right bottom/contain no-repeat;vertical-align:top">Alpha title</th>'
+                '<td $wideSpan style="padding:.5em;border-inline-start:3px dashed #884422;text-align:left;vertical-align:bottom">Start $words Omega</td></tr>'
+                '<tr><td style="$rowBackground padding:0;border:1px dotted #6688aa">Three<br>Line<br>Text</td>'
                 '<td style="padding:3px 1em;background-color:rgba(32,128,64,.2);text-align:right">Beta</td></tr></table>'
                 '<p>Selection below.</p><table dir="$direction" style="border-spacing:0"><tr>'
                 '<td style="padding:3px;border:1px solid #6688aa">PickAlpha</td>'

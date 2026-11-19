@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:fbooks/application/reader/flow_margin_collapse.dart';
 import 'package:fbooks/domain/reading/flow_box_decoration.dart';
 import 'package:fbooks/features/reader/presentation/flow_collapsed_table_box.dart';
+import 'package:fbooks/features/reader/presentation/flow_pattern_border.dart';
 import 'package:fbooks/domain/reading/flow_box_insets.dart';
 import 'package:fbooks/domain/reading/flow_document.dart';
 import 'package:fbooks/domain/reading/text_reading_preferences.dart';
@@ -113,11 +114,14 @@ class FlowBlockMarginView extends StatelessWidget {
               : BorderSide.none;
         }
 
-        final border = Border(
-          top: side(decoration?.top),
-          right: side(decoration?.right),
-          bottom: side(decoration?.bottom),
-          left: side(decoration?.left),
+        final border = flowPatternBorder(
+          Border(
+            top: side(decoration?.top),
+            right: side(decoration?.right),
+            bottom: side(decoration?.bottom),
+            left: side(decoration?.left),
+          ),
+          decoration,
         );
         final contentWidth = math.max(
           0.0,

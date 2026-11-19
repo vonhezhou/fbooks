@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:fbooks/application/reader/flow_table_grid.dart';
 import 'package:fbooks/application/reader/flow_collapsed_table_layout.dart';
 import 'package:fbooks/features/reader/presentation/flow_table_border_painter.dart';
+import 'package:fbooks/features/reader/presentation/flow_pattern_border.dart';
 
 import 'package:fbooks/domain/reading/flow_box_decoration.dart';
 import 'package:fbooks/domain/reading/flow_box_insets.dart';
@@ -703,11 +704,14 @@ class RenderFlowTableCell extends RenderBox
         length(padding?.right),
         length(padding?.bottom),
       ),
-      border: Border(
-        top: side(decoration?.top),
-        right: side(decoration?.right),
-        bottom: side(decoration?.bottom),
-        left: side(decoration?.left),
+      border: flowPatternBorder(
+        Border(
+          top: side(decoration?.top),
+          right: side(decoration?.right),
+          bottom: side(decoration?.bottom),
+          left: side(decoration?.left),
+        ),
+        decoration,
       ),
       background: decoration?.backgroundColor == null
           ? null
