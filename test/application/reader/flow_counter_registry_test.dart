@@ -2,6 +2,20 @@ import 'package:fbooks/application/reader/flow_counter_registry.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+  test('escaped names resolve extends, fallback and identifier symbols without collisions', () {
+    final registry = FlowCounterRegistry([
+      r'''
+      @counter-style \4e amed {system:cyclic;symbols:\1f600 ;suffix:"";}
+      @counter-style A\7d B {system:extends \4e amed;prefix:"[";suffix:"]";}
+      @counter-style Fallback {system:fixed;symbols:"one";fallback:\4e amed;}
+      @counter-style fbooks-css-identifier-1 {system:cyclic;symbols:"ordinary";}
+    ''',
+    ]);
+    expect(registry.marker(2, 'Named'), '😀');
+    expect(registry.marker(2, 'A}B'), '[😀]');
+    expect(registry.marker(2, 'Fallback'), '😀. ');
+    expect(registry.marker(2, 'fbooks-css-identifier-1'), 'ordinary. ');
+  });
   test('extends inherits unspecified descriptors and permits explicit initial values', () {
     final registry = FlowCounterRegistry([
       '''

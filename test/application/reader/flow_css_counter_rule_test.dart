@@ -5,6 +5,29 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:html/parser.dart' as html;
 
 void main() {
+  test('escaped rule names, value identifiers and comment boundaries survive print and reparse', () {
+    final sheet = parseFlowCssStyleSheet(r'''
+      @counter-style/**/\4e amed/**/{system:cyclic;symbols:"x";}
+      p {list-style:\4e amed inside;}
+      @counter-style A\7d B {system:extends \4e amed;}
+    ''');
+    expect(
+      sheet.topLevels.whereType<FlowCssCounterStyleRule>().map(
+        (rule) => rule.name,
+      ),
+      ['Named', 'A}B'],
+    );
+    final printer = FlowCssPrinter()..visitTree(sheet, pretty: true);
+    final printed = printer.toString();
+    expect(printed, isNot(contains('fbooks-css-identifier')));
+    expect(printed, isNot(contains('fbooks-counter-style')));
+    expect(
+      parseFlowCssStyleSheet(printed).topLevels
+          .whereType<FlowCssCounterStyleRule>()
+          .map((rule) => rule.name),
+      ['Named', 'A}B'],
+    );
+  });
   test(
     'counter rules retain names, declarations, order and clone identity',
     () {

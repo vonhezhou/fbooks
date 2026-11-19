@@ -1,6 +1,7 @@
 import 'package:csslib/visitor.dart' as css;
 import 'package:fbooks/application/reader/flow_counter_style.dart';
 import 'package:fbooks/application/reader/flow_css_counter_rule.dart';
+import 'package:fbooks/application/reader/flow_css_identifier.dart';
 import 'package:fbooks/application/reader/flow_list_marker.dart';
 
 class FlowCounterRegistry {
@@ -10,8 +11,7 @@ class FlowCounterRegistry {
         source,
       ).topLevels.whereType<FlowCssCounterStyleRule>()) {
         final name = _canonical(rule.name);
-        if (!_name.hasMatch(name) ||
-            _reserved.contains(name.toLowerCase()) ||
+        if (_reserved.contains(name.toLowerCase()) ||
             _global.contains(name.toLowerCase())) {
           continue;
         }
@@ -92,15 +92,17 @@ const _global = {
   'revert-layer',
   'default',
 };
-final _name = RegExp(
-  r'^(?:--|[-]?[_a-zA-Z\u0080-\uFFFF])[-_a-zA-Z0-9\u0080-\uFFFF]*$',
-);
 
 /// 合法引用不要求已有定义；未声明名称按规范回退 decimal。
-bool isFlowCounterStyleName(String value) =>
-    _name.hasMatch(value) &&
-    !_global.contains(value.toLowerCase()) &&
-    value.toLowerCase() != 'none';
+String? parseFlowCounterStyleName(String source) {
+  final value = parseFlowCssIdentifier(source);
+  return value == null ||
+          _global.contains(value.toLowerCase()) ||
+          value.toLowerCase() == 'none'
+      ? null
+      : _canonical(value);
+}
+
 String _canonical(String name) =>
     flowListStyleTypes.contains(name.toLowerCase()) ? name.toLowerCase() : name;
 
@@ -153,9 +155,9 @@ List<Object>? _tokens(css.Expression? expression) {
           (text.startsWith('"') && text.endsWith('"') ||
               text.startsWith("'") && text.endsWith("'"))) {
         result.add(_decode(text.substring(1, text.length - 1)));
-      } else if (_name.hasMatch(text) &&
-          !_global.contains(text.toLowerCase())) {
-        result.add(_Ident(text));
+      } else if (parseFlowCssIdentifier(text) case final name?
+          when !_global.contains(name.toLowerCase())) {
+        result.add(_Ident(name));
       } else {
         return null;
       }

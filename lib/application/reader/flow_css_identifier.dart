@@ -1,0 +1,129 @@
+/// CSS Syntax 的标识符消费；end 是原始 UTF-16 源码位置。
+({String value, int end})? consumeFlowCssIdentifier(String source, int start) {
+  bool escapeAt(int i) =>
+      i + 1 < source.length &&
+      source[i] == r'\' &&
+      !const {'\n', '\r', '\f'}.contains(source[i + 1]);
+  bool nameStart(int i) =>
+      i < source.length && _nameStartCode(source.codeUnitAt(i));
+  if (start >= source.length) return null;
+  final begins = source[start] == '-'
+      ? nameStart(start + 1) ||
+            start + 1 < source.length && source[start + 1] == '-' ||
+            escapeAt(start + 1)
+      : nameStart(start) || escapeAt(start);
+  if (!begins) return null;
+  final result = StringBuffer();
+  var i = start;
+  while (i < source.length) {
+    final char = source[i];
+    final codeUnit = source.codeUnitAt(i);
+    if (_nameStartCode(codeUnit) ||
+        codeUnit == 0x2d ||
+        codeUnit >= 0x30 && codeUnit <= 0x39) {
+      result.write(char);
+      i++;
+    } else if (escapeAt(i)) {
+      i++;
+      final hexStart = i;
+      while (i < source.length &&
+          i - hexStart < 6 &&
+          _hex(source.codeUnitAt(i))) {
+        i++;
+      }
+      if (i > hexStart) {
+        final code = int.parse(source.substring(hexStart, i), radix: 16);
+        result.writeCharCode(
+          code == 0 || code > 0x10ffff || code >= 0xd800 && code <= 0xdfff
+              ? 0xfffd
+              : code,
+        );
+        if (i < source.length && _space(source[i])) {
+          if (source[i] == '\r' &&
+              i + 1 < source.length &&
+              source[i + 1] == '\n') {
+            i++;
+          }
+          i++;
+        }
+      } else {
+        result.write(source[i++]);
+      }
+    } else {
+      break;
+    }
+  }
+  return (
+    value: String.fromCharCodes(
+      result.toString().runes.map(
+        (code) => code >= 0xd800 && code <= 0xdfff ? 0xfffd : code,
+      ),
+    ),
+    end: i,
+  );
+}
+
+String? parseFlowCssIdentifier(String source) {
+  final start = skipFlowCssSpace(source, 0);
+  final token = consumeFlowCssIdentifier(source, start);
+  if (token == null || skipFlowCssSpace(source, token.end) != source.length) {
+    return null;
+  }
+  return token.value;
+}
+
+int skipFlowCssSpace(String source, int start) {
+  var i = start;
+  while (i < source.length) {
+    if (_space(source[i])) {
+      i++;
+      continue;
+    }
+    if (source.startsWith('/*', i)) {
+      final end = source.indexOf('*/', i + 2);
+      if (end < 0) return source.length;
+      i = end + 2;
+      continue;
+    }
+    break;
+  }
+  return i;
+}
+
+bool _space(String char) => const {' ', '\t', '\r', '\n', '\f'}.contains(char);
+bool _nameStartCode(int code) =>
+    code == 0x5f ||
+    code >= 0x80 ||
+    code >= 0x41 && code <= 0x5a ||
+    code >= 0x61 && code <= 0x7a;
+bool _hex(int code) =>
+    code >= 0x30 && code <= 0x39 ||
+    code >= 0x41 && code <= 0x46 ||
+    code >= 0x61 && code <= 0x66;
+
+/// 不把已解码的空格、括号或分隔符直接写入规则头／值，避免改变 CSS 结构。
+String serializeFlowCssIdentifier(String value) {
+  final codes = value.runes.toList();
+  final result = StringBuffer();
+  for (var i = 0; i < codes.length; i++) {
+    final code = codes[i];
+    final digit = code >= 0x30 && code <= 0x39;
+    final plain =
+        code >= 0x80 ||
+        code == 0x2d ||
+        code == 0x5f ||
+        digit ||
+        code >= 0x41 && code <= 0x5a ||
+        code >= 0x61 && code <= 0x7a;
+    if (code == 0 || code >= 0xd800 && code <= 0xdfff) {
+      result.write('\uFFFD');
+    } else if (plain &&
+        !(digit && (i == 0 || i == 1 && codes[0] == 0x2d)) &&
+        !(code == 0x2d && codes.length == 1)) {
+      result.writeCharCode(code);
+    } else {
+      result.write('\\${code.toRadixString(16)} ');
+    }
+  }
+  return result.toString();
+}

@@ -7,6 +7,25 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:html/parser.dart' as html;
 
 void main() {
+  test('escaped rule names and inline shorthand references share decoded identities', () {
+    const source = r'''<style>
+      @counter-style \4e amed {system:cyclic;symbols:"x";suffix:")";}
+      @counter-style A\20 B {system:extends \4e amed;prefix:"[";suffix:"]";}
+      @counter-style \31 23 {system:cyclic;symbols:"digit name";suffix:"";}
+    </style><ol style="list-style:\4e amed inside"><li>A</li><li style="list-style:A\20 B outside">B</li>
+      <li style="list-style-type:\31 23">C</li><li style="list-style-type:\69 nitial">D</li></ol>''';
+    final parsed = parseFlowHtml(
+      source,
+      listMarkerMode: FlowListMarkerMode.decoration,
+    );
+    expect(parsed.blocks.map((block) => block.marker), [
+      'x)',
+      '[x]',
+      'digit name',
+      '•',
+    ]);
+    expect(FlowTextIndex.normalize(parsed.text), 'ABCD');
+  });
   test('custom text rules resolve signed counters, exact suffixes and old canonical positions', () {
     const source = '''<style>
       @counter-style Binary {system:numeric;symbols:"0" "1";prefix:"[";suffix:"]";}

@@ -8,6 +8,7 @@ import 'package:fbooks/application/reader/flow_css_decoration.dart';
 import 'package:fbooks/application/reader/flow_text_index.dart';
 import 'package:fbooks/application/reader/flow_list_marker.dart';
 import 'package:fbooks/application/reader/flow_counter_registry.dart';
+import 'package:fbooks/application/reader/flow_css_identifier.dart';
 import 'package:fbooks/domain/reading/flow_document.dart';
 import 'package:fbooks/domain/reading/flow_box_insets.dart';
 import 'package:fbooks/domain/reading/flow_box_decoration.dart';
@@ -109,7 +110,7 @@ final _listImageUrl = RegExp(
 Map<String, String> _expandPresentationDeclarations(
   String property,
   String value, {
-  bool Function(String)? customType,
+  String? Function(String)? counterName,
 }) {
   if (property == 'direction' &&
       !const {
@@ -122,7 +123,7 @@ Map<String, String> _expandPresentationDeclarations(
     return const {};
   }
   if (property == 'direction') return {property: value.toLowerCase()};
-  final keyword = value.trim().toLowerCase();
+  final keyword = (parseFlowCssIdentifier(value) ?? value.trim()).toLowerCase();
   if (property == 'list-style-position') {
     return const {
           'inside',
@@ -145,7 +146,7 @@ Map<String, String> _expandPresentationDeclarations(
         : const {};
   }
   if (property == 'list-style-type') {
-    if (customType?.call(value.trim()) == true) return {property: value.trim()};
+    if (counterName?.call(value) case final name?) return {property: name};
     return flowListStyleTypes.contains(keyword) ||
             const {'initial', 'inherit', 'unset'}.contains(keyword)
         ? {property: keyword}
@@ -172,18 +173,24 @@ Map<String, String> _expandPresentationDeclarations(
   String? type;
   String? position;
   var none = 0;
-  for (final original in remainder.trim().split(RegExp(r'\s+'))) {
-    final token = original.toLowerCase();
-    if (token.isEmpty) continue;
+  var offset = 0;
+  while (offset < remainder.length) {
+    offset = skipFlowCssSpace(remainder, offset);
+    if (offset == remainder.length) break;
+    final identifier = consumeFlowCssIdentifier(remainder, offset);
+    if (identifier == null) return const {};
+    final original = remainder.substring(offset, identifier.end);
+    final token = identifier.value.toLowerCase();
+    offset = identifier.end;
     if (token == 'none') {
       none++;
     } else if (const {'inside', 'outside'}.contains(token)) {
       if (position != null) return const {};
       position = token;
-    } else if (customType?.call(original) == true ||
+    } else if (counterName?.call(original) != null ||
         flowListStyleTypes.contains(token)) {
       if (type != null) return const {};
-      type = customType?.call(original) == true ? original : token;
+      type = counterName?.call(original) ?? token;
     } else {
       return const {};
     }
@@ -300,8 +307,8 @@ class _FlowHtmlParser {
     expandDeclaration: (property, value) => _expandPresentationDeclarations(
       property,
       value,
-      customType: listMarkerMode == FlowListMarkerMode.decoration
-          ? isFlowCounterStyleName
+      counterName: listMarkerMode == FlowListMarkerMode.decoration
+          ? parseFlowCounterStyleName
           : null,
     ),
   );

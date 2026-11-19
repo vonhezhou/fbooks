@@ -1,8 +1,8 @@
 import 'dart:typed_data';
 
 import 'package:fbooks/application/reader/flow_css_counter_rule.dart';
+import 'package:fbooks/application/reader/flow_css_identifier.dart';
 
-import 'package:csslib/parser.dart' as css;
 import 'package:csslib/visitor.dart' as css;
 import 'package:html/dom.dart' as dom;
 
@@ -11,7 +11,7 @@ class FlowCssPrinter extends css.CssPrinter {
   @override
   void visitRuleSet(css.RuleSet node) {
     if (node is FlowCssCounterStyleRule) {
-      emit('@counter-style ${node.name} {');
+      emit('@counter-style ${serializeFlowCssIdentifier(node.name)} {');
       node.declarationGroup.visit(this);
       emit('}');
     } else {
@@ -164,11 +164,9 @@ Map<dom.Element, Map<String, FlowCssDeclaration>> resolveFlowCssDeclarations(
     }
   }
   for (final element in document.querySelectorAll('[style]')) {
-    for (final rule
-        in css
-            .parse('x{${element.attributes['style']}}')
-            .topLevels
-            .whereType<css.RuleSet>()) {
+    for (final rule in parseFlowCssStyleSheet(
+      'x{${element.attributes['style']}}',
+    ).topLevels.whereType<css.RuleSet>()) {
       apply(element, rule, const [1, 0, 0, 0]);
     }
   }

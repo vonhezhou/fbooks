@@ -131,6 +131,7 @@ void main() {
         'text-custom-pad',
         'text-custom-extends',
         'text-custom-missing',
+        'text-custom-escaped',
         'custom-damaged',
         'text-none',
         'alpha-damaged',
@@ -167,6 +168,7 @@ void main() {
               'text-custom-pad' => 'Padded',
               'text-custom-extends' => 'Extended',
               'text-custom-missing' => 'Missing',
+              'text-custom-escaped' => r'\45 scaped',
               'text-none' => 'none',
               _ => null,
             };
@@ -182,6 +184,7 @@ void main() {
                 '@counter-style Empty {system:cyclic;symbols:"";suffix:"";}'
                 '@counter-style Padded {system:numeric;symbols:"0" "1";pad:6 "0";suffix:":";}'
                 '@counter-style Extended {system:extends Padded;prefix:"[";suffix:"] ";}'
+                r'@counter-style \45 scaped {system:extends Padded;prefix:"(";suffix:")";}'
                 '</style>';
             final content =
                 '<ol start="7" style="$imageStyle" dir="${rtl ? 'rtl' : 'ltr'}"><li>Alpha one.</li><li value="12">Beta two.</li></ol>${List.generate(60, (i) => '<p>Tail $i. ${'A long paragraph retains stable text across pagination and font changes. ' * 3}</p>').join()}';
@@ -338,6 +341,7 @@ void main() {
                 'text-custom-pad' => ['000111:', '001100:'],
                 'text-custom-extends' => ['[000111] ', '[001100] '],
                 'text-custom-missing' => ['7. ', '12. '],
+                'text-custom-escaped' => ['(000111)', '(001100)'],
                 'text-none' => <String>[],
                 _ => ['7. ', '12. '],
               };
