@@ -158,7 +158,7 @@ void main() {
       ':nth-child(2 of .entry)',
       ':first-child()',
       r'.n\6f te',
-      '[data-kind="A" i]',
+      '[data-kind="A" u]',
       'col || td',
       '> p',
       'p >',

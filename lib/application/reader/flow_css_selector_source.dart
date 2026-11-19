@@ -1,6 +1,7 @@
 import 'package:csslib/parser.dart' as css;
 import 'package:csslib/visitor.dart' as css;
 import 'package:fbooks/application/reader/flow_css_identifier.dart';
+import 'package:fbooks/application/reader/flow_css_attribute_case.dart';
 
 const flowCssNthNames = {
   'nth-child',
@@ -67,22 +68,22 @@ class _SourceSelector extends css.Selector {
 String? flowCssSelectorSource(css.Selector selector) =>
     selector is _SourceSelector ? selector.sourceText : selector.span?.text;
 
-/// 所有改写等长；只替换父选择器源码契约，函数 argument AST 不用于语义判断。
-class FlowCssNthSourceRestorer extends css.Visitor {
-  FlowCssNthSourceRestorer(Map<int, String> arguments)
-    : _arguments = arguments.entries.toList()
+/// 等长保护后恢复完整选择器源码，不以临时 AST 值判断语义。
+class FlowCssSelectorSourceRestorer extends css.Visitor {
+  FlowCssSelectorSourceRestorer(Map<int, String> fragments)
+    : _fragments = fragments.entries.toList()
         ..sort((a, b) => a.key.compareTo(b.key));
-  final List<MapEntry<int, String>> _arguments;
+  final List<MapEntry<int, String>> _fragments;
   @override
   void visitSelectorGroup(css.SelectorGroup node) {
     for (var i = 0; i < node.selectors.length; i++) {
       final selector = node.selectors[i];
       final span = selector.span;
       if (span == null) continue;
-      var low = 0, high = _arguments.length;
+      var low = 0, high = _fragments.length;
       while (low < high) {
         final middle = (low + high) ~/ 2;
-        if (_arguments[middle].key < span.start.offset) {
+        if (_fragments[middle].key < span.start.offset) {
           low = middle + 1;
         } else {
           high = middle;
@@ -91,10 +92,10 @@ class FlowCssNthSourceRestorer extends css.Visitor {
       final entries = <MapEntry<int, String>>[];
       for (
         var index = low;
-        index < _arguments.length && _arguments[index].key < span.end.offset;
+        index < _fragments.length && _fragments[index].key < span.end.offset;
         index++
       ) {
-        final entry = _arguments[index];
+        final entry = _fragments[index];
         if (entry.key + entry.value.length <= span.end.offset) {
           entries.add(entry);
         }
@@ -121,7 +122,7 @@ css.SelectorGroup? parseFlowCssSelectorGroup(
   required List<css.Message> errors,
 }) {
   final output = StringBuffer();
-  final arguments = <int, String>{};
+  final fragments = <int, String>{};
   var copied = 0, parentheses = 0;
   for (var i = 0; i < source.length; i++) {
     final char = source[i];
@@ -140,12 +141,20 @@ css.SelectorGroup? parseFlowCssSelectorGroup(
       }
     } else if (char == r'\') {
       i++;
+    } else if (char == '[' && parentheses == 0) {
+      final token = parseFlowCssAttributeCase(source, i);
+      if (token == null) continue;
+      output.write(source.substring(copied, token.flagOffset));
+      fragments[output.length] = source[token.flagOffset];
+      output.write(' ');
+      copied = token.flagOffset + 1;
+      i = token.end - 1;
     } else if (char == ':' && parentheses == 0) {
       final argument = flowCssNthArgument(source, i);
       if (argument == null || argument.start == argument.end) continue;
       output.write(source.substring(copied, argument.start));
       final raw = source.substring(argument.start, argument.end);
-      arguments[output.length] = raw;
+      fragments[output.length] = raw;
       output.write('1${' ' * (raw.length - 1)})');
       copied = argument.end + 1;
       i = argument.end;
@@ -157,6 +166,6 @@ css.SelectorGroup? parseFlowCssSelectorGroup(
   }
   output.write(source.substring(copied));
   final group = css.parseSelectorGroup(output.toString(), errors: errors);
-  if (group != null) group.visit(FlowCssNthSourceRestorer(arguments));
+  if (group != null) group.visit(FlowCssSelectorSourceRestorer(fragments));
   return group;
 }

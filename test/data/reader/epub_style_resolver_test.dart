@@ -10,6 +10,41 @@ import '../../support/minimal_font_fixture.dart';
 
 void main() {
   test(
+    'attribute case flags survive resources without treating values as probes',
+    () async {
+      final document = html.parse(
+        '''<style>
+      @supports selector(p[data-x=WORD i]) and selector(p[data-x=Word s]) and selector(p[data-url="url(probe.png)"i]) {
+        p[data-x=WORD i]{font-weight:bold;background-image:url(real.png)}
+        p[data-x=Word s]{font-style:italic}
+      }
+      @supports selector(p[data-x=word u]) {p{background-image:url(unsupported.png)}}
+    </style><p id="a" data-x="Word">Alpha</p><p id="b" data-x="word">Beta</p><p id="c" data-x="WORD">Gamma</p>''',
+      );
+      final reads = <String>[];
+      await EpubStyleResolver(
+        readCss: (_) async => null,
+        readResource: (path) async {
+          reads.add(path);
+          return (bytes: Uint8List.fromList([1]), mimeType: 'image/png');
+        },
+      ).resolve(document, 'OPS/body.xhtml');
+      expect(reads, ['OPS/real.png']);
+      final styles = resolveFlowCss(
+        document,
+        properties: {'font-weight', 'font-style'},
+      );
+      expect(styles[document.getElementById('a')], {
+        'font-weight': 'bold',
+        'font-style': 'italic',
+      });
+      expect(styles[document.getElementById('b')], {'font-weight': 'bold'});
+      expect(styles[document.getElementById('c')], {'font-weight': 'bold'});
+      expect(document.body!.text, 'AlphaBetaGamma');
+    },
+  );
+
+  test(
     'nth formulas and large integers survive cleanup without probe reads',
     () async {
       final document = html.parse(
@@ -93,7 +128,7 @@ void main() {
         p[data-x~=word]{background-image:url(real.png);font-weight:bold}
         p[data-x^=""]{font-weight:normal;background-image:url(empty.png)}
       }
-      @supports selector(p[data-x=word i]) {p{background-image:url(unsupported.png)}}
+      @supports selector(p[data-x=word u]) {p{background-image:url(unsupported.png)}}
     </style><p data-x="yes\tword">Alpha</p><p data-x="wording">Beta</p>''');
       final reads = <String>[];
       await EpubStyleResolver(
@@ -147,7 +182,7 @@ void main() {
       @supports selector(p/**/[data-kind|="word"]) {
         p/**/[data-kind|="word"]{font-weight:bold;background-image:url(real.png)}
       }
-      @supports selector(p[data-kind~="word" i]) {p{background-image:url(unsupported.png)}}
+      @supports selector(p[data-kind~="word" u]) {p{background-image:url(unsupported.png)}}
       @supports selector(p[x|kind]) {p{background-image:url(namespace.png)}}
     </style><p data-kind="word">A</p><p data-kind="word-part">B</p><p data-kind="wordpart">C</p>''',
       );

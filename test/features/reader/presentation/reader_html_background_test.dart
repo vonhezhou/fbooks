@@ -11,6 +11,7 @@ import 'package:fbooks/features/reader/presentation/flow_content_viewport.dart';
 import 'package:fbooks/features/reader/presentation/flow_reader_page.dart';
 import 'package:fbooks/features/reader/presentation/flow_text_selection.dart';
 import 'package:fbooks/features/reader/presentation/reader_html_background.dart';
+import 'package:fbooks/features/reader/presentation/reader_background_image.dart';
 import 'package:fbooks/features/reader/presentation/reader_html_list_image.dart';
 import 'package:fbooks/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
@@ -151,9 +152,12 @@ void main() {
             ),
           ),
         );
+        final paintedBackground = tester.widget<ReaderBackgroundImage>(
+          find.byType(ReaderBackgroundImage),
+        );
         await tester.runAsync(
           () => precacheImage(
-            MemoryImage(bytes),
+            MemoryImage(paintedBackground.background.bytes),
             tester.element(find.byType(Html)),
           ),
         );

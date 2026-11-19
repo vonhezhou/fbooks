@@ -1,6 +1,6 @@
 import 'package:csslib/visitor.dart' as css;
 import 'package:fbooks/application/reader/flow_css_nth_formula.dart';
-import 'package:fbooks/application/reader/flow_css_nth_source.dart';
+import 'package:fbooks/application/reader/flow_css_selector_source.dart';
 
 bool flowCssNthFunction(css.SimpleSelector atom) =>
     atom is css.PseudoClassFunctionSelector &&

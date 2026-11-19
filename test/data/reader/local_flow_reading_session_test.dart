@@ -36,11 +36,11 @@ void main() {
         epubStyleFixture(containerFont()),
       );
       final conditional = active
-          ? '''@supports (font-weight:700.0) and (text-decoration-line:underline) and (background-size:contain) and (background-repeat:no-repeat repeat) and (background-image:URL(probe.png)) and (background:url(probe.png) center/contain no-repeat repeat scroll padding-box border-box) and (not future-tech(url(probe.png))) and (not (future url(probe.png))) and selector(:root) and selector(p:empty) and selector(li/**/[data-role|="urn:beta]#fake.fake"][data-tags~=word][data-tags^=yes][data-tags\$=word][data-tags*=word]:nth-child(-n+1):nth-last-child(-n+1):nth-of-type(odd):nth-last-of-type(odd)) {
+          ? '''@supports (font-weight:700.0) and (text-decoration-line:underline) and (background-size:contain) and (background-repeat:no-repeat repeat) and (background-image:URL(probe.png)) and (background:url(probe.png) center/contain no-repeat repeat scroll padding-box border-box) and (not future-tech(url(probe.png))) and (not (future url(probe.png))) and selector(:root) and selector(p:empty) and selector(li/**/[data-role|="URN:BETA]#FAKE.FAKE" i][data-tags~=WORD i][data-tags^=YES i][data-tags\$=word s][data-tags*=WORD I]:nth-child(-n+1):nth-last-child(-n+1):nth-of-type(odd):nth-last-of-type(odd)) {
         @media screen {
           @counter-style TextFallback {system:cyclic;symbols:"yes";}
           @counter-style Named {system:cyclic;symbols:URL("images/pic.gif");fallback:TextFallback;suffix:")";}
-          :root li/**/[data-role|="urn:beta]#fake.fake"][data-tags~=word][data-tags^=yes][data-tags\$=word][data-tags*=word]:nth-child(-n+1):nth-last-child(-n+1):nth-of-type(odd):nth-last-of-type(odd){font-weight:bold;font-style:italic;text-decoration-line:underline;background:inherit;background-color:rgba(2,4,6,.5);background-attachment:SCROLL;background-origin:PADDING-BOX;background-clip:BORDER-BOX}
+          :root li/**/[data-role|="URN:BETA]#FAKE.FAKE" i][data-tags~=WORD i][data-tags^=YES i][data-tags\$=word s][data-tags*=WORD I]:nth-child(-n+1):nth-last-child(-n+1):nth-of-type(odd):nth-last-of-type(odd){font-weight:bold;font-style:italic;text-decoration-line:underline;background:inherit;background-color:rgba(2,4,6,.5);background-attachment:SCROLL;background-origin:PADDING-BOX;background-clip:BORDER-BOX}
         }
       }
       @supports (font-weight:450) {@counter-style Named{system:cyclic;symbols:"bad";}}

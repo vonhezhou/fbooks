@@ -3,7 +3,8 @@ import 'package:csslib/visitor.dart' as css;
 import 'package:fbooks/application/reader/flow_css_identifier.dart';
 import 'package:fbooks/application/reader/flow_css_font_weight_value.dart';
 import 'package:fbooks/application/reader/flow_css_image_value.dart';
-import 'package:fbooks/application/reader/flow_css_nth_source.dart';
+import 'package:fbooks/application/reader/flow_css_selector_source.dart';
+import 'package:fbooks/application/reader/flow_css_attribute_case.dart';
 
 /// csslib 尚未识别 @counter-style；借用其声明解析，保留独立的规则身份。
 class FlowCssCounterStyleRule extends css.RuleSet {
@@ -151,7 +152,7 @@ css.StyleSheet parseFlowCssStyleSheet(String source) {
   final identifiers = <int, String>{};
   final fontDeclarations = <int>{};
   final supports = <int, String>{};
-  final nthArguments = <int, String>{};
+  final selectorFragments = <int, String>{};
   var copied = 0;
   var depth = 0;
   final statementStarts = <int, int>{0: 0};
@@ -230,12 +231,20 @@ css.StyleSheet parseFlowCssStyleSheet(String source) {
       statementStarts[depth] = i + 1;
       valueBlocks.remove(depth);
       repairing = false;
+    } else if (char == '[' && ruleLists.contains(depth) && parentheses == 0) {
+      final token = parseFlowCssAttributeCase(source, i);
+      if (token == null) continue;
+      output.write(source.substring(copied, token.flagOffset));
+      selectorFragments[output.length] = source[token.flagOffset];
+      output.write(' ');
+      copied = token.flagOffset + 1;
+      i = token.end - 1;
     } else if (char == ':' && ruleLists.contains(depth) && parentheses == 0) {
       final argument = flowCssNthArgument(source, i);
       if (argument == null || argument.start == argument.end) continue;
       output.write(source.substring(copied, argument.start));
       final raw = source.substring(argument.start, argument.end);
-      nthArguments[output.length] = raw;
+      selectorFragments[output.length] = raw;
       output.write('1${' ' * (raw.length - 1)})');
       copied = argument.end + 1;
       i = argument.end;
@@ -366,7 +375,7 @@ css.StyleSheet parseFlowCssStyleSheet(String source) {
   }
 
   restoreRules(sheet.topLevels);
-  sheet.visit(FlowCssNthSourceRestorer(nthArguments));
+  sheet.visit(FlowCssSelectorSourceRestorer(selectorFragments));
   sheet.visit(_RestoreIdentifiers(identifiers, fontDeclarations));
   sheet.visit(FlowCssImageTermNormalizer());
   return sheet;
