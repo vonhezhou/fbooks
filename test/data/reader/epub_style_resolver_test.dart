@@ -8,6 +8,29 @@ import '../../support/minimal_font_fixture.dart';
 
 void main() {
   test(
+    'CSS cleanup preserves authored RGBA hex tokens before semantic projection',
+    () async {
+      final document = html.parse(
+        '<link rel="stylesheet" href="style.css"><p style="border-color:#1234">Text</p>',
+      );
+      await EpubStyleResolver(
+        readCss: (_) async =>
+            'p{background-color:#1122;border-color:#11223344;color:#ffff}',
+        readResource: (_) async => null,
+      ).resolve(document, 'OPS/body.xhtml');
+      final sheet = document.querySelector('style')!.text;
+      expect(sheet, contains('#1122'));
+      expect(sheet, contains('#11223344'));
+      expect(sheet, contains('#ffff'));
+      expect(
+        document.querySelector('p')!.attributes['style'],
+        contains('#1234'),
+      );
+      expect(document.body!.text, 'Text');
+    },
+  );
+
+  test(
     'list image resolves a packaged WebP relative to its stylesheet',
     () async {
       final document = html.parse(

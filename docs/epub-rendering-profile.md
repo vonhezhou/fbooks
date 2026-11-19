@@ -46,7 +46,7 @@ Widget 渲染；它尚未把所有输入物化为独立的“清洗后文档”�
 | --- | --- |
 | 文档结构 | `body` 内的文本、`p`、`div`、`section`、`article`、`h1`–`h6`、`blockquote`、`pre`、`code`、`br`、`hr`。章节标题由应用栏显示，章节内首个标题可作为阅读页标题。 |
 | 行内文字 | `em`/`i`、`strong`/`b`、`u`、`s`/`del`、`sub`、`sup`、`span` 和普通文本。 |
-| 列表 | `ul`、`ol`、`li`，常见列表编号及包内栅格 `list-style-image`。图片支持 inside/outside、嵌套与 RTL，固定为正文 1em 装饰，不进入正文坐标或选文；解码失败显示普通标记，保留装饰尺寸。支持 `ol start`／`li value` 和 `reversed`；显式编号沿用列表样式及图片失败回退，不进入正文坐标或选文。 |
+| 列表 | `ul`、`ol`、`li`，常见列表编号及包内栅格 `list-style-image`。图片支持 inside/outside、嵌套与 RTL，固定为正文 1em 装饰，不进入正文坐标或选文；解码失败显示完整普通标记，较宽编号缩放至原装饰尺寸。支持 `ol start`／`li value` 和 `reversed`；显式编号沿用列表样式及图片失败回退，不进入正文坐标或选文。 |
 | 表格 | `table`、`thead`、`tbody`、`tfoot`、`tr`、`th`、`td`、`col`、`colgroup`；宽表应横向滚动。 |
 | 图片 | 包内 `img` 的 PNG、JPEG、GIF、WebP、BMP，以及下述受控 SVG。图片按章节懒读取，缺失或无法解码时显示图片失败状态。 |
 | 链接 | 包内同章、跨章相对链接保留片段，按唯一 `id` 或 `a[name]` 映射到稳定正文范围。重复、缺失锚点或章节不跳转并给出提示。外部链接保持关闭。 |

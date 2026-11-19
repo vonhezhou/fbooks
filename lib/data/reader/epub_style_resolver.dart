@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:crypto/crypto.dart';
+import 'package:fbooks/application/reader/flow_css.dart';
 import 'package:csslib/parser.dart' as css;
 import 'package:csslib/visitor.dart';
 import 'package:fbooks/data/fonts/font_validation.dart';
@@ -100,7 +101,7 @@ class EpubStyleResolver {
     }
     for (final (sheet, write) in outputs) {
       sheet.visit(_FontFamilyRewriter(families));
-      final printer = CssPrinter()..visitTree(sheet, pretty: true);
+      final printer = FlowCssPrinter()..visitTree(sheet, pretty: true);
       write(printer.toString());
     }
     return fonts;
@@ -228,7 +229,7 @@ bool _appliesToScreen(String media) =>
     const {'', 'screen', 'all'}.contains(media.trim().toLowerCase());
 
 String _print(TreeNode? node) {
-  final printer = CssPrinter();
+  final printer = FlowCssPrinter();
   node?.visit(printer);
   return printer.toString();
 }

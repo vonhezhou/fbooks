@@ -1,4 +1,5 @@
 import 'package:fbooks/application/reader/flow_css.dart';
+import 'package:fbooks/application/reader/flow_css_length.dart';
 import 'package:fbooks/domain/reading/flow_box_insets.dart';
 import 'package:html/dom.dart' as dom;
 
@@ -76,7 +77,7 @@ Map<dom.Element, FlowBoxInsets> _resolve(
       };
       if (edges.isEmpty) {
         if (!property.startsWith('padding-') ||
-            _length(value) != null ||
+            parseFlowCssLength(value) != null ||
             const {
               'initial',
               'unset',
@@ -97,7 +98,7 @@ Map<dom.Element, FlowBoxInsets> _resolve(
       }
       if (values.isEmpty ||
           values.length > edges.length ||
-          values.any((v) => _length(v) == null)) {
+          values.any((v) => parseFlowCssLength(v) == null)) {
         return const {};
       }
       final expanded = edges.length == 2
@@ -133,7 +134,7 @@ Map<dom.Element, FlowBoxInsets> _resolve(
             _ => parent.left,
           };
         }
-        return _length(value, scale: _fontScale(element)) ??
+        return parseFlowCssLength(value, scale: flowCssFontScale(element)) ??
             const FlowLength(0);
       }
 
@@ -151,38 +152,4 @@ Map<dom.Element, FlowBoxInsets> _resolve(
       if (entry.key.localName != 'body' && entry.value.isNotEmpty)
         entry.key: resolve(entry.key),
   };
-}
-
-double _fontScale(dom.Element element) => switch (element.localName) {
-  'h1' => 2,
-  'h2' => 1.5,
-  'h3' => 1.17,
-  'h4' => 1,
-  'h5' => .83,
-  'h6' => .67,
-  _ => 1,
-};
-
-FlowLength? _length(String value, {double scale = 1}) {
-  final match = RegExp(
-    r'^\+?((?:\d+(?:\.\d*)?|\.\d+))(px|em|rem|%|pt|pc|in|cm|mm)?$',
-    caseSensitive: false,
-  ).firstMatch(value.trim());
-  if (match == null) return null;
-  final number = double.tryParse(match[1]!);
-  if (number == null || !number.isFinite) return null;
-  final unit = match[2]?.toLowerCase();
-  if (unit == null && number != 0) return null;
-  final result = switch (unit) {
-    'em' => FlowLength(number * scale, FlowLengthUnit.em),
-    'rem' => FlowLength(number, FlowLengthUnit.rootEm),
-    '%' => FlowLength(number, FlowLengthUnit.percent),
-    'pt' => FlowLength(number * 96 / 72),
-    'pc' => FlowLength(number * 16),
-    'in' => FlowLength(number * 96),
-    'cm' => FlowLength(number * 96 / 2.54),
-    'mm' => FlowLength(number * 96 / 25.4),
-    _ => FlowLength(number),
-  };
-  return result.value.isFinite ? result : null;
 }

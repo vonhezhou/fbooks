@@ -35,6 +35,8 @@ void main() {
         'padding-damaged',
         'logical-padding',
         'logical-padding-damaged',
+        'border',
+        'border-damaged',
       ]) {
         testWidgets(
           'decorative numbering excludes selection and preserves reflow range width=$width rtl=$rtl image=$image',
@@ -51,13 +53,18 @@ void main() {
             final content =
                 '<ol start="7" style="$imageStyle" dir="${rtl ? 'rtl' : 'ltr'}"><li>Alpha one.</li><li value="12">Beta two.</li></ol>${List.generate(60, (i) => '<p>Tail $i. ${'A long paragraph retains stable text across pagination and font changes. ' * 3}</p>').join()}';
             final hasLogical = image.startsWith('logical-padding');
-            final hasPadding = image.startsWith('padding') || hasLogical;
+            final hasBorder = image.startsWith('border');
+            final hasPadding =
+                image.startsWith('padding') || hasLogical || hasBorder;
             final hasBox = image.startsWith('background') || hasPadding;
             final paddingStyle = hasLogical
                 ? 'padding-block:18px 1em;padding-inline-start:12px;padding-inline-end:5%;'
                 : 'padding:18px 5% 1em 12px;';
+            final borderStyle = hasBorder
+                ? 'border:4px solid ${rtl ? '#90caf9' : '#165b96'};background-color:${rtl ? '#16324f' : '#dbeafe'};'
+                : '';
             final source = hasBox
-                ? '<div style="${hasPadding ? paddingStyle : ''}background:url(data:image/png;base64,${image.endsWith('damaged') ? 'AQID' : png}) center / cover no-repeat">${hasPadding ? content.replaceFirst('Alpha', '<a href="#beta">Alpha</a>') : content}</div>'
+                ? '<div style="${hasPadding ? paddingStyle : ''}background:url(data:image/png;base64,${image.endsWith('damaged') ? 'AQID' : png}) center / cover no-repeat;$borderStyle">${hasPadding ? content.replaceFirst('Alpha', '<a href="#beta">Alpha</a>') : content}</div>'
                 : content;
             final parsed = parseFlowHtml(
               source,

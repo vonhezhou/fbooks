@@ -4,9 +4,11 @@ import 'dart:typed_data';
 import 'package:fbooks/application/reader/flow_css.dart';
 import 'package:fbooks/application/reader/flow_css_background.dart';
 import 'package:fbooks/application/reader/flow_css_padding.dart';
+import 'package:fbooks/application/reader/flow_css_decoration.dart';
 import 'package:fbooks/application/reader/flow_text_index.dart';
 import 'package:fbooks/domain/reading/flow_document.dart';
 import 'package:fbooks/domain/reading/flow_box_insets.dart';
+import 'package:fbooks/domain/reading/flow_box_decoration.dart';
 import 'package:fbooks/domain/reading/flow_layout_feature.dart';
 import 'package:fbooks/application/reader/flow_formula_codec.dart';
 import 'package:fbooks/domain/reading/flow_link.dart';
@@ -208,6 +210,10 @@ class _FlowHtmlParser {
       ? resolveFlowCssPadding(document)
       : const <dom.Element, FlowDirectionalBoxInsets>{};
 
+  late final _decorations = preserveBlockStyles
+      ? resolveFlowCssDecoration(document)
+      : const <dom.Element, FlowBoxDecoration>{};
+
   _TextPart? _part;
   int _offset = 0;
 
@@ -300,7 +306,9 @@ class _FlowHtmlParser {
     final properties = _properties(node, inherited);
     final background = _backgrounds[node];
     final padding = _paddings[node];
-    if ((background != null || padding != null) &&
+    final candidate = _decorations[node];
+    final decoration = candidate?.hasPaint == true ? candidate : null;
+    if ((background != null || padding != null || decoration != null) &&
         (_blockTags.contains(node.localName) ||
             const {'ul', 'ol', 'table'}.contains(node.localName))) {
       _flush();
@@ -309,12 +317,13 @@ class _FlowHtmlParser {
       _flush();
       final children = List<FlowBlock>.unmodifiable(_blocks.sublist(start));
       _blocks.removeRange(start, _blocks.length);
-      if (children.isNotEmpty || padding != null) {
+      if (children.isNotEmpty || padding != null || decoration != null) {
         _blocks.add(
           FlowBlock.group(
             children,
             background: background?.toFlowBackground(),
             padding: padding,
+            decoration: decoration,
           ),
         );
       }

@@ -66,6 +66,7 @@ import 'package:fbooks/features/reader/presentation/reader_html_background.dart'
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fbooks/features/reader/presentation/reader_background_image.dart';
 import 'package:fbooks/domain/reading/flow_box_insets.dart';
+import 'package:fbooks/domain/reading/flow_box_decoration.dart';
 
 class FlowReaderPage extends ConsumerWidget {
   const FlowReaderPage({
@@ -2129,28 +2130,58 @@ List<Widget> _flowBlockWidgets(
             resolve(box?.right),
             resolve(box?.bottom),
           );
-          return Stack(
-            children: [
-              if (block.background != null)
-                Positioned.fill(
-                  child: ReaderBackgroundImage(background: block.background!),
-                ),
-              Padding(
-                padding: padding,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: _flowBlockWidgets(
-                    context,
-                    block.children,
-                    preferences,
-                    linkRecognizerFor,
-                    maxImageWidth: (constraints.maxWidth - padding.horizontal)
-                        .clamp(0, maxImageWidth),
-                    maxImageHeight: maxImageHeight,
+          final decoration = block.decoration;
+          Color color(FlowBoxColor value) => value.argb == null
+              ? _foregroundColor(preferences.appearance)
+              : Color(value.argb!);
+          BorderSide side(FlowBoxBorderSide? value) {
+            final width = value == null || !value.visible
+                ? 0.0
+                : resolve(value.width);
+            return width > 0
+                ? BorderSide(width: width, color: color(value!.color))
+                : BorderSide.none;
+          }
+
+          final border = Border(
+            top: side(decoration?.top),
+            right: side(decoration?.right),
+            bottom: side(decoration?.bottom),
+            left: side(decoration?.left),
+          );
+          return Container(
+            decoration: BoxDecoration(
+              color: decoration?.backgroundColor == null
+                  ? null
+                  : color(decoration!.backgroundColor!),
+              border: border,
+            ),
+            child: Stack(
+              children: [
+                if (block.background != null)
+                  Positioned.fill(
+                    child: ReaderBackgroundImage(background: block.background!),
+                  ),
+                Padding(
+                  padding: padding,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: _flowBlockWidgets(
+                      context,
+                      block.children,
+                      preferences,
+                      linkRecognizerFor,
+                      maxImageWidth:
+                          (constraints.maxWidth -
+                                  padding.horizontal -
+                                  border.dimensions.horizontal)
+                              .clamp(0, maxImageWidth),
+                      maxImageHeight: maxImageHeight,
+                    ),
                   ),
                 ),
-              ),
-            ],
+              ],
+            ),
           );
         },
       ),

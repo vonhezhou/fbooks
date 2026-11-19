@@ -4,6 +4,20 @@ import 'package:csslib/parser.dart' as css;
 import 'package:csslib/visitor.dart' as css;
 import 'package:html/dom.dart' as dom;
 
+/// 保留原始十六进制色值的 CSS 打印器，供清理与受控级联共用。
+class FlowCssPrinter extends css.CssPrinter {
+  @override
+  void visitHexColorTerm(css.HexColorTerm node) {
+    final original = node.span?.text;
+    // csslib 的旧式压缩会把四位 CSS RGBA 当作两通道十六进制，保留原词法。
+    if (original != null && RegExp(r'^#[0-9a-fA-F]+$').hasMatch(original)) {
+      emit(original);
+    } else {
+      super.visitHexColorTerm(node);
+    }
+  }
+}
+
 /// 级联获胜的声明保留展开后的属性名，供逻辑边继承等适配规则使用。
 class FlowCssDeclaration {
   const FlowCssDeclaration({required this.property, required this.value});
@@ -74,7 +88,7 @@ Map<dom.Element, Map<String, FlowCssDeclaration>> resolveFlowCssDeclarations(
         };
         final expression = declaration.expression;
         if (expression == null) return const {};
-        final printer = css.CssPrinter();
+        final printer = FlowCssPrinter();
         expression.visit(printer);
         final printed = printer.toString().trim();
         return expandDeclaration?.call(property, printed) ??

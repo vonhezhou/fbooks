@@ -27,8 +27,15 @@ class ReaderListImageMarker extends StatelessWidget {
           bytes,
           fit: BoxFit.contain,
           excludeFromSemantics: true,
-          errorBuilder: (_, _, _) =>
-              Center(child: Text(fallback, style: fallbackStyle, maxLines: 1)),
+          errorBuilder: (_, _, _) => FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Text(
+              fallback,
+              style: fallbackStyle?.copyWith(height: 1),
+              maxLines: 1,
+              softWrap: false,
+            ),
+          ),
         ),
       ),
     ),

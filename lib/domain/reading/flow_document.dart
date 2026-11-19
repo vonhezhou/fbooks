@@ -7,6 +7,7 @@ import 'package:fbooks/domain/reading/flow_formula.dart';
 import 'package:fbooks/domain/publication/publication_id.dart';
 import 'package:fbooks/domain/reading/flow_background_image.dart';
 import 'package:fbooks/domain/reading/flow_box_insets.dart';
+import 'package:fbooks/domain/reading/flow_box_decoration.dart';
 
 /// Extracted, reflowable content shared by every flow-reading format.
 class FlowDocument {
@@ -178,7 +179,8 @@ class FlowBlock {
        table = null,
        children = const [],
        background = null,
-       padding = null;
+       padding = null,
+       decoration = null;
 
   const FlowBlock.image(
     this.imageBytes, {
@@ -190,6 +192,7 @@ class FlowBlock {
        children = const [],
        background = null,
        padding = null,
+       decoration = null,
        inlines = const [],
        headingLevel = 1,
        depth = 0,
@@ -206,6 +209,7 @@ class FlowBlock {
       children = const [],
       background = null,
       padding = null,
+      decoration = null,
       kind = FlowBlockKind.table,
       inlines = const [],
       headingLevel = 1,
@@ -227,6 +231,7 @@ class FlowBlock {
       children = const [],
       background = null,
       padding = null,
+      decoration = null,
       inlines = const [],
       headingLevel = 1,
       depth = 0,
@@ -248,6 +253,7 @@ class FlowBlock {
       children = const [],
       background = null,
       padding = null,
+      decoration = null,
       kind = FlowBlockKind.formula,
       inlines = const [],
       headingLevel = 1,
@@ -264,27 +270,32 @@ class FlowBlock {
       alternativeText = '',
       table = null;
 
-  const FlowBlock.group(this.children, {this.background, this.padding})
-    : kind = FlowBlockKind.group,
-      inlines = const [],
-      headingLevel = 1,
-      depth = 0,
-      marker = null,
-      markerMode = FlowListMarkerMode.text,
-      markerImage = null,
-      alignment = null,
-      rightToLeft = null,
-      imageBytes = null,
-      imageMediaType = null,
-      imageWidth = null,
-      imageHeight = null,
-      alternativeText = '',
-      table = null,
-      formula = null;
+  const FlowBlock.group(
+    this.children, {
+    this.background,
+    this.padding,
+    this.decoration,
+  }) : kind = FlowBlockKind.group,
+       inlines = const [],
+       headingLevel = 1,
+       depth = 0,
+       marker = null,
+       markerMode = FlowListMarkerMode.text,
+       markerImage = null,
+       alignment = null,
+       rightToLeft = null,
+       imageBytes = null,
+       imageMediaType = null,
+       imageWidth = null,
+       imageHeight = null,
+       alternativeText = '',
+       table = null,
+       formula = null;
 
   final List<FlowBlock> children;
   final FlowBackgroundImage? background;
   final FlowDirectionalBoxInsets? padding;
+  final FlowBoxDecoration? decoration;
   final FlowBlockKind kind;
   final List<FlowInline> inlines;
   final int headingLevel;
