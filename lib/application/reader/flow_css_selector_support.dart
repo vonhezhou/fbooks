@@ -9,6 +9,11 @@ bool flowCssStructuralPseudo(css.SimpleSelector part) =>
       'first-child',
       'last-child',
       'only-child',
+      'root',
+      'empty',
+      'first-of-type',
+      'last-of-type',
+      'only-of-type',
     }.contains(part.name.toLowerCase());
 
 /// 属性字符串中的冒号是值，伪类只接受实际匹配器支持的结构条件。

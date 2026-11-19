@@ -10,6 +10,45 @@ import '../../support/minimal_font_fixture.dart';
 
 void main() {
   test(
+    'root, empty and type selectors retain semantics through cleanup',
+    () async {
+      final document = html.parse(
+        '''<style>
+      @supports selector(:ROOT) and selector(p:EMPTY) and selector(p:FIRST-OF-TYPE) and selector(p:LAST-OF-TYPE) and selector(p:ONLY-OF-TYPE) {
+        :ROOT p:FIRST-OF-TYPE{font-weight:bold;background-image:url(first.png)}
+        p:EMPTY{font-style:italic;background-image:url(empty.png)}
+        p:ONLY-OF-TYPE{font-weight:normal}
+      }
+      @supports selector(p:nth-of-type(2)) {p{background-image:url(unsupported.png)}}
+    </style><section><h2>Heading</h2><p id="a">Alpha</p><p id="b">Beta</p></section><section><p id="empty"><!--comment--></p><p id="space"> </p></section><section><p id="only">Only</p><span></span></section>''',
+      );
+      final reads = <String>[];
+      await EpubStyleResolver(
+        readCss: (_) async => null,
+        readResource: (path) async {
+          reads.add(path);
+          return (bytes: Uint8List.fromList([1]), mimeType: 'image/png');
+        },
+      ).resolve(document, 'OPS/body.xhtml');
+      expect(reads, ['OPS/first.png', 'OPS/empty.png']);
+      final styles = resolveFlowCss(
+        document,
+        properties: {'font-weight', 'font-style'},
+      );
+      expect(styles[document.getElementById('a')]?['font-weight'], 'bold');
+      expect(styles[document.getElementById('b')], isNull);
+      expect(styles[document.getElementById('empty')]?['font-style'], 'italic');
+      expect(styles[document.getElementById('space')], isNull);
+      expect(
+        styles[document.getElementById('only')]?['font-weight'],
+        'bold',
+        reason: ':root adds a class specificity component',
+      );
+      expect(document.body!.text, 'HeadingAlphaBeta Only');
+    },
+  );
+
+  test(
     'word and substring selectors survive resource cleanup with CSS whitespace',
     () async {
       final document = html.parse('''<style>
@@ -105,7 +144,7 @@ void main() {
         p:FIRST-CHILD{font-weight:bold;background-image:url(first.png)}
         p:LAST-CHILD{font-style:italic}
       }
-      @supports selector(p:empty) {p{background-image:url(unsupported.png)}}
+      @supports selector(p:nth-child(2)) {p{background-image:url(unsupported.png)}}
     </style><div>prefix<!--before--><p>Alpha</p>sep<!--between--><p>Beta</p>end</div><div><p>Only</p></div>''',
       );
       final reads = <String>[];

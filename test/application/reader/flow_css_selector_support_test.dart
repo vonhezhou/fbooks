@@ -155,11 +155,6 @@ void main() {
       ':hover',
       ':is(p, :unknown)',
       'p::before',
-      ':root',
-      ':empty',
-      ':first-of-type',
-      ':last-of-type',
-      ':only-of-type',
       ':nth-child(2)',
       ':first-child()',
       r'.n\6f te',
@@ -239,6 +234,7 @@ void main() {
       ('section .note[data-x="a > b"] > p', [0, 0, 2, 2]),
       ('p/*#fake.fake*/.note', [0, 0, 1, 1]),
       ('p:FIRST-CHILD:ONLY-CHILD', [0, 0, 2, 1]),
+      ('html:ROOT:first-of-type:ONLY-OF-TYPE', [0, 0, 3, 1]),
       ('p[data-kind|="urn:word]#fake.fake"]', [0, 0, 1, 1]),
     ]) {
       final rule =

@@ -3,6 +3,13 @@ import 'package:csslib/visitor.dart' as css;
 import 'package:html/dom.dart' as dom;
 
 const _attributeOperators = {'~=', '^=', r'$=', '*='};
+const _controlledPseudos = {
+  'root',
+  'empty',
+  'first-of-type',
+  'last-of-type',
+  'only-of-type',
+};
 final _cssSpace = RegExp(r'[ \t\r\n\f]+');
 
 class _MatchLimit implements Exception {}
@@ -15,7 +22,7 @@ class _MatchBudget {
   }
 }
 
-/// 只替换依赖匹配器未完整实现的词／子串属性语义，其余路径保持原匹配。
+/// 只替换依赖匹配器未完整实现的属性／结构伪类语义，其余路径保持原匹配。
 /// 工作预算按单个选择器计算；耗尽时整条忽略，不产生部分级联。
 List<dom.Element> flowCssQuerySelectorAll(
   dom.Document document,
@@ -23,10 +30,14 @@ List<dom.Element> flowCssQuerySelectorAll(
   String source,
 ) {
   final atoms = original.simpleSelectorSequences.map((s) => s.simpleSelector);
-  if (!atoms.whereType<css.AttributeSelector>().any(
-        (a) => _attributeOperators.contains(a.matchOperator()),
-      ) ||
-      atoms.any((a) => a is css.NamespaceSelector)) {
+  final controlled = atoms.any(
+    (a) =>
+        a is css.AttributeSelector &&
+            _attributeOperators.contains(a.matchOperator()) ||
+        a is css.PseudoClassSelector &&
+            _controlledPseudos.contains(a.name.toLowerCase()),
+  );
+  if (!controlled || atoms.any((a) => a is css.NamespaceSelector)) {
     return document.querySelectorAll(source);
   }
   if (source.length > 65536 || original.simpleSelectorSequences.length > 4096) {
@@ -153,6 +164,13 @@ bool _atomMatches(
   }
   if (atom is css.PseudoClassSelector) {
     return switch (atom.name.toLowerCase()) {
+      'root' => _root(element, budget),
+      'empty' => _empty(element, budget),
+      'first-of-type' => !_hasTypeSibling(element, budget, previous: true),
+      'last-of-type' => !_hasTypeSibling(element, budget, previous: false),
+      'only-of-type' =>
+        !_hasTypeSibling(element, budget, previous: true) &&
+            !_hasTypeSibling(element, budget, previous: false),
       'first-child' => element.previousElementSibling == null,
       'last-child' => element.nextElementSibling == null,
       'only-child' =>
@@ -160,6 +178,53 @@ bool _atomMatches(
             element.nextElementSibling == null,
       _ => false,
     };
+  }
+  return false;
+}
+
+bool _root(dom.Element element, _MatchBudget budget) {
+  final parent = element.parentNode;
+  if (parent is! dom.Document) return false;
+  for (final node in parent.nodes) {
+    budget.use();
+    if (node is dom.Element) return identical(node, element);
+  }
+  return false;
+}
+
+bool _empty(dom.Element element, _MatchBudget budget) {
+  for (final node in element.nodes) {
+    budget.use();
+    if (node is dom.Element || node is dom.Text && node.text.isNotEmpty) {
+      return false;
+    }
+  }
+  return true;
+}
+
+bool _hasTypeSibling(
+  dom.Element element,
+  _MatchBudget budget, {
+  required bool previous,
+}) {
+  var sibling = previous
+      ? element.previousElementSibling
+      : element.nextElementSibling;
+  while (sibling != null) {
+    budget.use(
+      1 +
+          (sibling.localName?.length ?? 0) +
+          (element.localName?.length ?? 0) +
+          (sibling.namespaceUri?.length ?? 0) +
+          (element.namespaceUri?.length ?? 0),
+    );
+    if (sibling.localName == element.localName &&
+        sibling.namespaceUri == element.namespaceUri) {
+      return true;
+    }
+    sibling = previous
+        ? sibling.previousElementSibling
+        : sibling.nextElementSibling;
   }
   return false;
 }
