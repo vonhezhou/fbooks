@@ -10,6 +10,7 @@ import 'package:fbooks/application/reader/flow_counter_style_name.dart';
 import 'package:fbooks/application/reader/flow_css_text_decoration_value.dart';
 import 'package:fbooks/application/reader/flow_css_background_geometry.dart';
 import 'package:fbooks/application/reader/flow_css_image_value.dart';
+import 'package:fbooks/application/reader/flow_css_background_value.dart';
 
 const _edges = [
   'top',
@@ -82,6 +83,7 @@ bool? flowCssDeclarationSupport(String property, String value) {
   final keyword = parseFlowCssIdentifier(value)?.toLowerCase();
   final global = const {'initial', 'inherit', 'unset'}.contains(keyword);
   return switch (name) {
+    'background' => parseFlowCssBackgroundShorthand(value).supported,
     'background-image' =>
       global || keyword == 'none' || parseFlowCssImageReference(value) != null,
     'font-weight' => parseFlowCssFontWeight(value) != null,

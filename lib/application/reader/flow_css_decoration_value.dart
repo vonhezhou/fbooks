@@ -1,4 +1,5 @@
 import 'package:fbooks/application/reader/flow_css_color.dart';
+import 'package:fbooks/application/reader/flow_css_background_value.dart';
 import 'package:fbooks/application/reader/flow_css_length.dart';
 import 'package:fbooks/domain/reading/flow_box_insets.dart';
 
@@ -51,46 +52,11 @@ Map<String, String> expandFlowCssDecorationDeclaration(
   if (property == 'background-color') {
     return _valid('color', value) ? {property: value} : const {};
   }
+  if (property == 'background') {
+    return parseFlowCssBackgroundShorthand(value).colorValues;
+  }
   final components = splitFlowCssComponents(value);
   if (components == null || components.isEmpty) return const {};
-  if (property == 'background') {
-    if (components.length == 1 && _keywords.contains(value.toLowerCase())) {
-      return {'background-color': value};
-    }
-    String? color;
-    for (final token in components) {
-      if (parseFlowCssColor(token) != null) {
-        if (color != null) return const {};
-        color = token;
-      } else if (!const {
-            'none',
-            '/',
-            'repeat',
-            'repeat-x',
-            'repeat-y',
-            'no-repeat',
-            'auto',
-            'cover',
-            'contain',
-            'scroll',
-            'fixed',
-            'local',
-            'left',
-            'right',
-            'top',
-            'bottom',
-            'center',
-            'border-box',
-            'padding-box',
-            'content-box',
-          }.contains(token.toLowerCase()) &&
-          !token.toLowerCase().startsWith('url(') &&
-          parseFlowCssLength(token) == null) {
-        return const {};
-      }
-    }
-    return {'background-color': color ?? 'transparent'};
-  }
   if (!property.startsWith('border')) return {property: value};
   final suffix = property.split('-').last;
   final part = _parts.contains(suffix) ? suffix : null;

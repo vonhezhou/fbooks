@@ -7,6 +7,28 @@ import 'package:flutter_test/flutter_test.dart';
 import '../../support/minimal_font_fixture.dart';
 
 void main() {
+  test(
+    'controlled background shorthand conditions gate real package resources',
+    () async {
+      final document = html.parse('''<style>
+      @supports (background:#123 url(probe.png) center/contain no-repeat scroll padding-box border-box) {
+        p{background:#234 url(real.png) right bottom/contain no-repeat scroll padding-box border-box}
+      }
+      @supports (background:url(bad-probe.png) fixed) {p{background-image:url(bad.png)}}
+    </style><p>Text</p>''');
+      final reads = <String>[];
+      await EpubStyleResolver(
+        readCss: (_) async => null,
+        readResource: (path) async {
+          reads.add(path);
+          return (bytes: Uint8List.fromList([1, 2, 3]), mimeType: 'image/png');
+        },
+      ).resolve(document, 'OPS/body.xhtml');
+      expect(reads, ['OPS/real.png']);
+      expect(document.querySelector('style')!.text, contains('data:image/png'));
+      expect(document.body!.text, 'Text');
+    },
+  );
   test('quoted CSS escapes decode once for imports, fonts and images before path policy', () async {
     final document = html.parse(r'''<style>
       @import "\22 Case.css\22 ";

@@ -83,9 +83,9 @@ void main() {
     });
   }
 
-  test('background shorthand remains unassessed', () {
-    expect(flowCssDeclarationSupport('background', 'anything'), isNull);
-    expect(applies('not (background:anything)'), isFalse);
+  test('background shorthand rejects unrecognized values', () {
+    expect(flowCssDeclarationSupport('background', 'anything'), isFalse);
+    expect(applies('not (background:anything)'), isTrue);
   });
 
   test('matching geometry conditions preserve image sharing and text', () {

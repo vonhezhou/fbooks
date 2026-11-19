@@ -166,12 +166,12 @@ void main() {
       ]) {
         expect(flowCssDeclarationSupport('background-color', value), isTrue);
       }
+      expect(flowCssDeclarationSupport('background', 'initial'), isTrue);
       for (final name in [
         'padding-radius',
         'margin-florp',
         'border-radius',
         'border-image',
-        'background',
       ]) {
         expect(flowCssDeclarationSupport(name, 'initial'), isNull);
         expect(applies('not ($name:initial)'), isFalse);

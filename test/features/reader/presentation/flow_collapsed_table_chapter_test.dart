@@ -127,7 +127,7 @@ void main() {
           addTearDown(tester.view.resetDevicePixelRatio);
           final background = dark ? '#27313b' : '#ffffff';
           final html =
-              '''<div style="margin:3px;padding:7px;border:5px ridge purple;background:$background URL(&quot;bg.png&quot;) right bottom/contain no-repeat">
+              '''<div style="margin:3px;padding:7px;border:5px ridge purple;background:$background URL(&quot;bg.png&quot;) right bottom/contain no-repeat scroll padding-box border-box">
           <table style="margin:5px;padding:40px;border-collapse:collapse;border:6px inset #556677;background:inherit">
           <caption>Caption</caption>
           <tr><td rowspan="2" style="padding:8px;border-inline-end:1px solid red">Alpha</td>

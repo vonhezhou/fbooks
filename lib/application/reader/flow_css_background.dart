@@ -2,7 +2,7 @@ import 'dart:typed_data';
 
 import 'package:fbooks/application/reader/flow_css.dart';
 import 'package:fbooks/application/reader/flow_css_background_geometry.dart';
-import 'package:fbooks/application/reader/flow_css_color.dart';
+import 'package:fbooks/application/reader/flow_css_background_value.dart';
 import 'package:fbooks/application/reader/flow_css_image_value.dart';
 import 'package:html/dom.dart' as dom;
 import 'package:fbooks/domain/reading/flow_background_image.dart';
@@ -45,7 +45,6 @@ const _properties = {
   'background-image',
   ...flowCssBackgroundGeometryProperties,
 };
-final _url = flowCssImageUrlPattern;
 
 Map<dom.Element, FlowCssBackground> resolveFlowCssBackgrounds(
   dom.Document document, {
@@ -125,60 +124,7 @@ Map<dom.Element, FlowCssBackground> resolveFlowCssBackgrounds(
   return result;
 }
 
-Map<String, String> _expand(String property, String value) {
-  if (property != 'background') return {property: value};
-  final keyword = value.trim().toLowerCase();
-  if (flowCssBackgroundGlobalKeywords.contains(keyword)) {
-    return keyword == 'inherit'
-        ? {for (final property in _properties) property: 'inherit'}
-        : flowCssBackgroundInitialValues;
-  }
-  // 简写必须重置所有长写，包含 none 与暂不支持的语法，避免旧图片意外残留。
-  final result = flowCssBackgroundInitialValues;
-  final matches = _url.allMatches(value).toList();
-  if (matches.length != 1) return result;
-  final match = matches.single;
-  final remainder = value.replaceRange(match.start, match.end, '').trim();
-  final parts = splitFlowCssComponents(remainder);
-  if (parts == null) return result;
-  final position = <String>[];
-  String? size;
-  String repeat = 'repeat';
-  var afterSlash = false;
-  var color = false;
-  for (final part in parts) {
-    final token = part.toLowerCase();
-    if (token == '/') {
-      if (afterSlash) return result;
-      afterSlash = true;
-    } else if (parseFlowCssColor(token) != null) {
-      if (color) return result;
-      color = true;
-    } else if ({
-      'repeat',
-      'repeat-x',
-      'repeat-y',
-      'no-repeat',
-    }.contains(token)) {
-      repeat = token;
-    } else if (afterSlash && {'auto', 'cover', 'contain'}.contains(token)) {
-      if (size != null) return result;
-      size = token;
-    } else if (!afterSlash) {
-      position.add(token);
-    } else {
-      return result;
-    }
-  }
-  if (position.isNotEmpty &&
-      parseFlowCssBackgroundPosition(position.join(' ')) == null) {
-    return result;
-  }
-  return {
-    ...result,
-    'background-image': match[0]!,
-    'background-repeat': repeat,
-    'background-position': position.isEmpty ? '0% 0%' : position.join(' '),
-    'background-size': size ?? 'auto',
-  };
-}
+Map<String, String> _expand(String property, String value) =>
+    property == 'background'
+    ? parseFlowCssBackgroundShorthand(value).imageValues
+    : {property: value};

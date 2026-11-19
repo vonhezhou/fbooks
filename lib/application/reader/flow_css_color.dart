@@ -109,8 +109,23 @@ List<String>? splitFlowCssComponents(String value) {
   final parts = <String>[];
   var start = 0;
   var depth = 0;
+  String? quote;
   for (var i = 0; i < value.length; i++) {
     final character = value[i];
+    if (quote != null) {
+      if (character == r'\') {
+        i++;
+      } else if (character == quote) {
+        quote = null;
+      } else if (const {'\n', '\r', '\f'}.contains(character)) {
+        return null;
+      }
+      continue;
+    }
+    if (character == '"' || character == "'") {
+      quote = character;
+      continue;
+    }
     if (character == '(') depth++;
     if (character == ')' && --depth < 0) return null;
     if (depth == 0 && character == '/') {
@@ -123,7 +138,7 @@ List<String>? splitFlowCssComponents(String value) {
       start = i + 1;
     }
   }
-  if (depth != 0) return null;
+  if (depth != 0 || quote != null) return null;
   if (start < value.length) parts.add(value.substring(start));
   return parts;
 }
