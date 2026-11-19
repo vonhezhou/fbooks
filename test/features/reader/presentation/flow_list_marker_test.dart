@@ -125,6 +125,10 @@ void main() {
         'text-japanese',
         'text-korean',
         'text-ethiopic',
+        'text-custom',
+        'text-custom-space',
+        'text-custom-empty',
+        'custom-damaged',
         'text-none',
         'alpha-damaged',
         'roman-damaged',
@@ -154,6 +158,9 @@ void main() {
               'text-japanese' => 'japanese-formal',
               'text-korean' => 'korean-hangul-formal',
               'text-ethiopic' => 'ethiopic-numeric',
+              'text-custom' || 'custom-damaged' => 'Binary',
+              'text-custom-space' => 'Spaced',
+              'text-custom-empty' => 'Empty',
               'text-none' => 'none',
               _ => null,
             };
@@ -162,6 +169,8 @@ void main() {
                 : 'list-style-image:url(data:image/png;base64,${image.endsWith('damaged') ? 'AQID' : png});list-style-position:${image.startsWith('inside') ? 'inside' : 'outside'}';
             final imageStyle =
                 '$rasterStyle;${counterType == null ? '' : 'list-style-type:$counterType'}';
+            const counterStyles =
+                '<style>@counter-style Binary {system:numeric;symbols:"0" "1";prefix:"[";suffix:"]";} @counter-style Spaced {system:numeric;symbols:"0" "1";suffix:")  ";} @counter-style Empty {system:cyclic;symbols:"";suffix:"";}</style>';
             final content =
                 '<ol start="7" style="$imageStyle" dir="${rtl ? 'rtl' : 'ltr'}"><li>Alpha one.</li><li value="12">Beta two.</li></ol>${List.generate(60, (i) => '<p>Tail $i. ${'A long paragraph retains stable text across pagination and font changes. ' * 3}</p>').join()}';
             final hasLogicalPadding = image.startsWith('logical-padding');
@@ -181,9 +190,10 @@ void main() {
             final borderStyle = hasBorder
                 ? '${borderEdges}background-color:${rtl ? '#16324f' : '#dbeafe'};'
                 : '';
-            final source = hasBox
+            final bodySource = hasBox
                 ? '<div style="${hasPadding ? paddingStyle : ''}background:url(data:image/png;base64,${image.endsWith('damaged') ? 'AQID' : png}) center / cover no-repeat;$borderStyle">${hasPadding ? content.replaceFirst('Alpha', '<a href="#beta">Alpha</a>') : content}</div>'
                 : content;
+            final source = '$counterStyles$bodySource';
             final parsed = parseFlowHtml(
               source,
               preserveBlockStyles: true,
@@ -310,6 +320,9 @@ void main() {
                 'text-japanese' => ['七、 ', '壱拾弐、 '],
                 'text-korean' => ['칠, ', '일십이, '],
                 'text-ethiopic' => ['፯/ ', '፲፪/ '],
+                'text-custom' => ['[111]', '[1100]'],
+                'text-custom-space' => ['111)  ', '1100)  '],
+                'text-custom-empty' => <String>[],
                 'text-none' => <String>[],
                 _ => ['7. ', '12. '],
               };

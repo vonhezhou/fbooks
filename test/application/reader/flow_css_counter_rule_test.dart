@@ -57,6 +57,7 @@ void main() {
       '@media print {@counter-style Hidden {symbols:"a";}}',
       '@counter-style Missing',
       '@counter-style Bad {symbols:"unterminated',
+      '@counter-style Huge {system:fixed 999999999999999999999999999999; symbols:"a";}',
       '/* @counter-style Hidden {',
     ]) {
       expect(() => parseFlowCssStyleSheet(source), returnsNormally);

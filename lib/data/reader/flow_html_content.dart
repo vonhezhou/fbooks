@@ -7,6 +7,7 @@ import 'package:fbooks/application/reader/flow_css_padding.dart';
 import 'package:fbooks/application/reader/flow_css_decoration.dart';
 import 'package:fbooks/application/reader/flow_text_index.dart';
 import 'package:fbooks/application/reader/flow_list_marker.dart';
+import 'package:fbooks/application/reader/flow_counter_registry.dart';
 import 'package:fbooks/domain/reading/flow_document.dart';
 import 'package:fbooks/domain/reading/flow_box_insets.dart';
 import 'package:fbooks/domain/reading/flow_box_decoration.dart';
@@ -107,8 +108,9 @@ final _listImageUrl = RegExp(
 
 Map<String, String> _expandPresentationDeclarations(
   String property,
-  String value,
-) {
+  String value, {
+  bool Function(String)? customType,
+}) {
   if (property == 'direction' &&
       !const {
         'ltr',
@@ -143,6 +145,7 @@ Map<String, String> _expandPresentationDeclarations(
         : const {};
   }
   if (property == 'list-style-type') {
+    if (customType?.call(value.trim()) == true) return {property: value.trim()};
     return flowListStyleTypes.contains(keyword) ||
             const {'initial', 'inherit', 'unset'}.contains(keyword)
         ? {property: keyword}
@@ -169,16 +172,18 @@ Map<String, String> _expandPresentationDeclarations(
   String? type;
   String? position;
   var none = 0;
-  for (final token in remainder.trim().toLowerCase().split(RegExp(r'\s+'))) {
+  for (final original in remainder.trim().split(RegExp(r'\s+'))) {
+    final token = original.toLowerCase();
     if (token.isEmpty) continue;
     if (token == 'none') {
       none++;
     } else if (const {'inside', 'outside'}.contains(token)) {
       if (position != null) return const {};
       position = token;
-    } else if (flowListStyleTypes.contains(token)) {
+    } else if (customType?.call(original) == true ||
+        flowListStyleTypes.contains(token)) {
       if (type != null) return const {};
-      type = token;
+      type = customType?.call(original) == true ? original : token;
     } else {
       return const {};
     }
@@ -232,8 +237,9 @@ class _TextContext {
 }
 
 class _Marker {
-  _Marker(this.text, this.image);
+  _Marker(this.text, this.image, {this.separator = ' '});
   final String text;
+  final String separator;
   final FlowListMarkerImage? image;
   bool used = false;
 }
@@ -272,6 +278,18 @@ class _FlowHtmlParser {
   final _lists = <_ListContext>[];
   final _recorded = <dom.Element>{};
   final _markerImages = <String, Uint8List?>{};
+  late final _counters = FlowCounterRegistry(
+    document
+        .querySelectorAll('style')
+        .where(
+          (style) => const {
+            '',
+            'all',
+            'screen',
+          }.contains((style.attributes['media'] ?? '').trim().toLowerCase()),
+        )
+        .map((style) => style.text),
+  );
   late final _styles = resolveFlowCss(
     document,
     properties: {
@@ -279,7 +297,13 @@ class _FlowHtmlParser {
       if (listMarkerMode == FlowListMarkerMode.decoration)
         ..._listStyleProperties,
     },
-    expandDeclaration: _expandPresentationDeclarations,
+    expandDeclaration: (property, value) => _expandPresentationDeclarations(
+      property,
+      value,
+      customType: listMarkerMode == FlowListMarkerMode.decoration
+          ? _counters.contains
+          : null,
+    ),
   );
 
   late final _backgrounds = preserveBlockStyles && includeImages
@@ -489,17 +513,22 @@ class _FlowHtmlParser {
                 : null) ??
             list?.next ??
             1;
+        final type =
+            properties['list-style-type'] ??
+            (list?.ordered == true ? 'decimal' : 'disc');
+        final custom =
+            listMarkerMode == FlowListMarkerMode.decoration &&
+            _counters.contains(type);
         marker = _Marker(
           listMarkerMode == FlowListMarkerMode.decoration
-              ? formatFlowListMarker(
-                  value,
-                  properties['list-style-type'] ??
-                      (list?.ordered == true ? 'decimal' : 'disc'),
-                )
+              ? custom
+                    ? _counters.marker(value, type)
+                    : formatFlowListMarker(value, type)
               : list?.ordered == true
               ? '$value.'
               : '•',
           _markerImage(properties),
+          separator: custom ? '' : ' ',
         );
         if (list != null) list.next = value + list.step;
       }
@@ -718,6 +747,7 @@ class _FlowHtmlParser {
         depth: part.context.depth,
         marker: part.marker?.isEmpty == true ? null : part.marker,
         markerMode: listMarkerMode,
+        markerSeparator: part.context.marker?.separator ?? ' ',
         markerImage: part.marker == null ? null : part.context.marker?.image,
         alignment: switch (part.context.properties['text-align']) {
           'left' || 'start' => FlowBlockAlignment.start,

@@ -41,12 +41,13 @@ void main() {
       ('japanese-formal', true, ['四、', '九、']),
       ('korean-hangul-formal', true, ['사,', '구,']),
       ('ethiopic-numeric', true, ['፬/', '፱/']),
+      ('Binary', true, ['[100]', '[1001]']),
     ]) {
       final archive = ZipDecoder().decodeBytes(
         epubStyleFixture(containerFont()),
       );
       final body =
-          '<html><body><h1>Body</h1>'
+          '<html><head><style>@counter-style Binary {system:numeric;symbols:"0" "1";prefix:"[";suffix:"]";}</style></head><body><h1>Body</h1>'
           '<ol type="a" dir="rtl" style="list-style-type:$style;padding-block:12px 5%;padding-inline:1em 2em;border-inline:2px solid #1234;border-inline-end-width:4px;border-block:3px solid #1234;background-color:rgba(2,4,6,.5);background-image:url(images/pic.gif);list-style-image:url(images/pic.gif)" ${numbered ? 'start="4" reversed="reversed"' : ''}>'
           '<li>Alpha one.</li><li id="beta" ${numbered ? 'value="9"' : ''}>Beta two.</li>'
           '</ol></body></html>';

@@ -63,7 +63,13 @@ css.StyleSheet parseFlowCssStyleSheet(String source) {
     }
   }
   output.write(source.substring(copied));
-  final sheet = css.parse(output.toString());
+  css.StyleSheet sheet;
+  try {
+    sheet = css.parse(output.toString());
+  } catch (_) {
+    // 可选样式（如依赖解析器不支持的超大整数）不能阻塞可读正文。
+    return css.StyleSheet([], null);
+  }
   for (var i = 0; i < sheet.topLevels.length; i++) {
     final rule = sheet.topLevels[i];
     final name = names[rule.span?.start.offset];

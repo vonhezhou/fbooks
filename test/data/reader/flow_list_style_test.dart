@@ -7,6 +7,23 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:html/parser.dart' as html;
 
 void main() {
+  test('custom text rules resolve signed counters, exact suffixes and old canonical positions', () {
+    const source = '''<style>
+      @counter-style Binary {system:numeric;symbols:"0" "1";prefix:"[";suffix:"]";}
+      @counter-style binary {system:cyclic;symbols:"other";}
+    </style><ol start="7" style="list-style:Binary inside"><li id="first">A</li><li value="-2">B</li></ol>''';
+    final result = parseFlowHtml(
+      source,
+      listMarkerMode: FlowListMarkerMode.decoration,
+    );
+    expect(result.blocks.map((block) => block.marker), ['[111]', '[-10]']);
+    expect(result.blocks.map((block) => block.markerSeparator), ['', '']);
+    expect(result.text, 'A\nB');
+    expect(result.anchors['first'], [0]);
+    final old = parseFlowHtml(source);
+    expect(old.blocks.map((block) => block.marker), ['7.', '-2.']);
+    expect(old.blocks.every((block) => block.markerSeparator == ' '), isTrue);
+  });
   FlowHtmlContent parse(String source) =>
       parseFlowHtml(source, listMarkerMode: FlowListMarkerMode.decoration);
   test('counter type hints, reversed steps and item overrides preserve anchors and old text mode', () {

@@ -157,6 +157,7 @@ class FlowBlock {
     this.headingLevel = 1,
     this.depth = 0,
     this.marker,
+    this.markerSeparator = ' ',
     this.markerMode = FlowListMarkerMode.text,
     this.markerImage,
     this.alignment,
@@ -197,6 +198,7 @@ class FlowBlock {
        headingLevel = 1,
        depth = 0,
        marker = null,
+       markerSeparator = ' ',
        markerMode = FlowListMarkerMode.text,
        markerImage = null,
        alignment = null,
@@ -215,6 +217,7 @@ class FlowBlock {
       headingLevel = 1,
       depth = 0,
       marker = null,
+      markerSeparator = ' ',
       markerMode = FlowListMarkerMode.text,
       markerImage = null,
       alignment = null,
@@ -236,6 +239,7 @@ class FlowBlock {
       headingLevel = 1,
       depth = 0,
       marker = null,
+      markerSeparator = ' ',
       markerMode = FlowListMarkerMode.text,
       markerImage = null,
       alignment = null,
@@ -259,6 +263,7 @@ class FlowBlock {
       headingLevel = 1,
       depth = 0,
       marker = null,
+      markerSeparator = ' ',
       markerMode = FlowListMarkerMode.text,
       markerImage = null,
       alignment = null,
@@ -280,6 +285,7 @@ class FlowBlock {
        headingLevel = 1,
        depth = 0,
        marker = null,
+       markerSeparator = ' ',
        markerMode = FlowListMarkerMode.text,
        markerImage = null,
        alignment = null,
@@ -302,6 +308,9 @@ class FlowBlock {
   final int depth;
   final String? marker;
 
+  /// 旧标记使用空格；完整自定义后缀已在 marker 内时为空。
+  final String markerSeparator;
+
   /// 标记的坐标归属；默认保留已交付语义格式的版本 1 正文。
   final FlowListMarkerMode markerMode;
 
@@ -322,7 +331,7 @@ class FlowBlock {
     FlowBlockKind.table => table!.text,
     FlowBlockKind.group => flowBlocksText(children),
     _ =>
-      '${marker == null || markerMode == FlowListMarkerMode.decoration ? '' : '$marker '}${inlines.map((run) => run.plainText).join()}',
+      '${marker == null || markerMode == FlowListMarkerMode.decoration ? '' : '$marker$markerSeparator'}${inlines.map((run) => run.plainText).join()}',
   };
 }
 

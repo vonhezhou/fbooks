@@ -2277,7 +2277,7 @@ Widget _flowTextBlock(
           )
         else if (block.marker != null)
           if (block.markerMode == FlowListMarkerMode.text)
-            TextSpan(text: '${block.marker} ')
+            TextSpan(text: '${block.marker}${block.markerSeparator}')
           else
             WidgetSpan(
               alignment: PlaceholderAlignment.baseline,
@@ -2285,7 +2285,7 @@ Widget _flowTextBlock(
               child: FlowTextDecoration(
                 child: SelectionContainer.disabled(
                   child: Text(
-                    '${block.marker} ',
+                    '${block.marker}${block.markerSeparator}',
                     style: baseStyle,
                     textDirection:
                         (block.rightToLeft ?? preferences.rightToLeft)
