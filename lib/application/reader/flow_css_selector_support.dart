@@ -2,9 +2,42 @@ import 'package:csslib/parser.dart' as css;
 import 'package:csslib/visitor.dart' as css;
 import 'package:fbooks/application/reader/flow_css_identifier.dart';
 
-/// 与现有 DOM 级联共用的源码边界；不扩大伪类和转义选择器范围。
-bool flowCssSelectorTextAllowed(String text) =>
-    !text.contains(RegExp(r'[:\\]'));
+/// 属性字符串中的冒号是值，其余节点继续排除伪类和转义语法。
+bool _partAllowed(css.SimpleSelector part) {
+  if (part is! css.ElementSelector &&
+      part is! css.IdSelector &&
+      part is! css.ClassSelector &&
+      part is! css.AttributeSelector &&
+      part is! css.NamespaceSelector) {
+    return false;
+  }
+  if (part is css.NamespaceSelector &&
+      !const {'', '*'}.contains(part.namespace)) {
+    return false;
+  }
+  final text = part.span?.text;
+  return text != null &&
+      !text.contains(r'\') &&
+      (part is css.AttributeSelector || !text.contains(':'));
+}
+
+/// 不从字符串值或注释中计入 ID／类／类型选择器。
+List<int> flowCssSelectorSpecificity(css.Selector selector) {
+  var ids = 0, classes = 0, types = 0;
+  for (final sequence in selector.simpleSelectorSequences) {
+    final simple = sequence.simpleSelector;
+    if (simple is css.IdSelector) {
+      ids++;
+    } else if (simple is css.ClassSelector || simple is css.AttributeSelector) {
+      classes++;
+    } else if (simple is css.ElementSelector && !simple.isWildcard ||
+        simple is css.NamespaceSelector &&
+            simple.nameAsSimpleSelector?.isWildcard != true) {
+      types++;
+    }
+  }
+  return [0, ids, classes, types];
+}
 
 String? _gap(String source) {
   final result = StringBuffer();
@@ -26,7 +59,11 @@ String? flowCssSelectorText(css.Selector selector) {
   if (span == null) return null;
   final source = span.text;
   if (!source.contains('/*')) {
-    return flowCssSelectorTextAllowed(source) ? source : null;
+    return selector.simpleSelectorSequences.every(
+          (sequence) => _partAllowed(sequence.simpleSelector),
+        )
+        ? source
+        : null;
   }
   final sequences = selector.simpleSelectorSequences;
   if (source.length > 65536 || sequences.length > 4096) return null;
@@ -38,7 +75,7 @@ String? flowCssSelectorText(css.Selector selector) {
     final part = simple.span;
     if (part == null ||
         part.text.contains('/*') ||
-        !flowCssSelectorTextAllowed(part.text) ||
+        !_partAllowed(simple) ||
         simple is! css.ElementSelector &&
             simple is! css.IdSelector &&
             simple is! css.ClassSelector &&

@@ -175,18 +175,7 @@ Map<dom.Element, Map<String, FlowCssDeclaration>> resolveFlowCssDeclarations(
           in rule.selectorGroup?.selectors ?? <css.Selector>[]) {
         final text = flowCssSelectorText(selector);
         if (text == null) continue;
-        final attributes = RegExp(r'\[[^\]]*\]');
-        final plain = text.replaceAll(attributes, '');
-        final weight = [
-          0,
-          RegExp(r'#[^\s.#>+~\[]+').allMatches(plain).length,
-          RegExp(r'\.[^\s.#>+~\[]+').allMatches(plain).length +
-              attributes.allMatches(text).length,
-          RegExp(r'(^|[\s>+~])([^\s.#>+~\[]+)')
-              .allMatches(plain)
-              .where((match) => match.group(2) != '*')
-              .length,
-        ];
+        final weight = flowCssSelectorSpecificity(selector);
         try {
           for (final element in document.querySelectorAll(text)) {
             apply(element, rule, weight);

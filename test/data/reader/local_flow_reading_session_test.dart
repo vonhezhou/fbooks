@@ -36,10 +36,10 @@ void main() {
         epubStyleFixture(containerFont()),
       );
       final conditional = active
-          ? '''@supports (font-weight:700.0) and (text-decoration-line:underline) and (background-size:contain) and (background-image:URL(probe.png)) and (background:url(probe.png) center/contain no-repeat scroll padding-box border-box) and (not future-tech(url(probe.png))) and (not (future url(probe.png))) and selector(li/**/#beta) {
+          ? '''@supports (font-weight:700.0) and (text-decoration-line:underline) and (background-size:contain) and (background-image:URL(probe.png)) and (background:url(probe.png) center/contain no-repeat scroll padding-box border-box) and (not future-tech(url(probe.png))) and (not (future url(probe.png))) and selector(li/**/[data-role="urn:beta]#fake.fake"]) {
         @media screen {
           @counter-style Named {system:cyclic;symbols:"yes";suffix:")";}
-          li/**/#beta{font-weight:bold;font-style:italic;text-decoration-line:underline;background:inherit;background-color:rgba(2,4,6,.5);background-attachment:SCROLL;background-origin:PADDING-BOX;background-clip:BORDER-BOX}
+          li/**/[data-role="urn:beta]#fake.fake"]{font-weight:bold;font-style:italic;text-decoration-line:underline;background:inherit;background-color:rgba(2,4,6,.5);background-attachment:SCROLL;background-origin:PADDING-BOX;background-clip:BORDER-BOX}
         }
       }
       @supports (font-weight:450) {@counter-style Named{system:cyclic;symbols:"bad";}}
@@ -49,7 +49,7 @@ void main() {
         '''<html><head><style>
         @counter-style Named {system:cyclic;symbols:"base";suffix:")";}
         $conditional</style></head><body><h1>Body</h1><p>Alpha</p>
-        <ol style="list-style-type:Named;background:URL(&quot;images/pic.gif&quot;) center/contain no-repeat scroll padding-box border-box"><li id="beta">Beta</li></ol><p>Omega</p></body></html>''',
+        <ol style="list-style-type:Named;background:URL(&quot;images/pic.gif&quot;) center/contain no-repeat scroll padding-box border-box"><li id="beta" data-role="urn:beta]#fake.fake">Beta</li></ol><p>Omega</p></body></html>''',
       );
       archive.addFile(ArchiveFile('OPS/body.xhtml', body.length, body));
       final file = File('${directory.path}/supports-$active.epub');

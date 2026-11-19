@@ -1,4 +1,5 @@
 import 'package:fbooks/application/reader/flow_css.dart';
+import 'package:csslib/visitor.dart' as css;
 import 'package:fbooks/application/reader/flow_css_counter_rule.dart';
 import 'package:fbooks/application/reader/flow_css_declaration_support.dart';
 import 'package:fbooks/application/reader/flow_css_selector_support.dart';
@@ -36,6 +37,12 @@ void main() {
     ('p/**/~/**/p', ['b']),
     ('.note/**/[data-kind]', ['a']),
     ('/* lead */ p/**/.note /* tail */', ['a', 'b']),
+    ('[data-url="urn:value"]', ['a']),
+    ('p/**/[data-url="urn:value"]', ['a']),
+    ('[data-punct="]#fake.fake"]', ['a']),
+    ('[data-operators="a > b + c ~ d,#x"]', ['a']),
+    ('[data-kind="font-weight:bold"]', []),
+    ('[data-other="x[y]"]', []),
   ]) {
     test('supported selector has actual cascade semantics: $selector', () {
       expect(flowCssSupportsSelector(selector), isTrue);
@@ -43,7 +50,7 @@ void main() {
       final document = html.parse('''<style>
         @supports selector($selector) {$selector {font-weight:bold}}
       </style><section>
-        <p id="a" class="note" data-kind="two words" data-bar="a|b">Alpha</p>
+        <p id="a" class="note" data-kind="two words" data-bar="a|b" data-url="urn:value" data-punct="]#fake.fake" data-operators="a > b + c ~ d,#x">Alpha</p>
         <p id="b" class="note">Beta</p><div><p id="c">Gamma</p></div>
       </section>''');
       final styles = resolveFlowCss(document, properties: {'font-weight'});
@@ -97,7 +104,6 @@ void main() {
       '[data-kind\$=word]',
       '[data-kind*=word]',
       '[data-kind="A" i]',
-      '[data-kind="urn:value"]',
       'col || td',
       '> p',
       'p >',
@@ -128,9 +134,74 @@ void main() {
           return true;
         },
       ),
-      isFalse,
+      isTrue,
     );
     expect(calls, 0);
+  });
+
+  test('quoted punctuation cannot create selector specificity', () {
+    final document = html.parse('''<style>
+      #a{font-weight:bold}
+      p[data-value="]#fake.fake"]{font-weight:normal}
+      p[data-value="]#fake.fake"]{font-style:italic}
+      p.note{font-style:normal}
+    </style><p id="a" class="note" data-value="]#fake.fake">Alpha</p>''');
+    final styles = resolveFlowCss(
+      document,
+      properties: {'font-weight', 'font-style'},
+    );
+    final p = document.querySelector('p')!;
+    expect(styles[p]?['font-weight'], 'bold');
+    expect(styles[p]?['font-style'], 'normal');
+  });
+
+  test(
+    'unresolved namespace prefixes are ignored while wildcard matching remains',
+    () {
+      final document = html.parse('''<style>
+      #a{font-weight:bold}
+      x|p{font-weight:normal}
+      *|p{font-style:italic}
+    </style><p id="a">Alpha</p>''');
+      final styles = resolveFlowCss(
+        document,
+        properties: {'font-weight', 'font-style'},
+      );
+      final p = document.querySelector('p')!;
+      expect(styles[p]?['font-weight'], 'bold');
+      expect(styles[p]?['font-style'], 'italic');
+    },
+  );
+
+  test('specificity comes from AST nodes and survives clone and printing', () {
+    for (final (selector, expected) in <(String, List<int>)>[
+      ('#a.note[data-x="]#fake.fake"] > p *', [0, 1, 2, 1]),
+      ('section .note[data-x="a > b"] > p', [0, 0, 2, 2]),
+      ('p/*#fake.fake*/.note', [0, 0, 1, 1]),
+    ]) {
+      final rule =
+          parseFlowCssStyleSheet('$selector{font-weight:bold}').topLevels.single
+              as css.RuleSet;
+      expect(
+        flowCssSelectorSpecificity(rule.selectorGroup!.selectors.single),
+        expected,
+      );
+      expect(
+        flowCssSelectorSpecificity(
+          rule.clone().selectorGroup!.selectors.single,
+        ),
+        expected,
+      );
+      final printer = FlowCssPrinter();
+      rule.visit(printer);
+      final reparsed =
+          parseFlowCssStyleSheet(printer.toString()).topLevels.single
+              as css.RuleSet;
+      expect(
+        flowCssSelectorSpecificity(reparsed.selectorGroup!.selectors.single),
+        expected,
+      );
+    }
   });
 
   test('comments do not affect specificity or join separate type tokens', () {

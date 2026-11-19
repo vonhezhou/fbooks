@@ -1,5 +1,6 @@
 import 'dart:typed_data';
 
+import 'package:fbooks/application/reader/flow_css.dart';
 import 'package:fbooks/data/reader/epub_style_resolver.dart';
 import 'package:html/parser.dart' as html;
 import 'package:flutter_test/flutter_test.dart';
@@ -7,6 +8,34 @@ import 'package:flutter_test/flutter_test.dart';
 import '../../support/minimal_font_fixture.dart';
 
 void main() {
+  test(
+    'attribute selector strings survive resources and actual cascade',
+    () async {
+      final document = html.parse('''<style>
+      @supports selector(p[data-kind="urn:chapter]#fake.fake"]) {
+        p[data-kind="urn:chapter]#fake.fake"]{background-image:url(real.png)}
+      }
+      @supports selector(p[data-url="https://probe.invalid/book"]) {p{font-weight:bold}}
+    </style><p data-kind="urn:chapter]#fake.fake">Text</p>''');
+      final reads = <String>[];
+      await EpubStyleResolver(
+        readCss: (_) async => null,
+        readResource: (path) async {
+          reads.add(path);
+          return (bytes: Uint8List.fromList([1, 2, 3]), mimeType: 'image/png');
+        },
+      ).resolve(document, 'OPS/body.xhtml');
+      expect(reads, ['OPS/real.png']);
+      final styles = resolveFlowCss(
+        document,
+        properties: {'font-weight', 'background-image'},
+      );
+      final p = document.querySelector('p')!;
+      expect(styles[p]?['font-weight'], 'bold');
+      expect(styles[p]?['background-image'], contains('data:image/png'));
+      expect(document.body!.text, 'Text');
+    },
+  );
   test(
     'selector comments survive resource cleanup without inventing descendants',
     () async {
