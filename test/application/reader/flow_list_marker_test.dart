@@ -44,6 +44,36 @@ void main() {
     ('katakana', 49, 'アア、'),
     ('katakana-iroha', 48, 'イイ、'),
     ('hiragana', -1, '-1、'),
+    ('armenian', 1, 'Ա.'),
+    ('armenian', 9999, 'ՔՋՂԹ.'),
+    ('upper-armenian', 2026, 'ՍԻԶ.'),
+    ('lower-armenian', 1234, 'ռմլդ.'),
+    ('armenian', 10000, '10000.'),
+    ('lower-armenian', 0, '0.'),
+    ('georgian', 8, 'ჱ.'),
+    ('georgian', 60, 'ჲ.'),
+    ('georgian', 400, 'ჳ.'),
+    ('georgian', 7000, 'ჴ.'),
+    ('georgian', 10000, 'ჵ.'),
+    ('georgian', 19999, 'ჵჰშჟთ.'),
+    ('georgian', 20000, '20000.'),
+    ('hebrew', 15, 'טו.'),
+    ('hebrew', 16, 'טז.'),
+    ('hebrew', 17, 'יז.'),
+    ('hebrew', 19, 'יט.'),
+    ('hebrew', 115, 'קטו.'),
+    ('hebrew', 916, 'תתקטז.'),
+    ('hebrew', 1000, 'א׳.'),
+    ('hebrew', 10999, 'י׳תתקצט.'),
+    ('hebrew', 11000, '11000.'),
+    ('hebrew', -1, '-1.'),
+    ('cjk-earthly-branch', 1, '子、'),
+    ('cjk-earthly-branch', 12, '亥、'),
+    ('cjk-earthly-branch', 13, '13、'),
+    ('cjk-heavenly-stem', 6, '己、'),
+    ('cjk-heavenly-stem', 10, '癸、'),
+    ('cjk-heavenly-stem', 11, '11、'),
+    ('cjk-heavenly-stem', 0, '0、'),
   ]) {
     test('$style $value uses a bounded decorative representation', () {
       expect(formatFlowListMarker(value, style), expected);
@@ -90,4 +120,20 @@ void main() {
     expect(marker, matches(RegExp(r'^[a-z]+\.$')));
     expect(marker.length, lessThan(20));
   });
+  test(
+    'all bounded counters reject extreme inputs before expanding symbols',
+    () {
+      for (final style in [
+        'armenian',
+        'upper-armenian',
+        'lower-armenian',
+        'georgian',
+        'hebrew',
+      ]) {
+        for (final value in [-9223372036854775808, 0, 9223372036854775807]) {
+          expect(formatFlowListMarker(value, style), '$value.');
+        }
+      }
+    },
+  );
 }

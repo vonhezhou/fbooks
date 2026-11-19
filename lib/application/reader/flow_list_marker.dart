@@ -16,6 +16,12 @@ final flowListStyleTypes = Set<String>.unmodifiable({
   'disclosure-closed',
   ..._numericSymbols.keys,
   ..._alphabeticSymbols.keys,
+  ..._fixedSymbols.keys,
+  'armenian',
+  'upper-armenian',
+  'lower-armenian',
+  'georgian',
+  'hebrew',
 });
 
 // CSS Counter Styles §6.1–6.2 的预定义序列，均为 BMP 单码点字符。
@@ -50,6 +56,61 @@ const _alphabeticSymbols = {
   'katakana-iroha': 'イロハニホヘトチリヌルヲワカヨタレソツネナラムウヰノオクヤマケフコエテアサキユメミシヱヒモセス',
 };
 
+const _fixedSymbols = {
+  'cjk-earthly-branch': '子丑寅卯辰巳午未申酉戌亥',
+  'cjk-heavenly-stem': '甲乙丙丁戊己庚辛壬癸',
+};
+
+// 每组九个字符分别表示该位的 1..9；格鲁吉亚文最后一位仅表示一万。
+const _armenianPlaces = ['ԱԲԳԴԵԶԷԸԹ', 'ԺԻԼԽԾԿՀՁՂ', 'ՃՄՅՆՇՈՉՊՋ', 'ՌՍՎՏՐՑՒՓՔ'];
+const _georgianPlaces = [
+  'აბგდევზჱთ',
+  'იკლმნჲოპჟ',
+  'რსტჳფქღყშ',
+  'ჩცძწჭხჴჯჰ',
+  'ჵ',
+];
+
+const _hebrewAdditive = [
+  (10000, 'י׳'),
+  (9000, 'ט׳'),
+  (8000, 'ח׳'),
+  (7000, 'ז׳'),
+  (6000, 'ו׳'),
+  (5000, 'ה׳'),
+  (4000, 'ד׳'),
+  (3000, 'ג׳'),
+  (2000, 'ב׳'),
+  (1000, 'א׳'),
+  (400, 'ת'),
+  (300, 'ש'),
+  (200, 'ר'),
+  (100, 'ק'),
+  (90, 'צ'),
+  (80, 'פ'),
+  (70, 'ע'),
+  (60, 'ס'),
+  (50, 'נ'),
+  (40, 'מ'),
+  (30, 'ל'),
+  (20, 'כ'),
+  (19, 'יט'),
+  (18, 'יח'),
+  (17, 'יז'),
+  (16, 'טז'),
+  (15, 'טו'),
+  (10, 'י'),
+  (9, 'ט'),
+  (8, 'ח'),
+  (7, 'ז'),
+  (6, 'ו'),
+  (5, 'ה'),
+  (4, 'ד'),
+  (3, 'ג'),
+  (2, 'ב'),
+  (1, 'א'),
+];
+
 /// 只产生装饰文字，不改变正文、锚点或版本 1 阅读范围。
 String formatFlowListMarker(int value, String style) {
   final normalized = style.toLowerCase();
@@ -69,7 +130,23 @@ String formatFlowListMarker(int value, String style) {
   if (alphabetic != null) {
     return '${_alphabetic(value, alphabetic)}$suffix';
   }
+  final fixed = _fixedSymbols[normalized];
+  if (fixed != null) {
+    return '${value >= 1 && value <= fixed.length ? fixed[value - 1] : value}、';
+  }
   switch (normalized) {
+    case 'armenian':
+    case 'upper-armenian':
+    case 'lower-armenian':
+      if (value < 1 || value > 9999) return '$value.';
+      final result = _placeAdditive(value, _armenianPlaces);
+      return '${normalized == 'lower-armenian' ? result.toLowerCase() : result}.';
+    case 'georgian':
+      if (value < 1 || value > 19999) return '$value.';
+      return '${_placeAdditive(value, _georgianPlaces)}.';
+    case 'hebrew':
+      if (value < 1 || value > 10999) return '$value.';
+      return '${_additive(value, _hebrewAdditive)}.';
     case 'none':
       return '';
     case 'disc':
@@ -94,9 +171,7 @@ String formatFlowListMarker(int value, String style) {
     case 'lower-roman':
     case 'upper-roman':
       if (value < 1 || value > 3999) return '$value.';
-      var remaining = value;
-      final result = StringBuffer();
-      for (final (weight, symbol) in const [
+      final result = _additive(value, const [
         (1000, 'm'),
         (900, 'cm'),
         (500, 'd'),
@@ -110,16 +185,34 @@ String formatFlowListMarker(int value, String style) {
         (5, 'v'),
         (4, 'iv'),
         (1, 'i'),
-      ]) {
-        while (remaining >= weight) {
-          result.write(symbol);
-          remaining -= weight;
-        }
-      }
-      return '${normalized.startsWith('upper-') ? result.toString().toUpperCase() : result}.';
+      ]);
+      return '${normalized.startsWith('upper-') ? result.toUpperCase() : result}.';
     default:
       return '$value.';
   }
+}
+
+String _placeAdditive(int value, List<String> places) {
+  var remaining = value;
+  var result = '';
+  for (final symbols in places) {
+    final digit = remaining % 10;
+    if (digit != 0) result = '${symbols[digit - 1]}$result';
+    remaining ~/= 10;
+  }
+  return result;
+}
+
+String _additive(int value, List<(int, String)> symbols) {
+  var remaining = value;
+  final result = StringBuffer();
+  for (final (weight, symbol) in symbols) {
+    while (remaining >= weight) {
+      result.write(symbol);
+      remaining -= weight;
+    }
+  }
+  return result.toString();
 }
 
 String _alphabetic(int value, String symbols) {

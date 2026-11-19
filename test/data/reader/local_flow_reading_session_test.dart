@@ -33,6 +33,10 @@ void main() {
       ('lower-greek', true, ['δ.', 'ι.']),
       ('hiragana-iroha', true, ['に、', 'り、']),
       ('arabic-indic', true, ['٤.', '٩.']),
+      ('armenian', true, ['Դ.', 'Թ.']),
+      ('georgian', true, ['დ.', 'თ.']),
+      ('hebrew', true, ['ד.', 'ט.']),
+      ('cjk-heavenly-stem', true, ['丁、', '壬、']),
     ]) {
       final archive = ZipDecoder().decodeBytes(
         epubStyleFixture(containerFont()),
