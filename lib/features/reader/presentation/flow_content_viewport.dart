@@ -6,6 +6,7 @@ import 'package:fbooks/features/reader/presentation/reader_assistance.dart';
 import 'package:fbooks/domain/reading/reading_annotation.dart';
 import 'package:fbooks/features/reader/presentation/annotation_colors.dart';
 import 'package:fbooks/features/reader/presentation/flow_text_selection.dart';
+import 'package:fbooks/features/reader/presentation/flow_text_decoration.dart';
 import 'package:fbooks/domain/reading/reader_display_preferences.dart';
 import 'package:fbooks/features/reader/presentation/page_curl/page_curl_viewport.dart';
 import 'package:fbooks/features/reader/presentation/page_curl/curl_painter.dart';
@@ -237,9 +238,11 @@ class _FlowContentViewportState extends State<FlowContentViewport> {
     final intervals = <({double top, double bottom})>[];
     _paragraphs = [];
     void visit(RenderObject object) {
-      if (object is RenderSemanticsAnnotations &&
-          object.properties.image == true) {
-        // 矢量图与位图共用图像语义边界，图内字形不参与正文坐标或断页。
+      if (object is RenderBox &&
+          (object is RenderFlowTextDecoration ||
+              object is RenderSemanticsAnnotations &&
+                  object.properties.image == true)) {
+        // 图形及文字装饰保留分页尺寸，内部字形不进入正文坐标。
         if (object.hasSize) {
           final top = object.localToGlobal(Offset.zero, ancestor: content).dy;
           intervals.add((top: top, bottom: top + object.size.height));

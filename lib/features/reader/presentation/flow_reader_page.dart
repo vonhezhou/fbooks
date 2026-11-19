@@ -5,6 +5,7 @@ import 'package:fbooks/features/reader/presentation/reader_pair_navigation.dart'
 import 'package:fbooks/features/speech/presentation/speech_player.dart';
 import 'package:fbooks/domain/speech/speech_playback.dart';
 import 'package:fbooks/features/reader/presentation/flow_layout_notice.dart';
+import 'package:fbooks/features/reader/presentation/flow_text_decoration.dart';
 import 'package:fbooks/domain/reading/flow_reading_direction.dart';
 import 'package:fbooks/application/reader/flow_reading_direction.dart';
 import 'package:fbooks/application/reader/flow_formula_codec.dart';
@@ -2142,7 +2143,26 @@ Widget _flowTextBlock(
     TextSpan(
       style: baseStyle,
       children: [
-        if (block.marker != null) TextSpan(text: '${block.marker} '),
+        if (block.marker != null)
+          if (block.markerMode == FlowListMarkerMode.text)
+            TextSpan(text: '${block.marker} ')
+          else
+            WidgetSpan(
+              alignment: PlaceholderAlignment.baseline,
+              baseline: TextBaseline.alphabetic,
+              child: FlowTextDecoration(
+                child: SelectionContainer.disabled(
+                  child: Text(
+                    '${block.marker} ',
+                    style: baseStyle,
+                    textDirection:
+                        (block.rightToLeft ?? preferences.rightToLeft)
+                        ? TextDirection.rtl
+                        : TextDirection.ltr,
+                  ),
+                ),
+              ),
+            ),
         if (block.kind == FlowBlockKind.paragraph &&
             preferences.firstLineIndent > 0)
           _indentSpan(context, preferences),

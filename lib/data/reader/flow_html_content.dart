@@ -25,11 +25,15 @@ class FlowHtmlContent {
   String get text => flowBlocksText(blocks);
 }
 
+/// 将 HTML 转换为受控语义块及规范正文锚点。
+///
+/// [listMarkerMode] 默认保留标记正文；使用装饰模式前须核对格式已有的持久化坐标。
 FlowHtmlContent parseFlowHtml(
   String source, {
   FlowLinkTarget? Function(String reference)? resolveLink,
   Uint8List? Function(String reference)? resolveImage,
   bool includeImages = true,
+  FlowListMarkerMode listMarkerMode = FlowListMarkerMode.text,
 }) {
   final document = html.parse(source);
   return _FlowHtmlParser(
@@ -37,6 +41,7 @@ FlowHtmlContent parseFlowHtml(
     resolveLink,
     resolveImage,
     includeImages,
+    listMarkerMode,
   ).parse();
 }
 
@@ -124,8 +129,10 @@ class _FlowHtmlParser {
     this.resolveLink,
     this.resolveImage,
     this.includeImages,
+    this.listMarkerMode,
   );
   final bool includeImages;
+  final FlowListMarkerMode listMarkerMode;
   final dom.Document document;
   final FlowLinkTarget? Function(String)? resolveLink;
   final Uint8List? Function(String)? resolveImage;
@@ -322,7 +329,9 @@ class _FlowHtmlParser {
     final marker = context.marker?.used == false ? context.marker!.text : null;
     context.marker?.used = true;
     _part = _TextPart(context, marker);
-    if (marker != null) _offset += FlowTextIndex.normalize(marker).length;
+    if (marker != null && listMarkerMode == FlowListMarkerMode.text) {
+      _offset += FlowTextIndex.normalize(marker).length;
+    }
   }
 
   FlowBlock _image(dom.Element node) {
@@ -461,6 +470,7 @@ class _FlowHtmlParser {
         headingLevel: part.context.headingLevel,
         depth: part.context.depth,
         marker: part.marker,
+        markerMode: listMarkerMode,
         alignment: switch (part.context.properties['text-align']) {
           'left' || 'start' => FlowBlockAlignment.start,
           'right' || 'end' => FlowBlockAlignment.end,

@@ -808,6 +808,18 @@ HTML、SVG 和 CSS，排除未引用文件。两阶段取消、错误格式拒�
   阿拉伯语与显式 LTR 段落。
 
 
+## 语义列表的装饰坐标
+
+- `FlowListMarkerMode.text` 默认保留既有语义格式的正文与标记，适配器可显式选择
+  `decoration`，将编号排除于正文及锚点累计，同时保留显示。此参数是派生文档契约，
+  不是阅读设置，不写入数据库；正式 EPUB 暂未切换，旧格式坐标保持原规则。
+- 装饰使用禁用选文的 WidgetSpan 和 `FlowTextDecoration`。分页测量保留其边界，
+  不收集装饰中的字形；原有正文占位符规范化、批注与重排逻辑继续复用。
+- 2026-11-19 静态分析、1325 项测试及 macOS 三尺寸日夜配色、真实 SQLite 批注、
+  字号重排、来源删除与新进程恢复通过。macOS 使用真实 EPUB 章节的 Provider
+  投影、Flutter 指针注入和正式批注回调，验证旧偏移 9 及两条 resolved 范围。
+  完整迁移条件与此阶段边界见[流式核心](flow-reading-core.md#已完成列表标记与正文边界)。
+
 ## 版式声明与降级提示
 
 `FlowChapter.layoutFeatures` 保存当前章的固定版式和竖排声明。EPUB 从原始 OPF

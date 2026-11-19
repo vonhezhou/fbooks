@@ -129,6 +129,15 @@ enum FlowBlockKind {
 
 enum FlowBlockAlignment { start, center, end, justify }
 
+/// 列表标记参与正文坐标的方式。
+enum FlowListMarkerMode {
+  /// 标记属于正文，保留已交付语义格式的坐标规则。
+  text,
+
+  /// 标记只作装饰，不参与正文、选文和锚点偏移。
+  decoration,
+}
+
 /// 格式适配器输出的受控内容，正文坐标由 [text] 的顺序拼接得到。
 class FlowBlock {
   const FlowBlock.text(
@@ -137,6 +146,7 @@ class FlowBlock {
     this.headingLevel = 1,
     this.depth = 0,
     this.marker,
+    this.markerMode = FlowListMarkerMode.text,
     this.alignment,
     this.rightToLeft,
   }) : assert(
@@ -166,6 +176,7 @@ class FlowBlock {
        headingLevel = 1,
        depth = 0,
        marker = null,
+       markerMode = FlowListMarkerMode.text,
        alignment = null,
        rightToLeft = false,
        formula = null,
@@ -178,6 +189,7 @@ class FlowBlock {
       headingLevel = 1,
       depth = 0,
       marker = null,
+      markerMode = FlowListMarkerMode.text,
       alignment = null,
       rightToLeft = false,
       formula = null,
@@ -193,6 +205,7 @@ class FlowBlock {
       headingLevel = 1,
       depth = 0,
       marker = null,
+      markerMode = FlowListMarkerMode.text,
       alignment = null,
       rightToLeft = false,
       formula = null,
@@ -210,6 +223,7 @@ class FlowBlock {
       headingLevel = 1,
       depth = 0,
       marker = null,
+      markerMode = FlowListMarkerMode.text,
       alignment = null,
       rightToLeft = false,
       imageBytes = null,
@@ -224,6 +238,9 @@ class FlowBlock {
   final int headingLevel;
   final int depth;
   final String? marker;
+
+  /// 标记的坐标归属；默认保留已交付语义格式的版本 1 正文。
+  final FlowListMarkerMode markerMode;
   final FlowBlockAlignment? alignment;
   final bool? rightToLeft;
   final Uint8List? imageBytes;
@@ -238,7 +255,7 @@ class FlowBlock {
     FlowBlockKind.image || FlowBlockKind.divider || FlowBlockKind.formula => '',
     FlowBlockKind.table => table!.text,
     _ =>
-      '${marker == null ? '' : '$marker '}${inlines.map((run) => run.plainText).join()}',
+      '${marker == null || markerMode == FlowListMarkerMode.decoration ? '' : '$marker '}${inlines.map((run) => run.plainText).join()}',
   };
 }
 
