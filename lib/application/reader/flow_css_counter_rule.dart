@@ -1,6 +1,7 @@
 import 'package:csslib/parser.dart' as css;
 import 'package:csslib/visitor.dart' as css;
 import 'package:fbooks/application/reader/flow_css_identifier.dart';
+import 'package:fbooks/application/reader/flow_css_font_weight_value.dart';
 
 /// csslib 尚未识别 @counter-style；借用其声明解析，保留独立的规则身份。
 class FlowCssCounterStyleRule extends css.RuleSet {
@@ -44,7 +45,40 @@ class _RestoreIdentifiers extends css.Visitor {
   }
 }
 
-/// 仅替换顶层规则头；字符串、注释、转义及嵌套规则内的相同文字保持原样。
+// 找到声明的真正结束符；遇到下一级规则头则不把伪类选择器误认为声明。
+int? _fontWeightDeclarationEnd(String source, int start) {
+  var parentheses = 0;
+  for (var i = start; i < source.length; i++) {
+    final char = source[i];
+    if (char == '/' && i + 1 < source.length && source[i + 1] == '*') {
+      final end = source.indexOf('*/', i + 2);
+      if (end < 0) return source.length;
+      i = end + 1;
+    } else if (char == '"' || char == "'") {
+      final quote = char;
+      for (i++; i < source.length; i++) {
+        if (source[i] == r'\') {
+          i++;
+        } else if (source[i] == quote) {
+          break;
+        }
+      }
+    } else if (char == r'\') {
+      i++;
+    } else if (char == '(') {
+      parentheses++;
+    } else if (char == ')') {
+      if (parentheses > 0) parentheses--;
+    } else if (parentheses == 0) {
+      if (char == '{') return null;
+      if (char == ';' || char == '}') return i;
+    }
+  }
+  return source.length;
+}
+
+/// 顶层计数规则头按位置适配；声明层字重在 csslib 强转前按受控九档规范化。
+/// 字符串、注释与普通选择器不参与声明改写。
 /// 规则身份由改写位置确定，不会把作者恰好同名的普通选择器误认成计数规则。
 css.StyleSheet parseFlowCssStyleSheet(String source) {
   final output = StringBuffer();
@@ -52,6 +86,8 @@ css.StyleSheet parseFlowCssStyleSheet(String source) {
   final identifiers = <int, String>{};
   var copied = 0;
   var depth = 0;
+  final statementStarts = <int, int>{};
+  final valueBlocks = <int>{};
   var parentheses = 0;
   var counterBlock = false;
   var nextCounter = false;
@@ -102,6 +138,8 @@ css.StyleSheet parseFlowCssStyleSheet(String source) {
       if (parentheses > 0) parentheses--;
     } else if (char == '{' && parentheses == 0) {
       depth++;
+      statementStarts[depth] = i + 1;
+      valueBlocks.remove(depth);
       if (depth == 1) {
         counterBlock = nextCounter;
         nextCounter = false;
@@ -110,24 +148,64 @@ css.StyleSheet parseFlowCssStyleSheet(String source) {
         inValue = false;
       }
     } else if (char == '}' && parentheses == 0) {
+      statementStarts.remove(depth);
+      valueBlocks.remove(depth);
       if (depth > 0) depth--;
+      statementStarts[depth] = i + 1;
+      valueBlocks.remove(depth);
       repairing = false;
       inValue = false;
-    } else if (char == ';' && depth == 1 && parentheses == 0) {
-      declarationStart = i + 1;
-      repairing = false;
-      inValue = false;
-    } else if (char == ':' && depth == 1 && parentheses == 0 && !inValue) {
-      inValue = true;
-      final property = source
-          .substring(declarationStart, i)
-          .replaceAll(RegExp(r'/\*[\s\S]*?\*/'), '')
-          .trim()
-          .toLowerCase();
-      repairing =
-          property == 'list-style' ||
-          property == 'list-style-type' ||
-          counterBlock && _counterDescriptors.contains(property);
+    } else if (char == ';' && depth > 0 && parentheses == 0) {
+      statementStarts[depth] = i + 1;
+      valueBlocks.remove(depth);
+      if (depth == 1) {
+        declarationStart = i + 1;
+        repairing = false;
+        inValue = false;
+      }
+    } else if (char == ':' && depth > 0 && parentheses == 0) {
+      if (!valueBlocks.add(depth)) continue;
+      final start = statementStarts[depth] ?? i;
+      final property = parseFlowCssIdentifier(source.substring(start, i))
+          ?.toLowerCase();
+      if (property == 'font-weight') {
+        final end = _fontWeightDeclarationEnd(source, i + 1);
+        if (end != null) {
+          final raw = source
+              .substring(i + 1, end)
+              .replaceAll(RegExp(r'/\*[\s\S]*?(?:\*/|$)'), ' ')
+              .trim();
+          final priority = RegExp(
+            r'!\s*important\s*$',
+            caseSensitive: false,
+          ).firstMatch(raw);
+          final value = priority == null
+              ? raw
+              : raw.substring(0, priority.start).trim();
+          final weight = parseFlowCssFontWeight(value);
+          output.write(source.substring(copied, start));
+          if (weight != null) {
+            output.write(
+              'font-weight:$weight${priority == null ? '' : '!important'}',
+            );
+          }
+          copied = end;
+          i = end - 1;
+          continue;
+        }
+      }
+      if (depth == 1 && !inValue) {
+        inValue = true;
+        final property = source
+            .substring(declarationStart, i)
+            .replaceAll(RegExp(r'/\*[\s\S]*?\*/'), '')
+            .trim()
+            .toLowerCase();
+        repairing =
+            property == 'list-style' ||
+            property == 'list-style-type' ||
+            counterBlock && _counterDescriptors.contains(property);
+      }
     } else if (char == '@' && depth == 0 && parentheses == 0) {
       final keyword = consumeFlowCssIdentifier(source, i + 1);
       if (keyword?.value.toLowerCase() != 'counter-style') continue;

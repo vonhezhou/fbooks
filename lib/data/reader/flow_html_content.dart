@@ -6,6 +6,7 @@ import 'package:fbooks/application/reader/flow_css_background.dart';
 import 'package:fbooks/application/reader/flow_css_padding.dart';
 import 'package:fbooks/application/reader/flow_css_margin.dart';
 import 'package:fbooks/application/reader/flow_css_list_defaults.dart';
+import 'package:fbooks/application/reader/flow_css_font_weight.dart';
 import 'package:fbooks/application/reader/flow_css_decoration.dart';
 import 'package:fbooks/application/reader/flow_text_index.dart';
 import 'package:fbooks/application/reader/flow_list_marker.dart';
@@ -352,6 +353,10 @@ class _FlowHtmlParser {
         )
       : const <dom.Element, FlowDirectionalBoxMargin>{};
 
+  late final _fontWeights = preserveBlockStyles
+      ? resolveFlowCssFontWeights(document)
+      : const <dom.Element, int>{};
+
   late final _decorations = preserveBlockStyles
       ? resolveFlowCssDecoration(document)
       : const <dom.Element, FlowDirectionalBoxDecoration>{};
@@ -422,6 +427,7 @@ class _FlowHtmlParser {
       'text-align': ?element.attributes['align'],
       'direction': ?element.attributes['dir']?.toLowerCase(),
       ...?_styles[element],
+      if (preserveBlockStyles) 'font-weight': _fontWeights[element]!.toString(),
       if (tag == 'a' && element.attributes['href'] != null)
         '_href': element.attributes['href']!,
       if (tag == 'a' &&
@@ -759,6 +765,7 @@ class _FlowHtmlParser {
     runs.add(
       FlowInline(
         text: text,
+        fontWeight: preserveBlockStyles ? int.tryParse(weight ?? '') : null,
         strong:
             weight == 'bold' ||
             weight == 'bolder' ||
@@ -798,6 +805,9 @@ class _FlowHtmlParser {
       FlowBlock.text(
         List.unmodifiable(part.runs),
         kind: part.context.kind,
+        fontWeight: preserveBlockStyles
+            ? int.tryParse(part.context.properties['font-weight'] ?? '')
+            : null,
         boxKind: part.context.boxKind,
         headingLevel: part.context.headingLevel,
         depth: part.context.depth,

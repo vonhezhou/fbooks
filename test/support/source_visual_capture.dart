@@ -10,7 +10,14 @@ Future<void> loadSourcePreviewFonts() async {
   final fontPath = Platform.environment['FBOOKS_VISUAL_FONT'];
   if (fontPath == null) return;
   final font = ByteData.sublistView(await File(fontPath).readAsBytes());
-  await (FontLoader('SourcePreview')..addFont(Future.value(font))).load();
+  final loader = FontLoader('SourcePreview')..addFont(Future.value(font));
+  final boldFont = Platform.environment['FBOOKS_VISUAL_BOLD_FONT'];
+  if (boldFont != null) {
+    loader.addFont(
+      Future.value(ByteData.sublistView(await File(boldFont).readAsBytes())),
+    );
+  }
+  await loader.load();
   final icons = Platform.environment['FBOOKS_VISUAL_ICONS'];
   if (icons != null) {
     await (FontLoader('MaterialIcons')..addFont(
