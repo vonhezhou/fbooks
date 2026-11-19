@@ -8,6 +8,8 @@ import 'package:fbooks/features/reader/presentation/flow_layout_notice.dart';
 import 'package:fbooks/features/reader/presentation/flow_block_margin_view.dart';
 import 'package:fbooks/features/reader/presentation/flow_text_decoration.dart';
 import 'package:fbooks/features/reader/presentation/flow_paragraph_selection.dart';
+import 'package:fbooks/features/reader/presentation/flow_table_layout.dart';
+import 'package:fbooks/features/reader/presentation/flow_table_selection.dart';
 import 'package:fbooks/domain/reading/flow_reading_direction.dart';
 import 'package:fbooks/domain/reading/flow_text_decoration_line.dart';
 import 'package:fbooks/application/reader/flow_reading_direction.dart';
@@ -2288,14 +2290,7 @@ Widget _flowTextBlock(
   );
   final alignment =
       _textAlignment(preferences.alignment) ??
-      switch (block.alignment) {
-        FlowBlockAlignment.start || null => TextAlign.start,
-        FlowBlockAlignment.center => TextAlign.center,
-        FlowBlockAlignment.end => TextAlign.end,
-        FlowBlockAlignment.justify => TextAlign.justify,
-        FlowBlockAlignment.left => TextAlign.left,
-        FlowBlockAlignment.right => TextAlign.right,
-      };
+      _blockTextAlignment(block.alignment);
   final imageMarker = block.markerMode == FlowListMarkerMode.decoration
       ? block.markerImage
       : null;
@@ -2516,6 +2511,59 @@ class _InlineEpubTable extends StatelessWidget {
   final TextReadingPreferences preferences;
   final _FlowLinkRecognizer linkRecognizerFor;
 
+  Widget _styledCell(BuildContext context, int row, int column, bool tableRtl) {
+    final style =
+        row < table.cellStyles.length && column < table.cellStyles[row].length
+        ? table.cellStyles[row][column]
+        : const FlowTableCellStyle();
+    final direction = (style.rightToLeft ?? tableRtl)
+        ? TextDirection.rtl
+        : TextDirection.ltr;
+    final alignment =
+        _textAlignment(preferences.alignment) ??
+        _blockTextAlignment(style.alignment);
+    final base = Theme.of(context).textTheme.bodyLarge?.copyWith(
+      color: _foregroundColor(preferences.appearance),
+      fontSize: preferences.fontSize,
+      height: preferences.lineHeight,
+      letterSpacing: preferences.letterSpacing,
+    );
+    final content =
+        row < table.cellInlines.length && column < table.cellInlines[row].length
+        ? Text.rich(
+            TextSpan(
+              children: _flowInlineSpans(
+                context,
+                table.cellInlines[row][column],
+                preferences,
+                linkRecognizerFor,
+                style: base,
+                formulaTableCell: true,
+              ),
+            ),
+            style: base,
+            textAlign: alignment,
+            textDirection: direction,
+          )
+        : Text(
+            column < table.rows[row].length ? table.rows[row][column] : '',
+            style: base,
+            textAlign: alignment,
+            textDirection: direction,
+          );
+    return FlowTableCellBox(
+      style: style,
+      fontSize: preferences.fontSize,
+      rootRightToLeft: preferences.rightToLeft,
+      foreground: _foregroundColor(preferences.appearance),
+      textDirection: direction,
+      textAlign: alignment,
+      child: direction == TextDirection.rtl
+          ? FlowParagraphSelection(child: content)
+          : content,
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final foreground = DefaultTextStyle.of(context).style.color;
@@ -2523,6 +2571,28 @@ class _InlineEpubTable extends StatelessWidget {
       0,
       (count, row) => count > row.length ? count : row.length,
     );
+    if (table.cellStyles.isNotEmpty) {
+      if (columnCount == 0) return const SizedBox.shrink();
+      final rtl = table.rightToLeft ?? preferences.rightToLeft;
+      final direction = rtl ? TextDirection.rtl : TextDirection.ltr;
+      return Directionality(
+        textDirection: direction,
+        child: SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          child: FlowTableSelection(
+            child: FlowTableLayout(
+              columns: columnCount,
+              textDirection: direction,
+              children: [
+                for (var row = 0; row < table.rows.length; row++)
+                  for (var column = 0; column < columnCount; column++)
+                    _styledCell(context, row, column, rtl),
+              ],
+            ),
+          ),
+        ),
+      );
+    }
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 12),
       child: SingleChildScrollView(
@@ -2567,6 +2637,16 @@ class _InlineEpubTable extends StatelessWidget {
     );
   }
 }
+
+TextAlign _blockTextAlignment(FlowBlockAlignment? alignment) =>
+    switch (alignment) {
+      FlowBlockAlignment.start || null => TextAlign.start,
+      FlowBlockAlignment.center => TextAlign.center,
+      FlowBlockAlignment.end => TextAlign.end,
+      FlowBlockAlignment.justify => TextAlign.justify,
+      FlowBlockAlignment.left => TextAlign.left,
+      FlowBlockAlignment.right => TextAlign.right,
+    };
 
 FontStyle? _flowFontStyle(FlowFontStyle? style) => switch (style) {
   FlowFontStyle.normal => FontStyle.normal,

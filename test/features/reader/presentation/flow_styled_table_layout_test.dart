@@ -1,0 +1,342 @@
+import 'dart:ui' as ui;
+
+import 'package:fbooks/app/theme.dart';
+import 'package:fbooks/application/reader/flow_text_index.dart';
+import 'package:fbooks/data/reader/flow_html_content.dart';
+import 'package:fbooks/domain/reading/flow_document.dart';
+import 'package:fbooks/domain/reading/flow_reading_direction.dart';
+import 'package:fbooks/domain/reading/reading_locator.dart';
+import 'package:fbooks/domain/reading/text_reading_preferences.dart';
+import 'package:fbooks/features/reader/presentation/flow_content_viewport.dart';
+import 'package:fbooks/features/reader/presentation/flow_reader_page.dart';
+import 'package:fbooks/features/reader/presentation/flow_table_layout.dart';
+import 'package:fbooks/features/reader/presentation/reader_formula.dart';
+import 'package:fbooks/l10n/app_localizations.dart';
+import 'package:flutter/gestures.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+import '../../../support/source_visual_capture.dart';
+
+Future<Color> pixelAt(WidgetTester tester, Offset global) async {
+  final boundary = tester.renderObject<RenderRepaintBoundary>(
+    find.byKey(const Key('table-preview')),
+  );
+  final point = boundary.globalToLocal(global);
+  return (await tester.runAsync(() async {
+    final image = await boundary.toImage();
+    final data = (await image.toByteData(format: ui.ImageByteFormat.rawRgba))!;
+    final x = point.dx.floor();
+    final y = point.dy.floor();
+    expect(x, inInclusiveRange(0, image.width - 1));
+    expect(y, inInclusiveRange(0, image.height - 1));
+    final index = (y * image.width + x) * 4;
+    final color = Color.fromARGB(
+      data.getUint8(index + 3),
+      data.getUint8(index),
+      data.getUint8(index + 1),
+      data.getUint8(index + 2),
+    );
+    image.dispose();
+    return color;
+  }))!;
+}
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+  late Uint8List raster;
+  setUpAll(() async {
+    await loadSourcePreviewFonts();
+    final recorder = ui.PictureRecorder();
+    Canvas(recorder).drawRect(
+      const Rect.fromLTWH(0, 0, 2, 2),
+      Paint()..color = const Color(0xffe08020),
+    );
+    final picture = recorder.endRecording();
+    final image = await picture.toImage(2, 2);
+    final data = (await image.toByteData(format: ui.ImageByteFormat.png))!;
+    raster = Uint8List.fromList(
+      data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes),
+    );
+    image.dispose();
+    picture.dispose();
+  });
+  testWidgets(
+    'styled cells retain intrinsic-safe formula layout and readable following text',
+    (tester) async {
+      final parsed = parseFlowHtml(
+        '<table><tr><td style="padding:2%;border:1px solid #6688aa"><math><msqrt><mi>x</mi></msqrt></math></td>'
+        '<td style="padding:1em"><math><mfenced><mfrac><mi>a</mi><mi>b</mi></mfrac></mfenced></math></td></tr></table><p>After</p>',
+        preserveBlockStyles: true,
+      );
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: sourcePreviewTheme(buildFbooksTheme(Brightness.light)),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: Scaffold(
+            body: FlowChapterRenderer(
+              chapter: FlowChapter(
+                index: 0,
+                title: 'Formula table',
+                text: parsed.text,
+                blocks: parsed.blocks,
+              ),
+              initialPosition: const TextOffsetLocator(
+                chapterIndex: 0,
+                offset: 0,
+              ),
+              preferences: const TextReadingPreferences(),
+              onPositionChanged: (_) {},
+              onPaginationChanged: (_) {},
+              onChapterSelected: (_) {},
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.byType(ReaderFormula), findsNWidgets(2));
+      expect(find.text('After'), findsOneWidget);
+      final table = tester.renderObject<RenderFlowTableLayout>(
+        find.byType(FlowTableLayout),
+      );
+      expect(table.size.width.isFinite, isTrue);
+      expect(table.size.height, greaterThan(0));
+      expect(tester.takeException(), isNull);
+    },
+  );
+  for (final width in [390.0, 800.0, 1280.0]) {
+    for (final dark in [false, true]) {
+      testWidgets(
+        'styled table paints, scrolls, selects and recovers image width=$width dark=$dark',
+        (tester) async {
+          tester.view.physicalSize = Size(width, 1024);
+          tester.view.devicePixelRatio = 1;
+          addTearDown(tester.view.resetPhysicalSize);
+          addTearDown(tester.view.resetDevicePixelRatio);
+          final direction = dark ? 'rtl' : 'ltr';
+          final words = List.filled(32, 'wide').join(' ');
+          final tail = List.generate(
+            60,
+            (i) =>
+                '<p>Tail $i. Reading anchors stay stable across table reflow.</p>',
+          ).join();
+          final source =
+              '<table dir="$direction"><tr>'
+              '<th style="padding:1em 1%;border:2px solid #6688aa;background:rgba(48,96,144,.5) url(cell.png) right bottom/contain no-repeat;vertical-align:top">Alpha title sample</th>'
+              '<td style="padding:.5em;border-inline-start:3px solid #884422;text-align:left;vertical-align:bottom">Start $words Omega</td></tr>'
+              '<tr><td style="padding:0;border:1px solid #6688aa">Three<br>Line<br>Text</td>'
+              '<td style="padding:3px 1em;background-color:rgba(32,128,64,.2);text-align:right">Beta</td></tr></table>'
+              '<p>Selection below.</p><table dir="$direction"><tr>'
+              '<td style="padding:3px;border:1px solid #6688aa">PickAlpha</td>'
+              '<td style="padding:3px;border:1px solid #6688aa">PickOmega</td></tr></table>$tail';
+          late FlowChapter chapter;
+          var position = const TextOffsetLocator(chapterIndex: 0, offset: 0);
+          FlowPagination? pages;
+          TextOffsetLocator? selected;
+          String? quote;
+          Future<void> pump(bool damaged, double fontSize) async {
+            final parsed = parseFlowHtml(
+              source,
+              preserveBlockStyles: true,
+              resolveImage: (_) =>
+                  damaged ? Uint8List.fromList([1, 2, 3]) : raster,
+            );
+            chapter = FlowChapter(
+              index: 0,
+              title: 'Styled tables',
+              text: parsed.text,
+              blocks: parsed.blocks,
+            );
+            await tester.pumpWidget(
+              MaterialApp(
+                theme: sourcePreviewTheme(
+                  buildFbooksTheme(dark ? Brightness.dark : Brightness.light),
+                ),
+                localizationsDelegates: AppLocalizations.localizationsDelegates,
+                supportedLocales: AppLocalizations.supportedLocales,
+                home: RepaintBoundary(
+                  key: const Key('table-preview'),
+                  child: Scaffold(
+                    body: FlowChapterRenderer(
+                      chapter: chapter,
+                      initialPosition: position,
+                      preferences: TextReadingPreferences(
+                        fontSize: fontSize,
+                        direction: dark
+                            ? FlowReadingDirection.rightToLeft
+                            : FlowReadingDirection.leftToRight,
+                        appearance: dark
+                            ? TextReadingAppearance.dark
+                            : TextReadingAppearance.light,
+                      ),
+                      onPositionChanged: (value) => position = value,
+                      onPaginationChanged: (value) => pages = value,
+                      onChapterSelected: (_) {},
+                      onAnnotate: (value, text, _) async {
+                        selected = value;
+                        quote = text;
+                      },
+                    ),
+                  ),
+                ),
+              ),
+            );
+            await tester.runAsync(
+              () => Future<void>.delayed(const Duration(milliseconds: 30)),
+            );
+            await tester.pumpAndSettle();
+          }
+
+          List<RenderFlowTableCell> cells() => tester
+              .renderObjectList<RenderFlowTableCell>(
+                find.byType(FlowTableCellBox),
+              )
+              .toList();
+          RenderParagraph paragraph(String word) => tester
+              .renderObjectList<RenderParagraph>(find.byType(RichText))
+              .firstWhere((p) => p.text.toPlainText().contains(word));
+          Rect wordRect(String word) {
+            final p = paragraph(word);
+            final start = p.text.toPlainText().indexOf(word);
+            final box = p
+                .getBoxesForSelection(
+                  TextSelection(
+                    baseOffset: start,
+                    extentOffset: start + word.length,
+                  ),
+                )
+                .single
+                .toRect();
+            return box.shift(p.localToGlobal(Offset.zero));
+          }
+
+          Offset imagePoint() {
+            final box = cells().first;
+            return box.localToGlobal(
+              Offset(box.size.width - 5, box.size.height - 5),
+            );
+          }
+
+          await pump(false, 18);
+          final index = FlowTextIndex(chapter);
+          final table = tester
+              .renderObjectList<RenderFlowTableLayout>(
+                find.byType(FlowTableLayout),
+              )
+              .first;
+          final header = cells().first;
+          final reference =
+              (header.constraints as FlowTableCellConstraints).tableWidth;
+          expect(reference, table.logicalWidth);
+          expect(header.contentRect.left, closeTo(2 + reference * .01, .1));
+          expect(header.contentRect.top, 20);
+          expect(
+            cells()[1].contentRect.bottom,
+            closeTo(cells()[1].size.height - 9, .1),
+          );
+          final good = await pixelAt(tester, imagePoint());
+          expect(good.r, greaterThan(good.b));
+          final beta = cells()[3];
+          expect(beta.size.height, cells()[2].size.height);
+          final rowColor = await pixelAt(
+            tester,
+            beta.localToGlobal(
+              Offset(dark ? beta.size.width - 5 : 5, beta.size.height - 5),
+            ),
+          );
+          expect(rowColor.g, greaterThan(rowColor.r));
+          expect(
+            await pixelAt(
+              tester,
+              header.localToGlobal(Offset(1, header.size.height / 2)),
+            ),
+            const Color(0xff6688aa),
+          );
+          await captureSourcePreview(
+            tester,
+            const Key('table-preview'),
+            '/tmp/fbooks-styled-table-$width-$dark.png',
+          );
+          await pump(true, 18);
+          final failed = await pixelAt(tester, imagePoint());
+          expect(failed.b, greaterThan(failed.r));
+          expect(tester.takeException(), isNull);
+          await pump(false, 18);
+          expect(await pixelAt(tester, imagePoint()), good);
+          final start = wordRect('PickAlpha');
+          final end = wordRect('PickOmega');
+          await tester.sendKeyDownEvent(LogicalKeyboardKey.altLeft);
+          final gesture = await tester.startGesture(
+            Offset(start.left + .1, start.center.dy),
+            kind: PointerDeviceKind.mouse,
+          );
+          await gesture.moveTo(Offset(end.right - .1, end.center.dy));
+          await gesture.up();
+          await tester.sendKeyUpEvent(LogicalKeyboardKey.altLeft);
+          await tester.pumpAndSettle();
+          final area = find.byType(SelectionArea);
+          final state = tester.state<SelectionAreaState>(area);
+          final menu = tester.widget<SelectionArea>(area).contextMenuBuilder!(
+            tester.element(area),
+            state.selectableRegion,
+          ) as AdaptiveTextSelectionToolbar;
+          menu.buttonItems!
+              .firstWhere((item) => item.label == 'Highlight')
+              .onPressed!();
+          await tester.pumpAndSettle();
+          expect(selected, isNotNull);
+          expect(
+            index.validate(selected!.textRange!),
+            TextRangeStatus.resolved,
+          );
+          expect(FlowTextIndex.normalize(quote!), 'PickAlphaPickOmega');
+          expect(selected!.textRange!.start, index.text.indexOf('PickAlpha'));
+          final scroll = tester
+              .stateList<ScrollableState>(find.byType(Scrollable))
+              .firstWhere(
+                (state) =>
+                    (state.widget.axisDirection == AxisDirection.left ||
+                        state.widget.axisDirection == AxisDirection.right) &&
+                    state.position.maxScrollExtent > 0,
+              );
+          final viewport = scroll.context.findRenderObject()! as RenderBox;
+          final initialPage = pages!.pageIndex;
+          final swipes =
+              (scroll.position.maxScrollExtent / viewport.size.width).ceil() +
+              3;
+          for (
+            var i = 0;
+            i < swipes &&
+                scroll.position.pixels < scroll.position.maxScrollExtent - .1;
+            i++
+          ) {
+            await tester.dragFrom(
+              viewport.localToGlobal(viewport.size.center(Offset.zero)),
+              Offset((dark ? 1 : -1) * viewport.size.width * 1.5, 0),
+            );
+            await tester.pumpAndSettle();
+          }
+          expect(scroll.position.pixels, greaterThan(0));
+          final target = wordRect(dark ? 'Start' : 'Omega');
+          final viewportRect =
+              viewport.localToGlobal(Offset.zero) & viewport.size;
+          expect(target.left, greaterThanOrEqualTo(viewportRect.left - .1));
+          expect(target.right, lessThanOrEqualTo(viewportRect.right + .1));
+          expect(pages!.pageIndex, initialPage);
+          expect(pages!.pageCount, greaterThan(1));
+          pages!.onPageSelected(1);
+          await tester.pumpAndSettle();
+          final before = position.textRange!;
+          await pump(false, 24);
+          expect(position.textRange!.start, before.start);
+          expect(position.textRange!.revision, before.revision);
+          expect(tester.takeException(), isNull);
+        },
+        variant: TargetPlatformVariant.only(TargetPlatform.macOS),
+      );
+    }
+  }
+}

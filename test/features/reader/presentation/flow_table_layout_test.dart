@@ -1,0 +1,301 @@
+import 'package:fbooks/domain/reading/flow_box_decoration.dart';
+import 'package:fbooks/domain/reading/flow_box_insets.dart';
+import 'package:fbooks/domain/reading/flow_document.dart';
+import 'package:fbooks/features/reader/presentation/flow_table_layout.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+FlowDirectionalBoxInsets padding(FlowBoxInsets box) =>
+    FlowDirectionalBoxInsets(leftToRight: box, rightToLeft: box);
+
+Widget cell({
+  Key? key,
+  FlowTableCellStyle style = const FlowTableCellStyle(),
+  TextDirection direction = TextDirection.ltr,
+  TextAlign align = TextAlign.start,
+  Widget child = const SizedBox(width: 40, height: 20),
+}) => FlowTableCellBox(
+  key: key,
+  style: style,
+  fontSize: 10,
+  rootRightToLeft: direction == TextDirection.rtl,
+  foreground: Colors.black,
+  textDirection: direction,
+  textAlign: align,
+  child: child,
+);
+
+Future<void> pumpTable(
+  WidgetTester tester,
+  List<Widget> cells, {
+  int columns = 2,
+  TextDirection direction = TextDirection.ltr,
+}) async {
+  await tester.pumpWidget(
+    MaterialApp(
+      home: Scaffold(
+        body: Align(
+          alignment: Alignment.topLeft,
+          child: SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            child: FlowTableLayout(
+              key: const Key('table'),
+              columns: columns,
+              textDirection: direction,
+              children: cells,
+            ),
+          ),
+        ),
+      ),
+    ),
+  );
+  await tester.pumpAndSettle();
+}
+
+void main() {
+  for (final direction in TextDirection.values) {
+    testWidgets(
+      'cyclic percentage padding uses final table width and dry geometry direction=$direction',
+      (tester) async {
+        final style = FlowTableCellStyle(
+          padding: padding(
+            const FlowBoxInsets(
+              left: FlowLength(10, FlowLengthUnit.percent),
+              top: FlowLength(5, FlowLengthUnit.percent),
+              bottom: FlowLength(5, FlowLengthUnit.percent),
+            ),
+          ),
+        );
+        await pumpTable(tester, [
+          cell(key: const Key('percent'), style: style, direction: direction),
+          cell(),
+        ], direction: direction);
+        final table = tester.renderObject<RenderFlowTableLayout>(
+          find.byKey(const Key('table')),
+        );
+        final first = tester.renderObject<RenderFlowTableCell>(
+          find.byKey(const Key('percent')),
+        );
+        expect(table.logicalWidth, 80);
+        expect(table.getMaxIntrinsicWidth(double.infinity), 80);
+        expect(first.size, const Size(40, 28));
+        expect(first.contentRect.top, 4);
+        expect(first.contentRect.left, direction == TextDirection.ltr ? 8 : 0);
+        expect(table.getDryLayout(table.constraints), table.size);
+        expect(first.getDryLayout(first.constraints), first.size);
+        expect(tester.takeException(), isNull);
+      },
+    );
+    testWidgets(
+      'reference width invalidates same column constraints direction=$direction',
+      (tester) async {
+        final style = FlowTableCellStyle(
+          padding: padding(
+            const FlowBoxInsets(top: FlowLength(10, FlowLengthUnit.percent)),
+          ),
+        );
+        final first = cell(
+          key: const Key('same-column'),
+          style: style,
+          direction: direction,
+        );
+        await pumpTable(tester, [first, cell()], direction: direction);
+        final box = tester.renderObject<RenderFlowTableCell>(
+          find.byKey(const Key('same-column')),
+        );
+        expect(box.contentRect.top, 8);
+        await pumpTable(tester, [
+          first,
+          cell(child: const SizedBox(width: 80, height: 20)),
+        ], direction: direction);
+        final table = tester.renderObject<RenderFlowTableLayout>(
+          find.byKey(const Key('table')),
+        );
+        expect(
+          identical(
+            box,
+            tester.renderObject(find.byKey(const Key('same-column'))),
+          ),
+          isTrue,
+        );
+        expect(table.logicalWidth, 120);
+        expect(box.size.width, 40);
+        expect(box.contentRect.top, 12);
+        expect(table.getDryLayout(table.constraints), table.size);
+        expect(tester.takeException(), isNull);
+      },
+    );
+    testWidgets(
+      'overconstrained cell content remains scrollable and hittable direction=$direction',
+      (tester) async {
+        var taps = 0;
+        final style = FlowTableCellStyle(
+          padding: padding(
+            const FlowBoxInsets(right: FlowLength(250, FlowLengthUnit.percent)),
+          ),
+        );
+        await pumpTable(
+          tester,
+          [
+            cell(
+              key: const Key('overflow'),
+              style: style,
+              direction: direction,
+              child: GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: () => taps++,
+                child: const SizedBox(width: 40, height: 20),
+              ),
+            ),
+          ],
+          columns: 1,
+          direction: direction,
+        );
+        final table = tester.renderObject<RenderFlowTableLayout>(
+          find.byKey(const Key('table')),
+        );
+        final box = tester.renderObject<RenderFlowTableCell>(
+          find.byKey(const Key('overflow')),
+        );
+        expect(table.logicalWidth, 40);
+        final expectedWidth = direction == TextDirection.rtl ? 140.0 : 40.0;
+        expect(table.size.width, expectedWidth);
+        expect(table.getDryLayout(table.constraints), table.size);
+        final point = box.localToGlobal(box.contentRect.center);
+        await tester.tapAt(point);
+        expect(taps, 1);
+        expect(tester.takeException(), isNull);
+      },
+    );
+  }
+  for (final alignment in [
+    FlowTableCellVerticalAlignment.top,
+    FlowTableCellVerticalAlignment.middle,
+    FlowTableCellVerticalAlignment.bottom,
+  ]) {
+    testWidgets(
+      'row fills cell background while positioning content $alignment',
+      (tester) async {
+        await pumpTable(tester, [
+          cell(
+            key: const Key('short'),
+            style: FlowTableCellStyle(verticalAlignment: alignment),
+          ),
+          cell(child: const SizedBox(width: 40, height: 60)),
+        ]);
+        final table = tester.renderObject<RenderFlowTableLayout>(
+          find.byKey(const Key('table')),
+        );
+        final short = tester.renderObject<RenderFlowTableCell>(
+          find.byKey(const Key('short')),
+        );
+        expect(short.size.height, 60);
+        expect(short.contentRect.top, switch (alignment) {
+          FlowTableCellVerticalAlignment.top => 0,
+          FlowTableCellVerticalAlignment.middle => 20,
+          FlowTableCellVerticalAlignment.bottom => 40,
+          _ => throw StateError('unreachable'),
+        });
+        expect(table.getDryLayout(table.constraints), table.size);
+        expect(tester.takeException(), isNull);
+      },
+    );
+  }
+  testWidgets('baseline cells use one row baseline in dry and live layout', (
+    tester,
+  ) async {
+    const style = FlowTableCellStyle(
+      verticalAlignment: FlowTableCellVerticalAlignment.baseline,
+    );
+    await pumpTable(tester, [
+      cell(
+        key: const Key('small'),
+        style: style,
+        child: const Text('Alpha', style: TextStyle(fontSize: 10, height: 1)),
+      ),
+      cell(
+        key: const Key('large'),
+        style: style,
+        child: const Text('Beta', style: TextStyle(fontSize: 30, height: 1)),
+      ),
+    ]);
+    final table = tester.renderObject<RenderFlowTableLayout>(
+      find.byKey(const Key('table')),
+    );
+    final small = tester.renderObject<RenderFlowTableCell>(
+      find.byKey(const Key('small')),
+    );
+    final large = tester.renderObject<RenderFlowTableCell>(
+      find.byKey(const Key('large')),
+    );
+    expect(
+      small.getDryBaseline(small.constraints, TextBaseline.alphabetic),
+      large.getDryBaseline(large.constraints, TextBaseline.alphabetic),
+    );
+    expect(
+      table.getDryBaseline(table.constraints, TextBaseline.alphabetic),
+      small.getDryBaseline(small.constraints, TextBaseline.alphabetic),
+    );
+    expect(small.contentRect.top, greaterThan(large.contentRect.top));
+    expect(table.getDryLayout(table.constraints), table.size);
+    expect(tester.takeException(), isNull);
+  });
+  testWidgets(
+    'fixed padding and border participate in intrinsic column widths',
+    (tester) async {
+      const side = FlowBoxBorderSide(
+        width: FlowLength(2),
+        color: FlowBoxColor(0xff00ff00),
+        visible: true,
+      );
+      final style = FlowTableCellStyle(
+        padding: padding(
+          const FlowBoxInsets(
+            top: FlowLength(10),
+            right: FlowLength(10),
+            bottom: FlowLength(10),
+            left: FlowLength(10),
+          ),
+        ),
+        decoration: const FlowDirectionalBoxDecoration(
+          leftToRight: FlowBoxDecoration(
+            top: side,
+            right: side,
+            bottom: side,
+            left: side,
+          ),
+          rightToLeft: FlowBoxDecoration(
+            top: side,
+            right: side,
+            bottom: side,
+            left: side,
+          ),
+        ),
+      );
+      await pumpTable(tester, [cell(style: style), cell()]);
+      final table = tester.renderObject<RenderFlowTableLayout>(
+        find.byKey(const Key('table')),
+      );
+      expect(table.logicalWidth, 104);
+      expect(table.size.height, 44);
+      expect(table.getMinIntrinsicWidth(double.infinity), 104);
+      expect(table.getMaxIntrinsicWidth(double.infinity), 104);
+      expect(table.getDryLayout(table.constraints), table.size);
+      expect(tester.takeException(), isNull);
+    },
+  );
+  testWidgets('zero width cells and empty table retain finite geometry', (
+    tester,
+  ) async {
+    await pumpTable(tester, [cell(child: const SizedBox.shrink())], columns: 1);
+    final table = tester.renderObject<RenderFlowTableLayout>(
+      find.byKey(const Key('table')),
+    );
+    expect(table.size, Size.zero);
+    expect(table.getDryLayout(table.constraints), Size.zero);
+    await pumpTable(tester, [], columns: 1);
+    expect(table.size, Size.zero);
+    expect(table.getDryLayout(table.constraints), Size.zero);
+    expect(tester.takeException(), isNull);
+  });
+}

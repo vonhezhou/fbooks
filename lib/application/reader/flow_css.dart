@@ -70,12 +70,14 @@ Map<dom.Element, Map<String, String>> resolveFlowCss(
   Map<String, String> Function(String property, String value)?
   expandDeclaration,
   Map<String, String> Function(dom.Element element)? userAgentDeclarations,
+  Map<String, String> Function(dom.Element element)? presentationalHints,
 }) {
   return resolveFlowCssDeclarations(
     document,
     properties: properties,
     expandDeclaration: expandDeclaration,
     userAgentDeclarations: userAgentDeclarations,
+    presentationalHints: presentationalHints,
   ).map(
     (element, values) => MapEntry(
       element,
@@ -88,6 +90,7 @@ Map<dom.Element, Map<String, String>> resolveFlowCss(
 
 /// [canonicalProperty] 在同一物理属性下比较逻辑／物理声明的权重和顺序。
 /// [userAgentDeclarations] 仅提供普通默认声明，优先级低于所有有效作者声明。
+/// [presentationalHints] 是属性提示，晚于 UA 且早于所有作者样式表声明。
 Map<dom.Element, Map<String, FlowCssDeclaration>> resolveFlowCssDeclarations(
   dom.Document document, {
   required Set<String> properties,
@@ -95,6 +98,7 @@ Map<dom.Element, Map<String, FlowCssDeclaration>> resolveFlowCssDeclarations(
   expandDeclaration,
   String Function(dom.Element element, String property)? canonicalProperty,
   Map<String, String> Function(dom.Element element)? userAgentDeclarations,
+  Map<String, String> Function(dom.Element element)? presentationalHints,
 }) {
   final result = <dom.Element, Map<String, _CssValue>>{};
   final declarations = <css.Declaration, Map<String, String>>{};
@@ -123,9 +127,13 @@ Map<dom.Element, Map<String, FlowCssDeclaration>> resolveFlowCssDeclarations(
     }
   }
 
-  if (userAgentDeclarations != null) {
+  void applyDefaults(
+    Map<String, String> Function(dom.Element)? source, {
+    bool userAgent = false,
+  }) {
+    if (source == null) return;
     for (final element in document.querySelectorAll('*')) {
-      for (final entry in userAgentDeclarations(element).entries) {
+      for (final entry in source(element).entries) {
         final property = entry.key.toLowerCase();
         final expanded =
             expandDeclaration?.call(property, entry.value) ??
@@ -136,11 +144,14 @@ Map<dom.Element, Map<String, FlowCssDeclaration>> resolveFlowCssDeclarations(
             0,
             0,
             0,
-          ], userAgent: true);
+          ], userAgent: userAgent);
         }
       }
     }
   }
+
+  applyDefaults(userAgentDeclarations, userAgent: true);
+  applyDefaults(presentationalHints);
 
   void apply(dom.Element element, css.RuleSet rule, List<int> weight) {
     for (final declaration

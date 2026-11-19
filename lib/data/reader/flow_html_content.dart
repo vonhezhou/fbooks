@@ -103,6 +103,7 @@ const _cssProperties = {
   'font-style',
   'text-decoration',
   'text-align',
+  'vertical-align',
   'direction',
   'white-space',
   'writing-mode',
@@ -134,6 +135,21 @@ Map<String, String> _expandPresentationDeclarations(
   }
   if (property == 'direction') return {property: value.toLowerCase()};
   final keyword = (parseFlowCssIdentifier(value) ?? value.trim()).toLowerCase();
+  if (property == 'vertical-align') {
+    return const {
+          'top',
+          'middle',
+          'bottom',
+          'baseline',
+          'sub',
+          'super',
+          'initial',
+          'inherit',
+          'unset',
+        }.contains(keyword)
+        ? {property: keyword}
+        : const {};
+  }
   if (property == 'text-align') {
     return const {
           'left',
@@ -335,6 +351,17 @@ class _FlowHtmlParser {
   );
   late final _styles = resolveFlowCss(
     document,
+    presentationalHints: (element) => {
+      'text-align': ?element.attributes['align'],
+      'vertical-align': ?element.attributes['valign'],
+    },
+    userAgentDeclarations: preserveBlockStyles
+        ? (element) => switch (element.localName) {
+            'th' => const {'text-align': 'center', 'vertical-align': 'middle'},
+            'td' => const {'vertical-align': 'middle'},
+            _ => const {},
+          }
+        : null,
     properties: {
       ..._cssProperties,
       if (listMarkerMode == FlowListMarkerMode.decoration)
@@ -433,7 +460,6 @@ class _FlowHtmlParser {
     Map<String, String> parent,
   ) {
     final tag = element.localName;
-    final alignmentHint = element.attributes['align']?.toLowerCase();
     final properties = <String, String>{
       ...parent,
       if (_preserveListLayout && !parent.containsKey('list-style-position'))
@@ -458,15 +484,6 @@ class _FlowHtmlParser {
                       ? flowCssDefaultUnorderedListType(element)
                       : 'disc')
                 : parent['list-style-type'] ?? 'disc'),
-      if (const {
-        'left',
-        'right',
-        'start',
-        'end',
-        'center',
-        'justify',
-      }.contains(alignmentHint))
-        'text-align': alignmentHint!,
       'direction': ?element.attributes['dir']?.toLowerCase(),
       ...?_styles[element],
       if (preserveBlockStyles) 'font-weight': _fontWeights[element]!.toString(),
@@ -513,6 +530,9 @@ class _FlowHtmlParser {
     if (properties['direction'] == 'initial') properties['direction'] = 'ltr';
     if (properties['text-align'] == 'initial') {
       properties['text-align'] = 'start';
+    }
+    if (const {'initial', 'unset'}.contains(properties['vertical-align'])) {
+      properties['vertical-align'] = 'baseline';
     }
     return properties;
   }
@@ -972,6 +992,14 @@ class _FlowHtmlParser {
             final properties = _properties(cell, own);
             styles.add(
               FlowTableCellStyle(
+                verticalAlignment: switch (properties['vertical-align']) {
+                  'top' ||
+                  'sub' ||
+                  'super' => FlowTableCellVerticalAlignment.top,
+                  'middle' => FlowTableCellVerticalAlignment.middle,
+                  'bottom' => FlowTableCellVerticalAlignment.bottom,
+                  _ => FlowTableCellVerticalAlignment.baseline,
+                },
                 padding: _paddings[cell],
                 decoration: _decorations[cell],
                 background: _backgrounds[cell]?.toFlowBackground(),
@@ -1004,6 +1032,11 @@ class _FlowHtmlParser {
       _blocks.add(
         FlowBlock.table(
           FlowTable(
+            rightToLeft: switch (properties['direction']) {
+              'rtl' => true,
+              'ltr' => false,
+              _ => null,
+            },
             rows: List.unmodifiable(rows),
             cellInlines: List.unmodifiable(cellInlines),
             cellStyles: List.unmodifiable(cellStyles),

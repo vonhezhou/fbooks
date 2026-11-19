@@ -421,6 +421,8 @@ String flowBlocksText(List<FlowBlock> blocks) =>
     blocks.map((block) => block.text).join('\n');
 
 /// A reflowable table extracted from an EPUB spine document.
+enum FlowTableCellVerticalAlignment { top, middle, bottom, baseline }
+
 class FlowTableCellStyle {
   const FlowTableCellStyle({
     this.padding,
@@ -428,12 +430,14 @@ class FlowTableCellStyle {
     this.background,
     this.alignment,
     this.rightToLeft,
+    this.verticalAlignment = FlowTableCellVerticalAlignment.middle,
   });
   final FlowDirectionalBoxInsets? padding;
   final FlowDirectionalBoxDecoration? decoration;
   final FlowBackgroundImage? background;
   final FlowBlockAlignment? alignment;
   final bool? rightToLeft;
+  final FlowTableCellVerticalAlignment verticalAlignment;
 }
 
 class FlowTable {
@@ -441,11 +445,13 @@ class FlowTable {
     required this.rows,
     this.cellInlines = const [],
     this.cellStyles = const [],
+    this.rightToLeft,
   });
 
   final List<List<String>> rows;
   final List<List<List<FlowInline>>> cellInlines;
   final List<List<FlowTableCellStyle>> cellStyles;
+  final bool? rightToLeft;
 
   String get text => rows.map((row) => row.join('\t')).join('\n');
 }

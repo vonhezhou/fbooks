@@ -49,7 +49,10 @@ class _VerticalParagraphSelectionDelegate
     if (box == null || !box.hasSize || box.size.isEmpty) {
       return super.handleSelectionEdgeUpdate(event);
     }
-    final local = box.globalToLocal(event.globalPosition);
+    // Scrollable 用无穷点表示越过整个内容；矩阵变换该点会产生 NaN。
+    final local = event.globalPosition == Offset.infinite
+        ? const Offset(0, double.infinity)
+        : box.globalToLocal(event.globalPosition);
     if (local.dy >= 0 && local.dy <= box.size.height) {
       return super.handleSelectionEdgeUpdate(event);
     }

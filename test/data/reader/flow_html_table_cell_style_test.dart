@@ -99,7 +99,7 @@ void main() {
       expect(first.decoration!.leftToRight.right.color.argb, 0x44112233);
       expect(first.decoration!.leftToRight.backgroundColor!.argb, 0x80020406);
       expect(first.background!.bytes, bytes);
-      expect(first.alignment, FlowBlockAlignment.right);
+      expect(first.alignment, FlowBlockAlignment.center);
       expect(first.rightToLeft, isTrue);
       expect(second.padding!.leftToRight.left.value, 0);
       expect(second.decoration, isNotNull);
@@ -158,4 +158,64 @@ void main() {
     expect(index(styled).revision, index(old).revision);
     expect(index(styled).textFor(index(old).range(0, 5)), 'Alpha');
   });
+
+  FlowTable styledTable(String source) =>
+      parseFlowHtml(source, preserveBlockStyles: true).blocks.single.table!;
+  test(
+    'table UA defaults preserve header centering and middle vertical alignment',
+    () {
+      final table = styledTable(
+        '<table dir="rtl"><tr style="text-align:right"><th>A</th><td>B</td></tr></table>',
+      );
+      expect(table.rightToLeft, isTrue);
+      expect(
+        table.cellStyles.single.first.alignment,
+        FlowBlockAlignment.center,
+      );
+      expect(table.cellStyles.single.last.alignment, FlowBlockAlignment.right);
+      expect(
+        table.cellStyles.single.every(
+          (cell) =>
+              cell.verticalAlignment == FlowTableCellVerticalAlignment.middle,
+        ),
+        isTrue,
+      );
+    },
+  );
+  test('cell hints override UA and yield to author styles', () {
+    final table = styledTable(
+      '<table><tr><th align="RIGHT" valign="TOP">A</th><td align="right" valign="top" style="text-align:left;vertical-align:bottom">B</td></tr></table>',
+    );
+    expect(table.cellStyles.single.first.alignment, FlowBlockAlignment.right);
+    expect(
+      table.cellStyles.single.first.verticalAlignment,
+      FlowTableCellVerticalAlignment.top,
+    );
+    expect(table.cellStyles.single.last.alignment, FlowBlockAlignment.left);
+    expect(
+      table.cellStyles.single.last.verticalAlignment,
+      FlowTableCellVerticalAlignment.bottom,
+    );
+  });
+  test('cell explicit inheritance reads row values instead of UA defaults', () {
+    final table = styledTable(
+      '<table><tr style="text-align:right;vertical-align:bottom"><th style="text-align:inherit;vertical-align:inherit">A</th></tr></table>',
+    );
+    expect(table.cellStyles.single.single.alignment, FlowBlockAlignment.right);
+    expect(
+      table.cellStyles.single.single.verticalAlignment,
+      FlowTableCellVerticalAlignment.bottom,
+    );
+  });
+  for (final value in ['initial', 'unset']) {
+    test('cell non-inherited vertical alignment $value resets to baseline', () {
+      final table = styledTable(
+        '<table><tr><td style="vertical-align:$value">A</td></tr></table>',
+      );
+      expect(
+        table.cellStyles.single.single.verticalAlignment,
+        FlowTableCellVerticalAlignment.baseline,
+      );
+    });
+  }
 }

@@ -263,7 +263,7 @@ void main() {
       expect(first.decoration!.leftToRight.backgroundColor!.argb, 0x80020406);
       expect(first.background!.bytes, isNotEmpty);
       expect(first.rightToLeft, isTrue);
-      expect(first.alignment, FlowBlockAlignment.right);
+    expect(first.alignment, FlowBlockAlignment.center);
       expect(second.padding!.leftToRight.left.value, 0);
       expect(second.decoration!.hasPaint, isFalse);
       expect(second.rightToLeft, isFalse);
