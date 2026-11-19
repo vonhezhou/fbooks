@@ -581,6 +581,12 @@ complete.
 
 ## Next: shared reflowable reading core
 
+- [x] 2026-11-19 正式 EPUB HTML 列表支持 `ol start`／`li value` 和倒序。
+  复用现有计数和标记样式，支持零、负数、嵌套、非法值回退及列表图片失败回退；
+  不改写规范正文、版本 1 范围或 EPUB 后端。长列表的选文、分页与三尺寸重排通过，
+  真实 EPUB worker 保留旧修订、引文及链接范围，编号实现提交 `abee976`。
+  呈现边界见[配置 v10](epub-rendering-profile.md#html-显式列表编号2026-11-19)。
+
 - [x] Extract the first format-neutral flow-document/session model and shared
   Flutter reader entry for TXT and EPUB. EPUB still uses a contained
   `transitionalHtml` adapter; the next step is semantic block conversion, not
@@ -632,9 +638,13 @@ complete.
   `doc/auth.md`, `apps/server/src/routes/downloads.ts`,
   `apps/server/src/routes/novels.ts`, and `packages/contracts/src/openapi.generated.ts`.
 - [x] 统一书源导航与实例管理，提供本地导入、OPDS 浏览和 Mansou 内部源入口。
-- [ ] 新增独立「浏览」Tab，书源卡片进入连接配置，统一书库添加书籍与 Wi-Fi/
-  链接导入入口，将 OPDS 添加和浏览操作归位。移动端导航布局待确认，详细范围与
-  验收见[入口整理待办](../tasks/reader-feature-backlog.md#浏览入口与书库工具栏整理)。
+- [x] 新增独立「浏览」Tab，书源管理移入设置、书源卡片进入连接配置，统一书库添加书籍与 Wi-Fi/
+  链接导入入口，将 OPDS 添加和浏览操作归位。2026-11-19 用户确认一级导航顺序为
+  「书库／书单／浏览／搜索／设置」，平板和桌面沿用；浏览保留管理书源快捷入口。OPDS／Audiobookshelf 目录使用独立
+  导航栈保留上下文，远程详情进入完整窗口；来源配置更新／删除后返回来源列表。
+  文件、文档／图片文件夹、链接和 Wi-Fi 共用添加面板，接收运行入口关闭面板后仍可访问。
+  三尺寸明暗截图检查与 Widget 交互、取消／失败恢复通过；静态分析及全量 1341 项
+  测试通过，另补真实 EPUB worker 兼容回归通过。真实来源和真机专项仍单独保留。
 - [x] 全局搜索覆盖书库、可搜索 OPDS 与 Mansou 漫画/小说，支持独立失败、
   分页、取消、重试与返回状态恢复。
 - [x] 本地保存最近 20 条去重搜索关键词，支持历史重搜、清除、跨页面恢复与

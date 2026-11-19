@@ -1272,7 +1272,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sourceAddHelp =>
-      'Add local files, an OPDS catalog, or a Mansou server';
+      'Add an OPDS catalog, a Mansou server, or an Audiobookshelf server';
 
   @override
   String get sourceLocal => 'Local files';
@@ -2197,4 +2197,15 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get collectionMembershipSaveFailed =>
       'Unable to update this collection. No changes were saved. Retry.';
+
+  @override
+  String get browseSourceChanged =>
+      'The source configuration changed. Open the source again to continue.';
+
+  @override
+  String get browseNoSources =>
+      'Add an OPDS or Audiobookshelf source to browse its library.';
+
+  @override
+  String get importLocalFiles => 'Local files';
 }

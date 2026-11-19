@@ -1,3 +1,4 @@
+import 'package:fbooks/features/sources/presentation/sources_page.dart';
 import 'package:fbooks/features/settings/presentation/reading_statistics_settings.dart';
 import 'package:fbooks/features/settings/presentation/backup_settings.dart';
 import 'package:fbooks/features/shared/presentation/fbooks_dialog.dart';
@@ -31,6 +32,15 @@ class SettingsPage extends ConsumerWidget {
           ),
           const SizedBox(height: 16),
         ],
+        Card(
+          child: ListTile(
+            leading: const Icon(Icons.source_outlined),
+            title: Text(l10n.sourceManage),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => showSourceManagement(context),
+          ),
+        ),
+        const SizedBox(height: 16),
         _SettingsSection(
           title: l10n.appearance,
           child: settings.when(

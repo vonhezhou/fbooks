@@ -2315,7 +2315,7 @@ abstract class AppLocalizations {
   /// No description provided for @sourceAddHelp.
   ///
   /// In en, this message translates to:
-  /// **'Add local files, an OPDS catalog, or a Mansou server'**
+  /// **'Add an OPDS catalog, a Mansou server, or an Audiobookshelf server'**
   String get sourceAddHelp;
 
   /// No description provided for @sourceLocal.
@@ -4009,6 +4009,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Unable to update this collection. No changes were saved. Retry.'**
   String get collectionMembershipSaveFailed;
+
+  /// No description provided for @browseSourceChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'The source configuration changed. Open the source again to continue.'**
+  String get browseSourceChanged;
+
+  /// No description provided for @browseNoSources.
+  ///
+  /// In en, this message translates to:
+  /// **'Add an OPDS or Audiobookshelf source to browse its library.'**
+  String get browseNoSources;
+
+  /// No description provided for @importLocalFiles.
+  ///
+  /// In en, this message translates to:
+  /// **'Local files'**
+  String get importLocalFiles;
 }
 
 class _AppLocalizationsDelegate

@@ -53,8 +53,8 @@ This repository is a clean implementation with a working first reading slice:
   formats, and highlight or annotate stable text passages.
 - share book copies and effective metadata, export portable document/audio ZIPs,
   and reveal resolved local files in the desktop file manager;
-- use Sources to import local files and manage named OPDS catalogs, including browsing,
-  editing credentials, testing connections, and removing unused catalogs.
+- manage OPDS, Mansou and Audiobookshelf connections in Settings, including
+  credentials, connection tests and removal; browse supported catalogs in Browse.
 - search the library, searchable OPDS catalogs, and Mansou comic/novel sources.
 - read Mansou chapters online or create server downloads and import CBZ/EPUB
   exports for offline reading, retaining chapter identities when available.
@@ -66,6 +66,15 @@ novel EPUB/TXT files, then open the imported book from its details or the librar
 Server URLs can include a reverse-proxy path prefix or end in `/api/v1`.
 The server must expose both comic and novel APIs. See [the roadmap](docs/roadmap.md)
 for completed capabilities and pending real-device acceptance.
+
+## Navigation
+
+The confirmed navigation order is Library, Collections, Browse, Search, and Settings.
+Source management lives in Settings, with a shortcut from Browse. Browse hosts
+supported OPDS and Audiobookshelf catalogs and retains directory navigation across
+tabs. Files, folders, links, and Wi-Fi transfers share the library’s Add books
+entry. Active Wi-Fi reception remains accessible from the library toolbar.
+Remaining acceptance is tracked in [the backlog](tasks/reader-feature-backlog.md).
 
 ## Development
 

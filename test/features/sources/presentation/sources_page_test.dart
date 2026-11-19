@@ -28,16 +28,10 @@ void main() {
   late FakeLibrarySourceRepository sources;
   late MemoryMansouPublications publications;
   late MemoryMansouTokens tokens;
-  int imports = 0;
-  int folderImports = 0;
-  int localViews = 0;
   setUp(() {
     sources = FakeLibrarySourceRepository();
     publications = MemoryMansouPublications();
     tokens = MemoryMansouTokens();
-    imports = 0;
-    folderImports = 0;
-    localViews = 0;
   });
   tearDown(() => publications.close());
 
@@ -67,13 +61,7 @@ void main() {
           supportedLocales: AppLocalizations.supportedLocales,
           home: RepaintBoundary(
             key: const Key('sources-preview'),
-            child: Scaffold(
-              body: SourcesPage(
-                onImport: () => imports++,
-                onImportFolder: () => folderImports++,
-                onLocalLibrary: () => localViews++,
-              ),
-            ),
+            child: Scaffold(body: const SourcesPage()),
           ),
         ),
       ),
@@ -81,20 +69,28 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  testWidgets(
-    'document folder action stays usable in phone tablet and desktop layouts',
-    (tester) async {
-      for (final width in [390.0, 800.0, 1280.0]) {
-        await pump(tester, width, Brightness.light);
-        await tester.tap(find.byTooltip('导入文件夹'));
-        await tester.pumpAndSettle();
-        expect(tester.takeException(), isNull);
-      }
-      expect(folderImports, 3);
-      expect(imports, 0);
-      expect(localViews, 0);
-    },
-  );
+  testWidgets('source cards open configuration instead of content', (
+    tester,
+  ) async {
+    sources.items.add(
+      LibrarySource(
+        id: 'catalog',
+        name: 'Home catalog',
+        kind: LibrarySourceKind.opds,
+        endpoint: Uri.parse('https://books.test/opds'),
+      ),
+    );
+    await pump(tester, 390, Brightness.light);
+    await tester.tap(find.text('Home catalog'));
+    await tester.pumpAndSettle();
+    expect(find.byType(AlertDialog), findsOneWidget);
+    expect(find.text('https://books.test/opds'), findsOneWidget);
+    expect(find.byIcon(Icons.refresh), findsNothing);
+    await tester.tap(find.text('取消'));
+    await tester.pumpAndSettle();
+    expect(sources.items.single.name, 'Home catalog');
+    expect(tester.takeException(), isNull);
+  });
 
   testWidgets(
     'save reports credential storage failure and retries the blank-token NUC configuration',
@@ -131,7 +127,7 @@ void main() {
   for (final width in [390.0, 800.0, 1280.0]) {
     for (final brightness in Brightness.values) {
       testWidgets(
-        'unified sources render and local actions work at $width $brightness',
+        'source configuration renders and filters at $width $brightness',
         (tester) async {
           sources.items.addAll([
             LibrarySource(
@@ -155,12 +151,8 @@ void main() {
             const Key('sources-preview'),
             '/tmp/fbooks-sources-${width.toInt()}-${brightness.name}.png',
           );
-          await tester.tap(find.byTooltip('添加书籍'));
-          await tester.pumpAndSettle();
-          expect(imports, 1);
-          await tester.tap(find.text('本机文件'));
-          await tester.pumpAndSettle();
-          expect(localViews, 1);
+          expect(find.text('本机文件'), findsNothing);
+          expect(find.byTooltip('添加书籍'), findsNothing);
           await tester.enterText(find.byType(TextField), '家中');
           await tester.pumpAndSettle();
           expect(find.text('家中电子书'), findsOneWidget);

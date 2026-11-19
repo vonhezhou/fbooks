@@ -11,8 +11,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 class AudiobookshelfSourcePage extends ConsumerStatefulWidget {
-  const AudiobookshelfSourcePage({super.key, required this.source});
+  const AudiobookshelfSourcePage({
+    super.key,
+    required this.source,
+    this.embedded = false,
+  });
   final LibrarySource source;
+  final bool embedded;
   @override
   ConsumerState<AudiobookshelfSourcePage> createState() =>
       _AudiobookshelfSourcePageState();
@@ -87,6 +92,7 @@ class _AudiobookshelfSourcePageState
     final l10n = AppLocalizations.of(context);
     return Scaffold(
       appBar: fbooksAppBar(
+        showWindowControls: !widget.embedded,
         title: Text(widget.source.name),
         actions: [
           IconButton(
@@ -96,7 +102,10 @@ class _AudiobookshelfSourcePageState
               context,
               MaterialPageRoute<void>(
                 builder: (_) => Scaffold(
-                  appBar: fbooksAppBar(title: Text(widget.source.name)),
+                  appBar: fbooksAppBar(
+                    showWindowControls: !widget.embedded,
+                    title: Text(widget.source.name),
+                  ),
                   body: SearchPage(source: widget.source),
                 ),
               ),

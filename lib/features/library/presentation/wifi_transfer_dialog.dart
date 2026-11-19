@@ -11,13 +11,17 @@ final _wifiAddresses = FutureProvider.autoDispose<List<WifiTransferAddress>>(
 );
 
 class WifiTransferButton extends ConsumerWidget {
-  const WifiTransferButton({super.key});
+  const WifiTransferButton({super.key, this.onlyWhenRunning = false});
+  final bool onlyWhenRunning;
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final running =
         ref.watch(wifiTransferStateProvider).asData?.value.running ?? false;
+    if (onlyWhenRunning && !running) return const SizedBox.shrink();
     return IconButton(
-      tooltip: AppLocalizations.of(context).wifiTransferTitle,
+      tooltip: running
+          ? AppLocalizations.of(context).wifiTransferRunning
+          : AppLocalizations.of(context).wifiTransferTitle,
       icon: Icon(running ? Icons.wifi_tethering : Icons.wifi),
       onPressed: () => showDialog<void>(
         context: context,

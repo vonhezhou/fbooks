@@ -1,3 +1,4 @@
+import 'package:fbooks/app/window/window_caption.dart';
 import 'package:fbooks/features/audiobookshelf/presentation/audiobookshelf_source_editor.dart';
 import 'package:fbooks/features/audiobookshelf/presentation/audiobookshelf_source_page.dart';
 import 'package:fbooks/application/mansou/mansou_client.dart';
@@ -15,19 +16,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 class SourcesPage extends ConsumerStatefulWidget {
-  const SourcesPage({
-    super.key,
-    required this.onImport,
-    required this.onLocalLibrary,
-    this.isImporting = false,
-    this.onImportFolder,
-    this.onImportUrl,
-  });
-  final VoidCallback onImport;
-  final VoidCallback? onImportFolder;
-  final VoidCallback? onImportUrl;
-  final VoidCallback onLocalLibrary;
-  final bool isImporting;
+  const SourcesPage({super.key});
 
   @override
   ConsumerState<SourcesPage> createState() => _SourcesPageState();
@@ -46,11 +35,6 @@ class _SourcesPageState extends ConsumerState<SourcesPage> {
           mainAxisSize: MainAxisSize.min,
           children: [
             for (final entry in [
-              (
-                LibrarySourceKind.local,
-                Icons.folder_open_outlined,
-                l10n.sourceLocal,
-              ),
               (LibrarySourceKind.opds, Icons.cloud_outlined, 'OPDS'),
               (LibrarySourceKind.mansou, Icons.dns_outlined, 'Mansou'),
               (
@@ -71,7 +55,7 @@ class _SourcesPageState extends ConsumerState<SourcesPage> {
     if (!context.mounted) return;
     switch (kind) {
       case LibrarySourceKind.local:
-        widget.onImport();
+        break;
       case LibrarySourceKind.opds:
         await showOpdsSourceEditor(context);
       case LibrarySourceKind.audiobookshelf:
@@ -87,14 +71,6 @@ class _SourcesPageState extends ConsumerState<SourcesPage> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final sources = ref.watch(librarySourcesProvider);
-    final count =
-        ref
-            .watch(libraryPublicationsProvider)
-            .asData
-            ?.value
-            .where((book) => book.source.kind == LibrarySourceKind.local)
-            .length ??
-        0;
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: pageHorizontalPadding(context)),
       child: Column(
@@ -113,7 +89,7 @@ class _SourcesPageState extends ConsumerState<SourcesPage> {
                         ),
                 ),
                 FilledButton.icon(
-                  onPressed: widget.isImporting ? null : () => _add(context),
+                  onPressed: () => _add(context),
                   icon: const Icon(Icons.add),
                   label: Text(l10n.addSource),
                 ),
@@ -133,48 +109,6 @@ class _SourcesPageState extends ConsumerState<SourcesPage> {
             child: sources.when(
               data: (items) => ListView(
                 children: [
-                  if (_query.isEmpty ||
-                      l10n.sourceLocal.toLowerCase().contains(_query))
-                    Card(
-                      margin: const EdgeInsets.symmetric(vertical: 4),
-                      child: ListTile(
-                        contentPadding: const EdgeInsets.all(16),
-                        leading: const Icon(Icons.folder_open_outlined),
-                        title: Text(l10n.sourceLocal),
-                        subtitle: Text(l10n.localLibraryBookCount(count)),
-                        onTap: widget.onLocalLibrary,
-                        trailing: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            if (widget.onImportUrl != null)
-                              IconButton(
-                                onPressed: widget.isImporting
-                                    ? null
-                                    : widget.onImportUrl,
-                                tooltip: l10n.urlImportTitle,
-                                icon: const Icon(Icons.link_outlined),
-                              ),
-                            if (widget.onImportFolder != null)
-                              IconButton(
-                                onPressed: widget.isImporting
-                                    ? null
-                                    : widget.onImportFolder,
-                                tooltip: l10n.importFolder,
-                                icon: const Icon(
-                                  Icons.drive_folder_upload_outlined,
-                                ),
-                              ),
-                            IconButton(
-                              onPressed: widget.isImporting
-                                  ? null
-                                  : widget.onImport,
-                              tooltip: l10n.addBooks,
-                              icon: const Icon(Icons.add),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
                   for (final source in items.where(
                     (item) =>
                         item.kind != LibrarySourceKind.local &&
@@ -184,7 +118,6 @@ class _SourcesPageState extends ConsumerState<SourcesPage> {
                   ))
                     _SourceTile(key: ValueKey(source.id), source: source),
                   if (_query.isNotEmpty &&
-                      !l10n.sourceLocal.toLowerCase().contains(_query) &&
                       items.every(
                         (item) => !'${item.name} ${item.kind.name}'
                             .toLowerCase()
@@ -219,16 +152,31 @@ class _SourcesPageState extends ConsumerState<SourcesPage> {
   }
 }
 
-void openSource(BuildContext context, LibrarySource source) =>
-    Navigator.of(context).push(
+Future<void> showSourceManagement(BuildContext context) =>
+    Navigator.of(context, rootNavigator: true).push<void>(
       MaterialPageRoute<void>(
-        builder: (context) => source.kind == LibrarySourceKind.opds
-            ? OpdsCatalogPage(source: source)
-            : source.kind == LibrarySourceKind.audiobookshelf
-            ? AudiobookshelfSourcePage(source: source)
-            : MansouSourcePage(source: source),
+        builder: (context) => Scaffold(
+          appBar: fbooksAppBar(
+            title: Text(AppLocalizations.of(context).sourceManage),
+          ),
+          body: const SourcesPage(),
+        ),
       ),
     );
+
+Future<void> openSource(
+  BuildContext context,
+  LibrarySource source, {
+  bool embedded = false,
+}) => Navigator.of(context).push(
+  MaterialPageRoute<void>(
+    builder: (context) => source.kind == LibrarySourceKind.opds
+        ? OpdsCatalogPage(source: source, embedded: embedded)
+        : source.kind == LibrarySourceKind.audiobookshelf
+        ? AudiobookshelfSourcePage(source: source, embedded: embedded)
+        : MansouSourcePage(source: source),
+  ),
+);
 
 class _SourceTile extends ConsumerStatefulWidget {
   const _SourceTile({super.key, required this.source});
@@ -338,6 +286,8 @@ class _SourceTileState extends ConsumerState<_SourceTile> {
             leading: Icon(
               source.kind == LibrarySourceKind.opds
                   ? Icons.cloud_outlined
+                  : source.kind == LibrarySourceKind.audiobookshelf
+                  ? Icons.headphones
                   : Icons.dns_outlined,
             ),
             title: Text(source.name),
@@ -348,7 +298,7 @@ class _SourceTileState extends ConsumerState<_SourceTile> {
                   ? 'Audiobookshelf'
                   : 'Mansou'} · ${source.endpoint?.host ?? ''}',
             ),
-            onTap: _busy ? null : () => openSource(context, source),
+            onTap: _busy ? null : () => _action('edit'),
             trailing: PopupMenuButton<String>(
               enabled: !_busy,
               tooltip: l10n.sourceManage,

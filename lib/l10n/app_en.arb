@@ -590,7 +590,7 @@
   "sourceBrowseOnly": "Browse only",
   "sourceSearchFailed": "This source could not be loaded. Retry to continue.",
   "sourceNoResults": "No matching publications",
-  "sourceAddHelp": "Add local files, an OPDS catalog, or a Mansou server",
+  "sourceAddHelp": "Add an OPDS catalog, a Mansou server, or an Audiobookshelf server",
   "sourceLocal": "Local files",
   "sourceManage": "Manage source",
   "onlineRead": "Read online",
@@ -946,5 +946,8 @@
   "importImageFolder": "Import image folder",
   "imageFolderDescription": "Copy supported images into a comic book. The source folder is kept unchanged.",
   "collectionMembershipLoadFailed": "Collection membership could not be loaded. Retry before changing it.",
-  "collectionMembershipSaveFailed": "Unable to update this collection. No changes were saved. Retry."
+  "collectionMembershipSaveFailed": "Unable to update this collection. No changes were saved. Retry.",
+  "browseSourceChanged": "The source configuration changed. Open the source again to continue.",
+  "browseNoSources": "Add an OPDS or Audiobookshelf source to browse its library.",
+  "importLocalFiles": "Local files"
 }

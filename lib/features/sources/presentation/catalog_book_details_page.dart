@@ -41,8 +41,7 @@ class CatalogBookTile extends StatelessWidget {
     title: Text(book.title),
     subtitle: Text(book.authors.join(', ')),
     trailing: const Icon(Icons.chevron_right),
-    onTap: () => Navigator.push(
-      context,
+    onTap: () => Navigator.of(context, rootNavigator: true).push(
       MaterialPageRoute<void>(
         builder: (_) => CatalogBookDetailsPage(book: book),
       ),

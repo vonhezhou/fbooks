@@ -1,3 +1,11 @@
+import 'package:fbooks/domain/speech/speech_playback.dart';
+
+import '../support/source_visual_capture.dart';
+
+import 'package:flutter/services.dart';
+
+import 'dart:io';
+
 import 'package:fbooks/domain/audio/media_overlay.dart';
 import 'package:fbooks/domain/audio/audio_playback.dart';
 
@@ -45,6 +53,134 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
+  testWidgets(
+    'five navigation destinations and common import panel across sizes and themes',
+    (tester) async {
+      await tester.runAsync(() async {
+        if (Platform.environment['FBOOKS_VISUAL_FONT'] case final font?) {
+          await (FontLoader('Roboto')..addFont(
+                Future.value(
+                  ByteData.sublistView(await File(font).readAsBytes()),
+                ),
+              ))
+              .load();
+          await loadSourcePreviewFonts();
+        }
+      });
+      for (final brightness in Brightness.values) {
+        for (final width in [390.0, 800.0, 1280.0]) {
+          SharedPreferences.setMockInitialValues({});
+          await _setWindowSize(tester, Size(width, 844));
+          await tester.pumpWidget(
+            ProviderScope(
+              key: ValueKey((width, brightness)),
+              overrides: [
+                memoryWifiTransferOverride,
+                pendingBackupRestoresProvider.overrideWith(
+                  (ref) => Stream.value(0),
+                ),
+                speechPlaybackProvider.overrideWith(
+                  (ref) => Stream.value(const SpeechPlayback()),
+                ),
+                mediaOverlayPlaybackProvider.overrideWith(
+                  (ref) => Stream.value(const MediaOverlayPlayback()),
+                ),
+                audioPlaybackProvider.overrideWith(
+                  (ref) => Stream.value(const AudioPlayback()),
+                ),
+                publicationRepositoryProvider.overrideWithValue(
+                  _EmptyPublicationRepository(),
+                ),
+                bookCollectionRepositoryProvider.overrideWithValue(
+                  _EmptyBookCollectionRepository(),
+                ),
+                librarySourcesProvider.overrideWith(
+                  (ref) async => [
+                    LibrarySource(
+                      id: 'catalog',
+                      name: 'Home catalog',
+                      kind: LibrarySourceKind.opds,
+                      endpoint: Uri.parse('https://books.test/opds'),
+                    ),
+                  ],
+                ),
+                appSettingsRepositoryProvider.overrideWithValue(
+                  _FixedAppSettingsRepository(
+                    AppSettings(
+                      locale: const Locale('en'),
+                      themeMode: brightness == Brightness.dark
+                          ? ThemeMode.dark
+                          : ThemeMode.light,
+                    ),
+                  ),
+                ),
+              ],
+              child: const RepaintBoundary(
+                key: Key('navigation-preview'),
+                child: FbooksApp(),
+              ),
+            ),
+          );
+          await tester.pumpAndSettle();
+          if (width == 390) {
+            final bar = tester.widget<NavigationBar>(
+              find.byType(NavigationBar),
+            );
+            expect(
+              bar.destinations.cast<NavigationDestination>().map(
+                (item) => item.label,
+              ),
+              ['Library', 'Collections', 'Browse', 'Search', 'Settings'],
+            );
+          }
+          await _openAddBooks(tester);
+          for (final label in [
+            'Local files',
+            'Import document folder',
+            'Import image folder',
+            'Import from URL',
+            'Wi-Fi transfer',
+          ]) {
+            expect(find.text(label), findsOneWidget);
+          }
+          await captureSourcePreview(
+            tester,
+            const Key('navigation-preview'),
+            '/tmp/fbooks-add-${width.toInt()}-${brightness.name}.png',
+          );
+          await tester.tap(find.byTooltip('Close'));
+          await tester.pumpAndSettle();
+          final browse = width == 800
+              ? find.byTooltip('Browse')
+              : find.text('Browse');
+          await tester.tap(browse);
+          await tester.pumpAndSettle();
+          await captureSourcePreview(
+            tester,
+            const Key('navigation-preview'),
+            '/tmp/fbooks-shell-browse-${width.toInt()}-${brightness.name}.png',
+          );
+          expect(find.text('Home catalog'), findsOneWidget);
+          final settings = width == 800
+              ? find.byTooltip('Settings')
+              : find.text('Settings');
+          await tester.tap(settings);
+          await tester.pumpAndSettle();
+          await captureSourcePreview(
+            tester,
+            const Key('navigation-preview'),
+            '/tmp/fbooks-settings-${width.toInt()}-${brightness.name}.png',
+          );
+          await tester.tap(find.text('Manage source'));
+          await tester.pumpAndSettle();
+          expect(find.text('Home catalog'), findsOneWidget);
+          expect(find.byTooltip('Add books'), findsNothing);
+          expect(tester.takeException(), isNull);
+          await tester.pumpWidget(const SizedBox());
+        }
+      }
+    },
+  );
   testWidgets('global speech controls have an overlay and open the player', (
     tester,
   ) async {
@@ -133,7 +269,8 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    await tester.tap(find.byTooltip('Import from URL'));
+    await _openAddBooks(tester);
+    await tester.tap(find.text('Import from URL'));
     await tester.pumpAndSettle();
     await tester.enterText(
       find.byType(TextField).last,
@@ -143,10 +280,12 @@ void main() {
     await tester.pumpAndSettle();
     expect(importer.received, [Uri.parse('https://example.org/book.txt')]);
     expect(find.byType(UrlImportDialog), findsNothing);
-    await tester.tap(find.text('Sources').first);
+    await _setWindowSize(tester, const Size(390, 844));
+    await tester.pump(const Duration(seconds: 5));
     await tester.pumpAndSettle();
-    await tester.tap(find.byTooltip('Import from URL'));
-    await tester.pumpAndSettle();
+    await _openAddBooks(tester);
+    await tester.tap(find.text('Import from URL'));
+    await tester.pump(const Duration(milliseconds: 350));
     expect(find.byType(UrlImportDialog), findsOneWidget);
     await tester.tap(find.text('Cancel'));
     await tester.pumpAndSettle();
@@ -337,15 +476,13 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    final folderButton = tester.widget<IconButton>(
-      find.widgetWithIcon(IconButton, Icons.drive_folder_upload_outlined),
-    );
+    final addAction = _addAction(tester);
     final target = tester.widget<PublicationDropTarget>(
       find.byType(PublicationDropTarget),
     );
     target.onDrop([LocalPublicationDrop(location: Uri.file('/tmp/drop.txt'))]);
     target.onDrop([LocalPublicationDrop(location: Uri.file('/tmp/other.txt'))]);
-    folderButton.onPressed!();
+    addAction!();
     await tester.pump();
     expect(drop.calls, 1);
     expect(
@@ -400,21 +537,11 @@ void main() {
           ),
         );
         await tester.pumpAndSettle();
-        await tester.tap(find.byTooltip('Import folder'));
+        await _openAddBooks(tester);
         await tester.pump(const Duration(milliseconds: 350));
         await tester.tap(find.text('Import document folder'));
         await tester.pumpAndSettle();
-        expect(
-          tester
-              .widget<IconButton>(
-                find.widgetWithIcon(
-                  IconButton,
-                  Icons.drive_folder_upload_outlined,
-                ),
-              )
-              .onPressed,
-          isNotNull,
-        );
+        expect(_addAction(tester), isNotNull);
         expect(tester.takeException(), isNull);
       }
       expect(picker.calls, 3);
@@ -424,28 +551,18 @@ void main() {
         location: Uri.file('/selected/index.md'),
         resourceRoot: Uri.directory('/selected'),
       );
-      await tester.tap(find.byTooltip('Import folder'));
+      await _openAddBooks(tester);
       await tester.pump(const Duration(milliseconds: 350));
       await tester.tap(find.text('Import document folder'));
       await tester.pumpAndSettle();
       expect(importer.received.single.single, picker.candidate);
       picker.fail = true;
-      await tester.tap(find.byTooltip('Import folder'));
+      await _openAddBooks(tester);
       await tester.pump(const Duration(milliseconds: 350));
       await tester.tap(find.text('Import document folder'));
       await tester.pumpAndSettle();
       expect(find.textContaining('folder picker unavailable'), findsOneWidget);
-      expect(
-        tester
-            .widget<IconButton>(
-              find.widgetWithIcon(
-                IconButton,
-                Icons.drive_folder_upload_outlined,
-              ),
-            )
-            .onPressed,
-        isNotNull,
-      );
+      expect(_addAction(tester), isNotNull);
       expect(tester.takeException(), isNull);
     },
   );
@@ -487,13 +604,13 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
-      await tester.tap(find.byTooltip('Import folder'));
+      await _openAddBooks(tester);
       await tester.pump(const Duration(milliseconds: 350));
       await tester.tap(find.byTooltip('Close'));
       await tester.pumpAndSettle();
       expect(images.calls, 0);
       expect(importer.received, isEmpty);
-      await tester.tap(find.byTooltip('Import folder'));
+      await _openAddBooks(tester);
       await tester.pump(const Duration(milliseconds: 350));
       await tester.tap(find.text('Import image folder'));
       await tester.pumpAndSettle();
@@ -573,9 +690,9 @@ void main() {
       await tester.testTextInput.receiveAction(TextInputAction.done);
       await tester.pumpAndSettle();
       expect(find.text('Search result'), findsOneWidget);
-      await tester.tap(find.text('Sources'));
+      await tester.tap(find.text('Browse'));
       await tester.pumpAndSettle();
-      expect(find.text('Server'), findsOneWidget);
+      expect(find.text('Server'), findsNothing);
       await tester.tap(find.text('Search'));
       await tester.pumpAndSettle();
       expect(
@@ -723,14 +840,7 @@ void main() {
         await _setWindowSize(tester, Size(width, 800));
         await tester.pumpAndSettle();
         final close = find.byKey(const Key('window-close'));
-        final browse = find.byTooltip('Browse OPDS catalogs');
         expect(close, findsOneWidget);
-        expect(browse, findsOneWidget);
-        expect(tester.getCenter(browse).dy, tester.getCenter(close).dy);
-        expect(
-          tester.getRect(browse).right,
-          lessThan(tester.getRect(close).left),
-        );
         expect(tester.getRect(close).top, 0);
         if (width >= 1200) {
           expect(
@@ -776,10 +886,7 @@ void main() {
         await _setWindowSize(tester, Size(width, 800));
         await tester.pumpAndSettle();
         final close = find.byKey(const Key('window-close'));
-        final browse = find.byTooltip('Browse OPDS catalogs');
         expect(close, findsOneWidget);
-        expect(browse, findsOneWidget);
-        expect(tester.getCenter(browse).dy, tester.getCenter(close).dy);
         expect(tester.getRect(close).left, lessThan(30));
         expect(tester.getRect(close).top, 8);
         expect(
@@ -906,7 +1013,7 @@ void main() {
       expect(find.byType(NavigationRail), findsNothing);
       expect(
         tester.widget<NavigationBar>(find.byType(NavigationBar)).selectedIndex,
-        2,
+        1,
       );
       expect(tester.takeException(), isNull);
     } finally {
@@ -1002,9 +1109,11 @@ void main() {
       final libraryBounds = tester.getRect(
         find.byKey(const Key('library-filter-controls')),
       );
-      await tester.tap(find.text('Sources'));
+      await tester.tap(find.text('Browse'));
       await tester.pumpAndSettle();
-      final pluginBounds = tester.getRect(find.byType(Card).first);
+      final pluginBounds = tester.getRect(
+        find.byKey(const Key('browse-header')),
+      );
       expect(pluginBounds.left, libraryBounds.left);
       expect(pluginBounds.right, libraryBounds.right);
       await tester.tap(find.byKey(const Key('sidebar-brand-toggle')));
@@ -1020,7 +1129,7 @@ void main() {
       expect(collectionHeading.right, libraryBounds.right);
       await tester.tap(find.text('Settings'));
       await tester.pumpAndSettle();
-      final firstCard = find.byType(Card).first;
+      final firstCard = find.byType(Card).at(1);
       expect(tester.getRect(firstCard).left, pluginBounds.left);
       expect(tester.getRect(firstCard).right, pluginBounds.right);
 
@@ -1077,24 +1186,18 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
-      await tester.tap(find.text('书源'));
+      await tester.tap(find.text('设置'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('管理书源'));
       await tester.pumpAndSettle();
       final search = find.byType(TextField);
-      final firstCard = find.byType(Card).first;
+      final firstCard = find.widgetWithText(FilledButton, '添加书源');
       expect(tester.widget<TextField>(search).decoration!.hintText, '搜索书源');
-      expect(tester.getRect(firstCard).left, tester.getRect(search).left);
-      expect(tester.getRect(firstCard).right, tester.getRect(search).right);
-
-      await tester.tap(find.byKey(const Key('sidebar-brand-toggle')));
-      await tester.pumpAndSettle();
-      expect(tester.getRect(firstCard).left, tester.getRect(search).left);
-      expect(tester.getRect(firstCard).right, tester.getRect(search).right);
-
-      for (final width in [1024.0, 390.0]) {
+      expect(firstCard, findsOneWidget);
+      for (final width in [1280.0, 1024.0, 390.0]) {
         await _setWindowSize(tester, Size(width, 820));
         await tester.pumpAndSettle();
-        expect(tester.getRect(firstCard).left, tester.getRect(search).left);
-        expect(tester.getRect(firstCard).right, tester.getRect(search).right);
+        expect(tester.getRect(search).width, greaterThan(250));
         expect(tester.takeException(), isNull);
       }
       await tester.enterText(search, 'OPDS');
@@ -1154,9 +1257,9 @@ void main() {
     await tester.tap(find.byType(BackButton));
     await tester.pumpAndSettle();
 
-    await tester.tap(find.text('Sources').first);
+    await tester.tap(find.text('Browse').first);
     await tester.pumpAndSettle();
-    _expectDarkTheme(tester, find.text('Sources').last);
+    _expectDarkTheme(tester, find.text('Browse').last);
 
     await tester.tap(find.text('Settings').first);
     await tester.pumpAndSettle();
@@ -2013,18 +2116,18 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Sources'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.byTooltip('Add books'));
-    await tester.pumpAndSettle();
-    expect(picker.calls, 1);
+    await _openAddBooks(tester);
     await tester.tap(find.text('Local files'));
     await tester.pumpAndSettle();
+    expect(picker.calls, 1);
     expect(
       find.byKey(const Key('publication-card-local-book')),
       findsOneWidget,
     );
-    expect(find.byKey(const Key('publication-card-remote-book')), findsNothing);
+    expect(
+      find.byKey(const Key('publication-card-remote-book')),
+      findsOneWidget,
+    );
     expect(tester.takeException(), isNull);
   });
 }
@@ -2326,4 +2429,18 @@ class _UrlImporter implements PublicationUrlImporter {
       unsupported: [],
     );
   }
+}
+
+Future<void> _openAddBooks(WidgetTester tester) async {
+  await tester.tap(find.byTooltip('Add books'));
+  await tester.pumpAndSettle();
+}
+
+VoidCallback? _addAction(WidgetTester tester) {
+  final button = find.widgetWithIcon(IconButton, Icons.add);
+  return button.evaluate().isNotEmpty
+      ? tester.widget<IconButton>(button).onPressed
+      : tester
+            .widget<FloatingActionButton>(find.byType(FloatingActionButton))
+            .onPressed;
 }

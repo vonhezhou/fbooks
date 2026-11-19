@@ -11,10 +11,16 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 class OpdsCatalogPage extends ConsumerWidget {
-  const OpdsCatalogPage({super.key, required this.source, this.endpoint});
+  const OpdsCatalogPage({
+    super.key,
+    required this.source,
+    this.endpoint,
+    this.embedded = false,
+  });
 
   final LibrarySource source;
   final Uri? endpoint;
+  final bool embedded;
 
   Uri get _endpoint => endpoint ?? source.endpoint!;
 
@@ -28,6 +34,7 @@ class OpdsCatalogPage extends ConsumerWidget {
     );
     return Scaffold(
       appBar: fbooksAppBar(
+        showWindowControls: !embedded,
         title: Text(source.name),
         actions: [
           if (catalog.asData?.value.search != null)
@@ -38,7 +45,10 @@ class OpdsCatalogPage extends ConsumerWidget {
                 context,
                 MaterialPageRoute<void>(
                   builder: (_) => Scaffold(
-                    appBar: fbooksAppBar(title: Text(source.name)),
+                    appBar: fbooksAppBar(
+                      showWindowControls: !embedded,
+                      title: Text(source.name),
+                    ),
                     body: SearchPage(source: source),
                   ),
                 ),
@@ -53,27 +63,29 @@ class OpdsCatalogPage extends ConsumerWidget {
             ),
             icon: const Icon(Icons.refresh),
           ),
-          PopupMenuButton<_CatalogAction>(
-            tooltip: l10n.opdsCatalogActions,
-            onSelected: (action) => switch (action) {
-              _CatalogAction.edit => _editCatalog(context, ref, source),
-              _CatalogAction.remove => _removeCatalog(context, ref, source),
-            },
-            itemBuilder: (context) => [
-              PopupMenuItem(
-                value: _CatalogAction.edit,
-                child: Text(l10n.editCatalog),
-              ),
-              PopupMenuItem(
-                value: _CatalogAction.remove,
-                child: Text(l10n.removeCatalog),
-              ),
-            ],
-          ),
+          if (!embedded)
+            PopupMenuButton<_CatalogAction>(
+              tooltip: l10n.opdsCatalogActions,
+              onSelected: (action) => switch (action) {
+                _CatalogAction.edit => _editCatalog(context, ref, source),
+                _CatalogAction.remove => _removeCatalog(context, ref, source),
+              },
+              itemBuilder: (context) => [
+                PopupMenuItem(
+                  value: _CatalogAction.edit,
+                  child: Text(l10n.editCatalog),
+                ),
+                PopupMenuItem(
+                  value: _CatalogAction.remove,
+                  child: Text(l10n.removeCatalog),
+                ),
+              ],
+            ),
         ],
       ),
       body: catalog.when(
         data: (value) => ListView(
+          key: PageStorageKey((source.id, _endpoint)),
           children: [
             if (value.navigation.isNotEmpty) ...[
               ListTile(title: Text(l10n.browse)),
@@ -87,6 +99,7 @@ class OpdsCatalogPage extends ConsumerWidget {
                         builder: (context) => OpdsCatalogPage(
                           source: source,
                           endpoint: link.href,
+                          embedded: embedded,
                         ),
                       ),
                     );
@@ -102,8 +115,11 @@ class OpdsCatalogPage extends ConsumerWidget {
                 onPressed: () => Navigator.push(
                   context,
                   MaterialPageRoute<void>(
-                    builder: (_) =>
-                        OpdsCatalogPage(source: source, endpoint: value.next),
+                    builder: (_) => OpdsCatalogPage(
+                      source: source,
+                      endpoint: value.next,
+                      embedded: embedded,
+                    ),
                   ),
                 ),
                 child: Text(l10n.searchMore),

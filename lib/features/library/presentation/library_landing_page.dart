@@ -9,15 +9,13 @@ import 'package:fbooks/app/providers.dart';
 import 'package:fbooks/application/library/local_publication_importer.dart';
 import 'package:fbooks/app/page_layout.dart';
 import 'package:fbooks/app/window/window_caption.dart';
-import 'package:fbooks/features/opds/presentation/opds_source_actions.dart';
 import 'package:fbooks/domain/collection/book_collection.dart';
 import 'package:fbooks/domain/library/library_source.dart';
 import 'package:fbooks/domain/publication/publication.dart';
 import 'package:fbooks/domain/publication/publication_id.dart';
 import 'package:fbooks/features/collections/presentation/collections_page.dart';
 import 'package:fbooks/features/collections/presentation/collection_membership_manager.dart';
-import 'package:fbooks/features/opds/presentation/opds_catalog_page.dart';
-import 'package:fbooks/features/sources/presentation/sources_page.dart';
+import 'package:fbooks/features/sources/presentation/browse_page.dart';
 import 'package:fbooks/features/search/presentation/search_page.dart';
 import 'package:fbooks/features/settings/presentation/settings_page.dart';
 import 'package:fbooks/l10n/app_localizations.dart';
@@ -26,7 +24,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:window_manager/window_manager.dart';
 
-enum _AppSection { library, search, collections, sources, settings }
+enum _AppSection { library, collections, browse, search, settings }
 
 class LibraryLandingPage extends ConsumerStatefulWidget {
   const LibraryLandingPage({super.key});
@@ -145,11 +143,7 @@ class _LibraryLandingPageState extends ConsumerState<LibraryLandingPage> {
         MediaQuery.sizeOf(context).width >= 1200
             ? _DesktopLibraryPage(
                 body: libraryBody,
-                onConnectOpds: _connectOpdsCatalog,
-                onBrowseOpds: _showOpdsCatalogs,
-                onImport: _isImporting ? null : _importLocalPublications,
-                onImportUrl: _isImporting ? null : _importUrl,
-                onImportFolder: _isImporting ? null : _chooseFolderImport,
+                onImport: _isImporting ? null : _showAddBooks,
               )
             : libraryBody,
       _AppSection.search => const SearchPage(),
@@ -161,19 +155,7 @@ class _LibraryLandingPageState extends ConsumerState<LibraryLandingPage> {
                 collection: _selectedCollection!,
                 showAppBar: false,
               ),
-      _AppSection.sources => SourcesPage(
-        isImporting: _isImporting,
-        onImport: _importLocalPublications,
-        onImportFolder: _chooseFolderImport,
-        onImportUrl: _importUrl,
-        onLocalLibrary: () => setState(() {
-          _section = _AppSection.library;
-          _sourceFilter = PublicationSourceFilter.local;
-          _sourceId = null;
-          _formatFilter = PublicationFormatFilter.all;
-          _query = '';
-        }),
-      ),
+      _AppSection.browse => BrowsePage(active: _section == _AppSection.browse),
       _AppSection.settings => const SettingsPage(),
     };
     final body = IndexedStack(
@@ -254,16 +236,16 @@ class _LibraryLandingPageState extends ConsumerState<LibraryLandingPage> {
                         label: AppLocalizations.of(context).library,
                       ),
                       NavigationDestination(
-                        icon: Icon(Icons.search),
-                        label: AppLocalizations.of(context).searchTitle,
-                      ),
-                      NavigationDestination(
                         icon: Icon(Icons.format_list_bulleted_rounded),
                         label: AppLocalizations.of(context).collections,
                       ),
                       NavigationDestination(
-                        icon: Icon(Icons.source_outlined),
-                        label: AppLocalizations.of(context).sourcesTitle,
+                        icon: Icon(Icons.explore_outlined),
+                        label: AppLocalizations.of(context).browse,
+                      ),
+                      NavigationDestination(
+                        icon: Icon(Icons.search),
+                        label: AppLocalizations.of(context).searchTitle,
                       ),
                       NavigationDestination(
                         icon: Icon(Icons.settings_outlined),
@@ -394,7 +376,7 @@ class _LibraryLandingPageState extends ConsumerState<LibraryLandingPage> {
   Widget _addBooksButton() => FloatingActionButton(
     tooltip: AppLocalizations.of(context).addBooks,
     shape: const CircleBorder(),
-    onPressed: _isImporting ? null : _importLocalPublications,
+    onPressed: _isImporting ? null : _showAddBooks,
     child: _isImporting
         ? SizedBox.square(
             dimension: 20,
@@ -407,74 +389,64 @@ class _LibraryLandingPageState extends ConsumerState<LibraryLandingPage> {
   );
 
   List<Widget> _compactActions(BuildContext context) => [
-    const WifiTransferButton(),
-    IconButton(
-      tooltip: AppLocalizations.of(context).urlImportTitle,
-      onPressed: _isImporting ? null : _importUrl,
-      icon: const Icon(Icons.link_outlined),
-    ),
-    IconButton(
-      tooltip: AppLocalizations.of(context).importFolder,
-      onPressed: _isImporting ? null : _chooseFolderImport,
-      icon: const Icon(Icons.drive_folder_upload_outlined),
-    ),
-    IconButton(
-      tooltip: AppLocalizations.of(context).connectOpdsCatalog,
-      onPressed: _connectOpdsCatalog,
-      icon: const Icon(Icons.add_to_queue_outlined),
-    ),
-    IconButton(
-      tooltip: AppLocalizations.of(context).browseOpdsCatalogs,
-      onPressed: _showOpdsCatalogs,
-      icon: const Icon(Icons.cloud_outlined),
-    ),
+    const WifiTransferButton(onlyWhenRunning: true),
   ];
+
+  Future<void> _showAddBooks() async {
+    if (_isImporting) return;
+    final l10n = AppLocalizations.of(context);
+    final action = await showDialog<String>(
+      context: context,
+      builder: (context) => FbooksDialog(
+        title: Text(l10n.addBooks),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            for (final (value, icon, label) in [
+              ('files', Icons.upload_file_outlined, l10n.importLocalFiles),
+              (
+                'documents',
+                Icons.folder_open_outlined,
+                l10n.importDocumentFolder,
+              ),
+              ('images', Icons.photo_library_outlined, l10n.importImageFolder),
+              ('url', Icons.link_outlined, l10n.urlImportTitle),
+              ('wifi', Icons.wifi, l10n.wifiTransferTitle),
+            ])
+              ListTile(
+                leading: Icon(icon),
+                title: Text(label),
+                onTap: () => Navigator.pop(context, value),
+              ),
+          ],
+        ),
+      ),
+    );
+    if (!mounted) return;
+    switch (action) {
+      case 'files':
+        await _importLocalPublications();
+      case 'documents':
+        await _importLocalPublications(documentFolder: true);
+      case 'images':
+        await _importLocalPublications(imageFolder: true);
+      case 'url':
+        await _importUrl();
+      case 'wifi':
+        await showDialog<void>(
+          context: context,
+          builder: (_) => const WifiTransferDialog(),
+        );
+    }
+  }
 
   String _sectionLabel(BuildContext context) => switch (_section) {
     _AppSection.library => AppLocalizations.of(context).appTitle,
     _AppSection.search => AppLocalizations.of(context).searchTitle,
     _AppSection.collections => AppLocalizations.of(context).collections,
-    _AppSection.sources => AppLocalizations.of(context).sourcesTitle,
+    _AppSection.browse => AppLocalizations.of(context).browse,
     _AppSection.settings => AppLocalizations.of(context).settings,
   };
-
-  Future<void> _chooseFolderImport() async {
-    if (_isImporting) return;
-    setState(() => _isImporting = true);
-    final l10n = AppLocalizations.of(context);
-    bool? images;
-    try {
-      images = await showDialog<bool>(
-        context: context,
-        builder: (context) => FbooksDialog(
-          title: Text(l10n.importFolder),
-          content: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              ListTile(
-                leading: const Icon(Icons.description_outlined),
-                title: Text(l10n.importDocumentFolder),
-                onTap: () => Navigator.pop(context, false),
-              ),
-              ListTile(
-                leading: const Icon(Icons.photo_library_outlined),
-                title: Text(l10n.importImageFolder),
-                subtitle: Text(l10n.imageFolderDescription),
-                onTap: () => Navigator.pop(context, true),
-              ),
-            ],
-          ),
-        ),
-      );
-    } finally {
-      if (mounted) setState(() => _isImporting = false);
-    }
-    if (images == null || !mounted) return;
-    await _importLocalPublications(
-      documentFolder: !images,
-      imageFolder: images,
-    );
-  }
 
   Future<void> _importLocalPublications({
     bool documentFolder = false,
@@ -548,61 +520,6 @@ class _LibraryLandingPageState extends ConsumerState<LibraryLandingPage> {
         setState(() => _isImporting = false);
       }
     }
-  }
-
-  Future<void> _connectOpdsCatalog() async {
-    final source = await showOpdsSourceEditor(context);
-    if (source == null || !mounted) return;
-    await Navigator.of(context).push(
-      MaterialPageRoute<void>(
-        builder: (context) => OpdsCatalogPage(source: source),
-      ),
-    );
-  }
-
-  Future<void> _showOpdsCatalogs() async {
-    final sources = await ref
-        .read(librarySourceRepositoryProvider)
-        .listSources();
-    final opdsSources = sources
-        .where((source) => source.kind == LibrarySourceKind.opds)
-        .toList();
-    if (!mounted) {
-      return;
-    }
-    if (opdsSources.isEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(AppLocalizations.of(context).noOpdsCatalogs)),
-      );
-      return;
-    }
-
-    final selectedSource = await showDialog<LibrarySource>(
-      context: context,
-      builder: (context) => FbooksDialog(
-        title: Text(AppLocalizations.of(context).opdsCatalogs),
-        content: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            for (final source in opdsSources)
-              ListTile(
-                leading: const Icon(Icons.cloud_outlined),
-                title: Text(source.name),
-                subtitle: Text(source.endpoint.toString()),
-                onTap: () => Navigator.of(context).pop(source),
-              ),
-          ],
-        ),
-      ),
-    );
-    if (selectedSource == null || !mounted) {
-      return;
-    }
-    await Navigator.of(context).push(
-      MaterialPageRoute<void>(
-        builder: (context) => OpdsCatalogPage(source: selectedSource),
-      ),
-    );
   }
 }
 
@@ -680,13 +597,6 @@ class _DesktopSidebar extends ConsumerWidget {
                       selected: section == _AppSection.library,
                       onTap: () => onSelected(_AppSection.library),
                     ),
-                    _SidebarItem(
-                      iconOnly: collapsed,
-                      icon: Icons.search,
-                      label: AppLocalizations.of(context).searchTitle,
-                      selected: section == _AppSection.search,
-                      onTap: () => onSelected(_AppSection.search),
-                    ),
                     if (collapsed)
                       _SidebarItem(
                         key: const Key('collapsed-collections-entry'),
@@ -716,10 +626,17 @@ class _DesktopSidebar extends ConsumerWidget {
                   children: [
                     _SidebarItem(
                       iconOnly: collapsed,
-                      icon: Icons.source_outlined,
-                      label: AppLocalizations.of(context).sourcesTitle,
-                      selected: section == _AppSection.sources,
-                      onTap: () => onSelected(_AppSection.sources),
+                      icon: Icons.explore_outlined,
+                      label: AppLocalizations.of(context).browse,
+                      selected: section == _AppSection.browse,
+                      onTap: () => onSelected(_AppSection.browse),
+                    ),
+                    _SidebarItem(
+                      iconOnly: collapsed,
+                      icon: Icons.search,
+                      label: AppLocalizations.of(context).searchTitle,
+                      selected: section == _AppSection.search,
+                      onTap: () => onSelected(_AppSection.search),
                     ),
                     _SidebarItem(
                       iconOnly: collapsed,
@@ -1008,19 +925,9 @@ class _SidebarItem extends StatelessWidget {
 }
 
 class _DesktopHeader extends StatelessWidget {
-  const _DesktopHeader({
-    required this.onConnectOpds,
-    required this.onBrowseOpds,
-    required this.onImport,
-    required this.onImportFolder,
-    required this.onImportUrl,
-  });
+  const _DesktopHeader({required this.onImport});
 
-  final VoidCallback onConnectOpds;
-  final VoidCallback onBrowseOpds;
   final VoidCallback? onImport;
-  final VoidCallback? onImportFolder;
-  final VoidCallback? onImportUrl;
 
   @override
   Widget build(BuildContext context) {
@@ -1042,33 +949,11 @@ class _DesktopHeader extends StatelessWidget {
                 ? DragToMoveArea(child: title)
                 : title,
           ),
-          const WifiTransferButton(),
-          IconButton(
-            tooltip: AppLocalizations.of(context).urlImportTitle,
-            onPressed: onImportUrl,
-            icon: const Icon(Icons.link_outlined),
-          ),
+          const WifiTransferButton(onlyWhenRunning: true),
           IconButton(
             tooltip: AppLocalizations.of(context).addBooks,
             onPressed: onImport,
             icon: const Icon(Icons.add),
-          ),
-          IconButton(
-            tooltip: AppLocalizations.of(context).importFolder,
-            onPressed: onImportFolder,
-            icon: const Icon(Icons.drive_folder_upload_outlined),
-          ),
-          IconButton(
-            tooltip: AppLocalizations.of(context).browseOpdsCatalogs,
-            onPressed: onBrowseOpds,
-            icon: const Icon(Icons.cloud_outlined),
-            visualDensity: VisualDensity.compact,
-          ),
-          IconButton(
-            tooltip: AppLocalizations.of(context).connectOpdsCatalog,
-            onPressed: onConnectOpds,
-            icon: const Icon(Icons.add_to_queue_outlined),
-            visualDensity: VisualDensity.compact,
           ),
           if (isDesktopTargetPlatform && !usesMacOSWindowControls)
             const DesktopWindowControls(),
@@ -1079,21 +964,10 @@ class _DesktopHeader extends StatelessWidget {
 }
 
 class _DesktopLibraryPage extends StatelessWidget {
-  const _DesktopLibraryPage({
-    required this.body,
-    required this.onConnectOpds,
-    required this.onBrowseOpds,
-    required this.onImport,
-    required this.onImportFolder,
-    required this.onImportUrl,
-  });
+  const _DesktopLibraryPage({required this.body, required this.onImport});
 
   final Widget body;
-  final VoidCallback onConnectOpds;
-  final VoidCallback onBrowseOpds;
   final VoidCallback? onImport;
-  final VoidCallback? onImportFolder;
-  final VoidCallback? onImportUrl;
 
   @override
   Widget build(BuildContext context) => _DesktopLibraryLayout(
@@ -1106,13 +980,7 @@ class _DesktopLibraryPage extends StatelessWidget {
             isDesktopTargetPlatform ? 0 : pageHorizontalPadding(context),
             16,
           ),
-          child: _DesktopHeader(
-            onConnectOpds: onConnectOpds,
-            onBrowseOpds: onBrowseOpds,
-            onImport: onImport,
-            onImportFolder: onImportFolder,
-            onImportUrl: onImportUrl,
-          ),
+          child: _DesktopHeader(onImport: onImport),
         ),
         Expanded(child: body),
       ],

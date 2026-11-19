@@ -1224,7 +1224,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get sourceNoResults => '没有找到相关作品';
 
   @override
-  String get sourceAddHelp => '添加本地文件、OPDS 目录或 Mansou 服务器';
+  String get sourceAddHelp => '添加 OPDS 目录、Mansou 或 Audiobookshelf 服务器';
 
   @override
   String get sourceLocal => '本机文件';
@@ -2100,4 +2100,13 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get collectionMembershipSaveFailed => '书单更新失败，本次修改未保存。请重试。';
+
+  @override
+  String get browseSourceChanged => '书源配置已变更，请重新打开书源继续浏览。';
+
+  @override
+  String get browseNoSources => '添加 OPDS 或 Audiobookshelf 书源，即可浏览目录。';
+
+  @override
+  String get importLocalFiles => '本地文件';
 }
