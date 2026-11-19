@@ -130,6 +130,46 @@ void main() {
     expect(await reader.read(await write()), isEmpty);
   });
 
+  test('真实碎片化 MP4 保留 Nero 目录，缺少独立目录时不猜测 fragment 时间', () async {
+    bytes = await File('test/fixtures/audio/chapters-fragmented.m4b')
+        .readAsBytes();
+    expect(tag('moof'), greaterThan(0));
+    final file = await write('fragmented.m4b');
+    final chapters = await reader.read(file);
+    expect(chapters.map((chapter) => chapter.title), [
+      '开篇',
+      'Chapter two',
+      '尾声',
+    ]);
+    expect(chapters.map((chapter) => chapter.start.inMilliseconds), [
+      0,
+      3000,
+      7000,
+    ]);
+    expect(await File.fromUri(file).readAsBytes(), bytes);
+    hide('chpl');
+    expect(
+      await reader.read(await write('fragmented-without-nero.m4b')),
+      isEmpty,
+    );
+  });
+
+  test('有效多段章节编辑列表安全返回空目录，不影响后续普通文件读取', () async {
+    bytes = await File('test/fixtures/audio/chapters-complex-edits.m4b')
+        .readAsBytes();
+    final file = await write('complex-edits.m4b');
+    final edit = tag('elst', last: true);
+    final data = ByteData.sublistView(bytes);
+    expect(data.getUint32(edit + 8), 2);
+    // Empty edit duration uses the movie timescale, not a fixed millisecond unit.
+    expect(data.getUint32(edit + 12), data.getUint32(tag('mvhd') + 16));
+    expect(data.getInt32(edit + 16), -1);
+    expect(await reader.read(file), isEmpty);
+    expect(await File.fromUri(file).readAsBytes(), bytes);
+    bytes = await File('test/fixtures/audio/chapters.m4b').readAsBytes();
+    expect(await reader.read(await write('ordinary.m4b')), hasLength(3));
+  });
+
   test('文件读取失败可使用同一 reader 重试', () async {
     final file = Uri.file('${root.path}/book.m4b');
     await expectLater(reader.read(file), throwsA(isA<FileSystemException>()));
