@@ -288,7 +288,7 @@ class _SourceTileState extends ConsumerState<_SourceTile> {
     final l10n = AppLocalizations.of(context);
     final source = widget.source;
     return Card(
-      margin: const EdgeInsets.symmetric(vertical: 4),
+      margin: const EdgeInsets.symmetric(vertical: 8),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
