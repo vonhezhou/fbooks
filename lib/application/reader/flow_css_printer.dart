@@ -3,7 +3,6 @@ import 'package:fbooks/application/reader/flow_css_counter_rule.dart';
 import 'package:fbooks/application/reader/flow_css_identifier.dart';
 import 'package:fbooks/application/reader/flow_css_image_value.dart';
 import 'package:fbooks/application/reader/flow_css_selector_support.dart';
-import 'package:fbooks/application/reader/flow_css_nth_selector.dart';
 import 'package:fbooks/application/reader/flow_css_selector_source.dart';
 import 'package:fbooks/application/reader/flow_css_string.dart';
 
@@ -12,18 +11,7 @@ class FlowCssPrinter extends css.CssPrinter {
   @override
   void visitSelector(css.Selector node) {
     final original = flowCssSelectorSource(node);
-    if (original != null &&
-        (original != node.span?.text ||
-            original.contains('/*') ||
-            node.simpleSelectorSequences.any(
-              (sequence) =>
-                  flowCssStructuralPseudo(
-                    sequence.simpleSelector,
-                    selector: node,
-                  ) ||
-                  flowCssNthFunction(sequence.simpleSelector) ||
-                  sequence.simpleSelector is css.AttributeSelector,
-            ))) {
+    if (original != null) {
       // 未支持的形状保留源码，不能让原生打印器把注释误写成后代关系。
       emit(flowCssSelectorText(node) ?? original);
     } else {

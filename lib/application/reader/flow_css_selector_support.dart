@@ -83,7 +83,41 @@ String? _gap(String source) {
   return result.toString();
 }
 
-/// 仅重建简单选择器之间的注释间隙，不合并词法单元或改写属性值。
+bool _uncommentedShape(css.Selector selector) {
+  var started = false;
+  final sequences = selector.simpleSelectorSequences;
+  if (sequences.isEmpty || !sequences.first.isCombinatorNone) return false;
+  final span = selector.span;
+  final source = flowCssSelectorSource(selector);
+  if (span == null || source == null) return false;
+  final whitespace = RegExp(r'^[ \t\r\n\f]*$');
+  final combinator = RegExp(r'^[ \t\r\n\f]*[>+~][ \t\r\n\f]*$');
+  var previous = 0;
+  for (final sequence in sequences) {
+    final simple = sequence.simpleSelector;
+    final part = simple.span;
+    if (part == null) return false;
+    final start = part.start.offset - span.start.offset;
+    final end = part.end.offset - span.start.offset;
+    if (start < previous || end < start || end > source.length) return false;
+    final gap = source.substring(previous, start);
+    if (!started) {
+      if (!whitespace.hasMatch(gap)) return false;
+    } else if (gap.isNotEmpty) {
+      if (!whitespace.hasMatch(gap) && !combinator.hasMatch(gap)) return false;
+      started = false;
+    }
+    if (started &&
+        (simple is css.ElementSelector || simple is css.NamespaceSelector)) {
+      return false;
+    }
+    started = true;
+    previous = end;
+  }
+  return whitespace.hasMatch(source.substring(previous));
+}
+
+/// 校验复合选择器结构并重建注释间隙，不合并词法单元或改写属性值。
 String? flowCssSelectorText(css.Selector selector) {
   final span = selector.span;
   if (span == null) return null;
@@ -95,9 +129,10 @@ String? flowCssSelectorText(css.Selector selector) {
           selector: selector,
         ),
       )) {
-    return selector.simpleSelectorSequences.every(
-          (sequence) => _partAllowed(sequence.simpleSelector, selector),
-        )
+    return _uncommentedShape(selector) &&
+            selector.simpleSelectorSequences.every(
+              (sequence) => _partAllowed(sequence.simpleSelector, selector),
+            )
         ? source
         : null;
   }

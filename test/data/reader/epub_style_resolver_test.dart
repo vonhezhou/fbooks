@@ -10,6 +10,36 @@ import '../../support/minimal_font_fixture.dart';
 
 void main() {
   test(
+    'invalid compound shapes stay inactive through cleanup and printing',
+    () async {
+      final document = html.parse('''<style>
+      @supports selector([data-x]p) {p{background-image:url(reversed.png)}}
+      @supports selector(p.foo*) {p{background-image:url(wildcard.png)}}
+      @supports selector(p[data-x]) {p[data-x]{font-weight:bold;background-image:url(real.png)}}
+      > p{font-weight:normal}
+      p.foo*{font-style:italic}
+    </style><p class="foo" data-x="yes">Body</p>''');
+      final reads = <String>[];
+      await EpubStyleResolver(
+        readCss: (_) async => null,
+        readResource: (path) async {
+          reads.add(path);
+          return (bytes: Uint8List.fromList([1]), mimeType: 'image/png');
+        },
+      ).resolve(document, 'OPS/body.xhtml');
+      expect(reads, ['OPS/real.png']);
+      expect(
+        resolveFlowCss(
+          document,
+          properties: {'font-weight', 'font-style'},
+        )[document.querySelector('p')],
+        {'font-weight': 'bold'},
+      );
+      expect(document.body!.text, 'Body');
+    },
+  );
+
+  test(
     'attribute case flags survive resources without treating values as probes',
     () async {
       final document = html.parse(
