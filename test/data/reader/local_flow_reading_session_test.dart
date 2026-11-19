@@ -3,6 +3,7 @@ import 'package:fbooks/domain/reading/flow_document.dart';
 import 'package:fbooks/domain/reading/flow_text_decoration_line.dart';
 import 'package:fbooks/domain/reading/flow_box_insets.dart';
 import 'package:fbooks/application/reader/flow_reading_session.dart';
+import 'package:fbooks/application/reader/flow_table_grid.dart';
 
 import 'dart:convert';
 import 'dart:io';
@@ -264,6 +265,10 @@ void main() {
       expect(table.rowLayout.single.sourceIndex, 0);
       expect(table.rowLayout.single.cells.first.columnSpan, 2);
       expect(table.rowLayout.single.cells.first.rowSpan, 0);
+      final grid = buildFlowTableGrid(table)!;
+      expect(grid.columns, 3);
+      expect(grid.cells.first.rowSpan, 1);
+      expect(grid.cells.last.column, 2);
       expect(first.padding!.leftToRight.right.unit, FlowLengthUnit.em);
       expect(first.padding!.leftToRight.right.value, 2);
       expect(first.padding!.rightToLeft.left.unit, FlowLengthUnit.percent);

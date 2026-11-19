@@ -9,6 +9,7 @@ import 'package:fbooks/features/reader/presentation/flow_block_margin_view.dart'
 import 'package:fbooks/features/reader/presentation/flow_text_decoration.dart';
 import 'package:fbooks/features/reader/presentation/flow_paragraph_selection.dart';
 import 'package:fbooks/features/reader/presentation/flow_table_layout.dart';
+import 'package:fbooks/application/reader/flow_table_grid.dart';
 import 'package:fbooks/features/reader/presentation/flow_table_selection.dart';
 import 'package:fbooks/domain/reading/flow_reading_direction.dart';
 import 'package:fbooks/domain/reading/flow_text_decoration_line.dart';
@@ -2575,13 +2576,15 @@ class _InlineEpubTable extends StatelessWidget {
       if (columnCount == 0) return const SizedBox.shrink();
       final rtl = table.rightToLeft ?? preferences.rightToLeft;
       final direction = rtl ? TextDirection.rtl : TextDirection.ltr;
+      final grid = buildFlowTableGrid(table);
       return Directionality(
         textDirection: direction,
         child: SingleChildScrollView(
           scrollDirection: Axis.horizontal,
           child: FlowTableSelection(
             child: FlowTableLayout(
-              columns: columnCount,
+              columns: grid?.columns ?? columnCount,
+              grid: grid,
               textDirection: direction,
               horizontalSpacing:
                   table.spacing?.horizontal.resolve(
@@ -2598,9 +2601,13 @@ class _InlineEpubTable extends StatelessWidget {
                   ) ??
                   0,
               children: [
-                for (var row = 0; row < table.rows.length; row++)
-                  for (var column = 0; column < columnCount; column++)
-                    _styledCell(context, row, column, rtl),
+                if (grid != null)
+                  for (final cell in grid.cells)
+                    _styledCell(context, cell.sourceRow, cell.sourceColumn, rtl)
+                else
+                  for (var row = 0; row < table.rows.length; row++)
+                    for (var column = 0; column < columnCount; column++)
+                      _styledCell(context, row, column, rtl),
               ],
             ),
           ),
