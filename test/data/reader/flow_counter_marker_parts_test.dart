@@ -25,6 +25,52 @@ List<String> _labels(List<FlowListMarkerPart> parts) => parts
 
 void main() {
   test(
+    'image affixes and padding project in order and share the parse cache',
+    () {
+      final reads = <String>[];
+      final parsed = parseFlowHtml(
+        '<style>@counter-style N {system:numeric;symbols:"0" "1";prefix:url(p.png);negative:url(n.png);pad:3 url(d.png);suffix:url(s.png);}</style><ol start="-1" style="list-style-type:N"><li>Alpha</li><li value="-2">Beta</li></ol>',
+        listMarkerMode: FlowListMarkerMode.decoration,
+        resolveImage: (path) {
+          reads.add(path);
+          return base64Decode(_png);
+        },
+      );
+      expect(reads, ['p.png', 'n.png', 'd.png', 's.png']);
+      expect(_labels(parsed.blocks.first.markerParts!), [
+        '<image>',
+        '<image>',
+        '<image>',
+        '1',
+        '<image>',
+      ]);
+      expect(_labels(parsed.blocks.last.markerParts!), [
+        '<image>',
+        '<image>',
+        '10',
+        '<image>',
+      ]);
+      expect(parsed.blocks.map((b) => b.marker), ['-1. ', '-2. ']);
+      expect(parsed.text, 'Alpha\nBeta');
+    },
+  );
+
+  test('unused negative and zero padding do not decode during projection', () {
+    var reads = 0;
+    final parsed = parseFlowHtml(
+      '<style>@counter-style N {system:cyclic;symbols:"B";negative:url(n.png);pad:0 url(d.png);suffix:"";}</style><ol start="-1" style="list-style-type:N"><li>Alpha</li></ol>',
+      listMarkerMode: FlowListMarkerMode.decoration,
+      resolveImage: (_) {
+        reads++;
+        return base64Decode(_png);
+      },
+    );
+    expect(reads, 0);
+    expect(parsed.blocks.single.markerParts, isNull);
+    expect(parsed.blocks.single.marker, 'B');
+  });
+
+  test(
     'mixed counters project only local bytes and keep old canonical ranges',
     () {
       final bytes = base64Decode(_png);

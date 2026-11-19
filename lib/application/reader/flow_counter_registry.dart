@@ -61,7 +61,13 @@ class FlowCounterRegistry {
   String marker(int value, String name) {
     final style = _styles[_canonical(name)];
     if (style == null) return '${formatFlowListMarker(value, name)} ';
-    return '${style.prefix}${_representation(value, _canonical(name), {})}${style.suffix}';
+    final prefix = style is FlowCounterSymbolStyle
+        ? style.prefixValue?.plainText ?? style.prefix
+        : style.prefix;
+    final suffix = style is FlowCounterSymbolStyle
+        ? style.suffixValue?.plainText ?? style.suffix
+        : style.suffix;
+    return '$prefix${_representation(value, _canonical(name), {})}$suffix';
   }
 
   FlowCounterSymbols symbolMarker(int value, String name) {
@@ -70,9 +76,15 @@ class FlowCounterRegistry {
       return FlowCounterSymbols.text('${formatFlowListMarker(value, name)} ');
     }
     return FlowCounterSymbols([
-      FlowCounterTextSymbol(style.prefix),
+      ...(style is FlowCounterSymbolStyle
+              ? style.prefixSymbols
+              : FlowCounterSymbols.text(style.prefix))
+          .symbols,
       ..._symbolRepresentation(value, _canonical(name), {}).symbols,
-      FlowCounterTextSymbol(style.suffix),
+      ...(style is FlowCounterSymbolStyle
+              ? style.suffixSymbols
+              : FlowCounterSymbols.text(style.suffix))
+          .symbols,
     ]);
   }
 
@@ -125,7 +137,8 @@ Set<css.Declaration>? flowCssCounterImageDeclarations(
 
 _CounterDefinition? _definition(FlowCssCounterStyleRule rule) {
   final name = _canonical(rule.name).toLowerCase();
-  if (_reserved.contains(name) || flowCounterStyleGlobalKeywords.contains(name)) {
+  if (_reserved.contains(name) ||
+      flowCounterStyleGlobalKeywords.contains(name)) {
     return null;
   }
   final definition = _parse(rule);
@@ -172,7 +185,8 @@ FlowCounterStyle _inherit(
 ) {
   final child = definition.style;
   final fields = definition.fields;
-  return base.copyWith(
+  final typedChild = FlowCounterSymbolStyle.fromStyle(child);
+  return FlowCounterSymbolStyle.fromStyle(base).copyWith(
     negativePrefix: fields.contains('negative') ? child.negativePrefix : null,
     negativeSuffix: fields.contains('negative') ? child.negativeSuffix : null,
     prefix: fields.contains('prefix') ? child.prefix : null,
@@ -181,6 +195,15 @@ FlowCounterStyle _inherit(
     ranges: fields.contains('range') ? child.ranges : null,
     padWidth: fields.contains('pad') ? child.padWidth : null,
     padSymbol: fields.contains('pad') ? child.padSymbol : null,
+    prefixValue: fields.contains('prefix') ? typedChild.prefixValue : null,
+    suffixValue: fields.contains('suffix') ? typedChild.suffixValue : null,
+    negativePrefixValue: fields.contains('negative')
+        ? typedChild.negativePrefixValue
+        : null,
+    negativeSuffixValue: fields.contains('negative')
+        ? typedChild.negativeSuffixValue
+        : null,
+    padValue: fields.contains('pad') ? typedChild.padValue : null,
   );
 }
 
@@ -262,12 +285,17 @@ _CounterDefinition _parse(FlowCssCounterStyleRule rule) {
   var ranges = <(int?, int?)>[];
   var padWidth = 0;
   var padSymbol = '';
+  FlowCounterSymbols? prefixValue,
+      suffixValue,
+      negativePrefixValue,
+      negativeSuffixValue,
+      padValue;
   for (final declaration
       in rule.declarationGroup.declarations.whereType<css.Declaration>()) {
     if (declaration.important) continue;
     final tokens = _tokens(declaration.expression);
     if (tokens == null || tokens.isEmpty) continue;
-    final strings = tokens.map(_symbol).toList();
+    final symbolValues = tokens.map(_symbolValue).toList();
     switch (declaration.property.toLowerCase()) {
       case 'system':
         if (tokens.first is! _Ident) continue;
@@ -292,9 +320,8 @@ _CounterDefinition _parse(FlowCssCounterStyleRule rule) {
           first = tokens.length == 2 ? tokens[1] as int : 1;
         }
       case 'symbols':
-        final values = tokens.map(_symbolValue).toList();
-        if (values.every((value) => value != null)) {
-          symbols = values.cast<FlowCounterSymbols>();
+        if (symbolValues.every((value) => value != null)) {
+          symbols = symbolValues.cast<FlowCounterSymbols>();
           fields.add('symbols');
           imageDeclarations['symbols'] =
               symbols.any((value) => value.plainText == null)
@@ -331,19 +358,40 @@ _CounterDefinition _parse(FlowCssCounterStyleRule rule) {
               : null;
         }
       case 'negative':
-        if (tokens.length <= 2 && strings.every((value) => value != null)) {
-          negative = [strings[0]!, tokens.length == 2 ? strings[1]! : ''];
+        if (tokens.length <= 2 &&
+            symbolValues.every((value) => value != null)) {
+          final first = symbolValues[0]!;
+          final second = tokens.length == 2
+              ? symbolValues[1]!
+              : FlowCounterSymbols.empty;
+          negative = [first.plainText ?? '-', second.plainText ?? ''];
+          negativePrefixValue = first.plainText == null ? first : null;
+          negativeSuffixValue = second.plainText == null ? second : null;
           fields.add('negative');
+          imageDeclarations['negative'] =
+              negativePrefixValue != null || negativeSuffixValue != null
+              ? declaration
+              : null;
         }
       case 'prefix':
-        if (tokens.length == 1 && strings.single != null) {
-          prefix = strings.single!;
+        if (tokens.length == 1 && symbolValues.single != null) {
+          final value = symbolValues.single!;
+          prefix = value.plainText ?? '';
+          prefixValue = value.plainText == null ? value : null;
           fields.add('prefix');
+          imageDeclarations['prefix'] = prefixValue == null
+              ? null
+              : declaration;
         }
       case 'suffix':
-        if (tokens.length == 1 && strings.single != null) {
-          suffix = strings.single!;
+        if (tokens.length == 1 && symbolValues.single != null) {
+          final value = symbolValues.single!;
+          suffix = value.plainText ?? '. ';
+          suffixValue = value.plainText == null ? value : null;
           fields.add('suffix');
+          imageDeclarations['suffix'] = suffixValue == null
+              ? null
+              : declaration;
         }
       case 'fallback':
         if (tokens.length == 1 &&
@@ -355,13 +403,15 @@ _CounterDefinition _parse(FlowCssCounterStyleRule rule) {
       case 'pad':
         if (tokens.length != 2) continue;
         final width = tokens.first is int ? tokens.first : tokens.last;
-        final symbol = _symbol(
+        final symbol = _symbolValue(
           tokens.first is int ? tokens.last : tokens.first,
         );
         if (width is int && width >= 0 && symbol != null) {
           padWidth = width;
-          padSymbol = symbol;
+          padSymbol = symbol.plainText ?? '';
+          padValue = symbol.plainText == null ? symbol : null;
           fields.add('pad');
+          imageDeclarations['pad'] = padValue == null ? null : declaration;
         }
       case 'range':
         if (tokens.length == 1 &&
@@ -403,6 +453,11 @@ _CounterDefinition _parse(FlowCssCounterStyleRule rule) {
       system: system,
       symbolValues: symbols,
       additiveSymbolValues: additive,
+      prefixValue: prefixValue,
+      suffixValue: suffixValue,
+      negativePrefixValue: negativePrefixValue,
+      negativeSuffixValue: negativeSuffixValue,
+      padValue: padValue,
       firstSymbol: first,
       negativePrefix: negative[0],
       negativeSuffix: negative[1],
@@ -419,6 +474,8 @@ _CounterDefinition _parse(FlowCssCounterStyleRule rule) {
       ?imageDeclarations[system == FlowCounterSystem.additive
           ? 'additive-symbols'
           : 'symbols'],
+      for (final name in ['prefix', 'suffix', 'negative', 'pad'])
+        ?imageDeclarations[name],
     ]),
   );
 }

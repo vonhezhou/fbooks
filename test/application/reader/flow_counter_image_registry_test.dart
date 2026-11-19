@@ -93,7 +93,7 @@ void main() {
   });
 
   test(
-    'image descriptor extensions stay limited to symbols and additive symbols',
+    'image descriptors retain complete prefix, padding and suffix identities',
     () {
       final registry = FlowCounterRegistry([
         '''@counter-style Named {
@@ -102,11 +102,14 @@ void main() {
     }''',
       ]);
       expect(_labels(registry.symbolMarker(1, 'Named')), [
-        't:P000',
+        'i:prefix.png',
+        'i:pad.png',
+        'i:pad.png',
+        'i:pad.png',
         'i:a.png',
-        't:S',
+        'i:suffix.png',
       ]);
-      expect(registry.marker(1, 'Named'), 'P1S');
+      expect(registry.marker(1, 'Named'), '1. ');
     },
   );
 
@@ -129,7 +132,7 @@ void main() {
   });
 
   test(
-    'resource analysis reports only the active winning symbol descriptor',
+    'resource analysis reports active primary and winning metadata descriptors',
     () {
       final rule = _rule('''@counter-style Named {
       system:numeric;symbols:url(first.png) "A";symbols:url(second.png) "B";
@@ -137,9 +140,14 @@ void main() {
       prefix:url(prefix.png);symbols:url(important.png) !important;
     }''');
       final declarations = flowCssCounterImageDeclarations(rule)!;
-      expect(declarations, hasLength(1));
+      expect(declarations.map((declaration) => declaration.property).toSet(), {
+        'symbols',
+        'prefix',
+      });
       final printer = FlowCssPrinter();
-      declarations.single.visit(printer);
+      declarations
+          .singleWhere((declaration) => declaration.property == 'symbols')
+          .visit(printer);
       expect(printer.toString(), contains('second.png'));
       expect(printer.toString(), isNot(contains('first.png')));
       final textWinner = _rule(

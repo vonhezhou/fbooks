@@ -8,6 +8,83 @@ import 'package:html/parser.dart' as html;
 
 void main() {
   test(
+    'missing descriptor winners never revive previous text or padding',
+    () async {
+      final document = html.parse('''<style>@counter-style N {
+      system:numeric;symbols:"0" "1";
+      prefix:"old";prefix:url(p.png);suffix:"old";suffix:url(s.png);
+      negative:"old";negative:url(n.png);pad:4 "Z";pad:0 url(d.png);
+    }</style>''');
+      final reads = <String>[];
+      await EpubStyleResolver(
+        readCss: (_) async => null,
+        readResource: (path) async {
+          reads.add(path);
+          return null;
+        },
+      ).resolve(document, 'OPS/body.xhtml');
+      expect(reads, ['OPS/p.png', 'OPS/s.png', 'OPS/n.png', 'OPS/d.png']);
+      final registry = FlowCounterRegistry(
+        document.querySelectorAll('style').map((s) => s.text),
+      );
+      expect(registry.marker(-1, 'N'), '-1. ');
+      final symbols = registry.symbolMarker(-1, 'N').symbols;
+      expect(
+        symbols.whereType<FlowCounterImageSymbol>().map((s) => s.reference),
+        List.filled(3, 'data:,'),
+      );
+      expect(symbols.whereType<FlowCounterTextSymbol>().map((s) => s.text), [
+        '1',
+      ]);
+    },
+  );
+
+  test(
+    'inherited descriptors retain each declaring stylesheet origin',
+    () async {
+      final document = html.parse(
+        '<link rel="stylesheet" href="styles/main.css">',
+      );
+      final reads = <String>[];
+      await EpubStyleResolver(
+        readCss: (path) async => path.endsWith('main.css')
+            ? '@import "base/base.css"; @counter-style Child {system:extends Base;suffix:url(child.png);negative:"";}'
+            : '@counter-style Base {system:numeric;symbols:"0" "1";prefix:url(p.png);suffix:url(s.png);negative:url(n.png);pad:3 url(d.png);}',
+        readResource: (path) async {
+          reads.add(path);
+          return (
+            bytes: Uint8List.fromList([reads.length]),
+            mimeType: 'image/png',
+          );
+        },
+      ).resolve(document, 'OPS/body.xhtml');
+      expect(reads, [
+        'OPS/styles/base/p.png',
+        'OPS/styles/base/s.png',
+        'OPS/styles/base/n.png',
+        'OPS/styles/base/d.png',
+        'OPS/styles/child.png',
+      ]);
+      final registry = FlowCounterRegistry(
+        document.querySelectorAll('style').map((s) => s.text),
+      );
+      expect(
+        registry
+            .symbolMarker(-1, 'Child')
+            .symbols
+            .whereType<FlowCounterImageSymbol>()
+            .map((s) => s.reference),
+        [
+          'data:image/png;base64,AQ==',
+          'data:image/png;base64,BA==',
+          'data:image/png;base64,BA==',
+          'data:image/png;base64,BQ==',
+        ],
+      );
+    },
+  );
+
+  test(
     'imported winning symbols load relative to their own stylesheet',
     () async {
       final document = html.parse(
@@ -35,7 +112,7 @@ void main() {
         },
       ).resolve(document, 'OPS/body.xhtml');
       expect(cssReads, ['OPS/styles/main.css', 'OPS/styles/base.css']);
-      expect(reads, ['OPS/styles/pics/a.png']);
+      expect(reads, ['OPS/styles/pics/a.png', 'OPS/styles/prefix.png']);
       final registry = FlowCounterRegistry(
         document.querySelectorAll('style').map((style) => style.text),
       );
@@ -43,7 +120,10 @@ void main() {
           .symbolMarker(2, 'N')
           .symbols
           .whereType<FlowCounterImageSymbol>();
-      expect(images.single.reference, 'data:image/png;base64,AQI=');
+      expect(images.map((image) => image.reference), [
+        'data:image/png;base64,AQI=',
+        'data:image/png;base64,AQI=',
+      ]);
       expect(registry.marker(1, 'N'), 'B. ');
       expect(registry.marker(2, 'N'), '2. ');
       expect(document.body!.text, 'Body');
@@ -96,7 +176,7 @@ void main() {
       @counter-style N {system:numeric;symbols:url(one.png);}
       @counter-style Bad {system:extends N;symbols:url(own.png);}
       @counter-style decimal {symbols:url(reserved.png);}
-      @counter-style Text {symbols:"text";prefix:"P";prefix:url(prefix.png);}
+      @counter-style Text {symbols:"text";prefix:"P";prefix:linear-gradient(url(prefix.png),red);}
     </style><p>Body</p>''');
     final reads = <String>[];
     await EpubStyleResolver(
@@ -132,20 +212,19 @@ void main() {
           return (bytes: Uint8List.fromList([1, 2]), mimeType: 'image/png');
         },
       ).resolve(document, 'OPS/body.xhtml');
-      expect(reads, ['OPS/active.png']);
+      expect(reads, ['OPS/active.png', 'OPS/pad.png', 'OPS/prefix.png']);
       final registry = FlowCounterRegistry(
         document.querySelectorAll('style').map((style) => style.text),
       );
-      expect(registry.marker(1, 'N'), 'BS');
+      expect(registry.marker(1, 'N'), '1S');
       expect(registry.marker(2, 'N'), '2S');
       expect(
         registry
             .symbolMarker(2, 'N')
             .symbols
             .whereType<FlowCounterImageSymbol>()
-            .single
-            .reference,
-        'data:image/png;base64,AQI=',
+            .map((image) => image.reference),
+        List.filled(4, 'data:image/png;base64,AQI='),
       );
       expect(document.body!.text, 'Body');
     },

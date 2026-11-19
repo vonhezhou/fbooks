@@ -80,7 +80,7 @@ void main() {
     () {
       final registry = FlowCounterRegistry([
         '''
-      @counter-style P {system:numeric;symbols:"0" "1";pad:"0" 5;pad:-1 "bad";pad:4 url(bad);suffix:")";}
+      @counter-style P {system:numeric;symbols:"0" "1";pad:"0" 5;pad:-1 "bad";pad:4 linear-gradient(red,blue);suffix:")";}
       @counter-style Huge {symbols:"a";pad:9223372036854775807 "x";suffix:"]";}
     ''',
       ]);
@@ -94,7 +94,7 @@ void main() {
     () {
       final registry = FlowCounterRegistry([
         '''
-      @counter-style Named {system:alphabetic;symbols:"α" "β";suffix:")";suffix:url(bad);}
+      @counter-style Named {system:alphabetic;symbols:"α" "β";suffix:")";suffix:linear-gradient(red,blue);}
       @counter-style named {system:fixed -1;symbols:"left" "middle" "right";prefix:"[";suffix:"]";}
     ''',
       ]);

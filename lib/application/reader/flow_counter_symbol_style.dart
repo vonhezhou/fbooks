@@ -8,6 +8,11 @@ class FlowCounterSymbolStyle extends FlowCounterStyle {
     required super.system,
     this.symbolValues = const [],
     this.additiveSymbolValues = const [],
+    this.prefixValue,
+    this.suffixValue,
+    this.negativePrefixValue,
+    this.negativeSuffixValue,
+    this.padValue,
     super.firstSymbol,
     super.negativePrefix,
     super.negativeSuffix,
@@ -23,6 +28,39 @@ class FlowCounterSymbolStyle extends FlowCounterStyle {
 
   final List<FlowCounterSymbols> symbolValues;
   final List<(int, FlowCounterSymbols)> additiveSymbolValues;
+  final FlowCounterSymbols? prefixValue;
+  final FlowCounterSymbols? suffixValue;
+  final FlowCounterSymbols? negativePrefixValue;
+  final FlowCounterSymbols? negativeSuffixValue;
+  final FlowCounterSymbols? padValue;
+
+  factory FlowCounterSymbolStyle.fromStyle(FlowCounterStyle style) =>
+      style is FlowCounterSymbolStyle
+      ? style
+      : FlowCounterSymbolStyle(
+          system: style.system,
+          symbolValues: style.symbols.map(FlowCounterSymbols.text).toList(),
+          additiveSymbolValues: [
+            for (final (weight, text) in style.additiveSymbols)
+              (weight, FlowCounterSymbols.text(text)),
+          ],
+          firstSymbol: style.firstSymbol,
+          prefix: style.prefix,
+          suffix: style.suffix,
+          negativePrefix: style.negativePrefix,
+          negativeSuffix: style.negativeSuffix,
+          padWidth: style.padWidth,
+          padSymbol: style.padSymbol,
+          fallback: style.fallback,
+          ranges: style.ranges,
+          automaticRanges: style.automaticRanges,
+          algorithm: style.algorithm,
+        );
+
+  FlowCounterSymbols get prefixSymbols =>
+      prefixValue ?? FlowCounterSymbols.text(prefix);
+  FlowCounterSymbols get suffixSymbols =>
+      suffixValue ?? FlowCounterSymbols.text(suffix);
 
   FlowCounterAlgorithm<FlowCounterSymbols> get _symbolEngine =>
       FlowCounterAlgorithm(
@@ -31,9 +69,11 @@ class FlowCounterSymbolStyle extends FlowCounterStyle {
         symbols: symbolValues,
         additiveSymbols: additiveSymbolValues,
         firstSymbol: firstSymbol,
-        negativePrefix: FlowCounterSymbols.text(negativePrefix),
-        negativeSuffix: FlowCounterSymbols.text(negativeSuffix),
-        padSymbol: FlowCounterSymbols.text(padSymbol),
+        negativePrefix:
+            negativePrefixValue ?? FlowCounterSymbols.text(negativePrefix),
+        negativeSuffix:
+            negativeSuffixValue ?? FlowCounterSymbols.text(negativeSuffix),
+        padSymbol: padValue ?? FlowCounterSymbols.text(padSymbol),
         padWidth: padWidth,
         ranges: ranges,
         automaticRanges: automaticRanges,
@@ -65,10 +105,24 @@ class FlowCounterSymbolStyle extends FlowCounterStyle {
     List<(int?, int?)>? ranges,
     int? padWidth,
     String? padSymbol,
+    FlowCounterSymbols? prefixValue,
+    FlowCounterSymbols? suffixValue,
+    FlowCounterSymbols? negativePrefixValue,
+    FlowCounterSymbols? negativeSuffixValue,
+    FlowCounterSymbols? padValue,
   }) => FlowCounterSymbolStyle(
     system: system,
     symbolValues: symbolValues,
     additiveSymbolValues: additiveSymbolValues,
+    prefixValue: prefixValue ?? (prefix == null ? this.prefixValue : null),
+    suffixValue: suffixValue ?? (suffix == null ? this.suffixValue : null),
+    negativePrefixValue:
+        negativePrefixValue ??
+        (negativePrefix == null ? this.negativePrefixValue : null),
+    negativeSuffixValue:
+        negativeSuffixValue ??
+        (negativeSuffix == null ? this.negativeSuffixValue : null),
+    padValue: padValue ?? (padSymbol == null ? this.padValue : null),
     firstSymbol: firstSymbol,
     negativePrefix: negativePrefix ?? this.negativePrefix,
     negativeSuffix: negativeSuffix ?? this.negativeSuffix,

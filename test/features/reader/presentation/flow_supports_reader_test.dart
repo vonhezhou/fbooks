@@ -21,6 +21,7 @@ void main() {
   setUpAll(loadSourcePreviewFonts);
   _register(false);
   _register(true);
+  _register(true, descriptors: true);
 }
 
 Iterable<FlowBlock> _blocks(Iterable<FlowBlock> blocks) sync* {
@@ -30,22 +31,24 @@ Iterable<FlowBlock> _blocks(Iterable<FlowBlock> blocks) sync* {
   }
 }
 
-void _register(bool mixed) {
+void _register(bool mixed, {bool descriptors = false}) {
   for (final width in [390.0, 800.0, 1280.0]) {
     for (final dark in [false, true]) {
       testWidgets(
-        'assessed supports and mixed=$mixed preserve cross-list ranges $width dark=$dark',
+        'assessed supports mixed=$mixed descriptors=$descriptors preserve cross-list ranges $width dark=$dark',
         (tester) async {
           tester.view.physicalSize = Size(width, 720);
           tester.view.devicePixelRatio = 1;
           addTearDown(tester.view.resetPhysicalSize);
           addTearDown(tester.view.resetDevicePixelRatio);
           final background = dark ? '#27313b' : '#eef4ff';
-          const body =
-              '<p>Before</p><ol start="2" style="list-style-type:Named"><li class="entry" data-role="urn:entry]#fake.fake">Alpha</li><li value="4" class="entry" data-role="urn:entry]#fake.fake">Beta</li></ol><p>After</p>';
+          final body =
+              '<p>Before</p><ol start="${descriptors ? -1 : 2}" style="list-style-type:Named"><li class="entry" data-role="urn:entry]#fake.fake">Alpha</li><li value="${descriptors ? -2 : 4}" class="entry" data-role="urn:entry]#fake.fake">Beta</li></ol><p>After</p>';
           const png =
               'iVBORw0KGgoAAAANSUhEUgAAAAIAAAADCAYAAAC56t6BAAAAEUlEQVR4nGNwTOn5D8IMGAwAqiUNIaGw7yQAAAAASUVORK5CYII=';
-          final symbols = mixed
+          final symbols = descriptors
+              ? 'system:numeric;symbols:"0" "1";prefix:URL("data:image/png;base64,$png");suffix:URL("data:image/png;base64,$png");negative:URL("data:image/png;base64,$png");pad:3 URL("data:image/png;base64,$png");'
+              : mixed
               ? 'system:numeric;symbols:URL("data:image/png;base64,$png") "X";suffix:")";'
               : 'system:cyclic;symbols:"YES";suffix:")";';
           final parsed = parseFlowHtml(
@@ -70,7 +73,11 @@ void _register(bool mixed) {
           );
           final chapter = FlowChapter(
             index: 0,
-            title: mixed ? 'Counter symbols' : 'Supports reader',
+            title: descriptors
+                ? 'Counter descriptors'
+                : mixed
+                ? 'Counter symbols'
+                : 'Supports reader',
             text: parsed.text,
             blocks: parsed.blocks,
           );
@@ -154,7 +161,7 @@ void _register(bool mixed) {
                 of: find.byType(ReaderCounterMarker),
                 matching: find.byType(Image),
               ),
-              findsNWidgets(3),
+              findsNWidgets(descriptors ? 7 : 3),
             );
           } else {
             expect(
@@ -188,7 +195,11 @@ void _register(bool mixed) {
           await captureSourcePreview(
             tester,
             const Key('supports-preview'),
-            '/tmp/fbooks-${mixed ? 'counter-marker' : 'supports-reader'}-$width-$dark.png',
+            '/tmp/fbooks-${descriptors
+                ? 'counter-descriptors'
+                : mixed
+                ? 'counter-marker'
+                : 'supports-reader'}-$width-$dark.png',
           );
           Rect word(String text) {
             final p = tester
