@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'package:fbooks/application/reader/flow_css_background.dart';
 import 'package:html/parser.dart' as html;
 import 'package:flutter_test/flutter_test.dart';
@@ -5,6 +7,74 @@ import 'package:flutter_test/flutter_test.dart';
 const _image = 'url("data:image/png;base64,AQID")';
 
 void main() {
+  test('unsupported background geometry never reads its image', () {
+    for (final declaration in [
+      'background-size:100px 20px',
+      'background-repeat:round',
+      'background-position:right 20px bottom 10px',
+      'background-attachment:fixed',
+      'background-origin:content-box',
+      'background-clip:text',
+    ]) {
+      final reads = <String>[];
+      final document = html.parse(
+        '<p style="background-image:url(unused.png);$declaration">Readable</p>',
+      );
+      expect(
+        resolveFlowCssBackgrounds(
+          document,
+          resolveImage: (reference) {
+            reads.add(reference);
+            return Uint8List.fromList([1, 2, 3]);
+          },
+        ),
+        isEmpty,
+        reason: declaration,
+      );
+      expect(reads, isEmpty, reason: declaration);
+      expect(document.body!.text, 'Readable');
+    }
+  });
+
+  test('rejected background does not consume a later supported resource', () {
+    final document = html.parse('''
+      <p style="background-image:url(shared.png);background-size:200px">Skipped</p>
+      <p id="first" style="background-image:url(shared.png)">First</p>
+      <p id="second" style="background-image:url(shared.png)">Second</p>
+      <p style="background-image:url(missing.png)">Missing</p>
+      <p style="background-image:url(missing.png)">Missing again</p>
+    ''');
+    final reads = <String>[];
+    Uint8List? resolve(String reference) {
+      reads.add(reference);
+      return reference == 'shared.png' ? Uint8List.fromList([1, 2, 3]) : null;
+    }
+
+    final backgrounds = resolveFlowCssBackgrounds(
+      document,
+      resolveImage: resolve,
+    );
+    expect(reads, ['shared.png', 'missing.png']);
+    expect(backgrounds.keys, [
+      document.getElementById('first'),
+      document.getElementById('second'),
+    ]);
+    expect(
+      identical(backgrounds.values.first.bytes, backgrounds.values.last.bytes),
+      isTrue,
+    );
+    document.querySelector('p')!.attributes['style'] =
+        'background-image:url(shared.png);background-size:contain';
+    reads.clear();
+    final recovered = resolveFlowCssBackgrounds(
+      document,
+      resolveImage: resolve,
+    );
+    expect(recovered, hasLength(3));
+    expect(recovered[document.querySelector('p')]!.size, 'contain');
+    expect(reads, ['shared.png', 'missing.png']);
+  });
+
   for (final color in ['red', '#1234', 'rgba(2,4,6,.5)', 'rgb(2 4 6 / .5)']) {
     test('background color component preserves image position and size: $color', () {
       final doc = html.parse(

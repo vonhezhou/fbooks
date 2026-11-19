@@ -71,11 +71,6 @@ Map<dom.Element, FlowCssBackground> resolveFlowCssBackgrounds(
       continue;
     }
     final uri = (match[1] ?? match[2] ?? match[3]!).trim();
-    final bytes = images.putIfAbsent(
-      uri,
-      () => resolveFlowCssRaster(uri, resolveLocal: resolveImage),
-    );
-    if (bytes == null) continue;
     final size = (values['background-size'] ?? 'auto').toLowerCase();
     final repeat = (values['background-repeat'] ?? 'repeat').toLowerCase();
     final position = _position(values['background-position'] ?? '0% 0%');
@@ -91,6 +86,11 @@ Map<dom.Element, FlowCssBackground> resolveFlowCssBackgrounds(
         }.contains(values['background-clip'])) {
       continue;
     }
+    final bytes = images.putIfAbsent(
+      uri,
+      () => resolveFlowCssRaster(uri, resolveLocal: resolveImage),
+    );
+    if (bytes == null) continue;
     result[entry.key] = FlowCssBackground(
       bytes: bytes,
       size: size,

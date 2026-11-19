@@ -1157,6 +1157,9 @@ complete.
 
 ## Working agreement
 
+2026-11-20：背景投影先检查受控几何，再调用图片回调／解码 data URI；有效与缺失
+资源缓存、无效声明恢复已验。此项不改变 EPUB 预处理的提前 URL 读取策略。
+
 1. Keep a meaningful commit after each independently reviewable milestone.
 2. Run `flutter analyze` and `flutter test` before each feature commit.
 3. Record any new product decision or scope change here before implementing a

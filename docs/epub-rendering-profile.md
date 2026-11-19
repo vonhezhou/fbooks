@@ -120,6 +120,9 @@ v9 的 EPUB HTML 过渡呈现支持正文块与列表的单层包内栅格背景
 既有 CSS 盒的 padding 区域，保留边框、外边距和背景色；不增加图像语义、
 可选文字、不可拆分分页区间或正文坐标。资源按章节解析，同一图片的字节在
 各段落之间共享。损坏图片降级为原背景色与正文，布局保持不变。
+背景投影先核对受控几何再解析图片，避免为不可绘制的背景解码 data URI 或调用
+包内图片回调。该顺序不改变 EPUB 样式预处理阶段的 URL 读取策略，不代表完整
+的按需资源加载。
 
 - 支持 `background-image`、`background-size: auto/cover/contain`、
   `background-repeat: repeat/repeat-x/repeat-y/no-repeat`，以及关键词和百分比的
