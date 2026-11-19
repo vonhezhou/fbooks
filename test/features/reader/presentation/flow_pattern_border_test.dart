@@ -51,6 +51,82 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   const red = Color(0xffff0000);
   const green = Color(0xff00ff00);
+  for (final style in [
+    FlowBoxBorderStyle.groove,
+    FlowBoxBorderStyle.ridge,
+    FlowBoxBorderStyle.inset,
+    FlowBoxBorderStyle.outset,
+  ]) {
+    test('$style shades all sides without changing their widths', () async {
+      const dark = Color(0xff535353);
+      const light = Color(0xffacacac);
+      final pixel = await raster(border(style, color: const Color(0xff808080)));
+      switch (style) {
+        case FlowBoxBorderStyle.inset:
+        case FlowBoxBorderStyle.outset:
+          final first = style == FlowBoxBorderStyle.inset ? dark : light;
+          final opposite = style == FlowBoxBorderStyle.inset ? light : dark;
+          expect(pixel(60, 10), first);
+          expect(pixel(60, 15), first);
+          expect(pixel(10, 40), first);
+          expect(pixel(109, 40), opposite);
+          expect(pixel(60, 69), opposite);
+        default:
+          final first = style == FlowBoxBorderStyle.groove ? dark : light;
+          final second = style == FlowBoxBorderStyle.groove ? light : dark;
+          expect(pixel(60, 10), first);
+          expect(pixel(60, 14), second);
+          expect(pixel(60, 64), first);
+          expect(pixel(60, 68), second);
+          expect(pixel(10, 40), first);
+          expect(pixel(14, 40), second);
+          expect(pixel(104, 40), first);
+          expect(pixel(108, 40), second);
+      }
+      expect(pixel(60, 40), green);
+      expect(border(style).dimensions, const EdgeInsets.all(6));
+    });
+  }
+
+  test('bevel shading retains alpha and composites corners once', () async {
+    for (final style in [
+      FlowBoxBorderStyle.groove,
+      FlowBoxBorderStyle.ridge,
+      FlowBoxBorderStyle.inset,
+      FlowBoxBorderStyle.outset,
+    ]) {
+      final transparent = await raster(
+        border(style, color: const Color(0x00808080)),
+      );
+      expect(transparent(60, 10), green);
+      expect(transparent(10, 10), green);
+      final translucent = await raster(
+        border(style, color: const Color(0x80808080)),
+      );
+      expect(translucent(10, 10), translucent(60, 10));
+    }
+  });
+
+  test('black and white bevel colors retain distinct shade faces', () async {
+    for (final color in [const Color(0xff000000), const Color(0xffffffff)]) {
+      final groove = await raster(
+        border(FlowBoxBorderStyle.groove, color: color),
+      );
+      expect(groove(60, 10), isNot(groove(60, 14)));
+      final inset = await raster(
+        border(FlowBoxBorderStyle.inset, color: color),
+      );
+      expect(inset(60, 10), isNot(inset(60, 69)));
+    }
+    expect(
+      border(FlowBoxBorderStyle.groove),
+      isNot(border(FlowBoxBorderStyle.ridge)),
+    );
+    expect(
+      border(FlowBoxBorderStyle.inset),
+      isNot(border(FlowBoxBorderStyle.outset)),
+    );
+  });
   test('native dimensions and scale survive pattern identity changes', () {
     final dash = border(FlowBoxBorderStyle.dashed);
     final dot = border(FlowBoxBorderStyle.dotted);

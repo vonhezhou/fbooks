@@ -17,12 +17,60 @@ void paintFlowBorderPattern(
   required Paint paint,
   required FlowBorderPatternBudget budget,
   bool replace = false,
+  bool leadingSide = true,
+  bool collapsed = false,
 }) {
   paint.isAntiAlias = false;
   final thickness = horizontal ? rect.height : rect.width;
   Rect band(double from, double to) => horizontal
       ? Rect.fromLTRB(rect.left, from, rect.right, to)
       : Rect.fromLTRB(from, rect.top, to, rect.bottom);
+  final shading = collapsed
+      ? switch (style) {
+          FlowBoxBorderStyle.inset => FlowBoxBorderStyle.ridge,
+          FlowBoxBorderStyle.outset => FlowBoxBorderStyle.groove,
+          _ => style,
+        }
+      : style;
+  if (const {
+    FlowBoxBorderStyle.groove,
+    FlowBoxBorderStyle.ridge,
+    FlowBoxBorderStyle.inset,
+    FlowBoxBorderStyle.outset,
+  }.contains(shading)) {
+    final base = paint.color;
+    final dark = Color.lerp(
+      base,
+      const Color(0xff000000).withValues(alpha: base.a),
+      .35,
+    )!;
+    final light = Color.lerp(
+      base,
+      const Color(0xffffffff).withValues(alpha: base.a),
+      .35,
+    )!;
+    if (shading == FlowBoxBorderStyle.inset ||
+        shading == FlowBoxBorderStyle.outset) {
+      paint.color = leadingSide == (shading == FlowBoxBorderStyle.inset)
+          ? dark
+          : light;
+      canvas.drawRect(rect, paint);
+    } else {
+      if (replace) canvas.drawRect(rect, Paint()..blendMode = BlendMode.clear);
+      final start = horizontal ? rect.top : rect.left;
+      final middle = start + thickness / 2;
+      final groove = shading == FlowBoxBorderStyle.groove;
+      canvas.drawRect(
+        band(start, middle),
+        paint..color = groove ? dark : light,
+      );
+      canvas.drawRect(
+        band(middle, start + thickness),
+        paint..color = groove ? light : dark,
+      );
+    }
+    return;
+  }
   if (style == FlowBoxBorderStyle.double) {
     // 图案空隙也属于获胜边，必须先清掉较弱相交边，不能让其从缝中透出。
     if (replace) canvas.drawRect(rect, Paint()..blendMode = BlendMode.clear);

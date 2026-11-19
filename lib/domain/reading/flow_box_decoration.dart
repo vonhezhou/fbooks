@@ -20,7 +20,7 @@ enum FlowBoxBorderStyle {
   outset,
 }
 
-/// 保留作者线型身份；绘制端按受控线型呈现，浮雕类继续以实线近似。
+/// 保留作者线型身份；绘制端按受控线型呈现，浮雕类使用受控明暗色阶。
 class FlowBoxBorderSide {
   const FlowBoxBorderSide({
     this.width = const FlowLength(3),

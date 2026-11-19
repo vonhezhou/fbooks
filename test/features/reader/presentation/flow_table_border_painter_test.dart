@@ -68,6 +68,58 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   const red = Color(0xffff0000);
   const white = Color(0xffffffff);
+  for (final (style, mapped) in [
+    (FlowBoxBorderStyle.inset, FlowBoxBorderStyle.ridge),
+    (FlowBoxBorderStyle.outset, FlowBoxBorderStyle.groove),
+  ]) {
+    test('collapsed $style paints as $mapped on both axes', () async {
+      for (final vertical in [false, true]) {
+        final original = await raster([
+          edge(style, vertical: vertical, color: 0xff808080),
+        ]);
+        final target = await raster([
+          edge(mapped, vertical: vertical, color: 0xff808080),
+        ]);
+        for (var x = 17; x < 183; x++) {
+          for (var y = 27; y < 93; y++) {
+            expect(original(x, y), target(x, y));
+          }
+        }
+        expect(
+          original(vertical ? 17 : 80, vertical ? 50 : 27),
+          isNot(original(vertical ? 21 : 80, vertical ? 50 : 31)),
+        );
+      }
+    });
+  }
+
+  test(
+    'collapsed bevel mapping preserves original conflict paint order and alpha',
+    () async {
+      final pixel = await raster([
+        edge(FlowBoxBorderStyle.ridge, color: 0xff0000ff),
+        edge(FlowBoxBorderStyle.inset),
+      ]);
+      expect(pixel(80, 27), const Color(0xff5959ff));
+      for (final style in [
+        FlowBoxBorderStyle.groove,
+        FlowBoxBorderStyle.ridge,
+        FlowBoxBorderStyle.inset,
+        FlowBoxBorderStyle.outset,
+      ]) {
+        final transparent = await raster([
+          edge(
+            FlowBoxBorderStyle.dotted,
+            vertical: true,
+            color: 0xff0000ff,
+            origin: FlowCollapsedBorderOrigin.table,
+          ),
+          edge(style, color: 0, width: 8),
+        ]);
+        expect(transparent(20, 30), white);
+      }
+    },
+  );
   test(
     'double keeps two bands and clears the stronger-edge gap at a join',
     () async {

@@ -32,7 +32,7 @@ class _LineWidths {
   }
 }
 
-/// 共享边居中，交点延伸至相交边的半宽；浮雕类线型仍按实线近似。
+/// 共享边居中，交点延伸至相交边的半宽；浮雕明暗面使用受控色阶。
 class FlowTableBorderPainter {
   FlowTableBorderPainter({
     required FlowCollapsedBorderGrid borders,
@@ -140,6 +140,7 @@ class FlowTableBorderPainter {
         paint: paint,
         budget: budget,
         replace: true,
+        collapsed: true,
       );
     }
     canvas.restore();

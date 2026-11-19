@@ -15,6 +15,10 @@ Border flowPatternBorder(Border border, FlowBoxDecoration? decoration) {
       FlowBoxBorderStyle.dashed,
       FlowBoxBorderStyle.dotted,
       FlowBoxBorderStyle.double,
+      FlowBoxBorderStyle.groove,
+      FlowBoxBorderStyle.ridge,
+      FlowBoxBorderStyle.inset,
+      FlowBoxBorderStyle.outset,
     }.contains(style),
   )) {
     return border;
@@ -92,7 +96,9 @@ class _PatternBorder extends Border {
       final side = sides[index];
       final band = bands[index];
       final visible = band.intersect(clip);
-      if (side.style == BorderStyle.none || side.width == 0 || visible.isEmpty) {
+      if (side.style == BorderStyle.none ||
+          side.width == 0 ||
+          visible.isEmpty) {
         continue;
       }
       final next = (index + 1) % 4;
@@ -112,6 +118,7 @@ class _PatternBorder extends Border {
         style: patterns[index] ?? FlowBoxBorderStyle.solid,
         paint: Paint()..color = side.color,
         budget: budget,
+        leadingSide: index == 0 || index == 3,
       );
       canvas.restore();
     }

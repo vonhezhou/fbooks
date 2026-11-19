@@ -127,12 +127,12 @@ void main() {
           addTearDown(tester.view.resetDevicePixelRatio);
           final background = dark ? '#27313b' : '#ffffff';
           final html =
-              '''<div style="margin:3px;padding:7px;border:5px solid purple;background:$background url(bg.png) right bottom/contain no-repeat">
-          <table style="margin:5px;padding:40px;border-collapse:collapse;border:6px double #556677;background:inherit">
+              '''<div style="margin:3px;padding:7px;border:5px ridge purple;background:$background url(bg.png) right bottom/contain no-repeat">
+          <table style="margin:5px;padding:40px;border-collapse:collapse;border:6px inset #556677;background:inherit">
           <caption>Caption</caption>
           <tr><td rowspan="2" style="padding:8px;border-inline-end:1px solid red">Alpha</td>
-          <td style="padding:8px;border-inline-start:8px dashed blue;border-bottom:6px dotted red">Beta</td></tr>
-          <tr><td style="padding:8px;border-inline-start:4px dotted green;border-top:3px solid black">Gamma</td></tr>
+          <td style="padding:8px;border-inline-start:8px outset blue;border-bottom:6px groove red">Beta</td></tr>
+          <tr><td style="padding:8px;border-inline-start:4px ridge green;border-top:3px solid black">Gamma</td></tr>
           <tr><td colspan="2" style="padding:8px;border-top:2px solid #556677;background:yellow;empty-cells:hide"></td></tr>
           </table></div><p>Tail</p>''';
           final parsed = parseFlowHtml(
@@ -250,7 +250,7 @@ void main() {
               const Key('chapter-preview'),
               tableRect.topLeft + const Offset(.5, .5),
             ),
-            const Color(0xff556677),
+            const Color(0xff909ca7), // inset 在合并模式按 ridge 绘制的浅色面。
           );
           await captureSourcePreview(
             tester,

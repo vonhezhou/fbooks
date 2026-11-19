@@ -36,7 +36,7 @@ void main() {
           @supports (font-weight:700.0) and (padding-inline-start:40px) and (list-style-type:Named) and (text-align:start) and (direction:rtl) and (text-decoration-line:underline) and (background-size:contain) and (background-position:25% 75%) {
             @media screen {
               @counter-style Named {system:cyclic;symbols:"YES";suffix:")";}
-              ol{padding-inline-start:40px;border:6px double #557799;background:$background}
+              ol{padding-inline-start:40px;border:6px groove #557799;background:$background}
               li{font-weight:bold;font-style:italic;text-decoration-line:underline}
             }
           }
