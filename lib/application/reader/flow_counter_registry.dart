@@ -1,7 +1,10 @@
 import 'package:csslib/visitor.dart' as css;
 import 'package:fbooks/application/reader/flow_counter_style.dart';
+import 'package:fbooks/application/reader/flow_counter_symbol_style.dart';
+import 'package:fbooks/application/reader/flow_counter_symbols.dart';
 import 'package:fbooks/application/reader/flow_css_counter_rule.dart';
 import 'package:fbooks/application/reader/flow_css_identifier.dart';
+import 'package:fbooks/application/reader/flow_css_image_value.dart';
 import 'package:fbooks/application/reader/flow_css_media.dart';
 import 'package:fbooks/application/reader/flow_css_string.dart';
 import 'package:fbooks/application/reader/flow_list_marker.dart';
@@ -17,12 +20,8 @@ class FlowCounterRegistry {
         parseFlowCssStyleSheet(source).topLevels,
       ).whereType<FlowCssCounterStyleRule>()) {
         final name = _canonical(rule.name);
-        if (_reserved.contains(name.toLowerCase()) ||
-            flowCounterStyleGlobalKeywords.contains(name.toLowerCase())) {
-          continue;
-        }
-        final definition = _parse(rule);
-        if (definition.isValid) _definitions[name] = definition;
+        final definition = _definition(rule);
+        if (definition != null) _definitions[name] = definition;
       }
     }
     for (final name in _definitions.keys) {
@@ -65,6 +64,40 @@ class FlowCounterRegistry {
     return '${style.prefix}${_representation(value, _canonical(name), {})}${style.suffix}';
   }
 
+  FlowCounterSymbols symbolMarker(int value, String name) {
+    final style = _styles[_canonical(name)];
+    if (style == null) {
+      return FlowCounterSymbols.text('${formatFlowListMarker(value, name)} ');
+    }
+    return FlowCounterSymbols([
+      FlowCounterTextSymbol(style.prefix),
+      ..._symbolRepresentation(value, _canonical(name), {}).symbols,
+      FlowCounterTextSymbol(style.suffix),
+    ]);
+  }
+
+  FlowCounterSymbols _symbolRepresentation(
+    int value,
+    String name,
+    Set<String> seen,
+  ) {
+    if (!seen.add(name) || seen.length > 64) {
+      return FlowCounterSymbols.text('$value');
+    }
+    final style = _styles[name];
+    if (style != null) {
+      final representation = style is FlowCounterSymbolStyle
+          ? style.symbolRepresentation(value)
+          : switch (style.representation(value)) {
+              final text? => FlowCounterSymbols.text(text),
+              null => null,
+            };
+      return representation ??
+          _symbolRepresentation(value, _canonical(style.fallback), seen);
+    }
+    return FlowCounterSymbols.text(_predefinedRepresentation(value, name));
+  }
+
   String _representation(int value, String name, Set<String> seen) {
     if (!seen.add(name) || seen.length > 64) return '$value';
     final style = _styles[name];
@@ -72,13 +105,31 @@ class FlowCounterRegistry {
       return style.representation(value) ??
           _representation(value, _canonical(style.fallback), seen);
     }
-    final result = formatFlowListMarker(value, name);
-    if (result.isNotEmpty &&
-        const {'.', '、', ',', '/'}.contains(result[result.length - 1])) {
-      return result.substring(0, result.length - 1);
-    }
-    return result;
+    return _predefinedRepresentation(value, name);
   }
+}
+
+String _predefinedRepresentation(int value, String name) {
+  final result = formatFlowListMarker(value, name);
+  if (result.isNotEmpty &&
+      const {'.', '、', ',', '/'}.contains(result[result.length - 1])) {
+    return result.substring(0, result.length - 1);
+  }
+  return result;
+}
+
+/// null 表示无效／不允许的规则，空集表示没有获胜的图像符号描述符。
+Set<css.Declaration>? flowCssCounterImageDeclarations(
+  FlowCssCounterStyleRule rule,
+) => _definition(rule)?.imageDeclarations;
+
+_CounterDefinition? _definition(FlowCssCounterStyleRule rule) {
+  final name = _canonical(rule.name).toLowerCase();
+  if (_reserved.contains(name) || flowCounterStyleGlobalKeywords.contains(name)) {
+    return null;
+  }
+  final definition = _parse(rule);
+  return definition.isValid ? definition : null;
 }
 
 const _reserved = {
@@ -100,10 +151,16 @@ class _Ident {
 enum _Separator { comma }
 
 class _CounterDefinition {
-  const _CounterDefinition(this.style, this.parent, this.fields);
+  const _CounterDefinition(
+    this.style,
+    this.parent,
+    this.fields,
+    this.imageDeclarations,
+  );
   final FlowCounterStyle style;
   final String? parent;
   final Set<String> fields;
+  final Set<css.Declaration> imageDeclarations;
   bool get isValid => parent == null
       ? style.isValid
       : !fields.contains('symbols') && !fields.contains('additive-symbols');
@@ -133,6 +190,14 @@ List<Object>? _tokens(css.Expression? expression) {
   for (final term in expression.expressions) {
     if (term is css.OperatorComma) {
       result.add(_Separator.comma);
+    } else if (term is css.UriTerm) {
+      result.add(
+        FlowCounterImageSymbol(
+          term is FlowCssImageUriTerm
+              ? term.text
+              : decodeFlowCssImageUrlBody(term.text),
+        ),
+      );
     } else if (term is css.NumberTerm && term.value is int) {
       result.add(term.value);
     } else if (term.runtimeType == css.LiteralTerm) {
@@ -162,6 +227,14 @@ String? _symbol(Object value) => value is String
     ? value.value
     : null;
 
+FlowCounterSymbols? _symbolValue(Object value) =>
+    value is FlowCounterImageSymbol
+    ? FlowCounterSymbols([value])
+    : switch (_symbol(value)) {
+        final text? => FlowCounterSymbols.text(text),
+        null => null,
+      };
+
 List<List<Object>> _groups(List<Object> tokens) {
   final result = <List<Object>>[[]];
   for (final token in tokens) {
@@ -179,8 +252,9 @@ _CounterDefinition _parse(FlowCssCounterStyleRule rule) {
   String? parent;
   final fields = <String>{};
   var first = 1;
-  var symbols = <String>[];
-  var additive = <(int, String)>[];
+  var symbols = <FlowCounterSymbols>[];
+  var additive = <(int, FlowCounterSymbols)>[];
+  final imageDeclarations = <String, css.Declaration?>{};
   var negative = ['-', ''];
   var prefix = '';
   var suffix = '. ';
@@ -218,12 +292,17 @@ _CounterDefinition _parse(FlowCssCounterStyleRule rule) {
           first = tokens.length == 2 ? tokens[1] as int : 1;
         }
       case 'symbols':
-        if (strings.every((value) => value != null)) {
-          symbols = strings.cast<String>();
+        final values = tokens.map(_symbolValue).toList();
+        if (values.every((value) => value != null)) {
+          symbols = values.cast<FlowCounterSymbols>();
           fields.add('symbols');
+          imageDeclarations['symbols'] =
+              symbols.any((value) => value.plainText == null)
+              ? declaration
+              : null;
         }
       case 'additive-symbols':
-        final pairs = <(int, String)>[];
+        final pairs = <(int, FlowCounterSymbols)>[];
         var valid = true;
         for (final group in _groups(tokens)) {
           if (group.length != 2) {
@@ -231,7 +310,9 @@ _CounterDefinition _parse(FlowCssCounterStyleRule rule) {
             break;
           }
           final weight = group.first is int ? group.first : group.last;
-          final symbol = _symbol(group.first is int ? group.last : group.first);
+          final symbol = _symbolValue(
+            group.first is int ? group.last : group.first,
+          );
           if (weight is! int ||
               weight < 0 ||
               symbol == null ||
@@ -244,6 +325,10 @@ _CounterDefinition _parse(FlowCssCounterStyleRule rule) {
         if (valid) {
           additive = pairs;
           fields.add('additive-symbols');
+          imageDeclarations['additive-symbols'] =
+              pairs.any((pair) => pair.$2.plainText == null)
+              ? declaration
+              : null;
         }
       case 'negative':
         if (tokens.length <= 2 && strings.every((value) => value != null)) {
@@ -314,10 +399,10 @@ _CounterDefinition _parse(FlowCssCounterStyleRule rule) {
     }
   }
   return _CounterDefinition(
-    FlowCounterStyle(
+    FlowCounterSymbolStyle(
       system: system,
-      symbols: symbols,
-      additiveSymbols: additive,
+      symbolValues: symbols,
+      additiveSymbolValues: additive,
       firstSymbol: first,
       negativePrefix: negative[0],
       negativeSuffix: negative[1],
@@ -330,5 +415,10 @@ _CounterDefinition _parse(FlowCssCounterStyleRule rule) {
     ),
     parent,
     fields,
+    Set.unmodifiable([
+      ?imageDeclarations[system == FlowCounterSystem.additive
+          ? 'additive-symbols'
+          : 'symbols'],
+    ]),
   );
 }

@@ -1,6 +1,8 @@
 import 'dart:convert';
 import 'dart:typed_data';
 
+import 'package:fbooks/application/reader/flow_counter_registry.dart';
+
 import 'package:crypto/crypto.dart';
 import 'package:fbooks/application/reader/flow_css.dart';
 import 'package:fbooks/application/reader/flow_css_counter_rule.dart';
@@ -151,13 +153,15 @@ class EpubStyleResolver {
       } else if (node is FontFaceDirective) {
         await _readFontFace(node, origin);
       } else if (node is FlowCssCounterStyleRule) {
-        // 计数规则只承载文本描述；图片符号不触发外部或包内资源读取。
+        final images = flowCssCounterImageDeclarations(node);
+        if (images == null) continue;
         node.declarationGroup.declarations.removeWhere((declaration) {
           if (declaration is! Declaration) return true;
           final urls = _UrlCollector();
           declaration.expression?.visit(urls);
-          return urls.urls.isNotEmpty;
+          return urls.urls.isNotEmpty && !images.contains(declaration);
         });
+        await _resolveUrls(node, origin, preserveMissingImages: true);
         nodes.add(node);
       } else if (node is RuleSet) {
         await _resolveUrls(node, origin);
@@ -197,7 +201,11 @@ class EpubStyleResolver {
     }
   }
 
-  Future<void> _resolveUrls(RuleSet rule, String origin) async {
+  Future<void> _resolveUrls(
+    RuleSet rule,
+    String origin, {
+    bool preserveMissingImages = false,
+  }) async {
     final collector = _DeclarationCollector();
     rule.visit(collector);
     final invalid = <Declaration>{};
@@ -217,7 +225,13 @@ class EpubStyleResolver {
               'image/webp',
               'image/bmp',
             }.contains(resource.mimeType.toLowerCase())) {
-          invalid.add(declaration);
+          if (preserveMissingImages) {
+            // 保留获胜声明的图像身份；资源失败不能复活更早的 symbols。
+            url.text = 'data:,';
+            url.value = url.text;
+          } else {
+            invalid.add(declaration);
+          }
           continue;
         }
         url.text =

@@ -8,11 +8,23 @@ String? resolveEpubPath(String? sourceFileName, String? value) {
   if (uri == null || uri.hasScheme || uri.hasAuthority) {
     return null;
   }
-  if (uri.path.isEmpty) return normalizeEpubPath(sourceFileName);
-  final target = Uri.decodeComponent(uri.path);
-  return normalizeEpubPath(
-    path.posix.join(path.posix.dirname(sourceFileName), target),
-  );
+  try {
+    final target = uri.path.isEmpty
+        ? normalizeEpubPath(sourceFileName)
+        : normalizeEpubPath(
+            path.posix.join(
+              path.posix.dirname(sourceFileName),
+              Uri.decodeComponent(uri.path),
+            ),
+          );
+    return path.posix.isAbsolute(target) ||
+            target == '..' ||
+            target.startsWith('../')
+        ? null
+        : target;
+  } on FormatException {
+    return null;
+  }
 }
 
 String normalizeEpubPath(String value) => path.posix.normalize(value);
