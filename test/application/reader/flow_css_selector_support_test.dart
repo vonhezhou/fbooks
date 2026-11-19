@@ -43,6 +43,13 @@ void main() {
     ('[data-operators="a > b + c ~ d,#x"]', ['a']),
     ('[data-kind="font-weight:bold"]', []),
     ('[data-other="x[y]"]', []),
+    ('p:first-child', ['a', 'c']),
+    ('p:last-child', ['c']),
+    ('p:only-child', ['c']),
+    ('p:FIRST-CHILD', ['a', 'c']),
+    ('p/**/:LAST-CHILD', ['c']),
+    ('p.note:first-child', ['a']),
+    ('p:first-child:last-child', ['c']),
   ]) {
     test('supported selector has actual cascade semantics: $selector', () {
       expect(flowCssSupportsSelector(selector), isTrue);
@@ -97,6 +104,13 @@ void main() {
       ':hover',
       ':is(p, :unknown)',
       'p::before',
+      ':root',
+      ':empty',
+      ':first-of-type',
+      ':last-of-type',
+      ':only-of-type',
+      ':nth-child(2)',
+      ':first-child()',
       r'.n\6f te',
       '[data-kind~=word]',
       '[data-kind|=word]',
@@ -178,6 +192,7 @@ void main() {
       ('#a.note[data-x="]#fake.fake"] > p *', [0, 1, 2, 1]),
       ('section .note[data-x="a > b"] > p', [0, 0, 2, 2]),
       ('p/*#fake.fake*/.note', [0, 0, 1, 1]),
+      ('p:FIRST-CHILD:ONLY-CHILD', [0, 0, 2, 1]),
     ]) {
       final rule =
           parseFlowCssStyleSheet('$selector{font-weight:bold}').topLevels.single

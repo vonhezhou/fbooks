@@ -2,13 +2,23 @@ import 'package:csslib/parser.dart' as css;
 import 'package:csslib/visitor.dart' as css;
 import 'package:fbooks/application/reader/flow_css_identifier.dart';
 
-/// 属性字符串中的冒号是值，其余节点继续排除伪类和转义语法。
+bool flowCssStructuralPseudo(css.SimpleSelector part) =>
+    part is css.PseudoClassSelector &&
+    part is! css.PseudoClassFunctionSelector &&
+    const {
+      'first-child',
+      'last-child',
+      'only-child',
+    }.contains(part.name.toLowerCase());
+
+/// 属性字符串中的冒号是值，伪类只接受实际匹配器支持的结构条件。
 bool _partAllowed(css.SimpleSelector part) {
   if (part is! css.ElementSelector &&
       part is! css.IdSelector &&
       part is! css.ClassSelector &&
       part is! css.AttributeSelector &&
-      part is! css.NamespaceSelector) {
+      part is! css.NamespaceSelector &&
+      !flowCssStructuralPseudo(part)) {
     return false;
   }
   if (part is css.NamespaceSelector &&
@@ -18,7 +28,9 @@ bool _partAllowed(css.SimpleSelector part) {
   final text = part.span?.text;
   return text != null &&
       !text.contains(r'\') &&
-      (part is css.AttributeSelector || !text.contains(':'));
+      (part is css.AttributeSelector ||
+          flowCssStructuralPseudo(part) ||
+          !text.contains(':'));
 }
 
 /// 不从字符串值或注释中计入 ID／类／类型选择器。
@@ -28,7 +40,9 @@ List<int> flowCssSelectorSpecificity(css.Selector selector) {
     final simple = sequence.simpleSelector;
     if (simple is css.IdSelector) {
       ids++;
-    } else if (simple is css.ClassSelector || simple is css.AttributeSelector) {
+    } else if (simple is css.ClassSelector ||
+        simple is css.AttributeSelector ||
+        flowCssStructuralPseudo(simple)) {
       classes++;
     } else if (simple is css.ElementSelector && !simple.isWildcard ||
         simple is css.NamespaceSelector &&
@@ -58,7 +72,10 @@ String? flowCssSelectorText(css.Selector selector) {
   final span = selector.span;
   if (span == null) return null;
   final source = span.text;
-  if (!source.contains('/*')) {
+  if (!source.contains('/*') &&
+      !selector.simpleSelectorSequences.any(
+        (sequence) => flowCssStructuralPseudo(sequence.simpleSelector),
+      )) {
     return selector.simpleSelectorSequences.every(
           (sequence) => _partAllowed(sequence.simpleSelector),
         )
@@ -79,7 +96,8 @@ String? flowCssSelectorText(css.Selector selector) {
         simple is! css.ElementSelector &&
             simple is! css.IdSelector &&
             simple is! css.ClassSelector &&
-            simple is! css.AttributeSelector) {
+            simple is! css.AttributeSelector &&
+            !flowCssStructuralPseudo(simple)) {
       return null;
     }
     final start = part.start.offset - span.start.offset;
@@ -102,7 +120,10 @@ String? flowCssSelectorText(css.Selector selector) {
         simple is css.ElementSelector && compoundStarted) {
       return null;
     }
-    result.write('$combinator${part.text}');
+    final text = flowCssStructuralPseudo(simple)
+        ? ':${simple.name.toLowerCase()}'
+        : part.text;
+    result.write('$combinator$text');
     compoundStarted = true;
     previous = end;
   }
@@ -179,7 +200,8 @@ bool? flowCssSupportsSelector(String source) {
         }
       } else if (simple is! css.ElementSelector &&
           simple is! css.IdSelector &&
-          simple is! css.ClassSelector) {
+          simple is! css.ClassSelector &&
+          !flowCssStructuralPseudo(simple)) {
         return false;
       }
     }

@@ -9,6 +9,42 @@ import '../../support/minimal_font_fixture.dart';
 
 void main() {
   test(
+    'structural selectors keep element sibling semantics through cleanup',
+    () async {
+      final document = html.parse(
+        '''<style>
+      @supports selector(p:FIRST-CHILD) and selector(p:LAST-CHILD) and selector(p:ONLY-CHILD) {
+        p:FIRST-CHILD{font-weight:bold;background-image:url(first.png)}
+        p:LAST-CHILD{font-style:italic}
+      }
+      @supports selector(p:empty) {p{background-image:url(unsupported.png)}}
+    </style><div>prefix<!--before--><p>Alpha</p>sep<!--between--><p>Beta</p>end</div><div><p>Only</p></div>''',
+      );
+      final reads = <String>[];
+      await EpubStyleResolver(
+        readCss: (_) async => null,
+        readResource: (path) async {
+          reads.add(path);
+          return (bytes: Uint8List.fromList([1, 2, 3]), mimeType: 'image/png');
+        },
+      ).resolve(document, 'OPS/body.xhtml');
+      expect(reads, ['OPS/first.png']);
+      final styles = resolveFlowCss(
+        document,
+        properties: {'font-weight', 'font-style'},
+      );
+      final paragraphs = document.querySelectorAll('p');
+      expect(styles[paragraphs[0]]?['font-weight'], 'bold');
+      expect(styles[paragraphs[0]]?['font-style'], isNull);
+      expect(styles[paragraphs[1]]?['font-weight'], isNull);
+      expect(styles[paragraphs[1]]?['font-style'], 'italic');
+      expect(styles[paragraphs[2]]?['font-weight'], 'bold');
+      expect(styles[paragraphs[2]]?['font-style'], 'italic');
+      expect(document.querySelector('style')!.text, contains('p:first-child'));
+      expect(document.body!.text, 'prefixAlphasepBetaendOnly');
+    },
+  );
+  test(
     'attribute selector strings survive resources and actual cascade',
     () async {
       final document = html.parse('''<style>

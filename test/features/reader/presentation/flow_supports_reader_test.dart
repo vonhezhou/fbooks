@@ -33,11 +33,11 @@ void main() {
           final parsed = parseFlowHtml(
             '''<style>
           @counter-style Named {system:cyclic;symbols:"BASE";suffix:")";}
-          @supports (font-weight:700.0) and (padding-inline-start:40px) and (list-style-type:Named) and (text-align:start) and (direction:rtl) and (text-decoration-line:underline) and (background-size:contain) and (background-position:25% 75%) and (background-image:URL(probe.png)) and (background:url(probe.png) center/contain no-repeat scroll padding-box border-box) and (not future-tech(url(probe.png))) and (not (future url(probe.png))) and selector(li/**/[data-role="urn:entry]#fake.fake"]) {
+          @supports (font-weight:700.0) and (padding-inline-start:40px) and (list-style-type:Named) and (text-align:start) and (direction:rtl) and (text-decoration-line:underline) and (background-size:contain) and (background-position:25% 75%) and (background-image:URL(probe.png)) and (background:url(probe.png) center/contain no-repeat scroll padding-box border-box) and (not future-tech(url(probe.png))) and (not (future url(probe.png))) and selector(li/**/[data-role="urn:entry]#fake.fake"]:FIRST-CHILD) {
             @media screen {
               @counter-style Named {system:cyclic;symbols:"YES";suffix:")";}
               ol{padding-inline-start:40px;border:6px groove #557799;background:$background}
-              li/**/[data-role="urn:entry]#fake.fake"]{font-weight:bold;font-style:italic;text-decoration-line:underline}
+              li/**/[data-role="urn:entry]#fake.fake"]:FIRST-CHILD, li/**/[data-role="urn:entry]#fake.fake"]:LAST-CHILD{font-weight:bold;font-style:italic;text-decoration-line:underline}
             }
           }
           @supports (display:grid) {@counter-style Named {symbols:"BAD";}}

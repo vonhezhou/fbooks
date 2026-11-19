@@ -10,9 +10,13 @@ class FlowCssPrinter extends css.CssPrinter {
   @override
   void visitSelector(css.Selector node) {
     final original = node.span?.text;
-    if (original?.contains('/*') == true) {
+    if (original != null &&
+        (original.contains('/*') ||
+            node.simpleSelectorSequences.any(
+              (sequence) => flowCssStructuralPseudo(sequence.simpleSelector),
+            ))) {
       // 未支持的形状保留源码，不能让原生打印器把注释误写成后代关系。
-      emit(flowCssSelectorText(node) ?? original!);
+      emit(flowCssSelectorText(node) ?? original);
     } else {
       super.visitSelector(node);
     }
