@@ -173,8 +173,8 @@ Map<dom.Element, Map<String, FlowCssDeclaration>> resolveFlowCssDeclarations(
       if (rule is FlowCssCounterStyleRule) continue;
       for (final selector
           in rule.selectorGroup?.selectors ?? <css.Selector>[]) {
-        final text = selector.span?.text;
-        if (text == null || !flowCssSelectorTextAllowed(text)) continue;
+        final text = flowCssSelectorText(selector);
+        if (text == null) continue;
         final attributes = RegExp(r'\[[^\]]*\]');
         final plain = text.replaceAll(attributes, '');
         final weight = [

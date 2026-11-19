@@ -2,10 +2,22 @@ import 'package:csslib/visitor.dart' as css;
 import 'package:fbooks/application/reader/flow_css_counter_rule.dart';
 import 'package:fbooks/application/reader/flow_css_identifier.dart';
 import 'package:fbooks/application/reader/flow_css_image_value.dart';
+import 'package:fbooks/application/reader/flow_css_selector_support.dart';
 import 'package:fbooks/application/reader/flow_css_string.dart';
 
 /// 保留原始十六进制色值的 CSS 打印器，供清理与受控级联共用。
 class FlowCssPrinter extends css.CssPrinter {
+  @override
+  void visitSelector(css.Selector node) {
+    final original = node.span?.text;
+    if (original?.contains('/*') == true) {
+      // 未支持的形状保留源码，不能让原生打印器把注释误写成后代关系。
+      emit(flowCssSelectorText(node) ?? original!);
+    } else {
+      super.visitSelector(node);
+    }
+  }
+
   @override
   void visitImportDirective(css.ImportDirective node) {
     final reference = node is FlowCssImportDirective

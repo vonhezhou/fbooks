@@ -29,15 +29,15 @@ void main() {
           addTearDown(tester.view.resetDevicePixelRatio);
           final background = dark ? '#27313b' : '#eef4ff';
           const body =
-              '<p>Before</p><ol style="list-style-type:Named"><li>Alpha</li><li>Beta</li></ol><p>After</p>';
+              '<p>Before</p><ol style="list-style-type:Named"><li class="entry">Alpha</li><li class="entry">Beta</li></ol><p>After</p>';
           final parsed = parseFlowHtml(
             '''<style>
           @counter-style Named {system:cyclic;symbols:"BASE";suffix:")";}
-          @supports (font-weight:700.0) and (padding-inline-start:40px) and (list-style-type:Named) and (text-align:start) and (direction:rtl) and (text-decoration-line:underline) and (background-size:contain) and (background-position:25% 75%) and (background-image:URL(probe.png)) and (background:url(probe.png) center/contain no-repeat scroll padding-box border-box) and (not future-tech(url(probe.png))) and (not (future url(probe.png))) and selector(ol > li) {
+          @supports (font-weight:700.0) and (padding-inline-start:40px) and (list-style-type:Named) and (text-align:start) and (direction:rtl) and (text-decoration-line:underline) and (background-size:contain) and (background-position:25% 75%) and (background-image:URL(probe.png)) and (background:url(probe.png) center/contain no-repeat scroll padding-box border-box) and (not future-tech(url(probe.png))) and (not (future url(probe.png))) and selector(li/**/.entry) {
             @media screen {
               @counter-style Named {system:cyclic;symbols:"YES";suffix:")";}
               ol{padding-inline-start:40px;border:6px groove #557799;background:$background}
-              li{font-weight:bold;font-style:italic;text-decoration-line:underline}
+              li/**/.entry{font-weight:bold;font-style:italic;text-decoration-line:underline}
             }
           }
           @supports (display:grid) {@counter-style Named {symbols:"BAD";}}

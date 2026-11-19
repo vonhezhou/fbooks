@@ -1,4 +1,5 @@
 import 'package:fbooks/application/reader/flow_css.dart';
+import 'package:fbooks/application/reader/flow_css_counter_rule.dart';
 import 'package:fbooks/application/reader/flow_css_declaration_support.dart';
 import 'package:fbooks/application/reader/flow_css_selector_support.dart';
 import 'package:fbooks/application/reader/flow_css_supports.dart';
@@ -26,6 +27,15 @@ void main() {
     ('[data-bar="a|b"]', ['a']),
     ('p[data-kind=abc]', []),
     (' p ', ['a', 'b', 'c']),
+    ('p/**/.note', ['a', 'b']),
+    (r'p/*: \ */.note', ['a', 'b']),
+    ('section/**/ p', ['a', 'b', 'c']),
+    ('section /**/p', ['a', 'b', 'c']),
+    ('section/**/>/**/p', ['a', 'b']),
+    ('p/**/+/**/p', ['b']),
+    ('p/**/~/**/p', ['b']),
+    ('.note/**/[data-kind]', ['a']),
+    ('/* lead */ p/**/.note /* tail */', ['a', 'b']),
   ]) {
     test('supported selector has actual cascade semantics: $selector', () {
       expect(flowCssSupportsSelector(selector), isTrue);
@@ -93,7 +103,6 @@ void main() {
       'p >',
       'p > > span',
       'p..note',
-      'p/**/.note',
       '#123',
       '[]',
       '[data-kind=]',
@@ -122,5 +131,62 @@ void main() {
       isFalse,
     );
     expect(calls, 0);
+  });
+
+  test('comments do not affect specificity or join separate type tokens', () {
+    final document = html.parse(
+      '''<style>
+      #a{font-weight:bold}
+      p/*#fake#fake*/.note{font-weight:normal}
+      section/**/p{font-weight:900}
+    </style><section><p id="a" class="note">Alpha</p><p class="note">Beta</p></section>''',
+    );
+    final styles = resolveFlowCss(document, properties: {'font-weight'});
+    final paragraphs = document.querySelectorAll('p');
+    expect(styles[paragraphs.first]?['font-weight'], 'bold');
+    expect(styles[paragraphs.last]?['font-weight'], 'normal');
+    expect(flowCssSupportsSelector('section/**/p'), isFalse);
+    expect(flowCssSupportsSelector('.note/**/p'), isFalse);
+  });
+
+  test('printing and cloning preserve comment token boundaries', () {
+    for (final source in [
+      'p/**/.note{font-weight:bold}',
+      'section /**/p{font-weight:bold}',
+      'p/**/>/**/span{font-weight:bold}',
+      'p/**/span{font-weight:bold}',
+    ]) {
+      final sheet = parseFlowCssStyleSheet(source);
+      final printer = FlowCssPrinter();
+      sheet.visit(printer);
+      final clone = FlowCssPrinter();
+      sheet.clone().visit(clone);
+      expect(clone.toString(), printer.toString());
+      final document = html.parse('''<style>${printer.toString()}</style>
+        <section><p class="note"><span>Alpha</span></p></section>''');
+      final styles = resolveFlowCss(document, properties: {'font-weight'});
+      final p = document.querySelector('p')!;
+      final span = document.querySelector('span')!;
+      expect(
+        styles[p]?['font-weight'] == 'bold',
+        source.startsWith('section ') || source.startsWith('p/**/.'),
+      );
+      expect(
+        styles[span]?['font-weight'] == 'bold',
+        source.startsWith('p/**/>'),
+      );
+    }
+  });
+
+  test('comment normalization preserves unsupported atoms and bounds', () {
+    expect(flowCssSupportsSelector('[data-kind="a/*b"]'), isFalse);
+    expect(flowCssSupportsSelector('p./**/note'), isFalse);
+    expect(flowCssSupportsSelector('p/**/:hover'), isFalse);
+    final source = 'p/*${'x' * 65536}*/.note{font-weight:bold}';
+    final document = html.parse(
+      '<style>$source</style><p class="note">Text</p>',
+    );
+    expect(resolveFlowCss(document, properties: {'font-weight'}), isEmpty);
+    expect(document.body!.text, 'Text');
   });
 }

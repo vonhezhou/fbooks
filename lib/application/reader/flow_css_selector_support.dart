@@ -6,6 +6,73 @@ import 'package:fbooks/application/reader/flow_css_identifier.dart';
 bool flowCssSelectorTextAllowed(String text) =>
     !text.contains(RegExp(r'[:\\]'));
 
+String? _gap(String source) {
+  final result = StringBuffer();
+  for (var index = 0; index < source.length; index++) {
+    if (source.startsWith('/*', index)) {
+      final end = source.indexOf('*/', index + 2);
+      if (end < 0) return null;
+      index = end + 1;
+    } else {
+      result.write(source[index]);
+    }
+  }
+  return result.toString();
+}
+
+/// 仅重建简单选择器之间的注释间隙，不合并词法单元或改写属性值。
+String? flowCssSelectorText(css.Selector selector) {
+  final span = selector.span;
+  if (span == null) return null;
+  final source = span.text;
+  if (!source.contains('/*')) {
+    return flowCssSelectorTextAllowed(source) ? source : null;
+  }
+  final sequences = selector.simpleSelectorSequences;
+  if (source.length > 65536 || sequences.length > 4096) return null;
+  final result = StringBuffer();
+  var previous = 0;
+  var compoundStarted = false;
+  for (final sequence in sequences) {
+    final simple = sequence.simpleSelector;
+    final part = simple.span;
+    if (part == null ||
+        part.text.contains('/*') ||
+        !flowCssSelectorTextAllowed(part.text) ||
+        simple is! css.ElementSelector &&
+            simple is! css.IdSelector &&
+            simple is! css.ClassSelector &&
+            simple is! css.AttributeSelector) {
+      return null;
+    }
+    final start = part.start.offset - span.start.offset;
+    final end = part.end.offset - span.start.offset;
+    if (start < previous || end < start || end > source.length) return null;
+    final gap = _gap(source.substring(previous, start));
+    if (gap == null) return null;
+    final trimmed = gap.trim();
+    final String combinator;
+    if (trimmed.isEmpty) {
+      combinator = gap.isEmpty ? '' : ' ';
+    } else if (const {'>', '+', '~'}.contains(trimmed) && compoundStarted) {
+      combinator = ' $trimmed ';
+    } else {
+      return null;
+    }
+    if (combinator.isNotEmpty) compoundStarted = false;
+    if (simple.isThis ||
+        !simple.isWildcard && parseFlowCssIdentifier(simple.name) == null ||
+        simple is css.ElementSelector && compoundStarted) {
+      return null;
+    }
+    result.write('$combinator${part.text}');
+    compoundStarted = true;
+    previous = end;
+  }
+  final tail = _gap(source.substring(previous));
+  return tail?.trim().isEmpty == true ? result.toString() : null;
+}
+
 bool _namespaceSyntax(String source) {
   for (var index = 0; index < source.length; index++) {
     final char = source[index];
@@ -36,9 +103,6 @@ bool _namespaceSyntax(String source) {
 bool? flowCssSupportsSelector(String source) {
   if (source.length > 4096) return null;
   if (_namespaceSyntax(source)) return null;
-  if (!flowCssSelectorTextAllowed(source)) return false;
-  // DOM 匹配器以源码跨度判断后代关系，注释可能被误算为间隔；查询暂不声明支持。
-  if (source.contains('/*')) return false;
   try {
     final errors = <css.Message>[];
     final group = css.parseSelectorGroup(source, errors: errors);
@@ -55,6 +119,7 @@ bool? flowCssSupportsSelector(String source) {
     if (selector.simpleSelectorSequences.length > 256) return null;
     if (selector.simpleSelectorSequences.isEmpty) return false;
     if (!selector.simpleSelectorSequences.first.isCombinatorNone) return false;
+    if (flowCssSelectorText(selector) == null) return false;
     for (final sequence in selector.simpleSelectorSequences) {
       if (!(sequence.isCombinatorNone ||
           sequence.isCombinatorDescendant ||

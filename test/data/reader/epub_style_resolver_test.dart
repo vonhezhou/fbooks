@@ -8,6 +8,28 @@ import '../../support/minimal_font_fixture.dart';
 
 void main() {
   test(
+    'selector comments survive resource cleanup without inventing descendants',
+    () async {
+      final document = html.parse('''<style>
+      @supports selector(p/**/.note) {p/**/.note{background-image:url(real.png)}}
+      @supports selector(p/**/span) {p{background-image:url(joined.png)}}
+    </style><p class="note">Text</p>''');
+      final reads = <String>[];
+      await EpubStyleResolver(
+        readCss: (_) async => null,
+        readResource: (path) async {
+          reads.add(path);
+          return (bytes: Uint8List.fromList([1, 2, 3]), mimeType: 'image/png');
+        },
+      ).resolve(document, 'OPS/body.xhtml');
+      expect(reads, ['OPS/real.png']);
+      final printed = document.querySelector('style')!.text;
+      expect(printed, contains('p.note'));
+      expect(printed, isNot(contains('p .note')));
+      expect(document.body!.text, 'Text');
+    },
+  );
+  test(
     'selector capability gates resources without requiring a matching element',
     () async {
       final document = html.parse('''<style>
