@@ -3,6 +3,7 @@ import 'package:csslib/visitor.dart' as css;
 import 'package:fbooks/application/reader/flow_css.dart';
 import 'package:fbooks/application/reader/flow_css_identifier.dart';
 
+/// 值已经通过共享打印器规范化（例如命名色转十六进制），不包含 !important。
 typedef FlowCssSupportsDeclaration = bool? Function(
   String property,
   String value,

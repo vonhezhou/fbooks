@@ -47,7 +47,11 @@ bool _valid(String part, String value) =>
       _ => false,
     };
 
-Map<String, String> _expand(String property, String value) {
+/// 与级联共用的规范化值展开；命名色已由共享 CSS 打印器转为十六进制。
+Map<String, String> expandFlowCssDecorationDeclaration(
+  String property,
+  String value,
+) {
   if (property == 'background-color') {
     return _valid('color', value) ? {property: value} : const {};
   }
@@ -187,7 +191,7 @@ Map<dom.Element, FlowBoxDecoration> _resolve(
       for (final edge in _edges)
         for (final part in _parts) 'border-$edge-$part',
     },
-    expandDeclaration: _expand,
+    expandDeclaration: expandFlowCssDecorationDeclaration,
     canonicalProperty: physical,
   );
   final computed = <dom.Element, FlowBoxDecoration>{};

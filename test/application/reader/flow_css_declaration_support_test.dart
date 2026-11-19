@@ -112,7 +112,7 @@ void main() {
     'unassessed declarations remain distinct from confirmed invalid values',
     () {
       for (final property in [
-        'padding',
+        'font-stretch',
         'display',
         'unknown-property',
         '--Token',

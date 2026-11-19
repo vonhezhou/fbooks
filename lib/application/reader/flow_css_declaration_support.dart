@@ -3,11 +3,58 @@ import 'package:fbooks/application/reader/flow_css_font_style_value.dart';
 import 'package:fbooks/application/reader/flow_css_font_weight_value.dart';
 import 'package:fbooks/application/reader/flow_css_identifier.dart';
 import 'package:fbooks/application/reader/flow_css_table_value.dart';
+import 'package:fbooks/application/reader/flow_css_box_edge_value.dart';
+import 'package:fbooks/application/reader/flow_css_decoration.dart';
+
+const _edges = [
+  'top',
+  'right',
+  'bottom',
+  'left',
+  'inline-start',
+  'inline-end',
+  'block-start',
+  'block-end',
+];
+final _boxEdges = {
+  for (final family in ['padding', 'margin']) ...[
+    family,
+    '$family-inline',
+    '$family-block',
+    for (final edge in _edges) '$family-$edge',
+  ],
+};
+final _decorations = {
+  'background-color',
+  for (final base in [
+    'border',
+    'border-inline',
+    'border-block',
+    for (final edge in _edges) 'border-$edge',
+  ]) ...[
+    base,
+    for (final part in ['width', 'style', 'color']) '$base-$part',
+  ],
+};
 
 /// null 表示尚未评估该属性，不能当作“已确认不支持”反转其条件。
 /// 只有实际解析器共用的声明规则进入此表；当前尚未连接条件组。
+/// value 与级联回调一样经过 FlowCssPrinter 规范化；原始条件用源码入口解析。
 bool? flowCssDeclarationSupport(String property, String value) {
   final name = property.startsWith('--') ? property : property.toLowerCase();
+  if (_boxEdges.contains(name)) {
+    final margin = name == 'margin' || name.startsWith('margin-');
+    return expandFlowCssBoxEdgeDeclaration(
+      name,
+      value,
+      property: margin ? 'margin' : 'padding',
+      allowNegative: margin,
+      allowAuto: margin,
+    ).isNotEmpty;
+  }
+  if (_decorations.contains(name)) {
+    return expandFlowCssDecorationDeclaration(name, value).isNotEmpty;
+  }
   final keyword = parseFlowCssIdentifier(value)?.toLowerCase();
   final global = const {'initial', 'inherit', 'unset'}.contains(keyword);
   return switch (name) {
