@@ -39,8 +39,9 @@ class _Occupied {
 
 /// 只保存实际单元格区间，不按 rowspan × colspan 展开槽位。
 /// 无元数据、重叠、结构不一致或列数超限时由调用方保留原矩阵呈现。
-FlowTableGrid? buildFlowTableGrid(FlowTable table) {
+FlowTableGrid? buildFlowTableGrid(FlowTable table, {int minimumColumns = 0}) {
   const maxColumns = 4096;
+  if (minimumColumns < 0 || minimumColumns > maxColumns) return null;
   final rows = table.rowLayout;
   if (rows.isEmpty) return null;
   final ends = List<int>.filled(rows.length, 0);
@@ -53,7 +54,7 @@ FlowTableGrid? buildFlowTableGrid(FlowTable table) {
   }
   final active = <_Occupied>[];
   final cells = <FlowTableCellPlacement>[];
-  var columns = 0;
+  var columns = minimumColumns;
   var nextSource = 0;
   for (var row = 0; row < rows.length; row++) {
     active.removeWhere((range) => range.until <= row);
