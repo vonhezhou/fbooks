@@ -37,6 +37,8 @@ void main() {
         'logical-padding-damaged',
         'border',
         'border-damaged',
+        'logical-border',
+        'logical-border-damaged',
       ]) {
         testWidgets(
           'decorative numbering excludes selection and preserves reflow range width=$width rtl=$rtl image=$image',
@@ -52,16 +54,22 @@ void main() {
                 : 'list-style-image:url(data:image/png;base64,${image.endsWith('damaged') ? 'AQID' : png});list-style-position:${image.startsWith('inside') ? 'inside' : 'outside'}';
             final content =
                 '<ol start="7" style="$imageStyle" dir="${rtl ? 'rtl' : 'ltr'}"><li>Alpha one.</li><li value="12">Beta two.</li></ol>${List.generate(60, (i) => '<p>Tail $i. ${'A long paragraph retains stable text across pagination and font changes. ' * 3}</p>').join()}';
-            final hasLogical = image.startsWith('logical-padding');
-            final hasBorder = image.startsWith('border');
+            final hasLogicalPadding = image.startsWith('logical-padding');
+            final hasLogicalBorder = image.startsWith('logical-border');
+            final hasLogical = hasLogicalPadding || hasLogicalBorder;
+            final hasBorder = image.startsWith('border') || hasLogicalBorder;
             final hasPadding =
                 image.startsWith('padding') || hasLogical || hasBorder;
             final hasBox = image.startsWith('background') || hasPadding;
-            final paddingStyle = hasLogical
+            final paddingStyle = hasLogicalPadding
                 ? 'padding-block:18px 1em;padding-inline-start:12px;padding-inline-end:5%;'
                 : 'padding:18px 5% 1em 12px;';
+            final borderColor = rtl ? '#90caf9' : '#165b96';
+            final borderEdges = hasLogicalBorder
+                ? 'border-inline:4px solid $borderColor;border-inline-end-width:2px;border-block:3px solid $borderColor;'
+                : 'border:4px solid $borderColor;';
             final borderStyle = hasBorder
-                ? 'border:4px solid ${rtl ? '#90caf9' : '#165b96'};background-color:${rtl ? '#16324f' : '#dbeafe'};'
+                ? '${borderEdges}background-color:${rtl ? '#16324f' : '#dbeafe'};'
                 : '';
             final source = hasBox
                 ? '<div style="${hasPadding ? paddingStyle : ''}background:url(data:image/png;base64,${image.endsWith('damaged') ? 'AQID' : png}) center / cover no-repeat;$borderStyle">${hasPadding ? content.replaceFirst('Alpha', '<a href="#beta">Alpha</a>') : content}</div>'
@@ -163,6 +171,19 @@ void main() {
             }
 
             await pump();
+            Border logicalBorder() => tester
+                .widgetList<Container>(find.byType(Container))
+                .map((w) => w.decoration)
+                .whereType<BoxDecoration>()
+                .map((d) => d.border)
+                .whereType<Border>()
+                .firstWhere(
+                  (b) => b.top.width == 3 && b.top.style == BorderStyle.solid,
+                );
+            if (hasLogicalBorder) {
+              expect(logicalBorder().left.width, rtl ? 2 : 4);
+              expect(logicalBorder().right.width, rtl ? 4 : 2);
+            }
             if (image == 'none') {
               expect(find.text('7. '), findsOneWidget);
               expect(find.text('12. '), findsOneWidget);
@@ -275,7 +296,7 @@ void main() {
             final before = position.textRange!;
             tester.view.physicalSize = Size(width == 1280 ? 390 : 1280, 820);
             await pump(fontSize: 24, rootRtl: hasLogical ? !rtl : null);
-            if (hasLogical) {
+            if (hasLogicalPadding) {
               final padding = tester
                   .widget<Padding>(
                     find.byWidgetPredicate(
@@ -293,6 +314,10 @@ void main() {
                 closeTo(!rtl ? (targetWidth - 48) * .05 : 12, .01),
               );
               expect(padding.bottom, 24);
+            }
+            if (hasLogicalBorder) {
+              expect(logicalBorder().left.width, rtl ? 4 : 2);
+              expect(logicalBorder().right.width, rtl ? 2 : 4);
             }
             expect(position.textRange!.revision, before.revision);
             expect(position.textRange!.start, before.start);

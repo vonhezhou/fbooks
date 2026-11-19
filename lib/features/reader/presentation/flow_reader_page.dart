@@ -2130,7 +2130,7 @@ List<Widget> _flowBlockWidgets(
             resolve(box?.right),
             resolve(box?.bottom),
           );
-          final decoration = block.decoration;
+          final decoration = block.decoration?.resolve(preferences.rightToLeft);
           Color color(FlowBoxColor value) => value.argb == null
               ? _foregroundColor(preferences.appearance)
               : Color(value.argb!);

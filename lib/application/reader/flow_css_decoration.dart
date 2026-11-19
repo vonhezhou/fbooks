@@ -1,11 +1,18 @@
 import 'package:fbooks/application/reader/flow_css.dart';
 import 'package:fbooks/application/reader/flow_css_color.dart';
 import 'package:fbooks/application/reader/flow_css_length.dart';
+import 'package:fbooks/application/reader/flow_css_direction.dart';
 import 'package:fbooks/domain/reading/flow_box_decoration.dart';
 import 'package:fbooks/domain/reading/flow_box_insets.dart';
 import 'package:html/dom.dart' as dom;
 
 const _edges = ['top', 'right', 'bottom', 'left'];
+const _logicalEdges = [
+  'inline-start',
+  'inline-end',
+  'block-start',
+  'block-end',
+];
 const _parts = ['width', 'style', 'color'];
 const _keywords = {'inherit', 'initial', 'unset'};
 const _borderStyles = {
@@ -85,21 +92,19 @@ Map<String, String> _expand(String property, String value) {
     return {'background-color': color ?? 'transparent'};
   }
   if (!property.startsWith('border')) return {property: value};
-  if (!{
-    'border',
-    for (final edge in _edges) 'border-$edge',
-    for (final part in _parts) 'border-$part',
-    for (final edge in _edges)
-      for (final part in _parts) 'border-$edge-$part',
-  }.contains(property)) {
-    return const {};
-  }
-  final fields = property.split('-');
-  final side = fields.length > 1 && _edges.contains(fields[1])
-      ? fields[1]
-      : null;
-  final part = _parts.contains(fields.last) ? fields.last : null;
-  final edges = side == null ? _edges : [side];
+  final suffix = property.split('-').last;
+  final part = _parts.contains(suffix) ? suffix : null;
+  final base = part == null
+      ? property
+      : property.substring(0, property.length - part.length - 1);
+  final groups = {
+    'border': _edges,
+    'border-inline': ['inline-start', 'inline-end'],
+    'border-block': ['block-start', 'block-end'],
+    for (final edge in [..._edges, ..._logicalEdges]) 'border-$edge': [edge],
+  };
+  final edges = groups[base];
+  if (edges == null) return const {};
   if (part != null) {
     if (components.length > edges.length ||
         components.any((v) => !_valid(part, v))) {
@@ -152,11 +157,30 @@ Map<String, String> _expand(String property, String value) {
   };
 }
 
-/// 背景色和物理边框不继承；显式 inherit 保留父级计算值。
-Map<dom.Element, FlowBoxDecoration> resolveFlowCssDecoration(
+/// 背景色和边框不继承；逻辑 inherit 保留父级对应逻辑边的计算值。
+Map<dom.Element, FlowDirectionalBoxDecoration> resolveFlowCssDecoration(
   dom.Document document,
 ) {
-  final styles = resolveFlowCss(
+  final directions = FlowCssDirection(document);
+  final ltr = _resolve(document, directions, false);
+  final rtl = _resolve(document, directions, true);
+  return {
+    for (final entry in ltr.entries)
+      entry.key: FlowDirectionalBoxDecoration(
+        leftToRight: entry.value,
+        rightToLeft: rtl[entry.key]!,
+      ),
+  };
+}
+
+Map<dom.Element, FlowBoxDecoration> _resolve(
+  dom.Document document,
+  FlowCssDirection directions,
+  bool rootRightToLeft,
+) {
+  String physical(dom.Element element, String property) => directions
+      .physicalProperty(element, property, rootRightToLeft: rootRightToLeft);
+  final styles = resolveFlowCssDeclarations(
     document,
     properties: {
       'background-color',
@@ -164,60 +188,69 @@ Map<dom.Element, FlowBoxDecoration> resolveFlowCssDecoration(
         for (final part in _parts) 'border-$edge-$part',
     },
     expandDeclaration: _expand,
+    canonicalProperty: physical,
   );
   final computed = <dom.Element, FlowBoxDecoration>{};
-  FlowBoxDecoration resolve(dom.Element element) => computed.putIfAbsent(
-    element,
-    () {
-      FlowBoxDecoration? parent() =>
-          element.parent == null ? null : resolve(element.parent!);
-      FlowBoxBorderSide side(String edge) {
-        FlowBoxBorderSide inherited() {
-          final box = parent();
-          return switch (edge) {
-                'top' => box?.top,
-                'right' => box?.right,
-                'bottom' => box?.bottom,
-                _ => box?.left,
-              } ??
-              const FlowBoxBorderSide();
+  FlowBoxDecoration resolve(dom.Element element) =>
+      computed.putIfAbsent(element, () {
+        FlowBoxDecoration? parent() =>
+            element.parent == null ? null : resolve(element.parent!);
+        FlowBoxBorderSide side(String edge) {
+          FlowBoxBorderSide inherited(String part) {
+            final box = parent();
+            final property =
+                styles[element]?['border-$edge-$part']?.property ??
+                'border-$edge-$part';
+            final parentEdge = element.parent == null
+                ? edge
+                : physical(element.parent!, property).split('-')[1];
+            return switch (parentEdge) {
+                  'top' => box?.top,
+                  'right' => box?.right,
+                  'bottom' => box?.bottom,
+                  _ => box?.left,
+                } ??
+                const FlowBoxBorderSide();
+          }
+
+          final values = styles[element] ?? const {};
+          final width = (values['border-$edge-width']?.value ?? 'medium')
+              .toLowerCase();
+          final style = (values['border-$edge-style']?.value ?? 'none')
+              .toLowerCase();
+          final color = (values['border-$edge-color']?.value ?? 'currentcolor')
+              .toLowerCase();
+          final visible = style == 'inherit'
+              ? inherited('style').visible
+              : _borderStyles.contains(style) &&
+                    !const {'none', 'hidden'}.contains(style);
+          return FlowBoxBorderSide(
+            width: width == 'inherit'
+                ? (inherited('width').visible
+                      ? inherited('width').width
+                      : const FlowLength(0))
+                : _width(width, scale: flowCssFontScale(element)) ??
+                      const FlowLength(3),
+            visible: visible,
+            color: color == 'inherit'
+                ? inherited('color').color
+                : parseFlowCssColor(color) ?? const FlowBoxColor.current(),
+          );
         }
 
-        final values = styles[element] ?? const {};
-        final width = (values['border-$edge-width'] ?? 'medium').toLowerCase();
-        final style = (values['border-$edge-style'] ?? 'none').toLowerCase();
-        final color = (values['border-$edge-color'] ?? 'currentcolor')
-            .toLowerCase();
-        final visible = style == 'inherit'
-            ? inherited().visible
-            : _borderStyles.contains(style) &&
-                  !const {'none', 'hidden'}.contains(style);
-        return FlowBoxBorderSide(
-          width: width == 'inherit'
-              ? (inherited().visible ? inherited().width : const FlowLength(0))
-              : _width(width, scale: flowCssFontScale(element)) ??
-                    const FlowLength(3),
-          visible: visible,
-          color: color == 'inherit'
-              ? inherited().color
-              : parseFlowCssColor(color) ?? const FlowBoxColor.current(),
+        final background = styles[element]?['background-color']?.value;
+        return FlowBoxDecoration(
+          backgroundColor: background == null
+              ? null
+              : background.toLowerCase() == 'inherit'
+              ? parent()?.backgroundColor ?? const FlowBoxColor(0)
+              : parseFlowCssColor(background) ?? const FlowBoxColor(0),
+          top: side('top'),
+          right: side('right'),
+          bottom: side('bottom'),
+          left: side('left'),
         );
-      }
-
-      final background = styles[element]?['background-color'];
-      return FlowBoxDecoration(
-        backgroundColor: background == null
-            ? null
-            : background.toLowerCase() == 'inherit'
-            ? parent()?.backgroundColor ?? const FlowBoxColor(0)
-            : parseFlowCssColor(background) ?? const FlowBoxColor(0),
-        top: side('top'),
-        right: side('right'),
-        bottom: side('bottom'),
-        left: side('left'),
-      );
-    },
-  );
+      });
   return {
     for (final entry in styles.entries)
       if (entry.value.isNotEmpty) entry.key: resolve(entry.key),

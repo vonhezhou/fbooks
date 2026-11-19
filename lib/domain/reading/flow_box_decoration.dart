@@ -44,3 +44,16 @@ class FlowBoxDecoration {
         left,
       ].any((side) => side.visible && side.width.value > 0);
 }
+
+/// 根阅读方向变化时选择对应物理盒，显式出版物方向已由适配器处理。
+class FlowDirectionalBoxDecoration {
+  const FlowDirectionalBoxDecoration({
+    required this.leftToRight,
+    required this.rightToLeft,
+  });
+  final FlowBoxDecoration leftToRight;
+  final FlowBoxDecoration rightToLeft;
+  FlowBoxDecoration resolve(bool rootRightToLeft) =>
+      rootRightToLeft ? rightToLeft : leftToRight;
+  bool get hasPaint => leftToRight.hasPaint || rightToLeft.hasPaint;
+}

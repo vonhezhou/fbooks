@@ -295,7 +295,7 @@ class FlowBlock {
   final List<FlowBlock> children;
   final FlowBackgroundImage? background;
   final FlowDirectionalBoxInsets? padding;
-  final FlowBoxDecoration? decoration;
+  final FlowDirectionalBoxDecoration? decoration;
   final FlowBlockKind kind;
   final List<FlowInline> inlines;
   final int headingLevel;

@@ -1,5 +1,6 @@
 import 'package:fbooks/application/reader/flow_css.dart';
 import 'package:fbooks/application/reader/flow_css_length.dart';
+import 'package:fbooks/application/reader/flow_css_direction.dart';
 import 'package:fbooks/domain/reading/flow_box_insets.dart';
 import 'package:html/dom.dart' as dom;
 
@@ -9,21 +10,7 @@ const _edges = ['top', 'right', 'bottom', 'left'];
 Map<dom.Element, FlowDirectionalBoxInsets> resolveFlowCssPadding(
   dom.Document document,
 ) {
-  final directions = resolveFlowCss(
-    document,
-    properties: const {'direction'},
-    expandDeclaration: (property, value) =>
-        property == 'direction' &&
-            !const {
-              'ltr',
-              'rtl',
-              'inherit',
-              'unset',
-              'initial',
-            }.contains(value.toLowerCase())
-        ? const {}
-        : {property: value},
-  );
+  final directions = FlowCssDirection(document);
   final ltr = _resolve(document, directions, false);
   final rtl = _resolve(document, directions, true);
   return {
@@ -37,33 +24,11 @@ Map<dom.Element, FlowDirectionalBoxInsets> resolveFlowCssPadding(
 
 Map<dom.Element, FlowBoxInsets> _resolve(
   dom.Document document,
-  Map<dom.Element, Map<String, String>> directions,
+  FlowCssDirection directions,
   bool rootRightToLeft,
 ) {
-  final directionCache = <dom.Element, bool>{};
-  bool rightToLeft(dom.Element element) =>
-      directionCache.putIfAbsent(element, () {
-        final value = directions[element]?['direction']?.toLowerCase();
-        if (value == 'rtl') return true;
-        if (value == 'ltr' || value == 'initial') return false;
-        if (value != 'inherit' && value != 'unset') {
-          final attribute = element.attributes['dir']?.toLowerCase();
-          if (attribute == 'rtl') return true;
-          if (attribute == 'ltr') return false;
-        }
-        return element.parent != null
-            ? rightToLeft(element.parent!)
-            : rootRightToLeft;
-      });
-  String physical(dom.Element element, String property) => switch (property) {
-    'padding-inline-start' =>
-      rightToLeft(element) ? 'padding-right' : 'padding-left',
-    'padding-inline-end' =>
-      rightToLeft(element) ? 'padding-left' : 'padding-right',
-    'padding-block-start' => 'padding-top',
-    'padding-block-end' => 'padding-bottom',
-    _ => property,
-  };
+  String physical(dom.Element element, String property) => directions
+      .physicalProperty(element, property, rootRightToLeft: rootRightToLeft);
   final styles = resolveFlowCssDeclarations(
     document,
     properties: {for (final edge in _edges) 'padding-$edge'},

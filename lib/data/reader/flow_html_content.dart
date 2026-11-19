@@ -212,7 +212,7 @@ class _FlowHtmlParser {
 
   late final _decorations = preserveBlockStyles
       ? resolveFlowCssDecoration(document)
-      : const <dom.Element, FlowBoxDecoration>{};
+      : const <dom.Element, FlowDirectionalBoxDecoration>{};
 
   _TextPart? _part;
   int _offset = 0;
