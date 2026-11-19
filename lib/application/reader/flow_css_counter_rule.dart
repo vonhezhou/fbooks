@@ -2,6 +2,7 @@ import 'package:csslib/parser.dart' as css;
 import 'package:csslib/visitor.dart' as css;
 import 'package:fbooks/application/reader/flow_css_identifier.dart';
 import 'package:fbooks/application/reader/flow_css_font_weight_value.dart';
+import 'package:fbooks/application/reader/flow_css_image_value.dart';
 
 /// csslib 尚未识别 @counter-style；借用其声明解析，保留独立的规则身份。
 class FlowCssCounterStyleRule extends css.RuleSet {
@@ -143,6 +144,7 @@ int? _declarationValueEnd(String source, int start) {
 /// 字符串、注释与普通选择器不参与声明改写。
 /// 规则身份由改写位置确定，不会把作者恰好同名的普通选择器误认成计数规则。
 css.StyleSheet parseFlowCssStyleSheet(String source) {
+  source = normalizeFlowCssImageFunctions(source);
   final output = StringBuffer();
   final names = <int, String>{};
   final identifiers = <int, String>{};
@@ -337,7 +339,9 @@ css.StyleSheet parseFlowCssStyleSheet(String source) {
     for (var i = 0; i < rules.length; i++) {
       final rule = rules[i];
       final name = names[rule.span?.start.offset];
-      if (name != null && rule is css.RuleSet) {
+      if (rule is css.ImportDirective) {
+        rules[i] = FlowCssImportDirective(rule);
+      } else if (name != null && rule is css.RuleSet) {
         rules[i] = FlowCssCounterStyleRule(name, rule);
       } else if (rule is css.MediaDirective) {
         restoreRules(rule.rules);
@@ -352,5 +356,6 @@ css.StyleSheet parseFlowCssStyleSheet(String source) {
 
   restoreRules(sheet.topLevels);
   sheet.visit(_RestoreIdentifiers(identifiers, fontDeclarations));
+  sheet.visit(FlowCssImageTermNormalizer());
   return sheet;
 }

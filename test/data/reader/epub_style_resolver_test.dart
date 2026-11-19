@@ -7,6 +7,79 @@ import 'package:flutter_test/flutter_test.dart';
 import '../../support/minimal_font_fixture.dart';
 
 void main() {
+  test('quoted CSS escapes decode once for imports, fonts and images before path policy', () async {
+    final document = html.parse(r'''<style>
+      @import "\22 Case.css\22 ";
+      @font-face{font-family:Quoted;src:URL("fonts/Face.TTF")}
+      p{background-image:URL("images/\43 over.PNG")}
+      q{background-image:URL("images/percent\25 2520.PNG")}
+      .remote{background-image:url("\68 ttps://invalid.example/image.png")}
+    </style><p>Text</p>''');
+    final cssReads = <String>[];
+    final resources = <String>[];
+    final fonts = await EpubStyleResolver(
+      readCss: (path) async {
+        cssReads.add(path);
+        return '';
+      },
+      readResource: (path) async {
+        resources.add(path);
+        return path.endsWith('.TTF')
+            ? (bytes: containerFont(), mimeType: 'font/ttf')
+            : (bytes: Uint8List.fromList([1, 2, 3]), mimeType: 'image/png');
+      },
+    ).resolve(document, 'OPS/body.xhtml');
+    expect(cssReads, ['OPS/"Case.css"']);
+    expect(resources, [
+      'OPS/fonts/Face.TTF',
+      'OPS/images/Cover.PNG',
+      'OPS/images/percent%20.PNG',
+    ]);
+    expect(fonts, hasLength(1));
+    expect(document.body!.text, 'Text');
+  });
+  test(
+    'uppercase URL imports and image functions retain package-relative case',
+    () async {
+      final document = html.parse('''<style>
+      @import URL("styles/Main.css");
+      @import URL("https://invalid.example/remote.css");
+    </style><p>Text</p>''');
+      final cssReads = <String>[];
+      final imageReads = <String>[];
+      await EpubStyleResolver(
+        readCss: (path) async {
+          cssReads.add(path);
+          return 'p{background-image:URL("images/Cover.PNG")}';
+        },
+        readResource: (path) async {
+          imageReads.add(path);
+          return (bytes: Uint8List.fromList([1, 2, 3]), mimeType: 'image/png');
+        },
+      ).resolve(document, 'OPS/body.xhtml');
+      expect(cssReads, ['OPS/styles/Main.css']);
+      expect(imageReads, ['OPS/styles/images/Cover.PNG']);
+      expect(document.querySelector('style')!.text, contains('data:image/png'));
+      expect(document.body!.text, 'Text');
+    },
+  );
+  test('background image query does not read probe or unsupported branch resources', () async {
+    final document = html.parse('''<style>
+      @supports (background-image:url(probe.png)) {p{background-image:url(real.png)}}
+      @supports (background-image:linear-gradient(red, blue)) {p{background-image:url(bad.png)}}
+    </style><p>Text</p>''');
+    final reads = <String>[];
+    await EpubStyleResolver(
+      readCss: (_) async => null,
+      readResource: (path) async {
+        reads.add(path);
+        return (bytes: Uint8List.fromList([1, 2, 3]), mimeType: 'image/png');
+      },
+    ).resolve(document, 'OPS/body.xhtml');
+    expect(reads, ['OPS/real.png']);
+    expect(document.querySelector('style')!.text, contains('data:image/png'));
+    expect(document.body!.text, 'Text');
+  });
   test('list image feature queries do not read the probe resource', () async {
     final document = html.parse(
       '<style>@supports (list-style-image:url(probe.png)) {p{font-weight:bold}} @supports (list-style-position:inside outside){p{background-image:url(bad.png)}}</style><p>Body</p>',

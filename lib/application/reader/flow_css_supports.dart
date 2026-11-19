@@ -2,6 +2,7 @@ import 'package:csslib/parser.dart' as css;
 import 'package:csslib/visitor.dart' as css;
 import 'package:fbooks/application/reader/flow_css_printer.dart';
 import 'package:fbooks/application/reader/flow_css_identifier.dart';
+import 'package:fbooks/application/reader/flow_css_image_value.dart';
 
 /// 值已经通过共享打印器规范化（例如命名色转十六进制），不包含 !important。
 typedef FlowCssSupportsDeclaration = bool? Function(
@@ -149,13 +150,16 @@ bool flowCssSupportsApplies(
   if (source.length > 65536) return false;
   css.SupportsCondition? condition;
   try {
-    final masked = _maskSupportsProperties(source);
+    final masked = _maskSupportsProperties(
+      normalizeFlowCssImageFunctions(source),
+    );
     final errors = <css.Message>[];
     final sheet = css.parse('@supports ${masked.text} {}', errors: errors);
     if (errors.isNotEmpty || sheet.topLevels.length != 1) return false;
     final rule = sheet.topLevels.single;
     if (rule is! css.SupportsDirective) return false;
     rule.visit(_RestoreSupportsProperties(masked.names, masked.values));
+    rule.visit(FlowCssImageTermNormalizer());
     condition = rule.condition;
     if (!_separatedOperators(condition)) return false;
   } catch (_) {

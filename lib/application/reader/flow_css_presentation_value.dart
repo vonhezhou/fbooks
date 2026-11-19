@@ -1,4 +1,5 @@
 import 'package:fbooks/application/reader/flow_css_identifier.dart';
+import 'package:fbooks/application/reader/flow_css_image_value.dart';
 import 'package:fbooks/application/reader/flow_list_marker.dart';
 
 const flowCssListStyleProperties = {
@@ -6,10 +7,7 @@ const flowCssListStyleProperties = {
   'list-style-position',
   'list-style-type',
 };
-final _listImageUrl = RegExp(
-  r'''url\(\s*(?:"([^"]*)"|'([^']*)'|([^)]*))\s*\)''',
-  caseSensitive: false,
-);
+final _listImageUrl = flowCssImageUrlPattern;
 
 Map<String, String> expandFlowCssPresentationDeclarations(
   String property,
@@ -143,10 +141,5 @@ Map<String, String> expandFlowCssPresentationDeclarations(
 }
 
 String? parseFlowCssListImageReference(String source) {
-  final value = source.trim();
-  final match = _listImageUrl.firstMatch(value);
-  if (match == null || match.start != 0 || match.end != value.length) {
-    return null;
-  }
-  return (match[1] ?? match[2] ?? match[3]!).trim();
+  return parseFlowCssImageReference(source);
 }

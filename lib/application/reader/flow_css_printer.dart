@@ -1,9 +1,30 @@
 import 'package:csslib/visitor.dart' as css;
 import 'package:fbooks/application/reader/flow_css_counter_rule.dart';
 import 'package:fbooks/application/reader/flow_css_identifier.dart';
+import 'package:fbooks/application/reader/flow_css_image_value.dart';
+import 'package:fbooks/application/reader/flow_css_string.dart';
 
 /// 保留原始十六进制色值的 CSS 打印器，供清理与受控级联共用。
 class FlowCssPrinter extends css.CssPrinter {
+  @override
+  void visitImportDirective(css.ImportDirective node) {
+    final reference = node is FlowCssImportDirective
+        ? node.import
+        : decodeFlowCssImportReference(node.import, node.span.text);
+    emit('@import ${serializeFlowCssString(reference)}');
+    if (node.mediaQueries.isNotEmpty) emit(' ');
+    emitMediaQueries(node.mediaQueries);
+    emit(';');
+  }
+
+  @override
+  void visitUriTerm(css.UriTerm node) {
+    final reference = node is FlowCssImageUriTerm
+        ? node.text
+        : decodeFlowCssImageUrlBody(node.text);
+    emit('url(${serializeFlowCssString(reference)})');
+  }
+
   @override
   void visitMediaDirective(css.MediaDirective node) {
     if (node is FlowCssSupportsRule) {

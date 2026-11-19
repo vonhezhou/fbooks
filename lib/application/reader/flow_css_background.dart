@@ -3,6 +3,7 @@ import 'dart:typed_data';
 import 'package:fbooks/application/reader/flow_css.dart';
 import 'package:fbooks/application/reader/flow_css_background_geometry.dart';
 import 'package:fbooks/application/reader/flow_css_color.dart';
+import 'package:fbooks/application/reader/flow_css_image_value.dart';
 import 'package:html/dom.dart' as dom;
 import 'package:fbooks/domain/reading/flow_background_image.dart';
 
@@ -44,7 +45,7 @@ const _properties = {
   'background-image',
   ...flowCssBackgroundGeometryProperties,
 };
-final _url = RegExp(r'''url\(\s*(?:"([^"]*)"|'([^']*)'|([^)]*))\s*\)''');
+final _url = flowCssImageUrlPattern;
 
 Map<dom.Element, FlowCssBackground> resolveFlowCssBackgrounds(
   dom.Document document, {
@@ -93,11 +94,8 @@ Map<dom.Element, FlowCssBackground> resolveFlowCssBackgrounds(
     };
     final image = values['background-image'];
     if (image == null) continue;
-    final match = _url.firstMatch(image);
-    if (match == null || match.start != 0 || match.end != image.length) {
-      continue;
-    }
-    final uri = (match[1] ?? match[2] ?? match[3]!).trim();
+    final uri = parseFlowCssImageReference(image);
+    if (uri == null) continue;
     final size = (values['background-size'] ?? 'auto').toLowerCase();
     final repeat = (values['background-repeat'] ?? 'repeat').toLowerCase();
     final position = parseFlowCssBackgroundPosition(

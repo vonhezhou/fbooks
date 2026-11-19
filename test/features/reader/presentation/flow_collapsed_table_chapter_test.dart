@@ -43,7 +43,7 @@ void main() {
     (tester) async {
       Future<void> pump(bool damaged) async {
         final parsed = parseFlowHtml(
-          '<table style="border-collapse:collapse;border:4px solid transparent;padding:40px;background:#112233 url(bg.png) center/cover;background-attachment:SCROLL;background-origin:PADDING-BOX;background-clip:BORDER-BOX"><caption>Caption</caption><tr><td style="padding:20px">Alpha</td></tr></table>',
+          '<table style="border-collapse:collapse;border:4px solid transparent;padding:40px;background:#112233 URL(&quot;bg.png&quot;) center/cover;background-attachment:SCROLL;background-origin:PADDING-BOX;background-clip:BORDER-BOX"><caption>Caption</caption><tr><td style="padding:20px">Alpha</td></tr></table>',
           preserveBlockStyles: true,
           resolveImage: (_) => damaged ? Uint8List.fromList([1, 2, 3]) : raster,
         );
@@ -127,7 +127,7 @@ void main() {
           addTearDown(tester.view.resetDevicePixelRatio);
           final background = dark ? '#27313b' : '#ffffff';
           final html =
-              '''<div style="margin:3px;padding:7px;border:5px ridge purple;background:$background url(bg.png) right bottom/contain no-repeat">
+              '''<div style="margin:3px;padding:7px;border:5px ridge purple;background:$background URL(&quot;bg.png&quot;) right bottom/contain no-repeat">
           <table style="margin:5px;padding:40px;border-collapse:collapse;border:6px inset #556677;background:inherit">
           <caption>Caption</caption>
           <tr><td rowspan="2" style="padding:8px;border-inline-end:1px solid red">Alpha</td>

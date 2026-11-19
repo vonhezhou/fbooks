@@ -83,11 +83,9 @@ void main() {
     });
   }
 
-  test('background image and shorthand remain unassessed', () {
-    for (final property in ['background-image', 'background']) {
-      expect(flowCssDeclarationSupport(property, 'anything'), isNull);
-      expect(applies('not ($property:anything)'), isFalse);
-    }
+  test('background shorthand remains unassessed', () {
+    expect(flowCssDeclarationSupport('background', 'anything'), isNull);
+    expect(applies('not (background:anything)'), isFalse);
   });
 
   test('matching geometry conditions preserve image sharing and text', () {
