@@ -10,6 +10,35 @@ import '../../support/minimal_font_fixture.dart';
 
 void main() {
   test(
+    'word and substring selectors survive resource cleanup with CSS whitespace',
+    () async {
+      final document = html.parse('''<style>
+      @supports selector(p[data-x~=word]) and selector(p[data-x^=""]) and selector(p[data-x\$=word]) and selector(p[data-x*=word]) {
+        p[data-x~=word]{background-image:url(real.png);font-weight:bold}
+        p[data-x^=""]{font-weight:normal;background-image:url(empty.png)}
+      }
+      @supports selector(p[data-x=word i]) {p{background-image:url(unsupported.png)}}
+    </style><p data-x="yes\tword">Alpha</p><p data-x="wording">Beta</p>''');
+      final reads = <String>[];
+      await EpubStyleResolver(
+        readCss: (_) async => null,
+        readResource: (path) async {
+          reads.add(path);
+          return (bytes: Uint8List.fromList([1]), mimeType: 'image/png');
+        },
+      ).resolve(document, 'OPS/body.xhtml');
+      // Active CSS resources are prefetched even when a valid selector matches no element.
+      expect(reads, ['OPS/real.png', 'OPS/empty.png']);
+      final styles = resolveFlowCss(document, properties: {'font-weight'});
+      final paragraphs = document.querySelectorAll('p');
+      expect(styles[paragraphs.first]?['font-weight'], 'bold');
+      expect(styles[paragraphs.last], isNull);
+      expect(resolveFlowCssBackgrounds(document).keys, [paragraphs.first]);
+      expect(document.body!.text, 'AlphaBeta');
+    },
+  );
+
+  test(
     'axis repeat capability gates resource reads and survives cleanup',
     () async {
       final document = html.parse('''<style>
@@ -42,7 +71,7 @@ void main() {
       @supports selector(p/**/[data-kind|="word"]) {
         p/**/[data-kind|="word"]{font-weight:bold;background-image:url(real.png)}
       }
-      @supports selector(p[data-kind~="word"]) {p{background-image:url(unsupported.png)}}
+      @supports selector(p[data-kind~="word" i]) {p{background-image:url(unsupported.png)}}
       @supports selector(p[x|kind]) {p{background-image:url(namespace.png)}}
     </style><p data-kind="word">A</p><p data-kind="word-part">B</p><p data-kind="wordpart">C</p>''',
       );

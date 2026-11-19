@@ -4,6 +4,7 @@ import 'package:fbooks/application/reader/flow_css_counter_rule.dart';
 import 'package:fbooks/application/reader/flow_css_media.dart';
 import 'package:fbooks/application/reader/flow_css_printer.dart';
 import 'package:fbooks/application/reader/flow_css_selector_support.dart';
+import 'package:fbooks/application/reader/flow_css_selector_match.dart';
 
 import 'package:csslib/visitor.dart' as css;
 import 'package:html/dom.dart' as dom;
@@ -177,7 +178,11 @@ Map<dom.Element, Map<String, FlowCssDeclaration>> resolveFlowCssDeclarations(
         if (text == null) continue;
         final weight = flowCssSelectorSpecificity(selector);
         try {
-          for (final element in document.querySelectorAll(text)) {
+          for (final element in flowCssQuerySelectorAll(
+            document,
+            selector,
+            text,
+          )) {
             apply(element, rule, weight);
           }
         } on FormatException {
