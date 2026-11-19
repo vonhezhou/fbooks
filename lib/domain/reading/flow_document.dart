@@ -90,6 +90,7 @@ class FlowInline {
     this.monospace = false,
     this.script = FlowInlineScript.normal,
     this.fontFamily,
+    this.fontFamilies,
     this.linkTarget,
     this.formula,
   }) : assert(
@@ -119,6 +120,9 @@ class FlowInline {
   final bool monospace;
   final FlowInlineScript script;
   final String? fontFamily;
+
+  /// null 保留旧规则；空列表重置为应用默认，非空列表是有序出版物字体。
+  final List<String>? fontFamilies;
   final FlowLinkTarget? linkTarget;
   final FlowFormula? formula;
 
@@ -180,6 +184,7 @@ class FlowBlock {
     this.boxKind,
     this.fontWeight,
     this.fontStyle,
+    this.fontFamilies,
   }) : assert(
          fontWeight == null ||
              fontWeight >= 100 && fontWeight <= 900 && fontWeight % 100 == 0,
@@ -230,6 +235,7 @@ class FlowBlock {
        markerOutside = null,
        fontWeight = null,
        fontStyle = null,
+       fontFamilies = null,
        markerImage = null,
        alignment = null,
        rightToLeft = false,
@@ -255,6 +261,7 @@ class FlowBlock {
       markerOutside = null,
       fontWeight = null,
       fontStyle = null,
+      fontFamilies = null,
       markerImage = null,
       alignment = null,
       rightToLeft = false,
@@ -283,6 +290,7 @@ class FlowBlock {
       markerOutside = null,
       fontWeight = null,
       fontStyle = null,
+      fontFamilies = null,
       markerImage = null,
       alignment = null,
       rightToLeft = false,
@@ -313,6 +321,7 @@ class FlowBlock {
       markerOutside = null,
       fontWeight = null,
       fontStyle = null,
+      fontFamilies = null,
       markerImage = null,
       alignment = null,
       rightToLeft = false,
@@ -341,6 +350,7 @@ class FlowBlock {
        markerOutside = null,
        fontWeight = null,
        fontStyle = null,
+       fontFamilies = null,
        markerImage = null,
        alignment = null,
        rightToLeft = null,
@@ -366,6 +376,7 @@ class FlowBlock {
   final FlowBlockKind kind;
   final int? fontWeight;
   final FlowFontStyle? fontStyle;
+  final List<String>? fontFamilies;
   final List<FlowInline> inlines;
   final int headingLevel;
   final int depth;

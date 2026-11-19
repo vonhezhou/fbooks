@@ -2274,7 +2274,15 @@ Widget _flowTextBlock(
     fontStyle: _flowFontStyle(block.fontStyle),
     fontWeight:
         _flowFontWeight(block.fontWeight) ?? (heading ? FontWeight.bold : null),
-    fontFamily: preformatted && preferences.fontId.isEmpty ? 'monospace' : null,
+    fontFamily:
+        preformatted && preferences.fontId.isEmpty && block.fontFamilies == null
+        ? 'monospace'
+        : null,
+  );
+  final markerStyle = _flowFontFamilyStyle(
+    baseStyle,
+    block.fontFamilies,
+    preferences,
   );
   final alignment =
       _textAlignment(preferences.alignment) ??
@@ -2319,7 +2327,7 @@ Widget _flowTextBlock(
     final painter = TextPainter(
       text: TextSpan(
         text: '${block.marker}${block.markerSeparator}',
-        style: baseStyle,
+        style: markerStyle,
       ),
       textDirection: direction,
       textScaler: MediaQuery.textScalerOf(context),
@@ -2335,7 +2343,7 @@ Widget _flowTextBlock(
           bytes: imageMarker.bytes,
           size: em,
           fallback: block.marker ?? '',
-          fallbackStyle: baseStyle,
+          fallbackStyle: markerStyle,
         );
   final markerPadding = direction == TextDirection.rtl
       ? EdgeInsets.only(left: em * .25)
@@ -2383,7 +2391,10 @@ Widget _flowTextBlock(
           )
         else if (block.marker != null)
           if (block.markerMode == FlowListMarkerMode.text)
-            TextSpan(text: '${block.marker}${block.markerSeparator}')
+            TextSpan(
+              text: '${block.marker}${block.markerSeparator}',
+              style: markerStyle,
+            )
           else
             WidgetSpan(
               alignment: PlaceholderAlignment.baseline,
@@ -2394,7 +2405,7 @@ Widget _flowTextBlock(
                 child: SelectionContainer.disabled(
                   child: Text(
                     '${block.marker}${block.markerSeparator}',
-                    style: baseStyle,
+                    style: markerStyle,
                     textDirection:
                         (block.rightToLeft ?? preferences.rightToLeft)
                         ? TextDirection.rtl
@@ -2562,6 +2573,20 @@ FontStyle? _flowFontStyle(FlowFontStyle? style) => switch (style) {
 FontWeight? _flowFontWeight(int? weight) =>
     weight == null ? null : FontWeight.values[weight ~/ 100 - 1];
 
+TextStyle? _flowFontFamilyStyle(
+  TextStyle? baseStyle,
+  List<String>? families,
+  TextReadingPreferences preferences,
+) {
+  if (preferences.fontId.isNotEmpty || families == null || families.isEmpty) {
+    return baseStyle;
+  }
+  return baseStyle?.copyWith(
+    fontFamily: families.first,
+    fontFamilyFallback: [...?baseStyle.fontFamilyFallback, ...families.skip(1)],
+  );
+}
+
 TextStyle? _segmentTextStyle(
   TextStyle? baseStyle,
   FlowInline segment,
@@ -2573,14 +2598,18 @@ TextStyle? _segmentTextStyle(
     if (segment.underlined || linked) TextDecoration.underline,
     if (segment.struckThrough) TextDecoration.lineThrough,
   ];
-  return baseStyle?.copyWith(
+  return _flowFontFamilyStyle(
+    baseStyle,
+    segment.fontFamilies,
+    preferences,
+  )?.copyWith(
     fontStyle:
         _flowFontStyle(segment.fontStyle) ??
         (segment.emphasized ? FontStyle.italic : null),
     fontWeight:
         _flowFontWeight(segment.fontWeight) ??
         (segment.strong ? FontWeight.bold : null),
-    fontFamily: preferences.fontId.isEmpty
+    fontFamily: preferences.fontId.isEmpty && segment.fontFamilies == null
         ? (segment.monospace ? 'monospace' : segment.fontFamily)
         : null,
     fontFeatures: switch (segment.script) {
@@ -2588,7 +2617,7 @@ TextStyle? _segmentTextStyle(
       FlowInlineScript.superscript => const [ui.FontFeature.superscripts()],
       FlowInlineScript.subscript => const [ui.FontFeature.subscripts()],
     },
-    color: linked ? baseStyle.color?.withValues(alpha: .8) : null,
+    color: linked ? baseStyle?.color?.withValues(alpha: .8) : null,
     decoration: decorations.isEmpty
         ? null
         : TextDecoration.combine(decorations),

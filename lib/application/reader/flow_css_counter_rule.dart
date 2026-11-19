@@ -232,6 +232,7 @@ css.StyleSheet parseFlowCssStyleSheet(String source) {
             .toLowerCase();
         repairing =
             property == 'font' ||
+            property == 'font-family' ||
             property == 'font-style' ||
             property == 'list-style' ||
             property == 'list-style-type' ||

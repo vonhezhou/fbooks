@@ -30,9 +30,9 @@ void main() {
           addTearDown(tester.view.resetPhysicalSize);
           addTearDown(tester.view.resetDevicePixelRatio);
           final source =
-              '<h2 style="font-style:italic">Heading <span style="font:100px/3em serif">Normal</span> <strong>Heavy</strong></h2>'
-              '<p style="font:italic 500 100px/120% serif">Alpha <span style="font-weight:100;font-style:normal">thin</span> <span style="font-weight:600;font-style:unset">semi</span> Omega.</p>'
-              '<ol style="font:600 oblique 100px serif"><li><span style="font-weight:normal;font-style:normal">Normal item</span></li></ol>'
+              '<h2 style="font-style:italic">Heading <span style="font:100px/3em SourcePreview,serif">Normal</span> <strong>Heavy</strong></h2>'
+              '<p style="font:italic 500 100px/120% SourcePreview,serif">Alpha <span style="font-weight:100;font-style:normal">thin</span> <span style="font-weight:600;font-style:unset">semi</span> Omega.</p>'
+              '<ol style="font:600 oblique 100px SourcePreview,serif"><li><span style="font-weight:normal;font-style:normal">Normal item</span></li></ol>'
               '<table style="font-style:italic"><tr><th>Header</th><td style="font-weight:300;font-style:initial">Cell</td></tr></table>'
               '${List.generate(60, (i) => '<p>Tail $i. ${'A long paragraph keeps stable positions across font changes. ' * 3}</p>').join()}';
           final parsed = parseFlowHtml(

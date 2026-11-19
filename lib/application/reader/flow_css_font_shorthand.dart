@@ -1,5 +1,6 @@
 import 'package:csslib/visitor.dart' as css;
 import 'package:fbooks/application/reader/flow_css_counter_rule.dart';
+import 'package:fbooks/application/reader/flow_css_font_family_value.dart';
 import 'package:fbooks/application/reader/flow_css_font_weight_value.dart';
 import 'package:fbooks/application/reader/flow_css_identifier.dart';
 
@@ -57,13 +58,17 @@ bool _length(css.Expression term, {bool unitless = false}) {
   return term is css.NumberTerm && (unitless || number == 0);
 }
 
-/// 只投影 font 简写的字重与形态；字号／行高继续由阅读偏好控制。
+/// 投影 font 简写的字重、形态与字体族；字号／行高继续由阅读偏好控制。
 /// CSS Fonts 3 的尺寸、行高和字体族必须齐全有效，才提交省略项重置。
 /// 系统字体、函数尺寸和连续字重不在此受控范围内。
 Map<String, String> expandFlowCssFontShorthand(String value) {
   final global = parseFlowCssIdentifier(value)?.toLowerCase();
   if (_global.contains(global)) {
-    return {'font-weight': global!, 'font-style': global};
+    return {
+      'font-weight': global!,
+      'font-style': global,
+      'font-family': global,
+    };
   }
   final sheet = parseFlowCssStyleSheet('fbooks{font:$value}');
   if (sheet.topLevels.length != 1) return const {};
@@ -123,39 +128,21 @@ Map<String, String> expandFlowCssFontShorthand(String value) {
     }
     position++;
   }
-  var groupLength = 0;
-  var quoted = false;
-  for (; position < terms.length; position++) {
-    final term = terms[position];
+  final family = <String>[];
+  for (final term in terms.skip(position)) {
     if (term is css.OperatorComma) {
-      if (groupLength == 0) return const {};
-      groupLength = 0;
-      quoted = false;
-      continue;
-    }
-    if (term.runtimeType != css.LiteralTerm) return const {};
-    final text = (term as css.LiteralTerm).text;
-    final isQuoted =
-        text.length >= 2 &&
-        (text.startsWith('"') && text.endsWith('"') ||
-            text.startsWith("'") && text.endsWith("'"));
-    final keyword = _keyword(term);
-    if (quoted ||
-        isQuoted && groupLength > 0 ||
-        !isQuoted &&
-            (keyword == null ||
-                {
-                  ..._global,
-                  'revert',
-                  'revert-layer',
-                  'default',
-                }.contains(keyword))) {
+      family.add(',');
+    } else if (term.runtimeType == css.LiteralTerm) {
+      family.add((term as css.LiteralTerm).text);
+    } else {
       return const {};
     }
-    quoted = isQuoted;
-    groupLength++;
   }
-  return groupLength == 0
-      ? const {}
-      : {'font-weight': weight ?? 'normal', 'font-style': style ?? 'normal'};
+  final familyValue = family.join(' ');
+  if (parseFlowCssFontFamilies(familyValue) == null) return const {};
+  return {
+    'font-weight': weight ?? 'normal',
+    'font-style': style ?? 'normal',
+    'font-family': familyValue,
+  };
 }

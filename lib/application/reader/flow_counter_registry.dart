@@ -2,6 +2,7 @@ import 'package:csslib/visitor.dart' as css;
 import 'package:fbooks/application/reader/flow_counter_style.dart';
 import 'package:fbooks/application/reader/flow_css_counter_rule.dart';
 import 'package:fbooks/application/reader/flow_css_identifier.dart';
+import 'package:fbooks/application/reader/flow_css_string.dart';
 import 'package:fbooks/application/reader/flow_list_marker.dart';
 
 class FlowCounterRegistry {
@@ -154,7 +155,9 @@ List<Object>? _tokens(css.Expression? expression) {
       if (text.length >= 2 &&
           (text.startsWith('"') && text.endsWith('"') ||
               text.startsWith("'") && text.endsWith("'"))) {
-        result.add(_decode(text.substring(1, text.length - 1)));
+        result.add(
+          decodeFlowCssStringContent(text.substring(1, text.length - 1)),
+        );
       } else if (parseFlowCssIdentifier(text) case final name?
           when !_global.contains(name.toLowerCase())) {
         result.add(_Ident(name));
@@ -168,22 +171,6 @@ List<Object>? _tokens(css.Expression? expression) {
   return result;
 }
 
-final _escape = RegExp(
-  r'\\(?:[0-9a-fA-F]{1,6}(?:\r\n|[ \t\r\n\f])?|\r\n|[\s\S])',
-);
-String _decode(String value) => value.replaceAllMapped(_escape, (match) {
-  final escaped = match[0]!.substring(1);
-  if (const {'\r', '\n', '\r\n', '\f'}.contains(escaped)) return '';
-  if (RegExp(r'^[0-9a-fA-F]').hasMatch(escaped)) {
-    final code = int.parse(escaped.trim(), radix: 16);
-    return String.fromCharCode(
-      code == 0 || code > 0x10ffff || code >= 0xd800 && code <= 0xdfff
-          ? 0xfffd
-          : code,
-    );
-  }
-  return escaped;
-});
 String? _symbol(Object value) => value is String
     ? value
     : value is _Ident

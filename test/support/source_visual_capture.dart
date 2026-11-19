@@ -20,6 +20,19 @@ Future<void> loadSourcePreviewFonts() async {
     }
   }
   await loader.load();
+  for (final entry in const {
+    'ALTERNATE': 'SourceAlternate',
+    'MONOSPACE': 'monospace',
+    'SUBSET': 'SourceSubset',
+  }.entries) {
+    final path = Platform.environment['FBOOKS_VISUAL_${entry.key}_FONT'];
+    if (path != null) {
+      await (FontLoader(entry.value)..addFont(
+            Future.value(ByteData.sublistView(await File(path).readAsBytes())),
+          ))
+          .load();
+    }
+  }
   final icons = Platform.environment['FBOOKS_VISUAL_ICONS'];
   if (icons != null) {
     await (FontLoader('MaterialIcons')..addFont(

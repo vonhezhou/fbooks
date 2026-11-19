@@ -13,6 +13,7 @@ void main() {
       expect(expandFlowCssFontShorthand('$size serif'), {
         'font-weight': 'normal',
         'font-style': 'normal',
+        'font-family': 'serif',
       });
     });
   }
@@ -26,7 +27,11 @@ void main() {
     test('unordered optional components preserve supported faces: $prefix', () {
       expect(
         expandFlowCssFontShorthand('$prefix 18px/1.2em "Book, Face", serif'),
-        {'font-weight': 'bold', 'font-style': 'italic'},
+        {
+          'font-weight': 'bold',
+          'font-style': 'italic',
+          'font-family': '"Book, Face" , serif',
+        },
       );
     });
   }

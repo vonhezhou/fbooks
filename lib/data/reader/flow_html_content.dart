@@ -8,6 +8,9 @@ import 'package:fbooks/application/reader/flow_css_margin.dart';
 import 'package:fbooks/application/reader/flow_css_list_defaults.dart';
 import 'package:fbooks/application/reader/flow_css_font_weight.dart';
 import 'package:fbooks/application/reader/flow_css_font_style.dart';
+import 'package:fbooks/application/reader/flow_css_font_family.dart';
+import 'package:fbooks/application/reader/flow_css_font_family_value.dart';
+import 'package:fbooks/application/reader/flow_css_string.dart';
 import 'package:fbooks/application/reader/flow_css_decoration.dart';
 import 'package:fbooks/application/reader/flow_text_index.dart';
 import 'package:fbooks/application/reader/flow_list_marker.dart';
@@ -358,6 +361,10 @@ class _FlowHtmlParser {
       ? resolveFlowCssFontStyles(document)
       : const <dom.Element, FlowFontStyle>{};
 
+  late final _fontFamilies = preserveBlockStyles
+      ? resolveFlowCssFontFamilies(document)
+      : const <dom.Element, List<String>>{};
+
   late final _fontWeights = preserveBlockStyles
       ? resolveFlowCssFontWeights(document)
       : const <dom.Element, int>{};
@@ -434,6 +441,10 @@ class _FlowHtmlParser {
       ...?_styles[element],
       if (preserveBlockStyles) 'font-weight': _fontWeights[element]!.toString(),
       if (preserveBlockStyles) 'font-style': _fontStyles[element]!.name,
+      if (preserveBlockStyles)
+        'font-family': _fontFamilies[element]!.isEmpty
+            ? 'initial'
+            : _fontFamilies[element]!.map(serializeFlowCssString).join(','),
       if (tag == 'a' && element.attributes['href'] != null)
         '_href': element.attributes['href']!,
       if (tag == 'a' &&
@@ -742,6 +753,11 @@ class _FlowHtmlParser {
     }
   }
 
+  List<String>? _computedFontFamilies(Map<String, String> properties) =>
+      preserveBlockStyles
+      ? parseFlowCssFontFamilies(properties['font-family'] ?? '') ?? const []
+      : null;
+
   void _append(
     List<FlowInline> runs,
     String value,
@@ -767,10 +783,12 @@ class _FlowHtmlParser {
         ? resolveLink?.call(reference)
         : null;
     final family = properties['font-family'];
+    final families = _computedFontFamilies(properties);
     final weight = properties['font-weight'];
     runs.add(
       FlowInline(
         text: text,
+        fontFamilies: families,
         fontStyle: preserveBlockStyles
             ? (properties['font-style'] == 'italic'
                   ? FlowFontStyle.italic
@@ -789,8 +807,12 @@ class _FlowHtmlParser {
             properties['text-decoration']?.contains('underline') == true,
         struckThrough:
             properties['text-decoration']?.contains('line-through') == true,
-        monospace: family == 'monospace',
-        fontFamily: family == null ? null : _firstFamily(family),
+        monospace: families == null
+            ? family == 'monospace'
+            : families.length == 1 && families.single == 'monospace',
+        fontFamily: families == null
+            ? (family == null ? null : _firstFamily(family))
+            : families.firstOrNull,
         script: switch (properties['_script']) {
           'sup' => FlowInlineScript.superscript,
           'sub' => FlowInlineScript.subscript,
@@ -816,6 +838,7 @@ class _FlowHtmlParser {
       FlowBlock.text(
         List.unmodifiable(part.runs),
         kind: part.context.kind,
+        fontFamilies: _computedFontFamilies(part.context.properties),
         fontStyle: preserveBlockStyles
             ? (part.context.properties['font-style'] == 'italic'
                   ? FlowFontStyle.italic
