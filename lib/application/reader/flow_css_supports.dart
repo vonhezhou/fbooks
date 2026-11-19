@@ -3,7 +3,7 @@ import 'package:csslib/visitor.dart' as css;
 import 'package:fbooks/application/reader/flow_css.dart';
 import 'package:fbooks/application/reader/flow_css_identifier.dart';
 
-typedef FlowCssSupportsDeclaration = bool Function(
+typedef FlowCssSupportsDeclaration = bool? Function(
   String property,
   String value,
 );

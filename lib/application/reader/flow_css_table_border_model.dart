@@ -1,5 +1,5 @@
 import 'package:fbooks/application/reader/flow_css.dart';
-import 'package:fbooks/application/reader/flow_css_identifier.dart';
+import 'package:fbooks/application/reader/flow_css_table_value.dart';
 import 'package:html/dom.dart' as dom;
 
 Map<dom.Element, bool> resolveFlowCssTableBorderModels(dom.Document document) {
@@ -11,16 +11,8 @@ Map<dom.Element, bool> resolveFlowCssTableBorderModels(dom.Document document) {
         : const {},
     expandDeclaration: (property, value) {
       if (property != 'border-collapse') return const {};
-      final keyword = parseFlowCssIdentifier(value)?.toLowerCase();
-      return const {
-            'separate',
-            'collapse',
-            'initial',
-            'inherit',
-            'unset',
-          }.contains(keyword)
-          ? {property: keyword!}
-          : const {};
+      final keyword = parseFlowCssTableBorderModel(value);
+      return keyword == null ? const {} : {property: keyword};
     },
   );
   final computed = <dom.Element, bool>{};

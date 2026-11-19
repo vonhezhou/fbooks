@@ -1,6 +1,6 @@
 import 'package:fbooks/application/reader/flow_css.dart';
 import 'package:fbooks/application/reader/flow_css_font_shorthand.dart';
-import 'package:fbooks/application/reader/flow_css_identifier.dart';
+import 'package:fbooks/application/reader/flow_css_font_style_value.dart';
 import 'package:fbooks/domain/reading/flow_document.dart';
 import 'package:html/dom.dart' as dom;
 
@@ -14,17 +14,8 @@ Map<dom.Element, FlowFontStyle> resolveFlowCssFontStyles(
     expandDeclaration: (property, value) {
       if (property == 'font') return expandFlowCssFontShorthand(value);
       if (property != 'font-style') return const {};
-      final keyword = parseFlowCssIdentifier(value)?.toLowerCase();
-      return const {
-            'normal',
-            'italic',
-            'oblique',
-            'initial',
-            'inherit',
-            'unset',
-          }.contains(keyword)
-          ? {property: keyword!}
-          : const {};
+      final keyword = parseFlowCssFontStyle(value);
+      return keyword == null ? const {} : {property: keyword};
     },
     userAgentDeclarations: (element) =>
         const {

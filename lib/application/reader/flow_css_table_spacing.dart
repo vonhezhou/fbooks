@@ -1,26 +1,9 @@
 import 'package:fbooks/application/reader/flow_css.dart';
 import 'package:fbooks/application/reader/flow_css_identifier.dart';
 import 'package:fbooks/application/reader/flow_css_length.dart';
-import 'package:fbooks/domain/reading/flow_box_insets.dart';
+import 'package:fbooks/application/reader/flow_css_table_value.dart';
 import 'package:fbooks/domain/reading/flow_document.dart';
 import 'package:html/dom.dart' as dom;
-
-FlowTableSpacing? _parse(String source, {double scale = 1}) {
-  final parts = source
-      .replaceAll(RegExp(r'/\*[\s\S]*?\*/'), ' ')
-      .trim()
-      .split(RegExp(r'\s+'));
-  if (parts.isEmpty || parts.length > 2) return null;
-  final values = [
-    for (final part in parts) parseFlowCssLength(part, scale: scale),
-  ];
-  if (values.any(
-    (value) => value == null || value.unit == FlowLengthUnit.percent,
-  )) {
-    return null;
-  }
-  return FlowTableSpacing(horizontal: values.first!, vertical: values.last!);
-}
 
 /// 分离边框模型的计算间距；初始零与 HTML UA 的 2px 默认值分开。
 Map<dom.Element, FlowTableSpacing> resolveFlowCssTableSpacing(
@@ -46,7 +29,7 @@ Map<dom.Element, FlowTableSpacing> resolveFlowCssTableSpacing(
       final keyword = parseFlowCssIdentifier(value)?.toLowerCase();
       return const {'initial', 'inherit', 'unset'}.contains(keyword)
           ? {property: keyword!}
-          : _parse(value) == null
+          : parseFlowCssTableSpacing(value) == null
           ? const {}
           : {property: value};
     },
@@ -57,7 +40,10 @@ Map<dom.Element, FlowTableSpacing> resolveFlowCssTableSpacing(
         final value = styles[element]?['border-spacing'];
         if (value == 'initial') return const FlowTableSpacing();
         if (value != null && value != 'inherit' && value != 'unset') {
-          return _parse(value, scale: flowCssFontScale(element))!;
+          return parseFlowCssTableSpacing(
+            value,
+            scale: flowCssFontScale(element),
+          )!;
         }
         return element.parent == null
             ? const FlowTableSpacing()

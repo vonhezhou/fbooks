@@ -1,5 +1,5 @@
 import 'package:fbooks/application/reader/flow_css.dart';
-import 'package:fbooks/application/reader/flow_css_identifier.dart';
+import 'package:fbooks/application/reader/flow_css_table_value.dart';
 import 'package:html/dom.dart' as dom;
 
 /// 计算属性是否为 hide；可见内容判断由 HTML 适配器负责。
@@ -9,16 +9,8 @@ Map<dom.Element, bool> resolveFlowCssEmptyCells(dom.Document document) {
     properties: const {'empty-cells'},
     expandDeclaration: (property, value) {
       if (property != 'empty-cells') return const {};
-      final keyword = parseFlowCssIdentifier(value)?.toLowerCase();
-      return const {
-            'show',
-            'hide',
-            'initial',
-            'inherit',
-            'unset',
-          }.contains(keyword)
-          ? {property: keyword!}
-          : const {};
+      final keyword = parseFlowCssEmptyCells(value);
+      return keyword == null ? const {} : {property: keyword};
     },
   );
   final computed = <dom.Element, bool>{};
