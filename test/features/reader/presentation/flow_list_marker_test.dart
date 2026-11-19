@@ -7,6 +7,7 @@ import 'package:fbooks/domain/reading/reading_locator.dart';
 import 'package:fbooks/domain/reading/text_reading_preferences.dart';
 import 'package:fbooks/features/reader/presentation/flow_content_viewport.dart';
 import 'package:fbooks/features/reader/presentation/flow_reader_page.dart';
+import 'package:fbooks/features/reader/presentation/reader_background_image.dart';
 import 'package:fbooks/features/reader/presentation/flow_text_decoration.dart';
 import 'package:fbooks/l10n/app_localizations.dart';
 import 'package:flutter/gestures.dart';
@@ -26,6 +27,8 @@ void main() {
         'outside',
         'inside-damaged',
         'outside-damaged',
+        'background',
+        'background-damaged',
       ]) {
         testWidgets(
           'decorative numbering excludes selection and preserves reflow range width=$width rtl=$rtl image=$image',
@@ -39,12 +42,27 @@ void main() {
             final imageStyle = image == 'none'
                 ? ''
                 : 'list-style-image:url(data:image/png;base64,${image.endsWith('damaged') ? 'AQID' : png});list-style-position:${image.startsWith('inside') ? 'inside' : 'outside'}';
-            final source =
+            final content =
                 '<ol start="7" style="$imageStyle" dir="${rtl ? 'rtl' : 'ltr'}"><li>Alpha one.</li><li value="12">Beta two.</li></ol>${List.generate(60, (i) => '<p>Tail $i. ${'A long paragraph retains stable text across pagination and font changes. ' * 3}</p>').join()}';
+            final source = image.startsWith('background')
+                ? '<div style="background:url(data:image/png;base64,${image.endsWith('damaged') ? 'AQID' : png}) center / cover no-repeat">$content</div>'
+                : content;
             final parsed = parseFlowHtml(
               source,
+              preserveBackgrounds: true,
               listMarkerMode: FlowListMarkerMode.decoration,
             );
+            if (image.startsWith('background')) {
+              expect(parsed.blocks, hasLength(1));
+              expect(parsed.blocks.single.kind, FlowBlockKind.group);
+              expect(
+                parsed.text,
+                parseFlowHtml(
+                  content,
+                  listMarkerMode: FlowListMarkerMode.decoration,
+                ).text,
+              );
+            }
             final chapter = FlowChapter(
               index: 0,
               title: 'Display title',
@@ -95,6 +113,16 @@ void main() {
               await tester.pumpAndSettle();
               if (image != 'none') {
                 await tester.runAsync(() async {
+                  for (final element
+                      in find.byType(ReaderBackgroundImage).evaluate()) {
+                    final background =
+                        (element.widget as ReaderBackgroundImage).background;
+                    await precacheImage(
+                      MemoryImage(background.bytes),
+                      element,
+                      onError: (_, _) {},
+                    );
+                  }
                   for (final element in find.byType(Image).evaluate()) {
                     await precacheImage(
                       (element.widget as Image).image,

@@ -1,4 +1,7 @@
 import 'dart:convert';
+
+import 'package:fbooks/data/reader/flow_html_content.dart';
+
 import 'dart:ui' as ui;
 
 import 'package:fbooks/domain/reading/flow_document.dart';
@@ -17,92 +20,97 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:image/image.dart' as raster;
 
 void main() {
-  for (final damaged in [false, true]) {
-    testWidgets('background preserves text geometry, paging and canonical '
-        'selection damaged=$damaged', (tester) async {
-      tester.view.physicalSize = const Size(1200, 820);
-      tester.view.devicePixelRatio = 1;
-      addTearDown(tester.view.resetPhysicalSize);
-      addTearDown(tester.view.resetDevicePixelRatio);
-      final bytes = damaged
-          ? [1, 2, 3]
-          : raster.encodePng(
-              raster.Image(width: 8, height: 8)
-                ..clear(raster.ColorRgb8(230, 240, 220)),
-            );
-      final paragraphs = List.generate(
-        70,
-        (i) =>
-            'Stable passage $i. 中文正文保持定位。 '
-            'The decorative background must preserve source coordinates.',
-      );
-      FlowPagination? pagination;
-      TextOffsetLocator? saved;
-      List<Rect>? baseline;
-      int? pageCount;
-      for (final decorated in [false, true]) {
-        await tester.pumpWidget(
-          MaterialApp(
-            localizationsDelegates: AppLocalizations.localizationsDelegates,
-            supportedLocales: AppLocalizations.supportedLocales,
-            home: Scaffold(
-              body: FlowChapterRenderer(
-                chapter: FlowChapter(
-                  index: 0,
-                  title: 'Backgrounds',
-                  text: paragraphs.join(),
-                  transitionalHtml: paragraphs
-                      .map(
-                        (p) =>
-                            '<p style="padding:10px;${decorated ? 'background-image:url(data:image/png;base64,${base64Encode(bytes)});background-size:cover' : ''}">$p</p>',
-                      )
-                      .join(),
+  for (final semantic in [false, true]) {
+    for (final damaged in [false, true]) {
+      testWidgets('background preserves text geometry, paging and canonical '
+          'selection damaged=$damaged semantic=$semantic', (tester) async {
+        tester.view.physicalSize = const Size(1200, 820);
+        tester.view.devicePixelRatio = 1;
+        addTearDown(tester.view.resetPhysicalSize);
+        addTearDown(tester.view.resetDevicePixelRatio);
+        final bytes = damaged
+            ? [1, 2, 3]
+            : raster.encodePng(
+                raster.Image(width: 8, height: 8)
+                  ..clear(raster.ColorRgb8(230, 240, 220)),
+              );
+        final paragraphs = List.generate(
+          70,
+          (i) =>
+              'Stable passage $i. 中文正文保持定位。 '
+              'The decorative background must preserve source coordinates.',
+        );
+        FlowPagination? pagination;
+        TextOffsetLocator? saved;
+        List<Rect>? baseline;
+        int? pageCount;
+        for (final decorated in [false, true]) {
+          final content =
+              '<div style="${decorated ? 'background-image:url(data:image/png;base64,${base64Encode(bytes)});background-size:cover' : ''}">${paragraphs.map((p) => '<p>$p</p>').join()}</div>';
+          await tester.pumpWidget(
+            MaterialApp(
+              localizationsDelegates: AppLocalizations.localizationsDelegates,
+              supportedLocales: AppLocalizations.supportedLocales,
+              home: Scaffold(
+                body: FlowChapterRenderer(
+                  chapter: FlowChapter(
+                    index: 0,
+                    title: 'Backgrounds',
+                    text: paragraphs.join(),
+                    transitionalHtml: semantic ? null : content,
+                    blocks: semantic
+                        ? parseFlowHtml(
+                            content,
+                            preserveBackgrounds: true,
+                          ).blocks
+                        : const [],
+                  ),
+                  initialPosition: const TextOffsetLocator(
+                    chapterIndex: 0,
+                    offset: 0,
+                  ),
+                  preferences: TextReadingPreferences.defaults,
+                  onPositionChanged: (value) => saved = value,
+                  onChapterSelected: (_) {},
+                  onPaginationChanged: (value) => pagination = value,
                 ),
-                initialPosition: const TextOffsetLocator(
-                  chapterIndex: 0,
-                  offset: 0,
-                ),
-                preferences: TextReadingPreferences.defaults,
-                onPositionChanged: (value) => saved = value,
-                onChapterSelected: (_) {},
-                onPaginationChanged: (value) => pagination = value,
               ),
             ),
-          ),
-        );
-        await tester.pumpAndSettle();
-        final rects = tester
-            .renderObjectList<RenderParagraph>(find.byType(RichText))
-            .where((p) => p.text.toPlainText().startsWith('Stable passage'))
-            .map((p) => p.localToGlobal(Offset.zero) & p.size)
-            .toList();
-        expect(rects, hasLength(70));
-        if (!decorated) {
-          baseline = rects;
-          pageCount = pagination!.pageCount;
-        } else {
-          expect(rects, baseline);
-          expect(pagination!.pageCount, pageCount);
+          );
+          await tester.pumpAndSettle();
+          final rects = tester
+              .renderObjectList<RenderParagraph>(find.byType(RichText))
+              .where((p) => p.text.toPlainText().startsWith('Stable passage'))
+              .map((p) => p.localToGlobal(Offset.zero) & p.size)
+              .toList();
+          expect(rects, hasLength(70));
+          if (!decorated) {
+            baseline = rects;
+            pageCount = pagination!.pageCount;
+          } else {
+            expect(rects, baseline);
+            expect(pagination!.pageCount, pageCount);
+          }
         }
-      }
-      final selection = tester.widget<FlowTextSelection>(
-        find.byType(FlowTextSelection),
-      );
-      final range = selection.resolveRange(0, 6, 'Stable');
-      expect(range, isNotNull);
-      expect(range!.start, 0);
-      pagination!.onPageSelected(2);
-      await tester.pumpAndSettle();
-      final anchor = saved!;
-      expect(anchor.textRange!.start, greaterThan(0));
-      for (final size in [const Size(800, 1000), const Size(390, 844)]) {
-        tester.view.physicalSize = size;
+        final selection = tester.widget<FlowTextSelection>(
+          find.byType(FlowTextSelection),
+        );
+        final range = selection.resolveRange(0, 6, 'Stable');
+        expect(range, isNotNull);
+        expect(range!.start, 0);
+        pagination!.onPageSelected(2);
         await tester.pumpAndSettle();
-        expect(saved!.textRange, anchor.textRange);
-      }
-      expect(tester.takeException(), isNull);
-      await tester.pumpWidget(const SizedBox());
-    });
+        final anchor = saved!;
+        expect(anchor.textRange!.start, greaterThan(0));
+        for (final size in [const Size(800, 1000), const Size(390, 844)]) {
+          tester.view.physicalSize = size;
+          await tester.pumpAndSettle();
+          expect(saved!.textRange, anchor.textRange);
+        }
+        expect(tester.takeException(), isNull);
+        await tester.pumpWidget(const SizedBox());
+      });
+    }
   }
 
   for (final dark in [false, true]) {

@@ -140,3 +140,25 @@ Uint8List? decodeFlowCssRaster(String value) {
     return null;
   }
 }
+
+/// CSS 栅格资源仅允许内联数据或适配器提供的本地相对引用。
+/// [resolveLocal] 负责格式容器内的路径边界，不接收网络或 file URI。
+Uint8List? resolveFlowCssRaster(
+  String reference, {
+  Uint8List? Function(String reference)? resolveLocal,
+}) {
+  final inline = decodeFlowCssRaster(reference);
+  if (inline != null) return inline;
+  final uri = Uri.tryParse(reference);
+  if (uri == null ||
+      uri.hasScheme ||
+      uri.hasAuthority ||
+      !RegExp(
+        r'\.(png|jpe?g|gif|webp|bmp)$',
+        caseSensitive: false,
+      ).hasMatch(uri.path)) {
+    return null;
+  }
+  final bytes = resolveLocal?.call(reference);
+  return bytes == null || bytes.isEmpty ? null : bytes;
+}

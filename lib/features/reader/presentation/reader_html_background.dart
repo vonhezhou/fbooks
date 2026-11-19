@@ -1,3 +1,4 @@
+import 'package:fbooks/features/reader/presentation/reader_background_image.dart';
 import 'package:fbooks/application/reader/flow_css_background.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_html/flutter_html.dart';
@@ -76,41 +77,8 @@ class ReaderHtmlBackgroundExtension extends HtmlExtension {
                   left: -padding.left,
                   right: -padding.right,
                   bottom: -padding.bottom,
-                  child: IgnorePointer(
-                    child: ExcludeSemantics(
-                      child: DecoratedBox(
-                        decoration: BoxDecoration(
-                          image: DecorationImage(
-                            image: MemoryImage(background.bytes),
-                            fit: switch (background.size) {
-                              'cover' => BoxFit.cover,
-                              'contain' => BoxFit.contain,
-                              _ => BoxFit.none,
-                            },
-                            repeat: switch (background.repeat) {
-                              'repeat' => ImageRepeat.repeat,
-                              'repeat-x' => ImageRepeat.repeatX,
-                              'repeat-y' => ImageRepeat.repeatY,
-                              _ => ImageRepeat.noRepeat,
-                            },
-                            alignment: Alignment(
-                              background.x * 2 - 1,
-                              background.y * 2 - 1,
-                            ),
-                            // 暗色阅读优先保证浅色正文在出版物背景上的对比度。
-                            colorFilter:
-                                Theme.of(context).brightness == Brightness.dark
-                                ? const ColorFilter.mode(
-                                    Color(0xff505050),
-                                    BlendMode.modulate,
-                                  )
-                                : null,
-                            // 装饰损坏时保留背景色与正文，不改变布局。
-                            onError: (_, _) {},
-                          ),
-                        ),
-                      ),
-                    ),
+                  child: ReaderBackgroundImage(
+                    background: background.toFlowBackground(),
                   ),
                 ),
                 widget.child,

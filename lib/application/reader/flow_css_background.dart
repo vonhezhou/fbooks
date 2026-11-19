@@ -2,6 +2,7 @@ import 'dart:typed_data';
 
 import 'package:fbooks/application/reader/flow_css.dart';
 import 'package:html/dom.dart' as dom;
+import 'package:fbooks/domain/reading/flow_background_image.dart';
 
 /// 单层包内栅格背景。比例位置以 0..1 表示，不含框架绘制类型。
 class FlowCssBackground {
@@ -18,6 +19,23 @@ class FlowCssBackground {
   final String repeat;
   final double x;
   final double y;
+
+  FlowBackgroundImage toFlowBackground() => FlowBackgroundImage(
+    bytes: bytes,
+    x: x,
+    y: y,
+    fit: switch (size) {
+      'cover' => FlowBackgroundFit.cover,
+      'contain' => FlowBackgroundFit.contain,
+      _ => FlowBackgroundFit.natural,
+    },
+    repeat: switch (repeat) {
+      'repeat' => FlowBackgroundRepeat.both,
+      'repeat-x' => FlowBackgroundRepeat.horizontal,
+      'repeat-y' => FlowBackgroundRepeat.vertical,
+      _ => FlowBackgroundRepeat.none,
+    },
+  );
 }
 
 const _properties = {
@@ -32,8 +50,9 @@ const _properties = {
 final _url = RegExp(r'''url\(\s*(?:"([^"]*)"|'([^']*)'|([^)]*))\s*\)''');
 
 Map<dom.Element, FlowCssBackground> resolveFlowCssBackgrounds(
-  dom.Document document,
-) {
+  dom.Document document, {
+  Uint8List? Function(String reference)? resolveImage,
+}) {
   final styles = resolveFlowCss(
     document,
     properties: _properties,
@@ -51,7 +70,10 @@ Map<dom.Element, FlowCssBackground> resolveFlowCssBackgrounds(
       continue;
     }
     final uri = (match[1] ?? match[2] ?? match[3]!).trim();
-    final bytes = images.putIfAbsent(uri, () => decodeFlowCssRaster(uri));
+    final bytes = images.putIfAbsent(
+      uri,
+      () => resolveFlowCssRaster(uri, resolveLocal: resolveImage),
+    );
     if (bytes == null) continue;
     final size = (values['background-size'] ?? 'auto').toLowerCase();
     final repeat = (values['background-repeat'] ?? 'repeat').toLowerCase();

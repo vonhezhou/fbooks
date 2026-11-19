@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:fbooks/application/reader/flow_css.dart';
+import 'package:fbooks/application/reader/flow_css_background.dart';
 import 'package:fbooks/application/reader/flow_text_index.dart';
 import 'package:fbooks/domain/reading/flow_document.dart';
 import 'package:fbooks/domain/reading/flow_layout_feature.dart';
@@ -28,11 +29,13 @@ class FlowHtmlContent {
 /// 将 HTML 转换为受控语义块及规范正文锚点。
 ///
 /// [listMarkerMode] 默认保留标记正文；使用装饰模式前须核对格式已有的持久化坐标。
+/// [preserveBackgrounds] 显式保留背景容器，不改变既有格式的默认呈现。
 FlowHtmlContent parseFlowHtml(
   String source, {
   FlowLinkTarget? Function(String reference)? resolveLink,
   Uint8List? Function(String reference)? resolveImage,
   bool includeImages = true,
+  bool preserveBackgrounds = false,
   FlowListMarkerMode listMarkerMode = FlowListMarkerMode.text,
 }) {
   final document = html.parse(source);
@@ -42,6 +45,7 @@ FlowHtmlContent parseFlowHtml(
     resolveImage,
     includeImages,
     listMarkerMode,
+    preserveBackgrounds,
   ).parse();
 }
 
@@ -157,8 +161,10 @@ class _FlowHtmlParser {
     this.resolveImage,
     this.includeImages,
     this.listMarkerMode,
+    this.preserveBackgrounds,
   );
   final bool includeImages;
+  final bool preserveBackgrounds;
   final FlowListMarkerMode listMarkerMode;
   final dom.Document document;
   final FlowLinkTarget? Function(String)? resolveLink;
@@ -177,6 +183,10 @@ class _FlowHtmlParser {
     },
     expandDeclaration: _expandListImages,
   );
+
+  late final _backgrounds = preserveBackgrounds && includeImages
+      ? resolveFlowCssBackgrounds(document, resolveImage: resolveImage)
+      : const <dom.Element, FlowCssBackground>{};
 
   _TextPart? _part;
   int _offset = 0;
@@ -266,6 +276,31 @@ class _FlowHtmlParser {
     if (node is! dom.Element || _ignored.contains(node.localName)) return;
     _record(node);
     final properties = _properties(node, inherited);
+    final background = _backgrounds[node];
+    if (background != null &&
+        (_blockTags.contains(node.localName) ||
+            const {'ul', 'ol', 'table'}.contains(node.localName))) {
+      _flush();
+      final start = _blocks.length;
+      _visitElement(node, properties, context);
+      _flush();
+      final children = List<FlowBlock>.unmodifiable(_blocks.sublist(start));
+      _blocks.removeRange(start, _blocks.length);
+      if (children.isNotEmpty) {
+        _blocks.add(
+          FlowBlock.group(children, background: background.toFlowBackground()),
+        );
+      }
+    } else {
+      _visitElement(node, properties, context);
+    }
+  }
+
+  void _visitElement(
+    dom.Element node,
+    Map<String, String> properties,
+    _TextContext context,
+  ) {
     final tag = node.localName;
     if (isMathMlRoot(node)) {
       final formula = parseMathMlFormula(node);

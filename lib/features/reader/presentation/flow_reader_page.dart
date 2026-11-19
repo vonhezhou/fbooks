@@ -64,6 +64,7 @@ import 'package:fbooks/features/reader/presentation/reader_list_image_marker.dar
 import 'package:fbooks/features/reader/presentation/reader_html_list_numbering.dart';
 import 'package:fbooks/features/reader/presentation/reader_html_background.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:fbooks/features/reader/presentation/reader_background_image.dart';
 
 class FlowReaderPage extends ConsumerWidget {
   const FlowReaderPage({
@@ -2111,6 +2112,25 @@ List<Widget> _flowBlockWidgets(
         linkRecognizerFor: linkRecognizerFor,
       ),
       FlowBlockKind.divider => const Divider(),
+      FlowBlockKind.group => Stack(
+        children: [
+          if (block.background != null)
+            Positioned.fill(
+              child: ReaderBackgroundImage(background: block.background!),
+            ),
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: _flowBlockWidgets(
+              context,
+              block.children,
+              preferences,
+              linkRecognizerFor,
+              maxImageWidth: maxImageWidth,
+              maxImageHeight: maxImageHeight,
+            ),
+          ),
+        ],
+      ),
       _ => _flowTextBlock(context, block, preferences, linkRecognizerFor),
     },
 ];
