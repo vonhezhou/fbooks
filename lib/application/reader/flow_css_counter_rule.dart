@@ -230,6 +230,7 @@ css.StyleSheet parseFlowCssStyleSheet(String source) {
           property == 'display' ||
           property == 'text-align' ||
           property == 'border-spacing' ||
+          property == 'empty-cells' ||
           property == 'font-style' ||
           property == 'list-style' ||
           property == 'list-style-type' ||

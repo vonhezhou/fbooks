@@ -66,3 +66,29 @@ Future<void> captureSourcePreview(
     image.dispose();
   });
 }
+
+Future<Color> readSourcePreviewPixel(
+  WidgetTester tester,
+  Key key,
+  Offset global,
+) async {
+  final boundary = tester.renderObject<RenderRepaintBoundary>(find.byKey(key));
+  final point = boundary.globalToLocal(global);
+  return (await tester.runAsync(() async {
+    final image = await boundary.toImage();
+    final data = (await image.toByteData(format: ui.ImageByteFormat.rawRgba))!;
+    final x = point.dx.floor();
+    final y = point.dy.floor();
+    expect(x, inInclusiveRange(0, image.width - 1));
+    expect(y, inInclusiveRange(0, image.height - 1));
+    final index = (y * image.width + x) * 4;
+    final color = Color.fromARGB(
+      data.getUint8(index + 3),
+      data.getUint8(index),
+      data.getUint8(index + 1),
+      data.getUint8(index + 2),
+    );
+    image.dispose();
+    return color;
+  }))!;
+}

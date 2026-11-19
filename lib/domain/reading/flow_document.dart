@@ -431,6 +431,7 @@ class FlowTableCellStyle {
     this.alignment,
     this.rightToLeft,
     this.verticalAlignment = FlowTableCellVerticalAlignment.middle,
+    this.hideEmptyDecoration = false,
   });
   final FlowDirectionalBoxInsets? padding;
   final FlowDirectionalBoxDecoration? decoration;
@@ -438,6 +439,9 @@ class FlowTableCellStyle {
   final FlowBlockAlignment? alignment;
   final bool? rightToLeft;
   final FlowTableCellVerticalAlignment verticalAlignment;
+
+  /// 仅当 empty-cells 为 hide 且所属单元格没有可见流内容时为真。
+  final bool hideEmptyDecoration;
 }
 
 class FlowTableSpacing {

@@ -106,6 +106,7 @@ class FlowContentViewport extends StatefulWidget {
     this.captureChapterPage,
     this.textIndex,
     this.leadingNonContentParagraphs = 0,
+    this.preserveSelectionWhitespace = false,
   });
 
   final TextOffsetLocator position;
@@ -114,6 +115,9 @@ class FlowContentViewport extends StatefulWidget {
   final void Function(TextRange range, bool withNote)? onAnnotate;
   final FlowTextIndex? textIndex;
   final int leadingNonContentParagraphs;
+
+  /// 直接语义正文保留空白字符；HTML 的 SelectableText 代理另有包装片段归并规则。
+  final bool preserveSelectionWhitespace;
   final TextReadingMode mode;
   final bool doublePage;
   final bool rightToLeft;
@@ -144,6 +148,7 @@ class _FlowContentViewportState extends State<FlowContentViewport> {
   late TextOffsetLocator _position = widget.position;
   List<double> _breaks = [0, 1];
   List<RenderParagraph> _paragraphs = [];
+  List<String> _selectionTexts = [];
   List<int?> _textOffsets = [];
   TextRangeStatus _restoreStatus = TextRangeStatus.resolved;
   double _height = 1;
@@ -237,6 +242,7 @@ class _FlowContentViewportState extends State<FlowContentViewport> {
     _measuring = true;
     final intervals = <({double top, double bottom})>[];
     _paragraphs = [];
+    _selectionTexts = [];
     void visit(RenderObject object) {
       if (object is RenderBox &&
           (object is RenderFlowTextDecoration ||
@@ -250,7 +256,16 @@ class _FlowContentViewportState extends State<FlowContentViewport> {
         return;
       }
       if (object is RenderParagraph && object.hasSize) {
-        if (object.text.toPlainText().replaceAll('￼', '').trim().isNotEmpty) {
+        final text = object.text.toPlainText();
+        final hasText = text.replaceAll('￼', '').trim().isNotEmpty;
+        // 纯空白不提供阅读锚点，但仍占 Selectable 的原始字符偏移。
+        if (_paragraphs.length >= widget.leadingNonContentParagraphs &&
+            (hasText ||
+                widget.preserveSelectionWhitespace &&
+                    object.registrar != null)) {
+          _selectionTexts.add(text);
+        }
+        if (hasText) {
           _paragraphs.add(object);
         }
         final origin = object.localToGlobal(Offset.zero, ancestor: content);
@@ -862,12 +877,7 @@ class _FlowContentViewportState extends State<FlowContentViewport> {
                   content = FlowTextSelection(
                     resolveRange: (start, end, selectedText) =>
                         widget.textIndex?.selectionRange(
-                          [
-                            for (final paragraph in _paragraphs.skip(
-                              widget.leadingNonContentParagraphs,
-                            ))
-                              paragraph.text.toPlainText(),
-                          ],
+                          _selectionTexts,
                           start,
                           end,
                           selectedText,

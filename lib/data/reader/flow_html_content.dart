@@ -4,6 +4,7 @@ import 'dart:typed_data';
 import 'package:fbooks/application/reader/flow_css.dart';
 import 'package:fbooks/application/reader/flow_css_media.dart';
 import 'package:fbooks/application/reader/flow_css_table_spacing.dart';
+import 'package:fbooks/application/reader/flow_css_empty_cells.dart';
 import 'package:fbooks/application/reader/flow_css_background.dart';
 import 'package:fbooks/application/reader/flow_css_padding.dart';
 import 'package:fbooks/application/reader/flow_css_margin.dart';
@@ -380,6 +381,9 @@ class _FlowHtmlParser {
   late final _tableSpacings = preserveBlockStyles
       ? resolveFlowCssTableSpacing(document)
       : const <dom.Element, FlowTableSpacing>{};
+  late final _emptyCells = preserveBlockStyles
+      ? resolveFlowCssEmptyCells(document)
+      : const <dom.Element, bool>{};
 
   bool get _preserveListLayout =>
       preserveBlockStyles && listMarkerMode == FlowListMarkerMode.decoration;
@@ -1008,6 +1012,9 @@ class _FlowHtmlParser {
             final properties = _properties(cell, own);
             styles.add(
               FlowTableCellStyle(
+                hideEmptyDecoration:
+                    (_emptyCells[cell] ?? false) &&
+                    !_hasCellContent(cell, properties),
                 verticalAlignment: switch (properties['vertical-align']) {
                   'top' ||
                   'sub' ||
@@ -1072,6 +1079,25 @@ class _FlowHtmlParser {
       );
     }
     _blocks.addAll(images);
+  }
+
+  bool _hasCellContent(dom.Element cell, Map<String, String> properties) {
+    final preserve = const {
+      'pre',
+      'pre-wrap',
+    }.contains(properties['white-space']);
+    for (final node in cell.nodes) {
+      if (node is dom.Element && !_ignored.contains(node.localName)) {
+        return true;
+      }
+      if (node is dom.Text &&
+          (preserve
+              ? node.data.isNotEmpty
+              : node.data.replaceAll(_htmlWhitespace, '').isNotEmpty)) {
+        return true;
+      }
+    }
+    return false;
   }
 
   void _cell(

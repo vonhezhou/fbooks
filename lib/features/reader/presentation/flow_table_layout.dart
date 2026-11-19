@@ -507,7 +507,7 @@ class FlowTableCellBox extends MultiChildRenderObjectWidget {
   }) : super(
          children: [
            child,
-           if (style.background != null)
+           if (style.background != null && !style.hideEmptyDecoration)
              ReaderBackgroundImage(background: style.background!),
          ],
        );
@@ -817,6 +817,7 @@ class RenderFlowTableCell extends RenderBox
   Rect get paintBounds => _paintBounds;
   @override
   void paint(PaintingContext context, Offset offset) {
+    if (_style.hideEmptyDecoration) return;
     if (_backgroundColor != null) {
       context.canvas.drawRect(
         offset & size,
@@ -844,6 +845,7 @@ class RenderFlowTableCell extends RenderBox
 
   @override
   bool hitTestChildren(BoxHitTestResult result, {required Offset position}) {
+    if (_style.hideEmptyDecoration) return false;
     final body = firstChild!;
     return result.addWithPaintOffset(
       offset: (body.parentData! as _TableParentData).offset,

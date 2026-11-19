@@ -1581,6 +1581,9 @@ class _FlowChapterRendererState extends State<FlowChapterRenderer> {
                 },
           renderer: widget.renderer,
           textIndex: _textIndex,
+          preserveSelectionWhitespace:
+              widget.chapter.blocks.isNotEmpty ||
+              !widget.chapter.hasTransitionalHtml,
           leadingNonContentParagraphs: widget.chapter.layoutFeatures.isEmpty
               ? 1
               : 2,

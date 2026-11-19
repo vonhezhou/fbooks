@@ -20,29 +20,8 @@ import 'package:flutter_test/flutter_test.dart';
 
 import '../../../support/source_visual_capture.dart';
 
-Future<Color> pixelAt(WidgetTester tester, Offset global) async {
-  final boundary = tester.renderObject<RenderRepaintBoundary>(
-    find.byKey(const Key('table-preview')),
-  );
-  final point = boundary.globalToLocal(global);
-  return (await tester.runAsync(() async {
-    final image = await boundary.toImage();
-    final data = (await image.toByteData(format: ui.ImageByteFormat.rawRgba))!;
-    final x = point.dx.floor();
-    final y = point.dy.floor();
-    expect(x, inInclusiveRange(0, image.width - 1));
-    expect(y, inInclusiveRange(0, image.height - 1));
-    final index = (y * image.width + x) * 4;
-    final color = Color.fromARGB(
-      data.getUint8(index + 3),
-      data.getUint8(index),
-      data.getUint8(index + 1),
-      data.getUint8(index + 2),
-    );
-    image.dispose();
-    return color;
-  }))!;
-}
+Future<Color> pixelAt(WidgetTester tester, Offset global) =>
+    readSourcePreviewPixel(tester, const Key('table-preview'), global);
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
