@@ -1,6 +1,7 @@
 import 'dart:typed_data';
 
 import 'package:fbooks/application/reader/flow_css.dart';
+import 'package:fbooks/application/reader/flow_css_background_geometry.dart';
 import 'package:fbooks/application/reader/flow_css_color.dart';
 import 'package:html/dom.dart' as dom;
 import 'package:fbooks/domain/reading/flow_background_image.dart';
@@ -41,12 +42,7 @@ class FlowCssBackground {
 
 const _properties = {
   'background-image',
-  'background-size',
-  'background-repeat',
-  'background-position',
-  'background-attachment',
-  'background-origin',
-  'background-clip',
+  ...flowCssBackgroundGeometryProperties,
 };
 final _url = RegExp(r'''url\(\s*(?:"([^"]*)"|'([^']*)'|([^)]*))\s*\)''');
 
@@ -73,17 +69,15 @@ Map<dom.Element, FlowCssBackground> resolveFlowCssBackgrounds(
     final uri = (match[1] ?? match[2] ?? match[3]!).trim();
     final size = (values['background-size'] ?? 'auto').toLowerCase();
     final repeat = (values['background-repeat'] ?? 'repeat').toLowerCase();
-    final position = _position(values['background-position'] ?? '0% 0%');
-    if (!{'auto', 'auto auto', 'cover', 'contain'}.contains(size) ||
-        !{'repeat', 'repeat-x', 'repeat-y', 'no-repeat'}.contains(repeat) ||
-        position == null ||
-        !{'scroll', null}.contains(values['background-attachment']) ||
-        !{'padding-box', null}.contains(values['background-origin']) ||
-        !{
-          'border-box',
-          'padding-box',
-          null,
-        }.contains(values['background-clip'])) {
+    final position = parseFlowCssBackgroundPosition(
+      values['background-position'] ?? '0% 0%',
+    );
+    if (flowCssBackgroundGeometryProperties.any(
+          (property) =>
+              values[property] != null &&
+              !flowCssBackgroundGeometrySupport(property, values[property]!),
+        ) ||
+        position == null) {
       continue;
     }
     final bytes = images.putIfAbsent(
@@ -149,7 +143,8 @@ Map<String, String> _expand(String property, String value) {
       return result;
     }
   }
-  if (position.isNotEmpty && _position(position.join(' ')) == null) {
+  if (position.isNotEmpty &&
+      parseFlowCssBackgroundPosition(position.join(' ')) == null) {
     return result;
   }
   return {
@@ -159,30 +154,4 @@ Map<String, String> _expand(String property, String value) {
     'background-position': position.isEmpty ? '0% 0%' : position.join(' '),
     'background-size': size ?? 'auto',
   };
-}
-
-(double, double)? _position(String value) {
-  var parts = value.toLowerCase().split(RegExp(r'\s+'));
-  if (parts.length == 1) {
-    parts = {'top', 'bottom'}.contains(parts.single)
-        ? ['center', parts.single]
-        : [parts.single, 'center'];
-  }
-  if (parts.length != 2) return null;
-  if ({'top', 'bottom'}.contains(parts[0]) ||
-      {'left', 'right'}.contains(parts[1])) {
-    parts = parts.reversed.toList();
-  }
-  double? component(String value, String start, String end) {
-    if (value == start) return 0;
-    if (value == 'center') return .5;
-    if (value == end) return 1;
-    if (!value.endsWith('%')) return value == '0' ? 0 : null;
-    final number = double.tryParse(value.substring(0, value.length - 1));
-    return number != null && number.isFinite ? number / 100 : null;
-  }
-
-  final x = component(parts[0], 'left', 'right');
-  final y = component(parts[1], 'top', 'bottom');
-  return x == null || y == null ? null : (x, y);
 }

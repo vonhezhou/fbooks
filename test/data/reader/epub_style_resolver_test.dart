@@ -69,7 +69,7 @@ void main() {
     final fonts = await EpubStyleResolver(
       readCss: (path) async {
         cssReads.add(path);
-        return '''@supports (font-weight:700.0) {
+        return '''@supports (font-weight:700.0) and (background-size:contain) {
           @import "illegal.css";
           @media screen {
             @font-face {font-family:Good;src:url(fonts/good.ttf)}
@@ -79,6 +79,7 @@ void main() {
         @supports not (font-weight:450.0) {p{background-image:url(images/fallback.png)}}
         @supports (font-weight:450) {p{background-image:url(images/bad.png)} @font-face{font-family:Bad;src:url(fonts/bad.ttf)}}
         @supports not (display:grid) {p{background-image:url(images/unknown.png)}}
+        @supports (background-attachment:fixed) {p{background-image:url(images/fixed.png)}}
         @media print {@supports (font-weight:bold) {p{background-image:url(images/print.png)}}}''';
       },
       readResource: (path) async {

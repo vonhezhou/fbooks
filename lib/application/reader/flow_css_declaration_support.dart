@@ -8,6 +8,7 @@ import 'package:fbooks/application/reader/flow_css_decoration_value.dart';
 import 'package:fbooks/application/reader/flow_css_presentation_value.dart';
 import 'package:fbooks/application/reader/flow_counter_style_name.dart';
 import 'package:fbooks/application/reader/flow_css_text_decoration_value.dart';
+import 'package:fbooks/application/reader/flow_css_background_geometry.dart';
 
 const _edges = [
   'top',
@@ -45,6 +46,9 @@ final _decorations = {
 /// value 与级联回调一样经过 FlowCssPrinter 规范化；原始条件用源码入口解析。
 bool? flowCssDeclarationSupport(String property, String value) {
   final name = property.startsWith('--') ? property : property.toLowerCase();
+  if (flowCssBackgroundGeometryProperties.contains(name)) {
+    return flowCssBackgroundGeometrySupport(name, value);
+  }
   if (_boxEdges.contains(name)) {
     final margin = name == 'margin' || name.startsWith('margin-');
     return expandFlowCssBoxEdgeDeclaration(

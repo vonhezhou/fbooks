@@ -43,7 +43,7 @@ void main() {
     (tester) async {
       Future<void> pump(bool damaged) async {
         final parsed = parseFlowHtml(
-          '<table style="border-collapse:collapse;border:4px solid transparent;padding:40px;background:#112233 url(bg.png) center/cover"><caption>Caption</caption><tr><td style="padding:20px">Alpha</td></tr></table>',
+          '<table style="border-collapse:collapse;border:4px solid transparent;padding:40px;background:#112233 url(bg.png) center/cover;background-attachment:SCROLL;background-origin:PADDING-BOX;background-clip:BORDER-BOX"><caption>Caption</caption><tr><td style="padding:20px">Alpha</td></tr></table>',
           preserveBlockStyles: true,
           resolveImage: (_) => damaged ? Uint8List.fromList([1, 2, 3]) : raster,
         );

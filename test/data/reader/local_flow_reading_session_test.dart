@@ -35,10 +35,10 @@ void main() {
         epubStyleFixture(containerFont()),
       );
       final conditional = active
-          ? '''@supports (font-weight:700.0) and (text-decoration-line:underline) {
+          ? '''@supports (font-weight:700.0) and (text-decoration-line:underline) and (background-size:contain) {
         @media screen {
           @counter-style Named {system:cyclic;symbols:"yes";suffix:")";}
-          li{font-weight:bold;font-style:italic;text-decoration-line:underline;background:rgba(2,4,6,.5) url(images/pic.gif) center/contain}
+          li{font-weight:bold;font-style:italic;text-decoration-line:underline;background:rgba(2,4,6,.5) url(images/pic.gif) center/contain;background-attachment:SCROLL;background-origin:PADDING-BOX;background-clip:BORDER-BOX}
         }
       }
       @supports (font-weight:450) {@counter-style Named{system:cyclic;symbols:"bad";}}
