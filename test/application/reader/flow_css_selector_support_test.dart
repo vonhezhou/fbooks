@@ -155,7 +155,7 @@ void main() {
       ':hover',
       ':is(p, :unknown)',
       'p::before',
-      ':nth-child(2)',
+      ':nth-child(2 of .entry)',
       ':first-child()',
       r'.n\6f te',
       '[data-kind="A" i]',

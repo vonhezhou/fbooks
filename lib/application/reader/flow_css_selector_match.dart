@@ -1,6 +1,8 @@
 import 'package:csslib/parser.dart' as css;
 import 'package:csslib/visitor.dart' as css;
 import 'package:html/dom.dart' as dom;
+import 'package:fbooks/application/reader/flow_css_nth_selector.dart';
+import 'package:fbooks/application/reader/flow_css_nth_source.dart';
 
 const _attributeOperators = {'~=', '^=', r'$=', '*='};
 const _controlledPseudos = {
@@ -9,16 +11,71 @@ const _controlledPseudos = {
   'first-of-type',
   'last-of-type',
   'only-of-type',
+  'nth-child',
+  'nth-last-child',
+  'nth-of-type',
+  'nth-last-of-type',
 };
 final _cssSpace = RegExp(r'[ \t\r\n\f]+');
 
 class _MatchLimit implements Exception {}
 
-class _MatchBudget {
+typedef _SiblingPosition = ({
+  int forward,
+  int reverse,
+  int typedForward,
+  int typedReverse,
+});
+
+class _SelectorMatchContext {
   var remaining = 1048576;
+  final _parents = <dom.Node>{};
+  final _positions = <dom.Element, _SiblingPosition>{};
   void use([int work = 1]) {
     remaining -= work;
     if (remaining < 0) throw _MatchLimit();
+  }
+
+  _SiblingPosition position(dom.Element element) {
+    final parent = element.parentNode;
+    if (parent == null) {
+      return (forward: 1, reverse: 1, typedForward: 1, typedReverse: 1);
+    }
+    if (_parents.add(parent)) {
+      final children = <dom.Element>[];
+      final totals = <(String?, String?), int>{};
+      final typedIndices = <dom.Element, int>{};
+      for (final node in parent.nodes) {
+        use(
+          1 +
+              (node is dom.Element
+                  ? (node.localName?.length ?? 0) +
+                        (node.namespaceUri?.length ?? 0)
+                  : 0),
+        );
+        if (node is! dom.Element) continue;
+        children.add(node);
+        final key = (node.namespaceUri, node.localName);
+        typedIndices[node] = totals.update(
+          key,
+          (count) => count + 1,
+          ifAbsent: () => 1,
+        );
+      }
+      for (var index = 0; index < children.length; index++) {
+        use();
+        final child = children[index];
+        final typed = typedIndices[child]!;
+        _positions[child] = (
+          forward: index + 1,
+          reverse: children.length - index,
+          typedForward: typed,
+          typedReverse:
+              totals[(child.namespaceUri, child.localName)]! - typed + 1,
+        );
+      }
+    }
+    return _positions[element]!;
   }
 }
 
@@ -45,18 +102,22 @@ List<dom.Element> flowCssQuerySelectorAll(
   }
   // 注释与大小写规范化可能修正组合符，使用同一规范源码重新解析。
   final errors = <css.Message>[];
-  final group = css.parseSelectorGroup(source, errors: errors);
+  final group = parseFlowCssSelectorGroup(source, errors: errors);
   if (errors.isNotEmpty || group == null || group.selectors.length != 1) {
     throw FormatException('Invalid controlled selector');
   }
-  final sequences = group.selectors.single.simpleSelectorSequences;
+  final selector = group.selectors.single;
+  final sequences = selector.simpleSelectorSequences;
   if (sequences.isEmpty || !sequences.first.isCombinatorNone) return const [];
   final compounds = <List<css.SimpleSelectorSequence>>[];
+  final nths = <css.SimpleSelector, FlowCssNthSelector>{};
   for (final sequence in sequences) {
+    final nth = parseFlowCssNthSelector(selector, sequence.simpleSelector);
+    if (nth != null) nths[sequence.simpleSelector] = nth;
     if (compounds.isEmpty || !sequence.isCombinatorNone) compounds.add([]);
     compounds.last.add(sequence);
   }
-  final budget = _MatchBudget();
+  final budget = _SelectorMatchContext();
   final result = <dom.Element>[];
   final pending = document.nodes
       .whereType<dom.Element>()
@@ -67,7 +128,7 @@ List<dom.Element> flowCssQuerySelectorAll(
     while (pending.isNotEmpty) {
       budget.use();
       final element = pending.removeLast();
-      if (_matches(element, compounds, budget)) result.add(element);
+      if (_matches(element, compounds, budget, nths)) result.add(element);
       pending.addAll(element.children.reversed);
     }
   } on _MatchLimit {
@@ -79,7 +140,8 @@ List<dom.Element> flowCssQuerySelectorAll(
 bool _matches(
   dom.Element element,
   List<List<css.SimpleSelectorSequence>> compounds,
-  _MatchBudget budget,
+  _SelectorMatchContext budget,
+  Map<css.SimpleSelector, FlowCssNthSelector> nths,
 ) {
   var candidates = {element};
   for (var index = compounds.length - 1; index >= 0; index--) {
@@ -89,7 +151,7 @@ bool _matches(
       budget.use();
       if (!compound.every((s) {
         budget.use();
-        return _atomMatches(candidate, s.simpleSelector, budget);
+        return _atomMatches(candidate, s.simpleSelector, budget, nths);
       })) {
         continue;
       }
@@ -129,7 +191,8 @@ Iterable<dom.Element> _related(
 bool _atomMatches(
   dom.Element element,
   css.SimpleSelector atom,
-  _MatchBudget budget,
+  _SelectorMatchContext budget,
+  Map<css.SimpleSelector, FlowCssNthSelector> nths,
 ) {
   if (atom is css.AttributeSelector) {
     final value = element.attributes[atom.name.toLowerCase()];
@@ -162,6 +225,10 @@ bool _atomMatches(
     return !atom.isThis &&
         (atom.isWildcard || element.localName == atom.name.toLowerCase());
   }
+  if (atom is css.PseudoClassFunctionSelector) {
+    final nth = nths[atom];
+    return nth != null && _nthMatches(element, nth, budget);
+  }
   if (atom is css.PseudoClassSelector) {
     return switch (atom.name.toLowerCase()) {
       'root' => _root(element, budget),
@@ -182,7 +249,22 @@ bool _atomMatches(
   return false;
 }
 
-bool _root(dom.Element element, _MatchBudget budget) {
+bool _nthMatches(
+  dom.Element element,
+  FlowCssNthSelector nth,
+  _SelectorMatchContext budget,
+) {
+  budget.use(nth.argumentLength + 1);
+  final previous = !nth.name.contains('last');
+  final typed = nth.name.endsWith('of-type');
+  final position = budget.position(element);
+  final index = typed
+      ? (previous ? position.typedForward : position.typedReverse)
+      : (previous ? position.forward : position.reverse);
+  return nth.formula.matches(index);
+}
+
+bool _root(dom.Element element, _SelectorMatchContext budget) {
   final parent = element.parentNode;
   if (parent is! dom.Document) return false;
   for (final node in parent.nodes) {
@@ -192,7 +274,7 @@ bool _root(dom.Element element, _MatchBudget budget) {
   return false;
 }
 
-bool _empty(dom.Element element, _MatchBudget budget) {
+bool _empty(dom.Element element, _SelectorMatchContext budget) {
   for (final node in element.nodes) {
     budget.use();
     if (node is dom.Element || node is dom.Text && node.text.isNotEmpty) {
@@ -204,7 +286,7 @@ bool _empty(dom.Element element, _MatchBudget budget) {
 
 bool _hasTypeSibling(
   dom.Element element,
-  _MatchBudget budget, {
+  _SelectorMatchContext budget, {
   required bool previous,
 }) {
   var sibling = previous

@@ -1,29 +1,35 @@
 import 'package:csslib/parser.dart' as css;
 import 'package:csslib/visitor.dart' as css;
 import 'package:fbooks/application/reader/flow_css_identifier.dart';
+import 'package:fbooks/application/reader/flow_css_nth_selector.dart';
+import 'package:fbooks/application/reader/flow_css_nth_source.dart';
 
-bool flowCssStructuralPseudo(css.SimpleSelector part) =>
+bool flowCssStructuralPseudo(
+  css.SimpleSelector part, {
+  css.Selector? selector,
+}) =>
+    selector != null && parseFlowCssNthSelector(selector, part) != null ||
     part is css.PseudoClassSelector &&
-    part is! css.PseudoClassFunctionSelector &&
-    const {
-      'first-child',
-      'last-child',
-      'only-child',
-      'root',
-      'empty',
-      'first-of-type',
-      'last-of-type',
-      'only-of-type',
-    }.contains(part.name.toLowerCase());
+        part is! css.PseudoClassFunctionSelector &&
+        const {
+          'first-child',
+          'last-child',
+          'only-child',
+          'root',
+          'empty',
+          'first-of-type',
+          'last-of-type',
+          'only-of-type',
+        }.contains(part.name.toLowerCase());
 
 /// 属性字符串中的冒号是值，伪类只接受实际匹配器支持的结构条件。
-bool _partAllowed(css.SimpleSelector part) {
+bool _partAllowed(css.SimpleSelector part, css.Selector selector) {
   if (part is! css.ElementSelector &&
       part is! css.IdSelector &&
       part is! css.ClassSelector &&
       part is! css.AttributeSelector &&
       part is! css.NamespaceSelector &&
-      !flowCssStructuralPseudo(part)) {
+      !flowCssStructuralPseudo(part, selector: selector)) {
     return false;
   }
   if (part is css.NamespaceSelector &&
@@ -34,7 +40,7 @@ bool _partAllowed(css.SimpleSelector part) {
   return text != null &&
       !text.contains(r'\') &&
       (part is css.AttributeSelector ||
-          flowCssStructuralPseudo(part) ||
+          flowCssStructuralPseudo(part, selector: selector) ||
           !text.contains(':'));
 }
 
@@ -47,7 +53,7 @@ List<int> flowCssSelectorSpecificity(css.Selector selector) {
       ids++;
     } else if (simple is css.ClassSelector ||
         simple is css.AttributeSelector ||
-        flowCssStructuralPseudo(simple)) {
+        flowCssStructuralPseudo(simple, selector: selector)) {
       classes++;
     } else if (simple is css.ElementSelector && !simple.isWildcard ||
         simple is css.NamespaceSelector &&
@@ -76,13 +82,16 @@ String? _gap(String source) {
 String? flowCssSelectorText(css.Selector selector) {
   final span = selector.span;
   if (span == null) return null;
-  final source = span.text;
+  final source = flowCssSelectorSource(selector)!;
   if (!source.contains('/*') &&
       !selector.simpleSelectorSequences.any(
-        (sequence) => flowCssStructuralPseudo(sequence.simpleSelector),
+        (sequence) => flowCssStructuralPseudo(
+          sequence.simpleSelector,
+          selector: selector,
+        ),
       )) {
     return selector.simpleSelectorSequences.every(
-          (sequence) => _partAllowed(sequence.simpleSelector),
+          (sequence) => _partAllowed(sequence.simpleSelector, selector),
         )
         ? source
         : null;
@@ -97,16 +106,17 @@ String? flowCssSelectorText(css.Selector selector) {
     final part = simple.span;
     if (part == null ||
         part.text.contains('/*') ||
-        !_partAllowed(simple) ||
+        !_partAllowed(simple, selector) ||
         simple is! css.ElementSelector &&
             simple is! css.IdSelector &&
             simple is! css.ClassSelector &&
             simple is! css.AttributeSelector &&
-            !flowCssStructuralPseudo(simple)) {
+            !flowCssStructuralPseudo(simple, selector: selector)) {
       return null;
     }
     final start = part.start.offset - span.start.offset;
-    final end = part.end.offset - span.start.offset;
+    final nth = parseFlowCssNthSelector(selector, simple);
+    final end = nth?.end ?? part.end.offset - span.start.offset;
     if (start < previous || end < start || end > source.length) return null;
     final gap = _gap(source.substring(previous, start));
     if (gap == null) return null;
@@ -125,9 +135,11 @@ String? flowCssSelectorText(css.Selector selector) {
         simple is css.ElementSelector && compoundStarted) {
       return null;
     }
-    final text = flowCssStructuralPseudo(simple)
-        ? ':${simple.name.toLowerCase()}'
-        : part.text;
+    final text =
+        nth?.cssText ??
+        (flowCssStructuralPseudo(simple, selector: selector)
+            ? ':${simple.name.toLowerCase()}'
+            : part.text);
     result.write('$combinator$text');
     compoundStarted = true;
     previous = end;
@@ -168,7 +180,7 @@ bool? flowCssSupportsSelector(String source) {
   if (_namespaceSyntax(source)) return null;
   try {
     final errors = <css.Message>[];
-    final group = css.parseSelectorGroup(source, errors: errors);
+    final group = parseFlowCssSelectorGroup(source, errors: errors);
     if (errors.isNotEmpty || group == null || group.selectors.length != 1) {
       return false;
     }
@@ -214,7 +226,7 @@ bool? flowCssSupportsSelector(String source) {
       } else if (simple is! css.ElementSelector &&
           simple is! css.IdSelector &&
           simple is! css.ClassSelector &&
-          !flowCssStructuralPseudo(simple)) {
+          !flowCssStructuralPseudo(simple, selector: selector)) {
         return false;
       }
     }
