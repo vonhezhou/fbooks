@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:fbooks/application/reader/flow_css.dart';
+import 'package:fbooks/application/reader/flow_css_media.dart';
 import 'package:fbooks/application/reader/flow_css_background.dart';
 import 'package:fbooks/application/reader/flow_css_padding.dart';
 import 'package:fbooks/application/reader/flow_css_margin.dart';
@@ -340,13 +341,7 @@ class _FlowHtmlParser {
   late final _counters = FlowCounterRegistry(
     document
         .querySelectorAll('style')
-        .where(
-          (style) => const {
-            '',
-            'all',
-            'screen',
-          }.contains((style.attributes['media'] ?? '').trim().toLowerCase()),
-        )
+        .where((style) => flowCssMediaApplies(style.attributes['media'] ?? ''))
         .map((style) => style.text),
   );
   late final _styles = resolveFlowCss(

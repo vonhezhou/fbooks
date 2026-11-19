@@ -7,6 +7,38 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:html/parser.dart' as html;
 
 void main() {
+  test(
+    'nested media markers preserve canonical text, anchors and old mode',
+    () {
+      const source = '''<style media="print, screen">
+      @counter-style Named {system:cyclic;symbols:"old";suffix:"!";}
+      @media screen {@media all {@counter-style Named {system:cyclic;symbols:"new";suffix:")";} ol{list-style:Named inside}}}
+      @media print {@counter-style Named {symbols:"bad";} ol{list-style:decimal}}
+    </style><ol start="4"><li id="a">Alpha</li><li id="b">Beta</li></ol>''';
+      final full = parseFlowHtml(
+        source,
+        listMarkerMode: FlowListMarkerMode.decoration,
+        preserveBlockStyles: true,
+      );
+      final lightweight = parseFlowHtml(
+        source,
+        listMarkerMode: FlowListMarkerMode.decoration,
+      );
+      expect(full.blocks.single.children.map((b) => b.marker), [
+        'new)',
+        'new)',
+      ]);
+      expect(lightweight.blocks.map((b) => b.marker), ['new)', 'new)']);
+      expect(
+        full.blocks.single.children.every((b) => b.markerOutside == false),
+        isTrue,
+      );
+      expect(FlowTextIndex.normalize(full.text), 'AlphaBeta');
+      expect(full.anchors, lightweight.anchors);
+      final old = parseFlowHtml(source);
+      expect(old.blocks.map((b) => b.marker), ['4.', '5.']);
+    },
+  );
   test('escaped rule names and inline shorthand references share decoded identities', () {
     const source = r'''<style>
       @counter-style \4e amed {system:cyclic;symbols:"x";suffix:")";}

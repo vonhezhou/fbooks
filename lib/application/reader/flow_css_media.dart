@@ -1,0 +1,60 @@
+import 'package:csslib/parser.dart' as css;
+import 'package:csslib/visitor.dart' as css;
+import 'package:fbooks/application/reader/flow_css_identifier.dart';
+
+/// 只求值不依赖视口的媒体类型；带特征的查询尚未承载，不能反转成真。
+bool flowCssMediaQueryApplies(css.MediaQuery query) {
+  if (!query.hasMediaType || query.expressions.isNotEmpty) return false;
+  if (query.hasUnary && !const {'NOT', 'ONLY'}.contains(query.unary)) {
+    return false;
+  }
+  final source = query.span.text;
+  var token = consumeFlowCssIdentifier(source, skipFlowCssSpace(source, 0));
+  if (token == null) return false;
+  if (const {'not', 'only'}.contains(token.value.toLowerCase())) {
+    token = consumeFlowCssIdentifier(
+      source,
+      skipFlowCssSpace(source, token.end),
+    );
+    if (token == null) return false;
+  }
+  if (skipFlowCssSpace(source, token.end) != source.length) return false;
+  final matches = const {
+    'all',
+    'screen',
+  }.contains(query.mediaType.toLowerCase());
+  return query.hasUnary && query.unary == 'NOT' ? !matches : matches;
+}
+
+bool flowCssMediaApplies(String source) {
+  if (source.trim().isEmpty) return true;
+  try {
+    final errors = <css.Message>[];
+    final sheet = css.parse('@media $source {}', errors: errors);
+    if (errors.isNotEmpty || sheet.topLevels.length != 1) return false;
+    final rule = sheet.topLevels.single;
+    return rule is css.MediaDirective &&
+        rule.mediaQueries.any(flowCssMediaQueryApplies);
+  } catch (_) {
+    // 可选媒体属性损坏不能阻塞正文。
+    return false;
+  }
+}
+
+/// 展开匹配的媒体组并保留文档顺序；其他条件组尚未求值，整组忽略。
+/// 嵌套 @import 不合法，不得因为展开而获得顶层导入权限。
+Iterable<css.TreeNode> flowCssScreenRules(
+  Iterable<css.TreeNode> rules, {
+  int depth = 0,
+}) sync* {
+  if (depth > 64) return;
+  for (final rule in rules) {
+    if (rule is css.MediaDirective) {
+      if (rule.mediaQueries.any(flowCssMediaQueryApplies)) {
+        yield* flowCssScreenRules(rule.rules, depth: depth + 1);
+      }
+    } else if (rule is! css.ImportDirective || depth == 0) {
+      yield rule;
+    }
+  }
+}

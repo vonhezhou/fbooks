@@ -2,6 +2,7 @@ import 'dart:typed_data';
 
 import 'package:fbooks/application/reader/flow_css_counter_rule.dart';
 import 'package:fbooks/application/reader/flow_css_identifier.dart';
+import 'package:fbooks/application/reader/flow_css_media.dart';
 
 import 'package:csslib/visitor.dart' as css;
 import 'package:html/dom.dart' as dom;
@@ -185,16 +186,12 @@ Map<dom.Element, Map<String, FlowCssDeclaration>> resolveFlowCssDeclarations(
   }
 
   for (final style in document.querySelectorAll('style')) {
-    if (!const {
-      '',
-      'all',
-      'screen',
-    }.contains((style.attributes['media'] ?? '').trim().toLowerCase())) {
+    if (!flowCssMediaApplies(style.attributes['media'] ?? '')) {
       continue;
     }
-    for (final rule in parseFlowCssStyleSheet(
-      style.text,
-    ).topLevels.whereType<css.RuleSet>()) {
+    for (final rule in flowCssScreenRules(
+      parseFlowCssStyleSheet(style.text).topLevels,
+    ).whereType<css.RuleSet>()) {
       if (rule is FlowCssCounterStyleRule) continue;
       for (final selector
           in rule.selectorGroup?.selectors ?? <css.Selector>[]) {

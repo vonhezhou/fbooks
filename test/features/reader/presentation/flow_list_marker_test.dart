@@ -133,6 +133,7 @@ void main() {
         'text-korean',
         'text-ethiopic',
         'text-custom',
+        'text-custom-media',
         'text-custom-space',
         'text-custom-empty',
         'text-custom-pad',
@@ -173,6 +174,7 @@ void main() {
               'text-korean' => 'korean-hangul-formal',
               'text-ethiopic' => 'ethiopic-numeric',
               'text-custom' || 'custom-damaged' => 'Binary',
+              'text-custom-media' => 'Media',
               'text-custom-space' => 'Spaced',
               'text-custom-empty' => 'Empty',
               'text-custom-pad' || 'text-position-outside-pad' => 'Padded',
@@ -201,6 +203,8 @@ void main() {
                 '@counter-style Empty {system:cyclic;symbols:"";suffix:"";}'
                 '@counter-style Padded {system:numeric;symbols:"0" "1";pad:6 "0";suffix:":";}'
                 '@counter-style Extended {system:extends Padded;prefix:"[";suffix:"] ";}'
+                '@media screen {@media all {@counter-style Media {system:extends Binary;}}}'
+                '@media print {@counter-style Media {system:cyclic;symbols:"bad";}}'
                 r'@counter-style \45 scaped {system:extends Padded;prefix:"(";suffix:")";}'
                 '</style>';
             final content =
@@ -357,7 +361,7 @@ void main() {
                 'text-japanese' => ['七、 ', '壱拾弐、 '],
                 'text-korean' => ['칠, ', '일십이, '],
                 'text-ethiopic' => ['፯/ ', '፲፪/ '],
-                'text-custom' => ['[111]', '[1100]'],
+                'text-custom' || 'text-custom-media' => ['[111]', '[1100]'],
                 'text-custom-space' => ['111)  ', '1100)  '],
                 'text-custom-empty' => <String>[],
                 'text-custom-pad' ||

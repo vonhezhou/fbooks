@@ -46,6 +46,7 @@ void main() {
       ('Binary', true, ['[100]', '[1001]']),
       ('Padded', true, ['000100) ', '001001) ']),
       ('Extended', true, ['[000100]', '[001001]']),
+      ('Media', true, ['[000100]', '[001001]']),
       ('Missing', true, ['4.', '9.']),
       (r'\45 scaped', true, ['(000100)', '(001001)']),
     ]) {
@@ -57,6 +58,8 @@ void main() {
           '@counter-style Binary {system:numeric;symbols:"0" "1";prefix:"[";suffix:"]";}'
           '@counter-style Padded {system:numeric;symbols:"0" "1";pad:6 "0";suffix:") ";}'
           '@counter-style Extended {system:extends Padded;prefix:"[";suffix:"]";}'
+          '@media screen {@media all {@counter-style Media {system:extends Extended;}}}'
+          '@media print {@counter-style Media {system:cyclic;symbols:"bad";}}'
           r'@counter-style \45 scaped {system:extends Padded;prefix:"(";suffix:")";}'
           '</style></head><body><h1>Body</h1>'
           '<ol type="a" dir="rtl" style="list-style-type:$style;font:italic 500.0 1em/1.2em BookMissing,serif;list-style-position:outside;margin-block:15px -5%;margin-inline:auto 2em;padding-block:12px 5%;padding-inline:1em 2em;border-inline:2px solid #1234;border-inline-end-width:4px;border-block:3px solid #1234;background-color:rgba(2,4,6,.5);background-image:url(images/pic.gif);list-style-image:url(images/pic.gif)" ${numbered ? 'start="4" reversed="reversed"' : ''}>'
@@ -263,7 +266,7 @@ void main() {
       expect(first.decoration!.leftToRight.backgroundColor!.argb, 0x80020406);
       expect(first.background!.bytes, isNotEmpty);
       expect(first.rightToLeft, isTrue);
-    expect(first.alignment, FlowBlockAlignment.center);
+      expect(first.alignment, FlowBlockAlignment.center);
       expect(second.padding!.leftToRight.left.value, 0);
       expect(second.decoration!.hasPaint, isFalse);
       expect(second.rightToLeft, isFalse);

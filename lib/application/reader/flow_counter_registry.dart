@@ -2,15 +2,16 @@ import 'package:csslib/visitor.dart' as css;
 import 'package:fbooks/application/reader/flow_counter_style.dart';
 import 'package:fbooks/application/reader/flow_css_counter_rule.dart';
 import 'package:fbooks/application/reader/flow_css_identifier.dart';
+import 'package:fbooks/application/reader/flow_css_media.dart';
 import 'package:fbooks/application/reader/flow_css_string.dart';
 import 'package:fbooks/application/reader/flow_list_marker.dart';
 
 class FlowCounterRegistry {
   FlowCounterRegistry(Iterable<String> stylesheets) {
     for (final source in stylesheets) {
-      for (final rule in parseFlowCssStyleSheet(
-        source,
-      ).topLevels.whereType<FlowCssCounterStyleRule>()) {
+      for (final rule in flowCssScreenRules(
+        parseFlowCssStyleSheet(source).topLevels,
+      ).whereType<FlowCssCounterStyleRule>()) {
         final name = _canonical(rule.name);
         if (_reserved.contains(name.toLowerCase()) ||
             _global.contains(name.toLowerCase())) {

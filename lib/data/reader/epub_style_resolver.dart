@@ -4,6 +4,7 @@ import 'dart:typed_data';
 import 'package:crypto/crypto.dart';
 import 'package:fbooks/application/reader/flow_css.dart';
 import 'package:fbooks/application/reader/flow_css_counter_rule.dart';
+import 'package:fbooks/application/reader/flow_css_media.dart';
 import 'package:csslib/visitor.dart';
 import 'package:fbooks/data/fonts/font_validation.dart';
 import 'package:fbooks/data/reader/epub_resource_path.dart';
@@ -44,7 +45,7 @@ class EpubStyleResolver {
               .contains('stylesheet')) {
         continue;
       }
-      if (!_appliesToScreen(element.attributes['media'] ?? '')) {
+      if (!flowCssMediaApplies(element.attributes['media'] ?? '')) {
         element.remove();
         continue;
       }
@@ -125,17 +126,11 @@ class EpubStyleResolver {
       return StyleSheet([], null);
     }
     final nodes = <TreeNode>[];
-    for (final node in sheet.topLevels) {
+    for (final node in flowCssScreenRules(sheet.topLevels)) {
       if (node is ImportDirective) {
         final applies =
             node.mediaQueries.isEmpty ||
-            node.mediaQueries.any(
-              (query) =>
-                  query.hasMediaType &&
-                  _appliesToScreen(query.mediaType) &&
-                  query.expressions.isEmpty &&
-                  (!query.hasUnary || query.unary == 'ONLY'),
-            );
+            node.mediaQueries.any(flowCssMediaQueryApplies);
         final target = resolvePath(origin, node.import);
         if (!applies ||
             target == null ||
@@ -233,9 +228,6 @@ class EpubStyleResolver {
     rule.visit(_RemoveDeclarations(invalid));
   }
 }
-
-bool _appliesToScreen(String media) =>
-    const {'', 'screen', 'all'}.contains(media.trim().toLowerCase());
 
 String _print(TreeNode? node) {
   final printer = FlowCssPrinter();

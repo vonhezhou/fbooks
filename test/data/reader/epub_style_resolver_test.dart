@@ -7,6 +7,52 @@ import 'package:flutter_test/flutter_test.dart';
 import '../../support/minimal_font_fixture.dart';
 
 void main() {
+  test(
+    'matching nested media expands in place and inactive resources stay unread',
+    () async {
+      final document = html.parse(
+        '<link rel="stylesheet" media="print, only screen" href="styles/main.css"><p>Body</p>',
+      );
+      final cssReads = <String>[];
+      final reads = <String>[];
+      final fonts = await EpubStyleResolver(
+        readCss: (path) async {
+          cssReads.add(path);
+          if (path.endsWith('base.css')) {
+            return '@counter-style Base {system:cyclic;symbols:"base";}';
+          }
+          return '''@import "base.css" not print;
+          @counter-style Named {system:cyclic;symbols:"first";}
+          @media screen {
+            @import "illegal.css";
+            @media all {
+              @counter-style Named {system:cyclic;symbols:"last";suffix:")";}
+              p{background-image:url(../images/good.png)}
+            }
+          }
+          @media print {p{background-image:url(../images/bad.png)} @font-face{font-family:Bad;src:url(../fonts/bad.ttf)}}
+          @media screen and (width:1px) {p{background-image:url(../images/unknown.png)}}
+          @supports (display:grid) {p{background-image:url(../images/unsupported.png)}}''';
+        },
+        readResource: (path) async {
+          reads.add(path);
+          return (bytes: Uint8List.fromList([1, 2]), mimeType: 'image/png');
+        },
+      ).resolve(document, 'OPS/body.xhtml');
+      expect(cssReads, ['OPS/styles/main.css', 'OPS/styles/base.css']);
+      expect(reads, ['OPS/images/good.png']);
+      expect(fonts, isEmpty);
+      final printed = document.querySelector('style')!.text;
+      expect(printed, isNot(contains('@media')));
+      expect(printed, isNot(contains('bad.png')));
+      expect(printed, isNot(contains('illegal.css')));
+      expect(printed, contains('data:image/png;base64,AQI='));
+      expect(
+        printed.lastIndexOf('last'),
+        greaterThan(printed.indexOf('first')),
+      );
+    },
+  );
   test('imported counter rules survive cleanup in order without reading image symbols', () async {
     final document = html.parse(
       '<link rel="stylesheet" href="main.css"><p>Body</p>',
@@ -130,11 +176,13 @@ void main() {
     final italic = Uint8List.fromList(font)..[font.length - 1] = 1;
     final document = html.parse(
       '''<head><style>
+      @media only screen {
       @font-face { font-family: "Book Face"; src: local("Other"), url("missing.ttf"), url("fonts/book.ttf"); }
       @font-face { font-family: "Book Face"; src: url("fonts/duplicate.ttf"); font-weight: bold; }
       @font-face { font-family: "Book Face"; src: url("fonts/italic.ttf"); font-style: italic; }
       p { font-family: "Book Face", serif; }
       em { font: italic 18px/1.7 Book Face, serif; }
+      }
       </style></head><body><p style="font-family:'Book Face';background-image:url(images/a.png)">正文</p></body>''',
     );
     final resolver = EpubStyleResolver(

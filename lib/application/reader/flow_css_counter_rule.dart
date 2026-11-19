@@ -97,7 +97,7 @@ int? _declarationValueEnd(String source, int start) {
   return source.length;
 }
 
-/// 顶层计数规则头按位置适配；声明层字重在 csslib 强转前按受控九档规范化。
+/// 规则列表中的计数规则头按位置适配；声明层字重在 csslib 强转前按受控九档规范化。
 /// 字符串、注释与普通选择器不参与声明改写。
 /// 规则身份由改写位置确定，不会把作者恰好同名的普通选择器误认成计数规则。
 css.StyleSheet parseFlowCssStyleSheet(String source) {
@@ -107,14 +107,13 @@ css.StyleSheet parseFlowCssStyleSheet(String source) {
   final fontDeclarations = <int>{};
   var copied = 0;
   var depth = 0;
-  final statementStarts = <int, int>{};
+  final statementStarts = <int, int>{0: 0};
+  final ruleLists = <int>{0};
+  final counterBlocks = <int>{};
   final valueBlocks = <int>{};
   var parentheses = 0;
-  var counterBlock = false;
   var nextCounter = false;
-  var declarationStart = 0;
   var repairing = false;
-  var inValue = false;
   for (var i = 0; i < source.length; i++) {
     final char = source[i];
     if (char == '/' && i + 1 < source.length && source[i + 1] == '*') {
@@ -136,11 +135,7 @@ css.StyleSheet parseFlowCssStyleSheet(String source) {
           break;
         }
       }
-    } else if (_valueIdentifier(
-          source,
-          i,
-          repairing && depth == 1 && parentheses == 0,
-        )
+    } else if (_valueIdentifier(source, i, repairing && parentheses == 0)
         case final token?) {
       final raw = source.substring(i, token.end);
       if (raw.contains(r'\') &&
@@ -158,33 +153,37 @@ css.StyleSheet parseFlowCssStyleSheet(String source) {
     } else if (char == ')') {
       if (parentheses > 0) parentheses--;
     } else if (char == '{' && parentheses == 0) {
+      final head = source.substring(statementStarts[depth] ?? 0, i);
+      final group =
+          ruleLists.contains(depth) &&
+          RegExp(
+            r'^\s*@(?:media|supports)\b',
+            caseSensitive: false,
+          ).hasMatch(head.replaceAll(RegExp(r'/\*[\s\S]*?\*/'), ' '));
       depth++;
       statementStarts[depth] = i + 1;
       valueBlocks.remove(depth);
-      if (depth == 1) {
-        counterBlock = nextCounter;
-        nextCounter = false;
-        declarationStart = i + 1;
-        repairing = false;
-        inValue = false;
-      }
+      if (group) ruleLists.add(depth);
+      if (nextCounter) counterBlocks.add(depth);
+      nextCounter = false;
+      repairing = false;
     } else if (char == '}' && parentheses == 0) {
       statementStarts.remove(depth);
       valueBlocks.remove(depth);
+      ruleLists.remove(depth);
+      counterBlocks.remove(depth);
       if (depth > 0) depth--;
       statementStarts[depth] = i + 1;
       valueBlocks.remove(depth);
       repairing = false;
-      inValue = false;
-    } else if (char == ';' && depth > 0 && parentheses == 0) {
+    } else if (char == ';' && parentheses == 0) {
       statementStarts[depth] = i + 1;
       valueBlocks.remove(depth);
-      if (depth == 1) {
-        declarationStart = i + 1;
-        repairing = false;
-        inValue = false;
-      }
-    } else if (char == ':' && depth > 0 && parentheses == 0) {
+      repairing = false;
+    } else if (char == ':' &&
+        depth > 0 &&
+        !ruleLists.contains(depth) &&
+        parentheses == 0) {
       if (!valueBlocks.add(depth)) continue;
       final start = statementStarts[depth] ?? i;
       final property = parseFlowCssIdentifier(source.substring(start, i))
@@ -223,26 +222,19 @@ css.StyleSheet parseFlowCssStyleSheet(String source) {
           continue;
         }
       }
-      if (depth == 1 && !inValue) {
-        inValue = true;
-        final property = source
-            .substring(declarationStart, i)
-            .replaceAll(RegExp(r'/\*[\s\S]*?\*/'), '')
-            .trim()
-            .toLowerCase();
-        repairing =
-            property == 'font' ||
-            property == 'font-family' ||
-            property == 'text-decoration' ||
-            property == 'text-decoration-line' ||
-            property == 'display' ||
-            property == 'text-align' ||
-            property == 'font-style' ||
-            property == 'list-style' ||
-            property == 'list-style-type' ||
-            counterBlock && _counterDescriptors.contains(property);
-      }
-    } else if (char == '@' && depth == 0 && parentheses == 0) {
+      repairing =
+          property == 'font' ||
+          property == 'font-family' ||
+          property == 'text-decoration' ||
+          property == 'text-decoration-line' ||
+          property == 'display' ||
+          property == 'text-align' ||
+          property == 'font-style' ||
+          property == 'list-style' ||
+          property == 'list-style-type' ||
+          counterBlocks.contains(depth) &&
+              _counterDescriptors.contains(property);
+    } else if (char == '@' && ruleLists.contains(depth) && parentheses == 0) {
       final keyword = consumeFlowCssIdentifier(source, i + 1);
       if (keyword?.value.toLowerCase() != 'counter-style') continue;
       final name = consumeFlowCssIdentifier(
@@ -268,13 +260,21 @@ css.StyleSheet parseFlowCssStyleSheet(String source) {
     // 可选样式（如依赖解析器不支持的超大整数）不能阻塞可读正文。
     return css.StyleSheet([], null);
   }
-  for (var i = 0; i < sheet.topLevels.length; i++) {
-    final rule = sheet.topLevels[i];
-    final name = names[rule.span?.start.offset];
-    if (name != null && rule is css.RuleSet) {
-      sheet.topLevels[i] = FlowCssCounterStyleRule(name, rule);
+  void restoreRules(List<css.TreeNode> rules) {
+    for (var i = 0; i < rules.length; i++) {
+      final rule = rules[i];
+      final name = names[rule.span?.start.offset];
+      if (name != null && rule is css.RuleSet) {
+        rules[i] = FlowCssCounterStyleRule(name, rule);
+      } else if (rule is css.MediaDirective) {
+        restoreRules(rule.rules);
+      } else if (rule is css.SupportsDirective) {
+        restoreRules(rule.groupRuleBody);
+      }
     }
   }
+
+  restoreRules(sheet.topLevels);
   sheet.visit(_RestoreIdentifiers(identifiers, fontDeclarations));
   return sheet;
 }
