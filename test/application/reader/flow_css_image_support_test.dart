@@ -114,6 +114,8 @@ void main() {
       background-image:\55 RL("Case/URL(Cover.PNG)");
       font-family:"URL(kept)";
       width:1URL(unit);
+      --hash:#URL(hash);
+      --at:@URL(at);
     }''';
     expect(
       normalizeFlowCssImageFunctions(source),

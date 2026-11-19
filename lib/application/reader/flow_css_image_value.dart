@@ -95,10 +95,7 @@ String normalizeFlowCssImageFunctions(String source) {
         }
       }
     } else if (consumeFlowCssIdentifier(source, index) case final token?) {
-      final previous = index == 0 ? 0 : source.codeUnitAt(index - 1);
-      if (!(previous >= 0x30 && previous <= 0x39) &&
-          token.end < source.length &&
-          source[token.end] == '(' &&
+      if (isFlowCssFunctionIdentifier(source, index, token.end) &&
           token.value.toLowerCase() == 'url' &&
           source.substring(index, token.end) != 'url') {
         output.write(source.substring(copied, index));

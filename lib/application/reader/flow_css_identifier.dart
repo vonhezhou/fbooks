@@ -63,6 +63,16 @@
   );
 }
 
+/// hash、at-keyword 和 dimension 后缀不是独立的 function-token 名称。
+bool isFlowCssFunctionIdentifier(String source, int start, int end) {
+  if (end >= source.length || source[end] != '(') return false;
+  if (start == 0) return true;
+  final previous = source.codeUnitAt(start - 1);
+  return !(previous >= 0x30 && previous <= 0x39) &&
+      previous != 0x23 &&
+      previous != 0x40;
+}
+
 String? parseFlowCssIdentifier(String source) {
   final start = skipFlowCssSpace(source, 0);
   final token = consumeFlowCssIdentifier(source, start);

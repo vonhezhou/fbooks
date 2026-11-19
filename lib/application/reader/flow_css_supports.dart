@@ -3,6 +3,7 @@ import 'package:csslib/visitor.dart' as css;
 import 'package:fbooks/application/reader/flow_css_printer.dart';
 import 'package:fbooks/application/reader/flow_css_identifier.dart';
 import 'package:fbooks/application/reader/flow_css_image_value.dart';
+import 'package:fbooks/application/reader/flow_css_supports_source.dart';
 
 /// 值已经通过共享打印器规范化（例如命名色转十六进制），不包含 !important。
 typedef FlowCssSupportsDeclaration = bool? Function(
@@ -95,6 +96,13 @@ _maskSupportsProperties(String source) {
 bool flowCssSupportsConditionApplies(
   css.SupportsCondition? condition, {
   required FlowCssSupportsDeclaration supportsDeclaration,
+}) =>
+    _conditionValue(condition, supportsDeclaration: supportsDeclaration) ??
+    false;
+
+bool? _conditionValue(
+  css.SupportsCondition? condition, {
+  required FlowCssSupportsDeclaration supportsDeclaration,
 }) {
   var work = 0;
   bool? evaluate(css.TreeNode? node, int depth) {
@@ -140,14 +148,25 @@ bool flowCssSupportsConditionApplies(
     return result;
   }
 
-  return evaluate(condition, 0) ?? false;
+  return evaluate(condition, 0);
 }
 
 bool flowCssSupportsApplies(
   String source, {
   required FlowCssSupportsDeclaration supportsDeclaration,
+}) =>
+    evaluateFlowCssSupportsSource(
+      source,
+      declaration: (value) =>
+          _declarationValue(value, supportsDeclaration: supportsDeclaration),
+    ) ??
+    false;
+
+bool? _declarationValue(
+  String source, {
+  required FlowCssSupportsDeclaration supportsDeclaration,
 }) {
-  if (source.length > 65536) return false;
+  if (source.length > 65536) return null;
   css.SupportsCondition? condition;
   try {
     final masked = _maskSupportsProperties(
@@ -155,20 +174,17 @@ bool flowCssSupportsApplies(
     );
     final errors = <css.Message>[];
     final sheet = css.parse('@supports ${masked.text} {}', errors: errors);
-    if (errors.isNotEmpty || sheet.topLevels.length != 1) return false;
+    if (errors.isNotEmpty || sheet.topLevels.length != 1) return null;
     final rule = sheet.topLevels.single;
-    if (rule is! css.SupportsDirective) return false;
+    if (rule is! css.SupportsDirective) return null;
     rule.visit(_RestoreSupportsProperties(masked.names, masked.values));
     rule.visit(FlowCssImageTermNormalizer());
     condition = rule.condition;
-    if (!_separatedOperators(condition)) return false;
+    if (!_separatedOperators(condition)) return null;
   } catch (_) {
-    return false;
+    return null;
   }
-  return flowCssSupportsConditionApplies(
-    condition,
-    supportsDeclaration: supportsDeclaration,
-  );
+  return _conditionValue(condition, supportsDeclaration: supportsDeclaration);
 }
 
 bool _separatedOperators(css.SupportsCondition? root) {

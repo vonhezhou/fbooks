@@ -8,6 +8,31 @@ import '../../support/minimal_font_fixture.dart';
 
 void main() {
   test(
+    'unknown function fallback is bounded and never reads its probe resources',
+    () async {
+      final document = html.parse('''<style>
+      @supports not future-tech(url(probe.png)) {
+        @media screen {p{background-image:url(real.png)}}
+      }
+      @supports future-tech({x:[value]}) {p{background-image:url(unsupported.png)}}
+      @supports not future-tech(url(bad space.png)) {p{background-image:url(malformed.png)}}
+      @supports future-tech() or(font-weight:bold) {p{background-image:url(operator.png)}}
+      @supports (font-weight:bold) or (display:grid) {p{background-image:url(unknown.png)}}
+    </style><p>Text</p>''');
+      final reads = <String>[];
+      await EpubStyleResolver(
+        readCss: (_) async => null,
+        readResource: (path) async {
+          reads.add(path);
+          return (bytes: Uint8List.fromList([1, 2, 3]), mimeType: 'image/png');
+        },
+      ).resolve(document, 'OPS/body.xhtml');
+      expect(reads, ['OPS/real.png']);
+      expect(document.querySelector('style')!.text, contains('data:image/png'));
+      expect(document.body!.text, 'Text');
+    },
+  );
+  test(
     'controlled background shorthand conditions gate real package resources',
     () async {
       final document = html.parse('''<style>

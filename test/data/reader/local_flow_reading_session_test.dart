@@ -36,7 +36,7 @@ void main() {
         epubStyleFixture(containerFont()),
       );
       final conditional = active
-          ? '''@supports (font-weight:700.0) and (text-decoration-line:underline) and (background-size:contain) and (background-image:URL(probe.png)) and (background:url(probe.png) center/contain no-repeat scroll padding-box border-box) {
+          ? '''@supports (font-weight:700.0) and (text-decoration-line:underline) and (background-size:contain) and (background-image:URL(probe.png)) and (background:url(probe.png) center/contain no-repeat scroll padding-box border-box) and (not future-tech(url(probe.png))) {
         @media screen {
           @counter-style Named {system:cyclic;symbols:"yes";suffix:")";}
           li{font-weight:bold;font-style:italic;text-decoration-line:underline;background:inherit;background-color:rgba(2,4,6,.5);background-attachment:SCROLL;background-origin:PADDING-BOX;background-clip:BORDER-BOX}
