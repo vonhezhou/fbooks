@@ -30,6 +30,7 @@ class HttpMansouCatalog extends SourceCatalogAdapter {
     String path, {
     Map<String, String>? query,
     Object? body,
+    String? method,
     MansouImportCancellation? cancellation,
   }) async {
     cancellation?.check();
@@ -43,7 +44,7 @@ class HttpMansouCatalog extends SourceCatalogAdapter {
     cancellation?.whenCancelled.then((_) => cancel());
     final uri = source.endpoint!.resolve('api/v1/$path');
     final request = http.AbortableRequest(
-      body == null ? 'GET' : 'POST',
+      method ?? (body == null ? 'GET' : 'POST'),
       query == null ? uri : uri.replace(queryParameters: query),
       abortTrigger: abort.future,
     )..followRedirects = false;
@@ -81,6 +82,7 @@ class HttpMansouCatalog extends SourceCatalogAdapter {
     String path, {
     Map<String, String>? query,
     Object? body,
+    String? method,
     MansouImportCancellation? cancellation,
   }) async {
     final response = await request(
@@ -88,6 +90,7 @@ class HttpMansouCatalog extends SourceCatalogAdapter {
       path,
       query: query,
       body: body,
+      method: method,
       cancellation: cancellation,
     );
     final text = await response.stream

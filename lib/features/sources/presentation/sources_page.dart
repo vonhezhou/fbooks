@@ -1,3 +1,4 @@
+import 'package:fbooks/features/mansou/presentation/mansou_source_administration_page.dart';
 import 'package:fbooks/app/window/window_caption.dart';
 import 'package:fbooks/features/audiobookshelf/presentation/audiobookshelf_source_editor.dart';
 import 'package:fbooks/features/audiobookshelf/presentation/audiobookshelf_source_page.dart';
@@ -193,6 +194,16 @@ class _SourceTileState extends ConsumerState<_SourceTile> {
     if (_busy) return;
     final source = widget.source;
     final l10n = AppLocalizations.of(context);
+    if (action == 'manage' || action == 'downloads') {
+      await Navigator.of(context).push<void>(
+        MaterialPageRoute<void>(
+          builder: (_) => action == 'manage'
+              ? MansouSourceAdministrationPage(source: source)
+              : MansouDownloadsPage(source: source),
+        ),
+      );
+      return;
+    }
     if (action == 'edit') {
       if (source.kind == LibrarySourceKind.opds) {
         await showOpdsSourceEditor(context, source: source);
@@ -305,6 +316,16 @@ class _SourceTileState extends ConsumerState<_SourceTile> {
               onSelected: _action,
               itemBuilder: (_) => [
                 PopupMenuItem(value: 'edit', child: Text(l10n.editCatalog)),
+                if (source.kind == LibrarySourceKind.mansou) ...[
+                  PopupMenuItem(
+                    value: 'manage',
+                    child: Text(l10n.mansouManageSources),
+                  ),
+                  PopupMenuItem(
+                    value: 'downloads',
+                    child: Text(l10n.sourceDownloads),
+                  ),
+                ],
                 PopupMenuItem(
                   value: 'test',
                   child: Text(l10n.sourceConnectionTest),

@@ -42,6 +42,7 @@ void main() {
     WidgetTester tester, {
     double width = 390,
     Brightness brightness = Brightness.light,
+    LibrarySource? onlySource,
   }) async {
     tester.view.devicePixelRatio = 1;
     tester.view.physicalSize = Size(width, 844);
@@ -64,9 +65,9 @@ void main() {
             locale: const Locale('zh'),
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
-            home: const RepaintBoundary(
-              key: Key('search-preview'),
-              child: Scaffold(body: SearchPage()),
+            home: RepaintBoundary(
+              key: const Key('search-preview'),
+              child: Scaffold(body: SearchPage(source: onlySource)),
             ),
           ),
         ),
@@ -80,6 +81,59 @@ void main() {
     await tester.testTextInput.receiveAction(TextInputAction.done);
     await tester.pump();
   }
+
+  testWidgets(
+    'an unavailable single-source choice does not silently search all sources',
+    (tester) async {
+      catalog.remoteSources = [
+        const CatalogRemoteSource(
+          key: 'active',
+          name: 'Active comic',
+          comic: true,
+        ),
+      ];
+      await pump(tester, onlySource: source);
+      await tester.tap(find.byType(DropdownButtonFormField<String>));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Active comic').last);
+      await tester.pumpAndSettle();
+      catalog.remoteSources = [];
+      ProviderScope.containerOf(tester.element(find.byType(SearchPage)))
+          .invalidate(catalogRemoteSourcesProvider(source));
+      await tester.pumpAndSettle();
+      expect(find.text('部分已选服务器内部源已不可用，请重新检查搜索范围。'), findsWidgets);
+      await submit(tester, 'query');
+      await tester.pumpAndSettle();
+      expect(catalog.requests, isEmpty);
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets(
+    'disabled selected server sources warn and are removed only when scope is saved',
+    (tester) async {
+      final stale = Uri(
+        scheme: 'fbooks-search',
+        host: 'comic',
+        pathSegments: [source.id, 'removed'],
+      ).toString();
+      scope.scope = {stale};
+      catalog.remoteSources = [
+        const CatalogRemoteSource(key: 'active', name: 'Active', comic: true),
+      ];
+      await pump(tester);
+      final warning = find.text('部分已选服务器内部源已不可用，请重新检查搜索范围。');
+      expect(warning, findsOneWidget);
+      expect(scope.scope, {stale});
+      await tester.tap(find.text('搜索范围 (1)'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('保存'));
+      await tester.pumpAndSettle();
+      expect(scope.scope, isEmpty);
+      expect(warning, findsNothing);
+      expect(catalog.requests, isEmpty);
+    },
+  );
 
   testWidgets(
     'history restores, repeats searches and clears persisted keywords',

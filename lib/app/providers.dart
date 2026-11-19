@@ -1,3 +1,5 @@
+import 'package:fbooks/application/mansou/mansou_source_administration.dart';
+import 'package:fbooks/data/mansou/http_mansou_source_administration.dart';
 import 'package:fbooks/data/import/image_folder_picker.dart';
 import 'package:fbooks/application/library/publication_file_actions.dart';
 import 'package:fbooks/data/library/local_publication_file_exporter.dart';
@@ -261,6 +263,16 @@ final audiobookshelfImporterProvider = Provider<AudiobookshelfImporter>(
     tracks: ref.watch(audioTrackRepositoryProvider),
     assets: ref.watch(managedAssetStoreProvider),
     inspector: ref.watch(audioFileInspectorProvider),
+  ),
+);
+
+final mansouSourceAdministrationClientProvider =
+    Provider<MansouSourceAdministrationClient>(
+      (ref) => HttpMansouSourceAdministration(ref.watch(mansouCatalogProvider)),
+    );
+final mansouSourceAdministrationProvider = Provider<MansouSourceAdministration>(
+  (ref) => MansouSourceAdministration(
+    ref.watch(mansouSourceAdministrationClientProvider),
   ),
 );
 

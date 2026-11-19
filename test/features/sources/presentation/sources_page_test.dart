@@ -1,3 +1,6 @@
+import 'package:fbooks/application/mansou/mansou_client.dart';
+import 'package:fbooks/application/mansou/mansou_source_administration.dart';
+import 'package:fbooks/features/mansou/presentation/mansou_source_administration_page.dart';
 import 'package:fbooks/application/credentials/credential_storage_exception.dart';
 
 import '../../../support/source_visual_capture.dart';
@@ -23,6 +26,28 @@ class _UnavailableTokens extends MemoryMansouTokens {
   }
 }
 
+class _EmptyAdministration implements MansouSourceAdministrationClient {
+  @override
+  Future<List<MansouManagedSource>> list(
+    LibrarySource source,
+    MansouImportCancellation cancellation,
+  ) async => [];
+  @override
+  Future<void> setEnabled(
+    LibrarySource source,
+    List<MansouManagedSourceKey> keys,
+    bool enabled,
+    MansouImportCancellation cancellation,
+  ) async => throw StateError('Unexpected write');
+  @override
+  Future<void> setFavorite(
+    LibrarySource source,
+    MansouManagedSourceKey key,
+    bool favorite,
+    MansouImportCancellation cancellation,
+  ) async => throw StateError('Unexpected write');
+}
+
 void main() {
   setUpAll(loadSourcePreviewFonts);
   late FakeLibrarySourceRepository sources;
@@ -38,8 +63,9 @@ void main() {
   Future<void> pump(
     WidgetTester tester,
     double width,
-    Brightness brightness,
-  ) async {
+    Brightness brightness, {
+    MansouSourceAdministrationClient? administration,
+  }) async {
     tester.view.devicePixelRatio = 1;
     tester.view.physicalSize = Size(width, 844);
     addTearDown(tester.view.resetDevicePixelRatio);
@@ -47,6 +73,10 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
+          if (administration != null)
+            mansouSourceAdministrationClientProvider.overrideWithValue(
+              administration,
+            ),
           librarySourceRepositoryProvider.overrideWithValue(sources),
           publicationRepositoryProvider.overrideWithValue(publications),
           mansouTokenRepositoryProvider.overrideWithValue(tokens),
@@ -68,6 +98,35 @@ void main() {
     );
     await tester.pumpAndSettle();
   }
+
+  testWidgets(
+    'server configuration exposes independent source administration',
+    (tester) async {
+      sources.items.add(
+        LibrarySource(
+          id: 'server',
+          name: 'Isolated server',
+          kind: LibrarySourceKind.mansou,
+          endpoint: Uri.parse('https://server.test/'),
+        ),
+      );
+      await pump(
+        tester,
+        390,
+        Brightness.light,
+        administration: _EmptyAdministration(),
+      );
+      await tester.tap(find.byType(PopupMenuButton<String>));
+      await tester.pumpAndSettle();
+      expect(find.text('管理服务器内部源'), findsOneWidget);
+      await tester.tap(find.text('管理服务器内部源'));
+      await tester.pumpAndSettle();
+      expect(find.byType(MansouSourceAdministrationPage), findsOneWidget);
+      await tester.tap(find.byType(BackButton));
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+    },
+  );
 
   testWidgets('source cards open configuration instead of content', (
     tester,

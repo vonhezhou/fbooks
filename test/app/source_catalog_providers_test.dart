@@ -1,3 +1,5 @@
+import 'package:fbooks/application/mansou/mansou_source_administration.dart';
+
 import 'dart:convert';
 
 import 'package:drift/native.dart';
@@ -20,6 +22,73 @@ import '../support/mansou_fakes.dart';
 import '../support/opds_fakes.dart';
 
 void main() {
+  test(
+    'Mansou administration uses registered HTTP and each connection token',
+    () async {
+      final tokens = MemoryMansouTokens()
+        ..values.addAll({'one': 'token-one', 'two': 'token-two'});
+      final enabled = {'one': true, 'two': true};
+      final client = MockClient((request) async {
+        final id = request.url.pathSegments.first;
+        expect(request.headers['Authorization'], 'Bearer token-$id');
+        if (request.method == 'PUT') {
+          enabled[id] = (jsonDecode(request.body) as Map)['enabled'] as bool;
+        }
+        final item = {
+          'key': 'comic',
+          'name': 'Comic',
+          'enabled': enabled[id]! ? 1 : 0,
+        };
+        final Object body = request.url.path.endsWith('/metadata')
+            ? [item]
+            : request.url.path.endsWith('/novels/sources')
+            ? {'sources': []}
+            : item;
+        return http.Response(jsonEncode(body), 200);
+      });
+      final container = ProviderContainer(
+        overrides: [
+          mansouTokenRepositoryProvider.overrideWithValue(tokens),
+          mansouHttpClientProvider.overrideWithValue(client),
+        ],
+      );
+      addTearDown(() {
+        container.dispose();
+        client.close();
+      });
+      final sources = [
+        for (final id in ['one', 'two'])
+          LibrarySource(
+            id: id,
+            name: id,
+            kind: LibrarySourceKind.mansou,
+            endpoint: Uri.parse('https://server.test/$id/'),
+          ),
+      ];
+      final administration = container.read(mansouSourceAdministrationProvider);
+      expect(
+        identical(
+          administration.client,
+          container.read(mansouSourceAdministrationClientProvider),
+        ),
+        isTrue,
+      );
+      for (final source in sources) {
+        expect(
+          await administration.client.list(source, MansouImportCancellation()),
+          hasLength(1),
+        );
+      }
+      await administration.setEnabled(
+        sources.first,
+        [(kind: MansouManagedSourceKind.comic, id: 'comic')],
+        false,
+        MansouImportCancellation(),
+      );
+      expect(enabled, {'one': false, 'two': true});
+    },
+  );
+
   test('真实 Provider 装配四类适配器，数据库与三类认证客户端保持隔离', () async {
     final database = LocalDatabase.forTesting(NativeDatabase.memory());
     final tokens = MemoryMansouTokens()..values['mansou'] = 'mansou-only';

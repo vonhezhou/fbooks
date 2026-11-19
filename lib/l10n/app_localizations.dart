@@ -62,8 +62,7 @@ import 'app_localizations_zh.dart';
 /// be consistent with the languages listed in the AppLocalizations.supportedLocales
 /// property.
 abstract class AppLocalizations {
-  AppLocalizations(String locale)
-    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+  AppLocalizations(String locale) : localeName = intl.Intl.canonicalizedLocale(locale.toString());
 
   final String localeName;
 
@@ -71,8 +70,7 @@ abstract class AppLocalizations {
     return Localizations.of<AppLocalizations>(context, AppLocalizations)!;
   }
 
-  static const LocalizationsDelegate<AppLocalizations> delegate =
-      _AppLocalizationsDelegate();
+  static const LocalizationsDelegate<AppLocalizations> delegate = _AppLocalizationsDelegate();
 
   /// A list of this localizations delegate along with the default localizations
   /// delegates.
@@ -84,18 +82,17 @@ abstract class AppLocalizations {
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
   /// of delegates is preferred or required.
-  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
-      <LocalizationsDelegate<dynamic>>[
-        delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
-      ];
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates = <LocalizationsDelegate<dynamic>>[
+    delegate,
+    GlobalMaterialLocalizations.delegate,
+    GlobalCupertinoLocalizations.delegate,
+    GlobalWidgetsLocalizations.delegate,
+  ];
 
   /// A list of this localizations delegate's supported locales.
   static const List<Locale> supportedLocales = <Locale>[
     Locale('en'),
-    Locale('zh'),
+    Locale('zh')
   ];
 
   /// No description provided for @readerCurlRenderer.
@@ -3060,13 +3057,7 @@ abstract class AppLocalizations {
   ///
   /// In en, this message translates to:
   /// **'{books} books · {bookmarks} bookmarks · {notes} annotations\n{files} packaged files · {missing} unpackaged or unavailable files'**
-  String backupPreview(
-    int books,
-    int bookmarks,
-    int notes,
-    int files,
-    int missing,
-  );
+  String backupPreview(int books, int bookmarks, int notes, int files, int missing);
 
   /// No description provided for @readerAssistance.
   ///
@@ -4027,10 +4018,147 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Local files'**
   String get importLocalFiles;
+
+  /// No description provided for @mansouManageSources.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage server sources'**
+  String get mansouManageSources;
+
+  /// No description provided for @mansouAdministrationScope.
+  ///
+  /// In en, this message translates to:
+  /// **'Server: {server}. Changes apply to everyone using this server; search scope is a local preference.'**
+  String mansouAdministrationScope(String server);
+
+  /// No description provided for @mansouAllEnabledStates.
+  ///
+  /// In en, this message translates to:
+  /// **'All states'**
+  String get mansouAllEnabledStates;
+
+  /// No description provided for @mansouSourceEnabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Enabled'**
+  String get mansouSourceEnabled;
+
+  /// No description provided for @mansouSourceDisabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Disabled'**
+  String get mansouSourceDisabled;
+
+  /// No description provided for @mansouFavoriteSources.
+  ///
+  /// In en, this message translates to:
+  /// **'Favorites'**
+  String get mansouFavoriteSources;
+
+  /// No description provided for @mansouSourcesSelected.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} selected'**
+  String mansouSourcesSelected(int count);
+
+  /// No description provided for @mansouEnableSources.
+  ///
+  /// In en, this message translates to:
+  /// **'Enable'**
+  String get mansouEnableSources;
+
+  /// No description provided for @mansouDisableSources.
+  ///
+  /// In en, this message translates to:
+  /// **'Disable'**
+  String get mansouDisableSources;
+
+  /// No description provided for @mansouSourceChangesFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} source changes failed. Retry keeps the original target.'**
+  String mansouSourceChangesFailed(int count);
+
+  /// No description provided for @mansouHealthUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Health unknown'**
+  String get mansouHealthUnknown;
+
+  /// No description provided for @mansouHealthAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Recently available'**
+  String get mansouHealthAvailable;
+
+  /// No description provided for @mansouHealthUnstable.
+  ///
+  /// In en, this message translates to:
+  /// **'Intermittent errors'**
+  String get mansouHealthUnstable;
+
+  /// No description provided for @mansouHealthSuspectedBroken.
+  ///
+  /// In en, this message translates to:
+  /// **'Suspected failure'**
+  String get mansouHealthSuspectedBroken;
+
+  /// No description provided for @mansouHealthRestricted.
+  ///
+  /// In en, this message translates to:
+  /// **'Access restricted'**
+  String get mansouHealthRestricted;
+
+  /// No description provided for @mansouSourceLimited.
+  ///
+  /// In en, this message translates to:
+  /// **'Limited capabilities'**
+  String get mansouSourceLimited;
+
+  /// No description provided for @mansouQualityObserving.
+  ///
+  /// In en, this message translates to:
+  /// **'Observing'**
+  String get mansouQualityObserving;
+
+  /// No description provided for @mansouQualityNormal.
+  ///
+  /// In en, this message translates to:
+  /// **'Normal quality'**
+  String get mansouQualityNormal;
+
+  /// No description provided for @mansouQualityPreferred.
+  ///
+  /// In en, this message translates to:
+  /// **'Preferred quality'**
+  String get mansouQualityPreferred;
+
+  /// No description provided for @mansouQualityDegraded.
+  ///
+  /// In en, this message translates to:
+  /// **'Degraded quality'**
+  String get mansouQualityDegraded;
+
+  /// No description provided for @mansouQualityIsolated.
+  ///
+  /// In en, this message translates to:
+  /// **'Quality cooldown'**
+  String get mansouQualityIsolated;
+
+  /// No description provided for @mansouSearchSelectionUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Some selected server sources are no longer available. Review your search scope.'**
+  String get mansouSearchSelectionUnavailable;
+
+  /// No description provided for @mansouNoSources.
+  ///
+  /// In en, this message translates to:
+  /// **'No matching sources'**
+  String get mansouNoSources;
 }
 
-class _AppLocalizationsDelegate
-    extends LocalizationsDelegate<AppLocalizations> {
+class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
   const _AppLocalizationsDelegate();
 
   @override
@@ -4039,26 +4167,25 @@ class _AppLocalizationsDelegate
   }
 
   @override
-  bool isSupported(Locale locale) =>
-      <String>['en', 'zh'].contains(locale.languageCode);
+  bool isSupported(Locale locale) => <String>['en', 'zh'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;
 }
 
 AppLocalizations lookupAppLocalizations(Locale locale) {
+
+
   // Lookup logic when only language code is specified.
   switch (locale.languageCode) {
-    case 'en':
-      return AppLocalizationsEn();
-    case 'zh':
-      return AppLocalizationsZh();
+    case 'en': return AppLocalizationsEn();
+    case 'zh': return AppLocalizationsZh();
   }
 
   throw FlutterError(
     'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
     'an issue with the localizations generation tool. Please file an issue '
     'on GitHub with a reproducible sample app and the gen-l10n configuration '
-    'that was used.',
+    'that was used.'
   );
 }

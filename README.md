@@ -56,6 +56,8 @@ This repository is a clean implementation with a working first reading slice:
 - manage OPDS, Mansou and Audiobookshelf connections in Settings, including
   credentials, connection tests and removal; browse supported catalogs in Browse.
 - search the library, searchable OPDS catalogs, and Mansou comic/novel sources.
+- manage enabled and favorite Mansou server sources, including disabled or limited
+  sources, filters, batch changes and partial-failure retries with explicit targets.
 - read Mansou chapters online or create server downloads and import CBZ/EPUB
   exports for offline reading, retaining chapter identities when available.
 

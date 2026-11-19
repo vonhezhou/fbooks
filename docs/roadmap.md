@@ -244,10 +244,10 @@ Fbooks is a local-first reader for comics and ebooks.
 
 ## Design implementation (active)
 
-The visual reference is the user-owned Figma Make project **PC 阅读软件**.
-Its component structure covers the library, collections, comic reader, ebook
-reader, and settings. Figma Make is being used as the source of interaction and
-visual intent; the Flutter implementation remains the production app.
+The original visual reference was the user-owned Figma Make project **PC 阅读软件**.
+Its early component structure informed the library, collections, readers and settings.
+The current Flutter navigation follows confirmed product decisions; the user
+cancelled further page-by-page Figma comparison on 2026-11-19.
 
 - [x] Establish a responsive desktop library shell with a persistent sidebar,
   library toolbar, and compact-window fallback (`095ebda`).
@@ -263,9 +263,8 @@ visual intent; the Flutter implementation remains the production app.
   remove actions. Reuse configuration flows from Library and catalog pages,
   restore credentials if a database write fails, and retain the existing guard
   against removing catalogs referenced by library books.
-- [ ] Compare every finished screen with the stable Figma Make design before
-  marking its UI pass complete. If pixel-level export or annotations become
-  necessary, promote that screen to a standard Figma Design frame.
+- 2026-11-19 用户取消逐页对照 Figma Make 的待办；不再作为界面交付前置条件。
+  保留响应式尺寸、明暗主题及实际交互回归。
 
 ## Next: finish basic reading experience
 
@@ -645,6 +644,15 @@ complete.
   文件、文档／图片文件夹、链接和 Wi-Fi 共用添加面板，接收运行入口关闭面板后仍可访问。
   三尺寸明暗截图检查与 Widget 交互、取消／失败恢复通过；静态分析及全量 1341 项
   测试通过，另补真实 EPUB worker 兼容回归通过。真实来源和真机专项仍单独保留。
+- [x] 2026-11-19 Mansou 第一阶段日常内部源管理。设置内书源卡片菜单提供独立
+  管理页，完整保留禁用／能力受限源、收藏、版本和服务端健康／质量。支持类型、
+  名称、启用及收藏筛选，单源启停／收藏、可见项全选与批量启停，失败仅按原目标
+  重试失败项。成功后刷新搜索可用源，提示失效选择，不自动扩大单源搜索范围。
+  三尺寸明暗、320 项滚动、长名称与键盘占用、认证失败、部分重试及退出取消有
+  Widget 回归；真实 Provider 与隔离 HTTP 服务验证凭据分离、事务批量、返回状态
+  核对及多客户端刷新。正式管理客户端只读解析 NUC 的 323 个源；未写真实 NUC。
+  静态分析及全量 1367 项测试通过。精确部署版本、NUC 写入及移动原生验收继续保留，
+  安装／更新／账号仍按 P3 延期。
 - [x] 全局搜索覆盖书库、可搜索 OPDS 与 Mansou 漫画/小说，支持独立失败、
   分页、取消、重试与返回状态恢复。
 - [x] 本地保存最近 20 条去重搜索关键词，支持历史重搜、清除、跨页面恢复与

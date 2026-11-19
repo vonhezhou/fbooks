@@ -86,6 +86,14 @@ class _SearchPageState extends ConsumerState<SearchPage> {
   }
 
   void _search({bool recordHistory = true}) {
+    final source = widget.source;
+    if (source?.kind == LibrarySourceKind.mansou && _internal != null) {
+      final available = ref
+          .read(catalogRemoteSourcesProvider(source!))
+          .asData
+          ?.value;
+      if (available != null && !_hasInternal(available)) return;
+    }
     final query = recordHistory ? _query.text.trim() : _submitted;
     if (query.isEmpty) return;
     _stop();
@@ -227,12 +235,38 @@ class _SearchPageState extends ConsumerState<SearchPage> {
     }
   }
 
+  bool _hasInternal(List<CatalogRemoteSource> items) => items.any(
+    (item) => item.key == _internal && item.comic == (_type == 'comic'),
+  );
+
+  Set<String> _unavailableScopeKeys(
+    LibrarySource source,
+    List<CatalogRemoteSource> items,
+  ) {
+    final valid = items.map((item) => _remoteScopeKey(source, item)).toSet();
+    return {
+      for (final key in _scope ?? const <String>{})
+        if (_scopeForSource(key, source.id) && !valid.contains(key)) key,
+    };
+  }
+
   Future<void> _chooseScope() async {
     final sources = _sources();
     final l10n = AppLocalizations.of(context);
     final selected = _scope == null
         ? {'library', ...sources.map((item) => item.id)}
         : {..._scope!};
+    for (final source in sources.where(
+      (source) => source.kind == LibrarySourceKind.mansou,
+    )) {
+      final available = ref
+          .read(catalogRemoteSourcesProvider(source))
+          .asData
+          ?.value;
+      if (available != null) {
+        selected.removeAll(_unavailableScopeKeys(source, available));
+      }
+    }
     final expanded = <String>{};
     final result = await showDialog<Set<String>>(
       context: context,
@@ -441,6 +475,25 @@ class _SearchPageState extends ConsumerState<SearchPage> {
     final internalSources = widget.source?.kind != LibrarySourceKind.mansou
         ? null
         : ref.watch(catalogRemoteSourcesProvider(widget.source!));
+    final unavailableInternal =
+        _internal != null &&
+        internalSources?.asData != null &&
+        !_hasInternal(internalSources!.asData!.value);
+    var unavailableScope = false;
+    for (final source in _sources().where(
+      (source) =>
+          source.kind == LibrarySourceKind.mansou &&
+          _scope?.any((key) => _scopeForSource(key, source.id)) == true,
+    )) {
+      final available = ref
+          .watch(catalogRemoteSourcesProvider(source))
+          .asData
+          ?.value;
+      if (available != null &&
+          _unavailableScopeKeys(source, available).isNotEmpty) {
+        unavailableScope = true;
+      }
+    }
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -544,16 +597,22 @@ class _SearchPageState extends ConsumerState<SearchPage> {
               if (internalSources != null)
                 internalSources.when(
                   data: (items) => DropdownButtonFormField<String>(
-                    initialValue:
-                        _internal == null ||
-                            !items.any((item) => item.key == _internal)
-                        ? ''
-                        : '$_type:$_internal',
+                    initialValue: _internal == null ? '' : '$_type:$_internal',
                     key: ValueKey('$_type:$_internal:${items.length}'),
                     isExpanded: true,
                     decoration: InputDecoration(labelText: l10n.sourceChoose),
                     items: [
                       DropdownMenuItem(value: '', child: Text(l10n.allSources)),
+                      if (unavailableInternal)
+                        DropdownMenuItem(
+                          value: '$_type:$_internal',
+                          enabled: false,
+                          child: Text(
+                            l10n.mansouSearchSelectionUnavailable,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ),
                       for (final item in items.where(
                         (item) =>
                             _type == 'all' ||
@@ -599,6 +658,14 @@ class _SearchPageState extends ConsumerState<SearchPage> {
             ],
           ),
         ),
+        if (unavailableInternal || unavailableScope)
+          Padding(
+            padding: EdgeInsets.symmetric(
+              horizontal: pageHorizontalPadding(context),
+              vertical: 8,
+            ),
+            child: Text(l10n.mansouSearchSelectionUnavailable),
+          ),
         if (_pending > 0) const LinearProgressIndicator(),
         Expanded(
           child: _submitted.isEmpty || _showHistory
