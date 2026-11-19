@@ -11,14 +11,20 @@ double flowCssFontScale(dom.Element element) => switch (element.localName) {
   _ => 1,
 };
 
-FlowLength? parseFlowCssLength(String value, {double scale = 1}) {
+FlowLength? parseFlowCssLength(
+  String value, {
+  double scale = 1,
+  bool allowNegative = false,
+}) {
   final match = RegExp(
-    r'^\+?((?:\d+(?:\.\d*)?|\.\d+))(px|em|rem|%|pt|pc|in|cm|mm)?$',
+    r'^([+-]?(?:\d+(?:\.\d*)?|\.\d+))(px|em|rem|%|pt|pc|in|cm|mm)?$',
     caseSensitive: false,
   ).firstMatch(value.trim());
   if (match == null) return null;
   final number = double.tryParse(match[1]!);
-  if (number == null || !number.isFinite) return null;
+  if (number == null || !number.isFinite || !allowNegative && number < 0) {
+    return null;
+  }
   final unit = match[2]?.toLowerCase();
   if (unit == null && number != 0) return null;
   final result = switch (unit) {

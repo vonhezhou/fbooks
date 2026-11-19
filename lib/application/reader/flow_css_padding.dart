@@ -1,120 +1,24 @@
-import 'package:fbooks/application/reader/flow_css.dart';
-import 'package:fbooks/application/reader/flow_css_length.dart';
-import 'package:fbooks/application/reader/flow_css_direction.dart';
+import 'package:fbooks/application/reader/flow_css_box_edges.dart';
 import 'package:fbooks/domain/reading/flow_box_insets.dart';
 import 'package:html/dom.dart' as dom;
 
-const _edges = ['top', 'right', 'bottom', 'left'];
-
-/// 内边距不继承；仅支持可独立解析的非负长度，保留级联与简写重置。
+/// 内边距不继承；仅支持非负长度，级联与简写规则和外边距共用。
 Map<dom.Element, FlowDirectionalBoxInsets> resolveFlowCssPadding(
   dom.Document document,
 ) {
-  final directions = FlowCssDirection(document);
-  final ltr = _resolve(document, directions, false);
-  final rtl = _resolve(document, directions, true);
-  return {
-    for (final entry in ltr.entries)
-      entry.key: FlowDirectionalBoxInsets(
-        leftToRight: entry.value,
-        rightToLeft: rtl[entry.key]!,
-      ),
-  };
-}
-
-Map<dom.Element, FlowBoxInsets> _resolve(
-  dom.Document document,
-  FlowCssDirection directions,
-  bool rootRightToLeft,
-) {
-  String physical(dom.Element element, String property) => directions
-      .physicalProperty(element, property, rootRightToLeft: rootRightToLeft);
-  final styles = resolveFlowCssDeclarations(
-    document,
-    properties: {for (final edge in _edges) 'padding-$edge'},
-    canonicalProperty: physical,
-    expandDeclaration: (property, value) {
-      final edges = switch (property) {
-        'padding' => _edges.map((edge) => 'padding-$edge').toList(),
-        'padding-inline' => ['padding-inline-start', 'padding-inline-end'],
-        'padding-block' => ['padding-block-start', 'padding-block-end'],
-        _ => const <String>[],
-      };
-      if (edges.isEmpty) {
-        if (!property.startsWith('padding-') ||
-            parseFlowCssLength(value) != null ||
-            const {
-              'initial',
-              'unset',
-              'inherit',
-            }.contains(value.toLowerCase())) {
-          return {property: value};
-        }
-        return const {};
-      }
-      final values = value.trim().split(RegExp(r'\s+'));
-      if (values.length == 1 &&
-          const {
-            'initial',
-            'unset',
-            'inherit',
-          }.contains(values.single.toLowerCase())) {
-        return {for (final edge in edges) edge: values.single.toLowerCase()};
-      }
-      if (values.isEmpty ||
-          values.length > edges.length ||
-          values.any((v) => parseFlowCssLength(v) == null)) {
-        return const {};
-      }
-      final expanded = edges.length == 2
-          ? [values[0], values.last]
-          : switch (values.length) {
-              1 => [values[0], values[0], values[0], values[0]],
-              2 => [values[0], values[1], values[0], values[1]],
-              3 => [values[0], values[1], values[2], values[1]],
-              _ => values,
-            };
-      return {for (var i = 0; i < edges.length; i++) edges[i]: expanded[i]};
-    },
+  FlowBoxInsets box(Map<String, FlowLength?> values) => FlowBoxInsets(
+    top: values['top']!,
+    right: values['right']!,
+    bottom: values['bottom']!,
+    left: values['left']!,
   );
-  final computed = <dom.Element, FlowBoxInsets>{};
-  FlowBoxInsets resolve(dom.Element element) {
-    return computed.putIfAbsent(element, () {
-      // 阅读器控制纸面边距，出版物 body padding 不覆盖阅读偏好。
-      if (element.localName == 'body') return const FlowBoxInsets();
-      FlowLength edge(String edge) {
-        final declaration = styles[element]?['padding-$edge'];
-        final value = declaration?.value ?? '';
-        if (value.toLowerCase() == 'inherit' && element.parent != null) {
-          final parent = resolve(element.parent!);
-          // 逻辑 inherit 读取父级对应逻辑边，不能读取子方向映射后的物理边。
-          final parentEdge = physical(
-            element.parent!,
-            declaration!.property,
-          ).replaceFirst('padding-', '');
-          return switch (parentEdge) {
-            'top' => parent.top,
-            'right' => parent.right,
-            'bottom' => parent.bottom,
-            _ => parent.left,
-          };
-        }
-        return parseFlowCssLength(value, scale: flowCssFontScale(element)) ??
-            const FlowLength(0);
-      }
-
-      return FlowBoxInsets(
-        top: edge('top'),
-        right: edge('right'),
-        bottom: edge('bottom'),
-        left: edge('left'),
-      );
-    });
-  }
-
-  return {
-    for (final entry in styles.entries)
-      if (entry.key.localName != 'body' && entry.value.isNotEmpty)
-        entry.key: resolve(entry.key),
-  };
+  return resolveFlowCssBoxEdges(document, property: 'padding').map(
+    (element, edges) => MapEntry(
+      element,
+      FlowDirectionalBoxInsets(
+        leftToRight: box(edges.leftToRight),
+        rightToLeft: box(edges.rightToLeft),
+      ),
+    ),
+  );
 }
