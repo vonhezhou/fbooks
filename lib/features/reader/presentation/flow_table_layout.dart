@@ -1,6 +1,8 @@
 import 'dart:math' as math;
 
 import 'package:fbooks/application/reader/flow_table_grid.dart';
+import 'package:fbooks/application/reader/flow_collapsed_table_layout.dart';
+import 'package:fbooks/features/reader/presentation/flow_table_border_painter.dart';
 
 import 'package:fbooks/domain/reading/flow_box_decoration.dart';
 import 'package:fbooks/domain/reading/flow_box_insets.dart';
@@ -43,6 +45,8 @@ class FlowTableLayout extends MultiChildRenderObjectWidget {
     this.horizontalSpacing = 0,
     this.verticalSpacing = 0,
     this.grid,
+    this.collapsedLayout,
+    this.foreground = Colors.black,
     required super.children,
   }) : assert(columns > 0),
        assert(horizontalSpacing >= 0 && horizontalSpacing < double.infinity),
@@ -52,14 +56,18 @@ class FlowTableLayout extends MultiChildRenderObjectWidget {
   final double horizontalSpacing;
   final double verticalSpacing;
   final FlowTableGrid? grid;
+  final FlowCollapsedTableLayout? collapsedLayout;
+  final Color foreground;
   @override
   RenderFlowTableLayout createRenderObject(BuildContext context) =>
       RenderFlowTableLayout(
         columns: columns,
         textDirection: textDirection,
-        horizontalSpacing: horizontalSpacing,
-        verticalSpacing: verticalSpacing,
-        grid: grid,
+        horizontalSpacing: collapsedLayout == null ? horizontalSpacing : 0,
+        verticalSpacing: collapsedLayout == null ? verticalSpacing : 0,
+        grid: collapsedLayout?.grid ?? grid,
+        collapsedLayout: collapsedLayout,
+        foreground: foreground,
       );
   @override
   void updateRenderObject(
@@ -68,9 +76,11 @@ class FlowTableLayout extends MultiChildRenderObjectWidget {
   ) => renderObject.update(
     columns,
     textDirection,
-    horizontalSpacing,
-    verticalSpacing,
-    grid,
+    collapsedLayout == null ? horizontalSpacing : 0,
+    collapsedLayout == null ? verticalSpacing : 0,
+    collapsedLayout?.grid ?? grid,
+    collapsedLayout,
+    foreground,
   );
 }
 
@@ -104,13 +114,32 @@ class RenderFlowTableLayout extends RenderBox
     this._horizontalSpacing = 0,
     this._verticalSpacing = 0,
     this._grid,
+    this._collapsedLayout,
+    this._foreground = Colors.black,
   });
   int _columns;
   TextDirection _textDirection;
   double _horizontalSpacing;
   double _verticalSpacing;
   FlowTableGrid? _grid;
-  double get _spacingWidth => (_columns + 1) * _horizontalSpacing;
+  FlowCollapsedTableLayout? _collapsedLayout;
+  Color _foreground;
+  FlowTableBorderPainter? _borderPainter;
+  Offset _borderShift = Offset.zero;
+  EdgeInsets get _outer {
+    final value = _collapsedLayout?.metrics.tableInsets;
+    if (value == null) return EdgeInsets.zero;
+    final rtl = _textDirection == TextDirection.rtl;
+    return EdgeInsets.fromLTRB(
+      rtl ? value.inlineEnd : value.inlineStart,
+      value.top,
+      rtl ? value.inlineStart : value.inlineEnd,
+      value.bottom,
+    );
+  }
+
+  double get _spacingWidth =>
+      (_columns + 1) * _horizontalSpacing + _outer.horizontal;
   double _logicalWidth = 0;
   Rect _paintBounds = Rect.zero;
   double? _baselineDistance;
@@ -122,12 +151,16 @@ class RenderFlowTableLayout extends RenderBox
     double horizontalSpacing,
     double verticalSpacing,
     FlowTableGrid? grid,
+    FlowCollapsedTableLayout? collapsedLayout,
+    Color foreground,
   ) {
     if (_columns == columns &&
         _textDirection == direction &&
         _horizontalSpacing == horizontalSpacing &&
         _verticalSpacing == verticalSpacing &&
-        _grid == grid) {
+        _grid == grid &&
+        _collapsedLayout == collapsedLayout &&
+        _foreground == foreground) {
       return;
     }
     _columns = columns;
@@ -135,6 +168,8 @@ class RenderFlowTableLayout extends RenderBox
     _horizontalSpacing = horizontalSpacing;
     _verticalSpacing = verticalSpacing;
     _grid = grid;
+    _collapsedLayout = collapsedLayout;
+    _foreground = foreground;
     markNeedsLayout();
   }
 
@@ -357,12 +392,14 @@ class RenderFlowTableLayout extends RenderBox
     final x = geometry.columnOffsets;
     final y = geometry.rowOffsets;
     final left =
-        x[position.column] + _horizontalSpacing * (position.column + 1);
+        x[position.column] +
+        _horizontalSpacing * (position.column + 1) +
+        (_textDirection == TextDirection.rtl ? _outer.right : _outer.left);
     return Offset(
       _textDirection == TextDirection.rtl
           ? x.last + _spacingWidth - left - width
           : left,
-      y[position.row] + _verticalSpacing * (position.row + 1),
+      y[position.row] + _verticalSpacing * (position.row + 1) + _outer.top,
     );
   }
 
@@ -375,7 +412,8 @@ class RenderFlowTableLayout extends RenderBox
     final width = geometry.columnOffsets.last + _spacingWidth;
     final height =
         geometry.rowOffsets.last +
-        _verticalSpacing * (geometry.heights.length + 1);
+        _verticalSpacing * (geometry.heights.length + 1) +
+        _outer.vertical;
     var bounds = Rect.fromLTWH(0, 0, width, height);
     for (var index = 0; index < cells.length; index++) {
       final cell = cells[index];
@@ -417,13 +455,14 @@ class RenderFlowTableLayout extends RenderBox
           _constraintsFor(geometry, positions[first]),
           baseline,
         );
-    return value == null ? null : _verticalSpacing + value;
+    return value == null ? null : _outer.top + _verticalSpacing + value;
   }
 
   @override
   void performLayout() {
     final cells = _cells;
     _baselineDistance = null;
+    _borderPainter = null;
     if (cells.isEmpty) {
       _logicalWidth = 0;
       size = constraints.constrain(Size.zero);
@@ -435,7 +474,8 @@ class RenderFlowTableLayout extends RenderBox
     _logicalWidth = geometry.columnOffsets.last + _spacingWidth;
     final height =
         geometry.rowOffsets.last +
-        _verticalSpacing * (geometry.heights.length + 1);
+        _verticalSpacing * (geometry.heights.length + 1) +
+        _outer.vertical;
     var bounds = Rect.fromLTWH(0, 0, _logicalWidth, height);
     var paintBounds = Rect.zero;
     var firstRowMeasured = false;
@@ -458,7 +498,9 @@ class RenderFlowTableLayout extends RenderBox
         final value =
             geometry.baselines.first ??
             cell.getDistanceToBaseline(TextBaseline.alphabetic, onlyReal: true);
-        _baselineDistance = value == null ? null : _verticalSpacing + value;
+        _baselineDistance = value == null
+            ? null
+            : _outer.top + _verticalSpacing + value;
       }
     }
     final shift = Offset(-math.min(0.0, bounds.left), 0);
@@ -467,6 +509,20 @@ class RenderFlowTableLayout extends RenderBox
         (cell.parentData! as _TableParentData).offset += shift;
       }
       bounds = bounds.shift(shift);
+    }
+    if (_collapsedLayout != null) {
+      final start = _textDirection == TextDirection.rtl
+          ? _outer.right
+          : _outer.left;
+      _borderPainter = FlowTableBorderPainter(
+        borders: _collapsedLayout!.borders,
+        columns: [for (final x in geometry.columnOffsets) x + start],
+        rows: [for (final y in geometry.rowOffsets) y + _outer.top],
+        logicalWidth: _logicalWidth,
+        rightToLeft: _textDirection == TextDirection.rtl,
+        foreground: _foreground,
+      );
+      _borderShift = shift;
     }
     size = constraints.constrain(Size(bounds.right, height));
     _paintBounds = paintBounds.shift(shift).expandToInclude(Offset.zero & size);
@@ -481,8 +537,11 @@ class RenderFlowTableLayout extends RenderBox
   bool hitTestChildren(BoxHitTestResult result, {required Offset position}) =>
       defaultHitTestChildren(result, position: position);
   @override
-  void paint(PaintingContext context, Offset offset) =>
-      defaultPaint(context, offset);
+  void paint(PaintingContext context, Offset offset) {
+    defaultPaint(context, offset);
+    _borderPainter?.paint(context.canvas, offset + _borderShift);
+  }
+
   @override
   bool hitTest(BoxHitTestResult result, {required Offset position}) {
     if (!_paintBounds.contains(position) ||
@@ -503,11 +562,13 @@ class FlowTableCellBox extends MultiChildRenderObjectWidget {
     required this.foreground,
     required this.textDirection,
     required this.textAlign,
+    this.collapsedBorderInsets,
     required Widget child,
   }) : super(
          children: [
            child,
-           if (style.background != null && !style.hideEmptyDecoration)
+           if (style.background != null &&
+               (!style.hideEmptyDecoration || collapsedBorderInsets != null))
              ReaderBackgroundImage(background: style.background!),
          ],
        );
@@ -517,6 +578,7 @@ class FlowTableCellBox extends MultiChildRenderObjectWidget {
   final Color foreground;
   final TextDirection textDirection;
   final TextAlign textAlign;
+  final EdgeInsets? collapsedBorderInsets;
   @override
   RenderFlowTableCell createRenderObject(BuildContext context) =>
       RenderFlowTableCell(
@@ -526,6 +588,7 @@ class FlowTableCellBox extends MultiChildRenderObjectWidget {
         foreground: foreground,
         textDirection: textDirection,
         textAlign: textAlign,
+        collapsedBorderInsets: collapsedBorderInsets,
       );
   @override
   void updateRenderObject(
@@ -538,6 +601,7 @@ class FlowTableCellBox extends MultiChildRenderObjectWidget {
     foreground: foreground,
     textDirection: textDirection,
     textAlign: textAlign,
+    collapsedBorderInsets: collapsedBorderInsets,
   );
 }
 
@@ -552,6 +616,7 @@ class RenderFlowTableCell extends RenderBox
     required this._foreground,
     required this._textDirection,
     required this._textAlign,
+    this._collapsedBorderInsets,
   });
   FlowTableCellStyle _style;
   double _fontSize;
@@ -559,6 +624,9 @@ class RenderFlowTableCell extends RenderBox
   Color _foreground;
   TextDirection _textDirection;
   TextAlign _textAlign;
+  EdgeInsets? _collapsedBorderInsets;
+  bool get _hideEmpty =>
+      _collapsedBorderInsets == null && _style.hideEmptyDecoration;
   Rect _paintBounds = Rect.zero;
   Rect _contentRect = Rect.zero;
   Rect _scrollBounds = Rect.zero;
@@ -579,13 +647,15 @@ class RenderFlowTableCell extends RenderBox
     required Color foreground,
     required TextDirection textDirection,
     required TextAlign textAlign,
+    EdgeInsets? collapsedBorderInsets,
   }) {
     if (_style == style &&
         _fontSize == fontSize &&
         _rootRightToLeft == rootRightToLeft &&
         _foreground == foreground &&
         _textDirection == textDirection &&
-        _textAlign == textAlign) {
+        _textAlign == textAlign &&
+        _collapsedBorderInsets == collapsedBorderInsets) {
       return;
     }
     _style = style;
@@ -594,6 +664,7 @@ class RenderFlowTableCell extends RenderBox
     _foreground = foreground;
     _textDirection = textDirection;
     _textAlign = textAlign;
+    _collapsedBorderInsets = collapsedBorderInsets;
     markNeedsLayout();
   }
 
@@ -652,7 +723,9 @@ class RenderFlowTableCell extends RenderBox
       : 0;
   EdgeInsets _insets(double reference) {
     final metrics = _metrics(reference);
-    return metrics.padding + metrics.border.dimensions.resolve(_textDirection);
+    return metrics.padding +
+        (_collapsedBorderInsets ??
+            metrics.border.dimensions.resolve(_textDirection));
   }
 
   BoxConstraints _bodyConstraints(
@@ -767,7 +840,9 @@ class RenderFlowTableCell extends RenderBox
   void performLayout() {
     final metrics = _metrics(_reference(constraints));
     final insets =
-        metrics.padding + metrics.border.dimensions.resolve(_textDirection);
+        metrics.padding +
+        (_collapsedBorderInsets ??
+            metrics.border.dimensions.resolve(_textDirection));
     final body = firstChild!;
     body.layout(_bodyConstraints(constraints, insets), parentUsesSize: true);
     size = constraints.constrain(
@@ -789,7 +864,9 @@ class RenderFlowTableCell extends RenderBox
     );
     final background = childAfter(body);
     if (background != null) {
-      final border = metrics.border.dimensions.resolve(_textDirection);
+      final border =
+          _collapsedBorderInsets ??
+          metrics.border.dimensions.resolve(_textDirection);
       background.layout(
         BoxConstraints.tight(
           Size(
@@ -805,7 +882,9 @@ class RenderFlowTableCell extends RenderBox
       );
     }
     _backgroundColor = metrics.background;
-    final decoration = BoxDecoration(border: metrics.border);
+    final decoration = BoxDecoration(
+      border: _collapsedBorderInsets == null ? metrics.border : null,
+    );
     if (_borderDecoration != decoration) {
       _borderPainter?.dispose();
       _borderDecoration = decoration;
@@ -817,7 +896,7 @@ class RenderFlowTableCell extends RenderBox
   Rect get paintBounds => _paintBounds;
   @override
   void paint(PaintingContext context, Offset offset) {
-    if (_style.hideEmptyDecoration) return;
+    if (_hideEmpty) return;
     if (_backgroundColor != null) {
       context.canvas.drawRect(
         offset & size,
@@ -845,7 +924,7 @@ class RenderFlowTableCell extends RenderBox
 
   @override
   bool hitTestChildren(BoxHitTestResult result, {required Offset position}) {
-    if (_style.hideEmptyDecoration) return false;
+    if (_hideEmpty) return false;
     final body = firstChild!;
     return result.addWithPaintOffset(
       offset: (body.parentData! as _TableParentData).offset,

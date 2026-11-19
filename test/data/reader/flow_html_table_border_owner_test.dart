@@ -1,4 +1,7 @@
+import 'dart:typed_data';
+
 import 'package:fbooks/application/reader/flow_text_index.dart';
+import 'package:fbooks/application/reader/flow_collapsed_table_layout.dart';
 import 'package:fbooks/data/reader/flow_html_content.dart';
 import 'package:fbooks/domain/reading/flow_box_decoration.dart';
 import 'package:fbooks/domain/reading/flow_document.dart';
@@ -8,6 +11,63 @@ FlowTable table(FlowHtmlContent content) =>
     content.blocks.singleWhere((b) => b.table != null).table!;
 
 void main() {
+  test('table backgrounds stay on the actual table and its wrapper keeps table identity', () {
+    final full = parseFlowHtml(
+      '<div style="border:5px solid purple"><table style="border-collapse:collapse;padding:40px;background:#112233 url(bg.png)"><caption>Caption</caption><tr><td>A</td></tr></table></div>',
+      preserveBlockStyles: true,
+      resolveImage: (_) => Uint8List.fromList([1, 2, 3]),
+    );
+    final outer = full.blocks.single;
+    expect(outer.boxKind, isNull);
+    final wrapper = outer.children.single;
+    expect(wrapper.boxKind, FlowBlockKind.table);
+    final value = wrapper.children.singleWhere((b) => b.table != null).table!;
+    expect(value.background, isNotNull);
+    expect(value.background!.bytes, [1, 2, 3]);
+    expect(value.decoration!.leftToRight.backgroundColor!.argb, 0xff112233);
+    expect(
+      wrapper.background,
+      isNotNull,
+    ); // retained for unsupported-layout fallback.
+    expect(
+      buildFlowCollapsedTableLayout(
+        value,
+        fontSize: 18,
+        rootRightToLeft: false,
+      ),
+      isNotNull,
+    );
+  });
+  test('collapsed mode is gated by grid and font validation without changing wrapper styles', () {
+    final parsed = parseFlowHtml(
+      '<table style="border-collapse:collapse;border:4px solid red;padding:8px"><tr><td>A</td><td rowspan="2">B</td></tr><tr><td colspan="2">C</td></tr></table>',
+      preserveBlockStyles: true,
+    );
+    final wrapper = parsed.blocks.single;
+    final value = wrapper.children.single.table!;
+    expect(
+      buildFlowCollapsedTableLayout(
+        value,
+        fontSize: 18,
+        rootRightToLeft: false,
+      ),
+      isNull,
+    );
+    expect(wrapper.decoration!.leftToRight.top.visible, isTrue);
+    expect(wrapper.padding, isNotNull);
+    final valid = parseFlowHtml(
+      '<table style="border-collapse:collapse"><tr><td>A</td></tr></table>',
+      preserveBlockStyles: true,
+    );
+    expect(
+      buildFlowCollapsedTableLayout(
+        table(valid),
+        fontSize: double.nan,
+        rootRightToLeft: false,
+      ),
+      isNull,
+    );
+  });
   const source = '''<table dir="rtl" style="border-collapse:collapse;border-inline-start:5px hidden red">
     <caption id="caption">Title</caption>
     <colgroup id="columns" span="9999999" style="border-inline-end:3px dotted blue">

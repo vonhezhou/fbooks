@@ -36,7 +36,8 @@ const _stylePriority = {
   FlowBoxBorderStyle.hidden: 9,
 };
 
-int _compare(
+/// 正值表示左候选更强，零保留调用方的几何平局顺序。
+int compareFlowCollapsedBorders(
   FlowCollapsedBorderCandidate candidate,
   FlowCollapsedBorderCandidate current,
 ) {
@@ -62,7 +63,9 @@ FlowCollapsedBorderCandidate? resolveFlowCollapsedBorder(
 ) {
   FlowCollapsedBorderCandidate? winner;
   for (final candidate in candidates) {
-    if (winner == null || _compare(candidate, winner) > 0) winner = candidate;
+    if (winner == null || compareFlowCollapsedBorders(candidate, winner) > 0) {
+      winner = candidate;
+    }
   }
   return winner;
 }

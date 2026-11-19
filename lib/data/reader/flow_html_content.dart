@@ -280,6 +280,7 @@ FlowBlockKind? _semanticBoxKind(String? tag) => switch (tag) {
   'blockquote' => FlowBlockKind.quote,
   'pre' => FlowBlockKind.preformatted,
   'li' => FlowBlockKind.listItem,
+  'table' => FlowBlockKind.table,
   _ => null,
 };
 
@@ -1129,6 +1130,7 @@ class _FlowHtmlParser {
         FlowBlock.table(
           FlowTable(
             collapsedBorders: _tableBorderModels[table] ?? false,
+            background: _backgrounds[table]?.toFlowBackground(),
             decoration: _decorations[table],
             declaredColumns: declaredColumns,
             columnLayout: List.unmodifiable(columnLayout),

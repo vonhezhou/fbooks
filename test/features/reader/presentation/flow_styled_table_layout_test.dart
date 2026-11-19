@@ -45,10 +45,19 @@ void main() {
   testWidgets('overlap and column overflow retain readable dense cells', (
     tester,
   ) async {
-    for (final source in [
-      '<table><tr><td>A</td><td rowspan="2">B</td></tr><tr><td colspan="2">C</td></tr></table>',
-      '<table><tr><td colspan="1000">A</td><td colspan="1000">B</td><td colspan="1000">C</td><td colspan="1000">D</td><td colspan="97">E</td></tr></table>',
-    ]) {
+    for (final source
+        in [
+          '<table><tr><td>A</td><td rowspan="2">B</td></tr><tr><td colspan="2">C</td></tr></table>',
+          '<table><tr><td colspan="1000">A</td><td colspan="1000">B</td><td colspan="1000">C</td><td colspan="1000">D</td><td colspan="97">E</td></tr></table>',
+        ].expand(
+          (source) => [
+            source,
+            source.replaceFirst(
+              '<table>',
+              '<table style="border-collapse:collapse;border:4px solid red;padding:8px">',
+            ),
+          ],
+        )) {
       final parsed = parseFlowHtml(source, preserveBlockStyles: true);
       await tester.pumpWidget(
         MaterialApp(
@@ -80,6 +89,7 @@ void main() {
         find.byType(FlowTableLayout),
       );
       expect(widget.grid, isNull);
+      expect(widget.collapsedLayout, isNull);
       for (final word in ['A', 'B', 'C']) {
         expect(
           tester

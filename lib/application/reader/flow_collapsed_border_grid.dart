@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:fbooks/application/reader/flow_collapsed_border.dart';
 import 'package:fbooks/application/reader/flow_table_grid.dart';
 import 'package:fbooks/domain/reading/flow_box_decoration.dart';
@@ -12,12 +14,15 @@ class FlowTableBorderSegment {
     required this.start,
     required this.end,
     required this.winner,
+    this.winnerRow = 0,
+    this.winnerColumn = 0,
   });
   final FlowTableBorderAxis axis;
   final int line;
   final int start;
   final int end;
   final FlowCollapsedBorderCandidate winner;
+  final int winnerRow, winnerColumn;
 }
 
 class FlowCollapsedBorderGrid {
@@ -74,7 +79,6 @@ FlowCollapsedBorderGrid? buildFlowCollapsedBorderGrid(
       grid.columns < 1 ||
       grid.columns > 4096 ||
       table.declaredColumns < 0 ||
-      table.declaredColumns > grid.columns ||
       table.rowLayout.length != grid.rows ||
       !fontSize.isFinite ||
       fontSize <= 0 ||
@@ -147,22 +151,32 @@ class _Builder {
       );
     }
     for (final track in table.columnLayout) {
+      _tick();
+      if (track.start < 0 || track.span < 1) {
+        throw const _UnsupportedBorderGrid();
+      }
+      if (track.start >= grid.columns) continue;
       _box(
         FlowCollapsedBorderOrigin.column,
         0,
         grid.rows,
         track.start,
-        track.start + track.span,
+        math.min(track.start + track.span, grid.columns),
         track.decoration,
       );
     }
     for (final track in table.columnGroups) {
+      _tick();
+      if (track.start < 0 || track.span < 1) {
+        throw const _UnsupportedBorderGrid();
+      }
+      if (track.start >= grid.columns) continue;
       _box(
         FlowCollapsedBorderOrigin.columnGroup,
         0,
         grid.rows,
         track.start,
-        track.start + track.span,
+        math.min(track.start + track.span, grid.columns),
         track.decoration,
       );
     }
@@ -340,6 +354,9 @@ class _Builder {
         final winner = resolveFlowCollapsedBorder(
           candidates.map((c) => c.candidate),
         )!;
+        final owner = candidates.firstWhere(
+          (c) => identical(c.candidate, winner),
+        );
         final end = points[index + 1];
         if (segments.isNotEmpty) {
           final last = segments.last;
@@ -353,6 +370,8 @@ class _Builder {
               start: last.start,
               end: end,
               winner: winner,
+              winnerRow: owner.row,
+              winnerColumn: owner.column,
             );
             continue;
           }
@@ -365,6 +384,8 @@ class _Builder {
             start: point,
             end: end,
             winner: winner,
+            winnerRow: owner.row,
+            winnerColumn: owner.column,
           ),
         );
       }

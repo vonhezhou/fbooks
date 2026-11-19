@@ -505,6 +505,7 @@ class FlowTable {
     this.columnLayout = const [],
     this.columnGroups = const [],
     this.rowGroups = const [],
+    this.background,
   });
 
   final List<List<String>> rows;
@@ -521,6 +522,7 @@ class FlowTable {
   final List<FlowTableTrackLayout> columnLayout;
   final List<FlowTableTrackLayout> columnGroups;
   final List<FlowTableTrackLayout> rowGroups;
+  final FlowBackgroundImage? background;
 
   String get text => rows.map((row) => row.join('\t')).join('\n');
 }

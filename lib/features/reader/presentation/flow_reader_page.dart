@@ -10,6 +10,9 @@ import 'package:fbooks/features/reader/presentation/flow_text_decoration.dart';
 import 'package:fbooks/features/reader/presentation/flow_paragraph_selection.dart';
 import 'package:fbooks/features/reader/presentation/flow_table_layout.dart';
 import 'package:fbooks/application/reader/flow_table_grid.dart';
+import 'package:fbooks/application/reader/flow_collapsed_table_layout.dart';
+import 'package:fbooks/application/reader/flow_collapsed_border_metrics.dart';
+import 'package:fbooks/features/reader/presentation/flow_collapsed_table_box.dart';
 import 'package:fbooks/features/reader/presentation/flow_table_selection.dart';
 import 'package:fbooks/domain/reading/flow_reading_direction.dart';
 import 'package:fbooks/domain/reading/flow_text_decoration_line.dart';
@@ -2173,7 +2176,10 @@ List<Widget> _flowBlockWidgetsWithoutMargins(
       FlowBlockKind.divider => const Divider(),
       FlowBlockKind.group => LayoutBuilder(
         builder: (context, constraints) {
-          final box = block.padding?.resolve(preferences.rightToLeft);
+          final collapsed = collapsedFlowTableBox(block, preferences);
+          final box = collapsed == null
+              ? block.padding?.resolve(preferences.rightToLeft)
+              : null;
           double resolve(FlowLength? length) =>
               length?.resolve(
                 fontSize: preferences.fontSize,
@@ -2187,7 +2193,9 @@ List<Widget> _flowBlockWidgetsWithoutMargins(
             resolve(box?.right),
             resolve(box?.bottom),
           );
-          final decoration = block.decoration?.resolve(preferences.rightToLeft);
+          final decoration = collapsed == null
+              ? block.decoration?.resolve(preferences.rightToLeft)
+              : null;
           Color color(FlowBoxColor value) => value.argb == null
               ? _foregroundColor(preferences.appearance)
               : Color(value.argb!);
@@ -2215,7 +2223,7 @@ List<Widget> _flowBlockWidgetsWithoutMargins(
             ),
             child: Stack(
               children: [
-                if (block.background != null)
+                if (block.background != null && collapsed == null)
                   Positioned.fill(
                     child: ReaderBackgroundImage(background: block.background!),
                   ),
@@ -2515,7 +2523,13 @@ class _InlineEpubTable extends StatelessWidget {
   final TextReadingPreferences preferences;
   final _FlowLinkRecognizer linkRecognizerFor;
 
-  Widget _styledCell(BuildContext context, int row, int column, bool tableRtl) {
+  Widget _styledCell(
+    BuildContext context,
+    int row,
+    int column,
+    bool tableRtl, [
+    FlowTableBorderInsets? collapsedInsets,
+  ]) {
     final style =
         row < table.cellStyles.length && column < table.cellStyles[row].length
         ? table.cellStyles[row][column]
@@ -2556,6 +2570,18 @@ class _InlineEpubTable extends StatelessWidget {
             textDirection: direction,
           );
     return FlowTableCellBox(
+      collapsedBorderInsets: collapsedInsets == null
+          ? null
+          : EdgeInsets.fromLTRB(
+              tableRtl
+                  ? collapsedInsets.inlineEnd
+                  : collapsedInsets.inlineStart,
+              collapsedInsets.top,
+              tableRtl
+                  ? collapsedInsets.inlineStart
+                  : collapsedInsets.inlineEnd,
+              collapsedInsets.bottom,
+            ),
       style: style,
       fontSize: preferences.fontSize,
       rootRightToLeft: preferences.rightToLeft,
@@ -2571,49 +2597,86 @@ class _InlineEpubTable extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final foreground = DefaultTextStyle.of(context).style.color;
+    final collapsed = buildFlowCollapsedTableLayout(
+      table,
+      fontSize: preferences.fontSize,
+      rootRightToLeft: preferences.rightToLeft,
+    );
     final columnCount = table.rows.fold<int>(
       0,
       (count, row) => count > row.length ? count : row.length,
     );
-    if (table.cellStyles.isNotEmpty) {
+    if (table.cellStyles.isNotEmpty || collapsed != null) {
       if (columnCount == 0) return const SizedBox.shrink();
       final rtl = table.rightToLeft ?? preferences.rightToLeft;
       final direction = rtl ? TextDirection.rtl : TextDirection.ltr;
-      final grid = buildFlowTableGrid(table);
+      final grid = collapsed?.grid ?? buildFlowTableGrid(table);
+      Widget content = FlowTableSelection(
+        child: FlowTableLayout(
+          collapsedLayout: collapsed,
+          foreground: _foregroundColor(preferences.appearance),
+          columns: grid?.columns ?? columnCount,
+          grid: grid,
+          textDirection: direction,
+          horizontalSpacing:
+              table.spacing?.horizontal.resolve(
+                fontSize: preferences.fontSize,
+                rootFontSize: preferences.fontSize,
+                containingWidth: 0,
+              ) ??
+              0,
+          verticalSpacing:
+              table.spacing?.vertical.resolve(
+                fontSize: preferences.fontSize,
+                rootFontSize: preferences.fontSize,
+                containingWidth: 0,
+              ) ??
+              0,
+          children: [
+            if (grid != null)
+              for (final (index, cell) in grid.cells.indexed)
+                _styledCell(
+                  context,
+                  cell.sourceRow,
+                  cell.sourceColumn,
+                  rtl,
+                  collapsed?.metrics.cells[index],
+                )
+            else
+              for (var row = 0; row < table.rows.length; row++)
+                for (var column = 0; column < columnCount; column++)
+                  _styledCell(context, row, column, rtl),
+          ],
+        ),
+      );
+      if (collapsed != null) {
+        final color = table.decoration
+            ?.resolve(preferences.rightToLeft)
+            .backgroundColor;
+        content = DecoratedBox(
+          decoration: BoxDecoration(
+            color: color == null
+                ? null
+                : color.argb == null
+                ? _foregroundColor(preferences.appearance)
+                : Color(color.argb!),
+          ),
+          child: Stack(
+            children: [
+              if (table.background != null)
+                Positioned.fill(
+                  child: ReaderBackgroundImage(background: table.background!),
+                ),
+              content,
+            ],
+          ),
+        );
+      }
       return Directionality(
         textDirection: direction,
         child: SingleChildScrollView(
           scrollDirection: Axis.horizontal,
-          child: FlowTableSelection(
-            child: FlowTableLayout(
-              columns: grid?.columns ?? columnCount,
-              grid: grid,
-              textDirection: direction,
-              horizontalSpacing:
-                  table.spacing?.horizontal.resolve(
-                    fontSize: preferences.fontSize,
-                    rootFontSize: preferences.fontSize,
-                    containingWidth: 0,
-                  ) ??
-                  0,
-              verticalSpacing:
-                  table.spacing?.vertical.resolve(
-                    fontSize: preferences.fontSize,
-                    rootFontSize: preferences.fontSize,
-                    containingWidth: 0,
-                  ) ??
-                  0,
-              children: [
-                if (grid != null)
-                  for (final cell in grid.cells)
-                    _styledCell(context, cell.sourceRow, cell.sourceColumn, rtl)
-                else
-                  for (var row = 0; row < table.rows.length; row++)
-                    for (var column = 0; column < columnCount; column++)
-                      _styledCell(context, row, column, rtl),
-              ],
-            ),
-          ),
+          child: content,
         ),
       );
     }

@@ -240,7 +240,7 @@ void main() {
       );
       final body = utf8.encode(
         '<html><head><style>th {padding-block:3px;padding-inline:2em 4%;border-inline:2px solid #1234;background:rgba(2,4,6,.5) url(images/pic.gif) right bottom/contain no-repeat}</style></head>'
-        '<body><h1>Body</h1><table dir="rtl" style="border-spacing:1em 3pt;border-collapse:collapse"><colgroup style="border-top:1px dotted red"><col span="2" style="border-bottom:3px double blue"></colgroup><tbody style="border-bottom:2px dashed green"><tr style="text-align:right"><th colspan="2" rowspan="0">Alpha</th><td id="beta" dir="ltr" style="padding:0;border:none;text-align:unset">Beta</td><td style="empty-cells:hide;padding:4px;border:2px hidden red"></td></tr></tbody></table></body></html>',
+        '<body><h1>Body</h1><table dir="rtl" style="border-spacing:1em 3pt;border-collapse:collapse;background:#112233 url(images/pic.gif) center/cover"><colgroup style="border-top:1px dotted red"><col span="2" style="border-bottom:3px double blue"></colgroup><tbody style="border-bottom:2px dashed green"><tr style="text-align:right"><th colspan="2" rowspan="0">Alpha</th><td id="beta" dir="ltr" style="padding:0;border:none;text-align:unset">Beta</td><td style="empty-cells:hide;padding:4px;border:2px hidden red"></td></tr></tbody></table></body></html>',
       );
       archive.addFile(ArchiveFile('OPS/body.xhtml', body.length, body));
       final file = File('${directory.path}/table.epub');
@@ -256,7 +256,11 @@ void main() {
         chapter.transitionalHtml!,
         preserveBlockStyles: true,
       );
-      final table = projection.blocks.single.table!;
+      final wrapper = projection.blocks.single;
+      expect(wrapper.boxKind, FlowBlockKind.table);
+      final table = wrapper.children.single.table!;
+      expect(table.background!.bytes, isNotEmpty);
+      expect(table.decoration!.leftToRight.backgroundColor!.argb, 0xff112233);
       final first = table.cellStyles.single.first;
       final second = table.cellStyles.single[1];
       expect(table.rows.single, ['Alpha', 'Beta', '']);

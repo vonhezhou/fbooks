@@ -22,8 +22,7 @@ class FlowTextSelection extends StatefulWidget {
 }
 
 class _FlowTextSelectionState extends State<FlowTextSelection> {
-  final _selection = SelectionListenerNotifier();
-  String _selectedText = '';
+  final _selection = StaticSelectionContainerDelegate();
   int? _modifierPointer;
 
   @override
@@ -35,21 +34,21 @@ class _FlowTextSelectionState extends State<FlowTextSelection> {
   @override
   Widget build(BuildContext context) => SelectionArea(
     onSelectionChanged: (content) {
-      _selectedText = content?.plainText ?? '';
-      if (_selectedText.isNotEmpty) ReaderTapRegion.consumeTap(context);
+      if (content?.plainText.isNotEmpty == true) {
+        ReaderTapRegion.consumeTap(context);
+      }
     },
     contextMenuBuilder: (context, state) {
       final l10n = AppLocalizations.of(context);
       void annotate(bool withNote) {
-        final selection = _selection.registered
-            ? _selection.selection.range
-            : null;
+        // 嵌套容器可能在回调之后重放端点，文本与范围都在动作发生时读取。
+        final selection = _selection.getSelection();
         final range = selection == null
             ? null
             : widget.resolveRange(
                 selection.startOffset,
                 selection.endOffset,
-                _selectedText,
+                _selection.getSelectedContent()?.plainText ?? '',
               );
         state.hideToolbar();
         if (range == null) {
@@ -79,8 +78,8 @@ class _FlowTextSelectionState extends State<FlowTextSelection> {
         ],
       );
     },
-    child: SelectionListener(
-      selectionNotifier: _selection,
+    child: SelectionContainer(
+      delegate: _selection,
       child: Listener(
         onPointerDown: (event) {
           if (HardwareKeyboard.instance.isAltPressed) {

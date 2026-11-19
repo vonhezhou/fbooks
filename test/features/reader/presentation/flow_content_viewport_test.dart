@@ -73,10 +73,10 @@ void main() {
         await drag.up();
         await tester.pumpAndSettle();
         expect(pagination!.pageIndex, 1);
-        final listener = tester.widget<SelectionListener>(
-          find.byType(SelectionListener),
+        final listener = tester.widget<SelectionContainer>(
+          find.byType(SelectionContainer).first,
         );
-        expect(listener.selectionNotifier.selection.range, isNull);
+        expect(listener.delegate!.getSelection(), isNull);
         expect(find.text('Copy'), findsNothing);
       });
     }
@@ -142,10 +142,10 @@ void main() {
         }
         await tester.pumpAndSettle();
         expect(pagination!.pageIndex, 0);
-        final listener = tester.widget<SelectionListener>(
-          find.byType(SelectionListener),
+        final listener = tester.widget<SelectionContainer>(
+          find.byType(SelectionContainer).first,
         );
-        final range = listener.selectionNotifier.selection.range!;
+        final range = listener.delegate!.getSelection()!;
         expect(range.endOffset, greaterThan(range.startOffset));
         final area = tester.state<SelectionAreaState>(
           find.byType(SelectionArea),

@@ -375,7 +375,7 @@ void main() {
         resolve(
           table(columns: const [FlowTableTrackLayout(start: 1, span: 2)]),
         ),
-        isNull,
+        isNotNull,
       );
       expect(
         resolve(
@@ -384,7 +384,7 @@ void main() {
         isNull,
       );
       final source = table(declaredColumns: 3);
-      expect(resolve(source, grid: buildFlowTableGrid(source)), isNull);
+      expect(resolve(source, grid: buildFlowTableGrid(source))!.columns, 2);
     },
   );
   test('candidate budget stops expansion without rewriting source cells', () {

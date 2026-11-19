@@ -78,9 +78,9 @@ void main() {
         );
         await tester.pumpAndSettle();
         final listeners = tester
-            .widgetList<SelectionListener>(find.byType(SelectionListener))
-            .where((w) => w.selectionNotifier.registered)
-            .map((w) => '${w.selectionNotifier.selection.range}')
+            .widgetList<SelectionContainer>(find.byType(SelectionContainer))
+            .where((w) => w.delegate != null)
+            .map((w) => '${w.delegate!.getSelection()}')
             .toList();
         await tester.tap(find.text('Highlight'));
         await tester.pumpAndSettle();

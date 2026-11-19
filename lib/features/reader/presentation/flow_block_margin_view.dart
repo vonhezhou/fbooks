@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:fbooks/application/reader/flow_margin_collapse.dart';
 import 'package:fbooks/domain/reading/flow_box_decoration.dart';
+import 'package:fbooks/features/reader/presentation/flow_collapsed_table_box.dart';
 import 'package:fbooks/domain/reading/flow_box_insets.dart';
 import 'package:fbooks/domain/reading/flow_document.dart';
 import 'package:fbooks/domain/reading/text_reading_preferences.dart';
@@ -90,14 +91,19 @@ class FlowBlockMarginView extends StatelessWidget {
         final left = resolve(margin?.left, width);
         final right = resolve(margin?.right, width);
         final boxWidth = math.max(0.0, width - left - right);
-        final padding = block.padding?.resolve(preferences.rightToLeft);
+        final collapsed = collapsedFlowTableBox(block, preferences);
+        final padding = collapsed == null
+            ? block.padding?.resolve(preferences.rightToLeft)
+            : null;
         final insets = EdgeInsets.fromLTRB(
           resolve(padding?.left, width),
           resolve(padding?.top, width),
           resolve(padding?.right, width),
           resolve(padding?.bottom, width),
         );
-        final decoration = block.decoration?.resolve(preferences.rightToLeft);
+        final decoration = collapsed == null
+            ? block.decoration?.resolve(preferences.rightToLeft)
+            : null;
         BorderSide side(FlowBoxBorderSide? side) {
           final thickness = side == null || !side.visible
               ? 0.0
@@ -125,6 +131,7 @@ class FlowBlockMarginView extends StatelessWidget {
             left: left,
             right: right,
             padding: insets,
+            collapsedTable: collapsed != null,
             decoration: BoxDecoration(
               color: decoration?.backgroundColor == null
                   ? null
@@ -187,7 +194,7 @@ class FlowBlockMarginView extends StatelessWidget {
           includePaintOverflow: block == null,
           padding: box.padding,
           decoration: box.decoration,
-          background: block?.background == null
+          background: block?.background == null || box.collapsedTable
               ? null
               : ReaderBackgroundImage(background: block!.background!),
           children: [
@@ -215,6 +222,7 @@ class _Box {
     this.right = 0,
     this.padding = EdgeInsets.zero,
     this.decoration,
+    this.collapsedTable = false,
     this.removeQuoteIndent = false,
     this.removeListIndent = false,
     this.markerGutterCredit = 0,
@@ -225,6 +233,7 @@ class _Box {
   final double right;
   final EdgeInsets padding;
   final BoxDecoration? decoration;
+  final bool collapsedTable;
   final bool removeQuoteIndent;
   final bool removeListIndent;
   final double markerGutterCredit;

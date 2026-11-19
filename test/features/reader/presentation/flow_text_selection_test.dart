@@ -47,10 +47,10 @@ void main() {
     await tester.pump(kDoubleTapTimeout);
     await tester.pumpAndSettle();
     expect(turns, 1);
-    final listener = tester.widget<SelectionListener>(
-      find.byType(SelectionListener),
+    final listener = tester.widget<SelectionContainer>(
+      find.byType(SelectionContainer).first,
     );
-    final range = listener.selectionNotifier.selection.range;
+    final range = listener.delegate!.getSelection();
     expect(range?.startOffset, range?.endOffset);
   });
 
