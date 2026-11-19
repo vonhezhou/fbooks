@@ -57,9 +57,40 @@ Map<dom.Element, FlowCssBackground> resolveFlowCssBackgrounds(
   );
   // 同一张背景在多个段落使用时共用解码输入，不复制大段 data URI 或字节。
   final images = <String, Uint8List?>{};
+  final computed = <dom.Element, Map<String, String>>{};
+  String computedValue(dom.Element element, String property) {
+    final path = <dom.Element>[];
+    dom.Element? cursor = element;
+    var value = flowCssBackgroundInitialValues[property]!;
+    while (cursor != null) {
+      if (computed[cursor]?[property] case final cached?) {
+        value = cached;
+        break;
+      }
+      path.add(cursor);
+      final declaration = styles[cursor]?[property];
+      final keyword = declaration?.trim().toLowerCase();
+      if (keyword == 'inherit') {
+        cursor = cursor.parent;
+      } else {
+        if (declaration != null && keyword != 'initial' && keyword != 'unset') {
+          value = declaration;
+        }
+        break;
+      }
+    }
+    for (final ancestor in path) {
+      (computed[ancestor] ??= {})[property] = value;
+    }
+    return value;
+  }
+
   final result = <dom.Element, FlowCssBackground>{};
   for (final entry in styles.entries) {
-    final values = entry.value;
+    final values = {
+      for (final property in _properties)
+        property: computedValue(entry.key, property),
+    };
     final image = values['background-image'];
     if (image == null) continue;
     final match = _url.firstMatch(image);
@@ -98,16 +129,14 @@ Map<dom.Element, FlowCssBackground> resolveFlowCssBackgrounds(
 
 Map<String, String> _expand(String property, String value) {
   if (property != 'background') return {property: value};
+  final keyword = value.trim().toLowerCase();
+  if (flowCssBackgroundGlobalKeywords.contains(keyword)) {
+    return keyword == 'inherit'
+        ? {for (final property in _properties) property: 'inherit'}
+        : flowCssBackgroundInitialValues;
+  }
   // 简写必须重置所有长写，包含 none 与暂不支持的语法，避免旧图片意外残留。
-  final result = {
-    'background-image': 'none',
-    'background-size': 'auto',
-    'background-repeat': 'repeat',
-    'background-position': '0% 0%',
-    'background-attachment': 'scroll',
-    'background-origin': 'padding-box',
-    'background-clip': 'border-box',
-  };
+  final result = flowCssBackgroundInitialValues;
   final matches = _url.allMatches(value).toList();
   if (matches.length != 1) return result;
   final match = matches.single;

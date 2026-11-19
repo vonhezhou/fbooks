@@ -17,36 +17,36 @@ void main() {
         (
           'background-size',
           ['auto', 'auto auto', 'cover', 'CONTAIN'],
-          ['100px', '50% 20%', 'cover contain', 'inherit'],
+          ['100px', '50% 20%', 'cover contain', 'revert'],
         ),
         (
           'background-repeat',
           ['repeat', 'repeat-x', 'repeat-y', 'NO-REPEAT'],
-          ['round', 'space', 'repeat no-repeat', 'inherit'],
+          ['round', 'space', 'repeat no-repeat', 'revert'],
         ),
         (
           'background-position',
           ['top', 'right bottom', 'bottom left', '25% 75%', '-10% 120%', '0 0'],
-          ['right 10px bottom 20px', '1px', 'center center center', 'inherit'],
+          ['right 10px bottom 20px', '1px', 'center center center', 'revert'],
         ),
         (
           'background-attachment',
           ['scroll', 'SCROLL'],
-          ['fixed', 'local', 'scroll fixed', 'inherit'],
+          ['fixed', 'local', 'scroll fixed', 'revert'],
         ),
         (
           'background-origin',
           ['padding-box', 'PADDING-BOX'],
-          ['content-box', 'border-box', 'inherit'],
+          ['content-box', 'border-box', 'revert'],
         ),
         (
           'background-clip',
           ['border-box', 'padding-box', 'BORDER-BOX'],
-          ['text', 'content-box', 'inherit'],
+          ['text', 'content-box', 'revert'],
         ),
       ]) {
     test('$property query and actual geometry use one controlled rule', () {
-      for (final value in valid) {
+      for (final value in [...valid, 'inherit', 'initial', 'unset']) {
         expect(applies('($property:$value)'), isTrue, reason: value);
         final document = html.parse(
           '<p style="background-image:url(image.png);$property:$value">Text</p>',

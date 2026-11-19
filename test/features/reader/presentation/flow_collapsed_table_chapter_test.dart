@@ -127,15 +127,19 @@ void main() {
           addTearDown(tester.view.resetDevicePixelRatio);
           final background = dark ? '#27313b' : '#ffffff';
           final html =
-              '''<div style="margin:3px;padding:7px;border:5px solid purple">
-          <table style="margin:5px;padding:40px;border-collapse:collapse;border:6px double #556677;background:$background">
+              '''<div style="margin:3px;padding:7px;border:5px solid purple;background:$background url(bg.png) right bottom/contain no-repeat">
+          <table style="margin:5px;padding:40px;border-collapse:collapse;border:6px double #556677;background:inherit">
           <caption>Caption</caption>
           <tr><td rowspan="2" style="padding:8px;border-inline-end:1px solid red">Alpha</td>
           <td style="padding:8px;border-inline-start:8px dashed blue;border-bottom:6px dotted red">Beta</td></tr>
           <tr><td style="padding:8px;border-inline-start:4px dotted green;border-top:3px solid black">Gamma</td></tr>
           <tr><td colspan="2" style="padding:8px;border-top:2px solid #556677;background:yellow;empty-cells:hide"></td></tr>
           </table></div><p>Tail</p>''';
-          final parsed = parseFlowHtml(html, preserveBlockStyles: true);
+          final parsed = parseFlowHtml(
+            html,
+            preserveBlockStyles: true,
+            resolveImage: (_) => raster,
+          );
           final old = parseFlowHtml(html);
           final chapter = FlowChapter(
             index: 0,
@@ -191,6 +195,17 @@ void main() {
                 ),
               ),
             );
+            await tester.runAsync(() async {
+              for (final element
+                  in find.byType(ReaderBackgroundImage).evaluate()) {
+                final widget = element.widget as ReaderBackgroundImage;
+                await precacheImage(
+                  MemoryImage(widget.background.bytes),
+                  element,
+                  onError: (_, _) {},
+                );
+              }
+            });
             await tester.pumpAndSettle();
           }
 

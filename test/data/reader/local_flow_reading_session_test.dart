@@ -1,5 +1,6 @@
 import 'package:fbooks/data/reader/flow_html_content.dart';
 import 'package:fbooks/domain/reading/flow_document.dart';
+import 'package:fbooks/domain/reading/flow_background_image.dart';
 import 'package:fbooks/domain/reading/flow_text_decoration_line.dart';
 import 'package:fbooks/domain/reading/flow_box_insets.dart';
 import 'package:fbooks/domain/reading/flow_box_decoration.dart';
@@ -38,7 +39,7 @@ void main() {
           ? '''@supports (font-weight:700.0) and (text-decoration-line:underline) and (background-size:contain) {
         @media screen {
           @counter-style Named {system:cyclic;symbols:"yes";suffix:")";}
-          li{font-weight:bold;font-style:italic;text-decoration-line:underline;background:rgba(2,4,6,.5) url(images/pic.gif) center/contain;background-attachment:SCROLL;background-origin:PADDING-BOX;background-clip:BORDER-BOX}
+          li{font-weight:bold;font-style:italic;text-decoration-line:underline;background:inherit;background-color:rgba(2,4,6,.5);background-attachment:SCROLL;background-origin:PADDING-BOX;background-clip:BORDER-BOX}
         }
       }
       @supports (font-weight:450) {@counter-style Named{system:cyclic;symbols:"bad";}}
@@ -48,7 +49,7 @@ void main() {
         '''<html><head><style>
         @counter-style Named {system:cyclic;symbols:"base";suffix:")";}
         $conditional</style></head><body><h1>Body</h1><p>Alpha</p>
-        <ol style="list-style-type:Named"><li id="beta">Beta</li></ol><p>Omega</p></body></html>''',
+        <ol style="list-style-type:Named;background:url(images/pic.gif) center/contain"><li id="beta">Beta</li></ol><p>Omega</p></body></html>''',
       );
       archive.addFile(ArchiveFile('OPS/body.xhtml', body.length, body));
       final file = File('${directory.path}/supports-$active.epub');
@@ -86,6 +87,12 @@ void main() {
         expect(item.inlines.single.decorationLines, {
           FlowTextDecorationLine.underline,
         });
+        final decoratedItem = descend(projection.blocks).singleWhere(
+          (block) =>
+              block.boxKind == FlowBlockKind.listItem &&
+              block.background != null,
+        );
+        expect(decoratedItem.background!.fit, FlowBackgroundFit.contain);
         expect(
           descend(projection.blocks).any((b) => b.background != null),
           isTrue,

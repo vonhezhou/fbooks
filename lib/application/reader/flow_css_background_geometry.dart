@@ -7,8 +7,23 @@ const flowCssBackgroundGeometryProperties = {
   'background-clip',
 };
 
+const flowCssBackgroundInitialValues = {
+  'background-image': 'none',
+  'background-size': 'auto',
+  'background-repeat': 'repeat',
+  'background-position': '0% 0%',
+  'background-attachment': 'scroll',
+  'background-origin': 'padding-box',
+  'background-clip': 'border-box',
+};
+const flowCssBackgroundGlobalKeywords = {'inherit', 'initial', 'unset'};
+
 bool flowCssBackgroundGeometrySupport(String property, String source) {
   final value = source.trim().toLowerCase();
+  if (flowCssBackgroundGeometryProperties.contains(property) &&
+      flowCssBackgroundGlobalKeywords.contains(value)) {
+    return true;
+  }
   return switch (property) {
     'background-size' => const {
       'auto',
