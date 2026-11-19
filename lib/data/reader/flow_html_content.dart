@@ -86,6 +86,32 @@ const _cssProperties = {
   'white-space',
   'writing-mode',
 };
+const _listImageProperties = {'list-style-image', 'list-style-position'};
+final _listImageUrl = RegExp(
+  r'''url\(\s*(?:"([^"]*)"|'([^']*)'|([^)]*))\s*\)''',
+  caseSensitive: false,
+);
+
+Map<String, String> _expandListImages(String property, String value) {
+  if (property != 'list-style') return {property: value};
+  if (const {'inherit', 'unset'}.contains(value.trim().toLowerCase())) {
+    return {for (final property in _listImageProperties) property: 'inherit'};
+  }
+  // 简写重置旧图片；只保留单个 url 和受支持的标记位置。
+  final matches = _listImageUrl.allMatches(value).toList();
+  return {
+    'list-style-image': matches.length == 1 ? matches.single.group(0)! : 'none',
+    'list-style-position':
+        RegExp(r'\binside\b', caseSensitive: false).hasMatch(
+          matches.length == 1
+              ? value.replaceRange(matches.single.start, matches.single.end, '')
+              : value,
+        )
+        ? 'inside'
+        : 'outside',
+  };
+}
+
 final _htmlWhitespace = RegExp(r'[\t\r\n\f ]+');
 
 class _TextContext {
@@ -104,8 +130,9 @@ class _TextContext {
 }
 
 class _Marker {
-  _Marker(this.text);
+  _Marker(this.text, this.image);
   final String text;
+  final FlowListMarkerImage? image;
   bool used = false;
 }
 
@@ -140,7 +167,17 @@ class _FlowHtmlParser {
   final _anchors = <String, List<int>>{};
   final _lists = <_ListContext>[];
   final _recorded = <dom.Element>{};
-  late final _styles = resolveFlowCss(document, properties: _cssProperties);
+  final _markerImages = <String, Uint8List?>{};
+  late final _styles = resolveFlowCss(
+    document,
+    properties: {
+      ..._cssProperties,
+      if (listMarkerMode == FlowListMarkerMode.decoration)
+        ..._listImageProperties,
+    },
+    expandDeclaration: _expandListImages,
+  );
+
   _TextPart? _part;
   int _offset = 0;
 
@@ -203,8 +240,9 @@ class _FlowHtmlParser {
               element.attributes['rel'] == 'footnote'))
         '_note': '1',
     };
-    for (final key in _cssProperties) {
-      if (properties[key] == 'inherit') {
+    for (final key in {..._cssProperties, ..._listImageProperties}) {
+      if (properties[key] == 'inherit' ||
+          _listImageProperties.contains(key) && properties[key] == 'unset') {
         properties.remove(key);
         if (parent[key] case final value?) {
           properties[key] = value;
@@ -285,7 +323,10 @@ class _FlowHtmlParser {
         final list = _lists.lastOrNull;
         final value =
             int.tryParse(node.attributes['value'] ?? '') ?? list?.next ?? 1;
-        marker = _Marker(list?.ordered == true ? '$value.' : '•');
+        marker = _Marker(
+          list?.ordered == true ? '$value.' : '•',
+          _markerImage(properties),
+        );
         if (list != null) list.next = value + list.step;
       }
       final heading = const {'h1', 'h2', 'h3', 'h4', 'h5', 'h6'}.contains(tag);
@@ -321,6 +362,38 @@ class _FlowHtmlParser {
     for (final child in node.nodes) {
       _visit(child, properties, context);
     }
+  }
+
+  FlowListMarkerImage? _markerImage(Map<String, String> properties) {
+    if (listMarkerMode != FlowListMarkerMode.decoration || !includeImages) {
+      return null;
+    }
+    final image = (properties['list-style-image'] ?? '').trim();
+    final match = _listImageUrl.firstMatch(image);
+    if (match == null || match.start != 0 || match.end != image.length) {
+      return null;
+    }
+    final reference = (match[1] ?? match[2] ?? match[3]!).trim();
+    final bytes = _markerImages.putIfAbsent(reference, () {
+      final inline = decodeFlowCssRaster(reference);
+      if (inline != null) return inline;
+      if (!_localReference(reference) ||
+          !RegExp(
+            r'\.(png|jpe?g|gif|webp|bmp)$',
+            caseSensitive: false,
+          ).hasMatch(Uri.parse(reference).path)) {
+        return null;
+      }
+      final resolved = resolveImage?.call(reference);
+      return resolved == null || resolved.isEmpty || looksLikeSvg(resolved)
+          ? null
+          : resolved;
+    });
+    if (bytes == null) return null;
+    return FlowListMarkerImage(
+      bytes: bytes,
+      inside: properties['list-style-position'] == 'inside',
+    );
   }
 
   void _ensure(_TextContext context) {
@@ -471,6 +544,7 @@ class _FlowHtmlParser {
         depth: part.context.depth,
         marker: part.marker,
         markerMode: listMarkerMode,
+        markerImage: part.marker == null ? null : part.context.marker?.image,
         alignment: switch (part.context.properties['text-align']) {
           'left' || 'start' => FlowBlockAlignment.start,
           'right' || 'end' => FlowBlockAlignment.end,

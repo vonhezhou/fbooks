@@ -1,7 +1,7 @@
-import 'dart:typed_data';
 import 'dart:ui' as ui;
 
 import 'package:fbooks/application/reader/flow_css.dart';
+import 'package:fbooks/features/reader/presentation/reader_list_image_marker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_html/flutter_html.dart';
 
@@ -53,10 +53,11 @@ class ReaderHtmlListImageExtension extends HtmlExtension {
       );
     } else {
       final em = source.fontSize?.value ?? 16;
-      final marker = _ListImageMarker(
+      final marker = ReaderListImageMarker(
         bytes: bytes,
         size: em,
-        fallback: source.marker,
+        fallback: source.marker?.content.replacementContent ?? '',
+        fallbackStyle: source.marker?.style?.generateTextStyle(),
       );
       style.marker = Marker(content: Content.none);
       final inside = source.listStylePosition == ListStylePosition.inside;
@@ -109,40 +110,4 @@ class ReaderHtmlListImageExtension extends HtmlExtension {
       child: child,
     );
   }
-}
-
-class _ListImageMarker extends StatelessWidget {
-  const _ListImageMarker({
-    required this.bytes,
-    required this.size,
-    required this.fallback,
-  });
-
-  final Uint8List bytes;
-  final double size;
-  final Marker? fallback;
-
-  @override
-  Widget build(BuildContext context) => Semantics(
-    image: true,
-    excludeSemantics: true,
-    child: SelectionContainer.disabled(
-      // 解码失败也保持相同装饰尺寸，避免异步重排移动正文锚点。
-      child: SizedBox.square(
-        dimension: size,
-        child: Image.memory(
-          bytes,
-          fit: BoxFit.contain,
-          excludeFromSemantics: true,
-          errorBuilder: (_, _, _) => Center(
-            child: Text(
-              fallback?.content.replacementContent ?? '',
-              style: fallback?.style?.generateTextStyle(),
-              maxLines: 1,
-            ),
-          ),
-        ),
-      ),
-    ),
-  );
 }

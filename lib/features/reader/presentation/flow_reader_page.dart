@@ -60,6 +60,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_html/flutter_html.dart';
 import 'package:flutter_html_table/flutter_html_table.dart';
 import 'package:fbooks/features/reader/presentation/reader_html_list_image.dart';
+import 'package:fbooks/features/reader/presentation/reader_list_image_marker.dart';
 import 'package:fbooks/features/reader/presentation/reader_html_list_numbering.dart';
 import 'package:fbooks/features/reader/presentation/reader_html_background.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -2141,11 +2142,54 @@ Widget _flowTextBlock(
         FlowBlockAlignment.end => TextAlign.end,
         FlowBlockAlignment.justify => TextAlign.justify,
       };
+  final imageMarker = block.markerMode == FlowListMarkerMode.decoration
+      ? block.markerImage
+      : null;
+  final direction = (block.rightToLeft ?? preferences.rightToLeft)
+      ? TextDirection.rtl
+      : TextDirection.ltr;
+  final em = preferences.fontSize * scale;
+  final marker = imageMarker == null
+      ? null
+      : ReaderListImageMarker(
+          bytes: imageMarker.bytes,
+          size: em,
+          fallback: block.marker ?? '',
+          fallbackStyle: baseStyle,
+        );
+  final markerPadding = direction == TextDirection.rtl
+      ? EdgeInsets.only(left: em * .25)
+      : EdgeInsets.only(right: em * .25);
   final text = Text.rich(
     TextSpan(
       style: baseStyle,
       children: [
-        if (block.marker != null)
+        if (imageMarker != null)
+          WidgetSpan(
+            alignment: PlaceholderAlignment.middle,
+            child: imageMarker.inside
+                ? Padding(padding: markerPadding, child: marker!)
+                : Directionality(
+                    textDirection: direction,
+                    child: SizedBox(
+                      width: 0,
+                      height: em,
+                      child: Stack(
+                        clipBehavior: Clip.none,
+                        children: [
+                          PositionedDirectional(
+                            start: -em * 1.25,
+                            top: 0,
+                            width: em,
+                            height: em,
+                            child: marker!,
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+          )
+        else if (block.marker != null)
           if (block.markerMode == FlowListMarkerMode.text)
             TextSpan(text: '${block.marker} ')
           else
@@ -2183,13 +2227,16 @@ Widget _flowTextBlock(
         : TextDirection.ltr,
     softWrap: !preformatted,
   );
+  // 外置标记锚定正文行框，保留同一可选段落；正文缩进为标记预留逻辑侧空间。
   return Padding(
     padding: EdgeInsetsDirectional.only(
-      start: (block.depth * 20.0 + (block.kind == FlowBlockKind.quote ? 16 : 0))
-          .clamp(0, MediaQuery.sizeOf(context).width / 4),
+      start:
+          (block.depth * 20.0 + (block.kind == FlowBlockKind.quote ? 16 : 0))
+              .clamp(0, MediaQuery.sizeOf(context).width / 4) +
+          (imageMarker != null && !imageMarker.inside ? em * 1.25 : 0),
       top: heading ? 12 : 0,
       bottom: heading ? 12 : preferences.paragraphSpacing,
-    ),
+    ).resolve(imageMarker == null ? Directionality.of(context) : direction),
     child: preformatted
         ? SingleChildScrollView(scrollDirection: Axis.horizontal, child: text)
         : text,

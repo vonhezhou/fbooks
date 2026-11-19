@@ -1,3 +1,5 @@
+import '../../../support/source_visual_capture.dart';
+
 import 'package:fbooks/application/reader/flow_text_index.dart';
 import 'package:fbooks/data/reader/flow_html_content.dart';
 import 'package:fbooks/domain/reading/flow_document.dart';
@@ -15,134 +17,205 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:html/parser.dart' as html;
 
 void main() {
+  setUpAll(loadSourcePreviewFonts);
   for (final width in [390.0, 800.0, 1280.0]) {
     for (final rtl in [false, true]) {
-      testWidgets(
-        'decorative numbering excludes selection and preserves reflow range width=$width rtl=$rtl',
-        (tester) async {
-          tester.view.physicalSize = Size(width, 820);
-          tester.view.devicePixelRatio = 1;
-          addTearDown(tester.view.resetPhysicalSize);
-          addTearDown(tester.view.resetDevicePixelRatio);
-          final source =
-              '<ol start="7" dir="${rtl ? 'rtl' : 'ltr'}"><li>Alpha one.</li><li value="12">Beta two.</li></ol>${List.generate(60, (i) => '<p>Tail $i. ${'A long paragraph retains stable text across pagination and font changes. ' * 3}</p>').join()}';
-          final parsed = parseFlowHtml(
-            source,
-            listMarkerMode: FlowListMarkerMode.decoration,
-          );
-          final chapter = FlowChapter(
-            index: 0,
-            title: 'Display title',
-            sourceKey: 'epub:list',
-            text: html.parse(source).body!.text,
-            blocks: parsed.blocks,
-          );
-          final index = FlowTextIndex(chapter);
-          var position = const TextOffsetLocator(chapterIndex: 0, offset: 0);
-          FlowPagination? pages;
-          TextOffsetLocator? selected;
-          String? quote;
-          Future<void> pump({double fontSize = 18}) async {
-            await tester.pumpWidget(
-              MaterialApp(
-                theme: ThemeData(
-                  brightness: rtl ? Brightness.dark : Brightness.light,
-                ),
-                localizationsDelegates: AppLocalizations.localizationsDelegates,
-                supportedLocales: AppLocalizations.supportedLocales,
-                home: Scaffold(
-                  body: FlowChapterRenderer(
-                    chapter: chapter,
-                    initialPosition: position,
-                    preferences: TextReadingPreferences(
-                      fontSize: fontSize,
-                      appearance: rtl
-                          ? TextReadingAppearance.dark
-                          : TextReadingAppearance.light,
+      for (final image in [
+        'none',
+        'inside',
+        'outside',
+        'inside-damaged',
+        'outside-damaged',
+      ]) {
+        testWidgets(
+          'decorative numbering excludes selection and preserves reflow range width=$width rtl=$rtl image=$image',
+          (tester) async {
+            tester.view.physicalSize = Size(width, 820);
+            tester.view.devicePixelRatio = 1;
+            addTearDown(tester.view.resetPhysicalSize);
+            addTearDown(tester.view.resetDevicePixelRatio);
+            const png =
+                'iVBORw0KGgoAAAANSUhEUgAAAAIAAAADCAYAAAC56t6BAAAAEUlEQVR4nGNwTOn5D8IMGAwAqiUNIaGw7yQAAAAASUVORK5CYII=';
+            final imageStyle = image == 'none'
+                ? ''
+                : 'list-style-image:url(data:image/png;base64,${image.endsWith('damaged') ? 'AQID' : png});list-style-position:${image.startsWith('inside') ? 'inside' : 'outside'}';
+            final source =
+                '<ol start="7" style="$imageStyle" dir="${rtl ? 'rtl' : 'ltr'}"><li>Alpha one.</li><li value="12">Beta two.</li></ol>${List.generate(60, (i) => '<p>Tail $i. ${'A long paragraph retains stable text across pagination and font changes. ' * 3}</p>').join()}';
+            final parsed = parseFlowHtml(
+              source,
+              listMarkerMode: FlowListMarkerMode.decoration,
+            );
+            final chapter = FlowChapter(
+              index: 0,
+              title: 'Display title',
+              sourceKey: 'epub:list',
+              text: html.parse(source).body!.text,
+              blocks: parsed.blocks,
+            );
+            final index = FlowTextIndex(chapter);
+            var position = const TextOffsetLocator(chapterIndex: 0, offset: 0);
+            FlowPagination? pages;
+            TextOffsetLocator? selected;
+            String? quote;
+            Future<void> pump({double fontSize = 18}) async {
+              await tester.pumpWidget(
+                MaterialApp(
+                  theme: sourcePreviewTheme(
+                    ThemeData(
+                      brightness: rtl ? Brightness.dark : Brightness.light,
                     ),
-                    onPositionChanged: (value) => position = value,
-                    onPaginationChanged: (value) => pages = value,
-                    onChapterSelected: (_) {},
-                    onAnnotate: (value, text, _) async {
-                      selected = value;
-                      quote = text;
-                    },
+                  ),
+                  localizationsDelegates:
+                      AppLocalizations.localizationsDelegates,
+                  supportedLocales: AppLocalizations.supportedLocales,
+                  home: Scaffold(
+                    body: RepaintBoundary(
+                      key: const Key('semantic-list-preview'),
+                      child: FlowChapterRenderer(
+                        chapter: chapter,
+                        initialPosition: position,
+                        preferences: TextReadingPreferences(
+                          fontSize: fontSize,
+                          appearance: rtl
+                              ? TextReadingAppearance.dark
+                              : TextReadingAppearance.light,
+                        ),
+                        onPositionChanged: (value) => position = value,
+                        onPaginationChanged: (value) => pages = value,
+                        onChapterSelected: (_) {},
+                        onAnnotate: (value, text, _) async {
+                          selected = value;
+                          quote = text;
+                        },
+                      ),
+                    ),
                   ),
                 ),
-              ),
-            );
-            await tester.pumpAndSettle();
-          }
+              );
+              await tester.pumpAndSettle();
+              if (image != 'none') {
+                await tester.runAsync(() async {
+                  for (final element in find.byType(Image).evaluate()) {
+                    await precacheImage(
+                      (element.widget as Image).image,
+                      element,
+                      onError: (_, _) {},
+                    );
+                  }
+                });
+                await tester.pumpAndSettle();
+              }
+            }
 
-          await pump();
-          expect(find.text('7. '), findsOneWidget);
-          expect(find.text('12. '), findsOneWidget);
-          expect(find.byType(FlowTextDecoration), findsNWidgets(2));
-          final body = tester
-              .renderObjectList<RenderParagraph>(find.byType(RichText))
-              .firstWhere((p) => p.text.toPlainText().contains('Alpha one.'));
-          final second = tester
-              .renderObjectList<RenderParagraph>(find.byType(RichText))
-              .firstWhere((p) => p.text.toPlainText().contains('Beta two.'));
-          final a = body.text.toPlainText().indexOf('Alpha');
-          final b = second.text.toPlainText().indexOf('Beta');
-          final firstBox = body
-              .getBoxesForSelection(
-                TextSelection(baseOffset: a, extentOffset: a + 5),
-              )
-              .first
-              .toRect();
-          final secondBox = second
-              .getBoxesForSelection(
-                TextSelection(baseOffset: b, extentOffset: b + 4),
-              )
-              .first
-              .toRect();
-          final from = body.localToGlobal(
-            Offset(firstBox.left + .1, firstBox.center.dy),
-          );
-          final to = second.localToGlobal(
-            Offset(secondBox.right - .1, secondBox.center.dy),
-          );
-          await tester.sendKeyDownEvent(LogicalKeyboardKey.altLeft);
-          final gesture = await tester.startGesture(
-            from,
-            kind: PointerDeviceKind.mouse,
-          );
-          await gesture.moveTo(to);
-          await gesture.up();
-          await tester.sendKeyUpEvent(LogicalKeyboardKey.altLeft);
-          await tester.pumpAndSettle();
-          // macOS 右键会重选单词；保留真实拖动选区并执行同一菜单回调。
-          final area = find.byType(SelectionArea);
-          final state = tester.state<SelectionAreaState>(area);
-          final menu = tester.widget<SelectionArea>(area).contextMenuBuilder!(
-            tester.element(area),
-            state.selectableRegion,
-          ) as AdaptiveTextSelectionToolbar;
-          menu.buttonItems!
-              .firstWhere((item) => item.label == 'Highlight')
-              .onPressed!();
-          await tester.pumpAndSettle();
-          expect(selected, isNotNull);
-          expect(
-            index.validate(selected!.textRange!),
-            TextRangeStatus.resolved,
-          );
-          expect(selected!.textRange!.start, 0);
-          expect(FlowTextIndex.normalize(quote!), 'Alphaone.Beta');
-          expect(pages!.pageCount, greaterThan(1));
-          pages!.onPageSelected(1);
-          await tester.pumpAndSettle();
-          final before = position.textRange!;
-          tester.view.physicalSize = Size(width == 1280 ? 390 : 1280, 820);
-          await pump(fontSize: 24);
-          expect(position.textRange!.revision, before.revision);
-          expect(position.textRange!.start, before.start);
-          expect(tester.takeException(), isNull);
-        },
-        variant: TargetPlatformVariant.only(TargetPlatform.macOS),
-      );
+            await pump();
+            if (image == 'none') {
+              expect(find.text('7. '), findsOneWidget);
+              expect(find.text('12. '), findsOneWidget);
+              expect(find.byType(FlowTextDecoration), findsNWidgets(2));
+            } else {
+              expect(find.byType(Image), findsNWidgets(2));
+              if (!image.endsWith('damaged')) {
+                expect(find.byType(RawImage), findsNWidgets(2));
+                expect(
+                  tester
+                      .widgetList<RawImage>(find.byType(RawImage))
+                      .every((widget) => widget.image != null),
+                  isTrue,
+                );
+              }
+              expect(
+                tester.getSize(find.byType(Image).first),
+                const Size(18, 18),
+              );
+            }
+            final body = tester
+                .renderObjectList<RenderParagraph>(find.byType(RichText))
+                .firstWhere((p) => p.text.toPlainText().contains('Alpha one.'));
+            final second = tester
+                .renderObjectList<RenderParagraph>(find.byType(RichText))
+                .firstWhere((p) => p.text.toPlainText().contains('Beta two.'));
+            final a = body.text.toPlainText().indexOf('Alpha');
+            final b = second.text.toPlainText().indexOf('Beta');
+            final firstBox = body
+                .getBoxesForSelection(
+                  TextSelection(baseOffset: a, extentOffset: a + 5),
+                )
+                .first
+                .toRect();
+            final secondBox = second
+                .getBoxesForSelection(
+                  TextSelection(baseOffset: b, extentOffset: b + 4),
+                )
+                .first
+                .toRect();
+            if (image != 'none') {
+              final markerBounds = tester.getRect(find.byType(Image).first);
+              final origin = body.localToGlobal(Offset.zero);
+              expect(markerBounds.left, greaterThanOrEqualTo(0));
+              expect(markerBounds.right, lessThanOrEqualTo(width));
+              if (rtl) {
+                expect(
+                  markerBounds.left,
+                  greaterThanOrEqualTo(origin.dx + firstBox.right),
+                );
+              } else {
+                expect(
+                  markerBounds.right,
+                  lessThanOrEqualTo(origin.dx + firstBox.left),
+                );
+              }
+              await captureSourcePreview(
+                tester,
+                const Key('semantic-list-preview'),
+                '/tmp/fbooks-semantic-list-${width.toInt()}-$rtl-$image.png',
+              );
+            }
+            final from = body.localToGlobal(
+              Offset(firstBox.left + .1, firstBox.center.dy),
+            );
+            final to = second.localToGlobal(
+              Offset(secondBox.right - .1, secondBox.center.dy),
+            );
+            await tester.sendKeyDownEvent(LogicalKeyboardKey.altLeft);
+            final gesture = await tester.startGesture(
+              from,
+              kind: PointerDeviceKind.mouse,
+            );
+            await gesture.moveTo(to);
+            await gesture.up();
+            await tester.sendKeyUpEvent(LogicalKeyboardKey.altLeft);
+            await tester.pumpAndSettle();
+            // macOS 右键会重选单词；保留真实拖动选区并执行同一菜单回调。
+            final area = find.byType(SelectionArea);
+            final state = tester.state<SelectionAreaState>(area);
+            final menu = tester.widget<SelectionArea>(area).contextMenuBuilder!(
+              tester.element(area),
+              state.selectableRegion,
+            ) as AdaptiveTextSelectionToolbar;
+            menu.buttonItems!
+                .firstWhere((item) => item.label == 'Highlight')
+                .onPressed!();
+            await tester.pumpAndSettle();
+            expect(selected, isNotNull);
+            expect(
+              index.validate(selected!.textRange!),
+              TextRangeStatus.resolved,
+            );
+            expect(selected!.textRange!.start, 0);
+            expect(FlowTextIndex.normalize(quote!), 'Alphaone.Beta');
+            expect(pages!.pageCount, greaterThan(1));
+            pages!.onPageSelected(1);
+            await tester.pumpAndSettle();
+            final before = position.textRange!;
+            tester.view.physicalSize = Size(width == 1280 ? 390 : 1280, 820);
+            await pump(fontSize: 24);
+            expect(position.textRange!.revision, before.revision);
+            expect(position.textRange!.start, before.start);
+            expect(tester.takeException(), isNull);
+          },
+          variant: TargetPlatformVariant.only(TargetPlatform.macOS),
+        );
+      }
     }
   }
 }

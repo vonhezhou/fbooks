@@ -1,3 +1,5 @@
+import 'package:fbooks/data/reader/flow_html_content.dart';
+import 'package:fbooks/domain/reading/flow_document.dart';
 import 'package:fbooks/application/reader/flow_reading_session.dart';
 
 import 'dart:convert';
@@ -30,7 +32,7 @@ void main() {
       );
       final body =
           '<html><body><h1>Body</h1>'
-          '<ol ${numbered ? 'start="4" reversed="reversed"' : ''}>'
+          '<ol style="list-style-image:url(images/pic.gif)" ${numbered ? 'start="4" reversed="reversed"' : ''}>'
           '<li>Alpha one.</li><li id="beta" ${numbered ? 'value="9"' : ''}>Beta two.</li>'
           '</ol></body></html>';
       final bytes = utf8.encode(body);
@@ -47,6 +49,27 @@ void main() {
       indexes.add(FlowTextIndex(chapter));
       expect(search.text, chapter.text);
       expect(indexes.last.text, 'Alphaone.Betatwo.');
+      final projected = parseFlowHtml(
+        chapter.transitionalHtml!,
+        listMarkerMode: FlowListMarkerMode.decoration,
+      );
+      expect(
+        projected.blocks.where((block) => block.markerImage != null),
+        hasLength(2),
+      );
+      final projectedIndex = FlowTextIndex(
+        FlowChapter(
+          index: chapter.index,
+          title: chapter.title,
+          sourceKey: chapter.sourceKey,
+          text: projected.text,
+          blocks: projected.blocks,
+        ),
+      );
+      expect(projectedIndex.revision, indexes.last.revision);
+      expect(projectedIndex.textFor(indexes.last.range(9, 17)), 'Beta two.');
+      expect(projected.anchors['beta'], [9]);
+
       if (numbered) {
         expect(chapter.transitionalHtml, contains('start="4"'));
         expect(chapter.transitionalHtml, contains('value="9"'));

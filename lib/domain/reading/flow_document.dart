@@ -138,6 +138,13 @@ enum FlowListMarkerMode {
   decoration,
 }
 
+/// 固定一字高的栅格列表装饰；不携带 CSS、路径或框架图像类型。
+class FlowListMarkerImage {
+  const FlowListMarkerImage({required this.bytes, this.inside = false});
+  final Uint8List bytes;
+  final bool inside;
+}
+
 /// 格式适配器输出的受控内容，正文坐标由 [text] 的顺序拼接得到。
 class FlowBlock {
   const FlowBlock.text(
@@ -147,6 +154,7 @@ class FlowBlock {
     this.depth = 0,
     this.marker,
     this.markerMode = FlowListMarkerMode.text,
+    this.markerImage,
     this.alignment,
     this.rightToLeft,
   }) : assert(
@@ -177,6 +185,7 @@ class FlowBlock {
        depth = 0,
        marker = null,
        markerMode = FlowListMarkerMode.text,
+       markerImage = null,
        alignment = null,
        rightToLeft = false,
        formula = null,
@@ -190,6 +199,7 @@ class FlowBlock {
       depth = 0,
       marker = null,
       markerMode = FlowListMarkerMode.text,
+      markerImage = null,
       alignment = null,
       rightToLeft = false,
       formula = null,
@@ -206,6 +216,7 @@ class FlowBlock {
       depth = 0,
       marker = null,
       markerMode = FlowListMarkerMode.text,
+      markerImage = null,
       alignment = null,
       rightToLeft = false,
       formula = null,
@@ -224,6 +235,7 @@ class FlowBlock {
       depth = 0,
       marker = null,
       markerMode = FlowListMarkerMode.text,
+      markerImage = null,
       alignment = null,
       rightToLeft = false,
       imageBytes = null,
@@ -241,6 +253,9 @@ class FlowBlock {
 
   /// 标记的坐标归属；默认保留已交付语义格式的版本 1 正文。
   final FlowListMarkerMode markerMode;
+
+  /// 仅在装饰标记模式下呈现，旧格式的标记正文保持不变。
+  final FlowListMarkerImage? markerImage;
   final FlowBlockAlignment? alignment;
   final bool? rightToLeft;
   final Uint8List? imageBytes;
