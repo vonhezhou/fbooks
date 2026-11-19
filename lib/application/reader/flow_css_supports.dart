@@ -1,6 +1,6 @@
 import 'package:csslib/parser.dart' as css;
 import 'package:csslib/visitor.dart' as css;
-import 'package:fbooks/application/reader/flow_css.dart';
+import 'package:fbooks/application/reader/flow_css_printer.dart';
 import 'package:fbooks/application/reader/flow_css_identifier.dart';
 
 /// 值已经通过共享打印器规范化（例如命名色转十六进制），不包含 !important。
@@ -8,6 +8,54 @@ typedef FlowCssSupportsDeclaration = bool? Function(
   String property,
   String value,
 );
+
+class _RestoreSupportsProperties extends css.Visitor {
+  _RestoreSupportsProperties(this.names);
+  final Map<int, String> names;
+  @override
+  void visitIdentifier(css.Identifier node) {
+    if (names[node.span?.start.offset] case final name?) node.name = name;
+  }
+}
+
+({String text, Map<int, String> names}) _maskSupportsProperties(String source) {
+  final output = StringBuffer();
+  final names = <int, String>{};
+  var copied = 0;
+  for (var i = 0; i < source.length; i++) {
+    final char = source[i];
+    if (source.startsWith('/*', i)) {
+      final end = source.indexOf('*/', i + 2);
+      if (end < 0) break;
+      i = end + 1;
+    } else if (char == '"' || char == "'") {
+      final quote = char;
+      for (i++; i < source.length; i++) {
+        if (source[i] == r'\') {
+          i++;
+        } else if (source[i] == quote) {
+          break;
+        }
+      }
+    } else if (char == r'\') {
+      i++;
+    } else if (char == '(') {
+      final start = skipFlowCssSpace(source, i + 1);
+      final property = consumeFlowCssIdentifier(source, start);
+      if (property?.value.toLowerCase() != 'font-weight') continue;
+      final end = skipFlowCssSpace(source, property!.end);
+      if (end >= source.length || source[end] != ':') continue;
+      output.write(source.substring(copied, start));
+      // @supports 前缀占十个字符；按位置恢复，不误认作者碰巧使用的同名属性。
+      names[output.length + '@supports '.length] = 'font-weight';
+      output.write('fbooks-supports-weight-${names.length}');
+      copied = property.end;
+      i = property.end - 1;
+    }
+  }
+  output.write(source.substring(copied));
+  return (text: output.toString(), names: names);
+}
 
 /// 声明能力由调用方提供；这里只处理解析器能够表示的条件布尔结构。
 bool flowCssSupportsConditionApplies(
@@ -68,12 +116,15 @@ bool flowCssSupportsApplies(
   if (source.length > 65536) return false;
   css.SupportsCondition? condition;
   try {
+    final masked = _maskSupportsProperties(source);
     final errors = <css.Message>[];
-    final sheet = css.parse('@supports $source {}', errors: errors);
+    final sheet = css.parse('@supports ${masked.text} {}', errors: errors);
     if (errors.isNotEmpty || sheet.topLevels.length != 1) return false;
     final rule = sheet.topLevels.single;
     if (rule is! css.SupportsDirective) return false;
+    rule.visit(_RestoreSupportsProperties(masked.names));
     condition = rule.condition;
+    if (!_separatedOperators(condition)) return false;
   } catch (_) {
     return false;
   }
@@ -81,4 +132,73 @@ bool flowCssSupportsApplies(
     condition,
     supportsDeclaration: supportsDeclaration,
   );
+}
+
+bool _separatedOperators(css.SupportsCondition? root) {
+  var work = 0;
+  bool separated(String text, String expected) {
+    final token = consumeFlowCssIdentifier(text, skipFlowCssSpace(text, 0));
+    if (token == null || token.value.toLowerCase() != expected) return false;
+    final end = skipFlowCssSpace(text, token.end);
+    return end > token.end && end == text.length;
+  }
+
+  bool check(css.SupportsCondition? node, int depth) {
+    if (node == null || depth > 64 || ++work > 4096) return false;
+    if (node is css.SupportsConditionInParens) {
+      return node.condition is css.Declaration ||
+          node.condition is css.SupportsCondition &&
+              check(node.condition as css.SupportsCondition, depth + 1);
+    }
+    if (node is css.SupportsNegation) {
+      final end = node.condition.span.start.offset - node.span.start.offset;
+      return end >= 0 &&
+          end <= node.span.text.length &&
+          separated(node.span.text.substring(0, end), 'not') &&
+          check(node.condition, depth + 1);
+    }
+    final children = switch (node) {
+      css.SupportsConjunction() => node.conditions,
+      css.SupportsDisjunction() => node.conditions,
+      _ => const <css.SupportsConditionInParens>[],
+    };
+    if (children.isEmpty || children.length > 4096) return false;
+    for (var index = 0; index < children.length; index++) {
+      if (!check(children[index], depth + 1)) return false;
+      if (index == 0) continue;
+      final from = children[index - 1].span.end.offset - node.span.start.offset;
+      final to = children[index].span.start.offset - node.span.start.offset;
+      if (from < 0 ||
+          to < from ||
+          to > node.span.text.length ||
+          !separated(
+            node.span.text.substring(from, to),
+            node is css.SupportsConjunction ? 'and' : 'or',
+          )) {
+        return false;
+      }
+    }
+    return true;
+  }
+
+  return check(root, 0);
+}
+
+/// csslib 可从损坏规则恢复 AST；应用组之前仍需校验完整条件和块起点。
+bool flowCssSupportsDirectiveApplies(
+  css.SupportsDirective rule, {
+  required FlowCssSupportsDeclaration supportsDeclaration,
+}) {
+  final span = rule.span;
+  final condition = rule.condition;
+  if (condition == null) return false;
+  final end = condition.span.end.offset - span.start.offset;
+  if (end < 0 || end > span.text.length) return false;
+  final block = skipFlowCssSpace(span.text, end);
+  return block < span.text.length &&
+      span.text[block] == '{' &&
+      flowCssSupportsApplies(
+        condition.span.text,
+        supportsDeclaration: supportsDeclaration,
+      );
 }

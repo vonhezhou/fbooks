@@ -1,6 +1,9 @@
 import 'package:csslib/parser.dart' as css;
 import 'package:csslib/visitor.dart' as css;
 import 'package:fbooks/application/reader/flow_css_identifier.dart';
+import 'package:fbooks/application/reader/flow_css_supports.dart';
+import 'package:fbooks/application/reader/flow_css_declaration_support.dart';
+import 'package:fbooks/application/reader/flow_css_counter_rule.dart';
 
 /// 只求值不依赖视口的媒体类型；带特征的查询尚未承载，不能反转成真。
 bool flowCssMediaQueryApplies(css.MediaQuery query) {
@@ -41,7 +44,7 @@ bool flowCssMediaApplies(String source) {
   }
 }
 
-/// 展开匹配的媒体组并保留文档顺序；其他条件组尚未求值，整组忽略。
+/// 展开匹配的媒体及已评估 supports 组，未知能力保持忽略并保留文档顺序。
 /// 嵌套 @import 不合法，不得因为展开而获得顶层导入权限。
 Iterable<css.TreeNode> flowCssScreenRules(
   Iterable<css.TreeNode> rules, {
@@ -49,9 +52,23 @@ Iterable<css.TreeNode> flowCssScreenRules(
 }) sync* {
   if (depth > 64) return;
   for (final rule in rules) {
-    if (rule is css.MediaDirective) {
+    if (rule is FlowCssSupportsRule) {
+      if (flowCssSupportsApplies(
+        rule.conditionText,
+        supportsDeclaration: flowCssDeclarationSupport,
+      )) {
+        yield* flowCssScreenRules(rule.rules, depth: depth + 1);
+      }
+    } else if (rule is css.MediaDirective) {
       if (rule.mediaQueries.any(flowCssMediaQueryApplies)) {
         yield* flowCssScreenRules(rule.rules, depth: depth + 1);
+      }
+    } else if (rule is css.SupportsDirective) {
+      if (flowCssSupportsDirectiveApplies(
+        rule,
+        supportsDeclaration: flowCssDeclarationSupport,
+      )) {
+        yield* flowCssScreenRules(rule.groupRuleBody, depth: depth + 1);
       }
     } else if (rule is! css.ImportDirective || depth == 0) {
       yield rule;

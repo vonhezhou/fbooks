@@ -147,6 +147,27 @@ void main() {
         ),
         isTrue,
       );
+      expect(
+        flowCssSupportsApplies(
+          '(font-weight:700.0)',
+          supportsDeclaration: flowCssDeclarationSupport,
+        ),
+        isTrue,
+      );
+      expect(
+        flowCssSupportsApplies(
+          'not (font-weight:450.0)',
+          supportsDeclaration: flowCssDeclarationSupport,
+        ),
+        isTrue,
+      );
+      expect(
+        flowCssSupportsApplies(
+          '(fbooks-supports-weight-1:bold) or (font-weight:bold)',
+          supportsDeclaration: flowCssDeclarationSupport,
+        ),
+        isFalse,
+      );
     },
   );
   test('font-style decisions agree with actual cascade and invalid-value recovery', () {

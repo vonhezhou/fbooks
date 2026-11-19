@@ -15,6 +15,48 @@ class FlowCssCounterStyleRule extends css.RuleSet {
       FlowCssCounterStyleRule(name, super.clone());
 }
 
+/// 借用 media 的可靠组边界，原始条件单独求值，避免损坏 supports 头泄漏内部规则。
+class FlowCssSupportsRule extends css.MediaDirective {
+  FlowCssSupportsRule(this.conditionText, css.MediaDirective rule)
+    : super(rule.mediaQueries, rule.rules, rule.span);
+  final String conditionText;
+  @override
+  FlowCssSupportsRule clone() =>
+      FlowCssSupportsRule(conditionText, super.clone());
+}
+
+({int end, bool block}) _supportsHeaderEnd(String source, int start) {
+  final stack = <String>[];
+  const pairs = {')': '(', ']': '[', '}': '{'};
+  for (var i = start; i < source.length; i++) {
+    final char = source[i];
+    if (source.startsWith('/*', i)) {
+      final end = source.indexOf('*/', i + 2);
+      if (end < 0) break;
+      i = end + 1;
+    } else if (char == '"' || char == "'") {
+      final quote = char;
+      for (i++; i < source.length; i++) {
+        if (source[i] == r'\') {
+          i++;
+        } else if (source[i] == quote ||
+            const {'\n', '\r', '\f'}.contains(source[i])) {
+          break;
+        }
+      }
+    } else if (char == r'\') {
+      i++;
+    } else if (stack.isEmpty && (char == '{' || char == ';')) {
+      return (end: i, block: char == '{');
+    } else if (const {'(', '[', '{'}.contains(char)) {
+      stack.add(char);
+    } else if (stack.isNotEmpty && pairs[char] == stack.last) {
+      stack.removeLast();
+    }
+  }
+  return (end: source.length, block: false);
+}
+
 const _counterDescriptors = {
   'system',
   'fallback',
@@ -105,6 +147,7 @@ css.StyleSheet parseFlowCssStyleSheet(String source) {
   final names = <int, String>{};
   final identifiers = <int, String>{};
   final fontDeclarations = <int>{};
+  final supports = <int, String>{};
   var copied = 0;
   var depth = 0;
   final statementStarts = <int, int>{0: 0};
@@ -113,6 +156,7 @@ css.StyleSheet parseFlowCssStyleSheet(String source) {
   final valueBlocks = <int>{};
   var parentheses = 0;
   var nextCounter = false;
+  var nextSupports = false;
   var repairing = false;
   for (var i = 0; i < source.length; i++) {
     final char = source[i];
@@ -156,16 +200,18 @@ css.StyleSheet parseFlowCssStyleSheet(String source) {
       final head = source.substring(statementStarts[depth] ?? 0, i);
       final group =
           ruleLists.contains(depth) &&
-          RegExp(
-            r'^\s*@(?:media|supports)\b',
-            caseSensitive: false,
-          ).hasMatch(head.replaceAll(RegExp(r'/\*[\s\S]*?\*/'), ' '));
+          (nextSupports ||
+              RegExp(
+                r'^\s*@(?:media|supports)\b',
+                caseSensitive: false,
+              ).hasMatch(head.replaceAll(RegExp(r'/\*[\s\S]*?\*/'), ' ')));
       depth++;
       statementStarts[depth] = i + 1;
       valueBlocks.remove(depth);
       if (group) ruleLists.add(depth);
       if (nextCounter) counterBlocks.add(depth);
       nextCounter = false;
+      nextSupports = false;
       repairing = false;
     } else if (char == '}' && parentheses == 0) {
       statementStarts.remove(depth);
@@ -239,6 +285,30 @@ css.StyleSheet parseFlowCssStyleSheet(String source) {
               _counterDescriptors.contains(property);
     } else if (char == '@' && ruleLists.contains(depth) && parentheses == 0) {
       final keyword = consumeFlowCssIdentifier(source, i + 1);
+      if (keyword?.value.toLowerCase() == 'supports') {
+        final end = _supportsHeaderEnd(source, keyword!.end);
+        output.write(source.substring(copied, i));
+        if (end.block) {
+          // MediaDirective 的 span 从 media 标识符开始，不包含前面的 @。
+          supports[output.length + 1] = source
+              .substring(keyword.end, end.end)
+              .trim();
+          output.write('@media all ');
+          nextSupports = true;
+          copied = end.end;
+          i = end.end - 1;
+        } else {
+          // 无块或未闭合条件消费到分号／EOF；后续独立规则仍可正常解析。
+          output.write('@media not all {}');
+          copied = end.end < source.length ? end.end + 1 : source.length;
+          statementStarts[depth] = copied;
+          valueBlocks.remove(depth);
+          repairing = false;
+          nextCounter = nextSupports = false;
+          i = copied - 1;
+        }
+        continue;
+      }
       if (keyword?.value.toLowerCase() != 'counter-style') continue;
       final name = consumeFlowCssIdentifier(
         source,
@@ -271,6 +341,9 @@ css.StyleSheet parseFlowCssStyleSheet(String source) {
         rules[i] = FlowCssCounterStyleRule(name, rule);
       } else if (rule is css.MediaDirective) {
         restoreRules(rule.rules);
+        if (supports[rule.span.start.offset] case final condition?) {
+          rules[i] = FlowCssSupportsRule(condition, rule);
+        }
       } else if (rule is css.SupportsDirective) {
         restoreRules(rule.groupRuleBody);
       }

@@ -23,6 +23,98 @@ import 'package:fbooks/domain/publication/publication_asset.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+  test('worker applies assessed supports without changing old text, revisions or anchors', () async {
+    final directory = await Directory.systemTemp.createTemp(
+      'fbooks-supports-worker-',
+    );
+    addTearDown(() => directory.delete(recursive: true));
+    final indexes = <FlowTextIndex>[];
+    final chapters = <FlowChapter>[];
+    for (final active in [false, true]) {
+      final archive = ZipDecoder().decodeBytes(
+        epubStyleFixture(containerFont()),
+      );
+      final conditional = active
+          ? '''@supports (font-weight:700.0) {
+        @media screen {
+          @counter-style Named {system:cyclic;symbols:"yes";suffix:")";}
+          li{font-weight:bold;font-style:italic;background:rgba(2,4,6,.5) url(images/pic.gif) center/contain}
+        }
+      }
+      @supports (font-weight:450) {@counter-style Named{system:cyclic;symbols:"bad";}}
+      @supports not (display:grid) {@counter-style Named{system:cyclic;symbols:"unknown";}}'''
+          : '';
+      final body = utf8.encode(
+        '''<html><head><style>
+        @counter-style Named {system:cyclic;symbols:"base";suffix:")";}
+        $conditional</style></head><body><h1>Body</h1><p>Alpha</p>
+        <ol style="list-style-type:Named"><li id="beta">Beta</li></ol><p>Omega</p></body></html>''',
+      );
+      archive.addFile(ArchiveFile('OPS/body.xhtml', body.length, body));
+      final file = File('${directory.path}/supports-$active.epub');
+      await file.writeAsBytes(ZipEncoder().encode(archive));
+      final session = await LocalFlowReadingSessionFactory().open(
+        _publication(
+          id: 'supports-$active',
+          file: file,
+          format: PublicationFormat.epub,
+        ),
+      );
+      addTearDown(session.close);
+      final chapter = await session.loadChapter(0);
+      chapters.add(chapter);
+      final index = FlowTextIndex(chapter);
+      indexes.add(index);
+      final projection = parseFlowHtml(
+        chapter.transitionalHtml!,
+        preserveBlockStyles: true,
+        listMarkerMode: FlowListMarkerMode.decoration,
+      );
+      Iterable<FlowBlock> descend(List<FlowBlock> blocks) sync* {
+        for (final block in blocks) {
+          yield block;
+          yield* descend(block.children);
+        }
+      }
+
+      final item = descend(projection.blocks)
+          .singleWhere((b) => b.kind == FlowBlockKind.listItem);
+      expect(item.marker, active ? 'yes)' : 'base)');
+      if (active) {
+        expect(item.fontWeight, 700);
+        expect(item.fontStyle, FlowFontStyle.italic);
+        expect(
+          descend(projection.blocks).any((b) => b.background != null),
+          isTrue,
+        );
+      }
+      final projected = FlowTextIndex(
+        FlowChapter(
+          index: chapter.index,
+          title: chapter.title,
+          text: chapter.text,
+          sourceKey: chapter.sourceKey,
+          blocks: projection.blocks,
+        ),
+      );
+      expect(projected.revision, index.revision);
+      expect(projected.text, index.text);
+      final search = await (session as FlowSearchReadingSession)
+          .loadSearchChapter(0);
+      expect(search.text, chapter.text);
+      final link = await (session as FlowLinkReadingSession).loadLinkContent(
+        const FlowLinkTarget(chapterIndex: 0, anchor: 'beta'),
+      );
+      expect(
+        index.validate(link!.locator.textRange!),
+        TextRangeStatus.resolved,
+      );
+      expect(link.locator.textRange!.start, index.text.indexOf('Beta'));
+    }
+    expect(indexes[1].text, indexes[0].text);
+    expect(indexes[1].revision, indexes[0].revision);
+    expect(chapters[1].sourceKey, chapters[0].sourceKey);
+  });
   test('EPUB decorative boxes preserve search revisions and old link ranges', () async {
     final directory = await Directory.systemTemp.createTemp(
       'fbooks-numbered-epub-',

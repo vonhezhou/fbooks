@@ -7,6 +7,104 @@ import 'package:flutter_test/flutter_test.dart';
 import '../../support/minimal_font_fixture.dart';
 
 void main() {
+  test('supports boundaries preserve quoted blocks, nested tokens and rules after no-block headers', () async {
+    for (final source in [
+      '@supports (font-family:"A { B }; or(") {p{background-image:url(good.png)}}',
+      '@supports (--Token: {x:(y[z])}) {p{background-image:url(bad.png)}} p{background-image:url(good.png)}',
+      '@supports (font-weight:bold); p{font-weight:700.0;background-image:url(good.png)}',
+    ]) {
+      final document = html.parse('<style>$source</style><p>Body</p>');
+      final reads = <String>[];
+      await EpubStyleResolver(
+        readCss: (_) async => null,
+        readResource: (path) async {
+          reads.add(path);
+          return (bytes: Uint8List.fromList([1]), mimeType: 'image/png');
+        },
+      ).resolve(document, 'OPS/body.xhtml');
+      expect(reads, ['OPS/good.png'], reason: source);
+    }
+  });
+  test('unterminated supports header consumes its remaining component without exposing resources', () async {
+    final document = html.parse(
+      '<style>p{background-image:url(before.png)} @supports (font-weight:bold {p{background-image:url(bad.png)}}</style><p>Body</p>',
+    );
+    final reads = <String>[];
+    await EpubStyleResolver(
+      readCss: (_) async => null,
+      readResource: (path) async {
+        reads.add(path);
+        return (bytes: Uint8List.fromList([1]), mimeType: 'image/png');
+      },
+    ).resolve(document, 'OPS/body.xhtml');
+    expect(reads, ['OPS/before.png']);
+    expect(document.body!.text, 'Body');
+  });
+  test('supports conditions gate resources before cleanup and do not promote nested imports', () async {
+    final document = html.parse(
+      '<link rel="stylesheet" href="main.css"><p>Body</p>',
+    );
+    final cssReads = <String>[];
+    final reads = <String>[];
+    final font = containerFont();
+    final fonts = await EpubStyleResolver(
+      readCss: (path) async {
+        cssReads.add(path);
+        return '''@supports (font-weight:700.0) {
+          @import "illegal.css";
+          @media screen {
+            @font-face {font-family:Good;src:url(fonts/good.ttf)}
+            p{font-family:Good;background-image:url(images/good.png)}
+          }
+        }
+        @supports not (font-weight:450.0) {p{background-image:url(images/fallback.png)}}
+        @supports (font-weight:450) {p{background-image:url(images/bad.png)} @font-face{font-family:Bad;src:url(fonts/bad.ttf)}}
+        @supports not (display:grid) {p{background-image:url(images/unknown.png)}}
+        @media print {@supports (font-weight:bold) {p{background-image:url(images/print.png)}}}''';
+      },
+      readResource: (path) async {
+        reads.add(path);
+        return path.endsWith('.ttf')
+            ? (bytes: font, mimeType: 'font/ttf')
+            : (bytes: Uint8List.fromList([1, 2]), mimeType: 'image/png');
+      },
+    ).resolve(document, 'OPS/body.xhtml');
+    expect(cssReads, ['OPS/main.css']);
+    expect(reads, [
+      'OPS/fonts/good.ttf',
+      'OPS/images/good.png',
+      'OPS/images/fallback.png',
+    ]);
+    expect(fonts, hasLength(1));
+    final printed = document.querySelector('style')!.text;
+    expect(printed, contains('FbooksEpub_'));
+    expect(printed, isNot(contains('@supports')));
+    expect(printed, isNot(contains('bad.png')));
+    expect(printed, isNot(contains('illegal.css')));
+    expect(document.body!.text, 'Body');
+  });
+  test('malformed supports headers isolate resources while later rules still work', () async {
+    for (final header in [
+      '(font-weight:bold) junk',
+      '(font-weight:bold) and',
+      '(font-weight:bold;)',
+      'not(font-weight:450)',
+      '(font-weight:bold)or(font-style:italic)',
+    ]) {
+      final document = html.parse(
+        '<style>@supports $header {p{background-image:url(bad.png)}} p{background-image:url(good.png)}</style><p>Body</p>',
+      );
+      final reads = <String>[];
+      await EpubStyleResolver(
+        readCss: (_) async => null,
+        readResource: (path) async {
+          reads.add(path);
+          return (bytes: Uint8List.fromList([1]), mimeType: 'image/png');
+        },
+      ).resolve(document, 'OPS/body.xhtml');
+      expect(reads, ['OPS/good.png'], reason: header);
+    }
+  });
   test(
     'matching nested media expands in place and inactive resources stay unread',
     () async {
