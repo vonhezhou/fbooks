@@ -1,3 +1,5 @@
+import 'package:fbooks/application/reader/flow_counter_style.dart';
+
 /// CSS Counter Styles §7。末尾间隔由列表布局统一提供，此处仅返回后缀字符。
 /// https://www.w3.org/TR/css-counter-styles-3/#complex-predefined-counters
 final flowComplexCounterStyles = Set<String>.unmodifiable({
@@ -55,6 +57,37 @@ const _eastAsian = {
   ),
   'korean-hanja-formal': _EastAsian('零壹貳參四五六七八九', '拾百仟', '마이너스 ', suffix: ','),
 };
+
+/// extends 继承规范描述，不继承旧布局统一添加的间隔。
+FlowCounterStyle? predefinedFlowComplexCounterStyle(String name) {
+  if (name == 'ethiopic-numeric') {
+    return FlowCounterStyle(
+      system: FlowCounterSystem.numeric,
+      suffix: '/ ',
+      ranges: const [(1, null)],
+      automaticRanges: const [(1, null)],
+      algorithm: (value) =>
+          value <= BigInt.zero || value > BigInt.from(9223372036854775807)
+          ? null
+          : _ethiopic(value.toInt()),
+    );
+  }
+  final config = _eastAsian[name];
+  if (config == null) return null;
+  return FlowCounterStyle(
+    system: FlowCounterSystem.numeric,
+    negativePrefix: config.negative,
+    suffix: '${config.suffix}${name.startsWith('korean-') ? ' ' : ''}',
+    fallback: 'cjk-decimal',
+    ranges: const [(-9999, 9999)],
+    automaticRanges: const [(-9999, 9999)],
+    algorithm: (value) {
+      if (value > BigInt.from(9999)) return null;
+      final marker = formatFlowComplexCounter(value.toInt(), name)!;
+      return marker.substring(0, marker.length - config.suffix.length);
+    },
+  );
+}
 
 /// 未注册的样式返回 null，交由主格式化器处理。
 String? formatFlowComplexCounter(int value, String style) {

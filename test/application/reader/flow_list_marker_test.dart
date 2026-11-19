@@ -2,6 +2,36 @@ import 'package:fbooks/application/reader/flow_list_marker.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+  test('predefined extends metadata shares every supported representation', () {
+    for (final name in flowListStyleTypes.where((name) => name != 'none')) {
+      final style = predefinedFlowCounterStyle(name);
+      expect(style, isNotNull, reason: name);
+      for (final value in [
+        -12,
+        0,
+        1,
+        4,
+        9,
+        10,
+        27,
+        99,
+        101,
+        3999,
+        9999,
+        10000,
+      ]) {
+        final representation = style!.representation(value);
+        if (representation == null) continue;
+        final marker = formatFlowListMarker(value, name);
+        final body =
+            marker.isNotEmpty &&
+                const {'.', '、', ',', '/'}.contains(marker[marker.length - 1])
+            ? marker.substring(0, marker.length - 1)
+            : marker;
+        expect(representation, body, reason: '$name $value');
+      }
+    }
+  });
   for (final (style, value, expected) in [
     ('lower-alpha', 1, 'a.'),
     ('upper-alpha', 26, 'Z.'),

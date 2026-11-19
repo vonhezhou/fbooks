@@ -24,6 +24,8 @@ class FlowCounterStyle {
     this.ranges = const [],
     this.padWidth = 0,
     this.padSymbol = '',
+    this.algorithm,
+    this.automaticRanges,
   });
 
   final FlowCounterSystem system;
@@ -38,6 +40,36 @@ class FlowCounterStyle {
   final int padWidth;
   final String padSymbol;
 
+  /// 复杂预定义样式的纯算法；参数已按负号规则取绝对值。
+  final String? Function(BigInt)? algorithm;
+  final List<(int?, int?)>? automaticRanges;
+
+  FlowCounterStyle copyWith({
+    String? negativePrefix,
+    String? negativeSuffix,
+    String? prefix,
+    String? suffix,
+    String? fallback,
+    List<(int?, int?)>? ranges,
+    int? padWidth,
+    String? padSymbol,
+  }) => FlowCounterStyle(
+    system: system,
+    symbols: symbols,
+    additiveSymbols: additiveSymbols,
+    firstSymbol: firstSymbol,
+    algorithm: algorithm,
+    automaticRanges: automaticRanges,
+    negativePrefix: negativePrefix ?? this.negativePrefix,
+    negativeSuffix: negativeSuffix ?? this.negativeSuffix,
+    prefix: prefix ?? this.prefix,
+    suffix: suffix ?? this.suffix,
+    fallback: fallback ?? this.fallback,
+    ranges: ranges ?? this.ranges,
+    padWidth: padWidth ?? this.padWidth,
+    padSymbol: padSymbol ?? this.padSymbol,
+  );
+
   /// 空列表表示 auto；null 下／上界分别表示负／正无穷。
   final List<(int?, int?)> ranges;
 
@@ -48,6 +80,7 @@ class FlowCounterStyle {
     )) {
       return false;
     }
+    if (algorithm != null) return true;
     if (system == FlowCounterSystem.additive) {
       if (additiveSymbols.isEmpty) return false;
       for (var i = 0; i < additiveSymbols.length; i++) {
@@ -66,8 +99,9 @@ class FlowCounterStyle {
   }
 
   bool _contains(int value) {
-    if (ranges.isNotEmpty) {
-      return ranges.any(
+    final effectiveRanges = ranges.isEmpty ? automaticRanges ?? ranges : ranges;
+    if (effectiveRanges.isNotEmpty) {
+      return effectiveRanges.any(
         (range) =>
             (range.$1 == null || value >= range.$1!) &&
             (range.$2 == null || value <= range.$2!),
@@ -106,6 +140,10 @@ class FlowCounterStyle {
   }
 
   String? _raw(BigInt value) {
+    if (algorithm case final custom?) {
+      final result = custom(value);
+      return result == null ? null : _bounded(result);
+    }
     switch (system) {
       case FlowCounterSystem.cyclic:
         return _bounded(

@@ -2,6 +2,65 @@ import 'package:fbooks/application/reader/flow_counter_registry.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+  test('extends inherits unspecified descriptors and permits explicit initial values', () {
+    final registry = FlowCounterRegistry([
+      '''
+      @counter-style Child {system:extends Base;suffix:"!";}
+      @counter-style Base {system:numeric;symbols:"0" "1";prefix:"[";suffix:"]";negative:"(" ")";pad:4 "0";range:2 3;fallback:upper-roman;}
+      @counter-style Reset {system:extends Child;prefix:"";suffix:"";negative:"";pad:0 "";range:auto;}
+    ''',
+    ]);
+    expect(registry.marker(3, 'Child'), '[0011!');
+    expect(registry.marker(1, 'Child'), '[I!');
+    expect(registry.marker(-3, 'Reset'), '11');
+    expect(registry.marker(0, 'Reset'), '0');
+  });
+  test('extends cycles use decimal independently and children inherit resolved participants', () {
+    final registry = FlowCounterRegistry([
+      '''
+      @counter-style A {system:extends B;prefix:"a[";}
+      @counter-style B {system:extends A;suffix:"]b";}
+      @counter-style C {system:extends A;suffix:")";}
+      @counter-style Missing {system:extends Undefined;suffix:")";}
+    ''',
+    ]);
+    expect(registry.marker(1, 'A'), 'a[1. ');
+    expect(registry.marker(1, 'B'), '1]b');
+    expect(registry.marker(1, 'C'), 'a[1)');
+    expect(registry.marker(1, 'Missing'), '1)');
+  });
+  test(
+    'extends predefined styles retains padding, negative sign and valid ranges',
+    () {
+      final registry = FlowCounterRegistry([
+        '''
+      @counter-style Padded {system:extends decimal-leading-zero;suffix:")";}
+      @counter-style Chinese {system:extends trad-chinese-formal;suffix:"!";}
+      @counter-style Auto {system:extends Chinese;range:auto;}
+      @counter-style Letter {system:extends lower-alpha;suffix:")";}
+      @counter-style Fixed {system:fixed -1;symbols:"a" "b";}
+      @counter-style FixedChild {system:extends Fixed;suffix:"!";}
+    ''',
+      ]);
+      expect(registry.marker(1, 'Padded'), '01)');
+      expect(registry.marker(-1, 'Padded'), '-1)');
+      expect(registry.marker(-12, 'Chinese'), '負壹拾貳!');
+      expect(registry.marker(10000, 'Auto'), '一〇〇〇〇!');
+      expect(registry.marker(27, 'Letter'), 'aa)');
+      expect(registry.marker(-1, 'FixedChild'), 'a!');
+    },
+  );
+  test('extends rejects symbols and uses later declarations and stylesheet replacement', () {
+    final registry = FlowCounterRegistry([
+      '''
+      @counter-style A {system:extends decimal-leading-zero;}
+      @counter-style Invalid {system:extends decimal;additive-symbols:1 "a";}
+      @counter-style A {system:extends upper-roman;system:extends none;suffix:")";}
+    ''',
+    ]);
+    expect(registry.marker(4, 'A'), 'IV)');
+    expect(registry.contains('Invalid'), isFalse);
+  });
   test(
     'pad allows either value order and ignores invalid later declarations',
     () {

@@ -15,13 +15,41 @@ class FlowCounterRegistry {
             _global.contains(name.toLowerCase())) {
           continue;
         }
-        final style = _parse(rule);
-        if (style != null && style.isValid) _styles[name] = style;
+        final definition = _parse(rule);
+        if (definition.isValid) _definitions[name] = definition;
       }
+    }
+    for (final name in _definitions.keys) {
+      _resolve(name, []);
     }
   }
 
+  final _definitions = <String, _CounterDefinition>{};
   final _styles = <String, FlowCounterStyle>{};
+  final _cycles = <String>{};
+
+  FlowCounterStyle _resolve(String name, List<String> path) {
+    if (_styles[name] case final cached?) return cached;
+    final definition = _definitions[name];
+    final decimal = predefinedFlowCounterStyle('decimal')!;
+    if (definition == null) return predefinedFlowCounterStyle(name) ?? decimal;
+    final cycle = path.indexOf(name);
+    if (cycle >= 0) {
+      _cycles.addAll(path.skip(cycle));
+      return decimal;
+    }
+    if (path.length >= 64) return decimal;
+    final parent = definition.parent;
+    final base = parent == null
+        ? null
+        : _resolve(_canonical(parent), [...path, name]);
+    final resolved = base == null
+        ? definition.style
+        : _inherit(_cycles.contains(name) ? decimal : base, definition);
+    _styles[name] = resolved;
+    return resolved;
+  }
+
   bool contains(String name) => _styles.containsKey(_canonical(name));
 
   /// 自定义样式包含其完整前后缀，布局不再额外插入空格。
@@ -76,6 +104,34 @@ class _Ident {
 }
 
 enum _Separator { comma }
+
+class _CounterDefinition {
+  const _CounterDefinition(this.style, this.parent, this.fields);
+  final FlowCounterStyle style;
+  final String? parent;
+  final Set<String> fields;
+  bool get isValid => parent == null
+      ? style.isValid
+      : !fields.contains('symbols') && !fields.contains('additive-symbols');
+}
+
+FlowCounterStyle _inherit(
+  FlowCounterStyle base,
+  _CounterDefinition definition,
+) {
+  final child = definition.style;
+  final fields = definition.fields;
+  return base.copyWith(
+    negativePrefix: fields.contains('negative') ? child.negativePrefix : null,
+    negativeSuffix: fields.contains('negative') ? child.negativeSuffix : null,
+    prefix: fields.contains('prefix') ? child.prefix : null,
+    suffix: fields.contains('suffix') ? child.suffix : null,
+    fallback: fields.contains('fallback') ? child.fallback : null,
+    ranges: fields.contains('range') ? child.ranges : null,
+    padWidth: fields.contains('pad') ? child.padWidth : null,
+    padSymbol: fields.contains('pad') ? child.padSymbol : null,
+  );
+}
 
 List<Object>? _tokens(css.Expression? expression) {
   if (expression is! css.Expressions) return null;
@@ -138,9 +194,10 @@ List<List<Object>> _groups(List<Object> tokens) {
   return result;
 }
 
-FlowCounterStyle? _parse(FlowCssCounterStyleRule rule) {
+_CounterDefinition _parse(FlowCssCounterStyleRule rule) {
   var system = FlowCounterSystem.symbolic;
-  var unsupportedExtends = false;
+  String? parent;
+  final fields = <String>{};
   var first = 1;
   var symbols = <String>[];
   var additive = <(int, String)>[];
@@ -161,8 +218,11 @@ FlowCounterStyle? _parse(FlowCssCounterStyleRule rule) {
       case 'system':
         if (tokens.first is! _Ident) continue;
         final word = (tokens.first as _Ident).value.toLowerCase();
-        if (word == 'extends' && tokens.length == 2 && tokens.last is _Ident) {
-          unsupportedExtends = true;
+        if (word == 'extends' &&
+            tokens.length == 2 &&
+            tokens.last is _Ident &&
+            (tokens.last as _Ident).value.toLowerCase() != 'none') {
+          parent = (tokens.last as _Ident).value;
           continue;
         }
         final candidate = FlowCounterSystem.values
@@ -174,12 +234,13 @@ FlowCounterStyle? _parse(FlowCssCounterStyleRule rule) {
                     tokens.length == 2 &&
                     tokens[1] is int)) {
           system = candidate;
-          unsupportedExtends = false;
+          parent = null;
           first = tokens.length == 2 ? tokens[1] as int : 1;
         }
       case 'symbols':
         if (strings.every((value) => value != null)) {
           symbols = strings.cast<String>();
+          fields.add('symbols');
         }
       case 'additive-symbols':
         final pairs = <(int, String)>[];
@@ -200,24 +261,31 @@ FlowCounterStyle? _parse(FlowCssCounterStyleRule rule) {
           }
           pairs.add((weight, symbol));
         }
-        if (valid) additive = pairs;
+        if (valid) {
+          additive = pairs;
+          fields.add('additive-symbols');
+        }
       case 'negative':
         if (tokens.length <= 2 && strings.every((value) => value != null)) {
           negative = [strings[0]!, tokens.length == 2 ? strings[1]! : ''];
+          fields.add('negative');
         }
       case 'prefix':
         if (tokens.length == 1 && strings.single != null) {
           prefix = strings.single!;
+          fields.add('prefix');
         }
       case 'suffix':
         if (tokens.length == 1 && strings.single != null) {
           suffix = strings.single!;
+          fields.add('suffix');
         }
       case 'fallback':
         if (tokens.length == 1 &&
             tokens.single is _Ident &&
             (tokens.single as _Ident).value.toLowerCase() != 'none') {
           fallback = (tokens.single as _Ident).value;
+          fields.add('fallback');
         }
       case 'pad':
         if (tokens.length != 2) continue;
@@ -228,12 +296,14 @@ FlowCounterStyle? _parse(FlowCssCounterStyleRule rule) {
         if (width is int && width >= 0 && symbol != null) {
           padWidth = width;
           padSymbol = symbol;
+          fields.add('pad');
         }
       case 'range':
         if (tokens.length == 1 &&
             tokens.single is _Ident &&
             (tokens.single as _Ident).value.toLowerCase() == 'auto') {
           ranges = [];
+          fields.add('range');
           continue;
         }
         final candidates = <(int?, int?)>[];
@@ -257,22 +327,28 @@ FlowCounterStyle? _parse(FlowCssCounterStyleRule rule) {
           }
           candidates.add((low, high));
         }
-        if (valid) ranges = candidates;
+        if (valid) {
+          ranges = candidates;
+          fields.add('range');
+        }
     }
   }
-  if (unsupportedExtends) return null;
-  return FlowCounterStyle(
-    system: system,
-    symbols: symbols,
-    additiveSymbols: additive,
-    firstSymbol: first,
-    negativePrefix: negative[0],
-    negativeSuffix: negative[1],
-    prefix: prefix,
-    suffix: suffix,
-    fallback: fallback,
-    ranges: ranges,
-    padWidth: padWidth,
-    padSymbol: padSymbol,
+  return _CounterDefinition(
+    FlowCounterStyle(
+      system: system,
+      symbols: symbols,
+      additiveSymbols: additive,
+      firstSymbol: first,
+      negativePrefix: negative[0],
+      negativeSuffix: negative[1],
+      prefix: prefix,
+      suffix: suffix,
+      fallback: fallback,
+      ranges: ranges,
+      padWidth: padWidth,
+      padSymbol: padSymbol,
+    ),
+    parent,
+    fields,
   );
 }

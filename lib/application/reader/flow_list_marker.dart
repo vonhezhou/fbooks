@@ -1,4 +1,5 @@
 import 'package:fbooks/application/reader/flow_complex_counter.dart';
+import 'package:fbooks/application/reader/flow_counter_style.dart';
 
 /// 当前受控语义配置的预定义计数样式；自定义样式仍由迁移关卡跟踪。
 final flowListStyleTypes = Set<String>.unmodifiable({
@@ -114,6 +115,121 @@ const _hebrewAdditive = [
   (1, 'א'),
 ];
 
+const _romanSymbols = [
+  (1000, 'm'),
+  (900, 'cm'),
+  (500, 'd'),
+  (400, 'cd'),
+  (100, 'c'),
+  (90, 'xc'),
+  (50, 'l'),
+  (40, 'xl'),
+  (10, 'x'),
+  (9, 'ix'),
+  (5, 'v'),
+  (4, 'iv'),
+  (1, 'i'),
+];
+
+/// 与旧标记格式化器共用符号数据，供自定义 extends 继承规范描述。
+FlowCounterStyle? predefinedFlowCounterStyle(String name) {
+  final complex = predefinedFlowComplexCounterStyle(name);
+  if (complex != null) return complex;
+  final numeric =
+      _numericSymbols[name] ??
+      (name == 'decimal' || name == 'decimal-leading-zero'
+          ? '0123456789'
+          : null);
+  if (numeric != null) {
+    return FlowCounterStyle(
+      system: FlowCounterSystem.numeric,
+      symbols: numeric.split(''),
+      suffix: name == 'cjk-decimal' ? '、' : '. ',
+      ranges: name == 'cjk-decimal' ? const [(0, null)] : const [],
+      padWidth: name == 'decimal-leading-zero' ? 2 : 0,
+      padSymbol: '0',
+    );
+  }
+  final alphabet =
+      _alphabeticSymbols[name] ??
+      switch (name) {
+        'lower-alpha' || 'lower-latin' => 'abcdefghijklmnopqrstuvwxyz',
+        'upper-alpha' || 'upper-latin' => 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
+        _ => null,
+      };
+  if (alphabet != null) {
+    return FlowCounterStyle(
+      system: FlowCounterSystem.alphabetic,
+      symbols: alphabet.split(''),
+      suffix: name.startsWith('hiragana') || name.startsWith('katakana')
+          ? '、'
+          : '. ',
+    );
+  }
+  final fixed = _fixedSymbols[name];
+  if (fixed != null) {
+    return FlowCounterStyle(
+      system: FlowCounterSystem.fixed,
+      symbols: fixed.split(''),
+      suffix: '、',
+    );
+  }
+  final bullet = switch (name) {
+    'disc' => '•',
+    'circle' => '◦',
+    'square' => '▪',
+    'disclosure-open' => '▾',
+    'disclosure-closed' => '▸',
+    _ => null,
+  };
+  if (bullet != null) {
+    return FlowCounterStyle(
+      system: FlowCounterSystem.cyclic,
+      symbols: [bullet],
+      suffix: ' ',
+    );
+  }
+  if (name == 'lower-roman' || name == 'upper-roman') {
+    return FlowCounterStyle(
+      system: FlowCounterSystem.additive,
+      additiveSymbols: [
+        for (final (weight, symbol) in _romanSymbols)
+          (weight, name == 'upper-roman' ? symbol.toUpperCase() : symbol),
+      ],
+      ranges: const [(1, 3999)],
+    );
+  }
+  if (name == 'hebrew') {
+    return const FlowCounterStyle(
+      system: FlowCounterSystem.additive,
+      additiveSymbols: _hebrewAdditive,
+      ranges: [(1, 10999)],
+    );
+  }
+  final places = switch (name) {
+    'armenian' || 'upper-armenian' => _armenianPlaces,
+    'lower-armenian' =>
+      _armenianPlaces.map((place) => place.toLowerCase()).toList(),
+    'georgian' => _georgianPlaces,
+    _ => null,
+  };
+  if (places == null) return null;
+  final pairs = <(int, String)>[];
+  var power = 1;
+  for (final place in places) {
+    for (var i = 0; i < place.length; i++) {
+      pairs.add((power * (i + 1), place[i]));
+    }
+    power *= 10;
+  }
+  pairs.sort((a, b) => b.$1.compareTo(a.$1));
+  return FlowCounterStyle(
+    system: FlowCounterSystem.additive,
+    additiveSymbols: pairs,
+    ranges: [(1, name == 'georgian' ? 19999 : 9999)],
+  );
+}
+
 /// 只产生装饰文字，不改变正文、锚点或版本 1 阅读范围。
 String formatFlowListMarker(int value, String style) {
   final normalized = style.toLowerCase();
@@ -176,21 +292,7 @@ String formatFlowListMarker(int value, String style) {
     case 'lower-roman':
     case 'upper-roman':
       if (value < 1 || value > 3999) return '$value.';
-      final result = _additive(value, const [
-        (1000, 'm'),
-        (900, 'cm'),
-        (500, 'd'),
-        (400, 'cd'),
-        (100, 'c'),
-        (90, 'xc'),
-        (50, 'l'),
-        (40, 'xl'),
-        (10, 'x'),
-        (9, 'ix'),
-        (5, 'v'),
-        (4, 'iv'),
-        (1, 'i'),
-      ]);
+      final result = _additive(value, _romanSymbols);
       return '${normalized.startsWith('upper-') ? result.toUpperCase() : result}.';
     default:
       return '$value.';

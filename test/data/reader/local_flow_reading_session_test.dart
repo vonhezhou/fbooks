@@ -43,12 +43,13 @@ void main() {
       ('ethiopic-numeric', true, ['፬/', '፱/']),
       ('Binary', true, ['[100]', '[1001]']),
       ('Padded', true, ['000100) ', '001001) ']),
+      ('Extended', true, ['[000100]', '[001001]']),
     ]) {
       final archive = ZipDecoder().decodeBytes(
         epubStyleFixture(containerFont()),
       );
       final body =
-          '<html><head><style>@counter-style Binary {system:numeric;symbols:"0" "1";prefix:"[";suffix:"]";} @counter-style Padded {system:numeric;symbols:"0" "1";pad:6 "0";suffix:") ";}</style></head><body><h1>Body</h1>'
+          '<html><head><style>@counter-style Binary {system:numeric;symbols:"0" "1";prefix:"[";suffix:"]";} @counter-style Padded {system:numeric;symbols:"0" "1";pad:6 "0";suffix:") ";} @counter-style Extended {system:extends Padded;prefix:"[";suffix:"]";}</style></head><body><h1>Body</h1>'
           '<ol type="a" dir="rtl" style="list-style-type:$style;padding-block:12px 5%;padding-inline:1em 2em;border-inline:2px solid #1234;border-inline-end-width:4px;border-block:3px solid #1234;background-color:rgba(2,4,6,.5);background-image:url(images/pic.gif);list-style-image:url(images/pic.gif)" ${numbered ? 'start="4" reversed="reversed"' : ''}>'
           '<li>Alpha one.</li><li id="beta" ${numbered ? 'value="9"' : ''}>Beta two.</li>'
           '</ol></body></html>';
