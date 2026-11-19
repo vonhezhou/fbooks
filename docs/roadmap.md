@@ -622,8 +622,13 @@ complete.
   2026-11-12 已完成 macOS 深色 Debug 窗口回归，覆盖详情布局、搜索历史与清除、
   NUC 指定小说的前两章预览、续读及返回搜索。NUC 更新后预览接口返回 200，
   手机、平板及其他来源的验收继续保留。详见[带截图的验收报告](../output/pdf/fbooks-macos-ui-acceptance-2026-11-12.pdf)。
-- [ ] Define a stable book-source plugin interface so local libraries and OPDS
-  remain first-class sources while new catalogs can be added independently.
+- [x] Define the built-in book-source adapter registration interface so local
+  libraries and OPDS remain first-class sources. 2026-11-19 新增可替换注册表及能力声明，
+  本地、OPDS、Mansou 与 Audiobookshelf 各自独立适配。未支持操作在 I/O 前失败，
+  拒绝错误来源与取消后的迟到结果，不重开不可读格式。沿用现有配置/安全凭据、
+  来源身份和 schema 14；真实 Provider/SQLite 与三类认证隔离通过。静态分析及
+  全量 1303 项测试通过，无 UI 或宿主改动。此项只覆盖随应用编译的适配器接口，
+  外部插件 ABI、运行时加载和通用配置协议继续保留后续范围。
 - [ ] Provide source plugin configuration, credential handling, failure states,
   and an availability policy without exposing unreadable formats to users.
 

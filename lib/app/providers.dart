@@ -89,7 +89,10 @@ import 'package:fbooks/data/sources/shared_preferences_search_history_repository
 import 'package:fbooks/data/sources/shared_preferences_search_scope_repository.dart';
 import 'package:fbooks/application/sources/catalog_library.dart';
 import 'package:fbooks/data/sources/http_mansou_catalog.dart';
-import 'package:fbooks/data/sources/http_source_catalog.dart';
+import 'package:fbooks/data/sources/http_opds_source_catalog.dart';
+import 'package:fbooks/data/sources/audiobookshelf_source_catalog.dart';
+import 'package:fbooks/data/sources/local_library_catalog.dart';
+import 'package:fbooks/application/sources/source_catalog_registry.dart';
 import 'package:fbooks/data/sources/mansou_reading_sessions.dart';
 
 import 'package:fbooks/application/mansou/mansou_client.dart';
@@ -261,14 +264,25 @@ final audiobookshelfImporterProvider = Provider<AudiobookshelfImporter>(
   ),
 );
 
+final sourceCatalogAdaptersProvider =
+    Provider<Map<LibrarySourceKind, SourceCatalogAdapter>>(
+      (ref) => Map.unmodifiable({
+        LibrarySourceKind.local: LocalLibraryCatalog(
+          ref.watch(publicationRepositoryProvider),
+        ),
+        LibrarySourceKind.opds: HttpOpdsSourceCatalog(
+          ref.watch(opdsCatalogClientProvider),
+          ref.watch(opdsCredentialsRepositoryProvider),
+          ref.watch(opdsHttpClientProvider),
+        ),
+        LibrarySourceKind.mansou: ref.watch(mansouCatalogProvider),
+        LibrarySourceKind.audiobookshelf: AudiobookshelfSourceCatalog(
+          ref.watch(audiobookshelfClientProvider),
+        ),
+      }),
+    );
 final sourceCatalogProvider = Provider<SourceCatalog>(
-  (ref) => HttpSourceCatalog(
-    ref.watch(mansouCatalogProvider),
-    ref.watch(opdsCatalogClientProvider),
-    ref.watch(opdsCredentialsRepositoryProvider),
-    ref.watch(opdsHttpClientProvider),
-    audiobookshelf: ref.watch(audiobookshelfClientProvider),
-  ),
+  (ref) => SourceCatalogRegistry(ref.watch(sourceCatalogAdaptersProvider)),
 );
 
 final searchScopeRepositoryProvider = Provider<SearchScopeRepository>(

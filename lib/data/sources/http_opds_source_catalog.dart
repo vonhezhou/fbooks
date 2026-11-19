@@ -1,57 +1,29 @@
-import 'package:fbooks/application/audiobookshelf/audiobookshelf_client.dart';
 import 'package:fbooks/application/sources/opds_catalog_books.dart';
 import 'package:fbooks/application/mansou/mansou_client.dart';
 import 'package:fbooks/application/opds/opds_catalog_client.dart';
 import 'package:fbooks/application/opds/opds_credentials_repository.dart';
 import 'package:fbooks/application/sources/source_catalog.dart';
-import 'package:fbooks/data/sources/http_mansou_catalog.dart';
-import 'package:fbooks/domain/library/library_source.dart';
+import 'package:fbooks/application/sources/source_catalog_registry.dart';
 import 'package:http/http.dart' as http;
 import 'package:xml/xml.dart';
 
-class HttpSourceCatalog implements SourceCatalog {
-  HttpSourceCatalog(
-    this._mansou,
-    this._opds,
-    this._credentials,
-    this._http, {
-    this.audiobookshelf,
-  });
-  final HttpMansouCatalog _mansou;
+class HttpOpdsSourceCatalog extends SourceCatalogAdapter {
+  HttpOpdsSourceCatalog(this._opds, this._credentials, this._http);
   final OpdsCatalogClient _opds;
   final OpdsCredentialsRepository _credentials;
   final http.Client _http;
-  final AudiobookshelfClient? audiobookshelf;
-
   @override
-  Future<List<CatalogRemoteSource>> sources(LibrarySource source) =>
-      _mansou.sources(source);
-
+  Set<SourceCatalogCapability> get capabilities => const {
+    SourceCatalogCapability.search,
+    SourceCatalogCapability.details,
+  };
   @override
   Stream<CatalogSearchGroup> search(
     CatalogSearchRequest request,
     MansouImportCancellation cancellation,
   ) async* {
+    cancellation.check();
     final source = request.source;
-    if (source.kind == LibrarySourceKind.audiobookshelf) {
-      yield CatalogSearchGroup(
-        id: source.id,
-        source: source,
-        label: source.name,
-        books: request.comics
-            ? const []
-            : await audiobookshelf!.search(
-                source,
-                request.keyword,
-                cancellation,
-              ),
-      );
-      return;
-    }
-    if (source.kind == LibrarySourceKind.mansou) {
-      yield* _mansou.search(request, cancellation);
-      return;
-    }
     final credentials = await _credentials.load(source.id);
     final root = await _opds.fetch(
       source.endpoint!,
@@ -125,44 +97,6 @@ class HttpSourceCatalog implements SourceCatalog {
       next: result.next?.toString(),
     );
   }
-
-  @override
-  Future<CatalogBook> details(
-    CatalogBook book,
-    MansouImportCancellation cancellation,
-  ) => book.source.kind == LibrarySourceKind.audiobookshelf
-      ? audiobookshelf!.details(book, cancellation)
-      : book.canReadOnline
-      ? _mansou.details(book, cancellation)
-      : Future.value(book);
-  @override
-  Future<List<String>> pages(
-    CatalogBook book,
-    String chapter,
-    MansouImportCancellation cancellation,
-  ) => _mansou.pages(book, chapter, cancellation);
-  @override
-  Future<String> text(
-    CatalogBook book,
-    String chapter,
-    MansouImportCancellation cancellation,
-  ) => _mansou.text(book, chapter, cancellation);
-  @override
-  Future<MansouDownload> download(CatalogBook book) => _mansou.download(book);
-  @override
-  Future<List<MansouDownload>> existingDownloads(CatalogBook book) =>
-      _mansou.existingDownloads(book);
-  @override
-  Future<CatalogDownloadStatus> downloadStatus(
-    CatalogBook book,
-    MansouDownload download,
-  ) => _mansou.downloadStatus(book, download);
-  @override
-  Future<void> controlDownload(
-    CatalogBook book,
-    MansouDownload download,
-    String action,
-  ) => _mansou.controlDownload(book, download, action);
 }
 
 Uri expandSearchTemplate(String template, String keyword) {

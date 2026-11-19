@@ -2,6 +2,8 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:typed_data';
 
+import 'package:fbooks/application/sources/source_catalog_registry.dart';
+
 import 'package:fbooks/application/mansou/mansou_client.dart';
 import 'package:fbooks/application/mansou/mansou_token_repository.dart';
 import 'package:fbooks/application/sources/source_catalog.dart';
@@ -9,7 +11,16 @@ import 'package:fbooks/domain/library/library_source.dart';
 import 'package:fbooks/domain/publication/publication.dart';
 import 'package:http/http.dart' as http;
 
-class HttpMansouCatalog {
+class HttpMansouCatalog extends SourceCatalogAdapter {
+  @override
+  Set<SourceCatalogCapability> get capabilities => const {
+    SourceCatalogCapability.search,
+    SourceCatalogCapability.sources,
+    SourceCatalogCapability.details,
+    SourceCatalogCapability.comicPages,
+    SourceCatalogCapability.text,
+    SourceCatalogCapability.serverDownloads,
+  };
   HttpMansouCatalog(this._client, this._tokens);
   final http.Client _client;
   final MansouTokenRepository _tokens;
@@ -87,6 +98,7 @@ class HttpMansouCatalog {
     return jsonDecode(text);
   }
 
+  @override
   Future<List<CatalogRemoteSource>> sources(
     LibrarySource source, {
     MansouImportCancellation? cancellation,
@@ -160,38 +172,39 @@ class HttpMansouCatalog {
     cover: Uri.tryParse(item['coverUrl'] as String? ?? ''),
   );
 
+  @override
   Stream<CatalogSearchGroup> search(
-    CatalogSearchRequest input,
+    CatalogSearchRequest request,
     MansouImportCancellation cancellation,
   ) async* {
-    final available = await sources(input.source, cancellation: cancellation);
+    final available = await sources(request.source, cancellation: cancellation);
     cancellation.check();
     final selected = available
         .where(
           (item) =>
-              (input.sourceKey == null || input.sourceKey == item.key) &&
-              (input.selectedSources == null ||
-                  input.selectedSources!.contains(
+              (request.sourceKey == null || request.sourceKey == item.key) &&
+              (request.selectedSources == null ||
+                  request.selectedSources!.contains(
                     '${item.comic ? 'comic' : 'novel'}:${item.key}',
                   )),
         )
         .toList();
     if (selected.isEmpty ||
         !selected.any(
-          (item) => input.comics
+          (item) => request.comics
               ? item.comic
-              : input.novels
+              : request.novels
               ? !item.comic
               : true,
         )) {
       yield CatalogSearchGroup(
-        id: input.source.id,
-        source: input.source,
-        label: input.source.name,
+        id: request.source.id,
+        source: request.source,
+        label: request.source.name,
         error:
             selected.isEmpty &&
-                (input.sourceKey != null ||
-                    input.selectedSources?.isNotEmpty == true)
+                (request.sourceKey != null ||
+                    request.selectedSources?.isNotEmpty == true)
             ? StateError('Selected source is unavailable')
             : null,
       );
@@ -210,9 +223,9 @@ class HttpMansouCatalog {
         if (!cancellation.isCancelled) {
           controller.add(
             CatalogSearchGroup(
-              id: input.source.id,
-              source: input.source,
-              label: input.source.name,
+              id: request.source.id,
+              source: request.source,
+              label: request.source.name,
               error: error,
             ),
           );
@@ -221,8 +234,10 @@ class HttpMansouCatalog {
     }
 
     final operations = [
-      if (!input.novels) forward(_searchComics(input, selected, cancellation)),
-      if (!input.comics) forward(_searchNovels(input, selected, cancellation)),
+      if (!request.novels)
+        forward(_searchComics(request, selected, cancellation)),
+      if (!request.comics)
+        forward(_searchNovels(request, selected, cancellation)),
     ];
     unawaited(Future.wait(operations).whenComplete(controller.close));
     yield* controller.stream;
@@ -389,6 +404,7 @@ class HttpMansouCatalog {
     if (!complete) throw const FormatException('Search stream disconnected');
   }
 
+  @override
   Future<CatalogBook> details(
     CatalogBook book,
     MansouImportCancellation cancellation,
@@ -429,6 +445,7 @@ class HttpMansouCatalog {
     );
   }
 
+  @override
   Future<List<String>> pages(
     CatalogBook book,
     String chapter,
@@ -462,6 +479,7 @@ class HttpMansouCatalog {
     return response.stream.toBytes().timeout(const Duration(seconds: 60));
   }
 
+  @override
   Future<String> text(
     CatalogBook book,
     String chapter,
@@ -480,6 +498,7 @@ class HttpMansouCatalog {
     return data['content'] as String;
   }
 
+  @override
   Future<MansouDownload> download(CatalogBook book) async {
     final data = await json(
       book.source,
@@ -504,6 +523,7 @@ class HttpMansouCatalog {
     );
   }
 
+  @override
   Future<CatalogDownloadStatus> downloadStatus(
     CatalogBook book,
     MansouDownload download,
@@ -529,6 +549,7 @@ class HttpMansouCatalog {
     );
   }
 
+  @override
   Future<List<MansouDownload>> existingDownloads(CatalogBook book) async {
     final tasks = await json(
       book.source,
@@ -555,6 +576,7 @@ class HttpMansouCatalog {
     ];
   }
 
+  @override
   Future<void> controlDownload(
     CatalogBook book,
     MansouDownload download,

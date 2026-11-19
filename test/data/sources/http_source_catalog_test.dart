@@ -4,14 +4,12 @@ import 'package:fbooks/application/mansou/mansou_client.dart';
 import 'package:fbooks/application/opds/opds_credentials.dart';
 import 'package:fbooks/application/sources/source_catalog.dart';
 import 'package:fbooks/data/opds/http_opds_catalog_client.dart';
-import 'package:fbooks/data/sources/http_mansou_catalog.dart';
-import 'package:fbooks/data/sources/http_source_catalog.dart';
+import 'package:fbooks/data/sources/http_opds_source_catalog.dart';
 import 'package:fbooks/domain/library/library_source.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 
-import '../../support/mansou_fakes.dart';
 import '../../support/opds_fakes.dart';
 
 void main() {
@@ -83,8 +81,7 @@ void main() {
       );
     });
     addTearDown(client.close);
-    final catalog = HttpSourceCatalog(
-      HttpMansouCatalog(client, MemoryMansouTokens()),
+    final catalog = HttpOpdsSourceCatalog(
       HttpOpdsCatalogClient(client),
       credentials,
       client,
@@ -121,8 +118,7 @@ void main() {
       );
     });
     addTearDown(client.close);
-    final catalog = HttpSourceCatalog(
-      HttpMansouCatalog(client, MemoryMansouTokens()),
+    final catalog = HttpOpdsSourceCatalog(
       HttpOpdsCatalogClient(client),
       FakeOpdsCredentialsRepository(),
       client,
