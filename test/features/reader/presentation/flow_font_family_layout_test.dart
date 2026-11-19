@@ -33,7 +33,7 @@ void main() {
           ).join();
           final source =
               '<div style="font-family:SourceAlternate">'
-                  '<p style="font-family:SourceSubset,SourceAlternate,SourcePreview">Alpha <code>Code <span style="font-family:initial">Reset</span></code> Omega.</p>'
+              '<p style="font-family:SourceSubset,SourcePreview">Alpha <code>Code <span style="font-family:initial">Reset</span></code> Omega.</p>'
               '<pre>Pre <span style="font-family:initial">PreReset</span></pre>'
               '<ol style="font-family:SourceAlternate"><li><span style="font-family:SourcePreview">Inner item</span></li></ol>'
               '<table style="font:18px SourceAlternate"><tr><th>Header</th><td style="font-family:initial">Cell</td></tr></table>'
@@ -67,9 +67,7 @@ void main() {
                 theme: theme.copyWith(
                   textTheme: textTheme.copyWith(
                     bodyLarge: textTheme.bodyLarge!.copyWith(
-                      fontFamilyFallback: userFont
-                          ? const ['SourceAlternate']
-                          : const [],
+                      fontFamilyFallback: const ['SourceAlternate'],
                     ),
                   ),
                 ),

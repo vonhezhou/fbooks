@@ -1661,6 +1661,7 @@ class _FlowChapterRendererState extends State<FlowChapterRenderer> {
       widget.chapter,
       constraints,
       horizontalPadding,
+      widget.preferences.fontId,
       widget.preferences.fontSize,
       widget.preferences.lineHeight,
       widget.preferences.topPadding,
