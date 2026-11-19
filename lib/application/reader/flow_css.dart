@@ -1,11 +1,24 @@
 import 'dart:typed_data';
 
+import 'package:fbooks/application/reader/flow_css_counter_rule.dart';
+
 import 'package:csslib/parser.dart' as css;
 import 'package:csslib/visitor.dart' as css;
 import 'package:html/dom.dart' as dom;
 
 /// 保留原始十六进制色值的 CSS 打印器，供清理与受控级联共用。
 class FlowCssPrinter extends css.CssPrinter {
+  @override
+  void visitRuleSet(css.RuleSet node) {
+    if (node is FlowCssCounterStyleRule) {
+      emit('@counter-style ${node.name} {');
+      node.declarationGroup.visit(this);
+      emit('}');
+    } else {
+      super.visitRuleSet(node);
+    }
+  }
+
   @override
   void visitHexColorTerm(css.HexColorTerm node) {
     final original = node.span?.text;
@@ -120,8 +133,10 @@ Map<dom.Element, Map<String, FlowCssDeclaration>> resolveFlowCssDeclarations(
     }.contains((style.attributes['media'] ?? '').trim().toLowerCase())) {
       continue;
     }
-    for (final rule
-        in css.parse(style.text).topLevels.whereType<css.RuleSet>()) {
+    for (final rule in parseFlowCssStyleSheet(
+      style.text,
+    ).topLevels.whereType<css.RuleSet>()) {
+      if (rule is FlowCssCounterStyleRule) continue;
       for (final selector
           in rule.selectorGroup?.selectors ?? <css.Selector>[]) {
         final text = selector.span?.text;

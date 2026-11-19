@@ -7,6 +7,28 @@ import 'package:flutter_test/flutter_test.dart';
 import '../../support/minimal_font_fixture.dart';
 
 void main() {
+  test('imported counter rules survive cleanup in order without reading image symbols', () async {
+    final document = html.parse(
+      '<link rel="stylesheet" href="main.css"><p>Body</p>',
+    );
+    final resources = <String>[];
+    await EpubStyleResolver(
+      readCss: (path) async => path.endsWith('main.css')
+          ? '@import "base.css"; @counter-style Named {system:fixed;symbols:"new";suffix:")";} p{font-style:italic}'
+          : '@counter-style Named {symbols:"old";} @counter-style Image {symbols:url(https://remote.test/image.png);fallback:decimal;}',
+      readResource: (path) async {
+        resources.add(path);
+        return null;
+      },
+    ).resolve(document, 'OPS/body.xhtml');
+    final printed = document.querySelector('style')!.text;
+    expect(printed, contains('@counter-style Named'));
+    expect(printed.indexOf('old'), lessThan(printed.indexOf('new')));
+    expect(printed, isNot(contains('remote.test')));
+    expect(printed, isNot(contains('fbooks-counter-style')));
+    expect(resources, isEmpty);
+    expect(document.body!.text, 'Body');
+  });
   test(
     'CSS cleanup preserves authored RGBA hex tokens before semantic projection',
     () async {

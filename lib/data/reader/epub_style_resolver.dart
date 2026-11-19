@@ -3,7 +3,7 @@ import 'dart:typed_data';
 
 import 'package:crypto/crypto.dart';
 import 'package:fbooks/application/reader/flow_css.dart';
-import 'package:csslib/parser.dart' as css;
+import 'package:fbooks/application/reader/flow_css_counter_rule.dart';
 import 'package:csslib/visitor.dart';
 import 'package:fbooks/data/fonts/font_validation.dart';
 import 'package:fbooks/data/reader/epub_resource_path.dart';
@@ -119,7 +119,7 @@ class EpubStyleResolver {
     }
     StyleSheet sheet;
     try {
-      sheet = css.parse(source);
+      sheet = parseFlowCssStyleSheet(source);
     } catch (_) {
       _logger.warning('EPUB stylesheet invalid; using fallback.');
       return StyleSheet([], null);
@@ -155,6 +155,15 @@ class EpubStyleResolver {
         }
       } else if (node is FontFaceDirective) {
         await _readFontFace(node, origin);
+      } else if (node is FlowCssCounterStyleRule) {
+        // 计数规则只承载文本描述；图片符号不触发外部或包内资源读取。
+        node.declarationGroup.declarations.removeWhere((declaration) {
+          if (declaration is! Declaration) return true;
+          final urls = _UrlCollector();
+          declaration.expression?.visit(urls);
+          return urls.urls.isNotEmpty;
+        });
+        nodes.add(node);
       } else if (node is RuleSet) {
         await _resolveUrls(node, origin);
         nodes.add(node);
