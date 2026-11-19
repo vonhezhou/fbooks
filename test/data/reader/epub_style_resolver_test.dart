@@ -7,6 +7,29 @@ import 'package:flutter_test/flutter_test.dart';
 import '../../support/minimal_font_fixture.dart';
 
 void main() {
+  test('enclosed extensions gate resources without weakening declaration validation', () async {
+    final document = html.parse('''<style>
+      @supports (not (future url(probe.png))) and (not ({ @with [balanced] })) {
+        @media screen {p{background-image:url(real.png)}}
+      }
+      @supports (future words) {p{background-image:url(unsupported.png)}}
+      @supports not (future url(bad space.png)) {p{background-image:url(bad-url.png)}}
+      @supports not (font-weight:bold;) {p{background-image:url(bad-declaration.png)}}
+      @supports not ((font-weight:bold)or(font-style:italic)) {p{background-image:url(bad-operator.png)}}
+      @supports (not (future words)) or (display:grid) {p{background-image:url(unknown.png)}}
+    </style><p>Text</p>''');
+    final reads = <String>[];
+    await EpubStyleResolver(
+      readCss: (_) async => null,
+      readResource: (path) async {
+        reads.add(path);
+        return (bytes: Uint8List.fromList([1, 2, 3]), mimeType: 'image/png');
+      },
+    ).resolve(document, 'OPS/body.xhtml');
+    expect(reads, ['OPS/real.png']);
+    expect(document.querySelector('style')!.text, contains('data:image/png'));
+    expect(document.body!.text, 'Text');
+  });
   test(
     'unknown function fallback is bounded and never reads its probe resources',
     () async {

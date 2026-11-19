@@ -4,7 +4,7 @@ class _InvalidSupportsSource implements Exception {
   const _InvalidSupportsSource();
 }
 
-/// 函数型前向兼容条件为 false；声明有效性仍由既有严格解析入口提供。
+/// 受控前向兼容条件为 false；声明有效性仍由既有严格解析入口提供。
 bool? evaluateFlowCssSupportsSource(
   String source, {
   required bool? Function(String source) declaration,
@@ -96,6 +96,20 @@ class _Parser {
       if (property != null && colon < end - 1 && source[colon] == ':') {
         offset = end;
         return declaration(source.substring(start, end));
+      }
+      // 只接纳不呈条件形状的括号扩展；已识别的声明／布尔结构不能失败后退化为假。
+      final conditionShape =
+          source[inside] == '(' ||
+          property != null &&
+              (const {
+                    'not',
+                    'and',
+                    'or',
+                  }.contains(property.value.toLowerCase()) ||
+                  source[property.end] == '(');
+      if (!conditionShape) {
+        offset = end;
+        return false;
       }
       offset = inside;
       final value = condition(depth + 1);

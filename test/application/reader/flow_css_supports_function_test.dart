@@ -41,7 +41,6 @@ void main() {
       'future() or (display:grid)',
       'not (future() and (display:grid))',
       '(not future()) or (display:grid)',
-      'not (future words)',
     ]) {
       expect(applies(source), isFalse, reason: source);
     }
