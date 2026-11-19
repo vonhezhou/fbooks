@@ -202,6 +202,7 @@ css.StyleSheet parseFlowCssStyleSheet(String source) {
             .trim()
             .toLowerCase();
         repairing =
+            property == 'font-style' ||
             property == 'list-style' ||
             property == 'list-style-type' ||
             counterBlock && _counterDescriptors.contains(property);

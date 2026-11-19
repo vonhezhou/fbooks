@@ -11,11 +11,13 @@ Future<void> loadSourcePreviewFonts() async {
   if (fontPath == null) return;
   final font = ByteData.sublistView(await File(fontPath).readAsBytes());
   final loader = FontLoader('SourcePreview')..addFont(Future.value(font));
-  final boldFont = Platform.environment['FBOOKS_VISUAL_BOLD_FONT'];
-  if (boldFont != null) {
-    loader.addFont(
-      Future.value(ByteData.sublistView(await File(boldFont).readAsBytes())),
-    );
+  for (final face in ['BOLD', 'ITALIC', 'BOLD_ITALIC']) {
+    final path = Platform.environment['FBOOKS_VISUAL_${face}_FONT'];
+    if (path != null) {
+      loader.addFont(
+        Future.value(ByteData.sublistView(await File(path).readAsBytes())),
+      );
+    }
   }
   await loader.load();
   final icons = Platform.environment['FBOOKS_VISUAL_ICONS'];

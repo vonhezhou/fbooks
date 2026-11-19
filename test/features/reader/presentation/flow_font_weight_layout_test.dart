@@ -23,17 +23,17 @@ void main() {
   for (final width in [390.0, 800.0, 1280.0]) {
     for (final dark in [false, true]) {
       testWidgets(
-        'inline weights keep resets, marker inheritance and canonical reflow width=$width dark=$dark',
+        'inline font styles keep resets, marker inheritance and canonical reflow width=$width dark=$dark',
         (tester) async {
           tester.view.physicalSize = Size(width, 820);
           tester.view.devicePixelRatio = 1;
           addTearDown(tester.view.resetPhysicalSize);
           addTearDown(tester.view.resetDevicePixelRatio);
           final source =
-              '<h2>Heading <span style="font-weight:normal">Normal</span> <strong>Heavy</strong></h2>'
-              '<p style="font-weight:500">Alpha <span style="font-weight:100">thin</span> <span style="font-weight:600">semi</span> Omega.</p>'
-              '<ol style="font-weight:600"><li><span style="font-weight:normal">Normal item</span></li></ol>'
-              '<table><tr><th>Header</th><td style="font-weight:300">Cell</td></tr></table>'
+              '<h2 style="font-style:italic">Heading <span style="font-weight:normal;font-style:normal">Normal</span> <strong>Heavy</strong></h2>'
+              '<p style="font-weight:500;font-style:italic">Alpha <span style="font-weight:100;font-style:normal">thin</span> <span style="font-weight:600;font-style:unset">semi</span> Omega.</p>'
+              '<ol style="font-weight:600;font-style:oblique"><li><span style="font-weight:normal;font-style:normal">Normal item</span></li></ol>'
+              '<table style="font-style:italic"><tr><th>Header</th><td style="font-weight:300;font-style:initial">Cell</td></tr></table>'
               '${List.generate(60, (i) => '<p>Tail $i. ${'A long paragraph keeps stable positions across font changes. ' * 3}</p>').join()}';
           final parsed = parseFlowHtml(
             source,
@@ -102,6 +102,16 @@ void main() {
                 ?.fontWeight;
           }
 
+          FontStyle? style(String paragraphText, String token) {
+            final p = paragraph(paragraphText);
+            return p.text
+                .getSpanForPosition(
+                  TextPosition(offset: p.text.toPlainText().indexOf(token)),
+                )!
+                .style
+                ?.fontStyle;
+          }
+
           Offset point(String word, bool end) {
             final p = paragraph('Alpha');
             final start = p.text.toPlainText().indexOf(word);
@@ -120,6 +130,15 @@ void main() {
           }
 
           await pump(18);
+          expect(style('Heading', 'Heading'), FontStyle.italic);
+          expect(style('Heading', 'Normal'), FontStyle.normal);
+          expect(style('Heading', 'Heavy'), FontStyle.italic);
+          expect(style('Alpha', 'Alpha'), FontStyle.italic);
+          expect(style('Alpha', 'thin'), FontStyle.normal);
+          expect(style('Alpha', 'semi'), FontStyle.italic);
+          expect(style('Normal item', 'Normal'), FontStyle.normal);
+          expect(style('Header', 'Header'), FontStyle.italic);
+          expect(style('Cell', 'Cell'), FontStyle.normal);
           expect(weight('Heading', 'Heading'), FontWeight.w700);
           expect(weight('Heading', 'Normal'), FontWeight.w400);
           if (Platform.environment['FBOOKS_VISUAL_BOLD_FONT'] != null) {
@@ -162,13 +181,20 @@ void main() {
                 ?.fontWeight,
             FontWeight.w600,
           );
+          expect(
+            marker.text
+                .getSpanForPosition(const TextPosition(offset: 0))!
+                .style
+                ?.fontStyle,
+            FontStyle.italic,
+          );
           final markerRect = marker.localToGlobal(Offset.zero) & marker.size;
           expect(markerRect.left, greaterThanOrEqualTo(24 - .01));
           expect(markerRect.right, lessThanOrEqualTo(width - 24 + .01));
           await captureSourcePreview(
             tester,
             const Key('weight-preview'),
-            '/tmp/fbooks-font-weight-${width.toInt()}-$dark.png',
+            '/tmp/fbooks-font-style-${width.toInt()}-$dark.png',
           );
           await tester.sendKeyDownEvent(LogicalKeyboardKey.altLeft);
           final gesture = await tester.startGesture(

@@ -84,6 +84,7 @@ class FlowInline {
     this.table,
     this.strong = false,
     this.fontWeight,
+    this.fontStyle,
     this.underlined = false,
     this.struckThrough = false,
     this.monospace = false,
@@ -110,6 +111,9 @@ class FlowInline {
 
   /// 受控九档 CSS 字重；null 保留旧格式的 strong 呈现。
   final int? fontWeight;
+
+  /// 显式 normal 可覆盖所属块斜体；null 保留旧格式规则。
+  final FlowFontStyle? fontStyle;
   final bool underlined;
   final bool struckThrough;
   final bool monospace;
@@ -125,6 +129,8 @@ class FlowInline {
 }
 
 enum FlowInlineScript { normal, superscript, subscript }
+
+enum FlowFontStyle { normal, italic }
 
 enum FlowBlockKind {
   paragraph,
@@ -173,6 +179,7 @@ class FlowBlock {
     this.rightToLeft,
     this.boxKind,
     this.fontWeight,
+    this.fontStyle,
   }) : assert(
          fontWeight == null ||
              fontWeight >= 100 && fontWeight <= 900 && fontWeight % 100 == 0,
@@ -222,6 +229,7 @@ class FlowBlock {
        markerMode = FlowListMarkerMode.text,
        markerOutside = null,
        fontWeight = null,
+       fontStyle = null,
        markerImage = null,
        alignment = null,
        rightToLeft = false,
@@ -246,6 +254,7 @@ class FlowBlock {
       markerMode = FlowListMarkerMode.text,
       markerOutside = null,
       fontWeight = null,
+      fontStyle = null,
       markerImage = null,
       alignment = null,
       rightToLeft = false,
@@ -273,6 +282,7 @@ class FlowBlock {
       markerMode = FlowListMarkerMode.text,
       markerOutside = null,
       fontWeight = null,
+      fontStyle = null,
       markerImage = null,
       alignment = null,
       rightToLeft = false,
@@ -302,6 +312,7 @@ class FlowBlock {
       markerMode = FlowListMarkerMode.text,
       markerOutside = null,
       fontWeight = null,
+      fontStyle = null,
       markerImage = null,
       alignment = null,
       rightToLeft = false,
@@ -329,6 +340,7 @@ class FlowBlock {
        markerMode = FlowListMarkerMode.text,
        markerOutside = null,
        fontWeight = null,
+       fontStyle = null,
        markerImage = null,
        alignment = null,
        rightToLeft = null,
@@ -353,6 +365,7 @@ class FlowBlock {
   final FlowDirectionalBoxDecoration? decoration;
   final FlowBlockKind kind;
   final int? fontWeight;
+  final FlowFontStyle? fontStyle;
   final List<FlowInline> inlines;
   final int headingLevel;
   final int depth;

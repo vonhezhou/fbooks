@@ -2271,6 +2271,7 @@ Widget _flowTextBlock(
     fontSize: preferences.fontSize * scale,
     height: preferences.lineHeight,
     letterSpacing: preferences.letterSpacing,
+    fontStyle: _flowFontStyle(block.fontStyle),
     fontWeight:
         _flowFontWeight(block.fontWeight) ?? (heading ? FontWeight.bold : null),
     fontFamily: preformatted && preferences.fontId.isEmpty ? 'monospace' : null,
@@ -2552,6 +2553,12 @@ class _InlineEpubTable extends StatelessWidget {
   }
 }
 
+FontStyle? _flowFontStyle(FlowFontStyle? style) => switch (style) {
+  FlowFontStyle.normal => FontStyle.normal,
+  FlowFontStyle.italic => FontStyle.italic,
+  null => null,
+};
+
 FontWeight? _flowFontWeight(int? weight) =>
     weight == null ? null : FontWeight.values[weight ~/ 100 - 1];
 
@@ -2567,7 +2574,9 @@ TextStyle? _segmentTextStyle(
     if (segment.struckThrough) TextDecoration.lineThrough,
   ];
   return baseStyle?.copyWith(
-    fontStyle: segment.emphasized ? FontStyle.italic : null,
+    fontStyle:
+        _flowFontStyle(segment.fontStyle) ??
+        (segment.emphasized ? FontStyle.italic : null),
     fontWeight:
         _flowFontWeight(segment.fontWeight) ??
         (segment.strong ? FontWeight.bold : null),

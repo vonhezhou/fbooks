@@ -7,6 +7,7 @@ import 'package:fbooks/application/reader/flow_css_padding.dart';
 import 'package:fbooks/application/reader/flow_css_margin.dart';
 import 'package:fbooks/application/reader/flow_css_list_defaults.dart';
 import 'package:fbooks/application/reader/flow_css_font_weight.dart';
+import 'package:fbooks/application/reader/flow_css_font_style.dart';
 import 'package:fbooks/application/reader/flow_css_decoration.dart';
 import 'package:fbooks/application/reader/flow_text_index.dart';
 import 'package:fbooks/application/reader/flow_list_marker.dart';
@@ -353,6 +354,10 @@ class _FlowHtmlParser {
         )
       : const <dom.Element, FlowDirectionalBoxMargin>{};
 
+  late final _fontStyles = preserveBlockStyles
+      ? resolveFlowCssFontStyles(document)
+      : const <dom.Element, FlowFontStyle>{};
+
   late final _fontWeights = preserveBlockStyles
       ? resolveFlowCssFontWeights(document)
       : const <dom.Element, int>{};
@@ -428,6 +433,7 @@ class _FlowHtmlParser {
       'direction': ?element.attributes['dir']?.toLowerCase(),
       ...?_styles[element],
       if (preserveBlockStyles) 'font-weight': _fontWeights[element]!.toString(),
+      if (preserveBlockStyles) 'font-style': _fontStyles[element]!.name,
       if (tag == 'a' && element.attributes['href'] != null)
         '_href': element.attributes['href']!,
       if (tag == 'a' &&
@@ -765,6 +771,11 @@ class _FlowHtmlParser {
     runs.add(
       FlowInline(
         text: text,
+        fontStyle: preserveBlockStyles
+            ? (properties['font-style'] == 'italic'
+                  ? FlowFontStyle.italic
+                  : FlowFontStyle.normal)
+            : null,
         fontWeight: preserveBlockStyles ? int.tryParse(weight ?? '') : null,
         strong:
             weight == 'bold' ||
@@ -805,6 +816,11 @@ class _FlowHtmlParser {
       FlowBlock.text(
         List.unmodifiable(part.runs),
         kind: part.context.kind,
+        fontStyle: preserveBlockStyles
+            ? (part.context.properties['font-style'] == 'italic'
+                  ? FlowFontStyle.italic
+                  : FlowFontStyle.normal)
+            : null,
         fontWeight: preserveBlockStyles
             ? int.tryParse(part.context.properties['font-weight'] ?? '')
             : null,
