@@ -34,8 +34,28 @@ const _counterDescriptors = {
 ) => enabled ? consumeFlowCssIdentifier(source, start) : null;
 
 class _RestoreIdentifiers extends css.Visitor {
-  _RestoreIdentifiers(this.names);
+  _RestoreIdentifiers(this.names, this.fontDeclarations);
   final Map<int, String> names;
+  final Set<int> fontDeclarations;
+
+  @override
+  void visitDeclarationGroup(css.DeclarationGroup node) {
+    for (var i = 0; i < node.declarations.length; i++) {
+      final declaration = node.declarations[i];
+      if (declaration is css.Declaration &&
+          fontDeclarations.contains(declaration.span.start.offset)) {
+        node.declarations[i] = css.Declaration(
+          css.Identifier('font', declaration.span),
+          declaration.expression,
+          null,
+          declaration.span,
+          important: declaration.important,
+        );
+      }
+    }
+    super.visitDeclarationGroup(node);
+  }
+
   @override
   void visitLiteralTerm(css.LiteralTerm node) {
     final name = names[node.span?.start.offset];
@@ -46,7 +66,7 @@ class _RestoreIdentifiers extends css.Visitor {
 }
 
 // 找到声明的真正结束符；遇到下一级规则头则不把伪类选择器误认为声明。
-int? _fontWeightDeclarationEnd(String source, int start) {
+int? _declarationValueEnd(String source, int start) {
   var parentheses = 0;
   for (var i = start; i < source.length; i++) {
     final char = source[i];
@@ -84,6 +104,7 @@ css.StyleSheet parseFlowCssStyleSheet(String source) {
   final output = StringBuffer();
   final names = <int, String>{};
   final identifiers = <int, String>{};
+  final fontDeclarations = <int>{};
   var copied = 0;
   var depth = 0;
   final statementStarts = <int, int>{};
@@ -168,8 +189,16 @@ css.StyleSheet parseFlowCssStyleSheet(String source) {
       final start = statementStarts[depth] ?? i;
       final property = parseFlowCssIdentifier(source.substring(start, i))
           ?.toLowerCase();
+      // DartStyle 的 font 简写对非 px 绝对行高触发断言；仅借用普通声明 AST。
+      if (property == 'font' && _declarationValueEnd(source, i + 1) != null) {
+        final propertyStart = skipFlowCssSpace(source, start);
+        output.write(source.substring(copied, propertyStart));
+        fontDeclarations.add(output.length);
+        output.write('fbooks-font:');
+        copied = i + 1;
+      }
       if (property == 'font-weight') {
-        final end = _fontWeightDeclarationEnd(source, i + 1);
+        final end = _declarationValueEnd(source, i + 1);
         if (end != null) {
           final raw = source
               .substring(i + 1, end)
@@ -202,6 +231,7 @@ css.StyleSheet parseFlowCssStyleSheet(String source) {
             .trim()
             .toLowerCase();
         repairing =
+            property == 'font' ||
             property == 'font-style' ||
             property == 'list-style' ||
             property == 'list-style-type' ||
@@ -240,6 +270,6 @@ css.StyleSheet parseFlowCssStyleSheet(String source) {
       sheet.topLevels[i] = FlowCssCounterStyleRule(name, rule);
     }
   }
-  sheet.visit(_RestoreIdentifiers(identifiers));
+  sheet.visit(_RestoreIdentifiers(identifiers, fontDeclarations));
   return sheet;
 }

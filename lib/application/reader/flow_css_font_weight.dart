@@ -1,4 +1,5 @@
 import 'package:fbooks/application/reader/flow_css.dart';
+import 'package:fbooks/application/reader/flow_css_font_shorthand.dart';
 import 'package:fbooks/application/reader/flow_css_font_weight_value.dart';
 import 'package:html/dom.dart' as dom;
 
@@ -7,6 +8,7 @@ Map<dom.Element, int> resolveFlowCssFontWeights(dom.Document document) {
     document,
     properties: const {'font-weight'},
     expandDeclaration: (property, value) {
+      if (property == 'font') return expandFlowCssFontShorthand(value);
       if (property != 'font-weight') return const {};
       final weight = parseFlowCssFontWeight(value);
       return weight == null ? const {} : {property: weight};

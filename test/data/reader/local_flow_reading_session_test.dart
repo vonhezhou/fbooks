@@ -57,8 +57,8 @@ void main() {
           '@counter-style Extended {system:extends Padded;prefix:"[";suffix:"]";}'
           r'@counter-style \45 scaped {system:extends Padded;prefix:"(";suffix:")";}'
           '</style></head><body><h1>Body</h1>'
-          '<ol type="a" dir="rtl" style="list-style-type:$style;font-weight:500.0;font-style:italic;list-style-position:outside;margin-block:15px -5%;margin-inline:auto 2em;padding-block:12px 5%;padding-inline:1em 2em;border-inline:2px solid #1234;border-inline-end-width:4px;border-block:3px solid #1234;background-color:rgba(2,4,6,.5);background-image:url(images/pic.gif);list-style-image:url(images/pic.gif)" ${numbered ? 'start="4" reversed="reversed"' : ''}>'
-          '<li>Alpha one.</li><li id="beta" style="font-weight:normal;font-style:normal" ${numbered ? 'value="9"' : ''}>Beta two.</li>'
+          '<ol type="a" dir="rtl" style="list-style-type:$style;font:italic 500.0 1em/1.2em serif;list-style-position:outside;margin-block:15px -5%;margin-inline:auto 2em;padding-block:12px 5%;padding-inline:1em 2em;border-inline:2px solid #1234;border-inline-end-width:4px;border-block:3px solid #1234;background-color:rgba(2,4,6,.5);background-image:url(images/pic.gif);list-style-image:url(images/pic.gif)" ${numbered ? 'start="4" reversed="reversed"' : ''}>'
+          '<li>Alpha one.</li><li id="beta" style="font:18px serif" ${numbered ? 'value="9"' : ''}>Beta two.</li>'
           '</ol></body></html>';
       final bytes = utf8.encode(body);
       archive.addFile(ArchiveFile('OPS/body.xhtml', bytes.length, bytes));

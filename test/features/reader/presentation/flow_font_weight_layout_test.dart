@@ -30,9 +30,9 @@ void main() {
           addTearDown(tester.view.resetPhysicalSize);
           addTearDown(tester.view.resetDevicePixelRatio);
           final source =
-              '<h2 style="font-style:italic">Heading <span style="font-weight:normal;font-style:normal">Normal</span> <strong>Heavy</strong></h2>'
-              '<p style="font-weight:500;font-style:italic">Alpha <span style="font-weight:100;font-style:normal">thin</span> <span style="font-weight:600;font-style:unset">semi</span> Omega.</p>'
-              '<ol style="font-weight:600;font-style:oblique"><li><span style="font-weight:normal;font-style:normal">Normal item</span></li></ol>'
+              '<h2 style="font-style:italic">Heading <span style="font:100px/3em serif">Normal</span> <strong>Heavy</strong></h2>'
+              '<p style="font:italic 500 100px/120% serif">Alpha <span style="font-weight:100;font-style:normal">thin</span> <span style="font-weight:600;font-style:unset">semi</span> Omega.</p>'
+              '<ol style="font:600 oblique 100px serif"><li><span style="font-weight:normal;font-style:normal">Normal item</span></li></ol>'
               '<table style="font-style:italic"><tr><th>Header</th><td style="font-weight:300;font-style:initial">Cell</td></tr></table>'
               '${List.generate(60, (i) => '<p>Tail $i. ${'A long paragraph keeps stable positions across font changes. ' * 3}</p>').join()}';
           final parsed = parseFlowHtml(
@@ -42,7 +42,7 @@ void main() {
           );
           final chapter = FlowChapter(
             index: 0,
-            title: 'Font weights',
+            title: 'Font styles',
             text: parsed.text,
             blocks: parsed.blocks,
           );
@@ -130,6 +130,19 @@ void main() {
           }
 
           await pump(18);
+          expect(
+            paragraph('Alpha').text
+                .getSpanForPosition(
+                  TextPosition(
+                    offset: paragraph('Alpha').text
+                        .toPlainText()
+                        .indexOf('Alpha'),
+                  ),
+                )!
+                .style!
+                .fontSize,
+            18,
+          );
           expect(style('Heading', 'Heading'), FontStyle.italic);
           expect(style('Heading', 'Normal'), FontStyle.normal);
           expect(style('Heading', 'Heavy'), FontStyle.italic);
