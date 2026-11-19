@@ -782,6 +782,13 @@ class _FlowHtmlParser {
         depth: part.context.depth,
         marker: part.marker?.isEmpty == true ? null : part.marker,
         markerMode: listMarkerMode,
+        markerOutside: listMarkerMode == FlowListMarkerMode.decoration
+            ? switch (part.context.properties['list-style-position']) {
+                'inside' => false,
+                'outside' || 'initial' => true,
+                _ => null,
+              }
+            : null,
         markerSeparator: part.context.marker?.separator ?? ' ',
         markerImage: part.marker == null ? null : part.context.marker?.image,
         alignment: switch (part.context.properties['text-align']) {

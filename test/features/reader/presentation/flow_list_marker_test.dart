@@ -114,6 +114,10 @@ void main() {
         'logical-margin',
         'logical-margin-damaged',
         'text-alpha',
+        'text-position-inside',
+        'text-position-outside',
+        'text-position-initial',
+        'text-position-outside-pad',
         'text-roman',
         'text-cjk',
         'text-greek',
@@ -151,6 +155,9 @@ void main() {
             final textOnly = image == 'none' || image.startsWith('text-');
             final counterType = switch (image) {
               'text-alpha' || 'alpha-damaged' => 'upper-alpha',
+              'text-position-inside' ||
+              'text-position-outside' ||
+              'text-position-initial' => 'decimal',
               'text-roman' || 'roman-damaged' => 'upper-roman',
               'text-cjk' => 'cjk-decimal',
               'text-greek' => 'lower-greek',
@@ -167,7 +174,7 @@ void main() {
               'text-custom' || 'custom-damaged' => 'Binary',
               'text-custom-space' => 'Spaced',
               'text-custom-empty' => 'Empty',
-              'text-custom-pad' => 'Padded',
+              'text-custom-pad' || 'text-position-outside-pad' => 'Padded',
               'text-custom-extends' => 'Extended',
               'text-custom-missing' => 'Missing',
               'text-custom-escaped' => r'\45 scaped',
@@ -177,8 +184,15 @@ void main() {
             final rasterStyle = textOnly
                 ? ''
                 : 'list-style-image:url(data:image/png;base64,${image.endsWith('damaged') ? 'AQID' : png});list-style-position:${image.startsWith('inside') ? 'inside' : 'outside'}';
+            final positionStyle = image.startsWith('text-position-')
+                ? 'list-style-position:${image.endsWith('inside')
+                      ? 'inside'
+                      : image.endsWith('initial')
+                      ? 'initial'
+                      : 'outside'};'
+                : '';
             final imageStyle =
-                '$rasterStyle;${counterType == null ? '' : 'list-style-type:$counterType'}';
+                '$rasterStyle;$positionStyle${counterType == null ? '' : 'list-style-type:$counterType'}';
             const counterStyles =
                 '<style>'
                 '@counter-style Binary {system:numeric;symbols:"0" "1";prefix:"[";suffix:"]";}'
@@ -345,7 +359,8 @@ void main() {
                 'text-custom' => ['[111]', '[1100]'],
                 'text-custom-space' => ['111)  ', '1100)  '],
                 'text-custom-empty' => <String>[],
-                'text-custom-pad' => ['000111:', '001100:'],
+                'text-custom-pad' ||
+                'text-position-outside-pad' => ['000111:', '001100:'],
                 'text-custom-extends' => ['[000111] ', '[001100] '],
                 'text-custom-missing' => ['7. ', '12. '],
                 'text-custom-escaped' => ['(000111)', '(001100)'],
@@ -354,6 +369,12 @@ void main() {
               };
               for (final marker in markers) {
                 expect(find.text(marker), findsOneWidget);
+                if (image.startsWith('text-position-') &&
+                    image != 'text-position-inside') {
+                  final rect = tester.getRect(find.text(marker));
+                  expect(rect.left, greaterThanOrEqualTo(24 - .01));
+                  expect(rect.right, lessThanOrEqualTo(width - 24 + .01));
+                }
               }
               expect(find.byType(Image), findsNothing);
               expect(
@@ -387,6 +408,15 @@ void main() {
               final origin = body.localToGlobal(Offset.zero);
               expect(origin.dy - rect.top, closeTo(18, .01));
               expect(origin.dx - rect.left, greaterThanOrEqualTo(12));
+            }
+            if (image.startsWith('text-position-')) {
+              final decoration = tester.renderObject<RenderFlowTextDecoration>(
+                find.byType(FlowTextDecoration).first,
+              );
+              expect(
+                decoration.size.width,
+                image == 'text-position-inside' ? greaterThan(0) : 0,
+              );
             }
             final a = body.text.toPlainText().indexOf('Alpha');
             final b = second.text.toPlainText().indexOf('Beta');

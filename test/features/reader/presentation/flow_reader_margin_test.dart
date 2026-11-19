@@ -1,3 +1,6 @@
+import 'dart:io';
+
+import 'package:flutter/services.dart';
 import 'package:fbooks/data/reader/flow_html_content.dart';
 import 'package:fbooks/domain/reading/flow_document.dart';
 import 'package:fbooks/domain/reading/flow_link.dart';
@@ -15,6 +18,8 @@ void main() {
     WidgetTester tester,
     String source, {
     double spacing = 0,
+    bool decorateMarkers = false,
+    String? fontFamily,
     TextReadingMode mode = TextReadingMode.paged,
     ValueChanged<FlowPagination>? onPages,
     ValueChanged<FlowLinkTarget>? onLink,
@@ -22,12 +27,16 @@ void main() {
     final parsed = parseFlowHtml(
       source,
       preserveBlockStyles: true,
+      listMarkerMode: decorateMarkers
+          ? FlowListMarkerMode.decoration
+          : FlowListMarkerMode.text,
       resolveLink: (ref) => ref == '#end'
           ? const FlowLinkTarget(chapterIndex: 0, anchor: 'end')
           : null,
     );
     await tester.pumpWidget(
       MaterialApp(
+        theme: fontFamily == null ? null : ThemeData(fontFamily: fontFamily),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         home: Scaffold(
@@ -214,6 +223,75 @@ void main() {
     );
     expect(tester.takeException(), isNull);
   });
+
+  for (final rtl in [false, true]) {
+    for (final outside in [false, true]) {
+      testWidgets(
+        'explicit text marker controls continuation alignment rtl=$rtl outside=$outside',
+        (tester) async {
+          tester.view.physicalSize = const Size(390, 820);
+          tester.view.devicePixelRatio = 1;
+          addTearDown(tester.view.resetPhysicalSize);
+          addTearDown(tester.view.resetDevicePixelRatio);
+          final word = rtl ? 'مرحبا بالعالم ' : 'A word ';
+          await pump(
+            tester,
+            '<ol dir="${rtl ? 'rtl' : 'ltr'}" style="list-style-position:${outside ? 'outside' : 'inside'}"><li>${word * 25}</li></ol>',
+            decorateMarkers: true,
+          );
+          final p = paragraph(tester, word.trim());
+          final text = p.text.toPlainText();
+          final boxes = p.getBoxesForSelection(
+            TextSelection(
+              baseOffset: text.indexOf(word.trim()),
+              extentOffset: text.length,
+            ),
+          );
+          expect(boxes.length, greaterThan(2));
+          final first = rtl ? boxes.first.right : boxes.first.left;
+          final second = rtl ? boxes[1].right : boxes[1].left;
+          if (outside) {
+            expect(first, closeTo(second, .01));
+          } else {
+            expect(rtl ? second - first : first - second, greaterThan(1));
+          }
+          expect(tester.takeException(), isNull);
+        },
+      );
+    }
+  }
+
+  testWidgets(
+    'outside marker gutter remeasures when a font becomes available',
+    (tester) async {
+      const family = 'LateCounterWidthTest';
+      await pump(
+        tester,
+        '<style>@counter-style Wide {system:cyclic;symbols:"888888";suffix:"";}</style><ol style="list-style-type:Wide;list-style-position:outside"><li>Font body</li></ol>',
+        decorateMarkers: true,
+        fontFamily: family,
+      );
+      final before = rect(tester, 'Font body').left;
+      final markerBefore = paragraph(tester, '888888').size.width;
+      // 自有测试字体仅提供 8，字宽 500/1000 em，区别于未加载时的测试回退字体。
+      await tester.runAsync(() async {
+        final bytes = await File('test/fixtures/fonts/counter-width.ttf')
+            .readAsBytes();
+        await (FontLoader(
+          family,
+        )..addFont(Future.value(ByteData.sublistView(bytes)))).load();
+      });
+      await tester.binding.handleSystemMessage({'type': 'fontsChange'});
+      await tester.pumpAndSettle();
+      final markerAfter = paragraph(tester, '888888').size.width;
+      expect(markerAfter, lessThan(markerBefore));
+      expect(
+        before - rect(tester, 'Font body').left,
+        closeTo(markerBefore - markerAfter, .01),
+      );
+      expect(tester.takeException(), isNull);
+    },
+  );
 
   for (final mode in [TextReadingMode.paged, TextReadingMode.scroll]) {
     testWidgets(

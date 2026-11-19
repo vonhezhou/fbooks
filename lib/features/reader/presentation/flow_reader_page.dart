@@ -2244,6 +2244,7 @@ Widget _flowTextBlock(
   _FlowLinkRecognizer linkRecognizerFor, {
   bool useDefaultSpacing = true,
   bool removeQuoteIndent = false,
+  bool listenToFontChanges = true,
 }) {
   final heading = block.kind == FlowBlockKind.heading;
   final preformatted = block.kind == FlowBlockKind.preformatted;
@@ -2273,6 +2274,41 @@ Widget _flowTextBlock(
       ? TextDirection.rtl
       : TextDirection.ltr;
   final em = preferences.fontSize * scale;
+  final outsideTextMarker =
+      imageMarker == null &&
+      block.markerMode == FlowListMarkerMode.decoration &&
+      block.markerOutside == true &&
+      block.marker != null;
+  if (outsideTextMarker && listenToFontChanges) {
+    return ListenableBuilder(
+      listenable: PaintingBinding.instance.systemFonts,
+      builder: (context, _) => _flowTextBlock(
+        context,
+        block,
+        preferences,
+        linkRecognizerFor,
+        useDefaultSpacing: useDefaultSpacing,
+        removeQuoteIndent: removeQuoteIndent,
+        listenToFontChanges: false,
+      ),
+    );
+  }
+  var markerGutter = imageMarker != null && !imageMarker.inside
+      ? em * 1.25
+      : 0.0;
+  if (outsideTextMarker) {
+    final painter = TextPainter(
+      text: TextSpan(
+        text: '${block.marker}${block.markerSeparator}',
+        style: baseStyle,
+      ),
+      textDirection: direction,
+      textScaler: MediaQuery.textScalerOf(context),
+    )..layout();
+    markerGutter = math.max(em * 2, painter.width);
+    painter.dispose();
+  }
+
   final marker = imageMarker == null
       ? null
       : ReaderListImageMarker(
@@ -2333,6 +2369,8 @@ Widget _flowTextBlock(
               alignment: PlaceholderAlignment.baseline,
               baseline: TextBaseline.alphabetic,
               child: FlowTextDecoration(
+                outside: outsideTextMarker,
+                direction: direction,
                 child: SelectionContainer.disabled(
                   child: Text(
                     '${block.marker}${block.markerSeparator}',
@@ -2365,21 +2403,26 @@ Widget _flowTextBlock(
   );
   // 外置标记锚定正文行框，保留同一可选段落；正文缩进为标记预留逻辑侧空间。
   return Padding(
-    padding: EdgeInsetsDirectional.only(
-      start:
-          (block.depth * 20.0 +
-                  (block.kind == FlowBlockKind.quote && !removeQuoteIndent
-                      ? 16
-                      : 0))
-              .clamp(0, MediaQuery.sizeOf(context).width / 4) +
-          (imageMarker != null && !imageMarker.inside ? em * 1.25 : 0),
-      top: useDefaultSpacing && heading ? 12 : 0,
-      bottom: !useDefaultSpacing
-          ? 0
-          : heading
-          ? 12
-          : preferences.paragraphSpacing,
-    ).resolve(imageMarker == null ? Directionality.of(context) : direction),
+    padding:
+        EdgeInsetsDirectional.only(
+          start:
+              (block.depth * 20.0 +
+                      (block.kind == FlowBlockKind.quote && !removeQuoteIndent
+                          ? 16
+                          : 0))
+                  .clamp(0, MediaQuery.sizeOf(context).width / 4) +
+              markerGutter,
+          top: useDefaultSpacing && heading ? 12 : 0,
+          bottom: !useDefaultSpacing
+              ? 0
+              : heading
+              ? 12
+              : preferences.paragraphSpacing,
+        ).resolve(
+          imageMarker == null && !outsideTextMarker
+              ? Directionality.of(context)
+              : direction,
+        ),
     child: preformatted
         ? SingleChildScrollView(scrollDirection: Axis.horizontal, child: text)
         : text,

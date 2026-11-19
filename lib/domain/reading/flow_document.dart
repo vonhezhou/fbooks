@@ -160,6 +160,7 @@ class FlowBlock {
     this.marker,
     this.markerSeparator = ' ',
     this.markerMode = FlowListMarkerMode.text,
+    this.markerOutside,
     this.markerImage,
     this.alignment,
     this.rightToLeft,
@@ -205,6 +206,7 @@ class FlowBlock {
        marker = null,
        markerSeparator = ' ',
        markerMode = FlowListMarkerMode.text,
+       markerOutside = null,
        markerImage = null,
        alignment = null,
        rightToLeft = false,
@@ -226,6 +228,7 @@ class FlowBlock {
       marker = null,
       markerSeparator = ' ',
       markerMode = FlowListMarkerMode.text,
+      markerOutside = null,
       markerImage = null,
       alignment = null,
       rightToLeft = false,
@@ -250,6 +253,7 @@ class FlowBlock {
       marker = null,
       markerSeparator = ' ',
       markerMode = FlowListMarkerMode.text,
+      markerOutside = null,
       markerImage = null,
       alignment = null,
       rightToLeft = false,
@@ -276,6 +280,7 @@ class FlowBlock {
       marker = null,
       markerSeparator = ' ',
       markerMode = FlowListMarkerMode.text,
+      markerOutside = null,
       markerImage = null,
       alignment = null,
       rightToLeft = false,
@@ -300,6 +305,7 @@ class FlowBlock {
        marker = null,
        markerSeparator = ' ',
        markerMode = FlowListMarkerMode.text,
+       markerOutside = null,
        markerImage = null,
        alignment = null,
        rightToLeft = null,
@@ -330,6 +336,9 @@ class FlowBlock {
 
   /// 标记的坐标归属；默认保留已交付语义格式的版本 1 正文。
   final FlowListMarkerMode markerMode;
+
+  /// null 保留既有缺省布局，显式位置由新投影模式声明。
+  final bool? markerOutside;
 
   /// 仅在装饰标记模式下呈现，旧格式的标记正文保持不变。
   final FlowListMarkerImage? markerImage;
