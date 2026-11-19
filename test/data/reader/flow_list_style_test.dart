@@ -73,6 +73,22 @@ void main() {
     expect(result.blocks.map((b) => b.marker), ['•', '1.']);
   });
 
+  test('international styles survive cascade, inheritance and numeric overrides while old text remains unchanged', () {
+    const source = '''<style>
+      ol {list-style:LOWER-GREEK inside!important}
+      li.east {list-style-type:cjk-decimal!important}
+    </style><ol start="24" reversed type="A"><li id="one">One</li>
+    <li class="east" value="102">Two</li>
+    <li style="list-style-type:inherit">Three</li></ol>
+    <ul style="list-style:hiragana-iroha"><li>Four</li></ul>''';
+    final result = parse(source);
+    expect(result.blocks.map((b) => b.marker), ['ω.', '一〇二、', 'δε.', 'い、']);
+    expect(result.anchors['one'], [0]);
+    expect(FlowTextIndex.normalize(result.text), 'OneTwoThreeFour');
+    final old = parseFlowHtml(source);
+    expect(old.blocks.map((b) => b.marker), ['24.', '102.', '101.', '•']);
+  });
+
   test('unordered numeric styling ignores ordered-only HTML attributes', () {
     final result = parse(
       '<ul start="9" reversed style="list-style-type:decimal"><li value="8">A</li><li>B</li></ul>',

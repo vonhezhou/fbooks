@@ -26,18 +26,25 @@ void main() {
     addTearDown(() => directory.delete(recursive: true));
     final indexes = <FlowTextIndex>[];
     final links = <FlowLinkContent?>[];
-    for (final numbered in [false, true]) {
+    for (final (style, numbered, expected) in [
+      ('upper-roman', false, ['I.', 'II.']),
+      ('upper-roman', true, ['IV.', 'IX.']),
+      ('cjk-decimal', true, ['四、', '九、']),
+      ('lower-greek', true, ['δ.', 'ι.']),
+      ('hiragana-iroha', true, ['に、', 'り、']),
+      ('arabic-indic', true, ['٤.', '٩.']),
+    ]) {
       final archive = ZipDecoder().decodeBytes(
         epubStyleFixture(containerFont()),
       );
       final body =
           '<html><body><h1>Body</h1>'
-          '<ol type="a" dir="rtl" style="list-style-type:upper-roman;padding-block:12px 5%;padding-inline:1em 2em;border-inline:2px solid #1234;border-inline-end-width:4px;border-block:3px solid #1234;background-color:rgba(2,4,6,.5);background-image:url(images/pic.gif);list-style-image:url(images/pic.gif)" ${numbered ? 'start="4" reversed="reversed"' : ''}>'
+          '<ol type="a" dir="rtl" style="list-style-type:$style;padding-block:12px 5%;padding-inline:1em 2em;border-inline:2px solid #1234;border-inline-end-width:4px;border-block:3px solid #1234;background-color:rgba(2,4,6,.5);background-image:url(images/pic.gif);list-style-image:url(images/pic.gif)" ${numbered ? 'start="4" reversed="reversed"' : ''}>'
           '<li>Alpha one.</li><li id="beta" ${numbered ? 'value="9"' : ''}>Beta two.</li>'
           '</ol></body></html>';
       final bytes = utf8.encode(body);
       archive.addFile(ArchiveFile('OPS/body.xhtml', bytes.length, bytes));
-      final file = File('${directory.path}/$numbered.epub');
+      final file = File('${directory.path}/$style-$numbered.epub');
       await file.writeAsBytes(ZipEncoder().encode(archive));
       final session = await LocalFlowReadingSessionFactory().open(
         _publication(id: 'lists', file: file, format: PublicationFormat.epub),
@@ -62,7 +69,7 @@ void main() {
       );
       expect(
         projected.blocks.single.children.map((block) => block.marker),
-        numbered ? ['IV.', 'IX.'] : ['I.', 'II.'],
+        expected,
       );
       expect(projected.blocks.single.background, isNotNull);
       expect(

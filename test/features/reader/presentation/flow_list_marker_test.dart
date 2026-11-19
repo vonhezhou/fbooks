@@ -113,6 +113,10 @@ void main() {
         'logical-border-damaged',
         'text-alpha',
         'text-roman',
+        'text-cjk',
+        'text-greek',
+        'text-kana',
+        'text-arabic',
         'text-none',
         'alpha-damaged',
         'roman-damaged',
@@ -130,6 +134,10 @@ void main() {
             final counterType = switch (image) {
               'text-alpha' || 'alpha-damaged' => 'upper-alpha',
               'text-roman' || 'roman-damaged' => 'upper-roman',
+              'text-cjk' => 'cjk-decimal',
+              'text-greek' => 'lower-greek',
+              'text-kana' => 'hiragana',
+              'text-arabic' => 'arabic-indic',
               'text-none' => 'none',
               _ => null,
             };
@@ -274,6 +282,10 @@ void main() {
               final markers = switch (image) {
                 'text-alpha' => ['G. ', 'L. '],
                 'text-roman' => ['VII. ', 'XII. '],
+                'text-cjk' => ['七、 ', '一二、 '],
+                'text-greek' => ['η. ', 'μ. '],
+                'text-kana' => ['き、 ', 'し、 '],
+                'text-arabic' => ['٧. ', '١٢. '],
                 'text-none' => <String>[],
                 _ => ['7. ', '12. '],
               };

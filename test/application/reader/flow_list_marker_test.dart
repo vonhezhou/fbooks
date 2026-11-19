@@ -27,11 +27,64 @@ void main() {
     ('none', 1, ''),
     ('unknown', 3, '3.'),
     ('UPPER-ROMAN', 4, 'IV.'),
+    ('cjk-decimal', 0, '〇、'),
+    ('cjk-decimal', 102, '一〇二、'),
+    ('cjk-decimal', -2, '-2、'),
+    ('lower-greek', 17, 'ρ.'),
+    ('lower-greek', 18, 'σ.'),
+    ('lower-greek', 24, 'ω.'),
+    ('lower-greek', 25, 'αα.'),
+    ('lower-greek', 0, '0.'),
+    ('hiragana', 45, 'ゐ、'),
+    ('hiragana', 48, 'ん、'),
+    ('hiragana', 49, 'ああ、'),
+    ('hiragana-iroha', 47, 'す、'),
+    ('hiragana-iroha', 48, 'いい、'),
+    ('katakana', 46, 'ヱ、'),
+    ('katakana', 49, 'アア、'),
+    ('katakana-iroha', 48, 'イイ、'),
+    ('hiragana', -1, '-1、'),
   ]) {
     test('$style $value uses a bounded decorative representation', () {
       expect(formatFlowListMarker(value, style), expected);
     });
   }
+  for (final (style, digits) in [
+    ('arabic-indic', '٩٨٧٦٥٤٣٢١٠'),
+    ('bengali', '৯৮৭৬৫৪৩২১০'),
+    ('cambodian', '៩៨៧៦៥៤៣២១០'),
+    ('khmer', '៩៨៧៦៥៤៣២១០'),
+    ('devanagari', '९८७६५४३२१०'),
+    ('gujarati', '૯૮૭૬૫૪૩૨૧૦'),
+    ('gurmukhi', '੯੮੭੬੫੪੩੨੧੦'),
+    ('kannada', '೯೮೭೬೫೪೩೨೧೦'),
+    ('lao', '໙໘໗໖໕໔໓໒໑໐'),
+    ('malayalam', '൯൮൭൬൫൪൩൨൧൦'),
+    ('mongolian', '᠙᠘᠗᠖᠕᠔᠓᠒᠑᠐'),
+    ('myanmar', '၉၈၇၆၅၄၃၂၁၀'),
+    ('oriya', '୯୮୭୬୫୪୩୨୧୦'),
+    ('persian', '۹۸۷۶۵۴۳۲۱۰'),
+    ('tamil', '௯௮௭௬௫௪௩௨௧௦'),
+    ('telugu', '౯౮౭౬౫౪౩౨౧౦'),
+    ('thai', '๙๘๗๖๕๔๓๒๑๐'),
+    ('tibetan', '༩༨༧༦༥༤༣༢༡༠'),
+  ]) {
+    test('$style maps every digit, zero and negative sign', () {
+      expect(flowListStyleTypes, contains(style));
+      expect(formatFlowListMarker(9876543210, style), '$digits.');
+      expect(formatFlowListMarker(-9876543210, style), '-$digits.');
+      expect(formatFlowListMarker(0, style), '${digits[9]}.');
+    });
+  }
+  test(
+    'minimum integer numeric formatting does not overflow absolute value',
+    () {
+      expect(
+        formatFlowListMarker(-9223372036854775808, 'arabic-indic'),
+        '-٩٢٢٣٣٧٢٠٣٦٨٥٤٧٧٥٨٠٨.',
+      );
+    },
+  );
   test('large alphabetic input remains logarithmic and finite', () {
     final marker = formatFlowListMarker(9223372036854775807, 'lower-alpha');
     expect(marker, matches(RegExp(r'^[a-z]+\.$')));

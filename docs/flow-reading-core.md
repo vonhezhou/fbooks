@@ -640,3 +640,23 @@ alpha 边框及背景投影，规范修订、旧引文和链接锚点保持一�
 人工核对，Widget 实际 Alt 跨段拖选、高亮、翻页和字号／视口重排保持旧范围；
 Android/iOS Widget 长按选词及高亮回调通过。这些结果不替代移动原生或真机
 触摸验收。静态分析与全量 1626 项测试通过。
+
+### 已完成：预定义数字替换与希腊／日文序列（2026-11-19）
+
+语义列表装饰扩展了 CSS 预定义的逐位数字替换：arabic-indic、bengali、
+cambodian/khmer、cjk-decimal、devanagari、gujarati、gurmukhi、kannada、lao、
+malayalam、mongolian、myanmar、oriya、persian、tamil、telugu、thai、tibetan。
+另支持 lower-greek、hiragana/katakana 及其 iroha 序列。字母序列共用正整数
+进位算法，希腊序列不含词尾 sigma，假名保留规范中的历史字符。
+
+规则依据 [CSS Counter Styles 预定义样式](https://www.w3.org/TR/css-counter-styles-3/#simple-numeric)。
+cjk-decimal 按位替换而非中文数词，零为〇，负数回退十进制；中文与日文样式
+使用顿号后缀，包括发生数字回退时。其他数字样式保留负号，直接处理十进制
+字符串以避免最小有符号整数取绝对值溢出。没有引入依赖或改变默认 text 模式。
+
+测试覆盖全部替换数字、负号和零、序列跨位及回退、级联／继承／编号覆盖，
+真实 EPUB worker 清理后仍保留旧修订、引文和链接范围。390／800／1280 尺寸
+明暗实际字体截图已人工检查，Alt 跨段拖选、高亮与重排通过。累加式及复杂
+东亚数词、自定义计数器、列表默认盒和 outside 文字标记仍待补，正式 EPUB
+后端保持现状。
+静态分析与全量 1687 项测试通过。
