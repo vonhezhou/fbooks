@@ -15,6 +15,13 @@ abstract interface class BookCollectionRepository {
 
   Future<void> addPublication(String collectionId, PublicationId publicationId);
 
+  /// 整批成员关系原子提交；失败时不保留任何一部分修改。
+  Future<void> setPublications(
+    String collectionId,
+    Set<PublicationId> publicationIds, {
+    required bool included,
+  });
+
   Future<void> removePublication(
     String collectionId,
     PublicationId publicationId,

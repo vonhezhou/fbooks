@@ -2094,4 +2094,10 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get imageFolderDescription => '将受支持的图片复制为漫画，保留原文件夹。';
+
+  @override
+  String get collectionMembershipLoadFailed => '无法读取书单归属，请重试后再修改。';
+
+  @override
+  String get collectionMembershipSaveFailed => '书单更新失败，本次修改未保存。请重试。';
 }

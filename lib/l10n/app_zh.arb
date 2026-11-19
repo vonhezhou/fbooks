@@ -915,5 +915,7 @@
   "publicationNoLocalFile": "本机暂无文件",
   "importFolder": "导入文件夹",
   "importImageFolder": "导入图片文件夹",
-  "imageFolderDescription": "将受支持的图片复制为漫画，保留原文件夹。"
+  "imageFolderDescription": "将受支持的图片复制为漫画，保留原文件夹。",
+  "collectionMembershipLoadFailed": "无法读取书单归属，请重试后再修改。",
+  "collectionMembershipSaveFailed": "书单更新失败，本次修改未保存。请重试。"
 }

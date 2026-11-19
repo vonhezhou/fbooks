@@ -310,9 +310,15 @@ focused commit and pass `flutter analyze` plus `flutter test`.
 
 ## After basic reading: library and OPDS quality
 
-- [ ] Library management: card/list display choice; title, author, last-read,
+- [x] Library management: card/list display choice; title, author, last-read,
   and added-time sorting in both directions; single and batch collection
   actions. System collections are Read later, Favorites, and Finished.
+  2026-11-19 复核既有展示/排序并补齐真实事务失败恢复：整批成员变更原子提交，
+  中途失败不保留部分更新；空批次不写入，缺失书籍/书单明确失败，系统书单创建
+  随事务回滚。删除自定义书单原子清理关系且保留书籍，失败后重试再次确认。
+  读取失败禁用勾选并可重试，写入失败保留原状态与目标。静态分析及 1315 项测试
+  通过。macOS 390/800/1280 明暗、卡片/列表、四类双向排序、实际 SQLite 故障及
+  冷启动归属保留通过；使用正式控件回调与受控帧调度，移动原生专项未新增。
 
 - [x] 2026-11-18 书籍评分与元数据编辑。详情页支持可清除的 1–5 星、书名、作者、
   简介、出版日期、标签、出版社、语言、ISBN/GTIN、丛书与序号；书库支持评分双向

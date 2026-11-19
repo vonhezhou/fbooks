@@ -17,6 +17,160 @@ void main() {
     addTearDown(database.close);
   }
 
+  Future<void> seedBook(String id) => DriftPublicationRepository(database).save(
+    Publication(
+      id: id,
+      source: const LibrarySource(
+        id: 'local',
+        kind: LibrarySourceKind.local,
+        name: 'Library',
+      ),
+      title: id,
+      format: PublicationFormat.text,
+    ),
+  );
+
+  test('batch add rolls back earlier members and system creation, then retries idempotently', () async {
+    openDatabase();
+    await seedBook('first');
+    await expectLater(
+      repository.setPublications(SystemBookCollections.favorites, {
+        'first',
+        'second',
+      }, included: true),
+      throwsStateError,
+    );
+    expect(
+      await repository.listPublicationIds(SystemBookCollections.favorites),
+      isEmpty,
+    );
+    expect(await repository.findById(SystemBookCollections.favorites), isNull);
+    await seedBook('second');
+    for (var i = 0; i < 2; i++) {
+      await repository.setPublications(SystemBookCollections.favorites, {
+        'first',
+        'second',
+      }, included: true);
+    }
+    expect(
+      await repository.listPublicationIds(SystemBookCollections.favorites),
+      unorderedEquals(['first', 'second']),
+    );
+  });
+
+  test(
+    'batch remove rolls back earlier deletes when a later delete fails',
+    () async {
+      openDatabase();
+      await seedBook('first');
+      await seedBook('second');
+      await repository.setPublications(SystemBookCollections.favorites, {
+        'first',
+        'second',
+      }, included: true);
+      await database.customStatement(
+        "CREATE TRIGGER fail_member_delete BEFORE DELETE ON stored_collection_publications WHEN OLD.publication_id = 'second' BEGIN SELECT RAISE(ABORT, 'membership failure'); END",
+      );
+      await expectLater(
+        repository.setPublications(SystemBookCollections.favorites, {
+          'first',
+          'second',
+        }, included: false),
+        throwsA(
+          predicate((Object error) => '$error'.contains('membership failure')),
+        ),
+      );
+      expect(
+        await repository.listPublicationIds(SystemBookCollections.favorites),
+        unorderedEquals(['first', 'second']),
+      );
+      await database.customStatement('DROP TRIGGER fail_member_delete');
+      await repository.setPublications(SystemBookCollections.favorites, {
+        'first',
+        'second',
+      }, included: false);
+      expect(
+        await repository.listPublicationIds(SystemBookCollections.favorites),
+        isEmpty,
+      );
+      expect(
+        await repository.findById(SystemBookCollections.favorites),
+        isNotNull,
+      );
+    },
+  );
+
+  test('empty batch is a no-op and read-only failure can retry without clearing the library', () async {
+    openDatabase();
+    await seedBook('first');
+    await repository.setPublications(
+      SystemBookCollections.favorites,
+      {},
+      included: true,
+    );
+    expect(await repository.findById(SystemBookCollections.favorites), isNull);
+    await database.customStatement('PRAGMA query_only = ON');
+    await expectLater(
+      repository.setPublications(SystemBookCollections.favorites, {
+        'first',
+      }, included: true),
+      throwsA(predicate((Object error) => '$error'.contains('readonly'))),
+    );
+    expect(
+      await repository.listPublicationIds(SystemBookCollections.favorites),
+      isEmpty,
+    );
+    await database.customStatement('PRAGMA query_only = OFF');
+    await repository.setPublications(SystemBookCollections.favorites, {
+      'first',
+    }, included: true);
+    expect(
+      await repository.listPublicationIds(SystemBookCollections.favorites),
+      ['first'],
+    );
+    expect(
+      (await DriftPublicationRepository(database).listPublications()).single.id,
+      'first',
+    );
+  });
+
+  test('custom collection deletion clears its memberships atomically and preserves books', () async {
+    openDatabase();
+    await seedBook('first');
+    final collection = BookCollection(
+      id: 'custom',
+      name: 'Custom',
+      kind: BookCollectionKind.custom,
+      createdAt: DateTime(2026),
+      updatedAt: DateTime(2026),
+    );
+    await repository.save(collection);
+    await repository.addPublication(collection.id, 'first');
+    await database.customStatement(
+      "CREATE TRIGGER fail_collection_delete BEFORE DELETE ON stored_book_collections WHEN OLD.id = 'custom' BEGIN SELECT RAISE(ABORT, 'collection failure'); END",
+    );
+    await expectLater(
+      repository.delete(collection.id),
+      throwsA(
+        predicate((Object error) => '$error'.contains('collection failure')),
+      ),
+    );
+    expect(await repository.findById(collection.id), isNotNull);
+    expect(await repository.listPublicationIds(collection.id), ['first']);
+    await database.customStatement('DROP TRIGGER fail_collection_delete');
+    await repository.delete(collection.id);
+    expect(await repository.findById(collection.id), isNull);
+    expect(await repository.listPublicationIds(collection.id), isEmpty);
+    expect(
+      (await DriftPublicationRepository(database).listPublications()).single.id,
+      'first',
+    );
+    await expectLater(
+      repository.setPublications(collection.id, {'first'}, included: true),
+      throwsStateError,
+    );
+  });
+
   test('persists a custom collection and its publication membership', () async {
     openDatabase();
     const publication = Publication(

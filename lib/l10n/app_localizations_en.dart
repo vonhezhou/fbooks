@@ -2189,4 +2189,12 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get imageFolderDescription =>
       'Copy supported images into a comic book. The source folder is kept unchanged.';
+
+  @override
+  String get collectionMembershipLoadFailed =>
+      'Collection membership could not be loaded. Retry before changing it.';
+
+  @override
+  String get collectionMembershipSaveFailed =>
+      'Unable to update this collection. No changes were saved. Retry.';
 }

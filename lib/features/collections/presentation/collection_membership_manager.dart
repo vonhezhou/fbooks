@@ -141,13 +141,18 @@ class _MembershipTile extends ConsumerStatefulWidget {
   });
   final BookCollection collection;
   final Set<PublicationId> publicationIds;
-  final VoidCallback? onDelete;
+  final Future<void> Function()? onDelete;
   @override
   ConsumerState<_MembershipTile> createState() => _MembershipTileState();
 }
 
 class _MembershipTileState extends ConsumerState<_MembershipTile> {
   bool? _value;
+  bool _busy = true;
+  bool _loaded = false;
+  bool _failed = false;
+  bool? _pendingTarget;
+  bool _deleteFailed = false;
   @override
   void initState() {
     super.initState();
@@ -155,44 +160,136 @@ class _MembershipTileState extends ConsumerState<_MembershipTile> {
   }
 
   Future<void> _load() async {
-    final ids = await ref
-        .read(bookCollectionRepositoryProvider)
-        .listPublicationIds(widget.collection.id);
-    if (mounted) {
-      setState(
-        () => _value = widget.publicationIds.every(ids.contains)
-            ? true
-            : widget.publicationIds.any(ids.contains)
-            ? null
-            : false,
-      );
+    setState(() {
+      _busy = true;
+      _failed = false;
+    });
+    try {
+      final ids = await ref
+          .read(bookCollectionRepositoryProvider)
+          .listPublicationIds(widget.collection.id);
+      if (mounted) {
+        setState(() {
+          _value = widget.publicationIds.every(ids.contains)
+              ? true
+              : widget.publicationIds.any(ids.contains)
+              ? null
+              : false;
+          _loaded = true;
+        });
+      }
+    } catch (_) {
+      if (mounted) setState(() => _failed = true);
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  Future<void> _change(bool? selected) async {
+    if (_busy || !_loaded) return;
+    final target = selected ?? false;
+    setState(() {
+      _busy = true;
+      _failed = false;
+      _pendingTarget = target;
+      _deleteFailed = false;
+    });
+    try {
+      await ref
+          .read(bookCollectionRepositoryProvider)
+          .setPublications(
+            widget.collection.id,
+            Set.of(widget.publicationIds),
+            included: target,
+          );
+      if (mounted) {
+        setState(() {
+          _value = target;
+          _pendingTarget = null;
+        });
+      }
+    } catch (_) {
+      // 事务失败保留原勾选状态，重试使用相同的目标，不再次循环切换三态值。
+      if (mounted) setState(() => _failed = true);
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  Future<void> _delete() async {
+    if (_busy) return;
+    setState(() {
+      _busy = true;
+      _failed = false;
+      _deleteFailed = false;
+      _pendingTarget = null;
+    });
+    try {
+      await widget.onDelete!();
+    } catch (_) {
+      if (mounted) {
+        setState(() {
+          _failed = true;
+          _deleteFailed = true;
+        });
+      }
+    } finally {
+      if (mounted) setState(() => _busy = false);
     }
   }
 
   @override
-  Widget build(BuildContext context) => CheckboxListTile(
-    controlAffinity: ListTileControlAffinity.leading,
-    tristate: true,
-    value: _value,
-    title: Text(collectionLabel(context, widget.collection)),
-    secondary: widget.onDelete == null
-        ? const Icon(Icons.lock_outline)
-        : IconButton(
-            icon: const Icon(Icons.delete_outline),
-            onPressed: widget.onDelete,
-          ),
-    onChanged: (selected) async {
-      final repository = ref.read(bookCollectionRepositoryProvider);
-      for (final id in widget.publicationIds) {
-        if (selected ?? false) {
-          await repository.addPublication(widget.collection.id, id);
-        } else {
-          await repository.removePublication(widget.collection.id, id);
-        }
-      }
-      if (mounted) {
-        setState(() => _value = selected);
-      }
-    },
-  );
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    return CheckboxListTile(
+      key: ValueKey('collection-membership-${widget.collection.id}'),
+      controlAffinity: ListTileControlAffinity.leading,
+      tristate: true,
+      value: _value,
+      title: Text(collectionLabel(context, widget.collection)),
+      subtitle: !_failed
+          ? null
+          : Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  _loaded
+                      ? l10n.collectionMembershipSaveFailed
+                      : l10n.collectionMembershipLoadFailed,
+                ),
+                TextButton(
+                  key: ValueKey(
+                    'collection-membership-retry-${widget.collection.id}',
+                  ),
+                  onPressed: _busy
+                      ? null
+                      : () {
+                          final target = _pendingTarget;
+                          if (_deleteFailed) {
+                            _delete();
+                          } else if (target == null) {
+                            _load();
+                          } else {
+                            _change(target);
+                          }
+                        },
+                  child: Text(l10n.retry),
+                ),
+              ],
+            ),
+      secondary: _busy
+          ? const SizedBox(
+              width: 20,
+              height: 20,
+              child: CircularProgressIndicator(strokeWidth: 2),
+            )
+          : widget.onDelete == null
+          ? const Icon(Icons.lock_outline)
+          : IconButton(
+              icon: const Icon(Icons.delete_outline),
+              onPressed: _delete,
+            ),
+      onChanged: _busy || !_loaded ? null : _change,
+    );
+  }
 }

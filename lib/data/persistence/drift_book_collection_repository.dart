@@ -13,18 +13,46 @@ class DriftBookCollectionRepository implements BookCollectionRepository {
   Future<void> addPublication(
     String collectionId,
     PublicationId publicationId,
-  ) async {
+  ) => setPublications(collectionId, {publicationId}, included: true);
+
+  @override
+  Future<void> setPublications(
+    String collectionId,
+    Set<PublicationId> publicationIds, {
+    required bool included,
+  }) async {
+    final ids = Set<PublicationId>.of(publicationIds);
+    if (ids.isEmpty) return;
     await _database.transaction(() async {
-      await _ensureSystemCollection(collectionId);
-      await _database
-          .into(_database.storedCollectionPublications)
-          .insertOnConflictUpdate(
-            StoredCollectionPublicationsCompanion.insert(
-              collectionId: collectionId,
-              publicationId: publicationId,
-              createdAt: DateTime.now(),
-            ),
-          );
+      if (included) {
+        await _ensureSystemCollection(collectionId);
+        final collection = await findById(collectionId);
+        if (collection == null) throw StateError('Collection no longer exists');
+      }
+      for (final id in ids) {
+        if (included) {
+          final publication = await (_database.select(
+            _database.storedPublications,
+          )..where((row) => row.id.equals(id))).getSingleOrNull();
+          if (publication == null) {
+            throw StateError('Publication no longer exists');
+          }
+          await _database
+              .into(_database.storedCollectionPublications)
+              .insertOnConflictUpdate(
+                StoredCollectionPublicationsCompanion.insert(
+                  collectionId: collectionId,
+                  publicationId: id,
+                  createdAt: DateTime.now(),
+                ),
+              );
+        } else {
+          await (_database.delete(_database.storedCollectionPublications)
+                ..where((entry) => entry.collectionId.equals(collectionId))
+                ..where((entry) => entry.publicationId.equals(id)))
+              .go();
+        }
+      }
     });
   }
 
@@ -37,9 +65,14 @@ class DriftBookCollectionRepository implements BookCollectionRepository {
         'System collections cannot be deleted',
       );
     }
-    await (_database.delete(
-      _database.storedBookCollections,
-    )..where((collection) => collection.id.equals(id))).go();
+    await _database.transaction(() async {
+      await (_database.delete(
+        _database.storedCollectionPublications,
+      )..where((entry) => entry.collectionId.equals(id))).go();
+      await (_database.delete(
+        _database.storedBookCollections,
+      )..where((collection) => collection.id.equals(id))).go();
+    });
   }
 
   @override
@@ -74,12 +107,7 @@ class DriftBookCollectionRepository implements BookCollectionRepository {
   Future<void> removePublication(
     String collectionId,
     PublicationId publicationId,
-  ) async {
-    await (_database.delete(_database.storedCollectionPublications)
-          ..where((entry) => entry.collectionId.equals(collectionId))
-          ..where((entry) => entry.publicationId.equals(publicationId)))
-        .go();
-  }
+  ) => setPublications(collectionId, {publicationId}, included: false);
 
   @override
   Future<void> save(BookCollection collection) async {

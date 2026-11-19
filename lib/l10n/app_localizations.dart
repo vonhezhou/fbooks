@@ -3997,6 +3997,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Copy supported images into a comic book. The source folder is kept unchanged.'**
   String get imageFolderDescription;
+
+  /// No description provided for @collectionMembershipLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Collection membership could not be loaded. Retry before changing it.'**
+  String get collectionMembershipLoadFailed;
+
+  /// No description provided for @collectionMembershipSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to update this collection. No changes were saved. Retry.'**
+  String get collectionMembershipSaveFailed;
 }
 
 class _AppLocalizationsDelegate

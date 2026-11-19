@@ -2107,6 +2107,21 @@ class _EmptyReadingProgressRepository implements ReadingProgressRepository {
 
 class _EmptyBookCollectionRepository implements BookCollectionRepository {
   @override
+  Future<void> setPublications(
+    String collectionId,
+    Set<PublicationId> publicationIds, {
+    required bool included,
+  }) async {
+    for (final id in publicationIds) {
+      if (included) {
+        await addPublication(collectionId, id);
+      } else {
+        await removePublication(collectionId, id);
+      }
+    }
+  }
+
+  @override
   Future<void> addPublication(
     String collectionId,
     PublicationId publicationId,
@@ -2150,6 +2165,21 @@ class _FixedBookCollectionRepository implements BookCollectionRepository {
 
   final List<BookCollection> collections;
   final Map<String, List<PublicationId>> memberships;
+
+  @override
+  Future<void> setPublications(
+    String collectionId,
+    Set<PublicationId> publicationIds, {
+    required bool included,
+  }) async {
+    for (final id in publicationIds) {
+      if (included) {
+        await addPublication(collectionId, id);
+      } else {
+        await removePublication(collectionId, id);
+      }
+    }
+  }
 
   @override
   Future<void> addPublication(

@@ -944,5 +944,7 @@
   "publicationNoLocalFile": "Not available locally",
   "importFolder": "Import folder",
   "importImageFolder": "Import image folder",
-  "imageFolderDescription": "Copy supported images into a comic book. The source folder is kept unchanged."
+  "imageFolderDescription": "Copy supported images into a comic book. The source folder is kept unchanged.",
+  "collectionMembershipLoadFailed": "Collection membership could not be loaded. Retry before changing it.",
+  "collectionMembershipSaveFailed": "Unable to update this collection. No changes were saved. Retry."
 }
