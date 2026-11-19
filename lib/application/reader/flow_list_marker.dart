@@ -1,4 +1,6 @@
-/// 当前受控语义配置的常用计数样式；其他样式仍由迁移关卡跟踪。
+import 'package:fbooks/application/reader/flow_complex_counter.dart';
+
+/// 当前受控语义配置的预定义计数样式；自定义样式仍由迁移关卡跟踪。
 final flowListStyleTypes = Set<String>.unmodifiable({
   'decimal',
   'decimal-leading-zero',
@@ -22,6 +24,7 @@ final flowListStyleTypes = Set<String>.unmodifiable({
   'lower-armenian',
   'georgian',
   'hebrew',
+  ...flowComplexCounterStyles,
 });
 
 // CSS Counter Styles §6.1–6.2 的预定义序列，均为 BMP 单码点字符。
@@ -114,6 +117,8 @@ const _hebrewAdditive = [
 /// 只产生装饰文字，不改变正文、锚点或版本 1 阅读范围。
 String formatFlowListMarker(int value, String style) {
   final normalized = style.toLowerCase();
+  final complex = formatFlowComplexCounter(value, normalized);
+  if (complex != null) return complex;
   final numeric = _numericSymbols[normalized];
   final suffix =
       normalized == 'cjk-decimal' ||

@@ -72,6 +72,21 @@ void main() {
     );
     expect(result.blocks.map((b) => b.marker), ['•', '1.']);
   });
+  test('complex numeral styles preserve signed reverse counters and default text mode', () {
+    const source =
+        '<ol start="102" reversed style="list-style:simp-chinese-informal inside"><li>A</li><li value="-12">B</li><li>C</li></ol>';
+    expect(parse(source).blocks.map((b) => b.marker), [
+      '一百零二、',
+      '负十二、',
+      '负十三、',
+    ]);
+    expect(parse(source).text, 'A\nB\nC');
+    expect(parseFlowHtml(source).blocks.map((b) => b.marker), [
+      '102.',
+      '-12.',
+      '-13.',
+    ]);
+  });
 
   test('international styles survive cascade, inheritance and numeric overrides while old text remains unchanged', () {
     const source = '''<style>

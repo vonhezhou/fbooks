@@ -37,6 +37,10 @@ void main() {
       ('georgian', true, ['დ.', 'თ.']),
       ('hebrew', true, ['ד.', 'ט.']),
       ('cjk-heavenly-stem', true, ['丁、', '壬、']),
+      ('simp-chinese-formal', true, ['肆、', '玖、']),
+      ('japanese-formal', true, ['四、', '九、']),
+      ('korean-hangul-formal', true, ['사,', '구,']),
+      ('ethiopic-numeric', true, ['፬/', '፱/']),
     ]) {
       final archive = ZipDecoder().decodeBytes(
         epubStyleFixture(containerFont()),
