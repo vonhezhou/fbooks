@@ -7,6 +7,7 @@ import 'package:fbooks/domain/reading/flow_formula.dart';
 import 'package:fbooks/domain/publication/publication_id.dart';
 import 'package:fbooks/domain/reading/flow_background_image.dart';
 import 'package:fbooks/domain/reading/flow_box_insets.dart';
+import 'package:fbooks/domain/reading/flow_box_margin.dart';
 import 'package:fbooks/domain/reading/flow_box_decoration.dart';
 
 /// Extracted, reflowable content shared by every flow-reading format.
@@ -181,6 +182,7 @@ class FlowBlock {
        children = const [],
        background = null,
        padding = null,
+       margin = null,
        decoration = null;
 
   const FlowBlock.image(
@@ -193,6 +195,7 @@ class FlowBlock {
        children = const [],
        background = null,
        padding = null,
+       margin = null,
        decoration = null,
        inlines = const [],
        headingLevel = 1,
@@ -211,6 +214,7 @@ class FlowBlock {
       children = const [],
       background = null,
       padding = null,
+      margin = null,
       decoration = null,
       kind = FlowBlockKind.table,
       inlines = const [],
@@ -234,6 +238,7 @@ class FlowBlock {
       children = const [],
       background = null,
       padding = null,
+      margin = null,
       decoration = null,
       inlines = const [],
       headingLevel = 1,
@@ -257,6 +262,7 @@ class FlowBlock {
       children = const [],
       background = null,
       padding = null,
+      margin = null,
       decoration = null,
       kind = FlowBlockKind.formula,
       inlines = const [],
@@ -279,6 +285,7 @@ class FlowBlock {
     this.children, {
     this.background,
     this.padding,
+    this.margin,
     this.decoration,
   }) : kind = FlowBlockKind.group,
        inlines = const [],
@@ -301,6 +308,7 @@ class FlowBlock {
   final List<FlowBlock> children;
   final FlowBackgroundImage? background;
   final FlowDirectionalBoxInsets? padding;
+  final FlowDirectionalBoxMargin? margin;
   final FlowDirectionalBoxDecoration? decoration;
   final FlowBlockKind kind;
   final List<FlowInline> inlines;

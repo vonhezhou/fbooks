@@ -57,7 +57,7 @@ void main() {
           '@counter-style Extended {system:extends Padded;prefix:"[";suffix:"]";}'
           r'@counter-style \45 scaped {system:extends Padded;prefix:"(";suffix:")";}'
           '</style></head><body><h1>Body</h1>'
-          '<ol type="a" dir="rtl" style="list-style-type:$style;padding-block:12px 5%;padding-inline:1em 2em;border-inline:2px solid #1234;border-inline-end-width:4px;border-block:3px solid #1234;background-color:rgba(2,4,6,.5);background-image:url(images/pic.gif);list-style-image:url(images/pic.gif)" ${numbered ? 'start="4" reversed="reversed"' : ''}>'
+          '<ol type="a" dir="rtl" style="list-style-type:$style;margin-block:15px -5%;margin-inline:auto 2em;padding-block:12px 5%;padding-inline:1em 2em;border-inline:2px solid #1234;border-inline-end-width:4px;border-block:3px solid #1234;background-color:rgba(2,4,6,.5);background-image:url(images/pic.gif);list-style-image:url(images/pic.gif)" ${numbered ? 'start="4" reversed="reversed"' : ''}>'
           '<li>Alpha one.</li><li id="beta" ${numbered ? 'value="9"' : ''}>Beta two.</li>'
           '</ol></body></html>';
       final bytes = utf8.encode(body);
@@ -114,6 +114,12 @@ void main() {
         projected.blocks.single.decoration!.rightToLeft.right.width.value,
         2,
       );
+      expect(projected.blocks.single.margin!.leftToRight.top.value, 15);
+      expect(projected.blocks.single.margin!.leftToRight.bottom.value, -5);
+      expect(projected.blocks.single.margin!.leftToRight.right, isNull);
+      expect(projected.blocks.single.margin!.leftToRight.left!.value, 2);
+      expect(projected.blocks.single.margin!.rightToLeft.right, isNull);
+      expect(projected.blocks.single.margin!.rightToLeft.left!.value, 2);
       expect(projected.blocks.single.padding!.leftToRight.top.value, 12);
       expect(projected.blocks.single.padding!.leftToRight.right.value, 1);
       expect(projected.blocks.single.padding!.rightToLeft.right.value, 1);

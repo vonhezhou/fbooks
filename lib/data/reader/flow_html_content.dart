@@ -4,6 +4,7 @@ import 'dart:typed_data';
 import 'package:fbooks/application/reader/flow_css.dart';
 import 'package:fbooks/application/reader/flow_css_background.dart';
 import 'package:fbooks/application/reader/flow_css_padding.dart';
+import 'package:fbooks/application/reader/flow_css_margin.dart';
 import 'package:fbooks/application/reader/flow_css_decoration.dart';
 import 'package:fbooks/application/reader/flow_text_index.dart';
 import 'package:fbooks/application/reader/flow_list_marker.dart';
@@ -11,6 +12,7 @@ import 'package:fbooks/application/reader/flow_counter_registry.dart';
 import 'package:fbooks/application/reader/flow_css_identifier.dart';
 import 'package:fbooks/domain/reading/flow_document.dart';
 import 'package:fbooks/domain/reading/flow_box_insets.dart';
+import 'package:fbooks/domain/reading/flow_box_margin.dart';
 import 'package:fbooks/domain/reading/flow_box_decoration.dart';
 import 'package:fbooks/domain/reading/flow_layout_feature.dart';
 import 'package:fbooks/application/reader/flow_formula_codec.dart';
@@ -321,6 +323,10 @@ class _FlowHtmlParser {
       ? resolveFlowCssPadding(document)
       : const <dom.Element, FlowDirectionalBoxInsets>{};
 
+  late final _margins = preserveBlockStyles
+      ? resolveFlowCssMargin(document)
+      : const <dom.Element, FlowDirectionalBoxMargin>{};
+
   late final _decorations = preserveBlockStyles
       ? resolveFlowCssDecoration(document)
       : const <dom.Element, FlowDirectionalBoxDecoration>{};
@@ -428,9 +434,13 @@ class _FlowHtmlParser {
     final properties = _properties(node, inherited);
     final background = _backgrounds[node];
     final padding = _paddings[node];
+    final margin = _margins[node];
     final candidate = _decorations[node];
     final decoration = candidate?.hasPaint == true ? candidate : null;
-    if ((background != null || padding != null || decoration != null) &&
+    if ((background != null ||
+            padding != null ||
+            margin != null ||
+            decoration != null) &&
         (_blockTags.contains(node.localName) ||
             const {'ul', 'ol', 'table'}.contains(node.localName))) {
       _flush();
@@ -439,12 +449,16 @@ class _FlowHtmlParser {
       _flush();
       final children = List<FlowBlock>.unmodifiable(_blocks.sublist(start));
       _blocks.removeRange(start, _blocks.length);
-      if (children.isNotEmpty || padding != null || decoration != null) {
+      if (children.isNotEmpty ||
+          padding != null ||
+          margin != null ||
+          decoration != null) {
         _blocks.add(
           FlowBlock.group(
             children,
             background: background?.toFlowBackground(),
             padding: padding,
+            margin: margin,
             decoration: decoration,
           ),
         );
