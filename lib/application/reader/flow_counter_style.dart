@@ -1,3 +1,5 @@
+import 'package:characters/characters.dart';
+
 enum FlowCounterSystem {
   cyclic,
   fixed,
@@ -20,6 +22,8 @@ class FlowCounterStyle {
     this.suffix = '. ',
     this.fallback = 'decimal',
     this.ranges = const [],
+    this.padWidth = 0,
+    this.padSymbol = '',
   });
 
   final FlowCounterSystem system;
@@ -31,11 +35,14 @@ class FlowCounterStyle {
   final String prefix;
   final String suffix;
   final String fallback;
+  final int padWidth;
+  final String padSymbol;
 
   /// 空列表表示 auto；null 下／上界分别表示负／正无穷。
   final List<(int?, int?)> ranges;
 
   bool get isValid {
+    if (padWidth < 0) return false;
     if (ranges.any(
       (range) => range.$1 != null && range.$2 != null && range.$1! > range.$2!,
     )) {
@@ -80,9 +87,21 @@ class FlowCounterStyle {
     final number = BigInt.from(value);
     final raw = _raw(usesNegative ? number.abs() : number);
     if (raw == null) return null;
-    final result = value < 0 && usesNegative
-        ? '$negativePrefix$raw$negativeSuffix'
-        : raw;
+    final negative = value < 0 && usesNegative;
+    final difference =
+        padWidth -
+        raw.characters.length -
+        (negative
+            ? negativePrefix.characters.length +
+                  negativeSuffix.characters.length
+            : 0);
+    final padding = difference > 0
+        ? _repeat(padSymbol, BigInt.from(difference))
+        : '';
+    if (padding == null) return null;
+    final result = negative
+        ? '$negativePrefix$padding$raw$negativeSuffix'
+        : '$padding$raw';
     return result.runes.length <= 60 ? result : null;
   }
 

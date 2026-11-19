@@ -3,6 +3,81 @@ import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   test(
+    'padding counts grapheme clusters of representation and negative affixes',
+    () {
+      const accented = FlowCounterStyle(
+        system: FlowCounterSystem.cyclic,
+        symbols: ['e\u0301'],
+        padWidth: 3,
+        padSymbol: '0',
+      );
+      expect(accented.representation(1), '00e\u0301');
+      const family = FlowCounterStyle(
+        system: FlowCounterSystem.cyclic,
+        symbols: ['👨‍👩‍👧‍👦'],
+        padWidth: 3,
+        padSymbol: '0',
+      );
+      expect(family.representation(1), '00👨‍👩‍👧‍👦');
+      const signed = FlowCounterStyle(
+        system: FlowCounterSystem.numeric,
+        symbols: ['0', '1'],
+        negativePrefix: '🇬🇧',
+        negativeSuffix: '',
+        padWidth: 4,
+        padSymbol: '0',
+      );
+      expect(signed.representation(-1), '🇬🇧001');
+      const paired = FlowCounterStyle(
+        system: FlowCounterSystem.numeric,
+        symbols: ['0', '1'],
+        negativePrefix: '(',
+        negativeSuffix: ')',
+        padWidth: 4,
+        padSymbol: '0',
+      );
+      expect(paired.representation(-1), '(01)');
+    },
+  );
+  test(
+    'padding uses copies rather than the grapheme width of the pad symbol',
+    () {
+      const style = FlowCounterStyle(
+        system: FlowCounterSystem.fixed,
+        symbols: ['a'],
+        padWidth: 4,
+        padSymbol: 'xy',
+      );
+      expect(style.representation(1), 'xyxyxya');
+    },
+  );
+  test(
+    'padding budgets terminate huge widths and preserve empty pad symbols',
+    () {
+      const huge = FlowCounterStyle(
+        system: FlowCounterSystem.cyclic,
+        symbols: ['a'],
+        padWidth: 9223372036854775807,
+        padSymbol: 'x',
+      );
+      expect(huge.representation(1), isNull);
+      const empty = FlowCounterStyle(
+        system: FlowCounterSystem.cyclic,
+        symbols: ['a'],
+        padWidth: 9223372036854775807,
+        padSymbol: '',
+      );
+      expect(empty.representation(1), 'a');
+      const boundary = FlowCounterStyle(
+        system: FlowCounterSystem.cyclic,
+        symbols: ['a'],
+        padWidth: 60,
+        padSymbol: '😀',
+      );
+      expect(boundary.representation(1), '${'😀' * 59}a');
+    },
+  );
+  test(
     'cyclic counters include zero and negative values without negative affixes',
     () {
       const style = FlowCounterStyle(

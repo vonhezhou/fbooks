@@ -729,3 +729,18 @@ worker 保留旧规范修订、引文与锚点。样式夹具放在正文外，�
 嵌套条件和图像符号尚待补。未实现的 extends 定义目前不接入，不能误当 symbolic。
 可选 CSS 解析异常安全退回无样式，不影响正文；正式 EPUB 后端保持现状。
 静态分析与全量 1844 项测试通过。
+
+### 已完成：自定义 pad 的 Unicode 字符簇计算（2026-11-19）
+
+pad 的宽度按初始表示和负号前后缀的扩展字符簇数量计算；样式 prefix/suffix 不计入补齐宽度。
+支持整数与符号的两种书写顺序、无效后续声明回退和多字符符号按份数补齐。
+空补齐符号与极大宽度不会执行极大次数循环，生成前后均受已有 60 码点预算约束。
+
+`characters 1.4.1` 从现有锁定的间接依赖提升为直接依赖，版本及校验和保持不变；
+这是纯 Dart 的跨平台字符簇处理，不向 application 层引入 Flutter。
+规范依据见 [CSS pad](https://www.w3.org/TR/css-counter-styles-3/#counter-style-pad)，
+字符簇实现见 [characters](https://pub.dev/packages/characters/versions/1.4.1)。
+组合附标、家庭 emoji、旗帜负号、成对负号、空符号与极大宽度均有回归；真实
+EPUB worker 的补齐描述、旧引文／修订／锚点及三尺寸明暗实际字体、Alt 高亮／
+重排通过。自定义 extends 及其余未支持语法继续待补。
+静态分析与串行全量 1854 项测试通过。

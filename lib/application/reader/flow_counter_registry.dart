@@ -149,6 +149,8 @@ FlowCounterStyle? _parse(FlowCssCounterStyleRule rule) {
   var suffix = '. ';
   var fallback = 'decimal';
   var ranges = <(int?, int?)>[];
+  var padWidth = 0;
+  var padSymbol = '';
   for (final declaration
       in rule.declarationGroup.declarations.whereType<css.Declaration>()) {
     if (declaration.important) continue;
@@ -217,6 +219,16 @@ FlowCounterStyle? _parse(FlowCssCounterStyleRule rule) {
             (tokens.single as _Ident).value.toLowerCase() != 'none') {
           fallback = (tokens.single as _Ident).value;
         }
+      case 'pad':
+        if (tokens.length != 2) continue;
+        final width = tokens.first is int ? tokens.first : tokens.last;
+        final symbol = _symbol(
+          tokens.first is int ? tokens.last : tokens.first,
+        );
+        if (width is int && width >= 0 && symbol != null) {
+          padWidth = width;
+          padSymbol = symbol;
+        }
       case 'range':
         if (tokens.length == 1 &&
             tokens.single is _Ident &&
@@ -260,5 +272,7 @@ FlowCounterStyle? _parse(FlowCssCounterStyleRule rule) {
     suffix: suffix,
     fallback: fallback,
     ranges: ranges,
+    padWidth: padWidth,
+    padSymbol: padSymbol,
   );
 }

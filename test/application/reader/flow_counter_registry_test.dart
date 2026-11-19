@@ -3,6 +3,20 @@ import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   test(
+    'pad allows either value order and ignores invalid later declarations',
+    () {
+      final registry = FlowCounterRegistry([
+        '''
+      @counter-style P {system:numeric;symbols:"0" "1";pad:"0" 5;pad:-1 "bad";pad:4 url(bad);suffix:")";}
+      @counter-style Huge {symbols:"a";pad:9223372036854775807 "x";suffix:"]";}
+    ''',
+      ]);
+      expect(registry.marker(3, 'P'), '00011)');
+      expect(registry.marker(-3, 'P'), '-0011)');
+      expect(registry.marker(1, 'Huge'), '1]');
+    },
+  );
+  test(
     'custom names are case sensitive and declarations use the last valid value',
     () {
       final registry = FlowCounterRegistry([

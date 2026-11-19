@@ -128,6 +128,7 @@ void main() {
         'text-custom',
         'text-custom-space',
         'text-custom-empty',
+        'text-custom-pad',
         'custom-damaged',
         'text-none',
         'alpha-damaged',
@@ -161,6 +162,7 @@ void main() {
               'text-custom' || 'custom-damaged' => 'Binary',
               'text-custom-space' => 'Spaced',
               'text-custom-empty' => 'Empty',
+              'text-custom-pad' => 'Padded',
               'text-none' => 'none',
               _ => null,
             };
@@ -170,7 +172,7 @@ void main() {
             final imageStyle =
                 '$rasterStyle;${counterType == null ? '' : 'list-style-type:$counterType'}';
             const counterStyles =
-                '<style>@counter-style Binary {system:numeric;symbols:"0" "1";prefix:"[";suffix:"]";} @counter-style Spaced {system:numeric;symbols:"0" "1";suffix:")  ";} @counter-style Empty {system:cyclic;symbols:"";suffix:"";}</style>';
+                '<style>@counter-style Binary {system:numeric;symbols:"0" "1";prefix:"[";suffix:"]";} @counter-style Spaced {system:numeric;symbols:"0" "1";suffix:")  ";} @counter-style Empty {system:cyclic;symbols:"";suffix:"";} @counter-style Padded {system:numeric;symbols:"0" "1";pad:6 "0";suffix:":";}</style>';
             final content =
                 '<ol start="7" style="$imageStyle" dir="${rtl ? 'rtl' : 'ltr'}"><li>Alpha one.</li><li value="12">Beta two.</li></ol>${List.generate(60, (i) => '<p>Tail $i. ${'A long paragraph retains stable text across pagination and font changes. ' * 3}</p>').join()}';
             final hasLogicalPadding = image.startsWith('logical-padding');
@@ -323,6 +325,7 @@ void main() {
                 'text-custom' => ['[111]', '[1100]'],
                 'text-custom-space' => ['111)  ', '1100)  '],
                 'text-custom-empty' => <String>[],
+                'text-custom-pad' => ['000111:', '001100:'],
                 'text-none' => <String>[],
                 _ => ['7. ', '12. '],
               };
