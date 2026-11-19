@@ -17,6 +17,69 @@ import 'package:fbooks/domain/publication/publication_asset.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+  test('explicit EPUB list numbering preserves search revisions and old link ranges', () async {
+    final directory = await Directory.systemTemp.createTemp(
+      'fbooks-numbered-epub-',
+    );
+    addTearDown(() => directory.delete(recursive: true));
+    final indexes = <FlowTextIndex>[];
+    final links = <FlowLinkContent?>[];
+    for (final numbered in [false, true]) {
+      final archive = ZipDecoder().decodeBytes(
+        epubStyleFixture(containerFont()),
+      );
+      final body =
+          '<html><body><h1>Body</h1>'
+          '<ol ${numbered ? 'start="4" reversed="reversed"' : ''}>'
+          '<li>Alpha one.</li><li id="beta" ${numbered ? 'value="9"' : ''}>Beta two.</li>'
+          '</ol></body></html>';
+      final bytes = utf8.encode(body);
+      archive.addFile(ArchiveFile('OPS/body.xhtml', bytes.length, bytes));
+      final file = File('${directory.path}/$numbered.epub');
+      await file.writeAsBytes(ZipEncoder().encode(archive));
+      final session = await LocalFlowReadingSessionFactory().open(
+        _publication(id: 'lists', file: file, format: PublicationFormat.epub),
+      );
+      addTearDown(session.close);
+      final chapter = await session.loadChapter(0);
+      final search = await (session as FlowSearchReadingSession)
+          .loadSearchChapter(0);
+      indexes.add(FlowTextIndex(chapter));
+      expect(search.text, chapter.text);
+      expect(indexes.last.text, 'Alphaone.Betatwo.');
+      if (numbered) {
+        expect(chapter.transitionalHtml, contains('start="4"'));
+        expect(chapter.transitionalHtml, contains('value="9"'));
+      }
+      links.add(
+        await (session as FlowLinkReadingSession).loadLinkContent(
+          const FlowLinkTarget(chapterIndex: 0, anchor: 'beta'),
+        ),
+      );
+    }
+    expect(indexes.last.revision, indexes.first.revision);
+    final oldRange = indexes.first.range(9, 17);
+    expect(indexes.last.textFor(oldRange), 'Beta two.');
+    final oldLink = links.first!.locator.textRange!;
+    final newLink = links.last!.locator.textRange!;
+    expect(
+      (
+        newLink.chapterKey,
+        newLink.revision,
+        newLink.start,
+        newLink.end,
+        newLink.version,
+      ),
+      (
+        oldLink.chapterKey,
+        oldLink.revision,
+        oldLink.start,
+        oldLink.end,
+        oldLink.version,
+      ),
+    );
+    expect(links.last!.locator.textRange!.start, 9);
+  });
   test('worker resolves nested styles and packaged fonts without changing search or link coordinates', () async {
     final directory = await Directory.systemTemp.createTemp(
       'fbooks-styled-epub-',

@@ -152,7 +152,7 @@ void main() {
         );
         expect(
           area.selectableRegion.contextMenuButtonItems.any(
-            (item) => item.kind == ContextMenuButtonKind.copy,
+            (item) => item.type == ContextMenuButtonType.copy,
           ),
           isTrue,
         );

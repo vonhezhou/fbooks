@@ -113,7 +113,7 @@ void main() {
           title: 'List images',
           text: paragraphs.join(),
           transitionalHtml:
-              '<ol style="list-style-image:url(data:image/png;base64,${damaged ? base64Encode([1, 2, 3]) : _png});list-style-position:${inside ? 'inside' : 'outside'}">${paragraphs.map((p) => '<li>$p</li>').join()}</ol>',
+              '<ol start="7" style="list-style-image:url(data:image/png;base64,${damaged ? base64Encode([1, 2, 3]) : _png});list-style-position:${inside ? 'inside' : 'outside'}">${paragraphs.map((p) => '<li>$p</li>').join()}</ol>',
         );
         FlowPagination? pagination;
         TextOffsetLocator? saved;

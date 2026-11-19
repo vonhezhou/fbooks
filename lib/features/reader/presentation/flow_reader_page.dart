@@ -60,6 +60,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_html/flutter_html.dart';
 import 'package:flutter_html_table/flutter_html_table.dart';
 import 'package:fbooks/features/reader/presentation/reader_html_list_image.dart';
+import 'package:fbooks/features/reader/presentation/reader_html_list_numbering.dart';
 import 'package:fbooks/features/reader/presentation/reader_html_background.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -1711,6 +1712,7 @@ class _FlowChapterRendererState extends State<FlowChapterRenderer> {
               extensions: [
                 ReaderHtmlBackgroundExtension(),
                 const ReaderHtmlListImageExtension(),
+                const ReaderHtmlListNumberingExtension(),
                 TagExtension.inline(
                   tagsToExtend: const {flowFormulaTag},
                   builder: (formula) => WidgetSpan(
