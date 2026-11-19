@@ -102,7 +102,16 @@ FlowCssBackgroundShorthandValue parseFlowCssBackgroundShorthand(String source) {
     }.contains(token)) {
       if (repeat) return unsupported();
       repeat = true;
-      values['background-repeat'] = token;
+      var repeatValue = token;
+      if (const {'repeat', 'no-repeat'}.contains(token) &&
+          index + 1 < components.length &&
+          const {
+            'repeat',
+            'no-repeat',
+          }.contains(components[index + 1].toLowerCase())) {
+        repeatValue = '$token ${components[++index].toLowerCase()}';
+      }
+      values['background-repeat'] = parseFlowCssBackgroundRepeat(repeatValue)!;
     } else if (const {'scroll', 'fixed', 'local'}.contains(token)) {
       if (attachment) return unsupported();
       attachment = true;

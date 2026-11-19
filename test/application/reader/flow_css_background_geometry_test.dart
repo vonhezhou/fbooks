@@ -21,8 +21,23 @@ void main() {
         ),
         (
           'background-repeat',
-          ['repeat', 'repeat-x', 'repeat-y', 'NO-REPEAT'],
-          ['round', 'space', 'repeat no-repeat', 'revert'],
+          [
+            'repeat',
+            'repeat-x',
+            'repeat-y',
+            'NO-REPEAT',
+            'repeat no-repeat',
+            'no-repeat repeat',
+            'repeat repeat',
+            'no-repeat no-repeat',
+          ],
+          [
+            'round',
+            'space',
+            'repeat-x no-repeat',
+            'repeat repeat repeat',
+            'revert',
+          ],
         ),
         (
           'background-position',

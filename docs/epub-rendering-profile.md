@@ -1,4 +1,4 @@
-# EPUB 阅读呈现配置（v26）
+# EPUB 阅读呈现配置（v27）
 
 Fbooks 将 EPUB 视为受限的可重排阅读文档，而不是需要完整复现的
 浏览器页面。目标是保证本地、跨平台、可预测的阅读体验；不执行 EPUB
@@ -209,14 +209,18 @@ v9 的 EPUB HTML 过渡呈现支持正文块与列表的单层包内栅格背景
 的按需资源加载。
 
 - 支持 `background-image`、`background-size: auto/cover/contain`、
-  `background-repeat: repeat/repeat-x/repeat-y/no-repeat`，以及关键词和百分比的
+  `background-repeat: repeat/repeat-x/repeat-y/no-repeat`，v27 增加横纵各一项的
+  `repeat`／`no-repeat` 双值组合；第一值为横轴，第二值为纵轴，长属性、简写和
+  能力查询共用解析与既有四种绘制模式。位置支持关键词和百分比的
   一至两值 `background-position`。单图片、位置、尺寸与重复方式的常见 `background`
   简写按同一规则展开，遵守 `!important`、选择器权重、声明顺序和行内样式。
 - v16 的简写支持纯颜色、none、单 URL、可省略图片的一至两值位置、位置后
   的 `/ auto`、`/ auto auto`、`/ cover` 或 `/ contain`、单重复关键字及 scroll。
   受控盒为一个 padding-box，或 padding-box 后接 border-box／padding-box。
   省略图片时仍保留几何，供后续图片长写覆盖；负百分比位置同时保留背景色。
-  重复分量、无位置斜杠、多个尺寸／多于两盒以及双值重复方式不进入受控范围。
+  重复分量、无位置斜杠、多个尺寸／多于两盒仍不进入受控范围；双值中的
+  repeat-x／repeat-y、space／round、非相邻重复分量与多层背景仍未支持。
+  依据 [CSS Backgrounds §2.4](https://www.w3.org/TR/css-backgrounds-3/#background-repeat)。
   图片和颜色分量共享解析；不支持图片几何时沿用已有颜色降级，未知颜色语法
   不覆盖旧色。分量降级不等于整条简写查询为真。
 - 背景默认不继承；显式 `inherit` 逐属性复制直接父元素的计算值，`initial`／

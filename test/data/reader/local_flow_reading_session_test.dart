@@ -36,7 +36,7 @@ void main() {
         epubStyleFixture(containerFont()),
       );
       final conditional = active
-          ? '''@supports (font-weight:700.0) and (text-decoration-line:underline) and (background-size:contain) and (background-image:URL(probe.png)) and (background:url(probe.png) center/contain no-repeat scroll padding-box border-box) and (not future-tech(url(probe.png))) and (not (future url(probe.png))) and selector(li/**/[data-role|="urn:beta]#fake.fake"]:ONLY-CHILD) {
+          ? '''@supports (font-weight:700.0) and (text-decoration-line:underline) and (background-size:contain) and (background-repeat:no-repeat repeat) and (background-image:URL(probe.png)) and (background:url(probe.png) center/contain no-repeat repeat scroll padding-box border-box) and (not future-tech(url(probe.png))) and (not (future url(probe.png))) and selector(li/**/[data-role|="urn:beta]#fake.fake"]:ONLY-CHILD) {
         @media screen {
           @counter-style TextFallback {system:cyclic;symbols:"yes";}
           @counter-style Named {system:cyclic;symbols:URL("images/pic.gif");fallback:TextFallback;suffix:")";}
@@ -50,7 +50,7 @@ void main() {
         '''<html><head><style>
         @counter-style Named {system:cyclic;symbols:"base";suffix:")";}
         $conditional</style></head><body><h1>Body</h1><p>Alpha</p>
-        <ol style="list-style-type:Named;background:URL(&quot;images/pic.gif&quot;) center/contain no-repeat scroll padding-box border-box"><li id="beta" data-role="urn:beta]#fake.fake-part">Beta</li></ol><p>Omega</p></body></html>''',
+        <ol style="list-style-type:Named;background:URL(&quot;images/pic.gif&quot;) center/contain no-repeat repeat scroll padding-box border-box"><li id="beta" data-role="urn:beta]#fake.fake-part">Beta</li></ol><p>Omega</p></body></html>''',
       );
       archive.addFile(ArchiveFile('OPS/body.xhtml', body.length, body));
       final file = File('${directory.path}/supports-$active.epub');
@@ -95,6 +95,7 @@ void main() {
               block.background != null,
         );
         expect(decoratedItem.background!.fit, FlowBackgroundFit.contain);
+        expect(decoratedItem.background!.repeat, FlowBackgroundRepeat.vertical);
         expect(
           item.markerParts!.whereType<FlowListMarkerRaster>().single.bytes,
           decoratedItem.background!.bytes,

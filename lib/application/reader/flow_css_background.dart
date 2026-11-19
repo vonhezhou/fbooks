@@ -96,7 +96,9 @@ Map<dom.Element, FlowCssBackground> resolveFlowCssBackgrounds(
     final uri = parseFlowCssImageReference(image);
     if (uri == null) continue;
     final size = (values['background-size'] ?? 'auto').toLowerCase();
-    final repeat = (values['background-repeat'] ?? 'repeat').toLowerCase();
+    final repeat = parseFlowCssBackgroundRepeat(
+      values['background-repeat'] ?? 'repeat',
+    );
     final position = parseFlowCssBackgroundPosition(
       values['background-position'] ?? '0% 0%',
     );
@@ -105,7 +107,8 @@ Map<dom.Element, FlowCssBackground> resolveFlowCssBackgrounds(
               values[property] != null &&
               !flowCssBackgroundGeometrySupport(property, values[property]!),
         ) ||
-        position == null) {
+        position == null ||
+        repeat == null) {
       continue;
     }
     final bytes = images.putIfAbsent(

@@ -31,17 +31,34 @@ bool flowCssBackgroundGeometrySupport(String property, String source) {
       'cover',
       'contain',
     }.contains(value),
-    'background-repeat' => const {
-      'repeat',
-      'repeat-x',
-      'repeat-y',
-      'no-repeat',
-    }.contains(value),
+    'background-repeat' => parseFlowCssBackgroundRepeat(value) != null,
     'background-position' => parseFlowCssBackgroundPosition(value) != null,
     'background-attachment' => value == 'scroll',
     'background-origin' => value == 'padding-box',
     'background-clip' => const {'border-box', 'padding-box'}.contains(value),
     _ => false,
+  };
+}
+
+/// 单层横／纵重复映射到既有四种绘制模式，不承载 space／round。
+String? parseFlowCssBackgroundRepeat(String source) {
+  final parts = source.trim().toLowerCase().split(RegExp(r'[ \t\r\n\f]+'));
+  if (parts.length == 1) {
+    return const {
+          'repeat',
+          'repeat-x',
+          'repeat-y',
+          'no-repeat',
+        }.contains(parts.single)
+        ? parts.single
+        : null;
+  }
+  return switch (parts) {
+    ['repeat', 'repeat'] => 'repeat',
+    ['repeat', 'no-repeat'] => 'repeat-x',
+    ['no-repeat', 'repeat'] => 'repeat-y',
+    ['no-repeat', 'no-repeat'] => 'no-repeat',
+    _ => null,
   };
 }
 

@@ -1,6 +1,7 @@
 import 'dart:typed_data';
 
 import 'package:fbooks/application/reader/flow_css.dart';
+import 'package:fbooks/application/reader/flow_css_background.dart';
 import 'package:fbooks/data/reader/epub_style_resolver.dart';
 import 'package:html/parser.dart' as html;
 import 'package:flutter_test/flutter_test.dart';
@@ -8,6 +9,31 @@ import 'package:flutter_test/flutter_test.dart';
 import '../../support/minimal_font_fixture.dart';
 
 void main() {
+  test(
+    'axis repeat capability gates resource reads and survives cleanup',
+    () async {
+      final document = html.parse('''<style>
+      @supports (background-repeat:repeat no-repeat) and (background:url(probe.png) no-repeat repeat) {
+        p{background:url(real.png) no-repeat repeat}
+      }
+      @supports (background-repeat:repeat space) {p{background-image:url(unsupported.png)}}
+    </style><p>Alpha</p>''');
+      final reads = <String>[];
+      await EpubStyleResolver(
+        readCss: (_) async => null,
+        readResource: (path) async {
+          reads.add(path);
+          return (bytes: Uint8List.fromList([1]), mimeType: 'image/png');
+        },
+      ).resolve(document, 'OPS/body.xhtml');
+      expect(reads, ['OPS/real.png']);
+      final background = resolveFlowCssBackgrounds(document).values.single;
+      expect(background.repeat, 'repeat-y');
+      expect(background.bytes, [1]);
+      expect(document.body!.text, 'Alpha');
+    },
+  );
+
   test(
     'dash matching conditions and cleanup retain the hyphen boundary',
     () async {

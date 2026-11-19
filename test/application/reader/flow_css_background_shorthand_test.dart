@@ -44,7 +44,7 @@ void main() {
         'url(a.png)/cover',
         'url(a.png) center/cover/contain',
         'url(a.png) left top bottom',
-        'url(a.png) repeat no-repeat',
+        'url(a.png) repeat-x no-repeat',
         'url(a.png) fixed',
         'url(a.png) local',
         'url(a.png) border-box',

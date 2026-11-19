@@ -121,6 +121,10 @@ void main() {
       ('auto', 'no-repeat', 'center'),
       ('auto', 'repeat-x', 'left top'),
       ('auto', 'repeat-y', 'left top'),
+      ('auto', 'repeat repeat', 'left top'),
+      ('auto', 'repeat no-repeat', 'left top'),
+      ('auto', 'no-repeat repeat', 'left top'),
+      ('auto', 'no-repeat no-repeat', 'center'),
     ]) {
       testWidgets('background paints padding box and preserves margins '
           '$size $repeat dark=$dark', (tester) async {
@@ -185,13 +189,19 @@ void main() {
         final inner = rect.deflate(4);
         expect(
           pixel(inner.left + 1, inner.top + 1),
-          size == 'cover' || repeat.startsWith('repeat')
+          size == 'cover' ||
+                  repeat != 'no-repeat' && repeat != 'no-repeat no-repeat'
               ? (dark ? const Color(0xff500000) : const Color(0xffff0000))
               : const Color(0xff0000ff),
         );
         expect(
           pixel(inner.center.dx, inner.center.dy),
-          repeat == 'repeat-x' || repeat == 'repeat-y'
+          const {
+                'repeat-x',
+                'repeat-y',
+                'repeat no-repeat',
+                'no-repeat repeat',
+              }.contains(repeat)
               ? const Color(0xff0000ff)
               : (dark ? const Color(0xff500000) : const Color(0xffff0000)),
         );
