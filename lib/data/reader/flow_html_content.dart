@@ -29,6 +29,7 @@ import 'package:fbooks/application/reader/flow_formula_codec.dart';
 import 'package:fbooks/domain/reading/flow_link.dart';
 import 'package:fbooks/data/reader/local_svg_image.dart';
 import 'package:fbooks/data/reader/mathml_formula.dart';
+import 'package:fbooks/data/reader/flow_html_table_span.dart';
 import 'package:html/dom.dart' as dom;
 import 'package:html/parser.dart' as html;
 
@@ -962,6 +963,8 @@ class _FlowHtmlParser {
     final rows = <List<String>>[];
     final cellInlines = <List<List<FlowInline>>>[];
     final cellStyles = <List<FlowTableCellStyle>>[];
+    final rowLayout = <FlowTableRowLayout>[];
+    var nextGroup = 0;
     final images = <FlowBlock>[];
     for (final caption in table.children.where(
       (element) => element.localName == 'caption',
@@ -970,17 +973,21 @@ class _FlowHtmlParser {
       _cell(caption, properties, runs, images);
       if (runs.isNotEmpty) _blocks.add(FlowBlock.text(List.unmodifiable(runs)));
     }
-    void visit(dom.Element element, Map<String, String> inherited) {
+    void visit(dom.Element element, Map<String, String> inherited, int group) {
       if (element.localName == 'caption' ||
           _ignored.contains(element.localName)) {
         return;
       }
       _record(element);
+      if (const {'thead', 'tbody', 'tfoot'}.contains(element.localName)) {
+        group = ++nextGroup;
+      }
       final own = _properties(element, inherited);
       if (element.localName == 'tr') {
         final cells = <String>[];
         final contents = <List<FlowInline>>[];
         final styles = <FlowTableCellStyle>[];
+        final spans = <FlowTableCellSpan>[];
         for (final cell in element.children.where(
           (child) => child.localName == 'td' || child.localName == 'th',
         )) {
@@ -989,6 +996,15 @@ class _FlowHtmlParser {
           cells.add(runs.map((run) => run.plainText).join());
           contents.add(List.unmodifiable(runs));
           if (preserveBlockStyles) {
+            spans.add(
+              FlowTableCellSpan(
+                columnSpan: parseFlowHtmlTableSpan(cell.attributes['colspan']),
+                rowSpan: parseFlowHtmlTableSpan(
+                  cell.attributes['rowspan'],
+                  rows: true,
+                ),
+              ),
+            );
             final properties = _properties(cell, own);
             styles.add(
               FlowTableCellStyle(
@@ -1013,6 +1029,15 @@ class _FlowHtmlParser {
             );
           }
         }
+        if (preserveBlockStyles) {
+          rowLayout.add(
+            FlowTableRowLayout(
+              group: group,
+              sourceIndex: cells.isEmpty ? null : rows.length,
+              cells: List.unmodifiable(spans),
+            ),
+          );
+        }
         if (cells.isNotEmpty) {
           rows.add(List.unmodifiable(cells));
           cellInlines.add(List.unmodifiable(contents));
@@ -1021,17 +1046,18 @@ class _FlowHtmlParser {
         return;
       }
       for (final child in element.children) {
-        visit(child, own);
+        visit(child, own, group);
       }
     }
 
     for (final child in table.children) {
-      visit(child, properties);
+      visit(child, properties, 0);
     }
     if (rows.isNotEmpty) {
       _blocks.add(
         FlowBlock.table(
           FlowTable(
+            rowLayout: List.unmodifiable(rowLayout),
             spacing: _tableSpacings[table],
             rightToLeft: switch (properties['direction']) {
               'rtl' => true,

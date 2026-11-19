@@ -449,6 +449,29 @@ class FlowTableSpacing {
   final FlowLength vertical;
 }
 
+class FlowTableCellSpan {
+  const FlowTableCellSpan({this.columnSpan = 1, this.rowSpan = 1})
+    : assert(columnSpan > 0 && columnSpan <= 1000),
+      assert(rowSpan >= 0 && rowSpan <= 65534);
+  final int columnSpan;
+
+  /// 零表示延伸至所属行组的末尾，不能提前当成一行或跨过下一行组。
+  final int rowSpan;
+}
+
+class FlowTableRowLayout {
+  const FlowTableRowLayout({
+    required this.group,
+    required this.sourceIndex,
+    required this.cells,
+  });
+  final int group;
+
+  /// 对应正文 rows 的索引；空 tr 不增加正文行，但保留布局行。
+  final int? sourceIndex;
+  final List<FlowTableCellSpan> cells;
+}
+
 class FlowTable {
   const FlowTable({
     required this.rows,
@@ -456,6 +479,7 @@ class FlowTable {
     this.cellStyles = const [],
     this.rightToLeft,
     this.spacing,
+    this.rowLayout = const [],
   });
 
   final List<List<String>> rows;
@@ -465,6 +489,7 @@ class FlowTable {
 
   /// null 表示旧格式未提供 CSS 间距，完整样式投影提供计算值。
   final FlowTableSpacing? spacing;
+  final List<FlowTableRowLayout> rowLayout;
 
   String get text => rows.map((row) => row.join('\t')).join('\n');
 }
