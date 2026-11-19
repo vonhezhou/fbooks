@@ -39,12 +39,20 @@ class FlowCssDeclaration {
 }
 
 class _CssValue {
-  const _CssValue(this.declaration, this.important, this.weight, this.order);
+  const _CssValue(
+    this.declaration,
+    this.important,
+    this.weight,
+    this.order, {
+    this.userAgent = false,
+  });
   final FlowCssDeclaration declaration;
   final bool important;
   final List<int> weight;
   final int order;
+  final bool userAgent;
   bool overrides(_CssValue previous) {
+    if (userAgent != previous.userAgent) return !userAgent;
     if (important != previous.important) return important;
     for (var i = 0; i < weight.length; i++) {
       if (weight[i] != previous.weight[i]) {
@@ -61,11 +69,13 @@ Map<dom.Element, Map<String, String>> resolveFlowCss(
   required Set<String> properties,
   Map<String, String> Function(String property, String value)?
   expandDeclaration,
+  Map<String, String> Function(dom.Element element)? userAgentDeclarations,
 }) {
   return resolveFlowCssDeclarations(
     document,
     properties: properties,
     expandDeclaration: expandDeclaration,
+    userAgentDeclarations: userAgentDeclarations,
   ).map(
     (element, values) => MapEntry(
       element,
@@ -77,18 +87,62 @@ Map<dom.Element, Map<String, String>> resolveFlowCss(
 }
 
 /// [canonicalProperty] 在同一物理属性下比较逻辑／物理声明的权重和顺序。
+/// [userAgentDeclarations] 仅提供普通默认声明，优先级低于所有有效作者声明。
 Map<dom.Element, Map<String, FlowCssDeclaration>> resolveFlowCssDeclarations(
   dom.Document document, {
   required Set<String> properties,
   Map<String, String> Function(String property, String value)?
   expandDeclaration,
   String Function(dom.Element element, String property)? canonicalProperty,
+  Map<String, String> Function(dom.Element element)? userAgentDeclarations,
 }) {
   final result = <dom.Element, Map<String, _CssValue>>{};
   final declarations = <css.Declaration, Map<String, String>>{};
   var order = 0;
-  void apply(dom.Element element, css.RuleSet rule, List<int> weight) {
+  void applyValue(
+    dom.Element element,
+    String property,
+    String text,
+    bool important,
+    List<int> weight, {
+    bool userAgent = false,
+  }) {
+    final canonical = canonicalProperty?.call(element, property) ?? property;
+    if (!properties.contains(canonical)) return;
     final values = result.putIfAbsent(element, () => {});
+    final value = _CssValue(
+      FlowCssDeclaration(property: property, value: text),
+      important,
+      weight,
+      order++,
+      userAgent: userAgent,
+    );
+    final previous = values[canonical];
+    if (previous == null || value.overrides(previous)) {
+      values[canonical] = value;
+    }
+  }
+
+  if (userAgentDeclarations != null) {
+    for (final element in document.querySelectorAll('*')) {
+      for (final entry in userAgentDeclarations(element).entries) {
+        final property = entry.key.toLowerCase();
+        final expanded =
+            expandDeclaration?.call(property, entry.value) ??
+            {property: entry.value};
+        for (final declaration in expanded.entries) {
+          applyValue(element, declaration.key, declaration.value, false, const [
+            0,
+            0,
+            0,
+            0,
+          ], userAgent: true);
+        }
+      }
+    }
+  }
+
+  void apply(dom.Element element, css.RuleSet rule, List<int> weight) {
     for (final declaration
         in rule.declarationGroup.declarations.whereType<css.Declaration>()) {
       final expanded = declarations.putIfAbsent(declaration, () {
@@ -108,19 +162,13 @@ Map<dom.Element, Map<String, FlowCssDeclaration>> resolveFlowCssDeclarations(
             {property: printed};
       });
       for (final entry in expanded.entries) {
-        final property =
-            canonicalProperty?.call(element, entry.key) ?? entry.key;
-        if (!properties.contains(property)) continue;
-        final value = _CssValue(
-          FlowCssDeclaration(property: entry.key, value: entry.value),
+        applyValue(
+          element,
+          entry.key,
+          entry.value,
           declaration.important,
           weight,
-          order++,
         );
-        final previous = values[property];
-        if (previous == null || value.overrides(previous)) {
-          values[property] = value;
-        }
       }
     }
   }

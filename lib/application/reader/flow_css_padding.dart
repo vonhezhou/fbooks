@@ -4,15 +4,20 @@ import 'package:html/dom.dart' as dom;
 
 /// 内边距不继承；仅支持非负长度，级联与简写规则和外边距共用。
 Map<dom.Element, FlowDirectionalBoxInsets> resolveFlowCssPadding(
-  dom.Document document,
-) {
+  dom.Document document, {
+  Map<String, String> Function(dom.Element element)? userAgentDeclarations,
+}) {
   FlowBoxInsets box(Map<String, FlowLength?> values) => FlowBoxInsets(
     top: values['top']!,
     right: values['right']!,
     bottom: values['bottom']!,
     left: values['left']!,
   );
-  return resolveFlowCssBoxEdges(document, property: 'padding').map(
+  return resolveFlowCssBoxEdges(
+    document,
+    property: 'padding',
+    userAgentDeclarations: userAgentDeclarations,
+  ).map(
     (element, edges) => MapEntry(
       element,
       FlowDirectionalBoxInsets(

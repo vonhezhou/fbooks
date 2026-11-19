@@ -5,8 +5,9 @@ import 'package:html/dom.dart' as dom;
 
 /// 保留长度、方向和 auto；不在解析期固化字号、宽度或折叠后的几何。
 Map<dom.Element, FlowDirectionalBoxMargin> resolveFlowCssMargin(
-  dom.Document document,
-) {
+  dom.Document document, {
+  Map<String, String> Function(dom.Element element)? userAgentDeclarations,
+}) {
   FlowBoxMargin box(Map<String, FlowLength?> values) => FlowBoxMargin(
     top: values['top'] ?? const FlowLength(0),
     right: values['right'],
@@ -18,6 +19,7 @@ Map<dom.Element, FlowDirectionalBoxMargin> resolveFlowCssMargin(
     property: 'margin',
     allowNegative: true,
     allowAuto: true,
+    userAgentDeclarations: userAgentDeclarations,
   ).map(
     (element, edges) => MapEntry(
       element,

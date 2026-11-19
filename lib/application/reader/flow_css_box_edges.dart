@@ -19,6 +19,7 @@ Map<dom.Element, FlowCssBoxEdges> resolveFlowCssBoxEdges(
   required String property,
   bool allowNegative = false,
   bool allowAuto = false,
+  Map<String, String> Function(dom.Element element)? userAgentDeclarations,
 }) {
   final directions = FlowCssDirection(document);
   Map<dom.Element, Map<String, FlowLength?>> resolve(bool rootRtl) {
@@ -31,6 +32,7 @@ Map<dom.Element, FlowCssBoxEdges> resolveFlowCssBoxEdges(
       document,
       properties: {for (final edge in _edges) '$property-$edge'},
       canonicalProperty: physical,
+      userAgentDeclarations: userAgentDeclarations,
       expandDeclaration: (name, value) {
         final edges = switch (name) {
           final String name when name == property =>
