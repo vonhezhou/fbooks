@@ -33,11 +33,11 @@ void main() {
           final parsed = parseFlowHtml(
             '''<style>
           @counter-style Named {system:cyclic;symbols:"BASE";suffix:")";}
-          @supports (font-weight:700.0) and (padding-inline-start:40px) and (list-style-type:Named) and (text-align:start) and (direction:rtl) {
+          @supports (font-weight:700.0) and (padding-inline-start:40px) and (list-style-type:Named) and (text-align:start) and (direction:rtl) and (text-decoration-line:underline) {
             @media screen {
               @counter-style Named {system:cyclic;symbols:"YES";suffix:")";}
               ol{padding-inline-start:40px;border:3px solid #557799;background:$background}
-              li{font-weight:bold;font-style:italic}
+              li{font-weight:bold;font-style:italic;text-decoration-line:underline}
             }
           }
           @supports (display:grid) {@counter-style Named {symbols:"BAD";}}
@@ -123,6 +123,21 @@ void main() {
                   p.text.toPlainText().contains('BAD'),
             ),
             isFalse,
+          );
+          final alpha = paragraphs.singleWhere(
+            (p) => p.text.toPlainText().contains('Alpha'),
+          );
+          expect(
+            alpha.text
+                .getSpanForPosition(
+                  TextPosition(
+                    offset: alpha.text.toPlainText().indexOf('Alpha'),
+                  ),
+                )
+                ?.style
+                ?.decoration
+                ?.contains(TextDecoration.underline),
+            isTrue,
           );
           await captureSourcePreview(
             tester,

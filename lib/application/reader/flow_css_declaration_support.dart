@@ -7,6 +7,7 @@ import 'package:fbooks/application/reader/flow_css_box_edge_value.dart';
 import 'package:fbooks/application/reader/flow_css_decoration_value.dart';
 import 'package:fbooks/application/reader/flow_css_presentation_value.dart';
 import 'package:fbooks/application/reader/flow_counter_style_name.dart';
+import 'package:fbooks/application/reader/flow_css_text_decoration_value.dart';
 
 const _edges = [
   'top',
@@ -56,6 +57,9 @@ bool? flowCssDeclarationSupport(String property, String value) {
   }
   if (_decorations.contains(name)) {
     return expandFlowCssDecorationDeclaration(name, value).isNotEmpty;
+  }
+  if (name == 'text-decoration-line') {
+    return expandFlowCssTextDecorationDeclaration(name, value).isNotEmpty;
   }
   if (const {
     'direction',

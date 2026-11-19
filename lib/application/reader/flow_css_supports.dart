@@ -10,17 +10,28 @@ typedef FlowCssSupportsDeclaration = bool? Function(
 );
 
 class _RestoreSupportsProperties extends css.Visitor {
-  _RestoreSupportsProperties(this.names);
+  _RestoreSupportsProperties(this.names, this.values);
   final Map<int, String> names;
+  final Map<int, String> values;
   @override
   void visitIdentifier(css.Identifier node) {
     if (names[node.span?.start.offset] case final name?) node.name = name;
   }
+
+  @override
+  void visitLiteralTerm(css.LiteralTerm node) {
+    if (values[node.span?.start.offset] case final value?) {
+      node.text = serializeFlowCssIdentifier(value);
+      node.value = node.text;
+    }
+  }
 }
 
-({String text, Map<int, String> names}) _maskSupportsProperties(String source) {
+({String text, Map<int, String> names, Map<int, String> values})
+_maskSupportsProperties(String source) {
   final output = StringBuffer();
   final names = <int, String>{};
+  final values = <int, String>{};
   var copied = 0;
   for (var i = 0; i < source.length; i++) {
     final char = source[i];
@@ -42,9 +53,31 @@ class _RestoreSupportsProperties extends css.Visitor {
     } else if (char == '(') {
       final start = skipFlowCssSpace(source, i + 1);
       final property = consumeFlowCssIdentifier(source, start);
-      if (property?.value.toLowerCase() != 'font-weight') continue;
+      final name = property?.value.toLowerCase();
+      if (name != 'font-weight' && name != 'text-decoration-line') continue;
       final end = skipFlowCssSpace(source, property!.end);
       if (end >= source.length || source[end] != ':') continue;
+      if (name == 'text-decoration-line') {
+        // csslib 会拆坏转义关键词；只保护顶层标识符，字符串和函数仍由原语法校验。
+        // 按源码位置恢复，作者恰好使用的占位同名值不能被替换。
+        var position = skipFlowCssSpace(source, end + 1);
+        while (position < source.length) {
+          final token = consumeFlowCssIdentifier(source, position);
+          if (token == null ||
+              token.end < source.length && source[token.end] == '(') {
+            break;
+          }
+          if (source.substring(position, token.end).contains(r'\')) {
+            output.write(source.substring(copied, position));
+            values[output.length + '@supports '.length] = token.value;
+            output.write('fbooks-supports-line-${values.length}');
+            copied = token.end;
+          }
+          position = skipFlowCssSpace(source, token.end);
+        }
+        i = position - 1;
+        continue;
+      }
       output.write(source.substring(copied, start));
       // @supports 前缀占十个字符；按位置恢复，不误认作者碰巧使用的同名属性。
       names[output.length + '@supports '.length] = 'font-weight';
@@ -54,7 +87,7 @@ class _RestoreSupportsProperties extends css.Visitor {
     }
   }
   output.write(source.substring(copied));
-  return (text: output.toString(), names: names);
+  return (text: output.toString(), names: names, values: values);
 }
 
 /// 声明能力由调用方提供；这里只处理解析器能够表示的条件布尔结构。
@@ -122,7 +155,7 @@ bool flowCssSupportsApplies(
     if (errors.isNotEmpty || sheet.topLevels.length != 1) return false;
     final rule = sheet.topLevels.single;
     if (rule is! css.SupportsDirective) return false;
-    rule.visit(_RestoreSupportsProperties(masked.names));
+    rule.visit(_RestoreSupportsProperties(masked.names, masked.values));
     condition = rule.condition;
     if (!_separatedOperators(condition)) return false;
   } catch (_) {
