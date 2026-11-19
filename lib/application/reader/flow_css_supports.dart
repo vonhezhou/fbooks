@@ -3,6 +3,7 @@ import 'package:csslib/visitor.dart' as css;
 import 'package:fbooks/application/reader/flow_css_printer.dart';
 import 'package:fbooks/application/reader/flow_css_identifier.dart';
 import 'package:fbooks/application/reader/flow_css_image_value.dart';
+import 'package:fbooks/application/reader/flow_css_selector_support.dart';
 import 'package:fbooks/application/reader/flow_css_supports_source.dart';
 
 /// 值已经通过共享打印器规范化（例如命名色转十六进制），不包含 !important。
@@ -159,6 +160,9 @@ bool flowCssSupportsApplies(
       source,
       declaration: (value) =>
           _declarationValue(value, supportsDeclaration: supportsDeclaration),
+      feature: (name, argument) => name.toLowerCase() == 'selector'
+          ? flowCssSupportsSelector(argument)
+          : false,
     ) ??
     false;
 

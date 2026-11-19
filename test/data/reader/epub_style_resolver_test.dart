@@ -7,6 +7,33 @@ import 'package:flutter_test/flutter_test.dart';
 import '../../support/minimal_font_fixture.dart';
 
 void main() {
+  test(
+    'selector capability gates resources without requiring a matching element',
+    () async {
+      final document = html.parse('''<style>
+      @supports selector(p[data-probe="url(probe.png)"]) {
+        @media screen {p{background-image:url(real.png)}}
+      }
+      @supports not selector(:hover) {div{background-image:url(fallback.png)}}
+      @supports selector(:hover) {p{background-image:url(unsupported.png)}}
+      @supports selector(p >) {p{background-image:url(partial.png)}}
+      @supports selector(p, div) {p{background-image:url(list.png)}}
+      @supports selector(p) or selector(x|p) {p{background-image:url(namespace.png)}}
+      @supports selector(p)and(font-weight:bold) {p{background-image:url(operator.png)}}
+    </style><p>Text</p>''');
+      final reads = <String>[];
+      await EpubStyleResolver(
+        readCss: (_) async => null,
+        readResource: (path) async {
+          reads.add(path);
+          return (bytes: Uint8List.fromList([1, 2, 3]), mimeType: 'image/png');
+        },
+      ).resolve(document, 'OPS/body.xhtml');
+      expect(reads, ['OPS/real.png', 'OPS/fallback.png']);
+      expect(document.querySelector('style')!.text, contains('data:image/png'));
+      expect(document.body!.text, 'Text');
+    },
+  );
   test('enclosed extensions gate resources without weakening declaration validation', () async {
     final document = html.parse('''<style>
       @supports (not (future url(probe.png))) and (not ({ @with [balanced] })) {

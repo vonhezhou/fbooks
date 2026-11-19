@@ -8,10 +8,11 @@ class _InvalidSupportsSource implements Exception {
 bool? evaluateFlowCssSupportsSource(
   String source, {
   required bool? Function(String source) declaration,
+  bool? Function(String name, String argument)? feature,
 }) {
   if (source.length > 65536) return null;
   try {
-    final parser = _Parser(source, declaration);
+    final parser = _Parser(source, declaration, feature);
     final value = parser.condition(0);
     if (parser.space(parser.offset) != source.length) return null;
     return value;
@@ -21,9 +22,10 @@ bool? evaluateFlowCssSupportsSource(
 }
 
 class _Parser {
-  _Parser(this.source, this.declaration);
+  _Parser(this.source, this.declaration, this.feature);
   final String source;
   final bool? Function(String) declaration;
+  final bool? Function(String, String)? feature;
   int offset = 0, nodes = 0, scanned = 0;
 
   Never invalid() => throw const _InvalidSupportsSource();
@@ -130,7 +132,12 @@ class _Parser {
       invalid();
     }
     offset = componentEnd(function.end);
-    return false;
+    return feature == null
+        ? false
+        : feature!(
+            function.value,
+            source.substring(function.end + 1, offset - 1),
+          );
   }
 
   int stringEnd(int start) {

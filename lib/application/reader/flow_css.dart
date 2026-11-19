@@ -3,6 +3,7 @@ import 'dart:typed_data';
 import 'package:fbooks/application/reader/flow_css_counter_rule.dart';
 import 'package:fbooks/application/reader/flow_css_media.dart';
 import 'package:fbooks/application/reader/flow_css_printer.dart';
+import 'package:fbooks/application/reader/flow_css_selector_support.dart';
 
 import 'package:csslib/visitor.dart' as css;
 import 'package:html/dom.dart' as dom;
@@ -173,7 +174,7 @@ Map<dom.Element, Map<String, FlowCssDeclaration>> resolveFlowCssDeclarations(
       for (final selector
           in rule.selectorGroup?.selectors ?? <css.Selector>[]) {
         final text = selector.span?.text;
-        if (text == null || text.contains(RegExp(r'[:\\]'))) continue;
+        if (text == null || !flowCssSelectorTextAllowed(text)) continue;
         final attributes = RegExp(r'\[[^\]]*\]');
         final plain = text.replaceAll(attributes, '');
         final weight = [
