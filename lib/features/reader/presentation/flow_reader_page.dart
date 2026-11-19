@@ -7,6 +7,7 @@ import 'package:fbooks/domain/speech/speech_playback.dart';
 import 'package:fbooks/features/reader/presentation/flow_layout_notice.dart';
 import 'package:fbooks/features/reader/presentation/flow_block_margin_view.dart';
 import 'package:fbooks/features/reader/presentation/flow_text_decoration.dart';
+import 'package:fbooks/features/reader/presentation/flow_paragraph_selection.dart';
 import 'package:fbooks/domain/reading/flow_reading_direction.dart';
 import 'package:fbooks/application/reader/flow_reading_direction.dart';
 import 'package:fbooks/application/reader/flow_formula_codec.dart';
@@ -2086,8 +2087,14 @@ List<Widget> _flowBlockWidgets(
           blocks: blocks,
           preferences: preferences,
           foreground: _foregroundColor(preferences.appearance),
-          buildLeaf: (block, width, {required removeQuoteIndent}) =>
-              _flowBlockWidgetsWithoutMargins(
+          buildLeaf:
+              (
+                block,
+                width, {
+                required removeQuoteIndent,
+                required removeListIndent,
+                required markerGutterCredit,
+              }) => _flowBlockWidgetsWithoutMargins(
                 context,
                 [block],
                 preferences,
@@ -2096,6 +2103,8 @@ List<Widget> _flowBlockWidgets(
                 maxImageHeight: maxImageHeight,
                 useDefaultSpacing: false,
                 removeQuoteIndent: removeQuoteIndent,
+                removeListIndent: removeListIndent,
+                markerGutterCredit: markerGutterCredit,
               ).single,
         ),
       ]
@@ -2117,6 +2126,8 @@ List<Widget> _flowBlockWidgetsWithoutMargins(
   required double maxImageHeight,
   bool useDefaultSpacing = true,
   bool removeQuoteIndent = false,
+  bool removeListIndent = false,
+  double markerGutterCredit = 0,
 }) => [
   for (final block in blocks)
     switch (block.kind) {
@@ -2230,6 +2241,8 @@ List<Widget> _flowBlockWidgetsWithoutMargins(
         linkRecognizerFor,
         useDefaultSpacing: useDefaultSpacing,
         removeQuoteIndent: removeQuoteIndent,
+        removeListIndent: removeListIndent,
+        markerGutterCredit: markerGutterCredit,
       ),
     },
 ];
@@ -2245,6 +2258,8 @@ Widget _flowTextBlock(
   bool useDefaultSpacing = true,
   bool removeQuoteIndent = false,
   bool listenToFontChanges = true,
+  bool removeListIndent = false,
+  double markerGutterCredit = 0,
 }) {
   final heading = block.kind == FlowBlockKind.heading;
   final preformatted = block.kind == FlowBlockKind.preformatted;
@@ -2290,6 +2305,8 @@ Widget _flowTextBlock(
         useDefaultSpacing: useDefaultSpacing,
         removeQuoteIndent: removeQuoteIndent,
         listenToFontChanges: false,
+        removeListIndent: removeListIndent,
+        markerGutterCredit: markerGutterCredit,
       ),
     );
   }
@@ -2309,6 +2326,7 @@ Widget _flowTextBlock(
     painter.dispose();
   }
 
+  markerGutter = math.max(0, markerGutter - markerGutterCredit);
   final marker = imageMarker == null
       ? null
       : ReaderListImageMarker(
@@ -2406,7 +2424,7 @@ Widget _flowTextBlock(
     padding:
         EdgeInsetsDirectional.only(
           start:
-              (block.depth * 20.0 +
+              ((removeListIndent ? 0 : block.depth * 20.0) +
                       (block.kind == FlowBlockKind.quote && !removeQuoteIndent
                           ? 16
                           : 0))
@@ -2424,7 +2442,14 @@ Widget _flowTextBlock(
               : direction,
         ),
     child: preformatted
-        ? SingleChildScrollView(scrollDirection: Axis.horizontal, child: text)
+        ? SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            child: direction == TextDirection.rtl
+                ? FlowParagraphSelection(child: text)
+                : text,
+          )
+        : direction == TextDirection.rtl
+        ? FlowParagraphSelection(child: text)
         : text,
   );
 }

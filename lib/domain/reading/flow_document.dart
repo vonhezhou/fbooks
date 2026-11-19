@@ -185,6 +185,7 @@ class FlowBlock {
        background = null,
        padding = null,
        margin = null,
+       isListContainer = false,
        decoration = null;
 
   const FlowBlock.image(
@@ -199,6 +200,7 @@ class FlowBlock {
        padding = null,
        margin = null,
        boxKind = null,
+       isListContainer = false,
        decoration = null,
        inlines = const [],
        headingLevel = 1,
@@ -220,6 +222,7 @@ class FlowBlock {
       padding = null,
       margin = null,
       boxKind = null,
+      isListContainer = false,
       decoration = null,
       kind = FlowBlockKind.table,
       inlines = const [],
@@ -246,6 +249,7 @@ class FlowBlock {
       padding = null,
       margin = null,
       boxKind = null,
+      isListContainer = false,
       decoration = null,
       inlines = const [],
       headingLevel = 1,
@@ -272,6 +276,7 @@ class FlowBlock {
       padding = null,
       margin = null,
       boxKind = null,
+      isListContainer = false,
       decoration = null,
       kind = FlowBlockKind.formula,
       inlines = const [],
@@ -297,6 +302,7 @@ class FlowBlock {
     this.padding,
     this.margin,
     this.boxKind,
+    this.isListContainer = false,
     this.decoration,
   }) : kind = FlowBlockKind.group,
        inlines = const [],
@@ -324,6 +330,9 @@ class FlowBlock {
 
   /// 原始块语义（可与引用／列表文字样式不同）；避免重复应用默认外边距。
   final FlowBlockKind? boxKind;
+
+  /// 完整块样式投影保留的 ol／ul 盒，取代文本深度的累计缩进。
+  final bool isListContainer;
   final FlowDirectionalBoxDecoration? decoration;
   final FlowBlockKind kind;
   final List<FlowInline> inlines;

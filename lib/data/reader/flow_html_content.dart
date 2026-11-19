@@ -5,6 +5,7 @@ import 'package:fbooks/application/reader/flow_css.dart';
 import 'package:fbooks/application/reader/flow_css_background.dart';
 import 'package:fbooks/application/reader/flow_css_padding.dart';
 import 'package:fbooks/application/reader/flow_css_margin.dart';
+import 'package:fbooks/application/reader/flow_css_list_defaults.dart';
 import 'package:fbooks/application/reader/flow_css_decoration.dart';
 import 'package:fbooks/application/reader/flow_text_index.dart';
 import 'package:fbooks/application/reader/flow_list_marker.dart';
@@ -330,12 +331,25 @@ class _FlowHtmlParser {
       ? resolveFlowCssBackgrounds(document, resolveImage: resolveImage)
       : const <dom.Element, FlowCssBackground>{};
 
+  bool get _preserveListLayout =>
+      preserveBlockStyles && listMarkerMode == FlowListMarkerMode.decoration;
+
   late final _paddings = preserveBlockStyles
-      ? resolveFlowCssPadding(document)
+      ? resolveFlowCssPadding(
+          document,
+          userAgentDeclarations: _preserveListLayout
+              ? flowCssListBoxDefaults
+              : null,
+        )
       : const <dom.Element, FlowDirectionalBoxInsets>{};
 
   late final _margins = preserveBlockStyles
-      ? resolveFlowCssMargin(document)
+      ? resolveFlowCssMargin(
+          document,
+          userAgentDeclarations: _preserveListLayout
+              ? flowCssListBoxDefaults
+              : null,
+        )
       : const <dom.Element, FlowDirectionalBoxMargin>{};
 
   late final _decorations = preserveBlockStyles
@@ -383,6 +397,8 @@ class _FlowHtmlParser {
     final tag = element.localName;
     final properties = <String, String>{
       ...parent,
+      if (_preserveListLayout && !parent.containsKey('list-style-position'))
+        'list-style-position': 'outside',
       if (const {'b', 'strong', 'th'}.contains(tag)) 'font-weight': 'bold',
       if (const {'i', 'em', 'cite'}.contains(tag)) 'font-style': 'italic',
       if (tag == 'u')
@@ -399,7 +415,9 @@ class _FlowHtmlParser {
             (tag == 'ol'
                 ? 'decimal'
                 : tag == 'ul'
-                ? 'disc'
+                ? (_preserveListLayout
+                      ? flowCssDefaultUnorderedListType(element)
+                      : 'disc')
                 : parent['list-style-type'] ?? 'disc'),
       'text-align': ?element.attributes['align'],
       'direction': ?element.attributes['dir']?.toLowerCase(),
@@ -471,6 +489,9 @@ class _FlowHtmlParser {
             padding: padding,
             margin: margin,
             boxKind: _semanticBoxKind(node.localName),
+            isListContainer:
+                _preserveListLayout &&
+                const {'ol', 'ul'}.contains(node.localName),
             decoration: decoration,
           ),
         );

@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter/services.dart';
 import 'package:fbooks/data/reader/flow_html_content.dart';
 import 'package:fbooks/domain/reading/flow_document.dart';
+import 'package:fbooks/domain/reading/flow_reading_direction.dart';
 import 'package:fbooks/domain/reading/flow_link.dart';
 import 'package:fbooks/domain/reading/reading_locator.dart';
 import 'package:fbooks/domain/reading/text_reading_preferences.dart';
@@ -18,6 +19,8 @@ void main() {
     WidgetTester tester,
     String source, {
     double spacing = 0,
+    double fontSize = 18,
+    FlowReadingDirection direction = FlowReadingDirection.automatic,
     bool decorateMarkers = false,
     String? fontFamily,
     TextReadingMode mode = TextReadingMode.paged,
@@ -52,6 +55,8 @@ void main() {
               offset: 0,
             ),
             preferences: TextReadingPreferences(
+              fontSize: fontSize,
+              direction: direction,
               paragraphSpacing: spacing,
               mode: mode,
             ),
@@ -292,6 +297,148 @@ void main() {
       expect(tester.takeException(), isNull);
     },
   );
+
+  testWidgets('top-level UA list has one em gaps and one logical 40px indent', (
+    tester,
+  ) async {
+    await pump(
+      tester,
+      '<p>Before</p><ol><li>Alpha</li></ol><p>After</p>',
+      decorateMarkers: true,
+      fontSize: 10,
+    );
+    expect(
+      rect(tester, 'Alpha').top - rect(tester, 'Before').bottom,
+      closeTo(10, .01),
+    );
+    expect(
+      rect(tester, 'After').top - rect(tester, 'Alpha').bottom,
+      closeTo(10, .01),
+    );
+    expect(
+      rect(tester, 'Alpha').left - rect(tester, 'Before').left,
+      closeTo(40, .01),
+    );
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets(
+    'nested UA lists use only their own indent and no repeated block gaps',
+    (tester) async {
+      await pump(
+        tester,
+        '<p>Reference</p><ol style="list-style-type:none"><li>Alpha<ol style="list-style-type:none"><li>Beta</li></ol></li><li>Gamma</li></ol>',
+        decorateMarkers: true,
+      );
+      expect(
+        rect(tester, 'Alpha').left - rect(tester, 'Reference').left,
+        closeTo(40, .01),
+      );
+      expect(
+        rect(tester, 'Beta').left - rect(tester, 'Reference').left,
+        closeTo(80, .01),
+      );
+      expect(
+        rect(tester, 'Gamma').left - rect(tester, 'Reference').left,
+        closeTo(40, .01),
+      );
+      expect(
+        rect(tester, 'Beta').top - rect(tester, 'Alpha').bottom,
+        closeTo(0, .01),
+      );
+      expect(
+        rect(tester, 'Gamma').top - rect(tester, 'Beta').bottom,
+        closeTo(0, .01),
+      );
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets('paragraph spacing affects nested p but not bare list items', (
+    tester,
+  ) async {
+    await pump(
+      tester,
+      '<ol style="list-style-type:none"><li>Alpha</li><li>Beta</li><li><p>Gamma</p></li><li>Delta</li></ol>',
+      decorateMarkers: true,
+      spacing: 7,
+    );
+    expect(
+      rect(tester, 'Beta').top - rect(tester, 'Alpha').bottom,
+      closeTo(0, .01),
+    );
+    expect(
+      rect(tester, 'Gamma').top - rect(tester, 'Beta').bottom,
+      closeTo(0, .01),
+    );
+    expect(
+      rect(tester, 'Delta').top - rect(tester, 'Gamma').bottom,
+      closeTo(7, .01),
+    );
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets(
+    'opposite-direction item reserves its marker on the unpadded side',
+    (tester) async {
+      await pump(
+        tester,
+        '<p>Reference</p><ol dir="ltr"><li dir="rtl">Alpha</li></ol>',
+        decorateMarkers: true,
+      );
+      final marker = rect(tester, '1. ');
+      expect(
+        marker.right,
+        lessThanOrEqualTo(rect(tester, 'Reference').right + .01),
+      );
+      expect(
+        marker.left,
+        greaterThanOrEqualTo(rect(tester, 'Alpha').right - .01),
+      );
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  for (final rtl in [false, true]) {
+    testWidgets('UA logical list indent follows root preference rtl=$rtl', (
+      tester,
+    ) async {
+      await pump(
+        tester,
+        '<p>Reference</p><ul style="list-style-type:none"><li>Alpha</li></ul>',
+        decorateMarkers: true,
+        direction: rtl
+            ? FlowReadingDirection.rightToLeft
+            : FlowReadingDirection.leftToRight,
+      );
+      final reference = rect(tester, 'Reference');
+      final item = rect(tester, 'Alpha');
+      expect(
+        rtl ? reference.right - item.right : item.left - reference.left,
+        closeTo(40, .01),
+      );
+      expect(
+        rtl ? item.left - reference.left : reference.right - item.right,
+        closeTo(0, .01),
+      );
+      expect(tester.takeException(), isNull);
+    });
+  }
+
+  testWidgets('empty default list margins collapse to a single gap', (
+    tester,
+  ) async {
+    await pump(
+      tester,
+      '<p>Before</p><ul></ul><p>After</p>',
+      decorateMarkers: true,
+    );
+    expect(
+      rect(tester, 'After').top - rect(tester, 'Before').bottom,
+      closeTo(18, .01),
+    );
+    expect(tester.takeException(), isNull);
+  });
 
   for (final mode in [TextReadingMode.paged, TextReadingMode.scroll]) {
     testWidgets(

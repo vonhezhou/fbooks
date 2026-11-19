@@ -9,6 +9,7 @@ import 'package:fbooks/domain/reading/reading_locator.dart';
 import 'package:fbooks/domain/reading/text_reading_preferences.dart';
 import 'package:fbooks/features/reader/presentation/flow_content_viewport.dart';
 import 'package:fbooks/features/reader/presentation/flow_reader_page.dart';
+import 'package:fbooks/features/reader/presentation/flow_margin_layout.dart';
 import 'package:fbooks/features/reader/presentation/reader_background_image.dart';
 import 'package:fbooks/features/reader/presentation/flow_text_decoration.dart';
 import 'package:fbooks/l10n/app_localizations.dart';
@@ -328,7 +329,7 @@ void main() {
 
             await pump();
             Border logicalBorder() => tester
-                .widgetList<Container>(find.byType(Container))
+                .widgetList<FlowMarginLayout>(find.byType(FlowMarginLayout))
                 .map((w) => w.decoration)
                 .whereType<BoxDecoration>()
                 .map((d) => d.border)
@@ -406,7 +407,7 @@ void main() {
             if (hasPadding) {
               final rect = tester.getRect(find.byType(ReaderBackgroundImage));
               final origin = body.localToGlobal(Offset.zero);
-              expect(origin.dy - rect.top, closeTo(18, .01));
+              expect(origin.dy - rect.top, closeTo(36, .01));
               expect(origin.dx - rect.left, greaterThanOrEqualTo(12));
             }
             if (image.startsWith('text-position-')) {
@@ -507,16 +508,12 @@ void main() {
             await pump(fontSize: 24, rootRtl: hasLogical ? !rtl : null);
             if (hasLogicalPadding) {
               final padding = tester
-                  .widget<Padding>(
+                  .widget<FlowMarginLayout>(
                     find.byWidgetPredicate(
-                      (w) =>
-                          w is Padding &&
-                          w.child is Column &&
-                          w.padding.resolve(TextDirection.ltr).top == 18,
+                      (w) => w is FlowMarginLayout && w.padding.top == 18,
                     ),
                   )
-                  .padding
-                  .resolve(TextDirection.ltr);
+                  .padding;
               final targetWidth = width == 1280 ? 390 : 1280;
               expect(
                 padding.left,

@@ -13,6 +13,8 @@ typedef FlowMarginLeafBuilder = Widget Function(
   FlowBlock block,
   double width, {
   required bool removeQuoteIndent,
+  required bool removeListIndent,
+  required double markerGutterCredit,
 });
 
 /// 在同一原生盒树中解析长度、折叠边界并排布；文字外间距由盒树统一处理。
@@ -46,6 +48,7 @@ class FlowBlockMarginView extends StatelessWidget {
         double width, {
         FlowBlockKind? spacingOwner,
         bool removeQuoteIndent = false,
+        EdgeInsets? listGutter,
       }) {
         if (block.kind != FlowBlockKind.group) {
           final removeSpacing =
@@ -62,12 +65,20 @@ class FlowBlockMarginView extends StatelessWidget {
               block: block,
               width: width,
               removeQuoteIndent: removeQuoteIndent,
+              removeListIndent: listGutter != null,
+              markerGutterCredit: (block.rightToLeft ?? preferences.rightToLeft)
+                  ? listGutter?.right ?? 0
+                  : listGutter?.left ?? 0,
             ),
             before:
                 text && !removeSpacing && block.kind == FlowBlockKind.heading
                 ? 12
                 : 0,
-            after: !text || removeSpacing
+            after:
+                !text ||
+                    removeSpacing ||
+                    (listGutter != null &&
+                        (block.boxKind ?? block.kind) == FlowBlockKind.listItem)
                 ? 0
                 : block.kind == FlowBlockKind.heading
                 ? 12
@@ -135,6 +146,7 @@ class FlowBlockMarginView extends StatelessWidget {
               node(
                 child,
                 contentWidth,
+                listGutter: block.isListContainer ? insets : listGutter,
                 spacingOwner: authoredTextBox
                     ? block.boxKind
                     : block.boxKind == null
@@ -167,6 +179,8 @@ class FlowBlockMarginView extends StatelessWidget {
             block,
             box.width,
             removeQuoteIndent: box.removeQuoteIndent,
+            removeListIndent: box.removeListIndent,
+            markerGutterCredit: box.markerGutterCredit,
           );
         }
         return FlowMarginLayout(
@@ -202,6 +216,8 @@ class _Box {
     this.padding = EdgeInsets.zero,
     this.decoration,
     this.removeQuoteIndent = false,
+    this.removeListIndent = false,
+    this.markerGutterCredit = 0,
   });
   final FlowBlock? block;
   final double width;
@@ -210,4 +226,6 @@ class _Box {
   final EdgeInsets padding;
   final BoxDecoration? decoration;
   final bool removeQuoteIndent;
+  final bool removeListIndent;
+  final double markerGutterCredit;
 }
