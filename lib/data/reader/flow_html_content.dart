@@ -98,7 +98,21 @@ final _listImageUrl = RegExp(
   caseSensitive: false,
 );
 
-Map<String, String> _expandListImages(String property, String value) {
+Map<String, String> _expandPresentationDeclarations(
+  String property,
+  String value,
+) {
+  if (property == 'direction' &&
+      !const {
+        'ltr',
+        'rtl',
+        'initial',
+        'inherit',
+        'unset',
+      }.contains(value.toLowerCase())) {
+    return const {};
+  }
+  if (property == 'direction') return {property: value.toLowerCase()};
   if (property != 'list-style') return {property: value};
   if (const {'inherit', 'unset'}.contains(value.trim().toLowerCase())) {
     return {for (final property in _listImageProperties) property: 'inherit'};
@@ -183,7 +197,7 @@ class _FlowHtmlParser {
       if (listMarkerMode == FlowListMarkerMode.decoration)
         ..._listImageProperties,
     },
-    expandDeclaration: _expandListImages,
+    expandDeclaration: _expandPresentationDeclarations,
   );
 
   late final _backgrounds = preserveBlockStyles && includeImages
@@ -192,7 +206,7 @@ class _FlowHtmlParser {
 
   late final _paddings = preserveBlockStyles
       ? resolveFlowCssPadding(document)
-      : const <dom.Element, FlowBoxInsets>{};
+      : const <dom.Element, FlowDirectionalBoxInsets>{};
 
   _TextPart? _part;
   int _offset = 0;
@@ -246,7 +260,7 @@ class _FlowHtmlParser {
       if (tag == 'pre') 'white-space': 'pre',
       if (tag == 'sup' || tag == 'sub') '_script': tag!,
       'text-align': ?element.attributes['align'],
-      'direction': ?element.attributes['dir'],
+      'direction': ?element.attributes['dir']?.toLowerCase(),
       ...?_styles[element],
       if (tag == 'a' && element.attributes['href'] != null)
         '_href': element.attributes['href']!,
@@ -258,13 +272,15 @@ class _FlowHtmlParser {
     };
     for (final key in {..._cssProperties, ..._listImageProperties}) {
       if (properties[key] == 'inherit' ||
-          _listImageProperties.contains(key) && properties[key] == 'unset') {
+          (_listImageProperties.contains(key) || key == 'direction') &&
+              properties[key] == 'unset') {
         properties.remove(key);
         if (parent[key] case final value?) {
           properties[key] = value;
         }
       }
     }
+    if (properties['direction'] == 'initial') properties['direction'] = 'ltr';
     return properties;
   }
 

@@ -4,9 +4,16 @@ import 'package:csslib/parser.dart' as css;
 import 'package:csslib/visitor.dart' as css;
 import 'package:html/dom.dart' as dom;
 
-class _CssValue {
-  const _CssValue(this.value, this.important, this.weight, this.order);
+/// 级联获胜的声明保留展开后的属性名，供逻辑边继承等适配规则使用。
+class FlowCssDeclaration {
+  const FlowCssDeclaration({required this.property, required this.value});
+  final String property;
   final String value;
+}
+
+class _CssValue {
+  const _CssValue(this.declaration, this.important, this.weight, this.order);
+  final FlowCssDeclaration declaration;
   final bool important;
   final List<int> weight;
   final int order;
@@ -27,6 +34,28 @@ Map<dom.Element, Map<String, String>> resolveFlowCss(
   required Set<String> properties,
   Map<String, String> Function(String property, String value)?
   expandDeclaration,
+}) {
+  return resolveFlowCssDeclarations(
+    document,
+    properties: properties,
+    expandDeclaration: expandDeclaration,
+  ).map(
+    (element, values) => MapEntry(
+      element,
+      values.map(
+        (property, declaration) => MapEntry(property, declaration.value),
+      ),
+    ),
+  );
+}
+
+/// [canonicalProperty] 在同一物理属性下比较逻辑／物理声明的权重和顺序。
+Map<dom.Element, Map<String, FlowCssDeclaration>> resolveFlowCssDeclarations(
+  dom.Document document, {
+  required Set<String> properties,
+  Map<String, String> Function(String property, String value)?
+  expandDeclaration,
+  String Function(dom.Element element, String property)? canonicalProperty,
 }) {
   final result = <dom.Element, Map<String, _CssValue>>{};
   final declarations = <css.Declaration, Map<String, String>>{};
@@ -52,16 +81,18 @@ Map<dom.Element, Map<String, String>> resolveFlowCss(
             {property: printed};
       });
       for (final entry in expanded.entries) {
-        if (!properties.contains(entry.key)) continue;
+        final property =
+            canonicalProperty?.call(element, entry.key) ?? entry.key;
+        if (!properties.contains(property)) continue;
         final value = _CssValue(
-          entry.value,
+          FlowCssDeclaration(property: entry.key, value: entry.value),
           declaration.important,
           weight,
           order++,
         );
-        final previous = values[entry.key];
+        final previous = values[property];
         if (previous == null || value.overrides(previous)) {
-          values[entry.key] = value;
+          values[property] = value;
         }
       }
     }
@@ -115,7 +146,7 @@ Map<dom.Element, Map<String, String>> resolveFlowCss(
   return result.map(
     (element, values) => MapEntry(
       element,
-      values.map((property, value) => MapEntry(property, value.value)),
+      values.map((property, value) => MapEntry(property, value.declaration)),
     ),
   );
 }

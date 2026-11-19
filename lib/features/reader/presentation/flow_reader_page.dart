@@ -2115,7 +2115,7 @@ List<Widget> _flowBlockWidgets(
       FlowBlockKind.divider => const Divider(),
       FlowBlockKind.group => LayoutBuilder(
         builder: (context, constraints) {
-          final box = block.padding;
+          final box = block.padding?.resolve(preferences.rightToLeft);
           double resolve(FlowLength? length) =>
               length?.resolve(
                 fontSize: preferences.fontSize,

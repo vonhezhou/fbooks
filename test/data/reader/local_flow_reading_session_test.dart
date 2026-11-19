@@ -19,7 +19,7 @@ import 'package:fbooks/domain/publication/publication_asset.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  test('explicit EPUB list numbering preserves search revisions and old link ranges', () async {
+  test('EPUB decorative boxes preserve search revisions and old link ranges', () async {
     final directory = await Directory.systemTemp.createTemp(
       'fbooks-numbered-epub-',
     );
@@ -32,7 +32,7 @@ void main() {
       );
       final body =
           '<html><body><h1>Body</h1>'
-          '<ol style="padding:12px 1em 5%;background-image:url(images/pic.gif);list-style-image:url(images/pic.gif)" ${numbered ? 'start="4" reversed="reversed"' : ''}>'
+          '<ol dir="rtl" style="padding-block:12px 5%;padding-inline:1em 2em;background-image:url(images/pic.gif);list-style-image:url(images/pic.gif)" ${numbered ? 'start="4" reversed="reversed"' : ''}>'
           '<li>Alpha one.</li><li id="beta" ${numbered ? 'value="9"' : ''}>Beta two.</li>'
           '</ol></body></html>';
       final bytes = utf8.encode(body);
@@ -61,8 +61,10 @@ void main() {
         hasLength(2),
       );
       expect(projected.blocks.single.background, isNotNull);
-      expect(projected.blocks.single.padding!.top.value, 12);
-      expect(projected.blocks.single.padding!.right.value, 1);
+      expect(projected.blocks.single.padding!.leftToRight.top.value, 12);
+      expect(projected.blocks.single.padding!.leftToRight.right.value, 1);
+      expect(projected.blocks.single.padding!.rightToLeft.right.value, 1);
+      expect(projected.blocks.single.padding!.leftToRight.left.value, 2);
       final projectedIndex = FlowTextIndex(
         FlowChapter(
           index: chapter.index,

@@ -31,3 +31,15 @@ class FlowBoxInsets {
   final FlowLength bottom;
   final FlowLength left;
 }
+
+/// 根阅读方向可在章节加载后改变；两组受控物理边不依赖 CSS 或 Flutter。
+class FlowDirectionalBoxInsets {
+  const FlowDirectionalBoxInsets({
+    required this.leftToRight,
+    required this.rightToLeft,
+  });
+  final FlowBoxInsets leftToRight;
+  final FlowBoxInsets rightToLeft;
+  FlowBoxInsets resolve(bool rootRightToLeft) =>
+      rootRightToLeft ? rightToLeft : leftToRight;
+}

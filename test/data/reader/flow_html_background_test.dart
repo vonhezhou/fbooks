@@ -111,9 +111,21 @@ void main() {
       FlowTextIndex.normalize(plain.text),
     );
     expect(styled.anchors, plain.anchors);
-    expect(styled.blocks[1].children[1].padding!.top.value, 1);
+    expect(styled.blocks[1].children[1].padding!.leftToRight.top.value, 1);
     expect(styled.blocks[2].children, isEmpty);
-    expect(styled.blocks[2].padding!.top.value, 8);
+    expect(styled.blocks[2].padding!.leftToRight.top.value, 8);
     expect(plain.blocks.every((b) => b.kind != FlowBlockKind.group), isTrue);
+  });
+  test('text direction keywords agree with logical box direction', () {
+    final result = parseFlowHtml(
+      '<div dir="rtl"><p style="direction:initial">A</p><p dir="ltr" style="direction:unset">B</p><p style="direction:ltr;direction:invalid">C</p><p dir="RTL">D</p><p style="direction:LTR">E</p></div>',
+    );
+    expect(result.blocks.map((block) => block.rightToLeft), [
+      false,
+      true,
+      false,
+      true,
+      false,
+    ]);
   });
 }

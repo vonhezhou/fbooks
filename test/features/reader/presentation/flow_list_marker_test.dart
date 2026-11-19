@@ -3,6 +3,7 @@ import '../../../support/source_visual_capture.dart';
 import 'package:fbooks/application/reader/flow_text_index.dart';
 import 'package:fbooks/data/reader/flow_html_content.dart';
 import 'package:fbooks/domain/reading/flow_document.dart';
+import 'package:fbooks/domain/reading/flow_reading_direction.dart';
 import 'package:fbooks/domain/reading/flow_link.dart';
 import 'package:fbooks/domain/reading/reading_locator.dart';
 import 'package:fbooks/domain/reading/text_reading_preferences.dart';
@@ -32,6 +33,8 @@ void main() {
         'background-damaged',
         'padding',
         'padding-damaged',
+        'logical-padding',
+        'logical-padding-damaged',
       ]) {
         testWidgets(
           'decorative numbering excludes selection and preserves reflow range width=$width rtl=$rtl image=$image',
@@ -47,11 +50,14 @@ void main() {
                 : 'list-style-image:url(data:image/png;base64,${image.endsWith('damaged') ? 'AQID' : png});list-style-position:${image.startsWith('inside') ? 'inside' : 'outside'}';
             final content =
                 '<ol start="7" style="$imageStyle" dir="${rtl ? 'rtl' : 'ltr'}"><li>Alpha one.</li><li value="12">Beta two.</li></ol>${List.generate(60, (i) => '<p>Tail $i. ${'A long paragraph retains stable text across pagination and font changes. ' * 3}</p>').join()}';
-            final hasBox =
-                image.startsWith('background') || image.startsWith('padding');
-            final hasPadding = image.startsWith('padding');
+            final hasLogical = image.startsWith('logical-padding');
+            final hasPadding = image.startsWith('padding') || hasLogical;
+            final hasBox = image.startsWith('background') || hasPadding;
+            final paddingStyle = hasLogical
+                ? 'padding-block:18px 1em;padding-inline-start:12px;padding-inline-end:5%;'
+                : 'padding:18px 5% 1em 12px;';
             final source = hasBox
-                ? '<div style="${hasPadding ? 'padding:18px 5% 1em 12px;' : ''}background:url(data:image/png;base64,${image.endsWith('damaged') ? 'AQID' : png}) center / cover no-repeat">${hasPadding ? content.replaceFirst('Alpha', '<a href="#beta">Alpha</a>') : content}</div>'
+                ? '<div style="${hasPadding ? paddingStyle : ''}background:url(data:image/png;base64,${image.endsWith('damaged') ? 'AQID' : png}) center / cover no-repeat">${hasPadding ? content.replaceFirst('Alpha', '<a href="#beta">Alpha</a>') : content}</div>'
                 : content;
             final parsed = parseFlowHtml(
               source,
@@ -85,7 +91,7 @@ void main() {
             TextOffsetLocator? selected;
             String? quote;
             FlowLinkTarget? followed;
-            Future<void> pump({double fontSize = 18}) async {
+            Future<void> pump({double fontSize = 18, bool? rootRtl}) async {
               await tester.pumpWidget(
                 MaterialApp(
                   theme: sourcePreviewTheme(
@@ -104,6 +110,9 @@ void main() {
                         initialPosition: position,
                         preferences: TextReadingPreferences(
                           fontSize: fontSize,
+                          direction: hasLogical && (rootRtl ?? rtl)
+                              ? FlowReadingDirection.rightToLeft
+                              : FlowReadingDirection.automatic,
                           appearance: rtl
                               ? TextReadingAppearance.dark
                               : TextReadingAppearance.light,
@@ -258,7 +267,26 @@ void main() {
             await tester.pumpAndSettle();
             final before = position.textRange!;
             tester.view.physicalSize = Size(width == 1280 ? 390 : 1280, 820);
-            await pump(fontSize: 24);
+            await pump(fontSize: 24, rootRtl: hasLogical ? !rtl : null);
+            if (hasLogical) {
+              final padding = tester
+                  .widget<Padding>(
+                    find.byWidgetPredicate(
+                      (w) =>
+                          w is Padding &&
+                          w.child is Column &&
+                          w.padding.resolve(TextDirection.ltr).top == 18,
+                    ),
+                  )
+                  .padding
+                  .resolve(TextDirection.ltr);
+              final targetWidth = width == 1280 ? 390 : 1280;
+              expect(
+                padding.left,
+                closeTo(!rtl ? (targetWidth - 48) * .05 : 12, .01),
+              );
+              expect(padding.bottom, 24);
+            }
             expect(position.textRange!.revision, before.revision);
             expect(position.textRange!.start, before.start);
             expect(tester.takeException(), isNull);

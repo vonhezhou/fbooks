@@ -5,18 +5,25 @@ import 'package:html/parser.dart' as html;
 
 void main() {
   List<double> resolved(
-    FlowBoxInsets box, {
+    FlowDirectionalBoxInsets padding, {
+    bool rtl = false,
     double font = 20,
     double width = 300,
-  }) => [box.top, box.right, box.bottom, box.left]
-      .map(
-        (v) => v.resolve(
-          fontSize: font,
-          rootFontSize: font,
-          containingWidth: width,
-        ),
-      )
-      .toList();
+  }) =>
+      [
+            padding.resolve(rtl).top,
+            padding.resolve(rtl).right,
+            padding.resolve(rtl).bottom,
+            padding.resolve(rtl).left,
+          ]
+          .map(
+            (v) => v.resolve(
+              fontSize: font,
+              rootFontSize: font,
+              containingWidth: width,
+            ),
+          )
+          .toList();
 
   test(
     'padding preserves important, specificity, order and shorthand reset',
@@ -100,4 +107,98 @@ void main() {
     expect(styles.containsKey(document.body), isFalse);
     expect(resolved(styles.values.single), [0, 0, 0, 0]);
   });
+
+  test(
+    'logical and physical edges share cascade priority and declaration order',
+    () {
+      final document = html.parse(
+        '''<style>
+      #a {padding-left:7px !important; padding-inline-start:13px !important}
+      #b {padding-inline-start:13px !important; padding-left:7px !important}
+    </style><p id="a" style="padding-left:99px">A</p><p id="b">B</p>
+    <p id="c" style="padding-inline:8px 12px;padding:1px 2px 3px 4px;padding-inline-end:20px">C</p>''',
+      );
+      final styles = resolveFlowCssPadding(document);
+      expect(resolved(styles[document.getElementById('a')]!), [0, 0, 0, 13]);
+      expect(resolved(styles[document.getElementById('a')]!, rtl: true), [
+        0,
+        13,
+        0,
+        7,
+      ]);
+      expect(resolved(styles[document.getElementById('b')]!), [0, 0, 0, 7]);
+      expect(resolved(styles[document.getElementById('c')]!), [1, 20, 3, 4]);
+      expect(resolved(styles[document.getElementById('c')]!, rtl: true), [
+        1,
+        2,
+        3,
+        20,
+      ]);
+    },
+  );
+
+  test('logical inherit follows parent logical edge across opposite directions', () {
+    final document = html.parse(
+      '''<div dir="ltr" style="padding-inline:11px 23px;padding-block:5px 9px">
+      <p id="logical" dir="rtl" style="padding-inline:inherit;padding-block:inherit">A</p>
+      <p id="physical" dir="rtl" style="padding:inherit">B</p>
+    </div>''',
+    );
+    final styles = resolveFlowCssPadding(document);
+    for (final rootRtl in [false, true]) {
+      expect(
+        resolved(styles[document.getElementById('logical')]!, rtl: rootRtl),
+        [5, 11, 9, 23],
+      );
+      expect(
+        resolved(styles[document.getElementById('physical')]!, rtl: rootRtl),
+        [5, 23, 9, 11],
+      );
+    }
+  });
+
+  test('direction cascade, keywords, attributes and root preference determine mapping', () {
+    final document = html.parse(
+      '''<style>.css {direction:rtl !important}</style>
+    <div dir="rtl"><p id="inherited" style="padding-inline-start:10px">A</p>
+      <p id="initial" dir="rtl" style="direction:initial;padding-inline-start:10px">B</p>
+      <p id="unset" dir="ltr" style="direction:unset;padding-inline-start:10px">C</p>
+      <p id="css" dir="ltr" class="css" style="direction:ltr;padding-inline-start:10px">D</p>
+    </div><p id="default" style="padding-inline-start:10px">E</p>''',
+    );
+    final styles = resolveFlowCssPadding(document);
+    for (final id in ['inherited', 'unset', 'css']) {
+      expect(resolved(styles[document.getElementById(id)]!), [0, 10, 0, 0]);
+    }
+    expect(resolved(styles[document.getElementById('initial')]!), [
+      0,
+      0,
+      0,
+      10,
+    ]);
+    expect(resolved(styles[document.getElementById('default')]!), [
+      0,
+      0,
+      0,
+      10,
+    ]);
+    expect(resolved(styles[document.getElementById('default')]!, rtl: true), [
+      0,
+      10,
+      0,
+      0,
+    ]);
+  });
+
+  test(
+    'axis reset and unsupported axis declarations preserve remaining edges',
+    () {
+      final document = html.parse(
+        '<p style="padding:3px;padding-inline:9px 11px;padding-inline:initial;padding-block:5px 7px;padding-block:1px 2px 3px">A</p>',
+      );
+      final box = resolveFlowCssPadding(document).values.single;
+      expect(resolved(box), [5, 0, 7, 0]);
+      expect(resolved(box, rtl: true), [5, 0, 7, 0]);
+    },
+  );
 }
