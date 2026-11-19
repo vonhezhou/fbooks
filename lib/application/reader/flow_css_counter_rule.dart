@@ -236,6 +236,7 @@ css.StyleSheet parseFlowCssStyleSheet(String source) {
             property == 'text-decoration' ||
             property == 'text-decoration-line' ||
             property == 'display' ||
+            property == 'text-align' ||
             property == 'font-style' ||
             property == 'list-style' ||
             property == 'list-style-type' ||

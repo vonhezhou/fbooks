@@ -134,6 +134,21 @@ Map<String, String> _expandPresentationDeclarations(
   }
   if (property == 'direction') return {property: value.toLowerCase()};
   final keyword = (parseFlowCssIdentifier(value) ?? value.trim()).toLowerCase();
+  if (property == 'text-align') {
+    return const {
+          'left',
+          'right',
+          'start',
+          'end',
+          'center',
+          'justify',
+          'initial',
+          'inherit',
+          'unset',
+        }.contains(keyword)
+        ? {property: keyword}
+        : const {};
+  }
   if (property == 'list-style-position') {
     return const {
           'inside',
@@ -418,6 +433,7 @@ class _FlowHtmlParser {
     Map<String, String> parent,
   ) {
     final tag = element.localName;
+    final alignmentHint = element.attributes['align']?.toLowerCase();
     final properties = <String, String>{
       ...parent,
       if (_preserveListLayout && !parent.containsKey('list-style-position'))
@@ -442,7 +458,15 @@ class _FlowHtmlParser {
                       ? flowCssDefaultUnorderedListType(element)
                       : 'disc')
                 : parent['list-style-type'] ?? 'disc'),
-      'text-align': ?element.attributes['align'],
+      if (const {
+        'left',
+        'right',
+        'start',
+        'end',
+        'center',
+        'justify',
+      }.contains(alignmentHint))
+        'text-align': alignmentHint!,
       'direction': ?element.attributes['dir']?.toLowerCase(),
       ...?_styles[element],
       if (preserveBlockStyles) 'font-weight': _fontWeights[element]!.toString(),
@@ -473,7 +497,9 @@ class _FlowHtmlParser {
     };
     for (final key in {..._cssProperties, ..._listStyleProperties}) {
       if (properties[key] == 'inherit' ||
-          (_listStyleProperties.contains(key) || key == 'direction') &&
+          (_listStyleProperties.contains(key) ||
+                  key == 'direction' ||
+                  key == 'text-align') &&
               properties[key] == 'unset') {
         properties.remove(key);
         if (parent[key] case final value?) {
@@ -485,6 +511,9 @@ class _FlowHtmlParser {
       properties['list-style-type'] = 'disc';
     }
     if (properties['direction'] == 'initial') properties['direction'] = 'ltr';
+    if (properties['text-align'] == 'initial') {
+      properties['text-align'] = 'start';
+    }
     return properties;
   }
 
@@ -888,13 +917,7 @@ class _FlowHtmlParser {
             : null,
         markerSeparator: part.context.marker?.separator ?? ' ',
         markerImage: part.marker == null ? null : part.context.marker?.image,
-        alignment: switch (part.context.properties['text-align']) {
-          'left' || 'start' => FlowBlockAlignment.start,
-          'right' || 'end' => FlowBlockAlignment.end,
-          'center' => FlowBlockAlignment.center,
-          'justify' => FlowBlockAlignment.justify,
-          _ => null,
-        },
+        alignment: _alignment(part.context.properties),
         rightToLeft: switch (part.context.properties['direction']) {
           'rtl' => true,
           'ltr' => false,
@@ -904,9 +927,21 @@ class _FlowHtmlParser {
     );
   }
 
+  FlowBlockAlignment? _alignment(Map<String, String> properties) =>
+      switch (properties['text-align']) {
+        'left' => FlowBlockAlignment.left,
+        'right' => FlowBlockAlignment.right,
+        'start' => FlowBlockAlignment.start,
+        'end' => FlowBlockAlignment.end,
+        'center' => FlowBlockAlignment.center,
+        'justify' => FlowBlockAlignment.justify,
+        _ => null,
+      };
+
   void _table(dom.Element table, Map<String, String> properties) {
     final rows = <List<String>>[];
     final cellInlines = <List<List<FlowInline>>>[];
+    final cellStyles = <List<FlowTableCellStyle>>[];
     final images = <FlowBlock>[];
     for (final caption in table.children.where(
       (element) => element.localName == 'caption',
@@ -925,6 +960,7 @@ class _FlowHtmlParser {
       if (element.localName == 'tr') {
         final cells = <String>[];
         final contents = <List<FlowInline>>[];
+        final styles = <FlowTableCellStyle>[];
         for (final cell in element.children.where(
           (child) => child.localName == 'td' || child.localName == 'th',
         )) {
@@ -932,10 +968,27 @@ class _FlowHtmlParser {
           _cell(cell, own, runs, images);
           cells.add(runs.map((run) => run.plainText).join());
           contents.add(List.unmodifiable(runs));
+          if (preserveBlockStyles) {
+            final properties = _properties(cell, own);
+            styles.add(
+              FlowTableCellStyle(
+                padding: _paddings[cell],
+                decoration: _decorations[cell],
+                background: _backgrounds[cell]?.toFlowBackground(),
+                alignment: _alignment(properties),
+                rightToLeft: switch (properties['direction']) {
+                  'rtl' => true,
+                  'ltr' => false,
+                  _ => null,
+                },
+              ),
+            );
+          }
         }
         if (cells.isNotEmpty) {
           rows.add(List.unmodifiable(cells));
           cellInlines.add(List.unmodifiable(contents));
+          if (preserveBlockStyles) cellStyles.add(List.unmodifiable(styles));
         }
         return;
       }
@@ -953,6 +1006,7 @@ class _FlowHtmlParser {
           FlowTable(
             rows: List.unmodifiable(rows),
             cellInlines: List.unmodifiable(cellInlines),
+            cellStyles: List.unmodifiable(cellStyles),
           ),
         ),
       );

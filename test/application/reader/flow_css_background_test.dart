@@ -5,6 +5,18 @@ import 'package:flutter_test/flutter_test.dart';
 const _image = 'url("data:image/png;base64,AQID")';
 
 void main() {
+  for (final color in ['red', '#1234', 'rgba(2,4,6,.5)', 'rgb(2 4 6 / .5)']) {
+    test('background color component preserves image position and size: $color', () {
+      final doc = html.parse(
+        '<p style=\'background:$color $_image right bottom / contain no-repeat\'>Text</p>',
+      );
+      final background = resolveFlowCssBackgrounds(doc).values.single;
+      expect(background.bytes, [1, 2, 3]);
+      expect((background.x, background.y), (1.0, 1.0));
+      expect(background.size, 'contain');
+      expect(background.repeat, 'no-repeat');
+    });
+  }
   test(
     'background cascade honors importance, specificity, inline and resets',
     () {

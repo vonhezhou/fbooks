@@ -1,6 +1,7 @@
 import 'package:fbooks/data/reader/flow_html_content.dart';
 import 'package:fbooks/domain/reading/flow_document.dart';
 import 'package:fbooks/domain/reading/flow_text_decoration_line.dart';
+import 'package:fbooks/domain/reading/flow_box_insets.dart';
 import 'package:fbooks/application/reader/flow_reading_session.dart';
 
 import 'dart:convert';
@@ -222,6 +223,72 @@ void main() {
     );
     expect(links.last!.locator.textRange!.start, 9);
   });
+  test(
+    'worker preserves table cell boxes, direction and old link ranges',
+    () async {
+      final directory = await Directory.systemTemp.createTemp(
+        'fbooks-cell-boxes-',
+      );
+      addTearDown(() => directory.delete(recursive: true));
+      final archive = ZipDecoder().decodeBytes(
+        epubStyleFixture(containerFont()),
+      );
+      final body = utf8.encode(
+        '<html><head><style>th {padding-block:3px;padding-inline:2em 4%;border-inline:2px solid #1234;background:rgba(2,4,6,.5) url(images/pic.gif) right bottom/contain no-repeat}</style></head>'
+        '<body><h1>Body</h1><table dir="rtl"><tr style="text-align:right"><th>Alpha</th><td id="beta" dir="ltr" style="padding:0;border:none;text-align:unset">Beta</td></tr></table></body></html>',
+      );
+      archive.addFile(ArchiveFile('OPS/body.xhtml', body.length, body));
+      final file = File('${directory.path}/table.epub');
+      await file.writeAsBytes(ZipEncoder().encode(archive));
+      final session = await LocalFlowReadingSessionFactory().open(
+        _publication(id: 'cells', file: file, format: PublicationFormat.epub),
+      );
+      addTearDown(session.close);
+      final chapter = await session.loadChapter(0);
+      final search = await (session as FlowSearchReadingSession)
+          .loadSearchChapter(0);
+      final projection = parseFlowHtml(
+        chapter.transitionalHtml!,
+        preserveBlockStyles: true,
+      );
+      final table = projection.blocks.single.table!;
+      final first = table.cellStyles.single.first;
+      final second = table.cellStyles.single.last;
+      expect(table.rows.single, ['Alpha', 'Beta']);
+      expect(first.padding!.leftToRight.right.unit, FlowLengthUnit.em);
+      expect(first.padding!.leftToRight.right.value, 2);
+      expect(first.padding!.rightToLeft.left.unit, FlowLengthUnit.percent);
+      expect(first.padding!.rightToLeft.left.value, 4);
+      expect(first.decoration!.leftToRight.left.color.argb, 0x44112233);
+      expect(first.decoration!.leftToRight.backgroundColor!.argb, 0x80020406);
+      expect(first.background!.bytes, isNotEmpty);
+      expect(first.rightToLeft, isTrue);
+      expect(first.alignment, FlowBlockAlignment.right);
+      expect(second.padding!.leftToRight.left.value, 0);
+      expect(second.decoration!.hasPaint, isFalse);
+      expect(second.rightToLeft, isFalse);
+      expect(second.alignment, FlowBlockAlignment.right);
+      expect(search.text, chapter.text);
+      final projectedChapter = FlowChapter(
+        index: chapter.index,
+        title: chapter.title,
+        text: chapter.text,
+        sourceKey: chapter.sourceKey,
+        blocks: projection.blocks,
+      );
+      final index = FlowTextIndex(chapter);
+      expect(FlowTextIndex(projectedChapter).revision, index.revision);
+      final link = await (session as FlowLinkReadingSession).loadLinkContent(
+        const FlowLinkTarget(chapterIndex: 0, anchor: 'beta'),
+      );
+      expect(
+        index.validate(link!.locator.textRange!),
+        TextRangeStatus.resolved,
+      );
+      expect(link.locator.textRange!.start, 5);
+    },
+  );
+
   test('worker resolves nested styles and packaged fonts without changing search or link coordinates', () async {
     final directory = await Directory.systemTemp.createTemp(
       'fbooks-styled-epub-',

@@ -154,7 +154,7 @@ enum FlowBlockKind {
   group,
 }
 
-enum FlowBlockAlignment { start, center, end, justify }
+enum FlowBlockAlignment { start, center, end, justify, left, right }
 
 /// 列表标记参与正文坐标的方式。
 enum FlowListMarkerMode {
@@ -421,11 +421,31 @@ String flowBlocksText(List<FlowBlock> blocks) =>
     blocks.map((block) => block.text).join('\n');
 
 /// A reflowable table extracted from an EPUB spine document.
+class FlowTableCellStyle {
+  const FlowTableCellStyle({
+    this.padding,
+    this.decoration,
+    this.background,
+    this.alignment,
+    this.rightToLeft,
+  });
+  final FlowDirectionalBoxInsets? padding;
+  final FlowDirectionalBoxDecoration? decoration;
+  final FlowBackgroundImage? background;
+  final FlowBlockAlignment? alignment;
+  final bool? rightToLeft;
+}
+
 class FlowTable {
-  const FlowTable({required this.rows, this.cellInlines = const []});
+  const FlowTable({
+    required this.rows,
+    this.cellInlines = const [],
+    this.cellStyles = const [],
+  });
 
   final List<List<String>> rows;
   final List<List<List<FlowInline>>> cellInlines;
+  final List<List<FlowTableCellStyle>> cellStyles;
 
   String get text => rows.map((row) => row.join('\t')).join('\n');
 }

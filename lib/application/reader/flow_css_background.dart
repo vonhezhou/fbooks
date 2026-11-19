@@ -1,6 +1,7 @@
 import 'dart:typed_data';
 
 import 'package:fbooks/application/reader/flow_css.dart';
+import 'package:fbooks/application/reader/flow_css_color.dart';
 import 'package:html/dom.dart' as dom;
 import 'package:fbooks/domain/reading/flow_background_image.dart';
 
@@ -117,24 +118,35 @@ Map<String, String> _expand(String property, String value) {
   if (matches.length != 1) return result;
   final match = matches.single;
   final remainder = value.replaceRange(match.start, match.end, '').trim();
-  final parts = remainder.split('/');
-  if (parts.length > 2) return result;
+  final parts = splitFlowCssComponents(remainder);
+  if (parts == null) return result;
   final position = <String>[];
   String? size;
   String repeat = 'repeat';
-  for (final (index, part) in parts.indexed) {
-    for (final token in part.toLowerCase().split(RegExp(r'\s+'))) {
-      if (token.isEmpty) continue;
-      if ({'repeat', 'repeat-x', 'repeat-y', 'no-repeat'}.contains(token)) {
-        repeat = token;
-      } else if (index == 1 && {'auto', 'cover', 'contain'}.contains(token)) {
-        if (size != null) return result;
-        size = token;
-      } else if (index == 0) {
-        position.add(token);
-      } else {
-        return result;
-      }
+  var afterSlash = false;
+  var color = false;
+  for (final part in parts) {
+    final token = part.toLowerCase();
+    if (token == '/') {
+      if (afterSlash) return result;
+      afterSlash = true;
+    } else if (parseFlowCssColor(token) != null) {
+      if (color) return result;
+      color = true;
+    } else if ({
+      'repeat',
+      'repeat-x',
+      'repeat-y',
+      'no-repeat',
+    }.contains(token)) {
+      repeat = token;
+    } else if (afterSlash && {'auto', 'cover', 'contain'}.contains(token)) {
+      if (size != null) return result;
+      size = token;
+    } else if (!afterSlash) {
+      position.add(token);
+    } else {
+      return result;
     }
   }
   if (position.isNotEmpty && _position(position.join(' ')) == null) {

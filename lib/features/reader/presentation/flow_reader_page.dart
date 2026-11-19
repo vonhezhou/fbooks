@@ -2293,6 +2293,8 @@ Widget _flowTextBlock(
         FlowBlockAlignment.center => TextAlign.center,
         FlowBlockAlignment.end => TextAlign.end,
         FlowBlockAlignment.justify => TextAlign.justify,
+        FlowBlockAlignment.left => TextAlign.left,
+        FlowBlockAlignment.right => TextAlign.right,
       };
   final imageMarker = block.markerMode == FlowListMarkerMode.decoration
       ? block.markerImage

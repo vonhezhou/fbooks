@@ -1,0 +1,161 @@
+import 'dart:typed_data';
+
+import 'package:fbooks/application/reader/flow_text_index.dart';
+import 'package:fbooks/data/reader/flow_html_content.dart';
+import 'package:fbooks/domain/reading/flow_box_insets.dart';
+import 'package:fbooks/domain/reading/flow_document.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+void main() {
+  for (final entry in {
+    'left': FlowBlockAlignment.left,
+    'right': FlowBlockAlignment.right,
+    'start': FlowBlockAlignment.start,
+    'end': FlowBlockAlignment.end,
+    'center': FlowBlockAlignment.center,
+    'justify': FlowBlockAlignment.justify,
+  }.entries) {
+    test(
+      'physical and logical text alignment remain distinct: ${entry.key}',
+      () {
+        final content = parseFlowHtml(
+          '<p dir="rtl" style="text-align:${entry.key}">Text</p>',
+        );
+        expect(content.blocks.single.alignment, entry.value);
+      },
+    );
+  }
+  for (final keyword in ['inherit', 'unset', 'initial']) {
+    test('text alignment $keyword resolves inherited or initial value', () {
+      final content = parseFlowHtml(
+        '<div style="text-align:center"><p style="text-align:$keyword">Text</p></div>',
+      );
+      expect(
+        content.blocks.single.alignment,
+        keyword == 'initial'
+            ? FlowBlockAlignment.start
+            : FlowBlockAlignment.center,
+      );
+    });
+  }
+  for (final value in ['bogus', 'left right', '0', 'url(align)']) {
+    test('unsupported alignment retains earlier declaration: $value', () {
+      final content = parseFlowHtml(
+        '<p style="text-align:left;text-align:$value">Text</p>',
+      );
+      expect(content.blocks.single.alignment, FlowBlockAlignment.left);
+    });
+  }
+  test('case, escaped CSS and valid presentation hints preserve alignment', () {
+    expect(
+      parseFlowHtml('<p dir="rtl" align="RIGHT">Text</p>')
+          .blocks
+          .single
+          .alignment,
+      FlowBlockAlignment.right,
+    );
+    expect(
+      parseFlowHtml(r'<p style="text-align:\6c eft">Text</p>')
+          .blocks
+          .single
+          .alignment,
+      FlowBlockAlignment.left,
+    );
+    expect(
+      parseFlowHtml(
+        '<div style="text-align:center"><p align="bogus">Text</p></div>',
+      ).blocks.single.alignment,
+      FlowBlockAlignment.center,
+    );
+  });
+  const source =
+      '<table dir="rtl" style="text-align:center"><tr style="text-align:right">'
+      '<th id="a" style="padding-block:1em 2em;padding-inline:5% 3px;border-inline:2px solid #1234;'
+      'background:rgba(2,4,6,.5) url(art.png) right bottom/contain no-repeat">Alpha</th>'
+      '<td id="b" dir="ltr" style="padding:0;border:none;background:transparent;text-align:unset"></td>'
+      '</tr></table>';
+  test(
+    'cell projection preserves directional lengths, paint and empty cells',
+    () {
+      final bytes = Uint8List.fromList([1, 2, 3]);
+      final content = parseFlowHtml(
+        source,
+        preserveBlockStyles: true,
+        resolveImage: (_) => bytes,
+      );
+      final table = content.blocks.single.table!;
+      expect(table.rows.single, ['Alpha', '']);
+      final first = table.cellStyles.single.first;
+      final second = table.cellStyles.single.last;
+      expect(first.padding!.leftToRight.top.unit, FlowLengthUnit.em);
+      expect(first.padding!.leftToRight.top.value, 1);
+      expect(first.padding!.leftToRight.bottom.value, 2);
+      expect(first.padding!.leftToRight.right.unit, FlowLengthUnit.percent);
+      expect(first.padding!.leftToRight.right.value, 5);
+      expect(first.padding!.rightToLeft.right.value, 5);
+      expect(first.padding!.leftToRight.left.value, 3);
+      expect(first.decoration!.leftToRight.right.visible, isTrue);
+      expect(first.decoration!.leftToRight.right.width.value, 2);
+      expect(first.decoration!.leftToRight.right.color.argb, 0x44112233);
+      expect(first.decoration!.leftToRight.backgroundColor!.argb, 0x80020406);
+      expect(first.background!.bytes, bytes);
+      expect(first.alignment, FlowBlockAlignment.right);
+      expect(first.rightToLeft, isTrue);
+      expect(second.padding!.leftToRight.left.value, 0);
+      expect(second.decoration, isNotNull);
+      expect(second.decoration!.hasPaint, isFalse);
+      expect(second.background, isNull);
+      expect(second.alignment, FlowBlockAlignment.right);
+      expect(second.rightToLeft, isFalse);
+    },
+  );
+  test(
+    'cell boxes do not inherit row padding or border without explicit inherit',
+    () {
+      final content = parseFlowHtml(
+        '<table><tr style="padding:9px;border:3px solid #1234"><td>A</td>'
+        '<td style="padding:inherit;border:inherit">B</td></tr></table>',
+        preserveBlockStyles: true,
+      );
+      final cells = content.blocks.single.table!.cellStyles.single;
+      expect(cells.first.padding, isNull);
+      expect(cells.first.decoration, isNull);
+      expect(cells.last.padding!.leftToRight.top.value, 9);
+      expect(cells.last.decoration!.leftToRight.top.width.value, 3);
+    },
+  );
+  test('missing cell background resource preserves text and color', () {
+    final content = parseFlowHtml(
+      source,
+      preserveBlockStyles: true,
+      resolveImage: (_) => null,
+    );
+    final cell = content.blocks.single.table!.cellStyles.single.first;
+    expect(cell.background, isNull);
+    expect(cell.decoration!.leftToRight.backgroundColor!.argb, 0x80020406);
+    expect(content.blocks.single.table!.rows.single.first, 'Alpha');
+  });
+  test('lightweight and legacy projection do not request cell background resources', () {
+    for (final preserve in [false, true]) {
+      final content = parseFlowHtml(
+        source,
+        preserveBlockStyles: preserve,
+        includeImages: !preserve,
+        resolveImage: (_) => throw StateError('unexpected read'),
+      );
+      expect(content.text, 'Alpha\t');
+      if (!preserve) expect(content.blocks.single.table!.cellStyles, isEmpty);
+    }
+  });
+  test('cell styles retain old text, anchors, revision and range', () {
+    final old = parseFlowHtml(source);
+    final styled = parseFlowHtml(source, preserveBlockStyles: true);
+    FlowTextIndex index(FlowHtmlContent value) => FlowTextIndex(
+      FlowChapter(index: 0, title: '', text: value.text, blocks: value.blocks),
+    );
+    expect(styled.text, old.text);
+    expect(styled.anchors, old.anchors);
+    expect(index(styled).revision, index(old).revision);
+    expect(index(styled).textFor(index(old).range(0, 5)), 'Alpha');
+  });
+}
