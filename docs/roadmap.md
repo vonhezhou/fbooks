@@ -8,9 +8,14 @@ reference when the milestone is complete.
 ## Prioritized reader backlog
 
 See the [prioritized reader feature backlog](../tasks/reader-feature-backlog.md)
-for the 2026-11-11 Readest comparison, follow-up tasks, dependencies, and
-acceptance criteria. Its P1–P3 ordering guides feature expansion after the
-active basic-reading milestone.
+for outstanding tasks, dependencies, and acceptance criteria. The 2026-11-19
+cleanup removes completed entries from that working list; this roadmap and Git
+history retain completed capabilities and acceptance evidence.
+
+当前建议顺序：P1 浏览／添加入口整理与 Mansou 日常源管理；P2 EPUB 受控语义块
+迁移及未延期的真实来源、移动交互和平台专项；P3 后续源管理、插件、已延期扩展
+与待环境验收。同级按待办顺序推进，导航布局仍待确认，既有延期决定保持有效。
+Mansou 管理协议与分阶段验收见[源管理待办](../tasks/mansou-source-management.md)。
 
 2026-11-18 验收优先级调整：用户将第三方云盘提供方与长期省电策略验收降为
 低优先级，保持未完成且不阻塞当前交付。此调整覆盖下文系统分享、云盘资源目录、
@@ -627,6 +632,9 @@ complete.
   `doc/auth.md`, `apps/server/src/routes/downloads.ts`,
   `apps/server/src/routes/novels.ts`, and `packages/contracts/src/openapi.generated.ts`.
 - [x] 统一书源导航与实例管理，提供本地导入、OPDS 浏览和 Mansou 内部源入口。
+- [ ] 新增独立「浏览」Tab，书源卡片进入连接配置，统一书库添加书籍与 Wi-Fi/
+  链接导入入口，将 OPDS 添加和浏览操作归位。移动端导航布局待确认，详细范围与
+  验收见[入口整理待办](../tasks/reader-feature-backlog.md#浏览入口与书库工具栏整理)。
 - [x] 全局搜索覆盖书库、可搜索 OPDS 与 Mansou 漫画/小说，支持独立失败、
   分页、取消、重试与返回状态恢复。
 - [x] 本地保存最近 20 条去重搜索关键词，支持历史重搜、清除、跨页面恢复与
