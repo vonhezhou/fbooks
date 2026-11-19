@@ -2583,6 +2583,20 @@ class _InlineEpubTable extends StatelessWidget {
             child: FlowTableLayout(
               columns: columnCount,
               textDirection: direction,
+              horizontalSpacing:
+                  table.spacing?.horizontal.resolve(
+                    fontSize: preferences.fontSize,
+                    rootFontSize: preferences.fontSize,
+                    containingWidth: 0,
+                  ) ??
+                  0,
+              verticalSpacing:
+                  table.spacing?.vertical.resolve(
+                    fontSize: preferences.fontSize,
+                    rootFontSize: preferences.fontSize,
+                    containingWidth: 0,
+                  ) ??
+                  0,
               children: [
                 for (var row = 0; row < table.rows.length; row++)
                   for (var column = 0; column < columnCount; column++)

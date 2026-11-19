@@ -440,18 +440,31 @@ class FlowTableCellStyle {
   final FlowTableCellVerticalAlignment verticalAlignment;
 }
 
+class FlowTableSpacing {
+  const FlowTableSpacing({
+    this.horizontal = const FlowLength(0),
+    this.vertical = const FlowLength(0),
+  });
+  final FlowLength horizontal;
+  final FlowLength vertical;
+}
+
 class FlowTable {
   const FlowTable({
     required this.rows,
     this.cellInlines = const [],
     this.cellStyles = const [],
     this.rightToLeft,
+    this.spacing,
   });
 
   final List<List<String>> rows;
   final List<List<List<FlowInline>>> cellInlines;
   final List<List<FlowTableCellStyle>> cellStyles;
   final bool? rightToLeft;
+
+  /// null 表示旧格式未提供 CSS 间距，完整样式投影提供计算值。
+  final FlowTableSpacing? spacing;
 
   String get text => rows.map((row) => row.join('\t')).join('\n');
 }

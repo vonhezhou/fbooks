@@ -238,7 +238,7 @@ void main() {
       );
       final body = utf8.encode(
         '<html><head><style>th {padding-block:3px;padding-inline:2em 4%;border-inline:2px solid #1234;background:rgba(2,4,6,.5) url(images/pic.gif) right bottom/contain no-repeat}</style></head>'
-        '<body><h1>Body</h1><table dir="rtl"><tr style="text-align:right"><th>Alpha</th><td id="beta" dir="ltr" style="padding:0;border:none;text-align:unset">Beta</td></tr></table></body></html>',
+        '<body><h1>Body</h1><table dir="rtl" style="border-spacing:1em 3pt"><tr style="text-align:right"><th>Alpha</th><td id="beta" dir="ltr" style="padding:0;border:none;text-align:unset">Beta</td></tr></table></body></html>',
       );
       archive.addFile(ArchiveFile('OPS/body.xhtml', body.length, body));
       final file = File('${directory.path}/table.epub');
@@ -258,6 +258,9 @@ void main() {
       final first = table.cellStyles.single.first;
       final second = table.cellStyles.single.last;
       expect(table.rows.single, ['Alpha', 'Beta']);
+      expect(table.spacing!.horizontal.unit, FlowLengthUnit.em);
+      expect(table.spacing!.horizontal.value, 1);
+      expect(table.spacing!.vertical.value, 4);
       expect(first.padding!.leftToRight.right.unit, FlowLengthUnit.em);
       expect(first.padding!.leftToRight.right.value, 2);
       expect(first.padding!.rightToLeft.left.unit, FlowLengthUnit.percent);

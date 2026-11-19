@@ -7,6 +7,37 @@ import 'package:fbooks/domain/reading/flow_document.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+  test('full tables retain computed spacing while legacy tables omit it', () {
+    const source =
+        '<div style="border-spacing:1em 2rem"><table style="border-spacing:inherit"><tr><td id="a">Alpha</td><td>Beta</td></tr></table></div>';
+    final full = parseFlowHtml(source, preserveBlockStyles: true);
+    final table = full.blocks.single.table!;
+    expect(table.spacing!.horizontal.value, 1);
+    expect(table.spacing!.horizontal.unit, FlowLengthUnit.em);
+    expect(table.spacing!.vertical.value, 2);
+    expect(table.spacing!.vertical.unit, FlowLengthUnit.rootEm);
+    final legacy = parseFlowHtml(source);
+    expect(legacy.blocks.single.table!.spacing, isNull);
+    expect(
+      FlowTextIndex.normalize(full.text),
+      FlowTextIndex.normalize(legacy.text),
+    );
+    expect(full.anchors, legacy.anchors);
+  });
+  test('default, initial and explicit zero spacing remain distinct', () {
+    for (final (style, expected) in [
+      ('', 2.0),
+      ('border-spacing:initial', 0.0),
+      ('border-spacing:0', 0.0),
+    ]) {
+      final table = parseFlowHtml(
+        '<table style="$style"><tr><td>A</td></tr></table>',
+        preserveBlockStyles: true,
+      ).blocks.single.table!;
+      expect(table.spacing!.horizontal.value, expected);
+      expect(table.spacing!.vertical.value, expected);
+    }
+  });
   for (final entry in {
     'left': FlowBlockAlignment.left,
     'right': FlowBlockAlignment.right,

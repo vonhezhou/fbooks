@@ -3,6 +3,7 @@ import 'dart:typed_data';
 
 import 'package:fbooks/application/reader/flow_css.dart';
 import 'package:fbooks/application/reader/flow_css_media.dart';
+import 'package:fbooks/application/reader/flow_css_table_spacing.dart';
 import 'package:fbooks/application/reader/flow_css_background.dart';
 import 'package:fbooks/application/reader/flow_css_padding.dart';
 import 'package:fbooks/application/reader/flow_css_margin.dart';
@@ -374,6 +375,10 @@ class _FlowHtmlParser {
   late final _backgrounds = preserveBlockStyles && includeImages
       ? resolveFlowCssBackgrounds(document, resolveImage: resolveImage)
       : const <dom.Element, FlowCssBackground>{};
+
+  late final _tableSpacings = preserveBlockStyles
+      ? resolveFlowCssTableSpacing(document)
+      : const <dom.Element, FlowTableSpacing>{};
 
   bool get _preserveListLayout =>
       preserveBlockStyles && listMarkerMode == FlowListMarkerMode.decoration;
@@ -1027,6 +1032,7 @@ class _FlowHtmlParser {
       _blocks.add(
         FlowBlock.table(
           FlowTable(
+            spacing: _tableSpacings[table],
             rightToLeft: switch (properties['direction']) {
               'rtl' => true,
               'ltr' => false,

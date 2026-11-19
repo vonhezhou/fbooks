@@ -124,12 +124,12 @@ void main() {
                 '<p>Tail $i. Reading anchors stay stable across table reflow.</p>',
           ).join();
           final source =
-              '<table dir="$direction"><tr>'
-              '<th style="padding:1em 1%;border:2px solid #6688aa;background:rgba(48,96,144,.5) url(cell.png) right bottom/contain no-repeat;vertical-align:top">Alpha title sample</th>'
+              '<table dir="$direction" style="border-spacing:.5em .25em"><tr>'
+              '<th style="padding:1em 1%;border:2px solid #6688aa;background:rgba(48,96,144,.5) url(cell.png) right bottom/contain no-repeat;vertical-align:top">Alpha title</th>'
               '<td style="padding:.5em;border-inline-start:3px solid #884422;text-align:left;vertical-align:bottom">Start $words Omega</td></tr>'
               '<tr><td style="padding:0;border:1px solid #6688aa">Three<br>Line<br>Text</td>'
               '<td style="padding:3px 1em;background-color:rgba(32,128,64,.2);text-align:right">Beta</td></tr></table>'
-              '<p>Selection below.</p><table dir="$direction"><tr>'
+              '<p>Selection below.</p><table dir="$direction" style="border-spacing:0"><tr>'
               '<td style="padding:3px;border:1px solid #6688aa">PickAlpha</td>'
               '<td style="padding:3px;border:1px solid #6688aa">PickOmega</td></tr></table>$tail';
           late FlowChapter chapter;
@@ -231,6 +231,20 @@ void main() {
           final reference =
               (header.constraints as FlowTableCellConstraints).tableWidth;
           expect(reference, table.logicalWidth);
+          final headerOrigin = header.localToGlobal(Offset.zero);
+          final nextOrigin = cells()[1].localToGlobal(Offset.zero);
+          expect(
+            dark
+                ? headerOrigin.dx - nextOrigin.dx - cells()[1].size.width
+                : nextOrigin.dx - headerOrigin.dx - header.size.width,
+            closeTo(9, .1),
+          );
+          expect(
+            cells()[2].localToGlobal(Offset.zero).dy -
+                headerOrigin.dy -
+                header.size.height,
+            closeTo(4.5, .1),
+          );
           expect(header.contentRect.left, closeTo(2 + reference * .01, .1));
           expect(header.contentRect.top, 20);
           expect(
@@ -331,6 +345,24 @@ void main() {
           await tester.pumpAndSettle();
           final before = position.textRange!;
           await pump(false, 24);
+          final resizedTable = tester
+              .renderObjectList<RenderFlowTableLayout>(
+                find.byType(FlowTableLayout),
+              )
+              .first;
+          expect(
+            resizedTable.logicalWidth -
+                resizedTable.getMaxIntrinsicWidth(double.infinity),
+            closeTo(0, .1),
+          );
+          final firstOrigin = cells()[0].localToGlobal(Offset.zero);
+          final secondOrigin = cells()[1].localToGlobal(Offset.zero);
+          expect(
+            dark
+                ? firstOrigin.dx - secondOrigin.dx - cells()[1].size.width
+                : secondOrigin.dx - firstOrigin.dx - cells()[0].size.width,
+            closeTo(12, .1),
+          );
           expect(position.textRange!.start, before.start);
           expect(position.textRange!.revision, before.revision);
           expect(tester.takeException(), isNull);

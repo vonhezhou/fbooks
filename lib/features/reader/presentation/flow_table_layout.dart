@@ -38,18 +38,34 @@ class FlowTableLayout extends MultiChildRenderObjectWidget {
     super.key,
     required this.columns,
     required this.textDirection,
+    this.horizontalSpacing = 0,
+    this.verticalSpacing = 0,
     required super.children,
-  }) : assert(columns > 0);
+  }) : assert(columns > 0),
+       assert(horizontalSpacing >= 0 && horizontalSpacing < double.infinity),
+       assert(verticalSpacing >= 0 && verticalSpacing < double.infinity);
   final int columns;
   final TextDirection textDirection;
+  final double horizontalSpacing;
+  final double verticalSpacing;
   @override
   RenderFlowTableLayout createRenderObject(BuildContext context) =>
-      RenderFlowTableLayout(columns: columns, textDirection: textDirection);
+      RenderFlowTableLayout(
+        columns: columns,
+        textDirection: textDirection,
+        horizontalSpacing: horizontalSpacing,
+        verticalSpacing: verticalSpacing,
+      );
   @override
   void updateRenderObject(
     BuildContext context,
     RenderFlowTableLayout renderObject,
-  ) => renderObject.update(columns, textDirection);
+  ) => renderObject.update(
+    columns,
+    textDirection,
+    horizontalSpacing,
+    verticalSpacing,
+  );
 }
 
 class _TableParentData extends ContainerBoxParentData<RenderBox> {
@@ -60,18 +76,38 @@ class RenderFlowTableLayout extends RenderBox
     with
         ContainerRenderObjectMixin<RenderBox, _TableParentData>,
         RenderBoxContainerDefaultsMixin<RenderBox, _TableParentData> {
-  RenderFlowTableLayout({required this._columns, required this._textDirection});
+  RenderFlowTableLayout({
+    required this._columns,
+    required this._textDirection,
+    this._horizontalSpacing = 0,
+    this._verticalSpacing = 0,
+  });
   int _columns;
   TextDirection _textDirection;
+  double _horizontalSpacing;
+  double _verticalSpacing;
+  double get _spacingWidth => (_columns + 1) * _horizontalSpacing;
   double _logicalWidth = 0;
   Rect _paintBounds = Rect.zero;
   double? _baselineDistance;
   double get logicalWidth => _logicalWidth;
 
-  void update(int columns, TextDirection direction) {
-    if (_columns == columns && _textDirection == direction) return;
+  void update(
+    int columns,
+    TextDirection direction,
+    double horizontalSpacing,
+    double verticalSpacing,
+  ) {
+    if (_columns == columns &&
+        _textDirection == direction &&
+        _horizontalSpacing == horizontalSpacing &&
+        _verticalSpacing == verticalSpacing) {
+      return;
+    }
     _columns = columns;
     _textDirection = direction;
+    _horizontalSpacing = horizontalSpacing;
+    _verticalSpacing = verticalSpacing;
     markNeedsLayout();
   }
 
@@ -109,7 +145,10 @@ class RenderFlowTableLayout extends RenderBox
   List<double> _usedWidths(List<RenderBox> cells, BoxConstraints constraints) {
     final widths = _widths(cells);
     final natural = widths.fold(0.0, (a, b) => a + b);
-    final used = constraints.constrainWidth(natural);
+    final used = math.max(
+      0.0,
+      constraints.constrainWidth(natural + _spacingWidth) - _spacingWidth,
+    );
     if (used == natural) return widths;
     return [
       for (final width in widths)
@@ -118,11 +157,14 @@ class RenderFlowTableLayout extends RenderBox
   }
 
   @override
-  double computeMinIntrinsicWidth(double height) =>
-      _widths(_cells, minimum: true).fold(0.0, (a, b) => a + b);
+  double computeMinIntrinsicWidth(double height) => _cells.isEmpty
+      ? 0
+      : _widths(_cells, minimum: true).fold(0.0, (a, b) => a + b) +
+            _spacingWidth;
   @override
-  double computeMaxIntrinsicWidth(double height) =>
-      _widths(_cells).fold(0.0, (a, b) => a + b);
+  double computeMaxIntrinsicWidth(double height) => _cells.isEmpty
+      ? 0
+      : _widths(_cells).fold(0.0, (a, b) => a + b) + _spacingWidth;
 
   ({double height, double? baseline}) _dryRow(
     List<RenderBox> cells,
@@ -166,12 +208,12 @@ class RenderFlowTableLayout extends RenderBox
     final cells = _cells;
     if (cells.isEmpty) return constraints.constrain(Size.zero);
     final widths = _usedWidths(cells, constraints);
-    final tableWidth = widths.fold(0.0, (a, b) => a + b);
-    var top = 0.0;
+    final tableWidth = widths.fold(0.0, (a, b) => a + b) + _spacingWidth;
+    var top = _verticalSpacing;
     var bounds = Rect.zero;
     for (var row = 0; row < cells.length ~/ _columns; row++) {
       final measured = _dryRow(cells, row, widths, tableWidth);
-      var left = 0.0;
+      var left = _horizontalSpacing;
       for (var col = 0; col < _columns; col++) {
         final cell = cells[row * _columns + col];
         final cellConstraints = FlowTableCellConstraints(
@@ -187,9 +229,9 @@ class RenderFlowTableLayout extends RenderBox
             ? tableWidth - left - widths[col]
             : left;
         bounds = bounds.expandToInclude(box.shift(Offset(x, top)));
-        left += widths[col];
+        left += widths[col] + _horizontalSpacing;
       }
-      top += measured.height;
+      top += measured.height + _verticalSpacing;
     }
     bounds = bounds.expandToInclude(Rect.fromLTWH(0, 0, tableWidth, top));
     return constraints.constrain(
@@ -211,9 +253,10 @@ class RenderFlowTableLayout extends RenderBox
     final cells = _cells;
     if (cells.isEmpty) return null;
     final widths = _usedWidths(cells, constraints);
-    final tableWidth = widths.fold(0.0, (a, b) => a + b);
+    final tableWidth = widths.fold(0.0, (a, b) => a + b) + _spacingWidth;
     final row = _dryRow(cells, 0, widths, tableWidth);
-    return row.baseline ??
+    final value =
+        row.baseline ??
         cells.first.getDryBaseline(
           FlowTableCellConstraints(
             width: widths.first,
@@ -222,6 +265,7 @@ class RenderFlowTableLayout extends RenderBox
           ),
           baseline,
         );
+    return value == null ? null : _verticalSpacing + value;
   }
 
   @override
@@ -235,11 +279,11 @@ class RenderFlowTableLayout extends RenderBox
       return;
     }
     final widths = _usedWidths(cells, constraints);
-    _logicalWidth = widths.fold(0.0, (a, b) => a + b);
+    _logicalWidth = widths.fold(0.0, (a, b) => a + b) + _spacingWidth;
     for (var index = 0; index < cells.length; index++) {
       (cells[index].parentData! as _TableParentData).sourceOrder = index;
     }
-    var top = 0.0;
+    var top = _verticalSpacing;
     Rect bounds = Rect.zero;
     Rect paintBounds = Rect.zero;
     for (var row = 0; row < cells.length ~/ _columns; row++) {
@@ -271,7 +315,7 @@ class RenderFlowTableLayout extends RenderBox
         }
       }
       height = math.max(height, before + after);
-      var left = 0.0;
+      var left = _horizontalSpacing;
       for (var col = 0; col < _columns; col++) {
         final cell = cells[row * _columns + col];
         cell.layout(
@@ -298,16 +342,17 @@ class RenderFlowTableLayout extends RenderBox
           cell.paintBounds.shift(offset),
         );
         if (row == 0 && col == 0) {
-          _baselineDistance = hasBaseline
+          final baseline = hasBaseline
               ? before
               : cell.getDistanceToBaseline(
                   TextBaseline.alphabetic,
                   onlyReal: true,
                 );
+          _baselineDistance = baseline == null ? null : top + baseline;
         }
-        left += widths[col];
+        left += widths[col] + _horizontalSpacing;
       }
-      top += height;
+      top += height + _verticalSpacing;
     }
     bounds = bounds.expandToInclude(Rect.fromLTWH(0, 0, _logicalWidth, top));
     final shift = Offset(-math.min(0.0, bounds.left), 0);

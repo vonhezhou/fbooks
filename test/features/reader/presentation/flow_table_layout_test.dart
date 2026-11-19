@@ -30,6 +30,8 @@ Future<void> pumpTable(
   List<Widget> cells, {
   int columns = 2,
   TextDirection direction = TextDirection.ltr,
+  double horizontalSpacing = 0,
+  double verticalSpacing = 0,
 }) async {
   await tester.pumpWidget(
     MaterialApp(
@@ -42,6 +44,8 @@ Future<void> pumpTable(
               key: const Key('table'),
               columns: columns,
               textDirection: direction,
+              horizontalSpacing: horizontalSpacing,
+              verticalSpacing: verticalSpacing,
               children: cells,
             ),
           ),
@@ -54,6 +58,100 @@ Future<void> pumpTable(
 
 void main() {
   for (final direction in TextDirection.values) {
+    testWidgets(
+      'spacing includes outer gaps, dry size and percentage reference direction=$direction',
+      (tester) async {
+        await pumpTable(
+          tester,
+          [
+            cell(
+              key: const Key('first'),
+              style: FlowTableCellStyle(
+                padding: padding(
+                  const FlowBoxInsets(
+                    top: FlowLength(10, FlowLengthUnit.percent),
+                  ),
+                ),
+              ),
+            ),
+            cell(),
+            cell(),
+            cell(),
+          ],
+          direction: direction,
+          horizontalSpacing: 10,
+          verticalSpacing: 6,
+        );
+        final table = tester.renderObject<RenderFlowTableLayout>(
+          find.byKey(const Key('table')),
+        );
+        final first = tester.renderObject<RenderFlowTableCell>(
+          find.byKey(const Key('first')),
+        );
+        expect(table.logicalWidth, 110);
+        expect(table.size, const Size(110, 69));
+        expect(table.getMinIntrinsicWidth(double.infinity), 110);
+        expect(table.getMaxIntrinsicWidth(double.infinity), 110);
+        expect(table.getDryLayout(table.constraints), table.size);
+        expect(first.contentRect.top, 11);
+        expect(
+          first.localToGlobal(Offset.zero) - table.localToGlobal(Offset.zero),
+          Offset(direction == TextDirection.ltr ? 10 : 60, 6),
+        );
+        await pumpTable(
+          tester,
+          [cell(), cell(), cell(), cell()],
+          direction: direction,
+          horizontalSpacing: 0,
+          verticalSpacing: 0,
+        );
+        expect(table.logicalWidth, 80);
+        expect(table.size, const Size(80, 40));
+        expect(tester.takeException(), isNull);
+      },
+    );
+    testWidgets(
+      'row baseline and dry baseline include outer spacing direction=$direction',
+      (tester) async {
+        await pumpTable(
+          tester,
+          [
+            cell(
+              key: const Key('baseline-cell'),
+              style: const FlowTableCellStyle(
+                verticalAlignment: FlowTableCellVerticalAlignment.baseline,
+              ),
+              child: const Text('Alpha', style: TextStyle(fontSize: 12)),
+            ),
+            cell(
+              style: const FlowTableCellStyle(
+                verticalAlignment: FlowTableCellVerticalAlignment.baseline,
+              ),
+              child: const Text('Beta', style: TextStyle(fontSize: 24)),
+            ),
+          ],
+          direction: direction,
+          horizontalSpacing: 8,
+          verticalSpacing: 9,
+        );
+        final table = tester.renderObject<RenderFlowTableLayout>(
+          find.byKey(const Key('table')),
+        );
+        final first = tester.renderObject<RenderFlowTableCell>(
+          find.byKey(const Key('baseline-cell')),
+        );
+        final baseline = first.getDryBaseline(
+          first.constraints,
+          TextBaseline.alphabetic,
+        )!;
+        expect(
+          table.getDryBaseline(table.constraints, TextBaseline.alphabetic),
+          baseline + 9,
+        );
+        expect(table.getDryLayout(table.constraints), table.size);
+        expect(tester.takeException(), isNull);
+      },
+    );
     testWidgets(
       'cyclic percentage padding uses final table width and dry geometry direction=$direction',
       (tester) async {
