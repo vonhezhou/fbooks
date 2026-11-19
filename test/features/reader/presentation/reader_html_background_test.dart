@@ -61,7 +61,7 @@ void main() {
                     blocks: semantic
                         ? parseFlowHtml(
                             content,
-                            preserveBackgrounds: true,
+                            preserveBlockStyles: true,
                           ).blocks
                         : const [],
                   ),

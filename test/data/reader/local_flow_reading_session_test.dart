@@ -32,7 +32,7 @@ void main() {
       );
       final body =
           '<html><body><h1>Body</h1>'
-          '<ol style="background-image:url(images/pic.gif);list-style-image:url(images/pic.gif)" ${numbered ? 'start="4" reversed="reversed"' : ''}>'
+          '<ol style="padding:12px 1em 5%;background-image:url(images/pic.gif);list-style-image:url(images/pic.gif)" ${numbered ? 'start="4" reversed="reversed"' : ''}>'
           '<li>Alpha one.</li><li id="beta" ${numbered ? 'value="9"' : ''}>Beta two.</li>'
           '</ol></body></html>';
       final bytes = utf8.encode(body);
@@ -52,7 +52,7 @@ void main() {
       final projected = parseFlowHtml(
         chapter.transitionalHtml!,
         listMarkerMode: FlowListMarkerMode.decoration,
-        preserveBackgrounds: true,
+        preserveBlockStyles: true,
       );
       expect(
         projected.blocks.single.children.where(
@@ -61,6 +61,8 @@ void main() {
         hasLength(2),
       );
       expect(projected.blocks.single.background, isNotNull);
+      expect(projected.blocks.single.padding!.top.value, 12);
+      expect(projected.blocks.single.padding!.right.value, 1);
       final projectedIndex = FlowTextIndex(
         FlowChapter(
           index: chapter.index,

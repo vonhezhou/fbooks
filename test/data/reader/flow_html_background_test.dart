@@ -1,6 +1,7 @@
 import 'dart:typed_data';
 
 import 'package:fbooks/data/reader/flow_html_content.dart';
+import 'package:fbooks/application/reader/flow_text_index.dart';
 import 'package:fbooks/domain/reading/flow_document.dart';
 import 'package:fbooks/domain/reading/flow_background_image.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -23,7 +24,7 @@ void main() {
       final plain = parseFlowHtml(source);
       final result = parseFlowHtml(
         source,
-        preserveBackgrounds: true,
+        preserveBlockStyles: true,
         resolveImage: (ref) {
           expect(ref, 'art.png');
           reads++;
@@ -57,7 +58,7 @@ void main() {
       for (final preserve in [false, true]) {
         final parsed = parseFlowHtml(
           source,
-          preserveBackgrounds: preserve,
+          preserveBlockStyles: preserve,
           includeImages: !preserve,
           resolveImage: (_) => throw StateError('unexpected read'),
         );
@@ -79,7 +80,7 @@ void main() {
     test('background rejects external or unsupported reference $reference', () {
       final parsed = parseFlowHtml(
         '<p style="background-image:url($reference)">Text</p>',
-        preserveBackgrounds: true,
+        preserveBlockStyles: true,
         resolveImage: (_) => throw StateError('unexpected read'),
       );
       expect(parsed.blocks.single.kind, FlowBlockKind.paragraph);
@@ -93,11 +94,26 @@ void main() {
     for (final resolved in [null, bytes]) {
       final result = parseFlowHtml(
         input,
-        preserveBackgrounds: true,
+        preserveBlockStyles: true,
         resolveImage: (_) => resolved,
       );
       expect(result.text, parseFlowHtml(input).text);
       expect(result.blocks, hasLength(2));
     }
+  });
+  test('padding keeps nested boxes, empty spacing and canonical anchors', () {
+    const source =
+        '<p>A</p><div style="padding:12px"><p id="b">B</p><div style="padding:1em"><p>C</p></div></div><div style="padding:8px"></div><p id="d">D</p>';
+    final plain = parseFlowHtml(source);
+    final styled = parseFlowHtml(source, preserveBlockStyles: true);
+    expect(
+      FlowTextIndex.normalize(styled.text),
+      FlowTextIndex.normalize(plain.text),
+    );
+    expect(styled.anchors, plain.anchors);
+    expect(styled.blocks[1].children[1].padding!.top.value, 1);
+    expect(styled.blocks[2].children, isEmpty);
+    expect(styled.blocks[2].padding!.top.value, 8);
+    expect(plain.blocks.every((b) => b.kind != FlowBlockKind.group), isTrue);
   });
 }

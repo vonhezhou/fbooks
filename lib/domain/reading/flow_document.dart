@@ -6,6 +6,7 @@ import 'package:fbooks/domain/reading/flow_reading_direction.dart';
 import 'package:fbooks/domain/reading/flow_formula.dart';
 import 'package:fbooks/domain/publication/publication_id.dart';
 import 'package:fbooks/domain/reading/flow_background_image.dart';
+import 'package:fbooks/domain/reading/flow_box_insets.dart';
 
 /// Extracted, reflowable content shared by every flow-reading format.
 class FlowDocument {
@@ -176,7 +177,8 @@ class FlowBlock {
        alternativeText = '',
        table = null,
        children = const [],
-       background = null;
+       background = null,
+       padding = null;
 
   const FlowBlock.image(
     this.imageBytes, {
@@ -187,6 +189,7 @@ class FlowBlock {
   }) : kind = FlowBlockKind.image,
        children = const [],
        background = null,
+       padding = null,
        inlines = const [],
        headingLevel = 1,
        depth = 0,
@@ -202,6 +205,7 @@ class FlowBlock {
     : table = value,
       children = const [],
       background = null,
+      padding = null,
       kind = FlowBlockKind.table,
       inlines = const [],
       headingLevel = 1,
@@ -222,6 +226,7 @@ class FlowBlock {
     : kind = FlowBlockKind.divider,
       children = const [],
       background = null,
+      padding = null,
       inlines = const [],
       headingLevel = 1,
       depth = 0,
@@ -242,6 +247,7 @@ class FlowBlock {
     : formula = value,
       children = const [],
       background = null,
+      padding = null,
       kind = FlowBlockKind.formula,
       inlines = const [],
       headingLevel = 1,
@@ -258,7 +264,7 @@ class FlowBlock {
       alternativeText = '',
       table = null;
 
-  const FlowBlock.group(this.children, {this.background})
+  const FlowBlock.group(this.children, {this.background, this.padding})
     : kind = FlowBlockKind.group,
       inlines = const [],
       headingLevel = 1,
@@ -278,6 +284,7 @@ class FlowBlock {
 
   final List<FlowBlock> children;
   final FlowBackgroundImage? background;
+  final FlowBoxInsets? padding;
   final FlowBlockKind kind;
   final List<FlowInline> inlines;
   final int headingLevel;

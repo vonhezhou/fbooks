@@ -3,6 +3,7 @@ import '../../../support/source_visual_capture.dart';
 import 'package:fbooks/application/reader/flow_text_index.dart';
 import 'package:fbooks/data/reader/flow_html_content.dart';
 import 'package:fbooks/domain/reading/flow_document.dart';
+import 'package:fbooks/domain/reading/flow_link.dart';
 import 'package:fbooks/domain/reading/reading_locator.dart';
 import 'package:fbooks/domain/reading/text_reading_preferences.dart';
 import 'package:fbooks/features/reader/presentation/flow_content_viewport.dart';
@@ -29,6 +30,8 @@ void main() {
         'outside-damaged',
         'background',
         'background-damaged',
+        'padding',
+        'padding-damaged',
       ]) {
         testWidgets(
           'decorative numbering excludes selection and preserves reflow range width=$width rtl=$rtl image=$image',
@@ -44,15 +47,21 @@ void main() {
                 : 'list-style-image:url(data:image/png;base64,${image.endsWith('damaged') ? 'AQID' : png});list-style-position:${image.startsWith('inside') ? 'inside' : 'outside'}';
             final content =
                 '<ol start="7" style="$imageStyle" dir="${rtl ? 'rtl' : 'ltr'}"><li>Alpha one.</li><li value="12">Beta two.</li></ol>${List.generate(60, (i) => '<p>Tail $i. ${'A long paragraph retains stable text across pagination and font changes. ' * 3}</p>').join()}';
-            final source = image.startsWith('background')
-                ? '<div style="background:url(data:image/png;base64,${image.endsWith('damaged') ? 'AQID' : png}) center / cover no-repeat">$content</div>'
+            final hasBox =
+                image.startsWith('background') || image.startsWith('padding');
+            final hasPadding = image.startsWith('padding');
+            final source = hasBox
+                ? '<div style="${hasPadding ? 'padding:18px 5% 1em 12px;' : ''}background:url(data:image/png;base64,${image.endsWith('damaged') ? 'AQID' : png}) center / cover no-repeat">${hasPadding ? content.replaceFirst('Alpha', '<a href="#beta">Alpha</a>') : content}</div>'
                 : content;
             final parsed = parseFlowHtml(
               source,
-              preserveBackgrounds: true,
+              preserveBlockStyles: true,
+              resolveLink: (ref) => ref == '#beta'
+                  ? const FlowLinkTarget(chapterIndex: 0, anchor: 'beta')
+                  : null,
               listMarkerMode: FlowListMarkerMode.decoration,
             );
-            if (image.startsWith('background')) {
+            if (hasBox) {
               expect(parsed.blocks, hasLength(1));
               expect(parsed.blocks.single.kind, FlowBlockKind.group);
               expect(
@@ -75,6 +84,7 @@ void main() {
             FlowPagination? pages;
             TextOffsetLocator? selected;
             String? quote;
+            FlowLinkTarget? followed;
             Future<void> pump({double fontSize = 18}) async {
               await tester.pumpWidget(
                 MaterialApp(
@@ -101,6 +111,7 @@ void main() {
                         onPositionChanged: (value) => position = value,
                         onPaginationChanged: (value) => pages = value,
                         onChapterSelected: (_) {},
+                        onLinkSelected: (target) => followed = target,
                         onAnnotate: (value, text, _) async {
                           selected = value;
                           quote = text;
@@ -162,6 +173,12 @@ void main() {
             final second = tester
                 .renderObjectList<RenderParagraph>(find.byType(RichText))
                 .firstWhere((p) => p.text.toPlainText().contains('Beta two.'));
+            if (hasPadding) {
+              final rect = tester.getRect(find.byType(ReaderBackgroundImage));
+              final origin = body.localToGlobal(Offset.zero);
+              expect(origin.dy - rect.top, closeTo(18, .01));
+              expect(origin.dx - rect.left, greaterThanOrEqualTo(12));
+            }
             final a = body.text.toPlainText().indexOf('Alpha');
             final b = second.text.toPlainText().indexOf('Beta');
             final firstBox = body
@@ -204,6 +221,11 @@ void main() {
             final to = second.localToGlobal(
               Offset(secondBox.right - .1, secondBox.center.dy),
             );
+            if (hasPadding) {
+              await tester.tapAt(body.localToGlobal(firstBox.center));
+              await tester.pumpAndSettle();
+              expect(followed?.anchor, 'beta');
+            }
             await tester.sendKeyDownEvent(LogicalKeyboardKey.altLeft);
             final gesture = await tester.startGesture(
               from,

@@ -65,6 +65,7 @@ import 'package:fbooks/features/reader/presentation/reader_html_list_numbering.d
 import 'package:fbooks/features/reader/presentation/reader_html_background.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fbooks/features/reader/presentation/reader_background_image.dart';
+import 'package:fbooks/domain/reading/flow_box_insets.dart';
 
 class FlowReaderPage extends ConsumerWidget {
   const FlowReaderPage({
@@ -2112,24 +2113,46 @@ List<Widget> _flowBlockWidgets(
         linkRecognizerFor: linkRecognizerFor,
       ),
       FlowBlockKind.divider => const Divider(),
-      FlowBlockKind.group => Stack(
-        children: [
-          if (block.background != null)
-            Positioned.fill(
-              child: ReaderBackgroundImage(background: block.background!),
-            ),
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: _flowBlockWidgets(
-              context,
-              block.children,
-              preferences,
-              linkRecognizerFor,
-              maxImageWidth: maxImageWidth,
-              maxImageHeight: maxImageHeight,
-            ),
-          ),
-        ],
+      FlowBlockKind.group => LayoutBuilder(
+        builder: (context, constraints) {
+          final box = block.padding;
+          double resolve(FlowLength? length) =>
+              length?.resolve(
+                fontSize: preferences.fontSize,
+                rootFontSize: preferences.fontSize,
+                containingWidth: constraints.maxWidth,
+              ) ??
+              0;
+          final padding = EdgeInsets.fromLTRB(
+            resolve(box?.left),
+            resolve(box?.top),
+            resolve(box?.right),
+            resolve(box?.bottom),
+          );
+          return Stack(
+            children: [
+              if (block.background != null)
+                Positioned.fill(
+                  child: ReaderBackgroundImage(background: block.background!),
+                ),
+              Padding(
+                padding: padding,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: _flowBlockWidgets(
+                    context,
+                    block.children,
+                    preferences,
+                    linkRecognizerFor,
+                    maxImageWidth: (constraints.maxWidth - padding.horizontal)
+                        .clamp(0, maxImageWidth),
+                    maxImageHeight: maxImageHeight,
+                  ),
+                ),
+              ),
+            ],
+          );
+        },
       ),
       _ => _flowTextBlock(context, block, preferences, linkRecognizerFor),
     },

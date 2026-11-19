@@ -3,8 +3,10 @@ import 'dart:typed_data';
 
 import 'package:fbooks/application/reader/flow_css.dart';
 import 'package:fbooks/application/reader/flow_css_background.dart';
+import 'package:fbooks/application/reader/flow_css_padding.dart';
 import 'package:fbooks/application/reader/flow_text_index.dart';
 import 'package:fbooks/domain/reading/flow_document.dart';
+import 'package:fbooks/domain/reading/flow_box_insets.dart';
 import 'package:fbooks/domain/reading/flow_layout_feature.dart';
 import 'package:fbooks/application/reader/flow_formula_codec.dart';
 import 'package:fbooks/domain/reading/flow_link.dart';
@@ -29,13 +31,13 @@ class FlowHtmlContent {
 /// 将 HTML 转换为受控语义块及规范正文锚点。
 ///
 /// [listMarkerMode] 默认保留标记正文；使用装饰模式前须核对格式已有的持久化坐标。
-/// [preserveBackgrounds] 显式保留背景容器，不改变既有格式的默认呈现。
+/// [preserveBlockStyles] 显式保留受控块样式，不改变既有格式的默认呈现。
 FlowHtmlContent parseFlowHtml(
   String source, {
   FlowLinkTarget? Function(String reference)? resolveLink,
   Uint8List? Function(String reference)? resolveImage,
   bool includeImages = true,
-  bool preserveBackgrounds = false,
+  bool preserveBlockStyles = false,
   FlowListMarkerMode listMarkerMode = FlowListMarkerMode.text,
 }) {
   final document = html.parse(source);
@@ -45,7 +47,7 @@ FlowHtmlContent parseFlowHtml(
     resolveImage,
     includeImages,
     listMarkerMode,
-    preserveBackgrounds,
+    preserveBlockStyles,
   ).parse();
 }
 
@@ -161,10 +163,10 @@ class _FlowHtmlParser {
     this.resolveImage,
     this.includeImages,
     this.listMarkerMode,
-    this.preserveBackgrounds,
+    this.preserveBlockStyles,
   );
   final bool includeImages;
-  final bool preserveBackgrounds;
+  final bool preserveBlockStyles;
   final FlowListMarkerMode listMarkerMode;
   final dom.Document document;
   final FlowLinkTarget? Function(String)? resolveLink;
@@ -184,9 +186,13 @@ class _FlowHtmlParser {
     expandDeclaration: _expandListImages,
   );
 
-  late final _backgrounds = preserveBackgrounds && includeImages
+  late final _backgrounds = preserveBlockStyles && includeImages
       ? resolveFlowCssBackgrounds(document, resolveImage: resolveImage)
       : const <dom.Element, FlowCssBackground>{};
+
+  late final _paddings = preserveBlockStyles
+      ? resolveFlowCssPadding(document)
+      : const <dom.Element, FlowBoxInsets>{};
 
   _TextPart? _part;
   int _offset = 0;
@@ -277,7 +283,8 @@ class _FlowHtmlParser {
     _record(node);
     final properties = _properties(node, inherited);
     final background = _backgrounds[node];
-    if (background != null &&
+    final padding = _paddings[node];
+    if ((background != null || padding != null) &&
         (_blockTags.contains(node.localName) ||
             const {'ul', 'ol', 'table'}.contains(node.localName))) {
       _flush();
@@ -286,9 +293,13 @@ class _FlowHtmlParser {
       _flush();
       final children = List<FlowBlock>.unmodifiable(_blocks.sublist(start));
       _blocks.removeRange(start, _blocks.length);
-      if (children.isNotEmpty) {
+      if (children.isNotEmpty || padding != null) {
         _blocks.add(
-          FlowBlock.group(children, background: background.toFlowBackground()),
+          FlowBlock.group(
+            children,
+            background: background?.toFlowBackground(),
+            padding: padding,
+          ),
         );
       }
     } else {
