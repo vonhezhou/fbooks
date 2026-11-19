@@ -2238,12 +2238,14 @@ Widget _flowTextBlock(
     TextSpan(
       style: baseStyle,
       children: [
-        // none 也保留零宽列表标记槽，避免 Flutter 为无占位的 RTL 文段
-        // 反向展开跨段选区。它不绘制文字，也不占正文坐标或缩进。
-        if (block.kind == FlowBlockKind.listItem &&
-            block.markerMode == FlowListMarkerMode.decoration &&
-            block.marker == null &&
-            imageMarker == null)
+        // 为缺少装饰行框的 RTL 正文保留逻辑起点；none 列表也保留同一槽。
+        // 只有零宽、有效行高的槽能避免 Flutter 反向展开跨段选区。
+        if (imageMarker == null &&
+            (block.marker == null ||
+                block.markerMode == FlowListMarkerMode.text) &&
+            (direction == TextDirection.rtl ||
+                block.kind == FlowBlockKind.listItem &&
+                    block.markerMode == FlowListMarkerMode.decoration))
           WidgetSpan(
             alignment: PlaceholderAlignment.middle,
             child: SizedBox(width: 0, height: em),

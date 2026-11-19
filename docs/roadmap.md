@@ -651,6 +651,10 @@ complete.
   2026-11-13 三尺寸 Widget 与 macOS 原生排版、正文完整对应、字体重排和模式
   切换已验证，原生驱动采用指针注入与受控帧调度。静态分析、全量 829 项测试和
   macOS Release 构建通过。EPUB 适配器转换与新格式接入继续推进。
+  2026-11-19 修复 RTL 普通段落及旧 text 列表跨段选文：起点零宽有效行框保留
+  连续选择，旧数字正文与范围不变。三尺寸明暗、实际字体多语种／附标字形对照、
+  Alt 拖选与 Android/iOS Widget 长按通过；静态分析及全量 1626 项测试通过。
+  移动原生触摸仍单独待验。
 - [x] Evaluate a maintained, cross-platform parser for unencrypted MOBI/KF7/KF8
   only after the flow core can represent its extracted reflowable content.
 
