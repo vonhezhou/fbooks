@@ -9,6 +9,42 @@ import 'package:flutter_test/flutter_test.dart';
 import '../../support/minimal_font_fixture.dart';
 
 void main() {
+  test(
+    'escaped nth function names keep source and resource condition identities',
+    () async {
+      final document = html.parse(
+        r'''<style>
+      @supports selector(p:nth-\63 hild(2n+1)) and selector(p:not(:nth-of-\74 ype(odd))) {
+        p:nth-\63 hild(2n+1){font-weight:bold;background-image:url(real.png)}
+        p:not(:nth-last-of-\74 ype(2n+1)){font-style:italic}
+      }
+      @supports selector(p:nth-\63 hild (odd)) {p{background-image:url(spaced.png)}}
+      @supports selector(p:not(:unkn\6f wn(odd))) {p{background-image:url(unsupported.png)}}
+    </style><section><p id="a">Alpha</p><span></span><p id="b">Beta</p><p id="c">Gamma</p></section>''',
+      );
+      final reads = <String>[];
+      await EpubStyleResolver(
+        readCss: (_) async => null,
+        readResource: (path) async {
+          reads.add(path);
+          return (bytes: Uint8List.fromList([1]), mimeType: 'image/png');
+        },
+      ).resolve(document, 'OPS/body.xhtml');
+      expect(reads, ['OPS/real.png']);
+      final styles = resolveFlowCss(
+        document,
+        properties: {'font-weight', 'font-style'},
+      );
+      expect(styles[document.getElementById('a')], {'font-weight': 'bold'});
+      expect(styles[document.getElementById('b')], {
+        'font-weight': 'bold',
+        'font-style': 'italic',
+      });
+      expect(styles[document.getElementById('c')], isNull);
+      expect(document.body!.text, 'AlphaBetaGamma');
+    },
+  );
+
   test('nth identifier escapes survive cleanup while escaped digits keep token type', () async {
     final document = html.parse(
       r'''<style>

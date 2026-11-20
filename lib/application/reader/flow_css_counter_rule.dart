@@ -241,14 +241,18 @@ css.StyleSheet parseFlowCssStyleSheet(String source) {
       copied = protected.copied;
       i = protected.end - 1;
     } else if (char == ':' && ruleLists.contains(depth)) {
-      final argument = flowCssNthArgument(source, i);
-      if (argument == null || argument.start == argument.end) continue;
-      output.write(source.substring(copied, argument.start));
-      final raw = source.substring(argument.start, argument.end);
-      selectorFragments[output.length] = raw;
-      output.write('1${' ' * (raw.length - 1)})');
-      copied = argument.end + 1;
-      i = argument.end;
+      final protected = protectFlowCssNth(
+        source,
+        i,
+        copied,
+        output,
+        selectorFragments,
+      );
+      if (protected == null) {
+        continue;
+      }
+      copied = protected.copied;
+      i = protected.end - 1;
     } else if (char == ':' &&
         depth > 0 &&
         !ruleLists.contains(depth) &&

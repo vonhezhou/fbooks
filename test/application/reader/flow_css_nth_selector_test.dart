@@ -164,6 +164,10 @@ void main() {
 
   for (final (pseudo, argument, ids) in <(String, String, List<String>)>[
     ('nth-child', 'odd', ['d', 'e']),
+    (r'nth-\63 hild', 'odd', ['d', 'e']),
+    (r'\6e th-child', 'odd', ['d', 'e']),
+    (r'NTH-\63 HILD', 'odd', ['d', 'e']),
+    (r'\00006eth-child', 'odd', ['d', 'e']),
     ('nth-child', r'2\6e +1', ['d', 'e']),
     ('nth-child', r'+\6e', ['a', 'b', 'c', 'd', 'e']),
     ('nth-child', '2n/* ) ]#fake.fake */+1', ['d', 'e']),
@@ -187,7 +191,9 @@ void main() {
     ('nth-last-child', r'2n\2d 0', ['a', 'b', 'c']),
     ('nth-last-child', '-n/**/+3', ['d', 'e']),
     ('nth-last-child', '4', ['c']),
+    (r'nth-last-\63 hild', '4', ['c']),
     ('nth-of-type', 'odd', ['a', 'c', 'e']),
+    (r'nth-of-\74 ype', 'odd', ['a', 'c', 'e']),
     ('nth-of-type', 'even', ['b', 'd']),
     ('nth-of-type', '-n+2', ['a', 'b']),
     ('nth-of-type', '3n-2', ['a', 'd']),
@@ -198,6 +204,8 @@ void main() {
     ('nth-last-of-type', 'odd', ['a', 'c', 'e']),
     ('nth-last-of-type', 'even', ['b', 'd']),
     ('nth-last-of-type', '2', ['d']),
+    (r'nth-last-of-\74 ype', '2', ['d']),
+    (r'\6e th-last-of-type', r'2\6e/**/+1', ['a', 'c', 'e']),
     ('nth-last-of-type', '-n+2', ['d', 'e']),
     ('nth-last-of-type', r'2\6e +1', ['a', 'c', 'e']),
     ('nth-last-of-type', r'\6e-\31', ['a', 'b', 'c', 'd', 'e']),
@@ -308,6 +316,33 @@ void main() {
         final clone = FlowCssPrinter();
         sheet.clone().visit(clone);
         for (final css in [source, printer.toString(), clone.toString()]) {
+          final document = html.parse('<style>$css</style>$_body');
+          expect(
+            resolveFlowCss(document, properties: {'font-weight'}),
+            isEmpty,
+            reason: css,
+          );
+        }
+      }
+    }
+  });
+
+  test('escaped function names keep token adjacency and reject unknown or empty functions', () {
+    for (final condition in [
+      r':nth-\63 hild (odd)',
+      r':nth-\63 hild/**/(odd)',
+      r':nth-\63 hild()',
+      r':nth-\0 hild(odd)',
+      r':unkn\6f wn(odd)',
+      ':nth-chİld(odd)',
+      ':nth-child/**/(odd)',
+    ]) {
+      for (final selector in ['p$condition', 'p:not($condition)']) {
+        expect(flowCssSupportsSelector(selector), isFalse, reason: selector);
+        final source = '$selector{font-weight:bold}';
+        final printer = FlowCssPrinter();
+        parseFlowCssStyleSheet(source).visit(printer);
+        for (final css in [source, printer.toString()]) {
           final document = html.parse('<style>$css</style>$_body');
           expect(
             resolveFlowCss(document, properties: {'font-weight'}),

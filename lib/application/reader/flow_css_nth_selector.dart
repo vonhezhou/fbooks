@@ -1,10 +1,11 @@
 import 'package:csslib/visitor.dart' as css;
+import 'package:fbooks/application/reader/flow_css_identifier.dart';
 import 'package:fbooks/application/reader/flow_css_nth_formula.dart';
 import 'package:fbooks/application/reader/flow_css_selector_source.dart';
 
 bool flowCssNthFunction(css.SimpleSelector atom) =>
     atom is css.PseudoClassFunctionSelector &&
-    flowCssNthNames.contains(atom.name.toLowerCase());
+    flowCssNthNames.contains(flowCssAsciiLowercase(atom.name));
 
 class FlowCssNthSelector {
   const FlowCssNthSelector(
@@ -35,18 +36,12 @@ FlowCssNthSelector? parseFlowCssNthSelector(
       source.length > 65536) {
     return null;
   }
-  final name = atom.name.toLowerCase();
-  if (prefix.text.toLowerCase() != ':$name(') return null;
+  final name = flowCssAsciiLowercase(atom.name);
+  if (flowCssAsciiLowercase(prefix.text) != ':$name(') return null;
   final start = prefix.start.offset - span.start.offset;
-  final argumentStart = start + prefix.text.length;
-  if (start < 0 ||
-      argumentStart > source.length ||
-      source.substring(start, argumentStart) != prefix.text) {
-    return null;
-  }
   final bounds = flowCssNthArgument(source, start);
-  if (bounds == null || bounds.start != argumentStart) return null;
-  final argument = source.substring(argumentStart, bounds.end);
+  if (bounds == null || bounds.name != name) return null;
+  final argument = source.substring(bounds.start, bounds.end);
   final formula = parseFlowCssNthFormula(argument);
   if (formula == null) return null;
   return FlowCssNthSelector(name, formula, bounds.end + 1, argument.length);

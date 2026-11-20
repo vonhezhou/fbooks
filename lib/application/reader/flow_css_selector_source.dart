@@ -10,12 +10,17 @@ const flowCssNthNames = {
   'nth-last-of-type',
 };
 
-/// 完整配平后才保护参数；函数名转义、损坏字符串和跨声明边界不修复。
-({int start, int end})? flowCssNthArgument(String source, int colon) {
+/// 完整配平后才识别函数；损坏字符串和跨声明边界不修复。
+({String name, int start, int end})? flowCssNthArgument(
+  String source,
+  int colon,
+) {
+  if (colon < 0 || colon >= source.length || source[colon] != ':') {
+    return null;
+  }
   final name = consumeFlowCssIdentifier(source, colon + 1);
   if (name == null ||
-      !flowCssNthNames.contains(name.value.toLowerCase()) ||
-      source.substring(colon + 1, name.end).contains(r'\') ||
+      !flowCssNthNames.contains(flowCssAsciiLowercase(name.value)) ||
       name.end >= source.length ||
       source[name.end] != '(') {
     return null;
@@ -49,12 +54,34 @@ const flowCssNthNames = {
       stack.add(char);
     } else if (pairs.containsKey(char)) {
       if (stack.isEmpty || stack.removeLast() != pairs[char]) return null;
-      if (stack.isEmpty) return (start: start, end: i);
+      if (stack.isEmpty) {
+        return (name: flowCssAsciiLowercase(name.value), start: start, end: i);
+      }
     } else if (const {'{', '}', ';'}.contains(char)) {
       return null;
     }
   }
   return null;
+}
+
+/// 已识别函数整体等长保护；名字与参数恢复到同一父选择器源码。
+({int end, int copied})? protectFlowCssNth(
+  String source,
+  int colon,
+  int copied,
+  StringBuffer output,
+  Map<int, String> fragments,
+) {
+  final argument = flowCssNthArgument(source, colon);
+  if (argument == null || argument.start == argument.end) {
+    return null;
+  }
+  output.write(source.substring(copied, colon));
+  final raw = source.substring(colon, argument.end + 1);
+  fragments[output.length] = raw;
+  final head = ':${argument.name}(1';
+  output.write('$head${' ' * (raw.length - head.length - 1)})');
+  return (end: argument.end + 1, copied: argument.end + 1);
 }
 
 class _SourceSelector extends css.Selector {
@@ -203,14 +230,12 @@ css.SelectorGroup? parseFlowCssSelectorGroup(
       copied = protected.copied;
       i = protected.end - 1;
     } else if (char == ':') {
-      final argument = flowCssNthArgument(source, i);
-      if (argument == null || argument.start == argument.end) continue;
-      output.write(source.substring(copied, argument.start));
-      final raw = source.substring(argument.start, argument.end);
-      fragments[output.length] = raw;
-      output.write('1${' ' * (raw.length - 1)})');
-      copied = argument.end + 1;
-      i = argument.end;
+      final protected = protectFlowCssNth(source, i, copied, output, fragments);
+      if (protected == null) {
+        continue;
+      }
+      copied = protected.copied;
+      i = protected.end - 1;
     }
   }
   output.write(source.substring(copied));
