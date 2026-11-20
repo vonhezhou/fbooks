@@ -9,6 +9,37 @@ import 'package:flutter_test/flutter_test.dart';
 import '../../support/minimal_font_fixture.dart';
 
 void main() {
+  test('attribute identifier escapes survive cleanup without authorizing probe URLs', () async {
+    final document = html.parse(
+      r'''<style>
+      @supports selector(p[data-\78=\77 ord \69]) and selector(p[data-url=\75 rl\(probe\.png\)]) {
+        p[data-\78=\77 ord \69]{font-weight:bold;background-image:url(real.png)}
+        p:not([data-\78=\77 ord \73]){font-style:italic}
+      }
+      @supports selector(p[data-x=word \7a]) {p{background-image:url(unsupported.png)}}
+    </style><p id="a" data-x="word">Alpha</p><p id="b" data-x="Word">Beta</p>''',
+    );
+    final reads = <String>[];
+    await EpubStyleResolver(
+      readCss: (_) async => null,
+      readResource: (path) async {
+        reads.add(path);
+        return (bytes: Uint8List.fromList([1]), mimeType: 'image/png');
+      },
+    ).resolve(document, 'OPS/body.xhtml');
+    expect(reads, ['OPS/real.png']);
+    final styles = resolveFlowCss(
+      document,
+      properties: {'font-weight', 'font-style'},
+    );
+    expect(styles[document.getElementById('a')], {'font-weight': 'bold'});
+    expect(styles[document.getElementById('b')], {
+      'font-weight': 'bold',
+      'font-style': 'italic',
+    });
+    expect(document.body!.text, 'AlphaBeta');
+  });
+
   test('negated attributes retain flags and decoded values during resource cleanup', () async {
     final document = html.parse(
       r'''<style>
@@ -50,7 +81,7 @@ void main() {
         p[data-x="\57 ord" i]{font-weight:bold;background-image:url(real.png)}
         p[data-url="\75 rl(probe.png)" s]{font-style:italic}
       }
-      @supports selector(p[data-x=\57 ord]) {p{background-image:url(unsupported.png)}}
+      @supports selector(p[data-x=2]) {p{background-image:url(unsupported.png)}}
     </style><p id="a" data-x="word" data-url="url(probe.png)">Alpha</p><p id="b" data-x="other" data-url="URL(probe.png)">Beta</p>''',
       );
       final reads = <String>[];

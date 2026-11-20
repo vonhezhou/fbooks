@@ -300,6 +300,9 @@ bool _namespaceSyntax(String source) {
           break;
         }
       }
+    } else if (char == r'\') {
+      final token = consumeFlowCssIdentifier(source, index);
+      index = token == null ? index + 1 : token.end - 1;
     } else if (char == '|' &&
         !source.startsWith('|=', index) &&
         !source.startsWith('||', index) &&

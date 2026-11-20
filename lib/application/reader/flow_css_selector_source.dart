@@ -80,22 +80,11 @@ String? flowCssSelectorSource(css.Selector selector) =>
   if (token == null || !token.requiresProtection && token.flag == null) {
     return null;
   }
-  var cursor = copied;
-  if (token.requiresProtection) {
-    final begin = token.valueStart!, end = token.valueEnd!;
-    output.write(source.substring(cursor, begin));
-    final raw = source.substring(begin, end);
-    fragments[output.length] = raw;
-    output.write('"${' ' * (raw.length - 2)}"');
-    cursor = end;
-  }
-  if (token.flagOffset case final flag?) {
-    output.write(source.substring(cursor, flag));
-    fragments[output.length] = source[flag];
-    output.write(' ');
-    cursor = flag + 1;
-  }
-  return (end: token.end, copied: cursor);
+  output.write(source.substring(copied, start));
+  final raw = source.substring(start, token.end);
+  fragments[output.length] = raw;
+  output.write('[x${' ' * (raw.length - 3)}]');
+  return (end: token.end, copied: token.end);
 }
 
 /// 恢复成员源码并保留原始分隔间隙，不能用 AST 成员重建后丢掉坏逗号或遗漏成员。

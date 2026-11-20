@@ -5,6 +5,7 @@ import 'package:fbooks/application/reader/flow_css_nth_selector.dart';
 import 'package:fbooks/application/reader/flow_css_selector_source.dart';
 import 'package:fbooks/application/reader/flow_css_attribute_case.dart';
 import 'package:fbooks/application/reader/flow_css_attribute_selector.dart';
+import 'package:fbooks/application/reader/flow_css_attribute_value.dart';
 import 'package:fbooks/application/reader/flow_css_selector_support.dart';
 
 const _attributeOperators = {'~=', '^=', r'$=', '*='};
@@ -31,9 +32,8 @@ typedef _SiblingPosition = ({
 });
 
 class _SelectorMatchContext {
-  _SelectorMatchContext(this.attributeCases, this.attributeOperands);
-  final Map<css.SimpleSelector, FlowCssAttributeCase> attributeCases;
-  final Map<css.SimpleSelector, String> attributeOperands;
+  _SelectorMatchContext(this.attributes);
+  final Map<css.SimpleSelector, FlowCssAttributeValue> attributes;
   var remaining = 1048576;
   final _parents = <dom.Node>{};
   final _positions = <dom.Element, _SiblingPosition>{};
@@ -119,8 +119,7 @@ List<dom.Element> flowCssQuerySelectorAll(
   if (sequences.isEmpty || !sequences.first.isCombinatorNone) return const [];
   final compounds = <List<css.SimpleSelectorSequence>>[];
   final nths = <css.SimpleSelector, FlowCssNthSelector>{};
-  final attributeCases = <css.SimpleSelector, FlowCssAttributeCase>{};
-  final attributeOperands = <css.SimpleSelector, String>{};
+  final attributes = <css.SimpleSelector, FlowCssAttributeValue>{};
   for (final sequence in sequences) {
     final atom = sequence.simpleSelector;
     if (atom is css.NegationSelector &&
@@ -129,23 +128,18 @@ List<dom.Element> flowCssQuerySelectorAll(
     }
     final attribute = atom is css.NegationSelector ? atom.negationArg! : atom;
     final token = flowCssAttributeSelectorValue(selector, attribute);
-    final mode = token?.flag == 'i'
-        ? FlowCssAttributeCase.insensitive
-        : token?.flag == 's'
-        ? FlowCssAttributeCase.sensitive
-        : null;
-    if (token?.quoted == true) {
-      attributeOperands[attribute] = token!.value!;
-    }
-    if (mode != null) {
-      attributeCases[attribute] = mode;
+    if (attribute is css.AttributeSelector) {
+      if (token == null) {
+        return const [];
+      }
+      attributes[attribute] = token;
     }
     final nth = parseFlowCssNthSelector(selector, sequence.simpleSelector);
     if (nth != null) nths[sequence.simpleSelector] = nth;
     if (compounds.isEmpty || !sequence.isCombinatorNone) compounds.add([]);
     compounds.last.add(sequence);
   }
-  final budget = _SelectorMatchContext(attributeCases, attributeOperands);
+  final budget = _SelectorMatchContext(attributes);
   final result = <dom.Element>[];
   final pending = document.nodes
       .whereType<dom.Element>()
@@ -227,17 +221,18 @@ bool _atomMatches(
     return !_atomMatches(element, atom.negationArg!, budget, nths);
   }
   if (atom is css.AttributeSelector) {
-    var value = element.attributes[atom.name.toLowerCase()];
+    final attribute = budget.attributes[atom]!;
+    budget.use(attribute.name.length);
+    var value = element.attributes[flowCssAsciiLowercase(attribute.name)];
     if (value == null) return false;
-    var operand = budget.attributeOperands[atom] ?? '${atom.value}';
-    final insensitive =
-        budget.attributeCases[atom] == FlowCssAttributeCase.insensitive;
+    var operand = attribute.value ?? '';
+    final insensitive = attribute.flag == 'i';
     budget.use((value.length + operand.length) * (insensitive ? 2 : 1));
     if (insensitive) {
       value = flowCssAsciiLowercase(value);
       operand = flowCssAsciiLowercase(operand);
     }
-    return switch (atom.matchOperator()) {
+    return switch (attribute.operator) {
       '' => true,
       '=' => value == operand,
       '|=' => value == operand || value.startsWith('$operand-'),

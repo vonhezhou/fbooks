@@ -95,11 +95,8 @@ void main() {
     },
   );
 
-  test('actual field comments and identifier escapes remain unsupported', () {
+  test('actual field comments and malformed strings remain unsupported', () {
     for (final selector in [
-      r'p[data-x=\57 ord]',
-      r'p[data-\78="word"]',
-      r'p[data-x="word" \69]',
       'p[data-x/**/="word"]',
       'p[data-x="raw\nnewline"]',
       'p[data-x="raw\r\nnewline"]',

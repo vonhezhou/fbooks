@@ -2,6 +2,16 @@ import 'package:fbooks/application/reader/flow_css_attribute_case.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+  test(
+    'escaped case flags use the full identifier and retain the raw offset',
+    () {
+      final source = r'[data-x=Word \69]';
+      final token = parseFlowCssAttributeCase(source, 0)!;
+      expect(token.mode, FlowCssAttributeCase.insensitive);
+      expect(source.substring(token.flagOffset, token.end - 1), r'\69');
+    },
+  );
+
   test('attribute field bound includes both brackets', () {
     final source = '[x="${'a' * 65528}" i]';
     expect(source.length, 65536);
@@ -51,7 +61,6 @@ void main() {
         '[data-x="Word\n" i]',
         '[x|data-x="Word" i]',
         '[data-x="Word"/**/i]',
-        r'[data-x=Word \69]',
         '[data-x=2 i]',
         '[data-x="Word"\u00a0i]',
       ]) {

@@ -3,24 +3,20 @@ import 'package:fbooks/application/reader/flow_css_string.dart';
 
 class FlowCssAttributeValue {
   const FlowCssAttributeValue({
+    required this.name,
     required this.operator,
     required this.value,
     required this.end,
-    this.valueStart,
-    this.valueEnd,
     this.flag,
     this.flagOffset,
-    this.quoted = false,
     this.requiresProtection = false,
   });
+  final String name;
   final String operator;
   final String? value;
   final int end;
-  final int? valueStart;
-  final int? valueEnd;
   final String? flag;
   final int? flagOffset;
-  final bool quoted;
   final bool requiresProtection;
 }
 
@@ -32,14 +28,14 @@ int _skip(String source, int index) {
   return index;
 }
 
-/// 完整属性字段；只解码引号值，标识符名字／值的转义仍未开放。
+/// 完整非命名空间属性字段；标识符与引号值分别只解码一次。
 FlowCssAttributeValue? parseFlowCssAttributeValue(String source, int start) {
   if (start < 0 || start >= source.length || source[start] != '[') {
     return null;
   }
   var index = _skip(source, start + 1);
   final name = consumeFlowCssIdentifier(source, index);
-  if (name == null || source.substring(index, name.end).contains(r'\')) {
+  if (name == null) {
     return null;
   }
   index = _skip(source, name.end);
@@ -47,7 +43,13 @@ FlowCssAttributeValue? parseFlowCssAttributeValue(String source, int start) {
     return null;
   }
   if (source[index] == ']') {
-    return FlowCssAttributeValue(operator: '', value: null, end: index + 1);
+    return FlowCssAttributeValue(
+      name: name.value,
+      operator: '',
+      value: null,
+      end: index + 1,
+      requiresProtection: source.substring(start, index + 1).contains(r'\'),
+    );
   }
   final operatorStart = index;
   if (source[index] == '=') {
@@ -66,6 +68,7 @@ FlowCssAttributeValue? parseFlowCssAttributeValue(String source, int start) {
   }
   final valueStart = index;
   final quoted = source[index] == '"' || source[index] == "'";
+  String? identifierValue;
   if (quoted) {
     final end = consumeFlowCssStringEnd(
       source,
@@ -78,20 +81,22 @@ FlowCssAttributeValue? parseFlowCssAttributeValue(String source, int start) {
     index = end;
   } else {
     final token = consumeFlowCssIdentifier(source, index);
-    if (token == null || source.substring(index, token.end).contains(r'\')) {
+    if (token == null) {
       return null;
     }
+    identifierValue = token.value;
     index = token.end;
   }
   final valueEnd = index;
   index = _skip(source, index);
   String? flag;
   int? flagOffset;
-  if (index < source.length &&
-      const {'i', 'I', 's', 'S'}.contains(source[index])) {
-    flag = source[index].toLowerCase();
+  final flagToken = consumeFlowCssIdentifier(source, index);
+  if (flagToken != null &&
+      const {'i', 'I', 's', 'S'}.contains(flagToken.value)) {
+    flag = flagToken.value.toLowerCase();
     flagOffset = index;
-    index = _skip(source, index + 1);
+    index = _skip(source, flagToken.end);
   }
   if (index >= source.length ||
       source[index] != ']' ||
@@ -111,16 +116,16 @@ FlowCssAttributeValue? parseFlowCssAttributeValue(String source, int start) {
             ),
           ),
         )
-      : raw;
+      : identifierValue!;
   return FlowCssAttributeValue(
+    name: name.value,
     operator: operator,
     value: value,
     end: index + 1,
-    valueStart: valueStart,
-    valueEnd: valueEnd,
     flag: flag,
     flagOffset: flagOffset,
-    quoted: quoted,
-    requiresProtection: quoted && (value != raw || raw.contains('/*')),
+    requiresProtection:
+        source.substring(start, index + 1).contains(r'\') ||
+        quoted && (value != raw || raw.contains('/*')),
   );
 }
