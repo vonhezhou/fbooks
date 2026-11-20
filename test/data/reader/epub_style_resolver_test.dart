@@ -9,6 +9,36 @@ import 'package:flutter_test/flutter_test.dart';
 import '../../support/minimal_font_fixture.dart';
 
 void main() {
+  test(
+    'namespace token comments survive cleanup without authorizing comment URLs',
+    () async {
+      final document = html.parse(r'''<style>
+      @supports selector(*/* \70 : ) url(probe.png) */|/**/p) and selector(p:not(|/**/p)) {
+        */* prefix */|/* type */p:not(|/**/p){font-weight:bold;background-image:url(real.png)}
+      }
+      @supports selector(* /**/|p) {p{background-image:url(unsupported.png)}}
+      *| /**/p{font-style:italic}
+    </style><p>Alpha</p>''');
+      final reads = <String>[];
+      await EpubStyleResolver(
+        readCss: (_) async => null,
+        readResource: (path) async {
+          reads.add(path);
+          return (bytes: Uint8List.fromList([1]), mimeType: 'image/png');
+        },
+      ).resolve(document, 'OPS/body.xhtml');
+      expect(reads, ['OPS/real.png']);
+      expect(
+        resolveFlowCss(
+          document,
+          properties: {'font-weight', 'font-style'},
+        )[document.querySelector('p')],
+        {'font-weight': 'bold'},
+      );
+      expect(document.body!.text, 'Alpha');
+    },
+  );
+
   test('attribute language case survives cleanup and explicit flags override defaults', () async {
     final document = html.parse(r'''<style>
       svg[viewBox^="0"]{font-weight:bold}

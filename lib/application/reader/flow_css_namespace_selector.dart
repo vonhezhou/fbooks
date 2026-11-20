@@ -7,15 +7,19 @@ import 'package:fbooks/application/reader/flow_css_selector_source.dart';
   String source,
   int start,
 ) {
-  final namespace = source.startsWith('*|', start)
-      ? '*'
-      : source.startsWith('|', start)
-      ? ''
-      : null;
-  if (namespace == null) {
+  if (start < 0 || start >= source.length) {
     return null;
   }
-  final nameStart = start + namespace.length + 1;
+  final wildcard = source[start] == '*';
+  final separator = wildcard ? _comments(source, start + 1) : start;
+  if (separator == null || !source.startsWith('|', separator)) {
+    return null;
+  }
+  final namespace = wildcard ? '*' : '';
+  final nameStart = _comments(source, separator + 1);
+  if (nameStart == null) {
+    return null;
+  }
   if (source.startsWith('*', nameStart)) {
     return (end: nameStart + 1, namespace: namespace, name: null);
   }
@@ -23,6 +27,18 @@ import 'package:fbooks/application/reader/flow_css_selector_source.dart';
   return token == null
       ? null
       : (end: token.end, namespace: namespace, name: token.value);
+}
+
+/// token 间只跳过注释，真实空白不具有相同邻接语义。
+int? _comments(String source, int index) {
+  while (source.startsWith('/*', index)) {
+    final end = source.indexOf('*/', index + 2);
+    if (end < 0) {
+      return null;
+    }
+    index = end + 2;
+  }
+  return index;
 }
 
 ({String source, String namespace, String? name})? flowCssNamespaceSelector(
@@ -40,6 +56,9 @@ import 'package:fbooks/application/reader/flow_css_selector_source.dart';
     return null;
   }
   final text = source.substring(start, end);
+  if (text.length > 65536) {
+    return null;
+  }
   final token = consumeFlowCssNamespaceType(text, 0);
   if (token == null ||
       token.end != text.length ||

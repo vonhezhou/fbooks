@@ -61,11 +61,13 @@ bool _partAllowed(css.SimpleSelector part, css.Selector selector) {
     return false;
   }
   final text = part.span?.text;
+  final negation = flowCssNegationSupported(part, selector);
   return text != null &&
-      !text.contains(r'\') &&
+      (!text.contains(r'\') || part is css.NamespaceSelector || negation) &&
       (part is css.AttributeSelector ||
+          part is css.NamespaceSelector ||
           flowCssStructuralPseudo(part, selector: selector) ||
-          flowCssNegationSupported(part, selector) ||
+          negation ||
           !text.contains(':'));
 }
 
@@ -103,7 +105,9 @@ bool flowCssNegationSupported(css.SimpleSelector part, css.Selector selector) {
   }
   final span = part.span;
   final inner = arg.span;
-  if (span == null || inner == null || inner.text.contains('/*')) {
+  if (span == null ||
+      inner == null ||
+      inner.text.contains('/*') && arg is! css.NamespaceSelector) {
     return false;
   }
   if (arg is! css.AttributeSelector &&
@@ -283,7 +287,9 @@ String? flowCssSelectorText(css.Selector selector) {
     final simple = sequence.simpleSelector;
     final part = simple.span;
     if (part == null ||
-        part.text.contains('/*') && simple is! css.NegationSelector ||
+        part.text.contains('/*') &&
+            simple is! css.NegationSelector &&
+            simple is! css.NamespaceSelector ||
         !_partAllowed(simple, selector) ||
         simple is! css.ElementSelector &&
             simple is! css.IdSelector &&
