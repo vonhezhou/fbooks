@@ -2,6 +2,7 @@ import 'package:csslib/parser.dart' as css;
 import 'package:csslib/visitor.dart' as css;
 import 'package:html/dom.dart' as dom;
 import 'package:fbooks/application/reader/flow_css_nth_selector.dart';
+import 'package:fbooks/application/reader/flow_css_negation_selector.dart';
 import 'package:fbooks/application/reader/flow_css_selector_source.dart';
 import 'package:fbooks/application/reader/flow_css_attribute_case.dart';
 import 'package:fbooks/application/reader/flow_css_attribute_selector.dart';
@@ -22,7 +23,8 @@ typedef _SiblingPosition = ({
 });
 
 class _SelectorMatchContext {
-  _SelectorMatchContext(this.attributes, this.names);
+  _SelectorMatchContext(this.attributes, this.names, this.negations);
+  final Map<css.SimpleSelector, List<List<css.SimpleSelector>>> negations;
   final Map<css.SimpleSelector, FlowCssAttributeValue> attributes;
   final Map<css.SimpleSelector, String> names;
   var remaining = 1048576;
@@ -99,48 +101,74 @@ List<dom.Element> flowCssQuerySelectorAll(
   final nths = <css.SimpleSelector, FlowCssNthSelector>{};
   final attributes = <css.SimpleSelector, FlowCssAttributeValue>{};
   final names = <css.SimpleSelector, String>{};
+  final negations = <css.SimpleSelector, List<List<css.SimpleSelector>>>{};
+  var atomCount = sequences.length;
   for (final sequence in sequences) {
     final atom = sequence.simpleSelector;
     if (atom is css.NegationSelector &&
         !flowCssNegationSupported(atom, selector)) {
       return const [];
     }
-    final condition = atom is css.NegationSelector ? atom.negationArg! : atom;
-    if (condition is css.NamespaceSelector) {
-      final type = flowCssNamespaceSelector(selector, condition);
-      if (type == null) {
+    final conditions = <(css.SimpleSelector, css.Selector)>[];
+    if (atom is css.NegationSelector) {
+      final argument = parseFlowCssNegationSelector(selector, atom)!;
+      atomCount += argument.atomCount;
+      if (atomCount > 4096) {
         return const [];
       }
-      if (type.name != null) {
-        names[condition] = type.name!;
+      negations[atom] = [
+        for (final member in argument.group.selectors)
+          [
+            for (final part in member.simpleSelectorSequences)
+              part.simpleSelector,
+          ],
+      ];
+      for (final member in argument.group.selectors) {
+        conditions.addAll([
+          for (final part in member.simpleSelectorSequences)
+            (part.simpleSelector, member),
+        ]);
       }
+    } else {
+      conditions.add((atom, selector));
     }
-    if (condition is css.IdSelector ||
-        condition is css.ClassSelector ||
-        condition is css.ElementSelector && !condition.isWildcard ||
-        condition is css.PseudoClassSelector &&
-            condition is! css.PseudoClassFunctionSelector) {
-      final name = flowCssIdentifierSelector(selector, condition);
-      if (name == null) {
-        return const [];
+    for (final (condition, owner) in conditions) {
+      if (condition is css.NamespaceSelector) {
+        final type = flowCssNamespaceSelector(owner, condition);
+        if (type == null) {
+          return const [];
+        }
+        if (type.name != null) {
+          names[condition] = type.name!;
+        }
       }
-      names[condition] = name.value;
-    }
-    final token = flowCssAttributeSelectorValue(selector, condition);
-    if (condition is css.AttributeSelector) {
-      if (token == null) {
-        return const [];
+      if (condition is css.IdSelector ||
+          condition is css.ClassSelector ||
+          condition is css.ElementSelector && !condition.isWildcard ||
+          condition is css.PseudoClassSelector &&
+              condition is! css.PseudoClassFunctionSelector) {
+        final name = flowCssIdentifierSelector(owner, condition);
+        if (name == null) {
+          return const [];
+        }
+        names[condition] = name.value;
       }
-      attributes[condition] = token;
-    }
-    final nth = parseFlowCssNthSelector(selector, condition);
-    if (nth != null) {
-      nths[condition] = nth;
+      final token = flowCssAttributeSelectorValue(owner, condition);
+      if (condition is css.AttributeSelector) {
+        if (token == null) {
+          return const [];
+        }
+        attributes[condition] = token;
+      }
+      final nth = parseFlowCssNthSelector(owner, condition);
+      if (nth != null) {
+        nths[condition] = nth;
+      }
     }
     if (compounds.isEmpty || !sequence.isCombinatorNone) compounds.add([]);
     compounds.last.add(sequence);
   }
-  final budget = _SelectorMatchContext(attributes, names);
+  final budget = _SelectorMatchContext(attributes, names, negations);
   final result = <dom.Element>[];
   final pending = document.nodes
       .whereType<dom.Element>()
@@ -250,7 +278,20 @@ bool _atomMatches(
 ) {
   if (atom is css.NegationSelector) {
     budget.use();
-    return !_atomMatches(element, atom.negationArg!, budget, nths);
+    for (final compound in budget.negations[atom]!) {
+      var matches = true;
+      for (final condition in compound) {
+        budget.use();
+        if (!_atomMatches(element, condition, budget, nths)) {
+          matches = false;
+          break;
+        }
+      }
+      if (matches) {
+        return false;
+      }
+    }
+    return true;
   }
   if (atom is css.AttributeSelector) {
     final attribute = budget.attributes[atom]!;

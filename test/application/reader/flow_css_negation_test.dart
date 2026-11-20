@@ -75,7 +75,7 @@ void main() {
     }
   }
 
-  test('unknown or compound arguments cannot invert into all-match', () {
+  test('unknown or damaged arguments cannot invert into all-match', () {
     for (final condition in [
       ':hover',
       '. skip',
@@ -93,8 +93,8 @@ void main() {
       '[data-x=]',
       '[data-x!=word]',
       ':empty()',
-      '.a.b',
-      'p,span',
+      '.a..b',
+      'p,,span',
       '&',
       '#123',
       '',
@@ -149,7 +149,7 @@ void main() {
         'p:not/**/(.skip)',
         'p: /**/not(.skip)',
         'p:not(/* before */.skip .other/* after */)',
-        'p:not(/* before */.skip,.other/* after */)',
+        'p:not(/* before */.skip,,.other/* after */)',
         'p:not(/* unterminated .skip)',
       ]) {
         expect(flowCssSupportsSelector(selector), isFalse, reason: selector);

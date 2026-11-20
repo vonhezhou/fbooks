@@ -10,6 +10,39 @@ import 'package:flutter_test/flutter_test.dart';
 import '../../support/minimal_font_fixture.dart';
 
 void main() {
+  test('compound negation lists preserve cleanup, specificity and unsupported member gates', () async {
+    final document = html.parse(
+      r'''<style>
+      @supports selector(p:not(.entry[|lang=fr],#missing)) {
+        p:not(.entry[|lang=fr],#missing){font-weight:bold;background-image:url(real.png)}
+        p:not(p.entry,#absent){font-style:italic}
+      }
+      p:n\6f t(.entry[|lang=FR s],#missing){text-decoration-line:underline}
+      @supports selector(p:not(.entry,:hover)) {p{background-image:url(unsupported.png)}}
+    </style><p class="entry" lang="en">Alpha</p><p class="entry" lang="fr">Beta</p>''',
+    );
+    final reads = <String>[];
+    await EpubStyleResolver(
+      readCss: (_) async => null,
+      readResource: (path) async {
+        reads.add(path);
+        return (bytes: Uint8List.fromList([1]), mimeType: 'image/png');
+      },
+    ).resolve(document, 'OPS/body.xhtml');
+    expect(reads, ['OPS/real.png']);
+    final paragraphs = document.querySelectorAll('p');
+    final styles = resolveFlowCss(
+      document,
+      properties: {'font-weight', 'font-style', 'text-decoration-line'},
+    );
+    expect(styles[paragraphs[0]], {
+      'font-weight': 'bold',
+      'text-decoration-line': 'underline',
+    });
+    expect(styles[paragraphs[1]], {'text-decoration-line': 'underline'});
+    expect(document.body!.text, 'AlphaBeta');
+  });
+
   test('wildcard attribute namespaces survive cleanup and match later namespace candidates', () async {
     final document = html.parse('''<style>
       @supports selector(p[*|lang=en i]) {
@@ -194,7 +227,7 @@ void main() {
         p:not(*|*){font-style:italic}
       }
       @supports not selector(p:not(prefix|p)) {p{background-image:url(unassessed.png)}}
-      p:n\6f t(*|p.x){background-image:url(damaged.png)}
+      @supports selector(p:n\6f t(*|p..x)) {p{background-image:url(damaged.png)}}
       p:not(prefix|p){font-weight:normal}
     </style><p>Alpha</p>''');
     final reads = <String>[];
@@ -259,7 +292,7 @@ void main() {
         @media screen {p{font-style:italic}}
       }
       @supports selector(p:n\6f t(:hover)) {p{background-image:url(unsupported.png)}}
-      p:n\6f t(.blocked,.other){background-image:url(damaged.png)}
+      @supports selector(p:n\6f t(.blocked,,.other)) {p{background-image:url(damaged.png)}}
       p{color:red}
     </style><p>Alpha</p><p class="blocked">Beta</p>''');
       final reads = <String>[];

@@ -4,6 +4,7 @@ import 'package:fbooks/application/reader/flow_css_identifier.dart';
 import 'package:fbooks/application/reader/flow_css_identifier_selector.dart';
 import 'package:fbooks/application/reader/flow_css_namespace_selector.dart';
 import 'package:fbooks/application/reader/flow_css_nth_selector.dart';
+import 'package:fbooks/application/reader/flow_css_negation_selector.dart';
 import 'package:fbooks/application/reader/flow_css_selector_source.dart';
 import 'package:fbooks/application/reader/flow_css_attribute_selector.dart';
 import 'package:fbooks/application/reader/flow_css_attribute_value.dart';
@@ -75,59 +76,10 @@ bool _partAllowed(css.SimpleSelector part, css.Selector selector) {
           !text.contains(':'));
 }
 
-final _negationHead = RegExp(r'^:not\(', caseSensitive: false);
-final _negationTail = RegExp(r'^[ \t\r\n\f]*\)$');
-
-/// 单个受控简单条件；未知参数不能通过取反变成全匹配。
+/// 参数列表非 forgiving；每个复合条件都须完整受控，未知部分不能经取反激活。
 bool flowCssNegationSupported(css.SimpleSelector part, css.Selector selector) {
-  if (part is! css.NegationSelector) {
-    return false;
-  }
-  final arg = part.negationArg;
-  if (arg == null ||
-      arg is css.NegationSelector ||
-      arg is css.PseudoClassFunctionSelector &&
-          parseFlowCssNthSelector(selector, arg) == null) {
-    return false;
-  }
-  if (arg is css.ElementSelector && arg.isThis ||
-      arg is! css.NamespaceSelector &&
-          !arg.isWildcard &&
-          parseFlowCssIdentifier(arg.name) == null) {
-    return false;
-  }
-  if (arg is! css.ElementSelector &&
-      arg is! css.IdSelector &&
-      arg is! css.ClassSelector &&
-      arg is! css.AttributeSelector &&
-      arg is! css.NamespaceSelector &&
-      !flowCssStructuralPseudo(arg, selector: selector)) {
-    return false;
-  }
-  if (!_partAllowed(arg, selector)) {
-    return false;
-  }
-  final span = part.span;
-  final inner = arg.span;
-  if (span == null || inner == null) {
-    return false;
-  }
-  final source = span.text;
-  final start = inner.start.offset - span.start.offset;
-  final nth = parseFlowCssNthSelector(selector, arg);
-  final end = nth == null
-      ? inner.end.offset - span.start.offset
-      : selector.span!.start.offset + nth.end - span.start.offset;
-  final head = _negationHead.firstMatch(source);
-  if (head == null || start < head.end || end < start || end > source.length) {
-    return false;
-  }
-  final before = _gap(source.substring(head.end, start));
-  final after = _gap(source.substring(end));
-  return before != null &&
-      after != null &&
-      _selectorWhitespace.hasMatch(before) &&
-      _negationTail.hasMatch(after);
+  final negation = parseFlowCssNegationSelector(selector, part);
+  return negation != null && flowCssSelectorGroupTexts(negation.group) != null;
 }
 
 /// 不从字符串值或注释中计入 ID／类／类型选择器。
@@ -135,9 +87,27 @@ List<int> flowCssSelectorSpecificity(css.Selector selector) {
   var ids = 0, classes = 0, types = 0;
   for (final sequence in selector.simpleSelectorSequences) {
     final part = sequence.simpleSelector;
-    final simple = part is css.NegationSelector
-        ? part.negationArg ?? part
-        : part;
+    if (part is css.NegationSelector) {
+      final negation = parseFlowCssNegationSelector(selector, part);
+      if (negation == null) {
+        continue;
+      }
+      var maximum = const [0, 0, 0, 0];
+      for (final argument in negation.group.selectors) {
+        final weight = flowCssSelectorSpecificity(argument);
+        if (weight[1] > maximum[1] ||
+            weight[1] == maximum[1] &&
+                (weight[2] > maximum[2] ||
+                    weight[2] == maximum[2] && weight[3] > maximum[3])) {
+          maximum = weight;
+        }
+      }
+      ids += maximum[1];
+      classes += maximum[2];
+      types += maximum[3];
+      continue;
+    }
+    final simple = part;
     if (simple is css.IdSelector) {
       ids++;
     } else if (simple is css.ClassSelector ||
@@ -401,7 +371,16 @@ bool? flowCssSupportsSelector(String source) {
       return false;
     }
     final selector = group.selectors.single;
-    if (selector.simpleSelectorSequences.length > 256) return null;
+    var atomCount = selector.simpleSelectorSequences.length;
+    for (final sequence in selector.simpleSelectorSequences) {
+      atomCount +=
+          parseFlowCssNegationSelector(
+            selector,
+            sequence.simpleSelector,
+          )?.atomCount ??
+          0;
+    }
+    if (atomCount > 256) return null;
     if (selector.simpleSelectorSequences.isEmpty) return false;
     if (!selector.simpleSelectorSequences.first.isCombinatorNone) return false;
     if (flowCssSelectorText(selector) == null) return false;

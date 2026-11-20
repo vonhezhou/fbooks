@@ -70,7 +70,7 @@ void main() {
       'p:nоt(.skip)',
       r'p:n\6f t(:hover)',
       r'p:n\6f t(:n\6f t(.skip))',
-      r'p:n\6f t(.skip,.other)',
+      r'p:n\6f t(.skip,,.other)',
       r'p:n\6f t(.skip .other)',
       r'p:n\6f t(. skip)',
       r'p:n\6f t(# a)',

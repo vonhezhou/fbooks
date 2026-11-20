@@ -274,26 +274,10 @@ css.StyleSheet parseFlowCssStyleSheet(String source) {
       copied = protected.copied;
       i = protected.end - 1;
     } else if (char == ':' && ruleLists.contains(depth) && !directiveHead) {
-      final protected = protectFlowCssNth(
-        source,
-        i,
-        copied,
-        output,
-        selectorFragments,
-      );
+      final protected =
+          protectFlowCssNth(source, i, copied, output, selectorFragments) ??
+          protectFlowCssNegation(source, i, copied, output, selectorFragments);
       if (protected == null) {
-        final head = protectFlowCssNegationHead(
-          source,
-          i,
-          copied,
-          output,
-          selectorFragments,
-        );
-        if (head != null) {
-          copied = head.copied;
-          i = head.end - 1;
-          parentheses++;
-        }
         continue;
       }
       copied = protected.copied;

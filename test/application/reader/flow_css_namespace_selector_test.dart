@@ -97,7 +97,7 @@ void main() {
       );
     },
   );
-  test('namespace negation rejects unknown contexts, broken tokens and compound arguments', () {
+  test('namespace negation rejects unknown contexts, broken tokens and damaged lists', () {
     for (final arg in [r'prefix|p', r'\2a|p', r'prefix|\70']) {
       expect(flowCssSupportsSelector('p:not($arg)'), isNull, reason: arg);
     }
@@ -108,8 +108,8 @@ void main() {
       r'|',
       r'*| p',
       r'*| /**/p',
-      r'*|p.x',
-      r'*|p,span',
+      r'*|p..x',
+      r'*|p,,span',
       r':not(*|p)',
       r'[other|href]',
     ]) {

@@ -1,6 +1,7 @@
 import 'package:csslib/parser.dart' as css;
 import 'package:csslib/visitor.dart' as css;
 import 'package:fbooks/application/reader/flow_css_identifier.dart';
+import 'package:fbooks/application/reader/flow_css_string.dart';
 import 'package:fbooks/application/reader/flow_css_attribute_value.dart';
 
 const flowCssNthNames = {
@@ -11,10 +12,11 @@ const flowCssNthNames = {
 };
 
 /// 完整配平后才识别函数；损坏字符串和跨声明边界不修复。
-({String name, int start, int end})? flowCssNthArgument(
+({String name, int start, int end})? flowCssFunctionArgument(
   String source,
-  int colon,
-) {
+  int colon, {
+  required Set<String> names,
+}) {
   if (colon < 0 || colon >= source.length || source[colon] != ':') {
     return null;
   }
@@ -23,7 +25,7 @@ const flowCssNthNames = {
       ? null
       : consumeFlowCssIdentifier(source, nameStart);
   if (name == null ||
-      !flowCssNthNames.contains(flowCssAsciiLowercase(name.value)) ||
+      !names.contains(flowCssAsciiLowercase(name.value)) ||
       name.end >= source.length ||
       source[name.end] != '(') {
     return null;
@@ -32,25 +34,24 @@ const flowCssNthNames = {
   final stack = <String>['('];
   const pairs = {')': '(', ']': '['};
   for (var i = start; i < source.length; i++) {
+    if (i - colon >= 65536) {
+      return null;
+    }
     final char = source[i];
     if (source.startsWith('/*', i)) {
       final end = source.indexOf('*/', i + 2);
       if (end < 0) return null;
       i = end + 1;
     } else if (char == '"' || char == "'") {
-      final quote = char;
-      var closed = false;
-      for (i++; i < source.length; i++) {
-        if (source[i] == r'\') {
-          i++;
-        } else if (source[i] == quote) {
-          closed = true;
-          break;
-        } else if (const {'\n', '\r', '\f'}.contains(source[i])) {
-          return null;
-        }
+      final end = consumeFlowCssStringEnd(
+        source,
+        i,
+        limit: 65536 - (i - colon),
+      );
+      if (end == null) {
+        return null;
       }
-      if (!closed) return null;
+      i = end - 1;
     } else if (char == r'\') {
       i++;
     } else if (char == '(' || char == '[') {
@@ -66,6 +67,11 @@ const flowCssNthNames = {
   }
   return null;
 }
+
+({String name, int start, int end})? flowCssNthArgument(
+  String source,
+  int colon,
+) => flowCssFunctionArgument(source, colon, names: flowCssNthNames);
 
 /// 已识别函数整体等长保护；名字与参数恢复到同一父选择器源码。
 ({int end, int copied})? protectFlowCssNth(
@@ -87,32 +93,23 @@ const flowCssNthNames = {
   return (end: argument.end + 1, copied: argument.end + 1);
 }
 
-/// 只保护 not 函数头，参数仍交给原生 AST；等长填充不改变参数坐标。
-({int end, int copied})? protectFlowCssNegationHead(
+/// 原生 not 只承载外层身份；真实参数由恢复源码独立解析为受控 AST。
+({int end, int copied})? protectFlowCssNegation(
   String source,
   int colon,
   int copied,
   StringBuffer output,
   Map<int, String> fragments,
 ) {
-  final nameStart = skipFlowCssComments(source, colon + 1);
-  final name = nameStart == null
-      ? null
-      : consumeFlowCssIdentifier(source, nameStart);
-  if (name == null ||
-      flowCssAsciiLowercase(name.value) != 'not' ||
-      name.end >= source.length ||
-      source[name.end] != '(') {
-    return null;
-  }
-  final raw = source.substring(colon, name.end + 1);
-  if (!raw.contains(r'\') && !raw.contains('/*')) {
+  final argument = flowCssFunctionArgument(source, colon, names: const {'not'});
+  if (argument == null || argument.start == argument.end) {
     return null;
   }
   output.write(source.substring(copied, colon));
+  final raw = source.substring(colon, argument.end + 1);
   fragments[output.length] = raw;
-  output.write(':not(${' ' * (raw.length - 5)}');
-  return (end: name.end + 1, copied: name.end + 1);
+  output.write(':not(*${' ' * (raw.length - 7)})');
+  return (end: argument.end + 1, copied: argument.end + 1);
 }
 
 class _SourceSelector extends css.Selector {
@@ -322,7 +319,7 @@ css.SelectorGroup? parseFlowCssSelectorGroup(
     } else if (char == ':') {
       final protected =
           protectFlowCssNth(source, i, copied, output, fragments) ??
-          protectFlowCssNegationHead(source, i, copied, output, fragments);
+          protectFlowCssNegation(source, i, copied, output, fragments);
       if (protected == null) {
         continue;
       }
