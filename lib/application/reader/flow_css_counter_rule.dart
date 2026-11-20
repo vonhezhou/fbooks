@@ -316,8 +316,10 @@ css.StyleSheet parseFlowCssStyleSheet(String source) {
       final property = parseFlowCssIdentifier(source.substring(start, i))
           ?.toLowerCase();
       final valueEnd = _declarationValueEnd(source, i + 1);
-      // 原始非打印 token 不属于受控值；不能让依赖提前结束并丢失后续规则。
-      if (valueEnd != null && _hasRawNonPrintable(source, i + 1, valueEnd)) {
+      // 属性名或值中的原始非打印 token 不能让依赖提前结束并丢失后续规则。
+      if (valueEnd != null &&
+          (_hasRawNonPrintable(source, start, i) ||
+              _hasRawNonPrintable(source, i + 1, valueEnd))) {
         output.write(source.substring(copied, start));
         copied = valueEnd;
         i = valueEnd - 1;

@@ -12,7 +12,7 @@ import '../../support/minimal_font_fixture.dart';
 void main() {
   test('raw non printable declaration values do not truncate resources or later styles', () async {
     final document = html.parse('''<style>
-      p{background-image:url(real.png);background-image:url(bad\u000b.png);font-style:italic}
+      p{background-image:url(real.png);background-image:url(bad\u000b.png);background-\u000bimage:url(bad-name.png);font-style:italic}
       section p{font-weight:bold}
     </style><section><p>Text</p></section>''');
     final reads = <String>[];
