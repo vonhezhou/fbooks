@@ -15,17 +15,9 @@ typedef FlowCssSupportsDeclaration = bool? Function(
 );
 
 class _RestoreSupportsProperties extends css.Visitor {
-  _RestoreSupportsProperties(this.names, this.values, this.percentages);
+  _RestoreSupportsProperties(this.names, this.values);
   final Map<int, String> names;
   final Map<int, String> values;
-  final Map<int, String> percentages;
-  @override
-  void visitPercentageTerm(css.PercentageTerm node) {
-    final number = percentages[node.span?.start.offset];
-    if (number == null) return;
-    node.text = number;
-    node.value = double.tryParse(number) ?? number;
-  }
 
   @override
   void visitIdentifier(css.Identifier node) {
@@ -45,13 +37,13 @@ class _RestoreSupportsProperties extends css.Visitor {
   String text,
   Map<int, String> names,
   Map<int, String> values,
-  Map<int, String> percentages,
+  Map<int, FlowCssProtectedNumericToken> numericTokens,
 })
 _maskSupportsProperties(String source) {
   final output = StringBuffer();
   final names = <int, String>{};
   final values = <int, String>{};
-  final percentages = <int, String>{};
+  final numericTokens = <int, FlowCssProtectedNumericToken>{};
   var copied = 0;
   var depth = 0;
   var valueDepth = -1;
@@ -73,12 +65,13 @@ _maskSupportsProperties(String source) {
     } else if (char == r'\') {
       i++;
     } else if ((depth == valueDepth
-            ? consumeFlowCssScientificPercentage(source, i)
+            ? consumeFlowCssProtectedNumericToken(source, i)
             : null)
         case final token?) {
       output.write(source.substring(copied, i));
-      percentages[output.length + '@supports '.length] = token.number;
-      output.write('0%');
+      output.write(' ');
+      numericTokens[output.length + '@supports '.length] = token;
+      output.write(token.placeholder);
       copied = token.end;
       i = token.end - 1;
     } else if (char == ')') {
@@ -130,7 +123,7 @@ _maskSupportsProperties(String source) {
     text: output.toString(),
     names: names,
     values: values,
-    percentages: percentages,
+    numericTokens: numericTokens,
   );
 }
 
@@ -247,15 +240,9 @@ bool? _declarationValue(
     if (errors.isNotEmpty || sheet.topLevels.length != 1) return null;
     final rule = sheet.topLevels.single;
     if (rule is! css.SupportsDirective) return null;
-    rule.visit(
-      _RestoreSupportsProperties(
-        masked.names,
-        masked.values,
-        masked.percentages,
-      ),
-    );
+    rule.visit(_RestoreSupportsProperties(masked.names, masked.values));
     rule.visit(FlowCssImageTermNormalizer());
-    rule.visit(FlowCssNumericTermNormalizer());
+    rule.visit(FlowCssNumericTermNormalizer(tokens: masked.numericTokens));
     condition = rule.condition;
     if (!_separatedOperators(condition)) return null;
   } catch (_) {

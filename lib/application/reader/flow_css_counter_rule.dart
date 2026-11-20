@@ -91,18 +91,9 @@ const _counterDescriptors = {
 ) => enabled ? consumeFlowCssIdentifier(source, start) : null;
 
 class _RestoreIdentifiers extends css.Visitor {
-  _RestoreIdentifiers(this.names, this.fontDeclarations, this.percentages);
+  _RestoreIdentifiers(this.names, this.fontDeclarations);
   final Map<int, String> names;
   final Set<int> fontDeclarations;
-  final Map<int, String> percentages;
-
-  @override
-  void visitPercentageTerm(css.PercentageTerm node) {
-    final number = percentages[node.span?.start.offset];
-    if (number == null) return;
-    node.text = number;
-    node.value = double.tryParse(number) ?? number;
-  }
 
   @override
   void visitDeclarationGroup(css.DeclarationGroup node) {
@@ -316,7 +307,7 @@ css.StyleSheet parseFlowCssStyleSheet(String source) {
   final output = StringBuffer();
   final names = <int, String>{};
   final identifiers = <int, String>{};
-  final percentages = <int, String>{};
+  final numericTokens = <int, FlowCssProtectedNumericToken>{};
   final fontDeclarations = <int>{};
   final conditions = <int, ({String kind, String text})>{};
   final selectorFragments = <int, String>{};
@@ -353,12 +344,13 @@ css.StyleSheet parseFlowCssStyleSheet(String source) {
         }
       }
     } else if ((parentheses == 0 && valueBlocks.contains(depth)
-            ? consumeFlowCssScientificPercentage(source, i)
+            ? consumeFlowCssProtectedNumericToken(source, i)
             : null)
         case final token?) {
       output.write(source.substring(copied, i));
-      percentages[output.length] = token.number;
-      output.write('0%');
+      output.write(' '); // 数值 token 可紧邻前一数值；占位不能将它们重新粘合。
+      numericTokens[output.length] = token;
+      output.write(token.placeholder);
       copied = token.end;
       i = token.end - 1;
     } else if (_valueIdentifier(source, i, repairing && parentheses == 0)
@@ -620,8 +612,8 @@ css.StyleSheet parseFlowCssStyleSheet(String source) {
 
   restoreRules(sheet.topLevels);
   sheet.visit(FlowCssSelectorSourceRestorer(selectorFragments));
-  sheet.visit(_RestoreIdentifiers(identifiers, fontDeclarations, percentages));
+  sheet.visit(_RestoreIdentifiers(identifiers, fontDeclarations));
   sheet.visit(FlowCssImageTermNormalizer());
-  sheet.visit(FlowCssNumericTermNormalizer());
+  sheet.visit(FlowCssNumericTermNormalizer(tokens: numericTokens));
   return sheet;
 }

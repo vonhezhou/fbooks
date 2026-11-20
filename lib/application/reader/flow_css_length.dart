@@ -2,14 +2,10 @@ import 'package:fbooks/domain/reading/flow_box_insets.dart';
 import 'package:html/dom.dart' as dom;
 import 'package:fbooks/application/reader/flow_css_identifier.dart';
 
-final _scientificPercentage = RegExp(
-  r'([+-]?(?:\d+(?:\.\d+)?|\.\d+)[eE][+-]?\d+)%+',
-);
-
 final _numberToken = RegExp(r'[+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:[eE][+-]?\d+)?');
 
 double? parseFlowCssNumber(String value) {
-  value = value.trim();
+  value = _trimCssSpace(value);
   final token = _numberToken.matchAsPrefix(value);
   if (token == null || token.end != value.length) return null;
   final number = double.tryParse(value);
@@ -55,27 +51,6 @@ bool isFlowCssSimpleLengthProperty(String property) =>
   return (valid: tokens > 0, value: value);
 }
 
-/// 只识别 token 起点；保留重复百分号供恢复后的声明规则拒绝，不吞掉后续样式。
-({String number, int end})? consumeFlowCssScientificPercentage(
-  String source,
-  int start,
-) {
-  if (start > 0) {
-    final previous = source.codeUnitAt(start - 1);
-    if (previous >= 0x80 ||
-        previous >= 0x30 && previous <= 0x39 ||
-        previous >= 0x41 && previous <= 0x5a ||
-        previous >= 0x61 && previous <= 0x7a ||
-        const {0x23, 0x2b, 0x2d, 0x2e, 0x5c, 0x5f}.contains(previous)) {
-      return null;
-    }
-  }
-  final match = _scientificPercentage.matchAsPrefix(source, start);
-  return match == null
-      ? null
-      : (number: source.substring(start, match.end - 1), end: match.end);
-}
-
 double flowCssFontScale(dom.Element element) => switch (element.localName) {
   'h1' => 2,
   'h2' => 1.5,
@@ -86,33 +61,59 @@ double flowCssFontScale(dom.Element element) => switch (element.localName) {
   _ => 1,
 };
 
+final _cssEdgeWhitespace = RegExp(r'^[ \t\r\n\f]+|[ \t\r\n\f]+$');
+String _trimCssSpace(String value) => value.replaceAll(_cssEdgeWhitespace, '');
+
+({String text, int end})? consumeFlowCssNumberToken(String source, int start) {
+  if (start < 0 || start >= source.length) return null;
+  final match = _numberToken.matchAsPrefix(source, start);
+  return match == null ? null : (text: match[0]!, end: match.end);
+}
+
+FlowLength? flowCssLengthForUnit(
+  double number,
+  String unit, {
+  double scale = 1,
+  bool allowNegative = false,
+}) {
+  if (!number.isFinite || !allowNegative && number < 0) return null;
+  final result = switch (flowCssAsciiLowercase(unit)) {
+    'px' => FlowLength(number),
+    'em' => FlowLength(number * scale, FlowLengthUnit.em),
+    'rem' => FlowLength(number, FlowLengthUnit.rootEm),
+    'pt' => FlowLength(number * (96 / 72)),
+    'pc' => FlowLength(number * 16),
+    'in' => FlowLength(number * 96),
+    'cm' => FlowLength(number * (96 / 2.54)),
+    'mm' => FlowLength(number * (96 / 25.4)),
+    'q' => FlowLength(number * (96 / 101.6)),
+    _ => null,
+  };
+  return result != null && result.value.isFinite ? result : null;
+}
+
 FlowLength? parseFlowCssLength(
   String value, {
   double scale = 1,
   bool allowNegative = false,
 }) {
-  final match = RegExp(
-    r'^([+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?)(px|em|rem|%|pt|pc|in|cm|mm|q)?$',
-    caseSensitive: false,
-  ).firstMatch(value.trim());
-  if (match == null) return null;
-  final number = double.tryParse(match[1]!);
-  if (number == null || !number.isFinite || !allowNegative && number < 0) {
-    return null;
+  value = _trimCssSpace(value);
+  final token = consumeFlowCssNumberToken(value, 0);
+  if (token == null) return null;
+  final number = parseFlowCssNumber(token.text);
+  if (number == null || !allowNegative && number < 0) return null;
+  if (token.end == value.length) {
+    return number == 0 ? const FlowLength(0) : null;
   }
-  final unit = match[2]?.toLowerCase();
-  if (unit == null && number != 0) return null;
-  final result = switch (unit) {
-    'em' => FlowLength(number * scale, FlowLengthUnit.em),
-    'rem' => FlowLength(number, FlowLengthUnit.rootEm),
-    '%' => FlowLength(number, FlowLengthUnit.percent),
-    'pt' => FlowLength(number * 96 / 72),
-    'pc' => FlowLength(number * 16),
-    'in' => FlowLength(number * 96),
-    'cm' => FlowLength(number * 96 / 2.54),
-    'mm' => FlowLength(number * 96 / 25.4),
-    'q' => FlowLength(number * (96 / 101.6)),
-    _ => FlowLength(number),
-  };
-  return result.value.isFinite ? result : null;
+  if (value[token.end] == '%' && token.end + 1 == value.length) {
+    return FlowLength(number, FlowLengthUnit.percent);
+  }
+  final unit = consumeFlowCssIdentifier(value, token.end);
+  if (unit == null || unit.end != value.length) return null;
+  return flowCssLengthForUnit(
+    number,
+    unit.value,
+    scale: scale,
+    allowNegative: allowNegative,
+  );
 }
