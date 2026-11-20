@@ -9,6 +9,36 @@ import 'package:flutter_test/flutter_test.dart';
 import '../../support/minimal_font_fixture.dart';
 
 void main() {
+  test('class and pseudo punctuator comments preserve token identity through cleanup', () async {
+    final document = html.parse(r'''<style>
+      @supports selector(p./**/note:/**/first-child) and selector(p:/**/not(:/**/empty)) {
+        p./* #fake .fake */note:/* \70 ) url(probe.png) */nth-child(2n+1){font-weight:bold;background-image:url(real.png)}
+        p:/**/not(:/**/empty){font-style:italic}
+      }
+      @supports selector(p:/**/not/**/(.missing)) {p{background-image:url(unsupported.png)}}
+    </style><p class="note">Alpha</p><p class="note"><!--empty--></p>''');
+    final reads = <String>[];
+    await EpubStyleResolver(
+      readCss: (_) async => null,
+      readResource: (path) async {
+        reads.add(path);
+        return (bytes: Uint8List.fromList([1]), mimeType: 'image/png');
+      },
+    ).resolve(document, 'OPS/body.xhtml');
+    expect(reads, ['OPS/real.png']);
+    final styles = resolveFlowCss(
+      document,
+      properties: {'font-weight', 'font-style'},
+    );
+    final paragraphs = document.querySelectorAll('p');
+    expect(styles[paragraphs[0]], {
+      'font-weight': 'bold',
+      'font-style': 'italic',
+    });
+    expect(styles[paragraphs[1]], isNull);
+    expect(document.body!.text, 'Alpha');
+  });
+
   test(
     'namespace token comments survive cleanup without authorizing comment URLs',
     () async {

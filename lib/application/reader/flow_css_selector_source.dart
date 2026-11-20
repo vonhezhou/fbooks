@@ -18,7 +18,10 @@ const flowCssNthNames = {
   if (colon < 0 || colon >= source.length || source[colon] != ':') {
     return null;
   }
-  final name = consumeFlowCssIdentifier(source, colon + 1);
+  final nameStart = skipFlowCssComments(source, colon + 1);
+  final name = nameStart == null
+      ? null
+      : consumeFlowCssIdentifier(source, nameStart);
   if (name == null ||
       !flowCssNthNames.contains(flowCssAsciiLowercase(name.value)) ||
       name.end >= source.length ||
@@ -92,7 +95,10 @@ const flowCssNthNames = {
   StringBuffer output,
   Map<int, String> fragments,
 ) {
-  final name = consumeFlowCssIdentifier(source, colon + 1);
+  final nameStart = skipFlowCssComments(source, colon + 1);
+  final name = nameStart == null
+      ? null
+      : consumeFlowCssIdentifier(source, nameStart);
   if (name == null ||
       flowCssAsciiLowercase(name.value) != 'not' ||
       name.end >= source.length ||
@@ -100,7 +106,7 @@ const flowCssNthNames = {
     return null;
   }
   final raw = source.substring(colon, name.end + 1);
-  if (!raw.contains(r'\')) {
+  if (!raw.contains(r'\') && !raw.contains('/*')) {
     return null;
   }
   output.write(source.substring(copied, colon));
@@ -142,7 +148,7 @@ String? flowCssSelectorSource(css.Selector selector) =>
   return (end: token.end, copied: token.end);
 }
 
-/// 转义类名／ID 保留一个原生 token 的身份与完整 UTF-16 宽度。
+/// 类标点后注释与转义类名／ID 保留原生身份及完整 UTF-16 宽度。
 ({int end, int copied})? protectFlowCssIdentifierSelector(
   String source,
   int start,
@@ -150,12 +156,17 @@ String? flowCssSelectorSource(css.Selector selector) =>
   StringBuffer output,
   Map<int, String> fragments,
 ) {
-  final token = consumeFlowCssIdentifier(source, start + 1);
+  final nameStart = source[start] == '.'
+      ? skipFlowCssComments(source, start + 1)
+      : start + 1;
+  final token = nameStart == null
+      ? null
+      : consumeFlowCssIdentifier(source, nameStart);
   if (token == null) {
     return null;
   }
   final raw = source.substring(start, token.end);
-  if (!raw.contains(r'\')) {
+  if (!raw.contains(r'\') && !raw.contains('/*')) {
     return null;
   }
   output.write(source.substring(copied, start));

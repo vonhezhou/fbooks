@@ -89,7 +89,7 @@ void main() {
       r'::\72 oot',
       r':\0 oot',
       r':r\5c 6f ot',
-      r':/**/\72 oot',
+      r': /**/\72 oot',
       r':f\69 rst-/**/child',
       ':first-chİld',
     ]) {

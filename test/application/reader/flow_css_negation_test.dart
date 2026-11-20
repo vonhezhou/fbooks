@@ -81,7 +81,7 @@ void main() {
       '. skip',
       '# a',
       ': empty',
-      './**/skip',
+      '. /**/skip',
       '#/**/a',
       '[data-/**/x=word]',
       '.skip/**/p',
@@ -147,7 +147,7 @@ void main() {
     () {
       for (final selector in [
         'p:not/**/(.skip)',
-        'p:/**/not(.skip)',
+        'p: /**/not(.skip)',
         'p:not(/* before */.skip .other/* after */)',
         'p:not(/* before */.skip,.other/* after */)',
         'p:not(/* unterminated .skip)',

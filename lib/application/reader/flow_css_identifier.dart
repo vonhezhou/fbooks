@@ -1,3 +1,19 @@
+/// 只消费 token 间完整注释，不跳过真实空白，不合并标识符。
+int? skipFlowCssComments(String source, int start) {
+  if (start < 0 || start > source.length) {
+    return null;
+  }
+  var index = start;
+  while (source.startsWith('/*', index)) {
+    final end = source.indexOf('*/', index + 2);
+    if (end < 0) {
+      return null;
+    }
+    index = end + 2;
+  }
+  return index;
+}
+
 /// CSS Syntax 的标识符消费；end 是原始 UTF-16 源码位置。
 ({String value, int end})? consumeFlowCssIdentifier(String source, int start) {
   bool escapeAt(int i) =>

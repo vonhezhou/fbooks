@@ -95,13 +95,13 @@ List<dom.Element> flowCssQuerySelectorAll(
   String source,
 ) {
   final atoms = original.simpleSelectorSequences.map((s) => s.simpleSelector);
-  final escapedNames = atoms.any(
-    (a) => flowCssEscapedIdentifierSelector(original, a),
+  final controlledNames = atoms.any(
+    (a) => flowCssIdentifierSelectorControlled(original, a),
   );
   final namespaced = atoms.any((a) => a is css.NamespaceSelector);
   final controlled =
       namespaced ||
-      escapedNames ||
+      controlledNames ||
       atoms.any(
         (a) =>
             a is css.NegationSelector ||

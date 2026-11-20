@@ -62,11 +62,15 @@ bool _partAllowed(css.SimpleSelector part, css.Selector selector) {
   }
   final text = part.span?.text;
   final negation = flowCssNegationSupported(part, selector);
+  final structural = flowCssStructuralPseudo(part, selector: selector);
   return text != null &&
-      (!text.contains(r'\') || part is css.NamespaceSelector || negation) &&
+      (!text.contains(r'\') ||
+          part is css.NamespaceSelector ||
+          negation ||
+          structural) &&
       (part is css.AttributeSelector ||
           part is css.NamespaceSelector ||
-          flowCssStructuralPseudo(part, selector: selector) ||
+          structural ||
           negation ||
           !text.contains(':'));
 }
@@ -105,28 +109,8 @@ bool flowCssNegationSupported(css.SimpleSelector part, css.Selector selector) {
   }
   final span = part.span;
   final inner = arg.span;
-  if (span == null ||
-      inner == null ||
-      inner.text.contains('/*') && arg is! css.NamespaceSelector) {
+  if (span == null || inner == null) {
     return false;
-  }
-  if (arg is! css.AttributeSelector &&
-      arg is! css.NamespaceSelector &&
-      arg is! css.PseudoClassFunctionSelector) {
-    final prefix = arg is css.IdSelector
-        ? '#'
-        : arg is css.ClassSelector
-        ? '.'
-        : arg is css.PseudoClassSelector
-        ? ':'
-        : '';
-    final text = inner.text;
-    if (text != '*' || !arg.isWildcard) {
-      if (!text.startsWith(prefix) ||
-          consumeFlowCssIdentifier(text, prefix.length)?.end != text.length) {
-        return false;
-      }
-    }
   }
   final source = span.text;
   final start = inner.start.offset - span.start.offset;
@@ -289,7 +273,8 @@ String? flowCssSelectorText(css.Selector selector) {
     if (part == null ||
         part.text.contains('/*') &&
             simple is! css.NegationSelector &&
-            simple is! css.NamespaceSelector ||
+            simple is! css.NamespaceSelector &&
+            !flowCssStructuralPseudo(simple, selector: selector) ||
         !_partAllowed(simple, selector) ||
         simple is! css.ElementSelector &&
             simple is! css.IdSelector &&

@@ -28,14 +28,19 @@ import 'package:fbooks/application/reader/flow_css_selector_source.dart';
     return null;
   }
   final text = source.substring(start, end);
-  final token = consumeFlowCssIdentifier(text, marker.length);
+  final nameStart = marker == '.' || marker == ':'
+      ? skipFlowCssComments(text, marker.length)
+      : marker.length;
+  final token = nameStart == null
+      ? null
+      : consumeFlowCssIdentifier(text, nameStart);
   if (!text.startsWith(marker) || token == null || token.end != text.length) {
     return null;
   }
   return (source: text, value: token.value);
 }
 
-bool flowCssEscapedIdentifierSelector(
+bool flowCssIdentifierSelectorControlled(
   css.Selector selector,
   css.SimpleSelector atom,
 ) {
@@ -53,7 +58,8 @@ bool flowCssEscapedIdentifierSelector(
         end <= source.length &&
         source.substring(start, end).contains(r'\');
   }
-  return part != null &&
-      (flowCssIdentifierSelector(selector, part)?.source.contains(r'\') ??
-          false);
+  final source = part == null
+      ? null
+      : flowCssIdentifierSelector(selector, part)?.source;
+  return source != null && (source.contains(r'\') || source.contains('/*'));
 }

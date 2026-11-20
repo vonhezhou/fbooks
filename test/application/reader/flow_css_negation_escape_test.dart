@@ -61,7 +61,7 @@ void main() {
     for (final selector in [
       r'p:n\6f t/**/(.skip)',
       r'p:n\6f t (.skip)',
-      r'p:/**/n\6f t(.skip)',
+      r'p: /**/n\6f t(.skip)',
       r'p:n/**/ot(.skip)',
       r'p:n\6f tx(.skip)',
       r'p:n\0 t(.skip)',
