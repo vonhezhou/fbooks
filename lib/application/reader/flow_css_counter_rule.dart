@@ -6,7 +6,6 @@ import 'package:fbooks/application/reader/flow_css_font_weight_value.dart';
 import 'package:fbooks/application/reader/flow_css_image_value.dart';
 import 'package:fbooks/application/reader/flow_css_selector_source.dart';
 import 'package:fbooks/application/reader/flow_css_length.dart';
-import 'package:fbooks/application/reader/flow_css_box_edge_value.dart';
 
 final _rawNonPrintable = RegExp(r'[\x01-\x08\x0b\x0e-\x1f\x7f]');
 final _stringNewline = RegExp(r'[\r\n\f]');
@@ -473,29 +472,11 @@ css.StyleSheet parseFlowCssStyleSheet(String source) {
       final valueEnd = _declarationValueEnd(source, i + 1);
       if (valueEnd != null &&
           property != null &&
-          (property == 'padding' ||
-              property.startsWith('padding-') ||
-              property == 'margin' ||
-              property.startsWith('margin-'))) {
-        final family = property.split('-').first;
-        final raw = source
-            .substring(i + 1, valueEnd)
-            .replaceAll(RegExp(r'/\*[\s\S]*?(?:\*/|$)'), ' ')
-            .replaceFirst(
-              RegExp(r'!\s*important\s*$', caseSensitive: false),
-              '',
-            )
-            .trim();
-        // 依赖会把损坏数字部分收缩成 0；简单盒值先共用原始语法校验，不能复活无效声明。
-        if (containsFlowCssScientificPercentage(raw) &&
-            !RegExp(r'''[\("'\\]''').hasMatch(raw) &&
-            expandFlowCssBoxEdgeDeclaration(
-              property,
-              raw,
-              property: family,
-              allowNegative: family == 'margin',
-              allowAuto: family == 'margin',
-            ).isEmpty) {
+          isFlowCssSimpleLengthProperty(property)) {
+        // 不能让依赖的部分恢复把坏数字变成合法零，或吞掉后续规则。
+        if (inspectFlowCssSimpleLengthValue(source.substring(i + 1, valueEnd))
+                ?.valid ==
+            false) {
           output.write(source.substring(copied, start));
           copied = valueEnd;
           i = valueEnd - 1;

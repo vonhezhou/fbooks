@@ -211,6 +211,31 @@ bool? _declarationValue(
   required FlowCssSupportsDeclaration supportsDeclaration,
 }) {
   if (source.length > 65536) return null;
+  final opening = skipFlowCssSpace(source, 0);
+  final closing = source.lastIndexOf(')');
+  if (opening < source.length && source[opening] == '(' && closing > opening) {
+    final property = consumeFlowCssIdentifier(
+      source,
+      skipFlowCssSpace(source, opening + 1),
+    );
+    final colon = property == null
+        ? -1
+        : skipFlowCssSpace(source, property.end);
+    if (property != null &&
+        colon < closing &&
+        source[colon] == ':' &&
+        isFlowCssSimpleLengthProperty(property.value.toLowerCase())) {
+      final inspected = inspectFlowCssSimpleLengthValue(
+        source.substring(colon + 1, closing),
+      );
+      if (inspected?.valid == false) {
+        return supportsDeclaration(
+          property.value.toLowerCase(),
+          inspected!.value,
+        );
+      }
+    }
+  }
   css.SupportsCondition? condition;
   try {
     final masked = _maskSupportsProperties(

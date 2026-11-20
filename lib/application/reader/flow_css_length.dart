@@ -1,12 +1,51 @@
 import 'package:fbooks/domain/reading/flow_box_insets.dart';
 import 'package:html/dom.dart' as dom;
+import 'package:fbooks/application/reader/flow_css_identifier.dart';
 
 final _scientificPercentage = RegExp(
   r'([+-]?(?:\d+(?:\.\d+)?|\.\d+)[eE][+-]?\d+)%+',
 );
 
-bool containsFlowCssScientificPercentage(String source) =>
-    _scientificPercentage.hasMatch(source);
+final _numberToken = RegExp(r'[+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:[eE][+-]?\d+)?');
+
+bool isFlowCssSimpleLengthProperty(String property) =>
+    const {
+      'width',
+      'height',
+      'border-spacing',
+      'padding',
+      'margin',
+    }.contains(property) ||
+    property.startsWith('padding-') ||
+    property.startsWith('margin-');
+
+/// 只验证简单长度 token 边界，单位能力仍由属性适配器判定；函数、引号与转义不在此前置处理。
+({bool valid, String value})? inspectFlowCssSimpleLengthValue(String raw) {
+  final value = raw
+      .replaceAll(RegExp(r'/\*[\s\S]*?(?:\*/|$)'), ' ')
+      .replaceFirst(RegExp(r'!\s*important\s*$', caseSensitive: false), '')
+      .trim();
+  if (RegExp(r'''[\("'\\]''').hasMatch(value)) return null;
+  var index = 0;
+  var tokens = 0;
+  while ((index = skipFlowCssSpace(value, index)) < value.length) {
+    final number = _numberToken.matchAsPrefix(value, index);
+    if (number != null) {
+      index = number.end;
+      if (index < value.length && value[index] == '%') {
+        index++;
+      } else {
+        index = consumeFlowCssIdentifier(value, index)?.end ?? index;
+      }
+    } else {
+      final identifier = consumeFlowCssIdentifier(value, index);
+      if (identifier == null) return (valid: false, value: value);
+      index = identifier.end;
+    }
+    tokens++;
+  }
+  return (valid: tokens > 0, value: value);
+}
 
 /// 只识别 token 起点；保留重复百分号供恢复后的声明规则拒绝，不吞掉后续样式。
 ({String number, int end})? consumeFlowCssScientificPercentage(

@@ -11,6 +11,34 @@ import 'package:flutter_test/flutter_test.dart';
 import '../../support/minimal_font_fixture.dart';
 
 void main() {
+  test(
+    'simple length recovery keeps ordinary function resource prefetch',
+    () async {
+      final document = html.parse('''<style>
+      p{padding:4px;padding:url(function.png);padding:0..5px;font-style:italic}
+    </style><p>Text</p>''');
+      final reads = <String>[];
+      await EpubStyleResolver(
+        readCss: (_) async => null,
+        readResource: (path) async {
+          reads.add(path);
+          return (bytes: Uint8List.fromList([1]), mimeType: 'image/png');
+        },
+      ).resolve(document, 'OPS/body.xhtml');
+      expect(reads, ['OPS/function.png']);
+      final block = parseFlowHtml(
+        document.outerHtml,
+        preserveBlockStyles: true,
+      ).blocks.single;
+      expect(block.padding!.leftToRight.top.value, 4);
+      expect(
+        resolveFlowCss(document, properties: {'font-style'})[document
+            .querySelector('p')],
+        {'font-style': 'italic'},
+      );
+      expect(document.body!.text, 'Text');
+    },
+  );
   test('scientific dimension gates and linked CSS share values without changing URL identity', () async {
     final document = html.parse(
       '<link rel="stylesheet" href="lengths.css"><p>Text</p>',
@@ -19,7 +47,7 @@ void main() {
     await EpubStyleResolver(
       readCss: (_) async => '''
         @supports (padding:1e1%) and (margin:-1e0%) {
-          p{padding:1e1%;margin:-1e0%;background-image:url("1e2px.png")}
+          p{padding:1e1%;padding:0..5px;width:0..5px;margin:-1e0%;background-image:url("1e2px.png")}
         }
         @supports (padding:-1e0%) {p{background-image:url(bad.png)}}
       ''',
