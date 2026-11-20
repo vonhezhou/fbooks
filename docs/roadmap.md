@@ -23,8 +23,10 @@ history retain completed capabilities and acceptance evidence.
 矩阵、资源边界、旧定位保护和 A2～A6 验收条件。[calibre 9.18.0 复用验证](calibre-conversion-evaluation.md)
 （A2）完成真实 CLI 成功／错误、四阶段和 Plumber API 核对。
 [A3 独立原型](epub-conversion-pipeline.md) 已打通真实 EPUB→语义块→现有阅读器，
-定向规则与三尺寸明暗交互通过；持久化产物、旧数据兼容和正式 EPUB 切换
-仍未完成，不能将原型或规范目标视为正式功能已交付。
+定向规则与三尺寸明暗交互通过；[A4 编码与发布核心](flow-conversion-artifacts.md)
+已实现版本、原件指纹、资源去重、锚点／脚注快照、原子发布与失败／取消恢复。
+导入接线、旧数据兼容和正式 EPUB 切换仍未完成，不能将原型或核心接口视为
+正式功能已交付。
 
 当前按 A1→A2→A3 推进；“无需真机”仅用于识别执行条件，不能替代任务优先级和
 结束条件。其余真实来源／原生专项继续保留，后续源管理、插件与已延期扩展

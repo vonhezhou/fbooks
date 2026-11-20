@@ -19,6 +19,9 @@ import 'package:fbooks/application/audio/media_overlay_controller.dart';
 import 'package:fbooks/data/audio/shared_preferences_media_overlay_progress.dart';
 import 'package:fbooks/domain/audio/media_overlay.dart';
 import 'package:path_provider/path_provider.dart';
+import 'package:fbooks/domain/reading/flow_conversion_artifact.dart';
+import 'package:fbooks/data/reader/local_flow_conversion_artifacts.dart';
+import 'package:fbooks/data/reader/local_epub_flow_conversion.dart';
 import 'package:fbooks/application/audio/audio_controller.dart';
 import 'package:fbooks/application/audio/local_audio_importer.dart';
 import 'package:fbooks/data/audio/drift_audio_track_repository.dart';
@@ -430,6 +433,20 @@ final remoteAssetFetcherProvider = Provider<RemoteAssetFetcher>((ref) {
 
 final managedAssetStoreProvider = Provider<ManagedAssetStore>(
   (ref) => AppSupportManagedAssetStore(),
+);
+
+final flowConversionArtifactsProvider =
+    FutureProvider<FlowConversionArtifactRepository>((ref) async {
+      final directory = await getApplicationSupportDirectory();
+      return LocalFlowConversionArtifacts(
+        Directory.fromUri(directory.uri.resolve('fbooks/flow-conversions/')),
+      );
+    });
+
+final flowPublicationConverterProvider = FutureProvider<FlowPublicationConverter>(
+  (ref) async => LocalEpubFlowConversion(
+    await ref.watch(flowConversionArtifactsProvider.future),
+  ),
 );
 
 final opdsCredentialsRepositoryProvider = Provider<OpdsCredentialsRepository>(

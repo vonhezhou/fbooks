@@ -7,8 +7,10 @@ import 'package:fbooks/data/reader/local_svg_image.dart';
 import 'package:fbooks/domain/reading/flow_document.dart';
 import 'package:fbooks/domain/reading/flow_link.dart';
 import 'package:fbooks/domain/reading/flow_reading_direction.dart';
+import 'package:fbooks/domain/reading/converted_flow_book.dart';
 import 'package:fbooks/domain/reading/reading_locator.dart';
 import 'package:html/parser.dart' as html;
+import 'package:html/dom.dart' as dom;
 
 /// 包内容经格式适配器解析后，共用语义转换、目录、搜索与链接坐标。
 class HtmlFlowBook {
@@ -153,15 +155,150 @@ class HtmlFlowBook {
 
   Future<FlowChapter> chapter(int index, {bool textOnly = false}) async {
     final (content, fonts) = await _content(index, resources: !textOnly);
-    return FlowChapter(
-      index: index,
-      title: _title(index),
-      sourceKey: _key(index),
-      text: content.text,
-      blocks: textOnly ? const [] : content.blocks,
-      layoutFeatures: content.layoutFeatures,
-      embeddedFonts: fonts,
+    return _chapter(index, content, fonts, textOnly: textOnly);
+  }
+
+  FlowChapter _chapter(
+    int index,
+    FlowHtmlContent content,
+    List<FlowEmbeddedFont> fonts, {
+    bool textOnly = false,
+  }) => FlowChapter(
+    index: index,
+    title: _title(index),
+    sourceKey: _key(index),
+    text: content.text,
+    blocks: textOnly ? const [] : content.blocks,
+    layoutFeatures: content.layoutFeatures,
+    embeddedFonts: fonts,
+  );
+
+  Future<ConvertedFlowBook> snapshot(
+    String publicationId, {
+    bool Function()? isCancelled,
+  }) async {
+    final chapters = <FlowChapter>[];
+    final anchors = <Map<String, List<int>>>[];
+    final notes = [
+      for (var i = 0; i < _files.length; i++) <String, FlowFootnote>{},
+    ];
+    final targets = <int, Set<String>>{};
+    void checkCancelled() {
+      if (isCancelled?.call() == true) {
+        throw const FlowConversionCancelled();
+      }
+    }
+
+    for (var i = 0; i < _files.length; i++) {
+      checkCancelled();
+      final (content, fonts) = await _content(i, resources: true);
+      chapters.add(_chapter(i, content, fonts));
+      anchors.add(
+        Map.unmodifiable(
+          content.anchors.map(
+            (key, offsets) => MapEntry(key, List<int>.unmodifiable(offsets)),
+          ),
+        ),
+      );
+      for (final run in _allInlines(content.blocks)) {
+        final target = run.linkTarget;
+        if (target != null && target.isFootnote && target.anchor != null) {
+          (targets[target.chapterIndex] ??= {}).add(target.anchor!);
+        }
+      }
+    }
+    if (targets.values.fold(0, (count, values) => count + values.length) >
+        1024) {
+      throw const FormatException('Flow footnote count exceeded');
+    }
+    var noteCharacters = 0;
+    for (final entry in targets.entries) {
+      checkCancelled();
+      if (entry.key < 0 || entry.key >= _files.length) continue;
+      final document = html.parse(_files[entry.key].value);
+      final nodes = <String, dom.Element>{};
+      for (final node
+          in document.body?.querySelectorAll('[id], a[name]') ??
+              <dom.Element>[]) {
+        for (final name in [
+          node.id,
+          if (node.localName == 'a') node.attributes['name'] ?? '',
+        ]) {
+          if (entry.value.contains(name)) nodes[name] = node;
+        }
+      }
+      for (final anchor in entry.value) {
+        checkCancelled();
+        if (anchors[entry.key][anchor]?.length != 1) continue;
+        final selected = nodes[anchor];
+        if (selected != null) {
+          final source = selected.outerHtml;
+          noteCharacters += source.length;
+          if (noteCharacters > 4 * 1024 * 1024) {
+            throw const FormatException('Flow footnote budget exceeded');
+          }
+          notes[entry.key][anchor] = _footnote(entry.key, source);
+        }
+      }
+    }
+    checkCancelled();
+    final index = document(publicationId);
+    return ConvertedFlowBook(
+      document: FlowDocument(
+        publicationId: publicationId,
+        chapters: List.unmodifiable(chapters),
+        tableOfContents: index.tableOfContents,
+        pageDirection: index.pageDirection,
+      ),
+      anchors: List.unmodifiable(anchors),
+      footnotes: List.unmodifiable(
+        notes.map((value) => Map<String, FlowFootnote>.unmodifiable(value)),
+      ),
     );
+  }
+
+  FlowFootnote _footnote(int index, String source) {
+    final note = parseFlowHtml(
+      source,
+      preserveBlockStyles: preserveBlockStyles,
+      listMarkerMode: listMarkerMode,
+      resolveLink: (reference) => link(_files[index].key, reference),
+    );
+    return FlowFootnote(
+      text: note.text,
+      links: [
+        for (final run in _allInlines(note.blocks))
+          if (run.linkTarget case final destination?)
+            FlowFootnoteLink(label: run.text.trim(), target: destination),
+      ],
+    );
+  }
+
+  Iterable<FlowInline> _allInlines(Iterable<FlowBlock> blocks) sync* {
+    for (final block in blocks) {
+      yield* _inlineTree(block.inlines);
+      if (block.table case final table?) {
+        for (final row in table.cellInlines) {
+          for (final cell in row) {
+            yield* _inlineTree(cell);
+          }
+        }
+      }
+      yield* _allInlines(block.children);
+    }
+  }
+
+  Iterable<FlowInline> _inlineTree(Iterable<FlowInline> runs) sync* {
+    for (final run in runs) {
+      yield run;
+      if (run.table case final table?) {
+        for (final row in table.cellInlines) {
+          for (final cell in row) {
+            yield* _inlineTree(cell);
+          }
+        }
+      }
+    }
   }
 
   Future<FlowLinkContent?> linkContent(FlowLinkTarget target) async {
@@ -198,21 +335,7 @@ class HtmlFlowBook {
           )
           .firstOrNull;
       if (selected == null) return null;
-      final note = parseFlowHtml(
-        selected.outerHtml,
-        preserveBlockStyles: preserveBlockStyles,
-        listMarkerMode: listMarkerMode,
-        resolveLink: (reference) => link(source.key, reference),
-      );
-      footnote = FlowFootnote(
-        text: note.text,
-        links: [
-          for (final block in note.blocks)
-            for (final run in block.inlines)
-              if (run.linkTarget case final destination?)
-                FlowFootnoteLink(label: run.text.trim(), target: destination),
-        ],
-      );
+      footnote = _footnote(target.chapterIndex, selected.outerHtml);
     }
     return FlowLinkContent(
       footnote: footnote,

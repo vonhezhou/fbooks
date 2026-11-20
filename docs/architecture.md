@@ -313,6 +313,12 @@ presentation -> application -> domain <- data / infrastructure
 
 ## Reflowable reading
 
+2026-11-20 新增[离线转换与派生产物核心](flow-conversion-artifacts.md)：领域端口
+定义转换键、语义／锚点／脚注快照和产物仓储；data 层负责有界 EPUB 解析、
+内部树编码、来源摘要、版本隔离与原子发布，application 的缓存阅读会话只
+消费领域数据。两个转换 Provider 可替换，当前正式会话与导入仍保持旧路径。
+缓存不是 primary asset，不改写出版物、进度或批注；正式接线依赖 A5／A6。
+
 TXT, EPUB and future reflowable formats should converge on the bounded
 [flow reading core](flow-reading-core.md). Format adapters own parsing,
 sanitization and format-specific locator mapping; the shared Flutter renderer

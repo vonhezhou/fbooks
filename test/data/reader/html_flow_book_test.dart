@@ -6,6 +6,40 @@ import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   test(
+    'snapshot notes preserve nested group table links and legacy name aliases',
+    () async {
+      final book = HtmlFlowBook(
+        formatKey: 'test',
+        preserveBlockStyles: true,
+        inspection: const PublicationInspection(),
+        files: [
+          const MapEntry(
+            'a.html',
+            '<p id="first">Before <a epub:type="noteref" href="b.html#note">Note</a><a epub:type="noteref" href="b.html#legacy">Legacy</a></p>',
+          ),
+          const MapEntry(
+            'b.html',
+            '<div id="note" style="padding:1em"><p>Note <a href="a.html#first">Return</a></p><table><tr><td><a href="a.html#first">Cell return</a></td></tr></table></div><a id="different" name="legacy">Legacy target</a>',
+          ),
+        ],
+      );
+      final snapshot = await book.snapshot('book');
+      expect(snapshot.footnotes[1]['note']!.links.map((link) => link.label), [
+        'Return',
+        'Cell return',
+      ]);
+      expect(snapshot.footnotes[1]['legacy']!.text, 'Legacy target');
+      final live = await book.linkContent(
+        const FlowLinkTarget(chapterIndex: 1, anchor: 'note', isFootnote: true),
+      );
+      expect(live!.footnote!.links.map((link) => link.label), [
+        'Return',
+        'Cell return',
+      ]);
+    },
+  );
+
+  test(
     'packaged links decode Unicode and literal percent anchors exactly once',
     () async {
       final book = HtmlFlowBook(

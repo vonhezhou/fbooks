@@ -1,0 +1,157 @@
+import 'dart:async';
+import 'dart:io';
+
+import 'package:fbooks/application/reader/converted_flow_reading_session.dart';
+import 'package:fbooks/data/reader/local_epub_flow_conversion.dart';
+import 'package:fbooks/data/reader/local_flow_conversion_artifacts.dart';
+import 'package:fbooks/domain/library/library_source.dart';
+import 'package:fbooks/domain/publication/publication.dart';
+import 'package:fbooks/domain/publication/publication_asset.dart';
+import 'package:fbooks/domain/reading/converted_flow_book.dart';
+import 'package:fbooks/domain/reading/flow_conversion_artifact.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+import '../../support/epub_conversion_fixture.dart';
+
+class _OnMissRepository implements FlowConversionArtifactRepository {
+  _OnMissRepository(this.delegate, this.onMiss);
+  final FlowConversionArtifactRepository delegate;
+  final Future<void> Function() onMiss;
+  @override
+  Future<FlowConversionArtifact?> load(FlowConversionKey key) async {
+    final result = await delegate.load(key);
+    if (result == null) await onMiss();
+    return result;
+  }
+
+  @override
+  Future<void> publish(
+    FlowConversionArtifact artifact, {
+    bool Function()? isCancelled,
+  }) => delegate.publish(artifact, isCancelled: isCancelled);
+}
+
+void main() {
+  late Directory directory;
+  late File source;
+  late Directory cache;
+  Publication publication() => Publication(
+    id: 'book',
+    title: 'Original metadata',
+    format: PublicationFormat.epub,
+    source: const LibrarySource(
+      id: 'local',
+      name: 'Local',
+      kind: LibrarySourceKind.local,
+    ),
+    assets: [
+      PublicationAsset(
+        id: 'asset',
+        publicationId: 'book',
+        kind: PublicationAssetKind.localFile,
+        location: source.uri,
+      ),
+    ],
+  );
+  setUp(() async {
+    directory = await Directory.systemTemp.createTemp(
+      'fbooks-conversion-service-',
+    );
+    addTearDown(() => directory.delete(recursive: true));
+    source = File('${directory.path}/original.epub');
+    cache = Directory('${directory.path}/cache');
+    await source.writeAsBytes(epubConversionFixture());
+  });
+
+  test('real isolate conversion persists separately and a new service reuses the exact cache key', () async {
+    final original = await source.readAsBytes();
+    final artifact = await LocalEpubFlowConversion(
+      LocalFlowConversionArtifacts(cache),
+    ).convert(publication());
+    expect(await source.readAsBytes(), original);
+    expect(publication().title, 'Original metadata');
+    expect(publication().assets.single.location, source.uri);
+    final reader = ConvertedFlowReadingSession(artifact.book);
+    expect((await reader.loadChapter(0)).text, contains('First 中文 bold'));
+    final cached = await LocalEpubFlowConversion(
+      LocalFlowConversionArtifacts(
+        cache,
+        write: (_, _) async =>
+            throw const FileSystemException('writes unavailable'),
+      ),
+    ).convert(publication());
+    expect(cached.key.sourceDigest, artifact.key.sourceDigest);
+    expect(
+      cached.book.document.chapters.first.text,
+      artifact.book.document.chapters.first.text,
+    );
+    await source.delete();
+    expect((await reader.loadChapter(0)).text, contains('First 中文 bold'));
+    await expectLater(
+      LocalEpubFlowConversion(LocalFlowConversionArtifacts(cache))
+          .convert(publication()),
+      throwsA(isA<FileSystemException>()),
+    );
+  });
+
+  test('failed input keeps original bytes and retry can publish a corrected source', () async {
+    await source.writeAsString('broken epub');
+    final service = LocalEpubFlowConversion(
+      LocalFlowConversionArtifacts(cache),
+    );
+    await expectLater(
+      service.convert(publication()),
+      throwsA(isA<Exception>()),
+    );
+    expect(await source.readAsString(), 'broken epub');
+    expect(await cache.exists(), isFalse);
+    await source.writeAsBytes(epubConversionFixture());
+    expect(
+      (await service.convert(publication())).book.document.chapters.length,
+      2,
+    );
+  });
+
+  test('cancelling while the isolate works prevents publish and permits a clean retry', () async {
+    var cancelled = false;
+    final repository = LocalFlowConversionArtifacts(cache);
+    final service = LocalEpubFlowConversion(
+      _OnMissRepository(repository, () async {
+        Timer.run(() => cancelled = true);
+      }),
+    );
+    final original = await source.readAsBytes();
+    await expectLater(
+      service.convert(publication(), isCancelled: () => cancelled),
+      throwsA(isA<FlowConversionCancelled>()),
+    );
+    expect(await cache.exists(), isFalse);
+    expect(await source.readAsBytes(), original);
+    expect(
+      (await LocalEpubFlowConversion(repository).convert(publication()))
+          .book
+          .document
+          .chapters
+          .length,
+      2,
+    );
+  });
+
+  test('a source edit during conversion is preserved and cannot publish stale derived content', () async {
+    final changed = epubConversionFixture(
+      first: '<body><p>Edited source</p></body>',
+    );
+    final service = LocalEpubFlowConversion(
+      _OnMissRepository(LocalFlowConversionArtifacts(cache), () async {
+        await source.writeAsBytes(changed);
+      }),
+    );
+    await expectLater(service.convert(publication()), throwsFormatException);
+    expect(await source.readAsBytes(), changed);
+    expect(await cache.exists(), isFalse);
+    final recovered = await LocalEpubFlowConversion(
+      LocalFlowConversionArtifacts(cache),
+    ).convert(publication());
+    expect(recovered.book.document.chapters.first.text, 'Edited source');
+  });
+}
