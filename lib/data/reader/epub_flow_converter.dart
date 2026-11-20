@@ -3,12 +3,16 @@ import 'dart:typed_data';
 import 'package:archive/archive.dart';
 import 'package:epub_pro/epub_pro.dart';
 import 'package:fbooks/application/library/publication_format_inspector.dart';
+import 'package:fbooks/application/reader/flow_formula_codec.dart';
 import 'package:fbooks/data/reader/epub_reading_direction.dart';
+import 'package:fbooks/data/reader/epub_layout_features.dart';
 import 'package:fbooks/data/reader/epub_resource_path.dart';
 import 'package:fbooks/data/reader/epub_style_resolver.dart';
 import 'package:fbooks/data/reader/html_flow_book.dart';
 import 'package:fbooks/data/reader/markup_document.dart';
+import 'package:fbooks/data/reader/mathml_formula.dart';
 import 'package:fbooks/domain/reading/flow_document.dart';
+import 'package:fbooks/domain/reading/flow_layout_feature.dart';
 import 'package:html/dom.dart' as dom;
 import 'package:html/parser.dart' as html;
 import 'package:path/path.dart' as path;
@@ -53,6 +57,32 @@ class EpubFlowConverter {
       };
       final files = <MapEntry<String, String>>[];
       final notices = <String, Set<EpubConversionNotice>>{};
+      final titles = <String, String>{};
+      final headings = <String, List<String>>{};
+      final footnotes = <String, Set<String>>{};
+      final layouts = <String, Set<FlowLayoutFeature>>{};
+      final packageXml = readEpubPackageXml(book);
+      final legacyPrefixes = <String, Set<String>>{};
+      List<EpubChapterRef> pendingLegacy;
+      try {
+        pendingLegacy = book.getChapters().toList();
+      } on Exception {
+        // 旧解析器不支持某些合法嵌套 NCX；缺少兼容追溯会阻止旧数据映射，
+        // 但不能让这个可选结果阻断已能按 spine 解析的新转换路径。
+        pendingLegacy = [];
+      }
+      while (pendingLegacy.isNotEmpty) {
+        final chapter = pendingLegacy.removeLast();
+        final fileName = chapter.epubTextContentFileRef?.fileName;
+        final sourceName = chapter.contentFileName;
+        if (fileName != null && sourceName != null) {
+          (legacyPrefixes[fileName] ??= {}).add(
+            'epub:${normalizeEpubPath(sourceName)}#',
+          );
+        }
+        pendingLegacy.addAll(chapter.subChapters);
+      }
+      final keyPrefixes = <String, String>{};
       final visited = <String>{};
       for (final item in package.spine?.items ?? <EpubSpineItemRef>[]) {
         final reference = manifest[item.idRef];
@@ -63,7 +93,23 @@ class EpubFlowConverter {
         }
         final prepared = _prepareMarkup(await source.readContentAsText());
         notices[name] = Set.unmodifiable(prepared.notices);
+        if (prepared.title case final title? when title.isNotEmpty) {
+          titles[name] = title;
+        }
+        headings[name] = prepared.headingAnchors;
+        footnotes[name] = prepared.footnoteAnchors;
+        if (epubUsesFixedLayout(
+          book,
+          path.posix.join(book.schema?.contentDirectoryPath ?? '', name),
+          packageXml: packageXml,
+        )) {
+          layouts[name] = const {FlowLayoutFeature.fixedLayout};
+        }
         files.add(MapEntry(name, prepared.markup));
+        for (final prefix in legacyPrefixes[source.fileName] ?? <String>{}) {
+          keyPrefixes[prefix] =
+              'epub:${normalizeEpubPath(path.posix.join(book.schema?.contentDirectoryPath ?? '', name))}#';
+        }
       }
       if (files.isEmpty) {
         throw const FormatException('No readable EPUB spine');
@@ -112,6 +158,11 @@ class EpubFlowConverter {
         navigation: relativeNavigation,
         preserveBlockStyles: true,
         listMarkerMode: FlowListMarkerMode.decoration,
+        chapterTitles: Map.unmodifiable(titles),
+        leadingAnchors: Map.unmodifiable(headings),
+        footnoteAnchors: Map.unmodifiable(footnotes),
+        chapterLayoutFeatures: Map.unmodifiable(layouts),
+        chapterKeyPrefixes: Map.unmodifiable(keyPrefixes),
         pageDirection: epubReadingDirection(book),
         chapterKey: (name) =>
             'epub:${normalizeEpubPath(path.posix.join(directory, name))}#',
@@ -270,9 +321,14 @@ class EpubFlowConverter {
     }
   }
 
-  ({String markup, Set<EpubConversionNotice> notices}) _prepareMarkup(
-    String source,
-  ) {
+  ({
+    String markup,
+    Set<EpubConversionNotice> notices,
+    String? title,
+    List<String> headingAnchors,
+    Set<String> footnoteAnchors,
+  })
+  _prepareMarkup(String source) {
     final document = html.parse(source);
     final notices = <EpubConversionNotice>{};
     final pending = <(dom.Node, int)>[(document, 0)];
@@ -312,6 +368,51 @@ class EpubFlowConverter {
         notices.add(EpubConversionNotice.authorStylesReduced);
       }
     }
-    return (markup: document.outerHtml, notices: notices);
+    // 原始输入不能伪造阅读器专用公式标签，沿用旧 EPUB 入口的展开规则。
+    for (final element in document.querySelectorAll(flowFormulaTag)) {
+      element.replaceWith(dom.Text(element.text));
+    }
+    Set<String> names(dom.Element node) => {
+      if (node.id.isNotEmpty) node.id,
+      if (node.localName == 'a' && node.attributes['name']?.isNotEmpty == true)
+        node.attributes['name']!,
+    };
+    final heading = document.querySelector('h1,h2,h3');
+    final headingAnchors = <String>[];
+    String? title;
+    if (heading != null) {
+      final copy = heading.clone(true);
+      final formulas = copy.querySelectorAll('*').where(isMathMlRoot).toList();
+      for (final formula in formulas) {
+        formula.replaceWith(dom.Text(''));
+      }
+      title = copy.text.trim();
+      if (!heading.querySelectorAll('*').any(isMathMlRoot)) {
+        for (final node in [heading, ...heading.querySelectorAll('*')]) {
+          headingAnchors.addAll(names(node));
+        }
+        heading.remove();
+      }
+    }
+    final footnoteAnchors = <String>{};
+    for (final node
+        in document.body?.querySelectorAll('*') ?? <dom.Element>[]) {
+      final types = (node.attributes['epub:type'] ?? '').split(RegExp(r'\s+'));
+      if (types.contains('footnote') ||
+          types.contains('endnote') ||
+          const {
+            'doc-footnote',
+            'doc-endnote',
+          }.contains(node.attributes['role'])) {
+        footnoteAnchors.addAll(names(node));
+      }
+    }
+    return (
+      markup: document.outerHtml,
+      notices: notices,
+      title: title,
+      headingAnchors: List.unmodifiable(headingAnchors),
+      footnoteAnchors: Set.unmodifiable(footnoteAnchors),
+    );
   }
 }

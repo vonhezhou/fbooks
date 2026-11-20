@@ -4,8 +4,12 @@ import 'package:fbooks/data/reader/epub_resource_path.dart';
 import 'package:xml/xml.dart';
 
 /// 按当前 spine 文档解析固定版式声明，保留单项 reflowable 覆盖。
-bool epubUsesFixedLayout(EpubBookRef book, String? contentFileName) {
-  final package = readEpubPackageXml(book);
+bool epubUsesFixedLayout(
+  EpubBookRef book,
+  String? contentFileName, {
+  ({String path, XmlDocument document})? packageXml,
+}) {
+  final package = packageXml ?? readEpubPackageXml(book);
   if (package == null) return false;
   final root = package.document.rootElement;
   final metadata = root.childElements

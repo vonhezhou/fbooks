@@ -9,7 +9,8 @@ class ConvertedFlowReadingSession
     implements
         FlowReadingSession,
         FlowSearchReadingSession,
-        FlowLinkReadingSession {
+        FlowLinkReadingSession,
+        FlowAnchorReadingSession {
   ConvertedFlowReadingSession(this.book);
   final ConvertedFlowBook book;
   var _closed = false;
@@ -52,9 +53,7 @@ class ConvertedFlowReadingSession
       if (positions == null || positions.length != 1) return null;
       offset = positions.single;
     }
-    final note = target.isFootnote
-        ? book.footnotes[target.chapterIndex][anchor]
-        : null;
+    final note = book.footnotes[target.chapterIndex][anchor];
     if (target.isFootnote && note == null) return null;
     final index = FlowTextIndex(document.chapters[target.chapterIndex]);
     if (offset < 0 || offset > index.text.length) return null;
@@ -67,6 +66,15 @@ class ConvertedFlowReadingSession
         textRange: index.range(offset, offset),
       ),
     );
+  }
+
+  @override
+  Future<Map<String, int>> loadUniqueAnchors(int chapterIndex) async {
+    _checkOpen();
+    return Map.unmodifiable({
+      for (final entry in book.anchors[chapterIndex].entries)
+        if (entry.value.length == 1) entry.key: entry.value.single,
+    });
   }
 
   @override

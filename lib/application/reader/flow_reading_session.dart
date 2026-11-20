@@ -30,6 +30,10 @@ abstract interface class FlowLinkReadingSession {
   Future<FlowLinkContent?> loadLinkContent(FlowLinkTarget target);
 }
 
+abstract interface class FlowAnchorReadingSession {
+  Future<Map<String, int>> loadUniqueAnchors(int chapterIndex);
+}
+
 /// 包内同步配音的时间映射和按需音频缓存。
 abstract interface class FlowMediaOverlayReadingSession {
   bool get hasMediaOverlay;

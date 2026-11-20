@@ -147,6 +147,7 @@ class _LazyEpubFlowReadingSession
         FlowReadingSession,
         FlowSearchReadingSession,
         FlowLinkReadingSession,
+        FlowAnchorReadingSession,
         FlowMediaOverlayReadingSession {
   _LazyEpubFlowReadingSession({
     required this.document,
@@ -226,6 +227,12 @@ class _LazyEpubFlowReadingSession
   }
 
   @override
+  Future<Map<String, int>> loadUniqueAnchors(int chapterIndex) {
+    if (_closed) throw StateError('The EPUB reader session is closed');
+    return worker.loadUniqueAnchors(chapterIndex);
+  }
+
+  @override
   Future<bool> isMediaOverlayCurrent() => worker.isMediaOverlayCurrent();
 
   @override
@@ -293,6 +300,11 @@ class _EpubWorkerClient {
     return _request<FlowLinkContent?>(_LoadEpubLinkWorkerRequest(target));
   }
 
+  Future<Map<String, int>> loadUniqueAnchors(int index) {
+    if (_closed) throw StateError('The EPUB worker is closed');
+    return _request<Map<String, int>>(_LoadEpubAnchorsWorkerRequest(index));
+  }
+
   Future<bool> isMediaOverlayCurrent() =>
       _request<bool>(const _CheckOverlayRevisionWorkerRequest());
   Future<MediaOverlayPlan?> loadMediaOverlay() =>
@@ -358,6 +370,11 @@ class _LoadEpubChapterWorkerRequest extends _EpubWorkerRequest {
 class _LoadEpubLinkWorkerRequest extends _EpubWorkerRequest {
   const _LoadEpubLinkWorkerRequest(this.target);
   final FlowLinkTarget target;
+}
+
+class _LoadEpubAnchorsWorkerRequest extends _EpubWorkerRequest {
+  const _LoadEpubAnchorsWorkerRequest(this.index);
+  final int index;
 }
 
 class _CheckOverlayRevisionWorkerRequest extends _EpubWorkerRequest {
@@ -457,6 +474,12 @@ Future<void> _runEpubWorker(SendPort controlPort) async {
           command.responsePort.send(
             _EpubWorkerSuccess(await _readEpubLink(chapters, target)),
           );
+        case _LoadEpubAnchorsWorkerRequest(:final index):
+          if (book == null || index < 0 || index >= chapters.length) {
+            throw const FormatException('EPUB anchor chapter is unavailable');
+          }
+          final anchors = await _readEpubOverlayLinks(chapters[index], index);
+          command.responsePort.send(_EpubWorkerSuccess({for (final entry in anchors.entries) if (entry.key != null) entry.key!: entry.value.locator.textRange!.start}));
         case _CheckOverlayRevisionWorkerRequest():
           if (openedFilePath == null || packageRevision == null) {
             throw StateError('EPUB session is closed');

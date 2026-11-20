@@ -55,6 +55,7 @@ void main() {
       isNull,
     );
     expect(restored.notices, artifact.notices);
+    expect(restored.book.chapterKeyPrefixes, artifact.book.chapterKeyPrefixes);
     expect(restored.unavailableResources, artifact.unavailableResources);
   });
 

@@ -7,6 +7,7 @@ import 'package:fbooks/data/reader/local_svg_image.dart';
 import 'package:fbooks/domain/reading/flow_document.dart';
 import 'package:fbooks/domain/reading/flow_link.dart';
 import 'package:fbooks/domain/reading/flow_reading_direction.dart';
+import 'package:fbooks/domain/reading/flow_layout_feature.dart';
 import 'package:fbooks/domain/reading/converted_flow_book.dart';
 import 'package:fbooks/domain/reading/reading_locator.dart';
 import 'package:html/parser.dart' as html;
@@ -25,6 +26,11 @@ class HtmlFlowBook {
     this.listMarkerMode = FlowListMarkerMode.text,
     this.pageDirection = FlowReadingDirection.automatic,
     this.chapterKey,
+    this.chapterTitles = const {},
+    this.leadingAnchors = const {},
+    this.footnoteAnchors = const {},
+    this.chapterLayoutFeatures = const {},
+    this.chapterKeyPrefixes = const {},
     List<({String title, String reference})> navigation = const [],
   }) : _files = List.unmodifiable(files) {
     if (_files.isEmpty) throw const FormatException('No readable content');
@@ -59,6 +65,11 @@ class HtmlFlowBook {
   final FlowListMarkerMode listMarkerMode;
   final FlowReadingDirection pageDirection;
   final String Function(String path)? chapterKey;
+  final Map<String, String> chapterTitles;
+  final Map<String, List<String>> leadingAnchors;
+  final Map<String, Set<String>> footnoteAnchors;
+  final Map<String, Set<FlowLayoutFeature>> chapterLayoutFeatures;
+  final Map<String, String> chapterKeyPrefixes;
   final _chapterPaths = <String, int>{};
   final _contents = <FlowTableOfContentsEntry>[];
 
@@ -83,6 +94,7 @@ class HtmlFlowBook {
       '$formatKey:${normalizeEpubPath(_files[index].key)}';
 
   String _title(int index) =>
+      chapterTitles[_files[index].key] ??
       _contents
           .where((entry) => entry.chapterIndex == index)
           .firstOrNull
@@ -99,6 +111,11 @@ class HtmlFlowBook {
       return FlowLinkTarget(
         chapterIndex: index,
         anchor: uri.fragment.isEmpty ? null : Uri.decodeComponent(uri.fragment),
+        isFootnote:
+            footnoteAnchors[targetPath]?.contains(
+              Uri.decodeComponent(uri.fragment),
+            ) ==
+            true,
       );
     } on FormatException {
       return null;
@@ -114,7 +131,7 @@ class HtmlFlowBook {
     // 样式可能影响正文空白，搜索与阅读均执行同一 CSS 转换。
     final fonts = await _styles(resources: resources)
         .resolve(document, file.key);
-    final content = parseFlowHtml(
+    var content = parseFlowHtml(
       document.outerHtml,
       includeImages: resources,
       preserveBlockStyles: preserveBlockStyles,
@@ -142,6 +159,18 @@ class HtmlFlowBook {
             }
           : null,
     );
+    final headings = leadingAnchors[file.key];
+    if (headings != null && headings.isNotEmpty) {
+      final anchors = Map<String, List<int>>.from(content.anchors);
+      for (final name in headings) {
+        anchors[name] = List.unmodifiable([0, ...anchors[name] ?? <int>[]]);
+      }
+      content = FlowHtmlContent(
+        blocks: content.blocks,
+        anchors: Map.unmodifiable(anchors),
+        layoutFeatures: content.layoutFeatures,
+      );
+    }
     return (content, fonts);
   }
 
@@ -169,7 +198,10 @@ class HtmlFlowBook {
     sourceKey: _key(index),
     text: content.text,
     blocks: textOnly ? const [] : content.blocks,
-    layoutFeatures: content.layoutFeatures,
+    layoutFeatures: {
+      ...content.layoutFeatures,
+      ...chapterLayoutFeatures[_files[index].key] ?? <FlowLayoutFeature>{},
+    },
     embeddedFonts: fonts,
   );
 
@@ -206,6 +238,8 @@ class HtmlFlowBook {
           (targets[target.chapterIndex] ??= {}).add(target.anchor!);
         }
       }
+      final declared = footnoteAnchors[_files[i].key];
+      if (declared != null) (targets[i] ??= {}).addAll(declared);
     }
     if (targets.values.fold(0, (count, values) => count + values.length) >
         1024) {
@@ -244,6 +278,7 @@ class HtmlFlowBook {
     checkCancelled();
     final index = document(publicationId);
     return ConvertedFlowBook(
+      chapterKeyPrefixes: Map.unmodifiable(chapterKeyPrefixes),
       document: FlowDocument(
         publicationId: publicationId,
         chapters: List.unmodifiable(chapters),
@@ -322,7 +357,11 @@ class HtmlFlowBook {
       ),
     );
     FlowFootnote? footnote;
-    if (target.isFootnote) {
+    if (target.isFootnote ||
+        footnoteAnchors[_files[target.chapterIndex].key]?.contains(
+              target.anchor,
+            ) ==
+            true) {
       final source = _files[target.chapterIndex];
       final document = html.parse(source.value);
       final selected = document.body

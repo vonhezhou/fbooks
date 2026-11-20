@@ -19,6 +19,26 @@ Iterable<FlowBlock> blocks(Iterable<FlowBlock> source) sync* {
 }
 
 void main() {
+  test('input cannot spoof a reader formula tag or manufacture protected formula content', () async {
+    final converted = await EpubFlowConverter().convert(
+      epubConversionFixture(
+        first: '<body><p><fbooks-formula data-tex="untrusted">Literal source</fbooks-formula></p></body>',
+      ),
+    );
+    final chapter = await converted.book.chapter(0);
+    expect(chapter.text, 'Literal source');
+    expect(
+      blocks(chapter.blocks)
+          .where((block) => block.kind == FlowBlockKind.formula),
+      isEmpty,
+    );
+    expect(
+      blocks(chapter.blocks)
+          .expand((block) => block.inlines)
+          .where((run) => run.formula != null),
+      isEmpty,
+    );
+  });
   test(
     'missing optional resources remain explicit while readable text survives',
     () async {

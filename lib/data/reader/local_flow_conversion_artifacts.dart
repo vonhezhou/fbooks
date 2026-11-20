@@ -62,14 +62,20 @@ class LocalFlowConversionArtifacts implements FlowConversionArtifactRepository {
         'footnotes',
         'notices',
         'unavailableResources',
+        'chapterKeyPrefixes',
       });
-      if (decoded['version'] != 1 ||
+      if (decoded['version'] != 2 ||
           jsonEncode(decoded['key']) != jsonEncode(_key(key)) ||
           decoded['documentDigest'] != sha256.convert(bytes).toString()) {
         return null;
       }
       final document = FlowDocumentCodec().decode(bytes);
       final book = ConvertedFlowBook(
+        chapterKeyPrefixes: Map<String, String>.unmodifiable(
+          (decoded['chapterKeyPrefixes'] as Map<String, dynamic>).map(
+            (key, value) => MapEntry(key, value as String),
+          ),
+        ),
         document: document,
         anchors: List.unmodifiable(
           (decoded['anchors'] as List).map(
@@ -241,6 +247,12 @@ class LocalFlowConversionArtifacts implements FlowConversionArtifactRepository {
     _validateKey(artifact.key);
     final book = artifact.book;
     final chapters = book.document.chapters;
+    final chapterKeys = chapters.map((chapter) => chapter.sourceKey).toSet();
+    if (book.chapterKeyPrefixes.entries.any(
+      (entry) => entry.key.isEmpty || !chapterKeys.contains(entry.value),
+    )) {
+      throw const FormatException('Invalid conversion source trace');
+    }
     if (book.document.publicationId != artifact.key.publicationId ||
         book.anchors.length != chapters.length ||
         book.footnotes.length != chapters.length) {
@@ -273,7 +285,8 @@ class LocalFlowConversionArtifacts implements FlowConversionArtifactRepository {
       Uint8List.fromList(
         utf8.encode(
           jsonEncode({
-            'version': 1,
+            'version': 2,
+            'chapterKeyPrefixes': artifact.book.chapterKeyPrefixes,
             'key': _key(artifact.key),
             'documentDigest': digest,
             'anchors': artifact.book.anchors,
