@@ -228,6 +228,13 @@ bool? _declarationValue(
     if (property != null && colon < closing && source[colon] == ':') {
       final name = property.value.toLowerCase();
       final rawValue = source.substring(colon + 1, closing);
+      if (name == 'direction') {
+        final value = splitFlowCssDeclarationPriority(rawValue).value;
+        // 普通解析前已按完整标识符规范化，查询也须避开依赖的转义／trim 恢复。
+        if (parseFlowCssIdentifier(value) != null) {
+          return supportsDeclaration(name, value);
+        }
+      }
       if (name == 'font-weight') {
         final value = splitFlowCssDeclarationPriority(rawValue).value;
         // 原始简单值保留非 CSS 空白，不能由打印时的 trim 变成合法字重。

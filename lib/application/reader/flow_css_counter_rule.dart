@@ -3,6 +3,7 @@ import 'package:csslib/visitor.dart' as css;
 import 'package:fbooks/application/reader/flow_css_identifier.dart';
 import 'package:fbooks/application/reader/flow_css_string.dart';
 import 'package:fbooks/application/reader/flow_css_font_weight_value.dart';
+import 'package:fbooks/application/reader/flow_css_direction_value.dart';
 import 'package:fbooks/application/reader/flow_css_image_value.dart';
 import 'package:fbooks/application/reader/flow_css_selector_source.dart';
 import 'package:fbooks/application/reader/flow_css_length.dart';
@@ -549,21 +550,25 @@ css.StyleSheet parseFlowCssStyleSheet(String source) {
         output.write('fbooks-font:');
         copied = i + 1;
       }
-      if (property == 'font-weight') {
-        final end = valueEnd;
-        if (end != null) {
-          final priority = splitFlowCssDeclarationPriority(
-            source.substring(i + 1, end),
-          );
-          final weight = parseFlowCssFontWeight(priority.value);
+      if ((property == 'font-weight' || property == 'direction') &&
+          valueEnd != null) {
+        final priority = splitFlowCssDeclarationPriority(
+          source.substring(i + 1, valueEnd),
+        );
+        // 方向仅在完整标识符边界规范化；函数与 URL 仍走普通 AST，保留资源契约。
+        if (property == 'font-weight' ||
+            parseFlowCssIdentifier(priority.value) != null) {
+          final value = property == 'font-weight'
+              ? parseFlowCssFontWeight(priority.value)
+              : parseFlowCssDirection(priority.value);
           output.write(source.substring(copied, start));
-          if (weight != null) {
+          if (value != null) {
             output.write(
-              'font-weight:$weight${priority.important ? '!important' : ''}',
+              '$property:$value${priority.important ? '!important' : ''}',
             );
           }
-          copied = end;
-          i = end - 1;
+          copied = valueEnd;
+          i = valueEnd - 1;
           continue;
         }
       }

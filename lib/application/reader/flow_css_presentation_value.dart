@@ -1,3 +1,4 @@
+import 'package:fbooks/application/reader/flow_css_direction_value.dart';
 import 'package:fbooks/application/reader/flow_css_identifier.dart';
 import 'package:fbooks/application/reader/flow_css_image_value.dart';
 import 'package:fbooks/application/reader/flow_list_marker.dart';
@@ -14,17 +15,10 @@ Map<String, String> expandFlowCssPresentationDeclarations(
   String value, {
   String? Function(String)? counterName,
 }) {
-  if (property == 'direction' &&
-      !const {
-        'ltr',
-        'rtl',
-        'initial',
-        'inherit',
-        'unset',
-      }.contains(value.toLowerCase())) {
-    return const {};
+  if (property == 'direction') {
+    final direction = parseFlowCssDirection(value);
+    return direction == null ? const {} : {property: direction};
   }
-  if (property == 'direction') return {property: value.toLowerCase()};
   final keyword = (parseFlowCssIdentifier(value) ?? value.trim()).toLowerCase();
   if (property == 'vertical-align') {
     return const {

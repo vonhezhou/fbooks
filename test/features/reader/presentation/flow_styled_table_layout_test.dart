@@ -179,6 +179,8 @@ void main() {
             addTearDown(tester.view.resetPhysicalSize);
             addTearDown(tester.view.resetDevicePixelRatio);
             final direction = dark ? 'rtl' : 'ltr';
+            final fallbackDirection = direction == 'rtl' ? 'ltr' : 'rtl';
+            final cssDirection = direction == 'rtl' ? r'\72 tl' : r'\6c tr';
             final words = List.filled(32, 'wide').join(' ');
             final headerSpan = merged ? 'rowspan="0"' : '';
             final wideSpan = merged ? 'colspan="2"' : '';
@@ -191,12 +193,12 @@ void main() {
                   '<p>Tail $i. Reading anchors stay stable across table reflow.</p>',
             ).join();
             final source =
-                '<table dir="$direction" style="border-spacing:.5em .25em"><tr>'
+                '<table dir="$fallbackDirection" style="direction:$cssDirection;border-spacing:.5em .25em"><tr>'
                 '<th $headerSpan style="padding:1em 1e0%;border:2px outset #6688aa;background:rgba(48,96,144,.5) url(cell.png) right bottom/contain no-repeat;vertical-align:top">Alpha title</th>'
                 '<td $wideSpan style="height:6em;padding:.5em;border-inline-start:3px inset #884422;text-align:left;vertical-align:bottom">Start $words Omega</td></tr>'
                 '<tr><td style="$rowBackground padding:0;border:1px ridge #6688aa">Three<br>Line<br>Text</td>'
                 '<td style="padding:3px 1em;background-color:rgba(32,128,64,.2);text-align:right">Beta</td></tr></table>'
-                '<p>Selection below.</p><table dir="$direction" style="border-spacing:0"><colgroup style="width:8em"><col style="width:6em"><col></colgroup><tr style="height:4em">'
+                '<p>Selection below.</p><table dir="$fallbackDirection" style="direction:$cssDirection;border-spacing:0"><colgroup style="width:8em"><col style="width:6em"><col></colgroup><tr style="height:4em">'
                 '<td style="width:8em;padding:3px;border:1px solid #6688aa">PickAlpha</td>'
                 '<td style="padding:3px;border:1px solid #6688aa">PickOmega</td></tr></table>$tail';
             late FlowChapter chapter;
