@@ -461,7 +461,7 @@ void main() {
       );
       final body = utf8.encode(
         '<html><head><style>colgroup{width:8em}col{width:6em}tr{height:4em}th {width:6e0em;width:0..5px;height:6e0em;height:0..5px;padding-block:4\\Q;padding-inline:2em 4e0%;border-inline:2px solid #1234;background:rgba(2,4,6,.5) url(images/pic.gif) right bottom/contain no-repeat}</style></head>'
-        '<body><h1>Body</h1><table dir="rtl" style="border-spacing:1em 3pt;border-collapse:collapse;background:#112233 url(images/pic.gif) center/cover"><colgroup style="border-top:1px dotted red"><col span="2" style="border-bottom:3px double blue"></colgroup><tbody style="border-bottom:2px dashed green"><tr style="text-align:right"><th colspan="2" rowspan="0">Alpha</th><td id="beta" dir="ltr" style="padding:0;border:none;text-align:unset">Beta</td><td style="empty-cells:hide;padding:4px;border:2px hidden red"></td></tr></tbody></table></body></html>',
+        '<body><h1>Body</h1><table dir="rtl" style="border-spacing:1em 3pt;border-collapse:collapse;background:#112233 url(images/pic.gif) center/cover"><colgroup style="border-top:1px dotted red"><col span="2" style="border-bottom:3px double blue"></colgroup><tbody style="border-bottom:2px dashed green;vertical-align:bottom"><tr style="text-align:right"><th colspan="2" rowspan="0">Alpha</th><td id="beta" dir="ltr" style="padding:0;border:none;text-align:unset">Beta</td><td style="empty-cells:hide;padding:4px;border:2px hidden red"></td></tr></tbody></table></body></html>',
       );
       archive.addFile(ArchiveFile('OPS/body.xhtml', body.length, body));
       final file = File('${directory.path}/table.epub');
@@ -489,6 +489,7 @@ void main() {
       expect(first.minimumHeight!.unit, FlowLengthUnit.em);
       final second = table.cellStyles.single[1];
       expect(table.rows.single, ['Alpha', 'Beta', '']);
+      expect(table.cellStyles.single.map((cell) => cell.verticalAlignment), everyElement(FlowTableCellVerticalAlignment.bottom));
       expect(table.collapsedBorders, isTrue);
       expect(table.declaredColumns, 2);
       expect(table.columnGroups.single.span, 2);

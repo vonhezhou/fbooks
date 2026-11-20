@@ -245,6 +245,48 @@ void main() {
       );
     },
   );
+  test('table row groups and rows supply the default cell vertical alignment', () {
+    for (final group in ['thead', 'tbody', 'tfoot']) {
+      for (final (value, expected) in [
+        ('top', FlowTableCellVerticalAlignment.top),
+        ('middle', FlowTableCellVerticalAlignment.middle),
+        ('bottom', FlowTableCellVerticalAlignment.bottom),
+        ('baseline', FlowTableCellVerticalAlignment.baseline),
+      ]) {
+        final table = styledTable(
+          '<table><$group style="vertical-align:$value"><tr><th>A</th><td>B</td></tr></$group></table>',
+        );
+        expect(table.cellStyles.single.map((cell) => cell.verticalAlignment), [
+          expected,
+          expected,
+        ], reason: '$group $value');
+      }
+    }
+    final table = styledTable(
+      '<table><tbody style="vertical-align:bottom"><tr style="vertical-align:top"><th>A</th><td>B</td></tr></tbody></table>',
+    );
+    expect(table.cellStyles.single.map((cell) => cell.verticalAlignment), [
+      FlowTableCellVerticalAlignment.top,
+      FlowTableCellVerticalAlignment.top,
+    ]);
+  });
+  test(
+    'table vertical defaults keep group boundaries author overrides and resets',
+    () {
+      final table = styledTable(
+        '<table style="vertical-align:top"><tbody><tr><td>A</td></tr></tbody><tbody style="vertical-align:inherit"><tr><td>B</td></tr><tr style="vertical-align:bottom"><td style="vertical-align:unset">C</td></tr><tr style="vertical-align:initial"><td>D</td></tr><tr valign="BOTTOM"><td>E</td></tr><tr valign="BOTTOM" style="vertical-align:top"><td valign="MIDDLE">F</td></tr><tr style="vertical-align:bottom"><td valign="MIDDLE" style="vertical-align:top">G</td></tr></tbody></table>',
+      );
+      expect(table.cellStyles.map((row) => row.single.verticalAlignment), [
+        FlowTableCellVerticalAlignment.middle,
+        FlowTableCellVerticalAlignment.top,
+        FlowTableCellVerticalAlignment.baseline,
+        FlowTableCellVerticalAlignment.baseline,
+        FlowTableCellVerticalAlignment.bottom,
+        FlowTableCellVerticalAlignment.middle,
+        FlowTableCellVerticalAlignment.top,
+      ]);
+    },
+  );
   test('cell hints override UA and yield to author styles', () {
     final table = styledTable(
       '<table><tr><th align="RIGHT" valign="TOP">A</th><td align="right" valign="top" style="text-align:left;vertical-align:bottom">B</td></tr></table>',

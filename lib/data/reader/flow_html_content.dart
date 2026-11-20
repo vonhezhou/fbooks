@@ -221,8 +221,14 @@ class _FlowHtmlParser {
     userAgentDeclarations: preserveBlockStyles
         ? (element) => switch (element.localName) {
             'caption' => const {'text-align': 'center'},
-            'th' => const {'vertical-align': 'middle'},
-            'td' => const {'vertical-align': 'middle'},
+            // 中置默认属于行组，单元格继承才能保留作者在行／行组上的对齐。
+            'thead' || 'tbody' || 'tfoot' => const {'vertical-align': 'middle'},
+            'tr' => {
+              'vertical-align': element.parent?.localName == 'table'
+                  ? 'middle'
+                  : 'inherit',
+            },
+            'td' || 'th' => const {'vertical-align': 'inherit'},
             _ => const {},
           }
         : null,
