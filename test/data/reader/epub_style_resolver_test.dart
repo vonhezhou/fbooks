@@ -9,6 +9,38 @@ import 'package:flutter_test/flutter_test.dart';
 import '../../support/minimal_font_fixture.dart';
 
 void main() {
+  test('negated attributes retain flags and decoded values during resource cleanup', () async {
+    final document = html.parse(
+      r'''<style>
+      @supports selector(p:not([data-x="\57 ord" i])) and selector(p:not([data-url="\75 rl(probe.png)" s])) {
+        p:not([data-x="\57 ord" i]){font-weight:bold;background-image:url(real.png)}
+        p:not([data-x="\57 ord" s]){font-style:italic}
+      }
+      @supports selector(p:not([data-x=WORD z])) {p{background-image:url(unsupported.png)}}
+    </style><p id="a" data-x="word">Alpha</p><p id="b" data-x="Word">Beta</p><p id="c" data-x="other">Gamma</p>''',
+    );
+    final reads = <String>[];
+    await EpubStyleResolver(
+      readCss: (_) async => null,
+      readResource: (path) async {
+        reads.add(path);
+        return (bytes: Uint8List.fromList([1]), mimeType: 'image/png');
+      },
+    ).resolve(document, 'OPS/body.xhtml');
+    expect(reads, ['OPS/real.png']);
+    final styles = resolveFlowCss(
+      document,
+      properties: {'font-weight', 'font-style'},
+    );
+    expect(styles[document.getElementById('a')], {'font-style': 'italic'});
+    expect(styles[document.getElementById('b')], isNull);
+    expect(styles[document.getElementById('c')], {
+      'font-weight': 'bold',
+      'font-style': 'italic',
+    });
+    expect(document.body!.text, 'AlphaBetaGamma');
+  });
+
   test(
     'escaped attribute strings survive resource cleanup without becoming URLs',
     () async {

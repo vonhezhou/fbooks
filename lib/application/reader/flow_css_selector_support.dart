@@ -77,10 +77,6 @@ bool flowCssNegationSupported(css.SimpleSelector part, css.Selector selector) {
       !flowCssStructuralPseudo(arg, selector: selector)) {
     return false;
   }
-  if (arg is css.AttributeSelector &&
-      flowCssAttributeSelectorCase(selector, arg) != null) {
-    return false;
-  }
   if (!_partAllowed(arg, selector)) {
     return false;
   }
@@ -278,6 +274,8 @@ String? flowCssSelectorText(css.Selector selector) {
             ? ':${simple.name.toLowerCase()}'
             : simple is css.AttributeSelector
             ? flowCssAttributeSelectorText(selector, simple)!
+            : simple is css.NegationSelector
+            ? source.substring(start, end)
             : part.text);
     result.write('$combinator$text');
     compoundStarted = true;

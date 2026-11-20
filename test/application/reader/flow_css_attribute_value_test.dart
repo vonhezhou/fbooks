@@ -44,31 +44,43 @@ void main() {
       'ab',
     ),
   ]) {
-    test('quoted attribute value preserves one CSS decode: $attribute', () {
-      final selector = 'p$attribute';
-      expect(flowCssSupportsSelector(selector), isTrue, reason: selector);
-      final source =
-          '@supports selector($selector) {$selector{font-weight:bold}}';
-      final sheet = parseFlowCssStyleSheet(source);
-      final printer = FlowCssPrinter();
-      sheet.visit(printer);
-      final clone = FlowCssPrinter();
-      sheet.clone().visit(clone);
-      for (final css in [source, printer.toString(), clone.toString()]) {
-        final document = html.parse(
-          '<style>$css</style><p id="a">Alpha</p><p id="b">Beta</p>',
-        );
-        document.getElementById('a')!.attributes['data-x'] = value;
-        document.getElementById('b')!.attributes['data-x'] = 'other';
-        final styles = resolveFlowCss(document, properties: {'font-weight'});
-        expect(
-          styles[document.getElementById('a')]?['font-weight'],
-          'bold',
-          reason: css,
-        );
-        expect(styles[document.getElementById('b')], isNull, reason: css);
-      }
-    });
+    for (final negated in [false, true]) {
+      test(
+        'quoted attribute value preserves one CSS decode, negated=$negated: $attribute',
+        () {
+          final selector = negated ? 'p:not($attribute)' : 'p$attribute';
+          expect(flowCssSupportsSelector(selector), isTrue, reason: selector);
+          final source =
+              '@supports selector($selector) {$selector{font-weight:bold}}';
+          final sheet = parseFlowCssStyleSheet(source);
+          final printer = FlowCssPrinter();
+          sheet.visit(printer);
+          final clone = FlowCssPrinter();
+          sheet.clone().visit(clone);
+          for (final css in [source, printer.toString(), clone.toString()]) {
+            final document = html.parse(
+              '<style>$css</style><p id="a">Alpha</p><p id="b">Beta</p>',
+            );
+            document.getElementById('a')!.attributes['data-x'] = value;
+            document.getElementById('b')!.attributes['data-x'] = 'other';
+            final styles = resolveFlowCss(
+              document,
+              properties: {'font-weight'},
+            );
+            expect(
+              styles[document.getElementById('a')]?['font-weight'],
+              negated ? null : 'bold',
+              reason: css,
+            );
+            expect(
+              styles[document.getElementById('b')]?['font-weight'],
+              negated ? 'bold' : null,
+              reason: css,
+            );
+          }
+        },
+      );
+    }
   }
 
   test(
@@ -88,7 +100,6 @@ void main() {
       r'p[data-x=\57 ord]',
       r'p[data-\78="word"]',
       r'p[data-x="word" \69]',
-      r'p:not([data-x="\57 ord"])',
       'p[data-x/**/="word"]',
       'p[data-x="raw\nnewline"]',
       'p[data-x="raw\r\nnewline"]',

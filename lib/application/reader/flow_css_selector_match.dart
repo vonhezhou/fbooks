@@ -122,23 +122,24 @@ List<dom.Element> flowCssQuerySelectorAll(
   final attributeCases = <css.SimpleSelector, FlowCssAttributeCase>{};
   final attributeOperands = <css.SimpleSelector, String>{};
   for (final sequence in sequences) {
-    if (sequence.simpleSelector is css.NegationSelector &&
-        !flowCssNegationSupported(sequence.simpleSelector, selector)) {
+    final atom = sequence.simpleSelector;
+    if (atom is css.NegationSelector &&
+        !flowCssNegationSupported(atom, selector)) {
       return const [];
     }
-    final token = flowCssAttributeSelectorValue(
-      selector,
-      sequence.simpleSelector,
-    );
+    final attribute = atom is css.NegationSelector ? atom.negationArg! : atom;
+    final token = flowCssAttributeSelectorValue(selector, attribute);
     final mode = token?.flag == 'i'
         ? FlowCssAttributeCase.insensitive
         : token?.flag == 's'
         ? FlowCssAttributeCase.sensitive
         : null;
     if (token?.quoted == true) {
-      attributeOperands[sequence.simpleSelector] = token!.value!;
+      attributeOperands[attribute] = token!.value!;
     }
-    if (mode != null) attributeCases[sequence.simpleSelector] = mode;
+    if (mode != null) {
+      attributeCases[attribute] = mode;
+    }
     final nth = parseFlowCssNthSelector(selector, sequence.simpleSelector);
     if (nth != null) nths[sequence.simpleSelector] = nth;
     if (compounds.isEmpty || !sequence.isCombinatorNone) compounds.add([]);

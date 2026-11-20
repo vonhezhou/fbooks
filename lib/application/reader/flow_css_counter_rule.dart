@@ -227,7 +227,7 @@ css.StyleSheet parseFlowCssStyleSheet(String source) {
       statementStarts[depth] = i + 1;
       valueBlocks.remove(depth);
       repairing = false;
-    } else if (char == '[' && ruleLists.contains(depth) && parentheses == 0) {
+    } else if (char == '[' && ruleLists.contains(depth)) {
       final protected = protectFlowCssAttribute(
         source,
         i,

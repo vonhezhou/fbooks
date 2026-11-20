@@ -200,7 +200,7 @@ css.SelectorGroup? parseFlowCssSelectorGroup(
       }
     } else if (char == r'\') {
       i++;
-    } else if (char == '[' && parentheses == 0) {
+    } else if (char == '[') {
       final protected = protectFlowCssAttribute(
         source,
         i,
