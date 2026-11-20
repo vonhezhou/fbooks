@@ -1,4 +1,5 @@
 import 'package:fbooks/application/reader/flow_collapsed_table_layout.dart';
+import 'package:fbooks/application/reader/flow_table_caption_group.dart';
 import 'package:fbooks/domain/reading/flow_document.dart';
 import 'package:fbooks/domain/reading/text_reading_preferences.dart';
 
@@ -11,12 +12,14 @@ FlowCollapsedTableLayout? collapsedFlowTableBox(
       block.boxKind != FlowBlockKind.table) {
     return null;
   }
-  final tables = block.children.where(
-    (child) => child.kind == FlowBlockKind.table,
-  );
+  final tables = block.children.expand((child) {
+    if (child.table case final table?) return [table];
+    final group = flowTableCaptionGroup(child);
+    return group == null ? const <FlowTable>[] : [group.table];
+  });
   if (tables.length != 1) return null;
   return buildFlowCollapsedTableLayout(
-    tables.single.table!,
+    tables.single,
     fontSize: preferences.fontSize,
     rootRightToLeft: preferences.rightToLeft,
   );

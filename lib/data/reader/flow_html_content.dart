@@ -868,6 +868,7 @@ class _FlowHtmlParser {
       };
 
   void _table(dom.Element table, Map<String, String> properties) {
+    final blockStart = _blocks.length;
     final rows = <List<String>>[];
     final cellInlines = <List<List<FlowInline>>>[];
     final cellStyles = <List<FlowTableCellStyle>>[];
@@ -1068,6 +1069,13 @@ class _FlowHtmlParser {
           ),
         ),
       );
+    }
+    if (preserveBlockStyles &&
+        rows.isNotEmpty &&
+        _blocks.length > blockStart + 1) {
+      final children = List<FlowBlock>.unmodifiable(_blocks.sublist(blockStart));
+      _blocks.removeRange(blockStart, _blocks.length);
+      _blocks.add(FlowBlock.group(children, boxKind: FlowBlockKind.table));
     }
     _blocks.addAll(images);
   }

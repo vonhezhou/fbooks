@@ -7,6 +7,8 @@ import 'package:fbooks/domain/reading/reading_locator.dart';
 import 'package:fbooks/domain/reading/text_reading_preferences.dart';
 import 'package:fbooks/features/reader/presentation/flow_content_viewport.dart';
 import 'package:fbooks/features/reader/presentation/flow_reader_page.dart';
+import 'package:fbooks/features/reader/presentation/flow_table_caption_layout.dart';
+import 'package:fbooks/features/reader/presentation/flow_table_layout.dart';
 import 'package:fbooks/l10n/app_localizations.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
@@ -31,6 +33,7 @@ void main() {
               '<table><caption dir="rtl" style="text-align:start">Right אבג 12.</caption><col style="width:300px"><tr><th>First cell</th></tr></table>'
               '<table dir="rtl" style="text-align:right"><caption dir="ltr">Center Alpha Omega.</caption><col style="width:300px"><tr><th>Second cell</th></tr></table>'
               '<table><caption dir="rtl" style="text-align:end">Left אבג 34.</caption><tr><td>Third cell</td></tr></table>'
+              '<table dir="${dark ? 'rtl' : 'ltr'}"><caption dir="ltr">${'UnbreakableCaption' * 16}</caption><col style="width:100px"><tr><td>Fourth cell</td></tr></table>'
               '${List.generate(60, (i) => '<p>Tail $i. ${'Caption positions stay stable across layout changes. ' * 3}</p>').join()}';
           final parsed = parseFlowHtml(source, preserveBlockStyles: true);
           final chapter = FlowChapter(
@@ -85,14 +88,14 @@ void main() {
           RenderParagraph paragraph(String text) => tester
               .renderObjectList<RenderParagraph>(find.byType(RichText))
               .firstWhere((p) => p.text.toPlainText().contains(text));
-          Rect bounds(RenderParagraph p) => p
-              .getBoxesForSelection(
-                TextSelection(
-                  baseOffset: 0,
-                  extentOffset: p.text.toPlainText().length,
+          Rect bounds(RenderParagraph p) => RegExp(r'\S+')
+              .allMatches(p.text.toPlainText())
+              .expand(
+                (word) => p.getBoxesForSelection(
+                  TextSelection(baseOffset: word.start, extentOffset: word.end),
                 ),
               )
-              .map((b) => b.toRect())
+              .map((box) => box.toRect())
               .reduce((a, b) => a.expandToInclude(b));
           Offset point(String word, bool end) {
             final p = paragraph('Center');
@@ -112,6 +115,51 @@ void main() {
           }
 
           await pump(18);
+          final tables = tester
+              .renderObjectList<RenderFlowTableLayout>(
+                find.byType(FlowTableLayout),
+              )
+              .toList();
+          for (final (i, text) in ['Right', 'Center', 'Left'].indexed) {
+            final p = paragraph(text);
+            expect(p.size.width, closeTo(tables[i].size.width, .01));
+            expect(
+              p.localToGlobal(Offset.zero).dx,
+              closeTo(tables[i].localToGlobal(Offset.zero).dx, .01),
+            );
+          }
+          for (final render
+              in tester.renderObjectList<RenderFlowTableCaptionLayout>(
+                find.byType(FlowTableCaptionLayout),
+              )) {
+            expect(render.getDryLayout(render.constraints), render.size);
+          }
+
+          final longTitle = paragraph('UnbreakableCaption');
+          expect(longTitle.size.width, closeTo(tables.last.size.width, .01));
+          final richTitle = find.byWidgetPredicate(
+            (widget) =>
+                widget is RichText &&
+                widget.text.toPlainText().startsWith('UnbreakableCaption'),
+          );
+          final horizontal = tester
+              .element(richTitle)
+              .findAncestorStateOfType<ScrollableState>()!;
+          expect(horizontal.position.axis, Axis.horizontal);
+          expect(horizontal.position.maxScrollExtent, greaterThan(0));
+          final titleBefore = longTitle.localToGlobal(Offset.zero).dx;
+          final gridBefore = tables.last.localToGlobal(Offset.zero).dx;
+          horizontal.position.jumpTo(horizontal.position.maxScrollExtent);
+          await tester.pump();
+          expect(
+            longTitle.localToGlobal(Offset.zero).dx - titleBefore,
+            closeTo(
+              tables.last.localToGlobal(Offset.zero).dx - gridBefore,
+              .01,
+            ),
+          );
+          horizontal.position.jumpTo(0);
+          await tester.pump();
           expect(paragraph('Right').textDirection, TextDirection.rtl);
           for (final text in ['First cell', 'Second cell']) {
             expect(
@@ -141,7 +189,7 @@ void main() {
           await captureSourcePreview(
             tester,
             const Key('caption-preview'),
-            '/tmp/fbooks-table-alignment-wide-${width.toInt()}-$dark.png',
+            '/tmp/fbooks-table-caption-width-${width.toInt()}-$dark.png',
           );
           await tester.sendKeyDownEvent(LogicalKeyboardKey.altLeft);
           final gesture = await tester.startGesture(

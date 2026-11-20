@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:fbooks/application/reader/flow_margin_collapse.dart';
+import 'package:fbooks/application/reader/flow_table_caption_group.dart';
 import 'package:fbooks/domain/reading/flow_box_decoration.dart';
 import 'package:fbooks/features/reader/presentation/flow_collapsed_table_box.dart';
 import 'package:fbooks/features/reader/presentation/flow_pattern_border.dart';
@@ -52,7 +53,8 @@ class FlowBlockMarginView extends StatelessWidget {
         bool removeQuoteIndent = false,
         EdgeInsets? listGutter,
       }) {
-        if (block.kind != FlowBlockKind.group) {
+        if (block.kind != FlowBlockKind.group ||
+            flowTableCaptionGroup(block) != null) {
           final removeSpacing =
               spacingOwner != null &&
               spacingOwner == (block.boxKind ?? block.kind);
@@ -185,7 +187,9 @@ class FlowBlockMarginView extends StatelessWidget {
       Widget buildBox(FlowMarginPlan<_Box> plan) {
         final box = plan.value;
         final block = box.block;
-        if (block != null && block.kind != FlowBlockKind.group) {
+        if (block != null &&
+            (block.kind != FlowBlockKind.group ||
+                flowTableCaptionGroup(block) != null)) {
           return buildLeaf(
             block,
             box.width,

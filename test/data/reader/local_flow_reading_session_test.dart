@@ -6,6 +6,7 @@ import 'package:fbooks/domain/reading/flow_box_insets.dart';
 import 'package:fbooks/domain/reading/flow_box_decoration.dart';
 import 'package:fbooks/application/reader/flow_reading_session.dart';
 import 'package:fbooks/application/reader/flow_table_grid.dart';
+import 'package:fbooks/application/reader/flow_table_caption_group.dart';
 
 import 'dart:convert';
 import 'dart:io';
@@ -42,8 +43,8 @@ void main() {
     expect(chapter.text, searchable.text);
     expect(projection.text, old.text);
     expect(projection.anchors, old.anchors);
-    expect(projection.blocks.first.alignment, FlowBlockAlignment.end);
-    expect(projection.blocks.first.rightToLeft, isTrue);
+    expect(flowTableCaptionGroup(projection.blocks.first)!.captions.first.alignment, FlowBlockAlignment.end);
+    expect(flowTableCaptionGroup(projection.blocks.first)!.captions.first.rightToLeft, isTrue);
     final before = FlowTextIndex(FlowChapter(index: 0, title: chapter.title, sourceKey: chapter.sourceKey, text: old.text, blocks: old.blocks));
     expect(FlowTextIndex(chapter).validate(before.range(0, 7)), TextRangeStatus.resolved);
   });

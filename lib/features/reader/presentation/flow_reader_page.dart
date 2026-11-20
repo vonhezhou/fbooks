@@ -11,6 +11,8 @@ import 'package:fbooks/features/reader/presentation/flow_text_decoration.dart';
 import 'package:fbooks/features/reader/presentation/flow_paragraph_selection.dart';
 import 'package:fbooks/features/reader/presentation/flow_table_layout.dart';
 import 'package:fbooks/application/reader/flow_table_grid.dart';
+import 'package:fbooks/application/reader/flow_table_caption_group.dart';
+import 'package:fbooks/features/reader/presentation/flow_table_caption_layout.dart';
 import 'package:fbooks/application/reader/flow_collapsed_table_layout.dart';
 import 'package:fbooks/application/reader/flow_collapsed_border_metrics.dart';
 import 'package:fbooks/features/reader/presentation/flow_collapsed_table_box.dart';
@@ -2178,6 +2180,36 @@ List<Widget> _flowBlockWidgetsWithoutMargins(
       FlowBlockKind.divider => const Divider(),
       FlowBlockKind.group => LayoutBuilder(
         builder: (context, constraints) {
+          final group = flowTableCaptionGroup(block);
+          if (group != null) {
+            final rtl = group.table.rightToLeft ?? preferences.rightToLeft;
+            return Directionality(
+              textDirection: rtl ? TextDirection.rtl : TextDirection.ltr,
+              child: SingleChildScrollView(
+                scrollDirection: Axis.horizontal,
+                child: FlowTableCaptionLayout(
+                  availableWidth: constraints.hasBoundedWidth
+                      ? constraints.maxWidth
+                      : maxImageWidth,
+                  captions: _flowBlockWidgetsWithoutMargins(
+                    context,
+                    group.captions,
+                    preferences,
+                    linkRecognizerFor,
+                    maxImageWidth: maxImageWidth,
+                    maxImageHeight: maxImageHeight,
+                    useDefaultSpacing: false,
+                  ),
+                  table: _InlineEpubTable(
+                    table: group.table,
+                    preferences: preferences,
+                    linkRecognizerFor: linkRecognizerFor,
+                    scrollable: false,
+                  ),
+                ),
+              ),
+            );
+          }
           final collapsed = collapsedFlowTableBox(block, preferences);
           final box = collapsed == null
               ? block.padding?.resolve(preferences.rightToLeft)
@@ -2639,11 +2671,13 @@ class _InlineEpubTable extends StatelessWidget {
     required this.table,
     required this.preferences,
     required this.linkRecognizerFor,
+    this.scrollable = true,
   });
 
   final FlowTable table;
   final TextReadingPreferences preferences;
   final _FlowLinkRecognizer linkRecognizerFor;
+  final bool scrollable;
 
   Widget _styledCell(
     BuildContext context,
@@ -2806,10 +2840,12 @@ class _InlineEpubTable extends StatelessWidget {
       }
       return Directionality(
         textDirection: direction,
-        child: SingleChildScrollView(
-          scrollDirection: Axis.horizontal,
-          child: content,
-        ),
+        child: !scrollable
+            ? content
+            : SingleChildScrollView(
+                scrollDirection: Axis.horizontal,
+                child: content,
+              ),
       );
     }
     return Padding(

@@ -48,7 +48,7 @@ void main() {
       <tfoot><tr><td colspan="0">Footer</td></tr></tfoot></table>''';
     final full = parseFlowHtml(source, preserveBlockStyles: true);
     final legacy = parseFlowHtml(source);
-    final table = full.blocks.singleWhere((b) => b.table != null).table!;
+    final table = full.blocks.single.children.singleWhere((b) => b.table != null).table!;
     final old = legacy.blocks.singleWhere((b) => b.table != null).table!;
     expect(table.rows, old.rows);
     expect(table.cellInlines.map((row) => row.length), [1, 2, 1, 1, 1]);

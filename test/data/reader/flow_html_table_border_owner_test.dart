@@ -7,8 +7,13 @@ import 'package:fbooks/domain/reading/flow_box_decoration.dart';
 import 'package:fbooks/domain/reading/flow_document.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-FlowTable table(FlowHtmlContent content) =>
-    content.blocks.singleWhere((b) => b.table != null).table!;
+Iterable<FlowTable> tables(List<FlowBlock> blocks) sync* {
+  for (final block in blocks) {
+    if (block.table case final value?) yield value;
+    yield* tables(block.children);
+  }
+}
+FlowTable table(FlowHtmlContent content) => tables(content.blocks).single;
 
 void main() {
   test('table backgrounds stay on the actual table and its wrapper keeps table identity', () {
@@ -21,7 +26,7 @@ void main() {
     expect(outer.boxKind, isNull);
     final wrapper = outer.children.single;
     expect(wrapper.boxKind, FlowBlockKind.table);
-    final value = wrapper.children.singleWhere((b) => b.table != null).table!;
+    final value = tables(wrapper.children).single;
     expect(value.background, isNotNull);
     expect(value.background!.bytes, [1, 2, 3]);
     expect(value.decoration!.leftToRight.backgroundColor!.argb, 0xff112233);
