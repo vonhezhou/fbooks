@@ -254,7 +254,8 @@ String _recoverFlowCssRules(String source) {
       final directive = _directiveName(source, start, index);
       if (discardedStart == null &&
           directive != null &&
-          !_statementRules.contains(directive)) {
+          (!_statementRules.contains(directive) ||
+              hasRaw && _hasRawNonPrintable(source, start, index))) {
         output.write(source.substring(copied, start));
         copied = index + 1;
       }

@@ -10,6 +10,33 @@ import 'package:flutter_test/flutter_test.dart';
 import '../../support/minimal_font_fixture.dart';
 
 void main() {
+  test('damaged statement heads do not read imports and valid commented imports retain order', () async {
+    final document = html.parse('''<style>
+      @import /* comment\u000b */"real.css";
+      @import "bad.css" screen\u000bbad;
+      @namespace x\u000bbad url("urn:book");
+      @charset UTF\u000b8;
+      p{font-style:italic}
+    </style><p>Text</p>''');
+    final reads = <String>[];
+    await EpubStyleResolver(
+      readCss: (path) async {
+        reads.add(path);
+        return 'p{font-weight:bold}';
+      },
+      readResource: (_) async => null,
+    ).resolve(document, 'OPS/body.xhtml');
+    expect(reads, ['OPS/real.css']);
+    expect(
+      resolveFlowCss(
+        document,
+        properties: {'font-weight', 'font-style'},
+      )[document.querySelector('p')],
+      {'font-weight': 'bold', 'font-style': 'italic'},
+    );
+    expect(document.body!.text, 'Text');
+  });
+
   test(
     'damaged and empty media heads keep resource gates and following styles',
     () async {

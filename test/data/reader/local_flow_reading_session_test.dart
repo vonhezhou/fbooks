@@ -51,6 +51,7 @@ void main() {
       @supports not (display:grid) {@counter-style Named{system:cyclic;symbols:"unknown";}}'''
           : '';
       final controlledCss = utf8.encode('''
+        @import "bad.css" screen\u000bbad;
         @counter-style Named {system:cyclic;symbols:"base";suffix:")";}
         $conditional''');
       archive.addFile(
