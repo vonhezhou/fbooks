@@ -7,6 +7,7 @@ import 'package:crypto/crypto.dart';
 import 'package:fbooks/application/reader/flow_css.dart';
 import 'package:fbooks/application/reader/flow_css_counter_rule.dart';
 import 'package:fbooks/application/reader/flow_css_font_family_value.dart';
+import 'package:fbooks/application/reader/flow_css_font_source_value.dart';
 import 'package:fbooks/application/reader/flow_css_media.dart';
 import 'package:csslib/visitor.dart';
 import 'package:fbooks/data/fonts/font_validation.dart';
@@ -178,21 +179,21 @@ class EpubStyleResolver {
   Future<void> _readFontFace(FontFaceDirective node, String origin) async {
     final collector = _DeclarationCollector();
     node.visit(collector);
-    final declarations = {
-      for (final declaration in collector.declarations)
-        declaration.property.toLowerCase(): declaration,
-    };
     String? family;
+    List<String>? sources;
     for (final declaration in collector.declarations) {
-      if (declaration.property.toLowerCase() != 'font-family') continue;
-      final candidate = _familyName(_print(declaration.expression));
-      if (candidate != null) family = candidate;
+      switch (declaration.property.toLowerCase()) {
+        case 'font-family':
+          final candidate = _familyName(_print(declaration.expression));
+          if (candidate != null) family = candidate;
+        case 'src':
+          final candidate = parseFlowCssFontSources(declaration.expression);
+          if (candidate != null) sources = candidate;
+      }
     }
-    if (family == null) return;
-    final urls = _UrlCollector();
-    declarations['src']?.expression?.visit(urls);
-    for (final url in urls.urls) {
-      final target = resolvePath(origin, url.text);
+    if (family == null || sources == null) return;
+    for (final source in sources) {
+      final target = resolvePath(origin, source);
       if (target == null) continue;
       final resource = await _optional(() => readResource(target));
       if (resource == null) continue;

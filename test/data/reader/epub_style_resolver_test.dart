@@ -13,6 +13,47 @@ import 'package:flutter_test/flutter_test.dart';
 import '../../support/minimal_font_fixture.dart';
 
 void main() {
+  test('font sources ignore nested URLs and preserve valid predecessors and local overrides', () async {
+    for (final (value, expected) in [
+      ('url(bad.ttf)!garbage', ['OPS/old.ttf']),
+      ('url(bad.ttf) junk', ['OPS/old.ttf']),
+      ('url(bad.ttf) format(unknown)', ['OPS/old.ttf']),
+      ('url(bad.ttf) tech(unknown)', ['OPS/old.ttf']),
+      ('unknown(url(bad.ttf)),url(good.ttf)', ['OPS/good.ttf']),
+      ('local("Other")', <String>[]),
+    ]) {
+      final document = html.parse('<style>@font-face{font-family:Book;src:url(old.ttf);src:$value}p{font-family:Book}</style><p>Text</p>');
+      final reads = <String>[];
+      final fonts = await EpubStyleResolver(
+        readCss: (_) async => null,
+        readResource: (path) async {
+          reads.add(path);
+          return (bytes: containerFont(), mimeType: 'font/ttf');
+        },
+      ).resolve(document, 'OPS/body.xhtml');
+      expect(reads, expected, reason: value);
+      expect(fonts, hasLength(expected.isEmpty ? 0 : 1));
+      expect(document.body!.text, 'Text');
+    }
+  });
+
+  test('font source failures continue to the next valid top level candidate', () async {
+    final document = html.parse('<style>@font-face{font-family:Book;src:unknown(url(hidden.ttf)),url(missing.ttf),url(corrupt.ttf),url(good.ttf) format("truetype")}p{font-family:Book}</style><p>Text</p>');
+    final reads = <String>[];
+    final fonts = await EpubStyleResolver(
+      readCss: (_) async => null,
+      readResource: (path) async {
+        reads.add(path);
+        if (path.endsWith('missing.ttf')) throw StateError('unavailable');
+        if (path.endsWith('corrupt.ttf')) return (bytes: Uint8List.fromList([1]), mimeType: 'font/ttf');
+        return (bytes: containerFont(), mimeType: 'font/ttf');
+      },
+    ).resolve(document, 'OPS/body.xhtml');
+    expect(reads, ['OPS/missing.ttf', 'OPS/corrupt.ttf', 'OPS/good.ttf']);
+    expect(fonts, hasLength(1));
+    expect(resolveFlowCssFontFamilies(document)[document.querySelector('p')], [fonts.single.family]);
+    expect(document.body!.text, 'Text');
+  });
 
   test('invalid font family descriptors do not read resources or replace valid predecessors', () async {
     for (final value in ['Book,serif', 'inherit', 'serif', 'system-ui', 'ui-serif', 'math', 'Book!garbage', '"Book" Face']) {

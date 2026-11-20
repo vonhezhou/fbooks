@@ -41,7 +41,7 @@ Uint8List epubStyleFixture(Uint8List font, {Uint8List? boldItalic}) {
     ..addFile(
       text('OPS/styles/main.css', '''@import "nested/base.css";
       @import "missing.css";
-      @font-face {font-family:"\\50 ackaged Body";font-family:Bad,serif;src:url("../fonts/book.ttf");src:url("../fonts/invalid.ttf")!\\69 mportant}
+      @font-face {font-family:"\\50 ackaged Body";font-family:Bad,serif;src:url("../fonts/book.ttf");src:url("../fonts/invalid.ttf")!\\69 mportant;src:unknown(url("../fonts/hidden.ttf"))}
       ${boldItalic == null ? '' : '@font-face {font-family:"Packaged Body";font-weight:bold;font-style:italic;src:url("../fonts/bold-italic.ttf")}'}
       p {font-family:"Packaged Body",serif;font-style:italic}
       .missing{background-image:url("../images/missing.gif")}
