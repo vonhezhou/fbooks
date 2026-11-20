@@ -1,3 +1,4 @@
+import 'package:fbooks/application/reader/flow_link_resolver.dart';
 import 'package:fbooks/data/reader/flow_html_content.dart';
 import 'package:fbooks/domain/reading/flow_document.dart';
 import 'package:fbooks/domain/reading/flow_background_image.dart';
@@ -25,6 +26,72 @@ import 'package:fbooks/domain/publication/publication_asset.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+  test('EPUB link styles retain search revisions target ranges and private history', () async {
+    final directory = await Directory.systemTemp.createTemp('fbooks-link-css-');
+    addTearDown(() => directory.delete(recursive: true));
+    final chapters = <FlowChapter>[];
+    final links = <FlowLinkContent?>[];
+    for (final active in [false, true]) {
+      final archive = ZipDecoder().decodeBytes(
+        epubStyleFixture(containerFont()),
+      );
+      final source =
+          '<html><head><style>${active ? "@supports selector(:any-link) and selector(:link) and selector(:visited){a:link{font-weight:700}a:visited{font-weight:900}a:not(:any-link){font-weight:900}}" : ""}</style></head><body><p id="target">Before <a href="#target">Link</a> after.</p></body></html>';
+      archive.addFile(_textArchiveFile('OPS/body.xhtml', source));
+      final file = File('${directory.path}/link-$active.epub');
+      await file.writeAsBytes(ZipEncoder().encode(archive));
+      final session = await LocalFlowReadingSessionFactory().open(
+        _publication(
+          id: 'link-$active',
+          file: file,
+          format: PublicationFormat.epub,
+        ),
+      );
+      addTearDown(session.close);
+      final search = await (session as FlowSearchReadingSession)
+          .loadSearchChapter(0);
+      final chapter = await session.loadChapter(0);
+      chapters.add(chapter);
+      expect(chapter.text, search.text);
+      final projection = parseFlowHtml(
+        chapter.transitionalHtml!,
+        preserveBlockStyles: true,
+        resolveLink: decodeFlowLink,
+      );
+      final run = projection.blocks.single.inlines.singleWhere(
+        (run) => run.text == 'Link',
+      );
+      expect(run.fontWeight, active ? 700 : 400);
+      expect(run.linkTarget, isNotNull);
+      expect(run.linkTarget!.chapterIndex, 0);
+      expect(run.linkTarget!.anchor, 'target');
+      expect(projection.anchors['target'], [0]);
+      links.add(
+        await (session as FlowLinkReadingSession).loadLinkContent(
+          const FlowLinkTarget(chapterIndex: 0, anchor: 'target'),
+        ),
+      );
+    }
+    final before = FlowTextIndex(chapters.first);
+    final after = FlowTextIndex(chapters.last);
+    expect(after.revision, before.revision);
+    final start = before.text.indexOf('Link');
+    final oldRange = before.range(start, start + 4);
+    expect(after.textFor(oldRange), 'Link');
+    expect(after.validate(oldRange), TextRangeStatus.resolved);
+    expect(
+      links.last!.locator.textRange!.start,
+      links.first!.locator.textRange!.start,
+    );
+    expect(
+      links.last!.locator.textRange!.end,
+      links.first!.locator.textRange!.end,
+    );
+    expect(
+      links.last!.locator.textRange!.revision,
+      links.first!.locator.textRange!.revision,
+    );
+  });
   test('EPUB worker keeps caption alignment direction and old canonical coordinates', () async {
     final directory = await Directory.systemTemp.createTemp('fbooks-caption-');
     addTearDown(() => directory.delete(recursive: true));

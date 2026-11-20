@@ -26,6 +26,9 @@ bool flowCssStructuralPseudo(
       : flowCssIdentifierSelector(selector, part)?.value;
   return name != null &&
       const {
+        'any-link',
+        'link',
+        'visited',
         'first-child',
         'last-child',
         'only-child',
@@ -38,7 +41,7 @@ bool flowCssStructuralPseudo(
       }.contains(flowCssAsciiLowercase(name));
 }
 
-/// 属性字符串中的冒号是值，伪类只接受实际匹配器支持的结构条件。
+/// 属性字符串中的冒号是值，伪类只接受实际匹配器支持的条件。
 bool _partAllowed(css.SimpleSelector part, css.Selector selector) {
   if ((part is css.IdSelector ||
           part is css.ClassSelector ||

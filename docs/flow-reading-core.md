@@ -448,6 +448,33 @@ SVG/MathML 只验证既有 EPUB 子集，其他格式样本与平台专项继续
 完整原生对照。
 正式 EPUB 后端尚未切换。下列各节记录分阶段的实现与验收，不替代当前待办。
 
+### 已完成：超链接伪类与私有访问状态（2026-11-20）
+
+any-link、link 和 visited 复用既有伪类源码、解码及普通权重。链接身份由
+实际命名空间与属性决定：HTML a／area 的 href、SVG a 的 href 或真实 XLink
+href、MathML 的 href。空 href 仍有效，link 元素、任意带 href 的 HTML 元素、
+字符串形式伪造的 xlink:href 和未知命名空间不因此变成超链接。
+
+依据 [Selectors 超链接与访问状态](https://www.w3.org/TR/selectors-4/#the-any-link-pseudo)，
+采用规范允许的不记录访问历史策略，link 与 any-link 相同，visited 恒不命中。
+[SVG／XLink](https://svgwg.org/svg2-draft/linking.html#AElement) 和
+[MathML 通用 href](https://www.w3.org/TR/MathML3/chapter2.html#fund.globatt)
+按各自语义匹配，不由 URL 是否存在或已下载决定。独立离线 macOS WebKit
+探针复核空 href、HTML／SVG／XLink／MathML 与未知命名空间；不算 Fbooks
+原生窗口或真机验收，不增加 SVG／MathML 的实际导航功能。
+
+新增六项回归覆盖链接属性增删、命名空间隔离、私有状态、关系／逻辑组合、
+转义、权重、打印／克隆、预算及资源门控。实际 ZIP 使用正式过渡 HTML，
+显式受控投影核对 400→700 字重，复用真实链接解码器检查应用内目标；搜索
+修订、锚点、旧范围和真实链接内容加载保持。普通不命中规则的资源预取仍
+沿既有契约，条件规则在 I/O 前门控。27 项定向、16 项资源／ZIP／默认字体、
+15 项实际 ZIP／真实字体和静态分析通过，全量 4078 项通过；未增加绘制路径，沿用已有字体、
+重排和选文视觉基线，无新增图片上传。
+
+复用评估：无需新领域协议、依赖、存储或技能；测试先确认真实字段、计算值
+和后端契约的教训已补入 lessons。配置与清单同步至 v87，正式 EPUB 受控
+后端迁移和其余交互状态继续待补。
+
 ### 已完成：非嵌套 is／where 选择器（2026-11-20）
 
 完整函数源码以等长占位穿过依赖解析器，再独立解析非嵌套参数；依赖普通函数

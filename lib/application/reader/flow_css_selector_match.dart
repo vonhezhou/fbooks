@@ -440,6 +440,9 @@ bool _atomMatches(
   }
   if (atom is css.PseudoClassSelector) {
     return switch (flowCssAsciiLowercase(budget.names[atom] ?? atom.name)) {
+      'any-link' || 'link' => _hyperlink(element, budget),
+      // 不收集访问历史，按 Selectors 允许的隐私策略将链接统一视为未访问。
+      'visited' => false,
       // 当前只按整章 Document 求值，未引入局部作用域或虚拟根。
       'root' || 'scope' => _root(element, budget),
       'empty' => _empty(element, budget),
@@ -455,6 +458,32 @@ bool _atomMatches(
             budget.position(element).reverse == 1,
       _ => false,
     };
+  }
+  return false;
+}
+
+bool _hyperlink(dom.Element element, _SelectorMatchContext budget) {
+  final namespace = element.namespaceUri;
+  final name = element.localName;
+  budget.use(1 + (namespace?.length ?? 0) + (name?.length ?? 0));
+  if (namespace == 'http://www.w3.org/1999/xhtml') {
+    return (name == 'a' || name == 'area') &&
+        element.attributes.containsKey('href');
+  }
+  if (namespace == 'http://www.w3.org/1998/Math/MathML') {
+    return element.attributes.containsKey('href');
+  }
+  if (namespace != 'http://www.w3.org/2000/svg' || name != 'a') {
+    return false;
+  }
+  if (element.attributes.containsKey('href')) return true;
+  for (final key in element.attributes.keys) {
+    budget.use();
+    if (key is dom.AttributeName &&
+        key.namespace == 'http://www.w3.org/1999/xlink' &&
+        key.name == 'href') {
+      return true;
+    }
   }
   return false;
 }
