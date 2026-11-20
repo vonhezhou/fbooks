@@ -211,6 +211,37 @@ Iterable<dom.Element> _related(
   }
 }
 
+bool _attributeValueMatches(
+  String value,
+  FlowCssAttributeValue attribute,
+  _SelectorMatchContext budget, {
+  required bool insensitiveByDefault,
+}) {
+  if (attribute.operator.isEmpty) {
+    return true;
+  }
+  var operand = attribute.value ?? '';
+  final insensitive =
+      attribute.flag == 'i' || attribute.flag == null && insensitiveByDefault;
+  budget.use((value.length + operand.length) * (insensitive ? 2 : 1));
+  if (insensitive) {
+    value = flowCssAsciiLowercase(value);
+    operand = flowCssAsciiLowercase(operand);
+  }
+  return switch (attribute.operator) {
+    '=' => value == operand,
+    '|=' => value == operand || value.startsWith('$operand-'),
+    '~=' =>
+      operand.isNotEmpty &&
+          !_cssSpace.hasMatch(operand) &&
+          value.split(_cssSpace).contains(operand),
+    '^=' => operand.isNotEmpty && value.startsWith(operand),
+    r'$=' => operand.isNotEmpty && value.endsWith(operand),
+    '*=' => operand.isNotEmpty && value.contains(operand),
+    _ => false,
+  };
+}
+
 bool _atomMatches(
   dom.Element element,
   css.SimpleSelector atom,
@@ -226,32 +257,43 @@ bool _atomMatches(
     budget.use(attribute.name.length);
     final html = element.namespaceUri == 'http://www.w3.org/1999/xhtml';
     final name = html ? flowCssAsciiLowercase(attribute.name) : attribute.name;
-    var value = element.attributes[name];
-    if (value == null) return false;
-    var operand = attribute.value ?? '';
-    final insensitive =
-        attribute.flag == 'i' ||
-        attribute.flag == null &&
-            html &&
-            flowCssHtmlAttributeValueInsensitive(name);
-    budget.use((value.length + operand.length) * (insensitive ? 2 : 1));
-    if (insensitive) {
-      value = flowCssAsciiLowercase(value);
-      operand = flowCssAsciiLowercase(operand);
+    final insensitiveByDefault =
+        html && flowCssHtmlAttributeValueInsensitive(name);
+    if (!attribute.anyNamespace) {
+      final value = element.attributes[name];
+      return value != null &&
+          _attributeValueMatches(
+            value,
+            attribute,
+            budget,
+            insensitiveByDefault: insensitiveByDefault,
+          );
     }
-    return switch (attribute.operator) {
-      '' => true,
-      '=' => value == operand,
-      '|=' => value == operand || value.startsWith('$operand-'),
-      '~=' =>
-        operand.isNotEmpty &&
-            !_cssSpace.hasMatch(operand) &&
-            value.split(_cssSpace).contains(operand),
-      '^=' => operand.isNotEmpty && value.startsWith(operand),
-      r'$=' => operand.isNotEmpty && value.endsWith(operand),
-      '*=' => operand.isNotEmpty && value.contains(operand),
-      _ => false,
-    };
+    for (final entry in element.attributes.entries) {
+      final key = entry.key;
+      final String localName;
+      final String namespace;
+      if (key is String) {
+        localName = key;
+        namespace = '';
+      } else if (key is dom.AttributeName) {
+        localName = key.name;
+        namespace = key.namespace;
+      } else {
+        continue;
+      }
+      budget.use(1 + localName.length + name.length);
+      if (localName == name &&
+          _attributeValueMatches(
+            entry.value,
+            attribute,
+            budget,
+            insensitiveByDefault: insensitiveByDefault && namespace.isEmpty,
+          )) {
+        return true;
+      }
+    }
+    return false;
   }
   if (atom is css.IdSelector) {
     final name = budget.names[atom]!;

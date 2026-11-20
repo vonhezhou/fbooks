@@ -10,6 +10,37 @@ import 'package:flutter_test/flutter_test.dart';
 import '../../support/minimal_font_fixture.dart';
 
 void main() {
+  test('wildcard attribute namespaces survive cleanup and match later namespace candidates', () async {
+    final document = html.parse('''<style>
+      @supports selector(p[*|lang=en i]) {
+        p[*|lang=en i]{font-weight:bold;background-image:url(real.png)}
+        p:not([*|lang=en i]){font-style:italic}
+        p[|lang=en i]{text-decoration-line:underline}
+      }
+      @supports selector([prefix|lang]) {p{background-image:url(unassessed.png)}}
+    </style><p lang="fr">Alpha</p>''');
+    final target = document.querySelector('p')!;
+    target.attributes[const dom.AttributeName('a', 'lang', 'urn:a')] = 'de';
+    target.attributes[const dom.AttributeName('b', 'lang', 'urn:b')] = 'EN';
+    final reads = <String>[];
+    await EpubStyleResolver(
+      readCss: (_) async => null,
+      readResource: (path) async {
+        reads.add(path);
+        return (bytes: Uint8List.fromList([1]), mimeType: 'image/png');
+      },
+    ).resolve(document, 'OPS/body.xhtml');
+    expect(reads, ['OPS/real.png']);
+    expect(
+      resolveFlowCss(
+        document,
+        properties: {'font-weight', 'font-style', 'text-decoration-line'},
+      )[target],
+      {'font-weight': 'bold'},
+    );
+    expect(document.body!.text, 'Alpha');
+  });
+
   test('explicit empty attribute namespace preserves cleanup and excludes XML attributes', () async {
     final document = html.parse('''<style>
       @supports selector(p[|LANG|=EN]) and selector(p:not([|missing])) {
@@ -193,7 +224,7 @@ void main() {
         *|p:nth-child(2){font-style:italic}
       }
       @supports not selector(prefix|p) {p{background-image:url(unassessed.png)}}
-      @supports selector([*|href]) {p{background-image:url(attribute.png)}}
+      @supports selector([other|href]) {p{background-image:url(attribute.png)}}
       prefix|p{font-weight:normal}
     </style><section><p class="entry">Alpha</p><p class="entry">Beta</p></section>''',
     );

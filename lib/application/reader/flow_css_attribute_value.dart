@@ -10,6 +10,7 @@ class FlowCssAttributeValue {
     this.flag,
     this.flagOffset,
     this.requiresProtection = false,
+    this.anyNamespace = false,
   });
   final String name;
   final String operator;
@@ -18,6 +19,7 @@ class FlowCssAttributeValue {
   final String? flag;
   final int? flagOffset;
   final bool requiresProtection;
+  final bool anyNamespace;
 }
 
 const _space = {' ', '\t', '\r', '\n', '\f'};
@@ -41,14 +43,22 @@ int _skip(String source, int index, {bool whitespace = true}) {
 bool _requiresProtection(String source) =>
     source.contains(r'\') || source.contains('/*');
 
-/// 无前缀或显式空前缀属性字段；标识符与引号值分别只解码一次。
+/// 无前缀／空前缀／通配前缀字段；标识符与引号值分别只解码一次。
 FlowCssAttributeValue? parseFlowCssAttributeValue(String source, int start) {
   if (start < 0 || start >= source.length || source[start] != '[') {
     return null;
   }
   var index = _skip(source, start + 1);
-  final emptyNamespace = source.startsWith('|', index);
-  if (emptyNamespace) {
+  final anyNamespace = source.startsWith('*', index);
+  if (anyNamespace) {
+    final separator = skipFlowCssComments(source, index + 1);
+    if (separator == null || !source.startsWith('|', separator)) {
+      return null;
+    }
+    index = separator;
+  }
+  final explicitNamespace = source.startsWith('|', index);
+  if (explicitNamespace) {
     final next = skipFlowCssComments(source, index + 1);
     if (next == null) {
       return null;
@@ -69,8 +79,9 @@ FlowCssAttributeValue? parseFlowCssAttributeValue(String source, int start) {
       operator: '',
       value: null,
       end: index + 1,
+      anyNamespace: anyNamespace,
       requiresProtection:
-          emptyNamespace ||
+          explicitNamespace ||
           _requiresProtection(source.substring(start, index + 1)),
     );
   }
@@ -150,8 +161,9 @@ FlowCssAttributeValue? parseFlowCssAttributeValue(String source, int start) {
     end: index + 1,
     flag: flag,
     flagOffset: flagOffset,
+    anyNamespace: anyNamespace,
     requiresProtection:
-        emptyNamespace ||
+        explicitNamespace ||
         _requiresProtection(source.substring(start, index + 1)) ||
         quoted && value != raw,
   );

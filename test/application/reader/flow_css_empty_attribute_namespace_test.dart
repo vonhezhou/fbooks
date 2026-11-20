@@ -121,7 +121,7 @@ void main() {
         );
       }
     }
-    for (final field in ['[*|href]', '[prefix|href]']) {
+    for (final field in ['[other|href]', '[prefix|href]']) {
       expect(flowCssSupportsSelector(field), isNull, reason: field);
     }
   });

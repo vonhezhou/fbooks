@@ -111,7 +111,7 @@ void main() {
       r'*|p.x',
       r'*|p,span',
       r':not(*|p)',
-      r'[*|href]',
+      r'[other|href]',
     ]) {
       final selector = 'p:n\\6f t($arg)';
       expect(
@@ -148,7 +148,7 @@ void main() {
       r'prefix|p',
       r'\70 refix|p',
       r'prefix|\70',
-      r'[*|href]',
+      r'[other|href]',
       r'[prefix|href]',
     ]) {
       expect(flowCssSupportsSelector(selector), isNull, reason: selector);
