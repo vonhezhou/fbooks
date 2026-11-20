@@ -40,7 +40,8 @@ void main() {
         @media screen {
           @counter-style TextFallback {system:cyclic;symbols:"yes";}
           @counter-style Named {system:cyclic;symbols:URL("images/pic.gif");fallback:TextFallback;suffix:")";}
-          :/* root \\70 */r\\6f ot */* \\70 : ) url(probe.png) */|/* type */\\6c i#\\62 eta/**/[/**/data-\\72 ole/**/|/**/="\\55 RN:BETA]#FAKE.FAKE" i][data-tags~=W\\4f RD/**/\\69/**/][data-tags^=YES i][data-tags\$=word s][data-tags*=WORD I][LANG|=EN]:/* nth head */nth-\\63 hild(-\\6e /* ) url(probe.png) */+1):nth-last-\\63 hild(-\\6e/**/+1):nth-of-\\74 ype(/* before */\\4f DD/* after */):/* not head */n\\6f t(|*):/* not head */n\\6f t(/* before */*/* prefix */|/* type */\\64 iv/* after */):/* not head */n\\6f t(/* before */.blocked/* after */):/* not head */n\\6f t(/* before */:nth-last-of-\\74 ype(3\\6e/**/+0)/* after */):/* not head */n\\6f t([/**/data-\\72 ole/**/^/**/="\\55 RN" \\73]):nth-last-of-\\74 ype(2\\6e/**/+1):/* not head */n\\6f t(|*):/* not head */n\\6f t(/* before */*/* prefix */|/* type */\\64 iv/* after */):/* not head */n\\6f t(/* before */.blocked/* after */):/* not head */n\\6f t(/* before */:nth-last-of-\\74 ype(3\\6e/**/+0)/* after */):/* not head */n\\6f t([/**/data-\\72 ole/**/^/**/="\\55 RN" \\73]){font-weight:bold;font-style:italic;text-decoration-line:underline;background:inherit;background-color:rgba(2,4,6,.5);background-attachment:SCROLL;background-origin:PADDING-BOX;background-clip:BORDER-BOX}
+          :/* root \\70 */r\\6f ot */* \\70 : ) url(probe.png) */|/* type */\\6c i#\\62 eta/**/[/**/data-\\72 ole/**/|/**/="\\55 RN:BETA]#FAKE.FAKE" i][data-tags~=W\\4f RD/**/\\69/**/][data-tags^=YES i][data-tags\$=word s][data-tags*=WORD I][LANG|=EN]:/* nth head */nth-\\63 hild(-\\6e /* ) url(probe.png) */+1):nth-last-\\63 hild(-\\6e/**/+1):nth-of-\\74 ype(/* before */\\4f DD/* after */):/* not head */n\\6f t(|*):/* not head */n\\6f t(/* before */*/* prefix */|/* type */\\64 iv/* after */):/* not head */n\\6f t(/* before */.blocked/* after */):/* not head */n\\6f t(/* before */:nth-last-of-\\74 ype(3\\6e/**/+0)/* after */):/* not head */n\\6f t([/**/data-\\72 ole/**/^/**/="\\55 RN" \\73]):nth-last-of-\\74 ype(2\\6e/**/+1):/* not head */n\\6f t(|*):/* not head */n\\6f t(/* before */*/* prefix */|/* type */\\64 iv/* after */):/* not head */n\\6f t(/* before */.blocked/* after */):/* not head */n\\6f t(/* before */:nth-last-of-\\74 ype(3\\6e/**/+0)/* after */):/* not head */n\\6f t([/**/data-\\72 ole/**/^/**/="\\55 RN" \\73]){font-weight:bold;text-decoration-line:underline;background:inherit;background-color:rgba(2,4,6,.5);background-attachment:SCROLL;background-origin:PADDING-BOX;background-clip:BORDER-BOX}
+          .entry{font-style:italic}
         }
       }
       @supports (font-weight:450) {@counter-style Named{system:cyclic;symbols:"bad";}}
@@ -50,7 +51,7 @@ void main() {
         '''<html><head><style>
         @counter-style Named {system:cyclic;symbols:"base";suffix:")";}
         $conditional</style></head><body><h1>Body</h1><p>Alpha</p>
-        <ol style="list-style-type:Named;background:URL(&quot;images/pic.gif&quot;) center/contain no-repeat repeat scroll padding-box border-box"><li id="beta" data-role="urn:beta]#fake.fake-part" data-tags="yes\tword" lang="en">Beta</li></ol><p>Omega</p></body></html>''',
+        <ol style="list-style-type:Named;background:URL(&quot;images/pic.gif&quot;) center/contain no-repeat repeat scroll padding-box border-box"><li id="beta" class="other\tentry" data-role="urn:beta]#fake.fake-part" data-tags="yes\tword" lang="en">Beta</li></ol><p>Omega</p></body></html>''',
       );
       archive.addFile(ArchiveFile('OPS/body.xhtml', body.length, body));
       final file = File('${directory.path}/supports-$active.epub');

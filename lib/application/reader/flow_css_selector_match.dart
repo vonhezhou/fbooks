@@ -10,17 +10,6 @@ import 'package:fbooks/application/reader/flow_css_selector_support.dart';
 import 'package:fbooks/application/reader/flow_css_identifier_selector.dart';
 import 'package:fbooks/application/reader/flow_css_namespace_selector.dart';
 
-const _controlledPseudos = {
-  'root',
-  'empty',
-  'first-of-type',
-  'last-of-type',
-  'only-of-type',
-  'nth-child',
-  'nth-last-child',
-  'nth-of-type',
-  'nth-last-of-type',
-};
 final _cssSpace = RegExp(r'[ \t\r\n\f]+');
 
 class _MatchLimit implements Exception {}
@@ -87,31 +76,13 @@ class _SelectorMatchContext {
   }
 }
 
-/// 只替换依赖匹配器未完整实现的属性／结构伪类语义，其余路径保持原匹配。
+/// 已支持的选择器共用类型／类／属性语义，不按转义与操作符切换匹配器。
 /// 工作预算按单个选择器计算；耗尽时整条忽略，不产生部分级联。
 List<dom.Element> flowCssQuerySelectorAll(
   dom.Document document,
   css.Selector original,
   String source,
 ) {
-  final atoms = original.simpleSelectorSequences.map((s) => s.simpleSelector);
-  final controlledNames = atoms.any(
-    (a) => flowCssIdentifierSelectorControlled(original, a),
-  );
-  final namespaced = atoms.any((a) => a is css.NamespaceSelector);
-  final controlled =
-      namespaced ||
-      controlledNames ||
-      atoms.any(
-        (a) =>
-            a is css.NegationSelector ||
-            a is css.AttributeSelector ||
-            a is css.PseudoClassSelector &&
-                _controlledPseudos.contains(a.name.toLowerCase()),
-      );
-  if (!controlled) {
-    return document.querySelectorAll(source);
-  }
   if (source.length > 65536 || original.simpleSelectorSequences.length > 4096) {
     return const [];
   }
@@ -315,9 +286,7 @@ bool _atomMatches(
     }
     final html = element.namespaceUri == 'http://www.w3.org/1999/xhtml';
     budget.use((name.length + localName.length) * (html ? 2 : 1));
-    return html
-        ? flowCssAsciiLowercase(localName) == flowCssAsciiLowercase(name)
-        : localName == name;
+    return html ? localName == flowCssAsciiLowercase(name) : localName == name;
   }
   if (atom is css.PseudoClassFunctionSelector) {
     final nth = nths[atom];

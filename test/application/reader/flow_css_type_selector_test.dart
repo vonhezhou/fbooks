@@ -84,24 +84,27 @@ void main() {
     }
   });
 
-  test('HTML type comparison folds both source and constructed DOM names', () {
-    final document = html.parse(
-      r'<style>\70.target{font-weight:bold}</style><section id="parent"></section>',
-    );
-    final target = document.createElementNS(
-      'http://www.w3.org/1999/xhtml',
-      'P',
-    );
-    target.attributes['class'] = 'target';
-    document.getElementById('parent')!.nodes.add(target);
-    expect(
-      resolveFlowCss(
-        document,
-        properties: {'font-weight'},
-      )[target]?['font-weight'],
-      'bold',
-    );
-  });
+  test(
+    'HTML type comparison folds source while preserving constructed DOM names',
+    () {
+      final document = html.parse(
+        r'<style>\70.target{font-weight:bold}</style><section id="parent"></section>',
+      );
+      final target = document.createElementNS(
+        'http://www.w3.org/1999/xhtml',
+        'P',
+      );
+      target.attributes['class'] = 'target';
+      document.getElementById('parent')!.nodes.add(target);
+      expect(
+        resolveFlowCss(
+          document,
+          properties: {'font-weight'},
+        )[target]?['font-weight'],
+        isNull,
+      );
+    },
+  );
 
   test('escaped types cannot activate namespace combinations', () {
     for (final selector in [r'prefix|\70', r'prefix|\70:not(.blocked)']) {

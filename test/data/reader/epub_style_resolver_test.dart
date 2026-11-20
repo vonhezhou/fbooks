@@ -9,6 +9,34 @@ import 'package:flutter_test/flutter_test.dart';
 import '../../support/minimal_font_fixture.dart';
 
 void main() {
+  test('plain primitives preserve SVG local names and CSS class whitespace after cleanup', () async {
+    final document = html.parse(
+      '''<style>
+      linearGradient{font-style:italic}
+      lineargradient{font-weight:bold}
+      .note{font-weight:bold;background-image:url(real.png)}
+    </style><svg><linearGradient id="gradient"></linearGradient></svg><p class="other\tnote">Alpha</p>''',
+    );
+    final reads = <String>[];
+    await EpubStyleResolver(
+      readCss: (_) async => null,
+      readResource: (path) async {
+        reads.add(path);
+        return (bytes: Uint8List.fromList([1]), mimeType: 'image/png');
+      },
+    ).resolve(document, 'OPS/body.xhtml');
+    expect(reads, ['OPS/real.png']);
+    final styles = resolveFlowCss(
+      document,
+      properties: {'font-weight', 'font-style'},
+    );
+    expect(styles[document.getElementById('gradient')], {
+      'font-style': 'italic',
+    });
+    expect(styles[document.querySelector('p')], {'font-weight': 'bold'});
+    expect(document.body!.text, 'Alpha');
+  });
+
   test('class and pseudo punctuator comments preserve token identity through cleanup', () async {
     final document = html.parse(r'''<style>
       @supports selector(p./**/note:/**/first-child) and selector(p:/**/not(:/**/empty)) {
