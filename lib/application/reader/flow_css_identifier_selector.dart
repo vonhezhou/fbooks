@@ -2,7 +2,7 @@ import 'package:csslib/visitor.dart' as css;
 import 'package:fbooks/application/reader/flow_css_identifier.dart';
 import 'package:fbooks/application/reader/flow_css_selector_source.dart';
 
-/// 类型／类／ID 的完整原始 token 与单次解码值；不从占位 AST 读取名字。
+/// 选择器名字的完整原始 token 与单次解码值；不从占位 AST 读取名字。
 ({String source, String value})? flowCssIdentifierSelector(
   css.Selector selector,
   css.SimpleSelector atom,
@@ -13,6 +13,9 @@ import 'package:fbooks/application/reader/flow_css_selector_source.dart';
       ? '.'
       : atom is css.ElementSelector && !atom.isWildcard && !atom.isThis
       ? ''
+      : atom is css.PseudoClassSelector &&
+            atom is! css.PseudoClassFunctionSelector
+      ? ':'
       : null;
   final source = flowCssSelectorSource(selector);
   final span = selector.span, part = atom.span;

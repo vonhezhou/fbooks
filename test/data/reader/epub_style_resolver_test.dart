@@ -9,6 +9,39 @@ import 'package:flutter_test/flutter_test.dart';
 import '../../support/minimal_font_fixture.dart';
 
 void main() {
+  test('escaped structural keywords keep resource gates and reject lookalike names', () async {
+    final document = html.parse(
+      r'''<style>
+      @supports selector(p:f\69 rst-child) and selector(p:not(:\65 mpty)) {
+        p:f\69 rst-child{font-weight:bold;background-image:url(real.png)}
+        p:not(:\65 mpty){font-style:italic}
+      }
+      @supports selector(p:not(:\68 over)) {p{background-image:url(unsupported.png)}}
+      p:first-chİld{font-weight:normal}
+    </style><section><p id="a">Alpha</p><p id="b"><!--empty--></p><p id="c"> </p></section>''',
+    );
+    final reads = <String>[];
+    await EpubStyleResolver(
+      readCss: (_) async => null,
+      readResource: (path) async {
+        reads.add(path);
+        return (bytes: Uint8List.fromList([1]), mimeType: 'image/png');
+      },
+    ).resolve(document, 'OPS/body.xhtml');
+    expect(reads, ['OPS/real.png']);
+    final styles = resolveFlowCss(
+      document,
+      properties: {'font-weight', 'font-style'},
+    );
+    expect(styles[document.getElementById('a')], {
+      'font-weight': 'bold',
+      'font-style': 'italic',
+    });
+    expect(styles[document.getElementById('b')], isNull);
+    expect(styles[document.getElementById('c')], {'font-style': 'italic'});
+    expect(document.body!.text, 'Alpha ');
+  });
+
   test('escaped type names preserve cleanup matching without becoming wildcard syntax', () async {
     final document = html.parse(r'''<style>
       @supports selector(\70.entry) and selector(.entry:not(\64 iv)) {

@@ -10,20 +10,29 @@ import 'package:fbooks/application/reader/flow_css_attribute_value.dart';
 bool flowCssStructuralPseudo(
   css.SimpleSelector part, {
   css.Selector? selector,
-}) =>
-    selector != null && parseFlowCssNthSelector(selector, part) != null ||
-    part is css.PseudoClassSelector &&
-        part is! css.PseudoClassFunctionSelector &&
-        const {
-          'first-child',
-          'last-child',
-          'only-child',
-          'root',
-          'empty',
-          'first-of-type',
-          'last-of-type',
-          'only-of-type',
-        }.contains(part.name.toLowerCase());
+}) {
+  if (selector != null && parseFlowCssNthSelector(selector, part) != null) {
+    return true;
+  }
+  if (part is! css.PseudoClassSelector ||
+      part is css.PseudoClassFunctionSelector) {
+    return false;
+  }
+  final name = selector == null
+      ? part.name
+      : flowCssIdentifierSelector(selector, part)?.value;
+  return name != null &&
+      const {
+        'first-child',
+        'last-child',
+        'only-child',
+        'root',
+        'empty',
+        'first-of-type',
+        'last-of-type',
+        'only-of-type',
+      }.contains(flowCssAsciiLowercase(name));
+}
 
 /// 属性字符串中的冒号是值，伪类只接受实际匹配器支持的结构条件。
 bool _partAllowed(css.SimpleSelector part, css.Selector selector) {
@@ -304,7 +313,7 @@ String? flowCssSelectorText(css.Selector selector) {
     final text =
         nth?.cssText ??
         (flowCssStructuralPseudo(simple, selector: selector)
-            ? ':${simple.name.toLowerCase()}'
+            ? ':${flowCssAsciiLowercase(flowCssIdentifierSelector(selector, simple)!.value)}'
             : simple is css.AttributeSelector
             ? flowCssAttributeSelectorText(selector, simple)!
             : simple is css.IdSelector ||

@@ -126,7 +126,7 @@ void main() {
       'p/**/div',
       'p(x)',
       r'\70(foo)',
-      r':r\6f ot',
+      r':\68 over',
       '${String.fromCharCode(92)}\np',
     ]) {
       for (final selector in [condition, '.target:not($condition)']) {

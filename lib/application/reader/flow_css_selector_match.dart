@@ -141,7 +141,9 @@ List<dom.Element> flowCssQuerySelectorAll(
     final condition = atom is css.NegationSelector ? atom.negationArg! : atom;
     if (condition is css.IdSelector ||
         condition is css.ClassSelector ||
-        condition is css.ElementSelector && !condition.isWildcard) {
+        condition is css.ElementSelector && !condition.isWildcard ||
+        condition is css.PseudoClassSelector &&
+            condition is! css.PseudoClassFunctionSelector) {
       final name = flowCssIdentifierSelector(selector, condition);
       if (name == null) {
         return const [];
@@ -305,7 +307,7 @@ bool _atomMatches(
     return nth != null && _nthMatches(element, nth, budget);
   }
   if (atom is css.PseudoClassSelector) {
-    return switch (atom.name.toLowerCase()) {
+    return switch (flowCssAsciiLowercase(budget.names[atom] ?? atom.name)) {
       'root' => _root(element, budget),
       'empty' => _empty(element, budget),
       'first-of-type' => !_hasTypeSibling(element, budget, previous: true),
