@@ -54,11 +54,11 @@ void main() {
       (i) => 'Text<!--gap--><p id="p$i">$i</p>',
     ).join();
     final document = html.parse(
-      '<style>p:nth-child(odd){font-weight:bold}p:nth-last-child(-n+2){font-style:italic}</style>$body',
+      '<style>p:nth-child(odd){font-weight:bold}p:nth-last-child(-n+2){font-style:italic}p:not(:nth-child(even)){text-decoration-line:underline}</style>$body',
     );
     final styles = resolveFlowCss(
       document,
-      properties: {'font-weight', 'font-style'},
+      properties: {'font-weight', 'font-style', 'text-decoration-line'},
     );
     expect(
       document
@@ -69,6 +69,12 @@ void main() {
     expect(styles[document.getElementById('p1998')]?['font-style'], 'italic');
     expect(styles[document.getElementById('p1999')]?['font-style'], 'italic');
     expect(styles[document.getElementById('p1997')]?['font-style'], isNull);
+    expect(
+      document
+          .querySelectorAll('p')
+          .where((p) => styles[p]?['text-decoration-line'] == 'underline'),
+      hasLength(1000),
+    );
   });
 
   test('source protection leaves attribute strings and declaration URLs unchanged', () {
@@ -184,29 +190,49 @@ void main() {
     ('nth-last-of-type', '-n+2', ['d', 'e']),
     ('NTH-OF-TYPE', 'ODD', ['a', 'c', 'e']),
   ]) {
-    test('$pseudo($argument) keeps original, printed and cloned sequences', () {
-      final selector = '#list > p:$pseudo($argument)';
-      expect(flowCssSupportsSelector(selector), isTrue);
-      final source =
-          '@supports selector($selector) {$selector{font-weight:bold}}';
-      final sheet = parseFlowCssStyleSheet(source);
-      final printer = FlowCssPrinter();
-      sheet.visit(printer);
-      final clone = FlowCssPrinter();
-      sheet.clone().visit(clone);
-      for (final css in [source, printer.toString(), clone.toString()]) {
-        final document = html.parse('<style>$css</style>$_body');
-        final styles = resolveFlowCss(document, properties: {'font-weight'});
-        expect(
-          [
-            for (final p in document.querySelectorAll('p'))
-              if (styles[p]?['font-weight'] == 'bold') p.id,
-          ],
-          ids,
-          reason: css,
-        );
-      }
-    });
+    for (final negated in [false, true]) {
+      test(
+        '$pseudo($argument), negated=$negated keeps original, printed and cloned sequences',
+        () {
+          final condition = ':$pseudo($argument)';
+          final selector = negated
+              ? '#list > p/**/:not($condition)'
+              : '#list > p$condition';
+          final expected = negated
+              ? [
+                  'a',
+                  'b',
+                  'c',
+                  'd',
+                  'e',
+                ].where((id) => !ids.contains(id)).toList()
+              : ids;
+          expect(flowCssSupportsSelector(selector), isTrue);
+          final source =
+              '@supports selector($selector) {$selector{font-weight:bold}}';
+          final sheet = parseFlowCssStyleSheet(source);
+          final printer = FlowCssPrinter();
+          sheet.visit(printer);
+          final clone = FlowCssPrinter();
+          sheet.clone().visit(clone);
+          for (final css in [source, printer.toString(), clone.toString()]) {
+            final document = html.parse('<style>$css</style>$_body');
+            final styles = resolveFlowCss(
+              document,
+              properties: {'font-weight'},
+            );
+            expect(
+              [
+                for (final p in document.querySelectorAll('p'))
+                  if (styles[p]?['font-weight'] == 'bold') p.id,
+              ],
+              expected,
+              reason: css,
+            );
+          }
+        },
+      );
+    }
   }
 
   test('multiple function atoms keep arguments, comment gaps and specificity', () {
@@ -241,21 +267,25 @@ void main() {
       '',
       r'\6e +1',
     ]) {
-      final selector = 'p:nth-child($argument)';
-      expect(flowCssSupportsSelector(selector), isFalse, reason: selector);
-      final source = '$selector{font-weight:bold}';
-      final sheet = parseFlowCssStyleSheet(source);
-      final printer = FlowCssPrinter();
-      sheet.visit(printer);
-      final clone = FlowCssPrinter();
-      sheet.clone().visit(clone);
-      for (final css in [source, printer.toString(), clone.toString()]) {
-        final document = html.parse('<style>$css</style>$_body');
-        expect(
-          resolveFlowCss(document, properties: {'font-weight'}),
-          isEmpty,
-          reason: css,
-        );
+      for (final selector in [
+        'p:nth-child($argument)',
+        'p:not(:nth-child($argument))',
+      ]) {
+        expect(flowCssSupportsSelector(selector), isFalse, reason: selector);
+        final source = '$selector{font-weight:bold}';
+        final sheet = parseFlowCssStyleSheet(source);
+        final printer = FlowCssPrinter();
+        sheet.visit(printer);
+        final clone = FlowCssPrinter();
+        sheet.clone().visit(clone);
+        for (final css in [source, printer.toString(), clone.toString()]) {
+          final document = html.parse('<style>$css</style>$_body');
+          expect(
+            resolveFlowCss(document, properties: {'font-weight'}),
+            isEmpty,
+            reason: css,
+          );
+        }
       }
     }
   });

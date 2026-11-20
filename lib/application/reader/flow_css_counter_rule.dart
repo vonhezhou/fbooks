@@ -240,7 +240,7 @@ css.StyleSheet parseFlowCssStyleSheet(String source) {
       }
       copied = protected.copied;
       i = protected.end - 1;
-    } else if (char == ':' && ruleLists.contains(depth) && parentheses == 0) {
+    } else if (char == ':' && ruleLists.contains(depth)) {
       final argument = flowCssNthArgument(source, i);
       if (argument == null || argument.start == argument.end) continue;
       output.write(source.substring(copied, argument.start));

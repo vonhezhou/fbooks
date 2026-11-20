@@ -126,16 +126,18 @@ List<dom.Element> flowCssQuerySelectorAll(
         !flowCssNegationSupported(atom, selector)) {
       return const [];
     }
-    final attribute = atom is css.NegationSelector ? atom.negationArg! : atom;
-    final token = flowCssAttributeSelectorValue(selector, attribute);
-    if (attribute is css.AttributeSelector) {
+    final condition = atom is css.NegationSelector ? atom.negationArg! : atom;
+    final token = flowCssAttributeSelectorValue(selector, condition);
+    if (condition is css.AttributeSelector) {
       if (token == null) {
         return const [];
       }
-      attributes[attribute] = token;
+      attributes[condition] = token;
     }
-    final nth = parseFlowCssNthSelector(selector, sequence.simpleSelector);
-    if (nth != null) nths[sequence.simpleSelector] = nth;
+    final nth = parseFlowCssNthSelector(selector, condition);
+    if (nth != null) {
+      nths[condition] = nth;
+    }
     if (compounds.isEmpty || !sequence.isCombinatorNone) compounds.add([]);
     compounds.last.add(sequence);
   }

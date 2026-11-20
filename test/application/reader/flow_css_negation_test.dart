@@ -68,7 +68,7 @@ void main() {
       ':hover',
       ':unknown',
       ':not(.x)',
-      ':nth-child(odd)',
+      ':nth-child(n+-1)',
       '[data-x=WORD z]',
       '[data-x i]',
       '/*gap*/[data-x=word]',
@@ -107,6 +107,7 @@ void main() {
     ('p:not(span)', [0, 0, 0, 2]),
     ('p:not(*)', [0, 0, 0, 1]),
     ('p:not(:empty)', [0, 0, 1, 1]),
+    ('p:not(:nth-child(odd))', [0, 0, 1, 1]),
     ('p:not([data-x="]#fake.fake"])', [0, 0, 1, 1]),
   ]) {
     test('negation contributes its argument specificity only: $selector', () {

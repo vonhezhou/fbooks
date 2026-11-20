@@ -171,7 +171,7 @@ css.SelectorGroup? parseFlowCssSelectorGroup(
 }) {
   final output = StringBuffer();
   final fragments = <int, String>{};
-  var copied = 0, parentheses = 0;
+  var copied = 0;
   for (var i = 0; i < source.length; i++) {
     final char = source[i];
     if (source.startsWith('/*', i)) {
@@ -202,7 +202,7 @@ css.SelectorGroup? parseFlowCssSelectorGroup(
       }
       copied = protected.copied;
       i = protected.end - 1;
-    } else if (char == ':' && parentheses == 0) {
+    } else if (char == ':') {
       final argument = flowCssNthArgument(source, i);
       if (argument == null || argument.start == argument.end) continue;
       output.write(source.substring(copied, argument.start));
@@ -211,10 +211,6 @@ css.SelectorGroup? parseFlowCssSelectorGroup(
       output.write('1${' ' * (raw.length - 1)})');
       copied = argument.end + 1;
       i = argument.end;
-    } else if (char == '(') {
-      parentheses++;
-    } else if (char == ')' && parentheses > 0) {
-      parentheses--;
     }
   }
   output.write(source.substring(copied));

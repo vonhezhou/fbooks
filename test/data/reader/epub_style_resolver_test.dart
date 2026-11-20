@@ -9,6 +9,38 @@ import 'package:flutter_test/flutter_test.dart';
 import '../../support/minimal_font_fixture.dart';
 
 void main() {
+  test(
+    'negated nth functions keep source identity and gate resources',
+    () async {
+      final document = html.parse(
+        '''<style>
+      @supports selector(p:not(:nth-child(odd))) and selector(p:not(:nth-last-of-type(2n+1))) {
+        p:not(:nth-child(odd)){font-weight:bold;background-image:url(real.png)}
+        p:not(:nth-last-of-type(2n+1)){font-style:italic}
+      }
+      @supports selector(p:not(:nth-child(url(probe.png)))) {p{background-image:url(unsupported.png)}}
+    </style><section><p id="a">Alpha</p><span></span><p id="b">Beta</p><p id="c">Gamma</p></section>''',
+      );
+      final reads = <String>[];
+      await EpubStyleResolver(
+        readCss: (_) async => null,
+        readResource: (path) async {
+          reads.add(path);
+          return (bytes: Uint8List.fromList([1]), mimeType: 'image/png');
+        },
+      ).resolve(document, 'OPS/body.xhtml');
+      expect(reads, ['OPS/real.png']);
+      final styles = resolveFlowCss(
+        document,
+        properties: {'font-weight', 'font-style'},
+      );
+      expect(styles[document.getElementById('a')], isNull);
+      expect(styles[document.getElementById('b')], {'font-style': 'italic'});
+      expect(styles[document.getElementById('c')], {'font-weight': 'bold'});
+      expect(document.body!.text, 'AlphaBetaGamma');
+    },
+  );
+
   test('attribute identifier escapes survive cleanup without authorizing probe URLs', () async {
     final document = html.parse(
       r'''<style>

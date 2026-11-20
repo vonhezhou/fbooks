@@ -54,7 +54,7 @@ bool _partAllowed(css.SimpleSelector part, css.Selector selector) {
 final _negationHead = RegExp(r'^:not\([ \t\r\n\f]*$', caseSensitive: false);
 final _negationTail = RegExp(r'^[ \t\r\n\f]*\)$');
 
-/// 单个非函数简单条件；未知参数不能通过取反变成全匹配。
+/// 单个受控简单条件；未知参数不能通过取反变成全匹配。
 bool flowCssNegationSupported(css.SimpleSelector part, css.Selector selector) {
   if (part is! css.NegationSelector) {
     return false;
@@ -62,7 +62,8 @@ bool flowCssNegationSupported(css.SimpleSelector part, css.Selector selector) {
   final arg = part.negationArg;
   if (arg == null ||
       arg is css.NegationSelector ||
-      arg is css.PseudoClassFunctionSelector ||
+      arg is css.PseudoClassFunctionSelector &&
+          parseFlowCssNthSelector(selector, arg) == null ||
       arg is css.NamespaceSelector) {
     return false;
   }
@@ -87,7 +88,10 @@ bool flowCssNegationSupported(css.SimpleSelector part, css.Selector selector) {
   }
   final source = span.text;
   final start = inner.start.offset - span.start.offset;
-  final end = inner.end.offset - span.start.offset;
+  final nth = parseFlowCssNthSelector(selector, arg);
+  final end = nth == null
+      ? inner.end.offset - span.start.offset
+      : selector.span!.start.offset + nth.end - span.start.offset;
   return start >= 0 &&
       end >= start &&
       end <= source.length &&
