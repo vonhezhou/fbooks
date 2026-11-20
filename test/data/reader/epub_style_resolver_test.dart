@@ -10,6 +10,44 @@ import 'package:flutter_test/flutter_test.dart';
 import '../../support/minimal_font_fixture.dart';
 
 void main() {
+  test(
+    'unknown at rules cannot register fonts, import CSS or read images',
+    () async {
+      final document = html.parse('''<style>
+      @future [token{nested}] {
+        @import "hidden.css";
+        @font-face{font-family:Hidden;src:url(hidden.ttf)}
+        @counter-style Hidden{system:cyclic;symbols:url(hidden.png)}
+        p{background-image:url(hidden.png);font-weight:normal}
+      }
+      p{font-weight:bold;background-image:url(real.png)}
+    </style><p>Text</p>''');
+      final cssReads = <String>[];
+      final reads = <String>[];
+      final fonts = await EpubStyleResolver(
+        readCss: (path) async {
+          cssReads.add(path);
+          return 'p{font-style:italic}';
+        },
+        readResource: (path) async {
+          reads.add(path);
+          return (bytes: Uint8List.fromList([1]), mimeType: 'image/png');
+        },
+      ).resolve(document, 'OPS/body.xhtml');
+      expect(cssReads, isEmpty);
+      expect(reads, ['OPS/real.png']);
+      expect(fonts, isEmpty);
+      expect(
+        resolveFlowCss(
+          document,
+          properties: {'font-weight', 'font-style'},
+        )[document.querySelector('p')],
+        {'font-weight': 'bold'},
+      );
+      expect(document.body!.text, 'Text');
+    },
+  );
+
   test('non printable selector rules are removed before resource reads and retain group neighbors', () async {
     final document = html.parse('''<style>
       @supports (font-weight:bold) {

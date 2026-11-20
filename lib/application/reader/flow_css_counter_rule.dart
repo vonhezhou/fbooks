@@ -7,6 +7,8 @@ import 'package:fbooks/application/reader/flow_css_image_value.dart';
 import 'package:fbooks/application/reader/flow_css_selector_source.dart';
 
 final _rawNonPrintable = RegExp(r'[\x01-\x08\x0b\x0e-\x1f\x7f]');
+const _blockRules = {'media', 'supports', 'font-face', 'counter-style'};
+const _statementRules = {..._blockRules, 'import', 'namespace', 'charset'};
 
 /// csslib 尚未识别 @counter-style；借用其声明解析，保留独立的规则身份。
 class FlowCssCounterStyleRule extends css.RuleSet {
@@ -165,14 +167,23 @@ bool _hasRawNonPrintable(String source, int start, int end) {
   return false;
 }
 
-// 在任何 token 保护改写之前移除非法选择器规则，避免回退到截断的选择器或丢失后续规则。
-String _removeNonPrintableSelectorRules(String source) {
-  if (!_rawNonPrintable.hasMatch(source)) return source;
+String? _directiveName(String source, int start, int end) {
+  final head = skipFlowCssSpace(source, start);
+  if (head >= end || source[head] != '@') return null;
+  final keyword = consumeFlowCssIdentifier(source, head + 1);
+  return keyword == null ? null : flowCssAsciiLowercase(keyword.value);
+}
+
+// 在 token 保护前恢复完整规则；未知 at-rule 不能成为变量节点或吞掉后续样式。
+String _recoverFlowCssRules(String source) {
+  final hasRaw = _rawNonPrintable.hasMatch(source);
+  if (!hasRaw && !source.contains('@')) return source;
   final output = StringBuffer();
   final ruleLists = <bool>[true];
   final starts = <int>[0];
   var copied = 0;
   var parentheses = 0;
+  var brackets = 0;
   int? discardedStart;
   var discardedDepth = 0;
   for (var index = 0; index < source.length; index++) {
@@ -195,29 +206,30 @@ String _removeNonPrintableSelectorRules(String source) {
       parentheses++;
     } else if (char == ')') {
       if (parentheses > 0) parentheses--;
-    } else if (parentheses == 0 && char == '{') {
+    } else if (char == '[') {
+      brackets++;
+    } else if (char == ']') {
+      if (brackets > 0) brackets--;
+    } else if (parentheses == 0 && brackets == 0 && char == '{') {
       final start = starts.last;
-      final head = skipFlowCssSpace(source, start);
-      final directive = head < index && source[head] == '@';
-      final keyword = directive
-          ? consumeFlowCssIdentifier(source, head + 1)
-          : null;
+      final directive = _directiveName(source, start, index);
       final group =
-          ruleLists.last &&
-          const {
-            'media',
-            'supports',
-          }.contains(flowCssAsciiLowercase(keyword?.value ?? ''));
-      if (discardedStart == null &&
-          ruleLists.last &&
-          !directive &&
-          _hasRawNonPrintable(source, start, index)) {
+          ruleLists.last && const {'media', 'supports'}.contains(directive);
+      final invalid = directive == null
+          ? hasRaw &&
+                ruleLists.last &&
+                _hasRawNonPrintable(source, start, index)
+          : !_blockRules.contains(directive) ||
+                hasRaw &&
+                    const {'font-face', 'counter-style'}.contains(directive) &&
+                    _hasRawNonPrintable(source, start, index);
+      if (discardedStart == null && invalid) {
         discardedStart = start;
         discardedDepth = ruleLists.length + 1;
       }
       ruleLists.add(group);
       starts.add(index + 1);
-    } else if (parentheses == 0 && char == '}') {
+    } else if (parentheses == 0 && brackets == 0 && char == '}') {
       if (discardedStart != null && ruleLists.length == discardedDepth) {
         output.write(source.substring(copied, discardedStart));
         copied = index + 1;
@@ -228,7 +240,15 @@ String _removeNonPrintableSelectorRules(String source) {
         starts.removeLast();
       }
       starts[starts.length - 1] = index + 1;
-    } else if (parentheses == 0 && char == ';') {
+    } else if (parentheses == 0 && brackets == 0 && char == ';') {
+      final start = starts.last;
+      final directive = _directiveName(source, start, index);
+      if (discardedStart == null &&
+          directive != null &&
+          !_statementRules.contains(directive)) {
+        output.write(source.substring(copied, start));
+        copied = index + 1;
+      }
       starts[starts.length - 1] = index + 1;
     }
   }
@@ -246,7 +266,7 @@ String _removeNonPrintableSelectorRules(String source) {
 /// 规则身份由改写位置确定，不会把作者恰好同名的普通选择器误认成计数规则。
 css.StyleSheet parseFlowCssStyleSheet(String source) {
   source = normalizeFlowCssNulls(source);
-  source = _removeNonPrintableSelectorRules(source);
+  source = _recoverFlowCssRules(source);
   source = normalizeFlowCssImageFunctions(source);
   final output = StringBuffer();
   final names = <int, String>{};
