@@ -13,6 +13,43 @@ import 'package:flutter_test/flutter_test.dart';
 import '../../support/minimal_font_fixture.dart';
 
 void main() {
+
+  test('unsupported font formats skip I O without reviving an overridden src', () async {
+    for (final hint in ['format("woff2")', 'format(woff2)', 'format("unknown")', 'format(svg)', 'format(collection)', 'format("truetype ")', 'format("")', 'format("truetype\u00a0")']) {
+      final document = html.parse('<style>@font-face{font-family:Book;src:url(old.ttf);src:url(skipped.ttf) $hint}p{font-family:Book}</style><p>Text</p>');
+      final reads = <String>[];
+      final fonts = await EpubStyleResolver(
+        readCss: (_) async => null,
+        readResource: (path) async {
+          reads.add(path);
+          return (bytes: containerFont(), mimeType: 'font/ttf');
+        },
+      ).resolve(document, 'OPS/body.xhtml');
+      expect(reads, isEmpty, reason: hint);
+      expect(fonts, isEmpty);
+      expect(document.body!.text, 'Text');
+    }
+  });
+
+  test('font format filtering keeps unhinted and synonymous SFNT candidates and failure recovery', () async {
+    for (final hint in ['', 'format("TRUETYPE")', 'format(OPENTYPE)', r'format("\74 ruetype")']) {
+      final document = html.parse('<style>@font-face{font-family:Book;src:url(skipped.ttf) format(woff2),url(missing.ttf) format(opentype),url(corrupt.ttf) format(truetype),url(good.ttf) $hint}p{font-family:Book}</style><p>Text</p>');
+      final reads = <String>[];
+      final fonts = await EpubStyleResolver(
+        readCss: (_) async => null,
+        readResource: (path) async {
+          reads.add(path);
+          if (path.endsWith('missing.ttf')) throw StateError('unavailable');
+          if (path.endsWith('corrupt.ttf')) return (bytes: Uint8List.fromList([1]), mimeType: 'font/ttf');
+          return (bytes: containerFont(), mimeType: 'font/ttf');
+        },
+      ).resolve(document, 'OPS/body.xhtml');
+      expect(reads, ['OPS/missing.ttf', 'OPS/corrupt.ttf', 'OPS/good.ttf'], reason: hint);
+      expect(fonts, hasLength(1));
+      expect(resolveFlowCssFontFamilies(document)[document.querySelector('p')], [fonts.single.family]);
+      expect(document.body!.text, 'Text');
+    }
+  });
   test('font sources ignore nested URLs and preserve valid predecessors and local overrides', () async {
     for (final (value, expected) in [
       ('url(bad.ttf)!garbage', ['OPS/old.ttf']),

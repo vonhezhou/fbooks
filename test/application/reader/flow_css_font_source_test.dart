@@ -4,7 +4,7 @@ import 'package:fbooks/application/reader/flow_css_font_source_value.dart';
 import 'package:fbooks/application/reader/flow_css_printer.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-List<String>? sources(String value) {
+List<FlowCssFontSource>? candidates(String value) {
   final sheet = parseFlowCssStyleSheet('x{src:$value}');
   final rule = sheet.topLevels.whereType<css.RuleSet>().single;
   final declaration = rule.declarationGroup.declarations
@@ -13,7 +13,29 @@ List<String>? sources(String value) {
   return parseFlowCssFontSources(declaration?.expression);
 }
 
+List<String>? sources(String value) =>
+    candidates(value)?.map((source) => source.reference).toList();
+
 void main() {
+  test('format identity is decoded once without trimming string contents or accepting lists', () {
+    for (final (value, format) in [
+      ('format("TRUETYPE")', 'truetype'),
+      ('format(OPENTYPE)', 'opentype'),
+      (r'format("\74 ruetype")', 'truetype'),
+      ('format("unknown")', 'unknown'),
+      ('format("truetype ")', 'truetype '),
+      ('format("")', ''),
+    ]) {
+      expect(candidates('url(face.ttf) $value'), [
+        (reference: 'face.ttf', format: format),
+      ]);
+    }
+    expect(candidates('url(face.ttf)'), [
+      (reference: 'face.ttf', format: null),
+    ]);
+    expect(candidates('url(face.ttf) format("unknown","truetype")'), isNull);
+  });
+
   test(
     'font sources preserve top level order URL identity and complete hints',
     () {
@@ -38,7 +60,7 @@ void main() {
           );
         }
       }
-      // 本层判断语法，已存在的字符串格式提示加载策略保持不变。
+      // 本层保留语法身份，是否读取由资源适配器决定。
       expect(sources('url(face.ttf) format("unknown")'), ['face.ttf']);
       expect(sources('local("Other")'), isEmpty);
       expect(sources(r'url("literal\\name.ttf")'), [r'literal\name.ttf']);

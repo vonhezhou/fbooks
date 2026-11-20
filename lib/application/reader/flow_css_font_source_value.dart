@@ -27,6 +27,8 @@ const _technologies = {
   'color-cbdt',
 };
 
+typedef FlowCssFontSource = ({String reference, String? format});
+
 ({String name, String body})? _function(css.Expression term) {
   if (term is! css.FunctionTerm) return null;
   final name = parseFlowCssIdentifier(term.text);
@@ -42,12 +44,19 @@ const _technologies = {
   );
 }
 
-bool _format(String source) {
+String? _format(String source) {
   final start = skipFlowCssSpace(source, 0);
   final end = consumeFlowCssStringEnd(source, start, limit: source.length);
-  if (end != null) return skipFlowCssSpace(source, end) == source.length;
+  if (end != null) {
+    return skipFlowCssSpace(source, end) == source.length
+        ? flowCssAsciiLowercase(
+            decodeFlowCssStringContent(source.substring(start + 1, end - 1)),
+          )
+        : null;
+  }
   final name = parseFlowCssIdentifier(source);
-  return name != null && _formats.contains(flowCssAsciiLowercase(name));
+  final normalized = name == null ? null : flowCssAsciiLowercase(name);
+  return _formats.contains(normalized) ? normalized : null;
 }
 
 bool _tech(String source) => source.split(',').every((part) {
@@ -56,8 +65,8 @@ bool _tech(String source) => source.split(',').every((part) {
 });
 
 /// src 按顶层列表验证完整项；null 为无有效项，空列表为仅 local 的有效覆盖。
-/// 本层只判断语法，格式／技术可用性仍沿用现有加载策略，不遍历未知函数的 URL。
-List<String>? parseFlowCssFontSources(css.Expression? expression) {
+/// 本层保留格式身份，加载器决定可用性；不遍历未知函数的 URL。
+List<FlowCssFontSource>? parseFlowCssFontSources(css.Expression? expression) {
   if (expression is! css.Expressions) return null;
   final groups = <List<css.Expression>>[[]];
   for (final term in expression.expressions) {
@@ -68,7 +77,7 @@ List<String>? parseFlowCssFontSources(css.Expression? expression) {
     }
   }
   var valid = false;
-  final urls = <String>[];
+  final urls = <FlowCssFontSource>[];
   for (final group in groups) {
     if (group.isEmpty) continue;
     final first = group.first;
@@ -82,10 +91,12 @@ List<String>? parseFlowCssFontSources(css.Expression? expression) {
       continue;
     }
     var index = 1;
+    String? formatName;
     if (index < group.length) {
       final format = _function(group[index]);
       if (format?.name == 'format') {
-        if (!_format(format!.body)) continue;
+        formatName = _format(format!.body);
+        if (formatName == null) continue;
         index++;
       }
     }
@@ -99,7 +110,7 @@ List<String>? parseFlowCssFontSources(css.Expression? expression) {
     if (index != group.length) continue;
     valid = true;
     // URI 已由共享规范化器单次解码，不能再次去引号或反转义。
-    urls.add(first.text);
+    urls.add((reference: first.text, format: formatName));
   }
   return valid ? List.unmodifiable(urls) : null;
 }

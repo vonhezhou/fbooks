@@ -520,6 +520,7 @@ void main() {
     expect(registrations, 1);
     expect(chapter.text, searchable.text);
     expect(chapter.embeddedFonts, hasLength(1));
+    expect(chapter.embeddedFonts.single.faces.single, containerFont());
     expect(
       chapter.transitionalHtml,
       contains(chapter.embeddedFonts.single.family),

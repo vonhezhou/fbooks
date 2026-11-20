@@ -9,6 +9,8 @@ Uint8List epubStyleFixture(Uint8List font, {Uint8List? boldItalic}) {
   final pixel = base64Decode(
     'R0lGODlhAQABAIAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==',
   );
+  final unsupported = Uint8List.fromList(font)
+    ..[font.length - 1] = font.last ^ 1;
   final archive = Archive()
     ..addFile(text('mimetype', 'application/epub+zip'))
     ..addFile(
@@ -26,6 +28,7 @@ Uint8List epubStyleFixture(Uint8List font, {Uint8List? boldItalic}) {
       <item id="main" href="styles/main.css" media-type="text/css"/>
       <item id="base" href="styles/nested/base.css" media-type="text/css"/>
       <item id="font" href="fonts/book.ttf" media-type="font/ttf"/>
+      <item id="unsupported" href="fonts/unsupported.ttf" media-type="font/ttf"/>
       ${boldItalic == null ? '' : '<item id="variant" href="fonts/bold-italic.ttf" media-type="font/ttf"/>'}
       <item id="image" href="images/pic.gif" media-type="image/gif"/>
       <item id="toc" href="toc.ncx" media-type="application/x-dtbncx+xml"/>
@@ -41,7 +44,7 @@ Uint8List epubStyleFixture(Uint8List font, {Uint8List? boldItalic}) {
     ..addFile(
       text('OPS/styles/main.css', '''@import "nested/base.css";
       @import "missing.css";
-      @font-face {font-family:"\\50 ackaged Body";font-family:Bad,serif;src:url("../fonts/book.ttf");src:url("../fonts/invalid.ttf")!\\69 mportant;src:unknown(url("../fonts/hidden.ttf"))}
+      @font-face {font-family:"\\50 ackaged Body";font-family:Bad,serif;src:url("../fonts/unsupported.ttf") format("woff2"),url("../fonts/book.ttf") format("TRUETYPE");src:url("../fonts/invalid.ttf")!\\69 mportant;src:unknown(url("../fonts/hidden.ttf"))}
       ${boldItalic == null ? '' : '@font-face {font-family:"Packaged Body";font-weight:bold;font-style:italic;src:url("../fonts/bold-italic.ttf")}'}
       p {font-family:"Packaged Body",serif;font-style:italic}
       .missing{background-image:url("../images/missing.gif")}
@@ -69,6 +72,7 @@ Uint8List epubStyleFixture(Uint8List font, {Uint8List? boldItalic}) {
       ),
     )
     ..addFile(ArchiveFile('OPS/fonts/book.ttf', font.length, font))
+    ..addFile(ArchiveFile('OPS/fonts/unsupported.ttf', unsupported.length, unsupported))
     ..addFile(ArchiveFile('OPS/images/pic.gif', pixel.length, pixel));
   if (boldItalic != null) {
     archive.addFile(

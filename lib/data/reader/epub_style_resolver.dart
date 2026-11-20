@@ -180,7 +180,7 @@ class EpubStyleResolver {
     final collector = _DeclarationCollector();
     node.visit(collector);
     String? family;
-    List<String>? sources;
+    List<FlowCssFontSource>? sources;
     for (final declaration in collector.declarations) {
       switch (declaration.property.toLowerCase()) {
         case 'font-family':
@@ -193,7 +193,13 @@ class EpubStyleResolver {
     }
     if (family == null || sources == null) return;
     for (final source in sources) {
-      final target = resolvePath(origin, source);
+      // 仅 SFNT 的 TrueType／OpenType 容器可用；未知格式不读包内字节。
+      // 声明语法仍有效，不能因此复活被覆盖的旧 src。
+      if (source.format != null &&
+          !const {'truetype', 'opentype'}.contains(source.format)) {
+        continue;
+      }
+      final target = resolvePath(origin, source.reference);
       if (target == null) continue;
       final resource = await _optional(() => readResource(target));
       if (resource == null) continue;
