@@ -1,0 +1,317 @@
+import 'dart:typed_data';
+
+import 'package:archive/archive.dart';
+import 'package:epub_pro/epub_pro.dart';
+import 'package:fbooks/application/library/publication_format_inspector.dart';
+import 'package:fbooks/data/reader/epub_reading_direction.dart';
+import 'package:fbooks/data/reader/epub_resource_path.dart';
+import 'package:fbooks/data/reader/epub_style_resolver.dart';
+import 'package:fbooks/data/reader/html_flow_book.dart';
+import 'package:fbooks/data/reader/markup_document.dart';
+import 'package:fbooks/domain/reading/flow_document.dart';
+import 'package:html/dom.dart' as dom;
+import 'package:html/parser.dart' as html;
+import 'package:path/path.dart' as path;
+import 'package:xml/xml.dart';
+import 'package:xml/xml_events.dart';
+
+enum EpubConversionNotice { authorStylesReduced, activeContentRemoved }
+
+class EpubFlowConversion {
+  const EpubFlowConversion({
+    required this.book,
+    required this.notices,
+    required this.unavailableResources,
+  });
+
+  final HtmlFlowBook book;
+  final Map<String, Set<EpubConversionNotice>> notices;
+  final Set<String> unavailableResources;
+}
+
+// A3 独立转换入口；正式会话切换前仍需完成产物生命周期与旧定位映射。
+class EpubFlowConverter {
+  static const maxArchiveBytes = 64 * 1024 * 1024;
+  static const maxExpandedBytes = 128 * 1024 * 1024;
+  static const maxEntryBytes = 16 * 1024 * 1024;
+  static const maxEntries = 4096;
+  static const maxNodes = 100000;
+  static const maxDepth = 128;
+
+  Future<EpubFlowConversion> convert(Uint8List bytes) async {
+    _validateArchive(bytes);
+    final book = await EpubReader.openBook(bytes);
+    try {
+      final content = book.content;
+      final package = book.schema?.package;
+      if (content == null || package == null) {
+        throw const FormatException('Missing EPUB content');
+      }
+      final manifest = {
+        for (final item in package.manifest?.items ?? <EpubManifestItem>[])
+          item.id: item,
+      };
+      final files = <MapEntry<String, String>>[];
+      final notices = <String, Set<EpubConversionNotice>>{};
+      final visited = <String>{};
+      for (final item in package.spine?.items ?? <EpubSpineItemRef>[]) {
+        final reference = manifest[item.idRef];
+        final name = resolveEpubPath('book.opf', reference?.href);
+        final source = content.html[name];
+        if (name == null || source == null || !visited.add(name)) {
+          throw const FormatException('Invalid EPUB spine reference');
+        }
+        final prepared = _prepareMarkup(await source.readContentAsText());
+        notices[name] = Set.unmodifiable(prepared.notices);
+        files.add(MapEntry(name, prepared.markup));
+      }
+      if (files.isEmpty) {
+        throw const FormatException('No readable EPUB spine');
+      }
+      final styles = <String, String>{};
+      final unavailable = <String>{};
+      for (final entry in content.css.entries) {
+        try {
+          styles[normalizeEpubPath(entry.key)] = await entry.value
+              .readContentAsText();
+        } on Exception {
+          unavailable.add(entry.key);
+        }
+      }
+      final resources = <String, EpubStyleResource>{};
+      for (final entry in {...content.images, ...content.fonts}.entries) {
+        try {
+          resources[normalizeEpubPath(entry.key)] = (
+            bytes: Uint8List.fromList(await entry.value.readContentAsBytes()),
+            mimeType: entry.value.contentMimeType ?? 'application/octet-stream',
+          );
+        } on Exception {
+          unavailable.add(entry.key);
+        }
+      }
+      final navigation = await _navigation(book);
+      final relativeNavigation = [
+        for (final entry in navigation)
+          (
+            title: entry.title,
+            reference: _relativeReference(files.first.key, entry.reference),
+          ),
+      ];
+      final directory = book.schema?.contentDirectoryPath ?? '';
+      final converted = HtmlFlowBook(
+        formatKey: 'epub',
+        files: files,
+        inspection: PublicationInspection(
+          metadata: PublicationMetadataPatch(
+            title: book.title,
+            authors: book.authors,
+          ),
+        ),
+        resources: resources,
+        styles: styles,
+        navigation: relativeNavigation,
+        preserveBlockStyles: true,
+        listMarkerMode: FlowListMarkerMode.decoration,
+        pageDirection: epubReadingDirection(book),
+        chapterKey: (name) =>
+            'epub:${normalizeEpubPath(path.posix.join(directory, name))}#',
+      );
+      return EpubFlowConversion(
+        book: converted,
+        notices: Map.unmodifiable(notices),
+        unavailableResources: Set.unmodifiable(unavailable),
+      );
+    } finally {
+      await book.epubArchive.clear();
+    }
+  }
+
+  Future<List<({String title, String reference})>> _navigation(
+    EpubBookRef book,
+  ) async {
+    final package = book.schema!.package!;
+    final items = package.manifest?.items ?? <EpubManifestItem>[];
+    final nav =
+        items
+            .where(
+              (item) =>
+                  (item.properties ?? '').split(RegExp(r'\s+')).contains('nav'),
+            )
+            .firstOrNull ??
+        items
+            .where((item) => item.id == package.spine?.tableOfContents)
+            .firstOrNull;
+    final name = resolveEpubPath('book.opf', nav?.href);
+    final source = book.content!.allFiles[name];
+    if (name == null || source == null) return [];
+    final markup = await source.readContentAsText();
+    final entries = <({String title, String reference})>[];
+    void add(String title, String? reference) {
+      final target = resolveEpubPath(name, reference);
+      final uri = reference == null ? null : Uri.tryParse(reference);
+      if (target == null || uri == null) return;
+      entries.add((
+        title: title,
+        reference: Uri(
+          path: target,
+          fragment: uri.hasFragment ? uri.fragment : null,
+        ).toString(),
+      ));
+    }
+
+    if (nav?.mediaType == 'application/x-dtbncx+xml') {
+      final document = XmlDocument.parse(markup);
+      for (final point in document.descendants.whereType<XmlElement>().where(
+        (node) => node.name.local == 'navPoint',
+      )) {
+        final label = point.childElements
+            .where((node) => node.name.local == 'navLabel')
+            .firstOrNull;
+        final content = point.childElements
+            .where((node) => node.name.local == 'content')
+            .firstOrNull;
+        add(label?.innerText.trim() ?? '', content?.getAttribute('src'));
+      }
+    } else {
+      final document = html.parse(markup);
+      final navs = document.querySelectorAll('nav');
+      final toc =
+          navs
+              .where(
+                (node) =>
+                    node.attributes['epub:type']
+                            ?.split(RegExp(r'\s+'))
+                            .contains('toc') ==
+                        true ||
+                    node.attributes['role'] == 'doc-toc',
+              )
+              .firstOrNull ??
+          navs.firstOrNull;
+      for (final link in toc?.querySelectorAll('a[href]') ?? <dom.Element>[]) {
+        add(link.text.trim(), link.attributes['href']);
+      }
+    }
+    return entries;
+  }
+
+  String _relativeReference(String source, String reference) {
+    final uri = Uri.parse(reference);
+    return Uri(
+      path: path.posix.relative(uri.path, from: path.posix.dirname(source)),
+      fragment: uri.hasFragment ? uri.fragment : null,
+    ).toString();
+  }
+
+  void _validateArchive(Uint8List bytes) {
+    if (bytes.length > maxArchiveBytes) {
+      throw const FormatException('EPUB archive budget exceeded');
+    }
+    final directory = ZipDirectory();
+    var total = 0;
+    var count = 0;
+    final names = <String>{};
+    for (final header in directory.headers(
+      InputMemoryStream(bytes),
+      files: true,
+    )) {
+      final name = header.filename;
+      total += header.uncompressedSize;
+      count++;
+      if (count > maxEntries ||
+          header.uncompressedSize > maxEntryBytes ||
+          total > maxExpandedBytes) {
+        throw const FormatException('EPUB expanded budget exceeded');
+      }
+      if (name.contains('\\') ||
+          name.contains(':') ||
+          name.startsWith('/') ||
+          path.posix.normalize(name).startsWith('../') ||
+          name == '..' ||
+          !names.add(path.posix.normalize(name))) {
+        throw const FormatException('Invalid EPUB archive path');
+      }
+      if ((header.externalFileAttributes >> 16) & 0xf000 == 0xa000 ||
+          header.generalPurposeBitFlag & 1 != 0) {
+        throw const FormatException('Unsupported EPUB archive entry');
+      }
+      if (name == 'META-INF/encryption.xml') {
+        throw const FormatException('Encrypted EPUB conversion is unavailable');
+      }
+    }
+    // 先完成全包体积检查，再解压关键 XML，避免深层目录在第三方 DOM 构建前耗尽栈。
+    for (final header in directory.headers(InputMemoryStream(bytes))) {
+      if (!const {
+        '.xml',
+        '.opf',
+        '.ncx',
+      }.contains(path.posix.extension(header.filename).toLowerCase())) {
+        continue;
+      }
+      final source = decodeMarkupText(header.file!.getStream().toUint8List());
+      var depth = 0;
+      var nodes = 0;
+      for (final event in parseEvents(
+        source,
+        validateNesting: true,
+        validateDocument: true,
+      )) {
+        if (++nodes > maxNodes) {
+          throw const FormatException('EPUB XML budget exceeded');
+        }
+        if (event is XmlStartElementEvent) {
+          if (depth + 1 > maxDepth) {
+            throw const FormatException('EPUB XML depth exceeded');
+          }
+          if (!event.isSelfClosing) depth++;
+        } else if (event is XmlEndElementEvent) {
+          depth--;
+        }
+      }
+    }
+  }
+
+  ({String markup, Set<EpubConversionNotice> notices}) _prepareMarkup(
+    String source,
+  ) {
+    final document = html.parse(source);
+    final notices = <EpubConversionNotice>{};
+    final pending = <(dom.Node, int)>[(document, 0)];
+    var count = 0;
+    while (pending.isNotEmpty) {
+      final (node, depth) = pending.removeLast();
+      if (++count > maxNodes || depth > maxDepth) {
+        throw const FormatException('EPUB markup budget exceeded');
+      }
+      for (final child in node.nodes) {
+        pending.add((child, depth + 1));
+      }
+    }
+    for (final element in document.querySelectorAll('*')) {
+      if (const {
+        'script',
+        'iframe',
+        'object',
+        'embed',
+      }.contains(element.localName)) {
+        notices.add(EpubConversionNotice.activeContentRemoved);
+        element.remove();
+      }
+      final events = element.attributes.keys
+          .where((key) => key.toString().toLowerCase().startsWith('on'))
+          .toList();
+      if (events.isNotEmpty) {
+        notices.add(EpubConversionNotice.activeContentRemoved);
+      }
+      for (final event in events) {
+        element.attributes.remove(event);
+      }
+      if (element.localName == 'style' ||
+          element.localName == 'link' &&
+              element.attributes['rel']?.toLowerCase() == 'stylesheet' ||
+          element.attributes.containsKey('style')) {
+        notices.add(EpubConversionNotice.authorStylesReduced);
+      }
+    }
+    return (markup: document.outerHtml, notices: notices);
+  }
+}

@@ -18,9 +18,15 @@ history retain completed capabilities and acceptance evidence.
 已有兼容能力及临时 HTML 适配器保留，原工作区方向关键词修复已独立提交。
 下一步任务已整理为
 支持规范、calibre 复用验证、EPUB 转换闭环、产物生命周期、旧定位兼容、正式
-切换和分批格式扩展，建议顺序见待办 A 组，等待用户选定后再实施。
+切换和分批格式扩展。用户随后授权按清单自动持续推进 A 组；
+[内部文档支持规范 v1](internal-document-profile.md)（A1）已落地，明确结构／样式
+矩阵、资源边界、旧定位保护和 A2～A6 验收条件。[calibre 9.18.0 复用验证](calibre-conversion-evaluation.md)
+（A2）完成真实 CLI 成功／错误、四阶段和 Plumber API 核对。
+[A3 独立原型](epub-conversion-pipeline.md) 已打通真实 EPUB→语义块→现有阅读器，
+定向规则与三尺寸明暗交互通过；持久化产物、旧数据兼容和正式 EPUB 切换
+仍未完成，不能将原型或规范目标视为正式功能已交付。
 
-此前自动推进已暂停；“无需真机”仅用于识别执行条件，不能替代任务优先级和
+当前按 A1→A2→A3 推进；“无需真机”仅用于识别执行条件，不能替代任务优先级和
 结束条件。其余真实来源／原生专项继续保留，后续源管理、插件与已延期扩展
 保持原优先级。导航仍为书库／书单／浏览／搜索／设置，书源管理归入设置。
 Mansou 管理协议与分阶段验收见[源管理待办](../tasks/mansou-source-management.md)。

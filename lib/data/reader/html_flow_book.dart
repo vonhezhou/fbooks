@@ -6,6 +6,7 @@ import 'package:fbooks/data/reader/flow_html_content.dart';
 import 'package:fbooks/data/reader/local_svg_image.dart';
 import 'package:fbooks/domain/reading/flow_document.dart';
 import 'package:fbooks/domain/reading/flow_link.dart';
+import 'package:fbooks/domain/reading/flow_reading_direction.dart';
 import 'package:fbooks/domain/reading/reading_locator.dart';
 import 'package:html/parser.dart' as html;
 
@@ -18,6 +19,10 @@ class HtmlFlowBook {
     this.resources = const {},
     this.styles = const {},
     this.resolvePath = resolveEpubPath,
+    this.preserveBlockStyles = false,
+    this.listMarkerMode = FlowListMarkerMode.text,
+    this.pageDirection = FlowReadingDirection.automatic,
+    this.chapterKey,
     List<({String title, String reference})> navigation = const [],
   }) : _files = List.unmodifiable(files) {
     if (_files.isEmpty) throw const FormatException('No readable content');
@@ -48,11 +53,16 @@ class HtmlFlowBook {
   final Map<String, EpubStyleResource> resources;
   final Map<String, String> styles;
   final String? Function(String?, String?) resolvePath;
+  final bool preserveBlockStyles;
+  final FlowListMarkerMode listMarkerMode;
+  final FlowReadingDirection pageDirection;
+  final String Function(String path)? chapterKey;
   final _chapterPaths = <String, int>{};
   final _contents = <FlowTableOfContentsEntry>[];
 
   FlowDocument document(String publicationId) => FlowDocument(
     publicationId: publicationId,
+    pageDirection: pageDirection,
     chapters: [
       for (final (index, file) in _files.indexed)
         FlowChapter(
@@ -67,6 +77,7 @@ class HtmlFlowBook {
   );
 
   String _key(int index) =>
+      chapterKey?.call(normalizeEpubPath(_files[index].key)) ??
       '$formatKey:${normalizeEpubPath(_files[index].key)}';
 
   String _title(int index) =>
@@ -104,6 +115,8 @@ class HtmlFlowBook {
     final content = parseFlowHtml(
       document.outerHtml,
       includeImages: resources,
+      preserveBlockStyles: preserveBlockStyles,
+      listMarkerMode: listMarkerMode,
       resolveLink: (reference) => link(file.key, reference),
       resolveImage: resources
           ? (reference) {
@@ -187,6 +200,8 @@ class HtmlFlowBook {
       if (selected == null) return null;
       final note = parseFlowHtml(
         selected.outerHtml,
+        preserveBlockStyles: preserveBlockStyles,
+        listMarkerMode: listMarkerMode,
         resolveLink: (reference) => link(source.key, reference),
       );
       footnote = FlowFootnote(
