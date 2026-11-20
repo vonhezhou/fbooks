@@ -3,6 +3,20 @@ import 'package:fbooks/domain/reading/flow_box_insets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+  test('cell width projection preserves spans and canonical text', () {
+    const source =
+        '''<table><tr><th colspan="2" style="width:8em">Alpha</th><td width="80">Beta</td></tr></table>''';
+    final old = parseFlowHtml(source);
+    final parsed = parseFlowHtml(source, preserveBlockStyles: true);
+    final table = parsed.blocks.single.table!;
+    expect(table.cellStyles.single.first.minimumWidth!.value, 8);
+    expect(table.cellStyles.single.first.minimumWidth!.unit, FlowLengthUnit.em);
+    expect(table.cellStyles.single.last.minimumWidth!.value, 80);
+    expect(table.rowLayout.single.cells.first.columnSpan, 2);
+    expect(table.rows.single, ['Alpha', 'Beta']);
+    expect(parsed.text, old.text);
+    expect(old.blocks.single.table!.cellStyles, isEmpty);
+  });
   test(
     'column width projection retains spans, group defaults and canonical text',
     () {

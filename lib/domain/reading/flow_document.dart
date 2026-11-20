@@ -455,6 +455,7 @@ class FlowTableCellStyle {
     this.verticalAlignment = FlowTableCellVerticalAlignment.middle,
     this.hideEmptyDecoration = false,
     this.minimumHeight,
+    this.minimumWidth,
   });
   final FlowDirectionalBoxInsets? padding;
   final FlowDirectionalBoxDecoration? decoration;
@@ -468,6 +469,9 @@ class FlowTableCellStyle {
 
   /// 内容盒最小高度；内边距和实际边框另计，null 为自动。
   final FlowLength? minimumHeight;
+
+  /// 内容盒最小宽度；内边距和实际边框另计，null 为自动。
+  final FlowLength? minimumWidth;
 }
 
 class FlowTableSpacing {

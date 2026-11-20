@@ -283,9 +283,13 @@ class RenderFlowTableLayout extends RenderBox
 
   List<double> _usedWidths(List<RenderBox> cells, BoxConstraints constraints) {
     final widths = _widths(cells);
-    final minima = _columnMinimumWidths.isEmpty
-        ? null
-        : _widths(cells, minimum: true);
+    final hasMinimum =
+        _columnMinimumWidths.isNotEmpty ||
+        cells.any(
+          (cell) =>
+              cell is RenderFlowTableCell && cell._style.minimumWidth != null,
+        );
+    final minima = hasMinimum ? _widths(cells, minimum: true) : null;
     var minimum = 0.0;
     if (minima != null) {
       for (var index = 0; index < widths.length; index++) {
@@ -793,7 +797,10 @@ class RenderFlowTableCell extends RenderBox
     // 保留最小内容宽度，溢出交给表格滚动范围，不把有效文字裁成零宽。
     final width = math.max(
       available,
-      firstChild!.getMinIntrinsicWidth(double.infinity),
+      math.max(
+        firstChild!.getMinIntrinsicWidth(double.infinity),
+        _minimumContentWidth,
+      ),
     );
     return BoxConstraints.tightFor(width: width);
   }
@@ -833,10 +840,21 @@ class RenderFlowTableCell extends RenderBox
 
   @override
   double computeMinIntrinsicWidth(double height) =>
-      firstChild!.getMinIntrinsicWidth(height) + _insets(0).horizontal;
+      math.max(firstChild!.getMinIntrinsicWidth(height), _minimumContentWidth) +
+      _insets(0).horizontal;
   @override
   double computeMaxIntrinsicWidth(double height) =>
-      firstChild!.getMaxIntrinsicWidth(height) + _insets(0).horizontal;
+      math.max(firstChild!.getMaxIntrinsicWidth(height), _minimumContentWidth) +
+      _insets(0).horizontal;
+
+  double get _minimumContentWidth {
+    final width = _style.minimumWidth?.resolve(
+      fontSize: _fontSize,
+      rootFontSize: _fontSize,
+      containingWidth: 0,
+    );
+    return width != null && width.isFinite && width > 0 ? width : 0;
+  }
 
   Size _naturalSize(Size body, EdgeInsets insets) {
     final minimum = _style.minimumHeight?.resolve(

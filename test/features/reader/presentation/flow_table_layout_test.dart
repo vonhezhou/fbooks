@@ -182,6 +182,153 @@ void main() {
   );
 
   testWidgets(
+    'cell minimum content width adds padding and resolved borders and updates',
+    (tester) async {
+      const side = FlowBoxBorderSide(width: FlowLength(2), visible: true);
+      const borders = FlowBoxDecoration(
+        top: side,
+        right: side,
+        bottom: side,
+        left: side,
+      );
+      const decoration = FlowDirectionalBoxDecoration(
+        leftToRight: borders,
+        rightToLeft: borders,
+      );
+      const insets = FlowBoxInsets(
+        top: FlowLength(10),
+        right: FlowLength(10),
+        bottom: FlowLength(10),
+        left: FlowLength(10),
+      );
+      for (final collapsed in [false, true]) {
+        for (final width in [80.0, 100.0]) {
+          await pumpTable(tester, [
+            cell(
+              key: const Key('width-cell'),
+              style: FlowTableCellStyle(
+                minimumWidth: FlowLength(width),
+                padding: padding(insets),
+                decoration: decoration,
+              ),
+              collapsedBorderInsets: collapsed ? const EdgeInsets.all(1) : null,
+            ),
+            cell(
+              key: const Key('width-content'),
+              style: const FlowTableCellStyle(minimumWidth: FlowLength(1)),
+            ),
+          ]);
+          final first = tester.renderObject<RenderFlowTableCell>(
+            find.byKey(const Key('width-cell')),
+          );
+          expect(first.size.width, width + (collapsed ? 22 : 24));
+          expect(first.contentRect.width, width);
+          expect(
+            tester.getSize(find.byKey(const Key('width-content'))).width,
+            40,
+          );
+          final table = tester.renderObject<RenderFlowTableLayout>(
+            find.byKey(const Key('table')),
+          );
+          expect(table.getDryLayout(table.constraints), table.size);
+          expect(tester.takeException(), isNull);
+        }
+      }
+    },
+  );
+
+  testWidgets(
+    'spanning cell width survives tight columns and RTL with no column hints',
+    (tester) async {
+      const grid = FlowTableGrid(
+        rows: 2,
+        columns: 2,
+        cells: [
+          FlowTableCellPlacement(
+            sourceRow: 0,
+            sourceColumn: 0,
+            row: 0,
+            column: 0,
+            columnSpan: 2,
+          ),
+          FlowTableCellPlacement(
+            sourceRow: 1,
+            sourceColumn: 0,
+            row: 1,
+            column: 0,
+          ),
+          FlowTableCellPlacement(
+            sourceRow: 1,
+            sourceColumn: 1,
+            row: 1,
+            column: 1,
+          ),
+        ],
+      );
+      for (final direction in TextDirection.values) {
+        for (final (width, expectedTableWidth) in [
+          (200.0, 216.0),
+          (100.0, 160.0),
+        ]) {
+          await tester.pumpWidget(
+            MaterialApp(
+              home: Align(
+                alignment: Alignment.topLeft,
+                child: SizedBox(
+                  width: 160,
+                  child: FlowTableLayout(
+                    key: const Key('spanned-width-table'),
+                    columns: 2,
+                    grid: grid,
+                    horizontalSpacing: 6,
+                    textDirection: direction,
+                    children: [
+                      cell(
+                        key: const Key('width-span'),
+                        style: FlowTableCellStyle(
+                          minimumWidth: FlowLength(width),
+                          padding: padding(
+                            const FlowBoxInsets(
+                              left: FlowLength(2),
+                              right: FlowLength(2),
+                            ),
+                          ),
+                        ),
+                      ),
+                      cell(key: const Key('width-start')),
+                      cell(key: const Key('width-end')),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          );
+          await tester.pumpAndSettle();
+          final table = tester.renderObject<RenderFlowTableLayout>(
+            find.byKey(const Key('spanned-width-table')),
+          );
+          // 内容下限不足时溢出，否则满足父级 160px；跨格不含两侧外部间距。
+          expect(table.logicalWidth, closeTo(expectedTableWidth, .001));
+          expect(
+            tester.getSize(find.byKey(const Key('width-span'))).width,
+            closeTo(expectedTableWidth - 12, .001),
+          );
+          final start = tester
+              .getTopLeft(find.byKey(const Key('width-start')))
+              .dx;
+          final end = tester.getTopLeft(find.byKey(const Key('width-end'))).dx;
+          expect(
+            direction == TextDirection.ltr ? end - start : start - end,
+            closeTo((expectedTableWidth - 18) / 2 + 6, .001),
+          );
+          expect(table.getDryLayout(table.constraints), table.size);
+          expect(tester.takeException(), isNull);
+        }
+      }
+    },
+  );
+
+  testWidgets(
     'cell minimum content height adds padding and actual borders without clipping',
     (tester) async {
       const side = FlowBoxBorderSide(width: FlowLength(2), visible: true);

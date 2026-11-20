@@ -197,7 +197,7 @@ void main() {
                 '<tr><td style="$rowBackground padding:0;border:1px ridge #6688aa">Three<br>Line<br>Text</td>'
                 '<td style="padding:3px 1em;background-color:rgba(32,128,64,.2);text-align:right">Beta</td></tr></table>'
                 '<p>Selection below.</p><table dir="$direction" style="border-spacing:0"><colgroup style="width:8em"><col style="width:6em"><col></colgroup><tr style="height:4em">'
-                '<td style="padding:3px;border:1px solid #6688aa">PickAlpha</td>'
+                '<td style="width:8em;padding:3px;border:1px solid #6688aa">PickAlpha</td>'
                 '<td style="padding:3px;border:1px solid #6688aa">PickOmega</td></tr></table>$tail';
             late FlowChapter chapter;
             var position = const TextOffsetLocator(chapterIndex: 0, offset: 0);
@@ -305,7 +305,7 @@ void main() {
                     .clamp(minimum, double.infinity);
             expect(
               cells()[4].size.width,
-              closeTo(columnWidth('PickAlpha', 108), .001),
+              closeTo(columnWidth('PickAlpha', 152), .001),
             );
             expect(
               cells()[5].size.width,
@@ -464,7 +464,7 @@ void main() {
             expect(cells()[4].size.height, closeTo(96, .001));
             expect(
               cells()[4].size.width,
-              closeTo(columnWidth('PickAlpha', 144), .001),
+              closeTo(columnWidth('PickAlpha', 200), .001),
             );
             final resizedTable = tester
                 .renderObjectList<RenderFlowTableLayout>(

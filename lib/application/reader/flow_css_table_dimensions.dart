@@ -11,10 +11,10 @@ Map<dom.Element, FlowLength> resolveFlowCssTableHeights(
   dom.Document document,
 ) => _resolveLengths(document, 'height', const {'tr', 'td', 'th'});
 
-/// 列组宽度为未指定列宽的列提供缺省值；具体覆盖由表格轨道装配。
-Map<dom.Element, FlowLength> resolveFlowCssColumnWidths(
+/// 列组提供逐列缺省值，单元格宽度为内容盒下限；具体边界由表格布局处理。
+Map<dom.Element, FlowLength> resolveFlowCssTableWidths(
   dom.Document document,
-) => _resolveLengths(document, 'width', const {'col', 'colgroup'});
+) => _resolveLengths(document, 'width', const {'col', 'colgroup', 'td', 'th'});
 
 Map<dom.Element, FlowLength> _resolveLengths(
   dom.Document document,

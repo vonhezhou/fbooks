@@ -299,8 +299,8 @@ class _FlowHtmlParser {
       ? resolveFlowCssTableHeights(document)
       : const <dom.Element, FlowLength>{};
 
-  late final _columnWidths = preserveBlockStyles
-      ? resolveFlowCssColumnWidths(document)
+  late final _tableWidths = preserveBlockStyles
+      ? resolveFlowCssTableWidths(document)
       : const <dom.Element, FlowLength>{};
 
   _TextPart? _part;
@@ -877,7 +877,7 @@ class _FlowHtmlParser {
           FlowTableTrackLayout(
             start: declaredColumns,
             span: span,
-            minimumWidth: _columnWidths[element],
+            minimumWidth: _tableWidths[element],
             decoration: _decorations[element],
           ),
         );
@@ -905,7 +905,7 @@ class _FlowHtmlParser {
             FlowTableTrackLayout(
               start: start,
               span: declaredColumns - start,
-              minimumWidth: _columnWidths[element],
+              minimumWidth: _tableWidths[element],
               decoration: _decorations[element],
             ),
           );
@@ -963,6 +963,7 @@ class _FlowHtmlParser {
             styles.add(
               FlowTableCellStyle(
                 minimumHeight: _tableHeights[cell],
+                minimumWidth: _tableWidths[cell],
                 hideEmptyDecoration:
                     (_emptyCells[cell] ?? false) &&
                     !_hasCellContent(cell, properties),
