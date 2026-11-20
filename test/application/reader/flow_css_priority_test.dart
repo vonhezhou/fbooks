@@ -1,4 +1,5 @@
 import 'package:fbooks/application/reader/flow_css.dart';
+import 'package:fbooks/application/reader/flow_counter_registry.dart';
 import 'package:fbooks/application/reader/flow_css_counter_rule.dart';
 import 'package:fbooks/application/reader/flow_css_declaration_support.dart';
 import 'package:fbooks/application/reader/flow_css_font_weight.dart';
@@ -19,6 +20,34 @@ Iterable<String> roundTrips(String source) sync* {
 }
 
 void main() {
+  test('important counter descriptors are ignored before parsing without changing string symbols', () {
+    for (final flag in [
+      '!important',
+      '!IMPORTANT',
+      r'!\69 mportant',
+      r'!/**/\69 mportant/**/',
+    ]) {
+      for (final end in ['}', '']) {
+        for (final source in roundTrips(
+          '@counter-style Named{system:cyclic;symbols:"good";symbols:"bad"$flag;suffix:"!important";prefix:"bad"$flag$end',
+        )) {
+          final registry = FlowCounterRegistry([source]);
+          expect(registry.marker(1, 'Named'), 'good!important', reason: source);
+        }
+      }
+      for (final source in roundTrips('p{padding:4px$flag')) {
+        final document = html.parse(
+          '<style>$source</style><p style="padding:8px">Text</p>',
+        );
+        expect(
+          resolveFlowCssPadding(
+            document,
+          )[document.querySelector('p')]!.leftToRight.top.value,
+          4,
+        );
+      }
+    }
+  });
   test('priority consumes complete tokens without rewriting strings URLs or escaped whitespace', () {
     for (final flag in [
       r'!\69 mportant',

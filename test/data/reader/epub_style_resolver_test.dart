@@ -13,6 +13,50 @@ import '../../support/minimal_font_fixture.dart';
 
 void main() {
 
+  test('important font and image descriptors neither read resources nor replace valid predecessors', () async {
+    for (final flag in ['!important', '!IMPORTANT', r'!\69 mportant', r'!/**/\69 mportant/**/']) {
+      final document = html.parse('''<style>
+        @supports (font-weight:bold) {
+          @font-face{font-family:Book;font-family:Bad$flag;src:url(good.ttf);src:url(bad.ttf)$flag}
+          @font-face{font-family:Missing$flag;src:url(missing.ttf)}
+          @font-face{font-family:Absent;src:url(absent.ttf)$flag}
+          @counter-style Named{system:cyclic;symbols:"good";symbols:url(bad.png)$flag;prefix:url(prefix.png)$flag}
+        }
+        p{font-family:Book;font-style:italic}
+      </style><p>Text</p>''');
+      final reads = <String>[];
+      final fonts = await EpubStyleResolver(
+        readCss: (_) async => null,
+        readResource: (path) async {
+          reads.add(path);
+          return (bytes: containerFont(), mimeType: 'font/ttf');
+        },
+      ).resolve(document, 'OPS/body.xhtml');
+      expect(reads, ['OPS/good.ttf'], reason: flag);
+      expect(fonts, hasLength(1));
+      expect(document.querySelector('style')!.text, contains(fonts.single.family));
+      expect(document.querySelector('style')!.text, isNot(contains('Bad')));
+      expect(document.body!.text, 'Text');
+    }
+  });
+
+  test('important font descriptor at EOF is ignored without suppressing prior source', () async {
+    for (final flag in ['!IMPORTANT', r'!\69 mportant']) {
+      final document = html.parse('<style>@font-face{font-family:Book;src:url(good.ttf);src:url(bad.ttf)$flag</style><p>Text</p>');
+      final reads = <String>[];
+      final fonts = await EpubStyleResolver(
+        readCss: (_) async => null,
+        readResource: (path) async {
+          reads.add(path);
+          return (bytes: containerFont(), mimeType: 'font/ttf');
+        },
+      ).resolve(document, 'OPS/body.xhtml');
+      expect(reads, ['OPS/good.ttf']);
+      expect(fonts, hasLength(1));
+      expect(document.body!.text, 'Text');
+    }
+  });
+
   test('escaped priority gates local resources and preserves unquoted URL identity', () async {
     final document = html.parse('<link rel="stylesheet" href="priority.css"><p>Text</p>');
     final reads = <String>[];

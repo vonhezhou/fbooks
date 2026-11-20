@@ -13,6 +13,8 @@ final _stringNewline = RegExp(r'[\r\n\f]');
 const _blockRules = {'media', 'supports', 'font-face', 'counter-style'};
 const _statementRules = {..._blockRules, 'import', 'namespace', 'charset'};
 
+enum _DeclarationContext { none, style, descriptor }
+
 /// csslib 尚未识别 @counter-style；借用其声明解析，保留独立的规则身份。
 class FlowCssCounterStyleRule extends css.RuleSet {
   FlowCssCounterStyleRule(this.name, css.RuleSet rule)
@@ -198,7 +200,7 @@ String _recoverFlowCssRules(String source) {
   }
   final output = StringBuffer();
   final ruleLists = <bool>[true];
-  final styleDeclarations = <bool>[false];
+  final declarationContexts = <_DeclarationContext>[_DeclarationContext.none];
   final starts = <int>[0];
   final badStrings = <bool>[false];
   var copied = 0;
@@ -206,8 +208,8 @@ String _recoverFlowCssRules(String source) {
   var brackets = 0;
   int? discardedStart;
   var discardedDepth = 0;
-  void normalizePriority(int start, int end) {
-    if (!styleDeclarations.last ||
+  void normalizeDeclaration(int start, int end) {
+    if (declarationContexts.last == _DeclarationContext.none ||
         badStrings.last ||
         discardedStart != null ||
         _directiveName(source, start, end) != null) {
@@ -217,7 +219,11 @@ String _recoverFlowCssRules(String source) {
     if (!raw.contains('!')) return;
     final priority = splitFlowCssDeclarationPriority(raw);
     if (!priority.important) return;
-    final normalized = '${priority.value}!important';
+    // 描述符不参与级联；重要声明无效，不能覆盖前值或触发资源读取。
+    final normalized =
+        declarationContexts.last == _DeclarationContext.descriptor
+        ? ''
+        : '${priority.value}!important';
     if (normalized == raw) return;
     output.write(source.substring(copied, start));
     output.write(normalized);
@@ -281,12 +287,17 @@ String _recoverFlowCssRules(String source) {
         discardedStart = start;
         discardedDepth = ruleLists.length + 1;
       }
-      styleDeclarations.add(ruleLists.last && directive == null);
+      declarationContexts.add(switch ((ruleLists.last, directive)) {
+        (true, null) => _DeclarationContext.style,
+        (true, 'font-face' || 'counter-style') =>
+          _DeclarationContext.descriptor,
+        _ => _DeclarationContext.none,
+      });
       ruleLists.add(group);
       starts.add(index + 1);
       badStrings.add(false);
     } else if (parentheses == 0 && brackets == 0 && char == '}') {
-      normalizePriority(starts.last, index);
+      normalizeDeclaration(starts.last, index);
       if (badStrings.last && discardedStart == null) {
         output.write(source.substring(copied, starts.last));
         copied = index;
@@ -300,7 +311,7 @@ String _recoverFlowCssRules(String source) {
         ruleLists.removeLast();
         starts.removeLast();
         badStrings.removeLast();
-        styleDeclarations.removeLast();
+        declarationContexts.removeLast();
       }
       starts[starts.length - 1] = index + 1;
       badStrings[badStrings.length - 1] = false;
@@ -317,11 +328,14 @@ String _recoverFlowCssRules(String source) {
         output.write(source.substring(copied, start));
         copied = index + 1;
       } else {
-        normalizePriority(start, index);
+        normalizeDeclaration(start, index);
       }
       starts[starts.length - 1] = index + 1;
       badStrings[badStrings.length - 1] = false;
     }
+  }
+  if (parentheses == 0 && brackets == 0) {
+    normalizeDeclaration(starts.last, source.length);
   }
   if (discardedStart != null || badStrings.last) {
     output.write(source.substring(copied, discardedStart ?? starts.last));
