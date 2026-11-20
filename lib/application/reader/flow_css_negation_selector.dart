@@ -1,7 +1,6 @@
 import 'package:csslib/parser.dart' as css;
 import 'package:csslib/visitor.dart' as css;
 import 'package:fbooks/application/reader/flow_css_identifier.dart';
-import 'package:fbooks/application/reader/flow_css_nth_selector.dart';
 import 'package:fbooks/application/reader/flow_css_selector_source.dart';
 
 class FlowCssNegationSelector {
@@ -10,7 +9,7 @@ class FlowCssNegationSelector {
   final int atomCount;
 }
 
-/// 从完整恢复参数解析，不读取原生 not 的占位参数；仅接受非嵌套的复合条件列表。
+/// 从完整恢复参数解析，不读取原生 not 的占位参数；接受非嵌套的选择器列表。
 FlowCssNegationSelector? parseFlowCssNegationSelector(
   css.Selector owner,
   css.SimpleSelector atom,
@@ -50,42 +49,15 @@ FlowCssNegationSelector? parseFlowCssNegationSelector(
   }
   var count = 0;
   for (final selector in group.selectors) {
-    final text = flowCssSelectorSource(selector);
-    final selectorSpan = selector.span;
-    if (text == null ||
-        selectorSpan == null ||
-        selector.simpleSelectorSequences.isEmpty) {
+    if (selector.span == null || selector.simpleSelectorSequences.isEmpty) {
       return null;
     }
-    var previous = 0;
-    var first = true;
     for (final sequence in selector.simpleSelectorSequences) {
-      final condition = sequence.simpleSelector;
-      final conditionSpan = condition.span;
-      if (condition is css.NegationSelector ||
-          conditionSpan == null ||
+      if (sequence.simpleSelector is css.NegationSelector ||
+          sequence.simpleSelector.span == null ||
           ++count > 4096) {
         return null;
       }
-      final offset = conditionSpan.start.offset - selectorSpan.start.offset;
-      if (offset < previous ||
-          offset > text.length ||
-          (first
-                  ? skipFlowCssSpace(text, previous)
-                  : skipFlowCssComments(text, previous)) !=
-              offset) {
-        return null;
-      }
-      previous =
-          parseFlowCssNthSelector(selector, condition)?.end ??
-          conditionSpan.end.offset - selectorSpan.start.offset;
-      if (previous < offset || previous > text.length) {
-        return null;
-      }
-      first = false;
-    }
-    if (skipFlowCssSpace(text, previous) != text.length) {
-      return null;
     }
   }
   return FlowCssNegationSelector(group, count);

@@ -148,7 +148,7 @@ void main() {
       for (final selector in [
         'p:not/**/(.skip)',
         'p: /**/not(.skip)',
-        'p:not(/* before */.skip .other/* after */)',
+        'p:not(/* before */.skip > > .other/* after */)',
         'p:not(/* before */.skip,,.other/* after */)',
         'p:not(/* unterminated .skip)',
       ]) {

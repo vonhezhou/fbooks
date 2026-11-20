@@ -15,6 +15,8 @@ final _cssSpace = RegExp(r'[ \t\r\n\f]+');
 
 class _MatchLimit implements Exception {}
 
+typedef _CompiledSelector = List<List<css.SimpleSelectorSequence>>;
+
 typedef _SiblingPosition = ({
   int forward,
   int reverse,
@@ -24,7 +26,7 @@ typedef _SiblingPosition = ({
 
 class _SelectorMatchContext {
   _SelectorMatchContext(this.attributes, this.names, this.negations);
-  final Map<css.SimpleSelector, List<List<css.SimpleSelector>>> negations;
+  final Map<css.SimpleSelector, List<_CompiledSelector>> negations;
   final Map<css.SimpleSelector, FlowCssAttributeValue> attributes;
   final Map<css.SimpleSelector, String> names;
   var remaining = 1048576;
@@ -97,11 +99,14 @@ List<dom.Element> flowCssQuerySelectorAll(
   final selector = group.selectors.single;
   final sequences = selector.simpleSelectorSequences;
   if (sequences.isEmpty || !sequences.first.isCombinatorNone) return const [];
-  final compounds = <List<css.SimpleSelectorSequence>>[];
+  final compounds = _compileRelations(selector);
+  if (compounds == null) {
+    return const [];
+  }
   final nths = <css.SimpleSelector, FlowCssNthSelector>{};
   final attributes = <css.SimpleSelector, FlowCssAttributeValue>{};
   final names = <css.SimpleSelector, String>{};
-  final negations = <css.SimpleSelector, List<List<css.SimpleSelector>>>{};
+  final negations = <css.SimpleSelector, List<_CompiledSelector>>{};
   var atomCount = sequences.length;
   for (final sequence in sequences) {
     final atom = sequence.simpleSelector;
@@ -116,19 +121,25 @@ List<dom.Element> flowCssQuerySelectorAll(
       if (atomCount > 4096) {
         return const [];
       }
-      negations[atom] = [
-        for (final member in argument.group.selectors)
-          [
-            for (final part in member.simpleSelectorSequences)
-              part.simpleSelector,
-          ],
-      ];
-      for (final member in argument.group.selectors) {
+      final compiled = <_CompiledSelector>[];
+      for (final text in flowCssSelectorGroupTexts(argument.group)!) {
+        final errors = <css.Message>[];
+        final group = parseFlowCssSelectorGroup(text, errors: errors);
+        if (errors.isNotEmpty || group == null || group.selectors.length != 1) {
+          return const [];
+        }
+        final member = group.selectors.single;
+        final relations = _compileRelations(member);
+        if (relations == null) {
+          return const [];
+        }
+        compiled.add(relations);
         conditions.addAll([
           for (final part in member.simpleSelectorSequences)
             (part.simpleSelector, member),
         ]);
       }
+      negations[atom] = compiled;
     } else {
       conditions.add((atom, selector));
     }
@@ -165,8 +176,6 @@ List<dom.Element> flowCssQuerySelectorAll(
         nths[condition] = nth;
       }
     }
-    if (compounds.isEmpty || !sequence.isCombinatorNone) compounds.add([]);
-    compounds.last.add(sequence);
   }
   final budget = _SelectorMatchContext(attributes, names, negations);
   final result = <dom.Element>[];
@@ -188,9 +197,32 @@ List<dom.Element> flowCssQuerySelectorAll(
   return result;
 }
 
+/// 外层和逻辑参数共用关系编译；参数先经源码规范化，注释不改变关系身份。
+_CompiledSelector? _compileRelations(css.Selector selector) {
+  final sequences = selector.simpleSelectorSequences;
+  if (sequences.isEmpty || !sequences.first.isCombinatorNone) {
+    return null;
+  }
+  final result = <List<css.SimpleSelectorSequence>>[];
+  for (final sequence in sequences) {
+    if (!(sequence.isCombinatorNone ||
+        sequence.isCombinatorDescendant ||
+        sequence.isCombinatorGreater ||
+        sequence.isCombinatorPlus ||
+        sequence.isCombinatorTilde)) {
+      return null;
+    }
+    if (result.isEmpty || !sequence.isCombinatorNone) {
+      result.add([]);
+    }
+    result.last.add(sequence);
+  }
+  return result;
+}
+
 bool _matches(
   dom.Element element,
-  List<List<css.SimpleSelectorSequence>> compounds,
+  _CompiledSelector compounds,
   _SelectorMatchContext budget,
   Map<css.SimpleSelector, FlowCssNthSelector> nths,
 ) {
@@ -278,16 +310,9 @@ bool _atomMatches(
 ) {
   if (atom is css.NegationSelector) {
     budget.use();
-    for (final compound in budget.negations[atom]!) {
-      var matches = true;
-      for (final condition in compound) {
-        budget.use();
-        if (!_atomMatches(element, condition, budget, nths)) {
-          matches = false;
-          break;
-        }
-      }
-      if (matches) {
+    for (final selector in budget.negations[atom]!) {
+      budget.use();
+      if (_matches(element, selector, budget, nths)) {
         return false;
       }
     }

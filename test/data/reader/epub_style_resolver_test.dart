@@ -10,6 +10,43 @@ import 'package:flutter_test/flutter_test.dart';
 import '../../support/minimal_font_fixture.dart';
 
 void main() {
+  test(
+    'complex negation preserves ancestor and sibling identity through cleanup',
+    () async {
+      final document = html.parse(
+        r'''<style>
+      @supports selector(p:not(section > p[lang=fr],p + p[lang=en])) {
+        p:not(section > p[lang=fr],p + p[lang=en]){font-weight:bold;background-image:url(real.png)}
+        p:not(p ~ p){font-style:italic}
+      }
+      p:not(div > p){text-decoration-line:underline}
+      @supports selector(p:not(section > p,:hover)) {p{background-image:url(unsupported.png)}}
+    </style><section><p lang="en">Alpha</p><!--between--><p lang="fr">Beta</p></section>''',
+      );
+      final reads = <String>[];
+      await EpubStyleResolver(
+        readCss: (_) async => null,
+        readResource: (path) async {
+          reads.add(path);
+          return (bytes: Uint8List.fromList([1]), mimeType: 'image/png');
+        },
+      ).resolve(document, 'OPS/body.xhtml');
+      expect(reads, ['OPS/real.png']);
+      final paragraphs = document.querySelectorAll('p');
+      final styles = resolveFlowCss(
+        document,
+        properties: {'font-weight', 'font-style', 'text-decoration-line'},
+      );
+      expect(styles[paragraphs[0]], {
+        'font-weight': 'bold',
+        'font-style': 'italic',
+        'text-decoration-line': 'underline',
+      });
+      expect(styles[paragraphs[1]], {'text-decoration-line': 'underline'});
+      expect(document.body!.text, 'AlphaBeta');
+    },
+  );
+
   test('compound negation lists preserve cleanup, specificity and unsupported member gates', () async {
     final document = html.parse(
       r'''<style>

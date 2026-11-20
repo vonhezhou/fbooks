@@ -90,7 +90,7 @@ void main() {
       {'font-weight': 'bold', 'font-style': 'italic'},
     );
   });
-  test('negation lists are unforgiving and preserve unsupported relations or nested conditions', () {
+  test('negation lists are unforgiving and preserve damaged relations or nested conditions', () {
     for (final argument in [
       '.note,',
       ',.note',
@@ -98,10 +98,10 @@ void main() {
       '.note,:hover',
       '.note,:unknown',
       '.note,:not(.x)',
-      '.note .other',
-      '.note > .other',
-      '.note + .other',
-      '.note ~ .other',
+      '.note || .other',
+      '.note > > .other',
+      '.note + + .other',
+      '.note ~ ~ .other',
       '> p',
       'p*',
       '.a..b',
