@@ -2,6 +2,54 @@ final _escape = RegExp(
   r'\\(?:[0-9a-fA-F]{1,6}(?:\r\n|[ \t\r\n\f])?|\r\n|[\s\S])',
 );
 
+/// 引号字符串的完整边界；十六进制终止空白及续行中的 CRLF 视为一个换行。
+int? consumeFlowCssStringEnd(String source, int start, {int limit = 65536}) {
+  if (start < 0 ||
+      start >= source.length ||
+      source[start] != '"' && source[start] != "'") {
+    return null;
+  }
+  final quote = source[start];
+  var index = start + 1;
+  while (index < source.length && index - start < limit) {
+    final char = source[index++];
+    if (char == quote) {
+      return index;
+    }
+    if (const {'\r', '\n', '\f'}.contains(char)) {
+      return null;
+    }
+    if (char != r'\') {
+      continue;
+    }
+    if (index >= source.length) {
+      return null;
+    }
+    var digits = 0;
+    while (index < source.length && digits < 6) {
+      final code = source.codeUnitAt(index);
+      if (!(code >= 0x30 && code <= 0x39 ||
+          code >= 0x41 && code <= 0x46 ||
+          code >= 0x61 && code <= 0x66)) {
+        break;
+      }
+      digits++;
+      index++;
+    }
+    if (digits == 0 ||
+        index < source.length &&
+            const {' ', '\t', '\r', '\n', '\f'}.contains(source[index])) {
+      if (source[index] == '\r' &&
+          index + 1 < source.length &&
+          source[index + 1] == '\n') {
+        index++;
+      }
+      index++;
+    }
+  }
+  return null;
+}
+
 /// 已移除引号的 CSS 字符串内容；续行不产生字符，无效标量替换为 U+FFFD。
 String decodeFlowCssStringContent(String value) =>
     value.replaceAllMapped(_escape, (match) {

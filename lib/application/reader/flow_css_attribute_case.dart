@@ -1,4 +1,4 @@
-import 'package:fbooks/application/reader/flow_css_identifier.dart';
+import 'package:fbooks/application/reader/flow_css_attribute_value.dart';
 
 enum FlowCssAttributeCase { insensitive, sensitive }
 
@@ -9,72 +9,19 @@ class FlowCssAttributeCaseToken {
   final int end;
 }
 
-const _space = {' ', '\t', '\r', '\n', '\f'};
-
-int _skipSpace(String source, int index) {
-  while (index < source.length && _space.contains(source[index])) {
-    index++;
-  }
-  return index;
-}
-
-/// 只识别完整非命名空间属性中的 i／s；转义和内部注释继续留在受控范围外。
+/// 只识别完整非命名空间属性中的 i／s，名字转义与字段内部注释仍不开放。
 FlowCssAttributeCaseToken? parseFlowCssAttributeCase(String source, int start) {
-  if (start < 0 || start >= source.length || source[start] != '[') return null;
-  var index = _skipSpace(source, start + 1);
-  final name = consumeFlowCssIdentifier(source, index);
-  if (name == null || source.substring(index, name.end).contains(r'\')) {
+  final token = parseFlowCssAttributeValue(source, start);
+  if (token == null || token.flag == null) {
     return null;
   }
-  index = _skipSpace(source, name.end);
-  if (index >= source.length) return null;
-  if (source[index] == '=') {
-    index++;
-  } else if (const {'~', '|', '^', r'$', '*'}.contains(source[index]) &&
-      index + 1 < source.length &&
-      source[index + 1] == '=') {
-    index += 2;
-  } else {
-    return null;
-  }
-  index = _skipSpace(source, index);
-  if (index >= source.length) return null;
-  if (source[index] == '"' || source[index] == "'") {
-    final quote = source[index++];
-    while (index < source.length && source[index] != quote) {
-      if (source[index] == r'\' ||
-          const {'\n', '\r', '\f'}.contains(source[index]) ||
-          index - start >= 65536) {
-        return null;
-      }
-      index++;
-    }
-    if (index >= source.length) return null;
-    index++;
-  } else {
-    final value = consumeFlowCssIdentifier(source, index);
-    if (value == null || source.substring(index, value.end).contains(r'\')) {
-      return null;
-    }
-    index = value.end;
-  }
-  index = _skipSpace(source, index);
-  if (index >= source.length ||
-      !const {'i', 'I', 's', 'S'}.contains(source[index])) {
-    return null;
-  }
-  final flagOffset = index;
-  final mode = source[index].toLowerCase() == 'i'
-      ? FlowCssAttributeCase.insensitive
-      : FlowCssAttributeCase.sensitive;
-  index = _skipSpace(source, index + 1);
-  if (index >= source.length ||
-      source[index] != ']' ||
-      index - start >= 65536 ||
-      source.substring(start, index + 1).contains('/*')) {
-    return null;
-  }
-  return FlowCssAttributeCaseToken(mode, flagOffset, index + 1);
+  return FlowCssAttributeCaseToken(
+    token.flag == 'i'
+        ? FlowCssAttributeCase.insensitive
+        : FlowCssAttributeCase.sensitive,
+    token.flagOffset!,
+    token.end,
+  );
 }
 
 final _asciiUpper = RegExp(r'[A-Z]');

@@ -26,7 +26,7 @@ bool flowCssStructuralPseudo(
 /// 属性字符串中的冒号是值，伪类只接受实际匹配器支持的结构条件。
 bool _partAllowed(css.SimpleSelector part, css.Selector selector) {
   if (part is css.AttributeSelector &&
-      flowCssAttributeSelectorText(selector, part) == null) {
+      flowCssAttributeSelectorValue(selector, part) == null) {
     return false;
   }
   if (part is! css.ElementSelector &&

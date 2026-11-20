@@ -85,6 +85,11 @@ String normalizeFlowCssImageFunctions(String source) {
       if (end < 0) break;
       index = end + 1;
     } else if (char == '"' || char == "'") {
+      final end = consumeFlowCssStringEnd(source, index, limit: source.length);
+      if (end != null) {
+        index = end - 1;
+        continue;
+      }
       final quote = char;
       for (index++; index < source.length; index++) {
         if (source[index] == r'\') {

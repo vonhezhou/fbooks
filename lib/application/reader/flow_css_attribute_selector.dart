@@ -1,6 +1,7 @@
 import 'package:csslib/visitor.dart' as css;
 import 'package:fbooks/application/reader/flow_css_attribute_case.dart';
 import 'package:fbooks/application/reader/flow_css_selector_source.dart';
+import 'package:fbooks/application/reader/flow_css_attribute_value.dart';
 
 String? flowCssAttributeSelectorText(
   css.Selector selector,
@@ -26,4 +27,27 @@ FlowCssAttributeCase? flowCssAttributeSelectorCase(
   if (text == null) return null;
   final token = parseFlowCssAttributeCase(text, 0);
   return token?.end == text.length ? token?.mode : null;
+}
+
+FlowCssAttributeValue? flowCssAttributeSelectorValue(
+  css.Selector selector,
+  css.SimpleSelector atom,
+) {
+  if (atom is! css.AttributeSelector) {
+    return null;
+  }
+  final text = flowCssAttributeSelectorText(selector, atom);
+  if (text == null) {
+    return null;
+  }
+  final token = parseFlowCssAttributeValue(text, 0);
+  return token?.end == text.length ? token : null;
+}
+
+bool flowCssAttributeSelectorControlled(
+  css.Selector selector,
+  css.SimpleSelector atom,
+) {
+  final token = flowCssAttributeSelectorValue(selector, atom);
+  return token != null && (token.flag != null || token.requiresProtection);
 }

@@ -308,7 +308,7 @@ void main() {
   });
 
   test('comment normalization preserves unsupported atoms and bounds', () {
-    expect(flowCssSupportsSelector('[data-kind="a/*b"]'), isFalse);
+    expect(flowCssSupportsSelector('[data-kind="a/*b"]'), isTrue);
     expect(flowCssSupportsSelector('p./**/note'), isFalse);
     expect(flowCssSupportsSelector('p/**/:hover'), isFalse);
     final source = 'p/*${'x' * 65536}*/.note{font-weight:bold}';

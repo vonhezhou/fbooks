@@ -1,4 +1,5 @@
 import 'package:fbooks/application/reader/flow_css_identifier.dart';
+import 'package:fbooks/application/reader/flow_css_string.dart';
 
 class _InvalidSupportsSource implements Exception {
   const _InvalidSupportsSource();
@@ -141,26 +142,15 @@ class _Parser {
   }
 
   int stringEnd(int start) {
-    final quote = source[start];
-    for (var index = start + 1; index < source.length; index++) {
-      if (++scanned > 1048576) invalid();
-      if (source[index] == r'\') {
-        if (index + 1 >= source.length) invalid();
-        final skipped =
-            source[index + 1] == '\r' &&
-                index + 2 < source.length &&
-                source[index + 2] == '\n'
-            ? 2
-            : 1;
-        index += skipped;
-        scanned += skipped;
-      } else if (source[index] == quote) {
-        return index + 1;
-      } else if (const {'\n', '\r', '\f'}.contains(source[index])) {
-        invalid();
-      }
+    final end = consumeFlowCssStringEnd(source, start);
+    if (end == null) {
+      return invalid();
     }
-    return invalid();
+    scanned += end - start;
+    if (scanned > 1048576) {
+      invalid();
+    }
+    return end;
   }
 
   // 原生 CSS 解析器会恢复部分 bad-url；源码边界不能让它经取反变成真。

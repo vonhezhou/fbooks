@@ -1,10 +1,10 @@
 import 'package:csslib/parser.dart' as css;
 import 'package:csslib/visitor.dart' as css;
 import 'package:fbooks/application/reader/flow_css_identifier.dart';
+import 'package:fbooks/application/reader/flow_css_string.dart';
 import 'package:fbooks/application/reader/flow_css_font_weight_value.dart';
 import 'package:fbooks/application/reader/flow_css_image_value.dart';
 import 'package:fbooks/application/reader/flow_css_selector_source.dart';
-import 'package:fbooks/application/reader/flow_css_attribute_case.dart';
 
 /// csslib 尚未识别 @counter-style；借用其声明解析，保留独立的规则身份。
 class FlowCssCounterStyleRule extends css.RuleSet {
@@ -38,15 +38,11 @@ class FlowCssSupportsRule extends css.MediaDirective {
       if (end < 0) break;
       i = end + 1;
     } else if (char == '"' || char == "'") {
-      final quote = char;
-      for (i++; i < source.length; i++) {
-        if (source[i] == r'\') {
-          i++;
-        } else if (source[i] == quote ||
-            const {'\n', '\r', '\f'}.contains(source[i])) {
-          break;
-        }
+      final end = consumeFlowCssStringEnd(source, i, limit: source.length);
+      if (end == null) {
+        break;
       }
+      i = end - 1;
     } else if (char == r'\') {
       i++;
     } else if (stack.isEmpty && (char == '{' || char == ';')) {
@@ -232,13 +228,18 @@ css.StyleSheet parseFlowCssStyleSheet(String source) {
       valueBlocks.remove(depth);
       repairing = false;
     } else if (char == '[' && ruleLists.contains(depth) && parentheses == 0) {
-      final token = parseFlowCssAttributeCase(source, i);
-      if (token == null) continue;
-      output.write(source.substring(copied, token.flagOffset));
-      selectorFragments[output.length] = source[token.flagOffset];
-      output.write(' ');
-      copied = token.flagOffset + 1;
-      i = token.end - 1;
+      final protected = protectFlowCssAttribute(
+        source,
+        i,
+        copied,
+        output,
+        selectorFragments,
+      );
+      if (protected == null) {
+        continue;
+      }
+      copied = protected.copied;
+      i = protected.end - 1;
     } else if (char == ':' && ruleLists.contains(depth) && parentheses == 0) {
       final argument = flowCssNthArgument(source, i);
       if (argument == null || argument.start == argument.end) continue;

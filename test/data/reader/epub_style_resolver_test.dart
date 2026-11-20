@@ -10,6 +10,40 @@ import '../../support/minimal_font_fixture.dart';
 
 void main() {
   test(
+    'escaped attribute strings survive resource cleanup without becoming URLs',
+    () async {
+      final document = html.parse(
+        r'''<style>
+      @supports selector(p[data-x="\57 ord" i]) and selector(p[data-url="\75 rl(probe.png)" s]) {
+        p[data-x="\57 ord" i]{font-weight:bold;background-image:url(real.png)}
+        p[data-url="\75 rl(probe.png)" s]{font-style:italic}
+      }
+      @supports selector(p[data-x=\57 ord]) {p{background-image:url(unsupported.png)}}
+    </style><p id="a" data-x="word" data-url="url(probe.png)">Alpha</p><p id="b" data-x="other" data-url="URL(probe.png)">Beta</p>''',
+      );
+      final reads = <String>[];
+      await EpubStyleResolver(
+        readCss: (_) async => null,
+        readResource: (path) async {
+          reads.add(path);
+          return (bytes: Uint8List.fromList([1]), mimeType: 'image/png');
+        },
+      ).resolve(document, 'OPS/body.xhtml');
+      expect(reads, ['OPS/real.png']);
+      final styles = resolveFlowCss(
+        document,
+        properties: {'font-weight', 'font-style'},
+      );
+      expect(styles[document.getElementById('a')], {
+        'font-weight': 'bold',
+        'font-style': 'italic',
+      });
+      expect(styles[document.getElementById('b')], isNull);
+      expect(document.body!.text, 'AlphaBeta');
+    },
+  );
+
+  test(
     'supported negation gates resources and never inverts unknown selectors',
     () async {
       final document = html.parse(

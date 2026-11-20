@@ -1,7 +1,7 @@
 import 'package:csslib/parser.dart' as css;
 import 'package:csslib/visitor.dart' as css;
 import 'package:fbooks/application/reader/flow_css_identifier.dart';
-import 'package:fbooks/application/reader/flow_css_attribute_case.dart';
+import 'package:fbooks/application/reader/flow_css_attribute_value.dart';
 
 const flowCssNthNames = {
   'nth-child',
@@ -67,6 +67,36 @@ class _SourceSelector extends css.Selector {
 
 String? flowCssSelectorSource(css.Selector selector) =>
     selector is _SourceSelector ? selector.sourceText : selector.span?.text;
+
+/// 属性值和标志等长保护，原文只保存在显式源码片段中。
+({int end, int copied})? protectFlowCssAttribute(
+  String source,
+  int start,
+  int copied,
+  StringBuffer output,
+  Map<int, String> fragments,
+) {
+  final token = parseFlowCssAttributeValue(source, start);
+  if (token == null || !token.requiresProtection && token.flag == null) {
+    return null;
+  }
+  var cursor = copied;
+  if (token.requiresProtection) {
+    final begin = token.valueStart!, end = token.valueEnd!;
+    output.write(source.substring(cursor, begin));
+    final raw = source.substring(begin, end);
+    fragments[output.length] = raw;
+    output.write('"${' ' * (raw.length - 2)}"');
+    cursor = end;
+  }
+  if (token.flagOffset case final flag?) {
+    output.write(source.substring(cursor, flag));
+    fragments[output.length] = source[flag];
+    output.write(' ');
+    cursor = flag + 1;
+  }
+  return (end: token.end, copied: cursor);
+}
 
 /// 恢复成员源码并保留原始分隔间隙，不能用 AST 成员重建后丢掉坏逗号或遗漏成员。
 String? flowCssSelectorGroupSource(css.SelectorGroup group) {
@@ -171,13 +201,18 @@ css.SelectorGroup? parseFlowCssSelectorGroup(
     } else if (char == r'\') {
       i++;
     } else if (char == '[' && parentheses == 0) {
-      final token = parseFlowCssAttributeCase(source, i);
-      if (token == null) continue;
-      output.write(source.substring(copied, token.flagOffset));
-      fragments[output.length] = source[token.flagOffset];
-      output.write(' ');
-      copied = token.flagOffset + 1;
-      i = token.end - 1;
+      final protected = protectFlowCssAttribute(
+        source,
+        i,
+        copied,
+        output,
+        fragments,
+      );
+      if (protected == null) {
+        continue;
+      }
+      copied = protected.copied;
+      i = protected.end - 1;
     } else if (char == ':' && parentheses == 0) {
       final argument = flowCssNthArgument(source, i);
       if (argument == null || argument.start == argument.end) continue;

@@ -20,6 +20,8 @@ void main() {
     ('[data-x\$="x[y]" s]', FlowCssAttributeCase.sensitive),
     ('[data-x*="i] s" i]', FlowCssAttributeCase.insensitive),
     ('[data-x="İKß😀" i]', FlowCssAttributeCase.insensitive),
+    (r'[data-x="W\6f rd" i]', FlowCssAttributeCase.insensitive),
+    ('[data-x="a/*b" i]', FlowCssAttributeCase.insensitive),
   ]) {
     test('attribute case token preserves complete boundaries: $source', () {
       final full = 'p > $source:first-child';
@@ -48,9 +50,7 @@ void main() {
         '[data-x="Word" i',
         '[data-x="Word\n" i]',
         '[x|data-x="Word" i]',
-        '[data-x="a/*b" i]',
         '[data-x="Word"/**/i]',
-        r'[data-x="W\6f rd" i]',
         r'[data-x=Word \69]',
         '[data-x=2 i]',
         '[data-x="Word"\u00a0i]',

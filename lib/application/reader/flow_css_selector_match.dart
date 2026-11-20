@@ -31,8 +31,9 @@ typedef _SiblingPosition = ({
 });
 
 class _SelectorMatchContext {
-  _SelectorMatchContext(this.attributeCases);
+  _SelectorMatchContext(this.attributeCases, this.attributeOperands);
   final Map<css.SimpleSelector, FlowCssAttributeCase> attributeCases;
+  final Map<css.SimpleSelector, String> attributeOperands;
   var remaining = 1048576;
   final _parents = <dom.Node>{};
   final _positions = <dom.Element, _SiblingPosition>{};
@@ -97,7 +98,7 @@ List<dom.Element> flowCssQuerySelectorAll(
         a is css.NegationSelector ||
         a is css.AttributeSelector &&
             (_attributeOperators.contains(a.matchOperator()) ||
-                flowCssAttributeSelectorCase(original, a) != null) ||
+                flowCssAttributeSelectorControlled(original, a)) ||
         a is css.PseudoClassSelector &&
             _controlledPseudos.contains(a.name.toLowerCase()),
   );
@@ -119,22 +120,31 @@ List<dom.Element> flowCssQuerySelectorAll(
   final compounds = <List<css.SimpleSelectorSequence>>[];
   final nths = <css.SimpleSelector, FlowCssNthSelector>{};
   final attributeCases = <css.SimpleSelector, FlowCssAttributeCase>{};
+  final attributeOperands = <css.SimpleSelector, String>{};
   for (final sequence in sequences) {
     if (sequence.simpleSelector is css.NegationSelector &&
         !flowCssNegationSupported(sequence.simpleSelector, selector)) {
       return const [];
     }
-    final mode = flowCssAttributeSelectorCase(
+    final token = flowCssAttributeSelectorValue(
       selector,
       sequence.simpleSelector,
     );
+    final mode = token?.flag == 'i'
+        ? FlowCssAttributeCase.insensitive
+        : token?.flag == 's'
+        ? FlowCssAttributeCase.sensitive
+        : null;
+    if (token?.quoted == true) {
+      attributeOperands[sequence.simpleSelector] = token!.value!;
+    }
     if (mode != null) attributeCases[sequence.simpleSelector] = mode;
     final nth = parseFlowCssNthSelector(selector, sequence.simpleSelector);
     if (nth != null) nths[sequence.simpleSelector] = nth;
     if (compounds.isEmpty || !sequence.isCombinatorNone) compounds.add([]);
     compounds.last.add(sequence);
   }
-  final budget = _SelectorMatchContext(attributeCases);
+  final budget = _SelectorMatchContext(attributeCases, attributeOperands);
   final result = <dom.Element>[];
   final pending = document.nodes
       .whereType<dom.Element>()
@@ -218,7 +228,7 @@ bool _atomMatches(
   if (atom is css.AttributeSelector) {
     var value = element.attributes[atom.name.toLowerCase()];
     if (value == null) return false;
-    var operand = '${atom.value}';
+    var operand = budget.attributeOperands[atom] ?? '${atom.value}';
     final insensitive =
         budget.attributeCases[atom] == FlowCssAttributeCase.insensitive;
     budget.use((value.length + operand.length) * (insensitive ? 2 : 1));
