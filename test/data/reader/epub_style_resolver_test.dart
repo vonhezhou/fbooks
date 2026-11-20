@@ -9,6 +9,35 @@ import 'package:flutter_test/flutter_test.dart';
 import '../../support/minimal_font_fixture.dart';
 
 void main() {
+  test('negated namespace types preserve resource identity and unknown-context gates', () async {
+    final document = html.parse(r'''<style>
+      @supports selector(p:n\6f t(|*)) and selector(p:not(*|\64 iv)) {
+        p:n\6f t(|*):not(*|\64 iv){font-weight:bold;background-image:url(real.png)}
+        p:not(*|*){font-style:italic}
+      }
+      @supports not selector(p:not(prefix|p)) {p{background-image:url(unassessed.png)}}
+      p:n\6f t(*|p.x){background-image:url(damaged.png)}
+      p:not(prefix|p){font-weight:normal}
+    </style><p>Alpha</p>''');
+    final reads = <String>[];
+    await EpubStyleResolver(
+      readCss: (_) async => null,
+      readResource: (path) async {
+        reads.add(path);
+        return (bytes: Uint8List.fromList([1]), mimeType: 'image/png');
+      },
+    ).resolve(document, 'OPS/body.xhtml');
+    expect(reads, ['OPS/real.png']);
+    expect(
+      resolveFlowCss(
+        document,
+        properties: {'font-weight', 'font-style'},
+      )[document.querySelector('p')],
+      {'font-weight': 'bold'},
+    );
+    expect(document.body!.text, 'Alpha');
+  });
+
   test('known type namespaces share resource gates while prefix context stays unassessed', () async {
     final document = html.parse(
       r'''<style>

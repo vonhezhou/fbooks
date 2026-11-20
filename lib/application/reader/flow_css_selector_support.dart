@@ -81,18 +81,20 @@ bool flowCssNegationSupported(css.SimpleSelector part, css.Selector selector) {
   if (arg == null ||
       arg is css.NegationSelector ||
       arg is css.PseudoClassFunctionSelector &&
-          parseFlowCssNthSelector(selector, arg) == null ||
-      arg is css.NamespaceSelector) {
+          parseFlowCssNthSelector(selector, arg) == null) {
     return false;
   }
   if (arg is css.ElementSelector && arg.isThis ||
-      !arg.isWildcard && parseFlowCssIdentifier(arg.name) == null) {
+      arg is! css.NamespaceSelector &&
+          !arg.isWildcard &&
+          parseFlowCssIdentifier(arg.name) == null) {
     return false;
   }
   if (arg is! css.ElementSelector &&
       arg is! css.IdSelector &&
       arg is! css.ClassSelector &&
       arg is! css.AttributeSelector &&
+      arg is! css.NamespaceSelector &&
       !flowCssStructuralPseudo(arg, selector: selector)) {
     return false;
   }
@@ -105,6 +107,7 @@ bool flowCssNegationSupported(css.SimpleSelector part, css.Selector selector) {
     return false;
   }
   if (arg is! css.AttributeSelector &&
+      arg is! css.NamespaceSelector &&
       arg is! css.PseudoClassFunctionSelector) {
     final prefix = arg is css.IdSelector
         ? '#'
