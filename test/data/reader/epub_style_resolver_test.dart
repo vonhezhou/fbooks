@@ -10,6 +10,41 @@ import '../../support/minimal_font_fixture.dart';
 
 void main() {
   test(
+    'supported negation gates resources and never inverts unknown selectors',
+    () async {
+      final document = html.parse(
+        '''<style>
+      @supports selector(p:not(.blocked)) and selector(p:not(:empty)) and selector(p:not([data-url="url(probe.png)"])) {
+        p:not(.blocked){font-weight:bold;background-image:url(real.png)}
+        p:not([data-x]){font-style:italic}
+      }
+      @supports selector(p:not(:hover)) {p{background-image:url(unsupported.png)}}
+    </style><p id="a" data-x="yes">Alpha</p><p id="b" class="blocked" data-x="yes">Beta</p><p id="c">Gamma</p>''',
+      );
+      final reads = <String>[];
+      await EpubStyleResolver(
+        readCss: (_) async => null,
+        readResource: (path) async {
+          reads.add(path);
+          return (bytes: Uint8List.fromList([1]), mimeType: 'image/png');
+        },
+      ).resolve(document, 'OPS/body.xhtml');
+      expect(reads, ['OPS/real.png']);
+      final styles = resolveFlowCss(
+        document,
+        properties: {'font-weight', 'font-style'},
+      );
+      expect(styles[document.getElementById('a')], {'font-weight': 'bold'});
+      expect(styles[document.getElementById('b')], isNull);
+      expect(styles[document.getElementById('c')], {
+        'font-weight': 'bold',
+        'font-style': 'italic',
+      });
+      expect(document.body!.text, 'AlphaBetaGamma');
+    },
+  );
+
+  test(
     'selector lists never lose invalid members during resource cleanup',
     () async {
       final document = html.parse('''<style>

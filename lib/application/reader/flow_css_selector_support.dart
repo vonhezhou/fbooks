@@ -34,7 +34,8 @@ bool _partAllowed(css.SimpleSelector part, css.Selector selector) {
       part is! css.ClassSelector &&
       part is! css.AttributeSelector &&
       part is! css.NamespaceSelector &&
-      !flowCssStructuralPseudo(part, selector: selector)) {
+      !flowCssStructuralPseudo(part, selector: selector) &&
+      !flowCssNegationSupported(part, selector)) {
     return false;
   }
   if (part is css.NamespaceSelector &&
@@ -46,14 +47,67 @@ bool _partAllowed(css.SimpleSelector part, css.Selector selector) {
       !text.contains(r'\') &&
       (part is css.AttributeSelector ||
           flowCssStructuralPseudo(part, selector: selector) ||
+          flowCssNegationSupported(part, selector) ||
           !text.contains(':'));
+}
+
+final _negationHead = RegExp(r'^:not\([ \t\r\n\f]*$', caseSensitive: false);
+final _negationTail = RegExp(r'^[ \t\r\n\f]*\)$');
+
+/// 单个非函数简单条件；未知参数不能通过取反变成全匹配。
+bool flowCssNegationSupported(css.SimpleSelector part, css.Selector selector) {
+  if (part is! css.NegationSelector) {
+    return false;
+  }
+  final arg = part.negationArg;
+  if (arg == null ||
+      arg is css.NegationSelector ||
+      arg is css.PseudoClassFunctionSelector ||
+      arg is css.NamespaceSelector) {
+    return false;
+  }
+  if (arg is css.ElementSelector && arg.isThis ||
+      !arg.isWildcard && parseFlowCssIdentifier(arg.name) == null) {
+    return false;
+  }
+  if (arg is! css.ElementSelector &&
+      arg is! css.IdSelector &&
+      arg is! css.ClassSelector &&
+      arg is! css.AttributeSelector &&
+      !flowCssStructuralPseudo(arg, selector: selector)) {
+    return false;
+  }
+  if (arg is css.AttributeSelector &&
+      flowCssAttributeSelectorCase(selector, arg) != null) {
+    return false;
+  }
+  if (!_partAllowed(arg, selector)) {
+    return false;
+  }
+  final span = part.span;
+  final inner = arg.span;
+  if (span == null || inner == null) {
+    return false;
+  }
+  final source = span.text;
+  final start = inner.start.offset - span.start.offset;
+  final end = inner.end.offset - span.start.offset;
+  return start >= 0 &&
+      end >= start &&
+      end <= source.length &&
+      !source.contains('/*') &&
+      _negationHead.hasMatch(source.substring(0, start)) &&
+      _negationTail.hasMatch(source.substring(end));
 }
 
 /// 不从字符串值或注释中计入 ID／类／类型选择器。
 List<int> flowCssSelectorSpecificity(css.Selector selector) {
   var ids = 0, classes = 0, types = 0;
   for (final sequence in selector.simpleSelectorSequences) {
-    final simple = sequence.simpleSelector;
+    final part = sequence.simpleSelector;
+    final simple = part is css.NegationSelector
+        ? part.negationArg ?? part
+        : part;
     if (simple is css.IdSelector) {
       ids++;
     } else if (simple is css.ClassSelector ||
@@ -193,7 +247,8 @@ String? flowCssSelectorText(css.Selector selector) {
             simple is! css.IdSelector &&
             simple is! css.ClassSelector &&
             simple is! css.AttributeSelector &&
-            !flowCssStructuralPseudo(simple, selector: selector)) {
+            !flowCssStructuralPseudo(simple, selector: selector) &&
+            !flowCssNegationSupported(simple, selector)) {
       return null;
     }
     final start = part.start.offset - span.start.offset;
@@ -310,7 +365,8 @@ bool? flowCssSupportsSelector(String source) {
       } else if (simple is! css.ElementSelector &&
           simple is! css.IdSelector &&
           simple is! css.ClassSelector &&
-          !flowCssStructuralPseudo(simple, selector: selector)) {
+          !flowCssStructuralPseudo(simple, selector: selector) &&
+          !flowCssNegationSupported(simple, selector)) {
         return false;
       }
     }

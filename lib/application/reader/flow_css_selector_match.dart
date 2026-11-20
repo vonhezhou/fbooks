@@ -5,6 +5,7 @@ import 'package:fbooks/application/reader/flow_css_nth_selector.dart';
 import 'package:fbooks/application/reader/flow_css_selector_source.dart';
 import 'package:fbooks/application/reader/flow_css_attribute_case.dart';
 import 'package:fbooks/application/reader/flow_css_attribute_selector.dart';
+import 'package:fbooks/application/reader/flow_css_selector_support.dart';
 
 const _attributeOperators = {'~=', '^=', r'$=', '*='};
 const _controlledPseudos = {
@@ -93,6 +94,7 @@ List<dom.Element> flowCssQuerySelectorAll(
   final atoms = original.simpleSelectorSequences.map((s) => s.simpleSelector);
   final controlled = atoms.any(
     (a) =>
+        a is css.NegationSelector ||
         a is css.AttributeSelector &&
             (_attributeOperators.contains(a.matchOperator()) ||
                 flowCssAttributeSelectorCase(original, a) != null) ||
@@ -118,6 +120,10 @@ List<dom.Element> flowCssQuerySelectorAll(
   final nths = <css.SimpleSelector, FlowCssNthSelector>{};
   final attributeCases = <css.SimpleSelector, FlowCssAttributeCase>{};
   for (final sequence in sequences) {
+    if (sequence.simpleSelector is css.NegationSelector &&
+        !flowCssNegationSupported(sequence.simpleSelector, selector)) {
+      return const [];
+    }
     final mode = flowCssAttributeSelectorCase(
       selector,
       sequence.simpleSelector,
@@ -205,6 +211,10 @@ bool _atomMatches(
   _SelectorMatchContext budget,
   Map<css.SimpleSelector, FlowCssNthSelector> nths,
 ) {
+  if (atom is css.NegationSelector) {
+    budget.use();
+    return !_atomMatches(element, atom.negationArg!, budget, nths);
+  }
   if (atom is css.AttributeSelector) {
     var value = element.attributes[atom.name.toLowerCase()];
     if (value == null) return false;
