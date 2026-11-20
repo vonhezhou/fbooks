@@ -220,7 +220,8 @@ class _FlowHtmlParser {
     },
     userAgentDeclarations: preserveBlockStyles
         ? (element) => switch (element.localName) {
-            'th' => const {'text-align': 'center', 'vertical-align': 'middle'},
+            'caption' => const {'text-align': 'center'},
+            'th' => const {'vertical-align': 'middle'},
             'td' => const {'vertical-align': 'middle'},
             _ => const {},
           }
@@ -344,6 +345,11 @@ class _FlowHtmlParser {
     final tag = element.localName;
     final properties = <String, String>{
       ...parent,
+      // 表头仅在父级计算对齐为初始值时默认居中，自身作者声明仍覆盖此默认。
+      if (preserveBlockStyles &&
+          tag == 'th' &&
+          (parent['text-align'] == null || parent['text-align'] == 'start'))
+        'text-align': 'center',
       if (_preserveListLayout && !parent.containsKey('list-style-position'))
         'list-style-position': 'outside',
       if (const {'b', 'strong', 'th'}.contains(tag)) 'font-weight': 'bold',

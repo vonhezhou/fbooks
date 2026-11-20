@@ -7,6 +7,28 @@ import 'package:fbooks/domain/reading/flow_link.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+  test('caption UA centering yields to own authors and explicit parent inheritance', () {
+    for (final (own, expected) in [
+      ('', FlowBlockAlignment.center),
+      ('text-align:bogus', FlowBlockAlignment.center),
+      ('text-align:inherit', FlowBlockAlignment.right),
+      ('text-align:unset', FlowBlockAlignment.right),
+      ('text-align:initial', FlowBlockAlignment.start),
+      ('text-align:left', FlowBlockAlignment.left),
+    ]) {
+      final source =
+          '<table dir="rtl" style="text-align:right"><caption style="$own">Caption</caption><tr><td>Cell</td></tr></table>';
+      final full = parseFlowHtml(source, preserveBlockStyles: true);
+      expect(full.blocks.first.alignment, expected, reason: own);
+      expect(full.blocks.first.rightToLeft, isTrue);
+      expect(full.text, parseFlowHtml(source).text);
+    }
+    final full = parseFlowHtml(
+      '<style>caption{text-align:left}</style><table><caption align="right">Caption</caption><tr><td>Cell</td></tr></table>',
+      preserveBlockStyles: true,
+    );
+    expect(full.blocks.first.alignment, FlowBlockAlignment.left);
+  });
   test('caption alignment and direction use author cascade without changing legacy defaults', () {
     for (final (value, alignment) in [
       ('left', FlowBlockAlignment.left),

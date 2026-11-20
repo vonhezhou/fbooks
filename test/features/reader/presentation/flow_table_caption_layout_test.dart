@@ -28,8 +28,8 @@ void main() {
           addTearDown(tester.view.resetPhysicalSize);
           addTearDown(tester.view.resetDevicePixelRatio);
           final source =
-              '<table><caption dir="rtl" style="text-align:start">Right אבג 12.</caption><tr><td>First cell</td></tr></table>'
-              '<table dir="rtl"><caption dir="ltr" style="text-align:center">Center Alpha Omega.</caption><tr><td>Second cell</td></tr></table>'
+              '<table><caption dir="rtl" style="text-align:start">Right אבג 12.</caption><col style="width:300px"><tr><th>First cell</th></tr></table>'
+              '<table dir="rtl" style="text-align:right"><caption dir="ltr">Center Alpha Omega.</caption><col style="width:300px"><tr><th>Second cell</th></tr></table>'
               '<table><caption dir="rtl" style="text-align:end">Left אבג 34.</caption><tr><td>Third cell</td></tr></table>'
               '${List.generate(60, (i) => '<p>Tail $i. ${'Caption positions stay stable across layout changes. ' * 3}</p>').join()}';
           final parsed = parseFlowHtml(source, preserveBlockStyles: true);
@@ -113,6 +113,20 @@ void main() {
 
           await pump(18);
           expect(paragraph('Right').textDirection, TextDirection.rtl);
+          for (final text in ['First cell', 'Second cell']) {
+            expect(
+              paragraph(text).size.width,
+              greaterThan(bounds(paragraph(text)).width + 20),
+            );
+          }
+          expect(
+            bounds(paragraph('First cell')).center.dx,
+            closeTo(paragraph('First cell').size.width / 2, .1),
+          );
+          expect(
+            bounds(paragraph('Second cell')).right,
+            closeTo(paragraph('Second cell').size.width, .1),
+          );
           expect(paragraph('Center').textDirection, TextDirection.ltr);
           expect(paragraph('Left').textDirection, TextDirection.rtl);
           expect(
@@ -127,7 +141,7 @@ void main() {
           await captureSourcePreview(
             tester,
             const Key('caption-preview'),
-            '/tmp/fbooks-table-caption-${width.toInt()}-$dark.png',
+            '/tmp/fbooks-table-alignment-wide-${width.toInt()}-$dark.png',
           );
           await tester.sendKeyDownEvent(LogicalKeyboardKey.altLeft);
           final gesture = await tester.startGesture(

@@ -8,6 +8,22 @@ import 'package:fbooks/domain/reading/flow_box_decoration.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+  test('header default centering depends on computed parent alignment', () {
+    for (final (value, expected) in [
+      ('', FlowBlockAlignment.center), ('start', FlowBlockAlignment.center),
+      ('initial', FlowBlockAlignment.center), ('inherit', FlowBlockAlignment.center),
+      ('left', FlowBlockAlignment.left), ('right', FlowBlockAlignment.right),
+      ('end', FlowBlockAlignment.end), ('center', FlowBlockAlignment.center),
+      ('justify', FlowBlockAlignment.justify),
+    ]) {
+      for (final dir in ['ltr', 'rtl']) {
+        final table = parseFlowHtml('<table dir="$dir" style="text-align:$value"><tr><th>Header</th><td>Cell</td></tr></table>', preserveBlockStyles: true).blocks.single.table!;
+        expect(table.cellStyles.single.first.alignment, expected, reason: '$value $dir');
+      }
+    }
+    final table = parseFlowHtml('<table style="text-align:right"><tr><th style="text-align:center">Center</th><th style="text-align:initial">Start</th><th align="left">Left</th></tr></table>', preserveBlockStyles: true).blocks.single.table!;
+    expect(table.cellStyles.single.map((cell) => cell.alignment).toList(), [FlowBlockAlignment.center, FlowBlockAlignment.start, FlowBlockAlignment.left]);
+  });
   test(
     'invisible cell borders retain hidden versus none for later conflicts',
     () {
@@ -146,7 +162,7 @@ void main() {
       expect(first.decoration!.leftToRight.right.color.argb, 0x44112233);
       expect(first.decoration!.leftToRight.backgroundColor!.argb, 0x80020406);
       expect(first.background!.bytes, bytes);
-      expect(first.alignment, FlowBlockAlignment.center);
+      expect(first.alignment, FlowBlockAlignment.right);
       expect(first.rightToLeft, isTrue);
       expect(second.padding!.leftToRight.left.value, 0);
       expect(second.decoration, isNotNull);
@@ -209,7 +225,7 @@ void main() {
   FlowTable styledTable(String source) =>
       parseFlowHtml(source, preserveBlockStyles: true).blocks.single.table!;
   test(
-    'table UA defaults preserve header centering and middle vertical alignment',
+    'table UA middle alignment does not override authored row text alignment',
     () {
       final table = styledTable(
         '<table dir="rtl"><tr style="text-align:right"><th>A</th><td>B</td></tr></table>',
@@ -217,7 +233,7 @@ void main() {
       expect(table.rightToLeft, isTrue);
       expect(
         table.cellStyles.single.first.alignment,
-        FlowBlockAlignment.center,
+        FlowBlockAlignment.right,
       );
       expect(table.cellStyles.single.last.alignment, FlowBlockAlignment.right);
       expect(
