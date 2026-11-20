@@ -6,14 +6,14 @@ import 'package:html/dom.dart' as dom;
 
 final _heightHint = RegExp(r'^[ \t\r\n\f]*[0-9]+[ \t\r\n\f]*$');
 
-/// 行的 height 是最小高度；百分比行高未定义，保持在受控范围之外。
-Map<dom.Element, FlowLength> resolveFlowCssRowHeights(dom.Document document) {
+/// 行与单元格共用非继承高度计算；百分比高度保持在受控范围之外。
+Map<dom.Element, FlowLength> resolveFlowCssTableHeights(dom.Document document) {
   final styles = resolveFlowCss(
     document,
     properties: const {'height'},
     presentationalHints: (element) {
       final raw = element.attributes['height'];
-      if (element.localName != 'tr' ||
+      if (!const {'tr', 'td', 'th'}.contains(element.localName) ||
           raw == null ||
           !_heightHint.hasMatch(raw)) {
         return const {};
@@ -45,6 +45,7 @@ Map<dom.Element, FlowLength> resolveFlowCssRowHeights(dom.Document document) {
     return parseFlowCssLength(value, scale: flowCssFontScale(element));
   });
   return {
-    for (final row in document.querySelectorAll('tr')) row: ?compute(row),
+    for (final element in document.querySelectorAll('tr, td, th'))
+      element: ?compute(element),
   };
 }

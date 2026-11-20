@@ -14,10 +14,12 @@ Widget cell({
   FlowTableCellStyle style = const FlowTableCellStyle(),
   TextDirection direction = TextDirection.ltr,
   TextAlign align = TextAlign.start,
+  EdgeInsets? collapsedBorderInsets,
   Widget child = const SizedBox(width: 40, height: 20),
 }) => FlowTableCellBox(
   key: key,
   style: style,
+  collapsedBorderInsets: collapsedBorderInsets,
   fontSize: 10,
   rootRightToLeft: direction == TextDirection.rtl,
   foreground: Colors.black,
@@ -62,6 +64,65 @@ Future<void> pumpTable(
 }
 
 void main() {
+  testWidgets(
+    'cell minimum content height adds padding and actual borders without clipping',
+    (tester) async {
+      const side = FlowBoxBorderSide(width: FlowLength(2), visible: true);
+      const borders = FlowBoxDecoration(
+        top: side,
+        right: side,
+        bottom: side,
+        left: side,
+      );
+      const decoration = FlowDirectionalBoxDecoration(
+        leftToRight: borders,
+        rightToLeft: borders,
+      );
+      const insets = FlowBoxInsets(
+        top: FlowLength(10),
+        right: FlowLength(10),
+        bottom: FlowLength(10),
+        left: FlowLength(10),
+      );
+      for (final collapsed in [false, true]) {
+        final resolved = collapsed ? const EdgeInsets.all(1) : null;
+        await pumpTable(tester, [
+          cell(
+            key: const Key('height-cell'),
+            style: FlowTableCellStyle(
+              minimumHeight: const FlowLength(80),
+              padding: padding(insets),
+              decoration: decoration,
+            ),
+            collapsedBorderInsets: resolved,
+          ),
+          cell(
+            key: const Key('content-cell'),
+            style: FlowTableCellStyle(
+              minimumHeight: const FlowLength(1),
+              padding: padding(insets),
+              decoration: decoration,
+            ),
+            collapsedBorderInsets: resolved,
+          ),
+        ], columns: 1);
+        final first = tester.renderObject<RenderFlowTableCell>(
+          find.byKey(const Key('height-cell')),
+        );
+        final last = tester.renderObject<RenderFlowTableCell>(
+          find.byKey(const Key('content-cell')),
+        );
+        expect(first.size.height, collapsed ? 102 : 104);
+        expect(last.size.height, collapsed ? 42 : 44);
+        expect(first.contentRect.top, collapsed ? 41 : 42);
+        final table = tester.renderObject<RenderFlowTableLayout>(
+          find.byKey(const Key('table')),
+        );
+        expect(table.getDryLayout(table.constraints), table.size);
+        expect(tester.takeException(), isNull);
+      }
+    },
+  );
   testWidgets(
     'row minimum heights retain content and update dry and live geometry',
     (tester) async {
@@ -638,7 +699,10 @@ void main() {
     await pumpTable(tester, [
       cell(
         key: const Key('small'),
-        style: style,
+        style: const FlowTableCellStyle(
+          verticalAlignment: FlowTableCellVerticalAlignment.baseline,
+          minimumHeight: FlowLength(80),
+        ),
         child: const Text('Alpha', style: TextStyle(fontSize: 10, height: 1)),
       ),
       cell(
@@ -665,6 +729,7 @@ void main() {
       small.getDryBaseline(small.constraints, TextBaseline.alphabetic),
     );
     expect(small.contentRect.top, greaterThan(large.contentRect.top));
+    expect(table.size.height, greaterThan(80));
     expect(table.getDryLayout(table.constraints), table.size);
     expect(tester.takeException(), isNull);
   });

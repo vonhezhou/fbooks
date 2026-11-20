@@ -7,7 +7,7 @@ void main() {
     'row height projection keeps empty layout rows and canonical text identity',
     () {
       const source = '''<table>
-      <tr style="height:80px"><td rowspan="3">Alpha</td><td>Beta</td></tr>
+      <tr style="height:80px"><td rowspan="3" style="height:3em">Alpha</td><td>Beta</td></tr>
       <tr style="height:2em"></tr>
       <tr height="10"><td>Gamma</td></tr>
     </table>''';
@@ -22,6 +22,11 @@ void main() {
       ]);
       expect(table.rowLayout[1].minimumHeight?.unit, FlowLengthUnit.em);
       expect(table.rowLayout.first.cells.first.rowSpan, 3);
+      expect(table.cellStyles.first.first.minimumHeight!.value, 3);
+      expect(
+        table.cellStyles.first.first.minimumHeight!.unit,
+        FlowLengthUnit.em,
+      );
       expect(parsed.text, old.text);
       expect(old.blocks.single.table!.rowLayout, isEmpty);
     },

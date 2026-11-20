@@ -802,24 +802,34 @@ class RenderFlowTableCell extends RenderBox
   @override
   double computeMaxIntrinsicWidth(double height) =>
       firstChild!.getMaxIntrinsicWidth(height) + _insets(0).horizontal;
+
+  Size _naturalSize(Size body, EdgeInsets insets) {
+    final minimum = _style.minimumHeight?.resolve(
+      fontSize: _fontSize,
+      rootFontSize: _fontSize,
+      containingWidth: 0,
+    );
+    final height = minimum != null && minimum.isFinite ? minimum : 0.0;
+    return Size(
+      body.width + insets.horizontal,
+      math.max(body.height, height) + insets.vertical,
+    );
+  }
+
   @override
   Size computeDryLayout(BoxConstraints constraints) {
     final insets = _insets(_reference(constraints));
     final body = firstChild!.getDryLayout(
       _bodyConstraints(constraints, insets),
     );
-    return constraints.constrain(
-      Size(body.width + insets.horizontal, body.height + insets.vertical),
-    );
+    return constraints.constrain(_naturalSize(body, insets));
   }
 
   Rect getDryScrollBounds(FlowTableCellConstraints constraints) {
     final insets = _insets(constraints.tableWidth);
     final bodyConstraints = _bodyConstraints(constraints, insets);
     final body = firstChild!.getDryLayout(bodyConstraints);
-    final size = constraints.constrain(
-      Size(body.width + insets.horizontal, body.height + insets.vertical),
-    );
+    final size = constraints.constrain(_naturalSize(body, insets));
     final baseline =
         verticalAlignment == FlowTableCellVerticalAlignment.baseline
         ? firstChild!.getDryBaseline(bodyConstraints, TextBaseline.alphabetic)
@@ -844,9 +854,7 @@ class RenderFlowTableCell extends RenderBox
     final value = firstChild!.getDryBaseline(bodyConstraints, baseline);
     if (value == null) return null;
     final body = firstChild!.getDryLayout(bodyConstraints);
-    final size = constraints.constrain(
-      Size(body.width + insets.horizontal, body.height + insets.vertical),
-    );
+    final size = constraints.constrain(_naturalSize(body, insets));
     return _offset(constraints, size, body, insets, value).dy + value;
   }
 
@@ -865,12 +873,7 @@ class RenderFlowTableCell extends RenderBox
             metrics.border.dimensions.resolve(_textDirection));
     final body = firstChild!;
     body.layout(_bodyConstraints(constraints, insets), parentUsesSize: true);
-    size = constraints.constrain(
-      Size(
-        body.size.width + insets.horizontal,
-        body.size.height + insets.vertical,
-      ),
-    );
+    size = constraints.constrain(_naturalSize(body.size, insets));
     final baseline =
         verticalAlignment == FlowTableCellVerticalAlignment.baseline
         ? body.getDistanceToBaseline(TextBaseline.alphabetic, onlyReal: true)
