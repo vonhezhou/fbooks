@@ -9,11 +9,35 @@ const _reserved = {
   'revert-layer',
   'default',
 };
-const _generic = {'serif', 'sans-serif', 'cursive', 'fantasy', 'monospace'};
+const _generic = {
+  'serif',
+  'sans-serif',
+  'cursive',
+  'fantasy',
+  'monospace',
+  'system-ui',
+  'math',
+  'ui-serif',
+  'ui-sans-serif',
+  'ui-monospace',
+  'ui-rounded',
+};
 final _quoted = RegExp(
   r'''"(?:[^"\\\r\n\f]|\\(?:\r\n|[\s\S]))*"'''
   r"""|'(?:[^'\\\r\n\f]|\\(?:\r\n|[\s\S]))*'""",
 );
+
+/// 字体描述符只接受一个具名字体族；带引号的同名关键词仍是合法名字。
+String? parseFlowCssNamedFontFamily(String source) {
+  final families = parseFlowCssFontFamilies(source);
+  if (families == null || families.length != 1) return null;
+  final identifier = parseFlowCssIdentifier(source);
+  if (identifier != null &&
+      _generic.contains(flowCssAsciiLowercase(identifier))) {
+    return null;
+  }
+  return families.single;
+}
 
 /// CSS 字体族列表；完整值有效才返回，名字保留大小写及引号内空格／逗号。
 List<String>? parseFlowCssFontFamilies(String source) {

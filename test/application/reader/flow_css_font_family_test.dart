@@ -5,6 +5,38 @@ import 'package:html/parser.dart' as html;
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+  test('named families preserve escaped strings and distinguish generic keywords from quoted names', () {
+    for (final keyword in [
+      'serif',
+      'sans-serif',
+      'cursive',
+      'fantasy',
+      'monospace',
+      'system-ui',
+      'math',
+      'ui-serif',
+      'ui-sans-serif',
+      'ui-monospace',
+      'ui-rounded',
+    ]) {
+      expect(parseFlowCssNamedFontFamily(keyword.toUpperCase()), isNull);
+      expect(parseFlowCssNamedFontFamily('"$keyword"'), keyword);
+      expect(parseFlowCssFontFamilies('Book $keyword'), isNull);
+    }
+    for (final value in [
+      'Book,serif',
+      'inherit',
+      'Book unset',
+      '"Book" Face',
+      'Book!garbage',
+    ]) {
+      expect(parseFlowCssNamedFontFamily(value), isNull, reason: value);
+    }
+    expect(parseFlowCssNamedFontFamily(r'"\42 ook"'), 'Book');
+    expect(parseFlowCssNamedFontFamily(r'Book\ Face'), 'Book Face');
+    expect(parseFlowCssNamedFontFamily('"  Spaced  "'), '  Spaced  ');
+    expect(parseFlowCssNamedFontFamily('""'), '');
+  });
   for (final entry in <String, List<String>>{
     '"Book, Face", serif': ['Book, Face', 'serif'],
     'Book /**/ Face, SANS-SERIF': ['Book Face', 'sans-serif'],

@@ -2,6 +2,7 @@ import 'dart:typed_data';
 
 import 'package:fbooks/application/reader/flow_css.dart';
 import 'package:fbooks/application/reader/flow_css_background.dart';
+import 'package:fbooks/application/reader/flow_css_font_family.dart';
 import 'package:fbooks/data/reader/epub_style_resolver.dart';
 import 'package:fbooks/data/reader/flow_html_content.dart';
 import 'package:fbooks/domain/reading/flow_document.dart';
@@ -12,6 +13,60 @@ import 'package:flutter_test/flutter_test.dart';
 import '../../support/minimal_font_fixture.dart';
 
 void main() {
+
+  test('invalid font family descriptors do not read resources or replace valid predecessors', () async {
+    for (final value in ['Book,serif', 'inherit', 'serif', 'system-ui', 'ui-serif', 'math', 'Book!garbage', '"Book" Face']) {
+      final document = html.parse('<style>@font-face{font-family:Book;font-family:$value;src:url(good.ttf)}@font-face{font-family:$value;src:url(bad.ttf)}p{font-family:Book}</style><p>Text</p>');
+      final reads = <String>[];
+      final fonts = await EpubStyleResolver(
+        readCss: (_) async => null,
+        readResource: (path) async {
+          reads.add(path);
+          return (bytes: containerFont(), mimeType: 'font/ttf');
+        },
+      ).resolve(document, 'OPS/body.xhtml');
+      expect(reads, ['OPS/good.ttf'], reason: value);
+      expect(fonts, hasLength(1));
+      expect(resolveFlowCssFontFamilies(document)[document.querySelector('p')], [fonts.single.family]);
+      expect(document.body!.text, 'Text');
+    }
+  });
+
+  test('decoded named font identity is shared by descriptors families shorthand and inline styles', () async {
+    for (final (declared, used) in [
+      (r'"\42 ook"', 'Book'), (r'\42 ook', '"Book"'),
+      ('"Book Face"', r'Book\ Face'), (r'"Say \22 Hi\22 "', r'"Say \"Hi\""'),
+      ('"  Spaced  "', '"  Spaced  "'), ('""', '""'),
+    ]) {
+      final document = html.parse('''<style>@font-face{font-family:$declared;src:url(face.ttf)}p{font-family:$used}em{font:italic 18px $used}</style><p style='font-family:$used'>Text<em>More</em></p>''');
+      final before = parseFlowHtml(document.outerHtml).text;
+      final fonts = await EpubStyleResolver(
+        readCss: (_) async => null,
+        readResource: (_) async => (bytes: containerFont(), mimeType: 'font/ttf'),
+      ).resolve(document, 'OPS/body.xhtml');
+      expect(fonts, hasLength(1), reason: declared);
+      final families = resolveFlowCssFontFamilies(document);
+      for (final element in document.querySelectorAll('p,em')) {
+        expect(families[element], [fonts.single.family], reason: '$declared -> $used');
+      }
+      expect(parseFlowHtml(document.outerHtml).text, before);
+    }
+  });
+
+  test('quoted keyword font aliases cannot replace generic or CSS wide keywords', () async {
+    for (final name in ['serif', 'system-ui', 'ui-serif', 'math', 'inherit']) {
+      final document = html.parse('''<style>@font-face{font-family:"$name";src:url(face.ttf)}#quoted{font-family:"$name"}#plain{font-family:$name}</style><p id="quoted">A</p><p id="plain">B</p>''');
+      final fonts = await EpubStyleResolver(
+        readCss: (_) async => null,
+        readResource: (_) async => (bytes: containerFont(), mimeType: 'font/ttf'),
+      ).resolve(document, 'OPS/body.xhtml');
+      expect(fonts, hasLength(1));
+      final families = resolveFlowCssFontFamilies(document);
+      expect(families[document.querySelector('#quoted')], [fonts.single.family]);
+      expect(families[document.querySelector('#plain')], name == 'inherit' ? isEmpty : [name]);
+      expect(document.body!.text, 'AB');
+    }
+  });
 
   test('important font and image descriptors neither read resources nor replace valid predecessors', () async {
     for (final flag in ['!important', '!IMPORTANT', r'!\69 mportant', r'!/**/\69 mportant/**/']) {

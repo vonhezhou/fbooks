@@ -6,6 +6,7 @@ import 'package:fbooks/application/reader/flow_counter_registry.dart';
 import 'package:crypto/crypto.dart';
 import 'package:fbooks/application/reader/flow_css.dart';
 import 'package:fbooks/application/reader/flow_css_counter_rule.dart';
+import 'package:fbooks/application/reader/flow_css_font_family_value.dart';
 import 'package:fbooks/application/reader/flow_css_media.dart';
 import 'package:csslib/visitor.dart';
 import 'package:fbooks/data/fonts/font_validation.dart';
@@ -181,8 +182,13 @@ class EpubStyleResolver {
       for (final declaration in collector.declarations)
         declaration.property.toLowerCase(): declaration,
     };
-    final family = _familyName(_print(declarations['font-family']?.expression));
-    if (family.isEmpty) return;
+    String? family;
+    for (final declaration in collector.declarations) {
+      if (declaration.property.toLowerCase() != 'font-family') continue;
+      final candidate = _familyName(_print(declaration.expression));
+      if (candidate != null) family = candidate;
+    }
+    if (family == null) return;
     final urls = _UrlCollector();
     declarations['src']?.expression?.visit(urls);
     for (final url in urls.urls) {
@@ -249,15 +255,8 @@ String _print(TreeNode? node) {
   return printer.toString();
 }
 
-String _familyName(String value) {
-  final text = value.trim();
-  if (text.length >= 2 &&
-      ((text.startsWith('"') && text.endsWith('"')) ||
-          (text.startsWith("'") && text.endsWith("'")))) {
-    return text.substring(1, text.length - 1).toLowerCase();
-  }
-  return text.toLowerCase();
-}
+String? _familyName(String value) =>
+    parseFlowCssNamedFontFamily(value)?.toLowerCase();
 
 class _DeclarationCollector extends Visitor {
   final declarations = <Declaration>[];
