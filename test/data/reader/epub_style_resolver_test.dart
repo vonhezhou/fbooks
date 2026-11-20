@@ -10,6 +10,36 @@ import '../../support/minimal_font_fixture.dart';
 
 void main() {
   test(
+    'selector lists never lose invalid members during resource cleanup',
+    () async {
+      final document = html.parse('''<style>
+      p{font-weight:normal}
+      p,p.foo*{font-weight:bold}
+      p,,span{font-style:italic}
+      @supports selector(p) {p{background-image:url(real.png)}}
+      @supports selector(p,span) {p{background-image:url(unsupported.png)}}
+    </style><p class="foo">Body</p><span>Span</span>''');
+      final reads = <String>[];
+      await EpubStyleResolver(
+        readCss: (_) async => null,
+        readResource: (path) async {
+          reads.add(path);
+          return (bytes: Uint8List.fromList([1]), mimeType: 'image/png');
+        },
+      ).resolve(document, 'OPS/body.xhtml');
+      expect(reads, ['OPS/real.png']);
+      final styles = resolveFlowCss(
+        document,
+        properties: {'font-weight', 'font-style'},
+      );
+      expect(styles[document.querySelector('p')], {'font-weight': 'normal'});
+      expect(styles[document.querySelector('span')], isNull);
+      expect(document.querySelector('style')!.text, contains('p,,span'));
+      expect(document.body!.text, 'BodySpan');
+    },
+  );
+
+  test(
     'invalid compound shapes stay inactive through cleanup and printing',
     () async {
       final document = html.parse('''<style>

@@ -83,6 +83,47 @@ String? _gap(String source) {
   return result.toString();
 }
 
+final _selectorWhitespace = RegExp(r'^[ \t\r\n\f]*$');
+final _selectorCombinator = RegExp(r'^[ \t\r\n\f]*[>+~][ \t\r\n\f]*$');
+final _selectorComma = RegExp(r'^[ \t\r\n\f]*,[ \t\r\n\f]*$');
+
+/// 普通选择器列表非 forgiving；任一成员不受控或原始分隔不完整则整组不生效。
+List<String>? flowCssSelectorGroupTexts(css.SelectorGroup group) {
+  final span = group.span;
+  if (span == null || group.selectors.isEmpty) {
+    return null;
+  }
+  final source = span.text;
+  final result = <String>[];
+  var previous = 0;
+  for (final selector in group.selectors) {
+    final part = selector.span;
+    if (part == null) {
+      return null;
+    }
+    final start = part.start.offset - span.start.offset;
+    final end = part.end.offset - span.start.offset;
+    if (start < previous || end < start || end > source.length) {
+      return null;
+    }
+    final gap = _gap(source.substring(previous, start));
+    if (gap == null ||
+        !(result.isEmpty ? _selectorWhitespace : _selectorComma).hasMatch(
+          gap,
+        )) {
+      return null;
+    }
+    final text = flowCssSelectorText(selector);
+    if (text == null) {
+      return null;
+    }
+    result.add(text);
+    previous = end;
+  }
+  final tail = _gap(source.substring(previous));
+  return tail != null && _selectorWhitespace.hasMatch(tail) ? result : null;
+}
+
 bool _uncommentedShape(css.Selector selector) {
   var started = false;
   final sequences = selector.simpleSelectorSequences;
@@ -90,8 +131,6 @@ bool _uncommentedShape(css.Selector selector) {
   final span = selector.span;
   final source = flowCssSelectorSource(selector);
   if (span == null || source == null) return false;
-  final whitespace = RegExp(r'^[ \t\r\n\f]*$');
-  final combinator = RegExp(r'^[ \t\r\n\f]*[>+~][ \t\r\n\f]*$');
   var previous = 0;
   for (final sequence in sequences) {
     final simple = sequence.simpleSelector;
@@ -102,9 +141,12 @@ bool _uncommentedShape(css.Selector selector) {
     if (start < previous || end < start || end > source.length) return false;
     final gap = source.substring(previous, start);
     if (!started) {
-      if (!whitespace.hasMatch(gap)) return false;
+      if (!_selectorWhitespace.hasMatch(gap)) return false;
     } else if (gap.isNotEmpty) {
-      if (!whitespace.hasMatch(gap) && !combinator.hasMatch(gap)) return false;
+      if (!_selectorWhitespace.hasMatch(gap) &&
+          !_selectorCombinator.hasMatch(gap)) {
+        return false;
+      }
       started = false;
     }
     if (started &&
@@ -114,7 +156,7 @@ bool _uncommentedShape(css.Selector selector) {
     started = true;
     previous = end;
   }
-  return whitespace.hasMatch(source.substring(previous));
+  return _selectorWhitespace.hasMatch(source.substring(previous));
 }
 
 /// 校验复合选择器结构并重建注释间隙，不合并词法单元或改写属性值。

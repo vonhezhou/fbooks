@@ -34,13 +34,19 @@ class _CssValue {
   bool overrides(_CssValue previous) {
     if (userAgent != previous.userAgent) return !userAgent;
     if (important != previous.important) return important;
-    for (var i = 0; i < weight.length; i++) {
-      if (weight[i] != previous.weight[i]) {
-        return weight[i] > previous.weight[i];
-      }
-    }
-    return order >= previous.order;
+    final specificity = _compareWeight(weight, previous.weight);
+    return specificity > 0 || specificity == 0 && order >= previous.order;
   }
+}
+
+int _compareWeight(List<int> left, List<int> right) {
+  for (var i = 0; i < left.length; i++) {
+    final comparison = left[i].compareTo(right[i]);
+    if (comparison != 0) {
+      return comparison;
+    }
+  }
+  return 0;
 }
 
 /// 对已展开包内样式的 DOM 执行受控级联；调用方决定允许的属性与简写展开。
@@ -172,22 +178,41 @@ Map<dom.Element, Map<String, FlowCssDeclaration>> resolveFlowCssDeclarations(
       parseFlowCssStyleSheet(style.text).topLevels,
     ).whereType<css.RuleSet>()) {
       if (rule is FlowCssCounterStyleRule) continue;
-      for (final selector
-          in rule.selectorGroup?.selectors ?? <css.Selector>[]) {
-        final text = flowCssSelectorText(selector);
-        if (text == null) continue;
-        final weight = flowCssSelectorSpecificity(selector);
-        try {
+      final group = rule.selectorGroup;
+      if (group == null) {
+        continue;
+      }
+      final texts = flowCssSelectorGroupTexts(group);
+      if (texts == null) {
+        continue;
+      }
+      final selectors = group.selectors;
+      final matches = <dom.Element, List<int>>{};
+      final visited = <String>{};
+      try {
+        for (var index = 0; index < selectors.length; index++) {
+          final text = texts[index];
+          if (!visited.add(text)) {
+            continue;
+          }
+          final weight = flowCssSelectorSpecificity(selectors[index]);
           for (final element in flowCssQuerySelectorAll(
             document,
-            selector,
+            selectors[index],
             text,
           )) {
-            apply(element, rule, weight);
+            final previous = matches[element];
+            if (previous == null || _compareWeight(weight, previous) > 0) {
+              matches[element] = weight;
+            }
           }
-        } on FormatException {
-          // 超出受控选择器范围的声明由其余可用样式和语义继承补足。
         }
+      } on FormatException {
+        // 普通列表不允许丢掉坏成员后应用其余成员。
+        continue;
+      }
+      for (final entry in matches.entries) {
+        apply(entry.key, rule, entry.value);
       }
     }
   }

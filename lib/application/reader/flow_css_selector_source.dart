@@ -68,6 +68,35 @@ class _SourceSelector extends css.Selector {
 String? flowCssSelectorSource(css.Selector selector) =>
     selector is _SourceSelector ? selector.sourceText : selector.span?.text;
 
+/// 恢复成员源码并保留原始分隔间隙，不能用 AST 成员重建后丢掉坏逗号或遗漏成员。
+String? flowCssSelectorGroupSource(css.SelectorGroup group) {
+  final span = group.span;
+  if (span == null) {
+    return null;
+  }
+  final source = span.text;
+  final output = StringBuffer();
+  var copied = 0;
+  for (final selector in group.selectors) {
+    final part = selector.span;
+    if (part == null) {
+      return source;
+    }
+    final start = part.start.offset - span.start.offset;
+    final end = part.end.offset - span.start.offset;
+    if (start < copied || end < start || end > source.length) {
+      return source;
+    }
+    output.write(source.substring(copied, start));
+    output.write(
+      flowCssSelectorSource(selector) ?? source.substring(start, end),
+    );
+    copied = end;
+  }
+  output.write(source.substring(copied));
+  return output.toString();
+}
+
 /// 等长保护后恢复完整选择器源码，不以临时 AST 值判断语义。
 class FlowCssSelectorSourceRestorer extends css.Visitor {
   FlowCssSelectorSourceRestorer(Map<int, String> fragments)

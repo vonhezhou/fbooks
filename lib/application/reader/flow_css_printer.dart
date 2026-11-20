@@ -9,6 +9,17 @@ import 'package:fbooks/application/reader/flow_css_string.dart';
 /// 保留原始十六进制色值的 CSS 打印器，供清理与受控级联共用。
 class FlowCssPrinter extends css.CssPrinter {
   @override
+  void visitSelectorGroup(css.SelectorGroup node) {
+    final original = flowCssSelectorGroupSource(node);
+    if (original == null) {
+      super.visitSelectorGroup(node);
+      return;
+    }
+    final texts = flowCssSelectorGroupTexts(node);
+    emit(texts?.join(', ') ?? original);
+  }
+
+  @override
   void visitSelector(css.Selector node) {
     final original = flowCssSelectorSource(node);
     if (original != null) {
