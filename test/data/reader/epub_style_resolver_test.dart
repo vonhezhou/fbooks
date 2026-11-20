@@ -4,11 +4,45 @@ import 'package:fbooks/application/reader/flow_css.dart';
 import 'package:fbooks/application/reader/flow_css_background.dart';
 import 'package:fbooks/data/reader/epub_style_resolver.dart';
 import 'package:html/parser.dart' as html;
+import 'package:html/dom.dart' as dom;
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../support/minimal_font_fixture.dart';
 
 void main() {
+  test('explicit empty attribute namespace preserves cleanup and excludes XML attributes', () async {
+    final document = html.parse('''<style>
+      @supports selector(p[|LANG|=EN]) and selector(p:not([|missing])) {
+        p[|LANG|=EN]{font-weight:bold;background-image:url(real.png)}
+        p:not([|lang]){font-style:italic}
+      }
+      @supports selector([prefix|lang]) {p{background-image:url(unassessed.png)}}
+    </style><p lang="en">Alpha</p><p>Beta</p>''');
+    final paragraphs = document.querySelectorAll('p');
+    paragraphs[1].attributes[const dom.AttributeName(
+          'xml',
+          'lang',
+          'http://www.w3.org/XML/1998/namespace',
+        )] =
+        'en';
+    final reads = <String>[];
+    await EpubStyleResolver(
+      readCss: (_) async => null,
+      readResource: (path) async {
+        reads.add(path);
+        return (bytes: Uint8List.fromList([1]), mimeType: 'image/png');
+      },
+    ).resolve(document, 'OPS/body.xhtml');
+    expect(reads, ['OPS/real.png']);
+    final styles = resolveFlowCss(
+      document,
+      properties: {'font-weight', 'font-style'},
+    );
+    expect(styles[paragraphs[0]], {'font-weight': 'bold'});
+    expect(styles[paragraphs[1]], {'font-style': 'italic'});
+    expect(document.body!.text, 'AlphaBeta');
+  });
+
   test('plain primitives preserve SVG local names and CSS class whitespace after cleanup', () async {
     final document = html.parse(
       '''<style>

@@ -149,7 +149,7 @@ void main() {
       r'\70 refix|p',
       r'prefix|\70',
       r'[*|href]',
-      r'[|href]',
+      r'[prefix|href]',
     ]) {
       expect(flowCssSupportsSelector(selector), isNull, reason: selector);
     }

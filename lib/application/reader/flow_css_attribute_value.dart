@@ -41,12 +41,20 @@ int _skip(String source, int index, {bool whitespace = true}) {
 bool _requiresProtection(String source) =>
     source.contains(r'\') || source.contains('/*');
 
-/// 完整非命名空间属性字段；标识符与引号值分别只解码一次。
+/// 无前缀或显式空前缀属性字段；标识符与引号值分别只解码一次。
 FlowCssAttributeValue? parseFlowCssAttributeValue(String source, int start) {
   if (start < 0 || start >= source.length || source[start] != '[') {
     return null;
   }
   var index = _skip(source, start + 1);
+  final emptyNamespace = source.startsWith('|', index);
+  if (emptyNamespace) {
+    final next = skipFlowCssComments(source, index + 1);
+    if (next == null) {
+      return null;
+    }
+    index = next;
+  }
   final name = consumeFlowCssIdentifier(source, index);
   if (name == null) {
     return null;
@@ -61,9 +69,9 @@ FlowCssAttributeValue? parseFlowCssAttributeValue(String source, int start) {
       operator: '',
       value: null,
       end: index + 1,
-      requiresProtection: _requiresProtection(
-        source.substring(start, index + 1),
-      ),
+      requiresProtection:
+          emptyNamespace ||
+          _requiresProtection(source.substring(start, index + 1)),
     );
   }
   final String operator;
@@ -143,6 +151,7 @@ FlowCssAttributeValue? parseFlowCssAttributeValue(String source, int start) {
     flag: flag,
     flagOffset: flagOffset,
     requiresProtection:
+        emptyNamespace ||
         _requiresProtection(source.substring(start, index + 1)) ||
         quoted && value != raw,
   );
