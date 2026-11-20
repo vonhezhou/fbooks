@@ -15,6 +15,7 @@ import 'package:fbooks/domain/library/library_source.dart';
 import 'package:fbooks/domain/publication/publication.dart';
 import 'package:fbooks/domain/reading/reading_locator.dart';
 import 'package:fbooks/domain/reading/reading_progress.dart';
+import 'package:fbooks/domain/reading/converted_flow_book.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
@@ -66,7 +67,19 @@ class _LocalComicSession implements ComicReaderSession {
   Future<void> close() async {}
 }
 
-class _LocalFlowFactory implements FlowReadingSessionFactory {
+class _LocalFlowFactory
+    implements FlowReadingSessionFactory, CancellableFlowReadingSessionFactory {
+  bool Function()? cancelled;
+  @override
+  Future<FlowReadingSession> openCancellable(
+    Publication publication, {
+    bool Function()? isCancelled,
+  }) async {
+    cancelled = isCancelled;
+    if (isCancelled?.call() == true) throw const FlowConversionCancelled();
+    return open(publication);
+  }
+
   @override
   Future<FlowReadingSession> open(Publication publication) async =>
       _LocalFlowSession(publication.id);
@@ -77,7 +90,14 @@ class _LocalFlowSession implements FlowReadingSession {
     : document = FlowDocument(
         publicationId: id,
         chapters: [
-          const FlowChapter(index: 0, title: 'First', text: 'First body'),
+          const FlowChapter(
+            index: 0,
+            title: 'First',
+            text: 'First body',
+            blocks: [
+              FlowBlock.text([FlowInline(text: 'First body')]),
+            ],
+          ),
           const FlowChapter(index: 1, title: 'Second', text: 'Second body'),
         ],
       );
@@ -90,6 +110,28 @@ class _LocalFlowSession implements FlowReadingSession {
 }
 
 void main() {
+  test('local source forwards the live cancellation callback', () async {
+    final local = _LocalFlowFactory();
+    final cancellation = MansouImportCancellation();
+    final session = await SourceFlowSessionFactory(local, FakeSourceCatalog())
+        .open(
+          const Publication(
+            id: 'local',
+            title: 'Local',
+            format: PublicationFormat.text,
+            source: LibrarySource(
+              id: 'local',
+              kind: LibrarySourceKind.local,
+              name: 'Local',
+            ),
+          ),
+          cancellation: cancellation,
+        );
+    expect(local.cancelled!(), isFalse);
+    cancellation.isCancelled = true;
+    expect(local.cancelled!(), isTrue);
+    await session.close();
+  });
   final source = LibrarySource(
     id: 'server',
     kind: LibrarySourceKind.mansou,
@@ -194,6 +236,7 @@ void main() {
         FakeSourceCatalog(),
       ).open(local);
       expect(session.document.chapters.first.sourceKey, 'first');
+      expect((await session.loadChapter(0)).blocks, isNotEmpty);
       expect((await session.loadChapter(1)).sourceKey, 'second');
       expect((await session.loadChapter(1)).text, 'Second body');
       expect(remoteBook(local)!.identity, book.identity);

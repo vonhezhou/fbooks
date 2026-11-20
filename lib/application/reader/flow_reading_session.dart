@@ -20,6 +20,26 @@ abstract interface class FlowReadingSessionFactory {
   Future<FlowReadingSession> open(Publication publication);
 }
 
+abstract interface class CancellableFlowReadingSessionFactory {
+  Future<FlowReadingSession> openCancellable(
+    Publication publication, {
+    bool Function()? isCancelled,
+  });
+}
+
+enum FlowCompatibilityReason {
+  conversionUnavailable,
+  changedDocument,
+  changedAnchors,
+  unsupportedRecords,
+  recordsUnavailable,
+  mediaOverlayMismatch,
+}
+
+abstract interface class FlowCompatibilityReadingSession {
+  FlowCompatibilityReason? get compatibilityReason;
+}
+
 /// 为全书搜索提供不保留渲染资源的章节正文。
 abstract interface class FlowSearchReadingSession {
   Future<FlowChapter> loadSearchChapter(int index);

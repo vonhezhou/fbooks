@@ -316,10 +316,13 @@ presentation -> application -> domain <- data / infrastructure
 2026-11-20 新增[离线转换与派生产物核心](flow-conversion-artifacts.md)：领域端口
 定义转换键、语义／锚点／脚注快照和产物仓储；data 层负责有界 EPUB 解析、
 内部树编码、来源摘要、版本隔离与原子发布，application 的缓存阅读会话只
-消费领域数据。两个转换 Provider 可替换，当前正式会话与导入仍保持旧路径。
+消费领域数据。两个转换 Provider 可替换，正式 EPUB 会话已接入首次打开的
+懒转换与兼容预检；导入继续以保存原件为成功边界。
 缓存不是 primary asset，不改写出版物、进度或批注。[A5 兼容预检](flow-reading-compatibility.md)
 通过显式旧章节前缀追溯、全文及锚点比较证明兼容后，生成内存旧身份视图；
-持久化记录保持原样，无法证明的记录整批拒绝映射。正式接线继续由 A6 完成。
+持久化记录保持原样，无法证明的记录整批拒绝映射。[A6 正式接线](flow-conversion-reading.md)
+在通过全文、锚点和存量记录预检后使用语义树；失败保留旧会话与兼容原因。
+配音书保留旧音频委托，普通书释放预检 worker；搜索不注册字体，正文按需注册并回退。
 
 TXT, EPUB and future reflowable formats should converge on the bounded
 [flow reading core](flow-reading-core.md). Format adapters own parsing,

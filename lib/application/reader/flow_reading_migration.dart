@@ -6,6 +6,19 @@ import 'package:fbooks/domain/reading/reading_bookmark.dart';
 import 'package:fbooks/domain/reading/reading_locator.dart';
 import 'package:fbooks/domain/reading/reading_progress.dart';
 
+class FlowReadingCompatibilityRecords {
+  const FlowReadingCompatibilityRecords({
+    this.progress,
+    this.bookmarks = const [],
+    this.annotations = const [],
+    this.speechLocators = const [],
+  });
+  final ReadingProgress? progress;
+  final List<ReadingBookmark> bookmarks;
+  final List<ReadingAnnotation> annotations;
+  final List<ReadingLocator> speechLocators;
+}
+
 enum FlowMigrationIssueKind {
   duplicateChapterKey,
   invalidChapterIndex,

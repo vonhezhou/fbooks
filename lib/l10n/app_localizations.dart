@@ -95,6 +95,36 @@ abstract class AppLocalizations {
     Locale('zh')
   ];
 
+  /// No description provided for @readerCompatibilityLayout.
+  ///
+  /// In en, this message translates to:
+  /// **'Compatibility layout'**
+  String get readerCompatibilityLayout;
+
+  /// No description provided for @readerCompatibilityConversion.
+  ///
+  /// In en, this message translates to:
+  /// **'This book could not be prepared for the new layout. Your original file and reading records are retained. It will be checked again the next time you open it.'**
+  String get readerCompatibilityConversion;
+
+  /// No description provided for @readerCompatibilityContent.
+  ///
+  /// In en, this message translates to:
+  /// **'The new layout could not preserve all chapter and link positions. This book keeps its compatible layout and reading records. It will be checked again the next time you open it.'**
+  String get readerCompatibilityContent;
+
+  /// No description provided for @readerCompatibilityRecords.
+  ///
+  /// In en, this message translates to:
+  /// **'Some saved reading positions could not be verified. This book keeps its compatible layout and reading records. It will be checked again the next time you open it.'**
+  String get readerCompatibilityRecords;
+
+  /// No description provided for @readerCompatibilityAudio.
+  ///
+  /// In en, this message translates to:
+  /// **'Synchronized audio positions could not be verified for the new layout. This book keeps its compatible layout and audio. It will be checked again the next time you open it.'**
+  String get readerCompatibilityAudio;
+
   /// No description provided for @readerCurlRenderer.
   ///
   /// In en, this message translates to:

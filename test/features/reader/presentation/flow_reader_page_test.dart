@@ -73,8 +73,144 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../../support/reader_settings_expectations.dart';
+import '../../../support/epub_conversion_fixture.dart';
+import '../../../support/source_visual_capture.dart';
+import 'package:fbooks/app/theme.dart';
+import 'package:fbooks/application/reader/flow_reading_migration.dart';
+import 'package:fbooks/data/reader/converting_flow_reading_session.dart';
+import 'package:fbooks/data/reader/local_epub_flow_conversion.dart';
+import 'package:fbooks/data/reader/local_flow_conversion_artifacts.dart';
 
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+  setUpAll(loadSourcePreviewFonts);
+  for (final width in [390.0, 800.0, 1280.0]) {
+    for (final dark in [false, true]) {
+      for (final fallback in [false, true]) {
+        testWidgets(
+          'formal converted reader width=$width dark=$dark fallback=$fallback',
+          (tester) async {
+            await _setWindowSize(tester, Size(width, 844));
+            final session = (await tester.runAsync(() async {
+              final directory = await Directory.systemTemp.createTemp(
+                'fbooks-reader-selection-',
+              );
+              addTearDown(() => directory.delete(recursive: true));
+              final file = File('${directory.path}/source.epub');
+              await file.writeAsBytes(
+                epubConversionFixture(
+                  first: fallback
+                      ? '<html><body><p id="first">First 中文 <strong>bold</strong></p>'
+                            '<iframe>Legacy embedded text</iframe></body></html>'
+                      : '<html><body><p id="first">First 中文 <strong>bold</strong></p>'
+                            '<p><a href="b.xhtml#target">Next</a></p></body></html>',
+                ),
+              );
+              final publication = Publication(
+                id: _publicationId,
+                title: 'Book',
+                source: _publication.source,
+                format: PublicationFormat.epub,
+                assets: [
+                  PublicationAsset(
+                    id: 'asset',
+                    publicationId: _publicationId,
+                    kind: PublicationAssetKind.localFile,
+                    location: file.uri,
+                  ),
+                ],
+              );
+              final selected = await ConvertingFlowReadingSessionFactory(
+                legacy: LocalFlowReadingSessionFactory(),
+                converter: () async => LocalEpubFlowConversion(
+                  LocalFlowConversionArtifacts(
+                    Directory('${directory.path}/cache'),
+                  ),
+                ),
+                loadRecords: (_) async =>
+                    const FlowReadingCompatibilityRecords(),
+              ).open(publication);
+              final chapters = [
+                for (var i = 0; i < selected.document.chapters.length; i++)
+                  await selected.loadChapter(i),
+              ];
+              // worker 的真实异步边界已由会话测试验证，UI 使用实际加载的章节快照。
+              return _PreparedCompatibilitySession(selected, chapters);
+            }))!;
+            const captureKey = Key('formal-conversion-preview');
+            await tester.pumpWidget(
+              RepaintBoundary(
+                key: captureKey,
+                child: _readerApp(
+                  session.document,
+                  sessionFactory: _FixedSessionFactory(session),
+                  theme: sourcePreviewTheme(
+                    buildFbooksTheme(dark ? Brightness.dark : Brightness.light),
+                  ),
+                  preferences: TextReadingPreferences(
+                    mode: TextReadingMode.scroll,
+                    appearance: dark
+                        ? TextReadingAppearance.dark
+                        : TextReadingAppearance.light,
+                  ),
+                ),
+              ),
+            );
+            await tester.pump();
+            await tester.pumpAndSettle();
+            final renderer = tester
+                .widgetList<FlowChapterRenderer>(
+                  find.byType(FlowChapterRenderer),
+                )
+                .where((widget) => !widget.previewOnly)
+                .single;
+            expect(renderer.chapter.hasTransitionalHtml, fallback);
+            if (!fallback) expect(renderer.chapter.blocks, isNotEmpty);
+            final originalRange = FlowTextIndex(renderer.chapter).range(0, 5);
+            final stage = find.byKey(const Key('text-reader-stage-gesture'));
+            await tester.tapAt(tester.getCenter(stage));
+            await tester.pump(kDoubleTapTimeout);
+            await tester.pumpAndSettle();
+            if (fallback) {
+              if (width < 800) {
+                await tester.tap(find.byTooltip('Reading actions'));
+                await tester.pumpAndSettle();
+                await tester.tap(find.text('Compatibility layout'));
+              } else {
+                await tester.tap(find.byTooltip('Compatibility layout'));
+              }
+              await tester.pumpAndSettle();
+              expect(find.byType(AlertDialog), findsOneWidget);
+              expect(
+                find.textContaining('chapter and link positions'),
+                findsOneWidget,
+              );
+            } else {
+              expect(find.byTooltip('Compatibility layout'), findsNothing);
+              expect(find.byType(Html), findsNothing);
+            }
+            expect(
+              FlowTextIndex(renderer.chapter).validate(originalRange),
+              TextRangeStatus.resolved,
+            );
+            expect(tester.takeException(), isNull);
+            await captureSourcePreview(
+              tester,
+              captureKey,
+              '/private/tmp/fbooks-formal-conversion-$width-$dark-$fallback.png',
+            );
+            if (fallback) {
+              await tester.tap(find.widgetWithText(TextButton, 'Close'));
+              await tester.pumpAndSettle();
+              expect(find.byType(AlertDialog), findsNothing);
+            }
+            await tester.pumpWidget(const SizedBox());
+            await tester.runAsync(session.close);
+          },
+        );
+      }
+    }
+  }
   for (final follow in [true, false]) {
     testWidgets('speech passage highlight and chapter following $follow', (
       tester,
@@ -2864,6 +3000,25 @@ class _FixedSessionFactory implements FlowReadingSessionFactory {
   final FlowReadingSession session;
   @override
   Future<FlowReadingSession> open(Publication publication) async => session;
+}
+
+class _PreparedCompatibilitySession extends _FlowReadingSession
+    implements FlowCompatibilityReadingSession {
+  _PreparedCompatibilitySession(this.selected, List<FlowChapter> chapters)
+    : super(
+        FlowDocument(
+          publicationId: selected.document.publicationId,
+          chapters: chapters,
+          tableOfContents: selected.document.tableOfContents,
+          pageDirection: selected.document.pageDirection,
+        ),
+      );
+  final FlowReadingSession selected;
+  @override
+  FlowCompatibilityReason? get compatibilityReason =>
+      (selected as FlowCompatibilityReadingSession).compatibilityReason;
+  @override
+  Future<void> close() => selected.close();
 }
 
 class _TrackingLinkSession

@@ -1,4 +1,6 @@
 import 'package:fbooks/application/mansou/mansou_source_administration.dart';
+import 'package:fbooks/application/reader/flow_reading_migration.dart';
+import 'package:fbooks/data/reader/converting_flow_reading_session.dart';
 import 'package:fbooks/data/mansou/http_mansou_source_administration.dart';
 import 'package:fbooks/data/import/image_folder_picker.dart';
 import 'package:fbooks/application/library/publication_file_actions.dart';
@@ -665,7 +667,25 @@ final comicReaderSessionFactoryProvider = Provider<ComicReaderSessionFactory>(
 
 final flowReadingSessionFactoryProvider = Provider<FlowReadingSessionFactory>(
   (ref) => SourceFlowSessionFactory(
-    LocalFlowReadingSessionFactory(),
+    ConvertingFlowReadingSessionFactory(
+      legacy: LocalFlowReadingSessionFactory(),
+      converter: () => ref.read(flowPublicationConverterProvider.future),
+      loadRecords: (id) async {
+        final progress = ref.read(readingProgressRepositoryProvider);
+        final bookmarks = ref.read(readingBookmarkRepositoryProvider);
+        final annotations = ref.read(readingAnnotationRepositoryProvider);
+        final speech = ref.read(speechPlaybackRepositoryProvider);
+        return FlowReadingCompatibilityRecords(
+          progress: await progress.load(id),
+          bookmarks: await bookmarks.list(id),
+          annotations: await annotations.list(id),
+          speechLocators: [
+            for (final item in (await speech.load()).queue)
+              if (item.publicationId == id) item.locator,
+          ],
+        );
+      },
+    ),
     ref.watch(sourceCatalogProvider),
   ),
 );

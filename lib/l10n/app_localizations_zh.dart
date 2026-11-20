@@ -9,6 +9,25 @@ class AppLocalizationsZh extends AppLocalizations {
   AppLocalizationsZh([String locale = 'zh']) : super(locale);
 
   @override
+  String get readerCompatibilityLayout => '兼容排版';
+
+  @override
+  String get readerCompatibilityConversion =>
+      '暂时无法为这本书准备新排版，已保留原文件和阅读记录。下次打开时会重新检查。';
+
+  @override
+  String get readerCompatibilityContent =>
+      '新排版暂时无法完整保留章节与链接位置，这本书继续使用兼容排版并保留阅读记录。下次打开时会重新检查。';
+
+  @override
+  String get readerCompatibilityRecords =>
+      '部分已保存的阅读位置暂时无法核实，这本书继续使用兼容排版并保留阅读记录。下次打开时会重新检查。';
+
+  @override
+  String get readerCompatibilityAudio =>
+      '暂时无法核实新排版中的同步配音位置，这本书继续使用兼容排版并保留配音。下次打开时会重新检查。';
+
+  @override
   String get readerCurlRenderer => '仿真翻页渲染';
 
   @override

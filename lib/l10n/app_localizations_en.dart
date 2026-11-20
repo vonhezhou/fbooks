@@ -9,6 +9,25 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
+  String get readerCompatibilityLayout => 'Compatibility layout';
+
+  @override
+  String get readerCompatibilityConversion =>
+      'This book could not be prepared for the new layout. Your original file and reading records are retained. It will be checked again the next time you open it.';
+
+  @override
+  String get readerCompatibilityContent =>
+      'The new layout could not preserve all chapter and link positions. This book keeps its compatible layout and reading records. It will be checked again the next time you open it.';
+
+  @override
+  String get readerCompatibilityRecords =>
+      'Some saved reading positions could not be verified. This book keeps its compatible layout and reading records. It will be checked again the next time you open it.';
+
+  @override
+  String get readerCompatibilityAudio =>
+      'Synchronized audio positions could not be verified for the new layout. This book keeps its compatible layout and audio. It will be checked again the next time you open it.';
+
+  @override
   String get readerCurlRenderer => 'Paper curl renderer';
 
   @override

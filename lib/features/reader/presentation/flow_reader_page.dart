@@ -599,6 +599,38 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager>
         appearance: widget.preferences.appearance,
         onShowSettings: widget.onShowSettings,
         readingActions: [
+          if (widget.session case FlowCompatibilityReadingSession(
+            compatibilityReason: final reason?,
+          ))
+            ReaderToolbarAction(
+              label: l10n.readerCompatibilityLayout,
+              icon: Icons.info_outline,
+              onPressed: () => showDialog<void>(
+                context: context,
+                builder: (context) => AlertDialog(
+                  constraints: const BoxConstraints(maxWidth: 560),
+                  title: Text(l10n.readerCompatibilityLayout),
+                  content: Text(switch (reason) {
+                    FlowCompatibilityReason.conversionUnavailable =>
+                      l10n.readerCompatibilityConversion,
+                    FlowCompatibilityReason.changedDocument ||
+                    FlowCompatibilityReason.changedAnchors =>
+                      l10n.readerCompatibilityContent,
+                    FlowCompatibilityReason.unsupportedRecords ||
+                    FlowCompatibilityReason.recordsUnavailable =>
+                      l10n.readerCompatibilityRecords,
+                    FlowCompatibilityReason.mediaOverlayMismatch =>
+                      l10n.readerCompatibilityAudio,
+                  }),
+                  actions: [
+                    TextButton(
+                      onPressed: () => Navigator.pop(context),
+                      child: Text(l10n.close),
+                    ),
+                  ],
+                ),
+              ),
+            ),
           if (widget.session is FlowMediaOverlayReadingSession &&
               (widget.session as FlowMediaOverlayReadingSession)
                   .hasMediaOverlay)

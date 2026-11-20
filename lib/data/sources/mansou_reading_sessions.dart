@@ -131,9 +131,19 @@ class SourceFlowSessionFactory implements FlowReadingSessionFactory {
     MansouImportCancellation? cancellation,
   }) async {
     final book = remoteBook(publication);
-    if (book == null) return _local.open(publication);
+    Future<FlowReadingSession> openLocal() {
+      final local = _local;
+      return local is CancellableFlowReadingSessionFactory
+          ? (local as CancellableFlowReadingSessionFactory).openCancellable(
+              publication,
+              isCancelled: () => cancellation?.isCancelled ?? false,
+            )
+          : local.open(publication);
+    }
+    cancellation?.check();
+    if (book == null) return openLocal();
     if (publication.assets.any((asset) => asset.kind.isReadableLocalFile)) {
-      final local = await _local.open(publication);
+      final local = await openLocal();
       return book.chapters.isEmpty
           ? local
           : _OfflineFlowSession(local, book.chapters);
@@ -255,16 +265,25 @@ class _OfflineComicSession implements ComicReaderSession {
   Future<void> close() => _local.close();
 }
 
-class _OfflineFlowSession implements FlowReadingSession {
+class _OfflineFlowSession
+    implements FlowReadingSession, FlowCompatibilityReadingSession {
   _OfflineFlowSession(this._local, this._chapters) {
     document = FlowDocument(
       publicationId: _local.document.publicationId,
       tableOfContents: _local.document.tableOfContents,
+      pageDirection: _local.document.pageDirection,
       chapters: [for (final chapter in _local.document.chapters) _map(chapter)],
     );
   }
   final FlowReadingSession _local;
   final List<CatalogChapter> _chapters;
+  @override
+  FlowCompatibilityReason? get compatibilityReason {
+    final local = _local;
+    return local is FlowCompatibilityReadingSession
+        ? (local as FlowCompatibilityReadingSession).compatibilityReason
+        : null;
+  }
   @override
   late final FlowDocument document;
   FlowChapter _map(FlowChapter chapter) {
@@ -281,6 +300,9 @@ class _OfflineFlowSession implements FlowReadingSession {
       title: chapter.title,
       text: chapter.text,
       inlines: chapter.inlines,
+      blocks: chapter.blocks,
+      embeddedFonts: chapter.embeddedFonts,
+      layoutFeatures: chapter.layoutFeatures,
       transitionalHtml: chapter.transitionalHtml,
       estimatedCharacterCount: chapter.estimatedCharacterCount,
       sourceKey: key,

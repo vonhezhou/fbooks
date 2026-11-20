@@ -11,8 +11,10 @@ class ConvertedFlowReadingSession
         FlowSearchReadingSession,
         FlowLinkReadingSession,
         FlowAnchorReadingSession {
-  ConvertedFlowReadingSession(this.book);
+  ConvertedFlowReadingSession(this.book, {this.registerFont});
   final ConvertedFlowBook book;
+  final Future<void> Function(FlowEmbeddedFont)? registerFont;
+  final _fonts = <String, Future<void>>{};
   var _closed = false;
 
   @override
@@ -25,12 +27,24 @@ class ConvertedFlowReadingSession
   @override
   Future<FlowChapter> loadChapter(int index) async {
     _checkOpen();
-    return document.chapters[index];
+    final chapter = document.chapters[index];
+    for (final font in chapter.embeddedFonts) {
+      await _fonts.putIfAbsent(font.family, () async {
+        try {
+          await registerFont?.call(font);
+        } catch (_) {
+          // 字体不可用不阻断正文，沿用阅读器的系统字体回退。
+        }
+      });
+    }
+    _checkOpen();
+    return chapter;
   }
 
   @override
   Future<FlowChapter> loadSearchChapter(int index) async {
-    final chapter = await loadChapter(index);
+    _checkOpen();
+    final chapter = document.chapters[index];
     return FlowChapter(
       index: chapter.index,
       title: chapter.title,
@@ -55,6 +69,7 @@ class ConvertedFlowReadingSession
     }
     final note = book.footnotes[target.chapterIndex][anchor];
     if (target.isFootnote && note == null) return null;
+    if (note != null) await loadChapter(target.chapterIndex);
     final index = FlowTextIndex(document.chapters[target.chapterIndex]);
     if (offset < 0 || offset > index.text.length) return null;
     return FlowLinkContent(
