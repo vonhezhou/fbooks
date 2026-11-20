@@ -92,7 +92,7 @@ FlowLength? parseFlowCssLength(
   bool allowNegative = false,
 }) {
   final match = RegExp(
-    r'^([+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?)(px|em|rem|%|pt|pc|in|cm|mm)?$',
+    r'^([+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?)(px|em|rem|%|pt|pc|in|cm|mm|q)?$',
     caseSensitive: false,
   ).firstMatch(value.trim());
   if (match == null) return null;
@@ -111,6 +111,7 @@ FlowLength? parseFlowCssLength(
     'in' => FlowLength(number * 96),
     'cm' => FlowLength(number * 96 / 2.54),
     'mm' => FlowLength(number * 96 / 25.4),
+    'q' => FlowLength(number * (96 / 101.6)),
     _ => FlowLength(number),
   };
   return result.value.isFinite ? result : null;

@@ -4,8 +4,6 @@ import 'package:source_span/source_span.dart';
 import 'package:fbooks/application/reader/flow_css_length.dart';
 import 'package:fbooks/domain/reading/flow_box_insets.dart';
 
-final _scientificNumber = RegExp(r'[eE][+-]?\d');
-
 css.Expression? _numericTerm(String source, SourceSpan span) {
   final number = parseFlowCssNumber(source);
   if (number != null) {
@@ -57,9 +55,7 @@ List<css.Expression>? restoreFlowCssNumericTerms(css.Expressions node) {
           combined = file.span(combined.start.offset, end);
         }
         final source = combined.text;
-        final candidate = _scientificNumber.hasMatch(source)
-            ? _numericTerm(source, combined)
-            : null;
+        final candidate = _numericTerm(source, combined);
         if (candidate != null) {
           numeric = candidate;
           end = next;

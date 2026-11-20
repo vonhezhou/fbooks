@@ -47,8 +47,8 @@ void main() {
     final reads = <String>[];
     await EpubStyleResolver(
       readCss: (_) async => '''
-        @supports (padding:1e1%) and (margin:-1e0%) {
-          p{font:italic 5e2 1e1px/1e0 serif;padding:1e1%;padding:0..5px;width:0..5px;margin:-1e0%;background-image:url("1e2px.png")}
+        @supports (padding:1e1%) and (margin:-1e0%) and (border:4Q solid red) {
+          p{font:italic 5e2 4Q/1e0 serif;border:4Q solid red;padding:1e1%;padding:0..5px;width:0..5px;margin:-1e0%;background-image:url("1e2px.png")}
         }
         @supports (padding:-1e0%) {p{background-image:url(bad.png)}}
       ''',
@@ -75,6 +75,10 @@ void main() {
     );
     expect(block.margin!.leftToRight.top.value, -1);
     expect(block.children.single.fontWeight, 500);
+    expect(
+      block.decoration!.leftToRight.top.width.value,
+      closeTo(96 / 25.4, 1e-10),
+    );
     expect(block.children.single.fontStyle, FlowFontStyle.italic);
   });
   test('bad strings drop only invalid resource declarations and whole invalid heads', () async {
