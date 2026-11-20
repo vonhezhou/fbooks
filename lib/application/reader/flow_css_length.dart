@@ -17,7 +17,7 @@ FlowLength? parseFlowCssLength(
   bool allowNegative = false,
 }) {
   final match = RegExp(
-    r'^([+-]?(?:\d+(?:\.\d*)?|\.\d+))(px|em|rem|%|pt|pc|in|cm|mm)?$',
+    r'^([+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?)(px|em|rem|%|pt|pc|in|cm|mm)?$',
     caseSensitive: false,
   ).firstMatch(value.trim());
   if (match == null) return null;
@@ -26,6 +26,8 @@ FlowLength? parseFlowCssLength(
     return null;
   }
   final unit = match[2]?.toLowerCase();
+  // 依赖会丢弃指数百分号及后续规则；未补齐词法恢复前不宣称支持该形状。
+  if (unit == '%' && match[1]!.toLowerCase().contains('e')) return null;
   if (unit == null && number != 0) return null;
   final result = switch (unit) {
     'em' => FlowLength(number * scale, FlowLengthUnit.em),

@@ -3,6 +3,7 @@ import 'dart:typed_data';
 import 'package:fbooks/application/reader/flow_css.dart';
 import 'package:fbooks/application/reader/flow_css_background.dart';
 import 'package:fbooks/data/reader/epub_style_resolver.dart';
+import 'package:fbooks/data/reader/flow_html_content.dart';
 import 'package:html/parser.dart' as html;
 import 'package:html/dom.dart' as dom;
 import 'package:flutter_test/flutter_test.dart';
@@ -10,6 +11,33 @@ import 'package:flutter_test/flutter_test.dart';
 import '../../support/minimal_font_fixture.dart';
 
 void main() {
+  test('scientific dimension gates and linked CSS share values without changing URL identity', () async {
+    final document = html.parse(
+      '<link rel="stylesheet" href="lengths.css"><p>Text</p>',
+    );
+    final reads = <String>[];
+    await EpubStyleResolver(
+      readCss: (_) async => '''
+        @supports (padding:1e1px) and (margin:-1e0px) {
+          p{padding:1e1px;margin:-1e0px;background-image:url("1e2px.png")}
+        }
+        @supports (padding:-1e0px) {p{background-image:url(bad.png)}}
+      ''',
+      readResource: (path) async {
+        reads.add(path);
+        return (bytes: Uint8List.fromList([1]), mimeType: 'image/png');
+      },
+    ).resolve(document, 'OPS/body.xhtml');
+    expect(reads, ['OPS/1e2px.png']);
+    final projection = parseFlowHtml(
+      document.outerHtml,
+      preserveBlockStyles: true,
+    );
+    expect(projection.text, 'Text');
+    final block = projection.blocks.single;
+    expect(block.padding!.leftToRight.top.value, 10);
+    expect(block.margin!.leftToRight.top.value, -1);
+  });
   test('bad strings drop only invalid resource declarations and whole invalid heads', () async {
     final document = html.parse('''<style>
       @import "bad.css\n;
