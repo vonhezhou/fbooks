@@ -24,6 +24,29 @@ import 'package:fbooks/domain/publication/publication_asset.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+  test('EPUB worker keeps caption alignment direction and old canonical coordinates', () async {
+    final directory = await Directory.systemTemp.createTemp('fbooks-caption-');
+    addTearDown(() => directory.delete(recursive: true));
+    final archive = ZipDecoder().decodeBytes(epubStyleFixture(containerFont()));
+    const body = '<html><body><table dir="ltr"><caption id="caption" dir="rtl" style="text-align:end">Caption אבג 12.</caption><tr><td id="cell">Cell</td></tr></table></body></html>';
+    final bytes = utf8.encode(body);
+    archive.addFile(ArchiveFile('OPS/body.xhtml', bytes.length, bytes));
+    final file = File('${directory.path}/caption.epub');
+    await file.writeAsBytes(ZipEncoder().encode(archive));
+    final session = await LocalFlowReadingSessionFactory().open(_publication(id: 'caption', file: file, format: PublicationFormat.epub));
+    addTearDown(session.close);
+    final searchable = await (session as FlowSearchReadingSession).loadSearchChapter(0);
+    final chapter = await session.loadChapter(0);
+    final projection = parseFlowHtml(chapter.transitionalHtml!, preserveBlockStyles: true);
+    final old = parseFlowHtml(body);
+    expect(chapter.text, searchable.text);
+    expect(projection.text, old.text);
+    expect(projection.anchors, old.anchors);
+    expect(projection.blocks.first.alignment, FlowBlockAlignment.end);
+    expect(projection.blocks.first.rightToLeft, isTrue);
+    final before = FlowTextIndex(FlowChapter(index: 0, title: chapter.title, sourceKey: chapter.sourceKey, text: old.text, blocks: old.blocks));
+    expect(FlowTextIndex(chapter).validate(before.range(0, 7)), TextRangeStatus.resolved);
+  });
   test('worker applies assessed supports without changing old text, revisions or anchors', () async {
     final directory = await Directory.systemTemp.createTemp(
       'fbooks-supports-worker-',

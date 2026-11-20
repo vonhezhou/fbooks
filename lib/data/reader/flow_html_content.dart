@@ -919,7 +919,22 @@ class _FlowHtmlParser {
     )) {
       final runs = <FlowInline>[];
       _cell(caption, properties, runs, images);
-      if (runs.isNotEmpty) _blocks.add(FlowBlock.text(List.unmodifiable(runs)));
+      if (runs.isNotEmpty) {
+        final own = _properties(caption, properties);
+        _blocks.add(
+          FlowBlock.text(
+            List.unmodifiable(runs),
+            alignment: preserveBlockStyles ? _alignment(own) : null,
+            rightToLeft: preserveBlockStyles
+                ? switch (own['direction']) {
+                    'rtl' => true,
+                    'ltr' => false,
+                    _ => null,
+                  }
+                : null,
+          ),
+        );
+      }
     }
     void visit(dom.Element element, Map<String, String> inherited, int group) {
       if (element.localName == 'caption' ||
