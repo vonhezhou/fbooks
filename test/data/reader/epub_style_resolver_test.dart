@@ -48,7 +48,7 @@ void main() {
     await EpubStyleResolver(
       readCss: (_) async => '''
         @supports (padding:1e1%) and (margin:-1e0%) and (border:4\\Q solid red) {
-          p{font:italic 5e2 4Q/1e0 serif;border:4\\Q solid red;padding:1e1%;padding:0..5px;width:0..5px;margin:-1e0%;background-image:url("1e2px.png")}
+          p{font:italic 5e2 4Q/1e0 serif;font-weight:bold\u00a0;border:4\\Q solid red;padding:1e1%;padding:0..5px;width:0..5px;margin:-1e0%;background-image:url("1e2px.png")}
         }
         @supports (padding:-1e0%) {p{background-image:url(bad.png)}}
       ''',

@@ -120,6 +120,37 @@ int skipFlowCssSpace(String source, int start) {
   return i;
 }
 
+String trimFlowCssWhitespace(String source) {
+  var start = 0, end = source.length;
+  while (start < end && _space(source[start])) {
+    start++;
+  }
+  while (end > start && _space(source[end - 1])) {
+    end--;
+  }
+  return start == 0 && end == source.length
+      ? source
+      : source.substring(start, end);
+}
+
+final _important = RegExp(
+  r'![ \t\r\n\f]*important[ \t\r\n\f]*$',
+  caseSensitive: false,
+);
+
+({String value, bool important}) splitFlowCssDeclarationPriority(String raw) {
+  final value = trimFlowCssWhitespace(
+    raw.replaceAll(RegExp(r'/\*[\s\S]*?(?:\*/|$)'), ' '),
+  );
+  final priority = _important.firstMatch(value);
+  return (
+    value: priority == null
+        ? value
+        : trimFlowCssWhitespace(value.substring(0, priority.start)),
+    important: priority != null,
+  );
+}
+
 bool _space(String char) => const {' ', '\t', '\r', '\n', '\f'}.contains(char);
 bool _nameStartCode(int code) =>
     code == 0x5f ||

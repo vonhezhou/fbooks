@@ -496,22 +496,14 @@ css.StyleSheet parseFlowCssStyleSheet(String source) {
       if (property == 'font-weight') {
         final end = valueEnd;
         if (end != null) {
-          final raw = source
-              .substring(i + 1, end)
-              .replaceAll(RegExp(r'/\*[\s\S]*?(?:\*/|$)'), ' ')
-              .trim();
-          final priority = RegExp(
-            r'!\s*important\s*$',
-            caseSensitive: false,
-          ).firstMatch(raw);
-          final value = priority == null
-              ? raw
-              : raw.substring(0, priority.start).trim();
-          final weight = parseFlowCssFontWeight(value);
+          final priority = splitFlowCssDeclarationPriority(
+            source.substring(i + 1, end),
+          );
+          final weight = parseFlowCssFontWeight(priority.value);
           output.write(source.substring(copied, start));
           if (weight != null) {
             output.write(
-              'font-weight:$weight${priority == null ? '' : '!important'}',
+              'font-weight:$weight${priority.important ? '!important' : ''}',
             );
           }
           copied = end;

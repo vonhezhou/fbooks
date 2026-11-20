@@ -215,18 +215,30 @@ bool? _declarationValue(
     final colon = property == null
         ? -1
         : skipFlowCssSpace(source, property.end);
-    if (property != null &&
-        colon < closing &&
-        source[colon] == ':' &&
-        isFlowCssSimpleLengthProperty(property.value.toLowerCase())) {
-      final inspected = inspectFlowCssSimpleLengthValue(
-        source.substring(colon + 1, closing),
-      );
-      if (inspected?.valid == false) {
-        return supportsDeclaration(
-          property.value.toLowerCase(),
-          inspected!.value,
-        );
+    if (property != null && colon < closing && source[colon] == ':') {
+      final name = property.value.toLowerCase();
+      final rawValue = source.substring(colon + 1, closing);
+      if (name == 'font-weight') {
+        final value = splitFlowCssDeclarationPriority(rawValue).value;
+        // 原始简单值保留非 CSS 空白，不能由打印时的 trim 变成合法字重。
+        if (!RegExp(r'''[\("'!;{}]''').hasMatch(value)) {
+          final number = parseFlowCssNumber(value);
+          final identifier = parseFlowCssIdentifier(value);
+          return supportsDeclaration(
+            name,
+            (number != null && value.toLowerCase().contains('e')
+                    ? number.toString()
+                    : null) ??
+                (identifier == null
+                    ? value
+                    : serializeFlowCssIdentifier(identifier)),
+          );
+        }
+      } else if (isFlowCssSimpleLengthProperty(name)) {
+        final inspected = inspectFlowCssSimpleLengthValue(rawValue);
+        if (inspected?.valid == false) {
+          return supportsDeclaration(name, inspected!.value);
+        }
       }
     }
   }

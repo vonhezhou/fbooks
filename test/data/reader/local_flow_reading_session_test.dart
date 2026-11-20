@@ -194,7 +194,7 @@ void main() {
           '@media print {@counter-style Media {system:cyclic;symbols:"bad";}}'
           r'@counter-style \45 scaped {system:extends Padded;prefix:"(";suffix:")";}'
           '</style></head><body><h1>Body</h1>'
-          '<ol type="a" dir="rtl" style="list-style-type:$style;font:italic 5e2 1e0em/1.2e0em BookMissing,serif;list-style-position:outside;margin-block:15px -5%;margin-inline:auto 2em;padding-block:12px 5%;padding-inline:1em 2em;border-inline:2px solid #1234;border-inline-end-width:4px;border-block:3px solid #1234;background-color:rgba(2,4,6,.5);background-image:url(images/pic.gif);list-style-image:url(images/pic.gif)" ${numbered ? 'start="4" reversed="reversed"' : ''}>'
+          '<ol type="a" dir="rtl" style="list-style-type:$style;font:italic 5e2 1e0em/1.2e0em BookMissing,serif;font-weight:9e2\u00a0;list-style-position:outside;margin-block:15px -5%;margin-inline:auto 2em;padding-block:12px 5%;padding-inline:1em 2em;border-inline:2px solid #1234;border-inline-end-width:4px;border-block:3px solid #1234;background-color:rgba(2,4,6,.5);background-image:url(images/pic.gif);list-style-image:url(images/pic.gif)" ${numbered ? 'start="4" reversed="reversed"' : ''}>'
           '<li style="text-decoration:underline"><span style="text-decoration:none">Alpha one.</span></li><li id="beta" style="font:18px serif;text-decoration-line:overline" ${numbered ? 'value="9"' : ''}>Beta two.</li>'
           '</ol></body></html>';
       final bytes = utf8.encode(body);

@@ -5,7 +5,7 @@ import 'package:fbooks/application/reader/flow_css_identifier.dart';
 final _numberToken = RegExp(r'[+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:[eE][+-]?\d+)?');
 
 double? parseFlowCssNumber(String value) {
-  value = _trimCssSpace(value);
+  value = trimFlowCssWhitespace(value);
   final token = _numberToken.matchAsPrefix(value);
   if (token == null || token.end != value.length) return null;
   final number = double.tryParse(value);
@@ -25,10 +25,7 @@ bool isFlowCssSimpleLengthProperty(String property) =>
 
 /// 只验证简单长度 token 边界，单位能力仍由属性适配器判定；函数、引号与转义不在此前置处理。
 ({bool valid, String value})? inspectFlowCssSimpleLengthValue(String raw) {
-  final value = raw
-      .replaceAll(RegExp(r'/\*[\s\S]*?(?:\*/|$)'), ' ')
-      .replaceFirst(RegExp(r'!\s*important\s*$', caseSensitive: false), '')
-      .trim();
+  final value = splitFlowCssDeclarationPriority(raw).value;
   if (RegExp(r'''[\("'\\]''').hasMatch(value)) return null;
   var index = 0;
   var tokens = 0;
@@ -60,9 +57,6 @@ double flowCssFontScale(dom.Element element) => switch (element.localName) {
   'h6' => .67,
   _ => 1,
 };
-
-final _cssEdgeWhitespace = RegExp(r'^[ \t\r\n\f]+|[ \t\r\n\f]+$');
-String _trimCssSpace(String value) => value.replaceAll(_cssEdgeWhitespace, '');
 
 ({String text, int end})? consumeFlowCssNumberToken(String source, int start) {
   if (start < 0 || start >= source.length) return null;
@@ -97,7 +91,7 @@ FlowLength? parseFlowCssLength(
   double scale = 1,
   bool allowNegative = false,
 }) {
-  value = _trimCssSpace(value);
+  value = trimFlowCssWhitespace(value);
   final token = consumeFlowCssNumberToken(value, 0);
   if (token == null) return null;
   final number = parseFlowCssNumber(token.text);
