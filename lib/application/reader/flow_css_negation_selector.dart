@@ -53,6 +53,15 @@ FlowCssNegationSelector? parseFlowCssNegationSelector(
       return null;
     }
     for (final sequence in selector.simpleSelectorSequences) {
+      final member = sequence.simpleSelector;
+      if (member is css.PseudoClassFunctionSelector && member.span != null) {
+        final nested = flowCssFunctionArgument(
+          flowCssSelectorSource(selector)!,
+          member.span!.start.offset - selector.span!.start.offset,
+          names: const {'is', 'where'},
+        );
+        if (nested != null) return null;
+      }
       if (sequence.simpleSelector is css.NegationSelector ||
           sequence.simpleSelector.span == null ||
           ++count > 4096) {

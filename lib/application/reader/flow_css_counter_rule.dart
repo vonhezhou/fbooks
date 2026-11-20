@@ -497,7 +497,14 @@ css.StyleSheet parseFlowCssStyleSheet(String source) {
     } else if (char == ':' && ruleLists.contains(depth) && !directiveHead) {
       final protected =
           protectFlowCssNth(source, i, copied, output, selectorFragments) ??
-          protectFlowCssNegation(source, i, copied, output, selectorFragments);
+          protectFlowCssNegation(
+            source,
+            i,
+            copied,
+            output,
+            selectorFragments,
+          ) ??
+          protectFlowCssChoice(source, i, copied, output, selectorFragments);
       if (protected == null) {
         continue;
       }

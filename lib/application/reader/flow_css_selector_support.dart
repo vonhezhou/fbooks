@@ -5,6 +5,7 @@ import 'package:fbooks/application/reader/flow_css_identifier_selector.dart';
 import 'package:fbooks/application/reader/flow_css_namespace_selector.dart';
 import 'package:fbooks/application/reader/flow_css_nth_selector.dart';
 import 'package:fbooks/application/reader/flow_css_negation_selector.dart';
+import 'package:fbooks/application/reader/flow_css_choice_selector.dart';
 import 'package:fbooks/application/reader/flow_css_selector_source.dart';
 import 'package:fbooks/application/reader/flow_css_attribute_selector.dart';
 import 'package:fbooks/application/reader/flow_css_attribute_value.dart';
@@ -55,7 +56,8 @@ bool _partAllowed(css.SimpleSelector part, css.Selector selector) {
       part is! css.AttributeSelector &&
       part is! css.NamespaceSelector &&
       !flowCssStructuralPseudo(part, selector: selector) &&
-      !flowCssNegationSupported(part, selector)) {
+      !flowCssNegationSupported(part, selector) &&
+      flowCssSelectorChoices(selector, part) == null) {
     return false;
   }
   if (part is css.NamespaceSelector &&
@@ -64,16 +66,19 @@ bool _partAllowed(css.SimpleSelector part, css.Selector selector) {
   }
   final text = part.span?.text;
   final negation = flowCssNegationSupported(part, selector);
+  final choice = flowCssSelectorChoices(selector, part) != null;
   final structural = flowCssStructuralPseudo(part, selector: selector);
   return text != null &&
       (!text.contains(r'\') ||
           part is css.NamespaceSelector ||
           negation ||
+          choice ||
           structural) &&
       (part is css.AttributeSelector ||
           part is css.NamespaceSelector ||
           structural ||
           negation ||
+          choice ||
           !text.contains(':'));
 }
 
@@ -83,26 +88,57 @@ bool flowCssNegationSupported(css.SimpleSelector part, css.Selector selector) {
   return negation != null && flowCssSelectorGroupTexts(negation.group) != null;
 }
 
+/// 普通匹配可丢弃坏成员；能力查询保留完整支持标记，不能据此宣称所有成员可用。
+FlowCssSelectorChoices? flowCssSelectorChoices(
+  css.Selector owner,
+  css.SimpleSelector atom,
+) {
+  final arguments = parseFlowCssChoiceArguments(owner, atom);
+  if (arguments == null || _namespaceSyntax(flowCssSelectorSource(owner)!)) {
+    return null;
+  }
+  final members = <({css.Selector selector, String text})>[];
+  var fullySupported = arguments.members.isNotEmpty;
+  for (final group in arguments.members) {
+    final texts = group == null ? null : flowCssSelectorGroupTexts(group);
+    if (texts == null || texts.length != 1) {
+      fullySupported = false;
+      continue;
+    }
+    members.add((selector: group!.selectors.single, text: texts.single));
+  }
+  return FlowCssSelectorChoices(
+    arguments.name,
+    members,
+    arguments.atomCount,
+    fullySupported,
+    arguments.end,
+  );
+}
+
 /// 不从字符串值或注释中计入 ID／类／类型选择器。
 List<int> flowCssSelectorSpecificity(css.Selector selector) {
   var ids = 0, classes = 0, types = 0;
   for (final sequence in selector.simpleSelectorSequences) {
     final part = sequence.simpleSelector;
+    final choices = flowCssSelectorChoices(selector, part);
+    if (choices != null) {
+      if (choices.name == 'is') {
+        final maximum = _maximumSpecificity(
+          choices.members.map((member) => member.selector),
+        );
+        ids += maximum[1];
+        classes += maximum[2];
+        types += maximum[3];
+      }
+      continue;
+    }
     if (part is css.NegationSelector) {
       final negation = parseFlowCssNegationSelector(selector, part);
       if (negation == null) {
         continue;
       }
-      var maximum = const [0, 0, 0, 0];
-      for (final argument in negation.group.selectors) {
-        final weight = flowCssSelectorSpecificity(argument);
-        if (weight[1] > maximum[1] ||
-            weight[1] == maximum[1] &&
-                (weight[2] > maximum[2] ||
-                    weight[2] == maximum[2] && weight[3] > maximum[3])) {
-          maximum = weight;
-        }
-      }
+      final maximum = _maximumSpecificity(negation.group.selectors);
       ids += maximum[1];
       classes += maximum[2];
       types += maximum[3];
@@ -122,6 +158,20 @@ List<int> flowCssSelectorSpecificity(css.Selector selector) {
     }
   }
   return [0, ids, classes, types];
+}
+
+List<int> _maximumSpecificity(Iterable<css.Selector> selectors) {
+  var maximum = const [0, 0, 0, 0];
+  for (final selector in selectors) {
+    final weight = flowCssSelectorSpecificity(selector);
+    if (weight[1] > maximum[1] ||
+        weight[1] == maximum[1] &&
+            (weight[2] > maximum[2] ||
+                weight[2] == maximum[2] && weight[3] > maximum[3])) {
+      maximum = weight;
+    }
+  }
+  return maximum;
 }
 
 String? _gap(String source) {
@@ -221,10 +271,12 @@ String? flowCssSelectorText(css.Selector selector) {
   final source = flowCssSelectorSource(selector)!;
   if (!source.contains('/*') &&
       !selector.simpleSelectorSequences.any(
-        (sequence) => flowCssStructuralPseudo(
-          sequence.simpleSelector,
-          selector: selector,
-        ),
+        (sequence) =>
+            sequence.simpleSelector is css.PseudoClassFunctionSelector ||
+            flowCssStructuralPseudo(
+              sequence.simpleSelector,
+              selector: selector,
+            ),
       )) {
     return _uncommentedShape(selector) &&
             selector.simpleSelectorSequences.every(
@@ -241,10 +293,12 @@ String? flowCssSelectorText(css.Selector selector) {
   for (final sequence in sequences) {
     final simple = sequence.simpleSelector;
     final part = simple.span;
+    final choices = flowCssSelectorChoices(selector, simple);
     if (part == null ||
         part.text.contains('/*') &&
             simple is! css.NegationSelector &&
             simple is! css.NamespaceSelector &&
+            choices == null &&
             !flowCssStructuralPseudo(simple, selector: selector) ||
         !_partAllowed(simple, selector) ||
         simple is! css.ElementSelector &&
@@ -253,12 +307,13 @@ String? flowCssSelectorText(css.Selector selector) {
             simple is! css.AttributeSelector &&
             simple is! css.NamespaceSelector &&
             !flowCssStructuralPseudo(simple, selector: selector) &&
-            !flowCssNegationSupported(simple, selector)) {
+            !flowCssNegationSupported(simple, selector) &&
+            choices == null) {
       return null;
     }
     final start = part.start.offset - span.start.offset;
     final nth = parseFlowCssNthSelector(selector, simple);
-    final end = nth?.end ?? part.end.offset - span.start.offset;
+    final end = choices?.end ?? nth?.end ?? part.end.offset - span.start.offset;
     if (start < previous || end < start || end > source.length) return null;
     final gap = _gap(source.substring(previous, start));
     if (gap == null) return null;
@@ -290,7 +345,7 @@ String? flowCssSelectorText(css.Selector selector) {
                   simple is css.ClassSelector ||
                   simple is css.ElementSelector && !simple.isWildcard
             ? flowCssIdentifierSelector(selector, simple)!.source
-            : simple is css.NegationSelector
+            : simple is css.NegationSelector || choices != null
             ? source.substring(start, end)
             : simple is css.NamespaceSelector
             ? flowCssNamespaceSelector(selector, simple)!.source
@@ -374,6 +429,7 @@ bool? flowCssSupportsSelector(String source) {
     }
     final selector = group.selectors.single;
     var atomCount = selector.simpleSelectorSequences.length;
+    var fullySupported = true;
     for (final sequence in selector.simpleSelectorSequences) {
       atomCount +=
           parseFlowCssNegationSelector(
@@ -381,8 +437,12 @@ bool? flowCssSupportsSelector(String source) {
             sequence.simpleSelector,
           )?.atomCount ??
           0;
+      final choices = flowCssSelectorChoices(selector, sequence.simpleSelector);
+      atomCount += choices?.atomCount ?? 0;
+      if (choices != null && !choices.fullySupported) fullySupported = false;
     }
     if (atomCount > 256) return null;
+    if (!fullySupported) return false;
     if (selector.simpleSelectorSequences.isEmpty) return false;
     if (!selector.simpleSelectorSequences.first.isCombinatorNone) return false;
     if (flowCssSelectorText(selector) == null) return false;
@@ -421,7 +481,8 @@ bool? flowCssSupportsSelector(String source) {
           simple is! css.ClassSelector &&
           simple is! css.NamespaceSelector &&
           !flowCssStructuralPseudo(simple, selector: selector) &&
-          !flowCssNegationSupported(simple, selector)) {
+          !flowCssNegationSupported(simple, selector) &&
+          flowCssSelectorChoices(selector, simple) == null) {
         return false;
       }
     }

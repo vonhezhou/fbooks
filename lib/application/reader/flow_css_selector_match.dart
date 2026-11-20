@@ -25,8 +25,14 @@ typedef _SiblingPosition = ({
 });
 
 class _SelectorMatchContext {
-  _SelectorMatchContext(this.attributes, this.names, this.negations);
+  _SelectorMatchContext(
+    this.attributes,
+    this.names,
+    this.negations,
+    this.choices,
+  );
   final Map<css.SimpleSelector, List<_CompiledSelector>> negations;
+  final Map<css.SimpleSelector, List<_CompiledSelector>> choices;
   final Map<css.SimpleSelector, FlowCssAttributeValue> attributes;
   final Map<css.SimpleSelector, String> names;
   var remaining = 1048576;
@@ -118,6 +124,7 @@ List<dom.Element> flowCssQuerySelectorAll(
   final attributes = <css.SimpleSelector, FlowCssAttributeValue>{};
   final names = <css.SimpleSelector, String>{};
   final negations = <css.SimpleSelector, List<_CompiledSelector>>{};
+  final choices = <css.SimpleSelector, List<_CompiledSelector>>{};
   var atomCount = sequences.length;
   for (final sequence in sequences) {
     final atom = sequence.simpleSelector;
@@ -126,14 +133,20 @@ List<dom.Element> flowCssQuerySelectorAll(
       return const [];
     }
     final conditions = <(css.SimpleSelector, css.Selector)>[];
-    if (atom is css.NegationSelector) {
-      final argument = parseFlowCssNegationSelector(selector, atom)!;
-      atomCount += argument.atomCount;
+    final choice = flowCssSelectorChoices(selector, atom);
+    if (atom is css.NegationSelector || choice != null) {
+      final argument = atom is css.NegationSelector
+          ? parseFlowCssNegationSelector(selector, atom)!
+          : null;
+      atomCount += argument?.atomCount ?? choice!.atomCount;
       if (atomCount > 4096) {
         return const [];
       }
       final compiled = <_CompiledSelector>[];
-      for (final text in flowCssSelectorGroupTexts(argument.group)!) {
+      final texts = argument == null
+          ? choice!.members.map((member) => member.text)
+          : flowCssSelectorGroupTexts(argument.group)!;
+      for (final text in texts) {
         final errors = <css.Message>[];
         final group = parseFlowCssSelectorGroup(text, errors: errors);
         if (errors.isNotEmpty || group == null || group.selectors.length != 1) {
@@ -150,7 +163,11 @@ List<dom.Element> flowCssQuerySelectorAll(
             (part.simpleSelector, member),
         ]);
       }
-      negations[atom] = compiled;
+      if (argument != null) {
+        negations[atom] = compiled;
+      } else {
+        choices[atom] = compiled;
+      }
     } else {
       conditions.add((atom, selector));
     }
@@ -188,7 +205,7 @@ List<dom.Element> flowCssQuerySelectorAll(
       }
     }
   }
-  final budget = _SelectorMatchContext(attributes, names, negations);
+  final budget = _SelectorMatchContext(attributes, names, negations, choices);
   final result = <dom.Element>[];
   final pending = document.nodes
       .whereType<dom.Element>()
@@ -320,6 +337,15 @@ bool _atomMatches(
   _SelectorMatchContext budget,
   Map<css.SimpleSelector, FlowCssNthSelector> nths,
 ) {
+  final choices = budget.choices[atom];
+  if (choices != null) {
+    budget.use();
+    for (final selector in choices) {
+      budget.use();
+      if (_matches(element, selector, budget, nths)) return true;
+    }
+    return false;
+  }
   if (atom is css.NegationSelector) {
     budget.use();
     for (final selector in budget.negations[atom]!) {

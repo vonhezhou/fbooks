@@ -112,6 +112,27 @@ const flowCssNthNames = {
   return (end: argument.end + 1, copied: argument.end + 1);
 }
 
+/// 正向逻辑函数只借用等长函数占位，实际名字和完整参数从源码恢复。
+({int end, int copied})? protectFlowCssChoice(
+  String source,
+  int colon,
+  int copied,
+  StringBuffer output,
+  Map<int, String> fragments,
+) {
+  final argument = flowCssFunctionArgument(
+    source,
+    colon,
+    names: const {'is', 'where'},
+  );
+  if (argument == null) return null;
+  final raw = source.substring(colon, argument.end + 1);
+  output.write(source.substring(copied, colon));
+  fragments[output.length] = raw;
+  output.write(':x(0${' ' * (raw.length - 5)})');
+  return (end: argument.end + 1, copied: argument.end + 1);
+}
+
 class _SourceSelector extends css.Selector {
   _SourceSelector(css.Selector selector, this.sourceText)
     : super(selector.simpleSelectorSequences, selector.span);
@@ -324,7 +345,8 @@ css.SelectorGroup? parseFlowCssSelectorGroup(
     } else if (char == ':') {
       final protected =
           protectFlowCssNth(source, i, copied, output, fragments) ??
-          protectFlowCssNegation(source, i, copied, output, fragments);
+          protectFlowCssNegation(source, i, copied, output, fragments) ??
+          protectFlowCssChoice(source, i, copied, output, fragments);
       if (protected == null) {
         continue;
       }
