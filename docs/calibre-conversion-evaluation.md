@@ -3,6 +3,8 @@
 对应待办 A2，目标边界见[内部文档 v1](internal-document-profile.md)。
 2026-11-20 已完成 macOS 自建样本的 CLI 与 Python API 验证；A2 完成。
 它证明接口可复用，不代表正式部署或其他格式通过验收，不据此开放新导入格式。
+后续 [A7 格式矩阵与首批样本](calibre-input-matrix.md) 已验证 RTF／DOCX／ODT
+经过 calibre 和 Fbooks 清洗进入同一内部文档，仍未开放产品入口。
 
 ## 接口选择
 

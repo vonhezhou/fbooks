@@ -36,6 +36,11 @@ history retain completed capabilities and acceptance evidence.
 保持原优先级。导航仍为书库／书单／浏览／搜索／设置，书源管理归入设置。
 Mansou 管理协议与分阶段验收见[源管理待办](../tasks/mansou-source-management.md)。
 
+[A7 首批探针](calibre-input-matrix.md) 已读取 calibre 9.18.0 实际 49 项输入能力，
+完成 RTF／DOCX／ODT 到临时 EPUB、Fbooks 清洗与内部树编码往返；中文、粗体、
+表格、正文顺序与稳定范围通过，损坏 DOCX 明确失败。产品格式入口不变，正式
+执行位置、运行隔离及平台部署仍待确定，不把上游插件列表视为本应用支持列表。
+
 2026-11-18 验收优先级调整：用户将第三方云盘提供方与长期省电策略验收降为
 低优先级，保持未完成且不阻塞当前交付。此调整覆盖下文系统分享、云盘资源目录、
 系统朗读、本地有声书与 EPUB 配音中的对应待验项；其他未延期专项继续按清单推进，
