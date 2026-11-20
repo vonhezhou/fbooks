@@ -57,7 +57,6 @@ void main() {
       '/*unterminated',
       '1.0/**/n',
       '1e2/**/n',
-      r'n/**/\2b 1',
     ]) {
       expect(parseFlowCssNthFormula(source), isNull, reason: source);
     }

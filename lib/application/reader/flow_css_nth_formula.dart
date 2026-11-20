@@ -44,7 +44,7 @@ final _integer = RegExp(r'[+-]?[0-9]+');
 final _unit = RegExp(r'^(-?)n(?:-([0-9]*))?$');
 const _space = {' ', '\t', '\r', '\n', '\f'};
 
-// 只消费 An+B 可能使用的 CSS token；其他数值类型／标点及转义仍未开放。
+// 只消费 An+B 可能使用的 CSS token；其他数值类型与无关标点继续拒绝。
 List<_FormulaToken>? _tokens(String source) {
   final result = <_FormulaToken>[];
   var index = 0;
@@ -66,10 +66,6 @@ List<_FormulaToken>? _tokens(String source) {
     final number = _integer.matchAsPrefix(source, index);
     if (number != null) {
       final unit = consumeFlowCssIdentifier(source, number.end);
-      if (unit != null &&
-          source.substring(number.end, unit.end).contains(r'\')) {
-        return null;
-      }
       result.add((
         kind: unit == null ? _TokenKind.integer : _TokenKind.dimension,
         value: number[0]!,
@@ -80,9 +76,6 @@ List<_FormulaToken>? _tokens(String source) {
     } else {
       final identifier = consumeFlowCssIdentifier(source, index);
       if (identifier != null) {
-        if (source.substring(index, identifier.end).contains(r'\')) {
-          return null;
-        }
         result.add((
           kind: _TokenKind.identifier,
           value: identifier.value,
@@ -112,7 +105,7 @@ List<_FormulaToken>? _tokens(String source) {
 bool _signed(_FormulaToken token) =>
     token.value.startsWith('+') || token.value.startsWith('-');
 
-/// 按 CSS token 解析有界 An+B；注释不合并标识符，of-selector 与转义仍不支持。
+/// 按 CSS token 解析有界 An+B；标识符只解码一次，of-selector 仍不支持。
 FlowCssNthFormula? parseFlowCssNthFormula(String source) {
   if (source.length > 4096) {
     return null;

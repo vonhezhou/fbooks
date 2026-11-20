@@ -52,7 +52,6 @@ void main() {
       'n of .x',
       '2 of p',
       'odd trailing',
-      r'\6e +1',
       '٢n+1',
       'n\u00a0+1',
       '\u00a0odd',
