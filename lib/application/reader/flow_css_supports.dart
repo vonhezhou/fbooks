@@ -206,7 +206,17 @@ bool? _declarationValue(
 }) {
   if (source.length > 65536) return null;
   final opening = skipFlowCssSpace(source, 0);
-  final closing = source.lastIndexOf(')');
+  var closing = source.lastIndexOf(')');
+  if (opening < source.length && source[opening] == '(' && closing > opening) {
+    final priority = splitFlowCssDeclarationPriority(
+      source.substring(opening + 1, closing),
+    );
+    if (priority.important) {
+      source =
+          '${source.substring(0, opening + 1)}${priority.value}!important${source.substring(closing)}';
+      closing = source.lastIndexOf(')');
+    }
+  }
   if (opening < source.length && source[opening] == '(' && closing > opening) {
     final property = consumeFlowCssIdentifier(
       source,
@@ -221,17 +231,21 @@ bool? _declarationValue(
       if (name == 'font-weight') {
         final value = splitFlowCssDeclarationPriority(rawValue).value;
         // 原始简单值保留非 CSS 空白，不能由打印时的 trim 变成合法字重。
-        if (!RegExp(r'''[\("'!;{}]''').hasMatch(value)) {
+        final identifier = parseFlowCssIdentifier(value);
+        if (identifier != null) {
+          return supportsDeclaration(
+            name,
+            serializeFlowCssIdentifier(identifier),
+          );
+        }
+        if (!RegExp(r'''[\("';{}]''').hasMatch(value)) {
           final number = parseFlowCssNumber(value);
-          final identifier = parseFlowCssIdentifier(value);
           return supportsDeclaration(
             name,
             (number != null && value.toLowerCase().contains('e')
                     ? number.toString()
                     : null) ??
-                (identifier == null
-                    ? value
-                    : serializeFlowCssIdentifier(identifier)),
+                value,
           );
         }
       } else if (isFlowCssSimpleLengthProperty(name)) {

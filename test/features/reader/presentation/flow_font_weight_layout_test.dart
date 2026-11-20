@@ -31,7 +31,7 @@ void main() {
           addTearDown(tester.view.resetDevicePixelRatio);
           final source =
               '<h2 style="font-style:italic;text-decoration:overline">Heading <span style="font:101.6\\Q/3e0em SourcePreview,serif;font-weight:100.;text-decoration:none">Normal</span> <strong>Heavy</strong></h2>'
-              '<p style="font:italic 5e2 1e2px/1.2e2% SourcePreview,serif;font-weight:bold\u00a0;text-decoration:underline">Alpha <span style="font-weight:100;font-style:normal;text-decoration:none">thin</span> <span style="font-weight:600;font-style:unset;text-decoration-line:line-through">semi</span> Omega.</p>'
+              '<p style="font:italic 5e2 1e2px/1.2e2% SourcePreview,serif;font-weight:bold\u00a0;font-weight:5e2!\\69 mportant;font-weight:600;text-decoration:underline">Alpha <span style="font-weight:100;font-style:normal;text-decoration:none">thin</span> <span style="font-weight:600;font-style:unset;text-decoration-line:line-through">semi</span> Omega.</p>'
               '<ol style="font:6e2 oblique 1e2px SourcePreview,serif;text-decoration:underline"><li><span style="font-weight:normal;font-style:normal">Normal item</span></li></ol>'
               '<table style="font-style:italic"><tr><th style="text-decoration:overline line-through">Header</th><td style="font-weight:300;font-style:initial"><u style="text-decoration:none">Cell</u></td></tr></table>'
               '${List.generate(60, (i) => '<p>Tail $i. ${'A long paragraph keeps stable positions across font changes. ' * 3}</p>').join()}';

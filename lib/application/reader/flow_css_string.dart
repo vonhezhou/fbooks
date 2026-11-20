@@ -90,3 +90,20 @@ String serializeFlowCssString(String value) {
   output.write('"');
   return output.toString();
 }
+
+/// URL 内容按完整边界跳过，未加引号的注释状路径也不能作为 CSS 注释处理。
+int? consumeFlowCssUrlEnd(String source, int start) {
+  for (var index = start; index < source.length; index++) {
+    final char = source[index];
+    if (char == r'\') {
+      index++;
+    } else if (char == '"' || char == "'") {
+      final end = consumeFlowCssStringEnd(source, index, limit: source.length);
+      if (end == null) return null;
+      index = end - 1;
+    } else if (char == ')') {
+      return index + 1;
+    }
+  }
+  return null;
+}

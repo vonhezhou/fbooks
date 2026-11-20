@@ -12,6 +12,27 @@ import 'package:flutter_test/flutter_test.dart';
 import '../../support/minimal_font_fixture.dart';
 
 void main() {
+
+  test('escaped priority gates local resources and preserves unquoted URL identity', () async {
+    final document = html.parse('<link rel="stylesheet" href="priority.css"><p>Text</p>');
+    final reads = <String>[];
+    await EpubStyleResolver(
+      readCss: (_) async => r'''
+        @supports (font-weight:bold!\69 mportant) {
+          p{font-weight:bold!\69 mportant;font-weight:400;background-image:url(image/*variant*/.png)!\69 mportant;background-image:none}
+        }
+        @supports not (font-weight:bold!\69 mportant) {p{background-image:url(inactive.png)}}
+      ''',
+      readResource: (path) async {
+        reads.add(path);
+        return (bytes: Uint8List.fromList([1]), mimeType: 'image/png');
+      },
+    ).resolve(document, 'OPS/body.xhtml');
+    expect(reads, ['OPS/image/*variant*/.png']);
+    final projection = parseFlowHtml(document.outerHtml, preserveBlockStyles: true);
+    expect(projection.text, 'Text');
+    expect(projection.blocks.single.children.single.fontWeight, 700);
+  });
   test(
     'simple length recovery keeps ordinary function resource prefetch',
     () async {

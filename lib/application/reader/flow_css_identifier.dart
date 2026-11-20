@@ -1,3 +1,5 @@
+import 'package:fbooks/application/reader/flow_css_string.dart';
+
 /// CSS 输入先替换原始 NUL；保持 UTF-16 长度，供源码 span 与保护片段共用。
 String normalizeFlowCssNulls(String source) =>
     source.replaceAll('\u0000', '\uFFFD');
@@ -133,21 +135,87 @@ String trimFlowCssWhitespace(String source) {
       : source.substring(start, end);
 }
 
-final _important = RegExp(
-  r'![ \t\r\n\f]*important[ \t\r\n\f]*$',
-  caseSensitive: false,
-);
-
 ({String value, bool important}) splitFlowCssDeclarationPriority(String raw) {
-  final value = trimFlowCssWhitespace(
-    raw.replaceAll(RegExp(r'/\*[\s\S]*?(?:\*/|$)'), ' '),
-  );
-  final priority = _important.firstMatch(value);
+  if (!raw.contains('!') && !raw.contains('/*') && !raw.contains(r'\')) {
+    return (value: trimFlowCssWhitespace(raw), important: false);
+  }
+  final output = StringBuffer();
+  final stack = <String>[];
+  const pairs = {')': '(', ']': '[', '}': '{'};
+  var copied = 0, bang = -1, prefixEnd = 0, tokenEnd = 0;
+  for (var index = 0; index < raw.length; index++) {
+    final char = raw[index];
+    if (raw.startsWith('/*', index)) {
+      final close = raw.indexOf('*/', index + 2);
+      if (stack.isEmpty) {
+        output.write(raw.substring(copied, index));
+        output.write(' ');
+        copied = close < 0 ? raw.length : close + 2;
+        index = copied - 1;
+      } else {
+        index = close < 0 ? raw.length : close + 1;
+      }
+    } else if (char == '"' || char == "'") {
+      final end = consumeFlowCssStringEnd(raw, index, limit: raw.length);
+      if (end == null) {
+        return (value: trimFlowCssWhitespace(raw), important: false);
+      }
+      tokenEnd = output.length + end - copied;
+      index = end - 1;
+    } else if (consumeFlowCssIdentifier(raw, index) case final identifier?) {
+      // 完整标识符内的转义感叹号不是优先级标点。
+      var end = identifier.end;
+      if (flowCssAsciiLowercase(identifier.value) == 'url' &&
+          end < raw.length &&
+          raw[end] == '(') {
+        final urlEnd = consumeFlowCssUrlEnd(raw, end + 1);
+        if (urlEnd == null) {
+          return (value: trimFlowCssWhitespace(raw), important: false);
+        }
+        end = urlEnd;
+      }
+      tokenEnd = output.length + end - copied;
+      index = end - 1;
+    } else if (const {'(', '[', '{'}.contains(char)) {
+      stack.add(char);
+      tokenEnd = output.length + index + 1 - copied;
+    } else if (pairs.containsKey(char)) {
+      if (stack.isEmpty || stack.last != pairs[char]) {
+        return (value: trimFlowCssWhitespace(raw), important: false);
+      }
+      stack.removeLast();
+      tokenEnd = output.length + index + 1 - copied;
+    } else if (char == '!' && stack.isEmpty) {
+      bang = output.length + index - copied;
+      prefixEnd = tokenEnd;
+      tokenEnd = bang + 1;
+    } else if (!_space(char)) {
+      tokenEnd = output.length + index + 1 - copied;
+    }
+  }
+  output.write(raw.substring(copied));
+  if (stack.isNotEmpty) {
+    return (value: trimFlowCssWhitespace(raw), important: false);
+  }
+  final value = output.toString();
+  final start = skipFlowCssSpace(value, 0);
+  if (bang >= 0 && stack.isEmpty) {
+    final keyword = consumeFlowCssIdentifier(
+      value,
+      skipFlowCssSpace(value, bang + 1),
+    );
+    if (keyword != null &&
+        flowCssAsciiLowercase(keyword.value) == 'important' &&
+        skipFlowCssSpace(value, keyword.end) == value.length) {
+      return (
+        value: value.substring(start, prefixEnd < start ? start : prefixEnd),
+        important: true,
+      );
+    }
+  }
   return (
-    value: priority == null
-        ? value
-        : trimFlowCssWhitespace(value.substring(0, priority.start)),
-    important: priority != null,
+    value: value.substring(start, tokenEnd < start ? start : tokenEnd),
+    important: false,
   );
 }
 

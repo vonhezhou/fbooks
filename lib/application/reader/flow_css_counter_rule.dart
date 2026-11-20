@@ -191,12 +191,14 @@ String _recoverFlowCssRules(String source) {
   final hasRaw = _rawNonPrintable.hasMatch(source);
   if (!hasRaw &&
       !source.contains('@') &&
+      !source.contains('!') &&
       !((source.contains('"') || source.contains("'")) &&
           source.contains(_stringNewline))) {
     return source;
   }
   final output = StringBuffer();
   final ruleLists = <bool>[true];
+  final styleDeclarations = <bool>[false];
   final starts = <int>[0];
   final badStrings = <bool>[false];
   var copied = 0;
@@ -204,6 +206,24 @@ String _recoverFlowCssRules(String source) {
   var brackets = 0;
   int? discardedStart;
   var discardedDepth = 0;
+  void normalizePriority(int start, int end) {
+    if (!styleDeclarations.last ||
+        badStrings.last ||
+        discardedStart != null ||
+        _directiveName(source, start, end) != null) {
+      return;
+    }
+    final raw = source.substring(start, end);
+    if (!raw.contains('!')) return;
+    final priority = splitFlowCssDeclarationPriority(raw);
+    if (!priority.important) return;
+    final normalized = '${priority.value}!important';
+    if (normalized == raw) return;
+    output.write(source.substring(copied, start));
+    output.write(normalized);
+    copied = end;
+  }
+
   for (var index = 0; index < source.length; index++) {
     final char = source[index];
     if (source.startsWith('/*', index)) {
@@ -219,6 +239,16 @@ String _recoverFlowCssRules(String source) {
       if (token == null) return source;
       if (!token.valid) badStrings[badStrings.length - 1] = true;
       index = token.end - 1;
+    } else if (consumeFlowCssIdentifier(source, index) case final identifier?) {
+      if (flowCssAsciiLowercase(identifier.value) == 'url' &&
+          identifier.end < source.length &&
+          source[identifier.end] == '(') {
+        final end = consumeFlowCssUrlEnd(source, identifier.end + 1);
+        // 损坏 URL 留给逐 token 恢复，不能跳过其中的坏字符串及后续声明。
+        index = (end ?? identifier.end) - 1;
+      } else {
+        index = identifier.end - 1;
+      }
     } else if (char == r'\') {
       index++;
     } else if (char == '(') {
@@ -251,10 +281,12 @@ String _recoverFlowCssRules(String source) {
         discardedStart = start;
         discardedDepth = ruleLists.length + 1;
       }
+      styleDeclarations.add(ruleLists.last && directive == null);
       ruleLists.add(group);
       starts.add(index + 1);
       badStrings.add(false);
     } else if (parentheses == 0 && brackets == 0 && char == '}') {
+      normalizePriority(starts.last, index);
       if (badStrings.last && discardedStart == null) {
         output.write(source.substring(copied, starts.last));
         copied = index;
@@ -268,6 +300,7 @@ String _recoverFlowCssRules(String source) {
         ruleLists.removeLast();
         starts.removeLast();
         badStrings.removeLast();
+        styleDeclarations.removeLast();
       }
       starts[starts.length - 1] = index + 1;
       badStrings[badStrings.length - 1] = false;
@@ -283,6 +316,8 @@ String _recoverFlowCssRules(String source) {
                       hasRaw && _hasRawNonPrintable(source, start, index)))) {
         output.write(source.substring(copied, start));
         copied = index + 1;
+      } else {
+        normalizePriority(start, index);
       }
       starts[starts.length - 1] = index + 1;
       badStrings[badStrings.length - 1] = false;
