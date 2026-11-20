@@ -10,6 +10,70 @@ import '../../support/minimal_font_fixture.dart';
 
 void main() {
   test(
+    'escaped class and ID conditions survive resource cleanup with exact names',
+    () async {
+      final document = html.parse(
+        r'''<style>
+      @supports selector(p.\65 ntry#\31 23) and selector(p:not(.\62 locked)) {
+        p.\65 ntry#\31 23{font-weight:bold;background-image:url(real.png)}
+        p:not(.\62 locked){font-style:italic}
+      }
+      @supports selector(p:not(.\62 locked:hover)) {p{background-image:url(unsupported.png)}}
+    </style><p id="123" class="entry">Alpha</p><p id="other" class="entry blocked">Beta</p><p id="another" class="entry">Gamma</p>''',
+      );
+      final reads = <String>[];
+      await EpubStyleResolver(
+        readCss: (_) async => null,
+        readResource: (path) async {
+          reads.add(path);
+          return (bytes: Uint8List.fromList([1]), mimeType: 'image/png');
+        },
+      ).resolve(document, 'OPS/body.xhtml');
+      expect(reads, ['OPS/real.png']);
+      final styles = resolveFlowCss(
+        document,
+        properties: {'font-weight', 'font-style'},
+      );
+      final elements = document.querySelectorAll('p');
+      expect(styles[elements[0]], {
+        'font-weight': 'bold',
+        'font-style': 'italic',
+      });
+      expect(styles[elements[1]], isNull);
+      expect(styles[elements[2]], {'font-style': 'italic'});
+      expect(document.body!.text, 'AlphaBetaGamma');
+    },
+  );
+
+  test('selector placeholders never rewrite unquoted import paths or media preludes', () async {
+    final document = html.parse(r'''<style>
+      @import url(styles/.\000062ase.css);
+      @media screen {p.\65 ntry{font-style:italic}}
+    </style><p class="entry">Body</p>''');
+    final cssReads = <String>[], resourceReads = <String>[];
+    await EpubStyleResolver(
+      readCss: (path) async {
+        cssReads.add(path);
+        return r'p.\65 ntry{font-weight:bold;background-image:url(images/.\000062ase.png)}';
+      },
+      readResource: (path) async {
+        resourceReads.add(path);
+        return (bytes: Uint8List.fromList([1]), mimeType: 'image/png');
+      },
+    ).resolve(document, 'OPS/body.xhtml');
+    expect(cssReads, ['OPS/styles/.base.css']);
+    expect(resourceReads, ['OPS/styles/images/.base.png']);
+    expect(
+      resolveFlowCss(
+        document,
+        properties: {'font-weight', 'font-style'},
+      )[document.querySelector('p')],
+      {'font-weight': 'bold', 'font-style': 'italic'},
+    );
+    expect(document.body!.text, 'Body');
+  });
+
+  test(
     'escaped nth function names keep source and resource condition identities',
     () async {
       final document = html.parse(

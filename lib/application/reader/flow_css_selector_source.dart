@@ -95,6 +95,28 @@ class _SourceSelector extends css.Selector {
 String? flowCssSelectorSource(css.Selector selector) =>
     selector is _SourceSelector ? selector.sourceText : selector.span?.text;
 
+/// 转义类名／ID 保留一个原生 token 的身份与完整 UTF-16 宽度。
+({int end, int copied})? protectFlowCssIdentifierSelector(
+  String source,
+  int start,
+  int copied,
+  StringBuffer output,
+  Map<int, String> fragments,
+) {
+  final token = consumeFlowCssIdentifier(source, start + 1);
+  if (token == null) {
+    return null;
+  }
+  final raw = source.substring(start, token.end);
+  if (!raw.contains(r'\')) {
+    return null;
+  }
+  output.write(source.substring(copied, start));
+  fragments[output.length] = raw;
+  output.write('${source[start]}${'x' * (raw.length - 1)}');
+  return (end: token.end, copied: token.end);
+}
+
 /// 属性值和标志等长保护，原文只保存在显式源码片段中。
 ({int end, int copied})? protectFlowCssAttribute(
   String source,
@@ -216,6 +238,18 @@ css.SelectorGroup? parseFlowCssSelectorGroup(
       }
     } else if (char == r'\') {
       i++;
+    } else if (char == '.' || char == '#') {
+      final protected = protectFlowCssIdentifierSelector(
+        source,
+        i,
+        copied,
+        output,
+        fragments,
+      );
+      if (protected != null) {
+        copied = protected.copied;
+        i = protected.end - 1;
+      }
     } else if (char == '[') {
       final protected = protectFlowCssAttribute(
         source,

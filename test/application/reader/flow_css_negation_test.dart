@@ -8,6 +8,7 @@ import 'package:html/parser.dart' as html;
 void main() {
   for (final (condition, ids) in <(String, List<String>)>[
     ('.skip', ['b', 'c', 'd']),
+    (r'.n\6f te', ['a', 'b', 'c', 'd']),
     (' .skip ', ['b', 'c', 'd']),
     ('#a', ['b', 'c', 'd']),
     ('p', []),
@@ -97,7 +98,6 @@ void main() {
       '&',
       '#123',
       '',
-      r'.n\6f te',
     ]) {
       final selector = 'p:not($condition)';
       expect(flowCssSupportsSelector(selector), isFalse, reason: selector);

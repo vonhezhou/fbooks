@@ -159,6 +159,7 @@ css.StyleSheet parseFlowCssStyleSheet(String source) {
   var nextCounter = false;
   var nextSupports = false;
   var repairing = false;
+  var directiveHead = false;
   for (var i = 0; i < source.length; i++) {
     final char = source[i];
     if (char == '/' && i + 1 < source.length && source[i + 1] == '*') {
@@ -214,6 +215,7 @@ css.StyleSheet parseFlowCssStyleSheet(String source) {
       nextCounter = false;
       nextSupports = false;
       repairing = false;
+      directiveHead = false;
     } else if (char == '}' && parentheses == 0) {
       statementStarts.remove(depth);
       valueBlocks.remove(depth);
@@ -223,11 +225,27 @@ css.StyleSheet parseFlowCssStyleSheet(String source) {
       statementStarts[depth] = i + 1;
       valueBlocks.remove(depth);
       repairing = false;
+      directiveHead = false;
     } else if (char == ';' && parentheses == 0) {
       statementStarts[depth] = i + 1;
       valueBlocks.remove(depth);
       repairing = false;
-    } else if (char == '[' && ruleLists.contains(depth)) {
+      directiveHead = false;
+    } else if ((char == '.' || char == '#') &&
+        ruleLists.contains(depth) &&
+        !directiveHead) {
+      final protected = protectFlowCssIdentifierSelector(
+        source,
+        i,
+        copied,
+        output,
+        selectorFragments,
+      );
+      if (protected != null) {
+        copied = protected.copied;
+        i = protected.end - 1;
+      }
+    } else if (char == '[' && ruleLists.contains(depth) && !directiveHead) {
       final protected = protectFlowCssAttribute(
         source,
         i,
@@ -240,7 +258,7 @@ css.StyleSheet parseFlowCssStyleSheet(String source) {
       }
       copied = protected.copied;
       i = protected.end - 1;
-    } else if (char == ':' && ruleLists.contains(depth)) {
+    } else if (char == ':' && ruleLists.contains(depth) && !directiveHead) {
       final protected = protectFlowCssNth(
         source,
         i,
@@ -311,6 +329,7 @@ css.StyleSheet parseFlowCssStyleSheet(String source) {
           counterBlocks.contains(depth) &&
               _counterDescriptors.contains(property);
     } else if (char == '@' && ruleLists.contains(depth) && parentheses == 0) {
+      directiveHead = true;
       final keyword = consumeFlowCssIdentifier(source, i + 1);
       if (keyword?.value.toLowerCase() == 'supports') {
         final end = _supportsHeaderEnd(source, keyword!.end);
@@ -332,6 +351,7 @@ css.StyleSheet parseFlowCssStyleSheet(String source) {
           valueBlocks.remove(depth);
           repairing = false;
           nextCounter = nextSupports = false;
+          directiveHead = false;
           i = copied - 1;
         }
         continue;

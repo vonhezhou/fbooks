@@ -7,6 +7,7 @@ import 'package:fbooks/application/reader/flow_css_attribute_case.dart';
 import 'package:fbooks/application/reader/flow_css_attribute_selector.dart';
 import 'package:fbooks/application/reader/flow_css_attribute_value.dart';
 import 'package:fbooks/application/reader/flow_css_selector_support.dart';
+import 'package:fbooks/application/reader/flow_css_identifier_selector.dart';
 
 const _attributeOperators = {'~=', '^=', r'$=', '*='};
 const _controlledPseudos = {
@@ -32,8 +33,9 @@ typedef _SiblingPosition = ({
 });
 
 class _SelectorMatchContext {
-  _SelectorMatchContext(this.attributes);
+  _SelectorMatchContext(this.attributes, this.names);
   final Map<css.SimpleSelector, FlowCssAttributeValue> attributes;
+  final Map<css.SimpleSelector, String> names;
   var remaining = 1048576;
   final _parents = <dom.Node>{};
   final _positions = <dom.Element, _SiblingPosition>{};
@@ -93,16 +95,25 @@ List<dom.Element> flowCssQuerySelectorAll(
   String source,
 ) {
   final atoms = original.simpleSelectorSequences.map((s) => s.simpleSelector);
-  final controlled = atoms.any(
-    (a) =>
-        a is css.NegationSelector ||
-        a is css.AttributeSelector &&
-            (_attributeOperators.contains(a.matchOperator()) ||
-                flowCssAttributeSelectorControlled(original, a)) ||
-        a is css.PseudoClassSelector &&
-            _controlledPseudos.contains(a.name.toLowerCase()),
+  final escapedNames = atoms.any(
+    (a) => flowCssEscapedIdentifierSelector(original, a),
   );
-  if (!controlled || atoms.any((a) => a is css.NamespaceSelector)) {
+  final namespaced = atoms.any((a) => a is css.NamespaceSelector);
+  if (namespaced && escapedNames) {
+    return const [];
+  }
+  final controlled =
+      escapedNames ||
+      atoms.any(
+        (a) =>
+            a is css.NegationSelector ||
+            a is css.AttributeSelector &&
+                (_attributeOperators.contains(a.matchOperator()) ||
+                    flowCssAttributeSelectorControlled(original, a)) ||
+            a is css.PseudoClassSelector &&
+                _controlledPseudos.contains(a.name.toLowerCase()),
+      );
+  if (!controlled || namespaced) {
     return document.querySelectorAll(source);
   }
   if (source.length > 65536 || original.simpleSelectorSequences.length > 4096) {
@@ -120,6 +131,7 @@ List<dom.Element> flowCssQuerySelectorAll(
   final compounds = <List<css.SimpleSelectorSequence>>[];
   final nths = <css.SimpleSelector, FlowCssNthSelector>{};
   final attributes = <css.SimpleSelector, FlowCssAttributeValue>{};
+  final names = <css.SimpleSelector, String>{};
   for (final sequence in sequences) {
     final atom = sequence.simpleSelector;
     if (atom is css.NegationSelector &&
@@ -127,6 +139,13 @@ List<dom.Element> flowCssQuerySelectorAll(
       return const [];
     }
     final condition = atom is css.NegationSelector ? atom.negationArg! : atom;
+    if (condition is css.IdSelector || condition is css.ClassSelector) {
+      final name = flowCssIdentifierSelector(selector, condition);
+      if (name == null) {
+        return const [];
+      }
+      names[condition] = name.value;
+    }
     final token = flowCssAttributeSelectorValue(selector, condition);
     if (condition is css.AttributeSelector) {
       if (token == null) {
@@ -141,7 +160,7 @@ List<dom.Element> flowCssQuerySelectorAll(
     if (compounds.isEmpty || !sequence.isCombinatorNone) compounds.add([]);
     compounds.last.add(sequence);
   }
-  final budget = _SelectorMatchContext(attributes);
+  final budget = _SelectorMatchContext(attributes, names);
   final result = <dom.Element>[];
   final pending = document.nodes
       .whereType<dom.Element>()
@@ -249,12 +268,17 @@ bool _atomMatches(
     };
   }
   if (atom is css.IdSelector) {
-    budget.use(element.id.length + atom.name.length);
-    return element.id == atom.name;
+    final name = budget.names[atom]!;
+    budget.use(element.id.length + name.length);
+    return element.id == name;
   }
   if (atom is css.ClassSelector) {
-    budget.use((element.attributes['class']?.length ?? 0) + atom.name.length);
-    return element.classes.contains(atom.name);
+    final name = budget.names[atom]!;
+    final classes = element.attributes['class'] ?? '';
+    budget.use(classes.length + name.length);
+    return name.isNotEmpty &&
+        !_cssSpace.hasMatch(name) &&
+        classes.split(_cssSpace).contains(name);
   }
   if (atom is css.ElementSelector) {
     return !atom.isThis &&

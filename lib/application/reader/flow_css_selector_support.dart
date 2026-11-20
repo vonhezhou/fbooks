@@ -1,6 +1,7 @@
 import 'package:csslib/parser.dart' as css;
 import 'package:csslib/visitor.dart' as css;
 import 'package:fbooks/application/reader/flow_css_identifier.dart';
+import 'package:fbooks/application/reader/flow_css_identifier_selector.dart';
 import 'package:fbooks/application/reader/flow_css_nth_selector.dart';
 import 'package:fbooks/application/reader/flow_css_selector_source.dart';
 import 'package:fbooks/application/reader/flow_css_attribute_selector.dart';
@@ -26,6 +27,10 @@ bool flowCssStructuralPseudo(
 
 /// 属性字符串中的冒号是值，伪类只接受实际匹配器支持的结构条件。
 bool _partAllowed(css.SimpleSelector part, css.Selector selector) {
+  if ((part is css.IdSelector || part is css.ClassSelector) &&
+      flowCssIdentifierSelector(selector, part) == null) {
+    return false;
+  }
   if (part is css.AttributeSelector &&
       flowCssAttributeSelectorValue(selector, part) == null) {
     return false;
@@ -300,6 +305,8 @@ String? flowCssSelectorText(css.Selector selector) {
             ? ':${simple.name.toLowerCase()}'
             : simple is css.AttributeSelector
             ? flowCssAttributeSelectorText(selector, simple)!
+            : simple is css.IdSelector || simple is css.ClassSelector
+            ? flowCssIdentifierSelector(selector, simple)!.source
             : simple is css.NegationSelector
             ? source.substring(start, end)
             : part.text);
