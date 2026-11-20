@@ -190,13 +190,17 @@ void main() {
     ('nth-last-of-type', '-n+2', ['d', 'e']),
     ('NTH-OF-TYPE', 'ODD', ['a', 'c', 'e']),
   ]) {
-    for (final negated in [false, true]) {
+    for (final (negated, comments) in [
+      (false, false),
+      (true, false),
+      (true, true),
+    ]) {
       test(
-        '$pseudo($argument), negated=$negated keeps original, printed and cloned sequences',
+        '$pseudo($argument), negated=$negated comments=$comments keeps original, printed and cloned sequences',
         () {
           final condition = ':$pseudo($argument)';
           final selector = negated
-              ? '#list > p/**/:not($condition)'
+              ? '#list > p/**/:not(${comments ? '/* before */' : ''}$condition${comments ? '/* after */' : ''})'
               : '#list > p$condition';
           final expected = negated
               ? [

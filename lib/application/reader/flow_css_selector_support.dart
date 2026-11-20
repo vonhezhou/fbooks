@@ -52,7 +52,7 @@ bool _partAllowed(css.SimpleSelector part, css.Selector selector) {
           !text.contains(':'));
 }
 
-final _negationHead = RegExp(r'^:not\([ \t\r\n\f]*$', caseSensitive: false);
+final _negationHead = RegExp(r'^:not\(', caseSensitive: false);
 final _negationTail = RegExp(r'^[ \t\r\n\f]*\)$');
 
 /// 单个受控简单条件；未知参数不能通过取反变成全匹配。
@@ -84,8 +84,25 @@ bool flowCssNegationSupported(css.SimpleSelector part, css.Selector selector) {
   }
   final span = part.span;
   final inner = arg.span;
-  if (span == null || inner == null) {
+  if (span == null || inner == null || inner.text.contains('/*')) {
     return false;
+  }
+  if (arg is! css.AttributeSelector &&
+      arg is! css.PseudoClassFunctionSelector) {
+    final prefix = arg is css.IdSelector
+        ? '#'
+        : arg is css.ClassSelector
+        ? '.'
+        : arg is css.PseudoClassSelector
+        ? ':'
+        : '';
+    final text = inner.text;
+    if (text != '*' || !arg.isWildcard) {
+      if (!text.startsWith(prefix) ||
+          consumeFlowCssIdentifier(text, prefix.length)?.end != text.length) {
+        return false;
+      }
+    }
   }
   final source = span.text;
   final start = inner.start.offset - span.start.offset;
@@ -93,12 +110,16 @@ bool flowCssNegationSupported(css.SimpleSelector part, css.Selector selector) {
   final end = nth == null
       ? inner.end.offset - span.start.offset
       : selector.span!.start.offset + nth.end - span.start.offset;
-  return start >= 0 &&
-      end >= start &&
-      end <= source.length &&
-      !source.contains('/*') &&
-      _negationHead.hasMatch(source.substring(0, start)) &&
-      _negationTail.hasMatch(source.substring(end));
+  final head = _negationHead.firstMatch(source);
+  if (head == null || start < head.end || end < start || end > source.length) {
+    return false;
+  }
+  final before = _gap(source.substring(head.end, start));
+  final after = _gap(source.substring(end));
+  return before != null &&
+      after != null &&
+      _selectorWhitespace.hasMatch(before) &&
+      _negationTail.hasMatch(after);
 }
 
 /// 不从字符串值或注释中计入 ID／类／类型选择器。
@@ -242,7 +263,7 @@ String? flowCssSelectorText(css.Selector selector) {
     final simple = sequence.simpleSelector;
     final part = simple.span;
     if (part == null ||
-        part.text.contains('/*') ||
+        part.text.contains('/*') && simple is! css.NegationSelector ||
         !_partAllowed(simple, selector) ||
         simple is! css.ElementSelector &&
             simple is! css.IdSelector &&

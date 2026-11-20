@@ -9,6 +9,43 @@ import 'package:flutter_test/flutter_test.dart';
 import '../../support/minimal_font_fixture.dart';
 
 void main() {
+  test('negation argument gaps preserve comments without activating damaged functions', () async {
+    final document = html.parse(
+      '''<style>
+      @supports selector(p:not(/* url(probe.png) */[data-x=word]/**/)) and selector(p:not(/**/:nth-child(odd)/**/)) {
+        p:not(/**/.blocked/**/){font-weight:bold;background-image:url(real.png)}
+        p:not(/**/[data-x=word]/**/){font-style:italic}
+        p:not(/**/:nth-child(odd)/**/){text-decoration-line:underline}
+      }
+      @supports selector(p:not/**/(.blocked)) {p{background-image:url(damaged.png)}}
+      @supports selector(p:not(/**/:hover/**/)) {p{background-image:url(unsupported.png)}}
+    </style><p id="a" data-x="word">Alpha</p><p id="b" class="blocked" data-x="other">Beta</p><p id="c" data-x="other">Gamma</p>''',
+    );
+    final reads = <String>[];
+    await EpubStyleResolver(
+      readCss: (_) async => null,
+      readResource: (path) async {
+        reads.add(path);
+        return (bytes: Uint8List.fromList([1]), mimeType: 'image/png');
+      },
+    ).resolve(document, 'OPS/body.xhtml');
+    expect(reads, ['OPS/real.png']);
+    final styles = resolveFlowCss(
+      document,
+      properties: {'font-weight', 'font-style', 'text-decoration-line'},
+    );
+    expect(styles[document.getElementById('a')], {'font-weight': 'bold'});
+    expect(styles[document.getElementById('b')], {
+      'font-style': 'italic',
+      'text-decoration-line': 'underline',
+    });
+    expect(styles[document.getElementById('c')], {
+      'font-weight': 'bold',
+      'font-style': 'italic',
+    });
+    expect(document.body!.text, 'AlphaBetaGamma');
+  });
+
   test('attribute comments preserve cleanup matching without fetching comment URLs', () async {
     final document = html.parse(
       '''<style>

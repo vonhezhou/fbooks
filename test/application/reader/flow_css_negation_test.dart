@@ -37,43 +37,58 @@ void main() {
     (':empty', ['a', 'b', 'c']),
     (':root', ['a', 'b', 'c', 'd']),
   ]) {
-    test('supported negation inverts one controlled condition: $condition', () {
-      final selector = 'p:not($condition)';
-      expect(flowCssSupportsSelector(selector), isTrue, reason: selector);
-      final source =
-          '@supports selector($selector) {$selector{font-weight:bold}}';
-      final sheet = parseFlowCssStyleSheet(source);
-      final printer = FlowCssPrinter();
-      sheet.visit(printer);
-      final clone = FlowCssPrinter();
-      sheet.clone().visit(clone);
-      for (final css in [source, printer.toString(), clone.toString()]) {
-        final document = html.parse(
-          '<style>$css</style><section>Text<!--before--><p id="a" class="skip" data-x="word word">Alpha</p><p id="b" data-x="word">Beta</p><span></span></section><section><p id="c">Only</p></section><section><span></span><p id="d"></p></section>',
-        );
-        final styles = resolveFlowCss(document, properties: {'font-weight'});
-        expect(
-          [
-            for (final p in document.querySelectorAll('p'))
-              if (styles[p]?['font-weight'] == 'bold') p.id,
-          ],
-          ids,
-          reason: css,
-        );
-      }
-    });
+    for (final comments in [false, true]) {
+      test(
+        'supported negation inverts one controlled condition, comments=$comments: $condition',
+        () {
+          final selector = comments
+              ? 'p:not(/* before ]#fake.fake */$condition/* after url(probe.png) */)'
+              : 'p:not($condition)';
+          expect(flowCssSupportsSelector(selector), isTrue, reason: selector);
+          final source =
+              '@supports selector($selector) {$selector{font-weight:bold}}';
+          final sheet = parseFlowCssStyleSheet(source);
+          final printer = FlowCssPrinter();
+          sheet.visit(printer);
+          final clone = FlowCssPrinter();
+          sheet.clone().visit(clone);
+          for (final css in [source, printer.toString(), clone.toString()]) {
+            final document = html.parse(
+              '<style>$css</style><section>Text<!--before--><p id="a" class="skip" data-x="word word">Alpha</p><p id="b" data-x="word">Beta</p><span></span></section><section><p id="c">Only</p></section><section><span></span><p id="d"></p></section>',
+            );
+            final styles = resolveFlowCss(
+              document,
+              properties: {'font-weight'},
+            );
+            expect(
+              [
+                for (final p in document.querySelectorAll('p'))
+                  if (styles[p]?['font-weight'] == 'bold') p.id,
+              ],
+              ids,
+              reason: css,
+            );
+          }
+        },
+      );
+    }
   }
 
   test('unknown or compound arguments cannot invert into all-match', () {
     for (final condition in [
       ':hover',
+      '. skip',
+      '# a',
+      ': empty',
+      './**/skip',
+      '#/**/a',
+      '[data-/**/x=word]',
+      '.skip/**/p',
       ':unknown',
       ':not(.x)',
       ':nth-child(n+-1)',
       '[data-x=WORD z]',
       '[data-x i]',
-      '/*gap*/[data-x=word]',
-      '[data-x=word]/*gap*/',
       '[data-x=]',
       '[data-x!=word]',
       ':empty()',
@@ -126,6 +141,32 @@ void main() {
       );
     });
   }
+
+  test(
+    'comments cannot split the function token or conceal trailing arguments',
+    () {
+      for (final selector in [
+        'p:not/**/(.skip)',
+        'p:/**/not(.skip)',
+        'p:not(/* before */.skip .other/* after */)',
+        'p:not(/* before */.skip,.other/* after */)',
+        'p:not(/* unterminated .skip)',
+      ]) {
+        expect(flowCssSupportsSelector(selector), isFalse, reason: selector);
+        final source = '$selector{font-weight:bold}';
+        final printer = FlowCssPrinter();
+        parseFlowCssStyleSheet(source).visit(printer);
+        for (final css in [source, printer.toString()]) {
+          final document = html.parse('<style>$css</style><p>Alpha</p>');
+          expect(
+            resolveFlowCss(document, properties: {'font-weight'}),
+            isEmpty,
+            reason: css,
+          );
+        }
+      }
+    },
+  );
 
   test('case-insensitive keyword, comment gaps and list members compose', () {
     const source = 'p/**/:NOT(.skip),p:not([data-x]){font-weight:bold}';
