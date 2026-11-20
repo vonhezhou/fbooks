@@ -252,7 +252,11 @@ class FlowCssSelectorSourceRestorer extends css.Visitor {
           entries.add(entry);
         }
       }
-      if (entries.isEmpty) continue;
+      if (entries.isEmpty) {
+        // FileSpan.text 会重新构造片段；名字校验复用不可变源码。
+        node.selectors[i] = _SourceSelector(selector, span.text);
+        continue;
+      }
       final output = StringBuffer();
       final source = span.text;
       var copied = 0;
