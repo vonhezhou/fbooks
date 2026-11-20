@@ -9,6 +9,42 @@ import 'package:flutter_test/flutter_test.dart';
 import '../../support/minimal_font_fixture.dart';
 
 void main() {
+  test(
+    'escaped not header preserves resource gates and following rule boundaries',
+    () async {
+      final document = html.parse(r'''<style>
+      @supports selector(p:n\6f t(.blocked)) {
+        p:n\6f t(/* before */.blocked/* after */){font-weight:bold;background-image:url(real.png)}
+        @media screen {p{font-style:italic}}
+      }
+      @supports selector(p:n\6f t(:hover)) {p{background-image:url(unsupported.png)}}
+      p:n\6f t(.blocked,.other){background-image:url(damaged.png)}
+      p{color:red}
+    </style><p>Alpha</p><p class="blocked">Beta</p>''');
+      final reads = <String>[];
+      await EpubStyleResolver(
+        readCss: (_) async => null,
+        readResource: (path) async {
+          reads.add(path);
+          return (bytes: Uint8List.fromList([1]), mimeType: 'image/png');
+        },
+      ).resolve(document, 'OPS/body.xhtml');
+      expect(reads, ['OPS/real.png']);
+      final paragraphs = document.querySelectorAll('p');
+      final styles = resolveFlowCss(
+        document,
+        properties: {'font-weight', 'font-style', 'color'},
+      );
+      expect(styles[paragraphs[0]], {
+        'font-weight': 'bold',
+        'font-style': 'italic',
+        'color': '#f00',
+      });
+      expect(styles[paragraphs[1]], {'font-style': 'italic', 'color': '#f00'});
+      expect(document.body!.text, 'AlphaBeta');
+    },
+  );
+
   test('escaped structural keywords keep resource gates and reject lookalike names', () async {
     final document = html.parse(
       r'''<style>

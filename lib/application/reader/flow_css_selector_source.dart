@@ -84,6 +84,31 @@ const flowCssNthNames = {
   return (end: argument.end + 1, copied: argument.end + 1);
 }
 
+/// 只保护 not 函数头，参数仍交给原生 AST；等长填充不改变参数坐标。
+({int end, int copied})? protectFlowCssNegationHead(
+  String source,
+  int colon,
+  int copied,
+  StringBuffer output,
+  Map<int, String> fragments,
+) {
+  final name = consumeFlowCssIdentifier(source, colon + 1);
+  if (name == null ||
+      flowCssAsciiLowercase(name.value) != 'not' ||
+      name.end >= source.length ||
+      source[name.end] != '(') {
+    return null;
+  }
+  final raw = source.substring(colon, name.end + 1);
+  if (!raw.contains(r'\')) {
+    return null;
+  }
+  output.write(source.substring(copied, colon));
+  fragments[output.length] = raw;
+  output.write(':not(${' ' * (raw.length - 5)}');
+  return (end: name.end + 1, copied: name.end + 1);
+}
+
 class _SourceSelector extends css.Selector {
   _SourceSelector(css.Selector selector, this.sourceText)
     : super(selector.simpleSelectorSequences, selector.span);
@@ -284,7 +309,9 @@ css.SelectorGroup? parseFlowCssSelectorGroup(
       copied = protected.copied;
       i = protected.end - 1;
     } else if (char == ':') {
-      final protected = protectFlowCssNth(source, i, copied, output, fragments);
+      final protected =
+          protectFlowCssNth(source, i, copied, output, fragments) ??
+          protectFlowCssNegationHead(source, i, copied, output, fragments);
       if (protected == null) {
         continue;
       }

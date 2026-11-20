@@ -282,6 +282,18 @@ css.StyleSheet parseFlowCssStyleSheet(String source) {
         selectorFragments,
       );
       if (protected == null) {
+        final head = protectFlowCssNegationHead(
+          source,
+          i,
+          copied,
+          output,
+          selectorFragments,
+        );
+        if (head != null) {
+          copied = head.copied;
+          i = head.end - 1;
+          parentheses++;
+        }
         continue;
       }
       copied = protected.copied;
