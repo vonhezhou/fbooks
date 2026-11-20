@@ -12,10 +12,17 @@ for outstanding tasks, dependencies, and acceptance criteria. The 2026-11-19
 cleanup removes completed entries from that working list; this roadmap and Git
 history retain completed capabilities and acceptance evidence.
 
-当前建议顺序：P1 浏览／添加入口整理与 Mansou 日常源管理；P2 EPUB 受控语义块
-迁移及未延期的真实来源、移动交互和平台专项；P3 后续源管理、插件、已延期扩展
-与待环境验收。同级按待办顺序推进，导航采用书库／书单／浏览／搜索／设置，
-书源管理归入设置，既有延期决定保持有效。
+2026-11-20 用户确认调整架构方向：先定义 Fbooks 内部文档的有限支持边界，
+通过输入解析、清洗和归约转换接入阅读器；评估复用 calibre，长期导入范围
+以其原生可转换输入格式及限制为参照，不持续扩展阅读器以追求浏览器级兼容。
+已有兼容能力及临时 HTML 适配器保留，原工作区方向关键词修复已独立提交。
+下一步任务已整理为
+支持规范、calibre 复用验证、EPUB 转换闭环、产物生命周期、旧定位兼容、正式
+切换和分批格式扩展，建议顺序见待办 A 组，等待用户选定后再实施。
+
+此前自动推进已暂停；“无需真机”仅用于识别执行条件，不能替代任务优先级和
+结束条件。其余真实来源／原生专项继续保留，后续源管理、插件与已延期扩展
+保持原优先级。导航仍为书库／书单／浏览／搜索／设置，书源管理归入设置。
 Mansou 管理协议与分阶段验收见[源管理待办](../tasks/mansou-source-management.md)。
 
 2026-11-18 验收优先级调整：用户将第三方云盘提供方与长期省电策略验收降为
@@ -594,6 +601,10 @@ complete.
 - [ ] Keep parsing, sanitization, resource resolution and format-specific
   progress mapping in adapters while replacing EPUB's temporary HTML adapter
   with controlled flow blocks.
+  2026-11-20 最新实施口径：先确定内部文档支持规范与转换／降级规则，验证
+  calibre 可复用边界及各平台执行位置，再打通 EPUB 转换闭环和旧定位兼容。
+  下文 CSS 实现与验证保留为历史能力；未支持的输入差异先按转换规则分类，
+  不再一律作为扩展渲染器或正式切换的前置任务。当前仅整理待办，等待用户选择。
   2026-11-13 开始为新格式补齐受控语义块与原生排版。MOBI 候选 unseal 1.3.0 的
   独立 MOBI 入口已验证七份公开样本；其渐进会话入口需要 XML 7，当前 EPUB
   使用 XML 6，HTML 渲染器同时固定 html 0.15.6。兼容实验放在隔离目录，
@@ -1156,6 +1167,11 @@ complete.
   behavior.
 
 ## Working agreement
+
+2026-11-20 跨机器交接：保留的方向关键词修复已提交为 `146ad31`，交接前
+静态分析及全量 4089 项测试通过；现有兼容实现均保留。剩余任务已按有限内部
+文档与转换架构重新整理，建议从 A1 支持规范和 A2 calibre 复用验证开始。
+转换架构实现尚未启动，自动推进保持暂停，等待用户在下一台机器选择具体任务。
 
 2026-11-20：表格纵向 UA 默认已归属行组 middle、行／单元格 inherit，作者
 行／行组对齐、提示、单元格覆盖和重置保持；旧实现失败样本已复现。新增
