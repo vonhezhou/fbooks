@@ -167,6 +167,7 @@ bool _hasRawNonPrintable(String source, int start, int end) {
 /// 字符串、注释与普通选择器不参与声明改写。
 /// 规则身份由改写位置确定，不会把作者恰好同名的普通选择器误认成计数规则。
 css.StyleSheet parseFlowCssStyleSheet(String source) {
+  source = normalizeFlowCssNulls(source);
   source = normalizeFlowCssImageFunctions(source);
   final output = StringBuffer();
   final names = <int, String>{};

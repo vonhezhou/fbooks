@@ -358,6 +358,7 @@ bool _namespaceSyntax(String source) {
 /// null 表示预算或命名空间上下文未评估，不能经 not 激活规则。
 bool? flowCssSupportsSelector(String source) {
   if (source.length > 4096) return null;
+  source = normalizeFlowCssNulls(source);
   if (_namespaceSyntax(source)) return null;
   try {
     final errors = <css.Message>[];

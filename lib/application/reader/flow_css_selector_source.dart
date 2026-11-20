@@ -277,6 +277,7 @@ css.SelectorGroup? parseFlowCssSelectorGroup(
   String source, {
   required List<css.Message> errors,
 }) {
+  source = normalizeFlowCssNulls(source);
   final output = StringBuffer();
   final fragments = <int, String>{};
   var copied = 0;

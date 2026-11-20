@@ -10,6 +10,36 @@ import 'package:flutter_test/flutter_test.dart';
 import '../../support/minimal_font_fixture.dart';
 
 void main() {
+  test('linked CSS preprocesses NUL in selector and resource identities before parsing', () async {
+    final document = html.parse(
+      '<link rel="stylesheet" href="controlled.css"><p id="yes" class="nul\uFFFDname">Yes</p><p id="no" class="nulname">No</p>',
+    );
+    final cssReads = <String>[];
+    final resourceReads = <String>[];
+    await EpubStyleResolver(
+      readCss: (path) async {
+        cssReads.add(path);
+        return '.nul\u0000name{font-weight:bold;background-image:url(real\u0000.png)}p{font-style:italic}';
+      },
+      readResource: (path) async {
+        resourceReads.add(path);
+        return (bytes: Uint8List.fromList([1]), mimeType: 'image/png');
+      },
+    ).resolve(document, 'OPS/body.xhtml');
+    expect(cssReads, ['OPS/controlled.css']);
+    expect(resourceReads, ['OPS/real\uFFFD.png']);
+    final styles = resolveFlowCss(
+      document,
+      properties: {'font-weight', 'font-style'},
+    );
+    expect(styles[document.getElementById('yes')], {
+      'font-weight': 'bold',
+      'font-style': 'italic',
+    });
+    expect(styles[document.getElementById('no')], {'font-style': 'italic'});
+    expect(document.body!.text, 'YesNo');
+  });
+
   test('raw non printable declaration values do not truncate resources or later styles', () async {
     final document = html.parse('''<style>
       p{background-image:url(real.png);background-image:url(bad\u000b.png);background-\u000bimage:url(bad-name.png);font-style:italic}

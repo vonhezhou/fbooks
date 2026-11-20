@@ -1,3 +1,7 @@
+/// CSS 输入先替换原始 NUL；保持 UTF-16 长度，供源码 span 与保护片段共用。
+String normalizeFlowCssNulls(String source) =>
+    source.replaceAll('\u0000', '\uFFFD');
+
 /// 只消费 token 间完整注释，不跳过真实空白，不合并标识符。
 int? skipFlowCssComments(String source, int start) {
   if (start < 0 || start > source.length) {
