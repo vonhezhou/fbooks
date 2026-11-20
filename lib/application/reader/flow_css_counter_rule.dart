@@ -138,6 +138,31 @@ int? _declarationValueEnd(String source, int start) {
   return source.length;
 }
 
+bool _hasRawNonPrintable(String source, int start, int end) {
+  for (var index = start; index < end; index++) {
+    if (source.startsWith('/*', index)) {
+      final close = source.indexOf('*/', index + 2);
+      if (close < 0 || close >= end) return false;
+      index = close + 1;
+    } else if (source[index] == '"' || source[index] == "'") {
+      final close = consumeFlowCssStringEnd(source, index, limit: end);
+      if (close == null) return false;
+      index = close - 1;
+    } else if (source[index] == r'\') {
+      index++;
+    } else {
+      final code = source.codeUnitAt(index);
+      if (code >= 1 && code <= 8 ||
+          code == 11 ||
+          code >= 14 && code <= 31 ||
+          code == 127) {
+        return true;
+      }
+    }
+  }
+  return false;
+}
+
 /// 规则列表中的计数规则头按位置适配；声明层字重在 csslib 强转前按受控九档规范化。
 /// 字符串、注释与普通选择器不参与声明改写。
 /// 规则身份由改写位置确定，不会把作者恰好同名的普通选择器误认成计数规则。
@@ -290,8 +315,16 @@ css.StyleSheet parseFlowCssStyleSheet(String source) {
       final start = statementStarts[depth] ?? i;
       final property = parseFlowCssIdentifier(source.substring(start, i))
           ?.toLowerCase();
+      final valueEnd = _declarationValueEnd(source, i + 1);
+      // 原始非打印 token 不属于受控值；不能让依赖提前结束并丢失后续规则。
+      if (valueEnd != null && _hasRawNonPrintable(source, i + 1, valueEnd)) {
+        output.write(source.substring(copied, start));
+        copied = valueEnd;
+        i = valueEnd - 1;
+        continue;
+      }
       // DartStyle 的 font 简写对非 px 绝对行高触发断言；仅借用普通声明 AST。
-      if (property == 'font' && _declarationValueEnd(source, i + 1) != null) {
+      if (property == 'font' && valueEnd != null) {
         final propertyStart = skipFlowCssSpace(source, start);
         output.write(source.substring(copied, propertyStart));
         fontDeclarations.add(output.length);
@@ -299,7 +332,7 @@ css.StyleSheet parseFlowCssStyleSheet(String source) {
         copied = i + 1;
       }
       if (property == 'font-weight') {
-        final end = _declarationValueEnd(source, i + 1);
+        final end = valueEnd;
         if (end != null) {
           final raw = source
               .substring(i + 1, end)

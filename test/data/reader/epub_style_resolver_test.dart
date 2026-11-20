@@ -10,6 +10,30 @@ import 'package:flutter_test/flutter_test.dart';
 import '../../support/minimal_font_fixture.dart';
 
 void main() {
+  test('raw non printable declaration values do not truncate resources or later styles', () async {
+    final document = html.parse('''<style>
+      p{background-image:url(real.png);background-image:url(bad\u000b.png);font-style:italic}
+      section p{font-weight:bold}
+    </style><section><p>Text</p></section>''');
+    final reads = <String>[];
+    await EpubStyleResolver(
+      readCss: (_) async => null,
+      readResource: (path) async {
+        reads.add(path);
+        return (bytes: Uint8List.fromList([1]), mimeType: 'image/png');
+      },
+    ).resolve(document, 'OPS/body.xhtml');
+    expect(reads, ['OPS/real.png']);
+    expect(
+      resolveFlowCss(
+        document,
+        properties: {'font-style', 'font-weight'},
+      )[document.querySelector('p')],
+      {'font-style': 'italic', 'font-weight': 'bold'},
+    );
+    expect(document.body!.text, 'Text');
+  });
+
   test(
     'document scope survives resource cleanup without becoming body scoped',
     () async {
