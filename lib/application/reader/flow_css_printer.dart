@@ -51,8 +51,13 @@ class FlowCssPrinter extends css.CssPrinter {
 
   @override
   void visitMediaDirective(css.MediaDirective node) {
-    if (node is FlowCssSupportsRule) {
-      emit('@supports ${node.conditionText} {');
+    final condition = switch (node) {
+      FlowCssSupportsRule() => ('supports', node.conditionText),
+      FlowCssMediaRule() => ('media', node.conditionText),
+      _ => null,
+    };
+    if (condition != null) {
+      emit('@${condition.$1} ${condition.$2} {');
       for (final rule in node.rules) {
         rule.visit(this);
       }

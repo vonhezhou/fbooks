@@ -11,6 +11,35 @@ import '../../support/minimal_font_fixture.dart';
 
 void main() {
   test(
+    'damaged and empty media heads keep resource gates and following styles',
+    () async {
+      final document = html.parse('''<style>
+      @media screen\u000bbad{p{background-image:url(damaged.png)}}
+      @media {p{background-image:url(empty.png)}}
+      @media screen{p{font-weight:bold;background-image:url(real.png)}}
+      p{font-style:italic}
+    </style><p>Text</p>''');
+      final reads = <String>[];
+      await EpubStyleResolver(
+        readCss: (_) async => null,
+        readResource: (path) async {
+          reads.add(path);
+          return (bytes: Uint8List.fromList([1]), mimeType: 'image/png');
+        },
+      ).resolve(document, 'OPS/body.xhtml');
+      expect(reads, ['OPS/real.png']);
+      expect(
+        resolveFlowCss(
+          document,
+          properties: {'font-weight', 'font-style'},
+        )[document.querySelector('p')],
+        {'font-weight': 'bold', 'font-style': 'italic'},
+      );
+      expect(document.body!.text, 'Text');
+    },
+  );
+
+  test(
     'unknown at rules cannot register fonts, import CSS or read images',
     () async {
       final document = html.parse('''<style>

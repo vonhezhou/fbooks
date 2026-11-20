@@ -32,7 +32,16 @@ class FlowCssSupportsRule extends css.MediaDirective {
       FlowCssSupportsRule(conditionText, super.clone());
 }
 
-({int end, bool block}) _supportsHeaderEnd(String source, int start) {
+/// 媒体头与条件组分开保留，损坏查询不能破坏后续规则边界。
+class FlowCssMediaRule extends css.MediaDirective {
+  FlowCssMediaRule(this.conditionText, css.MediaDirective rule)
+    : super(rule.mediaQueries, rule.rules, rule.span);
+  final String conditionText;
+  @override
+  FlowCssMediaRule clone() => FlowCssMediaRule(conditionText, super.clone());
+}
+
+({int end, bool block}) _conditionalHeaderEnd(String source, int start) {
   final stack = <String>[];
   const pairs = {')': '(', ']': '[', '}': '{'};
   for (var i = start; i < source.length; i++) {
@@ -272,7 +281,7 @@ css.StyleSheet parseFlowCssStyleSheet(String source) {
   final names = <int, String>{};
   final identifiers = <int, String>{};
   final fontDeclarations = <int>{};
-  final supports = <int, String>{};
+  final conditions = <int, ({String kind, String text})>{};
   final selectorFragments = <int, String>{};
   var copied = 0;
   var depth = 0;
@@ -282,7 +291,7 @@ css.StyleSheet parseFlowCssStyleSheet(String source) {
   final valueBlocks = <int>{};
   var parentheses = 0;
   var nextCounter = false;
-  var nextSupports = false;
+  var nextConditional = false;
   var repairing = false;
   var directiveHead = false;
   for (var i = 0; i < source.length; i++) {
@@ -342,7 +351,7 @@ css.StyleSheet parseFlowCssStyleSheet(String source) {
       final head = source.substring(statementStarts[depth] ?? 0, i);
       final group =
           ruleLists.contains(depth) &&
-          (nextSupports ||
+          (nextConditional ||
               RegExp(
                 r'^\s*@(?:media|supports)\b',
                 caseSensitive: false,
@@ -353,7 +362,7 @@ css.StyleSheet parseFlowCssStyleSheet(String source) {
       if (group) ruleLists.add(depth);
       if (nextCounter) counterBlocks.add(depth);
       nextCounter = false;
-      nextSupports = false;
+      nextConditional = false;
       repairing = false;
       directiveHead = false;
     } else if (char == '}' && parentheses == 0) {
@@ -477,16 +486,17 @@ css.StyleSheet parseFlowCssStyleSheet(String source) {
     } else if (char == '@' && ruleLists.contains(depth) && parentheses == 0) {
       directiveHead = true;
       final keyword = consumeFlowCssIdentifier(source, i + 1);
-      if (keyword?.value.toLowerCase() == 'supports') {
-        final end = _supportsHeaderEnd(source, keyword!.end);
+      if (const {'supports', 'media'}.contains(keyword?.value.toLowerCase())) {
+        final end = _conditionalHeaderEnd(source, keyword!.end);
         output.write(source.substring(copied, i));
         if (end.block) {
           // MediaDirective 的 span 从 media 标识符开始，不包含前面的 @。
-          supports[output.length + 1] = source
-              .substring(keyword.end, end.end)
-              .trim();
+          conditions[output.length + 1] = (
+            kind: keyword.value.toLowerCase(),
+            text: source.substring(keyword.end, end.end).trim(),
+          );
           output.write('@media all ');
-          nextSupports = true;
+          nextConditional = true;
           copied = end.end;
           i = end.end - 1;
         } else {
@@ -496,7 +506,7 @@ css.StyleSheet parseFlowCssStyleSheet(String source) {
           statementStarts[depth] = copied;
           valueBlocks.remove(depth);
           repairing = false;
-          nextCounter = nextSupports = false;
+          nextCounter = nextConditional = false;
           directiveHead = false;
           i = copied - 1;
         }
@@ -536,8 +546,10 @@ css.StyleSheet parseFlowCssStyleSheet(String source) {
         rules[i] = FlowCssCounterStyleRule(name, rule);
       } else if (rule is css.MediaDirective) {
         restoreRules(rule.rules);
-        if (supports[rule.span.start.offset] case final condition?) {
-          rules[i] = FlowCssSupportsRule(condition, rule);
+        if (conditions[rule.span.start.offset] case final condition?) {
+          rules[i] = condition.kind == 'supports'
+              ? FlowCssSupportsRule(condition.text, rule)
+              : FlowCssMediaRule(condition.text, rule);
         }
       } else if (rule is css.SupportsDirective) {
         restoreRules(rule.groupRuleBody);

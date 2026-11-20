@@ -59,6 +59,12 @@ Iterable<css.TreeNode> flowCssScreenRules(
       )) {
         yield* flowCssScreenRules(rule.rules, depth: depth + 1);
       }
+    } else if (rule is FlowCssMediaRule) {
+      // 空 media 属性采用默认屏幕；空 @media 头不是合法查询。
+      if (rule.conditionText.isNotEmpty &&
+          flowCssMediaApplies(rule.conditionText)) {
+        yield* flowCssScreenRules(rule.rules, depth: depth + 1);
+      }
     } else if (rule is css.MediaDirective) {
       if (rule.mediaQueries.any(flowCssMediaQueryApplies)) {
         yield* flowCssScreenRules(rule.rules, depth: depth + 1);
