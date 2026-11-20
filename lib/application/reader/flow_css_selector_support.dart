@@ -29,6 +29,7 @@ bool flowCssStructuralPseudo(
         'last-child',
         'only-child',
         'root',
+        'scope',
         'empty',
         'first-of-type',
         'last-of-type',

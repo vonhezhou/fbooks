@@ -11,6 +11,34 @@ import '../../support/minimal_font_fixture.dart';
 
 void main() {
   test(
+    'document scope survives resource cleanup without becoming body scoped',
+    () async {
+      final document = html.parse(r'''<style>
+      @supports selector(:scope > body p:not(:scope)) {
+        :\73 cope > body p:not(:scope){font-weight:bold;background-image:url(real.png)}
+      }
+      @supports not selector(:scope) {p{background-image:url(inactive.png)}}
+      @supports selector(:scope:hover) {p{background-image:url(unknown.png)}}
+    </style><section><p>Text</p></section>''');
+      final reads = <String>[];
+      await EpubStyleResolver(
+        readCss: (_) async => null,
+        readResource: (path) async {
+          reads.add(path);
+          return (bytes: Uint8List.fromList([1]), mimeType: 'image/png');
+        },
+      ).resolve(document, 'OPS/body.xhtml');
+      expect(reads, ['OPS/real.png']);
+      expect(
+        resolveFlowCss(document, properties: {'font-weight'})[document
+            .querySelector('p')],
+        {'font-weight': 'bold'},
+      );
+      expect(document.body!.text, 'Text');
+    },
+  );
+
+  test(
     'complex negation preserves ancestor and sibling identity through cleanup',
     () async {
       final document = html.parse(

@@ -1,4 +1,4 @@
-# EPUB 阅读呈现配置（v57）
+# EPUB 阅读呈现配置（v58）
 
 Fbooks 将 EPUB 视为受限的可重排阅读文档，而不是需要完整复现的
 浏览器页面。目标是保证本地、跨平台、可预测的阅读体验；不执行 EPUB
@@ -335,6 +335,12 @@ v57 进一步开放 not 参数中的后代、子、相邻兄弟和后续兄弟�
 列表保持；祖先／兄弟扫描共用同一工作预算，耗尽整条忽略，不反转未知工作。
 类型、类、属性标志、命名空间和 nth 可分别作用于实际关系节点，打印／克隆及
 旧规范范围保持。嵌套 not、其他逻辑函数和列组合关系仍未开放。
+
+v58 开放 :scope 及其转义、注释边界、普通伪类权重和 not 组合。当前选择器
+入口只接收整章 Document，不设局部作用域；因此 scope 与 root 共用真实文档根
+判断，不把 body、当前匹配节点或名字为 html 的后代当作作用域根。
+不因此开放 @scope、元素局部查询、DocumentFragment 或 Shadow DOM。
+语义依据为 [Selectors 的 scope 定义](https://www.w3.org/TR/selectors-4/#the-scope-pseudo)。
 
 v23 的自定义计数器可解析 symbols／additive-symbols 中混合文字、标识符与单 URL
 图像引用，六种系统、extends、范围及循环回退共用有类型表示。v25 进一步开放

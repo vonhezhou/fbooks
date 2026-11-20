@@ -402,7 +402,8 @@ bool _atomMatches(
   }
   if (atom is css.PseudoClassSelector) {
     return switch (flowCssAsciiLowercase(budget.names[atom] ?? atom.name)) {
-      'root' => _root(element, budget),
+      // 当前只按整章 Document 求值，未引入局部作用域或虚拟根。
+      'root' || 'scope' => _root(element, budget),
       'empty' => _empty(element, budget),
       'first-of-type' => !_hasTypeSibling(element, budget, previous: true),
       'last-of-type' => !_hasTypeSibling(element, budget, previous: false),
