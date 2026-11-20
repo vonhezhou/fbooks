@@ -10,7 +10,6 @@ import 'package:fbooks/application/reader/flow_css_selector_support.dart';
 import 'package:fbooks/application/reader/flow_css_identifier_selector.dart';
 import 'package:fbooks/application/reader/flow_css_namespace_selector.dart';
 
-const _attributeOperators = {'~=', '^=', r'$=', '*='};
 const _controlledPseudos = {
   'root',
   'empty',
@@ -106,9 +105,7 @@ List<dom.Element> flowCssQuerySelectorAll(
       atoms.any(
         (a) =>
             a is css.NegationSelector ||
-            a is css.AttributeSelector &&
-                (_attributeOperators.contains(a.matchOperator()) ||
-                    flowCssAttributeSelectorControlled(original, a)) ||
+            a is css.AttributeSelector ||
             a is css.PseudoClassSelector &&
                 _controlledPseudos.contains(a.name.toLowerCase()),
       );
@@ -256,10 +253,16 @@ bool _atomMatches(
   if (atom is css.AttributeSelector) {
     final attribute = budget.attributes[atom]!;
     budget.use(attribute.name.length);
-    var value = element.attributes[flowCssAsciiLowercase(attribute.name)];
+    final html = element.namespaceUri == 'http://www.w3.org/1999/xhtml';
+    final name = html ? flowCssAsciiLowercase(attribute.name) : attribute.name;
+    var value = element.attributes[name];
     if (value == null) return false;
     var operand = attribute.value ?? '';
-    final insensitive = attribute.flag == 'i';
+    final insensitive =
+        attribute.flag == 'i' ||
+        attribute.flag == null &&
+            html &&
+            flowCssHtmlAttributeValueInsensitive(name);
     budget.use((value.length + operand.length) * (insensitive ? 2 : 1));
     if (insensitive) {
       value = flowCssAsciiLowercase(value);

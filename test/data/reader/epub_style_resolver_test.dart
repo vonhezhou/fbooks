@@ -9,6 +9,31 @@ import 'package:flutter_test/flutter_test.dart';
 import '../../support/minimal_font_fixture.dart';
 
 void main() {
+  test('attribute language case survives cleanup and explicit flags override defaults', () async {
+    final document = html.parse(r'''<style>
+      svg[viewBox^="0"]{font-weight:bold}
+      svg[viewbox]{font-style:italic}
+      p[LANG|=EN]{font-style:italic;background-image:url(real.png)}
+      p[lang=EN s]{font-weight:bold}
+    </style><svg viewBox="0 0 10 10"></svg><p lang="en">Alpha</p>''');
+    final reads = <String>[];
+    await EpubStyleResolver(
+      readCss: (_) async => null,
+      readResource: (path) async {
+        reads.add(path);
+        return (bytes: Uint8List.fromList([1]), mimeType: 'image/png');
+      },
+    ).resolve(document, 'OPS/body.xhtml');
+    expect(reads, ['OPS/real.png']);
+    final styles = resolveFlowCss(
+      document,
+      properties: {'font-weight', 'font-style'},
+    );
+    expect(styles[document.querySelector('svg')], {'font-weight': 'bold'});
+    expect(styles[document.querySelector('p')], {'font-style': 'italic'});
+    expect(document.body!.text, 'Alpha');
+  });
+
   test('negated namespace types preserve resource identity and unknown-context gates', () async {
     final document = html.parse(r'''<style>
       @supports selector(p:n\6f t(|*)) and selector(p:not(*|\64 iv)) {
