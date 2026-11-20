@@ -137,3 +137,11 @@ String serializeFlowCssIdentifier(String value) {
   }
   return result.toString();
 }
+
+final _asciiUpper = RegExp(r'[A-Z]');
+
+/// CSS 的 ASCII 比较只折叠 A–Z，保留其他 Unicode 字符及代理对。
+String flowCssAsciiLowercase(String value) => value.replaceAllMapped(
+  _asciiUpper,
+  (match) => String.fromCharCode(match[0]!.codeUnitAt(0) + 32),
+);

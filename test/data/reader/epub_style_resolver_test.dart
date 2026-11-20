@@ -9,6 +9,42 @@ import 'package:flutter_test/flutter_test.dart';
 import '../../support/minimal_font_fixture.dart';
 
 void main() {
+  test(
+    'nth formula comments preserve source bounds and keep probe URLs inert',
+    () async {
+      final document = html.parse(
+        '''<style>
+      @supports selector(p:nth-child(2n/* ) url(probe.png) */+1)) and selector(p:not(:nth-of-type(+/**/n/**/-1))) {
+        p:nth-child(2n/* ) url(probe.png) */+1){font-weight:bold;background-image:url(real.png)}
+        p:not(:nth-last-of-type(2n/**/+1)){font-style:italic}
+      }
+      @supports selector(p:nth-child(2/**/n)) {p{background-image:url(joined.png)}}
+      @supports selector(p:not(:nth-child(o/**/dd))) {p{background-image:url(unsupported.png)}}
+    </style><section><p id="a">Alpha</p><span></span><p id="b">Beta</p><p id="c">Gamma</p></section>''',
+      );
+      final reads = <String>[];
+      await EpubStyleResolver(
+        readCss: (_) async => null,
+        readResource: (path) async {
+          reads.add(path);
+          return (bytes: Uint8List.fromList([1]), mimeType: 'image/png');
+        },
+      ).resolve(document, 'OPS/body.xhtml');
+      expect(reads, ['OPS/real.png']);
+      final styles = resolveFlowCss(
+        document,
+        properties: {'font-weight', 'font-style'},
+      );
+      expect(styles[document.getElementById('a')], {'font-weight': 'bold'});
+      expect(styles[document.getElementById('b')], {
+        'font-weight': 'bold',
+        'font-style': 'italic',
+      });
+      expect(styles[document.getElementById('c')], isNull);
+      expect(document.body!.text, 'AlphaBetaGamma');
+    },
+  );
+
   test('negation argument gaps preserve comments without activating damaged functions', () async {
     final document = html.parse(
       '''<style>

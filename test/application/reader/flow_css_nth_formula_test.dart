@@ -52,7 +52,6 @@ void main() {
       'n of .x',
       '2 of p',
       'odd trailing',
-      'n/*comment*/+1',
       r'\6e +1',
       '٢n+1',
       'n\u00a0+1',

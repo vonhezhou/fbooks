@@ -1,5 +1,8 @@
 import 'package:fbooks/application/reader/flow_css_attribute_value.dart';
 
+export 'package:fbooks/application/reader/flow_css_identifier.dart'
+    show flowCssAsciiLowercase;
+
 enum FlowCssAttributeCase { insensitive, sensitive }
 
 class FlowCssAttributeCaseToken {
@@ -23,11 +26,3 @@ FlowCssAttributeCaseToken? parseFlowCssAttributeCase(String source, int start) {
     token.end,
   );
 }
-
-final _asciiUpper = RegExp(r'[A-Z]');
-
-/// Selectors 的 i 标志只折叠 ASCII A–Z，保留其他 Unicode 字符及代理对。
-String flowCssAsciiLowercase(String value) => value.replaceAllMapped(
-  _asciiUpper,
-  (match) => String.fromCharCode(match[0]!.codeUnitAt(0) + 32),
-);

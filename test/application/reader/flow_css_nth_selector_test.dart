@@ -102,7 +102,6 @@ void main() {
         '999999999999999999999999junk',
         'n + -1',
         'url(probe.png)',
-        'n/*comment*/+1',
       ]) {
         final source =
             'p:nth-child($argument){font-weight:bold}p{font-style:italic}';
@@ -165,6 +164,9 @@ void main() {
 
   for (final (pseudo, argument, ids) in <(String, String, List<String>)>[
     ('nth-child', 'odd', ['d', 'e']),
+    ('nth-child', '2n/* ) ]#fake.fake */+1', ['d', 'e']),
+    ('nth-child', '+/**/n', ['a', 'b', 'c', 'd', 'e']),
+    ('nth-child', 'n/*comment*/+1', ['a', 'b', 'c', 'd', 'e']),
     ('nth-child', 'EVEN', ['a', 'b', 'c']),
     ('nth-child', '2', ['a']),
     ('nth-child', '-n + 4', ['a', 'b']),
@@ -179,15 +181,20 @@ void main() {
     ('nth-last-child', 'odd', ['d', 'e']),
     ('nth-last-child', 'even', ['a', 'b', 'c']),
     ('nth-last-child', '-n+3', ['d', 'e']),
+    ('nth-last-child', '-n/**/+3', ['d', 'e']),
     ('nth-last-child', '4', ['c']),
     ('nth-of-type', 'odd', ['a', 'c', 'e']),
     ('nth-of-type', 'even', ['b', 'd']),
     ('nth-of-type', '-n+2', ['a', 'b']),
     ('nth-of-type', '3n-2', ['a', 'd']),
+    ('nth-of-type', '3n-/**/2', ['a', 'd']),
+    ('nth-of-type', '/*before*/ODD/*after*/', ['a', 'c', 'e']),
     ('nth-last-of-type', 'odd', ['a', 'c', 'e']),
     ('nth-last-of-type', 'even', ['b', 'd']),
     ('nth-last-of-type', '2', ['d']),
     ('nth-last-of-type', '-n+2', ['d', 'e']),
+    ('nth-last-of-type', '+/**/n/**/-2', ['a', 'b', 'c', 'd', 'e']),
+    ('nth-last-of-type', '2n/**/+1', ['a', 'c', 'e']),
     ('NTH-OF-TYPE', 'ODD', ['a', 'c', 'e']),
   ]) {
     for (final (negated, comments) in [
@@ -259,6 +266,12 @@ void main() {
   test('invalid formulas stay unsupported through printing and resource-oriented clones', () {
     for (final argument in [
       '2 n',
+      '2/**/n',
+      '+/**/2n',
+      '+/**/ n',
+      'o/**/dd',
+      '1/**/2',
+      'n/**/1',
       'n + -1',
       'n+-1',
       '--n',
@@ -266,7 +279,6 @@ void main() {
       '1.0',
       '1e2',
       '2n+.5',
-      'n/*comment*/+1',
       '2 of .entry',
       '',
       r'\6e +1',

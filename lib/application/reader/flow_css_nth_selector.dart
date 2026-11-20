@@ -44,10 +44,10 @@ FlowCssNthSelector? parseFlowCssNthSelector(
       source.substring(start, argumentStart) != prefix.text) {
     return null;
   }
-  final close = source.indexOf(')', argumentStart);
-  if (close < 0) return null;
-  final argument = source.substring(argumentStart, close);
+  final bounds = flowCssNthArgument(source, start);
+  if (bounds == null || bounds.start != argumentStart) return null;
+  final argument = source.substring(argumentStart, bounds.end);
   final formula = parseFlowCssNthFormula(argument);
   if (formula == null) return null;
-  return FlowCssNthSelector(name, formula, close + 1, argument.length);
+  return FlowCssNthSelector(name, formula, bounds.end + 1, argument.length);
 }
