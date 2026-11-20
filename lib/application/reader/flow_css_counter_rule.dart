@@ -7,6 +7,7 @@ import 'package:fbooks/application/reader/flow_css_image_value.dart';
 import 'package:fbooks/application/reader/flow_css_selector_source.dart';
 
 final _rawNonPrintable = RegExp(r'[\x01-\x08\x0b\x0e-\x1f\x7f]');
+final _stringNewline = RegExp(r'[\r\n\f]');
 const _blockRules = {'media', 'supports', 'font-face', 'counter-style'};
 const _statementRules = {..._blockRules, 'import', 'namespace', 'charset'};
 
@@ -186,10 +187,16 @@ String? _directiveName(String source, int start, int end) {
 // 在 token 保护前恢复完整规则；未知 at-rule 不能成为变量节点或吞掉后续样式。
 String _recoverFlowCssRules(String source) {
   final hasRaw = _rawNonPrintable.hasMatch(source);
-  if (!hasRaw && !source.contains('@')) return source;
+  if (!hasRaw &&
+      !source.contains('@') &&
+      !((source.contains('"') || source.contains("'")) &&
+          source.contains(_stringNewline))) {
+    return source;
+  }
   final output = StringBuffer();
   final ruleLists = <bool>[true];
   final starts = <int>[0];
+  final badStrings = <bool>[false];
   var copied = 0;
   var parentheses = 0;
   var brackets = 0;
@@ -202,13 +209,14 @@ String _recoverFlowCssRules(String source) {
       if (close < 0) break;
       index = close + 1;
     } else if (char == '"' || char == "'") {
-      final close = consumeFlowCssStringEnd(
+      final token = consumeFlowCssStringToken(
         source,
         index,
         limit: source.length,
       );
-      if (close == null) return source;
-      index = close - 1;
+      if (token == null) return source;
+      if (!token.valid) badStrings[badStrings.length - 1] = true;
+      index = token.end - 1;
     } else if (char == r'\') {
       index++;
     } else if (char == '(') {
@@ -224,21 +232,31 @@ String _recoverFlowCssRules(String source) {
       final directive = _directiveName(source, start, index);
       final group =
           ruleLists.last && const {'media', 'supports'}.contains(directive);
-      final invalid = directive == null
-          ? hasRaw &&
-                ruleLists.last &&
-                _hasRawNonPrintable(source, start, index)
-          : !_blockRules.contains(directive) ||
-                hasRaw &&
-                    const {'font-face', 'counter-style'}.contains(directive) &&
-                    _hasRawNonPrintable(source, start, index);
+      final invalid =
+          badStrings.last ||
+          (directive == null
+              ? hasRaw &&
+                    ruleLists.last &&
+                    _hasRawNonPrintable(source, start, index)
+              : !_blockRules.contains(directive) ||
+                    hasRaw &&
+                        const {
+                          'font-face',
+                          'counter-style',
+                        }.contains(directive) &&
+                        _hasRawNonPrintable(source, start, index));
       if (discardedStart == null && invalid) {
         discardedStart = start;
         discardedDepth = ruleLists.length + 1;
       }
       ruleLists.add(group);
       starts.add(index + 1);
+      badStrings.add(false);
     } else if (parentheses == 0 && brackets == 0 && char == '}') {
+      if (badStrings.last && discardedStart == null) {
+        output.write(source.substring(copied, starts.last));
+        copied = index;
+      }
       if (discardedStart != null && ruleLists.length == discardedDepth) {
         output.write(source.substring(copied, discardedStart));
         copied = index + 1;
@@ -247,23 +265,29 @@ String _recoverFlowCssRules(String source) {
       if (ruleLists.length > 1) {
         ruleLists.removeLast();
         starts.removeLast();
+        badStrings.removeLast();
       }
       starts[starts.length - 1] = index + 1;
+      badStrings[badStrings.length - 1] = false;
     } else if (parentheses == 0 && brackets == 0 && char == ';') {
       final start = starts.last;
       final directive = _directiveName(source, start, index);
+      // 限定规则头中的分号不结束其前导，不能把损坏字符串后的选择器另行激活。
+      if (badStrings.last && ruleLists.last && directive == null) continue;
       if (discardedStart == null &&
-          directive != null &&
-          (!_statementRules.contains(directive) ||
-              hasRaw && _hasRawNonPrintable(source, start, index))) {
+          (badStrings.last ||
+              directive != null &&
+                  (!_statementRules.contains(directive) ||
+                      hasRaw && _hasRawNonPrintable(source, start, index)))) {
         output.write(source.substring(copied, start));
         copied = index + 1;
       }
       starts[starts.length - 1] = index + 1;
+      badStrings[badStrings.length - 1] = false;
     }
   }
-  if (discardedStart != null) {
-    output.write(source.substring(copied, discardedStart));
+  if (discardedStart != null || badStrings.last) {
+    output.write(source.substring(copied, discardedStart ?? starts.last));
     return output.toString();
   }
   if (copied == 0) return source;

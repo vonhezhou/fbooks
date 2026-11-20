@@ -10,6 +10,37 @@ import 'package:flutter_test/flutter_test.dart';
 import '../../support/minimal_font_fixture.dart';
 
 void main() {
+  test('bad strings drop only invalid resource declarations and whole invalid heads', () async {
+    final document = html.parse('''<style>
+      @import "bad.css\n;
+      p[data-key="bad\n]{background-image:url(bad-selector.png)}
+      @media "bad\n{p{background-image:url(bad-media.png)}}
+      p{background-image:url(real.png);background-image:url("bad.png\n);font-style:italic}
+      p{font-weight:bold}
+    </style><p>Text</p>''');
+    final cssReads = <String>[];
+    final resourceReads = <String>[];
+    await EpubStyleResolver(
+      readCss: (path) async {
+        cssReads.add(path);
+        return null;
+      },
+      readResource: (path) async {
+        resourceReads.add(path);
+        return (bytes: Uint8List.fromList([1]), mimeType: 'image/png');
+      },
+    ).resolve(document, 'OPS/body.xhtml');
+    expect(cssReads, isEmpty);
+    expect(resourceReads, ['OPS/real.png']);
+    expect(
+      resolveFlowCss(
+        document,
+        properties: {'font-style', 'font-weight'},
+      )[document.querySelector('p')],
+      {'font-style': 'italic', 'font-weight': 'bold'},
+    );
+    expect(document.body!.text, 'Text');
+  });
   test('damaged statement heads do not read imports and valid commented imports retain order', () async {
     final document = html.parse('''<style>
       @import /* comment\u000b */"real.css";

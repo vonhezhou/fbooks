@@ -4,6 +4,16 @@ final _escape = RegExp(
 
 /// 引号字符串的完整边界；十六进制终止空白及续行中的 CRLF 视为一个换行。
 int? consumeFlowCssStringEnd(String source, int start, {int limit = 65536}) {
+  final token = consumeFlowCssStringToken(source, start, limit: limit);
+  return token != null && token.valid ? token.end : null;
+}
+
+/// 损坏字符串停在未转义换行之前；EOF 或预算不足仍不猜测完整边界。
+({int end, bool valid})? consumeFlowCssStringToken(
+  String source,
+  int start, {
+  int limit = 65536,
+}) {
   if (start < 0 ||
       start >= source.length ||
       source[start] != '"' && source[start] != "'") {
@@ -14,10 +24,10 @@ int? consumeFlowCssStringEnd(String source, int start, {int limit = 65536}) {
   while (index < source.length && index - start < limit) {
     final char = source[index++];
     if (char == quote) {
-      return index;
+      return (end: index, valid: true);
     }
     if (const {'\r', '\n', '\f'}.contains(char)) {
-      return null;
+      return (end: index - 1, valid: false);
     }
     if (char != r'\') {
       continue;
