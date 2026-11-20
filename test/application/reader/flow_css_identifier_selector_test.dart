@@ -135,7 +135,6 @@ void main() {
         '# a',
         '.fo/**/o',
         '.foo:hover',
-        r'\70.note',
       ]) {
         for (final selector in ['p$atom', 'p:not($atom)']) {
           expect(flowCssSupportsSelector(selector), isFalse, reason: selector);

@@ -27,7 +27,9 @@ bool flowCssStructuralPseudo(
 
 /// 属性字符串中的冒号是值，伪类只接受实际匹配器支持的结构条件。
 bool _partAllowed(css.SimpleSelector part, css.Selector selector) {
-  if ((part is css.IdSelector || part is css.ClassSelector) &&
+  if ((part is css.IdSelector ||
+          part is css.ClassSelector ||
+          part is css.ElementSelector && !part.isWildcard) &&
       flowCssIdentifierSelector(selector, part) == null) {
     return false;
   }
@@ -305,7 +307,9 @@ String? flowCssSelectorText(css.Selector selector) {
             ? ':${simple.name.toLowerCase()}'
             : simple is css.AttributeSelector
             ? flowCssAttributeSelectorText(selector, simple)!
-            : simple is css.IdSelector || simple is css.ClassSelector
+            : simple is css.IdSelector ||
+                  simple is css.ClassSelector ||
+                  simple is css.ElementSelector && !simple.isWildcard
             ? flowCssIdentifierSelector(selector, simple)!.source
             : simple is css.NegationSelector
             ? source.substring(start, end)

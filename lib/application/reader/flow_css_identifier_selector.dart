@@ -2,7 +2,7 @@ import 'package:csslib/visitor.dart' as css;
 import 'package:fbooks/application/reader/flow_css_identifier.dart';
 import 'package:fbooks/application/reader/flow_css_selector_source.dart';
 
-/// 类／ID 的完整原始 token 与单次解码值；不从占位 AST 读取名字。
+/// 类型／类／ID 的完整原始 token 与单次解码值；不从占位 AST 读取名字。
 ({String source, String value})? flowCssIdentifierSelector(
   css.Selector selector,
   css.SimpleSelector atom,
@@ -11,6 +11,8 @@ import 'package:fbooks/application/reader/flow_css_selector_source.dart';
       ? '#'
       : atom is css.ClassSelector
       ? '.'
+      : atom is css.ElementSelector && !atom.isWildcard && !atom.isThis
+      ? ''
       : null;
   final source = flowCssSelectorSource(selector);
   final span = selector.span, part = atom.span;
@@ -23,7 +25,7 @@ import 'package:fbooks/application/reader/flow_css_selector_source.dart';
     return null;
   }
   final text = source.substring(start, end);
-  final token = consumeFlowCssIdentifier(text, 1);
+  final token = consumeFlowCssIdentifier(text, marker.length);
   if (!text.startsWith(marker) || token == null || token.end != text.length) {
     return null;
   }
@@ -35,6 +37,19 @@ bool flowCssEscapedIdentifierSelector(
   css.SimpleSelector atom,
 ) {
   final part = atom is css.NegationSelector ? atom.negationArg : atom;
+  if (part is css.NamespaceSelector) {
+    final source = flowCssSelectorSource(selector);
+    final span = selector.span, inner = part.span;
+    if (source == null || span == null || inner == null) {
+      return false;
+    }
+    final start = inner.start.offset - span.start.offset;
+    final end = inner.end.offset - span.start.offset;
+    return start >= 0 &&
+        end >= start &&
+        end <= source.length &&
+        source.substring(start, end).contains(r'\');
+  }
   return part != null &&
       (flowCssIdentifierSelector(selector, part)?.source.contains(r'\') ??
           false);

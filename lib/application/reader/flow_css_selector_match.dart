@@ -139,7 +139,9 @@ List<dom.Element> flowCssQuerySelectorAll(
       return const [];
     }
     final condition = atom is css.NegationSelector ? atom.negationArg! : atom;
-    if (condition is css.IdSelector || condition is css.ClassSelector) {
+    if (condition is css.IdSelector ||
+        condition is css.ClassSelector ||
+        condition is css.ElementSelector && !condition.isWildcard) {
       final name = flowCssIdentifierSelector(selector, condition);
       if (name == null) {
         return const [];
@@ -281,8 +283,22 @@ bool _atomMatches(
         classes.split(_cssSpace).contains(name);
   }
   if (atom is css.ElementSelector) {
-    return !atom.isThis &&
-        (atom.isWildcard || element.localName == atom.name.toLowerCase());
+    if (atom.isThis) {
+      return false;
+    }
+    if (atom.isWildcard) {
+      return true;
+    }
+    final name = budget.names[atom];
+    final localName = element.localName;
+    if (name == null || localName == null) {
+      return false;
+    }
+    final html = element.namespaceUri == 'http://www.w3.org/1999/xhtml';
+    budget.use((name.length + localName.length) * (html ? 2 : 1));
+    return html
+        ? flowCssAsciiLowercase(localName) == flowCssAsciiLowercase(name)
+        : localName == name;
   }
   if (atom is css.PseudoClassFunctionSelector) {
     final nth = nths[atom];

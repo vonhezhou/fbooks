@@ -95,6 +95,28 @@ class _SourceSelector extends css.Selector {
 String? flowCssSelectorSource(css.Selector selector) =>
     selector is _SourceSelector ? selector.sourceText : selector.span?.text;
 
+/// 按完整 token 前进，避免对无转义的长名字重复扫描每个后缀。
+({int end, int copied})? protectFlowCssTypeSelector(
+  String source,
+  int start,
+  int copied,
+  StringBuffer output,
+  Map<int, String> fragments,
+) {
+  final token = consumeFlowCssIdentifier(source, start);
+  if (token == null) {
+    return null;
+  }
+  final raw = source.substring(start, token.end);
+  if (!raw.contains(r'\')) {
+    return (end: token.end, copied: copied);
+  }
+  output.write(source.substring(copied, start));
+  fragments[output.length] = raw;
+  output.write('x' * raw.length);
+  return (end: token.end, copied: token.end);
+}
+
 /// 转义类名／ID 保留一个原生 token 的身份与完整 UTF-16 宽度。
 ({int end, int copied})? protectFlowCssIdentifierSelector(
   String source,
@@ -236,8 +258,6 @@ css.SelectorGroup? parseFlowCssSelectorGroup(
           break;
         }
       }
-    } else if (char == r'\') {
-      i++;
     } else if (char == '.' || char == '#') {
       final protected = protectFlowCssIdentifierSelector(
         source,
@@ -270,6 +290,20 @@ css.SelectorGroup? parseFlowCssSelectorGroup(
       }
       copied = protected.copied;
       i = protected.end - 1;
+    } else {
+      final protected = protectFlowCssTypeSelector(
+        source,
+        i,
+        copied,
+        output,
+        fragments,
+      );
+      if (protected != null) {
+        copied = protected.copied;
+        i = protected.end - 1;
+      } else if (char == r'\') {
+        i++;
+      }
     }
   }
   output.write(source.substring(copied));

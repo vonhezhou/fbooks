@@ -192,6 +192,21 @@ css.StyleSheet parseFlowCssStyleSheet(String source) {
         copied = token.end;
       }
       i = token.end - 1;
+    } else if (_valueIdentifier(
+          source,
+          i,
+          ruleLists.contains(depth) && !directiveHead,
+        )
+        case final token?) {
+      final protected = protectFlowCssTypeSelector(
+        source,
+        i,
+        copied,
+        output,
+        selectorFragments,
+      )!;
+      copied = protected.copied;
+      i = token.end - 1;
     } else if (char == r'\') {
       i++;
     } else if (char == '(') {

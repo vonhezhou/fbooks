@@ -9,6 +9,33 @@ import 'package:flutter_test/flutter_test.dart';
 import '../../support/minimal_font_fixture.dart';
 
 void main() {
+  test('escaped type names preserve cleanup matching without becoming wildcard syntax', () async {
+    final document = html.parse(r'''<style>
+      @supports selector(\70.entry) and selector(.entry:not(\64 iv)) {
+        \70.entry{font-weight:bold;background-image:url(real.png)}
+        .entry:not(\70){font-style:italic}
+      }
+      @supports selector(\70(foo)) {p{background-image:url(unsupported.png)}}
+      \2a{font-weight:normal}
+    </style><p class="entry">Alpha</p><div class="entry">Beta</div>''');
+    final reads = <String>[];
+    await EpubStyleResolver(
+      readCss: (_) async => null,
+      readResource: (path) async {
+        reads.add(path);
+        return (bytes: Uint8List.fromList([1]), mimeType: 'image/png');
+      },
+    ).resolve(document, 'OPS/body.xhtml');
+    expect(reads, ['OPS/real.png']);
+    final styles = resolveFlowCss(
+      document,
+      properties: {'font-weight', 'font-style'},
+    );
+    expect(styles[document.querySelector('p')], {'font-weight': 'bold'});
+    expect(styles[document.querySelector('div')], {'font-style': 'italic'});
+    expect(document.body!.text, 'AlphaBeta');
+  });
+
   test(
     'escaped class and ID conditions survive resource cleanup with exact names',
     () async {
