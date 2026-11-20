@@ -18,10 +18,10 @@ void main() {
     final reads = <String>[];
     await EpubStyleResolver(
       readCss: (_) async => '''
-        @supports (padding:1e1px) and (margin:-1e0px) {
-          p{padding:1e1px;margin:-1e0px;background-image:url("1e2px.png")}
+        @supports (padding:1e1%) and (margin:-1e0%) {
+          p{padding:1e1%;margin:-1e0%;background-image:url("1e2px.png")}
         }
-        @supports (padding:-1e0px) {p{background-image:url(bad.png)}}
+        @supports (padding:-1e0%) {p{background-image:url(bad.png)}}
       ''',
       readResource: (path) async {
         reads.add(path);
@@ -36,6 +36,14 @@ void main() {
     expect(projection.text, 'Text');
     final block = projection.blocks.single;
     expect(block.padding!.leftToRight.top.value, 10);
+    expect(
+      block.padding!.leftToRight.top.resolve(
+        fontSize: 18,
+        rootFontSize: 18,
+        containingWidth: 200,
+      ),
+      20,
+    );
     expect(block.margin!.leftToRight.top.value, -1);
   });
   test('bad strings drop only invalid resource declarations and whole invalid heads', () async {

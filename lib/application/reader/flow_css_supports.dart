@@ -5,6 +5,7 @@ import 'package:fbooks/application/reader/flow_css_identifier.dart';
 import 'package:fbooks/application/reader/flow_css_image_value.dart';
 import 'package:fbooks/application/reader/flow_css_selector_support.dart';
 import 'package:fbooks/application/reader/flow_css_supports_source.dart';
+import 'package:fbooks/application/reader/flow_css_length.dart';
 
 /// 值已经通过共享打印器规范化（例如命名色转十六进制），不包含 !important。
 typedef FlowCssSupportsDeclaration = bool? Function(
@@ -13,9 +14,18 @@ typedef FlowCssSupportsDeclaration = bool? Function(
 );
 
 class _RestoreSupportsProperties extends css.Visitor {
-  _RestoreSupportsProperties(this.names, this.values);
+  _RestoreSupportsProperties(this.names, this.values, this.percentages);
   final Map<int, String> names;
   final Map<int, String> values;
+  final Map<int, String> percentages;
+  @override
+  void visitPercentageTerm(css.PercentageTerm node) {
+    final number = percentages[node.span?.start.offset];
+    if (number == null) return;
+    node.text = number;
+    node.value = double.tryParse(number) ?? number;
+  }
+
   @override
   void visitIdentifier(css.Identifier node) {
     if (names[node.span?.start.offset] case final name?) node.name = name;
@@ -30,12 +40,20 @@ class _RestoreSupportsProperties extends css.Visitor {
   }
 }
 
-({String text, Map<int, String> names, Map<int, String> values})
+({
+  String text,
+  Map<int, String> names,
+  Map<int, String> values,
+  Map<int, String> percentages,
+})
 _maskSupportsProperties(String source) {
   final output = StringBuffer();
   final names = <int, String>{};
   final values = <int, String>{};
+  final percentages = <int, String>{};
   var copied = 0;
+  var depth = 0;
+  var valueDepth = -1;
   for (var i = 0; i < source.length; i++) {
     final char = source[i];
     if (source.startsWith('/*', i)) {
@@ -53,10 +71,27 @@ _maskSupportsProperties(String source) {
       }
     } else if (char == r'\') {
       i++;
+    } else if ((depth == valueDepth
+            ? consumeFlowCssScientificPercentage(source, i)
+            : null)
+        case final token?) {
+      output.write(source.substring(copied, i));
+      percentages[output.length + '@supports '.length] = token.number;
+      output.write('0%');
+      copied = token.end;
+      i = token.end - 1;
+    } else if (char == ')') {
+      if (depth == valueDepth) valueDepth = -1;
+      depth--;
     } else if (char == '(') {
+      depth++;
       final start = skipFlowCssSpace(source, i + 1);
       final property = consumeFlowCssIdentifier(source, start);
       final name = property?.value.toLowerCase();
+      if (property != null) {
+        final colon = skipFlowCssSpace(source, property.end);
+        if (colon < source.length && source[colon] == ':') valueDepth = depth;
+      }
       if (name != 'font-weight' && name != 'text-decoration-line') continue;
       final end = skipFlowCssSpace(source, property!.end);
       if (end >= source.length || source[end] != ':') continue;
@@ -90,7 +125,12 @@ _maskSupportsProperties(String source) {
     }
   }
   output.write(source.substring(copied));
-  return (text: output.toString(), names: names, values: values);
+  return (
+    text: output.toString(),
+    names: names,
+    values: values,
+    percentages: percentages,
+  );
 }
 
 /// 声明能力由调用方提供；这里只处理解析器能够表示的条件布尔结构。
@@ -181,7 +221,13 @@ bool? _declarationValue(
     if (errors.isNotEmpty || sheet.topLevels.length != 1) return null;
     final rule = sheet.topLevels.single;
     if (rule is! css.SupportsDirective) return null;
-    rule.visit(_RestoreSupportsProperties(masked.names, masked.values));
+    rule.visit(
+      _RestoreSupportsProperties(
+        masked.names,
+        masked.values,
+        masked.percentages,
+      ),
+    );
     rule.visit(FlowCssImageTermNormalizer());
     condition = rule.condition;
     if (!_separatedOperators(condition)) return null;

@@ -19,7 +19,7 @@ void main() {
         ('1E+2pt', 400 / 3),
         ('.5e-1em', 1.0),
         ('2e-1rem', 4.0),
-        ('10%', 30.0),
+        ('1e1%', 30.0),
         ('0e2', 0.0),
       ]) {
         expect(
@@ -42,7 +42,6 @@ void main() {
         '1e2',
         'NaNpx',
         'Infinitypx',
-        '1e1%',
       ]) {
         expect(parseFlowCssLength(value), isNull, reason: value);
       }
@@ -51,7 +50,7 @@ void main() {
 
   test('cascade, cloned printing and table projection share scientific lengths', () {
     const source =
-        'p{padding:1e2px 10%;margin-inline:-1e1px 1E+2pt}table{border-spacing:1e-1em 2e1px}td{width:1e2px;height:4e1px}';
+        'p{padding:1e2px 1e1%;margin-inline:-1e1px 1E+2pt}table{border-spacing:1e-1em 2e1px}td{width:1e2px;height:4e1px}';
     final sheet = parseFlowCssStyleSheet(source);
     final styles = [source];
     for (final node in [sheet, sheet.clone()]) {
@@ -94,7 +93,7 @@ void main() {
       ('padding', '-1e2px', false),
       ('padding', '1e309px', false),
       ('padding', '1e+px', false),
-      ('padding', '1e1%', false),
+      ('padding', '1e1%', true),
     ]) {
       expect(flowCssDeclarationSupport(property, value), accepted);
       expect(
@@ -119,6 +118,8 @@ void main() {
                   ? -100
                   : value == '1e-1em'
                   ? 0.1
+                  : value == '1e1%'
+                  ? 10
                   : 100)
             : 4,
       );

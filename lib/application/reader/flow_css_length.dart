@@ -1,6 +1,34 @@
 import 'package:fbooks/domain/reading/flow_box_insets.dart';
 import 'package:html/dom.dart' as dom;
 
+final _scientificPercentage = RegExp(
+  r'([+-]?(?:\d+(?:\.\d+)?|\.\d+)[eE][+-]?\d+)%+',
+);
+
+bool containsFlowCssScientificPercentage(String source) =>
+    _scientificPercentage.hasMatch(source);
+
+/// 只识别 token 起点；保留重复百分号供恢复后的声明规则拒绝，不吞掉后续样式。
+({String number, int end})? consumeFlowCssScientificPercentage(
+  String source,
+  int start,
+) {
+  if (start > 0) {
+    final previous = source.codeUnitAt(start - 1);
+    if (previous >= 0x80 ||
+        previous >= 0x30 && previous <= 0x39 ||
+        previous >= 0x41 && previous <= 0x5a ||
+        previous >= 0x61 && previous <= 0x7a ||
+        const {0x23, 0x2b, 0x2d, 0x2e, 0x5c, 0x5f}.contains(previous)) {
+      return null;
+    }
+  }
+  final match = _scientificPercentage.matchAsPrefix(source, start);
+  return match == null
+      ? null
+      : (number: source.substring(start, match.end - 1), end: match.end);
+}
+
 double flowCssFontScale(dom.Element element) => switch (element.localName) {
   'h1' => 2,
   'h2' => 1.5,
@@ -26,8 +54,6 @@ FlowLength? parseFlowCssLength(
     return null;
   }
   final unit = match[2]?.toLowerCase();
-  // 依赖会丢弃指数百分号及后续规则；未补齐词法恢复前不宣称支持该形状。
-  if (unit == '%' && match[1]!.toLowerCase().contains('e')) return null;
   if (unit == null && number != 0) return null;
   final result = switch (unit) {
     'em' => FlowLength(number * scale, FlowLengthUnit.em),

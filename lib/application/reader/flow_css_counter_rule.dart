@@ -5,6 +5,8 @@ import 'package:fbooks/application/reader/flow_css_string.dart';
 import 'package:fbooks/application/reader/flow_css_font_weight_value.dart';
 import 'package:fbooks/application/reader/flow_css_image_value.dart';
 import 'package:fbooks/application/reader/flow_css_selector_source.dart';
+import 'package:fbooks/application/reader/flow_css_length.dart';
+import 'package:fbooks/application/reader/flow_css_box_edge_value.dart';
 
 final _rawNonPrintable = RegExp(r'[\x01-\x08\x0b\x0e-\x1f\x7f]');
 final _stringNewline = RegExp(r'[\r\n\f]');
@@ -89,9 +91,18 @@ const _counterDescriptors = {
 ) => enabled ? consumeFlowCssIdentifier(source, start) : null;
 
 class _RestoreIdentifiers extends css.Visitor {
-  _RestoreIdentifiers(this.names, this.fontDeclarations);
+  _RestoreIdentifiers(this.names, this.fontDeclarations, this.percentages);
   final Map<int, String> names;
   final Set<int> fontDeclarations;
+  final Map<int, String> percentages;
+
+  @override
+  void visitPercentageTerm(css.PercentageTerm node) {
+    final number = percentages[node.span?.start.offset];
+    if (number == null) return;
+    node.text = number;
+    node.value = double.tryParse(number) ?? number;
+  }
 
   @override
   void visitDeclarationGroup(css.DeclarationGroup node) {
@@ -305,6 +316,7 @@ css.StyleSheet parseFlowCssStyleSheet(String source) {
   final output = StringBuffer();
   final names = <int, String>{};
   final identifiers = <int, String>{};
+  final percentages = <int, String>{};
   final fontDeclarations = <int>{};
   final conditions = <int, ({String kind, String text})>{};
   final selectorFragments = <int, String>{};
@@ -340,6 +352,15 @@ css.StyleSheet parseFlowCssStyleSheet(String source) {
           break;
         }
       }
+    } else if ((parentheses == 0 && valueBlocks.contains(depth)
+            ? consumeFlowCssScientificPercentage(source, i)
+            : null)
+        case final token?) {
+      output.write(source.substring(copied, i));
+      percentages[output.length] = token.number;
+      output.write('0%');
+      copied = token.end;
+      i = token.end - 1;
     } else if (_valueIdentifier(source, i, repairing && parentheses == 0)
         case final token?) {
       final raw = source.substring(i, token.end);
@@ -450,6 +471,37 @@ css.StyleSheet parseFlowCssStyleSheet(String source) {
       final property = parseFlowCssIdentifier(source.substring(start, i))
           ?.toLowerCase();
       final valueEnd = _declarationValueEnd(source, i + 1);
+      if (valueEnd != null &&
+          property != null &&
+          (property == 'padding' ||
+              property.startsWith('padding-') ||
+              property == 'margin' ||
+              property.startsWith('margin-'))) {
+        final family = property.split('-').first;
+        final raw = source
+            .substring(i + 1, valueEnd)
+            .replaceAll(RegExp(r'/\*[\s\S]*?(?:\*/|$)'), ' ')
+            .replaceFirst(
+              RegExp(r'!\s*important\s*$', caseSensitive: false),
+              '',
+            )
+            .trim();
+        // 依赖会把损坏数字部分收缩成 0；简单盒值先共用原始语法校验，不能复活无效声明。
+        if (containsFlowCssScientificPercentage(raw) &&
+            !RegExp(r'''[\("'\\]''').hasMatch(raw) &&
+            expandFlowCssBoxEdgeDeclaration(
+              property,
+              raw,
+              property: family,
+              allowNegative: family == 'margin',
+              allowAuto: family == 'margin',
+            ).isEmpty) {
+          output.write(source.substring(copied, start));
+          copied = valueEnd;
+          i = valueEnd - 1;
+          continue;
+        }
+      }
       // 属性名或值中的原始非打印 token 不能让依赖提前结束并丢失后续规则。
       if (valueEnd != null &&
           (_hasRawNonPrintable(source, start, i) ||
@@ -586,7 +638,7 @@ css.StyleSheet parseFlowCssStyleSheet(String source) {
 
   restoreRules(sheet.topLevels);
   sheet.visit(FlowCssSelectorSourceRestorer(selectorFragments));
-  sheet.visit(_RestoreIdentifiers(identifiers, fontDeclarations));
+  sheet.visit(_RestoreIdentifiers(identifiers, fontDeclarations, percentages));
   sheet.visit(FlowCssImageTermNormalizer());
   return sheet;
 }
