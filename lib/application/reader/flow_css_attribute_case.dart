@@ -9,7 +9,7 @@ class FlowCssAttributeCaseToken {
   final int end;
 }
 
-/// 只识别完整非命名空间属性中的 i／s，名字转义与字段内部注释仍不开放。
+/// 完整非命名空间属性中的 i／s；标识符与注释边界共用字段解析。
 FlowCssAttributeCaseToken? parseFlowCssAttributeCase(String source, int start) {
   final token = parseFlowCssAttributeValue(source, start);
   if (token == null || token.flag == null) {

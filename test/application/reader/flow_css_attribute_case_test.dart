@@ -24,6 +24,7 @@ void main() {
     ('[data-x="Word"I]', FlowCssAttributeCase.insensitive),
     ("[data-x='Word's]", FlowCssAttributeCase.sensitive),
     ('[data-x=Word s]', FlowCssAttributeCase.sensitive),
+    ('[data-x="Word"/**/i]', FlowCssAttributeCase.insensitive),
     ('[data-x|=Word I]', FlowCssAttributeCase.insensitive),
     ('[data-x~=Word\tS]', FlowCssAttributeCase.sensitive),
     ('[data-x^="" i]', FlowCssAttributeCase.insensitive),
@@ -60,7 +61,6 @@ void main() {
         '[data-x="Word" i',
         '[data-x="Word\n" i]',
         '[x|data-x="Word" i]',
-        '[data-x="Word"/**/i]',
         '[data-x=2 i]',
         '[data-x="Word"\u00a0i]',
       ]) {

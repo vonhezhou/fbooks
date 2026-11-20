@@ -95,9 +95,8 @@ void main() {
     },
   );
 
-  test('actual field comments and malformed strings remain unsupported', () {
+  test('malformed strings remain unsupported', () {
     for (final selector in [
-      'p[data-x/**/="word"]',
       'p[data-x="raw\nnewline"]',
       'p[data-x="raw\r\nnewline"]',
       'p[data-x="unterminated]',

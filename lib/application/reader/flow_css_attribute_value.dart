@@ -21,12 +21,25 @@ class FlowCssAttributeValue {
 }
 
 const _space = {' ', '\t', '\r', '\n', '\f'};
-int _skip(String source, int index) {
-  while (index < source.length && _space.contains(source[index])) {
-    index++;
+int _skip(String source, int index, {bool whitespace = true}) {
+  while (index < source.length) {
+    if (whitespace && _space.contains(source[index])) {
+      index++;
+    } else if (source.startsWith('/*', index)) {
+      final end = source.indexOf('*/', index + 2);
+      if (end < 0) {
+        return source.length;
+      }
+      index = end + 2;
+    } else {
+      break;
+    }
   }
   return index;
 }
+
+bool _requiresProtection(String source) =>
+    source.contains(r'\') || source.contains('/*');
 
 /// 完整非命名空间属性字段；标识符与引号值分别只解码一次。
 FlowCssAttributeValue? parseFlowCssAttributeValue(String source, int start) {
@@ -48,20 +61,25 @@ FlowCssAttributeValue? parseFlowCssAttributeValue(String source, int start) {
       operator: '',
       value: null,
       end: index + 1,
-      requiresProtection: source.substring(start, index + 1).contains(r'\'),
+      requiresProtection: _requiresProtection(
+        source.substring(start, index + 1),
+      ),
     );
   }
-  final operatorStart = index;
+  final String operator;
   if (source[index] == '=') {
+    operator = '=';
     index++;
-  } else if (const {'~', '|', '^', r'$', '*'}.contains(source[index]) &&
-      index + 1 < source.length &&
-      source[index + 1] == '=') {
-    index += 2;
+  } else if (const {'~', '|', '^', r'$', '*'}.contains(source[index])) {
+    final end = _skip(source, index + 1, whitespace: false);
+    if (end >= source.length || source[end] != '=') {
+      return null;
+    }
+    operator = '${source[index]}=';
+    index = end + 1;
   } else {
     return null;
   }
-  final operator = source.substring(operatorStart, index);
   index = _skip(source, index);
   if (index >= source.length) {
     return null;
@@ -125,7 +143,7 @@ FlowCssAttributeValue? parseFlowCssAttributeValue(String source, int start) {
     flag: flag,
     flagOffset: flagOffset,
     requiresProtection:
-        source.substring(start, index + 1).contains(r'\') ||
-        quoted && (value != raw || raw.contains('/*')),
+        _requiresProtection(source.substring(start, index + 1)) ||
+        quoted && value != raw,
   );
 }

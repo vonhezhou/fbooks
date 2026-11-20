@@ -79,7 +79,6 @@ void main() {
         '[data-${String.fromCharCode(92)}\nx=word]',
         r'[data-x=word \69 extra]',
         r'[data-x \69]',
-        '[data-x/**/=word]',
       ]) {
         for (final selector in ['p$attribute', 'p:not($attribute)']) {
           expect(flowCssSupportsSelector(selector), isFalse, reason: selector);

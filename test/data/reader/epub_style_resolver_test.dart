@@ -9,6 +9,41 @@ import 'package:flutter_test/flutter_test.dart';
 import '../../support/minimal_font_fixture.dart';
 
 void main() {
+  test('attribute comments preserve cleanup matching without fetching comment URLs', () async {
+    final document = html.parse(
+      '''<style>
+      @supports selector(p[data-x|/**/=word]) and selector(p[data-x=WORD/**/i]) {
+        p[data-x/* url(probe.png) */|/**/=word]{font-weight:bold;background-image:url(real.png)}
+        p:not([data-x=WORD/**/s]){font-style:italic}
+      }
+      @supports selector(p[data-x=wo/**/rd]) {p{background-image:url(unsupported.png)}}
+    </style><p id="a" data-x="word">Alpha</p><p id="b" data-x="word-part">Beta</p><p id="c" data-x="other">Gamma</p>''',
+    );
+    final reads = <String>[];
+    await EpubStyleResolver(
+      readCss: (_) async => null,
+      readResource: (path) async {
+        reads.add(path);
+        return (bytes: Uint8List.fromList([1]), mimeType: 'image/png');
+      },
+    ).resolve(document, 'OPS/body.xhtml');
+    expect(reads, ['OPS/real.png']);
+    final styles = resolveFlowCss(
+      document,
+      properties: {'font-weight', 'font-style'},
+    );
+    expect(styles[document.getElementById('a')], {
+      'font-weight': 'bold',
+      'font-style': 'italic',
+    });
+    expect(styles[document.getElementById('b')], {
+      'font-weight': 'bold',
+      'font-style': 'italic',
+    });
+    expect(styles[document.getElementById('c')], {'font-style': 'italic'});
+    expect(document.body!.text, 'AlphaBetaGamma');
+  });
+
   test(
     'negated nth functions keep source identity and gate resources',
     () async {

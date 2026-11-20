@@ -4,6 +4,7 @@ import 'package:fbooks/application/reader/flow_css_identifier.dart';
 import 'package:fbooks/application/reader/flow_css_nth_selector.dart';
 import 'package:fbooks/application/reader/flow_css_selector_source.dart';
 import 'package:fbooks/application/reader/flow_css_attribute_selector.dart';
+import 'package:fbooks/application/reader/flow_css_attribute_value.dart';
 
 bool flowCssStructuralPseudo(
   css.SimpleSelector part, {
@@ -296,6 +297,11 @@ bool _namespaceSyntax(String source) {
       final end = source.indexOf('*/', index + 2);
       if (end < 0) return false;
       index = end + 1;
+    } else if (char == '[') {
+      final attribute = parseFlowCssAttributeValue(source, index);
+      if (attribute != null) {
+        index = attribute.end - 1;
+      }
     } else if (char == '"' || char == "'") {
       for (index++; index < source.length; index++) {
         if (source[index] == r'\') {
