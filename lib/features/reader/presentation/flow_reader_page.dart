@@ -2602,6 +2602,38 @@ List<double> _tableRowMinimumHeights(
   return result;
 }
 
+List<double> _tableColumnMinimumWidths(
+  FlowTable table,
+  FlowTableGrid? grid,
+  double fontSize,
+) {
+  if (grid == null) return const [];
+  if (!table.columnGroups.any((track) => track.minimumWidth != null) &&
+      !table.columnLayout.any((track) => track.minimumWidth != null)) {
+    return const [];
+  }
+  final result = List<double>.filled(grid.columns, 0);
+  void apply(FlowTableTrackLayout track) {
+    final width = track.minimumWidth?.resolve(
+      fontSize: fontSize,
+      rootFontSize: fontSize,
+      containingWidth: 0,
+    );
+    if (width == null || !width.isFinite || width < 0) return;
+    for (
+      var column = track.start;
+      column < track.start + track.span && column < result.length;
+      column++
+    ) {
+      result[column] = width;
+    }
+  }
+  // 组宽提供逐列缺省值，显式列宽随后覆盖；auto 列继续使用组的缺省值。
+  table.columnGroups.forEach(apply);
+  table.columnLayout.forEach(apply);
+  return result.any((width) => width > 0) ? result : const [];
+}
+
 class _InlineEpubTable extends StatelessWidget {
   const _InlineEpubTable({
     required this.table,
@@ -2708,6 +2740,11 @@ class _InlineEpubTable extends StatelessWidget {
           columns: grid?.columns ?? columnCount,
           grid: grid,
           rowMinimumHeights: _tableRowMinimumHeights(
+            table,
+            grid,
+            preferences.fontSize,
+          ),
+          columnMinimumWidths: _tableColumnMinimumWidths(
             table,
             grid,
             preferences.fontSize,

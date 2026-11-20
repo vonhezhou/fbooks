@@ -4,25 +4,38 @@ import 'package:fbooks/application/reader/flow_css_length.dart';
 import 'package:fbooks/domain/reading/flow_box_insets.dart';
 import 'package:html/dom.dart' as dom;
 
-final _heightHint = RegExp(r'^[ \t\r\n\f]*[0-9]+[ \t\r\n\f]*$');
+final _dimensionHint = RegExp(r'^[ \t\r\n\f]*[0-9]+[ \t\r\n\f]*$');
 
 /// 行与单元格共用非继承高度计算；百分比高度保持在受控范围之外。
-Map<dom.Element, FlowLength> resolveFlowCssTableHeights(dom.Document document) {
+Map<dom.Element, FlowLength> resolveFlowCssTableHeights(
+  dom.Document document,
+) => _resolveLengths(document, 'height', const {'tr', 'td', 'th'});
+
+/// 列组宽度为未指定列宽的列提供缺省值；具体覆盖由表格轨道装配。
+Map<dom.Element, FlowLength> resolveFlowCssColumnWidths(
+  dom.Document document,
+) => _resolveLengths(document, 'width', const {'col', 'colgroup'});
+
+Map<dom.Element, FlowLength> _resolveLengths(
+  dom.Document document,
+  String property,
+  Set<String> tags,
+) {
   final styles = resolveFlowCss(
     document,
-    properties: const {'height'},
+    properties: {property},
     presentationalHints: (element) {
-      final raw = element.attributes['height'];
-      if (!const {'tr', 'td', 'th'}.contains(element.localName) ||
+      final raw = element.attributes[property];
+      if (!tags.contains(element.localName) ||
           raw == null ||
-          !_heightHint.hasMatch(raw)) {
+          !_dimensionHint.hasMatch(raw)) {
         return const {};
       }
       final value = int.tryParse(raw.trim());
-      return value == null ? const {} : {'height': '${value}px'};
+      return value == null ? const {} : {property: '${value}px'};
     },
-    expandDeclaration: (property, value) {
-      if (property != 'height') return const {};
+    expandDeclaration: (name, value) {
+      if (name != property) return const {};
       final keyword = parseFlowCssIdentifier(value)?.toLowerCase();
       if (const {'auto', 'initial', 'inherit', 'unset'}.contains(keyword)) {
         return {property: keyword!};
@@ -35,7 +48,7 @@ Map<dom.Element, FlowLength> resolveFlowCssTableHeights(dom.Document document) {
   );
   final computed = <dom.Element, FlowLength?>{};
   FlowLength? compute(dom.Element element) => computed.putIfAbsent(element, () {
-    final value = styles[element]?['height'];
+    final value = styles[element]?[property];
     if (value == 'inherit') {
       return element.parent == null ? null : compute(element.parent!);
     }
@@ -45,7 +58,7 @@ Map<dom.Element, FlowLength> resolveFlowCssTableHeights(dom.Document document) {
     return parseFlowCssLength(value, scale: flowCssFontScale(element));
   });
   return {
-    for (final element in document.querySelectorAll('tr, td, th'))
+    for (final element in document.querySelectorAll(tags.join(', ')))
       element: ?compute(element),
   };
 }

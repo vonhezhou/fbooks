@@ -50,6 +50,7 @@ class FlowTableLayout extends MultiChildRenderObjectWidget {
     this.collapsedLayout,
     this.foreground = Colors.black,
     this.rowMinimumHeights = const [],
+    this.columnMinimumWidths = const [],
     required super.children,
   }) : assert(columns > 0),
        assert(horizontalSpacing >= 0 && horizontalSpacing < double.infinity),
@@ -62,6 +63,7 @@ class FlowTableLayout extends MultiChildRenderObjectWidget {
   final FlowCollapsedTableLayout? collapsedLayout;
   final Color foreground;
   final List<double> rowMinimumHeights;
+  final List<double> columnMinimumWidths;
   @override
   RenderFlowTableLayout createRenderObject(BuildContext context) =>
       RenderFlowTableLayout(
@@ -73,6 +75,7 @@ class FlowTableLayout extends MultiChildRenderObjectWidget {
         collapsedLayout: collapsedLayout,
         foreground: foreground,
         rowMinimumHeights: rowMinimumHeights,
+        columnMinimumWidths: columnMinimumWidths,
       );
   @override
   void updateRenderObject(
@@ -87,6 +90,7 @@ class FlowTableLayout extends MultiChildRenderObjectWidget {
     collapsedLayout,
     foreground,
     rowMinimumHeights,
+    columnMinimumWidths,
   );
 }
 
@@ -123,8 +127,13 @@ class RenderFlowTableLayout extends RenderBox
     this._collapsedLayout,
     this._foreground = Colors.black,
     List<double> rowMinimumHeights = const [],
+    List<double> columnMinimumWidths = const [],
   }) : assert(rowMinimumHeights.every((value) => value >= 0 && value.isFinite)),
-       _rowMinimumHeights = List.unmodifiable(rowMinimumHeights);
+       assert(
+         columnMinimumWidths.every((value) => value >= 0 && value.isFinite),
+       ),
+       _rowMinimumHeights = List.unmodifiable(rowMinimumHeights),
+       _columnMinimumWidths = List.unmodifiable(columnMinimumWidths);
   int _columns;
   TextDirection _textDirection;
   double _horizontalSpacing;
@@ -133,6 +142,7 @@ class RenderFlowTableLayout extends RenderBox
   FlowCollapsedTableLayout? _collapsedLayout;
   Color _foreground;
   List<double> _rowMinimumHeights;
+  List<double> _columnMinimumWidths;
   FlowTableBorderPainter? _borderPainter;
   Offset _borderShift = Offset.zero;
   EdgeInsets get _outer {
@@ -163,8 +173,10 @@ class RenderFlowTableLayout extends RenderBox
     FlowCollapsedTableLayout? collapsedLayout,
     Color foreground, [
     List<double> rowMinimumHeights = const [],
+    List<double> columnMinimumWidths = const [],
   ]) {
     assert(rowMinimumHeights.every((value) => value >= 0 && value.isFinite));
+    assert(columnMinimumWidths.every((value) => value >= 0 && value.isFinite));
     if (_columns == columns &&
         _textDirection == direction &&
         _horizontalSpacing == horizontalSpacing &&
@@ -172,7 +184,8 @@ class RenderFlowTableLayout extends RenderBox
         _grid == grid &&
         _collapsedLayout == collapsedLayout &&
         _foreground == foreground &&
-        listEquals(_rowMinimumHeights, rowMinimumHeights)) {
+        listEquals(_rowMinimumHeights, rowMinimumHeights) &&
+        listEquals(_columnMinimumWidths, columnMinimumWidths)) {
       return;
     }
     _columns = columns;
@@ -183,6 +196,7 @@ class RenderFlowTableLayout extends RenderBox
     _collapsedLayout = collapsedLayout;
     _foreground = foreground;
     _rowMinimumHeights = List.unmodifiable(rowMinimumHeights);
+    _columnMinimumWidths = List.unmodifiable(columnMinimumWidths);
     markNeedsLayout();
   }
 
@@ -225,7 +239,11 @@ class RenderFlowTableLayout extends RenderBox
 
   List<double> _widths(List<RenderBox> cells, {bool minimum = false}) {
     final positions = _positions(cells);
-    final widths = List<double>.filled(_columns, 0);
+    final widths = List<double>.generate(
+      _columns,
+      (index) =>
+          index < _columnMinimumWidths.length ? _columnMinimumWidths[index] : 0,
+    );
     final intrinsic = [
       for (final cell in cells)
         minimum
@@ -265,12 +283,29 @@ class RenderFlowTableLayout extends RenderBox
 
   List<double> _usedWidths(List<RenderBox> cells, BoxConstraints constraints) {
     final widths = _widths(cells);
+    final minima = _columnMinimumWidths.isEmpty
+        ? null
+        : _widths(cells, minimum: true);
+    var minimum = 0.0;
+    if (minima != null) {
+      for (var index = 0; index < widths.length; index++) {
+        widths[index] = math.max(widths[index], minima[index]);
+        minimum += minima[index];
+      }
+    }
     final natural = widths.fold(0.0, (a, b) => a + b);
     final used = math.max(
-      0.0,
+      minimum,
       constraints.constrainWidth(natural + _spacingWidth) - _spacingWidth,
     );
     if (used == natural) return widths;
+    if (minima != null && used < natural) {
+      final fraction = (used - minimum) / (natural - minimum);
+      return [
+        for (var index = 0; index < widths.length; index++)
+          minima[index] + (widths[index] - minima[index]) * fraction,
+      ];
+    }
     return [
       for (final width in widths)
         natural == 0 ? used / _columns : width * used / natural,

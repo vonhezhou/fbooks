@@ -1,4 +1,4 @@
-import 'package:fbooks/application/reader/flow_css_table_height.dart';
+import 'package:fbooks/application/reader/flow_css_table_dimensions.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:html/parser.dart' as html;
 

@@ -37,6 +37,7 @@ Future<void> pumpTable(
   double verticalSpacing = 0,
   FlowTableGrid? grid,
   List<double> rowMinimumHeights = const [],
+  List<double> columnMinimumWidths = const [],
 }) async {
   await tester.pumpWidget(
     MaterialApp(
@@ -50,6 +51,7 @@ Future<void> pumpTable(
               columns: grid?.columns ?? columns,
               grid: grid,
               rowMinimumHeights: rowMinimumHeights,
+              columnMinimumWidths: columnMinimumWidths,
               textDirection: direction,
               horizontalSpacing: horizontalSpacing,
               verticalSpacing: verticalSpacing,
@@ -64,6 +66,121 @@ Future<void> pumpTable(
 }
 
 void main() {
+  testWidgets(
+    'column minima update logical widths, RTL placement and horizontal overflow',
+    (tester) async {
+      for (final direction in TextDirection.values) {
+        Future<void> pump(List<double> widths) => pumpTable(
+          tester,
+          [
+            cell(key: const Key('column-first')),
+            cell(key: const Key('column-last')),
+          ],
+          direction: direction,
+          columnMinimumWidths: widths,
+        );
+        await pump([100, 200]);
+        final table = tester.renderObject<RenderFlowTableLayout>(
+          find.byKey(const Key('table')),
+        );
+        expect(table.logicalWidth, 300);
+        expect(
+          tester.getSize(find.byKey(const Key('column-first'))).width,
+          100,
+        );
+        final first = tester
+            .getTopLeft(find.byKey(const Key('column-first')))
+            .dx;
+        final last = tester.getTopLeft(find.byKey(const Key('column-last'))).dx;
+        expect(last - first, direction == TextDirection.ltr ? 100 : -200);
+        await pump([150, 200]);
+        expect(table.logicalWidth, 350);
+        expect(
+          tester.getSize(find.byKey(const Key('column-first'))).width,
+          150,
+        );
+        await pump([500, 600]);
+        expect(table.logicalWidth, 1100);
+        expect(
+          tester
+              .state<ScrollableState>(find.byType(Scrollable))
+              .position
+              .maxScrollExtent,
+          greaterThan(0),
+        );
+        expect(table.getDryLayout(table.constraints), table.size);
+        expect(tester.takeException(), isNull);
+      }
+    },
+  );
+
+  testWidgets(
+    'constrained columns shrink above their minima and preserve overflow below them',
+    (tester) async {
+      Future<void> pump(double width) async {
+        await tester.pumpWidget(
+          MaterialApp(
+            home: Align(
+              alignment: Alignment.topLeft,
+              child: SizedBox(
+                width: width,
+                child: FlowTableLayout(
+                  key: const Key('bounded-table'),
+                  columns: 2,
+                  textDirection: TextDirection.ltr,
+                  columnMinimumWidths: const [60, 90],
+                  children: [
+                    cell(
+                      key: const Key('bounded-first'),
+                      child: const Text(
+                        'Alpha Beta Gamma',
+                        style: TextStyle(fontSize: 10, height: 1),
+                      ),
+                    ),
+                    cell(
+                      key: const Key('bounded-last'),
+                      child: const Text(
+                        'Delta Epsilon Zeta',
+                        style: TextStyle(fontSize: 10, height: 1),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+      }
+
+      await pump(180);
+      final table = tester.renderObject<RenderFlowTableLayout>(
+        find.byKey(const Key('bounded-table')),
+      );
+      expect(table.logicalWidth, closeTo(180, .001));
+      expect(
+        tester.getSize(find.byKey(const Key('bounded-first'))).width,
+        greaterThanOrEqualTo(60),
+      );
+      expect(
+        tester.getSize(find.byKey(const Key('bounded-last'))).width,
+        greaterThanOrEqualTo(90),
+      );
+      await pump(120);
+      expect(table.logicalWidth, closeTo(150, .001));
+      expect(
+        tester.getSize(find.byKey(const Key('bounded-first'))).width,
+        closeTo(60, .001),
+      );
+      expect(
+        tester.getSize(find.byKey(const Key('bounded-last'))).width,
+        closeTo(90, .001),
+      );
+      expect(table.getDryLayout(table.constraints), table.size);
+      expect(tester.takeException(), isNull);
+    },
+  );
+
   testWidgets(
     'cell minimum content height adds padding and actual borders without clipping',
     (tester) async {

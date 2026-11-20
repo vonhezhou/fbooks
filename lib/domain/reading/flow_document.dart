@@ -514,11 +514,15 @@ class FlowTableTrackLayout {
     required this.start,
     required this.span,
     this.decoration,
+    this.minimumWidth,
   }) : assert(start >= 0),
        assert(span > 0);
   final int start;
   final int span;
   final FlowDirectionalBoxDecoration? decoration;
+
+  /// 列宽；属于列组时，为未指定宽度的各列提供缺省值。
+  final FlowLength? minimumWidth;
 }
 
 class FlowTable {

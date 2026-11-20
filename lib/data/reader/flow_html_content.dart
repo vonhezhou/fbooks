@@ -4,7 +4,7 @@ import 'dart:typed_data';
 import 'package:fbooks/application/reader/flow_css.dart';
 import 'package:fbooks/application/reader/flow_css_media.dart';
 import 'package:fbooks/application/reader/flow_css_table_spacing.dart';
-import 'package:fbooks/application/reader/flow_css_table_height.dart';
+import 'package:fbooks/application/reader/flow_css_table_dimensions.dart';
 import 'package:fbooks/application/reader/flow_css_empty_cells.dart';
 import 'package:fbooks/application/reader/flow_css_table_border_model.dart';
 import 'package:fbooks/application/reader/flow_css_background.dart';
@@ -297,6 +297,10 @@ class _FlowHtmlParser {
 
   late final _tableHeights = preserveBlockStyles
       ? resolveFlowCssTableHeights(document)
+      : const <dom.Element, FlowLength>{};
+
+  late final _columnWidths = preserveBlockStyles
+      ? resolveFlowCssColumnWidths(document)
       : const <dom.Element, FlowLength>{};
 
   _TextPart? _part;
@@ -873,6 +877,7 @@ class _FlowHtmlParser {
           FlowTableTrackLayout(
             start: declaredColumns,
             span: span,
+            minimumWidth: _columnWidths[element],
             decoration: _decorations[element],
           ),
         );
@@ -900,6 +905,7 @@ class _FlowHtmlParser {
             FlowTableTrackLayout(
               start: start,
               span: declaredColumns - start,
+              minimumWidth: _columnWidths[element],
               decoration: _decorations[element],
             ),
           );
