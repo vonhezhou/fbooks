@@ -10,6 +10,33 @@ import 'package:flutter_test/flutter_test.dart';
 import '../../support/minimal_font_fixture.dart';
 
 void main() {
+  test('non printable selector rules are removed before resource reads and retain group neighbors', () async {
+    final document = html.parse('''<style>
+      @supports (font-weight:bold) {
+        p{font-style:italic}
+        p,.bad\u000bname{content:"}";background-image:url(bad.png)}
+        p{font-weight:bold;background-image:url(real.png)}
+      }
+    </style><p>Text</p>''');
+    final reads = <String>[];
+    await EpubStyleResolver(
+      readCss: (_) async => null,
+      readResource: (path) async {
+        reads.add(path);
+        return (bytes: Uint8List.fromList([1]), mimeType: 'image/png');
+      },
+    ).resolve(document, 'OPS/body.xhtml');
+    expect(reads, ['OPS/real.png']);
+    expect(
+      resolveFlowCss(
+        document,
+        properties: {'font-style', 'font-weight'},
+      )[document.querySelector('p')],
+      {'font-style': 'italic', 'font-weight': 'bold'},
+    );
+    expect(document.body!.text, 'Text');
+  });
+
   test('linked CSS preprocesses NUL in selector and resource identities before parsing', () async {
     final document = html.parse(
       '<link rel="stylesheet" href="controlled.css"><p id="yes" class="nul\uFFFDname">Yes</p><p id="no" class="nulname">No</p>',

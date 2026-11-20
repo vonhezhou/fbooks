@@ -6,6 +6,8 @@ import 'package:fbooks/application/reader/flow_css_font_weight_value.dart';
 import 'package:fbooks/application/reader/flow_css_image_value.dart';
 import 'package:fbooks/application/reader/flow_css_selector_source.dart';
 
+final _rawNonPrintable = RegExp(r'[\x01-\x08\x0b\x0e-\x1f\x7f]');
+
 /// csslib 尚未识别 @counter-style；借用其声明解析，保留独立的规则身份。
 class FlowCssCounterStyleRule extends css.RuleSet {
   FlowCssCounterStyleRule(this.name, css.RuleSet rule)
@@ -163,11 +165,88 @@ bool _hasRawNonPrintable(String source, int start, int end) {
   return false;
 }
 
+// 在任何 token 保护改写之前移除非法选择器规则，避免回退到截断的选择器或丢失后续规则。
+String _removeNonPrintableSelectorRules(String source) {
+  if (!_rawNonPrintable.hasMatch(source)) return source;
+  final output = StringBuffer();
+  final ruleLists = <bool>[true];
+  final starts = <int>[0];
+  var copied = 0;
+  var parentheses = 0;
+  int? discardedStart;
+  var discardedDepth = 0;
+  for (var index = 0; index < source.length; index++) {
+    final char = source[index];
+    if (source.startsWith('/*', index)) {
+      final close = source.indexOf('*/', index + 2);
+      if (close < 0) break;
+      index = close + 1;
+    } else if (char == '"' || char == "'") {
+      final close = consumeFlowCssStringEnd(
+        source,
+        index,
+        limit: source.length,
+      );
+      if (close == null) return source;
+      index = close - 1;
+    } else if (char == r'\') {
+      index++;
+    } else if (char == '(') {
+      parentheses++;
+    } else if (char == ')') {
+      if (parentheses > 0) parentheses--;
+    } else if (parentheses == 0 && char == '{') {
+      final start = starts.last;
+      final head = skipFlowCssSpace(source, start);
+      final directive = head < index && source[head] == '@';
+      final keyword = directive
+          ? consumeFlowCssIdentifier(source, head + 1)
+          : null;
+      final group =
+          ruleLists.last &&
+          const {
+            'media',
+            'supports',
+          }.contains(flowCssAsciiLowercase(keyword?.value ?? ''));
+      if (discardedStart == null &&
+          ruleLists.last &&
+          !directive &&
+          _hasRawNonPrintable(source, start, index)) {
+        discardedStart = start;
+        discardedDepth = ruleLists.length + 1;
+      }
+      ruleLists.add(group);
+      starts.add(index + 1);
+    } else if (parentheses == 0 && char == '}') {
+      if (discardedStart != null && ruleLists.length == discardedDepth) {
+        output.write(source.substring(copied, discardedStart));
+        copied = index + 1;
+        discardedStart = null;
+      }
+      if (ruleLists.length > 1) {
+        ruleLists.removeLast();
+        starts.removeLast();
+      }
+      starts[starts.length - 1] = index + 1;
+    } else if (parentheses == 0 && char == ';') {
+      starts[starts.length - 1] = index + 1;
+    }
+  }
+  if (discardedStart != null) {
+    output.write(source.substring(copied, discardedStart));
+    return output.toString();
+  }
+  if (copied == 0) return source;
+  output.write(source.substring(copied));
+  return output.toString();
+}
+
 /// 规则列表中的计数规则头按位置适配；声明层字重在 csslib 强转前按受控九档规范化。
 /// 字符串、注释与普通选择器不参与声明改写。
 /// 规则身份由改写位置确定，不会把作者恰好同名的普通选择器误认成计数规则。
 css.StyleSheet parseFlowCssStyleSheet(String source) {
   source = normalizeFlowCssNulls(source);
+  source = _removeNonPrintableSelectorRules(source);
   source = normalizeFlowCssImageFunctions(source);
   final output = StringBuffer();
   final names = <int, String>{};
