@@ -4,6 +4,7 @@ import 'package:fbooks/application/reader/flow_css.dart';
 import 'package:fbooks/application/reader/flow_css_background.dart';
 import 'package:fbooks/data/reader/epub_style_resolver.dart';
 import 'package:fbooks/data/reader/flow_html_content.dart';
+import 'package:fbooks/domain/reading/flow_document.dart';
 import 'package:html/parser.dart' as html;
 import 'package:html/dom.dart' as dom;
 import 'package:flutter_test/flutter_test.dart';
@@ -47,7 +48,7 @@ void main() {
     await EpubStyleResolver(
       readCss: (_) async => '''
         @supports (padding:1e1%) and (margin:-1e0%) {
-          p{padding:1e1%;padding:0..5px;width:0..5px;margin:-1e0%;background-image:url("1e2px.png")}
+          p{font:italic 5e2 1e1px/1e0 serif;padding:1e1%;padding:0..5px;width:0..5px;margin:-1e0%;background-image:url("1e2px.png")}
         }
         @supports (padding:-1e0%) {p{background-image:url(bad.png)}}
       ''',
@@ -73,6 +74,8 @@ void main() {
       20,
     );
     expect(block.margin!.leftToRight.top.value, -1);
+    expect(block.children.single.fontWeight, 500);
+    expect(block.children.single.fontStyle, FlowFontStyle.italic);
   });
   test('bad strings drop only invalid resource declarations and whole invalid heads', () async {
     final document = html.parse('''<style>

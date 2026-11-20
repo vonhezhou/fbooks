@@ -6,6 +6,7 @@ import 'package:fbooks/application/reader/flow_css_font_weight_value.dart';
 import 'package:fbooks/application/reader/flow_css_image_value.dart';
 import 'package:fbooks/application/reader/flow_css_selector_source.dart';
 import 'package:fbooks/application/reader/flow_css_length.dart';
+import 'package:fbooks/application/reader/flow_css_numeric_terms.dart';
 
 final _rawNonPrintable = RegExp(r'[\x01-\x08\x0b\x0e-\x1f\x7f]');
 final _stringNewline = RegExp(r'[\r\n\f]');
@@ -621,5 +622,6 @@ css.StyleSheet parseFlowCssStyleSheet(String source) {
   sheet.visit(FlowCssSelectorSourceRestorer(selectorFragments));
   sheet.visit(_RestoreIdentifiers(identifiers, fontDeclarations, percentages));
   sheet.visit(FlowCssImageTermNormalizer());
+  sheet.visit(FlowCssNumericTermNormalizer());
   return sheet;
 }

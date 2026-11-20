@@ -6,6 +6,7 @@ import 'package:fbooks/application/reader/flow_css_image_value.dart';
 import 'package:fbooks/application/reader/flow_css_selector_support.dart';
 import 'package:fbooks/application/reader/flow_css_supports_source.dart';
 import 'package:fbooks/application/reader/flow_css_length.dart';
+import 'package:fbooks/application/reader/flow_css_numeric_terms.dart';
 
 /// 值已经通过共享打印器规范化（例如命名色转十六进制），不包含 !important。
 typedef FlowCssSupportsDeclaration = bool? Function(
@@ -254,6 +255,7 @@ bool? _declarationValue(
       ),
     );
     rule.visit(FlowCssImageTermNormalizer());
+    rule.visit(FlowCssNumericTermNormalizer());
     condition = rule.condition;
     if (!_separatedOperators(condition)) return null;
   } catch (_) {

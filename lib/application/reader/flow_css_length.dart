@@ -8,6 +8,14 @@ final _scientificPercentage = RegExp(
 
 final _numberToken = RegExp(r'[+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:[eE][+-]?\d+)?');
 
+double? parseFlowCssNumber(String value) {
+  value = value.trim();
+  final token = _numberToken.matchAsPrefix(value);
+  if (token == null || token.end != value.length) return null;
+  final number = double.tryParse(value);
+  return number != null && number.isFinite ? number : null;
+}
+
 bool isFlowCssSimpleLengthProperty(String property) =>
     const {
       'width',
