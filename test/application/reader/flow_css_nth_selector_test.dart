@@ -150,11 +150,11 @@ void main() {
     },
   );
 
-  test('wildcard namespaces keep their existing path without opening nth combinations', () {
+  test('wildcard namespaces share controlled nth matching', () {
     final document = html.parse(
       '<style>*|p{font-weight:bold}*|p:nth-child(2){font-weight:normal}</style><p>Text</p>',
     );
-    expect(flowCssSupportsSelector('*|p:nth-child(2)'), isNull);
+    expect(flowCssSupportsSelector('*|p:nth-child(2)'), isTrue);
     expect(
       resolveFlowCss(document, properties: {'font-weight'})[document
           .querySelector('p')]?['font-weight'],

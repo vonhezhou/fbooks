@@ -9,6 +9,40 @@ import 'package:flutter_test/flutter_test.dart';
 import '../../support/minimal_font_fixture.dart';
 
 void main() {
+  test('known type namespaces share resource gates while prefix context stays unassessed', () async {
+    final document = html.parse(
+      r'''<style>
+      @supports selector(*|\70) and selector(|*) {
+        *|\70.\65 ntry:n\6f t(:\65 mpty){font-weight:bold;background-image:url(real.png)}
+        *|p:nth-child(2){font-style:italic}
+      }
+      @supports not selector(prefix|p) {p{background-image:url(unassessed.png)}}
+      @supports selector([*|href]) {p{background-image:url(attribute.png)}}
+      prefix|p{font-weight:normal}
+    </style><section><p class="entry">Alpha</p><p class="entry">Beta</p></section>''',
+    );
+    final reads = <String>[];
+    await EpubStyleResolver(
+      readCss: (_) async => null,
+      readResource: (path) async {
+        reads.add(path);
+        return (bytes: Uint8List.fromList([1]), mimeType: 'image/png');
+      },
+    ).resolve(document, 'OPS/body.xhtml');
+    expect(reads, ['OPS/real.png']);
+    final paragraphs = document.querySelectorAll('p');
+    final styles = resolveFlowCss(
+      document,
+      properties: {'font-weight', 'font-style'},
+    );
+    expect(styles[paragraphs[0]], {'font-weight': 'bold'});
+    expect(styles[paragraphs[1]], {
+      'font-weight': 'bold',
+      'font-style': 'italic',
+    });
+    expect(document.body!.text, 'AlphaBeta');
+  });
+
   test(
     'escaped not header preserves resource gates and following rule boundaries',
     () async {

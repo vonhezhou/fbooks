@@ -104,7 +104,7 @@ void main() {
   });
 
   test('escaped types cannot activate namespace combinations', () {
-    for (final selector in [r'*|\70', r'*|\70:not(.blocked)']) {
+    for (final selector in [r'prefix|\70', r'prefix|\70:not(.blocked)']) {
       expect(flowCssSupportsSelector(selector), isNull);
       final document = html.parse(
         '<style>$selector{font-weight:bold}*|p{font-style:italic}</style><p>Body</p>',

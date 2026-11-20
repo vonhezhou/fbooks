@@ -8,6 +8,7 @@ import 'package:fbooks/application/reader/flow_css_attribute_selector.dart';
 import 'package:fbooks/application/reader/flow_css_attribute_value.dart';
 import 'package:fbooks/application/reader/flow_css_selector_support.dart';
 import 'package:fbooks/application/reader/flow_css_identifier_selector.dart';
+import 'package:fbooks/application/reader/flow_css_namespace_selector.dart';
 
 const _attributeOperators = {'~=', '^=', r'$=', '*='};
 const _controlledPseudos = {
@@ -99,10 +100,8 @@ List<dom.Element> flowCssQuerySelectorAll(
     (a) => flowCssEscapedIdentifierSelector(original, a),
   );
   final namespaced = atoms.any((a) => a is css.NamespaceSelector);
-  if (namespaced && escapedNames) {
-    return const [];
-  }
   final controlled =
+      namespaced ||
       escapedNames ||
       atoms.any(
         (a) =>
@@ -113,7 +112,7 @@ List<dom.Element> flowCssQuerySelectorAll(
             a is css.PseudoClassSelector &&
                 _controlledPseudos.contains(a.name.toLowerCase()),
       );
-  if (!controlled || namespaced) {
+  if (!controlled) {
     return document.querySelectorAll(source);
   }
   if (source.length > 65536 || original.simpleSelectorSequences.length > 4096) {
@@ -139,6 +138,15 @@ List<dom.Element> flowCssQuerySelectorAll(
       return const [];
     }
     final condition = atom is css.NegationSelector ? atom.negationArg! : atom;
+    if (condition is css.NamespaceSelector) {
+      final type = flowCssNamespaceSelector(selector, condition);
+      if (type == null) {
+        return const [];
+      }
+      if (type.name != null) {
+        names[condition] = type.name!;
+      }
+    }
     if (condition is css.IdSelector ||
         condition is css.ClassSelector ||
         condition is css.ElementSelector && !condition.isWildcard ||
@@ -284,11 +292,17 @@ bool _atomMatches(
         !_cssSpace.hasMatch(name) &&
         classes.split(_cssSpace).contains(name);
   }
-  if (atom is css.ElementSelector) {
-    if (atom.isThis) {
+  if (atom is css.ElementSelector || atom is css.NamespaceSelector) {
+    if (atom is css.ElementSelector && atom.isThis) {
       return false;
     }
-    if (atom.isWildcard) {
+    if (atom is css.NamespaceSelector &&
+        atom.namespace.isEmpty &&
+        element.namespaceUri?.isNotEmpty == true) {
+      return false;
+    }
+    if (atom.isWildcard ||
+        atom is css.NamespaceSelector && !budget.names.containsKey(atom)) {
       return true;
     }
     final name = budget.names[atom];

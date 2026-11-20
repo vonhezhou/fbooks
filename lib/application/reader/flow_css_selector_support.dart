@@ -2,6 +2,7 @@ import 'package:csslib/parser.dart' as css;
 import 'package:csslib/visitor.dart' as css;
 import 'package:fbooks/application/reader/flow_css_identifier.dart';
 import 'package:fbooks/application/reader/flow_css_identifier_selector.dart';
+import 'package:fbooks/application/reader/flow_css_namespace_selector.dart';
 import 'package:fbooks/application/reader/flow_css_nth_selector.dart';
 import 'package:fbooks/application/reader/flow_css_selector_source.dart';
 import 'package:fbooks/application/reader/flow_css_attribute_selector.dart';
@@ -56,7 +57,7 @@ bool _partAllowed(css.SimpleSelector part, css.Selector selector) {
     return false;
   }
   if (part is css.NamespaceSelector &&
-      !const {'', '*'}.contains(part.namespace)) {
+      flowCssNamespaceSelector(selector, part) == null) {
     return false;
   }
   final text = part.span?.text;
@@ -285,6 +286,7 @@ String? flowCssSelectorText(css.Selector selector) {
             simple is! css.IdSelector &&
             simple is! css.ClassSelector &&
             simple is! css.AttributeSelector &&
+            simple is! css.NamespaceSelector &&
             !flowCssStructuralPseudo(simple, selector: selector) &&
             !flowCssNegationSupported(simple, selector)) {
       return null;
@@ -306,8 +308,11 @@ String? flowCssSelectorText(css.Selector selector) {
     }
     if (combinator.isNotEmpty) compoundStarted = false;
     if (simple.isThis ||
-        !simple.isWildcard && parseFlowCssIdentifier(simple.name) == null ||
-        simple is css.ElementSelector && compoundStarted) {
+        simple is! css.NamespaceSelector &&
+            !simple.isWildcard &&
+            parseFlowCssIdentifier(simple.name) == null ||
+        (simple is css.ElementSelector || simple is css.NamespaceSelector) &&
+            compoundStarted) {
       return null;
     }
     final text =
@@ -322,6 +327,8 @@ String? flowCssSelectorText(css.Selector selector) {
             ? flowCssIdentifierSelector(selector, simple)!.source
             : simple is css.NegationSelector
             ? source.substring(start, end)
+            : simple is css.NamespaceSelector
+            ? flowCssNamespaceSelector(selector, simple)!.source
             : part.text);
     result.write('$combinator$text');
     compoundStarted = true;
@@ -332,6 +339,7 @@ String? flowCssSelectorText(css.Selector selector) {
 }
 
 bool _namespaceSyntax(String source) {
+  var insideAttribute = false;
   for (var index = 0; index < source.length; index++) {
     final char = source[index];
     if (source.startsWith('/*', index)) {
@@ -342,6 +350,10 @@ bool _namespaceSyntax(String source) {
       final attribute = parseFlowCssAttributeValue(source, index);
       if (attribute != null) {
         index = attribute.end - 1;
+      } else {
+        // 损坏或命名空间属性不能借用类型选择器的通配前缀路径。
+        // 完整有效属性已由上面的字段词法器跳过。
+        insideAttribute = true;
       }
     } else if (char == '"' || char == "'") {
       for (index++; index < source.length; index++) {
@@ -351,6 +363,19 @@ bool _namespaceSyntax(String source) {
           break;
         }
       }
+    } else if (char == ']') {
+      insideAttribute = false;
+    } else if (!insideAttribute &&
+        consumeFlowCssNamespaceType(source, index) != null) {
+      final token = consumeFlowCssNamespaceType(source, index)!;
+      index = token.end - 1;
+    } else if (consumeFlowCssIdentifier(source, index) case final token?) {
+      if (source.startsWith('|', token.end) &&
+          !source.startsWith('||', token.end) &&
+          !source.startsWith('|=', token.end)) {
+        return true;
+      }
+      index = token.end - 1;
     } else if (char == r'\') {
       final token = consumeFlowCssIdentifier(source, index);
       index = token == null ? index + 1 : token.end - 1;
@@ -395,7 +420,9 @@ bool? flowCssSupportsSelector(String source) {
         return false;
       }
       final simple = sequence.simpleSelector;
-      if (!simple.isWildcard && parseFlowCssIdentifier(simple.name) == null) {
+      if (simple is! css.NamespaceSelector &&
+          !simple.isWildcard &&
+          parseFlowCssIdentifier(simple.name) == null) {
         return false;
       }
       if (simple is css.ElementSelector &&
@@ -417,6 +444,7 @@ bool? flowCssSupportsSelector(String source) {
       } else if (simple is! css.ElementSelector &&
           simple is! css.IdSelector &&
           simple is! css.ClassSelector &&
+          simple is! css.NamespaceSelector &&
           !flowCssStructuralPseudo(simple, selector: selector) &&
           !flowCssNegationSupported(simple, selector)) {
         return false;

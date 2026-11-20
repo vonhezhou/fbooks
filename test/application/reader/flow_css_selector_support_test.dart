@@ -139,7 +139,7 @@ void main() {
     for (final selector in [
       'svg|p',
       '[x|href]',
-      '*|p',
+      'prefix|p',
       '.x' * 257,
       'p${' ' * 4096}',
     ]) {

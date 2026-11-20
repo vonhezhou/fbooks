@@ -108,7 +108,7 @@ void main() {
   });
 
   test('escaped identifier namespace combinations stay outside the controlled query', () {
-    for (final selector in [r'*|p.\6e ote', r'*|p:not(.\6e ote)']) {
+    for (final selector in [r'prefix|p.\6e ote', r'prefix|p:not(.\6e ote)']) {
       expect(flowCssSupportsSelector(selector), isNull);
       final document = html.parse(
         '<style>$selector{font-weight:bold}*|p{font-style:italic}</style><p class="note">Body</p>',
