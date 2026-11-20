@@ -31,6 +31,7 @@ class _SelectorMatchContext {
   final Map<css.SimpleSelector, String> names;
   var remaining = 1048576;
   final _parents = <dom.Node>{};
+  final _children = <dom.Node, List<dom.Element>>{};
   final _positions = <dom.Element, _SiblingPosition>{};
   void use([int work = 1]) {
     remaining -= work;
@@ -75,8 +76,18 @@ class _SelectorMatchContext {
               totals[(child.namespaceUri, child.localName)]! - typed + 1,
         );
       }
+      _children[parent] = children;
     }
     return _positions[element]!;
+  }
+
+  dom.Element? previousSibling(dom.Element element) {
+    final parent = element.parentNode;
+    if (parent == null) return null;
+    final index = position(element).forward - 2;
+    final children = _children[parent]!;
+    use();
+    return index >= 0 && index < children.length ? children[index] : null;
   }
 }
 
@@ -239,7 +250,7 @@ bool _matches(
         continue;
       }
       if (index == 0) return true;
-      for (final related in _related(candidate, compound.first)) {
+      for (final related in _related(candidate, compound.first, budget)) {
         budget.use();
         next.add(related);
       }
@@ -253,6 +264,7 @@ bool _matches(
 Iterable<dom.Element> _related(
   dom.Element element,
   css.SimpleSelectorSequence sequence,
+  _SelectorMatchContext budget,
 ) sync* {
   if (sequence.isCombinatorGreater || sequence.isCombinatorDescendant) {
     var parent = element.parent;
@@ -262,11 +274,11 @@ Iterable<dom.Element> _related(
       parent = parent.parent;
     }
   } else if (sequence.isCombinatorPlus || sequence.isCombinatorTilde) {
-    var sibling = element.previousElementSibling;
+    var sibling = budget.previousSibling(element);
     while (sibling != null) {
       yield sibling;
       if (sequence.isCombinatorPlus) break;
-      sibling = sibling.previousElementSibling;
+      sibling = budget.previousSibling(sibling);
     }
   }
 }
@@ -405,16 +417,16 @@ bool _atomMatches(
       // 当前只按整章 Document 求值，未引入局部作用域或虚拟根。
       'root' || 'scope' => _root(element, budget),
       'empty' => _empty(element, budget),
-      'first-of-type' => !_hasTypeSibling(element, budget, previous: true),
-      'last-of-type' => !_hasTypeSibling(element, budget, previous: false),
+      'first-of-type' => budget.position(element).typedForward == 1,
+      'last-of-type' => budget.position(element).typedReverse == 1,
       'only-of-type' =>
-        !_hasTypeSibling(element, budget, previous: true) &&
-            !_hasTypeSibling(element, budget, previous: false),
-      'first-child' => element.previousElementSibling == null,
-      'last-child' => element.nextElementSibling == null,
+        budget.position(element).typedForward == 1 &&
+            budget.position(element).typedReverse == 1,
+      'first-child' => budget.position(element).forward == 1,
+      'last-child' => budget.position(element).reverse == 1,
       'only-child' =>
-        element.previousElementSibling == null &&
-            element.nextElementSibling == null,
+        budget.position(element).forward == 1 &&
+            budget.position(element).reverse == 1,
       _ => false,
     };
   }
@@ -454,31 +466,4 @@ bool _empty(dom.Element element, _SelectorMatchContext budget) {
     }
   }
   return true;
-}
-
-bool _hasTypeSibling(
-  dom.Element element,
-  _SelectorMatchContext budget, {
-  required bool previous,
-}) {
-  var sibling = previous
-      ? element.previousElementSibling
-      : element.nextElementSibling;
-  while (sibling != null) {
-    budget.use(
-      1 +
-          (sibling.localName?.length ?? 0) +
-          (element.localName?.length ?? 0) +
-          (sibling.namespaceUri?.length ?? 0) +
-          (element.namespaceUri?.length ?? 0),
-    );
-    if (sibling.localName == element.localName &&
-        sibling.namespaceUri == element.namespaceUri) {
-      return true;
-    }
-    sibling = previous
-        ? sibling.previousElementSibling
-        : sibling.nextElementSibling;
-  }
-  return false;
 }
