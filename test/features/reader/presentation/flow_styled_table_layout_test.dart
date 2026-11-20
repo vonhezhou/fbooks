@@ -47,7 +47,7 @@ void main() {
   ) async {
     for (final source
         in [
-          '<table><tr><td>A</td><td rowspan="2">B</td></tr><tr><td colspan="2">C</td></tr></table>',
+          '<table><tr style="height:80px"><td>A</td><td rowspan="2">B</td></tr><tr style="height:80px"><td colspan="2">C</td></tr></table>',
           '<table><tr><td colspan="1000">A</td><td colspan="1000">B</td><td colspan="1000">C</td><td colspan="1000">D</td><td colspan="97">E</td></tr></table>',
         ].expand(
           (source) => [
@@ -90,6 +90,13 @@ void main() {
       );
       expect(widget.grid, isNull);
       expect(widget.collapsedLayout, isNull);
+      if (source.contains('rowspan="2"')) {
+        for (final cell in tester.renderObjectList<RenderFlowTableCell>(
+          find.byType(FlowTableCellBox),
+        )) {
+          expect(cell.size.height, greaterThanOrEqualTo(80));
+        }
+      }
       for (final word in ['A', 'B', 'C']) {
         expect(
           tester
@@ -189,7 +196,7 @@ void main() {
                 '<td $wideSpan style="padding:.5em;border-inline-start:3px inset #884422;text-align:left;vertical-align:bottom">Start $words Omega</td></tr>'
                 '<tr><td style="$rowBackground padding:0;border:1px ridge #6688aa">Three<br>Line<br>Text</td>'
                 '<td style="padding:3px 1em;background-color:rgba(32,128,64,.2);text-align:right">Beta</td></tr></table>'
-                '<p>Selection below.</p><table dir="$direction" style="border-spacing:0"><tr>'
+                '<p>Selection below.</p><table dir="$direction" style="border-spacing:0"><tr style="height:4em">'
                 '<td style="padding:3px;border:1px solid #6688aa">PickAlpha</td>'
                 '<td style="padding:3px;border:1px solid #6688aa">PickOmega</td></tr></table>$tail';
             late FlowChapter chapter;
@@ -289,6 +296,8 @@ void main() {
                 )
                 .first;
             final header = cells().first;
+            expect(cells()[4].size.height, closeTo(72, .001));
+            expect(cells()[5].size.height, closeTo(72, .001));
             final reference =
                 (header.constraints as FlowTableCellConstraints).tableWidth;
             expect(reference, table.logicalWidth);
@@ -439,6 +448,7 @@ void main() {
             await tester.pumpAndSettle();
             final before = position.textRange!;
             await pump(false, 24);
+            expect(cells()[4].size.height, closeTo(96, .001));
             final resizedTable = tester
                 .renderObjectList<RenderFlowTableLayout>(
                   find.byType(FlowTableLayout),

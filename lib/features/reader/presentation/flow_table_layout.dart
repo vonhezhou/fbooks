@@ -10,6 +10,7 @@ import 'package:fbooks/domain/reading/flow_box_insets.dart';
 import 'package:fbooks/domain/reading/flow_document.dart';
 import 'package:fbooks/features/reader/presentation/reader_background_image.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart' show listEquals;
 import 'package:flutter/rendering.dart';
 
 /// 列宽不计循环百分比；使用值保留独立的最终表宽，避免把可见溢出再次计入百分比。
@@ -48,6 +49,7 @@ class FlowTableLayout extends MultiChildRenderObjectWidget {
     this.grid,
     this.collapsedLayout,
     this.foreground = Colors.black,
+    this.rowMinimumHeights = const [],
     required super.children,
   }) : assert(columns > 0),
        assert(horizontalSpacing >= 0 && horizontalSpacing < double.infinity),
@@ -59,6 +61,7 @@ class FlowTableLayout extends MultiChildRenderObjectWidget {
   final FlowTableGrid? grid;
   final FlowCollapsedTableLayout? collapsedLayout;
   final Color foreground;
+  final List<double> rowMinimumHeights;
   @override
   RenderFlowTableLayout createRenderObject(BuildContext context) =>
       RenderFlowTableLayout(
@@ -69,6 +72,7 @@ class FlowTableLayout extends MultiChildRenderObjectWidget {
         grid: collapsedLayout?.grid ?? grid,
         collapsedLayout: collapsedLayout,
         foreground: foreground,
+        rowMinimumHeights: rowMinimumHeights,
       );
   @override
   void updateRenderObject(
@@ -82,6 +86,7 @@ class FlowTableLayout extends MultiChildRenderObjectWidget {
     collapsedLayout?.grid ?? grid,
     collapsedLayout,
     foreground,
+    rowMinimumHeights,
   );
 }
 
@@ -117,7 +122,9 @@ class RenderFlowTableLayout extends RenderBox
     this._grid,
     this._collapsedLayout,
     this._foreground = Colors.black,
-  });
+    List<double> rowMinimumHeights = const [],
+  }) : assert(rowMinimumHeights.every((value) => value >= 0 && value.isFinite)),
+       _rowMinimumHeights = List.unmodifiable(rowMinimumHeights);
   int _columns;
   TextDirection _textDirection;
   double _horizontalSpacing;
@@ -125,6 +132,7 @@ class RenderFlowTableLayout extends RenderBox
   FlowTableGrid? _grid;
   FlowCollapsedTableLayout? _collapsedLayout;
   Color _foreground;
+  List<double> _rowMinimumHeights;
   FlowTableBorderPainter? _borderPainter;
   Offset _borderShift = Offset.zero;
   EdgeInsets get _outer {
@@ -153,15 +161,18 @@ class RenderFlowTableLayout extends RenderBox
     double verticalSpacing,
     FlowTableGrid? grid,
     FlowCollapsedTableLayout? collapsedLayout,
-    Color foreground,
-  ) {
+    Color foreground, [
+    List<double> rowMinimumHeights = const [],
+  ]) {
+    assert(rowMinimumHeights.every((value) => value >= 0 && value.isFinite));
     if (_columns == columns &&
         _textDirection == direction &&
         _horizontalSpacing == horizontalSpacing &&
         _verticalSpacing == verticalSpacing &&
         _grid == grid &&
         _collapsedLayout == collapsedLayout &&
-        _foreground == foreground) {
+        _foreground == foreground &&
+        listEquals(_rowMinimumHeights, rowMinimumHeights)) {
       return;
     }
     _columns = columns;
@@ -171,6 +182,7 @@ class RenderFlowTableLayout extends RenderBox
     _grid = grid;
     _collapsedLayout = collapsedLayout;
     _foreground = foreground;
+    _rowMinimumHeights = List.unmodifiable(rowMinimumHeights);
     markNeedsLayout();
   }
 
@@ -285,7 +297,11 @@ class RenderFlowTableLayout extends RenderBox
     final prefix = _TableGeometry._prefix(widths);
     final tableWidth = prefix.last + _spacingWidth;
     final rows = _grid?.rows ?? cells.length ~/ _columns;
-    final heights = List<double>.filled(rows, 0);
+    final heights = List<double>.generate(
+      rows,
+      (index) =>
+          index < _rowMinimumHeights.length ? _rowMinimumHeights[index] : 0,
+    );
     final before = List<double?>.filled(rows, null);
     final after = List<double>.filled(rows, 0);
     final measured = <Size>[];

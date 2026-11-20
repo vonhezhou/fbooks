@@ -43,7 +43,7 @@ void main() {
     (tester) async {
       Future<void> pump(bool damaged) async {
         final parsed = parseFlowHtml(
-          '<table style="border-collapse:collapse;border:4px solid transparent;padding:40px;background:#112233 URL(&quot;bg.png&quot;) center/cover;background-attachment:SCROLL;background-origin:PADDING-BOX;background-clip:BORDER-BOX"><caption>Caption</caption><tr><td style="padding:20px">Alpha</td></tr></table>',
+          '<table style="border-collapse:collapse;border:4px solid transparent;padding:40px;background:#112233 URL(&quot;bg.png&quot;) center/cover;background-attachment:SCROLL;background-origin:PADDING-BOX;background-clip:BORDER-BOX"><caption>Caption</caption><tr style="height:5em"><td style="padding:20px">Alpha</td></tr></table>',
           preserveBlockStyles: true,
           resolveImage: (_) => damaged ? Uint8List.fromList([1, 2, 3]) : raster,
         );
@@ -95,6 +95,7 @@ void main() {
       );
       await pump(false);
       final before = tester.getSize(find.byType(FlowTableLayout));
+      expect(before.height, greaterThanOrEqualTo(90));
       expect(await color(), const Color(0xffe08020));
       final caption = tester
           .renderObjectList<RenderParagraph>(find.byType(RichText))

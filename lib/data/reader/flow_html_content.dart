@@ -4,6 +4,7 @@ import 'dart:typed_data';
 import 'package:fbooks/application/reader/flow_css.dart';
 import 'package:fbooks/application/reader/flow_css_media.dart';
 import 'package:fbooks/application/reader/flow_css_table_spacing.dart';
+import 'package:fbooks/application/reader/flow_css_row_height.dart';
 import 'package:fbooks/application/reader/flow_css_empty_cells.dart';
 import 'package:fbooks/application/reader/flow_css_table_border_model.dart';
 import 'package:fbooks/application/reader/flow_css_background.dart';
@@ -293,6 +294,10 @@ class _FlowHtmlParser {
   late final _decorations = preserveBlockStyles
       ? resolveFlowCssDecoration(document)
       : const <dom.Element, FlowDirectionalBoxDecoration>{};
+
+  late final _rowHeights = preserveBlockStyles
+      ? resolveFlowCssRowHeights(document)
+      : const <dom.Element, FlowLength>{};
 
   _TextPart? _part;
   int _offset = 0;
@@ -979,6 +984,7 @@ class _FlowHtmlParser {
           rowLayout.add(
             FlowTableRowLayout(
               decoration: _decorations[element],
+              minimumHeight: _rowHeights[element],
               group: group,
               sourceIndex: cells.isEmpty ? null : rows.length,
               cells: List.unmodifiable(spans),

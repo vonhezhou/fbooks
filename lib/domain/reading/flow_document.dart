@@ -491,6 +491,7 @@ class FlowTableRowLayout {
     required this.sourceIndex,
     required this.cells,
     this.decoration,
+    this.minimumHeight,
   });
   final int group;
 
@@ -498,6 +499,9 @@ class FlowTableRowLayout {
   final int? sourceIndex;
   final List<FlowTableCellSpan> cells;
   final FlowDirectionalBoxDecoration? decoration;
+
+  /// null 为自动行高；内容和跨行单元格仍可将行撑高。
+  final FlowLength? minimumHeight;
 }
 
 /// 列、列组或行组的实际逻辑轨道范围，不为 span 展开重复对象。

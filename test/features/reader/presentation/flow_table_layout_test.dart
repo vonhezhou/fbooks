@@ -34,6 +34,7 @@ Future<void> pumpTable(
   double horizontalSpacing = 0,
   double verticalSpacing = 0,
   FlowTableGrid? grid,
+  List<double> rowMinimumHeights = const [],
 }) async {
   await tester.pumpWidget(
     MaterialApp(
@@ -46,6 +47,7 @@ Future<void> pumpTable(
               key: const Key('table'),
               columns: grid?.columns ?? columns,
               grid: grid,
+              rowMinimumHeights: rowMinimumHeights,
               textDirection: direction,
               horizontalSpacing: horizontalSpacing,
               verticalSpacing: verticalSpacing,
@@ -60,6 +62,108 @@ Future<void> pumpTable(
 }
 
 void main() {
+  testWidgets(
+    'row minimum heights retain content and update dry and live geometry',
+    (tester) async {
+      Future<void> pump(double height) => pumpTable(
+        tester,
+        [
+          cell(
+            key: const Key('first-cell'),
+            child: const SizedBox(
+              key: Key('first-content'),
+              width: 40,
+              height: 20,
+            ),
+          ),
+          cell(),
+          cell(key: const Key('last-cell')),
+          cell(),
+        ],
+        rowMinimumHeights: [height, 10],
+      );
+      await pump(80);
+      expect(tester.getSize(find.byKey(const Key('first-cell'))).height, 80);
+      expect(tester.getSize(find.byKey(const Key('last-cell'))).height, 20);
+      expect(
+        tester.getTopLeft(find.byKey(const Key('first-content'))).dy -
+            tester.getTopLeft(find.byKey(const Key('first-cell'))).dy,
+        30,
+      );
+      final render = tester.renderObject<RenderFlowTableLayout>(
+        find.byKey(const Key('table')),
+      );
+      expect(render.getDryLayout(render.constraints), render.size);
+      await pump(100);
+      expect(tester.getSize(find.byKey(const Key('first-cell'))).height, 100);
+      expect(render.getDryLayout(render.constraints), render.size);
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets('empty layout row minima survive spanning content growth', (
+    tester,
+  ) async {
+    const grid = FlowTableGrid(
+      rows: 3,
+      columns: 2,
+      cells: [
+        FlowTableCellPlacement(
+          sourceRow: 0,
+          sourceColumn: 0,
+          row: 0,
+          column: 0,
+          rowSpan: 3,
+        ),
+        FlowTableCellPlacement(
+          sourceRow: 0,
+          sourceColumn: 1,
+          row: 0,
+          column: 1,
+        ),
+        FlowTableCellPlacement(
+          sourceRow: 1,
+          sourceColumn: 0,
+          row: 2,
+          column: 1,
+        ),
+      ],
+    );
+    await pumpTable(
+      tester,
+      [
+        cell(
+          key: const Key('spanning'),
+          child: const SizedBox(width: 40, height: 200),
+        ),
+        cell(key: const Key('start')),
+        cell(key: const Key('end')),
+      ],
+      grid: grid,
+      rowMinimumHeights: [80, 40, 20],
+      verticalSpacing: 2,
+    );
+    expect(tester.getSize(find.byKey(const Key('spanning'))).height, 200);
+    expect(
+      tester.getSize(find.byKey(const Key('start'))).height,
+      greaterThanOrEqualTo(80),
+    );
+    expect(
+      tester.getSize(find.byKey(const Key('end'))).height,
+      greaterThanOrEqualTo(20),
+    );
+    expect(
+      tester.getTopLeft(find.byKey(const Key('end'))).dy -
+          tester.getTopLeft(find.byKey(const Key('start'))).dy,
+      greaterThanOrEqualTo(124),
+    );
+    final render = tester.renderObject<RenderFlowTableLayout>(
+      find.byKey(const Key('table')),
+    );
+    expect(render.getDryLayout(render.constraints), render.size);
+    expect(tester.takeException(), isNull);
+  });
+
   for (final direction in TextDirection.values) {
     const mergedGrid = FlowTableGrid(
       rows: 2,

@@ -480,6 +480,7 @@ css.StyleSheet parseFlowCssStyleSheet(String source) {
           property == 'empty-cells' ||
           property == 'border-collapse' ||
           property == 'font-style' ||
+          property == 'height' ||
           property == 'list-style' ||
           property == 'list-style-type' ||
           counterBlocks.contains(depth) &&

@@ -2579,6 +2579,29 @@ class _InlineEpubImage extends StatelessWidget {
   );
 }
 
+List<double> _tableRowMinimumHeights(
+  FlowTable table,
+  FlowTableGrid? grid,
+  double fontSize,
+) {
+  if (!table.rowLayout.any((row) => row.minimumHeight != null)) return const [];
+  final result = List<double>.filled(grid?.rows ?? table.rows.length, 0);
+  for (final (index, row) in table.rowLayout.indexed) {
+    // 无效跨度采用正文矩阵时，空布局行不改变正文行的归属。
+    final target = grid == null ? row.sourceIndex : index;
+    if (target == null || target < 0 || target >= result.length) continue;
+    final height = row.minimumHeight?.resolve(
+      fontSize: fontSize,
+      rootFontSize: fontSize,
+      containingWidth: 0,
+    );
+    if (height != null && height.isFinite && height > result[target]) {
+      result[target] = height;
+    }
+  }
+  return result;
+}
+
 class _InlineEpubTable extends StatelessWidget {
   const _InlineEpubTable({
     required this.table,
@@ -2684,6 +2707,11 @@ class _InlineEpubTable extends StatelessWidget {
           foreground: _foregroundColor(preferences.appearance),
           columns: grid?.columns ?? columnCount,
           grid: grid,
+          rowMinimumHeights: _tableRowMinimumHeights(
+            table,
+            grid,
+            preferences.fontSize,
+          ),
           textDirection: direction,
           horizontalSpacing:
               table.spacing?.horizontal.resolve(
