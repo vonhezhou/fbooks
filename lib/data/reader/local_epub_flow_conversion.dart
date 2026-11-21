@@ -13,7 +13,7 @@ import 'package:fbooks/domain/publication/publication_asset.dart';
 class LocalEpubFlowConversion implements FlowPublicationConverter {
   LocalEpubFlowConversion(this.repository);
   final FlowConversionArtifactRepository repository;
-  static const converterVersion = 'fbooks-epub-2/epub_pro-5.6.0';
+  static const converterVersion = 'fbooks-epub-3/epub_pro-5.6.0';
   static const profileVersion = 1;
 
   @override

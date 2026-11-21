@@ -259,7 +259,7 @@ void main() {
   );
 
   test(
-    'archive traversal and encrypted packages are rejected before conversion',
+    'archive traversal and malformed encryption declarations are rejected',
     () async {
       for (final name in [
         '../outside',

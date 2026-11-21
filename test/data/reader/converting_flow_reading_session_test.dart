@@ -23,6 +23,8 @@ import 'package:fbooks/domain/reading/reading_progress.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../support/epub_conversion_fixture.dart';
+import '../../support/epub_obfuscated_font_fixture.dart';
+import '../../support/minimal_font_fixture.dart';
 import '../../support/media_overlay_fixture.dart';
 
 class _ObserveLegacy implements FlowReadingSessionFactory {
@@ -172,6 +174,62 @@ void main() {
       await session.close();
       await session.close();
       expect(() => session.loadChapter(0), throwsStateError);
+    }
+  });
+
+  test('obfuscated font reaches registration through real conversion and cold cache without changing old ranges', () async {
+    final plain = Uint8List(1500)..setAll(0, containerFont());
+    await source.writeAsBytes(obfuscatedFontFixture(font: plain));
+    final original = await source.readAsBytes();
+    final old = await legacy.open(publication);
+    final before = FlowTextIndex(
+      await (old as FlowSearchReadingSession).loadSearchChapter(0),
+    );
+    final range = before.range(0, 5);
+    await old.close();
+    records = FlowReadingCompatibilityRecords(
+      progress: ReadingProgress(
+        publicationId: publication.id,
+        locator: TextOffsetLocator(
+          chapterIndex: 0,
+          chapterId: before.chapterKey,
+          offset: 0,
+          textRange: range,
+        ),
+        updatedAt: DateTime.utc(2026, 11, 21),
+      ),
+    );
+    var registered = 0;
+    for (var attempt = 0; attempt < 2; attempt++) {
+      final service = attempt == 0
+          ? converter
+          : LocalEpubFlowConversion(
+              LocalFlowConversionArtifacts(
+                Directory('${directory.path}/cache'),
+                write: (_, _) async =>
+                    throw const FileSystemException('Cache hit must not write'),
+              ),
+            );
+      final session = await factory(
+        conversion: service,
+        registerFont: (font) async {
+          registered++;
+          expect(font.faces.single, plain);
+        },
+      ).open(publication);
+      expect(
+        (session as FlowCompatibilityReadingSession).compatibilityReason,
+        isNull,
+      );
+      await (session as FlowSearchReadingSession).loadSearchChapter(0);
+      expect(registered, attempt);
+      final chapter = await session.loadChapter(0);
+      expect(chapter.embeddedFonts.single.faces.single, plain);
+      expect(chapter.transitionalHtml, isNull);
+      expect(FlowTextIndex(chapter).validate(range), TextRangeStatus.resolved);
+      expect(registered, attempt + 1);
+      expect(await source.readAsBytes(), original);
+      await session.close();
     }
   });
 

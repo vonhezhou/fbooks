@@ -2,6 +2,8 @@ import 'dart:typed_data';
 
 import 'package:archive/archive.dart';
 import 'package:epub_pro/epub_pro.dart';
+import 'package:fbooks/data/fonts/font_validation.dart';
+import 'package:fbooks/data/reader/epub_font_obfuscation.dart';
 import 'package:fbooks/application/library/publication_format_inspector.dart';
 import 'package:fbooks/application/reader/flow_formula_codec.dart';
 import 'package:fbooks/data/reader/epub_reading_direction.dart';
@@ -33,7 +35,7 @@ class EpubFlowConversion {
   final Set<String> unavailableResources;
 }
 
-// A3 独立转换入口；正式会话切换前仍需完成产物生命周期与旧定位映射。
+// EPUB 输入清洗入口；正式会话通过独立工厂执行产物发布与旧定位预检。
 class EpubFlowConverter {
   static const maxArchiveBytes = 64 * 1024 * 1024;
   static const maxExpandedBytes = 128 * 1024 * 1024;
@@ -62,6 +64,17 @@ class EpubFlowConverter {
       final footnotes = <String, Set<String>>{};
       final layouts = <String, Set<FlowLayoutFeature>>{};
       final packageXml = readEpubPackageXml(book);
+      if (packageXml == null) {
+        throw const FormatException('Missing EPUB package');
+      }
+      final encryption = book.epubArchive.findFile('META-INF/encryption.xml');
+      final obfuscation = EpubFontObfuscation.parse(
+        encryptionXml: encryption == null
+            ? null
+            : decodeMarkupText(Uint8List.fromList(encryption.content)),
+        package: packageXml.document,
+        packagePath: packageXml.path,
+      );
       final legacyPrefixes = <String, Set<String>>{};
       List<EpubChapterRef> pendingLegacy;
       try {
@@ -125,10 +138,28 @@ class EpubFlowConverter {
         }
       }
       final resources = <String, EpubStyleResource>{};
-      for (final entry in {...content.images, ...content.fonts}.entries) {
+      final fontFiles = {
+        ...content.fonts,
+        // epub_pro 尚未将现代 font/ttf、font/otf 等 MIME 别名归入 fonts。
+        for (final entry in content.allFiles.entries)
+          if (EpubFontObfuscation.isSupportedFont(entry.value.contentMimeType))
+            entry.key: entry.value,
+      };
+      for (final entry in {...content.images, ...fontFiles}.entries) {
         try {
-          resources[normalizeEpubPath(entry.key)] = (
-            bytes: Uint8List.fromList(await entry.value.readContentAsBytes()),
+          final fullPath = normalizeEpubPath(
+            path.posix.join(
+              path.posix.dirname(packageXml.path),
+              entry.value.fileName ?? entry.key,
+            ),
+          );
+          final bytes = obfuscation.decode(
+            fullPath,
+            Uint8List.fromList(entry.value.getContentStream()),
+          );
+          if (obfuscation.contains(fullPath)) validateFont(bytes);
+          resources[normalizeEpubPath(entry.value.fileName ?? entry.key)] = (
+            bytes: bytes,
             mimeType: entry.value.contentMimeType ?? 'application/octet-stream',
           );
         } on Exception {
@@ -285,8 +316,9 @@ class EpubFlowConverter {
           header.generalPurposeBitFlag & 1 != 0) {
         throw const FormatException('Unsupported EPUB archive entry');
       }
-      if (name == 'META-INF/encryption.xml') {
-        throw const FormatException('Encrypted EPUB conversion is unavailable');
+      if (path.posix.normalize(name) == 'META-INF/encryption.xml' &&
+          name != 'META-INF/encryption.xml') {
+        throw const FormatException('Invalid EPUB encryption control path');
       }
     }
     // 先完成全包体积检查，再解压关键 XML，避免深层目录在第三方 DOM 构建前耗尽栈。
