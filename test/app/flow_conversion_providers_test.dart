@@ -6,6 +6,9 @@ import 'package:fbooks/application/reader/flow_reading_session.dart';
 import 'package:fbooks/application/reader/flow_text_index.dart';
 import 'package:fbooks/data/persistence/local_database.dart';
 import 'package:fbooks/data/reader/local_flow_conversion_artifacts.dart';
+
+import '../support/converted_flow_fixture.dart';
+
 import 'package:fbooks/data/reader/local_flow_reading_session.dart';
 import 'package:fbooks/domain/library/library_source.dart';
 import 'package:fbooks/domain/publication/publication.dart';
@@ -23,6 +26,51 @@ import '../support/epub_conversion_fixture.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+  test('lazy artifact Provider reclaims crashed leases and preserves fresh cache and library metadata', () async {
+    final directory = await Directory.systemTemp.createTemp(
+      'fbooks-cache-provider-',
+    );
+    addTearDown(() => directory.delete(recursive: true));
+    final artifact = await convertedFlowFixture();
+    final store = LocalFlowConversionArtifacts(directory);
+    await store.publish(artifact);
+    final abandoned = await Directory('${directory.path}/.lease-Abc123')
+        .create();
+    final database = LocalDatabase.forTesting(NativeDatabase.memory());
+    final container = ProviderContainer(
+      overrides: [
+        localDatabaseProvider.overrideWithValue(database),
+        flowConversionDirectoryProvider.overrideWith((ref) async => directory),
+      ],
+    );
+    addTearDown(() async {
+      container.dispose();
+      await database.close();
+    });
+    final publication = Publication(
+      id: 'book',
+      title: 'Keep metadata',
+      format: PublicationFormat.epub,
+      source: const LibrarySource(
+        id: 'local',
+        kind: LibrarySourceKind.local,
+        name: 'Local',
+      ),
+    );
+    await container.read(publicationRepositoryProvider).save(publication);
+    final repository = await container.read(
+      flowConversionArtifactsProvider.future,
+    );
+    expect(await abandoned.exists(), isFalse);
+    expect(await repository.load(artifact.key), isNotNull);
+    expect(
+      (await container.read(publicationRepositoryProvider).listPublications())
+          .single
+          .title,
+      'Keep metadata',
+    );
+  });
+
   test('formal Provider path preserves SQLite records and speech identity across reopen', () async {
     SharedPreferences.setMockInitialValues({});
     final directory = await Directory.systemTemp.createTemp(

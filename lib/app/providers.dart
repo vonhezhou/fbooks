@@ -21,6 +21,7 @@ import 'package:fbooks/application/audio/media_overlay_controller.dart';
 import 'package:fbooks/data/audio/shared_preferences_media_overlay_progress.dart';
 import 'package:fbooks/domain/audio/media_overlay.dart';
 import 'package:path_provider/path_provider.dart';
+import 'package:logging/logging.dart';
 import 'package:fbooks/domain/reading/flow_conversion_artifact.dart';
 import 'package:fbooks/data/reader/local_flow_conversion_artifacts.dart';
 import 'package:fbooks/data/reader/local_epub_flow_conversion.dart';
@@ -437,12 +438,39 @@ final managedAssetStoreProvider = Provider<ManagedAssetStore>(
   (ref) => AppSupportManagedAssetStore(),
 );
 
+final flowConversionDirectoryProvider = FutureProvider<Directory>((ref) async {
+  final directory = await getApplicationSupportDirectory();
+  return Directory.fromUri(directory.uri.resolve('fbooks/flow-conversions/'));
+});
+
 final flowConversionArtifactsProvider =
     FutureProvider<FlowConversionArtifactRepository>((ref) async {
-      final directory = await getApplicationSupportDirectory();
-      return LocalFlowConversionArtifacts(
-        Directory.fromUri(directory.uri.resolve('fbooks/flow-conversions/')),
+      final store = LocalFlowConversionArtifacts(
+        await ref.watch(flowConversionDirectoryProvider.future),
       );
+      try {
+        final books = await ref
+            .read(publicationRepositoryProvider)
+            .listPublications();
+        await store.prune(
+          publicationIds: books.map((book) => book.id).toSet(),
+          assetIds: {
+            for (final book in books)
+              book.id: book.assets.map((asset) => asset.id).toSet(),
+          },
+          converterVersion: LocalEpubFlowConversion.converterVersion,
+          profileVersion: LocalEpubFlowConversion.profileVersion,
+        );
+      } on FileSystemException catch (error) {
+        Logger('reader.conversion').warning(
+          'Cache maintenance failed: ${error.osError?.errorCode}',
+        );
+      } on FormatException {
+        Logger('reader.conversion').warning(
+          'Cache maintenance skipped invalid entries',
+        );
+      }
+      return store;
     });
 
 final flowPublicationConverterProvider = FutureProvider<FlowPublicationConverter>(

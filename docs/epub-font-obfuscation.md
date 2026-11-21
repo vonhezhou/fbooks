@@ -56,7 +56,8 @@
   输入 SHA-256 分别为 `d99ea3b847d713a84cfd9cba9cccafb550fcd6af1ca6767b2dade182457deebc`
   和 `f941572da9c8c816549f68163fbcb632d6f9857af42aa0a618b86e8c9c3895be`。
 - 本阶段尚未进行 Android／iOS 原生字体混淆专项，也不将最小字体容器单测替身
-  当作可渲染字体的证明。更多真实书籍、大书性能、实际播放及旧缓存回收仍待收尾。
+  当作可渲染字体的证明。更多真实书籍、大书移动性能与实际播放仍待收尾；旧缓存已接入
+  [自动回收](flow-conversion-artifacts.md#自动回收与并发保护)。
 
 测试：[字体混淆规则](../test/data/reader/epub_font_obfuscation_test.dart)、
 [正式会话与缓存](../test/data/reader/converting_flow_reading_session_test.dart)。

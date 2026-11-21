@@ -82,7 +82,8 @@ Mansou 离线章节包装保留语义块、字体、页序、版式提示和兼�
   Maven 产物，核对官方源返回 200 后，仅为该次构建覆盖存储源。未升级依赖、
   跳过 native hook 或修改产品平台工程；隔离验收应用在保存证据后移除。
 - 当前设备清单只有 macOS 和 Android 模拟器；移动真机、iOS 原生、新路径实际
-  TTS／配音播放与大书性能仍未验证。旧快照／崩溃暂存自动回收仍待补。
+  TTS／配音播放与大书性能仍未验证。旧快照／崩溃暂存已接入[带租约与宽限期的自动回收](flow-conversion-artifacts.md#自动回收与并发保护)，
+  移动文件锁专项仍待验。
 
 入口：[接线测试](../test/app/flow_conversion_providers_test.dart)、
 [会话测试](../test/data/reader/converting_flow_reading_session_test.dart)、

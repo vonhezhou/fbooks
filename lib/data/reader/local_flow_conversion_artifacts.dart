@@ -5,6 +5,7 @@ import 'dart:typed_data';
 import 'package:crypto/crypto.dart';
 import 'package:fbooks/application/reader/flow_text_index.dart';
 import 'package:fbooks/data/reader/flow_document_codec.dart';
+import 'package:fbooks/data/reader/flow_conversion_cache_guard.dart';
 import 'package:fbooks/domain/reading/converted_flow_book.dart';
 import 'package:fbooks/domain/reading/flow_conversion_artifact.dart';
 import 'package:fbooks/domain/reading/flow_link.dart';
@@ -26,6 +27,11 @@ class LocalFlowConversionArtifacts implements FlowConversionArtifactRepository {
 
   @override
   Future<FlowConversionArtifact?> load(FlowConversionKey key) async {
+    if (!await _isDirectory(root)) return null;
+    return FlowConversionCacheGuard(root).use(() => _load(key));
+  }
+
+  Future<FlowConversionArtifact?> _load(FlowConversionKey key) async {
     try {
       _validateKey(key);
       final directory = _directory(key);
@@ -134,6 +140,20 @@ class LocalFlowConversionArtifacts implements FlowConversionArtifactRepository {
     FlowConversionArtifact artifact, {
     bool Function()? isCancelled,
   }) async {
+    final type = await FileSystemEntity.type(root.path, followLinks: false);
+    if (type != FileSystemEntityType.notFound &&
+        type != FileSystemEntityType.directory) {
+      throw const FormatException('Invalid conversion directory');
+    }
+    await root.create(recursive: true);
+    await FlowConversionCacheGuard(root)
+        .use(() => _publish(artifact, isCancelled: isCancelled));
+  }
+
+  Future<void> _publish(
+    FlowConversionArtifact artifact, {
+    bool Function()? isCancelled,
+  }) async {
     void checkCancelled() {
       if (isCancelled?.call() == true) throw const FlowConversionCancelled();
     }
@@ -186,6 +206,177 @@ class LocalFlowConversionArtifacts implements FlowConversionArtifactRepository {
           await promoted.delete(recursive: true);
         }
       }
+    }
+  }
+
+  // 清理只操作本仓储生成的名字，不把 manifest 内的路径当作删除目标。
+  Future<bool> prune({
+    required Set<String> publicationIds,
+    Map<String, Set<String>>? assetIds,
+    required String converterVersion,
+    required int profileVersion,
+    DateTime? now,
+    Duration grace = const Duration(days: 7),
+  }) async {
+    if (grace.isNegative || grace == Duration.zero) {
+      throw ArgumentError.value(grace, 'grace', 'Must be positive');
+    }
+    if (!await _isDirectory(root)) return false;
+    final cutoff = (now ?? DateTime.now()).subtract(grace);
+    return FlowConversionCacheGuard(root).maintain(() async {
+      final states =
+          <
+            ({
+              Directory directory,
+              String? head,
+              Map<String, dynamic>? key,
+              DateTime? modified,
+            })
+          >[];
+      await for (final entity in root.list(followLinks: false)) {
+        if (entity is! Directory ||
+            !RegExp(r'^[a-f0-9]{64}$').hasMatch(path.basename(entity.path))) {
+          continue;
+        }
+        final headBytes = await _maintenanceRead(
+          File(path.join(entity.path, 'head')),
+          128,
+        );
+        String? head;
+        if (headBytes != null) {
+          try {
+            final value = utf8.decode(headBytes);
+            if (_snapshotName.hasMatch(value)) head = value;
+          } on FormatException {
+            // 损坏指针没有可保留的当前快照；仅回收已过宽限期的受控目录。
+          }
+        }
+        Map<String, dynamic>? identity;
+        if (head != null &&
+            await _isDirectory(Directory(path.join(entity.path, head)))) {
+          final metadata = await _maintenanceRead(
+            File(path.join(entity.path, head, 'manifest.json')),
+            maxManifestBytes,
+          );
+          if (metadata != null) {
+            try {
+              final source = utf8.decode(metadata);
+              FlowDocumentCodec.validateJsonNesting(source);
+              final value = jsonDecode(source) as Map<String, dynamic>;
+              final key = value['key'] as Map<String, dynamic>;
+              _keys(key, {
+                'publicationId',
+                'assetId',
+                'sourceDigest',
+                'converterVersion',
+                'profileVersion',
+                'documentVersion',
+              });
+              // 先核对整个键与所属目录；损坏或冒名元数据不决定整份产物的去留。
+              if (sha256.convert(utf8.encode(jsonEncode(key))).toString() ==
+                  path.basename(entity.path)) {
+                identity = key;
+              }
+            } on FormatException {
+              // 无法确认身份时保留 head，仅清理旁支。
+            } on TypeError {
+              // 无法确认身份时保留 head，仅清理旁支。
+            }
+          }
+        }
+        states.add((
+          directory: entity,
+          head: head,
+          key: identity,
+          modified: head == null
+              ? null
+              : (await File(path.join(entity.path, 'head')).stat()).modified,
+        ));
+      }
+      final latest =
+          <(Object?, Object?), ({String directory, DateTime modified})>{};
+      for (final state in states) {
+        final key = state.key;
+        if (key == null ||
+            key['converterVersion'] != converterVersion ||
+            key['profileVersion'] != profileVersion ||
+            key['documentVersion'] != FlowDocumentCodec.version) {
+          continue;
+        }
+        final group = (key['publicationId'], key['assetId']);
+        final prior = latest[group];
+        if (prior == null || state.modified!.isAfter(prior.modified)) {
+          latest[group] = (
+            directory: state.directory.path,
+            modified: state.modified!,
+          );
+        }
+      }
+      for (final state in states) {
+        final entity = state.directory;
+        final head = state.head;
+        final key = state.key;
+        final retired =
+            key != null &&
+            (!publicationIds.contains(key['publicationId']) ||
+                (assetIds != null &&
+                    !(assetIds[key['publicationId']]?.contains(
+                          key['assetId'],
+                        ) ??
+                        false)) ||
+                key['converterVersion'] != converterVersion ||
+                key['profileVersion'] != profileVersion ||
+                key['documentVersion'] != FlowDocumentCodec.version ||
+                latest[(key['publicationId'], key['assetId'])]?.directory !=
+                    entity.path);
+        final children = await entity.list(followLinks: false).toList();
+        bool owned(FileSystemEntity child) {
+          final name = path.basename(child.path);
+          return child is Directory &&
+                  (_snapshotName.hasMatch(name) ||
+                      RegExp(r'^\.stage-[A-Za-z0-9]{6,64}$').hasMatch(name)) ||
+              child is File &&
+                  (name == 'head' ||
+                      RegExp(r'^\.head-[A-Za-z0-9]{6,64}$').hasMatch(name));
+        }
+
+        final allOwned = children.every(owned);
+        final allOld =
+            retired &&
+            allOwned &&
+            (await Future.wait(
+              children.map(
+                (child) async => (await child.stat()).modified.isBefore(cutoff),
+              ),
+            )).every((old) => old);
+        if (allOld && (await entity.stat()).modified.isBefore(cutoff)) {
+          await entity.delete(recursive: true);
+          continue;
+        }
+        for (final child in children) {
+          if (!owned(child) ||
+              path.basename(child.path) == 'head' ||
+              path.basename(child.path) == head ||
+              !(await child.stat()).modified.isBefore(cutoff)) {
+            continue;
+          }
+          await child.delete(recursive: child is Directory);
+        }
+        if (head == null && (await entity.list().isEmpty)) {
+          await entity.delete();
+        }
+      }
+    });
+  }
+
+  Future<Uint8List?> _maintenanceRead(File file, int maxBytes) async {
+    try {
+      return await _read(file, maxBytes);
+    } on FormatException {
+      return null;
+    } on FileSystemException catch (error) {
+      if (error.osError?.errorCode == 2) return null;
+      rethrow;
     }
   }
 
