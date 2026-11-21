@@ -4,6 +4,10 @@ Fbooks is a local-first reader for comics and ebooks. A local library and an
 OPDS catalog are both library sources; neither is treated as a special case by
 the reader.
 
+2026-11-21 [五本公开 EPUB 回归](epub-corpus-validation.md)通过真实转换、缓存命中、
+正式打开与重开；修复分隔线编码与合法 nav token 列表，原件与属性保持不变。
+《白鲸》144 章、约 100 万规范字符通过桌面测试；移动大书性能仍待独立验收。
+
 ## Dependency direction
 
 ```text

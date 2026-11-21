@@ -2,6 +2,7 @@ import 'dart:typed_data';
 
 import 'package:archive/archive.dart';
 import 'package:epub_pro/epub_pro.dart';
+import 'package:fbooks/data/reader/epub_book_opener.dart';
 import 'package:fbooks/data/fonts/font_validation.dart';
 import 'package:fbooks/data/reader/epub_font_obfuscation.dart';
 import 'package:fbooks/application/library/publication_format_inspector.dart';
@@ -46,7 +47,7 @@ class EpubFlowConverter {
 
   Future<EpubFlowConversion> convert(Uint8List bytes) async {
     _validateArchive(bytes);
-    final book = await EpubReader.openBook(bytes);
+    final book = await openEpubBook(bytes);
     try {
       final content = book.content;
       final package = book.schema?.package;

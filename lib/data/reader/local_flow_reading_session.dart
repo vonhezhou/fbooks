@@ -22,6 +22,7 @@ import 'package:fbooks/application/reader/flow_text_index.dart';
 import 'package:fbooks/domain/reading/flow_link.dart';
 import 'package:fbooks/domain/reading/reading_locator.dart';
 import 'package:epub_pro/epub_pro.dart';
+import 'package:fbooks/data/reader/epub_book_opener.dart';
 import 'package:fbooks/domain/reading/flow_reading_direction.dart';
 import 'package:fbooks/data/reader/epub_reading_direction.dart';
 import 'package:fbooks/data/reader/epub_layout_features.dart';
@@ -432,7 +433,7 @@ Future<void> _runEpubWorker(SendPort controlPort) async {
           openedFilePath = filePath;
           final bytes = await File(filePath).readAsBytes();
           packageRevision = sha256.convert(bytes).toString();
-          book = await EpubReader.openBook(bytes);
+          book = await openEpubBook(bytes);
           chapters = _flattenChapters(book.getChapters()).toList();
           if (chapters.isEmpty) {
             throw FormatException(

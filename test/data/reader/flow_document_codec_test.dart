@@ -38,6 +38,32 @@ Future<FlowDocument> converted() async {
 }
 
 void main() {
+  test('real converted horizontal dividers survive encoding without losing surrounding text', () async {
+    final converted = await EpubFlowConverter().convert(
+      epubConversionFixture(
+        first: '<html><body><p>Before</p><hr/><p>After</p></body></html>',
+      ),
+    );
+    final snapshot = await converted.book.snapshot('book');
+    final codec = FlowDocumentCodec();
+    final encoded = codec.encode(snapshot.document);
+    final restored = codec.decode(encoded);
+    Iterable<FlowBlock> descendants(List<FlowBlock> blocks) sync* {
+      for (final block in blocks) {
+        yield block;
+        yield* descendants(block.children);
+      }
+    }
+
+    final chapter = restored.chapters.first;
+    expect(
+      descendants(chapter.blocks)
+          .where((block) => block.kind == FlowBlockKind.divider),
+      hasLength(1),
+    );
+    expect(FlowTextIndex(chapter).text, 'BeforeAfter');
+    expect(codec.encode(restored), encoded);
+  });
   test('converted EPUB survives disk encoding with layout resources and stable passages', () async {
     final original = await converted();
     final codec = FlowDocumentCodec();

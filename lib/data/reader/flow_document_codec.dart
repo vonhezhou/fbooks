@@ -410,7 +410,7 @@ class _DocumentWriter {
     },
     FlowBlock value when value.kind == FlowBlockKind.divider => {
       't': 'FlowBlock.divider',
-      'v': {},
+      'v': <String, Object?>{},
     },
     FlowBlock value when value.kind == FlowBlockKind.formula => {
       't': 'FlowBlock.formula',
@@ -453,7 +453,9 @@ class _DocumentWriter {
       't': 'FlowTextDecorationLine',
       'v': value.name,
     },
-    _ => throw const FormatException('Unsupported internal document value'),
+    _ => throw FormatException(
+      'Unsupported internal document value: ${value.runtimeType}',
+    ),
   };
 }
 

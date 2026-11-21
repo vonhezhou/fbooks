@@ -2,6 +2,7 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:epub_pro/epub_pro.dart';
+import 'package:fbooks/data/reader/epub_book_opener.dart';
 import 'package:fbooks/application/library/publication_format_inspector.dart';
 import 'package:fbooks/domain/publication/publication.dart';
 import 'package:fbooks/data/reader/local_svg_image.dart';
@@ -31,7 +32,7 @@ class EpubPublicationInspector implements PublicationFormatInspector {
 
     EpubBookRef? book;
     try {
-      book = await EpubReader.openBook(await file.readAsBytes());
+      book = await openEpubBook(await file.readAsBytes());
       return PublicationInspection(
         metadata: _metadataFor(book),
         cover: await _coverFor(book),
