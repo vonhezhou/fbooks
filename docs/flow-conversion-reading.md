@@ -81,9 +81,14 @@ Mansou 离线章节包装保留语义块、字体、页序、版式提示和兼�
   两份已有缓存 SHA-256 一致后复用。随后发现当前配置的镜像缺少 Flutter 引擎
   Maven 产物，核对官方源返回 200 后，仅为该次构建覆盖存储源。未升级依赖、
   跳过 native hook 或修改产品平台工程；隔离验收应用在保存证据后移除。
-- 当前设备清单只有 macOS 和 Android 模拟器；移动真机、iOS 原生、新路径实际
-  TTS／配音播放与大书性能仍未验证。旧快照／崩溃暂存已接入[带租约与宽限期的自动回收](flow-conversion-artifacts.md#自动回收与并发保护)，
-  移动文件锁专项仍待验。
+- 2026-11-22 [无需真机的原生专项](epub-offline-native-validation.md)补齐 macOS
+  TTS／配音真实后端的播放、取消、失败恢复及新进程暂停恢复；Android 16 模拟器
+  补齐《白鲸》144 章转换、最长章布局／滚动、缓存重开、旧书签及独立进程文件锁。
+  原件摘要不变，正式路径无兼容回退。静态分析和完整基线通过，证据按平台独立记录。
+- 当前仍未覆盖移动真机、iOS 新转换路径、移动真实播放、系统媒体按钮及 Release／
+  真机大书性能。模拟器 Debug 单轮内存和帧等待不作为发布阈值。旧快照／崩溃暂存
+  已接入[带租约与宽限期的自动回收](flow-conversion-artifacts.md#自动回收与并发保护)，
+  真机文件系统专项仍待验。
 
 入口：[接线测试](../test/app/flow_conversion_providers_test.dart)、
 [会话测试](../test/data/reader/converting_flow_reading_session_test.dart)、

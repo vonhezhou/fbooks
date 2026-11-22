@@ -10,6 +10,8 @@ the reader.
 
 转换缓存已加入[按版本／资产回收及进程租约](flow-conversion-artifacts.md#自动回收与并发保护)：
 默认 7 天宽限期，首次需要仓储时维护，原件和阅读记录不参与回收。
+2026-11-22 [离线原生专项](epub-offline-native-validation.md)通过 macOS TTS／配音
+后端和恢复契约，以及 Android 模拟器单书、最长章布局与跨进程文件锁。
 
 ## Dependency direction
 

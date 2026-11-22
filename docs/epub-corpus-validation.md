@@ -73,6 +73,7 @@ FBOOKS_EPUB_CORPUS=/absolute/path/to/samples \
 
 以上是 macOS Flutter 测试单轮观测，首次准备包含转换和发布，正式打开复用缓存。
 进程累计峰值 RSS 约 456～500 MB，包含 Flutter 测试运行时和之前样本，不能归因于
-单书，也不能作为移动端独立峰值、稳定性能基准或发布阈值。此轮未验证每页绘制、
-实际音频播放、真机内存及冷启动；仍需按设备和播放清单验收。正文加密、Adobe／
+单书，也不能作为移动端独立峰值、稳定性能基准或发布阈值。本轮未验证每页绘制、
+实际音频播放、真机内存及冷启动；随后[原生专项](epub-offline-native-validation.md)
+补齐 macOS 播放与 Android 模拟器单书、最长章布局及缓存重开，真机仍待验。正文加密、Adobe／
 未知算法的兼容边界保持不变，旧缓存／崩溃暂存随后已接入[自动回收](flow-conversion-artifacts.md#自动回收与并发保护)。

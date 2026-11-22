@@ -1,0 +1,186 @@
+{
+  "date": "2026-11-22",
+  "kind": "isolated_native_acceptance",
+  "playback": {
+    "warm": {
+      "cold": false,
+      "platform": "macos",
+      "checks": [
+        {
+          "name": "semantic-session-and-cues",
+          "value": null
+        },
+        {
+          "name": "tts-paused",
+          "value": null
+        },
+        {
+          "name": "tts-completed",
+          "value": {
+            "completed": 2
+          }
+        },
+        {
+          "name": "overlay-clock-and-pause",
+          "value": 447
+        },
+        {
+          "name": "overlay-completed",
+          "value": null
+        },
+        {
+          "name": "corrupt-audio-rejected",
+          "value": "PlayerException"
+        },
+        {
+          "name": "missing-voice-rejected",
+          "value": null
+        },
+        {
+          "name": "COMPLETE",
+          "value": {
+            "speechVoice": "com.apple.speech.synthesis.voice.Albert",
+            "sourceDigest": "394b4c3e335738e9e48b8387dfe9301176bcc8cd60f4ddb953ab58baeb5903ef"
+          }
+        }
+      ]
+    },
+    "cold": {
+      "cold": true,
+      "platform": "macos",
+      "checks": [
+        {
+          "name": "semantic-session-and-cues",
+          "value": null
+        },
+        {
+          "name": "cold-state-restored",
+          "value": null
+        },
+        {
+          "name": "tts-paused",
+          "value": null
+        },
+        {
+          "name": "tts-completed",
+          "value": {
+            "completed": 2
+          }
+        },
+        {
+          "name": "overlay-clock-and-pause",
+          "value": 4575
+        },
+        {
+          "name": "overlay-completed",
+          "value": null
+        },
+        {
+          "name": "corrupt-audio-rejected",
+          "value": "PlayerException"
+        },
+        {
+          "name": "missing-voice-rejected",
+          "value": null
+        },
+        {
+          "name": "COMPLETE",
+          "value": {
+            "speechVoice": "com.apple.speech.synthesis.voice.Albert",
+            "sourceDigest": "394b4c3e335738e9e48b8387dfe9301176bcc8cd60f4ddb953ab58baeb5903ef"
+          }
+        }
+      ]
+    }
+  },
+  "androidEmulator": {
+    "avd": "Codex_Font_Visual_API_36",
+    "api": 36,
+    "abi": "arm64-v8a",
+    "build": "debug",
+    "first": {
+      "firstAcceptanceRun": true,
+      "platform": "android",
+      "debugBuild": true,
+      "baselineRss": 497573888,
+      "baselinePeakRss": 508735488,
+      "hadPublishedArtifactAtEntry": false,
+      "prepareMs": 8913,
+      "preparedRss": 678322176,
+      "preparedPeakRss": 692961280,
+      "chapters": 144,
+      "canonicalCharacters": 998537,
+      "largestChapter": 59,
+      "largestChapterCharacters": 36915,
+      "formalOpenMs": 1117,
+      "sameIsolateLeaseAndRecovery": true,
+      "externalProcessLeaseAndRelease": true,
+      "readerReadyMs": 1827,
+      "scrollFrameMedianUs": 16796,
+      "scrollFrameMaxUs": 39297,
+      "renderedRss": 668876800,
+      "processPeakRss": 784797696,
+      "sourceDigest": "81bc079841a38e91a02a7776d04786a2fc311cfd300064e9fc533ce7c54cf7b4",
+      "frameworkErrors": [],
+      "passed": true
+    },
+    "reopen": {
+      "firstAcceptanceRun": false,
+      "platform": "android",
+      "debugBuild": true,
+      "baselineRss": 500457472,
+      "baselinePeakRss": 509255680,
+      "hadPublishedArtifactAtEntry": true,
+      "prepareMs": 844,
+      "preparedRss": 659456000,
+      "preparedPeakRss": 706248704,
+      "chapters": 144,
+      "canonicalCharacters": 998537,
+      "largestChapter": 59,
+      "largestChapterCharacters": 36915,
+      "formalOpenMs": 1094,
+      "sameIsolateLeaseAndRecovery": true,
+      "externalProcessLeaseAndRelease": true,
+      "readerReadyMs": 1677,
+      "scrollFrameMedianUs": 16297,
+      "scrollFrameMaxUs": 47033,
+      "renderedRss": 665513984,
+      "processPeakRss": 729706496,
+      "sourceDigest": "81bc079841a38e91a02a7776d04786a2fc311cfd300064e9fc533ce7c54cf7b4",
+      "frameworkErrors": [],
+      "passed": true
+    },
+    "guardedReopen": {
+      "firstAcceptanceRun": false,
+      "platform": "android",
+      "debugBuild": true,
+      "baselineRss": 472678400,
+      "baselinePeakRss": 476647424,
+      "hadPublishedArtifactAtEntry": true,
+      "prepareMs": 811,
+      "preparedRss": 627908608,
+      "preparedPeakRss": 673120256,
+      "chapters": 144,
+      "canonicalCharacters": 998537,
+      "largestChapter": 59,
+      "largestChapterCharacters": 36915,
+      "formalOpenMs": 1172,
+      "sameIsolateLeaseAndRecovery": true,
+      "externalProcessLeaseAndRelease": true,
+      "readerReadyMs": 1849,
+      "scrollFrameMedianUs": 16772,
+      "scrollFrameMaxUs": 47054,
+      "renderedRss": 626626560,
+      "processPeakRss": 695406592,
+      "sourceDigest": "81bc079841a38e91a02a7776d04786a2fc311cfd300064e9fc533ce7c54cf7b4",
+      "frameworkErrors": [],
+      "passed": true
+    }
+  },
+  "limits": [
+    "No physical device acceptance",
+    "No human audibility or system media button verification",
+    "Single debug emulator observation, no release performance threshold",
+    "Scroll frame values include scheduling latency and are not raster GPU timings"
+  ]
+}
