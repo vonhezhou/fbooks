@@ -4,14 +4,28 @@ Fbooks is a local-first reader for comics and ebooks. A local library and an
 OPDS catalog are both library sources; neither is treated as a special case by
 the reader.
 
-2026-11-21 [五本公开 EPUB 回归](epub-corpus-validation.md)通过真实转换、缓存命中、
-正式打开与重开；修复分隔线编码与合法 nav token 列表，原件与属性保持不变。
-《白鲸》144 章、约 100 万规范字符通过桌面测试；移动大书性能仍待独立验收。
+2026-11-23，受控 EPUB 正式路径已通过[五本公开来源的移动补验](epub-mobile-corpus-validation.md)：
+两端首转／缓存新进程恢复、最长章语义布局、旧书签及原生字体通过，原始／混淆
+OTF 字节与量度一致。通过预检才使用新路径，兼容回退和原件保留。
 
-转换缓存已加入[按版本／资产回收及进程租约](flow-conversion-artifacts.md#自动回收与并发保护)：
-默认 7 天宽限期，首次需要仓储时维护，原件和阅读记录不参与回收。
-2026-11-22 [离线原生专项](epub-offline-native-validation.md)通过 macOS TTS／配音
-后端和恢复契约，以及 Android 模拟器单书、最长章布局与跨进程文件锁。
+[转换缓存回收](flow-conversion-artifacts.md#自动回收与并发保护)采用默认 7 天宽限期、
+短门锁和进程租约，原件与阅读记录不参与回收；维护争用立即跳过，未知标记保守
+保留。Android 模拟器／真机独立 ART 与 Dart 锁契约通过，iOS 模拟器外部持锁方
+为 Mac 主机。iOS 转换缓存仍在主 App 私有目录，实际真机双进程未演练，未来
+共享缓存再补契约，不为测试搬迁缓存。仓储 I/O 集中在装配 isolate。句柄关闭后
+标记删除失败的计数残留也已修复：错误上抛、其他租约保持保护、权限恢复后可
+维护，43 项定向、静态检查和全量 4220 项通过。
+
+[系统媒体](epub-mobile-media-validation.md)覆盖真实 TTS／配音后端、暂停恢复、
+后台／锁屏时钟与事件。iOS 配音卡片人工暂停、播放、暂停前后段通过；HID、
+自然进段和探针退出后的卡片消失分别记录，未据历史假设修改产品标题策略。
+[触摸与批注](epub-mobile-touch-validation.md)覆盖真机原生滑动／高亮与精确恢复；
+共享笔记输入、取消保存和长按拖选／多词高亮恢复在两端模拟器通过，不默认占用
+真机，也不推广为端点手柄、所有输入法或所有格式均已验收。
+
+[Release 观测](epub-mobile-release-validation.md)已记录两端各一次首转与五次缓存
+新进程，缓存读取中位数为 iOS 770 ms、Android 853 ms，受 USB 中断影响的样本
+单独保留。尚无发布性能上限，不将观测数据称为性能达标或稳定冷转换基准。
 
 ## Dependency direction
 

@@ -1,0 +1,637 @@
+{
+  "date": "2026-11-23",
+  "scope": "Simulator-only native Add note menu, keyboard entry, Cancel with no persistence, Save blue note, and exact new-process restoration",
+  "probeSha256": "e3ddbd2d0b5e2bb57a0c3b8bec444e0cb79988d4eb919d24d1f97d366d284ee6",
+  "platforms": {
+    "ios": {
+      "environment": "iOS 26.5 simulator",
+      "first": {
+        "firstAcceptanceRun": true,
+        "sample": "moby",
+        "nativeTouch": true,
+        "nativeAnnotation": true,
+        "nativeNote": true,
+        "releaseBenchmark": false,
+        "benchmarkRun": "",
+        "platform": "ios",
+        "debugBuild": true,
+        "buildMode": "debug",
+        "pid": 99358,
+        "baselineRss": 826687488,
+        "baselinePeakRss": 838287360,
+        "hadPublishedArtifactAtEntry": false,
+        "prepareMs": 8329,
+        "preparedRss": 1021853696,
+        "preparedPeakRss": 1035190272,
+        "chapters": 144,
+        "canonicalCharacters": 998537,
+        "largestChapter": 59,
+        "largestChapterCharacters": 36915,
+        "formalOpenMs": 1016,
+        "nativeFontProbes": [
+          {
+            "family": "FbooksEpub_2111024911cc32352a8394bc6923cb4ff6c048a771aa8e9c33231974397503ca",
+            "facesSha256": [
+              "3c9cd5358b485003d095a88385c467c9c50594d9c35625f07f9a5070b1c4fe74",
+              "4a9dd7487249ac6435796e21c7cf1f9c43c4971bd362077e76bcf85588c3fb9c",
+              "afb8f1a9bef8a50721e6925d80ac8929b67b1fa9a8a07550c64c6fbf815de601",
+              "ce3972c87801f5b159661d1eb298f43fdc918b943ef8a971aaeb87deae755c89"
+            ],
+            "width": 212.23802185058594,
+            "fallbackWidth": 250.62890625
+          }
+        ],
+        "sameIsolateLeaseAndRecovery": true,
+        "readerReadyMs": 1753,
+        "rendererInitialLocator": {
+          "index": 59,
+          "offset": 0,
+          "paragraph": null,
+          "character": null,
+          "chapter": "epub:chapter_054.xhtml#",
+          "version": 1,
+          "key": "epub:chapter_054.xhtml#",
+          "revision": "36915-fff0784-6e2e3dd4",
+          "start": 0,
+          "end": 5
+        },
+        "nativeProgressSamples": [
+          {
+            "elapsedMs": 0,
+            "pixels": 1761.756180857033,
+            "locator": {
+              "index": 59,
+              "offset": 0,
+              "paragraph": null,
+              "character": null,
+              "chapter": "epub:chapter_054.xhtml#",
+              "version": 1,
+              "key": "epub:chapter_054.xhtml#",
+              "revision": "36915-fff0784-6e2e3dd4",
+              "start": 0,
+              "end": 5
+            }
+          },
+          {
+            "elapsedMs": 414,
+            "pixels": 1761.756180857033,
+            "locator": {
+              "index": 59,
+              "offset": 1762,
+              "paragraph": 5,
+              "character": 287,
+              "chapter": "epub:chapter_054.xhtml#",
+              "version": 1,
+              "key": "epub:chapter_054.xhtml#",
+              "revision": "36915-fff0784-6e2e3dd4",
+              "start": 1845,
+              "end": 1845
+            }
+          }
+        ],
+        "savedTouchLocator": {
+          "index": 59,
+          "offset": 1764,
+          "paragraph": 5,
+          "character": 287,
+          "chapter": "epub:chapter_054.xhtml#",
+          "version": 1,
+          "key": "epub:chapter_054.xhtml#",
+          "revision": "36915-fff0784-6e2e3dd4",
+          "start": 1845,
+          "end": 1845
+        },
+        "nativeScrollDelta": 1596.3561812385028,
+        "nativeNoteCancellation": true,
+        "preHighlightProgress": {
+          "index": 59,
+          "offset": 1762,
+          "paragraph": 5,
+          "character": 287,
+          "chapter": "epub:chapter_054.xhtml#",
+          "version": 1,
+          "key": "epub:chapter_054.xhtml#",
+          "revision": "36915-fff0784-6e2e3dd4",
+          "start": 1845,
+          "end": 1845
+        },
+        "nativeHighlight": {
+          "id": "0c152e44-1d5e-4e7e-b7c7-598a93187e18",
+          "locator": {
+            "index": 59,
+            "offset": 0,
+            "paragraph": null,
+            "character": null,
+            "chapter": "epub:chapter_054.xhtml#",
+            "version": 1,
+            "key": "epub:chapter_054.xhtml#",
+            "revision": "36915-fff0784-6e2e3dd4",
+            "start": 2259,
+            "end": 2263
+          },
+          "quoteSha256": "ea0890697a77af0a2e054cccec587c8a42feb5cf38e778c6c6e2a96bfb945c0b",
+          "color": "blue",
+          "note": "Native EPUB note 20261123",
+          "createdAt": "2026-11-23T14:28:30.000",
+          "updatedAt": "2026-11-23T14:28:32.000"
+        },
+        "renderedRss": 1066057728,
+        "processPeakRss": 1139671040,
+        "sourceDigest": "81bc079841a38e91a02a7776d04786a2fc311cfd300064e9fc533ce7c54cf7b4",
+        "frameworkErrors": [],
+        "conversionWarnings": [],
+        "passed": true
+      },
+      "reopen": {
+        "firstAcceptanceRun": false,
+        "sample": "moby",
+        "nativeTouch": true,
+        "nativeAnnotation": true,
+        "nativeNote": true,
+        "releaseBenchmark": false,
+        "benchmarkRun": "",
+        "platform": "ios",
+        "debugBuild": true,
+        "buildMode": "debug",
+        "pid": 1503,
+        "baselineRss": 808271872,
+        "baselinePeakRss": 826753024,
+        "hadPublishedArtifactAtEntry": true,
+        "prepareMs": 622,
+        "preparedRss": 984678400,
+        "preparedPeakRss": 1025851392,
+        "chapters": 144,
+        "canonicalCharacters": 998537,
+        "largestChapter": 59,
+        "largestChapterCharacters": 36915,
+        "formalOpenMs": 1122,
+        "nativeFontProbes": [
+          {
+            "family": "FbooksEpub_2111024911cc32352a8394bc6923cb4ff6c048a771aa8e9c33231974397503ca",
+            "facesSha256": [
+              "3c9cd5358b485003d095a88385c467c9c50594d9c35625f07f9a5070b1c4fe74",
+              "4a9dd7487249ac6435796e21c7cf1f9c43c4971bd362077e76bcf85588c3fb9c",
+              "afb8f1a9bef8a50721e6925d80ac8929b67b1fa9a8a07550c64c6fbf815de601",
+              "ce3972c87801f5b159661d1eb298f43fdc918b943ef8a971aaeb87deae755c89"
+            ],
+            "width": 212.23802185058594,
+            "fallbackWidth": 250.62890625
+          }
+        ],
+        "persistedTouchLocatorAtEntry": {
+          "index": 59,
+          "offset": 1764,
+          "paragraph": 5,
+          "character": 287,
+          "chapter": "epub:chapter_054.xhtml#",
+          "version": 1,
+          "key": "epub:chapter_054.xhtml#",
+          "revision": "36915-fff0784-6e2e3dd4",
+          "start": 1845,
+          "end": 1845
+        },
+        "sameIsolateLeaseAndRecovery": true,
+        "readerReadyMs": 1348,
+        "rendererInitialLocator": {
+          "index": 59,
+          "offset": 1764,
+          "paragraph": 5,
+          "character": 287,
+          "chapter": "epub:chapter_054.xhtml#",
+          "version": 1,
+          "key": "epub:chapter_054.xhtml#",
+          "revision": "36915-fff0784-6e2e3dd4",
+          "start": 1845,
+          "end": 1845
+        },
+        "restoredScrollPixels": 1764.3999938964844,
+        "nativeTouchProgressRestored": true,
+        "nativeHighlight": {
+          "id": "0c152e44-1d5e-4e7e-b7c7-598a93187e18",
+          "locator": {
+            "index": 59,
+            "offset": 0,
+            "paragraph": null,
+            "character": null,
+            "chapter": "epub:chapter_054.xhtml#",
+            "version": 1,
+            "key": "epub:chapter_054.xhtml#",
+            "revision": "36915-fff0784-6e2e3dd4",
+            "start": 2259,
+            "end": 2263
+          },
+          "quoteSha256": "ea0890697a77af0a2e054cccec587c8a42feb5cf38e778c6c6e2a96bfb945c0b",
+          "color": "blue",
+          "note": "Native EPUB note 20261123",
+          "createdAt": "2026-11-23T14:28:30.000",
+          "updatedAt": "2026-11-23T14:28:32.000"
+        },
+        "renderedRss": 997474304,
+        "processPeakRss": 1079803904,
+        "sourceDigest": "81bc079841a38e91a02a7776d04786a2fc311cfd300064e9fc533ce7c54cf7b4",
+        "frameworkErrors": [],
+        "conversionWarnings": [],
+        "passed": true
+      },
+      "hostActions": [
+        {
+          "pid": 99358,
+          "transport": "wda-native-touch",
+          "count": 3,
+          "x": 201,
+          "fromY": 643,
+          "toY": 290,
+          "request": {
+            "pid": 99358,
+            "x": 201.0,
+            "fromY": 642.8000000000001,
+            "toY": 289.79999999999995,
+            "devicePixelRatio": 3.0
+          }
+        },
+        {
+          "pid": 99358,
+          "transport": "wda-native-long-press-and-visible-menu",
+          "x": 201,
+          "y": 431,
+          "menu": "Add note",
+          "phase": "note-cancel",
+          "typedText": "Cancelled EPUB note",
+          "request": {
+            "pid": 99358,
+            "x": 201.0,
+            "y": 431.0,
+            "devicePixelRatio": 3.0,
+            "phase": "note-cancel",
+            "noteText": "Cancelled EPUB note"
+          }
+        },
+        {
+          "pid": 99358,
+          "transport": "wda-native-long-press-and-visible-menu",
+          "x": 201,
+          "y": 431,
+          "menu": "Add note",
+          "phase": "note-save",
+          "typedText": "Native EPUB note 20261123",
+          "request": {
+            "pid": 99358,
+            "x": 201.0,
+            "y": 431.0,
+            "devicePixelRatio": 3.0,
+            "phase": "note-save",
+            "noteText": "Native EPUB note 20261123"
+          }
+        }
+      ]
+    },
+    "android": {
+      "environment": "Android 16 / API 36 emulator",
+      "first": {
+        "firstAcceptanceRun": true,
+        "sample": "moby",
+        "nativeTouch": true,
+        "nativeAnnotation": true,
+        "nativeNote": true,
+        "releaseBenchmark": false,
+        "benchmarkRun": "",
+        "platform": "android",
+        "debugBuild": false,
+        "buildMode": "profile",
+        "pid": 21150,
+        "baselineRss": 234532864,
+        "baselinePeakRss": 234532864,
+        "hadPublishedArtifactAtEntry": false,
+        "prepareMs": 31393,
+        "preparedRss": 306577408,
+        "preparedPeakRss": 369147904,
+        "chapters": 144,
+        "canonicalCharacters": 998537,
+        "largestChapter": 59,
+        "largestChapterCharacters": 36915,
+        "formalOpenMs": 2972,
+        "nativeFontProbes": [
+          {
+            "family": "FbooksEpub_2111024911cc32352a8394bc6923cb4ff6c048a771aa8e9c33231974397503ca",
+            "facesSha256": [
+              "3c9cd5358b485003d095a88385c467c9c50594d9c35625f07f9a5070b1c4fe74",
+              "4a9dd7487249ac6435796e21c7cf1f9c43c4971bd362077e76bcf85588c3fb9c",
+              "afb8f1a9bef8a50721e6925d80ac8929b67b1fa9a8a07550c64c6fbf815de601",
+              "ce3972c87801f5b159661d1eb298f43fdc918b943ef8a971aaeb87deae755c89"
+            ],
+            "width": 212.23655700683594,
+            "fallbackWidth": 234.52734375
+          }
+        ],
+        "sameIsolateLeaseAndRecovery": true,
+        "readerReadyMs": 7510,
+        "rendererInitialLocator": {
+          "index": 59,
+          "offset": 0,
+          "paragraph": null,
+          "character": null,
+          "chapter": "epub:chapter_054.xhtml#",
+          "version": 1,
+          "key": "epub:chapter_054.xhtml#",
+          "revision": "36915-fff0784-6e2e3dd4",
+          "start": 0,
+          "end": 5
+        },
+        "nativeProgressSamples": [
+          {
+            "elapsedMs": 0,
+            "pixels": 1529.9067353646915,
+            "locator": {
+              "index": 59,
+              "offset": 0,
+              "paragraph": null,
+              "character": null,
+              "chapter": "epub:chapter_054.xhtml#",
+              "version": 1,
+              "key": "epub:chapter_054.xhtml#",
+              "revision": "36915-fff0784-6e2e3dd4",
+              "start": 0,
+              "end": 5
+            }
+          },
+          {
+            "elapsedMs": 377,
+            "pixels": 1529.9067353646915,
+            "locator": {
+              "index": 59,
+              "offset": 1530,
+              "paragraph": 5,
+              "character": 51,
+              "chapter": "epub:chapter_054.xhtml#",
+              "version": 1,
+              "key": "epub:chapter_054.xhtml#",
+              "revision": "36915-fff0784-6e2e3dd4",
+              "start": 1651,
+              "end": 1651
+            }
+          }
+        ],
+        "savedTouchLocator": {
+          "index": 59,
+          "offset": 1516,
+          "paragraph": 5,
+          "character": 51,
+          "chapter": "epub:chapter_054.xhtml#",
+          "version": 1,
+          "key": "epub:chapter_054.xhtml#",
+          "revision": "36915-fff0784-6e2e3dd4",
+          "start": 1651,
+          "end": 1651
+        },
+        "nativeScrollDelta": 1364.5067338388126,
+        "nativeNoteCancellation": true,
+        "preHighlightProgress": {
+          "index": 59,
+          "offset": 1530,
+          "paragraph": 5,
+          "character": 51,
+          "chapter": "epub:chapter_054.xhtml#",
+          "version": 1,
+          "key": "epub:chapter_054.xhtml#",
+          "revision": "36915-fff0784-6e2e3dd4",
+          "start": 1651,
+          "end": 1651
+        },
+        "nativeHighlight": {
+          "id": "0d4573cd-adb8-46ff-8370-52db62be6d7f",
+          "locator": {
+            "index": 59,
+            "offset": 0,
+            "paragraph": null,
+            "character": null,
+            "chapter": "epub:chapter_054.xhtml#",
+            "version": 1,
+            "key": "epub:chapter_054.xhtml#",
+            "revision": "36915-fff0784-6e2e3dd4",
+            "start": 2107,
+            "end": 2115
+          },
+          "quoteSha256": "9c194c9553d8e2e018825289aeae4b58f63f9c2b1e454e5e55a81055c37091fe",
+          "color": "blue",
+          "note": "Native EPUB note 20261123",
+          "createdAt": "2026-11-23T14:29:27.000",
+          "updatedAt": "2026-11-23T14:29:39.000"
+        },
+        "renderedRss": 331685888,
+        "processPeakRss": 403161088,
+        "sourceDigest": "81bc079841a38e91a02a7776d04786a2fc311cfd300064e9fc533ce7c54cf7b4",
+        "frameworkErrors": [],
+        "conversionWarnings": [],
+        "passed": true
+      },
+      "reopen": {
+        "firstAcceptanceRun": false,
+        "sample": "moby",
+        "nativeTouch": true,
+        "nativeAnnotation": true,
+        "nativeNote": true,
+        "releaseBenchmark": false,
+        "benchmarkRun": "",
+        "platform": "android",
+        "debugBuild": false,
+        "buildMode": "profile",
+        "pid": 22559,
+        "baselineRss": 231923712,
+        "baselinePeakRss": 231923712,
+        "hadPublishedArtifactAtEntry": true,
+        "prepareMs": 2208,
+        "preparedRss": 394227712,
+        "preparedPeakRss": 395878400,
+        "chapters": 144,
+        "canonicalCharacters": 998537,
+        "largestChapter": 59,
+        "largestChapterCharacters": 36915,
+        "formalOpenMs": 3501,
+        "nativeFontProbes": [
+          {
+            "family": "FbooksEpub_2111024911cc32352a8394bc6923cb4ff6c048a771aa8e9c33231974397503ca",
+            "facesSha256": [
+              "3c9cd5358b485003d095a88385c467c9c50594d9c35625f07f9a5070b1c4fe74",
+              "4a9dd7487249ac6435796e21c7cf1f9c43c4971bd362077e76bcf85588c3fb9c",
+              "afb8f1a9bef8a50721e6925d80ac8929b67b1fa9a8a07550c64c6fbf815de601",
+              "ce3972c87801f5b159661d1eb298f43fdc918b943ef8a971aaeb87deae755c89"
+            ],
+            "width": 212.23655700683594,
+            "fallbackWidth": 234.52734375
+          }
+        ],
+        "persistedTouchLocatorAtEntry": {
+          "index": 59,
+          "offset": 1516,
+          "paragraph": 5,
+          "character": 51,
+          "chapter": "epub:chapter_054.xhtml#",
+          "version": 1,
+          "key": "epub:chapter_054.xhtml#",
+          "revision": "36915-fff0784-6e2e3dd4",
+          "start": 1651,
+          "end": 1651
+        },
+        "sameIsolateLeaseAndRecovery": true,
+        "readerReadyMs": 7499,
+        "rendererInitialLocator": {
+          "index": 59,
+          "offset": 1516,
+          "paragraph": 5,
+          "character": 51,
+          "chapter": "epub:chapter_054.xhtml#",
+          "version": 1,
+          "key": "epub:chapter_054.xhtml#",
+          "revision": "36915-fff0784-6e2e3dd4",
+          "start": 1651,
+          "end": 1651
+        },
+        "restoredScrollPixels": 1516.400001525879,
+        "nativeTouchProgressRestored": true,
+        "nativeHighlight": {
+          "id": "0d4573cd-adb8-46ff-8370-52db62be6d7f",
+          "locator": {
+            "index": 59,
+            "offset": 0,
+            "paragraph": null,
+            "character": null,
+            "chapter": "epub:chapter_054.xhtml#",
+            "version": 1,
+            "key": "epub:chapter_054.xhtml#",
+            "revision": "36915-fff0784-6e2e3dd4",
+            "start": 2107,
+            "end": 2115
+          },
+          "quoteSha256": "9c194c9553d8e2e018825289aeae4b58f63f9c2b1e454e5e55a81055c37091fe",
+          "color": "blue",
+          "note": "Native EPUB note 20261123",
+          "createdAt": "2026-11-23T14:29:27.000",
+          "updatedAt": "2026-11-23T14:29:39.000"
+        },
+        "renderedRss": 316047360,
+        "processPeakRss": 411889664,
+        "sourceDigest": "81bc079841a38e91a02a7776d04786a2fc311cfd300064e9fc533ce7c54cf7b4",
+        "frameworkErrors": [],
+        "conversionWarnings": [],
+        "passed": true
+      },
+      "hostActions": [
+        {
+          "pid": 21150,
+          "transport": "adb-input-swipe",
+          "count": 3,
+          "x": 540,
+          "fromY": 1773,
+          "toY": 730,
+          "request": {
+            "pid": 21150,
+            "x": 205.71428571428572,
+            "fromY": 675.4285714285716,
+            "toY": 278.2857142857143,
+            "devicePixelRatio": 2.625
+          }
+        },
+        {
+          "pid": 21150,
+          "transport": "adb-native-long-press-and-visible-menu",
+          "x": 540,
+          "y": 1148,
+          "menu": "Add note",
+          "phase": "note-cancel",
+          "typedText": "Cancelled EPUB note",
+          "request": {
+            "pid": 21150,
+            "x": 205.71428571428572,
+            "y": 437.14285714285717,
+            "devicePixelRatio": 2.625,
+            "phase": "note-cancel",
+            "noteText": "Cancelled EPUB note"
+          }
+        },
+        {
+          "pid": 21150,
+          "transport": "adb-native-long-press-and-visible-menu",
+          "x": 540,
+          "y": 1148,
+          "menu": "Add note",
+          "phase": "note-save",
+          "typedText": "Native EPUB note 20261123",
+          "request": {
+            "pid": 21150,
+            "x": 205.71428571428572,
+            "y": 437.14285714285717,
+            "devicePixelRatio": 2.625,
+            "phase": "note-save",
+            "noteText": "Native EPUB note 20261123"
+          }
+        }
+      ]
+    }
+  },
+  "limitations": [
+    "Shared UI acceptance on simulators; no physical-device IME claim",
+    "ASCII note entry only; Chinese IME composition not covered",
+    "Selection handles dragging and editing existing note not exercised",
+    "No performance claim from simulator timings"
+  ],
+  "resolvedHarnessFailure": {
+    "classification": "progress observation before final debounced write",
+    "report": {
+      "firstAcceptanceRun": true,
+      "sample": "moby",
+      "nativeTouch": true,
+      "nativeAnnotation": true,
+      "nativeNote": true,
+      "releaseBenchmark": false,
+      "benchmarkRun": "",
+      "platform": "android",
+      "debugBuild": false,
+      "buildMode": "profile",
+      "pid": 20051,
+      "baselineRss": 229548032,
+      "baselinePeakRss": 229548032,
+      "hadPublishedArtifactAtEntry": false,
+      "prepareMs": 31068,
+      "preparedRss": 305594368,
+      "preparedPeakRss": 382050304,
+      "chapters": 144,
+      "canonicalCharacters": 998537,
+      "largestChapter": 59,
+      "largestChapterCharacters": 36915,
+      "formalOpenMs": 3734,
+      "nativeFontProbes": [
+        {
+          "family": "FbooksEpub_2111024911cc32352a8394bc6923cb4ff6c048a771aa8e9c33231974397503ca",
+          "facesSha256": [
+            "3c9cd5358b485003d095a88385c467c9c50594d9c35625f07f9a5070b1c4fe74",
+            "4a9dd7487249ac6435796e21c7cf1f9c43c4971bd362077e76bcf85588c3fb9c",
+            "afb8f1a9bef8a50721e6925d80ac8929b67b1fa9a8a07550c64c6fbf815de601",
+            "ce3972c87801f5b159661d1eb298f43fdc918b943ef8a971aaeb87deae755c89"
+          ],
+          "width": 212.23655700683594,
+          "fallbackWidth": 234.52734375
+        }
+      ],
+      "sameIsolateLeaseAndRecovery": true,
+      "readerReadyMs": 8269,
+      "rendererInitialLocator": {
+        "index": 59,
+        "offset": 0,
+        "paragraph": null,
+        "character": null,
+        "chapter": "epub:chapter_054.xhtml#",
+        "version": 1,
+        "key": "epub:chapter_054.xhtml#",
+        "revision": "36915-fff0784-6e2e3dd4",
+        "start": 0,
+        "end": 5
+      },
+      "conversionWarnings": [],
+      "passed": false,
+      "errorType": "StateError",
+      "frameworkErrors": []
+    },
+    "failure": "Native progress remains stable after scrolling stops",
+    "resolution": "Wait for unchanged persisted locator and viewport for 500 ms from last observed change within original 30 second limit, then retain original stability assertion. Record value transitions; no timeout enlargement or skipping."
+  }
+}

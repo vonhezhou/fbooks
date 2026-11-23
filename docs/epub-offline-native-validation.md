@@ -122,5 +122,7 @@ python3 tool/probe_epub_android.py --adb /absolute/path/to/adb \
 
 最终静态分析无问题，全量 4214 项 Flutter 测试通过；其中三项新增回归覆盖正式应用
 目录拒绝、两类独立 bundle 接受和探针目录越界拒绝。
-未完成项仍是移动真机、iOS 新转换路径、更多来源样本、Release／真机大书性能，
-以及这些平台上的真实播放与系统操作。新格式继续后移。
+此处保留 2026-11-22 的历史结果；2026-11-23 后续通过
+[Android 真机缓存锁](flow-conversion-artifacts.md#2026-11-23-门锁争用专项)和
+[iPhone 12 Profile 单书转换／缓存恢复](epub-ios-native-validation.md)。更多真机来源、
+真实触摸／播放、系统操作、稳定 Release 性能及 iOS 真机跨进程锁仍待验。新格式继续后移。

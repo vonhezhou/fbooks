@@ -1,0 +1,131 @@
+{
+  "platform": "android",
+  "gate-skips": true,
+  "gate-preserves-stage": true,
+  "gate-preserves-head": true,
+  "gate-recovers": true,
+  "gate-head-readable": true,
+  "external-skips": true,
+  "external-preserves-stage": true,
+  "external-preserves-head": true,
+  "lease-allows-reader": true,
+  "external-recovers": true,
+  "external-head-readable": true,
+  "unknown-marker-skips": true,
+  "unknown-marker-recovers": true,
+  "final-head-readable": true,
+  "passed": true,
+  "deviceModel": "sdk_gphone64_arm64",
+  "androidVersion": "16",
+  "sdk": "36",
+  "date": "2026-11-23",
+  "scope": "Android 16 emulator and physical device, independent Dart and ART processes; cache lock contract only",
+  "verification": {
+    "targetedFlutterTests": 27,
+    "fullFlutterTests": 4218,
+    "flutterAnalyze": "passed",
+    "javaCompilation": "javac --release 8 and d8 passed"
+  },
+  "limitations": [
+    "iOS filesystem contract not run",
+    "Same-process multiple isolates are outside the repository I/O contract",
+    "No UI, playback or Release performance validation"
+  ],
+  "resolvedValidationFailures": [
+    {
+      "category": "environment",
+      "failure": "Flutter mirror missing engine Maven artifacts",
+      "resolution": "Official FLUTTER_STORAGE_BASE_URL and locked offline pub dependencies"
+    },
+    {
+      "category": "acceptance host wiring",
+      "failure": "gate-skips and PathNotFoundException with duplicate entry points in one PID",
+      "resolution": "Matched production AudioServiceActivity, removing the second Flutter engine created by audio_service; checking implicitView alone was insufficient"
+    },
+    {
+      "category": "acceptance setup",
+      "failure": "Fresh package had no files directory for DEX copy",
+      "resolution": "Create app-owned files directory before copying DEX"
+    },
+    {
+      "category": "new probe lint",
+      "failure": "curly_braces_in_flow_control_structures",
+      "resolution": "Added braces; final flutter analyze passed"
+    },
+    {
+      "category": "device setup",
+      "failure": "Initial physical device installation rejected with INSTALL_FAILED_USER_RESTRICTED while locked",
+      "resolution": "User unlocked the phone on request; installation and the unchanged native probe then passed"
+    }
+  ],
+  "sha256": {
+    "lib/data/reader/flow_conversion_cache_guard.dart": "07e02cae379810ae7f6a6e12aebbb29daebfcc0d0d9ac2a7bc20c44806e37afa",
+    "tool/probe_flow_cache_guard.dart": "ad222ce4e990652740aa670f0be4d8359b3c29ad1563d91f538c69d95ddfbb47",
+    "tool/epub_cache_lease/CacheLease.java": "fa47a9cfa4c8991f580b7a8adb6340456f59f89e5d63cd3efe2df35fbc411913",
+    "test/data/reader/flow_conversion_cache_maintenance_test.dart": "5d5dc1c8f41068525139dd74d61e7471f618940144f38e17d7c5021c2cda26d9",
+    "test/support/flow_cache_lease_process.dart": "e324000e0ef03a548c79dd11c37e4aeada467ae20282b6f1742002e8fa718cb6"
+  },
+  "physicalDevice": {
+    "platform": "android",
+    "gate-skips": true,
+    "gate-preserves-stage": true,
+    "gate-preserves-head": true,
+    "gate-recovers": true,
+    "gate-head-readable": true,
+    "external-skips": true,
+    "external-preserves-stage": true,
+    "external-preserves-head": true,
+    "lease-allows-reader": true,
+    "external-recovers": true,
+    "external-head-readable": true,
+    "unknown-marker-skips": true,
+    "unknown-marker-recovers": true,
+    "final-head-readable": true,
+    "passed": true,
+    "deviceModel": "23117RK66C",
+    "androidVersion": "16",
+    "sdk": "36",
+    "debugBuild": true
+  },
+  "leaseReleaseFailureRecovery": {
+    "date": "2026-11-23",
+    "environment": "macOS 27.2.1 / POSIX temporary directory permissions",
+    "guardSha256": "edcccde21c3b55b71e6634bd46f4bde80145de366c7b94556ab32e95315a14bd",
+    "testSha256": "7297dbbcc9bf6d83bf3e62b4216d42e957a7fa6f944329507fd9fcc3b34afe64",
+    "beforeFix": {
+      "cleanupError": "PathAccessException",
+      "afterPermissionRecovery": {
+        "maintained": false,
+        "actionRan": false
+      },
+      "regression": "Expected true, actual false on final prune after other active lease closed"
+    },
+    "afterFix": {
+      "cleanupError": "PathAccessException",
+      "afterPermissionRecovery": {
+        "maintained": true,
+        "actionRan": true
+      },
+      "assertions": [
+        "Another active lease still prevents prune after first cleanup error",
+        "Artifact remains readable while other lease is active",
+        "After remaining lease closes prune succeeds and orphan marker is reclaimed",
+        "Original cleanup failure still propagates; active count decremented only after successful handle close"
+      ]
+    },
+    "targetedTests": {
+      "passed": 43,
+      "failed": 0
+    },
+    "fullSuite": {
+      "passed": 4220,
+      "failed": 0
+    },
+    "scope": "New POSIX deletion-failure recovery test; historical Android/iOS lock reports retain original source hashes. Windows permission fixture is outside POSIX testOn scope.",
+    "simulatorNormalPathSmoke": {
+      "guardSha256": "edcccde21c3b55b71e6634bd46f4bde80145de366c7b94556ab32e95315a14bd",
+      "evidence": "epub-simulator-selection-20261123.json",
+      "scope": "Normal in-isolate lease retention, stage cleanup and cache reopen passed with current guard on both simulators; deletion-permission fault remains POSIX host test."
+    }
+  }
+}

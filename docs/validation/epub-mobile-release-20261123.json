@@ -1,0 +1,705 @@
+{
+  "date": "2026-11-23",
+  "scope": "One first conversion and five different-process warm artifact reopens, Moby-Dick longest chapter",
+  "ios": {
+    "probeSha256": "04ee18e6cfe1e35cb85cf563592c325d3b094d60541a828c600cd2be015538e0",
+    "reports": {
+      "first": {
+        "firstAcceptanceRun": true,
+        "sample": "moby",
+        "nativeTouch": false,
+        "releaseBenchmark": true,
+        "platform": "ios",
+        "debugBuild": false,
+        "buildMode": "release",
+        "pid": 2117,
+        "baselineRss": 85655552,
+        "baselinePeakRss": 85655552,
+        "hadPublishedArtifactAtEntry": false,
+        "prepareMs": 12357,
+        "preparedRss": 175030272,
+        "preparedPeakRss": 252772352,
+        "chapters": 144,
+        "canonicalCharacters": 998537,
+        "largestChapter": 59,
+        "largestChapterCharacters": 36915,
+        "formalOpenMs": 1175,
+        "nativeFontProbes": [
+          {
+            "family": "FbooksEpub_2111024911cc32352a8394bc6923cb4ff6c048a771aa8e9c33231974397503ca",
+            "facesSha256": [
+              "3c9cd5358b485003d095a88385c467c9c50594d9c35625f07f9a5070b1c4fe74",
+              "4a9dd7487249ac6435796e21c7cf1f9c43c4971bd362077e76bcf85588c3fb9c",
+              "afb8f1a9bef8a50721e6925d80ac8929b67b1fa9a8a07550c64c6fbf815de601",
+              "ce3972c87801f5b159661d1eb298f43fdc918b943ef8a971aaeb87deae755c89"
+            ],
+            "width": 212.23802185058594,
+            "fallbackWidth": 250.62890625
+          }
+        ],
+        "sameIsolateLeaseAndRecovery": true,
+        "readerReadyMs": 1388,
+        "scrollFrameMedianUs": 16768,
+        "scrollFrameMaxUs": 17695,
+        "renderedRss": 179077120,
+        "processPeakRss": 307691520,
+        "sourceDigest": "81bc079841a38e91a02a7776d04786a2fc311cfd300064e9fc533ce7c54cf7b4",
+        "frameworkErrors": [],
+        "conversionWarnings": [],
+        "passed": true
+      },
+      "reopen-1": {
+        "firstAcceptanceRun": false,
+        "sample": "moby",
+        "nativeTouch": false,
+        "releaseBenchmark": true,
+        "platform": "ios",
+        "debugBuild": false,
+        "buildMode": "release",
+        "pid": 2120,
+        "baselineRss": 85671936,
+        "baselinePeakRss": 85671936,
+        "hadPublishedArtifactAtEntry": true,
+        "prepareMs": 752,
+        "preparedRss": 280805376,
+        "preparedPeakRss": 284721152,
+        "chapters": 144,
+        "canonicalCharacters": 998537,
+        "largestChapter": 59,
+        "largestChapterCharacters": 36915,
+        "formalOpenMs": 1233,
+        "nativeFontProbes": [
+          {
+            "family": "FbooksEpub_2111024911cc32352a8394bc6923cb4ff6c048a771aa8e9c33231974397503ca",
+            "facesSha256": [
+              "3c9cd5358b485003d095a88385c467c9c50594d9c35625f07f9a5070b1c4fe74",
+              "4a9dd7487249ac6435796e21c7cf1f9c43c4971bd362077e76bcf85588c3fb9c",
+              "afb8f1a9bef8a50721e6925d80ac8929b67b1fa9a8a07550c64c6fbf815de601",
+              "ce3972c87801f5b159661d1eb298f43fdc918b943ef8a971aaeb87deae755c89"
+            ],
+            "width": 212.23802185058594,
+            "fallbackWidth": 250.62890625
+          }
+        ],
+        "sameIsolateLeaseAndRecovery": true,
+        "readerReadyMs": 1394,
+        "scrollFrameMedianUs": 16774,
+        "scrollFrameMaxUs": 17501,
+        "renderedRss": 188416000,
+        "processPeakRss": 305266688,
+        "sourceDigest": "81bc079841a38e91a02a7776d04786a2fc311cfd300064e9fc533ce7c54cf7b4",
+        "frameworkErrors": [],
+        "conversionWarnings": [],
+        "passed": true
+      },
+      "reopen-2": {
+        "firstAcceptanceRun": false,
+        "sample": "moby",
+        "nativeTouch": false,
+        "releaseBenchmark": true,
+        "platform": "ios",
+        "debugBuild": false,
+        "buildMode": "release",
+        "pid": 2121,
+        "baselineRss": 85704704,
+        "baselinePeakRss": 85704704,
+        "hadPublishedArtifactAtEntry": true,
+        "prepareMs": 760,
+        "preparedRss": 280985600,
+        "preparedPeakRss": 284901376,
+        "chapters": 144,
+        "canonicalCharacters": 998537,
+        "largestChapter": 59,
+        "largestChapterCharacters": 36915,
+        "formalOpenMs": 1260,
+        "nativeFontProbes": [
+          {
+            "family": "FbooksEpub_2111024911cc32352a8394bc6923cb4ff6c048a771aa8e9c33231974397503ca",
+            "facesSha256": [
+              "3c9cd5358b485003d095a88385c467c9c50594d9c35625f07f9a5070b1c4fe74",
+              "4a9dd7487249ac6435796e21c7cf1f9c43c4971bd362077e76bcf85588c3fb9c",
+              "afb8f1a9bef8a50721e6925d80ac8929b67b1fa9a8a07550c64c6fbf815de601",
+              "ce3972c87801f5b159661d1eb298f43fdc918b943ef8a971aaeb87deae755c89"
+            ],
+            "width": 212.23802185058594,
+            "fallbackWidth": 250.62890625
+          }
+        ],
+        "sameIsolateLeaseAndRecovery": true,
+        "readerReadyMs": 1392,
+        "scrollFrameMedianUs": 16750,
+        "scrollFrameMaxUs": 17543,
+        "renderedRss": 181960704,
+        "processPeakRss": 300515328,
+        "sourceDigest": "81bc079841a38e91a02a7776d04786a2fc311cfd300064e9fc533ce7c54cf7b4",
+        "frameworkErrors": [],
+        "conversionWarnings": [],
+        "passed": true
+      },
+      "reopen-3": {
+        "firstAcceptanceRun": false,
+        "sample": "moby",
+        "nativeTouch": false,
+        "releaseBenchmark": true,
+        "platform": "ios",
+        "debugBuild": false,
+        "buildMode": "release",
+        "pid": 2122,
+        "baselineRss": 85671936,
+        "baselinePeakRss": 85671936,
+        "hadPublishedArtifactAtEntry": true,
+        "prepareMs": 770,
+        "preparedRss": 280854528,
+        "preparedPeakRss": 284770304,
+        "chapters": 144,
+        "canonicalCharacters": 998537,
+        "largestChapter": 59,
+        "largestChapterCharacters": 36915,
+        "formalOpenMs": 1277,
+        "nativeFontProbes": [
+          {
+            "family": "FbooksEpub_2111024911cc32352a8394bc6923cb4ff6c048a771aa8e9c33231974397503ca",
+            "facesSha256": [
+              "3c9cd5358b485003d095a88385c467c9c50594d9c35625f07f9a5070b1c4fe74",
+              "4a9dd7487249ac6435796e21c7cf1f9c43c4971bd362077e76bcf85588c3fb9c",
+              "afb8f1a9bef8a50721e6925d80ac8929b67b1fa9a8a07550c64c6fbf815de601",
+              "ce3972c87801f5b159661d1eb298f43fdc918b943ef8a971aaeb87deae755c89"
+            ],
+            "width": 212.23802185058594,
+            "fallbackWidth": 250.62890625
+          }
+        ],
+        "sameIsolateLeaseAndRecovery": true,
+        "readerReadyMs": 1450,
+        "scrollFrameMedianUs": 16745,
+        "scrollFrameMaxUs": 17495,
+        "renderedRss": 181944320,
+        "processPeakRss": 299909120,
+        "sourceDigest": "81bc079841a38e91a02a7776d04786a2fc311cfd300064e9fc533ce7c54cf7b4",
+        "frameworkErrors": [],
+        "conversionWarnings": [],
+        "passed": true
+      },
+      "reopen-4": {
+        "firstAcceptanceRun": false,
+        "sample": "moby",
+        "nativeTouch": false,
+        "releaseBenchmark": true,
+        "platform": "ios",
+        "debugBuild": false,
+        "buildMode": "release",
+        "pid": 2123,
+        "baselineRss": 85803008,
+        "baselinePeakRss": 85803008,
+        "hadPublishedArtifactAtEntry": true,
+        "prepareMs": 771,
+        "preparedRss": 280920064,
+        "preparedPeakRss": 284868608,
+        "chapters": 144,
+        "canonicalCharacters": 998537,
+        "largestChapter": 59,
+        "largestChapterCharacters": 36915,
+        "formalOpenMs": 1288,
+        "nativeFontProbes": [
+          {
+            "family": "FbooksEpub_2111024911cc32352a8394bc6923cb4ff6c048a771aa8e9c33231974397503ca",
+            "facesSha256": [
+              "3c9cd5358b485003d095a88385c467c9c50594d9c35625f07f9a5070b1c4fe74",
+              "4a9dd7487249ac6435796e21c7cf1f9c43c4971bd362077e76bcf85588c3fb9c",
+              "afb8f1a9bef8a50721e6925d80ac8929b67b1fa9a8a07550c64c6fbf815de601",
+              "ce3972c87801f5b159661d1eb298f43fdc918b943ef8a971aaeb87deae755c89"
+            ],
+            "width": 212.23802185058594,
+            "fallbackWidth": 250.62890625
+          }
+        ],
+        "sameIsolateLeaseAndRecovery": true,
+        "readerReadyMs": 1454,
+        "scrollFrameMedianUs": 16736,
+        "scrollFrameMaxUs": 17442,
+        "renderedRss": 181600256,
+        "processPeakRss": 304693248,
+        "sourceDigest": "81bc079841a38e91a02a7776d04786a2fc311cfd300064e9fc533ce7c54cf7b4",
+        "frameworkErrors": [],
+        "conversionWarnings": [],
+        "passed": true
+      },
+      "reopen-5": {
+        "firstAcceptanceRun": false,
+        "sample": "moby",
+        "nativeTouch": false,
+        "releaseBenchmark": true,
+        "platform": "ios",
+        "debugBuild": false,
+        "buildMode": "release",
+        "pid": 2124,
+        "baselineRss": 86114304,
+        "baselinePeakRss": 86114304,
+        "hadPublishedArtifactAtEntry": true,
+        "prepareMs": 796,
+        "preparedRss": 276725760,
+        "preparedPeakRss": 276725760,
+        "chapters": 144,
+        "canonicalCharacters": 998537,
+        "largestChapter": 59,
+        "largestChapterCharacters": 36915,
+        "formalOpenMs": 1293,
+        "nativeFontProbes": [
+          {
+            "family": "FbooksEpub_2111024911cc32352a8394bc6923cb4ff6c048a771aa8e9c33231974397503ca",
+            "facesSha256": [
+              "3c9cd5358b485003d095a88385c467c9c50594d9c35625f07f9a5070b1c4fe74",
+              "4a9dd7487249ac6435796e21c7cf1f9c43c4971bd362077e76bcf85588c3fb9c",
+              "afb8f1a9bef8a50721e6925d80ac8929b67b1fa9a8a07550c64c6fbf815de601",
+              "ce3972c87801f5b159661d1eb298f43fdc918b943ef8a971aaeb87deae755c89"
+            ],
+            "width": 212.23802185058594,
+            "fallbackWidth": 250.62890625
+          }
+        ],
+        "sameIsolateLeaseAndRecovery": true,
+        "readerReadyMs": 1471,
+        "scrollFrameMedianUs": 16730,
+        "scrollFrameMaxUs": 17383,
+        "renderedRss": 188776448,
+        "processPeakRss": 305774592,
+        "sourceDigest": "81bc079841a38e91a02a7776d04786a2fc311cfd300064e9fc533ce7c54cf7b4",
+        "frameworkErrors": [],
+        "conversionWarnings": [],
+        "passed": true
+      }
+    },
+    "warmStatistics": {
+      "prepareMs": {
+        "median": 770,
+        "min": 752,
+        "max": 796,
+        "count": 5
+      },
+      "formalOpenMs": {
+        "median": 1277,
+        "min": 1233,
+        "max": 1293,
+        "count": 5
+      },
+      "readerReadyMs": {
+        "median": 1450,
+        "min": 1392,
+        "max": 1471,
+        "count": 5
+      },
+      "processPeakRss": {
+        "median": 304693248,
+        "min": 299909120,
+        "max": 305774592,
+        "count": 5
+      },
+      "scrollFrameMedianUs": {
+        "median": 16745,
+        "min": 16730,
+        "max": 16774,
+        "count": 5
+      },
+      "scrollFrameMaxUs": {
+        "median": 17495,
+        "min": 17383,
+        "max": 17543,
+        "count": 5
+      }
+    }
+  },
+  "android": {
+    "status": "passed",
+    "probeSha256": "7437f7f1c92a09ac080207e101eaa39d17734bd15700ba03a2ae410bec7da738",
+    "reason": "User reconnected USB; new isolated usb-recovered directory used for uninterrupted observations.",
+    "priorHarnessFailures": [
+      "Manifest debuggable hardcoding rejected by lintVitalRelease; preserved failure log.",
+      "Build type isDebuggable=true selects Flutter Debug rather than Release; artifact excluded and not deployed.",
+      "Release report socket initially rejected without INTERNET in isolated host; copied required declaration and rebuilt successfully."
+    ],
+    "debuggable": false,
+    "apkSha256": "b0382791ffe49f7aab9cee8d4e42bde73522abc3c26bffa088d0389ec7deff7d",
+    "apkDebuggableCheck": "aapt badging contains no application-debuggable",
+    "reportForwardingAfterDisconnect": [],
+    "interruptedFirstObservation": {
+      "firstAcceptanceRun": true,
+      "sample": "moby",
+      "nativeTouch": false,
+      "releaseBenchmark": true,
+      "platform": "android",
+      "debugBuild": false,
+      "buildMode": "release",
+      "pid": 11349,
+      "baselineRss": 254488576,
+      "baselinePeakRss": 254492672,
+      "hadPublishedArtifactAtEntry": false,
+      "prepareMs": 541521,
+      "preparedRss": 343257088,
+      "preparedPeakRss": 403402752,
+      "chapters": 144,
+      "canonicalCharacters": 998537,
+      "largestChapter": 59,
+      "largestChapterCharacters": 36915,
+      "formalOpenMs": 1520,
+      "nativeFontProbes": [
+        {
+          "family": "FbooksEpub_2111024911cc32352a8394bc6923cb4ff6c048a771aa8e9c33231974397503ca",
+          "facesSha256": [
+            "3c9cd5358b485003d095a88385c467c9c50594d9c35625f07f9a5070b1c4fe74",
+            "4a9dd7487249ac6435796e21c7cf1f9c43c4971bd362077e76bcf85588c3fb9c",
+            "afb8f1a9bef8a50721e6925d80ac8929b67b1fa9a8a07550c64c6fbf815de601",
+            "ce3972c87801f5b159661d1eb298f43fdc918b943ef8a971aaeb87deae755c89"
+          ],
+          "width": 212.23655700683594,
+          "fallbackWidth": 244.2108154296875
+        }
+      ],
+      "sameIsolateLeaseAndRecovery": true,
+      "readerReadyMs": 1653,
+      "scrollFrameMedianUs": 16983,
+      "scrollFrameMaxUs": 23435,
+      "renderedRss": 346587136,
+      "processPeakRss": 441212928,
+      "sourceDigest": "81bc079841a38e91a02a7776d04786a2fc311cfd300064e9fc533ce7c54cf7b4",
+      "frameworkErrors": [],
+      "conversionWarnings": [],
+      "passed": true
+    },
+    "interruptedFirstObservationReason": "Recovered PID 11349 passed functionally, but prepareMs=541521 includes device/USB unresponsive interval; retained separately, not pooled into uninterrupted timing distribution.",
+    "isolatedPackageStoppedAfterReconnect": true,
+    "reports": {
+      "first": {
+        "firstAcceptanceRun": true,
+        "sample": "moby",
+        "nativeTouch": false,
+        "nativeAnnotation": false,
+        "releaseBenchmark": true,
+        "benchmarkRun": "usb-recovered",
+        "platform": "android",
+        "debugBuild": false,
+        "buildMode": "release",
+        "pid": 12229,
+        "baselineRss": 259227648,
+        "baselinePeakRss": 259227648,
+        "hadPublishedArtifactAtEntry": false,
+        "prepareMs": 14585,
+        "preparedRss": 339574784,
+        "preparedPeakRss": 388911104,
+        "chapters": 144,
+        "canonicalCharacters": 998537,
+        "largestChapter": 59,
+        "largestChapterCharacters": 36915,
+        "formalOpenMs": 3355,
+        "nativeFontProbes": [
+          {
+            "family": "FbooksEpub_2111024911cc32352a8394bc6923cb4ff6c048a771aa8e9c33231974397503ca",
+            "facesSha256": [
+              "3c9cd5358b485003d095a88385c467c9c50594d9c35625f07f9a5070b1c4fe74",
+              "4a9dd7487249ac6435796e21c7cf1f9c43c4971bd362077e76bcf85588c3fb9c",
+              "afb8f1a9bef8a50721e6925d80ac8929b67b1fa9a8a07550c64c6fbf815de601",
+              "ce3972c87801f5b159661d1eb298f43fdc918b943ef8a971aaeb87deae755c89"
+            ],
+            "width": 212.23655700683594,
+            "fallbackWidth": 244.2108154296875
+          }
+        ],
+        "sameIsolateLeaseAndRecovery": true,
+        "readerReadyMs": 4291,
+        "scrollFrameMedianUs": 16735,
+        "scrollFrameMaxUs": 27626,
+        "renderedRss": 345153536,
+        "processPeakRss": 440311808,
+        "sourceDigest": "81bc079841a38e91a02a7776d04786a2fc311cfd300064e9fc533ce7c54cf7b4",
+        "frameworkErrors": [],
+        "conversionWarnings": [],
+        "passed": true
+      },
+      "reopen-1": {
+        "firstAcceptanceRun": false,
+        "sample": "moby",
+        "nativeTouch": false,
+        "nativeAnnotation": false,
+        "releaseBenchmark": true,
+        "benchmarkRun": "usb-recovered",
+        "platform": "android",
+        "debugBuild": false,
+        "buildMode": "release",
+        "pid": 13553,
+        "baselineRss": 240402432,
+        "baselinePeakRss": 240402432,
+        "hadPublishedArtifactAtEntry": true,
+        "prepareMs": 853,
+        "preparedRss": 391798784,
+        "preparedPeakRss": 391798784,
+        "chapters": 144,
+        "canonicalCharacters": 998537,
+        "largestChapter": 59,
+        "largestChapterCharacters": 36915,
+        "formalOpenMs": 1475,
+        "nativeFontProbes": [
+          {
+            "family": "FbooksEpub_2111024911cc32352a8394bc6923cb4ff6c048a771aa8e9c33231974397503ca",
+            "facesSha256": [
+              "3c9cd5358b485003d095a88385c467c9c50594d9c35625f07f9a5070b1c4fe74",
+              "4a9dd7487249ac6435796e21c7cf1f9c43c4971bd362077e76bcf85588c3fb9c",
+              "afb8f1a9bef8a50721e6925d80ac8929b67b1fa9a8a07550c64c6fbf815de601",
+              "ce3972c87801f5b159661d1eb298f43fdc918b943ef8a971aaeb87deae755c89"
+            ],
+            "width": 212.23655700683594,
+            "fallbackWidth": 244.2108154296875
+          }
+        ],
+        "sameIsolateLeaseAndRecovery": true,
+        "readerReadyMs": 1584,
+        "scrollFrameMedianUs": 16789,
+        "scrollFrameMaxUs": 20488,
+        "renderedRss": 328171520,
+        "processPeakRss": 455364608,
+        "sourceDigest": "81bc079841a38e91a02a7776d04786a2fc311cfd300064e9fc533ce7c54cf7b4",
+        "frameworkErrors": [],
+        "conversionWarnings": [],
+        "passed": true
+      },
+      "reopen-2": {
+        "firstAcceptanceRun": false,
+        "sample": "moby",
+        "nativeTouch": false,
+        "nativeAnnotation": false,
+        "releaseBenchmark": true,
+        "benchmarkRun": "usb-recovered",
+        "platform": "android",
+        "debugBuild": false,
+        "buildMode": "release",
+        "pid": 14815,
+        "baselineRss": 242343936,
+        "baselinePeakRss": 242343936,
+        "hadPublishedArtifactAtEntry": true,
+        "prepareMs": 885,
+        "preparedRss": 395259904,
+        "preparedPeakRss": 395276288,
+        "chapters": 144,
+        "canonicalCharacters": 998537,
+        "largestChapter": 59,
+        "largestChapterCharacters": 36915,
+        "formalOpenMs": 1477,
+        "nativeFontProbes": [
+          {
+            "family": "FbooksEpub_2111024911cc32352a8394bc6923cb4ff6c048a771aa8e9c33231974397503ca",
+            "facesSha256": [
+              "3c9cd5358b485003d095a88385c467c9c50594d9c35625f07f9a5070b1c4fe74",
+              "4a9dd7487249ac6435796e21c7cf1f9c43c4971bd362077e76bcf85588c3fb9c",
+              "afb8f1a9bef8a50721e6925d80ac8929b67b1fa9a8a07550c64c6fbf815de601",
+              "ce3972c87801f5b159661d1eb298f43fdc918b943ef8a971aaeb87deae755c89"
+            ],
+            "width": 212.23655700683594,
+            "fallbackWidth": 244.2108154296875
+          }
+        ],
+        "sameIsolateLeaseAndRecovery": true,
+        "readerReadyMs": 1596,
+        "scrollFrameMedianUs": 16747,
+        "scrollFrameMaxUs": 20970,
+        "renderedRss": 326627328,
+        "processPeakRss": 458313728,
+        "sourceDigest": "81bc079841a38e91a02a7776d04786a2fc311cfd300064e9fc533ce7c54cf7b4",
+        "frameworkErrors": [],
+        "conversionWarnings": [],
+        "passed": true
+      },
+      "reopen-3": {
+        "firstAcceptanceRun": false,
+        "sample": "moby",
+        "nativeTouch": false,
+        "nativeAnnotation": false,
+        "releaseBenchmark": true,
+        "benchmarkRun": "usb-recovered",
+        "platform": "android",
+        "debugBuild": false,
+        "buildMode": "release",
+        "pid": 17650,
+        "baselineRss": 240074752,
+        "baselinePeakRss": 240074752,
+        "hadPublishedArtifactAtEntry": true,
+        "prepareMs": 836,
+        "preparedRss": 391565312,
+        "preparedPeakRss": 391565312,
+        "chapters": 144,
+        "canonicalCharacters": 998537,
+        "largestChapter": 59,
+        "largestChapterCharacters": 36915,
+        "formalOpenMs": 1432,
+        "nativeFontProbes": [
+          {
+            "family": "FbooksEpub_2111024911cc32352a8394bc6923cb4ff6c048a771aa8e9c33231974397503ca",
+            "facesSha256": [
+              "3c9cd5358b485003d095a88385c467c9c50594d9c35625f07f9a5070b1c4fe74",
+              "4a9dd7487249ac6435796e21c7cf1f9c43c4971bd362077e76bcf85588c3fb9c",
+              "afb8f1a9bef8a50721e6925d80ac8929b67b1fa9a8a07550c64c6fbf815de601",
+              "ce3972c87801f5b159661d1eb298f43fdc918b943ef8a971aaeb87deae755c89"
+            ],
+            "width": 212.23655700683594,
+            "fallbackWidth": 244.2108154296875
+          }
+        ],
+        "sameIsolateLeaseAndRecovery": true,
+        "readerReadyMs": 1579,
+        "scrollFrameMedianUs": 16491,
+        "scrollFrameMaxUs": 26799,
+        "renderedRss": 325132288,
+        "processPeakRss": 455192576,
+        "sourceDigest": "81bc079841a38e91a02a7776d04786a2fc311cfd300064e9fc533ce7c54cf7b4",
+        "frameworkErrors": [],
+        "conversionWarnings": [],
+        "passed": true
+      },
+      "reopen-4": {
+        "firstAcceptanceRun": false,
+        "sample": "moby",
+        "nativeTouch": false,
+        "nativeAnnotation": false,
+        "releaseBenchmark": true,
+        "benchmarkRun": "usb-recovered",
+        "platform": "android",
+        "debugBuild": false,
+        "buildMode": "release",
+        "pid": 18083,
+        "baselineRss": 242114560,
+        "baselinePeakRss": 242114560,
+        "hadPublishedArtifactAtEntry": true,
+        "prepareMs": 899,
+        "preparedRss": 393474048,
+        "preparedPeakRss": 393764864,
+        "chapters": 144,
+        "canonicalCharacters": 998537,
+        "largestChapter": 59,
+        "largestChapterCharacters": 36915,
+        "formalOpenMs": 1594,
+        "nativeFontProbes": [
+          {
+            "family": "FbooksEpub_2111024911cc32352a8394bc6923cb4ff6c048a771aa8e9c33231974397503ca",
+            "facesSha256": [
+              "3c9cd5358b485003d095a88385c467c9c50594d9c35625f07f9a5070b1c4fe74",
+              "4a9dd7487249ac6435796e21c7cf1f9c43c4971bd362077e76bcf85588c3fb9c",
+              "afb8f1a9bef8a50721e6925d80ac8929b67b1fa9a8a07550c64c6fbf815de601",
+              "ce3972c87801f5b159661d1eb298f43fdc918b943ef8a971aaeb87deae755c89"
+            ],
+            "width": 212.23655700683594,
+            "fallbackWidth": 244.2108154296875
+          }
+        ],
+        "sameIsolateLeaseAndRecovery": true,
+        "readerReadyMs": 1561,
+        "scrollFrameMedianUs": 16728,
+        "scrollFrameMaxUs": 21089,
+        "renderedRss": 320606208,
+        "processPeakRss": 456810496,
+        "sourceDigest": "81bc079841a38e91a02a7776d04786a2fc311cfd300064e9fc533ce7c54cf7b4",
+        "frameworkErrors": [],
+        "conversionWarnings": [],
+        "passed": true
+      },
+      "reopen-5": {
+        "firstAcceptanceRun": false,
+        "sample": "moby",
+        "nativeTouch": false,
+        "nativeAnnotation": false,
+        "releaseBenchmark": true,
+        "benchmarkRun": "usb-recovered",
+        "platform": "android",
+        "debugBuild": false,
+        "buildMode": "release",
+        "pid": 18349,
+        "baselineRss": 242921472,
+        "baselinePeakRss": 242921472,
+        "hadPublishedArtifactAtEntry": true,
+        "prepareMs": 846,
+        "preparedRss": 394784768,
+        "preparedPeakRss": 394784768,
+        "chapters": 144,
+        "canonicalCharacters": 998537,
+        "largestChapter": 59,
+        "largestChapterCharacters": 36915,
+        "formalOpenMs": 1519,
+        "nativeFontProbes": [
+          {
+            "family": "FbooksEpub_2111024911cc32352a8394bc6923cb4ff6c048a771aa8e9c33231974397503ca",
+            "facesSha256": [
+              "3c9cd5358b485003d095a88385c467c9c50594d9c35625f07f9a5070b1c4fe74",
+              "4a9dd7487249ac6435796e21c7cf1f9c43c4971bd362077e76bcf85588c3fb9c",
+              "afb8f1a9bef8a50721e6925d80ac8929b67b1fa9a8a07550c64c6fbf815de601",
+              "ce3972c87801f5b159661d1eb298f43fdc918b943ef8a971aaeb87deae755c89"
+            ],
+            "width": 212.23655700683594,
+            "fallbackWidth": 244.2108154296875
+          }
+        ],
+        "sameIsolateLeaseAndRecovery": true,
+        "readerReadyMs": 1603,
+        "scrollFrameMedianUs": 16735,
+        "scrollFrameMaxUs": 24505,
+        "renderedRss": 324530176,
+        "processPeakRss": 459194368,
+        "sourceDigest": "81bc079841a38e91a02a7776d04786a2fc311cfd300064e9fc533ce7c54cf7b4",
+        "frameworkErrors": [],
+        "conversionWarnings": [],
+        "passed": true
+      }
+    },
+    "warmStatistics": {
+      "prepareMs": {
+        "median": 853,
+        "min": 836,
+        "max": 899,
+        "count": 5
+      },
+      "formalOpenMs": {
+        "median": 1477,
+        "min": 1432,
+        "max": 1594,
+        "count": 5
+      },
+      "readerReadyMs": {
+        "median": 1584,
+        "min": 1561,
+        "max": 1603,
+        "count": 5
+      },
+      "processPeakRss": {
+        "median": 456810496,
+        "min": 455192576,
+        "max": 459194368,
+        "count": 5
+      },
+      "scrollFrameMedianUs": {
+        "median": 16735,
+        "min": 16491,
+        "max": 16789,
+        "count": 5
+      },
+      "scrollFrameMaxUs": {
+        "median": 21089,
+        "min": 20488,
+        "max": 26799,
+        "count": 5
+      }
+    },
+    "reportEndpointContract": [
+      {
+        "path": "library.sqlite",
+        "method": "GET",
+        "status": 404
+      },
+      {
+        "path": "report-reopen.json",
+        "method": "POST",
+        "status": 404
+      }
+    ]
+  },
+  "limitations": [
+    "One cold observation; five warm processes are not repeated cold conversions",
+    "Development-signed isolated hosts, not store-distributed production app",
+    "No agreed performance threshold, no pass/fail performance claim",
+    "20 programmatic jumps measure frame wait, not raster GPU duration"
+  ]
+}

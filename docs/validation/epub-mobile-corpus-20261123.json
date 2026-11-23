@@ -1,0 +1,814 @@
+{
+  "date": "2026-11-23",
+  "scope": "Four additional public EPUBs on isolated Android and iPhone Profile hosts, first conversion and new-process cache reopen",
+  "platforms": {
+    "android": {
+      "probeSha256": "ca64fa248836a9642c580708aa05f78434bd7f92d3954852b5c4e79d83ff5551",
+      "cases": [
+        {
+          "sample": "accessible",
+          "first": {
+            "firstAcceptanceRun": true,
+            "sample": "accessible",
+            "platform": "android",
+            "debugBuild": false,
+            "buildMode": "profile",
+            "pid": 30813,
+            "baselineRss": 321077248,
+            "baselinePeakRss": 321077248,
+            "hadPublishedArtifactAtEntry": false,
+            "prepareMs": 19898,
+            "preparedRss": 384180224,
+            "preparedPeakRss": 423084032,
+            "chapters": 22,
+            "canonicalCharacters": 158176,
+            "largestChapter": 11,
+            "largestChapterCharacters": 43499,
+            "formalOpenMs": 1993,
+            "nativeFontProbes": [
+              {
+                "family": "FbooksEpub_5b42a4ac276ca6bce9895037a94c693eecfa32c9a57cee6bf1989fa71e62b039",
+                "facesSha256": [
+                  "eaf82fa8eca1f471c2ad8bf667aa390d0a94bf4f4e2da0cc093ef3b5276d5052"
+                ],
+                "width": 210.81455993652344,
+                "fallbackWidth": 244.2108154296875
+              },
+              {
+                "family": "FbooksEpub_76705900791a09adfca6a8a31e9a195fc2e302999a1aaa5c40b29417af88c286",
+                "facesSha256": [
+                  "9d06e3ac50aafded12ace090f15acc2e7afaa394fe81291637458096e39edd9d"
+                ],
+                "width": 240.6764373779297,
+                "fallbackWidth": 244.2108154296875
+              },
+              {
+                "family": "FbooksEpub_47e40b20312275490698f36158bb69fae866f337a46fbd295ba5934812007286",
+                "facesSha256": [
+                  "b35dd9d2131d5d83a9b87fe9ad22c6288fa3d17688d43302c14da29812417d63"
+                ],
+                "width": 224.99847412109375,
+                "fallbackWidth": 244.2108154296875
+              },
+              {
+                "family": "FbooksEpub_58a954bedc7865158e351a3edca2ba91453065594da1b196d2f6fcd05b5c1406",
+                "facesSha256": [
+                  "11f15c3a6bbd998a8695fdefb3475931c3789aa035d7546f2efe78e83b352f6b"
+                ],
+                "width": 224.99847412109375,
+                "fallbackWidth": 244.2108154296875
+              },
+              {
+                "family": "FbooksEpub_cd848ee9f48e4b6c8c8547af17ce87c6c878e6133d7cf1fa1cfce9680bf9b089",
+                "facesSha256": [
+                  "bd255784bb87b5c41513a12a86f0f9cf061bce4e8256d3bfe7234611002e8f48"
+                ],
+                "width": 224.99847412109375,
+                "fallbackWidth": 244.2108154296875
+              },
+              {
+                "family": "FbooksEpub_0302f55cae39e1a8e9260ff224e2c77cb3e0e08cfe807e235369ee544d29cd01",
+                "facesSha256": [
+                  "960b2bc286c2ff7d49073303858c65e1fc9013c17a971b61123b02c39454ef75"
+                ],
+                "width": 224.99847412109375,
+                "fallbackWidth": 244.2108154296875
+              }
+            ],
+            "sameIsolateLeaseAndRecovery": true,
+            "readerReadyMs": 1240,
+            "scrollFrameMedianUs": 16777,
+            "scrollFrameMaxUs": 29016,
+            "renderedRss": 406048768,
+            "processPeakRss": 455749632,
+            "sourceDigest": "67f75b8e3cd1abe4bb143d91d5424191d5af3115c9d26ff029a38e19f8d16feb",
+            "frameworkErrors": [],
+            "conversionWarnings": [],
+            "passed": true
+          },
+          "reopen": {
+            "firstAcceptanceRun": false,
+            "sample": "accessible",
+            "platform": "android",
+            "debugBuild": false,
+            "buildMode": "profile",
+            "pid": 31684,
+            "baselineRss": 297607168,
+            "baselinePeakRss": 297607168,
+            "hadPublishedArtifactAtEntry": true,
+            "prepareMs": 780,
+            "preparedRss": 417329152,
+            "preparedPeakRss": 426930176,
+            "chapters": 22,
+            "canonicalCharacters": 158176,
+            "largestChapter": 11,
+            "largestChapterCharacters": 43499,
+            "formalOpenMs": 768,
+            "nativeFontProbes": [
+              {
+                "family": "FbooksEpub_5b42a4ac276ca6bce9895037a94c693eecfa32c9a57cee6bf1989fa71e62b039",
+                "facesSha256": [
+                  "eaf82fa8eca1f471c2ad8bf667aa390d0a94bf4f4e2da0cc093ef3b5276d5052"
+                ],
+                "width": 210.81455993652344,
+                "fallbackWidth": 244.2108154296875
+              },
+              {
+                "family": "FbooksEpub_76705900791a09adfca6a8a31e9a195fc2e302999a1aaa5c40b29417af88c286",
+                "facesSha256": [
+                  "9d06e3ac50aafded12ace090f15acc2e7afaa394fe81291637458096e39edd9d"
+                ],
+                "width": 240.6764373779297,
+                "fallbackWidth": 244.2108154296875
+              },
+              {
+                "family": "FbooksEpub_47e40b20312275490698f36158bb69fae866f337a46fbd295ba5934812007286",
+                "facesSha256": [
+                  "b35dd9d2131d5d83a9b87fe9ad22c6288fa3d17688d43302c14da29812417d63"
+                ],
+                "width": 224.99847412109375,
+                "fallbackWidth": 244.2108154296875
+              },
+              {
+                "family": "FbooksEpub_58a954bedc7865158e351a3edca2ba91453065594da1b196d2f6fcd05b5c1406",
+                "facesSha256": [
+                  "11f15c3a6bbd998a8695fdefb3475931c3789aa035d7546f2efe78e83b352f6b"
+                ],
+                "width": 224.99847412109375,
+                "fallbackWidth": 244.2108154296875
+              },
+              {
+                "family": "FbooksEpub_cd848ee9f48e4b6c8c8547af17ce87c6c878e6133d7cf1fa1cfce9680bf9b089",
+                "facesSha256": [
+                  "bd255784bb87b5c41513a12a86f0f9cf061bce4e8256d3bfe7234611002e8f48"
+                ],
+                "width": 224.99847412109375,
+                "fallbackWidth": 244.2108154296875
+              },
+              {
+                "family": "FbooksEpub_0302f55cae39e1a8e9260ff224e2c77cb3e0e08cfe807e235369ee544d29cd01",
+                "facesSha256": [
+                  "960b2bc286c2ff7d49073303858c65e1fc9013c17a971b61123b02c39454ef75"
+                ],
+                "width": 224.99847412109375,
+                "fallbackWidth": 244.2108154296875
+              }
+            ],
+            "sameIsolateLeaseAndRecovery": true,
+            "readerReadyMs": 925,
+            "scrollFrameMedianUs": 16859,
+            "scrollFrameMaxUs": 23087,
+            "renderedRss": 389181440,
+            "processPeakRss": 444477440,
+            "sourceDigest": "67f75b8e3cd1abe4bb143d91d5424191d5af3115c9d26ff029a38e19f8d16feb",
+            "frameworkErrors": [],
+            "conversionWarnings": [],
+            "passed": true
+          }
+        },
+        {
+          "sample": "children",
+          "first": {
+            "firstAcceptanceRun": true,
+            "sample": "children",
+            "platform": "android",
+            "debugBuild": false,
+            "buildMode": "profile",
+            "pid": 795,
+            "baselineRss": 322240512,
+            "baselinePeakRss": 322256896,
+            "hadPublishedArtifactAtEntry": false,
+            "prepareMs": 642,
+            "preparedRss": 362311680,
+            "preparedPeakRss": 385961984,
+            "chapters": 3,
+            "canonicalCharacters": 238430,
+            "largestChapter": 2,
+            "largestChapterCharacters": 237517,
+            "formalOpenMs": 357,
+            "nativeFontProbes": [],
+            "sameIsolateLeaseAndRecovery": true,
+            "readerReadyMs": 881,
+            "scrollFrameMedianUs": 16828,
+            "scrollFrameMaxUs": 44671,
+            "renderedRss": 461561856,
+            "processPeakRss": 461905920,
+            "sourceDigest": "191d14d07bcaefde647e494256f73d789f265c8edc46c404320641b23c86b76a",
+            "frameworkErrors": [],
+            "conversionWarnings": [],
+            "passed": true
+          },
+          "reopen": {
+            "firstAcceptanceRun": false,
+            "sample": "children",
+            "platform": "android",
+            "debugBuild": false,
+            "buildMode": "profile",
+            "pid": 4334,
+            "baselineRss": 311554048,
+            "baselinePeakRss": 311943168,
+            "hadPublishedArtifactAtEntry": true,
+            "prepareMs": 146,
+            "preparedRss": 371724288,
+            "preparedPeakRss": 371724288,
+            "chapters": 3,
+            "canonicalCharacters": 238430,
+            "largestChapter": 2,
+            "largestChapterCharacters": 237517,
+            "formalOpenMs": 475,
+            "nativeFontProbes": [],
+            "sameIsolateLeaseAndRecovery": true,
+            "readerReadyMs": 841,
+            "scrollFrameMedianUs": 16693,
+            "scrollFrameMaxUs": 42964,
+            "renderedRss": 460849152,
+            "processPeakRss": 462188544,
+            "sourceDigest": "191d14d07bcaefde647e494256f73d789f265c8edc46c404320641b23c86b76a",
+            "frameworkErrors": [],
+            "conversionWarnings": [],
+            "passed": true
+          }
+        },
+        {
+          "sample": "wasteland",
+          "first": {
+            "firstAcceptanceRun": true,
+            "sample": "wasteland",
+            "platform": "android",
+            "debugBuild": false,
+            "buildMode": "profile",
+            "pid": 6330,
+            "baselineRss": 320815104,
+            "baselinePeakRss": 322170880,
+            "hadPublishedArtifactAtEntry": false,
+            "prepareMs": 670,
+            "preparedRss": 367579136,
+            "preparedPeakRss": 392704000,
+            "chapters": 1,
+            "canonicalCharacters": 21165,
+            "largestChapter": 0,
+            "largestChapterCharacters": 21165,
+            "formalOpenMs": 172,
+            "nativeFontProbes": [
+              {
+                "family": "FbooksEpub_e04f648044dc990ecb57215b69dd19c1cf5b094277613c6449bb99afbafc2112",
+                "facesSha256": [
+                  "3c65285d84f53f727f26ae3c0657887906dd075b054cea43f1f25e6deaff43a1",
+                  "588be2290fb2d23c04ef90bda5e38ac1da1b5b3075ec26d6242e173238e88b86",
+                  "bfc29f50104138888d436ecaea8d3cd3b0d4bfdf08249a10ff9c117aed15ae3a"
+                ],
+                "width": 241.119140625,
+                "fallbackWidth": 244.2108154296875
+              }
+            ],
+            "sameIsolateLeaseAndRecovery": true,
+            "readerReadyMs": 311,
+            "scrollFrameMedianUs": 16593,
+            "scrollFrameMaxUs": 24807,
+            "renderedRss": 387461120,
+            "processPeakRss": 392704000,
+            "sourceDigest": "d99ea3b847d713a84cfd9cba9cccafb550fcd6af1ca6767b2dade182457deebc",
+            "frameworkErrors": [],
+            "conversionWarnings": [],
+            "passed": true
+          },
+          "reopen": {
+            "firstAcceptanceRun": false,
+            "sample": "wasteland",
+            "platform": "android",
+            "debugBuild": false,
+            "buildMode": "profile",
+            "pid": 6663,
+            "baselineRss": 310947840,
+            "baselinePeakRss": 310947840,
+            "hadPublishedArtifactAtEntry": true,
+            "prepareMs": 176,
+            "preparedRss": 344297472,
+            "preparedPeakRss": 355217408,
+            "chapters": 1,
+            "canonicalCharacters": 21165,
+            "largestChapter": 0,
+            "largestChapterCharacters": 21165,
+            "formalOpenMs": 194,
+            "nativeFontProbes": [
+              {
+                "family": "FbooksEpub_e04f648044dc990ecb57215b69dd19c1cf5b094277613c6449bb99afbafc2112",
+                "facesSha256": [
+                  "3c65285d84f53f727f26ae3c0657887906dd075b054cea43f1f25e6deaff43a1",
+                  "588be2290fb2d23c04ef90bda5e38ac1da1b5b3075ec26d6242e173238e88b86",
+                  "bfc29f50104138888d436ecaea8d3cd3b0d4bfdf08249a10ff9c117aed15ae3a"
+                ],
+                "width": 241.119140625,
+                "fallbackWidth": 244.2108154296875
+              }
+            ],
+            "sameIsolateLeaseAndRecovery": true,
+            "readerReadyMs": 364,
+            "scrollFrameMedianUs": 16631,
+            "scrollFrameMaxUs": 23229,
+            "renderedRss": 396627968,
+            "processPeakRss": 396627968,
+            "sourceDigest": "d99ea3b847d713a84cfd9cba9cccafb550fcd6af1ca6767b2dade182457deebc",
+            "frameworkErrors": [],
+            "conversionWarnings": [],
+            "passed": true
+          }
+        },
+        {
+          "sample": "wasteland-obfuscated",
+          "first": {
+            "firstAcceptanceRun": true,
+            "sample": "wasteland-obfuscated",
+            "platform": "android",
+            "debugBuild": false,
+            "buildMode": "profile",
+            "pid": 5468,
+            "baselineRss": 310923264,
+            "baselinePeakRss": 310923264,
+            "hadPublishedArtifactAtEntry": false,
+            "prepareMs": 627,
+            "preparedRss": 362164224,
+            "preparedPeakRss": 377417728,
+            "chapters": 1,
+            "canonicalCharacters": 21165,
+            "largestChapter": 0,
+            "largestChapterCharacters": 21165,
+            "formalOpenMs": 185,
+            "nativeFontProbes": [
+              {
+                "family": "FbooksEpub_e04f648044dc990ecb57215b69dd19c1cf5b094277613c6449bb99afbafc2112",
+                "facesSha256": [
+                  "3c65285d84f53f727f26ae3c0657887906dd075b054cea43f1f25e6deaff43a1",
+                  "588be2290fb2d23c04ef90bda5e38ac1da1b5b3075ec26d6242e173238e88b86",
+                  "bfc29f50104138888d436ecaea8d3cd3b0d4bfdf08249a10ff9c117aed15ae3a"
+                ],
+                "width": 241.119140625,
+                "fallbackWidth": 244.2108154296875
+              }
+            ],
+            "sameIsolateLeaseAndRecovery": true,
+            "readerReadyMs": 328,
+            "scrollFrameMedianUs": 16662,
+            "scrollFrameMaxUs": 24462,
+            "renderedRss": 391634944,
+            "processPeakRss": 391634944,
+            "sourceDigest": "f941572da9c8c816549f68163fbcb632d6f9857af42aa0a618b86e8c9c3895be",
+            "frameworkErrors": [],
+            "conversionWarnings": [],
+            "passed": true
+          },
+          "reopen": {
+            "firstAcceptanceRun": false,
+            "sample": "wasteland-obfuscated",
+            "platform": "android",
+            "debugBuild": false,
+            "buildMode": "profile",
+            "pid": 5838,
+            "baselineRss": 308703232,
+            "baselinePeakRss": 308703232,
+            "hadPublishedArtifactAtEntry": true,
+            "prepareMs": 254,
+            "preparedRss": 361959424,
+            "preparedPeakRss": 361959424,
+            "chapters": 1,
+            "canonicalCharacters": 21165,
+            "largestChapter": 0,
+            "largestChapterCharacters": 21165,
+            "formalOpenMs": 280,
+            "nativeFontProbes": [
+              {
+                "family": "FbooksEpub_e04f648044dc990ecb57215b69dd19c1cf5b094277613c6449bb99afbafc2112",
+                "facesSha256": [
+                  "3c65285d84f53f727f26ae3c0657887906dd075b054cea43f1f25e6deaff43a1",
+                  "588be2290fb2d23c04ef90bda5e38ac1da1b5b3075ec26d6242e173238e88b86",
+                  "bfc29f50104138888d436ecaea8d3cd3b0d4bfdf08249a10ff9c117aed15ae3a"
+                ],
+                "width": 241.119140625,
+                "fallbackWidth": 244.2108154296875
+              }
+            ],
+            "sameIsolateLeaseAndRecovery": true,
+            "readerReadyMs": 327,
+            "scrollFrameMedianUs": 16892,
+            "scrollFrameMaxUs": 25029,
+            "renderedRss": 387686400,
+            "processPeakRss": 393592832,
+            "sourceDigest": "f941572da9c8c816549f68163fbcb632d6f9857af42aa0a618b86e8c9c3895be",
+            "frameworkErrors": [],
+            "conversionWarnings": [],
+            "passed": true
+          }
+        }
+      ],
+      "fontPairEquivalent": true
+    },
+    "ios": {
+      "probeSha256": "ca64fa248836a9642c580708aa05f78434bd7f92d3954852b5c4e79d83ff5551",
+      "cases": [
+        {
+          "sample": "accessible",
+          "first": {
+            "firstAcceptanceRun": true,
+            "sample": "accessible",
+            "platform": "ios",
+            "debugBuild": false,
+            "buildMode": "profile",
+            "pid": 2062,
+            "baselineRss": 126599168,
+            "baselinePeakRss": 126599168,
+            "hadPublishedArtifactAtEntry": false,
+            "prepareMs": 11135,
+            "preparedRss": 211877888,
+            "preparedPeakRss": 268107776,
+            "chapters": 22,
+            "canonicalCharacters": 158176,
+            "largestChapter": 11,
+            "largestChapterCharacters": 43499,
+            "formalOpenMs": 706,
+            "nativeFontProbes": [
+              {
+                "family": "FbooksEpub_5b42a4ac276ca6bce9895037a94c693eecfa32c9a57cee6bf1989fa71e62b039",
+                "facesSha256": [
+                  "eaf82fa8eca1f471c2ad8bf667aa390d0a94bf4f4e2da0cc093ef3b5276d5052"
+                ],
+                "width": 210.81602478027344,
+                "fallbackWidth": 250.62890625
+              },
+              {
+                "family": "FbooksEpub_76705900791a09adfca6a8a31e9a195fc2e302999a1aaa5c40b29417af88c286",
+                "facesSha256": [
+                  "9d06e3ac50aafded12ace090f15acc2e7afaa394fe81291637458096e39edd9d"
+                ],
+                "width": 240.677978515625,
+                "fallbackWidth": 250.62890625
+              },
+              {
+                "family": "FbooksEpub_47e40b20312275490698f36158bb69fae866f337a46fbd295ba5934812007286",
+                "facesSha256": [
+                  "b35dd9d2131d5d83a9b87fe9ad22c6288fa3d17688d43302c14da29812417d63"
+                ],
+                "width": 225.0,
+                "fallbackWidth": 250.62890625
+              },
+              {
+                "family": "FbooksEpub_58a954bedc7865158e351a3edca2ba91453065594da1b196d2f6fcd05b5c1406",
+                "facesSha256": [
+                  "11f15c3a6bbd998a8695fdefb3475931c3789aa035d7546f2efe78e83b352f6b"
+                ],
+                "width": 225.0,
+                "fallbackWidth": 250.62890625
+              },
+              {
+                "family": "FbooksEpub_cd848ee9f48e4b6c8c8547af17ce87c6c878e6133d7cf1fa1cfce9680bf9b089",
+                "facesSha256": [
+                  "bd255784bb87b5c41513a12a86f0f9cf061bce4e8256d3bfe7234611002e8f48"
+                ],
+                "width": 225.0,
+                "fallbackWidth": 250.62890625
+              },
+              {
+                "family": "FbooksEpub_0302f55cae39e1a8e9260ff224e2c77cb3e0e08cfe807e235369ee544d29cd01",
+                "facesSha256": [
+                  "960b2bc286c2ff7d49073303858c65e1fc9013c17a971b61123b02c39454ef75"
+                ],
+                "width": 225.0,
+                "fallbackWidth": 250.62890625
+              }
+            ],
+            "sameIsolateLeaseAndRecovery": true,
+            "readerReadyMs": 772,
+            "scrollFrameMedianUs": 16755,
+            "scrollFrameMaxUs": 26158,
+            "renderedRss": 212500480,
+            "processPeakRss": 296157184,
+            "sourceDigest": "67f75b8e3cd1abe4bb143d91d5424191d5af3115c9d26ff029a38e19f8d16feb",
+            "frameworkErrors": [],
+            "conversionWarnings": [],
+            "passed": true
+          },
+          "reopen": {
+            "firstAcceptanceRun": false,
+            "sample": "accessible",
+            "platform": "ios",
+            "debugBuild": false,
+            "buildMode": "profile",
+            "pid": 2065,
+            "baselineRss": 126386176,
+            "baselinePeakRss": 126386176,
+            "hadPublishedArtifactAtEntry": true,
+            "prepareMs": 538,
+            "preparedRss": 249249792,
+            "preparedPeakRss": 252788736,
+            "chapters": 22,
+            "canonicalCharacters": 158176,
+            "largestChapter": 11,
+            "largestChapterCharacters": 43499,
+            "formalOpenMs": 639,
+            "nativeFontProbes": [
+              {
+                "family": "FbooksEpub_5b42a4ac276ca6bce9895037a94c693eecfa32c9a57cee6bf1989fa71e62b039",
+                "facesSha256": [
+                  "eaf82fa8eca1f471c2ad8bf667aa390d0a94bf4f4e2da0cc093ef3b5276d5052"
+                ],
+                "width": 210.81602478027344,
+                "fallbackWidth": 250.62890625
+              },
+              {
+                "family": "FbooksEpub_76705900791a09adfca6a8a31e9a195fc2e302999a1aaa5c40b29417af88c286",
+                "facesSha256": [
+                  "9d06e3ac50aafded12ace090f15acc2e7afaa394fe81291637458096e39edd9d"
+                ],
+                "width": 240.677978515625,
+                "fallbackWidth": 250.62890625
+              },
+              {
+                "family": "FbooksEpub_47e40b20312275490698f36158bb69fae866f337a46fbd295ba5934812007286",
+                "facesSha256": [
+                  "b35dd9d2131d5d83a9b87fe9ad22c6288fa3d17688d43302c14da29812417d63"
+                ],
+                "width": 225.0,
+                "fallbackWidth": 250.62890625
+              },
+              {
+                "family": "FbooksEpub_58a954bedc7865158e351a3edca2ba91453065594da1b196d2f6fcd05b5c1406",
+                "facesSha256": [
+                  "11f15c3a6bbd998a8695fdefb3475931c3789aa035d7546f2efe78e83b352f6b"
+                ],
+                "width": 225.0,
+                "fallbackWidth": 250.62890625
+              },
+              {
+                "family": "FbooksEpub_cd848ee9f48e4b6c8c8547af17ce87c6c878e6133d7cf1fa1cfce9680bf9b089",
+                "facesSha256": [
+                  "bd255784bb87b5c41513a12a86f0f9cf061bce4e8256d3bfe7234611002e8f48"
+                ],
+                "width": 225.0,
+                "fallbackWidth": 250.62890625
+              },
+              {
+                "family": "FbooksEpub_0302f55cae39e1a8e9260ff224e2c77cb3e0e08cfe807e235369ee544d29cd01",
+                "facesSha256": [
+                  "960b2bc286c2ff7d49073303858c65e1fc9013c17a971b61123b02c39454ef75"
+                ],
+                "width": 225.0,
+                "fallbackWidth": 250.62890625
+              }
+            ],
+            "sameIsolateLeaseAndRecovery": true,
+            "readerReadyMs": 736,
+            "scrollFrameMedianUs": 16756,
+            "scrollFrameMaxUs": 17582,
+            "renderedRss": 229359616,
+            "processPeakRss": 289521664,
+            "sourceDigest": "67f75b8e3cd1abe4bb143d91d5424191d5af3115c9d26ff029a38e19f8d16feb",
+            "frameworkErrors": [],
+            "conversionWarnings": [],
+            "passed": true
+          }
+        },
+        {
+          "sample": "children",
+          "first": {
+            "firstAcceptanceRun": true,
+            "sample": "children",
+            "platform": "ios",
+            "debugBuild": false,
+            "buildMode": "profile",
+            "pid": 2067,
+            "baselineRss": 130367488,
+            "baselinePeakRss": 130367488,
+            "hadPublishedArtifactAtEntry": false,
+            "prepareMs": 470,
+            "preparedRss": 199131136,
+            "preparedPeakRss": 199606272,
+            "chapters": 3,
+            "canonicalCharacters": 238430,
+            "largestChapter": 2,
+            "largestChapterCharacters": 237517,
+            "formalOpenMs": 281,
+            "nativeFontProbes": [],
+            "sameIsolateLeaseAndRecovery": true,
+            "readerReadyMs": 659,
+            "scrollFrameMedianUs": 16765,
+            "scrollFrameMaxUs": 34371,
+            "renderedRss": 280969216,
+            "processPeakRss": 292913152,
+            "sourceDigest": "191d14d07bcaefde647e494256f73d789f265c8edc46c404320641b23c86b76a",
+            "frameworkErrors": [],
+            "conversionWarnings": [],
+            "passed": true
+          },
+          "reopen": {
+            "firstAcceptanceRun": false,
+            "sample": "children",
+            "platform": "ios",
+            "debugBuild": false,
+            "buildMode": "profile",
+            "pid": 2068,
+            "baselineRss": 126222336,
+            "baselinePeakRss": 126222336,
+            "hadPublishedArtifactAtEntry": true,
+            "prepareMs": 126,
+            "preparedRss": 152469504,
+            "preparedPeakRss": 171786240,
+            "chapters": 3,
+            "canonicalCharacters": 238430,
+            "largestChapter": 2,
+            "largestChapterCharacters": 237517,
+            "formalOpenMs": 373,
+            "nativeFontProbes": [],
+            "sameIsolateLeaseAndRecovery": true,
+            "readerReadyMs": 624,
+            "scrollFrameMedianUs": 16749,
+            "scrollFrameMaxUs": 34152,
+            "renderedRss": 287080448,
+            "processPeakRss": 292388864,
+            "sourceDigest": "191d14d07bcaefde647e494256f73d789f265c8edc46c404320641b23c86b76a",
+            "frameworkErrors": [],
+            "conversionWarnings": [],
+            "passed": true
+          }
+        },
+        {
+          "sample": "wasteland",
+          "first": {
+            "firstAcceptanceRun": true,
+            "sample": "wasteland",
+            "platform": "ios",
+            "debugBuild": false,
+            "buildMode": "profile",
+            "pid": 2070,
+            "baselineRss": 130383872,
+            "baselinePeakRss": 130383872,
+            "hadPublishedArtifactAtEntry": false,
+            "prepareMs": 482,
+            "preparedRss": 191365120,
+            "preparedPeakRss": 209453056,
+            "chapters": 1,
+            "canonicalCharacters": 21165,
+            "largestChapter": 0,
+            "largestChapterCharacters": 21165,
+            "formalOpenMs": 147,
+            "nativeFontProbes": [
+              {
+                "family": "FbooksEpub_e04f648044dc990ecb57215b69dd19c1cf5b094277613c6449bb99afbafc2112",
+                "facesSha256": [
+                  "3c65285d84f53f727f26ae3c0657887906dd075b054cea43f1f25e6deaff43a1",
+                  "588be2290fb2d23c04ef90bda5e38ac1da1b5b3075ec26d6242e173238e88b86",
+                  "bfc29f50104138888d436ecaea8d3cd3b0d4bfdf08249a10ff9c117aed15ae3a"
+                ],
+                "width": 241.119140625,
+                "fallbackWidth": 250.62890625
+              }
+            ],
+            "sameIsolateLeaseAndRecovery": true,
+            "readerReadyMs": 273,
+            "scrollFrameMedianUs": 16784,
+            "scrollFrameMaxUs": 19440,
+            "renderedRss": 202440704,
+            "processPeakRss": 218431488,
+            "sourceDigest": "d99ea3b847d713a84cfd9cba9cccafb550fcd6af1ca6767b2dade182457deebc",
+            "frameworkErrors": [],
+            "conversionWarnings": [],
+            "passed": true
+          },
+          "reopen": {
+            "firstAcceptanceRun": false,
+            "sample": "wasteland",
+            "platform": "ios",
+            "debugBuild": false,
+            "buildMode": "profile",
+            "pid": 2072,
+            "baselineRss": 126533632,
+            "baselinePeakRss": 126533632,
+            "hadPublishedArtifactAtEntry": true,
+            "prepareMs": 129,
+            "preparedRss": 154451968,
+            "preparedPeakRss": 164167680,
+            "chapters": 1,
+            "canonicalCharacters": 21165,
+            "largestChapter": 0,
+            "largestChapterCharacters": 21165,
+            "formalOpenMs": 175,
+            "nativeFontProbes": [
+              {
+                "family": "FbooksEpub_e04f648044dc990ecb57215b69dd19c1cf5b094277613c6449bb99afbafc2112",
+                "facesSha256": [
+                  "3c65285d84f53f727f26ae3c0657887906dd075b054cea43f1f25e6deaff43a1",
+                  "588be2290fb2d23c04ef90bda5e38ac1da1b5b3075ec26d6242e173238e88b86",
+                  "bfc29f50104138888d436ecaea8d3cd3b0d4bfdf08249a10ff9c117aed15ae3a"
+                ],
+                "width": 241.119140625,
+                "fallbackWidth": 250.62890625
+              }
+            ],
+            "sameIsolateLeaseAndRecovery": true,
+            "readerReadyMs": 281,
+            "scrollFrameMedianUs": 16782,
+            "scrollFrameMaxUs": 20320,
+            "renderedRss": 212598784,
+            "processPeakRss": 215171072,
+            "sourceDigest": "d99ea3b847d713a84cfd9cba9cccafb550fcd6af1ca6767b2dade182457deebc",
+            "frameworkErrors": [],
+            "conversionWarnings": [],
+            "passed": true
+          }
+        },
+        {
+          "sample": "wasteland-obfuscated",
+          "first": {
+            "firstAcceptanceRun": true,
+            "sample": "wasteland-obfuscated",
+            "platform": "ios",
+            "debugBuild": false,
+            "buildMode": "profile",
+            "pid": 2074,
+            "baselineRss": 128843776,
+            "baselinePeakRss": 128909312,
+            "hadPublishedArtifactAtEntry": false,
+            "prepareMs": 487,
+            "preparedRss": 191594496,
+            "preparedPeakRss": 211238912,
+            "chapters": 1,
+            "canonicalCharacters": 21165,
+            "largestChapter": 0,
+            "largestChapterCharacters": 21165,
+            "formalOpenMs": 150,
+            "nativeFontProbes": [
+              {
+                "family": "FbooksEpub_e04f648044dc990ecb57215b69dd19c1cf5b094277613c6449bb99afbafc2112",
+                "facesSha256": [
+                  "3c65285d84f53f727f26ae3c0657887906dd075b054cea43f1f25e6deaff43a1",
+                  "588be2290fb2d23c04ef90bda5e38ac1da1b5b3075ec26d6242e173238e88b86",
+                  "bfc29f50104138888d436ecaea8d3cd3b0d4bfdf08249a10ff9c117aed15ae3a"
+                ],
+                "width": 241.119140625,
+                "fallbackWidth": 250.62890625
+              }
+            ],
+            "sameIsolateLeaseAndRecovery": true,
+            "readerReadyMs": 259,
+            "scrollFrameMedianUs": 16768,
+            "scrollFrameMaxUs": 19039,
+            "renderedRss": 206389248,
+            "processPeakRss": 217366528,
+            "sourceDigest": "f941572da9c8c816549f68163fbcb632d6f9857af42aa0a618b86e8c9c3895be",
+            "frameworkErrors": [],
+            "conversionWarnings": [],
+            "passed": true
+          },
+          "reopen": {
+            "firstAcceptanceRun": false,
+            "sample": "wasteland-obfuscated",
+            "platform": "ios",
+            "debugBuild": false,
+            "buildMode": "profile",
+            "pid": 2075,
+            "baselineRss": 126173184,
+            "baselinePeakRss": 126173184,
+            "hadPublishedArtifactAtEntry": true,
+            "prepareMs": 127,
+            "preparedRss": 154157056,
+            "preparedPeakRss": 163790848,
+            "chapters": 1,
+            "canonicalCharacters": 21165,
+            "largestChapter": 0,
+            "largestChapterCharacters": 21165,
+            "formalOpenMs": 176,
+            "nativeFontProbes": [
+              {
+                "family": "FbooksEpub_e04f648044dc990ecb57215b69dd19c1cf5b094277613c6449bb99afbafc2112",
+                "facesSha256": [
+                  "3c65285d84f53f727f26ae3c0657887906dd075b054cea43f1f25e6deaff43a1",
+                  "588be2290fb2d23c04ef90bda5e38ac1da1b5b3075ec26d6242e173238e88b86",
+                  "bfc29f50104138888d436ecaea8d3cd3b0d4bfdf08249a10ff9c117aed15ae3a"
+                ],
+                "width": 241.119140625,
+                "fallbackWidth": 250.62890625
+              }
+            ],
+            "sameIsolateLeaseAndRecovery": true,
+            "readerReadyMs": 284,
+            "scrollFrameMedianUs": 16761,
+            "scrollFrameMaxUs": 18464,
+            "renderedRss": 212484096,
+            "processPeakRss": 216121344,
+            "sourceDigest": "f941572da9c8c816549f68163fbcb632d6f9857af42aa0a618b86e8c9c3895be",
+            "frameworkErrors": [],
+            "conversionWarnings": [],
+            "passed": true
+          }
+        }
+      ],
+      "fontPairEquivalent": true
+    }
+  },
+  "limitations": [
+    "Single Profile observations, not stable Release performance",
+    "20 programmatic scroll jumps, not native touch reading",
+    "Font byte identity and native text measurement, not every-page visual equivalence"
+  ],
+  "resolvedHarnessFailures": [
+    "Initial am start / immediate pidof race; corrected to am start -W. Original log retained in wasteland-pid-race-failed.log."
+  ]
+}

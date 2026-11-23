@@ -1,0 +1,1170 @@
+{
+  "date": "2026-11-23",
+  "device": {
+    "model": "23117RK66C",
+    "androidVersion": "16",
+    "sdk": 36,
+    "reality": "physical"
+  },
+  "speechEngine": "com.xiaomi.mibrain.speech",
+  "explicitSpeechLocale": "zh-Hans",
+  "scope": "Profile converted EPUB TTS and PCM WAV Media Overlays, native completion/cancel, failures and exact paused-state restoration",
+  "warm": {
+    "cold": false,
+    "platform": "android",
+    "buildMode": "profile",
+    "pid": 22089,
+    "events": [
+      {
+        "name": "semantic-session-and-cues",
+        "value": null
+      },
+      {
+        "name": "offline-voice-locales",
+        "value": [
+          "en",
+          "zh",
+          "zh-Hans",
+          "zh-Hant"
+        ]
+      },
+      {
+        "speech": "paused",
+        "error": null
+      },
+      {
+        "speech": "idle",
+        "error": null
+      },
+      {
+        "speech": "paused",
+        "error": null
+      },
+      {
+        "speech": "paused",
+        "error": null
+      },
+      {
+        "speech": "loading",
+        "error": null
+      },
+      {
+        "speech": "playing",
+        "error": null
+      },
+      {
+        "speech": "paused",
+        "error": null
+      },
+      {
+        "name": "tts-paused",
+        "value": null
+      },
+      {
+        "speech": "loading",
+        "error": null
+      },
+      {
+        "speech": "playing",
+        "error": null
+      },
+      {
+        "speech": "playing",
+        "error": null
+      },
+      {
+        "speech": "completed",
+        "error": null
+      },
+      {
+        "name": "tts-completed",
+        "value": {
+          "completed": 2
+        }
+      },
+      {
+        "overlay": "loading",
+        "cue": 0,
+        "positionMs": 0,
+        "error": null
+      },
+      {
+        "overlay": "paused",
+        "cue": 0,
+        "positionMs": 0,
+        "error": null
+      },
+      {
+        "overlay": "loading",
+        "cue": 0,
+        "positionMs": 0,
+        "error": null
+      },
+      {
+        "speech": "paused",
+        "error": null
+      },
+      {
+        "overlay": "paused",
+        "cue": 0,
+        "positionMs": 0,
+        "error": null
+      },
+      {
+        "overlay": "playing",
+        "cue": 0,
+        "positionMs": 0,
+        "error": null
+      },
+      {
+        "overlay": "playing",
+        "cue": 0,
+        "positionMs": 0,
+        "error": null
+      },
+      {
+        "overlay": "playing",
+        "cue": 0,
+        "positionMs": 0,
+        "error": null
+      },
+      {
+        "overlay": "playing",
+        "cue": 0,
+        "positionMs": 11,
+        "error": null
+      },
+      {
+        "overlay": "playing",
+        "cue": 0,
+        "positionMs": 263,
+        "error": null
+      },
+      {
+        "overlay": "playing",
+        "cue": 0,
+        "positionMs": 512,
+        "error": null
+      },
+      {
+        "overlay": "paused",
+        "cue": 0,
+        "positionMs": 511,
+        "error": null
+      },
+      {
+        "overlay": "paused",
+        "cue": 0,
+        "positionMs": 511,
+        "error": null
+      },
+      {
+        "name": "overlay-clock-and-pause",
+        "value": 511
+      },
+      {
+        "overlay": "paused",
+        "cue": 0,
+        "positionMs": 511,
+        "error": null
+      },
+      {
+        "overlay": "paused",
+        "cue": 0,
+        "positionMs": 511,
+        "error": null
+      },
+      {
+        "overlay": "paused",
+        "cue": 0,
+        "positionMs": 511,
+        "error": null
+      },
+      {
+        "overlay": "paused",
+        "cue": 1,
+        "positionMs": 4000,
+        "error": null
+      },
+      {
+        "overlay": "loading",
+        "cue": 1,
+        "positionMs": 4000,
+        "error": null
+      },
+      {
+        "overlay": "paused",
+        "cue": 1,
+        "positionMs": 4000,
+        "error": null
+      },
+      {
+        "overlay": "playing",
+        "cue": 1,
+        "positionMs": 4000,
+        "error": null
+      },
+      {
+        "overlay": "playing",
+        "cue": 1,
+        "positionMs": 4000,
+        "error": null
+      },
+      {
+        "overlay": "playing",
+        "cue": 1,
+        "positionMs": 4000,
+        "error": null
+      },
+      {
+        "overlay": "paused",
+        "cue": 1,
+        "positionMs": 4400,
+        "error": null
+      },
+      {
+        "overlay": "playing",
+        "cue": 1,
+        "positionMs": 4400,
+        "error": null
+      },
+      {
+        "overlay": "playing",
+        "cue": 1,
+        "positionMs": 4400,
+        "error": null
+      },
+      {
+        "overlay": "playing",
+        "cue": 1,
+        "positionMs": 4400,
+        "error": null
+      },
+      {
+        "overlay": "loading",
+        "cue": 1,
+        "positionMs": 4400,
+        "error": null
+      },
+      {
+        "overlay": "loading",
+        "cue": 1,
+        "positionMs": 4400,
+        "error": null
+      },
+      {
+        "overlay": "paused",
+        "cue": 1,
+        "positionMs": 4400,
+        "error": null
+      },
+      {
+        "overlay": "playing",
+        "cue": 1,
+        "positionMs": 4400,
+        "error": null
+      },
+      {
+        "overlay": "playing",
+        "cue": 1,
+        "positionMs": 4400,
+        "error": null
+      },
+      {
+        "overlay": "playing",
+        "cue": 1,
+        "positionMs": 4400,
+        "error": null
+      },
+      {
+        "overlay": "playing",
+        "cue": 1,
+        "positionMs": 4412,
+        "error": null
+      },
+      {
+        "overlay": "playing",
+        "cue": 1,
+        "positionMs": 4727,
+        "error": null
+      },
+      {
+        "overlay": "playing",
+        "cue": 1,
+        "positionMs": 5039,
+        "error": null
+      },
+      {
+        "overlay": "playing",
+        "cue": 1,
+        "positionMs": 5351,
+        "error": null
+      },
+      {
+        "overlay": "playing",
+        "cue": 1,
+        "positionMs": 5665,
+        "error": null
+      },
+      {
+        "overlay": "playing",
+        "cue": 1,
+        "positionMs": 5976,
+        "error": null
+      },
+      {
+        "overlay": "playing",
+        "cue": 1,
+        "positionMs": 6289,
+        "error": null
+      },
+      {
+        "overlay": "playing",
+        "cue": 1,
+        "positionMs": 6601,
+        "error": null
+      },
+      {
+        "overlay": "playing",
+        "cue": 1,
+        "positionMs": 6914,
+        "error": null
+      },
+      {
+        "overlay": "playing",
+        "cue": 1,
+        "positionMs": 7226,
+        "error": null
+      },
+      {
+        "overlay": "playing",
+        "cue": 1,
+        "positionMs": 7540,
+        "error": null
+      },
+      {
+        "overlay": "playing",
+        "cue": 1,
+        "positionMs": 7852,
+        "error": null
+      },
+      {
+        "overlay": "completed",
+        "cue": 1,
+        "positionMs": 8000,
+        "error": null
+      },
+      {
+        "name": "overlay-completed",
+        "value": null
+      },
+      {
+        "overlay": "paused",
+        "cue": 1,
+        "positionMs": 8000,
+        "error": null
+      },
+      {
+        "overlay": "loading",
+        "cue": 0,
+        "positionMs": 0,
+        "error": null
+      },
+      {
+        "overlay": "paused",
+        "cue": 0,
+        "positionMs": 0,
+        "error": null
+      },
+      {
+        "overlay": "loading",
+        "cue": 0,
+        "positionMs": 0,
+        "error": null
+      },
+      {
+        "overlay": "failed",
+        "cue": 0,
+        "positionMs": 0,
+        "error": "PlayerException"
+      },
+      {
+        "name": "corrupt-audio-rejected",
+        "value": "PlayerException"
+      },
+      {
+        "overlay": "loading",
+        "cue": 0,
+        "positionMs": 0,
+        "error": null
+      },
+      {
+        "overlay": "paused",
+        "cue": 0,
+        "positionMs": 0,
+        "error": null
+      },
+      {
+        "overlay": "loading",
+        "cue": 0,
+        "positionMs": 0,
+        "error": null
+      },
+      {
+        "overlay": "paused",
+        "cue": 0,
+        "positionMs": 0,
+        "error": null
+      },
+      {
+        "overlay": "playing",
+        "cue": 0,
+        "positionMs": 0,
+        "error": null
+      },
+      {
+        "overlay": "playing",
+        "cue": 0,
+        "positionMs": 0,
+        "error": null
+      },
+      {
+        "overlay": "playing",
+        "cue": 0,
+        "positionMs": 0,
+        "error": null
+      },
+      {
+        "overlay": "paused",
+        "cue": 0,
+        "positionMs": 0,
+        "error": null
+      },
+      {
+        "overlay": "paused",
+        "cue": 1,
+        "positionMs": 4000,
+        "error": null
+      },
+      {
+        "overlay": "loading",
+        "cue": 1,
+        "positionMs": 4000,
+        "error": null
+      },
+      {
+        "overlay": "paused",
+        "cue": 1,
+        "positionMs": 4000,
+        "error": null
+      },
+      {
+        "overlay": "playing",
+        "cue": 1,
+        "positionMs": 4000,
+        "error": null
+      },
+      {
+        "overlay": "playing",
+        "cue": 1,
+        "positionMs": 4000,
+        "error": null
+      },
+      {
+        "overlay": "playing",
+        "cue": 1,
+        "positionMs": 4000,
+        "error": null
+      },
+      {
+        "overlay": "paused",
+        "cue": 1,
+        "positionMs": 4300,
+        "error": null
+      },
+      {
+        "overlay": "playing",
+        "cue": 1,
+        "positionMs": 4300,
+        "error": null
+      },
+      {
+        "overlay": "playing",
+        "cue": 1,
+        "positionMs": 4300,
+        "error": null
+      },
+      {
+        "overlay": "playing",
+        "cue": 1,
+        "positionMs": 4300,
+        "error": null
+      },
+      {
+        "overlay": "paused",
+        "cue": 1,
+        "positionMs": 4300,
+        "error": null
+      },
+      {
+        "overlay": "paused",
+        "cue": 1,
+        "positionMs": 4300,
+        "error": null
+      },
+      {
+        "speech": "paused",
+        "error": null
+      },
+      {
+        "speech": "paused",
+        "error": null
+      },
+      {
+        "speech": "loading",
+        "error": null
+      },
+      {
+        "overlay": "paused",
+        "cue": 1,
+        "positionMs": 4300,
+        "error": null
+      },
+      {
+        "overlay": "paused",
+        "cue": 1,
+        "positionMs": 4300,
+        "error": null
+      },
+      {
+        "speech": "playing",
+        "error": null
+      },
+      {
+        "speech": "failed",
+        "error": "StateError"
+      },
+      {
+        "name": "missing-voice-rejected",
+        "value": null
+      },
+      {
+        "speech": "paused",
+        "error": null
+      },
+      {
+        "speech": "paused",
+        "error": null
+      },
+      {
+        "speech": "loading",
+        "error": null
+      },
+      {
+        "speech": "playing",
+        "error": null
+      },
+      {
+        "speech": "paused",
+        "error": null
+      },
+      {
+        "name": "COMPLETE",
+        "value": {
+          "speechVoice": "zh-Hans/zh",
+          "sourceDigest": "c76121ed5f715993bc24297b39bb07e3550fe841eb5fdacf060bc6048963f01e"
+        }
+      }
+    ],
+    "passed": true
+  },
+  "cold": {
+    "cold": true,
+    "platform": "android",
+    "buildMode": "profile",
+    "pid": 23135,
+    "events": [
+      {
+        "name": "semantic-session-and-cues",
+        "value": null
+      },
+      {
+        "name": "offline-voice-locales",
+        "value": [
+          "en",
+          "zh",
+          "zh-Hans",
+          "zh-Hant"
+        ]
+      },
+      {
+        "speech": "paused",
+        "error": null
+      },
+      {
+        "overlay": "paused",
+        "cue": 1,
+        "positionMs": 4300,
+        "error": null
+      },
+      {
+        "name": "cold-state-restored",
+        "value": null
+      },
+      {
+        "speech": "loading",
+        "error": null
+      },
+      {
+        "speech": "playing",
+        "error": null
+      },
+      {
+        "speech": "paused",
+        "error": null
+      },
+      {
+        "name": "tts-paused",
+        "value": null
+      },
+      {
+        "speech": "loading",
+        "error": null
+      },
+      {
+        "speech": "playing",
+        "error": null
+      },
+      {
+        "speech": "playing",
+        "error": null
+      },
+      {
+        "speech": "completed",
+        "error": null
+      },
+      {
+        "name": "tts-completed",
+        "value": {
+          "completed": 2
+        }
+      },
+      {
+        "overlay": "loading",
+        "cue": 1,
+        "positionMs": 4300,
+        "error": null
+      },
+      {
+        "overlay": "paused",
+        "cue": 1,
+        "positionMs": 4300,
+        "error": null
+      },
+      {
+        "overlay": "loading",
+        "cue": 1,
+        "positionMs": 4300,
+        "error": null
+      },
+      {
+        "speech": "paused",
+        "error": null
+      },
+      {
+        "overlay": "paused",
+        "cue": 1,
+        "positionMs": 4300,
+        "error": null
+      },
+      {
+        "overlay": "playing",
+        "cue": 1,
+        "positionMs": 4300,
+        "error": null
+      },
+      {
+        "overlay": "playing",
+        "cue": 1,
+        "positionMs": 4300,
+        "error": null
+      },
+      {
+        "overlay": "playing",
+        "cue": 1,
+        "positionMs": 4300,
+        "error": null
+      },
+      {
+        "overlay": "playing",
+        "cue": 1,
+        "positionMs": 4306,
+        "error": null
+      },
+      {
+        "overlay": "playing",
+        "cue": 1,
+        "positionMs": 4621,
+        "error": null
+      },
+      {
+        "overlay": "paused",
+        "cue": 1,
+        "positionMs": 4549,
+        "error": null
+      },
+      {
+        "overlay": "paused",
+        "cue": 1,
+        "positionMs": 4549,
+        "error": null
+      },
+      {
+        "name": "overlay-clock-and-pause",
+        "value": 4549
+      },
+      {
+        "overlay": "paused",
+        "cue": 1,
+        "positionMs": 4549,
+        "error": null
+      },
+      {
+        "overlay": "paused",
+        "cue": 1,
+        "positionMs": 4549,
+        "error": null
+      },
+      {
+        "overlay": "paused",
+        "cue": 1,
+        "positionMs": 4549,
+        "error": null
+      },
+      {
+        "overlay": "paused",
+        "cue": 1,
+        "positionMs": 4000,
+        "error": null
+      },
+      {
+        "overlay": "loading",
+        "cue": 1,
+        "positionMs": 4000,
+        "error": null
+      },
+      {
+        "overlay": "paused",
+        "cue": 1,
+        "positionMs": 4000,
+        "error": null
+      },
+      {
+        "overlay": "playing",
+        "cue": 1,
+        "positionMs": 4000,
+        "error": null
+      },
+      {
+        "overlay": "playing",
+        "cue": 1,
+        "positionMs": 4000,
+        "error": null
+      },
+      {
+        "overlay": "playing",
+        "cue": 1,
+        "positionMs": 4000,
+        "error": null
+      },
+      {
+        "overlay": "paused",
+        "cue": 1,
+        "positionMs": 4400,
+        "error": null
+      },
+      {
+        "overlay": "playing",
+        "cue": 1,
+        "positionMs": 4400,
+        "error": null
+      },
+      {
+        "overlay": "playing",
+        "cue": 1,
+        "positionMs": 4400,
+        "error": null
+      },
+      {
+        "overlay": "playing",
+        "cue": 1,
+        "positionMs": 4400,
+        "error": null
+      },
+      {
+        "overlay": "loading",
+        "cue": 1,
+        "positionMs": 4400,
+        "error": null
+      },
+      {
+        "overlay": "loading",
+        "cue": 1,
+        "positionMs": 4400,
+        "error": null
+      },
+      {
+        "overlay": "paused",
+        "cue": 1,
+        "positionMs": 4400,
+        "error": null
+      },
+      {
+        "overlay": "playing",
+        "cue": 1,
+        "positionMs": 4400,
+        "error": null
+      },
+      {
+        "overlay": "playing",
+        "cue": 1,
+        "positionMs": 4400,
+        "error": null
+      },
+      {
+        "overlay": "playing",
+        "cue": 1,
+        "positionMs": 4400,
+        "error": null
+      },
+      {
+        "overlay": "playing",
+        "cue": 1,
+        "positionMs": 4411,
+        "error": null
+      },
+      {
+        "overlay": "playing",
+        "cue": 1,
+        "positionMs": 4725,
+        "error": null
+      },
+      {
+        "overlay": "playing",
+        "cue": 1,
+        "positionMs": 5037,
+        "error": null
+      },
+      {
+        "overlay": "playing",
+        "cue": 1,
+        "positionMs": 5350,
+        "error": null
+      },
+      {
+        "overlay": "playing",
+        "cue": 1,
+        "positionMs": 5662,
+        "error": null
+      },
+      {
+        "overlay": "playing",
+        "cue": 1,
+        "positionMs": 5975,
+        "error": null
+      },
+      {
+        "overlay": "playing",
+        "cue": 1,
+        "positionMs": 6287,
+        "error": null
+      },
+      {
+        "overlay": "playing",
+        "cue": 1,
+        "positionMs": 6600,
+        "error": null
+      },
+      {
+        "overlay": "playing",
+        "cue": 1,
+        "positionMs": 6912,
+        "error": null
+      },
+      {
+        "overlay": "playing",
+        "cue": 1,
+        "positionMs": 7226,
+        "error": null
+      },
+      {
+        "overlay": "playing",
+        "cue": 1,
+        "positionMs": 7537,
+        "error": null
+      },
+      {
+        "overlay": "playing",
+        "cue": 1,
+        "positionMs": 7849,
+        "error": null
+      },
+      {
+        "overlay": "completed",
+        "cue": 1,
+        "positionMs": 8000,
+        "error": null
+      },
+      {
+        "name": "overlay-completed",
+        "value": null
+      },
+      {
+        "overlay": "paused",
+        "cue": 1,
+        "positionMs": 8000,
+        "error": null
+      },
+      {
+        "overlay": "loading",
+        "cue": 0,
+        "positionMs": 0,
+        "error": null
+      },
+      {
+        "overlay": "paused",
+        "cue": 0,
+        "positionMs": 0,
+        "error": null
+      },
+      {
+        "overlay": "loading",
+        "cue": 0,
+        "positionMs": 0,
+        "error": null
+      },
+      {
+        "overlay": "failed",
+        "cue": 0,
+        "positionMs": 0,
+        "error": "PlayerException"
+      },
+      {
+        "name": "corrupt-audio-rejected",
+        "value": "PlayerException"
+      },
+      {
+        "overlay": "loading",
+        "cue": 0,
+        "positionMs": 0,
+        "error": null
+      },
+      {
+        "overlay": "paused",
+        "cue": 0,
+        "positionMs": 0,
+        "error": null
+      },
+      {
+        "overlay": "loading",
+        "cue": 0,
+        "positionMs": 0,
+        "error": null
+      },
+      {
+        "overlay": "paused",
+        "cue": 0,
+        "positionMs": 0,
+        "error": null
+      },
+      {
+        "overlay": "playing",
+        "cue": 0,
+        "positionMs": 0,
+        "error": null
+      },
+      {
+        "overlay": "playing",
+        "cue": 0,
+        "positionMs": 0,
+        "error": null
+      },
+      {
+        "overlay": "playing",
+        "cue": 0,
+        "positionMs": 0,
+        "error": null
+      },
+      {
+        "overlay": "paused",
+        "cue": 0,
+        "positionMs": 0,
+        "error": null
+      },
+      {
+        "overlay": "paused",
+        "cue": 1,
+        "positionMs": 4000,
+        "error": null
+      },
+      {
+        "overlay": "loading",
+        "cue": 1,
+        "positionMs": 4000,
+        "error": null
+      },
+      {
+        "overlay": "paused",
+        "cue": 1,
+        "positionMs": 4000,
+        "error": null
+      },
+      {
+        "overlay": "playing",
+        "cue": 1,
+        "positionMs": 4000,
+        "error": null
+      },
+      {
+        "overlay": "playing",
+        "cue": 1,
+        "positionMs": 4000,
+        "error": null
+      },
+      {
+        "overlay": "playing",
+        "cue": 1,
+        "positionMs": 4000,
+        "error": null
+      },
+      {
+        "overlay": "paused",
+        "cue": 1,
+        "positionMs": 4300,
+        "error": null
+      },
+      {
+        "overlay": "playing",
+        "cue": 1,
+        "positionMs": 4300,
+        "error": null
+      },
+      {
+        "overlay": "playing",
+        "cue": 1,
+        "positionMs": 4300,
+        "error": null
+      },
+      {
+        "overlay": "playing",
+        "cue": 1,
+        "positionMs": 4300,
+        "error": null
+      },
+      {
+        "overlay": "paused",
+        "cue": 1,
+        "positionMs": 4300,
+        "error": null
+      },
+      {
+        "overlay": "paused",
+        "cue": 1,
+        "positionMs": 4300,
+        "error": null
+      },
+      {
+        "speech": "paused",
+        "error": null
+      },
+      {
+        "speech": "paused",
+        "error": null
+      },
+      {
+        "speech": "loading",
+        "error": null
+      },
+      {
+        "overlay": "paused",
+        "cue": 1,
+        "positionMs": 4300,
+        "error": null
+      },
+      {
+        "overlay": "paused",
+        "cue": 1,
+        "positionMs": 4300,
+        "error": null
+      },
+      {
+        "speech": "playing",
+        "error": null
+      },
+      {
+        "speech": "failed",
+        "error": "StateError"
+      },
+      {
+        "name": "missing-voice-rejected",
+        "value": null
+      },
+      {
+        "speech": "paused",
+        "error": null
+      },
+      {
+        "speech": "paused",
+        "error": null
+      },
+      {
+        "speech": "loading",
+        "error": null
+      },
+      {
+        "speech": "playing",
+        "error": null
+      },
+      {
+        "speech": "paused",
+        "error": null
+      },
+      {
+        "name": "COMPLETE",
+        "value": {
+          "speechVoice": "zh-Hans/zh",
+          "sourceDigest": "c76121ed5f715993bc24297b39bb07e3550fe841eb5fdacf060bc6048963f01e"
+        }
+      }
+    ],
+    "passed": true
+  },
+  "verification": {
+    "targetedFlutterTests": 29,
+    "flutterAnalyze": "passed before subsequent optional system-controls mode"
+  },
+  "limitations": [
+    "No acoustic quality, headphones, real call or system media/lock-screen validation in this run",
+    "Chinese system-reported offline voice and generated PCM WAV only"
+  ],
+  "resolvedValidationFailures": [
+    {
+      "category": "probe environment assumption",
+      "failure": "No element for default en-US voice; explicit zh-CN also not offered",
+      "evidence": "Native getVoices reported en, zh, zh-Hans, zh-Hant; this was a locale-tag mismatch, not absence of all English/Chinese offline voices",
+      "resolution": "Added explicit FBOOKS_SPEECH_LOCALE and Chinese fixture; selected the reported zh-Hans locale, without silent fallback or online voice installation"
+    },
+    {
+      "category": "acceptance host wiring",
+      "failure": "No final report because AndroidRuntime crashed with Invalid notification (no valid small icon)",
+      "resolution": "Copied existing ic_speech_notification.xml from production resources to the isolated host; no product logic change or timeout increase"
+    }
+  ],
+  "sha256": {
+    "tool/probe_epub_native_playback.dart": "d622c44ffa2e4ddc639d4904fc417e23ee971a8f14cb93c113be48fe7935b2c4",
+    "tool/epub_native_probe_paths.dart": "d8391097fca0cf2332aaec81b8453e4a61df19791769b0ab1fd261f3a159e615",
+    "tool/epub_probe_paths.dart": "baf05dbbda431235051b000c91e4b553a1fc13f3ef7b1c1498aa43251ebd1c24",
+    "lib/data/speech/system_speech_engine.dart": "8526337d9ea1eba23d7bdc0315d3f62c2665c4f11bc1787af8ec6493d06d348d",
+    "pubspec.lock": "b719a3d78ec3000f39595fd68aac6c3fd5d615f714aa48e7c70bdb23397273d1"
+  }
+}

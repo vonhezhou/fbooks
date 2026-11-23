@@ -99,6 +99,11 @@ flow-conversions/
   任何活跃租约时本轮维护跳过；同一装配 isolate 使用规范路径协调实例，进程间由真实文件锁
   协调。仓储 I/O 集中在装配 isolate，后台 isolate 仅转换输入快照，不共享仓储；
   Dart 的 POSIX 文件锁是进程级，不能据此承诺同进程多 isolate 的仓储互斥。进程退出释放 OS 锁，下次维护才清理无持有者的租约。
+- 2026-11-23 加固：回收不排队等待本 isolate 的门锁，也不阻塞等待其他进程的
+  门锁；无法取得锁则返回跳过，绝不在未持锁时扫描或删除。读取／发布的租约
+  登记和释放仍等待门锁，不能绕过登记继续操作。任何 `.lease-*` 标记若不是
+  受控名字的普通目录（包括普通文件、符号链接及未知命名），整轮回收跳过且不
+  删除标记；这类标记未排除前会延后回收，读取／发布仍可继续。
 - 缓存命中不改写 document／manifest／head；会短暂创建租约并使用锁文件，因此
   仓储目录需要可写。只读或不支持锁的文件系统保持 I/O 错误语义，正式工厂按已有
   兼容路径恢复，不以忽略锁继续发布。没有后台定时器，也不扫描或清理原始资产目录。
@@ -111,7 +116,126 @@ flow-conversions/
 最终静态分析无问题，全量 4211 项测试通过；五本公开 EPUB 在租约机制下复验
 转换、产物缓存命中、正式打开与重开均通过，均无兼容回退且原件摘要不变。
 本项无 UI 改动，不重复三尺寸截图。2026-11-22 另通过 Android 16 模拟器
-[独立 Java／Dart 进程文件锁契约](epub-offline-native-validation.md)；移动真机文件系统仍待验。
+[独立 Java／Dart 进程文件锁契约](epub-offline-native-validation.md)；Android 真机后续专项见下节。
+
+## 2026-11-23 门锁争用专项
+
+本轮静态分析与全量 **4218 项 Flutter 测试通过**；其中缓存／转换／Provider
+定向 27 项通过。新增四项覆盖：本 isolate 门锁排队时跳过及维护失败后释放、
+独立进程持门锁时保留 head／stage 并在释放后恢复、一个暂存发布者退出而另一
+进程仍持租约、未知名字／文件／链接租约标记的保留与恢复。跨进程暂存测试
+通过正式 guard 登记租约后创建 stage，覆盖发布暂停／终止边界，不声称执行了
+子进程内完整 EPUB 解析。时间使用显式未来时钟覆盖过宽限期删除，避免等待。
+
+Android 16 / API 36 ARM64 模拟器另通过[独立原生探针](../tool/probe_flow_cache_guard.dart)：
+另一个 ART 进程分别持门锁和租约，Dart 回收均跳过，head 和过期 stage 均保留；
+租约期间读取成功，释放后清理 stage 且 head 仍可读取；异常租约文件移除后回收
+恢复。结果及源码摘要见[专项记录](validation/epub-cache-lock-20261123.json)。
+随后在 Android 16 / API 36 真机（型号 23117RK66C）以同一 APK、源码和锁定依赖
+通过相同全部断言，结果保存在专项记录的 physicalDevice 字段。初次锁屏安装被
+系统以 `INSTALL_FAILED_USER_RESTRICTED` 拒绝；按用户要求提示解锁后，安装与
+专项均通过。验证结束停止独立测试应用并恢复锁屏。
+这只验收缓存文件系统契约；iOS 后续模拟器结果见下节，同进程多 isolate 仓储互斥仍未验证，
+不代表 EPUB 真机阅读、播放、进程强制退出或 Release 性能已整体验收。
+
+复现使用仓库外独立 Android 宿主，包名为
+`com.github.vonhezhou.fbooks.flow_conversion_acceptance`，复制当前 lib、test/support、
+工具、资产及锁定依赖；**MainActivity 必须与正式工程一样继承 AudioServiceActivity**。
+默认 FlutterActivity 会使 audio_service 额外启动第二引擎，两个 isolate 重复执行
+探针；初轮 `gate-skips` 与删除 stage 的 PathNotFoundException 已由同 PID 双入口
+日志定位为验收宿主接线错误。仅检查 implicitView 不能区分这两个引擎；改用正式
+Activity 后通过，无 skip、增大超时或忽略删除错误。没有修改正式平台宿主工程。
+
+宿主先以 `PUB_HOSTED_URL=https://pub.flutter-io.cn flutter pub get --offline --enforce-lockfile`
+复用仓库依赖，再构建：
+
+```bash
+FLUTTER_STORAGE_BASE_URL=https://storage.googleapis.com flutter build apk --debug --no-pub \
+  --target-platform android-arm64 -t tool/probe_flow_cache_guard.dart
+```
+
+本机默认 Flutter 镜像缺少引擎 Maven 产物，改官方源后构建通过；不改产品依赖。
+按[原有 DEX 流程](epub-offline-native-validation.md)编译 CacheLease.java，复制到测试包
+`files/cache-lease.dex` 并 chmod 444（全新安装先 mkdir files）。启动前仅重置本探针的
+`files/epub-cache-lock-20261123`。探针依次写入 `gate-request`、`external-request`，
+内容是缓存绝对路径；收到请求后以测试 UID 运行：
+
+```text
+dalvikvm64 -cp files/cache-lease.dex CacheLease <cache-path> gate
+dalvikvm64 -cp files/cache-lease.dex CacheLease <cache-path>
+```
+
+两次命令按请求顺序串行执行，沿用 ready／release／done 文件握手；最终读取同目录
+`report.json` 并确认 passed=true。不要将探针放进产品 bundle，也不要同时启动多个
+探针操作同一目录。验证结束已停止独立测试应用；无 UI 改动，不重复截图或播放验证。
+
+## 2026-11-23 租约删除失败后的恢复
+
+后续复查发现一个已有缺口：句柄已经关闭，但删除租约目录失败时，进程内活跃
+计数没有减少；即使权限恢复，维护仍永久跳过。真实 POSIX 临时目录中以 chmod
+禁止父目录删除可复现 PathAccessException，恢复权限后 maintain=false，新增回归
+先失败，预期 true、实际 false。不是本轮引入的问题，也没有用无锁删除掩盖错误。
+
+现只在 handle.close 成功之后，以 finally 释放该租约的计数，删除异常照常上抛，
+残留标记留给下一轮门锁内维护安全识别。如果 close 本身失败，不提前释放活跃
+计数。另一个租约仍活跃时继续保留产物；最后租约结束后，维护恢复并清理残留。
+新增回归验证这些对外行为，不读取私有计数。真实临时目录故障前后结果及源码
+摘要追加在[缓存锁证据](validation/epub-cache-lock-20261123.json)的
+leaseReleaseFailureRecovery 中，不覆盖此前移动系统验证的历史摘要。
+
+本次 43 项缓存／探针／播放定向、静态分析及全量 4220 项测试通过。权限夹具
+使用 macOS／Linux 的 POSIX chmod，仅在 macOS 实际运行；Windows 不使用这份
+权限夹具。不是每个平台重新跑全量原生流程，也不将桌面权限故障冒称移动端注入。
+
+## iOS 模拟器缓存锁补验
+
+2026-11-23，iOS 26.5 ARM64 模拟器中的 Dart 探针通过上述全部缓存锁断言。
+持锁方是 **Mac 主机上的独立 Python fcntl 进程**，操作同一模拟器应用容器中的
+文件；这验证 iOS 模拟器 Dart 运行时与实际文件锁、回收流程的契约，不能等同于
+两个 iOS 真机进程或真机数据保护／挂起恢复。随后
+[iPhone 12 Profile 单书专项](epub-ios-native-validation.md)通过缓存读写、本 isolate
+活动租约保护、暂存回收与新进程恢复；iOS 真机并发跨进程争用仍待验。
+当前 iOS 转换目录来自 `getApplicationSupportDirectory()/fbooks/flow-conversions`，
+属于主 App 私有容器（见[Provider](../lib/app/providers.dart)）；分享扩展只访问
+App Group 的 ShareInbox（见[共享收件箱](../ios/Shared/ShareInbox.swift)），并不共享
+转换目录。不能将收件箱的锁测试当作转换锁测试，也不为验证并发而把产品缓存
+搬入 App Group。未来若由独立进程或扩展访问同一转换目录，需补该实际部署下的
+iOS 真机并发锁与进程退出契约；当前模拟器证据不替代它。
+结果和本轮源码摘要见[独立记录](validation/epub-cache-lock-ios-20261123.json)，
+不覆盖此前 Android 记录中的原始源码摘要。
+
+本轮只改验收工具：iOS 的 Application Support 路径含 UUID，无法用路径包名
+确认隔离身份。独立宿主通过 `fbooks.acceptance/identity` MethodChannel 返回
+`Bundle.main.bundleIdentifier`；探针拒绝缺失、正式或未知身份后才创建缓存目录，
+不接受编译参数自报身份。宿主在 `didInitializeImplicitFlutterEngine` 中注册插件后加入：
+
+```swift
+let channel = FlutterMethodChannel(name: "fbooks.acceptance/identity",
+  binaryMessenger: engineBridge.applicationRegistrar.messenger())
+channel.setMethodCallHandler { call, result in
+  if call.method == "bundleIdentifier" { result(Bundle.main.bundleIdentifier) }
+  else { result(FlutterMethodNotImplemented) }
+}
+```
+
+仅修改仓库外的独立宿主，bundle 为
+`com.github.vonhezhou.fbooks.flowConversionAcceptance`；正式 iOS 工程未修改。
+复制当前 lib、工具、test/support、资产和锁定依赖，以相同离线锁定命令安装依赖，
+再执行：
+
+```bash
+flutter build ios --simulator --debug --no-pub -t tool/probe_flow_cache_guard.dart
+python3 tool/probe_flow_cache_guard_ios.py --simulator <dedicated-simulator-udid> \
+  --app <host>/build/ios/iphonesimulator/Runner.app --output <result.json>
+```
+
+[驱动](../tool/probe_flow_cache_guard_ios.py)安装前检查实际 Info.plist，拒绝产品包；
+只重置当前探针子目录，外部进程持门锁／租约并完成请求握手，最终停止测试 App。
+不可同时启动多个驱动操作同一探针目录。本轮定向 17 项、静态分析及全量
+**4219 项 Flutter 测试通过**；新增身份回归覆盖 UUID 容器、缺失／正式／未知身份
+和越界名字，Python 正式包安装前拒绝也通过。初次无提权的设备发现因宿主沙盒
+无法访问 CoreSimulator/CoreDevice 服务失败，使用所需系统服务权限后恢复；无
+业务代码变更，无 UI、播放或性能验收。本轮结束已停止测试 App 并关闭本轮启动的模拟器。
 
 ## 缓存阅读与装配
 

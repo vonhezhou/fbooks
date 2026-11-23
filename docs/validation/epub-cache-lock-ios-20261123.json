@@ -1,0 +1,50 @@
+{
+  "platform": "ios",
+  "gate-skips": true,
+  "gate-preserves-stage": true,
+  "gate-preserves-head": true,
+  "gate-recovers": true,
+  "gate-head-readable": true,
+  "external-skips": true,
+  "external-preserves-stage": true,
+  "external-preserves-head": true,
+  "lease-allows-reader": true,
+  "external-recovers": true,
+  "external-head-readable": true,
+  "unknown-marker-skips": true,
+  "unknown-marker-recovers": true,
+  "final-head-readable": true,
+  "passed": true,
+  "externalLockHolder": "macOS host Python fcntl process, same simulator-container filesystem",
+  "debugBuild": true,
+  "date": "2026-11-23",
+  "runtime": "iOS 26.5 simulator ARM64",
+  "scope": "iOS simulator Dart runtime with a macOS host fcntl process sharing the app-container filesystem",
+  "verification": {
+    "targetedFlutterTests": 17,
+    "fullFlutterTests": 4219,
+    "flutterAnalyze": "passed",
+    "pythonProductBundleRejection": "passed"
+  },
+  "limitations": [
+    "No iOS physical-device filesystem or data-protection validation",
+    "External lock holder is a macOS host process, not a second iOS process",
+    "No same-process multi-isolate repository guarantee",
+    "No UI, playback, crash recovery or Release performance validation"
+  ],
+  "resolvedValidationFailures": [
+    {
+      "category": "environment",
+      "failure": "Sandbox denied access to CoreSimulator/CoreDevice services during initial device discovery",
+      "resolution": "Read device state and operate the isolated simulator with required system-service permissions"
+    }
+  ],
+  "sha256": {
+    "lib/data/reader/flow_conversion_cache_guard.dart": "07e02cae379810ae7f6a6e12aebbb29daebfcc0d0d9ac2a7bc20c44806e37afa",
+    "tool/epub_probe_paths.dart": "baf05dbbda431235051b000c91e4b553a1fc13f3ef7b1c1498aa43251ebd1c24",
+    "tool/probe_flow_cache_guard.dart": "baa3962fefcf267baef6982c55a8cec3a67ec9953e1d6878e128472e6eda4581",
+    "tool/probe_flow_cache_guard_ios.py": "ec98fc8ecd31c81c8e3a2df857ee9ea4a90c41944c972db5fe28e72cab422d77",
+    "test/tool/epub_probe_paths_test.dart": "ace74b637b23ed98ef8b4f4321724826e357b003079597b029e694a67be44176",
+    "pubspec.lock": "b719a3d78ec3000f39595fd68aac6c3fd5d615f714aa48e7c70bdb23397273d1"
+  }
+}

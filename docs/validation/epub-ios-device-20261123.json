@@ -1,0 +1,98 @@
+{
+  "date": "2026-11-23",
+  "device": {
+    "model": "iPhone 12",
+    "productType": "iPhone13,2",
+    "osVersion": "27.2.1",
+    "reality": "physical"
+  },
+  "scope": "Single public EPUB, Profile native conversion, cache reuse, formal semantic reader layout and persisted bookmark recovery across two processes",
+  "first": {
+    "firstAcceptanceRun": true,
+    "platform": "ios",
+    "debugBuild": false,
+    "buildMode": "profile",
+    "pid": 1936,
+    "baselineRss": 122732544,
+    "baselinePeakRss": 122732544,
+    "hadPublishedArtifactAtEntry": false,
+    "prepareMs": 12794,
+    "preparedRss": 173899776,
+    "preparedPeakRss": 250413056,
+    "chapters": 144,
+    "canonicalCharacters": 998537,
+    "largestChapter": 59,
+    "largestChapterCharacters": 36915,
+    "formalOpenMs": 1306,
+    "sameIsolateLeaseAndRecovery": true,
+    "readerReadyMs": 1447,
+    "scrollFrameMedianUs": 16802,
+    "scrollFrameMaxUs": 20493,
+    "renderedRss": 189906944,
+    "processPeakRss": 310116352,
+    "sourceDigest": "81bc079841a38e91a02a7776d04786a2fc311cfd300064e9fc533ce7c54cf7b4",
+    "frameworkErrors": [],
+    "passed": true
+  },
+  "reopen": {
+    "firstAcceptanceRun": false,
+    "platform": "ios",
+    "debugBuild": false,
+    "buildMode": "profile",
+    "pid": 1944,
+    "baselineRss": 120700928,
+    "baselinePeakRss": 120700928,
+    "hadPublishedArtifactAtEntry": true,
+    "prepareMs": 755,
+    "preparedRss": 286900224,
+    "preparedPeakRss": 286900224,
+    "chapters": 144,
+    "canonicalCharacters": 998537,
+    "largestChapter": 59,
+    "largestChapterCharacters": 36915,
+    "formalOpenMs": 1260,
+    "sameIsolateLeaseAndRecovery": true,
+    "readerReadyMs": 1413,
+    "scrollFrameMedianUs": 16719,
+    "scrollFrameMaxUs": 20395,
+    "renderedRss": 198066176,
+    "processPeakRss": 338214912,
+    "sourceDigest": "81bc079841a38e91a02a7776d04786a2fc311cfd300064e9fc533ce7c54cf7b4",
+    "frameworkErrors": [],
+    "passed": true
+  },
+  "verification": {
+    "targetedFlutterTests": 21,
+    "fullFlutterTests": 4219,
+    "flutterAnalyze": "passed",
+    "codesignDeepVerification": "passed"
+  },
+  "limitations": [
+    "Single Profile observation, not a stable Release performance benchmark",
+    "Programmatic layout and scroll jumps, not native touch or screenshot review",
+    "Only same assembly-isolate lease and cleanup tested on iOS device; no concurrent second iOS process lock test",
+    "No real playback, system media controls, interruption or lock-screen data-protection validation",
+    "No forced crash mid-publication on device"
+  ],
+  "resolvedValidationFailures": [
+    {
+      "category": "signing environment",
+      "failure": "No Xcode account and no per-bundle provisioning profile for isolated bundle",
+      "resolution": "Reused an existing wildcard development profile that includes the device and an available development certificate; no account resources changed"
+    },
+    {
+      "category": "signing configuration",
+      "failure": "Xcode-managed cached profile cannot be selected as a manually managed profile",
+      "resolution": "Built with --no-codesign, embedded the existing profile, signed nested frameworks and the app locally with matching entitlements, verified codesign --deep --strict before installation"
+    }
+  ],
+  "sha256": {
+    "tool/probe_epub_native_corpus.dart": "215f73aa446c6459322de6c569c6ca5a6edeccdfdbd94bea75e46b218a242fc3",
+    "tool/epub_native_probe_paths.dart": "d8391097fca0cf2332aaec81b8453e4a61df19791769b0ab1fd261f3a159e615",
+    "tool/epub_probe_paths.dart": "baf05dbbda431235051b000c91e4b553a1fc13f3ef7b1c1498aa43251ebd1c24",
+    "lib/data/reader/local_epub_flow_conversion.dart": "1359317d801a6b3887c6afd4a45bbab41c8040a147c5dd264453e2f985f3d28a",
+    "lib/data/reader/local_flow_conversion_artifacts.dart": "8dfc64f95285be459df7a4777ba818317326940ac748b9f70367cae62735c975",
+    "lib/data/reader/flow_conversion_cache_guard.dart": "07e02cae379810ae7f6a6e12aebbb29daebfcc0d0d9ac2a7bc20c44806e37afa",
+    "pubspec.lock": "b719a3d78ec3000f39595fd68aac6c3fd5d615f714aa48e7c70bdb23397273d1"
+  }
+}

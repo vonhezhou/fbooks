@@ -1,0 +1,1457 @@
+{
+  "date": "2026-11-23",
+  "scope": "Simulator native long-press drag expands a word to multiword selection, then real Highlight menu and exact new-process restoration",
+  "cacheGuardSha256": "edcccde21c3b55b71e6634bd46f4bde80145de366c7b94556ab32e95315a14bd",
+  "platforms": {
+    "ios": {
+      "environment": "iOS 26.5 simulator",
+      "firstProbeSha256": "d05f12fbed6d85b0f8a705bcc23b7fd5ab4c5c17777b57cf5c3714545e27a4f3",
+      "reopenProbeSha256": "f3bc193bbd4024f2688f822c02517c8971e8440b47d146ef5a34725aaa8a45b3",
+      "first": {
+        "firstAcceptanceRun": true,
+        "sample": "moby",
+        "nativeTouch": true,
+        "nativeAnnotation": true,
+        "nativeNote": false,
+        "nativeSelection": true,
+        "releaseBenchmark": false,
+        "benchmarkRun": "",
+        "platform": "ios",
+        "debugBuild": true,
+        "buildMode": "debug",
+        "pid": 13546,
+        "baselineRss": 810647552,
+        "baselinePeakRss": 825950208,
+        "hadPublishedArtifactAtEntry": false,
+        "prepareMs": 8437,
+        "preparedRss": 1013760000,
+        "preparedPeakRss": 1027129344,
+        "chapters": 144,
+        "canonicalCharacters": 998537,
+        "largestChapter": 59,
+        "largestChapterCharacters": 36915,
+        "formalOpenMs": 1008,
+        "nativeFontProbes": [
+          {
+            "family": "FbooksEpub_2111024911cc32352a8394bc6923cb4ff6c048a771aa8e9c33231974397503ca",
+            "facesSha256": [
+              "3c9cd5358b485003d095a88385c467c9c50594d9c35625f07f9a5070b1c4fe74",
+              "4a9dd7487249ac6435796e21c7cf1f9c43c4971bd362077e76bcf85588c3fb9c",
+              "afb8f1a9bef8a50721e6925d80ac8929b67b1fa9a8a07550c64c6fbf815de601",
+              "ce3972c87801f5b159661d1eb298f43fdc918b943ef8a971aaeb87deae755c89"
+            ],
+            "width": 212.23802185058594,
+            "fallbackWidth": 250.62890625
+          }
+        ],
+        "sameIsolateLeaseAndRecovery": true,
+        "readerReadyMs": 1826,
+        "rendererInitialLocator": {
+          "index": 59,
+          "offset": 0,
+          "paragraph": null,
+          "character": null,
+          "chapter": "epub:chapter_054.xhtml#",
+          "version": 1,
+          "key": "epub:chapter_054.xhtml#",
+          "revision": "36915-fff0784-6e2e3dd4",
+          "start": 0,
+          "end": 5
+        },
+        "nativeProgressSamples": [
+          {
+            "elapsedMs": 0,
+            "pixels": 1771.0049771557942,
+            "locator": {
+              "index": 59,
+              "offset": 0,
+              "paragraph": null,
+              "character": null,
+              "chapter": "epub:chapter_054.xhtml#",
+              "version": 1,
+              "key": "epub:chapter_054.xhtml#",
+              "revision": "36915-fff0784-6e2e3dd4",
+              "start": 0,
+              "end": 5
+            }
+          },
+          {
+            "elapsedMs": 387,
+            "pixels": 1771.0049771557942,
+            "locator": {
+              "index": 59,
+              "offset": 1771,
+              "paragraph": 5,
+              "character": 287,
+              "chapter": "epub:chapter_054.xhtml#",
+              "version": 1,
+              "key": "epub:chapter_054.xhtml#",
+              "revision": "36915-fff0784-6e2e3dd4",
+              "start": 1845,
+              "end": 1845
+            }
+          }
+        ],
+        "savedTouchLocator": {
+          "index": 59,
+          "offset": 1764,
+          "paragraph": 5,
+          "character": 287,
+          "chapter": "epub:chapter_054.xhtml#",
+          "version": 1,
+          "key": "epub:chapter_054.xhtml#",
+          "revision": "36915-fff0784-6e2e3dd4",
+          "start": 1845,
+          "end": 1845
+        },
+        "nativeScrollDelta": 1605.604977537264,
+        "selectionPointerEvents": [
+          {
+            "elapsedMs": 125,
+            "type": "PointerAddedEvent",
+            "kind": "touch",
+            "x": 201.0,
+            "y": 431.0
+          },
+          {
+            "elapsedMs": 126,
+            "type": "PointerDownEvent",
+            "kind": "touch",
+            "x": 201.0,
+            "y": 431.0
+          },
+          {
+            "elapsedMs": 1047,
+            "type": "PointerMoveEvent",
+            "kind": "touch",
+            "x": 201.0,
+            "y": 432.6666666666667
+          },
+          {
+            "elapsedMs": 1109,
+            "type": "PointerMoveEvent",
+            "kind": "touch",
+            "x": 201.0,
+            "y": 440.0
+          },
+          {
+            "elapsedMs": 1166,
+            "type": "PointerMoveEvent",
+            "kind": "touch",
+            "x": 201.0,
+            "y": 446.6666666666667
+          },
+          {
+            "elapsedMs": 1226,
+            "type": "PointerMoveEvent",
+            "kind": "touch",
+            "x": 201.0,
+            "y": 456.0
+          },
+          {
+            "elapsedMs": 1293,
+            "type": "PointerMoveEvent",
+            "kind": "touch",
+            "x": 201.0,
+            "y": 465.6666666666667
+          },
+          {
+            "elapsedMs": 1343,
+            "type": "PointerMoveEvent",
+            "kind": "touch",
+            "x": 201.0,
+            "y": 473.3333333333333
+          },
+          {
+            "elapsedMs": 1393,
+            "type": "PointerMoveEvent",
+            "kind": "touch",
+            "x": 201.0,
+            "y": 480.6666666666667
+          },
+          {
+            "elapsedMs": 1461,
+            "type": "PointerMoveEvent",
+            "kind": "touch",
+            "x": 201.0,
+            "y": 491.0
+          },
+          {
+            "elapsedMs": 1525,
+            "type": "PointerMoveEvent",
+            "kind": "touch",
+            "x": 201.0,
+            "y": 501.0
+          },
+          {
+            "elapsedMs": 1582,
+            "type": "PointerMoveEvent",
+            "kind": "touch",
+            "x": 201.0,
+            "y": 508.0
+          },
+          {
+            "elapsedMs": 1643,
+            "type": "PointerMoveEvent",
+            "kind": "touch",
+            "x": 201.0,
+            "y": 517.3333333333333
+          },
+          {
+            "elapsedMs": 1709,
+            "type": "PointerMoveEvent",
+            "kind": "touch",
+            "x": 201.0,
+            "y": 526.0
+          },
+          {
+            "elapsedMs": 1766,
+            "type": "PointerMoveEvent",
+            "kind": "touch",
+            "x": 201.0,
+            "y": 531.3333333333333
+          },
+          {
+            "elapsedMs": 1826,
+            "type": "PointerMoveEvent",
+            "kind": "touch",
+            "x": 201.0,
+            "y": 537.0
+          },
+          {
+            "elapsedMs": 1835,
+            "type": "PointerUpEvent",
+            "kind": "touch",
+            "x": 201.0,
+            "y": 537.0
+          },
+          {
+            "elapsedMs": 1835,
+            "type": "PointerRemovedEvent",
+            "kind": "touch",
+            "x": 201.0,
+            "y": 537.0
+          },
+          {
+            "elapsedMs": 2525,
+            "type": "PointerAddedEvent",
+            "kind": "touch",
+            "x": 225.33333333333334,
+            "y": 386.3333333333333
+          },
+          {
+            "elapsedMs": 2528,
+            "type": "PointerDownEvent",
+            "kind": "touch",
+            "x": 225.33333333333334,
+            "y": 386.3333333333333
+          },
+          {
+            "elapsedMs": 2592,
+            "type": "PointerUpEvent",
+            "kind": "touch",
+            "x": 225.33333333333334,
+            "y": 386.3333333333333
+          },
+          {
+            "elapsedMs": 2600,
+            "type": "PointerRemovedEvent",
+            "kind": "touch",
+            "x": 225.33333333333334,
+            "y": 386.3333333333333
+          }
+        ],
+        "selectionSamples": [
+          {
+            "elapsedMs": 2,
+            "selections": []
+          },
+          {
+            "elapsedMs": 648,
+            "selections": [
+              {
+                "characters": 4,
+                "start": 2735,
+                "end": 2739
+              },
+              {
+                "characters": 4,
+                "start": 2735,
+                "end": 2739
+              },
+              {
+                "characters": 4,
+                "start": 386,
+                "end": 390
+              }
+            ]
+          },
+          {
+            "elapsedMs": 1147,
+            "selections": [
+              {
+                "characters": 45,
+                "start": 2735,
+                "end": 2780
+              },
+              {
+                "characters": 45,
+                "start": 2735,
+                "end": 2780
+              },
+              {
+                "characters": 45,
+                "start": 386,
+                "end": 431
+              }
+            ]
+          },
+          {
+            "elapsedMs": 1371,
+            "selections": [
+              {
+                "characters": 94,
+                "start": 2735,
+                "end": 2829
+              },
+              {
+                "characters": 94,
+                "start": 2735,
+                "end": 2829
+              },
+              {
+                "characters": 94,
+                "start": 386,
+                "end": 480
+              }
+            ]
+          },
+          {
+            "elapsedMs": 1569,
+            "selections": [
+              {
+                "characters": 139,
+                "start": 2735,
+                "end": 2874
+              },
+              {
+                "characters": 139,
+                "start": 2735,
+                "end": 2874
+              },
+              {
+                "characters": 139,
+                "start": 386,
+                "end": 525
+              }
+            ]
+          },
+          {
+            "elapsedMs": 1821,
+            "selections": [
+              {
+                "characters": 182,
+                "start": 2735,
+                "end": 2917
+              },
+              {
+                "characters": 182,
+                "start": 2735,
+                "end": 2917
+              },
+              {
+                "characters": 182,
+                "start": 386,
+                "end": 568
+              }
+            ]
+          },
+          {
+            "elapsedMs": 2668,
+            "selections": []
+          }
+        ],
+        "preHighlightProgress": {
+          "index": 59,
+          "offset": 1771,
+          "paragraph": 5,
+          "character": 287,
+          "chapter": "epub:chapter_054.xhtml#",
+          "version": 1,
+          "key": "epub:chapter_054.xhtml#",
+          "revision": "36915-fff0784-6e2e3dd4",
+          "start": 1845,
+          "end": 1845
+        },
+        "nativeHighlight": {
+          "id": "b12d837c-dda1-411c-aef2-ba5868d0e513",
+          "locator": {
+            "index": 59,
+            "offset": 0,
+            "paragraph": null,
+            "character": null,
+            "chapter": "epub:chapter_054.xhtml#",
+            "version": 1,
+            "key": "epub:chapter_054.xhtml#",
+            "revision": "36915-fff0784-6e2e3dd4",
+            "start": 2259,
+            "end": 2411
+          },
+          "quoteSha256": "19038fdf72827d0d005910aa680b0e0b500ce08cd6508301483daa49662cbd4d",
+          "color": "yellow",
+          "note": "",
+          "createdAt": "2026-11-23T14:57:46.000",
+          "updatedAt": "2026-11-23T14:57:46.000"
+        },
+        "renderedRss": 1000390656,
+        "processPeakRss": 1120534528,
+        "sourceDigest": "81bc079841a38e91a02a7776d04786a2fc311cfd300064e9fc533ce7c54cf7b4",
+        "frameworkErrors": [],
+        "conversionWarnings": [],
+        "passed": true
+      },
+      "reopen": {
+        "firstAcceptanceRun": false,
+        "sample": "moby",
+        "nativeTouch": true,
+        "nativeAnnotation": true,
+        "nativeNote": false,
+        "nativeSelection": true,
+        "releaseBenchmark": false,
+        "benchmarkRun": "",
+        "platform": "ios",
+        "debugBuild": true,
+        "buildMode": "debug",
+        "pid": 16402,
+        "baselineRss": 807550976,
+        "baselinePeakRss": 818069504,
+        "hadPublishedArtifactAtEntry": true,
+        "prepareMs": 594,
+        "preparedRss": 984596480,
+        "preparedPeakRss": 1025130496,
+        "chapters": 144,
+        "canonicalCharacters": 998537,
+        "largestChapter": 59,
+        "largestChapterCharacters": 36915,
+        "formalOpenMs": 1065,
+        "nativeFontProbes": [
+          {
+            "family": "FbooksEpub_2111024911cc32352a8394bc6923cb4ff6c048a771aa8e9c33231974397503ca",
+            "facesSha256": [
+              "3c9cd5358b485003d095a88385c467c9c50594d9c35625f07f9a5070b1c4fe74",
+              "4a9dd7487249ac6435796e21c7cf1f9c43c4971bd362077e76bcf85588c3fb9c",
+              "afb8f1a9bef8a50721e6925d80ac8929b67b1fa9a8a07550c64c6fbf815de601",
+              "ce3972c87801f5b159661d1eb298f43fdc918b943ef8a971aaeb87deae755c89"
+            ],
+            "width": 212.23802185058594,
+            "fallbackWidth": 250.62890625
+          }
+        ],
+        "persistedTouchLocatorAtEntry": {
+          "index": 59,
+          "offset": 1764,
+          "paragraph": 5,
+          "character": 287,
+          "chapter": "epub:chapter_054.xhtml#",
+          "version": 1,
+          "key": "epub:chapter_054.xhtml#",
+          "revision": "36915-fff0784-6e2e3dd4",
+          "start": 1845,
+          "end": 1845
+        },
+        "sameIsolateLeaseAndRecovery": true,
+        "readerReadyMs": 1350,
+        "rendererInitialLocator": {
+          "index": 59,
+          "offset": 1764,
+          "paragraph": 5,
+          "character": 287,
+          "chapter": "epub:chapter_054.xhtml#",
+          "version": 1,
+          "key": "epub:chapter_054.xhtml#",
+          "revision": "36915-fff0784-6e2e3dd4",
+          "start": 1845,
+          "end": 1845
+        },
+        "restoredScrollPixels": 1764.3999938964844,
+        "nativeTouchProgressRestored": true,
+        "nativeHighlight": {
+          "id": "b12d837c-dda1-411c-aef2-ba5868d0e513",
+          "locator": {
+            "index": 59,
+            "offset": 0,
+            "paragraph": null,
+            "character": null,
+            "chapter": "epub:chapter_054.xhtml#",
+            "version": 1,
+            "key": "epub:chapter_054.xhtml#",
+            "revision": "36915-fff0784-6e2e3dd4",
+            "start": 2259,
+            "end": 2411
+          },
+          "quoteSha256": "19038fdf72827d0d005910aa680b0e0b500ce08cd6508301483daa49662cbd4d",
+          "color": "yellow",
+          "note": "",
+          "createdAt": "2026-11-23T14:57:46.000",
+          "updatedAt": "2026-11-23T14:57:46.000"
+        },
+        "renderedRss": 981925888,
+        "processPeakRss": 1080606720,
+        "sourceDigest": "81bc079841a38e91a02a7776d04786a2fc311cfd300064e9fc533ce7c54cf7b4",
+        "frameworkErrors": [],
+        "conversionWarnings": [],
+        "passed": true
+      },
+      "hostActions": [
+        {
+          "pid": 13546,
+          "transport": "wda-native-touch",
+          "count": 3,
+          "x": 201,
+          "fromY": 643,
+          "toY": 290,
+          "request": {
+            "pid": 13546,
+            "x": 201.0,
+            "fromY": 642.8000000000001,
+            "toY": 289.79999999999995,
+            "devicePixelRatio": 3.0
+          }
+        },
+        {
+          "pid": 13546,
+          "transport": "wda-native-long-press-and-visible-menu",
+          "x": 201,
+          "y": 431,
+          "menu": "Highlight",
+          "gesture": "native-long-press-drag",
+          "request": {
+            "pid": 13546,
+            "x": 201.0,
+            "y": 431.0,
+            "devicePixelRatio": 3.0,
+            "phase": "highlight",
+            "dragToY": 536.9000000000001
+          }
+        }
+      ],
+      "firstSubstantialMoveAfterDownMs": 983,
+      "priorReopenFailure": {
+        "firstAcceptanceRun": false,
+        "sample": "moby",
+        "nativeTouch": true,
+        "nativeAnnotation": true,
+        "nativeNote": false,
+        "nativeSelection": true,
+        "releaseBenchmark": false,
+        "benchmarkRun": "",
+        "platform": "ios",
+        "debugBuild": true,
+        "buildMode": "debug",
+        "pid": 14891,
+        "baselineRss": 812400640,
+        "baselinePeakRss": 816267264,
+        "hadPublishedArtifactAtEntry": true,
+        "prepareMs": 574,
+        "preparedRss": 960282624,
+        "preparedPeakRss": 1000833024,
+        "chapters": 144,
+        "canonicalCharacters": 998537,
+        "largestChapter": 59,
+        "largestChapterCharacters": 36915,
+        "formalOpenMs": 1145,
+        "nativeFontProbes": [
+          {
+            "family": "FbooksEpub_2111024911cc32352a8394bc6923cb4ff6c048a771aa8e9c33231974397503ca",
+            "facesSha256": [
+              "3c9cd5358b485003d095a88385c467c9c50594d9c35625f07f9a5070b1c4fe74",
+              "4a9dd7487249ac6435796e21c7cf1f9c43c4971bd362077e76bcf85588c3fb9c",
+              "afb8f1a9bef8a50721e6925d80ac8929b67b1fa9a8a07550c64c6fbf815de601",
+              "ce3972c87801f5b159661d1eb298f43fdc918b943ef8a971aaeb87deae755c89"
+            ],
+            "width": 212.23802185058594,
+            "fallbackWidth": 250.62890625
+          }
+        ],
+        "persistedTouchLocatorAtEntry": {
+          "index": 59,
+          "offset": 1764,
+          "paragraph": 5,
+          "character": 287,
+          "chapter": "epub:chapter_054.xhtml#",
+          "version": 1,
+          "key": "epub:chapter_054.xhtml#",
+          "revision": "36915-fff0784-6e2e3dd4",
+          "start": 1845,
+          "end": 1845
+        },
+        "sameIsolateLeaseAndRecovery": true,
+        "readerReadyMs": 1320,
+        "rendererInitialLocator": {
+          "index": 59,
+          "offset": 1764,
+          "paragraph": 5,
+          "character": 287,
+          "chapter": "epub:chapter_054.xhtml#",
+          "version": 1,
+          "key": "epub:chapter_054.xhtml#",
+          "revision": "36915-fff0784-6e2e3dd4",
+          "start": 1845,
+          "end": 1845
+        },
+        "restoredScrollPixels": 1764.3999938964844,
+        "nativeTouchProgressRestored": true,
+        "conversionWarnings": [],
+        "passed": false,
+        "errorType": "_TypeError",
+        "frameworkErrors": []
+      }
+    },
+    "android": {
+      "environment": "Android 16 / API 36 emulator",
+      "firstProbeSha256": "d05f12fbed6d85b0f8a705bcc23b7fd5ab4c5c17777b57cf5c3714545e27a4f3",
+      "reopenProbeSha256": "f3bc193bbd4024f2688f822c02517c8971e8440b47d146ef5a34725aaa8a45b3",
+      "first": {
+        "firstAcceptanceRun": true,
+        "sample": "moby",
+        "nativeTouch": true,
+        "nativeAnnotation": true,
+        "nativeNote": false,
+        "nativeSelection": true,
+        "releaseBenchmark": false,
+        "benchmarkRun": "",
+        "platform": "android",
+        "debugBuild": false,
+        "buildMode": "profile",
+        "pid": 24156,
+        "baselineRss": 239001600,
+        "baselinePeakRss": 245874688,
+        "hadPublishedArtifactAtEntry": false,
+        "prepareMs": 31943,
+        "preparedRss": 308199424,
+        "preparedPeakRss": 371863552,
+        "chapters": 144,
+        "canonicalCharacters": 998537,
+        "largestChapter": 59,
+        "largestChapterCharacters": 36915,
+        "formalOpenMs": 3169,
+        "nativeFontProbes": [
+          {
+            "family": "FbooksEpub_2111024911cc32352a8394bc6923cb4ff6c048a771aa8e9c33231974397503ca",
+            "facesSha256": [
+              "3c9cd5358b485003d095a88385c467c9c50594d9c35625f07f9a5070b1c4fe74",
+              "4a9dd7487249ac6435796e21c7cf1f9c43c4971bd362077e76bcf85588c3fb9c",
+              "afb8f1a9bef8a50721e6925d80ac8929b67b1fa9a8a07550c64c6fbf815de601",
+              "ce3972c87801f5b159661d1eb298f43fdc918b943ef8a971aaeb87deae755c89"
+            ],
+            "width": 212.23655700683594,
+            "fallbackWidth": 234.52734375
+          }
+        ],
+        "sameIsolateLeaseAndRecovery": true,
+        "readerReadyMs": 6775,
+        "rendererInitialLocator": {
+          "index": 59,
+          "offset": 0,
+          "paragraph": null,
+          "character": null,
+          "chapter": "epub:chapter_054.xhtml#",
+          "version": 1,
+          "key": "epub:chapter_054.xhtml#",
+          "revision": "36915-fff0784-6e2e3dd4",
+          "start": 0,
+          "end": 5
+        },
+        "nativeProgressSamples": [
+          {
+            "elapsedMs": 0,
+            "pixels": 1537.8504488582466,
+            "locator": {
+              "index": 59,
+              "offset": 0,
+              "paragraph": null,
+              "character": null,
+              "chapter": "epub:chapter_054.xhtml#",
+              "version": 1,
+              "key": "epub:chapter_054.xhtml#",
+              "revision": "36915-fff0784-6e2e3dd4",
+              "start": 0,
+              "end": 5
+            }
+          },
+          {
+            "elapsedMs": 428,
+            "pixels": 1537.8504488582466,
+            "locator": {
+              "index": 59,
+              "offset": 1538,
+              "paragraph": 5,
+              "character": 99,
+              "chapter": "epub:chapter_054.xhtml#",
+              "version": 1,
+              "key": "epub:chapter_054.xhtml#",
+              "revision": "36915-fff0784-6e2e3dd4",
+              "start": 1689,
+              "end": 1689
+            }
+          }
+        ],
+        "savedTouchLocator": {
+          "index": 59,
+          "offset": 1547,
+          "paragraph": 5,
+          "character": 99,
+          "chapter": "epub:chapter_054.xhtml#",
+          "version": 1,
+          "key": "epub:chapter_054.xhtml#",
+          "revision": "36915-fff0784-6e2e3dd4",
+          "start": 1689,
+          "end": 1689
+        },
+        "nativeScrollDelta": 1372.4504473323677,
+        "selectionPointerEvents": [
+          {
+            "elapsedMs": 105,
+            "type": "PointerAddedEvent",
+            "kind": "touch",
+            "x": 205.71428571428572,
+            "y": 437.3333333333333
+          },
+          {
+            "elapsedMs": 105,
+            "type": "PointerDownEvent",
+            "kind": "touch",
+            "x": 205.71428571428572,
+            "y": 437.3333333333333
+          },
+          {
+            "elapsedMs": 1043,
+            "type": "PointerMoveEvent",
+            "kind": "touch",
+            "x": 205.71428571428572,
+            "y": 556.1904761904761
+          },
+          {
+            "elapsedMs": 1090,
+            "type": "PointerUpEvent",
+            "kind": "touch",
+            "x": 205.71428571428572,
+            "y": 556.1904761904761
+          },
+          {
+            "elapsedMs": 1090,
+            "type": "PointerRemovedEvent",
+            "kind": "touch",
+            "x": 205.71428571428572,
+            "y": 556.1904761904761
+          },
+          {
+            "elapsedMs": 4590,
+            "type": "PointerAddedEvent",
+            "kind": "touch",
+            "x": 342.85714285714283,
+            "y": 401.9047619047619
+          },
+          {
+            "elapsedMs": 4591,
+            "type": "PointerDownEvent",
+            "kind": "touch",
+            "x": 342.85714285714283,
+            "y": 401.9047619047619
+          },
+          {
+            "elapsedMs": 4593,
+            "type": "PointerUpEvent",
+            "kind": "touch",
+            "x": 342.85714285714283,
+            "y": 401.9047619047619
+          },
+          {
+            "elapsedMs": 4593,
+            "type": "PointerRemovedEvent",
+            "kind": "touch",
+            "x": 342.85714285714283,
+            "y": 401.9047619047619
+          },
+          {
+            "elapsedMs": 7454,
+            "type": "PointerAddedEvent",
+            "kind": "touch",
+            "x": 326.85714285714283,
+            "y": 304.0
+          },
+          {
+            "elapsedMs": 7455,
+            "type": "PointerDownEvent",
+            "kind": "touch",
+            "x": 326.85714285714283,
+            "y": 304.0
+          },
+          {
+            "elapsedMs": 7493,
+            "type": "PointerUpEvent",
+            "kind": "touch",
+            "x": 326.85714285714283,
+            "y": 304.0
+          },
+          {
+            "elapsedMs": 7493,
+            "type": "PointerRemovedEvent",
+            "kind": "touch",
+            "x": 326.85714285714283,
+            "y": 304.0
+          }
+        ],
+        "selectionSamples": [
+          {
+            "elapsedMs": 6,
+            "selections": []
+          },
+          {
+            "elapsedMs": 660,
+            "selections": [
+              {
+                "characters": 3,
+                "start": 2599,
+                "end": 2602
+              },
+              {
+                "characters": 3,
+                "start": 2599,
+                "end": 2602
+              },
+              {
+                "characters": 3,
+                "start": 250,
+                "end": 253
+              }
+            ]
+          },
+          {
+            "elapsedMs": 1057,
+            "selections": [
+              {
+                "characters": 181,
+                "start": 2599,
+                "end": 2780
+              },
+              {
+                "characters": 181,
+                "start": 2599,
+                "end": 2780
+              },
+              {
+                "characters": 181,
+                "start": 250,
+                "end": 431
+              }
+            ]
+          },
+          {
+            "elapsedMs": 7510,
+            "selections": []
+          }
+        ],
+        "preHighlightProgress": {
+          "index": 59,
+          "offset": 1538,
+          "paragraph": 5,
+          "character": 99,
+          "chapter": "epub:chapter_054.xhtml#",
+          "version": 1,
+          "key": "epub:chapter_054.xhtml#",
+          "revision": "36915-fff0784-6e2e3dd4",
+          "start": 1689,
+          "end": 1689
+        },
+        "nativeHighlight": {
+          "id": "60ab64f6-02c6-44df-a6ce-9fc9b814aa5c",
+          "locator": {
+            "index": 59,
+            "offset": 0,
+            "paragraph": null,
+            "character": null,
+            "chapter": "epub:chapter_054.xhtml#",
+            "version": 1,
+            "key": "epub:chapter_054.xhtml#",
+            "revision": "36915-fff0784-6e2e3dd4",
+            "start": 2147,
+            "end": 2296
+          },
+          "quoteSha256": "48d2c070f427188a816ae5b4aa5f0ea8f531693d0429c7df56b0dc806d5d14f8",
+          "color": "yellow",
+          "note": "",
+          "createdAt": "2026-11-23T14:58:22.000",
+          "updatedAt": "2026-11-23T14:58:22.000"
+        },
+        "renderedRss": 327524352,
+        "processPeakRss": 405471232,
+        "sourceDigest": "81bc079841a38e91a02a7776d04786a2fc311cfd300064e9fc533ce7c54cf7b4",
+        "frameworkErrors": [],
+        "conversionWarnings": [],
+        "passed": true
+      },
+      "reopen": {
+        "firstAcceptanceRun": false,
+        "sample": "moby",
+        "nativeTouch": true,
+        "nativeAnnotation": true,
+        "nativeNote": false,
+        "nativeSelection": true,
+        "releaseBenchmark": false,
+        "benchmarkRun": "",
+        "platform": "android",
+        "debugBuild": false,
+        "buildMode": "profile",
+        "pid": 25618,
+        "baselineRss": 233951232,
+        "baselinePeakRss": 233951232,
+        "hadPublishedArtifactAtEntry": true,
+        "prepareMs": 2065,
+        "preparedRss": 393728000,
+        "preparedPeakRss": 395325440,
+        "chapters": 144,
+        "canonicalCharacters": 998537,
+        "largestChapter": 59,
+        "largestChapterCharacters": 36915,
+        "formalOpenMs": 2874,
+        "nativeFontProbes": [
+          {
+            "family": "FbooksEpub_2111024911cc32352a8394bc6923cb4ff6c048a771aa8e9c33231974397503ca",
+            "facesSha256": [
+              "3c9cd5358b485003d095a88385c467c9c50594d9c35625f07f9a5070b1c4fe74",
+              "4a9dd7487249ac6435796e21c7cf1f9c43c4971bd362077e76bcf85588c3fb9c",
+              "afb8f1a9bef8a50721e6925d80ac8929b67b1fa9a8a07550c64c6fbf815de601",
+              "ce3972c87801f5b159661d1eb298f43fdc918b943ef8a971aaeb87deae755c89"
+            ],
+            "width": 212.23655700683594,
+            "fallbackWidth": 234.52734375
+          }
+        ],
+        "persistedTouchLocatorAtEntry": {
+          "index": 59,
+          "offset": 1547,
+          "paragraph": 5,
+          "character": 99,
+          "chapter": "epub:chapter_054.xhtml#",
+          "version": 1,
+          "key": "epub:chapter_054.xhtml#",
+          "revision": "36915-fff0784-6e2e3dd4",
+          "start": 1689,
+          "end": 1689
+        },
+        "sameIsolateLeaseAndRecovery": true,
+        "readerReadyMs": 7002,
+        "rendererInitialLocator": {
+          "index": 59,
+          "offset": 1547,
+          "paragraph": 5,
+          "character": 99,
+          "chapter": "epub:chapter_054.xhtml#",
+          "version": 1,
+          "key": "epub:chapter_054.xhtml#",
+          "revision": "36915-fff0784-6e2e3dd4",
+          "start": 1689,
+          "end": 1689
+        },
+        "restoredScrollPixels": 1547.400001525879,
+        "nativeTouchProgressRestored": true,
+        "nativeHighlight": {
+          "id": "60ab64f6-02c6-44df-a6ce-9fc9b814aa5c",
+          "locator": {
+            "index": 59,
+            "offset": 0,
+            "paragraph": null,
+            "character": null,
+            "chapter": "epub:chapter_054.xhtml#",
+            "version": 1,
+            "key": "epub:chapter_054.xhtml#",
+            "revision": "36915-fff0784-6e2e3dd4",
+            "start": 2147,
+            "end": 2296
+          },
+          "quoteSha256": "48d2c070f427188a816ae5b4aa5f0ea8f531693d0429c7df56b0dc806d5d14f8",
+          "color": "yellow",
+          "note": "",
+          "createdAt": "2026-11-23T14:58:22.000",
+          "updatedAt": "2026-11-23T14:58:22.000"
+        },
+        "renderedRss": 317943808,
+        "processPeakRss": 439664640,
+        "sourceDigest": "81bc079841a38e91a02a7776d04786a2fc311cfd300064e9fc533ce7c54cf7b4",
+        "frameworkErrors": [],
+        "conversionWarnings": [],
+        "passed": true
+      },
+      "hostActions": [
+        {
+          "pid": 24156,
+          "transport": "adb-input-swipe",
+          "count": 3,
+          "x": 540,
+          "fromY": 1773,
+          "toY": 730,
+          "request": {
+            "pid": 24156,
+            "x": 205.71428571428572,
+            "fromY": 675.4285714285716,
+            "toY": 278.2857142857143,
+            "devicePixelRatio": 2.625
+          }
+        },
+        {
+          "pid": 24156,
+          "transport": "adb-native-long-press-and-visible-menu",
+          "x": 540,
+          "y": 1148,
+          "menu": "Highlight",
+          "gesture": "native-long-press-drag",
+          "request": {
+            "pid": 24156,
+            "x": 205.71428571428572,
+            "y": 437.14285714285717,
+            "devicePixelRatio": 2.625,
+            "phase": "highlight",
+            "dragToY": 556.2857142857143
+          }
+        }
+      ],
+      "firstSubstantialMoveAfterDownMs": 938,
+      "priorReopenFailure": {
+        "firstAcceptanceRun": false,
+        "sample": "moby",
+        "nativeTouch": true,
+        "nativeAnnotation": true,
+        "nativeNote": false,
+        "nativeSelection": true,
+        "releaseBenchmark": false,
+        "benchmarkRun": "",
+        "platform": "android",
+        "debugBuild": false,
+        "buildMode": "profile",
+        "pid": 25331,
+        "baselineRss": 233037824,
+        "baselinePeakRss": 233037824,
+        "hadPublishedArtifactAtEntry": true,
+        "prepareMs": 2201,
+        "preparedRss": 394010624,
+        "preparedPeakRss": 394010624,
+        "chapters": 144,
+        "canonicalCharacters": 998537,
+        "largestChapter": 59,
+        "largestChapterCharacters": 36915,
+        "formalOpenMs": 2715,
+        "nativeFontProbes": [
+          {
+            "family": "FbooksEpub_2111024911cc32352a8394bc6923cb4ff6c048a771aa8e9c33231974397503ca",
+            "facesSha256": [
+              "3c9cd5358b485003d095a88385c467c9c50594d9c35625f07f9a5070b1c4fe74",
+              "4a9dd7487249ac6435796e21c7cf1f9c43c4971bd362077e76bcf85588c3fb9c",
+              "afb8f1a9bef8a50721e6925d80ac8929b67b1fa9a8a07550c64c6fbf815de601",
+              "ce3972c87801f5b159661d1eb298f43fdc918b943ef8a971aaeb87deae755c89"
+            ],
+            "width": 212.23655700683594,
+            "fallbackWidth": 234.52734375
+          }
+        ],
+        "persistedTouchLocatorAtEntry": {
+          "index": 59,
+          "offset": 1547,
+          "paragraph": 5,
+          "character": 99,
+          "chapter": "epub:chapter_054.xhtml#",
+          "version": 1,
+          "key": "epub:chapter_054.xhtml#",
+          "revision": "36915-fff0784-6e2e3dd4",
+          "start": 1689,
+          "end": 1689
+        },
+        "sameIsolateLeaseAndRecovery": true,
+        "readerReadyMs": 6882,
+        "rendererInitialLocator": {
+          "index": 59,
+          "offset": 1547,
+          "paragraph": 5,
+          "character": 99,
+          "chapter": "epub:chapter_054.xhtml#",
+          "version": 1,
+          "key": "epub:chapter_054.xhtml#",
+          "revision": "36915-fff0784-6e2e3dd4",
+          "start": 1689,
+          "end": 1689
+        },
+        "restoredScrollPixels": 1547.400001525879,
+        "nativeTouchProgressRestored": true,
+        "conversionWarnings": [],
+        "passed": false,
+        "errorType": "_TypeError",
+        "frameworkErrors": []
+      }
+    }
+  },
+  "limitations": [
+    "Simulators only, not a claim about physical device gesture feel",
+    "Long press then drag while held; not independent handle dragging",
+    "Single public Moby-Dick longest chapter in scroll mode",
+    "First and reopen probe hashes differ only by observation assertion scope fix; prior failed reopen reports retained"
+  ],
+  "resolvedHarnessFailures": [
+    {
+      "classification": "new automation input sequence did not hold still before moving",
+      "initialIosTrace": {
+        "firstAcceptanceRun": true,
+        "sample": "moby",
+        "nativeTouch": true,
+        "nativeAnnotation": true,
+        "nativeNote": false,
+        "nativeSelection": true,
+        "releaseBenchmark": false,
+        "benchmarkRun": "",
+        "platform": "ios",
+        "debugBuild": true,
+        "buildMode": "debug",
+        "pid": 11449,
+        "baselineRss": 820396032,
+        "baselinePeakRss": 832765952,
+        "hadPublishedArtifactAtEntry": false,
+        "prepareMs": 8425,
+        "preparedRss": 1015169024,
+        "preparedPeakRss": 1028538368,
+        "chapters": 144,
+        "canonicalCharacters": 998537,
+        "largestChapter": 59,
+        "largestChapterCharacters": 36915,
+        "formalOpenMs": 1023,
+        "nativeFontProbes": [
+          {
+            "family": "FbooksEpub_2111024911cc32352a8394bc6923cb4ff6c048a771aa8e9c33231974397503ca",
+            "facesSha256": [
+              "3c9cd5358b485003d095a88385c467c9c50594d9c35625f07f9a5070b1c4fe74",
+              "4a9dd7487249ac6435796e21c7cf1f9c43c4971bd362077e76bcf85588c3fb9c",
+              "afb8f1a9bef8a50721e6925d80ac8929b67b1fa9a8a07550c64c6fbf815de601",
+              "ce3972c87801f5b159661d1eb298f43fdc918b943ef8a971aaeb87deae755c89"
+            ],
+            "width": 212.23802185058594,
+            "fallbackWidth": 250.62890625
+          }
+        ],
+        "sameIsolateLeaseAndRecovery": true,
+        "readerReadyMs": 1820,
+        "rendererInitialLocator": {
+          "index": 59,
+          "offset": 0,
+          "paragraph": null,
+          "character": null,
+          "chapter": "epub:chapter_054.xhtml#",
+          "version": 1,
+          "key": "epub:chapter_054.xhtml#",
+          "revision": "36915-fff0784-6e2e3dd4",
+          "start": 0,
+          "end": 5
+        },
+        "nativeProgressSamples": [
+          {
+            "elapsedMs": 0,
+            "pixels": 1779.2515474493111,
+            "locator": {
+              "index": 59,
+              "offset": 0,
+              "paragraph": null,
+              "character": null,
+              "chapter": "epub:chapter_054.xhtml#",
+              "version": 1,
+              "key": "epub:chapter_054.xhtml#",
+              "revision": "36915-fff0784-6e2e3dd4",
+              "start": 0,
+              "end": 5
+            }
+          },
+          {
+            "elapsedMs": 425,
+            "pixels": 1779.2515474493111,
+            "locator": {
+              "index": 59,
+              "offset": 1779,
+              "paragraph": 5,
+              "character": 287,
+              "chapter": "epub:chapter_054.xhtml#",
+              "version": 1,
+              "key": "epub:chapter_054.xhtml#",
+              "revision": "36915-fff0784-6e2e3dd4",
+              "start": 1845,
+              "end": 1845
+            }
+          }
+        ],
+        "savedTouchLocator": {
+          "index": 59,
+          "offset": 1779,
+          "paragraph": 5,
+          "character": 287,
+          "chapter": "epub:chapter_054.xhtml#",
+          "version": 1,
+          "key": "epub:chapter_054.xhtml#",
+          "revision": "36915-fff0784-6e2e3dd4",
+          "start": 1845,
+          "end": 1845
+        },
+        "nativeScrollDelta": 1613.8515478307809,
+        "selectionPointerEvents": [
+          {
+            "elapsedMs": 221,
+            "type": "PointerAddedEvent",
+            "kind": "touch",
+            "x": 201.0,
+            "y": 431.0
+          },
+          {
+            "elapsedMs": 222,
+            "type": "PointerDownEvent",
+            "kind": "touch",
+            "x": 201.0,
+            "y": 431.0
+          },
+          {
+            "elapsedMs": 238,
+            "type": "PointerMoveEvent",
+            "kind": "touch",
+            "x": 201.0,
+            "y": 431.6666666666667
+          },
+          {
+            "elapsedMs": 304,
+            "type": "PointerMoveEvent",
+            "kind": "touch",
+            "x": 201.0,
+            "y": 435.0
+          },
+          {
+            "elapsedMs": 355,
+            "type": "PointerMoveEvent",
+            "kind": "touch",
+            "x": 201.0,
+            "y": 437.6666666666667
+          },
+          {
+            "elapsedMs": 421,
+            "type": "PointerMoveEvent",
+            "kind": "touch",
+            "x": 201.0,
+            "y": 441.3333333333333
+          },
+          {
+            "elapsedMs": 471,
+            "type": "PointerMoveEvent",
+            "kind": "touch",
+            "x": 201.0,
+            "y": 444.6666666666667
+          },
+          {
+            "elapsedMs": 521,
+            "type": "PointerMoveEvent",
+            "kind": "touch",
+            "x": 201.0,
+            "y": 447.6666666666667
+          },
+          {
+            "elapsedMs": 576,
+            "type": "PointerMoveEvent",
+            "kind": "touch",
+            "x": 201.0,
+            "y": 451.0
+          },
+          {
+            "elapsedMs": 643,
+            "type": "PointerMoveEvent",
+            "kind": "touch",
+            "x": 201.0,
+            "y": 455.3333333333333
+          },
+          {
+            "elapsedMs": 693,
+            "type": "PointerMoveEvent",
+            "kind": "touch",
+            "x": 201.0,
+            "y": 458.6666666666667
+          },
+          {
+            "elapsedMs": 757,
+            "type": "PointerMoveEvent",
+            "kind": "touch",
+            "x": 201.0,
+            "y": 463.3333333333333
+          },
+          {
+            "elapsedMs": 808,
+            "type": "PointerMoveEvent",
+            "kind": "touch",
+            "x": 201.0,
+            "y": 467.0
+          },
+          {
+            "elapsedMs": 858,
+            "type": "PointerMoveEvent",
+            "kind": "touch",
+            "x": 201.0,
+            "y": 470.3333333333333
+          },
+          {
+            "elapsedMs": 909,
+            "type": "PointerMoveEvent",
+            "kind": "touch",
+            "x": 201.0,
+            "y": 474.0
+          },
+          {
+            "elapsedMs": 960,
+            "type": "PointerMoveEvent",
+            "kind": "touch",
+            "x": 201.0,
+            "y": 477.6666666666667
+          },
+          {
+            "elapsedMs": 1025,
+            "type": "PointerMoveEvent",
+            "kind": "touch",
+            "x": 201.0,
+            "y": 482.3333333333333
+          },
+          {
+            "elapsedMs": 1075,
+            "type": "PointerMoveEvent",
+            "kind": "touch",
+            "x": 201.0,
+            "y": 486.0
+          },
+          {
+            "elapsedMs": 1126,
+            "type": "PointerMoveEvent",
+            "kind": "touch",
+            "x": 201.0,
+            "y": 489.3333333333333
+          },
+          {
+            "elapsedMs": 1191,
+            "type": "PointerMoveEvent",
+            "kind": "touch",
+            "x": 201.0,
+            "y": 494.0
+          },
+          {
+            "elapsedMs": 1242,
+            "type": "PointerMoveEvent",
+            "kind": "touch",
+            "x": 201.0,
+            "y": 497.6666666666667
+          },
+          {
+            "elapsedMs": 1309,
+            "type": "PointerMoveEvent",
+            "kind": "touch",
+            "x": 201.0,
+            "y": 502.3333333333333
+          },
+          {
+            "elapsedMs": 1374,
+            "type": "PointerMoveEvent",
+            "kind": "touch",
+            "x": 201.0,
+            "y": 507.0
+          },
+          {
+            "elapsedMs": 1425,
+            "type": "PointerMoveEvent",
+            "kind": "touch",
+            "x": 201.0,
+            "y": 510.3333333333333
+          },
+          {
+            "elapsedMs": 1475,
+            "type": "PointerMoveEvent",
+            "kind": "touch",
+            "x": 201.0,
+            "y": 513.3333333333333
+          },
+          {
+            "elapsedMs": 1525,
+            "type": "PointerMoveEvent",
+            "kind": "touch",
+            "x": 201.0,
+            "y": 516.6666666666666
+          },
+          {
+            "elapsedMs": 1590,
+            "type": "PointerMoveEvent",
+            "kind": "touch",
+            "x": 201.0,
+            "y": 521.0
+          },
+          {
+            "elapsedMs": 1641,
+            "type": "PointerMoveEvent",
+            "kind": "touch",
+            "x": 201.0,
+            "y": 523.6666666666666
+          },
+          {
+            "elapsedMs": 1693,
+            "type": "PointerMoveEvent",
+            "kind": "touch",
+            "x": 201.0,
+            "y": 526.6666666666666
+          },
+          {
+            "elapsedMs": 1758,
+            "type": "PointerMoveEvent",
+            "kind": "touch",
+            "x": 201.0,
+            "y": 530.3333333333333
+          },
+          {
+            "elapsedMs": 1826,
+            "type": "PointerMoveEvent",
+            "kind": "touch",
+            "x": 201.0,
+            "y": 533.3333333333333
+          },
+          {
+            "elapsedMs": 1892,
+            "type": "PointerMoveEvent",
+            "kind": "touch",
+            "x": 201.0,
+            "y": 536.0
+          },
+          {
+            "elapsedMs": 1926,
+            "type": "PointerUpEvent",
+            "kind": "touch",
+            "x": 201.0,
+            "y": 537.0
+          },
+          {
+            "elapsedMs": 1926,
+            "type": "PointerRemovedEvent",
+            "kind": "touch",
+            "x": 201.0,
+            "y": 537.0
+          }
+        ],
+        "selectionSamples": [
+          {
+            "elapsedMs": 1,
+            "selections": []
+          }
+        ],
+        "conversionWarnings": [],
+        "passed": false,
+        "errorType": "StateError",
+        "frameworkErrors": []
+      },
+      "reason": "Original WDA pause+move interpolated motion from 16 ms after Down; selection never began. Corrected stationary move anchor. Android uses explicit DOWN, hold, MOVE, UP. Both verified using actual native PointerEvent and selection samples."
+    },
+    {
+      "classification": "new probe assertion scope",
+      "reason": "Reopen has no gesture sampling; nullable first-run sampling assertion wrongly ran on reopen. Limited it to first run; all saved range, identity and progress comparisons remain. Resumed reopen only; did not clear or repeat successful first runs."
+    }
+  ]
+}
