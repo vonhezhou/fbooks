@@ -11,6 +11,7 @@ import 'package:drift/native.dart';
 import 'package:fbooks/app/providers.dart';
 import 'package:fbooks/application/reader/flow_reading_session.dart';
 import 'package:fbooks/application/reader/flow_text_index.dart';
+import 'package:fbooks/application/speech/speech_passage.dart';
 import 'package:fbooks/data/persistence/local_database.dart';
 import 'package:fbooks/data/speech/shared_preferences_speech_repository.dart';
 import 'package:fbooks/data/speech/system_speech_engine.dart';
@@ -21,12 +22,41 @@ import 'package:fbooks/domain/publication/publication_asset.dart';
 import 'package:fbooks/domain/reading/reading_locator.dart';
 import 'package:fbooks/domain/speech/speech_playback.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter/foundation.dart' show kProfileMode, kReleaseMode;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:path_provider/path_provider.dart';
 
-import 'epub_probe_paths.dart';
+import 'epub_native_probe_paths.dart';
 
 import '../test/support/media_overlay_fixture.dart';
+
+const _speechLocale = String.fromEnvironment(
+  'FBOOKS_SPEECH_LOCALE',
+  defaultValue: 'en-US',
+);
+const _lockTts = bool.fromEnvironment('FBOOKS_LOCK_TTS');
+const _mediaDiagnostics = bool.fromEnvironment('FBOOKS_MEDIA_DIAGNOSTICS');
+const _shortMediaTitle = bool.fromEnvironment('FBOOKS_SHORT_MEDIA_TITLE');
+const _manualNavigationOnly = bool.fromEnvironment('FBOOKS_MANUAL_NAV_ONLY');
+const _manualLockScreen =
+    bool.fromEnvironment('FBOOKS_MANUAL_LOCK_SCREEN') || _manualNavigationOnly;
+const _systemControls =
+    bool.fromEnvironment('FBOOKS_SYSTEM_MEDIA') ||
+    _lockTts ||
+    _shortMediaTitle ||
+    _manualLockScreen;
+// 长、短文本必须有独立身份，不能让预检误把另一份夹具的持久 locator 当成当前数据。
+const _bookId = _shortMediaTitle
+    ? 'short-title-narrated'
+    : _lockTts
+    ? 'locked-tts-narrated'
+    : (_systemControls ? 'system-narrated' : 'narrated');
+const _brokenBookId = _shortMediaTitle
+    ? 'short-title-broken'
+    : _lockTts
+    ? 'locked-tts-broken'
+    : (_systemControls ? 'system-broken' : 'broken');
 
 class _ObservedSpeech implements SpeechEngine {
   final delegate = SystemSpeechEngine();
@@ -61,7 +91,7 @@ Future<void> _until(bool Function() ready, String operation) async {
 }
 
 Uint8List _audio() {
-  const rate = 16000, seconds = 8;
+  const rate = 16000, seconds = _systemControls ? 120 : 8;
   final bytes = Uint8List(44 + rate * seconds * 2);
   final view = ByteData.sublistView(bytes);
   void tag(int offset, String value) =>
@@ -90,14 +120,34 @@ Uint8List _audio() {
 }
 
 Uint8List _fixture({bool corruptAudio = false}) {
+  final first = _speechLocale.toLowerCase().startsWith('zh')
+      ? '这是第一段离线朗读验证'
+      : 'First narrated passage';
+  final second = _speechLocale.toLowerCase().startsWith('zh')
+      ? '这是第二段离线朗读验证'
+      : 'Second narrated passage';
+  final body = _shortMediaTitle
+      ? '<p><span id="one">$first.</span> ${List.filled(40, first).join(' ')}.</p>'
+            '<p><span id="two">$second.</span> ${List.filled(40, second).join(' ')}.</p>'
+      : _lockTts
+      ? '<p id="one">${List.filled(20, '$first.').join(' ')}</p>'
+            '<p id="two">${List.filled(20, '$second.').join(' ')}</p>'
+      : _systemControls
+      ? '<p id="one">${List.filled(40, first).join(' ')}.</p>'
+            '<p id="two">${List.filled(40, second).join(' ')}.</p>'
+      : (_speechLocale.toLowerCase().startsWith('zh')
+            ? '<p id="one">这是第一段离线朗读验证。</p><p id="two">这是第二段离线朗读验证。</p>'
+            : '<p id="one">First narrated passage.</p><p id="two">Second narrated passage.</p>');
+  const middle = _systemControls ? 60 : 4;
+  const end = _systemControls ? 120 : 8;
   final bytes = mediaOverlayFixture(
-    body: '<p id="one">First narrated passage.</p><p id="two">Second narrated passage.</p>',
+    body: body,
     audio: corruptAudio ? [1, 2, 3, 4] : _audio(),
     audioName: 'book.wav',
     smil:
         '<smil xmlns="http://www.w3.org/ns/SMIL"><body><seq>'
-        '<par><text src="../body.xhtml#one"/><audio src="../audio/book.wav" clipBegin="0s" clipEnd="4s"/></par>'
-        '<par><text src="../body.xhtml#two"/><audio src="../audio/book.wav" clipBegin="4s" clipEnd="8s"/></par>'
+        '<par><text src="../body.xhtml#one"/><audio src="../audio/book.wav" clipBegin="0s" clipEnd="${middle}s"/></par>'
+        '<par><text src="../body.xhtml#two"/><audio src="../audio/book.wav" clipBegin="${middle}s" clipEnd="${end}s"/></par>'
         '</seq></body></smil>',
   );
   final archive = ZipDecoder().decodeBytes(bytes);
@@ -122,9 +172,15 @@ Future<void> main() async {
     ),
   );
   final root = Directory(
-    isolatedEpubProbePath(
+    await isolatedNativeEpubProbePath(
       (await getApplicationSupportDirectory()).path,
-      'epub-offline-playback-20261122',
+      _shortMediaTitle
+          ? 'epub-short-media-title-20261123'
+          : _lockTts
+          ? 'epub-locked-tts-20261123'
+          : _systemControls
+          ? 'epub-system-media-20261123'
+          : 'epub-offline-playback-20261122',
     ),
   );
   await root.create(recursive: true);
@@ -132,6 +188,15 @@ Future<void> main() async {
   final report = <String, Object?>{
     'cold': cold,
     'platform': Platform.operatingSystem,
+    'buildMode': kProfileMode
+        ? 'profile'
+        : (kReleaseMode ? 'release' : 'debug'),
+    'pid': pid,
+    'systemControls': _systemControls,
+    'lockedTts': _lockTts,
+    'shortMediaTitle': _shortMediaTitle,
+    'manualLockScreen': _manualLockScreen,
+    'manualNavigationOnly': _manualNavigationOnly,
   };
   final events = <Map<String, Object?>>[];
   report['events'] = events;
@@ -166,16 +231,21 @@ Future<void> main() async {
   try {
     final publications = container.read(publicationRepositoryProvider);
     for (final bad in [false, true]) {
+      final publicationId = bad ? _brokenBookId : _bookId;
       final file = File('${root.path}/${bad ? 'broken' : 'narrated'}.epub');
       if (!await file.exists()) {
         await file.writeAsBytes(_fixture(corruptAudio: bad));
       }
-      if (await publications.findById(bad ? 'broken' : 'narrated') == null) {
+      final existing = await publications.findById(publicationId);
+      // iOS 更新安装可能更换容器 UUID；只修正本探针已知原件的地址，保留阅读和播放记录。
+      if (existing == null || existing.assets.single.location != file.uri) {
         await publications.save(
           Publication(
-            id: bad ? 'broken' : 'narrated',
-            title: 'Acceptance',
+            id: publicationId,
+            title: _systemControls ? 'EPUB system controls' : 'Acceptance',
             format: PublicationFormat.epub,
+            addedAt: existing?.addedAt,
+            lastReadAt: existing?.lastReadAt,
             source: const LibrarySource(
               id: 'acceptance',
               kind: LibrarySourceKind.local,
@@ -183,8 +253,8 @@ Future<void> main() async {
             ),
             assets: [
               PublicationAsset(
-                id: bad ? 'broken-asset' : 'asset',
-                publicationId: bad ? 'broken' : 'narrated',
+                id: '$publicationId-asset',
+                publicationId: publicationId,
                 kind: PublicationAssetKind.localFile,
                 location: file.uri,
               ),
@@ -195,14 +265,13 @@ Future<void> main() async {
     }
     final original = File('${root.path}/narrated.epub');
     final digest = sha256.convert(await original.readAsBytes()).toString();
-    final book = (await publications.findById('narrated'))!;
+    final book = (await publications.findById(_bookId))!;
     final session = await container
         .read(flowReadingSessionFactoryProvider)
         .open(book);
-    _check(
-      (session as FlowCompatibilityReadingSession).compatibilityReason == null,
-      'Semantic path',
-    );
+    report['compatibilityReason'] =
+        (session as FlowCompatibilityReadingSession).compatibilityReason?.name;
+    _check(report['compatibilityReason'] == null, 'Semantic path');
     final chapter = await session.loadChapter(0);
     _check(!chapter.hasTransitionalHtml, 'No transitional HTML');
     final index = FlowTextIndex(chapter);
@@ -243,10 +312,261 @@ Future<void> main() async {
       });
     });
     final voices = await observed.initialize();
+    await note(
+      'offline-voice-locales',
+      voices.map((v) => v.locale).toSet().toList()..sort(),
+    );
     final voice = voices
-        .where((v) => v.locale == 'en-US' || v.locale == 'en_US')
-        .first;
+        .where(
+          (v) =>
+              v.locale.replaceAll('_', '-').toLowerCase() ==
+              _speechLocale.replaceAll('_', '-').toLowerCase(),
+        )
+        .firstOrNull;
+    if (voice == null) {
+      throw StateError('No installed offline voice for $_speechLocale');
+    }
     await speech.initialize();
+    if (_systemControls) {
+      Future<void> nativeDiagnostics(String phase) async {
+        if (!_mediaDiagnostics || !Platform.isIOS) return;
+        final value = await const MethodChannel('fbooks.acceptance/identity')
+            .invokeMapMethod<String, Object?>('mediaDiagnostics');
+        await note('native-media-$phase', value);
+      }
+
+      int speechOffset() => speech.state.current?.locator.textRange?.start ?? 0;
+      Map<String, Object?> snapshot() => {
+        'speech': speech.state.status.name,
+        'speechOffset': speechOffset(),
+        'speechStarted': observed.started,
+        'speechCompleted': observed.results.where((result) => result).length,
+        'overlay': overlay.state.status.name,
+        'cue': overlay.state.cueIndex,
+        'positionMs': overlay.state.position.inMilliseconds,
+        'lifecycle': WidgetsBinding.instance.lifecycleState?.name,
+      };
+      Future<void> phase(String name, bool Function() ready) async {
+        final acknowledgement = File('${root.path}/action-$name');
+        if (await acknowledgement.exists()) await acknowledgement.delete();
+        await note('awaiting-$name', snapshot());
+        await File('${root.path}/control-request.json').writeAsString(
+          jsonEncode({'phase': name, 'pid': pid, ...snapshot()}),
+          flush: true,
+        );
+        Map<String, Object?>? observedResult;
+        void observe() {
+          if (observedResult == null && ready()) observedResult = snapshot();
+        }
+
+        // 主机复制回执可能慢于自然朗读；保留事件发生时的结果，不能只看回执后的段落。
+        final speechResult = speech.changes.listen((_) => observe());
+        final overlayResult = overlay.changes.listen((_) => observe());
+        try {
+          if (_manualLockScreen && name.startsWith('locked-')) {
+            // 人工点击由真实状态确认，不让主机复制回执的耗时决定按钮结果。
+            // 自动协议仍保留原截止时间；人工协议通过专属取消文件结束等待。
+            while (observedResult == null) {
+              observe();
+              _check(
+                !File('${root.path}/cancel-manual').existsSync(),
+                'Manual lock-screen validation cancelled',
+              );
+              _check(
+                overlay.state.status != AudioPlaybackStatus.failed,
+                'Manual lock-screen playback remains available',
+              );
+              await Future<void>.delayed(const Duration(milliseconds: 100));
+            }
+          } else {
+            await _until(() {
+              observe();
+              return acknowledgement.existsSync();
+            }, 'System action $name');
+            await _until(() {
+              observe();
+              return observedResult != null;
+            }, 'System result $name');
+          }
+          await note('system-$name', observedResult);
+        } finally {
+          await speechResult.cancel();
+          await overlayResult.cancel();
+        }
+      }
+
+      await speech.stop();
+      await speech.configure(voiceId: voice.id, rate: _lockTts ? .5 : .25);
+      await speech.add(
+        SpeechQueueItem(
+          publicationId: book.id,
+          title: book.title,
+          locator: locator,
+        ),
+        play: true,
+      );
+      await _until(
+        () =>
+            speech.state.status == SpeechPlaybackStatus.playing &&
+            observed.started > 0,
+        'TTS controls start',
+      );
+      // 控制中心验收从已调用后端的朗读开始；沿用基础探针的原生启动观察窗口。
+      await Future<void>.delayed(const Duration(milliseconds: 300));
+      _check(
+        speech.state.status == SpeechPlaybackStatus.playing,
+        'TTS remains playing before system controls',
+      );
+      Future<void> speechControls(String prefix) async {
+        await phase(
+          '$prefix-pause',
+          () => speech.state.status == SpeechPlaybackStatus.paused,
+        );
+        final pausedOffset = speechOffset();
+        await phase(
+          '$prefix-play',
+          () =>
+              speech.state.status == SpeechPlaybackStatus.playing &&
+              speechOffset() == pausedOffset,
+        );
+        // 系统界面操作可能耗时数秒；在静止的位置上验证切段，避免把自然推进当成按钮结果。
+        await speech.pause();
+        final passages = speechPassages(chapter);
+        int adjacentOffset(int direction) {
+          final current = passages.indexWhere(
+            (passage) => passage.locator.textRange!.end > speechOffset(),
+          );
+          _check(current >= 0, 'Current speech passage exists');
+          final target = current + direction;
+          _check(
+            target >= 0 && target < passages.length,
+            'Adjacent passage exists',
+          );
+          return passages[target].locator.textRange!.start;
+        }
+
+        final nextOffset = adjacentOffset(1);
+        await phase(
+          '$prefix-next',
+          () => speechOffset() == nextOffset && speech.state.running,
+        );
+        await speech.pause();
+        final previousOffset = adjacentOffset(-1);
+        await phase(
+          '$prefix-previous',
+          () => speechOffset() == previousOffset && speech.state.running,
+        );
+      }
+
+      if (_lockTts) {
+        await phase(
+          'tts-lock',
+          () =>
+              WidgetsBinding.instance.lifecycleState ==
+              AppLifecycleState.paused,
+        );
+        final completions = observed.results.where((result) => result).length;
+        final lockedOffset = speechOffset();
+        await _until(
+          () =>
+              observed.results.where((result) => result).length > completions &&
+              speech.state.status == SpeechPlaybackStatus.playing &&
+              speechOffset() > lockedOffset,
+          'Locked TTS completes and advances',
+        );
+        await note('locked-tts-completed-and-advanced', snapshot());
+        await speechControls('locked-tts');
+        await speech.pause();
+      } else {
+        await speechControls('tts');
+        await speech.pause();
+        await overlay.start(book.id, fromStart: true);
+        await _until(
+          () => overlay.state.position.inMilliseconds > 300,
+          'Overlay controls start',
+        );
+        await phase(
+          'overlay-pause',
+          () => overlay.state.status == AudioPlaybackStatus.paused,
+        );
+        await phase(
+          'overlay-play',
+          () => overlay.state.status == AudioPlaybackStatus.playing,
+        );
+        await phase('overlay-next', () => overlay.state.cueIndex == 1);
+        await phase('overlay-previous', () => overlay.state.cueIndex == 0);
+        await nativeDiagnostics('before-lock');
+        await phase(
+          'overlay-lock',
+          () =>
+              WidgetsBinding.instance.lifecycleState ==
+              AppLifecycleState.paused,
+        );
+        final lockedPosition = overlay.state.position;
+        await _until(
+          () =>
+              overlay.state.status == AudioPlaybackStatus.playing &&
+              overlay.state.position - lockedPosition >
+                  const Duration(milliseconds: 500),
+          'Locked overlay clock',
+        );
+        await note('locked-overlay-clock', snapshot());
+        await nativeDiagnostics('locked');
+        if (!_manualNavigationOnly) {
+          await phase(
+            'locked-pause',
+            () => overlay.state.status == AudioPlaybackStatus.paused,
+          );
+          final pausedPosition = overlay.state.position;
+          await Future<void>.delayed(const Duration(milliseconds: 400));
+          _check(
+            overlay.state.position == pausedPosition,
+            'Locked pause clock remains stable',
+          );
+          await phase(
+            'locked-play',
+            () => overlay.state.status == AudioPlaybackStatus.playing,
+          );
+        }
+        if (_manualLockScreen) {
+          // 人工确认不受音频自然进段干扰；导航单独验证暂停状态下的真实按钮。
+          await overlay.pause();
+          _check(
+            overlay.state.cueIndex == 0,
+            'Manual navigation starts at cue zero',
+          );
+          await note('manual-navigation-paused', snapshot());
+        }
+        await phase(
+          'locked-next',
+          () =>
+              overlay.state.cueIndex == 1 &&
+              (!_manualLockScreen ||
+                  overlay.state.status == AudioPlaybackStatus.paused),
+        );
+        await phase(
+          'locked-previous',
+          () =>
+              overlay.state.cueIndex == 0 &&
+              (!_manualLockScreen ||
+                  overlay.state.status == AudioPlaybackStatus.paused),
+        );
+        await overlay.pause();
+      }
+      _check(
+        !speech.state.running && errors.isEmpty,
+        'Single engine and no framework errors',
+      );
+      await speechEvents.cancel();
+      await overlayEvents.cancel();
+      await speech.close();
+      await overlay.close();
+      report['passed'] = true;
+      await note('COMPLETE', snapshot());
+      container.dispose();
+      await database.close();
+      exit(0);
+    }
     if (cold) {
       _check(
         speech.state.status == SpeechPlaybackStatus.paused,
@@ -346,7 +666,7 @@ Future<void> main() async {
       'Native clipped completion',
     );
     await note('overlay-completed');
-    await overlay.start('broken', fromStart: true);
+    await overlay.start(_brokenBookId, fromStart: true);
     _check(
       overlay.state.status == AudioPlaybackStatus.failed,
       'Corrupt audio rejected',
@@ -421,11 +741,13 @@ Future<void> main() async {
     await speech.close();
     await overlay.close();
     await File('${root.path}/warm-complete').writeAsString('complete');
+    report['passed'] = true;
     await note('COMPLETE', {'speechVoice': voice.id, 'sourceDigest': digest});
     container.dispose();
     await database.close();
     exit(0);
   } catch (error, stack) {
+    report['passed'] = false;
     await File('${root.path}/failure-${cold ? 'cold' : 'warm'}.txt')
         .writeAsString('$error\n$stack');
     await note('FAILED', error.runtimeType.toString());

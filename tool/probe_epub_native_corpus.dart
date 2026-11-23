@@ -1,4 +1,4 @@
-// 独立原生宿主的单书探针；需将公开样本打包为 fixtures/moby-dick.epub。
+// 独立原生宿主的单书探针；从固定摘要的公开样本选择，资产放在 fixtures/。
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
@@ -10,6 +10,7 @@ import 'package:fbooks/app/theme.dart';
 import 'package:fbooks/application/reader/flow_reading_session.dart';
 import 'package:fbooks/application/reader/flow_text_index.dart';
 import 'package:fbooks/data/persistence/local_database.dart';
+import 'package:fbooks/data/persistence/reading_locator_codec.dart';
 import 'package:fbooks/data/reader/flow_conversion_cache_guard.dart';
 import 'package:fbooks/data/reader/local_epub_flow_conversion.dart';
 import 'package:fbooks/data/reader/local_flow_conversion_artifacts.dart';
@@ -17,18 +18,70 @@ import 'package:fbooks/domain/library/library_source.dart';
 import 'package:fbooks/domain/publication/publication.dart';
 import 'package:fbooks/domain/publication/publication_asset.dart';
 import 'package:fbooks/domain/reading/reading_bookmark.dart';
+import 'package:fbooks/domain/reading/reading_annotation.dart';
 import 'package:fbooks/domain/reading/reading_locator.dart';
 import 'package:fbooks/domain/reading/reading_progress.dart';
 import 'package:fbooks/domain/reading/text_reading_preferences.dart';
 import 'package:fbooks/features/reader/presentation/flow_reader_page.dart';
 import 'package:fbooks/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/gestures.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:path/path.dart' as path;
 import 'package:path_provider/path_provider.dart';
+import 'package:logging/logging.dart';
 
-import 'epub_probe_paths.dart';
+import 'epub_native_probe_paths.dart';
+
+const _sampleId = String.fromEnvironment(
+  'FBOOKS_EPUB_SAMPLE',
+  defaultValue: 'moby',
+);
+const _nativeNote = bool.fromEnvironment('FBOOKS_NATIVE_NOTE');
+const _nativeSelection = bool.fromEnvironment('FBOOKS_NATIVE_SELECTION');
+const _noteText = 'Native EPUB note 20261123';
+const _nativeAnnotation =
+    bool.fromEnvironment('FBOOKS_NATIVE_ANNOTATION') ||
+    _nativeNote ||
+    _nativeSelection;
+const _nativeTouch =
+    bool.fromEnvironment('FBOOKS_NATIVE_TOUCH') || _nativeAnnotation;
+const _releaseBenchmark = bool.fromEnvironment('FBOOKS_RELEASE_BENCHMARK');
+const _benchmarkRun = String.fromEnvironment('FBOOKS_BENCHMARK_RUN');
+const _samples = {
+  'moby': (
+    file: 'moby-dick.epub',
+    digest: '81bc079841a38e91a02a7776d04786a2fc311cfd300064e9fc533ce7c54cf7b4',
+    title: 'Moby-Dick acceptance',
+    fonts: false,
+  ),
+  'accessible': (
+    file: 'accessible_epub_3.epub',
+    digest: '67f75b8e3cd1abe4bb143d91d5424191d5af3115c9d26ff029a38e19f8d16feb',
+    title: 'Accessible EPUB acceptance',
+    fonts: false,
+  ),
+  'children': (
+    file: 'childrens-literature.epub',
+    digest: '191d14d07bcaefde647e494256f73d789f265c8edc46c404320641b23c86b76a',
+    title: 'Children literature acceptance',
+    fonts: false,
+  ),
+  'wasteland': (
+    file: 'wasteland-otf.epub',
+    digest: 'd99ea3b847d713a84cfd9cba9cccafb550fcd6af1ca6767b2dade182457deebc',
+    title: 'Wasteland OTF acceptance',
+    fonts: true,
+  ),
+  'wasteland-obfuscated': (
+    file: 'wasteland-otf-obf.epub',
+    digest: 'f941572da9c8c816549f68163fbcb632d6f9857af42aa0a618b86e8c9c3895be',
+    title: 'Wasteland obfuscated OTF acceptance',
+    fonts: true,
+  ),
+};
 
 void _check(bool condition, String message) {
   if (!condition) throw StateError(message);
@@ -57,25 +110,79 @@ List<Element> _elements() {
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  final sample = _samples[_sampleId];
+  if (sample == null) {
+    throw ArgumentError.value(_sampleId, 'FBOOKS_EPUB_SAMPLE');
+  }
   runApp(
     const MaterialApp(home: Scaffold(body: Text('EPUB corpus acceptance'))),
   );
   final root = Directory(
-    isolatedEpubProbePath(
+    await isolatedNativeEpubProbePath(
       (await getApplicationSupportDirectory()).path,
-      'epub-moby-native-20261122',
+      _releaseBenchmark
+          ? 'epub-$_sampleId-release${_benchmarkRun.isEmpty ? '' : '-$_benchmarkRun'}-20261123'
+          : _nativeSelection
+          ? 'epub-$_sampleId-selection-20261123'
+          : _nativeNote
+          ? 'epub-$_sampleId-note-20261123'
+          : _nativeAnnotation
+          ? 'epub-$_sampleId-annotation-v2-20261123'
+          : _nativeTouch
+          ? 'epub-$_sampleId-touch-20261123'
+          : _sampleId == 'moby'
+          ? 'epub-moby-native-20261122'
+          : 'epub-$_sampleId-native-20261123',
     ),
   );
   await root.create(recursive: true);
+  if (_releaseBenchmark && Platform.isAndroid) {
+    // 真正 Release 包不可 run-as；仅通过 ADB 转发本机回环端口读取白名单验收报告。
+    final server = await HttpServer.bind(InternetAddress.loopbackIPv4, 18766);
+    server.listen((request) async {
+      const names = {'report-first.json', 'report-reopen.json', 'failure.txt'};
+      final name = request.uri.path.substring(1);
+      if (request.method != 'GET' || !names.contains(name)) {
+        request.response.statusCode = HttpStatus.notFound;
+      } else {
+        final file = File('${root.path}/$name');
+        if (await file.exists()) {
+          request.response.add(await file.readAsBytes());
+        } else {
+          request.response.statusCode = HttpStatus.notFound;
+        }
+      }
+      await request.response.close();
+    });
+  }
   final cold = !await File('${root.path}/first-complete').exists();
   final report = <String, Object?>{
     'firstAcceptanceRun': cold,
+    'sample': _sampleId,
+    'nativeTouch': _nativeTouch,
+    'nativeAnnotation': _nativeAnnotation,
+    'nativeNote': _nativeNote,
+    'nativeSelection': _nativeSelection,
+    'releaseBenchmark': _releaseBenchmark,
+    'benchmarkRun': _benchmarkRun,
     'platform': Platform.operatingSystem,
-    'debugBuild': true,
+    'debugBuild': kDebugMode,
+    'buildMode': kProfileMode
+        ? 'profile'
+        : (kReleaseMode ? 'release' : 'debug'),
+    'pid': pid,
     'baselineRss': ProcessInfo.currentRss,
     'baselinePeakRss': ProcessInfo.maxRss,
   };
   final errors = <String>[];
+  final warnings = <String>[];
+  final warningSubscription = Logger('reader.conversion').onRecord
+      .listen((record) {
+        if (record.loggerName == 'reader.conversion' &&
+            record.level >= Level.WARNING) {
+          warnings.add(record.message);
+        }
+      });
   FlutterError.onError = (details) {
     errors.add(details.exceptionAsString());
   };
@@ -106,22 +213,18 @@ Future<void> main() async {
     ],
   );
   try {
-    final source = File('${root.path}/moby-dick.epub');
+    final source = File('${root.path}/${sample.file}');
     if (!await source.exists()) {
-      final data = await rootBundle.load('fixtures/moby-dick.epub');
+      final data = await rootBundle.load('fixtures/${sample.file}');
       await source.writeAsBytes(
         data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes),
       );
     }
     final digest = sha256.convert(await source.readAsBytes()).toString();
-    _check(
-      digest ==
-          '81bc079841a38e91a02a7776d04786a2fc311cfd300064e9fc533ce7c54cf7b4',
-      'Pinned public sample digest',
-    );
+    _check(digest == sample.digest, 'Pinned public sample digest');
     final publication = Publication(
-      id: 'moby',
-      title: 'Moby-Dick acceptance',
+      id: _sampleId,
+      title: sample.title,
       format: PublicationFormat.epub,
       source: const LibrarySource(
         id: 'acceptance',
@@ -130,15 +233,16 @@ Future<void> main() async {
       ),
       assets: [
         PublicationAsset(
-          id: 'moby-asset',
-          publicationId: 'moby',
+          id: '$_sampleId-asset',
+          publicationId: _sampleId,
           kind: PublicationAssetKind.localFile,
           location: source.uri,
         ),
       ],
     );
     final publications = container.read(publicationRepositoryProvider);
-    if (await publications.findById('moby') == null) {
+    final existing = await publications.findById(_sampleId);
+    if (existing == null || existing.assets.single.location != source.uri) {
       await publications.save(publication);
     }
     await container.read(flowConversionArtifactsProvider.future);
@@ -176,6 +280,38 @@ Future<void> main() async {
     );
     final chapter = await session.loadChapter(largest);
     _check(!chapter.hasTransitionalHtml, 'Largest chapter uses semantic tree');
+    _check(
+      !sample.fonts || chapter.embeddedFonts.isNotEmpty,
+      'Expected embedded fonts',
+    );
+    final fallback = TextPainter(
+      text: const TextSpan(
+        text: 'The Waste Land 0123456789',
+        style: TextStyle(fontSize: 18, fontFamily: 'missing-acceptance-font'),
+      ),
+      textDirection: TextDirection.ltr,
+    )..layout();
+    final fontProbes = <Map<String, Object>>[];
+    for (final font in chapter.embeddedFonts) {
+      final painter = TextPainter(
+        text: TextSpan(
+          text: 'The Waste Land 0123456789',
+          style: TextStyle(fontSize: 18, fontFamily: font.family),
+        ),
+        textDirection: TextDirection.ltr,
+      )..layout();
+      fontProbes.add({
+        'family': font.family,
+        'facesSha256': font.faces
+            .map((face) => sha256.convert(face).toString())
+            .toList(),
+        'width': painter.width,
+        'fallbackWidth': fallback.width,
+      });
+      painter.dispose();
+    }
+    report['nativeFontProbes'] = fontProbes;
+    fallback.dispose();
     final index = FlowTextIndex(chapter);
     final locator = TextOffsetLocator(
       chapterIndex: largest,
@@ -190,14 +326,14 @@ Future<void> main() async {
       await bookmarkRepository.add(
         ReadingBookmark(
           id: 'before-restart',
-          publicationId: 'moby',
+          publicationId: _sampleId,
           name: 'Acceptance',
           locator: locator,
           createdAt: DateTime.utc(2026, 11, 22),
         ),
       );
     } else {
-      final bookmark = (await bookmarkRepository.list('moby')).single;
+      final bookmark = (await bookmarkRepository.list(_sampleId)).single;
       _check(
         index.validate((bookmark.locator as TextOffsetLocator).textRange!) ==
             TextRangeStatus.resolved,
@@ -205,19 +341,32 @@ Future<void> main() async {
       );
     }
     await session.close();
-    await container
-        .read(readingProgressRepositoryProvider)
-        .save(
-          ReadingProgress(
-            publicationId: 'moby',
-            locator: locator,
-            updatedAt: DateTime.utc(2026, 11, 22),
-          ),
-        );
+    final progressRepository = container.read(
+      readingProgressRepositoryProvider,
+    );
+    final expectedTouch = File('${root.path}/touch-expected.json');
+    ReadingLocator entryLocator = locator;
+    if (_nativeTouch && !cold) {
+      entryLocator = (await progressRepository.load(_sampleId))!.locator;
+      final stored = ReadingLocatorCodec.encode(entryLocator);
+      _check(
+        stored.value == await expectedTouch.readAsString(),
+        'Exact native touch progress survives new process',
+      );
+      report['persistedTouchLocatorAtEntry'] = jsonDecode(stored.value);
+    } else {
+      await progressRepository.save(
+        ReadingProgress(
+          publicationId: _sampleId,
+          locator: locator,
+          updatedAt: DateTime.utc(2026, 11, 22),
+        ),
+      );
+    }
     await container
         .read(textReadingOverrideRepositoryProvider)
         .save(
-          'moby',
+          _sampleId,
           const TextReadingPreferences(mode: TextReadingMode.scroll),
         );
     await note('formal-open');
@@ -241,7 +390,7 @@ Future<void> main() async {
     await entered.future;
     _check(
       !await store.prune(
-        publicationIds: {'moby'},
+        publicationIds: {_sampleId},
         converterVersion: LocalEpubFlowConversion.converterVersion,
         profileVersion: LocalEpubFlowConversion.profileVersion,
         now: DateTime.now().add(const Duration(days: 30)),
@@ -252,7 +401,7 @@ Future<void> main() async {
     await lease;
     _check(await stage.exists(), 'Active stage preserved');
     await store.prune(
-      publicationIds: {'moby'},
+      publicationIds: {_sampleId},
       converterVersion: LocalEpubFlowConversion.converterVersion,
       profileVersion: LocalEpubFlowConversion.profileVersion,
       now: DateTime.now().add(const Duration(days: 30)),
@@ -285,7 +434,7 @@ Future<void> main() async {
       );
       _check(
         !await store.prune(
-          publicationIds: {'moby'},
+          publicationIds: {_sampleId},
           converterVersion: LocalEpubFlowConversion.converterVersion,
           profileVersion: LocalEpubFlowConversion.profileVersion,
         ),
@@ -302,7 +451,7 @@ Future<void> main() async {
       );
       _check(
         await store.prune(
-          publicationIds: {'moby'},
+          publicationIds: {_sampleId},
           converterVersion: LocalEpubFlowConversion.converterVersion,
           profileVersion: LocalEpubFlowConversion.profileVersion,
         ),
@@ -320,8 +469,8 @@ Future<void> main() async {
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           home: const FlowReaderPage(
-            publicationId: 'moby',
-            title: 'Moby-Dick acceptance',
+            publicationId: _sampleId,
+            title: 'EPUB corpus acceptance',
           ),
         ),
       ),
@@ -352,17 +501,311 @@ Future<void> main() async {
         .whereType<ScrollableState>()
         .where((s) => s.position.maxScrollExtent > 0)
         .first;
-    final durations = <int>[];
-    for (var i = 1; i <= 20; i++) {
-      final frame = Stopwatch()..start();
-      scroll.position.jumpTo(scroll.position.maxScrollExtent * i / 20);
-      WidgetsBinding.instance.scheduleFrame();
-      await WidgetsBinding.instance.endOfFrame;
-      durations.add(frame.elapsedMicroseconds);
+    if (_nativeTouch) {
+      final initial = ReadingLocatorCodec.encode(renderer.initialPosition);
+      _check(
+        initial.value == ReadingLocatorCodec.encode(entryLocator).value,
+        'Formal renderer receives exact persisted locator',
+      );
+      report['rendererInitialLocator'] = jsonDecode(initial.value);
+      if (cold) {
+        final ack = File('${root.path}/touch-done');
+        if (await ack.exists()) await ack.delete();
+        final context = scroll.context;
+        if (!context.mounted) throw StateError('Native touch view unmounted');
+        final box = context.findRenderObject()! as RenderBox;
+        final origin = box.localToGlobal(Offset.zero);
+        final before = scroll.position.pixels;
+        await File('${root.path}/touch-request.json').writeAsString(
+          jsonEncode({
+            'pid': pid,
+            'x': origin.dx + box.size.width / 2,
+            'fromY': origin.dy + box.size.height * .8,
+            'toY': origin.dy + box.size.height * .3,
+            'devicePixelRatio': View.of(context).devicePixelRatio,
+          }),
+          flush: true,
+        );
+        await _until(() => ack.existsSync(), 'Native swipe acknowledgement');
+        await _until(
+          () =>
+              !scroll.position.isScrollingNotifier.value &&
+              scroll.position.pixels > before + 100,
+          'Native touch scroll moves viewport',
+        );
+        // 等正式阅读器的防抖写入，不直接调用保存回调或替代位置仓储。
+        ReadingProgress? progress;
+        String? lastValue;
+        double? lastPixels;
+        DateTime? stableSince;
+        final sampling = Stopwatch()..start();
+        final samples = <Map<String, Object?>>[];
+        report['nativeProgressSamples'] = samples;
+        final deadline = DateTime.now().add(const Duration(seconds: 30));
+        do {
+          progress = await progressRepository.load(_sampleId);
+          final value = progress == null
+              ? null
+              : ReadingLocatorCodec.encode(progress.locator).value;
+          final pixels = scroll.position.pixels;
+          final now = DateTime.now();
+          // 滚动已停时数据库可能仍是前一次滑动的值；从最后一次写入／视口变化起计稳态。
+          if (value != lastValue || pixels != lastPixels) {
+            lastValue = value;
+            lastPixels = pixels;
+            stableSince = now;
+            samples.add({
+              'elapsedMs': sampling.elapsedMilliseconds,
+              'pixels': pixels,
+              'locator': value == null ? null : jsonDecode(value),
+            });
+          }
+          if (progress?.locator case TextOffsetLocator(textRange: final range?)
+              when range.start > 0 &&
+                  !scroll.position.isScrollingNotifier.value &&
+                  stableSince != null &&
+                  now.difference(stableSince) >=
+                      const Duration(milliseconds: 500)) {
+            break;
+          }
+          _check(
+            now.isBefore(deadline),
+            'Native progress reaches persisted steady state',
+          );
+          await Future<void>.delayed(const Duration(milliseconds: 25));
+        } while (true);
+        final saved = ReadingLocatorCodec.encode(progress!.locator);
+        await Future<void>.delayed(const Duration(milliseconds: 500));
+        _check(
+          ReadingLocatorCodec.encode(
+                (await progressRepository.load(_sampleId))!.locator,
+              ).value ==
+              saved.value,
+          'Native progress remains stable after scrolling stops',
+        );
+        await expectedTouch.writeAsString(saved.value);
+        report['savedTouchLocator'] = jsonDecode(saved.value);
+        report['nativeScrollDelta'] = scroll.position.pixels - before;
+      } else {
+        await _until(
+          () => scroll.position.pixels > 0,
+          'Restored native viewport',
+        );
+        report['restoredScrollPixels'] = scroll.position.pixels;
+        report['nativeTouchProgressRestored'] = true;
+      }
+      if (_nativeAnnotation) {
+        final annotations = container.read(readingAnnotationRepositoryProvider);
+        final expected = File('${root.path}/annotation-expected.json');
+        if (cold) {
+          Future<void> requestAnnotation(String phase) async {
+            final ackName = _nativeNote
+                ? 'annotation-done-$phase'
+                : 'annotation-done';
+            final ack = File('${root.path}/$ackName');
+            if (await ack.exists()) await ack.delete();
+            final context = scroll.context;
+            if (!context.mounted) throw StateError('Annotation view unmounted');
+            final box = context.findRenderObject()! as RenderBox;
+            final center = box.localToGlobal(box.size.center(Offset.zero));
+            final gestureClock = Stopwatch()..start();
+            final pointerEvents = <Map<String, Object?>>[];
+            final selections = <Map<String, Object?>>[];
+            String? lastSelection;
+            var lastMoveMs = -100;
+            void observePointer(PointerEvent event) {
+              final ms = gestureClock.elapsedMilliseconds;
+              if (event is PointerMoveEvent && ms - lastMoveMs < 50) return;
+              if (event is PointerMoveEvent) lastMoveMs = ms;
+              pointerEvents.add({
+                'elapsedMs': ms,
+                'type': event.runtimeType.toString(),
+                'kind': event.kind.name,
+                'x': event.position.dx,
+                'y': event.position.dy,
+              });
+            }
+
+            if (_nativeSelection) {
+              report['selectionPointerEvents'] = pointerEvents;
+              report['selectionSamples'] = selections;
+              GestureBinding.instance.pointerRouter.addGlobalRoute(
+                observePointer,
+              );
+            }
+            try {
+              await File('${root.path}/annotation-request.json').writeAsString(
+                jsonEncode({
+                  'pid': pid,
+                  'x': center.dx,
+                  'y': center.dy,
+                  'devicePixelRatio': View.of(context).devicePixelRatio,
+                  'phase': phase,
+                  if (_nativeSelection)
+                    'dragToY': box
+                        .localToGlobal(
+                          Offset(box.size.width / 2, box.size.height * .65),
+                        )
+                        .dy,
+                  if (_nativeNote)
+                    'noteText': phase == 'note-cancel'
+                        ? 'Cancelled EPUB note'
+                        : _noteText,
+                }),
+                flush: true,
+              );
+              await _until(() {
+                if (_nativeSelection) {
+                  final current = <Map<String, Object?>>[];
+                  for (final widget
+                      in _elements()
+                          .map((e) => e.widget)
+                          .whereType<SelectionContainer>()) {
+                    final content = widget.delegate?.getSelectedContent();
+                    if (content == null || content.plainText.isEmpty) continue;
+                    final range = widget.delegate?.getSelection();
+                    current.add({
+                      'characters': content.plainText.length,
+                      'start': range?.startOffset,
+                      'end': range?.endOffset,
+                    });
+                  }
+                  final encoded = jsonEncode(current);
+                  if (encoded != lastSelection) {
+                    lastSelection = encoded;
+                    selections.add({
+                      'elapsedMs': gestureClock.elapsedMilliseconds,
+                      'selections': current,
+                    });
+                  }
+                }
+                return ack.existsSync();
+              }, 'Native annotation UI: $phase');
+            } finally {
+              if (_nativeSelection) {
+                GestureBinding.instance.pointerRouter.removeGlobalRoute(
+                  observePointer,
+                );
+              }
+            }
+            await _until(
+              () => !_elements().any((e) => e.widget is AlertDialog),
+              'Native note editor closes',
+            );
+          }
+
+          if (_nativeNote) {
+            await requestAnnotation('note-cancel');
+            _check(
+              (await annotations.list(_sampleId)).isEmpty,
+              'Cancelled note is not persisted',
+            );
+            report['nativeNoteCancellation'] = true;
+            await note('native-note-cancelled');
+            await requestAnnotation('note-save');
+          } else {
+            await requestAnnotation('highlight');
+          }
+        }
+        final saved = (await annotations.list(_sampleId)).single;
+        if (_nativeNote) {
+          _check(
+            saved.note == _noteText && saved.color == AnnotationColor.blue,
+            'Native note text and color',
+          );
+        }
+        final range = (saved.locator as TextOffsetLocator).textRange!;
+        if (_nativeSelection) {
+          if (cold) {
+            final samples =
+                report['selectionSamples']! as List<Map<String, Object?>>;
+            _check(
+              samples.any(
+                (sample) =>
+                    (sample['selections']! as List<Map<String, Object?>>).any(
+                      (selection) =>
+                          (selection['characters']! as int) > 0 &&
+                          (selection['characters']! as int) < 50,
+                    ),
+              ),
+              'Native long press selects a word before dragging',
+            );
+          }
+          _check(
+            range.end - range.start > 50 &&
+                saved.quote.trim().split(RegExp(r'\s+')).length >= 3,
+            'Native long-press drag expands beyond one word',
+          );
+        }
+        _check(
+          index.validate(range) == TextRangeStatus.resolved &&
+              index.textFor(range) == saved.quote,
+          'Native selection quote matches exact canonical range',
+        );
+        final identity = jsonEncode({
+          'id': saved.id,
+          'locator': jsonDecode(
+            ReadingLocatorCodec.encode(saved.locator).value,
+          ),
+          'quoteSha256': sha256.convert(utf8.encode(saved.quote)).toString(),
+          'color': saved.color.name,
+          'note': saved.note,
+          'createdAt': saved.createdAt.toIso8601String(),
+          'updatedAt': saved.updatedAt.toIso8601String(),
+        });
+        if (cold) {
+          await expected.writeAsString(identity);
+        } else {
+          _check(
+            identity == await expected.readAsString(),
+            'Exact highlight restoration',
+          );
+        }
+        await _until(
+          () => _elements()
+              .map((e) => e.widget)
+              .whereType<FlowChapterRenderer>()
+              .where((renderer) => !renderer.previewOnly)
+              .any(
+                (renderer) => renderer.annotations.any((a) => a.id == saved.id),
+              ),
+          'Formal renderer receives persisted highlight',
+        );
+        if (cold) {
+          // 高亮重排后像素 offset 可能取整变化；规范范围必须不动，重开比较最终实际记录。
+          await Future<void>.delayed(const Duration(milliseconds: 500));
+          final finalProgress = ReadingLocatorCodec.encode(
+            (await progressRepository.load(_sampleId))!.locator,
+          );
+          final before = Map<String, Object?>.from(
+            report['savedTouchLocator']! as Map,
+          )..remove('offset');
+          final after = Map<String, Object?>.from(
+            jsonDecode(finalProgress.value) as Map,
+          )..remove('offset');
+          _check(
+            jsonEncode(before) == jsonEncode(after),
+            'Highlight preserves exact canonical reading position',
+          );
+          report['preHighlightProgress'] = report['savedTouchLocator'];
+          report['savedTouchLocator'] = jsonDecode(finalProgress.value);
+          await expectedTouch.writeAsString(finalProgress.value);
+        }
+        report['nativeHighlight'] = jsonDecode(identity);
+      }
+    } else {
+      final durations = <int>[];
+      for (var i = 1; i <= 20; i++) {
+        final frame = Stopwatch()..start();
+        scroll.position.jumpTo(scroll.position.maxScrollExtent * i / 20);
+        WidgetsBinding.instance.scheduleFrame();
+        await WidgetsBinding.instance.endOfFrame;
+        durations.add(frame.elapsedMicroseconds);
+      }
+      durations.sort();
+      report['scrollFrameMedianUs'] = durations[durations.length ~/ 2];
+      report['scrollFrameMaxUs'] = durations.last;
     }
-    durations.sort();
-    report['scrollFrameMedianUs'] = durations[durations.length ~/ 2];
-    report['scrollFrameMaxUs'] = durations.last;
     report['renderedRss'] = ProcessInfo.currentRss;
     report['processPeakRss'] = ProcessInfo.maxRss;
     _check(errors.isEmpty, 'No Flutter framework errors');
@@ -372,7 +815,15 @@ Future<void> main() async {
     );
     report['sourceDigest'] = digest;
     report['frameworkErrors'] = errors;
+    report['conversionWarnings'] = warnings;
+    _check(
+      !warnings.any(
+        (warning) => warning.startsWith('Converted font unavailable'),
+      ),
+      'Native embedded font registration',
+    );
     report['passed'] = true;
+    await warningSubscription.cancel();
     await File('${root.path}/first-complete').writeAsString('complete');
     await note('COMPLETE');
     runApp(const SizedBox());
@@ -383,6 +834,8 @@ Future<void> main() async {
     // Android 后台保留报告，宿主通过 force-stop 后重启验证新进程。
     if (!Platform.isAndroid) exit(0);
   } catch (error, stack) {
+    await warningSubscription.cancel();
+    report['conversionWarnings'] = warnings;
     report['passed'] = false;
     report['errorType'] = error.runtimeType.toString();
     report['frameworkErrors'] = errors;

@@ -3,6 +3,35 @@ import 'package:flutter_test/flutter_test.dart';
 import '../../tool/epub_probe_paths.dart';
 
 void main() {
+  test('iOS UUID container requires a native acceptance bundle identity', () {
+    const support =
+        '/var/mobile/Containers/Data/Application/UUID/Library/Application Support';
+    expect(() => isolatedEpubProbePath(support, 'probe'), throwsStateError);
+    expect(
+      isolatedEpubProbePath(
+        support,
+        'probe',
+        bundleIdentifier:
+            'com.github.vonhezhou.fbooks.flowConversionAcceptance',
+      ),
+      '$support/probe',
+    );
+    for (final bundle in ['com.github.vonhezhou.fbooks', 'unknown']) {
+      expect(
+        () => isolatedEpubProbePath(support, 'probe', bundleIdentifier: bundle),
+        throwsStateError,
+      );
+    }
+    expect(
+      () => isolatedEpubProbePath(
+        support,
+        '../outside',
+        bundleIdentifier:
+            'com.github.vonhezhou.fbooks.flowConversionAcceptance',
+      ),
+      throwsArgumentError,
+    );
+  });
   test('native probes reject the product application before using playback preferences', () {
     for (final support in [
       '/Users/test/Library/Application Support/com.github.vonhezhou.fbooks',
