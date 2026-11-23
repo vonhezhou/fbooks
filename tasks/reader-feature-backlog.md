@@ -34,6 +34,8 @@ A3 原型、A4 产物与回收、A5 兼容预检已完成受控范围；A6 已�
 两端模拟器[书内搜索与书签跳转](../docs/validation/epub-simulator-navigation-20261123.json)通过无结果／命中输入、实际跳转、取消／保存与精确重开。
 两端模拟器[公开 EPUB 脚注点击与返回](../docs/validation/epub-simulator-footnote-20261123.json)通过真实引用、准确弹窗、关闭不改位置、正文锚点跳转、返回与重开。
 独立有声书系统按钮与性能验收边界仍保留，不将 A6 整体完成。
+中文公开 EPUB 补验已开始准备；Gutenberg 23950 书目／文件入口均 503，未取得样本，
+[来源获取状态](../docs/epub-corpus-validation.md#2026-11-23-中文公开样本获取状态)按环境阻塞保留，未计为转换失败或已通过。
 已完成能力及历史验证见[路线图](../docs/roadmap.md)、[流式核心](../docs/flow-reading-core.md)
 与 [EPUB 呈现配置](../docs/epub-rendering-profile.md)，不再在待办中逐条重复。
 

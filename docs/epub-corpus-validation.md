@@ -81,3 +81,16 @@ FBOOKS_EPUB_CORPUS=/absolute/path/to/samples \
 实际音频播放、真机内存及冷启动；随后[原生专项](epub-offline-native-validation.md)
 补齐 macOS 播放与 Android 模拟器单书、最长章布局及缓存重开，真机仍待验。正文加密、Adobe／
 未知算法的兼容边界保持不变，旧缓存／崩溃暂存随后已接入[自动回收](flow-conversion-artifacts.md#自动回收与并发保护)。
+
+## 2026-11-23 中文公开样本获取状态
+
+为补充现有五本主要英文来源，已检索确认 Project Gutenberg 的
+[《三國志演義》书目 23950](https://www.gutenberg.org/ebooks/23950)。
+本轮主站书目页、官方开发站同一书目页及
+[EPUB3 文件入口](https://www.gutenberg.org/cache/epub/23950/pg23950-images-3.epub)
+均返回 HTTP 503，未取得任何可验证 EPUB 字节；现有公开样本缓存也未包含该书。
+
+分类为来源获取环境阻塞，不是 Fbooks 转换失败。没有固定样本摘要、没有进入
+转换／模拟器阶段，也没有将搜索结果或自行重建的 EPUB 代替真实公开文件。
+中文公开 EPUB 的正式转换、字形与重开验证继续待取到可核实来源后执行；
+已通过的五本来源、搜索／书签与脚注专项状态不受影响。
