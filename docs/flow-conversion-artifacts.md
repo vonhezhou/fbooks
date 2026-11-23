@@ -48,6 +48,16 @@ FlowInline、FlowBlock.text／group 只省略协议明确列出的 null、false 
 100 万预算内完成。文件／资源／输入大小和深度上限均未提高；压缩 EPUB 大小
 与字数／节点数不直接对应，不承诺任意 10 MB 文件或无限复杂度均可转换。
 
+## 分章转换推进状态
+
+[增量转换 S1](epub-incremental-conversion.md)已新增 `snapshotTo` 和独立章节编码。
+单章仍使用编码 v2 的相同白名单与预算，保留原章节索引；整书字节协议、缓存键、
+正式发布路径与会话行为未变。单章资源表目前独立，跨章重复资源尚未共享。
+
+章节写出后仍可能因跨章脚注校验失败而终止；只有收到完整索引才能发布暂存区。
+下一阶段分章仓储必须复用现有门锁、租约和原子 head 保护，并让租约覆盖按需
+读取会话的整个生命周期，避免回收已打开、尚未读到的章节文件。
+
 ## 原件和派生结果
 
 [LocalEpubFlowConversion](../lib/data/reader/local_epub_flow_conversion.dart) 每次

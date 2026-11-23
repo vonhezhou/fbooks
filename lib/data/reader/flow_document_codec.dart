@@ -23,9 +23,17 @@ class FlowDocumentCodec {
   static const maxDepth = 512;
   static const maxNodes = 1000000;
 
-  Uint8List encode(FlowDocument document) {
+  Uint8List encode(FlowDocument document) => _encode(document);
+
+  /// 独立编码章节，保留原索引和身份，不伪装成从零编号的整本书。
+  Uint8List encodeChapter(FlowChapter chapter) {
+    _chapterIdentity(chapter);
+    return _encode(chapter);
+  }
+
+  Uint8List _encode(Object value) {
     final writer = _DocumentWriter();
-    final content = writer.pack(document);
+    final content = writer.pack(value);
     final source = jsonEncode({
       'version': version,
       'resources': writer.resources,
@@ -42,6 +50,29 @@ class FlowDocumentCodec {
   }
 
   FlowDocument decode(Uint8List bytes) {
+    final value = _decode(bytes);
+    if (value is! FlowDocument) {
+      throw const FormatException('Expected internal document');
+    }
+    return value;
+  }
+
+  FlowChapter decodeChapter(Uint8List bytes) {
+    final value = _decode(bytes);
+    if (value is! FlowChapter) {
+      throw const FormatException('Expected internal chapter');
+    }
+    _chapterIdentity(value);
+    return value;
+  }
+
+  static void _chapterIdentity(FlowChapter chapter) {
+    if (chapter.index < 0 || chapter.sourceKey?.isNotEmpty != true) {
+      throw const FormatException('Invalid internal chapter identity');
+    }
+  }
+
+  Object? _decode(Uint8List bytes) {
     if (bytes.length > maxFileBytes) {
       throw const FormatException('Internal document file budget exceeded');
     }
@@ -96,7 +127,7 @@ class FlowDocumentCodec {
           reader.styles.add(style!);
         }
       }
-      return reader.unpack(root['document']) as FlowDocument;
+      return reader.unpack(root['document']);
     } on FormatException {
       rethrow;
     } on TypeError {

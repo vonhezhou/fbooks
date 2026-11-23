@@ -1,3 +1,6 @@
+import 'dart:convert';
+
+import 'package:crypto/crypto.dart';
 import 'package:fbooks/application/library/publication_format_inspector.dart';
 import 'package:fbooks/application/reader/flow_text_index.dart';
 import 'package:fbooks/data/reader/epub_resource_path.dart';
@@ -210,6 +213,36 @@ class HtmlFlowBook {
     bool Function()? isCancelled,
   }) async {
     final chapters = <FlowChapter>[];
+    final index = await snapshotTo(
+      publicationId,
+      writeChapter: (chapter) async => chapters.add(chapter),
+      isCancelled: isCancelled,
+    );
+    return ConvertedFlowBook(
+      document: FlowDocument(
+        publicationId: publicationId,
+        chapters: List.unmodifiable(chapters),
+        tableOfContents: index.document.tableOfContents,
+        pageDirection: index.document.pageDirection,
+      ),
+      anchors: index.anchors,
+      footnotes: index.footnotes,
+      chapterKeyPrefixes: index.chapterKeyPrefixes,
+    );
+  }
+
+  /// 逐章写出快照并返回不含正文树和资源的索引。
+  ///
+  /// 等待 [writeChapter] 完成后才处理下一章；失败或取消时不返回完整索引。
+  /// 调用方应写入暂存区域，并负责清理已写出的部分章节，全部成功后再发布。
+  /// 此入口不保留已交付章节的渲染树，但解析器仍持有输入包的源码与资源。
+  Future<ConvertedFlowBookIndex> snapshotTo(
+    String publicationId, {
+    required Future<void> Function(FlowChapter chapter) writeChapter,
+    bool Function()? isCancelled,
+  }) async {
+    final chapters = <FlowChapter>[];
+    final digests = <String>[];
     final anchors = <Map<String, List<int>>>[];
     final notes = [
       for (var i = 0; i < _files.length; i++) <String, FlowFootnote>{},
@@ -224,7 +257,19 @@ class HtmlFlowBook {
     for (var i = 0; i < _files.length; i++) {
       checkCancelled();
       final (content, fonts) = await _content(i, resources: true);
-      chapters.add(_chapter(i, content, fonts));
+      final chapter = _chapter(i, content, fonts);
+      final text = FlowTextIndex(chapter).text;
+      chapters.add(
+        FlowChapter(
+          index: chapter.index,
+          title: chapter.title,
+          text: '',
+          sourceKey: chapter.sourceKey,
+          estimatedCharacterCount: text.length,
+          layoutFeatures: Set.unmodifiable(chapter.layoutFeatures),
+        ),
+      );
+      digests.add(sha256.convert(utf8.encode(text)).toString());
       anchors.add(
         Map.unmodifiable(
           content.anchors.map(
@@ -240,6 +285,9 @@ class HtmlFlowBook {
       }
       final declared = footnoteAnchors[_files[i].key];
       if (declared != null) (targets[i] ??= {}).addAll(declared);
+      checkCancelled();
+      await writeChapter(chapter);
+      checkCancelled();
     }
     if (targets.values.fold(0, (count, values) => count + values.length) >
         1024) {
@@ -277,7 +325,8 @@ class HtmlFlowBook {
     }
     checkCancelled();
     final index = document(publicationId);
-    return ConvertedFlowBook(
+    return ConvertedFlowBookIndex(
+      canonicalTextDigests: List.unmodifiable(digests),
       chapterKeyPrefixes: Map.unmodifiable(chapterKeyPrefixes),
       document: FlowDocument(
         publicationId: publicationId,
