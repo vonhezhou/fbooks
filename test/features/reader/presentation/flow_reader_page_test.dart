@@ -75,6 +75,7 @@ import 'package:flutter_test/flutter_test.dart';
 import '../../../support/reader_settings_expectations.dart';
 import '../../../support/epub_conversion_fixture.dart';
 import '../../../support/source_visual_capture.dart';
+
 import 'package:fbooks/app/theme.dart';
 import 'package:fbooks/application/reader/flow_reading_migration.dart';
 import 'package:fbooks/data/reader/converting_flow_reading_session.dart';
@@ -1346,6 +1347,77 @@ void main() {
       },
     );
   }
+
+  testWidgets(
+    'distant chapters release cached bodies and wait for a fresh read on return',
+    (tester) async {
+      await _setWindowSize(tester, const Size(390, 844));
+      final session = _ReloadableChapterSession();
+      await tester.pumpWidget(
+        _readerApp(
+          session.document,
+          preferences: const TextReadingPreferences(
+            mode: TextReadingMode.scroll,
+          ),
+          sessionFactory: _FixedSessionFactory(session),
+        ),
+      );
+      await tester.pumpAndSettle();
+      Future<void> choose(int i) async {
+        await _showReaderControls(tester);
+        await tapReaderAction(tester, 'Table of contents');
+        await tester.pumpAndSettle();
+        final target = find.byKey(Key('text-reader-toc-$i'));
+        await tester.ensureVisible(target);
+        await tester.pumpAndSettle();
+        await tester.tap(target);
+      }
+
+      for (var i = 1; i < 5; i++) {
+        await choose(i);
+        await tester.pumpAndSettle();
+        expect(
+          tester
+              .widgetList<FlowChapterRenderer>(find.byType(FlowChapterRenderer))
+              .where((r) => !r.previewOnly)
+              .single
+              .chapter
+              .index,
+          i,
+        );
+      }
+      final reload = session.pending = Completer<FlowChapter>();
+      await choose(0);
+      await tester.pump(const Duration(milliseconds: 500));
+      expect(
+        tester
+            .widgetList<FlowChapterRenderer>(find.byType(FlowChapterRenderer))
+            .where((r) => r.chapter.index == 0),
+        isEmpty,
+      );
+      expect(find.byType(CircularProgressIndicator), findsOneWidget);
+      reload.complete(
+        const FlowChapter(
+          index: 0,
+          title: 'Chapter 0',
+          text: 'Refreshed body',
+          sourceKey: 'body:0',
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(
+        tester
+            .widgetList<FlowChapterRenderer>(find.byType(FlowChapterRenderer))
+            .where((r) => !r.previewOnly)
+            .single
+            .chapter
+            .text,
+        'Refreshed body',
+      );
+      expect(tester.takeException(), isNull);
+      await tester.pumpWidget(const SizedBox());
+    },
+  );
 
   testWidgets('sparse outline marks the entry containing the current chapter', (
     tester,
@@ -2993,6 +3065,36 @@ class _ReloadingProgressRepository extends _ReadingProgressRepository {
           updatedAt: DateTime(2026),
         ),
       );
+}
+
+class _ReloadableChapterSession implements FlowReadingSession {
+  Completer<FlowChapter>? pending;
+  @override
+  final document = FlowDocument(
+    publicationId: _publicationId,
+    chapters: [
+      for (var i = 0; i < 5; i++)
+        FlowChapter(
+          index: i,
+          title: 'Chapter $i',
+          text: '',
+          sourceKey: 'body:$i',
+        ),
+    ],
+  );
+  @override
+  Future<FlowChapter> loadChapter(int index) async {
+    if (index == 0 && pending != null) return pending!.future;
+    return FlowChapter(
+      index: index,
+      title: 'Chapter $index',
+      text: 'Body $index',
+      sourceKey: 'body:$index',
+    );
+  }
+
+  @override
+  Future<void> close() async {}
 }
 
 class _FixedSessionFactory implements FlowReadingSessionFactory {

@@ -1,3 +1,4 @@
+import 'package:fbooks/domain/reading/flow_document.dart';
 import 'package:fbooks/domain/reading/converted_flow_book.dart';
 import 'package:fbooks/domain/publication/publication.dart';
 
@@ -43,6 +44,56 @@ abstract interface class FlowConversionArtifactRepository {
 
 abstract interface class FlowPublicationConverter {
   Future<FlowConversionArtifact> convert(
+    Publication publication, {
+    bool Function()? isCancelled,
+  });
+}
+
+/// 分章转换完成后可发布的索引与转换说明。
+class FlowChapterConversionResult {
+  const FlowChapterConversionResult({
+    required this.index,
+    this.notices = const {},
+    this.unavailableResources = const {},
+  });
+
+  final ConvertedFlowBookIndex index;
+  final Map<String, List<String>> notices;
+  final Set<String> unavailableResources;
+}
+
+/// 固定快照的章节访问，关闭前持续保护尚未读取的文件。
+abstract interface class FlowChapterReader {
+  Future<FlowChapter> loadChapter(int index);
+  Future<void> close();
+}
+
+class FlowChapterConversionArtifact {
+  const FlowChapterConversionArtifact({
+    required this.key,
+    required this.result,
+    required this.reader,
+  });
+  final FlowConversionKey key;
+  final FlowChapterConversionResult result;
+  final FlowChapterReader reader;
+}
+
+abstract interface class FlowChapterArtifactRepository {
+  Future<FlowChapterConversionArtifact?> openChapters(FlowConversionKey key);
+  Future<void> publishChapters(
+    FlowConversionKey key, {
+    required Future<FlowChapterConversionResult> Function(
+      Future<void> Function(FlowChapter) writeChapter,
+    )
+    produce,
+    Future<void> Function()? beforePublish,
+    bool Function()? isCancelled,
+  });
+}
+
+abstract interface class FlowChapterPublicationConverter {
+  Future<FlowChapterConversionArtifact> convertChapters(
     Publication publication, {
     bool Function()? isCancelled,
   });

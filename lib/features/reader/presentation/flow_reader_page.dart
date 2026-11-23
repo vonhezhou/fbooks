@@ -434,7 +434,15 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager>
       if (!identical(_loadedChapters[index], chapter)) {
         _syncChapterLengths.remove(index);
       }
+      _loadedChapters.remove(index);
       _loadedChapters[index] = chapter;
+      // 当前正文由展示层固定；远处访问过的章节可重新读取，不能在翻遍全书后常驻全部树。
+      while (_loadedChapters.length > 3) {
+        final retired = _loadedChapters.keys.firstWhere(
+          (chapterIndex) => chapterIndex != _currentChapter,
+        );
+        _loadedChapters.remove(retired);
+      }
       return chapter;
     } catch (_) {
       _failedChapters.add(index);
@@ -2692,6 +2700,7 @@ List<double> _tableColumnMinimumWidths(
       result[column] = width;
     }
   }
+
   // 组宽提供逐列缺省值，显式列宽随后覆盖；auto 列继续使用组的缺省值。
   table.columnGroups.forEach(apply);
   table.columnLayout.forEach(apply);

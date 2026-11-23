@@ -1,6 +1,7 @@
 import 'package:fbooks/application/reader/flow_reading_session.dart';
 import 'package:fbooks/application/reader/flow_text_index.dart';
 import 'package:fbooks/domain/reading/converted_flow_book.dart';
+import 'package:fbooks/domain/reading/flow_conversion_artifact.dart';
 import 'package:fbooks/domain/reading/flow_document.dart';
 import 'package:fbooks/domain/reading/flow_link.dart';
 import 'package:fbooks/domain/reading/reading_locator.dart';
@@ -11,7 +12,74 @@ class ConvertedFlowReadingSession
         FlowSearchReadingSession,
         FlowLinkReadingSession,
         FlowAnchorReadingSession {
-  ConvertedFlowReadingSession(this.book, {this.registerFont});
+  ConvertedFlowReadingSession(this.book, {this.registerFont}) : _reader = null;
+
+  ConvertedFlowReadingSession.chapters(
+    FlowChapterConversionArtifact artifact, {
+    required List<String> chapterKeys,
+    this.registerFont,
+  }) : _reader = artifact.reader,
+       book = _chapterBook(artifact, chapterKeys);
+
+  static ConvertedFlowBook _chapterBook(
+    FlowChapterConversionArtifact artifact,
+    List<String> keys,
+  ) {
+    final index = artifact.result.index;
+    if (keys.length != index.document.chapters.length ||
+        keys.any((key) => key.isEmpty) ||
+        keys.toSet().length != keys.length) {
+      throw ArgumentError('Chapter identities must match the snapshot');
+    }
+    final renamed = {
+      for (final (i, chapter) in index.document.chapters.indexed)
+        chapter.sourceKey: keys[i],
+    };
+    return ConvertedFlowBook(
+      document: FlowDocument(
+        publicationId: index.document.publicationId,
+        tableOfContents: index.document.tableOfContents,
+        pageDirection: index.document.pageDirection,
+        chapters: [
+          for (final (i, chapter) in index.document.chapters.indexed)
+            _withKey(chapter, keys[i]),
+        ],
+      ),
+      anchors: index.anchors,
+      footnotes: index.footnotes,
+      chapterKeyPrefixes: Map.unmodifiable(
+        index.chapterKeyPrefixes.map(
+          (prefix, key) => MapEntry(prefix, renamed[key]!),
+        ),
+      ),
+    );
+  }
+
+  final FlowChapterReader? _reader;
+  Future<void>? _closing;
+
+  static FlowChapter _withKey(FlowChapter chapter, String? key) => FlowChapter(
+    index: chapter.index,
+    title: chapter.title,
+    text: chapter.text,
+    sourceKey: key,
+    blocks: chapter.blocks,
+    inlines: chapter.inlines,
+    embeddedFonts: chapter.embeddedFonts,
+    layoutFeatures: chapter.layoutFeatures,
+    estimatedCharacterCount: chapter.estimatedCharacterCount,
+    transitionalHtml: chapter.transitionalHtml,
+  );
+
+  Future<FlowChapter> _chapter(int i) async {
+    _checkOpen();
+    final chapter = await _reader?.loadChapter(i) ?? document.chapters[i];
+    _checkOpen();
+    return _reader == null
+        ? chapter
+        : _withKey(chapter, document.chapters[i].sourceKey);
+  }
+
   final ConvertedFlowBook book;
   final Future<void> Function(FlowEmbeddedFont)? registerFont;
   final _fonts = <String, Future<void>>{};
@@ -27,7 +95,7 @@ class ConvertedFlowReadingSession
   @override
   Future<FlowChapter> loadChapter(int index) async {
     _checkOpen();
-    final chapter = document.chapters[index];
+    final chapter = await _chapter(index);
     for (final font in chapter.embeddedFonts) {
       await _fonts.putIfAbsent(font.family, () async {
         try {
@@ -44,7 +112,7 @@ class ConvertedFlowReadingSession
   @override
   Future<FlowChapter> loadSearchChapter(int index) async {
     _checkOpen();
-    final chapter = document.chapters[index];
+    final chapter = await _chapter(index);
     return FlowChapter(
       index: chapter.index,
       title: chapter.title,
@@ -69,8 +137,10 @@ class ConvertedFlowReadingSession
     }
     final note = book.footnotes[target.chapterIndex][anchor];
     if (target.isFootnote && note == null) return null;
-    if (note != null) await loadChapter(target.chapterIndex);
-    final index = FlowTextIndex(document.chapters[target.chapterIndex]);
+    final chapter = note != null
+        ? await loadChapter(target.chapterIndex)
+        : await _chapter(target.chapterIndex);
+    final index = FlowTextIndex(chapter);
     if (offset < 0 || offset > index.text.length) return null;
     return FlowLinkContent(
       footnote: note,
@@ -93,7 +163,9 @@ class ConvertedFlowReadingSession
   }
 
   @override
-  Future<void> close() async {
+  Future<void> close() {
     _closed = true;
+    _fonts.clear();
+    return _closing ??= _reader?.close() ?? Future.value();
   }
 }

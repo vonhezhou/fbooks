@@ -53,6 +53,9 @@ class ConvertingFlowReadingSessionFactory
     checkCancelled();
     final old = await legacy.open(publication);
     var legacyClosed = false;
+    FlowChapterConversionArtifact? chapterArtifact;
+    ConvertedFlowReadingSession? selected;
+    var transferred = false;
     try {
       checkCancelled();
       if (publication.format != PublicationFormat.epub) return old;
@@ -64,10 +67,28 @@ class ConvertingFlowReadingSessionFactory
 
       FlowConversionArtifact artifact;
       try {
-        artifact = await (await converter()).convert(
-          publication,
-          isCancelled: isCancelled,
-        );
+        final backend = await converter();
+        if (backend is FlowChapterPublicationConverter) {
+          chapterArtifact = await (backend as FlowChapterPublicationConverter)
+              .convertChapters(publication, isCancelled: isCancelled);
+          final result = chapterArtifact.result;
+          artifact = FlowConversionArtifact(
+            key: chapterArtifact.key,
+            book: ConvertedFlowBook(
+              document: result.index.document,
+              anchors: result.index.anchors,
+              footnotes: result.index.footnotes,
+              chapterKeyPrefixes: result.index.chapterKeyPrefixes,
+            ),
+            notices: result.notices,
+            unavailableResources: result.unavailableResources,
+          );
+        } else {
+          artifact = await backend.convert(
+            publication,
+            isCancelled: isCancelled,
+          );
+        }
       } on FlowConversionCancelled {
         rethrow;
       } on Exception {
@@ -106,9 +127,38 @@ class ConvertingFlowReadingSessionFactory
         ],
       );
       checkCancelled();
+      // 预检仍比较完整正文；仅保留文字证明，不把所有章节渲染树重新常驻内存。
+      final targetChapters = <FlowChapter>[];
+      if (chapterArtifact != null) {
+        for (var i = 0; i < artifact.book.document.chapters.length; i++) {
+          checkCancelled();
+          final chapter = await chapterArtifact.reader.loadChapter(i);
+          targetChapters.add(
+            FlowChapter(
+              index: chapter.index,
+              title: chapter.title,
+              text: chapter.text,
+              sourceKey: chapter.sourceKey,
+            ),
+          );
+        }
+      }
+      final proofBook = chapterArtifact == null
+          ? artifact.book
+          : ConvertedFlowBook(
+              document: FlowDocument(
+                publicationId: artifact.book.document.publicationId,
+                tableOfContents: artifact.book.document.tableOfContents,
+                pageDirection: artifact.book.document.pageDirection,
+                chapters: targetChapters,
+              ),
+              anchors: artifact.book.anchors,
+              footnotes: artifact.book.footnotes,
+              chapterKeyPrefixes: artifact.book.chapterKeyPrefixes,
+            );
       final plan = FlowReadingMigrationPlan(
         legacy: before,
-        target: artifact.book.document,
+        target: proofBook.document,
         chapterAliases: epubFlowChapterAliases(before, artifact.book),
       );
       // 保留无范围章首、目录及配音的数字索引契约；首期不切换章节重排的书。
@@ -123,10 +173,19 @@ class ConvertingFlowReadingSessionFactory
           )) {
         return fallback(FlowCompatibilityReason.changedDocument);
       }
-      final converted = ConvertedFlowReadingSession(
-        plan.legacyIdentityView(artifact.book),
-        registerFont: registerFont,
-      );
+      final identityView = plan.legacyIdentityView(proofBook);
+      final converted = selected = chapterArtifact == null
+          ? ConvertedFlowReadingSession(
+              identityView,
+              registerFont: registerFont,
+            )
+          : ConvertedFlowReadingSession.chapters(
+              chapterArtifact,
+              chapterKeys: identityView.document.chapters
+                  .map((chapter) => chapter.sourceKey!)
+                  .toList(),
+              registerFont: registerFont,
+            );
       final anchorIssues = plan.compareAnchors(
         legacyAnchors: [
           for (var i = 0; i < before.chapters.length; i++) await loadAnchors(i),
@@ -143,7 +202,7 @@ class ConvertingFlowReadingSessionFactory
       // 校验旧身份视图，记录保留原样；不把新缓存身份写进用户数据库。
       final identity = FlowReadingMigrationPlan(
         legacy: before,
-        target: converted.document,
+        target: identityView.document,
       );
       FlowReadingCompatibilityRecords records;
       try {
@@ -176,7 +235,7 @@ class ConvertingFlowReadingSessionFactory
               if (result.issue != null) return true;
               final position = result.replacement!;
               final index = FlowTextIndex(
-                converted.document.chapters[position.chapterIndex],
+                identityView.document.chapters[position.chapterIndex],
               );
               return FlowTextIndex.normalize(
                     index.textFor(position.textRange!) ?? '',
@@ -186,11 +245,13 @@ class ConvertingFlowReadingSessionFactory
           return fallback(FlowCompatibilityReason.mediaOverlayMismatch);
         }
         checkCancelled();
+        transferred = true;
         return _SelectedFlowSession(converted, mediaDelegate: old);
       }
       legacyClosed = true;
       await old.close();
       checkCancelled();
+      transferred = true;
       return _SelectedFlowSession(converted);
     } on FlowConversionCancelled {
       if (!legacyClosed) await old.close();
@@ -208,6 +269,14 @@ class ConvertingFlowReadingSessionFactory
     } catch (_) {
       if (!legacyClosed) await old.close();
       rethrow;
+    } finally {
+      if (!transferred) {
+        if (selected != null) {
+          await selected.close();
+        } else {
+          await chapterArtifact?.reader.close();
+        }
+      }
     }
   }
 }

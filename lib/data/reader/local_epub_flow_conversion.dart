@@ -7,14 +7,17 @@ import 'package:fbooks/data/reader/epub_flow_converter.dart';
 import 'package:fbooks/data/reader/flow_document_codec.dart';
 import 'package:fbooks/domain/reading/converted_flow_book.dart';
 import 'package:fbooks/domain/reading/flow_conversion_artifact.dart';
+import 'package:fbooks/domain/reading/flow_document.dart';
 import 'package:fbooks/domain/publication/publication.dart';
 import 'package:fbooks/domain/publication/publication_asset.dart';
 
-class LocalEpubFlowConversion implements FlowPublicationConverter {
+class LocalEpubFlowConversion
+    implements FlowPublicationConverter, FlowChapterPublicationConverter {
   LocalEpubFlowConversion(this.repository);
   final FlowConversionArtifactRepository repository;
   static const converterVersion = 'fbooks-epub-4/epub_pro-5.6.0';
   static const profileVersion = 1;
+  static const chapterConverterVersion = '$converterVersion/chapters-1';
 
   @override
   Future<FlowConversionArtifact> convert(
@@ -26,6 +29,89 @@ class LocalEpubFlowConversion implements FlowPublicationConverter {
     }
 
     checkCancelled();
+    final (file, bytes, digest, asset) = await _source(
+      publication,
+      checkCancelled,
+    );
+    final key = FlowConversionKey(
+      publicationId: publication.id,
+      assetId: asset.id,
+      sourceDigest: digest,
+      converterVersion: converterVersion,
+      profileVersion: profileVersion,
+      documentVersion: FlowDocumentCodec.version,
+    );
+    checkCancelled();
+    final cached = await repository.load(key);
+    checkCancelled();
+    if (cached != null) {
+      await _checkSource(file, digest);
+      checkCancelled();
+      return cached;
+    }
+    final artifact = await _background(bytes, key);
+    checkCancelled();
+    await _checkSource(file, digest);
+    checkCancelled();
+    await repository.publish(artifact, isCancelled: isCancelled);
+    return artifact;
+  }
+
+  @override
+  Future<FlowChapterConversionArtifact> convertChapters(
+    Publication publication, {
+    bool Function()? isCancelled,
+  }) async {
+    void check() {
+      if (isCancelled?.call() == true) throw const FlowConversionCancelled();
+    }
+
+    check();
+    if (repository is! FlowChapterArtifactRepository) {
+      throw UnsupportedError('Chapter repository is unavailable');
+    }
+    final chapterStore = repository as FlowChapterArtifactRepository;
+    final (file, bytes, digest, asset) = await _source(publication, check);
+    final key = FlowConversionKey(
+      publicationId: publication.id,
+      assetId: asset.id,
+      sourceDigest: digest,
+      converterVersion: chapterConverterVersion,
+      profileVersion: profileVersion,
+      documentVersion: FlowDocumentCodec.version,
+    );
+    FlowChapterConversionArtifact? artifact;
+    try {
+      artifact = await chapterStore.openChapters(key);
+      check();
+      if (artifact == null) {
+        await chapterStore.publishChapters(
+          key,
+          produce: (write) => _backgroundChapters(bytes, key, write, check),
+          beforePublish: () => _checkSource(file, digest),
+          isCancelled: isCancelled,
+        );
+        check();
+        artifact = await chapterStore.openChapters(key);
+        if (artifact == null) {
+          throw const FormatException(
+            'Published chapter snapshot is unavailable',
+          );
+        }
+      }
+      await _checkSource(file, digest);
+      check();
+      return artifact;
+    } catch (_) {
+      await artifact?.reader.close();
+      rethrow;
+    }
+  }
+
+  Future<(File, Uint8List, String, PublicationAsset)> _source(
+    Publication publication,
+    void Function() checkCancelled,
+  ) async {
     if (publication.format != PublicationFormat.epub) {
       throw UnsupportedError('Only EPUB flow conversion is available');
     }
@@ -49,28 +135,46 @@ class LocalEpubFlowConversion implements FlowPublicationConverter {
     }
     final bytes = buffer.takeBytes();
     final digest = sha256.convert(bytes).toString();
-    final key = FlowConversionKey(
-      publicationId: publication.id,
-      assetId: asset.id,
-      sourceDigest: digest,
-      converterVersion: converterVersion,
-      profileVersion: profileVersion,
-      documentVersion: FlowDocumentCodec.version,
-    );
-    checkCancelled();
-    final cached = await repository.load(key);
-    checkCancelled();
-    if (cached != null) {
-      await _checkSource(file, digest);
-      checkCancelled();
-      return cached;
+    return (file, bytes, digest, asset);
+  }
+
+  static Future<FlowChapterConversionResult> _backgroundChapters(
+    Uint8List bytes,
+    FlowConversionKey key,
+    Future<void> Function(FlowChapter) write,
+    void Function() check,
+  ) async {
+    final events = ReceivePort();
+    Isolate? worker;
+    try {
+      worker = await Isolate.spawn(
+        _runChapterConversion,
+        (events.sendPort, bytes, key),
+        onError: events.sendPort,
+        onExit: events.sendPort,
+        debugName: 'epub-chapter-conversion',
+      );
+      await for (final event in events) {
+        check();
+        if (event is (FlowChapter, SendPort)) {
+          await write(event.$1);
+          check();
+          event.$2.send(null);
+        } else if (event is FlowChapterConversionResult) {
+          return event;
+        } else if (event is (Object, StackTrace)) {
+          Error.throwWithStackTrace(event.$1, event.$2);
+        } else {
+          throw StateError(
+            'EPUB chapter worker exited without a completed index',
+          );
+        }
+      }
+      throw StateError('EPUB chapter worker stopped');
+    } finally {
+      worker?.kill(priority: Isolate.immediate);
+      events.close();
     }
-    final artifact = await _background(bytes, key);
-    checkCancelled();
-    await _checkSource(file, digest);
-    checkCancelled();
-    await repository.publish(artifact, isCancelled: isCancelled);
-    return artifact;
   }
 
   Future<void> _checkSource(File file, String digest) async {
@@ -117,4 +221,41 @@ class LocalEpubFlowConversion implements FlowPublicationConverter {
     Uint8List bytes,
     FlowConversionKey key,
   ) => Isolate.run(() => _convert(bytes, key));
+}
+
+Future<void> _runChapterConversion(
+  (SendPort, Uint8List, FlowConversionKey) request,
+) async {
+  final (events, bytes, key) = request;
+  try {
+    final converted = await EpubFlowConverter().convert(bytes);
+    final index = await converted.book.snapshotTo(
+      key.publicationId,
+      writeChapter: (chapter) async {
+        final ack = ReceivePort();
+        try {
+          events.send((chapter, ack.sendPort));
+          await ack.first;
+        } finally {
+          ack.close();
+        }
+      },
+    );
+    events.send(
+      FlowChapterConversionResult(
+        index: index,
+        notices: Map.unmodifiable(
+          converted.notices.map(
+            (chapter, notices) => MapEntry(
+              chapter,
+              List<String>.unmodifiable(notices.map((notice) => notice.name)),
+            ),
+          ),
+        ),
+        unavailableResources: converted.unavailableResources,
+      ),
+    );
+  } catch (error, stack) {
+    events.send((error, stack));
+  }
 }

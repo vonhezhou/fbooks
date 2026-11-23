@@ -458,7 +458,7 @@ final flowConversionArtifactsProvider =
             for (final book in books)
               book.id: book.assets.map((asset) => asset.id).toSet(),
           },
-          converterVersion: LocalEpubFlowConversion.converterVersion,
+          converterVersion: LocalEpubFlowConversion.chapterConverterVersion,
           profileVersion: LocalEpubFlowConversion.profileVersion,
         );
       } on FileSystemException catch (error) {

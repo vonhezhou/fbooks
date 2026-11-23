@@ -63,6 +63,117 @@ void main() {
     await source.writeAsBytes(epubConversionFixture());
   });
 
+  test('chapter conversion publishes a lightweight snapshot and reuses it without writes', () async {
+    final original = await source.readAsBytes();
+    final first = await LocalEpubFlowConversion(
+      LocalFlowConversionArtifacts(cache),
+    ).convertChapters(publication());
+    try {
+      expect(
+        first.result.index.document.chapters.every(
+          (chapter) => chapter.text.isEmpty && chapter.blocks.isEmpty,
+        ),
+        isTrue,
+      );
+      expect(
+        first.key.converterVersion,
+        LocalEpubFlowConversion.chapterConverterVersion,
+      );
+      final next = await LocalEpubFlowConversion(
+        LocalFlowConversionArtifacts(
+          cache,
+          write: (_, _) async =>
+              throw const FileSystemException('writes disabled'),
+        ),
+      ).convertChapters(publication());
+      try {
+        expect(
+          (await next.reader.loadChapter(0)).text,
+          (await first.reader.loadChapter(0)).text,
+        );
+      } finally {
+        await next.reader.close();
+      }
+      expect(await source.readAsBytes(), original);
+    } finally {
+      await first.reader.close();
+    }
+  });
+
+  test('source mutation before chapter head publication is rejected and preserves the source', () async {
+    final changed = epubConversionFixture(first: '<p>Changed source</p>');
+    var injected = false;
+    final repository = LocalFlowConversionArtifacts(
+      cache,
+      write: (file, bytes) async {
+        await file.writeAsBytes(bytes, flush: true);
+        if (file.path.endsWith('/index.json')) {
+          await source.writeAsBytes(changed, flush: true);
+          injected = true;
+        }
+      },
+    );
+    await expectLater(
+      LocalEpubFlowConversion(repository).convertChapters(publication()),
+      throwsFormatException,
+    );
+    expect(injected, isTrue);
+    expect(await source.readAsBytes(), changed);
+    expect(
+      await cache
+          .list(recursive: true)
+          .where((file) => file.path.endsWith('/head'))
+          .length,
+      0,
+    );
+    final retried = await LocalEpubFlowConversion(
+      LocalFlowConversionArtifacts(cache),
+    ).convertChapters(publication());
+    try {
+      expect((await retried.reader.loadChapter(0)).text, 'Changed source');
+    } finally {
+      await retried.reader.close();
+    }
+  });
+
+  test('chapter worker cancellation aborts partial output and a later retry succeeds', () async {
+    var cancelled = false;
+    final repository = LocalFlowConversionArtifacts(
+      cache,
+      write: (file, bytes) async {
+        await file.writeAsBytes(bytes, flush: true);
+        if (file.path.endsWith('/0.json')) cancelled = true;
+      },
+    );
+    await expectLater(
+      LocalEpubFlowConversion(repository)
+          .convertChapters(publication(), isCancelled: () => cancelled),
+      throwsA(isA<FlowConversionCancelled>()),
+    );
+    expect(
+      await cache
+          .list(recursive: true)
+          .where((file) => file.path.endsWith('/head'))
+          .length,
+      0,
+    );
+    expect(
+      await cache
+          .list(recursive: true)
+          .where((file) => file.path.contains('/.stage-'))
+          .length,
+      0,
+    );
+    final retried = await LocalEpubFlowConversion(
+      LocalFlowConversionArtifacts(cache),
+    ).convertChapters(publication());
+    try {
+      expect((await retried.reader.loadChapter(0)).blocks, isNotEmpty);
+    } finally {
+      await retried.reader.close();
+    }
+  });
+
   test('real isolate conversion persists separately and a new service reuses the exact cache key', () async {
     final original = await source.readAsBytes();
     final artifact = await LocalEpubFlowConversion(

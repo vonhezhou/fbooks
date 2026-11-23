@@ -1,4 +1,6 @@
+import 'dart:async';
 import 'dart:convert';
+import 'dart:isolate';
 import 'dart:io';
 import 'dart:typed_data';
 
@@ -9,9 +11,13 @@ import 'package:fbooks/data/reader/flow_conversion_cache_guard.dart';
 import 'package:fbooks/domain/reading/converted_flow_book.dart';
 import 'package:fbooks/domain/reading/flow_conversion_artifact.dart';
 import 'package:fbooks/domain/reading/flow_link.dart';
+import 'package:fbooks/domain/reading/flow_document.dart';
 import 'package:path/path.dart' as path;
 
-class LocalFlowConversionArtifacts implements FlowConversionArtifactRepository {
+part 'local_flow_chapter_artifacts.dart';
+
+class LocalFlowConversionArtifacts
+    implements FlowConversionArtifactRepository, FlowChapterArtifactRepository {
   LocalFlowConversionArtifacts(
     this.root, {
     Future<void> Function(File, Uint8List)? write,
@@ -76,36 +82,7 @@ class LocalFlowConversionArtifacts implements FlowConversionArtifactRepository {
         return null;
       }
       final document = FlowDocumentCodec().decode(bytes);
-      final book = ConvertedFlowBook(
-        chapterKeyPrefixes: Map<String, String>.unmodifiable(
-          (decoded['chapterKeyPrefixes'] as Map<String, dynamic>).map(
-            (key, value) => MapEntry(key, value as String),
-          ),
-        ),
-        document: document,
-        anchors: List.unmodifiable(
-          (decoded['anchors'] as List).map(
-            (chapter) => Map<String, List<int>>.unmodifiable(
-              (chapter as Map<String, dynamic>).map(
-                (name, offsets) => MapEntry(
-                  name,
-                  List<int>.unmodifiable((offsets as List).cast<int>()),
-                ),
-              ),
-            ),
-          ),
-        ),
-        footnotes: List.unmodifiable(
-          (decoded['footnotes'] as List).map(
-            (chapter) => Map<String, FlowFootnote>.unmodifiable(
-              (chapter as Map<String, dynamic>).map(
-                (name, note) =>
-                    MapEntry(name, _readFootnote(note as Map<String, dynamic>)),
-              ),
-            ),
-          ),
-        ),
-      );
+      final book = _readBook(decoded, document);
       final artifact = FlowConversionArtifact(
         key: key,
         book: book,
@@ -134,6 +111,62 @@ class LocalFlowConversionArtifacts implements FlowConversionArtifactRepository {
       rethrow;
     }
   }
+
+  ConvertedFlowBook _readBook(
+    Map<String, dynamic> decoded,
+    FlowDocument document,
+  ) {
+    return ConvertedFlowBook(
+      chapterKeyPrefixes: Map<String, String>.unmodifiable(
+        (decoded['chapterKeyPrefixes'] as Map<String, dynamic>).map(
+          (key, value) => MapEntry(key, value as String),
+        ),
+      ),
+      document: document,
+      anchors: List.unmodifiable(
+        (decoded['anchors'] as List).map(
+          (chapter) => Map<String, List<int>>.unmodifiable(
+            (chapter as Map<String, dynamic>).map(
+              (name, offsets) => MapEntry(
+                name,
+                List<int>.unmodifiable((offsets as List).cast<int>()),
+              ),
+            ),
+          ),
+        ),
+      ),
+      footnotes: List.unmodifiable(
+        (decoded['footnotes'] as List).map(
+          (chapter) => Map<String, FlowFootnote>.unmodifiable(
+            (chapter as Map<String, dynamic>).map(
+              (name, note) =>
+                  MapEntry(name, _readFootnote(note as Map<String, dynamic>)),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  @override
+  Future<FlowChapterConversionArtifact?> openChapters(FlowConversionKey key) =>
+      _LocalFlowChapterArtifacts(this).open(key);
+
+  @override
+  Future<void> publishChapters(
+    FlowConversionKey key, {
+    required Future<FlowChapterConversionResult> Function(
+      Future<void> Function(FlowChapter),
+    )
+    produce,
+    Future<void> Function()? beforePublish,
+    bool Function()? isCancelled,
+  }) => _LocalFlowChapterArtifacts(this).publish(
+    key,
+    produce: produce,
+    beforePublish: beforePublish,
+    isCancelled: isCancelled,
+  );
 
   @override
   Future<void> publish(
@@ -434,7 +467,10 @@ class LocalFlowConversionArtifacts implements FlowConversionArtifactRepository {
     }
   }
 
-  void _validateArtifact(FlowConversionArtifact artifact) {
+  void _validateArtifact(
+    FlowConversionArtifact artifact, {
+    bool headerOnly = false,
+  }) {
     _validateKey(artifact.key);
     final book = artifact.book;
     final chapters = book.document.chapters;
@@ -450,7 +486,9 @@ class LocalFlowConversionArtifacts implements FlowConversionArtifactRepository {
       throw const FormatException('Invalid conversion identity');
     }
     for (var i = 0; i < chapters.length; i++) {
-      final length = FlowTextIndex(chapters[i]).text.length;
+      final length = headerOnly
+          ? chapters[i].estimatedCharacterCount!
+          : FlowTextIndex(chapters[i]).text.length;
       for (final entry in book.anchors[i].entries) {
         if (entry.key.isEmpty ||
             entry.value.isEmpty ||

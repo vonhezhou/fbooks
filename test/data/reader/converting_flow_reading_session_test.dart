@@ -1,3 +1,5 @@
+import 'package:fbooks/data/reader/flow_conversion_cache_guard.dart';
+
 import 'dart:async';
 import 'dart:io';
 import 'dart:typed_data';
@@ -106,6 +108,49 @@ void main() {
     loadRecords: loadRecords ?? (_) async => records,
     registerFont: registerFont,
   );
+
+  test('formal chapter session holds its lease until close and cancellation after preflight releases it', () async {
+    final session = await factory().open(publication);
+    final root = Directory('${directory.path}/cache');
+    final guard = FlowConversionCacheGuard(root);
+    try {
+      expect(
+        session.document.chapters.every(
+          (chapter) => chapter.blocks.isEmpty && chapter.text.isEmpty,
+        ),
+        isTrue,
+      );
+      expect(await guard.maintain(() async {}), isFalse);
+      expect((await session.loadChapter(0)).blocks, isNotEmpty);
+    } finally {
+      await session.close();
+    }
+    expect(await guard.maintain(() async {}), isTrue);
+    var cancelled = false;
+    await expectLater(
+      factory(
+        loadRecords: (_) async {
+          cancelled = true;
+          return records;
+        },
+      ).openCancellable(publication, isCancelled: () => cancelled),
+      throwsA(isA<FlowConversionCancelled>()),
+    );
+    expect(await guard.maintain(() async {}), isTrue);
+    final fallback = await factory(
+      loadRecords: (_) async =>
+          throw const FileSystemException('records unavailable'),
+    ).open(publication);
+    try {
+      expect(
+        (fallback as FlowCompatibilityReadingSession).compatibilityReason,
+        FlowCompatibilityReason.recordsUnavailable,
+      );
+      expect(await guard.maintain(() async {}), isTrue);
+    } finally {
+      await fallback.close();
+    }
+  });
 
   test('real ZIP switches to blocks, keeps records and source, then reopens from cache', () async {
     final initial = await legacy.open(publication);

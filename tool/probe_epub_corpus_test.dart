@@ -14,7 +14,19 @@ import 'package:fbooks/domain/library/library_source.dart';
 import 'package:fbooks/domain/publication/publication.dart';
 import 'package:fbooks/domain/publication/publication_asset.dart';
 import 'package:fbooks/domain/reading/flow_document.dart';
+import 'package:fbooks/domain/reading/flow_conversion_artifact.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+// 旧整书接口保留为独立回归对照；正式分章接口由 companion 探针验证。
+class _WholeBookConverter implements FlowPublicationConverter {
+  _WholeBookConverter(this.delegate);
+  final FlowPublicationConverter delegate;
+  @override
+  Future<FlowConversionArtifact> convert(
+    Publication publication, {
+    bool Function()? isCancelled,
+  }) => delegate.convert(publication, isCancelled: isCancelled);
+}
 
 String canonicalDigest(FlowDocument document) => sha256
     .convert(
@@ -121,7 +133,7 @@ void main() {
         row['document_bytes'] = artifactBytes;
         final factory = ConvertingFlowReadingSessionFactory(
           legacy: LocalFlowReadingSessionFactory(),
-          converter: () async => reader,
+          converter: () async => _WholeBookConverter(reader),
           loadRecords: (_) async => const FlowReadingCompatibilityRecords(),
           registerFont: (_) async {},
         );

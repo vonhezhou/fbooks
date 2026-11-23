@@ -30,6 +30,13 @@ import 'epub_native_probe_paths.dart';
 const _digest = String.fromEnvironment('FBOOKS_LOCAL_EPUB_SHA256');
 const _reason = String.fromEnvironment('FBOOKS_EXPECT_COMPATIBILITY');
 const _id = 'local-epub-acceptance';
+const _controlledScroll = bool.fromEnvironment(
+  'FBOOKS_LOCAL_CONTROLLED_SCROLL',
+);
+const _run = String.fromEnvironment(
+  'FBOOKS_LOCAL_PROBE_RUN',
+  defaultValue: '20261123',
+);
 void _check(bool value, String label) {
   if (!value) throw StateError(label);
 }
@@ -65,7 +72,7 @@ Future<void> main() async {
   final root = Directory(
     await isolatedNativeEpubProbePath(
       (await getApplicationSupportDirectory()).path,
-      'epub-local-${_digest.substring(0, 12)}-20261123',
+      'epub-local-${_digest.substring(0, 12)}-$_run',
     ),
   );
   await root.create(recursive: true);
@@ -123,6 +130,7 @@ Future<void> main() async {
       ],
     );
     await container.read(publicationRepositoryProvider).save(publication);
+    final prepareClock = Stopwatch()..start();
     final session = await container
         .read(flowReadingSessionFactoryProvider)
         .open(publication);
@@ -134,6 +142,24 @@ Future<void> main() async {
     _check(reason == _reason, 'Exact expected formal compatibility selection');
     report['compatibilityReason'] = reason.isEmpty ? null : reason;
     report['chapters'] = session.document.chapters.length;
+    report['prepareMs'] = prepareClock.elapsedMilliseconds;
+    report['rssAfterPrepareBytes'] = ProcessInfo.currentRss;
+    report['scrollTransport'] = _controlledScroll
+        ? 'flutter-scroll-position'
+        : 'native-touch';
+    if (reason.isEmpty) {
+      final lightweight = session.document.chapters.every(
+        (chapter) =>
+            chapter.text.isEmpty &&
+            chapter.blocks.isEmpty &&
+            chapter.embeddedFonts.isEmpty,
+      );
+      _check(
+        lightweight,
+        'Formal index excludes chapter body trees and resources',
+      );
+      report['chapterIndexIsLightweight'] = lightweight;
+    }
     _check(
       session is FlowSearchReadingSession,
       'Local sample exposes search chapters',
@@ -244,39 +270,111 @@ Future<void> main() async {
           ReadingLocatorCodec.encode(entry).value,
       'Renderer receives exact persisted locator',
     );
+    report['renderedChapterCharacters'] = FlowTextIndex(renderer.chapter)
+        .text
+        .length;
+    _check(
+      FlowTextIndex(renderer.chapter).text.length == largestLength,
+      'Visible chapter retains full canonical content',
+    );
     report['rendererInitialLocator'] = jsonDecode(
       ReadingLocatorCodec.encode(renderer.initialPosition).value,
     );
+    report['scrollableCandidates'] = _elements()
+        .whereType<StatefulElement>()
+        .map((element) => element.state)
+        .whereType<ScrollableState>()
+        .map(
+          (state) => {
+            'axis': state.position.axis.name,
+            'maxScrollExtent': state.position.maxScrollExtent,
+            'viewportDimension': state.position.viewportDimension,
+            'bodyViewport':
+                state.context
+                    .findAncestorWidgetOfExactType<SingleChildScrollView>()
+                    ?.key ==
+                const Key('flow-content-scroll'),
+          },
+        )
+        .toList();
     final scroll = _elements()
         .whereType<StatefulElement>()
         .map((e) => e.state)
         .whereType<ScrollableState>()
-        .firstWhere((s) => s.position.maxScrollExtent > 0);
+        .firstWhere(
+          (s) =>
+              s.position.axis == Axis.vertical &&
+              s.context
+                      .findAncestorWidgetOfExactType<SingleChildScrollView>()
+                      ?.key ==
+                  const Key('flow-content-scroll') &&
+              s.position.maxScrollExtent > 0,
+        );
     if (cold) {
       final context = scroll.context;
       _check(context.mounted, 'Local viewport mounted');
       if (!context.mounted) return;
-      final box = context.findRenderObject()! as RenderBox;
-      final origin = box.localToGlobal(Offset.zero);
+      double? lastPixels;
+      double? lastExtent;
+      var restoreStableSince = DateTime.now();
+      await _until(() {
+        final now = DateTime.now();
+        final position = scroll.position;
+        if (lastPixels != position.pixels ||
+            lastExtent != position.maxScrollExtent ||
+            position.isScrollingNotifier.value) {
+          lastPixels = position.pixels;
+          lastExtent = position.maxScrollExtent;
+          restoreStableSince = now;
+        }
+        return !position.isScrollingNotifier.value &&
+            now.difference(restoreStableSince) >=
+                const Duration(milliseconds: 500);
+      }, 'Initial viewport restoration settles before scroll');
+      if (!context.mounted) {
+        throw StateError('Viewport disposed during restoration');
+      }
       final before = scroll.position.pixels;
-      await File('${root.path}/touch-request.json').writeAsString(
-        jsonEncode({
-          'pid': pid,
-          'x': origin.dx + box.size.width / 2,
-          'fromY': origin.dy + box.size.height * .8,
-          'toY': origin.dy + box.size.height * .3,
-          'devicePixelRatio': View.of(context).devicePixelRatio,
-        }),
-      );
-      await _until(
-        () => File('${root.path}/touch-done').existsSync(),
-        'Native local swipes completed',
-      );
+      report['scrollBaseline'] = before;
+      if (_controlledScroll) {
+        final target = (before + 600).clamp(
+          0.0,
+          scroll.position.maxScrollExtent,
+        );
+        await scroll.position.animateTo(
+          target,
+          duration: const Duration(milliseconds: 400),
+          curve: Curves.linear,
+        );
+        await File('${root.path}/ui-ready.json').writeAsString(
+          jsonEncode({'pid': pid, 'scrollPixels': scroll.position.pixels}),
+        );
+        await _until(
+          () => File('${root.path}/ui-capture-done').existsSync(),
+          'Host captured UI artifact',
+        );
+      } else {
+        final box = context.findRenderObject()! as RenderBox;
+        final origin = box.localToGlobal(Offset.zero);
+        await File('${root.path}/touch-request.json').writeAsString(
+          jsonEncode({
+            'pid': pid,
+            'x': origin.dx + box.size.width / 2,
+            'fromY': origin.dy + box.size.height * .8,
+            'toY': origin.dy + box.size.height * .3,
+            'devicePixelRatio': View.of(context).devicePixelRatio,
+          }),
+        );
+        await _until(
+          () => File('${root.path}/touch-done').existsSync(),
+          'Native local swipes completed',
+        );
+      }
       await _until(
         () =>
             scroll.position.pixels > before + 100 &&
             !scroll.position.isScrollingNotifier.value,
-        'Native local viewport moved',
+        'Local vertical viewport moved',
       );
       String? last;
       DateTime? stableSince;
@@ -303,7 +401,10 @@ Future<void> main() async {
         );
         await Future<void>.delayed(const Duration(milliseconds: 25));
       } while (true);
-      report['nativeScrollDelta'] = scroll.position.pixels - before;
+      report[_controlledScroll
+              ? 'controlledScrollDelta'
+              : 'nativeScrollDelta'] =
+          scroll.position.pixels - before;
     } else {
       await _until(
         () => scroll.position.pixels > 0,
@@ -350,6 +451,8 @@ Future<void> main() async {
       'Local source unchanged',
     );
     report['frameworkErrors'] = errors;
+    report['processCurrentRssBytes'] = ProcessInfo.currentRss;
+    report['processMaxRssBytes'] = ProcessInfo.maxRss;
     report['passed'] = true;
     await File('${root.path}/first-complete').writeAsString('complete');
   } catch (e, s) {
