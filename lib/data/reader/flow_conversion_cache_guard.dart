@@ -15,6 +15,16 @@ class FlowConversionCacheGuard {
   static final _active = <String, int>{};
 
   Future<T> use<T>(Future<T> Function() action) async {
+    final lease = await acquire();
+    try {
+      return await lease.run(action);
+    } finally {
+      await lease.close();
+    }
+  }
+
+  /// 在读取快照索引之前取得，交给会话持有并在关闭时释放。
+  Future<FlowConversionCacheLease> acquire() async {
     late Directory lease;
     late RandomAccessFile handle;
     await _gate(() async {
@@ -31,10 +41,8 @@ class FlowConversionCacheGuard {
       }
       _active.update(_identity, (count) => count + 1, ifAbsent: () => 1);
     });
-    try {
-      return await action();
-    } finally {
-      await _gate(() async {
+    return FlowConversionCacheLease._(
+      () => _gate(() async {
         await handle.close();
         try {
           await lease.delete(recursive: true);
@@ -47,8 +55,8 @@ class FlowConversionCacheGuard {
             _active[_identity] = remaining;
           }
         }
-      });
-    }
+      }),
+    );
   }
 
   Future<bool> maintain(Future<void> Function() action) => _gate(() async {
@@ -130,5 +138,42 @@ class FlowConversionCacheGuard {
       done.complete();
       if (identical(_queues[_identity], done.future)) _queues.remove(_identity);
     }
+  }
+}
+
+/// 保护按需读取期间的整个快照，而不只保护单次文件访问。
+///
+/// 空闲时仍阻止回收；[close] 立即拒绝新任务，等待全部 [run] 任务结束才释放锁。
+/// 应由同一装配 isolate 持有，调用方须在失败、取消或会话结束时关闭。
+class FlowConversionCacheLease {
+  FlowConversionCacheLease._(this._release);
+
+  final Future<void> Function() _release;
+  var _pending = 0;
+  var _closed = false;
+  Completer<void>? _drained;
+  Future<void>? _closing;
+
+  Future<T> run<T>(Future<T> Function() action) {
+    if (_closed) {
+      return Future<T>.error(StateError('Conversion cache lease is closed'));
+    }
+    _pending++;
+    return Future<T>.sync(action).whenComplete(() {
+      if (--_pending == 0) _drained?.complete();
+    });
+  }
+
+  Future<void> close() {
+    _closed = true;
+    return _closing ??= _finish();
+  }
+
+  Future<void> _finish() async {
+    if (_pending != 0) {
+      _drained = Completer<void>();
+      await _drained!.future;
+    }
+    await _release();
   }
 }

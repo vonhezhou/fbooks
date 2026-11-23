@@ -1,0 +1,34 @@
+{
+  "date": "2026-11-23",
+  "stage": "A6-S2a",
+  "baseCommit": "cc81e96",
+  "sourceFileSha256": {
+    "lib/data/reader/flow_conversion_cache_guard.dart": "dda59ff4edc7fea8af6f82f5bf490d4569e3fb0c51ac6d067bd6c66981d10597",
+    "test/data/reader/flow_conversion_cache_guard_test.dart": "f8e96a54a08e67851b4a3655a69368b1412ef4c832511d39eaebd24bd4cdfa2d",
+    "test/data/reader/flow_conversion_cache_maintenance_test.dart": "7402e9861d0e0598ff47ee64e39183083b15fb16af5ee8ce91f46f7260feef5f",
+    "test/support/flow_cache_lease_process.dart": "ee87cfcbfc2e9f581f24d0ee583dd688d5aeefc9f74080dec78738f6f286e23d"
+  },
+  "checks": {
+    "targetedTests": 28,
+    "fullTests": 4238,
+    "flutterAnalyze": "passed",
+    "host": "macOS",
+    "realTemporaryFilesystem": true,
+    "independentDartProcess": true
+  },
+  "cases": [
+    "Idle session lease prevents retiring unread output.",
+    "Closing rejects new work and drains concurrent successful and failing operations before releasing.",
+    "Synchronous read failures preserve lease for later reads.",
+    "Overlapping idle leases and repeated close do not release another lease.",
+    "Cleanup failure is reported with stable close result and no repeated active-count decrement.",
+    "Independent idle process lease remains active after local lease closes; maintenance resumes after process releases."
+  ],
+  "limits": [
+    "Production chapter repository and lazy reading session are not yet connected.",
+    "Lease conservatively protects the entire cache root rather than allowing selective per-snapshot collection.",
+    "All operations must register via lease.run and the owner must close the lease on every exit.",
+    "No new mobile device validation; existing OS lock protocol remains unchanged.",
+    "No new UI, external network API, publication source or user locator changes."
+  ]
+}

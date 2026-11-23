@@ -18,6 +18,17 @@ Future<void> main(List<String> arguments) async {
     }
     return;
   }
+  if (mode == 'session') {
+    final lease = await FlowConversionCacheGuard(root).acquire();
+    try {
+      // 此时没有文件操作，仍须保护稍后才读取的章节。
+      stdout.writeln('ready');
+      await stdin.first;
+    } finally {
+      await lease.close();
+    }
+    return;
+  }
   await FlowConversionCacheGuard(root).use(() async {
     if (mode == 'stage') {
       // 复现发布者已登记租约、暂存尚未成为 head 时被暂停／终止的边界。

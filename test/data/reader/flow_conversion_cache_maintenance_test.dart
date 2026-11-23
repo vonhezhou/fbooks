@@ -62,6 +62,51 @@ void main() {
   }
 
   test(
+    'idle session lease protects unread output until it is closed',
+    () async {
+      final artifact = await convertedFlowFixture();
+      final store = LocalFlowConversionArtifacts(root);
+      await store.publish(artifact);
+      final lease = await FlowConversionCacheGuard(root).acquire();
+      try {
+        expect(await prune(books: {}), isFalse);
+        final read = await lease.run(() => store.load(artifact.key));
+        expect(
+          read!.book.document.chapters.length,
+          artifact.book.document.chapters.length,
+        );
+        expect(await prune(books: {}), isFalse);
+      } finally {
+        await lease.close();
+      }
+      expect(await prune(books: {}), isTrue);
+      expect(await store.load(artifact.key), isNull);
+    },
+  );
+
+  test(
+    'idle process session lease survives local close and recovers after exit',
+    () async {
+      final artifact = await convertedFlowFixture();
+      final store = LocalFlowConversionArtifacts(root);
+      await store.publish(artifact);
+      final local = await FlowConversionCacheGuard(root).acquire();
+      final process = await hold('session');
+      try {
+        await local.close();
+        expect(await prune(books: {}), isFalse);
+        expect(await store.load(artifact.key), isNotNull);
+      } finally {
+        process.stdin.writeln('release');
+        expect(await process.exitCode, 0);
+        await local.close();
+      }
+      expect(await prune(books: {}), isTrue);
+      expect(await store.load(artifact.key), isNull);
+    },
+  );
+
+  test(
     'lease deletion failure releases its count without losing another active lease',
     () async {
       final artifact = await convertedFlowFixture();
