@@ -14,9 +14,9 @@ import 'package:fbooks/domain/reading/flow_reading_direction.dart';
 import 'package:fbooks/domain/reading/flow_layout_feature.dart';
 import 'package:fbooks/domain/reading/flow_text_decoration_line.dart';
 
-// 内部产物 v1 使用固定类型与字段白名单，不依赖运行时类型名字或反射。
+// 内部产物使用固定类型与字段白名单；v2 共享不可变样式，仍可读取 v1。
 class FlowDocumentCodec {
-  static const version = 1;
+  static const version = 2;
   static const maxFileBytes = 256 * 1024 * 1024;
   static const maxResourceBytes = 128 * 1024 * 1024;
   static const maxResources = 4096;
@@ -26,15 +26,15 @@ class FlowDocumentCodec {
   Uint8List encode(FlowDocument document) {
     final writer = _DocumentWriter();
     final content = writer.pack(document);
-    final bytes = Uint8List.fromList(
-      utf8.encode(
-        jsonEncode({
-          'version': version,
-          'resources': writer.resources,
-          'document': content,
-        }),
-      ),
-    );
+    final source = jsonEncode({
+      'version': version,
+      'resources': writer.resources,
+      'styles': writer.styles,
+      'document': content,
+    });
+    // 逻辑值深度与 JSON 包装深度分别校验，避免编码出自身无法读取的产物。
+    validateJsonNesting(source);
+    final bytes = Uint8List.fromList(utf8.encode(source));
     if (bytes.length > maxFileBytes) {
       throw const FormatException('Internal document file budget exceeded');
     }
@@ -49,10 +49,16 @@ class FlowDocumentCodec {
       final source = utf8.decode(bytes);
       validateJsonNesting(source);
       final root = jsonDecode(source) as Map<String, dynamic>;
-      _keys(root, {'version', 'resources', 'document'});
-      if (root['version'] != version) {
+      final encodedVersion = root['version'];
+      if (encodedVersion != 1 && encodedVersion != version) {
         throw const FormatException('Unsupported internal document version');
       }
+      _keys(root, {
+        'version',
+        'resources',
+        'document',
+        if (encodedVersion == 2) 'styles',
+      });
       final rawResources = root['resources'] as Map<String, dynamic>;
       if (rawResources.length > maxResources) {
         throw const FormatException('Internal resource count exceeded');
@@ -72,8 +78,25 @@ class FlowDocumentCodec {
         }
         resources[entry.key] = content;
       }
-      return _DocumentReader(resources).unpack(root['document'])
-          as FlowDocument;
+      final reader = _DocumentReader(
+        resources,
+        allowStyles: encodedVersion == 2,
+      );
+      if (encodedVersion == 2) {
+        final styles = root['styles'] as List;
+        if (styles.length > maxNodes) {
+          throw const FormatException('Internal document complexity exceeded');
+        }
+        reader.nodes = 1; // 样式表容器也计入全局预算。
+        for (final entry in styles) {
+          final style = reader.unpack(entry);
+          if (!_isSharedStyle(style)) {
+            throw const FormatException('Invalid shared style');
+          }
+          reader.styles.add(style!);
+        }
+      }
+      return reader.unpack(root['document']) as FlowDocument;
     } on FormatException {
       rethrow;
     } on TypeError {
@@ -114,13 +137,33 @@ class FlowDocumentCodec {
 class _DocumentWriter {
   final resources = <String, String>{};
   var resourceBytes = 0;
-  var nodes = 0;
+  var nodes = 1; // 与 v2 读取端一样计入样式表容器。
+  final styles = <Object?>[];
+  final _styleIndices = <String, int>{};
 
   Object? pack(Object? value, [int depth = 0]) {
     if (++nodes > FlowDocumentCodec.maxNodes ||
         depth > FlowDocumentCodec.maxDepth) {
       throw const FormatException('Internal document complexity exceeded');
     }
+    if (_isSharedStyle(value)) {
+      final key = jsonEncode(_styleKey(value));
+      final existing = _styleIndices[key];
+      if (existing != null) return {'t': 'style', 'v': existing};
+      // 先发布子样式再发布父样式，读取端只允许引用已经验证的对象。
+      if (++nodes > FlowDocumentCodec.maxNodes) {
+        throw const FormatException('Internal document complexity exceeded');
+      }
+      final packed = _packValue(value, 0);
+      final index = styles.length;
+      styles.add(packed);
+      _styleIndices[key] = index;
+      return {'t': 'style', 'v': index};
+    }
+    return _packValue(value, depth);
+  }
+
+  Object? _packValue(Object? value, int depth) {
     if (value == null || value is String || value is bool || value is num) {
       if (value is num && !value.isFinite) {
         throw const FormatException('Non-finite internal value');
@@ -146,7 +189,40 @@ class _DocumentWriter {
       return value.map((key, item) => MapEntry(key, pack(item, depth + 1)));
     }
     _validate(value);
-    return pack(_fields(value), depth + 1);
+    final node = _fields(value);
+    final fields = node['v'];
+    // 类型标签与包装 Map 不再次计数；与读取端使用相同的逻辑值预算。
+    return {
+      't': node['t'],
+      'v': fields is Map<String, Object?>
+          ? {
+              for (final entry in fields.entries)
+                if (!(_fieldDefaults[node['t']]?.containsKey(entry.key) ??
+                        false) ||
+                    entry.value != _fieldDefaults[node['t']]![entry.key])
+                  entry.key: pack(entry.value, depth + 1),
+            }
+          : fields,
+    };
+  }
+
+  Object? _styleKey(Object? value, [int depth = 0]) {
+    if (depth > FlowDocumentCodec.maxDepth) {
+      throw const FormatException('Internal document complexity exceeded');
+    }
+    if (value == null || value is String || value is bool || value is num) {
+      if (value is num && !value.isFinite) {
+        throw const FormatException('Non-finite internal value');
+      }
+      return value;
+    }
+    if (value is Map<String, Object?>) {
+      return value.map(
+        (key, item) => MapEntry(key, _styleKey(item, depth + 1)),
+      );
+    }
+    _validate(value);
+    return _styleKey(_fields(value), depth + 1);
   }
 
   Map<String, Object?> _fields(Object value) => switch (value) {
@@ -460,8 +536,10 @@ class _DocumentWriter {
 }
 
 class _DocumentReader {
-  _DocumentReader(this.resources);
+  _DocumentReader(this.resources, {required this.allowStyles});
   final Map<String, Uint8List> resources;
+  final bool allowStyles;
+  final styles = <Object>[];
   var nodes = 0;
 
   Object? unpack(Object? value, [int depth = 0]) {
@@ -475,6 +553,16 @@ class _DocumentReader {
     if (value is Map<String, dynamic>) {
       _keys(value, {'t', 'v'});
       final type = value['t'] as String;
+      if (type == 'style') {
+        final index = value['v'];
+        if (!allowStyles ||
+            index is! int ||
+            index < 0 ||
+            index >= styles.length) {
+          throw const FormatException('Invalid shared style reference');
+        }
+        return styles[index];
+      }
       if (type == 'bytes') {
         final bytes = resources[value['v']];
         if (bytes == null) {
@@ -531,6 +619,10 @@ class _DocumentReader {
   }
 
   Object _construct(String type, Map<String, dynamic> fields) {
+    if (allowStyles && _fieldDefaults.containsKey(type)) {
+      // 只补协议中明确的默认值；显式空列表／集合仍与 null 保持不同身份。
+      fields = {..._fieldDefaults[type]!, ...fields};
+    }
     switch (type) {
       case 'FlowDocument':
         _keys(fields, {
@@ -1090,6 +1182,70 @@ class _DocumentReader {
     }
   }
 }
+
+// v2 只省略这些固定默认字段；v1 仍要求原完整字段集合。
+const _fieldDefaults = <String, Map<String, Object?>>{
+  'FlowInline': {
+    'emphasized': false,
+    'linkTargetChapterIndex': null,
+    'imageBytes': null,
+    'imageMimeType': null,
+    'table': null,
+    'strong': false,
+    'fontWeight': null,
+    'fontStyle': null,
+    'underlined': false,
+    'struckThrough': false,
+    'decorationLines': null,
+    'monospace': false,
+    'script': FlowInlineScript.normal,
+    'fontFamily': null,
+    'fontFamilies': null,
+    'linkTarget': null,
+    'formula': null,
+  },
+  'FlowBlock.text': {
+    'kind': FlowBlockKind.paragraph,
+    'headingLevel': 1,
+    'depth': 0,
+    'marker': null,
+    'markerSeparator': ' ',
+    'markerMode': FlowListMarkerMode.text,
+    'markerOutside': null,
+    'markerImage': null,
+    'markerParts': null,
+    'alignment': null,
+    'rightToLeft': null,
+    'boxKind': null,
+    'fontWeight': null,
+    'fontStyle': null,
+    'fontFamilies': null,
+  },
+  'FlowBlock.group': {
+    'background': null,
+    'padding': null,
+    'margin': null,
+    'boxKind': null,
+    'isListContainer': false,
+    'decoration': null,
+  },
+};
+
+// 只共享没有正文／资源／递归内容的不可变值对象，不能用引用扩张内容树。
+bool _isSharedStyle(Object? value) => switch (value) {
+  FlowLength() ||
+  FlowBoxInsets() ||
+  FlowDirectionalBoxInsets() ||
+  FlowBoxMargin() ||
+  FlowDirectionalBoxMargin() ||
+  FlowBoxColor() ||
+  FlowBoxBorderSide() ||
+  FlowBoxDecoration() ||
+  FlowDirectionalBoxDecoration() ||
+  FlowTableSpacing() ||
+  FlowTableCellStyle() => true,
+  _ => false,
+};
 
 void _keys(Map<String, dynamic> fields, Set<String> expected) {
   if (fields.length != expected.length ||

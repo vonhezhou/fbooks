@@ -1,5 +1,6 @@
 import 'package:crypto/crypto.dart';
 import 'package:fbooks/data/reader/epub_flow_converter.dart';
+import 'package:fbooks/data/reader/flow_document_codec.dart';
 import 'package:fbooks/domain/reading/flow_conversion_artifact.dart';
 
 import 'epub_conversion_fixture.dart';
@@ -19,7 +20,7 @@ Future<FlowConversionArtifact> convertedFlowFixture({
       sourceDigest: sha256.convert(bytes).toString(),
       converterVersion: 'test-1',
       profileVersion: profileVersion,
-      documentVersion: 1,
+      documentVersion: FlowDocumentCodec.version,
     ),
     book: await conversion.book.snapshot('book'),
     notices: {

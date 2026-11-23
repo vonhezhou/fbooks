@@ -1,0 +1,494 @@
+{
+  "date": "2026-11-23",
+  "scope": "Codec v2 long-novel support by immutable-style sharing, explicit default omission and symmetric logical-value accounting; limits unchanged",
+  "sourceSha256": {
+    "codec": "189ee5dffde824b18a1813416a3c940074ddab19f8c4b0127ba91ec801cf1efe",
+    "scaleTests": "233cd900182e07102a3991a23189d696732a55dfed0eef9c765f460a7ae26c0b"
+  },
+  "input": {
+    "bytes": 6073156,
+    "sha256": "a31973b35b706fc1cbcf752e2d5e4f4afb46f385b313628d33be8f584cc4b8f0",
+    "zipEntries": 208,
+    "zipCrcValid": true,
+    "hasEncryptionManifest": false
+  },
+  "limits": {
+    "logicalValues": 1000000,
+    "jsonDepth": 512,
+    "documentBytes": 268435456,
+    "resourceBytes": 134217728,
+    "resourceCount": 4096,
+    "epubArchiveBytes": 67108864
+  },
+  "diagnosticComparisons": {
+    "original": {
+      "writerNodes": 5137926,
+      "nullValues": 410247,
+      "readerNodes": 2280921,
+      "encodedBytes": 75476918,
+      "diagnosticOnly": "Temporary copy raised counter ceiling only to measure existing full representation; not a product change or acceptance pass"
+    },
+    "styleSharingOnly": {
+      "writerNodes": 1452436,
+      "sharedStyleCount": 8,
+      "readerNodes": 1452436,
+      "encodedBytes": 48126224,
+      "diagnosticOnly": "Temporary copy raised counter ceiling only to measure existing full representation; not a product change or acceptance pass"
+    },
+    "final": {
+      "writerNodes": 696182,
+      "sharedStyleCount": 8,
+      "readerNodes": 696182,
+      "encodedBytes": 32529511,
+      "diagnosticOnly": "Current product limits unchanged; diagnostic-only statistics attached"
+    }
+  },
+  "desktopLocal": {
+    "converter_version": "fbooks-epub-4/epub_pro-5.6.0",
+    "samples": [
+      {
+        "sample": "local-chinese.epub",
+        "source_bytes": 6073156,
+        "source_digest": "a31973b35b706fc1cbcf752e2d5e4f4afb46f385b313628d33be8f584cc4b8f0",
+        "first_prepare_ms": 7034,
+        "converted_chapters": 189,
+        "canonical_characters": 1475919,
+        "unavailable_resources": [],
+        "cache_read_ms": 1345,
+        "document_bytes": 32529525,
+        "formal_open_ms": 1880,
+        "compatibility_reason": null,
+        "legacy_chapters": 189,
+        "selected_first_uses_html": false,
+        "reopen_ms": 1824,
+        "status": "passed",
+        "source_unchanged": true,
+        "process_peak_rss_bytes": 882982912
+      }
+    ],
+    "passed": true
+  },
+  "publicCorpus": {
+    "converter_version": "fbooks-epub-4/epub_pro-5.6.0",
+    "samples": [
+      {
+        "sample": "accessible_epub_3.epub",
+        "source_bytes": 4051892,
+        "source_digest": "67f75b8e3cd1abe4bb143d91d5424191d5af3115c9d26ff029a38e19f8d16feb",
+        "first_prepare_ms": 7292,
+        "converted_chapters": 22,
+        "canonical_characters": 158176,
+        "unavailable_resources": [],
+        "cache_read_ms": 320,
+        "document_bytes": 8898612,
+        "formal_open_ms": 425,
+        "compatibility_reason": null,
+        "legacy_chapters": 22,
+        "selected_first_uses_html": false,
+        "reopen_ms": 391,
+        "status": "passed",
+        "source_unchanged": true,
+        "process_peak_rss_bytes": 427327488
+      },
+      {
+        "sample": "childrens-literature.epub",
+        "source_bytes": 161291,
+        "source_digest": "191d14d07bcaefde647e494256f73d789f265c8edc46c404320641b23c86b76a",
+        "first_prepare_ms": 345,
+        "converted_chapters": 3,
+        "canonical_characters": 238430,
+        "unavailable_resources": [],
+        "cache_read_ms": 86,
+        "document_bytes": 1364945,
+        "formal_open_ms": 180,
+        "compatibility_reason": null,
+        "legacy_chapters": 3,
+        "selected_first_uses_html": false,
+        "reopen_ms": 179,
+        "status": "passed",
+        "source_unchanged": true,
+        "process_peak_rss_bytes": 427327488
+      },
+      {
+        "sample": "moby-dick.epub",
+        "source_bytes": 1628868,
+        "source_digest": "81bc079841a38e91a02a7776d04786a2fc311cfd300064e9fc533ce7c54cf7b4",
+        "first_prepare_ms": 7877,
+        "converted_chapters": 144,
+        "canonical_characters": 998537,
+        "unavailable_resources": [],
+        "cache_read_ms": 309,
+        "document_bytes": 6972053,
+        "formal_open_ms": 652,
+        "compatibility_reason": null,
+        "legacy_chapters": 144,
+        "selected_first_uses_html": false,
+        "reopen_ms": 654,
+        "status": "passed",
+        "source_unchanged": true,
+        "process_peak_rss_bytes": 427327488
+      },
+      {
+        "sample": "wasteland-otf-obf.epub",
+        "source_bytes": 745225,
+        "source_digest": "f941572da9c8c816549f68163fbcb632d6f9857af42aa0a618b86e8c9c3895be",
+        "first_prepare_ms": 304,
+        "converted_chapters": 1,
+        "canonical_characters": 21165,
+        "unavailable_resources": [],
+        "cache_read_ms": 78,
+        "document_bytes": 2436770,
+        "formal_open_ms": 95,
+        "compatibility_reason": null,
+        "legacy_chapters": 1,
+        "selected_first_uses_html": false,
+        "reopen_ms": 100,
+        "status": "passed",
+        "source_unchanged": true,
+        "process_peak_rss_bytes": 427327488
+      },
+      {
+        "sample": "wasteland-otf.epub",
+        "source_bytes": 743824,
+        "source_digest": "d99ea3b847d713a84cfd9cba9cccafb550fcd6af1ca6767b2dade182457deebc",
+        "first_prepare_ms": 295,
+        "converted_chapters": 1,
+        "canonical_characters": 21165,
+        "unavailable_resources": [],
+        "cache_read_ms": 78,
+        "document_bytes": 2436766,
+        "formal_open_ms": 96,
+        "compatibility_reason": null,
+        "legacy_chapters": 1,
+        "selected_first_uses_html": false,
+        "reopen_ms": 102,
+        "status": "passed",
+        "source_unchanged": true,
+        "process_peak_rss_bytes": 427327488
+      }
+    ],
+    "passed": true
+  },
+  "synthetic": {
+    "paragraphs": 12000,
+    "sourceUtf8Bytes": 12264889,
+    "distinction": "Raw UTF-8 content exceeds 10 MiB; not a claim about a 10 MiB compressed EPUB or arbitrary size support."
+  },
+  "platforms": {
+    "ios": {
+      "environment": "iOS 26.5 simulator / Debug",
+      "migration": {
+        "pid": 66145,
+        "platform": "ios",
+        "buildMode": "debug",
+        "cold": false,
+        "sourceDigest": "a31973b35b706fc1cbcf752e2d5e4f4afb46f385b313628d33be8f584cc4b8f0",
+        "expectedCompatibilityReason": "",
+        "sourceBytes": 6073156,
+        "compatibilityReason": null,
+        "chapters": 189,
+        "canonicalCharacters": 1475919,
+        "largestChapter": 19,
+        "largestChapterCharacters": 20330,
+        "selectedUsesHtml": false,
+        "persistedLocatorAtEntry": {
+          "index": 19,
+          "offset": 1661,
+          "paragraph": 17,
+          "character": 38,
+          "chapter": "epub:chapter19.html#",
+          "version": 1,
+          "key": "epub:chapter19.html#",
+          "revision": "20330-191befab-3ebfa5f7",
+          "start": 786,
+          "end": 786
+        },
+        "rendererInitialLocator": {
+          "index": 19,
+          "offset": 1661,
+          "paragraph": 17,
+          "character": 38,
+          "chapter": "epub:chapter19.html#",
+          "version": 1,
+          "key": "epub:chapter19.html#",
+          "revision": "20330-191befab-3ebfa5f7",
+          "start": 786,
+          "end": 786
+        },
+        "restoredScrollPixels": 1689.7333348592126,
+        "savedLocator": {
+          "index": 19,
+          "offset": 1690,
+          "paragraph": 17,
+          "character": 38,
+          "chapter": "epub:chapter19.html#",
+          "version": 1,
+          "key": "epub:chapter19.html#",
+          "revision": "20330-191befab-3ebfa5f7",
+          "start": 786,
+          "end": 786
+        },
+        "frameworkErrors": [],
+        "passed": true
+      },
+      "reopen": {
+        "pid": 66497,
+        "platform": "ios",
+        "buildMode": "debug",
+        "cold": false,
+        "sourceDigest": "a31973b35b706fc1cbcf752e2d5e4f4afb46f385b313628d33be8f584cc4b8f0",
+        "expectedCompatibilityReason": "",
+        "sourceBytes": 6073156,
+        "compatibilityReason": null,
+        "chapters": 189,
+        "canonicalCharacters": 1475919,
+        "largestChapter": 19,
+        "largestChapterCharacters": 20330,
+        "selectedUsesHtml": false,
+        "persistedLocatorAtEntry": {
+          "index": 19,
+          "offset": 1690,
+          "paragraph": 17,
+          "character": 38,
+          "chapter": "epub:chapter19.html#",
+          "version": 1,
+          "key": "epub:chapter19.html#",
+          "revision": "20330-191befab-3ebfa5f7",
+          "start": 786,
+          "end": 786
+        },
+        "rendererInitialLocator": {
+          "index": 19,
+          "offset": 1690,
+          "paragraph": 17,
+          "character": 38,
+          "chapter": "epub:chapter19.html#",
+          "version": 1,
+          "key": "epub:chapter19.html#",
+          "revision": "20330-191befab-3ebfa5f7",
+          "start": 786,
+          "end": 786
+        },
+        "restoredScrollPixels": 1689.7333348592126,
+        "savedLocator": {
+          "index": 19,
+          "offset": 1690,
+          "paragraph": 17,
+          "character": 38,
+          "chapter": "epub:chapter19.html#",
+          "version": 1,
+          "key": "epub:chapter19.html#",
+          "revision": "20330-191befab-3ebfa5f7",
+          "start": 786,
+          "end": 786
+        },
+        "frameworkErrors": [],
+        "passed": true
+      },
+      "cache": {
+        "publishedHeads": 1,
+        "documentVersions": [
+          2
+        ],
+        "bookmarkRows": [
+          {
+            "id": "local-original",
+            "publication_id": "local-epub-acceptance",
+            "name": "Original",
+            "locator_type": "text-range",
+            "locator_value": "{\"index\":19,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":\"epub:chapter19.html#\",\"version\":1,\"key\":\"epub:chapter19.html#\",\"revision\":\"20330-191befab-3ebfa5f7\",\"start\":0,\"end\":5}",
+            "created_at": 1795392000
+          }
+        ]
+      },
+      "probeSha256": "d0e398b45370f0b0dd2bebe146a44a76e6b49295c39c46dc4d60c8e8418c2ecd"
+    },
+    "android": {
+      "environment": "Android 16 API 36 simulator / Profile",
+      "first": {
+        "pid": 10101,
+        "platform": "android",
+        "buildMode": "profile",
+        "cold": true,
+        "sourceDigest": "a31973b35b706fc1cbcf752e2d5e4f4afb46f385b313628d33be8f584cc4b8f0",
+        "expectedCompatibilityReason": "",
+        "sourceBytes": 6073156,
+        "compatibilityReason": null,
+        "chapters": 189,
+        "canonicalCharacters": 1475919,
+        "largestChapter": 19,
+        "largestChapterCharacters": 20330,
+        "selectedUsesHtml": false,
+        "persistedLocatorAtEntry": {
+          "index": 19,
+          "offset": 0,
+          "paragraph": null,
+          "character": null,
+          "chapter": "epub:chapter19.html#",
+          "version": 1,
+          "key": "epub:chapter19.html#",
+          "revision": "20330-191befab-3ebfa5f7",
+          "start": 0,
+          "end": 5
+        },
+        "rendererInitialLocator": {
+          "index": 19,
+          "offset": 0,
+          "paragraph": null,
+          "character": null,
+          "chapter": "epub:chapter19.html#",
+          "version": 1,
+          "key": "epub:chapter19.html#",
+          "revision": "20330-191befab-3ebfa5f7",
+          "start": 0,
+          "end": 5
+        },
+        "savedLocator": {
+          "index": 19,
+          "offset": 1389,
+          "paragraph": 15,
+          "character": 60,
+          "chapter": "epub:chapter19.html#",
+          "version": 1,
+          "key": "epub:chapter19.html#",
+          "revision": "20330-191befab-3ebfa5f7",
+          "start": 684,
+          "end": 684
+        },
+        "nativeScrollDelta": 1322.5199590978752,
+        "frameworkErrors": [],
+        "passed": true
+      },
+      "reopen": {
+        "pid": 10506,
+        "platform": "android",
+        "buildMode": "profile",
+        "cold": false,
+        "sourceDigest": "a31973b35b706fc1cbcf752e2d5e4f4afb46f385b313628d33be8f584cc4b8f0",
+        "expectedCompatibilityReason": "",
+        "sourceBytes": 6073156,
+        "compatibilityReason": null,
+        "chapters": 189,
+        "canonicalCharacters": 1475919,
+        "largestChapter": 19,
+        "largestChapterCharacters": 20330,
+        "selectedUsesHtml": false,
+        "persistedLocatorAtEntry": {
+          "index": 19,
+          "offset": 1389,
+          "paragraph": 15,
+          "character": 60,
+          "chapter": "epub:chapter19.html#",
+          "version": 1,
+          "key": "epub:chapter19.html#",
+          "revision": "20330-191befab-3ebfa5f7",
+          "start": 684,
+          "end": 684
+        },
+        "rendererInitialLocator": {
+          "index": 19,
+          "offset": 1389,
+          "paragraph": 15,
+          "character": 60,
+          "chapter": "epub:chapter19.html#",
+          "version": 1,
+          "key": "epub:chapter19.html#",
+          "revision": "20330-191befab-3ebfa5f7",
+          "start": 684,
+          "end": 684
+        },
+        "restoredScrollPixels": 1368.4000015258791,
+        "frameworkErrors": [],
+        "passed": true
+      },
+      "hostActions": [
+        {
+          "pid": 10101,
+          "transport": "adb-input-swipe",
+          "count": 3,
+          "request": {
+            "pid": 10101,
+            "x": 205.71428571428572,
+            "fromY": 675.4285714285716,
+            "toY": 278.2857142857143,
+            "devicePixelRatio": 2.625
+          }
+        }
+      ],
+      "localGlyphObservation": {
+        "hanCharacters": 218,
+        "matchedLinesAtLeast8Characters": 14,
+        "longestMatchedRunCapped30": 20,
+        "textSha256": "80d0c97024d18835206a1a8e808451cc74a15fa4a3d3dee905f5a929df3ee0ba",
+        "imageUploaded": false
+      },
+      "probeSha256": "cafba9960379d5db865fd9efa139a886f3152477f8b1336be5f1bc1b8bcfb7b2"
+    }
+  },
+  "failures": [
+    {
+      "platform": "ios",
+      "classification": "probe-baseline-timing",
+      "report": {
+        "pid": 64288,
+        "platform": "ios",
+        "buildMode": "debug",
+        "cold": false,
+        "sourceDigest": "a31973b35b706fc1cbcf752e2d5e4f4afb46f385b313628d33be8f584cc4b8f0",
+        "expectedCompatibilityReason": "",
+        "sourceBytes": 6073156,
+        "compatibilityReason": null,
+        "chapters": 189,
+        "canonicalCharacters": 1475919,
+        "largestChapter": 19,
+        "largestChapterCharacters": 20330,
+        "selectedUsesHtml": false,
+        "passed": false,
+        "errorType": "StateError",
+        "frameworkErrors": []
+      },
+      "comparison": {
+        "staleProbeExpectation": {
+          "index": 19,
+          "offset": 1679,
+          "paragraph": 17,
+          "character": 38,
+          "chapter": "epub:chapter19.html#",
+          "version": 1,
+          "key": "epub:chapter19.html#",
+          "revision": "20330-191befab-3ebfa5f7",
+          "start": 786,
+          "end": 786
+        },
+        "actualDatabaseBeforeMigrationUi": {
+          "index": 19,
+          "offset": 1661,
+          "paragraph": 17,
+          "character": 38,
+          "chapter": "epub:chapter19.html#",
+          "version": 1,
+          "key": "epub:chapter19.html#",
+          "revision": "20330-191befab-3ebfa5f7",
+          "start": 786,
+          "end": 786
+        },
+        "databaseModified": false,
+        "testExpectationReboundToObservedCurrentDatabase": true
+      },
+      "resolution": "Preserved failed report, read actual database without modification, proved all canonical fields equal and only pixel offset changed in prior legacy reopen; rebound test expectation to actual baseline. Probe now records the steady final locator after layout and requires canonical equality; next process still compares complete encoding."
+    }
+  ],
+  "validation": {
+    "targetedTests": 51,
+    "fullTests": 4226,
+    "publicCorpusSamples": 5,
+    "analyze": "passed"
+  },
+  "limitations": [
+    "The user sample passes the new semantic path; arbitrary EPUB complexity can still exceed unchanged limits.",
+    "Simulator Debug/Profile does not establish physical-device performance or production performance thresholds.",
+    "Android emulator restarted from a snapshot with no prior acceptance package/data; its round is semantic cold-open and restart, not migration of previous compatibility records.",
+    "iOS preserves the actual previous compatibility database; origin and final canonical fields identical, final pixel offset measured after layout then compared exactly in the next process.",
+    "User book, plaintext and screenshots remain local and are not distributed."
+  ]
+}

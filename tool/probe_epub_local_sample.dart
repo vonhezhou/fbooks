@@ -310,6 +310,39 @@ Future<void> main() async {
         'Local restored viewport is nonzero',
       );
       report['restoredScrollPixels'] = scroll.position.pixels;
+      // 重开可能重算像素位置；先保留规范位置，再记录稳态实际值供下一进程精确比较。
+      String? last;
+      DateTime? stableSince;
+      final deadline = DateTime.now().add(const Duration(seconds: 30));
+      do {
+        final current = (await progress.load(_id))!.locator;
+        final encoded = ReadingLocatorCodec.encode(current).value;
+        final now = DateTime.now();
+        if (encoded != last || scroll.position.isScrollingNotifier.value) {
+          last = encoded;
+          stableSince = now;
+        }
+        if (stableSince != null &&
+            now.difference(stableSince) >= const Duration(milliseconds: 500)) {
+          final before = Map<String, dynamic>.from(
+            jsonDecode(ReadingLocatorCodec.encode(entry).value) as Map,
+          )..remove('offset');
+          final after = Map<String, dynamic>.from(jsonDecode(encoded) as Map)
+            ..remove('offset');
+          _check(
+            jsonEncode(before) == jsonEncode(after),
+            'Reopen preserves exact canonical reading position',
+          );
+          report['savedLocator'] = jsonDecode(encoded);
+          await expectedFile.writeAsString(encoded);
+          break;
+        }
+        _check(
+          now.isBefore(deadline),
+          'Reopened local progress reaches steady state',
+        );
+        await Future<void>.delayed(const Duration(milliseconds: 25));
+      } while (true);
     }
     _check(errors.isEmpty, 'No local reader framework errors');
     _check(

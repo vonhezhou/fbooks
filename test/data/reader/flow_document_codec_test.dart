@@ -223,7 +223,11 @@ void main() {
     void tamper(Object? value) {
       if (value is Map<String, dynamic>) {
         if (value['t'] == 'FlowBoxInsets') {
-          value['v']['top']['v']['value'] = -1;
+          final length = value['v']['top'] as Map<String, dynamic>;
+          final target = length['t'] == 'style'
+              ? (root['styles'] as List)[length['v'] as int]
+              : length;
+          target['v']['value'] = -1;
           changed = true;
         } else {
           for (final item in value.values) {
