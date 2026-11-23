@@ -36,12 +36,16 @@ class FlowConversionCacheGuard {
     } finally {
       await _gate(() async {
         await handle.close();
-        await lease.delete(recursive: true);
-        final remaining = _active[_identity]! - 1;
-        if (remaining == 0) {
-          _active.remove(_identity);
-        } else {
-          _active[_identity] = remaining;
+        try {
+          await lease.delete(recursive: true);
+        } finally {
+          // 句柄已关闭，目录删除失败也不能永久计为活跃；残留标记仍由维护安全回收。
+          final remaining = _active[_identity]! - 1;
+          if (remaining == 0) {
+            _active.remove(_identity);
+          } else {
+            _active[_identity] = remaining;
+          }
         }
       });
     }
@@ -51,10 +55,12 @@ class FlowConversionCacheGuard {
     if ((_active[_identity] ?? 0) != 0) return false;
     final abandoned = <Directory>[];
     await for (final entity in root.list(followLinks: false)) {
+      final name = path.basename(entity.path);
+      if (!name.startsWith('.lease-')) continue;
+      // 未知协议或链接标记不能证明已无持有者；保留产物且不删除该标记。
       if (entity is! Directory ||
-          !RegExp(r'^\.lease-[A-Za-z0-9]{6,64}$')
-              .hasMatch(path.basename(entity.path))) {
-        continue;
+          !RegExp(r'^\.lease-[A-Za-z0-9]{6,64}$').hasMatch(name)) {
+        return false;
       }
       final file = File(path.join(entity.path, 'lock'));
       final type = await FileSystemEntity.type(file.path, followLinks: false);
@@ -81,9 +87,15 @@ class FlowConversionCacheGuard {
     }
     await action();
     return true;
-  });
+  }, onContention: () => false);
 
-  Future<T> _gate<T>(Future<T> Function() action) async {
+  Future<T> _gate<T>(
+    Future<T> Function() action, {
+    T Function()? onContention,
+  }) async {
+    if (onContention != null && _queues.containsKey(_identity)) {
+      return onContention();
+    }
     final previous = _queues[_identity] ?? Future<void>.value();
     final done = Completer<void>();
     _queues[_identity] = done.future;
@@ -101,7 +113,17 @@ class FlowConversionCacheGuard {
         throw const FormatException('Invalid conversion maintenance lock');
       }
       handle = await file.open(mode: FileMode.append);
-      await handle.lock(FileLock.blockingExclusive);
+      try {
+        // 移动进程可能在持门锁时挂起；回收不等待，也绝不无锁扫描／删除。
+        await handle.lock(
+          onContention == null
+              ? FileLock.blockingExclusive
+              : FileLock.exclusive,
+        );
+      } on FileSystemException {
+        if (onContention != null) return onContention();
+        rethrow;
+      }
       return await action();
     } finally {
       await handle?.close();

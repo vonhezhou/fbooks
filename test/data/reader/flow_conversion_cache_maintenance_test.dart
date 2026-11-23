@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:fbooks/data/reader/flow_conversion_cache_guard.dart';
 import 'package:fbooks/data/reader/local_flow_conversion_artifacts.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:path/path.dart' as path;
@@ -36,6 +37,187 @@ void main() {
                   .toList())
               .single
           as Directory;
+
+  Future<Process> hold(String mode, [String? directory]) async {
+    final process = await Process.start('dart', [
+      'test/support/flow_cache_lease_process.dart',
+      root.path,
+      mode,
+      ?directory,
+    ]);
+    final errors = process.stderr.transform(utf8.decoder).join();
+    addTearDown(() async {
+      process.kill();
+      await process.exitCode;
+      expect(await errors, isEmpty);
+    });
+    expect(
+      await process.stdout
+          .transform(utf8.decoder)
+          .transform(const LineSplitter())
+          .first,
+      'ready',
+    );
+    return process;
+  }
+
+  test(
+    'lease deletion failure releases its count without losing another active lease',
+    () async {
+      final artifact = await convertedFlowFixture();
+      final store = LocalFlowConversionArtifacts(root);
+      await store.publish(artifact);
+      final entered = Completer<void>();
+      final release = Completer<void>();
+      final active = FlowConversionCacheGuard(root).use(() async {
+        entered.complete();
+        await release.future;
+      });
+      await entered.future;
+      try {
+        try {
+          await expectLater(
+            FlowConversionCacheGuard(root).use(() async {
+              // 保留门锁文件可写，只禁止删除父目录中的租约；句柄关闭先于该失败。
+              final result = await Process.run('chmod', ['500', root.path]);
+              expect(result.exitCode, 0);
+            }),
+            throwsA(isA<FileSystemException>()),
+          );
+        } finally {
+          final result = await Process.run('chmod', ['700', root.path]);
+          expect(result.exitCode, 0);
+        }
+        expect(await prune(books: {}), isFalse);
+        expect(await store.load(artifact.key), isNotNull);
+      } finally {
+        release.complete();
+        await active;
+      }
+      expect(await prune(books: {}), isTrue);
+      expect(await store.load(artifact.key), isNull);
+      expect(
+        await root
+            .list()
+            .where((e) => path.basename(e.path).startsWith('.lease-'))
+            .length,
+        0,
+      );
+    },
+    // POSIX 权限错误夹具；Windows 的目录权限契约不使用 chmod。
+    testOn: 'mac-os || linux',
+  );
+
+  test(
+    'queued local maintenance skips and a failing owner releases the gate',
+    () async {
+      final artifact = await convertedFlowFixture();
+      final store = LocalFlowConversionArtifacts(root);
+      await store.publish(artifact);
+      final entered = Completer<void>();
+      final release = Completer<void>();
+      final owner = FlowConversionCacheGuard(root).maintain(() async {
+        entered.complete();
+        await release.future;
+        throw const FileSystemException('maintenance failed');
+      });
+      final failure = expectLater(owner, throwsA(isA<FileSystemException>()));
+      await entered.future;
+      try {
+        expect(
+          await prune(books: {}).timeout(const Duration(seconds: 5)),
+          isFalse,
+        );
+      } finally {
+        release.complete();
+        await failure;
+      }
+      expect(await store.load(artifact.key), isNotNull);
+      expect(await prune(books: {}), isTrue);
+      expect(await store.load(artifact.key), isNull);
+    },
+  );
+
+  test('contended maintenance gate skips without touching active output and later recovers', () async {
+    final artifact = await convertedFlowFixture();
+    final store = LocalFlowConversionArtifacts(root);
+    await store.publish(artifact);
+    final key = await keyDirectory();
+    final stage = await Directory('${key.path}/.stage-Abc123').create();
+    final gate = await hold('gate');
+    try {
+      expect(
+        await prune(books: {}).timeout(const Duration(seconds: 5)),
+        isFalse,
+      );
+      expect(await stage.exists(), isTrue);
+      expect(await File('${key.path}/head').exists(), isTrue);
+    } finally {
+      gate.stdin.writeln('release');
+      expect(await gate.exitCode, 0);
+    }
+    expect(await store.load(artifact.key), isNotNull);
+    expect(await prune(books: {}), isTrue);
+    expect(await key.exists(), isFalse);
+  });
+
+  test(
+    'one crashed publisher cannot hide another active process lease',
+    () async {
+      final artifact = await convertedFlowFixture();
+      final store = LocalFlowConversionArtifacts(root);
+      await store.publish(artifact);
+      final key = await keyDirectory();
+      final first = await hold('stage', key.path);
+      final second = await hold('stage', key.path);
+      first.kill();
+      await first.exitCode;
+      expect(await prune(books: {}), isFalse);
+      expect(
+        await key
+            .list()
+            .where((entry) => path.basename(entry.path).startsWith('.stage-'))
+            .length,
+        2,
+      );
+      expect(await store.load(artifact.key), isNotNull);
+      second.stdin.writeln('release');
+      expect(await second.exitCode, 0);
+      expect(await prune(), isTrue);
+      expect(
+        await key
+            .list()
+            .where((entry) => path.basename(entry.path).startsWith('.stage-'))
+            .length,
+        0,
+      );
+      expect(await store.load(artifact.key), isNotNull);
+    },
+  );
+
+  test(
+    'unverifiable lease markers retain artifacts until the marker is removed',
+    () async {
+      final artifact = await convertedFlowFixture();
+      final store = LocalFlowConversionArtifacts(root);
+      await store.publish(artifact);
+      final markers = <FileSystemEntity>[
+        Directory('${root.path}/.lease-unknown-protocol'),
+        File('${root.path}/.lease-Abc123'),
+        Link('${root.path}/.lease-Link12'),
+      ];
+      for (final marker in markers) {
+        if (marker is Directory) await marker.create();
+        if (marker is File) await marker.writeAsString('unknown');
+        if (marker is Link) await marker.create('missing-target');
+        expect(await prune(books: {}), isFalse);
+        expect(await store.load(artifact.key), isNotNull);
+        await marker.delete();
+      }
+      expect(await prune(books: {}), isTrue);
+      expect(await store.load(artifact.key), isNull);
+    },
+  );
 
   test('maintenance retains the current head and collects old snapshots and crash output', () async {
     final artifact = await convertedFlowFixture();
