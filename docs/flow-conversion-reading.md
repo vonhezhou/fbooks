@@ -107,6 +107,10 @@ Mansou 离线章节包装保留语义块、字体、页序、版式提示和兼�
 两端模拟器另补[书内搜索与书签 UI](epub-mobile-touch-validation.md#模拟器书内搜索与书签跳转)：
 无结果／命中输入、实际跳转、书签取消／保存及新进程逐字段恢复均通过。
 
+两端模拟器随后通过[公开 EPUB 脚注点击与返回](epub-mobile-touch-validation.md#模拟器公开-epub-脚注点击与返回)：
+准确弹窗、关闭保留位置、正文锚点跳转、返回与重开通过；历史同名遮罩定位失败
+已保留并修正主机按钮定位，产品逻辑不变。
+
 入口：[接线测试](../test/app/flow_conversion_providers_test.dart)、
 [会话测试](../test/data/reader/converting_flow_reading_session_test.dart)、
 [阅读器交互](../test/features/reader/presentation/flow_reader_page_test.dart)。

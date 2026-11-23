@@ -38,11 +38,13 @@ import 'package:logging/logging.dart';
 
 import 'epub_native_probe_paths.dart';
 import 'epub_native_navigation.dart';
+import 'epub_native_footnote.dart';
 
 const _sampleId = String.fromEnvironment(
   'FBOOKS_EPUB_SAMPLE',
   defaultValue: 'moby',
 );
+const _nativeFootnote = bool.fromEnvironment('FBOOKS_NATIVE_FOOTNOTE');
 const _nativeNavigation = bool.fromEnvironment('FBOOKS_NATIVE_NAVIGATION');
 const _nativeNoteEdit = bool.fromEnvironment('FBOOKS_NATIVE_NOTE_EDIT');
 const _nativeNote =
@@ -64,7 +66,8 @@ const _nativeAnnotation =
 const _nativeTouch =
     bool.fromEnvironment('FBOOKS_NATIVE_TOUCH') ||
     _nativeAnnotation ||
-    _nativeNavigation;
+    _nativeNavigation ||
+    _nativeFootnote;
 const _releaseBenchmark = bool.fromEnvironment('FBOOKS_RELEASE_BENCHMARK');
 const _benchmarkRun = String.fromEnvironment('FBOOKS_BENCHMARK_RUN');
 const _samples = {
@@ -183,6 +186,8 @@ Future<void> main() async {
       (await getApplicationSupportDirectory()).path,
       _releaseBenchmark
           ? 'epub-$_sampleId-release${_benchmarkRun.isEmpty ? '' : '-$_benchmarkRun'}-20261123'
+          : _nativeFootnote
+          ? 'epub-$_sampleId-footnote-20261123'
           : _nativeNavigation
           ? 'epub-$_sampleId-navigation-20261123'
           : _noteReproOffset > 0
@@ -230,6 +235,7 @@ Future<void> main() async {
     'sample': _sampleId,
     'nativeTouch': _nativeTouch,
     'nativeNavigation': _nativeNavigation,
+    'nativeFootnote': _nativeFootnote,
     'nativeAnnotation': _nativeAnnotation,
     'nativeNote': _nativeNote,
     'nativeNoteEdit': _nativeNoteEdit,
@@ -1016,6 +1022,24 @@ Future<void> main() async {
           await expectedTouch.writeAsString(finalProgress.value);
         }
         report['nativeHighlight'] = jsonDecode(identity);
+      }
+      if (_nativeFootnote) {
+        report['nativeFootnoteResult'] = await probeNativeEpubFootnote(
+          root: root,
+          cold: cold,
+          container: container,
+          publicationId: _sampleId,
+          scroll: scroll,
+          chapter: chapter,
+          elements: _elements,
+        );
+        if (cold) {
+          final finalProgress = ReadingLocatorCodec.encode(
+            (await progressRepository.load(_sampleId))!.locator,
+          );
+          report['savedTouchLocator'] = jsonDecode(finalProgress.value);
+          await expectedTouch.writeAsString(finalProgress.value);
+        }
       }
       if (_nativeNavigation) {
         report['nativeNavigationResult'] = await probeNativeEpubNavigation(

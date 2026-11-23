@@ -1,0 +1,724 @@
+{
+  "date": "2026-11-23",
+  "scope": "Simulator-only actual Wasteland footnote reference tap, exact dialog content, close preserves locator, Show in text reaches anchor, Return to reference and exact new-process progress restoration",
+  "sourceSha256": {
+    "tool/probe_epub_native_corpus.dart": "f1b5d87abb0fbfe2f5b4181578adb12fcdbd6d819991db51f22c8f5a82c62023",
+    "tool/epub_native_footnote.dart": "d8180dee1893b74f94070b51a64e267475983bea4198037ed9969e9f97f54174"
+  },
+  "oracle": "Match visible RenderParagraph content to exactly one semantic block, map the actual linked star span to that block footnote target, then resolve expected content through the active formal session without invoking UI callbacks. Host performs all native taps.",
+  "platforms": {
+    "ios": {
+      "environment": "iOS 26.5 simulator / Debug",
+      "first": {
+        "firstAcceptanceRun": true,
+        "sample": "wasteland",
+        "nativeTouch": true,
+        "nativeNavigation": false,
+        "nativeFootnote": true,
+        "nativeAnnotation": false,
+        "nativeNote": false,
+        "nativeNoteEdit": false,
+        "nativeSelection": false,
+        "nativeHandle": false,
+        "noteCancelCycles": 1,
+        "noteReproOffset": 0,
+        "releaseBenchmark": false,
+        "benchmarkRun": "",
+        "platform": "ios",
+        "debugBuild": true,
+        "buildMode": "debug",
+        "pid": 49731,
+        "baselineRss": 810696704,
+        "baselinePeakRss": 814415872,
+        "hadPublishedArtifactAtEntry": false,
+        "prepareMs": 606,
+        "preparedRss": 900284416,
+        "preparedPeakRss": 904871936,
+        "chapters": 1,
+        "canonicalCharacters": 21165,
+        "largestChapter": 0,
+        "largestChapterCharacters": 21165,
+        "formalOpenMs": 220,
+        "nativeFontProbes": [
+          {
+            "family": "FbooksEpub_e04f648044dc990ecb57215b69dd19c1cf5b094277613c6449bb99afbafc2112",
+            "facesSha256": [
+              "3c65285d84f53f727f26ae3c0657887906dd075b054cea43f1f25e6deaff43a1",
+              "588be2290fb2d23c04ef90bda5e38ac1da1b5b3075ec26d6242e173238e88b86",
+              "bfc29f50104138888d436ecaea8d3cd3b0d4bfdf08249a10ff9c117aed15ae3a"
+            ],
+            "width": 241.119140625,
+            "fallbackWidth": 250.62890625
+          }
+        ],
+        "sameIsolateLeaseAndRecovery": true,
+        "readerReadyMs": 642,
+        "rendererInitialLocator": {
+          "index": 0,
+          "offset": 0,
+          "paragraph": null,
+          "character": null,
+          "chapter": "epub:wasteland-content.xhtml#ch1",
+          "version": 1,
+          "key": "epub:wasteland-content.xhtml#ch1",
+          "revision": "21165-c8b52e1b-8161c34d",
+          "start": 0,
+          "end": 5
+        },
+        "nativeProgressSamples": [
+          {
+            "elapsedMs": 0,
+            "pixels": 1733.5463656360191,
+            "locator": {
+              "index": 0,
+              "offset": 0,
+              "paragraph": null,
+              "character": null,
+              "chapter": "epub:wasteland-content.xhtml#ch1",
+              "version": 1,
+              "key": "epub:wasteland-content.xhtml#ch1",
+              "revision": "21165-c8b52e1b-8161c34d",
+              "start": 0,
+              "end": 5
+            }
+          },
+          {
+            "elapsedMs": 416,
+            "pixels": 1733.5463656360191,
+            "locator": {
+              "index": 0,
+              "offset": 1734,
+              "paragraph": 31,
+              "character": 45,
+              "chapter": "epub:wasteland-content.xhtml#ch1",
+              "version": 1,
+              "key": "epub:wasteland-content.xhtml#ch1",
+              "revision": "21165-c8b52e1b-8161c34d",
+              "start": 1131,
+              "end": 1131
+            }
+          }
+        ],
+        "savedTouchLocator": {
+          "index": 0,
+          "offset": 1731,
+          "paragraph": 31,
+          "character": 45,
+          "chapter": "epub:wasteland-content.xhtml#ch1",
+          "version": 1,
+          "key": "epub:wasteland-content.xhtml#ch1",
+          "revision": "21165-c8b52e1b-8161c34d",
+          "start": 1131,
+          "end": 1131
+        },
+        "nativeScrollDelta": 1676.1463641101402,
+        "nativeFootnoteResult": {
+          "target": {
+            "chapter": 0,
+            "anchor": "note-3"
+          },
+          "textSha256": "ad0be90cdfa5684240ecf8a19f20b9fc78f0fc22d0cd2516a55ea0afd8e912b1",
+          "textCharacters": 41,
+          "closePreservesLocator": true,
+          "showInText": true,
+          "returnToReference": true,
+          "origin": {
+            "index": 0,
+            "offset": 1734,
+            "paragraph": 31,
+            "character": 45,
+            "chapter": "epub:wasteland-content.xhtml#ch1",
+            "version": 1,
+            "key": "epub:wasteland-content.xhtml#ch1",
+            "revision": "21165-c8b52e1b-8161c34d",
+            "start": 1131,
+            "end": 1131
+          },
+          "finalProgress": {
+            "index": 0,
+            "offset": 1731,
+            "paragraph": 31,
+            "character": 45,
+            "chapter": "epub:wasteland-content.xhtml#ch1",
+            "version": 1,
+            "key": "epub:wasteland-content.xhtml#ch1",
+            "revision": "21165-c8b52e1b-8161c34d",
+            "start": 1131,
+            "end": 1131
+          }
+        },
+        "renderedRss": 980959232,
+        "processPeakRss": 1074921472,
+        "sourceDigest": "d99ea3b847d713a84cfd9cba9cccafb550fcd6af1ca6767b2dade182457deebc",
+        "frameworkErrors": [],
+        "conversionWarnings": [],
+        "passed": true
+      },
+      "reopen": {
+        "firstAcceptanceRun": false,
+        "sample": "wasteland",
+        "nativeTouch": true,
+        "nativeNavigation": false,
+        "nativeFootnote": true,
+        "nativeAnnotation": false,
+        "nativeNote": false,
+        "nativeNoteEdit": false,
+        "nativeSelection": false,
+        "nativeHandle": false,
+        "noteCancelCycles": 1,
+        "noteReproOffset": 0,
+        "releaseBenchmark": false,
+        "benchmarkRun": "",
+        "platform": "ios",
+        "debugBuild": true,
+        "buildMode": "debug",
+        "pid": 50346,
+        "baselineRss": 805142528,
+        "baselinePeakRss": 824164352,
+        "hadPublishedArtifactAtEntry": true,
+        "prepareMs": 144,
+        "preparedRss": 928137216,
+        "preparedPeakRss": 928137216,
+        "chapters": 1,
+        "canonicalCharacters": 21165,
+        "largestChapter": 0,
+        "largestChapterCharacters": 21165,
+        "formalOpenMs": 363,
+        "nativeFontProbes": [
+          {
+            "family": "FbooksEpub_e04f648044dc990ecb57215b69dd19c1cf5b094277613c6449bb99afbafc2112",
+            "facesSha256": [
+              "3c65285d84f53f727f26ae3c0657887906dd075b054cea43f1f25e6deaff43a1",
+              "588be2290fb2d23c04ef90bda5e38ac1da1b5b3075ec26d6242e173238e88b86",
+              "bfc29f50104138888d436ecaea8d3cd3b0d4bfdf08249a10ff9c117aed15ae3a"
+            ],
+            "width": 241.119140625,
+            "fallbackWidth": 250.62890625
+          }
+        ],
+        "persistedTouchLocatorAtEntry": {
+          "index": 0,
+          "offset": 1731,
+          "paragraph": 31,
+          "character": 45,
+          "chapter": "epub:wasteland-content.xhtml#ch1",
+          "version": 1,
+          "key": "epub:wasteland-content.xhtml#ch1",
+          "revision": "21165-c8b52e1b-8161c34d",
+          "start": 1131,
+          "end": 1131
+        },
+        "sameIsolateLeaseAndRecovery": true,
+        "readerReadyMs": 631,
+        "rendererInitialLocator": {
+          "index": 0,
+          "offset": 1731,
+          "paragraph": 31,
+          "character": 45,
+          "chapter": "epub:wasteland-content.xhtml#ch1",
+          "version": 1,
+          "key": "epub:wasteland-content.xhtml#ch1",
+          "revision": "21165-c8b52e1b-8161c34d",
+          "start": 1131,
+          "end": 1131
+        },
+        "restoredScrollPixels": 1731.2000015258789,
+        "nativeTouchProgressRestored": true,
+        "nativeFootnoteResult": {
+          "progressRestored": true,
+          "target": {
+            "chapter": 0,
+            "anchor": "note-3"
+          }
+        },
+        "renderedRss": 978239488,
+        "processPeakRss": 1076477952,
+        "sourceDigest": "d99ea3b847d713a84cfd9cba9cccafb550fcd6af1ca6767b2dade182457deebc",
+        "frameworkErrors": [],
+        "conversionWarnings": [],
+        "passed": true
+      },
+      "hostActions": [
+        {
+          "pid": 49731,
+          "action": "native-swipes",
+          "count": 3
+        },
+        {
+          "pid": 49731,
+          "phase": "close",
+          "request": {
+            "pid": 49731,
+            "phase": "close",
+            "x": 216.009765625,
+            "y": 245.9536351269203,
+            "viewportX": 201.0,
+            "viewportY": 431.0,
+            "devicePixelRatio": 3.0,
+            "anchor": "note-3"
+          },
+          "transport": "wda-native-ui"
+        },
+        {
+          "pid": 49731,
+          "phase": "show-in-text",
+          "request": {
+            "pid": 49731,
+            "phase": "show-in-text",
+            "x": 216.009765625,
+            "y": 245.9536351269203,
+            "viewportX": 201.0,
+            "viewportY": 431.0,
+            "devicePixelRatio": 3.0,
+            "anchor": "note-3"
+          },
+          "transport": "wda-native-ui"
+        },
+        {
+          "pid": 49731,
+          "phase": "return",
+          "request": {
+            "pid": 49731,
+            "phase": "return",
+            "x": 216.009765625,
+            "y": 245.9536351269203,
+            "viewportX": 201.0,
+            "viewportY": 431.0,
+            "devicePixelRatio": 3.0,
+            "anchor": "note-3"
+          },
+          "transport": "wda-native-ui"
+        }
+      ]
+    },
+    "android": {
+      "environment": "Android 16 API 36 simulator / Profile",
+      "first": {
+        "firstAcceptanceRun": true,
+        "sample": "wasteland",
+        "nativeTouch": true,
+        "nativeNavigation": false,
+        "nativeFootnote": true,
+        "nativeAnnotation": false,
+        "nativeNote": false,
+        "nativeNoteEdit": false,
+        "nativeSelection": false,
+        "nativeHandle": false,
+        "noteCancelCycles": 1,
+        "noteReproOffset": 0,
+        "releaseBenchmark": false,
+        "benchmarkRun": "",
+        "platform": "android",
+        "debugBuild": false,
+        "buildMode": "profile",
+        "pid": 11874,
+        "baselineRss": 240865280,
+        "baselinePeakRss": 247812096,
+        "hadPublishedArtifactAtEntry": false,
+        "prepareMs": 2182,
+        "preparedRss": 287449088,
+        "preparedPeakRss": 290127872,
+        "chapters": 1,
+        "canonicalCharacters": 21165,
+        "largestChapter": 0,
+        "largestChapterCharacters": 21165,
+        "formalOpenMs": 346,
+        "nativeFontProbes": [
+          {
+            "family": "FbooksEpub_e04f648044dc990ecb57215b69dd19c1cf5b094277613c6449bb99afbafc2112",
+            "facesSha256": [
+              "3c65285d84f53f727f26ae3c0657887906dd075b054cea43f1f25e6deaff43a1",
+              "588be2290fb2d23c04ef90bda5e38ac1da1b5b3075ec26d6242e173238e88b86",
+              "bfc29f50104138888d436ecaea8d3cd3b0d4bfdf08249a10ff9c117aed15ae3a"
+            ],
+            "width": 241.119140625,
+            "fallbackWidth": 234.52734375
+          }
+        ],
+        "sameIsolateLeaseAndRecovery": true,
+        "readerReadyMs": 1644,
+        "rendererInitialLocator": {
+          "index": 0,
+          "offset": 0,
+          "paragraph": null,
+          "character": null,
+          "chapter": "epub:wasteland-content.xhtml#ch1",
+          "version": 1,
+          "key": "epub:wasteland-content.xhtml#ch1",
+          "revision": "21165-c8b52e1b-8161c34d",
+          "start": 0,
+          "end": 5
+        },
+        "nativeProgressSamples": [
+          {
+            "elapsedMs": 0,
+            "pixels": 1398.5961948109339,
+            "locator": {
+              "index": 0,
+              "offset": 0,
+              "paragraph": null,
+              "character": null,
+              "chapter": "epub:wasteland-content.xhtml#ch1",
+              "version": 1,
+              "key": "epub:wasteland-content.xhtml#ch1",
+              "revision": "21165-c8b52e1b-8161c34d",
+              "start": 0,
+              "end": 5
+            }
+          },
+          {
+            "elapsedMs": 434,
+            "pixels": 1398.5961948109339,
+            "locator": {
+              "index": 0,
+              "offset": 1399,
+              "paragraph": 23,
+              "character": 46,
+              "chapter": "epub:wasteland-content.xhtml#ch1",
+              "version": 1,
+              "key": "epub:wasteland-content.xhtml#ch1",
+              "revision": "21165-c8b52e1b-8161c34d",
+              "start": 836,
+              "end": 836
+            }
+          }
+        ],
+        "savedTouchLocator": {
+          "index": 0,
+          "offset": 1390,
+          "paragraph": 23,
+          "character": 46,
+          "chapter": "epub:wasteland-content.xhtml#ch1",
+          "version": 1,
+          "key": "epub:wasteland-content.xhtml#ch1",
+          "revision": "21165-c8b52e1b-8161c34d",
+          "start": 836,
+          "end": 836
+        },
+        "nativeScrollDelta": 1341.196193285055,
+        "nativeFootnoteResult": {
+          "target": {
+            "chapter": 0,
+            "anchor": "note-1"
+          },
+          "textSha256": "a066e5ddf953843fe58ed2cdf95ac517a68c3eb8bc6779f9c3d1381e7ecd198f",
+          "textCharacters": 25,
+          "closePreservesLocator": true,
+          "showInText": true,
+          "returnToReference": true,
+          "origin": {
+            "index": 0,
+            "offset": 1399,
+            "paragraph": 23,
+            "character": 46,
+            "chapter": "epub:wasteland-content.xhtml#ch1",
+            "version": 1,
+            "key": "epub:wasteland-content.xhtml#ch1",
+            "revision": "21165-c8b52e1b-8161c34d",
+            "start": 836,
+            "end": 836
+          },
+          "finalProgress": {
+            "index": 0,
+            "offset": 1390,
+            "paragraph": 23,
+            "character": 46,
+            "chapter": "epub:wasteland-content.xhtml#ch1",
+            "version": 1,
+            "key": "epub:wasteland-content.xhtml#ch1",
+            "revision": "21165-c8b52e1b-8161c34d",
+            "start": 836,
+            "end": 836
+          }
+        },
+        "renderedRss": 306774016,
+        "processPeakRss": 320294912,
+        "sourceDigest": "d99ea3b847d713a84cfd9cba9cccafb550fcd6af1ca6767b2dade182457deebc",
+        "frameworkErrors": [],
+        "conversionWarnings": [],
+        "passed": true
+      },
+      "reopen": {
+        "firstAcceptanceRun": false,
+        "sample": "wasteland",
+        "nativeTouch": true,
+        "nativeNavigation": false,
+        "nativeFootnote": true,
+        "nativeAnnotation": false,
+        "nativeNote": false,
+        "nativeNoteEdit": false,
+        "nativeSelection": false,
+        "nativeHandle": false,
+        "noteCancelCycles": 1,
+        "noteReproOffset": 0,
+        "releaseBenchmark": false,
+        "benchmarkRun": "",
+        "platform": "android",
+        "debugBuild": false,
+        "buildMode": "profile",
+        "pid": 12263,
+        "baselineRss": 226119680,
+        "baselinePeakRss": 226119680,
+        "hadPublishedArtifactAtEntry": true,
+        "prepareMs": 304,
+        "preparedRss": 275636224,
+        "preparedPeakRss": 275636224,
+        "chapters": 1,
+        "canonicalCharacters": 21165,
+        "largestChapter": 0,
+        "largestChapterCharacters": 21165,
+        "formalOpenMs": 251,
+        "nativeFontProbes": [
+          {
+            "family": "FbooksEpub_e04f648044dc990ecb57215b69dd19c1cf5b094277613c6449bb99afbafc2112",
+            "facesSha256": [
+              "3c65285d84f53f727f26ae3c0657887906dd075b054cea43f1f25e6deaff43a1",
+              "588be2290fb2d23c04ef90bda5e38ac1da1b5b3075ec26d6242e173238e88b86",
+              "bfc29f50104138888d436ecaea8d3cd3b0d4bfdf08249a10ff9c117aed15ae3a"
+            ],
+            "width": 241.119140625,
+            "fallbackWidth": 234.52734375
+          }
+        ],
+        "persistedTouchLocatorAtEntry": {
+          "index": 0,
+          "offset": 1390,
+          "paragraph": 23,
+          "character": 46,
+          "chapter": "epub:wasteland-content.xhtml#ch1",
+          "version": 1,
+          "key": "epub:wasteland-content.xhtml#ch1",
+          "revision": "21165-c8b52e1b-8161c34d",
+          "start": 836,
+          "end": 836
+        },
+        "sameIsolateLeaseAndRecovery": true,
+        "readerReadyMs": 418,
+        "rendererInitialLocator": {
+          "index": 0,
+          "offset": 1390,
+          "paragraph": 23,
+          "character": 46,
+          "chapter": "epub:wasteland-content.xhtml#ch1",
+          "version": 1,
+          "key": "epub:wasteland-content.xhtml#ch1",
+          "revision": "21165-c8b52e1b-8161c34d",
+          "start": 836,
+          "end": 836
+        },
+        "restoredScrollPixels": 1390.2000015258789,
+        "nativeTouchProgressRestored": true,
+        "nativeFootnoteResult": {
+          "progressRestored": true,
+          "target": {
+            "chapter": 0,
+            "anchor": "note-1"
+          }
+        },
+        "renderedRss": 310112256,
+        "processPeakRss": 310112256,
+        "sourceDigest": "d99ea3b847d713a84cfd9cba9cccafb550fcd6af1ca6767b2dade182457deebc",
+        "frameworkErrors": [],
+        "conversionWarnings": [],
+        "passed": true
+      },
+      "hostActions": [
+        {
+          "pid": 11874,
+          "action": "native-swipes",
+          "count": 3
+        },
+        {
+          "pid": 11874,
+          "phase": "close",
+          "request": {
+            "pid": 11874,
+            "phase": "close",
+            "x": 327.1083984375,
+            "y": 77.90380595200554,
+            "viewportX": 205.71428571428572,
+            "viewportY": 437.14285714285717,
+            "devicePixelRatio": 2.625,
+            "anchor": "note-1"
+          },
+          "transport": "adb-native-ui"
+        },
+        {
+          "pid": 11874,
+          "phase": "show-in-text",
+          "request": {
+            "pid": 11874,
+            "phase": "show-in-text",
+            "x": 327.1083984375,
+            "y": 77.90380595200554,
+            "viewportX": 205.71428571428572,
+            "viewportY": 437.14285714285717,
+            "devicePixelRatio": 2.625,
+            "anchor": "note-1"
+          },
+          "transport": "adb-native-ui"
+        },
+        {
+          "pid": 11874,
+          "phase": "return",
+          "request": {
+            "pid": 11874,
+            "phase": "return",
+            "x": 327.1083984375,
+            "y": 77.90380595200554,
+            "viewportX": 205.71428571428572,
+            "viewportY": 437.14285714285717,
+            "devicePixelRatio": 2.625,
+            "anchor": "note-1"
+          },
+          "transport": "adb-native-ui"
+        }
+      ]
+    }
+  },
+  "failures": [
+    {
+      "platform": "ios",
+      "classification": "host-selector",
+      "pid": 47190,
+      "report": {
+        "firstAcceptanceRun": true,
+        "sample": "wasteland",
+        "nativeTouch": true,
+        "nativeNavigation": false,
+        "nativeFootnote": true,
+        "nativeAnnotation": false,
+        "nativeNote": false,
+        "nativeNoteEdit": false,
+        "nativeSelection": false,
+        "nativeHandle": false,
+        "noteCancelCycles": 1,
+        "noteReproOffset": 0,
+        "releaseBenchmark": false,
+        "benchmarkRun": "",
+        "platform": "ios",
+        "debugBuild": true,
+        "buildMode": "debug",
+        "pid": 47190,
+        "baselineRss": 815480832,
+        "baselinePeakRss": 817512448,
+        "hadPublishedArtifactAtEntry": false,
+        "prepareMs": 600,
+        "preparedRss": 886947840,
+        "preparedPeakRss": 890044416,
+        "chapters": 1,
+        "canonicalCharacters": 21165,
+        "largestChapter": 0,
+        "largestChapterCharacters": 21165,
+        "formalOpenMs": 221,
+        "nativeFontProbes": [
+          {
+            "family": "FbooksEpub_e04f648044dc990ecb57215b69dd19c1cf5b094277613c6449bb99afbafc2112",
+            "facesSha256": [
+              "3c65285d84f53f727f26ae3c0657887906dd075b054cea43f1f25e6deaff43a1",
+              "588be2290fb2d23c04ef90bda5e38ac1da1b5b3075ec26d6242e173238e88b86",
+              "bfc29f50104138888d436ecaea8d3cd3b0d4bfdf08249a10ff9c117aed15ae3a"
+            ],
+            "width": 241.119140625,
+            "fallbackWidth": 250.62890625
+          }
+        ],
+        "sameIsolateLeaseAndRecovery": true,
+        "readerReadyMs": 669,
+        "rendererInitialLocator": {
+          "index": 0,
+          "offset": 0,
+          "paragraph": null,
+          "character": null,
+          "chapter": "epub:wasteland-content.xhtml#ch1",
+          "version": 1,
+          "key": "epub:wasteland-content.xhtml#ch1",
+          "revision": "21165-c8b52e1b-8161c34d",
+          "start": 0,
+          "end": 5
+        },
+        "nativeProgressSamples": [
+          {
+            "elapsedMs": 0,
+            "pixels": 1735.8987214801518,
+            "locator": {
+              "index": 0,
+              "offset": 57,
+              "paragraph": 1,
+              "character": 0,
+              "chapter": "epub:wasteland-content.xhtml#ch1",
+              "version": 1,
+              "key": "epub:wasteland-content.xhtml#ch1",
+              "revision": "21165-c8b52e1b-8161c34d",
+              "start": 0,
+              "end": 5
+            }
+          },
+          {
+            "elapsedMs": 405,
+            "pixels": 1735.8987214801518,
+            "locator": {
+              "index": 0,
+              "offset": 1736,
+              "paragraph": 31,
+              "character": 45,
+              "chapter": "epub:wasteland-content.xhtml#ch1",
+              "version": 1,
+              "key": "epub:wasteland-content.xhtml#ch1",
+              "revision": "21165-c8b52e1b-8161c34d",
+              "start": 1131,
+              "end": 1131
+            }
+          }
+        ],
+        "savedTouchLocator": {
+          "index": 0,
+          "offset": 1736,
+          "paragraph": 31,
+          "character": 45,
+          "chapter": "epub:wasteland-content.xhtml#ch1",
+          "version": 1,
+          "key": "epub:wasteland-content.xhtml#ch1",
+          "revision": "21165-c8b52e1b-8161c34d",
+          "start": 1131,
+          "end": 1131
+        },
+        "nativeScrollDelta": 1678.498719954273,
+        "conversionWarnings": [],
+        "passed": false,
+        "errorType": "StateError",
+        "frameworkErrors": []
+      },
+      "matchingCloseNodes": [
+        {
+          "type": "XCUIElementTypeButton",
+          "name": "关闭",
+          "x": "155",
+          "y": "495",
+          "width": "65",
+          "height": "49"
+        },
+        {
+          "type": "XCUIElementTypeStaticText",
+          "name": "关闭",
+          "x": "0",
+          "y": "0",
+          "width": "402",
+          "height": "874"
+        }
+      ],
+      "cause": "Host selected the last visible matching name, a full-screen StaticText modal-barrier node, instead of the real Close button. Footnote opened correctly; tapping the barrier center inside dialog content did not close it.",
+      "resolution": "Prefer native Button nodes among equal labels. Preserved failed report/data, reran only iOS without changing app code or timeouts."
+    }
+  ],
+  "validation": {
+    "targetedWidgetTests": 1,
+    "fullTests": 4220,
+    "analyze": "passed"
+  },
+  "limitations": [
+    "Original OTF Wasteland sample and scroll mode only; platforms select their actual visible references, not necessarily the same anchor.",
+    "Return checks exact requested origin and canonical fields; final measured pixel offset can reflow. New process compares complete final locator exactly.",
+    "No physical-device input, all footnotes, nested footnote UI, RTL or paginated selection claim."
+  ]
+}
