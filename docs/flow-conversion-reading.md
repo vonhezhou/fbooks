@@ -104,6 +104,9 @@ Mansou 离线章节包装保留语义块、字体、页序、版式提示和兼�
 
 两端模拟器另通过[已有笔记编辑](epub-mobile-touch-validation.md#模拟器已有笔记编辑)的预填、取消不变、同记录更新与新进程恢复；Android 一轮再次选文拒绝已复现为探针选中空格；改用真实字形目标，未改变产品范围校验。
 
+两端模拟器另补[书内搜索与书签 UI](epub-mobile-touch-validation.md#模拟器书内搜索与书签跳转)：
+无结果／命中输入、实际跳转、书签取消／保存及新进程逐字段恢复均通过。
+
 入口：[接线测试](../test/app/flow_conversion_providers_test.dart)、
 [会话测试](../test/data/reader/converting_flow_reading_session_test.dart)、
 [阅读器交互](../test/features/reader/presentation/flow_reader_page_test.dart)。
