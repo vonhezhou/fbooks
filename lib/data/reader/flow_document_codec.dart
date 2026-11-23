@@ -14,6 +14,16 @@ import 'package:fbooks/domain/reading/flow_reading_direction.dart';
 import 'package:fbooks/domain/reading/flow_layout_feature.dart';
 import 'package:fbooks/domain/reading/flow_text_decoration_line.dart';
 
+/// 独立章节的正文编码与按摘要命名的外置资源。
+///
+/// 资源不包含在 [chapterBytes] 中；调用方须全部写入暂存快照后再原子发布。
+class FlowChapterParts {
+  const FlowChapterParts({required this.chapterBytes, required this.resources});
+
+  final Uint8List chapterBytes;
+  final Map<String, Uint8List> resources;
+}
+
 // 内部产物使用固定类型与字段白名单；v2 共享不可变样式，仍可读取 v1。
 class FlowDocumentCodec {
   static const version = 2;
@@ -31,12 +41,110 @@ class FlowDocumentCodec {
     return _encode(chapter);
   }
 
+  /// 将资源与正文拆开编码，供仓储跨章按摘要去重。
+  ///
+  /// 使用独立的外置资源封装 v1，不改变原整书／自包含章节编码 v2。
+  FlowChapterParts encodeChapterParts(FlowChapter chapter) {
+    _chapterIdentity(chapter);
+    final writer = _DocumentWriter();
+    final content = writer.pack(chapter);
+    final source = jsonEncode({
+      'storageVersion': 1,
+      'documentVersion': version,
+      'resources': writer.resources.keys.toList(),
+      'styles': writer.styles,
+      'chapter': content,
+    });
+    validateJsonNesting(source);
+    final bytes = Uint8List.fromList(utf8.encode(source));
+    if (bytes.length > maxFileBytes) {
+      throw const FormatException('Internal chapter file budget exceeded');
+    }
+    return FlowChapterParts(
+      chapterBytes: bytes.asUnmodifiableView(),
+      resources: Map.unmodifiable(
+        writer.resources.map(
+          (key, value) =>
+              MapEntry(key, Uint8List.fromList(value).asUnmodifiableView()),
+        ),
+      ),
+    );
+  }
+
+  /// 逐项读取外置资源并验证预算与摘要，再解码章节。
+  ///
+  /// [readResource] 必须执行有界读取，第二个参数为剩余资源字节预算。
+  /// 文件缺失或 I/O 错误原样上抛，不回退到其他快照或网络资源。
+  Future<FlowChapter> decodeChapterParts(
+    Uint8List bytes, {
+    required Future<Uint8List> Function(String digest, int maxBytes)
+    readResource,
+  }) async {
+    if (bytes.length > maxFileBytes) {
+      throw const FormatException('Internal chapter file budget exceeded');
+    }
+    try {
+      final source = utf8.decode(bytes);
+      validateJsonNesting(source);
+      final root = jsonDecode(source) as Map<String, dynamic>;
+      _keys(root, {
+        'storageVersion',
+        'documentVersion',
+        'resources',
+        'styles',
+        'chapter',
+      });
+      if (root['storageVersion'] != 1 || root['documentVersion'] != version) {
+        throw const FormatException('Unsupported external chapter version');
+      }
+      final hashes = (root['resources'] as List).cast<String>();
+      final digestPattern = RegExp(r'^[a-f0-9]{64}$');
+      if (hashes.length > maxResources ||
+          hashes.toSet().length != hashes.length ||
+          hashes.any((hash) => !digestPattern.hasMatch(hash))) {
+        throw const FormatException('Invalid external resource list');
+      }
+      final resources = <String, Uint8List>{};
+      var total = 0;
+      for (final hash in hashes) {
+        final content = await readResource(hash, maxResourceBytes - total);
+        total += content.length;
+        if (total > maxResourceBytes ||
+            sha256.convert(content).toString() != hash) {
+          throw const FormatException('Invalid external resource');
+        }
+        resources[hash] = content;
+      }
+      final value = _unpack(
+        root['chapter'],
+        root['styles'],
+        resources,
+        allowStyles: true,
+      );
+      if (value is! FlowChapter) {
+        throw const FormatException('Expected external chapter');
+      }
+      _chapterIdentity(value);
+      return value;
+    } on FormatException {
+      rethrow;
+    } on TypeError {
+      throw const FormatException('Invalid external chapter');
+    } on ArgumentError {
+      throw const FormatException('Invalid external chapter');
+    } on AssertionError {
+      throw const FormatException('Invalid external chapter');
+    }
+  }
+
   Uint8List _encode(Object value) {
     final writer = _DocumentWriter();
     final content = writer.pack(value);
     final source = jsonEncode({
       'version': version,
-      'resources': writer.resources,
+      'resources': writer.resources.map(
+        (key, bytes) => MapEntry(key, base64Encode(bytes)),
+      ),
       'styles': writer.styles,
       'document': content,
     });
@@ -109,25 +217,12 @@ class FlowDocumentCodec {
         }
         resources[entry.key] = content;
       }
-      final reader = _DocumentReader(
+      return _unpack(
+        root['document'],
+        root['styles'],
         resources,
         allowStyles: encodedVersion == 2,
       );
-      if (encodedVersion == 2) {
-        final styles = root['styles'] as List;
-        if (styles.length > maxNodes) {
-          throw const FormatException('Internal document complexity exceeded');
-        }
-        reader.nodes = 1; // 样式表容器也计入全局预算。
-        for (final entry in styles) {
-          final style = reader.unpack(entry);
-          if (!_isSharedStyle(style)) {
-            throw const FormatException('Invalid shared style');
-          }
-          reader.styles.add(style!);
-        }
-      }
-      return reader.unpack(root['document']);
     } on FormatException {
       rethrow;
     } on TypeError {
@@ -137,6 +232,30 @@ class FlowDocumentCodec {
     } on AssertionError {
       throw const FormatException('Invalid internal document');
     }
+  }
+
+  Object? _unpack(
+    Object? content,
+    Object? rawStyles,
+    Map<String, Uint8List> resources, {
+    required bool allowStyles,
+  }) {
+    final reader = _DocumentReader(resources, allowStyles: allowStyles);
+    if (allowStyles) {
+      final styles = rawStyles as List;
+      if (styles.length > maxNodes) {
+        throw const FormatException('Internal document complexity exceeded');
+      }
+      reader.nodes = 1;
+      for (final entry in styles) {
+        final style = reader.unpack(entry);
+        if (!_isSharedStyle(style)) {
+          throw const FormatException('Invalid shared style');
+        }
+        reader.styles.add(style!);
+      }
+    }
+    return reader.unpack(content);
   }
 
   static void validateJsonNesting(String source) {
@@ -166,7 +285,7 @@ class FlowDocumentCodec {
 }
 
 class _DocumentWriter {
-  final resources = <String, String>{};
+  final resources = <String, Uint8List>{};
   var resourceBytes = 0;
   var nodes = 1; // 与 v2 读取端一样计入样式表容器。
   final styles = <Object?>[];
@@ -209,7 +328,7 @@ class _DocumentWriter {
             resources.length >= FlowDocumentCodec.maxResources) {
           throw const FormatException('Internal resource budget exceeded');
         }
-        resources[hash] = base64Encode(value);
+        resources[hash] = value;
       }
       return {'t': 'bytes', 'v': hash};
     }
