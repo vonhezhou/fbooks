@@ -99,8 +99,10 @@ Mansou 离线章节包装保留语义块、字体、页序、版式提示和兼�
 - 旧快照／崩溃暂存已接入[租约回收与门锁争用保护](flow-conversion-artifacts.md#自动回收与并发保护)，
   Android 真机 ART／Dart 双进程和 iOS 模拟器主机持锁专项通过。iOS 转换缓存仍为
   App 私有目录，实际真机双进程争用未演练，未来若共享缓存再补该契约；不为验收搬迁缓存。
-  长按拖动扩展选区及多词高亮恢复也已在两端模拟器通过；端点手柄、已有笔记编辑、
-  独立有声书系统 UI 等未覆盖项仍按清单独立保留。
+  长按拖动扩展选区、多词高亮恢复及独立起止端点手柄拖动已在两端模拟器通过；
+  RTL／跨页端点、独立有声书系统 UI 等未覆盖项仍按清单独立保留。
+
+两端模拟器另通过[已有笔记编辑](epub-mobile-touch-validation.md#模拟器已有笔记编辑)的预填、取消不变、同记录更新与新进程恢复；Android 一轮再次选文拒绝已复现为探针选中空格；改用真实字形目标，未改变产品范围校验。
 
 入口：[接线测试](../test/app/flow_conversion_providers_test.dart)、
 [会话测试](../test/data/reader/converting_flow_reading_session_test.dart)、

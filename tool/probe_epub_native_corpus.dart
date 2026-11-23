@@ -25,6 +25,9 @@ import 'package:fbooks/domain/reading/text_reading_preferences.dart';
 import 'package:fbooks/features/reader/presentation/flow_reader_page.dart';
 import 'package:fbooks/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart' show RenderParagraph;
+import 'package:flutter/cupertino.dart'
+    show cupertinoTextSelectionHandleControls;
 import 'package:flutter/gestures.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
@@ -39,9 +42,19 @@ const _sampleId = String.fromEnvironment(
   'FBOOKS_EPUB_SAMPLE',
   defaultValue: 'moby',
 );
-const _nativeNote = bool.fromEnvironment('FBOOKS_NATIVE_NOTE');
-const _nativeSelection = bool.fromEnvironment('FBOOKS_NATIVE_SELECTION');
+const _nativeNoteEdit = bool.fromEnvironment('FBOOKS_NATIVE_NOTE_EDIT');
+const _nativeNote =
+    bool.fromEnvironment('FBOOKS_NATIVE_NOTE') || _nativeNoteEdit;
+const _nativeHandle = bool.fromEnvironment('FBOOKS_NATIVE_HANDLE');
+const _nativeSelection =
+    bool.fromEnvironment('FBOOKS_NATIVE_SELECTION') || _nativeHandle;
 const _noteText = 'Native EPUB note 20261123';
+const _editedNoteText = 'Edited EPUB note 20261123';
+const _noteCancelCycles = int.fromEnvironment(
+  'FBOOKS_NOTE_CANCEL_CYCLES',
+  defaultValue: 1,
+);
+const _noteReproOffset = int.fromEnvironment('FBOOKS_NOTE_REPRO_OFFSET');
 const _nativeAnnotation =
     bool.fromEnvironment('FBOOKS_NATIVE_ANNOTATION') ||
     _nativeNote ||
@@ -108,6 +121,50 @@ List<Element> _elements() {
   return result;
 }
 
+// 从实际字形读取公开英文样本的触摸目标，避免视口中心落在词间空白。
+Offset _nativeWordTarget(Offset center, Rect viewport) {
+  Offset? target;
+  var distance = double.infinity;
+  for (final element in _elements().whereType<RenderObjectElement>()) {
+    final paragraph = element.renderObject;
+    if (paragraph is! RenderParagraph || !paragraph.hasSize) continue;
+    final origin = paragraph.localToGlobal(Offset.zero);
+    if (!(origin & paragraph.size).overlaps(viewport)) continue;
+    final hit = paragraph
+        .getPositionForOffset(paragraph.globalToLocal(center))
+        .offset;
+    RegExpMatch? nearest;
+    var characterDistance = double.infinity;
+    for (final word in RegExp(
+      r'[A-Za-z]{2,}',
+    ).allMatches(paragraph.text.toPlainText())) {
+      final delta = hit < word.start
+          ? word.start - hit
+          : hit > word.end
+          ? hit - word.end
+          : 0;
+      if (delta < characterDistance) {
+        characterDistance = delta.toDouble();
+        nearest = word;
+      }
+    }
+    if (nearest == null) continue;
+    final offset = (nearest.start + nearest.end) ~/ 2;
+    final boxes = paragraph.getBoxesForSelection(
+      TextSelection(baseOffset: offset, extentOffset: offset + 1),
+    );
+    if (boxes.isEmpty) continue;
+    final candidate = paragraph.localToGlobal(boxes.first.toRect().center);
+    final delta = (candidate - center).distanceSquared;
+    if (viewport.contains(candidate) && delta < distance) {
+      target = candidate;
+      distance = delta;
+    }
+  }
+  if (target == null) throw StateError('No visible native word target');
+  return target;
+}
+
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   final sample = _samples[_sampleId];
@@ -122,6 +179,12 @@ Future<void> main() async {
       (await getApplicationSupportDirectory()).path,
       _releaseBenchmark
           ? 'epub-$_sampleId-release${_benchmarkRun.isEmpty ? '' : '-$_benchmarkRun'}-20261123'
+          : _noteReproOffset > 0
+          ? 'epub-$_sampleId-note-repro-v2-20261123'
+          : _nativeHandle
+          ? 'epub-$_sampleId-handle-20261123'
+          : _nativeNoteEdit
+          ? 'epub-$_sampleId-note-edit-v3-20261123'
           : _nativeSelection
           ? 'epub-$_sampleId-selection-20261123'
           : _nativeNote
@@ -162,7 +225,11 @@ Future<void> main() async {
     'nativeTouch': _nativeTouch,
     'nativeAnnotation': _nativeAnnotation,
     'nativeNote': _nativeNote,
+    'nativeNoteEdit': _nativeNoteEdit,
     'nativeSelection': _nativeSelection,
+    'nativeHandle': _nativeHandle,
+    'noteCancelCycles': _noteCancelCycles,
+    'noteReproOffset': _noteReproOffset,
     'releaseBenchmark': _releaseBenchmark,
     'benchmarkRun': _benchmarkRun,
     'platform': Platform.operatingSystem,
@@ -527,6 +594,11 @@ Future<void> main() async {
           flush: true,
         );
         await _until(() => ack.existsSync(), 'Native swipe acknowledgement');
+        if (_noteReproOffset > 0) {
+          // 仅用于重建失败现场的诊断初始视口，不作为原生滚动验收结果。
+          scroll.position.jumpTo(_noteReproOffset.toDouble());
+          report['programmaticReproductionViewport'] = true;
+        }
         await _until(
           () =>
               !scroll.position.isScrollingNotifier.value &&
@@ -599,6 +671,26 @@ Future<void> main() async {
         final expected = File('${root.path}/annotation-expected.json');
         if (cold) {
           Future<void> requestAnnotation(String phase) async {
+            if (_nativeNote) {
+              double? previousPixels;
+              double? previousInsets;
+              DateTime? stableSince;
+              await _until(() {
+                final pixels = scroll.position.pixels;
+                final insets = View.of(scroll.context).viewInsets.bottom;
+                final now = DateTime.now();
+                if (pixels != previousPixels || insets != previousInsets) {
+                  previousPixels = pixels;
+                  previousInsets = insets;
+                  stableSince = now;
+                }
+                return insets == 0 &&
+                    !scroll.position.isScrollingNotifier.value &&
+                    stableSince != null &&
+                    now.difference(stableSince!) >=
+                        const Duration(milliseconds: 500);
+              }, 'Native note viewport settles after keyboard dismissal');
+            }
             final ackName = _nativeNote
                 ? 'annotation-done-$phase'
                 : 'annotation-done';
@@ -607,7 +699,15 @@ Future<void> main() async {
             final context = scroll.context;
             if (!context.mounted) throw StateError('Annotation view unmounted');
             final box = context.findRenderObject()! as RenderBox;
-            final center = box.localToGlobal(box.size.center(Offset.zero));
+            final viewportCenter = box.localToGlobal(
+              box.size.center(Offset.zero),
+            );
+            final center = _nativeNote
+                ? _nativeWordTarget(
+                    viewportCenter,
+                    box.localToGlobal(Offset.zero) & box.size,
+                  )
+                : viewportCenter;
             final gestureClock = Stopwatch()..start();
             final pointerEvents = <Map<String, Object?>>[];
             final selections = <Map<String, Object?>>[];
@@ -626,7 +726,11 @@ Future<void> main() async {
               });
             }
 
-            if (_nativeSelection) {
+            if (_nativeSelection || _nativeNote) {
+              if (_nativeNote) {
+                report['noteSelectionSamples-$phase'] = selections;
+                report['notePointerEvents-$phase'] = pointerEvents;
+              }
               report['selectionPointerEvents'] = pointerEvents;
               report['selectionSamples'] = selections;
               GestureBinding.instance.pointerRouter.addGlobalRoute(
@@ -648,14 +752,16 @@ Future<void> main() async {
                         )
                         .dy,
                   if (_nativeNote)
-                    'noteText': phase == 'note-cancel'
+                    'noteText': phase.startsWith('note-cancel')
                         ? 'Cancelled EPUB note'
+                        : phase.startsWith('edit-')
+                        ? _editedNoteText
                         : _noteText,
                 }),
                 flush: true,
               );
               await _until(() {
-                if (_nativeSelection) {
+                if (_nativeSelection || _nativeNote) {
                   final current = <Map<String, Object?>>[];
                   for (final widget
                       in _elements()
@@ -663,9 +769,53 @@ Future<void> main() async {
                           .whereType<SelectionContainer>()) {
                     final content = widget.delegate?.getSelectedContent();
                     if (content == null || content.plainText.isEmpty) continue;
-                    final range = widget.delegate?.getSelection();
+                    final delegate = widget.delegate!;
+                    final range = delegate.getSelection();
+                    if (_nativeHandle &&
+                        delegate is StaticSelectionContainerDelegate &&
+                        delegate.value.startSelectionPoint != null &&
+                        delegate.value.endSelectionPoint != null) {
+                      final controls = Platform.isIOS
+                          ? cupertinoTextSelectionHandleControls
+                          : materialTextSelectionHandleControls;
+                      Map<String, double> handle(bool start) {
+                        final point = start
+                            ? delegate.value.startSelectionPoint!
+                            : delegate.value.endSelectionPoint!;
+                        final type = start
+                            ? TextSelectionHandleType.left
+                            : TextSelectionHandleType.right;
+                        final anchor = controls.getHandleAnchor(
+                          type,
+                          point.lineHeight,
+                        );
+                        final size = controls.getHandleSize(point.lineHeight);
+                        final global = MatrixUtils.transformPoint(
+                          delegate.getTransformTo(null),
+                          point.localPosition,
+                        );
+                        final center =
+                            global - anchor + size.center(Offset.zero);
+                        return {'x': center.dx, 'y': center.dy};
+                      }
+
+                      File('${root.path}/selection-handles.json')
+                          .writeAsStringSync(
+                            jsonEncode({
+                              'pid': pid,
+                              'startOffset': range?.startOffset,
+                              'endOffset': range?.endOffset,
+                              'characters': content.plainText.length,
+                              'start': handle(true),
+                              'end': handle(false),
+                              'devicePixelRatio': View.of(context)
+                                  .devicePixelRatio,
+                            }),
+                          );
+                    }
                     current.add({
                       'characters': content.plainText.length,
+                      if (_nativeNote) 'text': content.plainText,
                       'start': range?.startOffset,
                       'end': range?.endOffset,
                     });
@@ -682,7 +832,7 @@ Future<void> main() async {
                 return ack.existsSync();
               }, 'Native annotation UI: $phase');
             } finally {
-              if (_nativeSelection) {
+              if (_nativeSelection || _nativeNote) {
                 GestureBinding.instance.pointerRouter.removeGlobalRoute(
                   observePointer,
                 );
@@ -695,14 +845,62 @@ Future<void> main() async {
           }
 
           if (_nativeNote) {
-            await requestAnnotation('note-cancel');
-            _check(
-              (await annotations.list(_sampleId)).isEmpty,
-              'Cancelled note is not persisted',
-            );
+            for (var cycle = 0; cycle < _noteCancelCycles; cycle++) {
+              await requestAnnotation(
+                _noteCancelCycles == 1 ? 'note-cancel' : 'note-cancel-$cycle',
+              );
+              _check(
+                (await annotations.list(_sampleId)).isEmpty,
+                'Cancelled note is not persisted: $cycle',
+              );
+              await note('native-note-cancelled-$cycle');
+            }
             report['nativeNoteCancellation'] = true;
             await note('native-note-cancelled');
             await requestAnnotation('note-save');
+            if (_nativeNoteEdit) {
+              final original = (await annotations.list(_sampleId)).single;
+              String identity(ReadingAnnotation a) => jsonEncode({
+                'id': a.id,
+                'publicationId': a.publicationId,
+                'locator': ReadingLocatorCodec.encode(a.locator).value,
+                'quote': a.quote,
+                'createdAt': a.createdAt.toIso8601String(),
+              });
+              _check(
+                original.note == _noteText &&
+                    original.color == AnnotationColor.blue,
+                'Original note exists before editing',
+              );
+              await requestAnnotation('edit-cancel');
+              final cancelled = (await annotations.list(_sampleId)).single;
+              _check(
+                identity(cancelled) == identity(original) &&
+                    cancelled.note == original.note &&
+                    cancelled.color == original.color &&
+                    cancelled.updatedAt == original.updatedAt,
+                'Cancelled edit preserves every persisted annotation field',
+              );
+              report['nativeNoteEditCancellation'] = true;
+              await note('native-note-edit-cancelled');
+              await requestAnnotation('edit-save');
+              final edited = (await annotations.list(_sampleId)).single;
+              _check(
+                identity(edited) == identity(original) &&
+                    edited.note == _editedNoteText &&
+                    edited.color == AnnotationColor.green &&
+                    edited.updatedAt.isAfter(original.updatedAt),
+                'Saved edit updates same annotation and preserves source identity',
+              );
+              report['nativeNoteEditSaved'] = true;
+              report['noteBeforeEdit'] = {
+                'id': original.id,
+                'note': original.note,
+                'color': original.color.name,
+                'createdAt': original.createdAt.toIso8601String(),
+                'updatedAt': original.updatedAt.toIso8601String(),
+              };
+            }
           } else {
             await requestAnnotation('highlight');
           }
@@ -710,12 +908,28 @@ Future<void> main() async {
         final saved = (await annotations.list(_sampleId)).single;
         if (_nativeNote) {
           _check(
-            saved.note == _noteText && saved.color == AnnotationColor.blue,
+            saved.note == (_nativeNoteEdit ? _editedNoteText : _noteText) &&
+                saved.color ==
+                    (_nativeNoteEdit
+                        ? AnnotationColor.green
+                        : AnnotationColor.blue),
             'Native note text and color',
           );
         }
         final range = (saved.locator as TextOffsetLocator).textRange!;
         if (_nativeSelection) {
+          if (cold && _nativeHandle) {
+            final events =
+                report['selectionPointerEvents']! as List<Map<String, Object?>>;
+            _check(
+              events
+                      .where((event) => event['type'] == 'PointerDownEvent')
+                      .length >=
+                  3,
+              'Handle test uses separate long press and endpoint drags',
+            );
+            report['nativeHandleIndependentPointers'] = true;
+          }
           if (cold) {
             final samples =
                 report['selectionSamples']! as List<Map<String, Object?>>;

@@ -1,0 +1,3902 @@
+{
+  "date": "2026-11-23",
+  "scope": "Diagnose and correct native probe whitespace targeting after cancelling note; product selection and persistence rules unchanged",
+  "fixedProbeSha256": "2d651576d6d526f1ccc1e955fcca364a2cad03f8069b90f94ff87017423c13e7",
+  "reproduction": {
+    "environment": "Android 16 API 36 simulator / Profile",
+    "report": {
+      "firstAcceptanceRun": true,
+      "sample": "moby",
+      "nativeTouch": true,
+      "nativeAnnotation": true,
+      "nativeNote": true,
+      "nativeNoteEdit": false,
+      "nativeSelection": false,
+      "nativeHandle": false,
+      "noteCancelCycles": 3,
+      "noteReproOffset": 1492,
+      "releaseBenchmark": false,
+      "benchmarkRun": "",
+      "platform": "android",
+      "debugBuild": false,
+      "buildMode": "profile",
+      "pid": 13059,
+      "baselineRss": 244932608,
+      "baselinePeakRss": 247562240,
+      "hadPublishedArtifactAtEntry": false,
+      "prepareMs": 8110,
+      "preparedRss": 347041792,
+      "preparedPeakRss": 408477696,
+      "chapters": 144,
+      "canonicalCharacters": 998537,
+      "largestChapter": 59,
+      "largestChapterCharacters": 36915,
+      "formalOpenMs": 813,
+      "nativeFontProbes": [
+        {
+          "family": "FbooksEpub_2111024911cc32352a8394bc6923cb4ff6c048a771aa8e9c33231974397503ca",
+          "facesSha256": [
+            "3c9cd5358b485003d095a88385c467c9c50594d9c35625f07f9a5070b1c4fe74",
+            "4a9dd7487249ac6435796e21c7cf1f9c43c4971bd362077e76bcf85588c3fb9c",
+            "afb8f1a9bef8a50721e6925d80ac8929b67b1fa9a8a07550c64c6fbf815de601",
+            "ce3972c87801f5b159661d1eb298f43fdc918b943ef8a971aaeb87deae755c89"
+          ],
+          "width": 212.23655700683594,
+          "fallbackWidth": 234.52734375
+        }
+      ],
+      "sameIsolateLeaseAndRecovery": true,
+      "readerReadyMs": 1074,
+      "rendererInitialLocator": {
+        "index": 59,
+        "offset": 0,
+        "paragraph": null,
+        "character": null,
+        "chapter": "epub:chapter_054.xhtml#",
+        "version": 1,
+        "key": "epub:chapter_054.xhtml#",
+        "revision": "36915-fff0784-6e2e3dd4",
+        "start": 0,
+        "end": 5
+      },
+      "programmaticReproductionViewport": true,
+      "nativeProgressSamples": [
+        {
+          "elapsedMs": 0,
+          "pixels": 1492.0,
+          "locator": {
+            "index": 59,
+            "offset": 0,
+            "paragraph": null,
+            "character": null,
+            "chapter": "epub:chapter_054.xhtml#",
+            "version": 1,
+            "key": "epub:chapter_054.xhtml#",
+            "revision": "36915-fff0784-6e2e3dd4",
+            "start": 0,
+            "end": 5
+          }
+        },
+        {
+          "elapsedMs": 406,
+          "pixels": 1492.0,
+          "locator": {
+            "index": 59,
+            "offset": 1492,
+            "paragraph": 5,
+            "character": 0,
+            "chapter": "epub:chapter_054.xhtml#",
+            "version": 1,
+            "key": "epub:chapter_054.xhtml#",
+            "revision": "36915-fff0784-6e2e3dd4",
+            "start": 1610,
+            "end": 1610
+          }
+        }
+      ],
+      "savedTouchLocator": {
+        "index": 59,
+        "offset": 1492,
+        "paragraph": 5,
+        "character": 0,
+        "chapter": "epub:chapter_054.xhtml#",
+        "version": 1,
+        "key": "epub:chapter_054.xhtml#",
+        "revision": "36915-fff0784-6e2e3dd4",
+        "start": 1610,
+        "end": 1610
+      },
+      "nativeScrollDelta": 1326.599998474121,
+      "noteSelectionSamples-note-cancel-0": [
+        {
+          "elapsedMs": 4,
+          "selections": []
+        },
+        {
+          "elapsedMs": 551,
+          "selections": [
+            {
+              "characters": 8,
+              "text": "eastward",
+              "start": 2550,
+              "end": 2558
+            },
+            {
+              "characters": 8,
+              "text": "eastward",
+              "start": 2550,
+              "end": 2558
+            },
+            {
+              "characters": 8,
+              "text": "eastward",
+              "start": 201,
+              "end": 209
+            }
+          ]
+        },
+        {
+          "elapsedMs": 7738,
+          "selections": []
+        }
+      ],
+      "notePointerEvents-note-cancel-0": [
+        {
+          "elapsedMs": 39,
+          "type": "PointerAddedEvent",
+          "kind": "touch",
+          "x": 205.71428571428572,
+          "y": 437.3333333333333
+        },
+        {
+          "elapsedMs": 39,
+          "type": "PointerDownEvent",
+          "kind": "touch",
+          "x": 205.71428571428572,
+          "y": 437.3333333333333
+        },
+        {
+          "elapsedMs": 47,
+          "type": "PointerMoveEvent",
+          "kind": "touch",
+          "x": 205.71428571428572,
+          "y": 437.3333333333333
+        },
+        {
+          "elapsedMs": 98,
+          "type": "PointerMoveEvent",
+          "kind": "touch",
+          "x": 205.71428571428572,
+          "y": 437.3333333333333
+        },
+        {
+          "elapsedMs": 149,
+          "type": "PointerMoveEvent",
+          "kind": "touch",
+          "x": 205.71428571428572,
+          "y": 437.3333333333333
+        },
+        {
+          "elapsedMs": 207,
+          "type": "PointerMoveEvent",
+          "kind": "touch",
+          "x": 205.71428571428572,
+          "y": 437.3333333333333
+        },
+        {
+          "elapsedMs": 257,
+          "type": "PointerMoveEvent",
+          "kind": "touch",
+          "x": 205.71428571428572,
+          "y": 437.3333333333333
+        },
+        {
+          "elapsedMs": 308,
+          "type": "PointerMoveEvent",
+          "kind": "touch",
+          "x": 205.71428571428572,
+          "y": 437.3333333333333
+        },
+        {
+          "elapsedMs": 365,
+          "type": "PointerMoveEvent",
+          "kind": "touch",
+          "x": 205.71428571428572,
+          "y": 437.3333333333333
+        },
+        {
+          "elapsedMs": 424,
+          "type": "PointerMoveEvent",
+          "kind": "touch",
+          "x": 205.71428571428572,
+          "y": 437.3333333333333
+        },
+        {
+          "elapsedMs": 475,
+          "type": "PointerMoveEvent",
+          "kind": "touch",
+          "x": 205.71428571428572,
+          "y": 437.3333333333333
+        },
+        {
+          "elapsedMs": 525,
+          "type": "PointerMoveEvent",
+          "kind": "touch",
+          "x": 205.71428571428572,
+          "y": 437.3333333333333
+        },
+        {
+          "elapsedMs": 580,
+          "type": "PointerMoveEvent",
+          "kind": "touch",
+          "x": 205.71428571428572,
+          "y": 437.3333333333333
+        },
+        {
+          "elapsedMs": 632,
+          "type": "PointerMoveEvent",
+          "kind": "touch",
+          "x": 205.71428571428572,
+          "y": 437.3333333333333
+        },
+        {
+          "elapsedMs": 682,
+          "type": "PointerMoveEvent",
+          "kind": "touch",
+          "x": 205.71428571428572,
+          "y": 437.3333333333333
+        },
+        {
+          "elapsedMs": 732,
+          "type": "PointerMoveEvent",
+          "kind": "touch",
+          "x": 205.71428571428572,
+          "y": 437.3333333333333
+        },
+        {
+          "elapsedMs": 790,
+          "type": "PointerMoveEvent",
+          "kind": "touch",
+          "x": 205.71428571428572,
+          "y": 437.3333333333333
+        },
+        {
+          "elapsedMs": 842,
+          "type": "PointerMoveEvent",
+          "kind": "touch",
+          "x": 205.71428571428572,
+          "y": 437.3333333333333
+        },
+        {
+          "elapsedMs": 897,
+          "type": "PointerMoveEvent",
+          "kind": "touch",
+          "x": 205.71428571428572,
+          "y": 437.3333333333333
+        },
+        {
+          "elapsedMs": 940,
+          "type": "PointerUpEvent",
+          "kind": "touch",
+          "x": 205.71428571428572,
+          "y": 437.3333333333333
+        },
+        {
+          "elapsedMs": 940,
+          "type": "PointerRemovedEvent",
+          "kind": "touch",
+          "x": 205.71428571428572,
+          "y": 437.3333333333333
+        },
+        {
+          "elapsedMs": 3723,
+          "type": "PointerAddedEvent",
+          "kind": "touch",
+          "x": 354.2857142857143,
+          "y": 416.76190476190476
+        },
+        {
+          "elapsedMs": 3723,
+          "type": "PointerDownEvent",
+          "kind": "touch",
+          "x": 354.2857142857143,
+          "y": 416.76190476190476
+        },
+        {
+          "elapsedMs": 3724,
+          "type": "PointerUpEvent",
+          "kind": "touch",
+          "x": 354.2857142857143,
+          "y": 416.76190476190476
+        },
+        {
+          "elapsedMs": 3724,
+          "type": "PointerRemovedEvent",
+          "kind": "touch",
+          "x": 354.2857142857143,
+          "y": 416.76190476190476
+        },
+        {
+          "elapsedMs": 7732,
+          "type": "PointerAddedEvent",
+          "kind": "touch",
+          "x": 338.2857142857143,
+          "y": 366.85714285714283
+        },
+        {
+          "elapsedMs": 7732,
+          "type": "PointerDownEvent",
+          "kind": "touch",
+          "x": 338.2857142857143,
+          "y": 366.85714285714283
+        },
+        {
+          "elapsedMs": 7737,
+          "type": "PointerUpEvent",
+          "kind": "touch",
+          "x": 338.2857142857143,
+          "y": 366.85714285714283
+        },
+        {
+          "elapsedMs": 7737,
+          "type": "PointerRemovedEvent",
+          "kind": "touch",
+          "x": 338.2857142857143,
+          "y": 366.85714285714283
+        },
+        {
+          "elapsedMs": 9760,
+          "type": "PointerAddedEvent",
+          "kind": "touch",
+          "x": 205.71428571428572,
+          "y": 483.42857142857144
+        },
+        {
+          "elapsedMs": 9761,
+          "type": "PointerDownEvent",
+          "kind": "touch",
+          "x": 205.71428571428572,
+          "y": 483.42857142857144
+        },
+        {
+          "elapsedMs": 9761,
+          "type": "PointerUpEvent",
+          "kind": "touch",
+          "x": 205.71428571428572,
+          "y": 483.42857142857144
+        },
+        {
+          "elapsedMs": 9761,
+          "type": "PointerRemovedEvent",
+          "kind": "touch",
+          "x": 205.71428571428572,
+          "y": 483.42857142857144
+        },
+        {
+          "elapsedMs": 12411,
+          "type": "PointerAddedEvent",
+          "kind": "touch",
+          "x": 241.52380952380952,
+          "y": 419.8095238095238
+        },
+        {
+          "elapsedMs": 12411,
+          "type": "PointerDownEvent",
+          "kind": "touch",
+          "x": 241.52380952380952,
+          "y": 419.8095238095238
+        },
+        {
+          "elapsedMs": 12411,
+          "type": "PointerUpEvent",
+          "kind": "touch",
+          "x": 241.52380952380952,
+          "y": 419.8095238095238
+        },
+        {
+          "elapsedMs": 12411,
+          "type": "PointerRemovedEvent",
+          "kind": "touch",
+          "x": 241.52380952380952,
+          "y": 419.8095238095238
+        }
+      ],
+      "selectionPointerEvents": [
+        {
+          "elapsedMs": 128,
+          "type": "PointerAddedEvent",
+          "kind": "touch",
+          "x": 205.71428571428572,
+          "y": 437.3333333333333
+        },
+        {
+          "elapsedMs": 128,
+          "type": "PointerDownEvent",
+          "kind": "touch",
+          "x": 205.71428571428572,
+          "y": 437.3333333333333
+        },
+        {
+          "elapsedMs": 138,
+          "type": "PointerMoveEvent",
+          "kind": "touch",
+          "x": 205.71428571428572,
+          "y": 437.3333333333333
+        },
+        {
+          "elapsedMs": 188,
+          "type": "PointerMoveEvent",
+          "kind": "touch",
+          "x": 205.71428571428572,
+          "y": 437.3333333333333
+        },
+        {
+          "elapsedMs": 245,
+          "type": "PointerMoveEvent",
+          "kind": "touch",
+          "x": 205.71428571428572,
+          "y": 437.3333333333333
+        },
+        {
+          "elapsedMs": 295,
+          "type": "PointerMoveEvent",
+          "kind": "touch",
+          "x": 205.71428571428572,
+          "y": 437.3333333333333
+        },
+        {
+          "elapsedMs": 346,
+          "type": "PointerMoveEvent",
+          "kind": "touch",
+          "x": 205.71428571428572,
+          "y": 437.3333333333333
+        },
+        {
+          "elapsedMs": 404,
+          "type": "PointerMoveEvent",
+          "kind": "touch",
+          "x": 205.71428571428572,
+          "y": 437.3333333333333
+        },
+        {
+          "elapsedMs": 455,
+          "type": "PointerMoveEvent",
+          "kind": "touch",
+          "x": 205.71428571428572,
+          "y": 437.3333333333333
+        },
+        {
+          "elapsedMs": 514,
+          "type": "PointerMoveEvent",
+          "kind": "touch",
+          "x": 205.71428571428572,
+          "y": 437.3333333333333
+        },
+        {
+          "elapsedMs": 564,
+          "type": "PointerMoveEvent",
+          "kind": "touch",
+          "x": 205.71428571428572,
+          "y": 437.3333333333333
+        },
+        {
+          "elapsedMs": 620,
+          "type": "PointerMoveEvent",
+          "kind": "touch",
+          "x": 205.71428571428572,
+          "y": 437.3333333333333
+        },
+        {
+          "elapsedMs": 670,
+          "type": "PointerMoveEvent",
+          "kind": "touch",
+          "x": 205.71428571428572,
+          "y": 437.3333333333333
+        },
+        {
+          "elapsedMs": 720,
+          "type": "PointerMoveEvent",
+          "kind": "touch",
+          "x": 205.71428571428572,
+          "y": 437.3333333333333
+        },
+        {
+          "elapsedMs": 779,
+          "type": "PointerMoveEvent",
+          "kind": "touch",
+          "x": 205.71428571428572,
+          "y": 437.3333333333333
+        },
+        {
+          "elapsedMs": 829,
+          "type": "PointerMoveEvent",
+          "kind": "touch",
+          "x": 205.71428571428572,
+          "y": 437.3333333333333
+        },
+        {
+          "elapsedMs": 881,
+          "type": "PointerMoveEvent",
+          "kind": "touch",
+          "x": 205.71428571428572,
+          "y": 437.3333333333333
+        },
+        {
+          "elapsedMs": 938,
+          "type": "PointerMoveEvent",
+          "kind": "touch",
+          "x": 205.71428571428572,
+          "y": 437.3333333333333
+        },
+        {
+          "elapsedMs": 989,
+          "type": "PointerMoveEvent",
+          "kind": "touch",
+          "x": 205.71428571428572,
+          "y": 437.3333333333333
+        },
+        {
+          "elapsedMs": 1030,
+          "type": "PointerUpEvent",
+          "kind": "touch",
+          "x": 205.71428571428572,
+          "y": 437.3333333333333
+        },
+        {
+          "elapsedMs": 1030,
+          "type": "PointerRemovedEvent",
+          "kind": "touch",
+          "x": 205.71428571428572,
+          "y": 437.3333333333333
+        },
+        {
+          "elapsedMs": 4031,
+          "type": "PointerAddedEvent",
+          "kind": "touch",
+          "x": 340.95238095238096,
+          "y": 392.3809523809524
+        },
+        {
+          "elapsedMs": 4032,
+          "type": "PointerDownEvent",
+          "kind": "touch",
+          "x": 340.95238095238096,
+          "y": 392.3809523809524
+        },
+        {
+          "elapsedMs": 4032,
+          "type": "PointerUpEvent",
+          "kind": "touch",
+          "x": 340.95238095238096,
+          "y": 392.3809523809524
+        },
+        {
+          "elapsedMs": 4032,
+          "type": "PointerRemovedEvent",
+          "kind": "touch",
+          "x": 340.95238095238096,
+          "y": 392.3809523809524
+        },
+        {
+          "elapsedMs": 8027,
+          "type": "PointerAddedEvent",
+          "kind": "touch",
+          "x": 324.95238095238096,
+          "y": 342.4761904761905
+        },
+        {
+          "elapsedMs": 8027,
+          "type": "PointerDownEvent",
+          "kind": "touch",
+          "x": 324.95238095238096,
+          "y": 342.4761904761905
+        },
+        {
+          "elapsedMs": 8031,
+          "type": "PointerUpEvent",
+          "kind": "touch",
+          "x": 324.95238095238096,
+          "y": 342.4761904761905
+        },
+        {
+          "elapsedMs": 8031,
+          "type": "PointerRemovedEvent",
+          "kind": "touch",
+          "x": 324.95238095238096,
+          "y": 342.4761904761905
+        }
+      ],
+      "selectionSamples": [
+        {
+          "elapsedMs": 32,
+          "selections": []
+        },
+        {
+          "elapsedMs": 633,
+          "selections": [
+            {
+              "characters": 1,
+              "text": " ",
+              "start": 2502,
+              "end": 2503
+            },
+            {
+              "characters": 1,
+              "text": " ",
+              "start": 2502,
+              "end": 2503
+            },
+            {
+              "characters": 1,
+              "text": " ",
+              "start": 153,
+              "end": 154
+            }
+          ]
+        }
+      ],
+      "noteSelectionSamples-note-cancel-1": [
+        {
+          "elapsedMs": 32,
+          "selections": []
+        },
+        {
+          "elapsedMs": 633,
+          "selections": [
+            {
+              "characters": 1,
+              "text": " ",
+              "start": 2502,
+              "end": 2503
+            },
+            {
+              "characters": 1,
+              "text": " ",
+              "start": 2502,
+              "end": 2503
+            },
+            {
+              "characters": 1,
+              "text": " ",
+              "start": 153,
+              "end": 154
+            }
+          ]
+        }
+      ],
+      "notePointerEvents-note-cancel-1": [
+        {
+          "elapsedMs": 128,
+          "type": "PointerAddedEvent",
+          "kind": "touch",
+          "x": 205.71428571428572,
+          "y": 437.3333333333333
+        },
+        {
+          "elapsedMs": 128,
+          "type": "PointerDownEvent",
+          "kind": "touch",
+          "x": 205.71428571428572,
+          "y": 437.3333333333333
+        },
+        {
+          "elapsedMs": 138,
+          "type": "PointerMoveEvent",
+          "kind": "touch",
+          "x": 205.71428571428572,
+          "y": 437.3333333333333
+        },
+        {
+          "elapsedMs": 188,
+          "type": "PointerMoveEvent",
+          "kind": "touch",
+          "x": 205.71428571428572,
+          "y": 437.3333333333333
+        },
+        {
+          "elapsedMs": 245,
+          "type": "PointerMoveEvent",
+          "kind": "touch",
+          "x": 205.71428571428572,
+          "y": 437.3333333333333
+        },
+        {
+          "elapsedMs": 295,
+          "type": "PointerMoveEvent",
+          "kind": "touch",
+          "x": 205.71428571428572,
+          "y": 437.3333333333333
+        },
+        {
+          "elapsedMs": 346,
+          "type": "PointerMoveEvent",
+          "kind": "touch",
+          "x": 205.71428571428572,
+          "y": 437.3333333333333
+        },
+        {
+          "elapsedMs": 404,
+          "type": "PointerMoveEvent",
+          "kind": "touch",
+          "x": 205.71428571428572,
+          "y": 437.3333333333333
+        },
+        {
+          "elapsedMs": 455,
+          "type": "PointerMoveEvent",
+          "kind": "touch",
+          "x": 205.71428571428572,
+          "y": 437.3333333333333
+        },
+        {
+          "elapsedMs": 514,
+          "type": "PointerMoveEvent",
+          "kind": "touch",
+          "x": 205.71428571428572,
+          "y": 437.3333333333333
+        },
+        {
+          "elapsedMs": 564,
+          "type": "PointerMoveEvent",
+          "kind": "touch",
+          "x": 205.71428571428572,
+          "y": 437.3333333333333
+        },
+        {
+          "elapsedMs": 620,
+          "type": "PointerMoveEvent",
+          "kind": "touch",
+          "x": 205.71428571428572,
+          "y": 437.3333333333333
+        },
+        {
+          "elapsedMs": 670,
+          "type": "PointerMoveEvent",
+          "kind": "touch",
+          "x": 205.71428571428572,
+          "y": 437.3333333333333
+        },
+        {
+          "elapsedMs": 720,
+          "type": "PointerMoveEvent",
+          "kind": "touch",
+          "x": 205.71428571428572,
+          "y": 437.3333333333333
+        },
+        {
+          "elapsedMs": 779,
+          "type": "PointerMoveEvent",
+          "kind": "touch",
+          "x": 205.71428571428572,
+          "y": 437.3333333333333
+        },
+        {
+          "elapsedMs": 829,
+          "type": "PointerMoveEvent",
+          "kind": "touch",
+          "x": 205.71428571428572,
+          "y": 437.3333333333333
+        },
+        {
+          "elapsedMs": 881,
+          "type": "PointerMoveEvent",
+          "kind": "touch",
+          "x": 205.71428571428572,
+          "y": 437.3333333333333
+        },
+        {
+          "elapsedMs": 938,
+          "type": "PointerMoveEvent",
+          "kind": "touch",
+          "x": 205.71428571428572,
+          "y": 437.3333333333333
+        },
+        {
+          "elapsedMs": 989,
+          "type": "PointerMoveEvent",
+          "kind": "touch",
+          "x": 205.71428571428572,
+          "y": 437.3333333333333
+        },
+        {
+          "elapsedMs": 1030,
+          "type": "PointerUpEvent",
+          "kind": "touch",
+          "x": 205.71428571428572,
+          "y": 437.3333333333333
+        },
+        {
+          "elapsedMs": 1030,
+          "type": "PointerRemovedEvent",
+          "kind": "touch",
+          "x": 205.71428571428572,
+          "y": 437.3333333333333
+        },
+        {
+          "elapsedMs": 4031,
+          "type": "PointerAddedEvent",
+          "kind": "touch",
+          "x": 340.95238095238096,
+          "y": 392.3809523809524
+        },
+        {
+          "elapsedMs": 4032,
+          "type": "PointerDownEvent",
+          "kind": "touch",
+          "x": 340.95238095238096,
+          "y": 392.3809523809524
+        },
+        {
+          "elapsedMs": 4032,
+          "type": "PointerUpEvent",
+          "kind": "touch",
+          "x": 340.95238095238096,
+          "y": 392.3809523809524
+        },
+        {
+          "elapsedMs": 4032,
+          "type": "PointerRemovedEvent",
+          "kind": "touch",
+          "x": 340.95238095238096,
+          "y": 392.3809523809524
+        },
+        {
+          "elapsedMs": 8027,
+          "type": "PointerAddedEvent",
+          "kind": "touch",
+          "x": 324.95238095238096,
+          "y": 342.4761904761905
+        },
+        {
+          "elapsedMs": 8027,
+          "type": "PointerDownEvent",
+          "kind": "touch",
+          "x": 324.95238095238096,
+          "y": 342.4761904761905
+        },
+        {
+          "elapsedMs": 8031,
+          "type": "PointerUpEvent",
+          "kind": "touch",
+          "x": 324.95238095238096,
+          "y": 342.4761904761905
+        },
+        {
+          "elapsedMs": 8031,
+          "type": "PointerRemovedEvent",
+          "kind": "touch",
+          "x": 324.95238095238096,
+          "y": 342.4761904761905
+        }
+      ],
+      "conversionWarnings": [],
+      "passed": false,
+      "errorType": "StateError",
+      "frameworkErrors": []
+    },
+    "observedUiMessage": "This selection cannot be mapped to a stable text range.",
+    "classification": "host-input-target",
+    "finding": "The second native long press selected exactly one space, consistently in three read-only selection delegates; canonical text was empty. Existing range validation correctly rejected it. No product code changed.",
+    "hostTimeoutHandling": "Host retained the app until its original 30-second phase deadline produced a failed report; no timeout increase or skip.",
+    "sourceProvenance": "Original report and native-source XML preserved. Failed round used FBOOKS_NATIVE_NOTE=true, FBOOKS_NOTE_CANCEL_CYCLES=3, FBOOKS_NOTE_REPRO_OFFSET=1492 before glyph-target fix; no unverifiable source hash supplied."
+  },
+  "fix": "Wait for zero keyboard insets and 500 ms viewport stability, derive a visible ASCII word glyph from RenderParagraph, then use native touch at that coordinate. English-fixture-only host targeting, not a product selection heuristic.",
+  "platforms": {
+    "ios": {
+      "environment": "iOS 26.5 simulator / Debug",
+      "first": {
+        "firstAcceptanceRun": true,
+        "sample": "moby",
+        "nativeTouch": true,
+        "nativeAnnotation": true,
+        "nativeNote": true,
+        "nativeNoteEdit": false,
+        "nativeSelection": false,
+        "nativeHandle": false,
+        "noteCancelCycles": 3,
+        "noteReproOffset": 1492,
+        "releaseBenchmark": false,
+        "benchmarkRun": "",
+        "platform": "ios",
+        "debugBuild": true,
+        "buildMode": "debug",
+        "pid": 38496,
+        "baselineRss": 808091648,
+        "baselinePeakRss": 818216960,
+        "hadPublishedArtifactAtEntry": false,
+        "prepareMs": 8865,
+        "preparedRss": 854687744,
+        "preparedPeakRss": 949272576,
+        "chapters": 144,
+        "canonicalCharacters": 998537,
+        "largestChapter": 59,
+        "largestChapterCharacters": 36915,
+        "formalOpenMs": 1222,
+        "nativeFontProbes": [
+          {
+            "family": "FbooksEpub_2111024911cc32352a8394bc6923cb4ff6c048a771aa8e9c33231974397503ca",
+            "facesSha256": [
+              "3c9cd5358b485003d095a88385c467c9c50594d9c35625f07f9a5070b1c4fe74",
+              "4a9dd7487249ac6435796e21c7cf1f9c43c4971bd362077e76bcf85588c3fb9c",
+              "afb8f1a9bef8a50721e6925d80ac8929b67b1fa9a8a07550c64c6fbf815de601",
+              "ce3972c87801f5b159661d1eb298f43fdc918b943ef8a971aaeb87deae755c89"
+            ],
+            "width": 212.23802185058594,
+            "fallbackWidth": 250.62890625
+          }
+        ],
+        "sameIsolateLeaseAndRecovery": true,
+        "readerReadyMs": 2230,
+        "rendererInitialLocator": {
+          "index": 59,
+          "offset": 0,
+          "paragraph": null,
+          "character": null,
+          "chapter": "epub:chapter_054.xhtml#",
+          "version": 1,
+          "key": "epub:chapter_054.xhtml#",
+          "revision": "36915-fff0784-6e2e3dd4",
+          "start": 0,
+          "end": 5
+        },
+        "programmaticReproductionViewport": true,
+        "nativeProgressSamples": [
+          {
+            "elapsedMs": 0,
+            "pixels": 1492.0,
+            "locator": {
+              "index": 59,
+              "offset": 165,
+              "paragraph": 1,
+              "character": 0,
+              "chapter": "epub:chapter_054.xhtml#",
+              "version": 1,
+              "key": "epub:chapter_054.xhtml#",
+              "revision": "36915-fff0784-6e2e3dd4",
+              "start": 0,
+              "end": 5
+            }
+          },
+          {
+            "elapsedMs": 412,
+            "pixels": 1492.0,
+            "locator": {
+              "index": 59,
+              "offset": 1492,
+              "paragraph": 4,
+              "character": 45,
+              "chapter": "epub:chapter_054.xhtml#",
+              "version": 1,
+              "key": "epub:chapter_054.xhtml#",
+              "revision": "36915-fff0784-6e2e3dd4",
+              "start": 1532,
+              "end": 1532
+            }
+          }
+        ],
+        "savedTouchLocator": {
+          "index": 59,
+          "offset": 1485,
+          "paragraph": 4,
+          "character": 45,
+          "chapter": "epub:chapter_054.xhtml#",
+          "version": 1,
+          "key": "epub:chapter_054.xhtml#",
+          "revision": "36915-fff0784-6e2e3dd4",
+          "start": 1532,
+          "end": 1532
+        },
+        "nativeScrollDelta": 1326.6000003814697,
+        "noteSelectionSamples-note-cancel-0": [
+          {
+            "elapsedMs": 3,
+            "selections": []
+          },
+          {
+            "elapsedMs": 728,
+            "selections": [
+              {
+                "characters": 4,
+                "text": "time",
+                "start": 2344,
+                "end": 2348
+              },
+              {
+                "characters": 4,
+                "text": "time",
+                "start": 2344,
+                "end": 2348
+              },
+              {
+                "characters": 4,
+                "text": "time",
+                "start": 396,
+                "end": 400
+              }
+            ]
+          },
+          {
+            "elapsedMs": 2210,
+            "selections": []
+          }
+        ],
+        "notePointerEvents-note-cancel-0": [
+          {
+            "elapsedMs": 198,
+            "type": "PointerAddedEvent",
+            "kind": "touch",
+            "x": 193.0,
+            "y": 428.0
+          },
+          {
+            "elapsedMs": 199,
+            "type": "PointerDownEvent",
+            "kind": "touch",
+            "x": 193.0,
+            "y": 428.0
+          },
+          {
+            "elapsedMs": 1099,
+            "type": "PointerUpEvent",
+            "kind": "touch",
+            "x": 193.0,
+            "y": 428.0
+          },
+          {
+            "elapsedMs": 1099,
+            "type": "PointerRemovedEvent",
+            "kind": "touch",
+            "x": 193.0,
+            "y": 428.0
+          },
+          {
+            "elapsedMs": 2131,
+            "type": "PointerAddedEvent",
+            "kind": "touch",
+            "x": 294.3333333333333,
+            "y": 386.6666666666667
+          },
+          {
+            "elapsedMs": 2134,
+            "type": "PointerDownEvent",
+            "kind": "touch",
+            "x": 294.3333333333333,
+            "y": 386.6666666666667
+          },
+          {
+            "elapsedMs": 2198,
+            "type": "PointerUpEvent",
+            "kind": "touch",
+            "x": 294.3333333333333,
+            "y": 386.6666666666667
+          },
+          {
+            "elapsedMs": 2210,
+            "type": "PointerRemovedEvent",
+            "kind": "touch",
+            "x": 294.3333333333333,
+            "y": 386.6666666666667
+          },
+          {
+            "elapsedMs": 2581,
+            "type": "PointerAddedEvent",
+            "kind": "touch",
+            "x": 201.0,
+            "y": 477.6666666666667
+          },
+          {
+            "elapsedMs": 2582,
+            "type": "PointerDownEvent",
+            "kind": "touch",
+            "x": 201.0,
+            "y": 477.6666666666667
+          },
+          {
+            "elapsedMs": 2649,
+            "type": "PointerUpEvent",
+            "kind": "touch",
+            "x": 201.0,
+            "y": 477.6666666666667
+          },
+          {
+            "elapsedMs": 2654,
+            "type": "PointerRemovedEvent",
+            "kind": "touch",
+            "x": 201.0,
+            "y": 477.6666666666667
+          },
+          {
+            "elapsedMs": 4365,
+            "type": "PointerAddedEvent",
+            "kind": "touch",
+            "x": 234.0,
+            "y": 419.0
+          },
+          {
+            "elapsedMs": 4367,
+            "type": "PointerDownEvent",
+            "kind": "touch",
+            "x": 234.0,
+            "y": 419.0
+          },
+          {
+            "elapsedMs": 4434,
+            "type": "PointerUpEvent",
+            "kind": "touch",
+            "x": 234.0,
+            "y": 419.0
+          },
+          {
+            "elapsedMs": 4434,
+            "type": "PointerRemovedEvent",
+            "kind": "touch",
+            "x": 234.0,
+            "y": 419.0
+          }
+        ],
+        "selectionPointerEvents": [
+          {
+            "elapsedMs": 329,
+            "type": "PointerAddedEvent",
+            "kind": "touch",
+            "x": 193.0,
+            "y": 434.0
+          },
+          {
+            "elapsedMs": 330,
+            "type": "PointerDownEvent",
+            "kind": "touch",
+            "x": 193.0,
+            "y": 434.0
+          },
+          {
+            "elapsedMs": 1229,
+            "type": "PointerUpEvent",
+            "kind": "touch",
+            "x": 193.0,
+            "y": 434.0
+          },
+          {
+            "elapsedMs": 1229,
+            "type": "PointerRemovedEvent",
+            "kind": "touch",
+            "x": 193.0,
+            "y": 434.0
+          },
+          {
+            "elapsedMs": 2329,
+            "type": "PointerAddedEvent",
+            "kind": "touch",
+            "x": 294.3333333333333,
+            "y": 393.0
+          },
+          {
+            "elapsedMs": 2329,
+            "type": "PointerDownEvent",
+            "kind": "touch",
+            "x": 294.3333333333333,
+            "y": 393.0
+          },
+          {
+            "elapsedMs": 2395,
+            "type": "PointerUpEvent",
+            "kind": "touch",
+            "x": 294.3333333333333,
+            "y": 393.0
+          },
+          {
+            "elapsedMs": 2401,
+            "type": "PointerRemovedEvent",
+            "kind": "touch",
+            "x": 294.3333333333333,
+            "y": 393.0
+          },
+          {
+            "elapsedMs": 2795,
+            "type": "PointerAddedEvent",
+            "kind": "touch",
+            "x": 201.0,
+            "y": 477.6666666666667
+          },
+          {
+            "elapsedMs": 2796,
+            "type": "PointerDownEvent",
+            "kind": "touch",
+            "x": 201.0,
+            "y": 477.6666666666667
+          },
+          {
+            "elapsedMs": 2862,
+            "type": "PointerUpEvent",
+            "kind": "touch",
+            "x": 201.0,
+            "y": 477.6666666666667
+          },
+          {
+            "elapsedMs": 2863,
+            "type": "PointerRemovedEvent",
+            "kind": "touch",
+            "x": 201.0,
+            "y": 477.6666666666667
+          },
+          {
+            "elapsedMs": 4613,
+            "type": "PointerAddedEvent",
+            "kind": "touch",
+            "x": 200.0,
+            "y": 258.0
+          },
+          {
+            "elapsedMs": 4614,
+            "type": "PointerDownEvent",
+            "kind": "touch",
+            "x": 200.0,
+            "y": 258.0
+          },
+          {
+            "elapsedMs": 4680,
+            "type": "PointerUpEvent",
+            "kind": "touch",
+            "x": 200.0,
+            "y": 258.0
+          },
+          {
+            "elapsedMs": 4680,
+            "type": "PointerRemovedEvent",
+            "kind": "touch",
+            "x": 200.0,
+            "y": 258.0
+          },
+          {
+            "elapsedMs": 5446,
+            "type": "PointerAddedEvent",
+            "kind": "touch",
+            "x": 306.0,
+            "y": 419.0
+          },
+          {
+            "elapsedMs": 5447,
+            "type": "PointerDownEvent",
+            "kind": "touch",
+            "x": 306.0,
+            "y": 419.0
+          },
+          {
+            "elapsedMs": 5530,
+            "type": "PointerUpEvent",
+            "kind": "touch",
+            "x": 306.0,
+            "y": 419.0
+          },
+          {
+            "elapsedMs": 5530,
+            "type": "PointerRemovedEvent",
+            "kind": "touch",
+            "x": 306.0,
+            "y": 419.0
+          }
+        ],
+        "selectionSamples": [
+          {
+            "elapsedMs": 1,
+            "selections": []
+          },
+          {
+            "elapsedMs": 858,
+            "selections": [
+              {
+                "characters": 4,
+                "text": "time",
+                "start": 2344,
+                "end": 2348
+              },
+              {
+                "characters": 4,
+                "text": "time",
+                "start": 2344,
+                "end": 2348
+              },
+              {
+                "characters": 4,
+                "text": "time",
+                "start": 396,
+                "end": 400
+              }
+            ]
+          },
+          {
+            "elapsedMs": 2402,
+            "selections": []
+          }
+        ],
+        "noteSelectionSamples-note-cancel-1": [
+          {
+            "elapsedMs": 2,
+            "selections": []
+          },
+          {
+            "elapsedMs": 853,
+            "selections": [
+              {
+                "characters": 4,
+                "text": "time",
+                "start": 2344,
+                "end": 2348
+              },
+              {
+                "characters": 4,
+                "text": "time",
+                "start": 2344,
+                "end": 2348
+              },
+              {
+                "characters": 4,
+                "text": "time",
+                "start": 396,
+                "end": 400
+              }
+            ]
+          },
+          {
+            "elapsedMs": 2450,
+            "selections": []
+          }
+        ],
+        "notePointerEvents-note-cancel-1": [
+          {
+            "elapsedMs": 343,
+            "type": "PointerAddedEvent",
+            "kind": "touch",
+            "x": 193.0,
+            "y": 434.0
+          },
+          {
+            "elapsedMs": 345,
+            "type": "PointerDownEvent",
+            "kind": "touch",
+            "x": 193.0,
+            "y": 434.0
+          },
+          {
+            "elapsedMs": 1243,
+            "type": "PointerUpEvent",
+            "kind": "touch",
+            "x": 193.0,
+            "y": 434.0
+          },
+          {
+            "elapsedMs": 1243,
+            "type": "PointerRemovedEvent",
+            "kind": "touch",
+            "x": 193.0,
+            "y": 434.0
+          },
+          {
+            "elapsedMs": 2377,
+            "type": "PointerAddedEvent",
+            "kind": "touch",
+            "x": 294.3333333333333,
+            "y": 393.0
+          },
+          {
+            "elapsedMs": 2378,
+            "type": "PointerDownEvent",
+            "kind": "touch",
+            "x": 294.3333333333333,
+            "y": 393.0
+          },
+          {
+            "elapsedMs": 2443,
+            "type": "PointerUpEvent",
+            "kind": "touch",
+            "x": 294.3333333333333,
+            "y": 393.0
+          },
+          {
+            "elapsedMs": 2450,
+            "type": "PointerRemovedEvent",
+            "kind": "touch",
+            "x": 294.3333333333333,
+            "y": 393.0
+          },
+          {
+            "elapsedMs": 2843,
+            "type": "PointerAddedEvent",
+            "kind": "touch",
+            "x": 201.0,
+            "y": 477.6666666666667
+          },
+          {
+            "elapsedMs": 2844,
+            "type": "PointerDownEvent",
+            "kind": "touch",
+            "x": 201.0,
+            "y": 477.6666666666667
+          },
+          {
+            "elapsedMs": 2910,
+            "type": "PointerUpEvent",
+            "kind": "touch",
+            "x": 201.0,
+            "y": 477.6666666666667
+          },
+          {
+            "elapsedMs": 2911,
+            "type": "PointerRemovedEvent",
+            "kind": "touch",
+            "x": 201.0,
+            "y": 477.6666666666667
+          },
+          {
+            "elapsedMs": 4627,
+            "type": "PointerAddedEvent",
+            "kind": "touch",
+            "x": 234.0,
+            "y": 419.0
+          },
+          {
+            "elapsedMs": 4628,
+            "type": "PointerDownEvent",
+            "kind": "touch",
+            "x": 234.0,
+            "y": 419.0
+          },
+          {
+            "elapsedMs": 4694,
+            "type": "PointerUpEvent",
+            "kind": "touch",
+            "x": 234.0,
+            "y": 419.0
+          },
+          {
+            "elapsedMs": 4694,
+            "type": "PointerRemovedEvent",
+            "kind": "touch",
+            "x": 234.0,
+            "y": 419.0
+          }
+        ],
+        "noteSelectionSamples-note-cancel-2": [
+          {
+            "elapsedMs": 1,
+            "selections": []
+          },
+          {
+            "elapsedMs": 866,
+            "selections": [
+              {
+                "characters": 4,
+                "text": "time",
+                "start": 2344,
+                "end": 2348
+              },
+              {
+                "characters": 4,
+                "text": "time",
+                "start": 2344,
+                "end": 2348
+              },
+              {
+                "characters": 4,
+                "text": "time",
+                "start": 396,
+                "end": 400
+              }
+            ]
+          },
+          {
+            "elapsedMs": 2452,
+            "selections": []
+          }
+        ],
+        "notePointerEvents-note-cancel-2": [
+          {
+            "elapsedMs": 345,
+            "type": "PointerAddedEvent",
+            "kind": "touch",
+            "x": 193.0,
+            "y": 434.0
+          },
+          {
+            "elapsedMs": 346,
+            "type": "PointerDownEvent",
+            "kind": "touch",
+            "x": 193.0,
+            "y": 434.0
+          },
+          {
+            "elapsedMs": 1245,
+            "type": "PointerUpEvent",
+            "kind": "touch",
+            "x": 193.0,
+            "y": 434.0
+          },
+          {
+            "elapsedMs": 1245,
+            "type": "PointerRemovedEvent",
+            "kind": "touch",
+            "x": 193.0,
+            "y": 434.0
+          },
+          {
+            "elapsedMs": 2379,
+            "type": "PointerAddedEvent",
+            "kind": "touch",
+            "x": 294.3333333333333,
+            "y": 393.0
+          },
+          {
+            "elapsedMs": 2380,
+            "type": "PointerDownEvent",
+            "kind": "touch",
+            "x": 294.3333333333333,
+            "y": 393.0
+          },
+          {
+            "elapsedMs": 2445,
+            "type": "PointerUpEvent",
+            "kind": "touch",
+            "x": 294.3333333333333,
+            "y": 393.0
+          },
+          {
+            "elapsedMs": 2452,
+            "type": "PointerRemovedEvent",
+            "kind": "touch",
+            "x": 294.3333333333333,
+            "y": 393.0
+          },
+          {
+            "elapsedMs": 2845,
+            "type": "PointerAddedEvent",
+            "kind": "touch",
+            "x": 201.0,
+            "y": 477.6666666666667
+          },
+          {
+            "elapsedMs": 2846,
+            "type": "PointerDownEvent",
+            "kind": "touch",
+            "x": 201.0,
+            "y": 477.6666666666667
+          },
+          {
+            "elapsedMs": 2912,
+            "type": "PointerUpEvent",
+            "kind": "touch",
+            "x": 201.0,
+            "y": 477.6666666666667
+          },
+          {
+            "elapsedMs": 2913,
+            "type": "PointerRemovedEvent",
+            "kind": "touch",
+            "x": 201.0,
+            "y": 477.6666666666667
+          },
+          {
+            "elapsedMs": 4613,
+            "type": "PointerAddedEvent",
+            "kind": "touch",
+            "x": 234.0,
+            "y": 419.0
+          },
+          {
+            "elapsedMs": 4613,
+            "type": "PointerDownEvent",
+            "kind": "touch",
+            "x": 234.0,
+            "y": 419.0
+          },
+          {
+            "elapsedMs": 4680,
+            "type": "PointerUpEvent",
+            "kind": "touch",
+            "x": 234.0,
+            "y": 419.0
+          },
+          {
+            "elapsedMs": 4680,
+            "type": "PointerRemovedEvent",
+            "kind": "touch",
+            "x": 234.0,
+            "y": 419.0
+          }
+        ],
+        "nativeNoteCancellation": true,
+        "noteSelectionSamples-note-save": [
+          {
+            "elapsedMs": 1,
+            "selections": []
+          },
+          {
+            "elapsedMs": 858,
+            "selections": [
+              {
+                "characters": 4,
+                "text": "time",
+                "start": 2344,
+                "end": 2348
+              },
+              {
+                "characters": 4,
+                "text": "time",
+                "start": 2344,
+                "end": 2348
+              },
+              {
+                "characters": 4,
+                "text": "time",
+                "start": 396,
+                "end": 400
+              }
+            ]
+          },
+          {
+            "elapsedMs": 2402,
+            "selections": []
+          }
+        ],
+        "notePointerEvents-note-save": [
+          {
+            "elapsedMs": 329,
+            "type": "PointerAddedEvent",
+            "kind": "touch",
+            "x": 193.0,
+            "y": 434.0
+          },
+          {
+            "elapsedMs": 330,
+            "type": "PointerDownEvent",
+            "kind": "touch",
+            "x": 193.0,
+            "y": 434.0
+          },
+          {
+            "elapsedMs": 1229,
+            "type": "PointerUpEvent",
+            "kind": "touch",
+            "x": 193.0,
+            "y": 434.0
+          },
+          {
+            "elapsedMs": 1229,
+            "type": "PointerRemovedEvent",
+            "kind": "touch",
+            "x": 193.0,
+            "y": 434.0
+          },
+          {
+            "elapsedMs": 2329,
+            "type": "PointerAddedEvent",
+            "kind": "touch",
+            "x": 294.3333333333333,
+            "y": 393.0
+          },
+          {
+            "elapsedMs": 2329,
+            "type": "PointerDownEvent",
+            "kind": "touch",
+            "x": 294.3333333333333,
+            "y": 393.0
+          },
+          {
+            "elapsedMs": 2395,
+            "type": "PointerUpEvent",
+            "kind": "touch",
+            "x": 294.3333333333333,
+            "y": 393.0
+          },
+          {
+            "elapsedMs": 2401,
+            "type": "PointerRemovedEvent",
+            "kind": "touch",
+            "x": 294.3333333333333,
+            "y": 393.0
+          },
+          {
+            "elapsedMs": 2795,
+            "type": "PointerAddedEvent",
+            "kind": "touch",
+            "x": 201.0,
+            "y": 477.6666666666667
+          },
+          {
+            "elapsedMs": 2796,
+            "type": "PointerDownEvent",
+            "kind": "touch",
+            "x": 201.0,
+            "y": 477.6666666666667
+          },
+          {
+            "elapsedMs": 2862,
+            "type": "PointerUpEvent",
+            "kind": "touch",
+            "x": 201.0,
+            "y": 477.6666666666667
+          },
+          {
+            "elapsedMs": 2863,
+            "type": "PointerRemovedEvent",
+            "kind": "touch",
+            "x": 201.0,
+            "y": 477.6666666666667
+          },
+          {
+            "elapsedMs": 4613,
+            "type": "PointerAddedEvent",
+            "kind": "touch",
+            "x": 200.0,
+            "y": 258.0
+          },
+          {
+            "elapsedMs": 4614,
+            "type": "PointerDownEvent",
+            "kind": "touch",
+            "x": 200.0,
+            "y": 258.0
+          },
+          {
+            "elapsedMs": 4680,
+            "type": "PointerUpEvent",
+            "kind": "touch",
+            "x": 200.0,
+            "y": 258.0
+          },
+          {
+            "elapsedMs": 4680,
+            "type": "PointerRemovedEvent",
+            "kind": "touch",
+            "x": 200.0,
+            "y": 258.0
+          },
+          {
+            "elapsedMs": 5446,
+            "type": "PointerAddedEvent",
+            "kind": "touch",
+            "x": 306.0,
+            "y": 419.0
+          },
+          {
+            "elapsedMs": 5447,
+            "type": "PointerDownEvent",
+            "kind": "touch",
+            "x": 306.0,
+            "y": 419.0
+          },
+          {
+            "elapsedMs": 5530,
+            "type": "PointerUpEvent",
+            "kind": "touch",
+            "x": 306.0,
+            "y": 419.0
+          },
+          {
+            "elapsedMs": 5530,
+            "type": "PointerRemovedEvent",
+            "kind": "touch",
+            "x": 306.0,
+            "y": 419.0
+          }
+        ],
+        "preHighlightProgress": {
+          "index": 59,
+          "offset": 1492,
+          "paragraph": 4,
+          "character": 45,
+          "chapter": "epub:chapter_054.xhtml#",
+          "version": 1,
+          "key": "epub:chapter_054.xhtml#",
+          "revision": "36915-fff0784-6e2e3dd4",
+          "start": 1532,
+          "end": 1532
+        },
+        "nativeHighlight": {
+          "id": "6c10445b-278c-4d8e-98a6-03d575ff3a6f",
+          "locator": {
+            "index": 59,
+            "offset": 0,
+            "paragraph": null,
+            "character": null,
+            "chapter": "epub:chapter_054.xhtml#",
+            "version": 1,
+            "key": "epub:chapter_054.xhtml#",
+            "revision": "36915-fff0784-6e2e3dd4",
+            "start": 1936,
+            "end": 1940
+          },
+          "quoteSha256": "336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e",
+          "color": "blue",
+          "note": "Native EPUB note 20261123",
+          "createdAt": "2026-11-23T17:22:36.000",
+          "updatedAt": "2026-11-23T17:22:39.000"
+        },
+        "renderedRss": 877215744,
+        "processPeakRss": 988545024,
+        "sourceDigest": "81bc079841a38e91a02a7776d04786a2fc311cfd300064e9fc533ce7c54cf7b4",
+        "frameworkErrors": [],
+        "conversionWarnings": [],
+        "passed": true
+      },
+      "reopen": {
+        "firstAcceptanceRun": false,
+        "sample": "moby",
+        "nativeTouch": true,
+        "nativeAnnotation": true,
+        "nativeNote": true,
+        "nativeNoteEdit": false,
+        "nativeSelection": false,
+        "nativeHandle": false,
+        "noteCancelCycles": 3,
+        "noteReproOffset": 1492,
+        "releaseBenchmark": false,
+        "benchmarkRun": "",
+        "platform": "ios",
+        "debugBuild": true,
+        "buildMode": "debug",
+        "pid": 39778,
+        "baselineRss": 810401792,
+        "baselinePeakRss": 829767680,
+        "hadPublishedArtifactAtEntry": true,
+        "prepareMs": 704,
+        "preparedRss": 988528640,
+        "preparedPeakRss": 1035124736,
+        "chapters": 144,
+        "canonicalCharacters": 998537,
+        "largestChapter": 59,
+        "largestChapterCharacters": 36915,
+        "formalOpenMs": 1391,
+        "nativeFontProbes": [
+          {
+            "family": "FbooksEpub_2111024911cc32352a8394bc6923cb4ff6c048a771aa8e9c33231974397503ca",
+            "facesSha256": [
+              "3c9cd5358b485003d095a88385c467c9c50594d9c35625f07f9a5070b1c4fe74",
+              "4a9dd7487249ac6435796e21c7cf1f9c43c4971bd362077e76bcf85588c3fb9c",
+              "afb8f1a9bef8a50721e6925d80ac8929b67b1fa9a8a07550c64c6fbf815de601",
+              "ce3972c87801f5b159661d1eb298f43fdc918b943ef8a971aaeb87deae755c89"
+            ],
+            "width": 212.23802185058594,
+            "fallbackWidth": 250.62890625
+          }
+        ],
+        "persistedTouchLocatorAtEntry": {
+          "index": 59,
+          "offset": 1485,
+          "paragraph": 4,
+          "character": 45,
+          "chapter": "epub:chapter_054.xhtml#",
+          "version": 1,
+          "key": "epub:chapter_054.xhtml#",
+          "revision": "36915-fff0784-6e2e3dd4",
+          "start": 1532,
+          "end": 1532
+        },
+        "sameIsolateLeaseAndRecovery": true,
+        "readerReadyMs": 1673,
+        "rendererInitialLocator": {
+          "index": 59,
+          "offset": 1485,
+          "paragraph": 4,
+          "character": 45,
+          "chapter": "epub:chapter_054.xhtml#",
+          "version": 1,
+          "key": "epub:chapter_054.xhtml#",
+          "revision": "36915-fff0784-6e2e3dd4",
+          "start": 1532,
+          "end": 1532
+        },
+        "restoredScrollPixels": 1485.3999996185303,
+        "nativeTouchProgressRestored": true,
+        "nativeHighlight": {
+          "id": "6c10445b-278c-4d8e-98a6-03d575ff3a6f",
+          "locator": {
+            "index": 59,
+            "offset": 0,
+            "paragraph": null,
+            "character": null,
+            "chapter": "epub:chapter_054.xhtml#",
+            "version": 1,
+            "key": "epub:chapter_054.xhtml#",
+            "revision": "36915-fff0784-6e2e3dd4",
+            "start": 1936,
+            "end": 1940
+          },
+          "quoteSha256": "336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e",
+          "color": "blue",
+          "note": "Native EPUB note 20261123",
+          "createdAt": "2026-11-23T17:22:36.000",
+          "updatedAt": "2026-11-23T17:22:39.000"
+        },
+        "renderedRss": 996573184,
+        "processPeakRss": 1077903360,
+        "sourceDigest": "81bc079841a38e91a02a7776d04786a2fc311cfd300064e9fc533ce7c54cf7b4",
+        "frameworkErrors": [],
+        "conversionWarnings": [],
+        "passed": true
+      },
+      "hostActions": [
+        {
+          "pid": 38496,
+          "transport": "wda-native-touch",
+          "count": 3,
+          "x": 201,
+          "fromY": 643,
+          "toY": 290,
+          "request": {
+            "pid": 38496,
+            "x": 201.0,
+            "fromY": 642.8000000000001,
+            "toY": 289.79999999999995,
+            "devicePixelRatio": 3.0
+          }
+        },
+        {
+          "pid": 38496,
+          "transport": "wda-native-long-press-and-visible-menu",
+          "x": 193,
+          "y": 428,
+          "menu": "Add note",
+          "phase": "note-cancel-0",
+          "typedText": "Cancelled EPUB note",
+          "prefilledTextVerified": false,
+          "requestedColor": null,
+          "request": {
+            "pid": 38496,
+            "x": 193.37939453125,
+            "y": 427.7000045776367,
+            "devicePixelRatio": 3.0,
+            "phase": "note-cancel-0",
+            "noteText": "Cancelled EPUB note"
+          }
+        },
+        {
+          "pid": 38496,
+          "transport": "wda-native-long-press-and-visible-menu",
+          "x": 193,
+          "y": 434,
+          "menu": "Add note",
+          "phase": "note-cancel-1",
+          "typedText": "Cancelled EPUB note",
+          "prefilledTextVerified": false,
+          "requestedColor": null,
+          "request": {
+            "pid": 38496,
+            "x": 193.37939453125,
+            "y": 434.30000495910645,
+            "devicePixelRatio": 3.0,
+            "phase": "note-cancel-1",
+            "noteText": "Cancelled EPUB note"
+          }
+        },
+        {
+          "pid": 38496,
+          "transport": "wda-native-long-press-and-visible-menu",
+          "x": 193,
+          "y": 434,
+          "menu": "Add note",
+          "phase": "note-cancel-2",
+          "typedText": "Cancelled EPUB note",
+          "prefilledTextVerified": false,
+          "requestedColor": null,
+          "request": {
+            "pid": 38496,
+            "x": 193.37939453125,
+            "y": 434.30000495910645,
+            "devicePixelRatio": 3.0,
+            "phase": "note-cancel-2",
+            "noteText": "Cancelled EPUB note"
+          }
+        },
+        {
+          "pid": 38496,
+          "transport": "wda-native-long-press-and-visible-menu",
+          "x": 193,
+          "y": 434,
+          "menu": "Add note",
+          "phase": "note-save",
+          "typedText": "Native EPUB note 20261123",
+          "prefilledTextVerified": false,
+          "requestedColor": "blue",
+          "request": {
+            "pid": 38496,
+            "x": 193.37939453125,
+            "y": 434.30000495910645,
+            "devicePixelRatio": 3.0,
+            "phase": "note-save",
+            "noteText": "Native EPUB note 20261123"
+          }
+        }
+      ]
+    },
+    "android": {
+      "environment": "Android 16 API 36 simulator / Profile",
+      "first": {
+        "firstAcceptanceRun": true,
+        "sample": "moby",
+        "nativeTouch": true,
+        "nativeAnnotation": true,
+        "nativeNote": true,
+        "nativeNoteEdit": false,
+        "nativeSelection": false,
+        "nativeHandle": false,
+        "noteCancelCycles": 3,
+        "noteReproOffset": 1492,
+        "releaseBenchmark": false,
+        "benchmarkRun": "",
+        "platform": "android",
+        "debugBuild": false,
+        "buildMode": "profile",
+        "pid": 13930,
+        "baselineRss": 241688576,
+        "baselinePeakRss": 247394304,
+        "hadPublishedArtifactAtEntry": false,
+        "prepareMs": 8110,
+        "preparedRss": 345554944,
+        "preparedPeakRss": 408592384,
+        "chapters": 144,
+        "canonicalCharacters": 998537,
+        "largestChapter": 59,
+        "largestChapterCharacters": 36915,
+        "formalOpenMs": 782,
+        "nativeFontProbes": [
+          {
+            "family": "FbooksEpub_2111024911cc32352a8394bc6923cb4ff6c048a771aa8e9c33231974397503ca",
+            "facesSha256": [
+              "3c9cd5358b485003d095a88385c467c9c50594d9c35625f07f9a5070b1c4fe74",
+              "4a9dd7487249ac6435796e21c7cf1f9c43c4971bd362077e76bcf85588c3fb9c",
+              "afb8f1a9bef8a50721e6925d80ac8929b67b1fa9a8a07550c64c6fbf815de601",
+              "ce3972c87801f5b159661d1eb298f43fdc918b943ef8a971aaeb87deae755c89"
+            ],
+            "width": 212.23655700683594,
+            "fallbackWidth": 234.52734375
+          }
+        ],
+        "sameIsolateLeaseAndRecovery": true,
+        "readerReadyMs": 1052,
+        "rendererInitialLocator": {
+          "index": 59,
+          "offset": 0,
+          "paragraph": null,
+          "character": null,
+          "chapter": "epub:chapter_054.xhtml#",
+          "version": 1,
+          "key": "epub:chapter_054.xhtml#",
+          "revision": "36915-fff0784-6e2e3dd4",
+          "start": 0,
+          "end": 5
+        },
+        "programmaticReproductionViewport": true,
+        "nativeProgressSamples": [
+          {
+            "elapsedMs": 0,
+            "pixels": 1492.0,
+            "locator": {
+              "index": 59,
+              "offset": 0,
+              "paragraph": null,
+              "character": null,
+              "chapter": "epub:chapter_054.xhtml#",
+              "version": 1,
+              "key": "epub:chapter_054.xhtml#",
+              "revision": "36915-fff0784-6e2e3dd4",
+              "start": 0,
+              "end": 5
+            }
+          },
+          {
+            "elapsedMs": 423,
+            "pixels": 1492.0,
+            "locator": {
+              "index": 59,
+              "offset": 1492,
+              "paragraph": 5,
+              "character": 0,
+              "chapter": "epub:chapter_054.xhtml#",
+              "version": 1,
+              "key": "epub:chapter_054.xhtml#",
+              "revision": "36915-fff0784-6e2e3dd4",
+              "start": 1610,
+              "end": 1610
+            }
+          }
+        ],
+        "savedTouchLocator": {
+          "index": 59,
+          "offset": 1485,
+          "paragraph": 5,
+          "character": 0,
+          "chapter": "epub:chapter_054.xhtml#",
+          "version": 1,
+          "key": "epub:chapter_054.xhtml#",
+          "revision": "36915-fff0784-6e2e3dd4",
+          "start": 1610,
+          "end": 1610
+        },
+        "nativeScrollDelta": 1326.599998474121,
+        "noteSelectionSamples-note-cancel-0": [
+          {
+            "elapsedMs": 1,
+            "selections": []
+          },
+          {
+            "elapsedMs": 626,
+            "selections": [
+              {
+                "characters": 8,
+                "text": "eastward",
+                "start": 2550,
+                "end": 2558
+              },
+              {
+                "characters": 8,
+                "text": "eastward",
+                "start": 2550,
+                "end": 2558
+              },
+              {
+                "characters": 8,
+                "text": "eastward",
+                "start": 201,
+                "end": 209
+              }
+            ]
+          },
+          {
+            "elapsedMs": 6218,
+            "selections": []
+          }
+        ],
+        "notePointerEvents-note-cancel-0": [
+          {
+            "elapsedMs": 113,
+            "type": "PointerAddedEvent",
+            "kind": "touch",
+            "x": 219.8095238095238,
+            "y": 451.8095238095238
+          },
+          {
+            "elapsedMs": 113,
+            "type": "PointerDownEvent",
+            "kind": "touch",
+            "x": 219.8095238095238,
+            "y": 451.8095238095238
+          },
+          {
+            "elapsedMs": 122,
+            "type": "PointerMoveEvent",
+            "kind": "touch",
+            "x": 219.8095238095238,
+            "y": 451.8095238095238
+          },
+          {
+            "elapsedMs": 173,
+            "type": "PointerMoveEvent",
+            "kind": "touch",
+            "x": 219.8095238095238,
+            "y": 451.8095238095238
+          },
+          {
+            "elapsedMs": 232,
+            "type": "PointerMoveEvent",
+            "kind": "touch",
+            "x": 219.8095238095238,
+            "y": 451.8095238095238
+          },
+          {
+            "elapsedMs": 291,
+            "type": "PointerMoveEvent",
+            "kind": "touch",
+            "x": 219.8095238095238,
+            "y": 451.8095238095238
+          },
+          {
+            "elapsedMs": 347,
+            "type": "PointerMoveEvent",
+            "kind": "touch",
+            "x": 219.8095238095238,
+            "y": 451.8095238095238
+          },
+          {
+            "elapsedMs": 398,
+            "type": "PointerMoveEvent",
+            "kind": "touch",
+            "x": 219.8095238095238,
+            "y": 451.8095238095238
+          },
+          {
+            "elapsedMs": 448,
+            "type": "PointerMoveEvent",
+            "kind": "touch",
+            "x": 219.8095238095238,
+            "y": 451.8095238095238
+          },
+          {
+            "elapsedMs": 505,
+            "type": "PointerMoveEvent",
+            "kind": "touch",
+            "x": 219.8095238095238,
+            "y": 451.8095238095238
+          },
+          {
+            "elapsedMs": 556,
+            "type": "PointerMoveEvent",
+            "kind": "touch",
+            "x": 219.8095238095238,
+            "y": 451.8095238095238
+          },
+          {
+            "elapsedMs": 606,
+            "type": "PointerMoveEvent",
+            "kind": "touch",
+            "x": 219.8095238095238,
+            "y": 451.8095238095238
+          },
+          {
+            "elapsedMs": 664,
+            "type": "PointerMoveEvent",
+            "kind": "touch",
+            "x": 219.8095238095238,
+            "y": 451.8095238095238
+          },
+          {
+            "elapsedMs": 715,
+            "type": "PointerMoveEvent",
+            "kind": "touch",
+            "x": 219.8095238095238,
+            "y": 451.8095238095238
+          },
+          {
+            "elapsedMs": 765,
+            "type": "PointerMoveEvent",
+            "kind": "touch",
+            "x": 219.8095238095238,
+            "y": 451.8095238095238
+          },
+          {
+            "elapsedMs": 822,
+            "type": "PointerMoveEvent",
+            "kind": "touch",
+            "x": 219.8095238095238,
+            "y": 451.8095238095238
+          },
+          {
+            "elapsedMs": 881,
+            "type": "PointerMoveEvent",
+            "kind": "touch",
+            "x": 219.8095238095238,
+            "y": 451.8095238095238
+          },
+          {
+            "elapsedMs": 932,
+            "type": "PointerMoveEvent",
+            "kind": "touch",
+            "x": 219.8095238095238,
+            "y": 451.8095238095238
+          },
+          {
+            "elapsedMs": 988,
+            "type": "PointerMoveEvent",
+            "kind": "touch",
+            "x": 219.8095238095238,
+            "y": 451.8095238095238
+          },
+          {
+            "elapsedMs": 1014,
+            "type": "PointerUpEvent",
+            "kind": "touch",
+            "x": 219.8095238095238,
+            "y": 451.8095238095238
+          },
+          {
+            "elapsedMs": 1014,
+            "type": "PointerRemovedEvent",
+            "kind": "touch",
+            "x": 219.8095238095238,
+            "y": 451.8095238095238
+          },
+          {
+            "elapsedMs": 3179,
+            "type": "PointerAddedEvent",
+            "kind": "touch",
+            "x": 354.2857142857143,
+            "y": 416.76190476190476
+          },
+          {
+            "elapsedMs": 3179,
+            "type": "PointerDownEvent",
+            "kind": "touch",
+            "x": 354.2857142857143,
+            "y": 416.76190476190476
+          },
+          {
+            "elapsedMs": 3179,
+            "type": "PointerUpEvent",
+            "kind": "touch",
+            "x": 354.2857142857143,
+            "y": 416.76190476190476
+          },
+          {
+            "elapsedMs": 3180,
+            "type": "PointerRemovedEvent",
+            "kind": "touch",
+            "x": 354.2857142857143,
+            "y": 416.76190476190476
+          },
+          {
+            "elapsedMs": 6202,
+            "type": "PointerAddedEvent",
+            "kind": "touch",
+            "x": 338.2857142857143,
+            "y": 366.85714285714283
+          },
+          {
+            "elapsedMs": 6202,
+            "type": "PointerDownEvent",
+            "kind": "touch",
+            "x": 338.2857142857143,
+            "y": 366.85714285714283
+          },
+          {
+            "elapsedMs": 6208,
+            "type": "PointerUpEvent",
+            "kind": "touch",
+            "x": 338.2857142857143,
+            "y": 366.85714285714283
+          },
+          {
+            "elapsedMs": 6208,
+            "type": "PointerRemovedEvent",
+            "kind": "touch",
+            "x": 338.2857142857143,
+            "y": 366.85714285714283
+          },
+          {
+            "elapsedMs": 8201,
+            "type": "PointerAddedEvent",
+            "kind": "touch",
+            "x": 205.71428571428572,
+            "y": 483.42857142857144
+          },
+          {
+            "elapsedMs": 8201,
+            "type": "PointerDownEvent",
+            "kind": "touch",
+            "x": 205.71428571428572,
+            "y": 483.42857142857144
+          },
+          {
+            "elapsedMs": 8202,
+            "type": "PointerUpEvent",
+            "kind": "touch",
+            "x": 205.71428571428572,
+            "y": 483.42857142857144
+          },
+          {
+            "elapsedMs": 8202,
+            "type": "PointerRemovedEvent",
+            "kind": "touch",
+            "x": 205.71428571428572,
+            "y": 483.42857142857144
+          },
+          {
+            "elapsedMs": 10787,
+            "type": "PointerAddedEvent",
+            "kind": "touch",
+            "x": 241.52380952380952,
+            "y": 419.8095238095238
+          },
+          {
+            "elapsedMs": 10787,
+            "type": "PointerDownEvent",
+            "kind": "touch",
+            "x": 241.52380952380952,
+            "y": 419.8095238095238
+          },
+          {
+            "elapsedMs": 10788,
+            "type": "PointerUpEvent",
+            "kind": "touch",
+            "x": 241.52380952380952,
+            "y": 419.8095238095238
+          },
+          {
+            "elapsedMs": 10788,
+            "type": "PointerRemovedEvent",
+            "kind": "touch",
+            "x": 241.52380952380952,
+            "y": 419.8095238095238
+          }
+        ],
+        "selectionPointerEvents": [
+          {
+            "elapsedMs": 81,
+            "type": "PointerAddedEvent",
+            "kind": "touch",
+            "x": 216.76190476190476,
+            "y": 427.42857142857144
+          },
+          {
+            "elapsedMs": 81,
+            "type": "PointerDownEvent",
+            "kind": "touch",
+            "x": 216.76190476190476,
+            "y": 427.42857142857144
+          },
+          {
+            "elapsedMs": 89,
+            "type": "PointerMoveEvent",
+            "kind": "touch",
+            "x": 216.76190476190476,
+            "y": 427.42857142857144
+          },
+          {
+            "elapsedMs": 139,
+            "type": "PointerMoveEvent",
+            "kind": "touch",
+            "x": 216.76190476190476,
+            "y": 427.42857142857144
+          },
+          {
+            "elapsedMs": 191,
+            "type": "PointerMoveEvent",
+            "kind": "touch",
+            "x": 216.76190476190476,
+            "y": 427.42857142857144
+          },
+          {
+            "elapsedMs": 247,
+            "type": "PointerMoveEvent",
+            "kind": "touch",
+            "x": 216.76190476190476,
+            "y": 427.42857142857144
+          },
+          {
+            "elapsedMs": 297,
+            "type": "PointerMoveEvent",
+            "kind": "touch",
+            "x": 216.76190476190476,
+            "y": 427.42857142857144
+          },
+          {
+            "elapsedMs": 347,
+            "type": "PointerMoveEvent",
+            "kind": "touch",
+            "x": 216.76190476190476,
+            "y": 427.42857142857144
+          },
+          {
+            "elapsedMs": 397,
+            "type": "PointerMoveEvent",
+            "kind": "touch",
+            "x": 216.76190476190476,
+            "y": 427.42857142857144
+          },
+          {
+            "elapsedMs": 447,
+            "type": "PointerMoveEvent",
+            "kind": "touch",
+            "x": 216.76190476190476,
+            "y": 427.42857142857144
+          },
+          {
+            "elapsedMs": 497,
+            "type": "PointerMoveEvent",
+            "kind": "touch",
+            "x": 216.76190476190476,
+            "y": 427.42857142857144
+          },
+          {
+            "elapsedMs": 547,
+            "type": "PointerMoveEvent",
+            "kind": "touch",
+            "x": 216.76190476190476,
+            "y": 427.42857142857144
+          },
+          {
+            "elapsedMs": 598,
+            "type": "PointerMoveEvent",
+            "kind": "touch",
+            "x": 216.76190476190476,
+            "y": 427.42857142857144
+          },
+          {
+            "elapsedMs": 656,
+            "type": "PointerMoveEvent",
+            "kind": "touch",
+            "x": 216.76190476190476,
+            "y": 427.42857142857144
+          },
+          {
+            "elapsedMs": 708,
+            "type": "PointerMoveEvent",
+            "kind": "touch",
+            "x": 216.76190476190476,
+            "y": 427.42857142857144
+          },
+          {
+            "elapsedMs": 764,
+            "type": "PointerMoveEvent",
+            "kind": "touch",
+            "x": 216.76190476190476,
+            "y": 427.42857142857144
+          },
+          {
+            "elapsedMs": 814,
+            "type": "PointerMoveEvent",
+            "kind": "touch",
+            "x": 216.76190476190476,
+            "y": 427.42857142857144
+          },
+          {
+            "elapsedMs": 864,
+            "type": "PointerMoveEvent",
+            "kind": "touch",
+            "x": 216.76190476190476,
+            "y": 427.42857142857144
+          },
+          {
+            "elapsedMs": 914,
+            "type": "PointerMoveEvent",
+            "kind": "touch",
+            "x": 216.76190476190476,
+            "y": 427.42857142857144
+          },
+          {
+            "elapsedMs": 965,
+            "type": "PointerMoveEvent",
+            "kind": "touch",
+            "x": 216.76190476190476,
+            "y": 427.42857142857144
+          },
+          {
+            "elapsedMs": 981,
+            "type": "PointerUpEvent",
+            "kind": "touch",
+            "x": 216.76190476190476,
+            "y": 427.42857142857144
+          },
+          {
+            "elapsedMs": 981,
+            "type": "PointerRemovedEvent",
+            "kind": "touch",
+            "x": 216.76190476190476,
+            "y": 427.42857142857144
+          },
+          {
+            "elapsedMs": 3427,
+            "type": "PointerAddedEvent",
+            "kind": "touch",
+            "x": 351.23809523809524,
+            "y": 392.3809523809524
+          },
+          {
+            "elapsedMs": 3427,
+            "type": "PointerDownEvent",
+            "kind": "touch",
+            "x": 351.23809523809524,
+            "y": 392.3809523809524
+          },
+          {
+            "elapsedMs": 3428,
+            "type": "PointerUpEvent",
+            "kind": "touch",
+            "x": 351.23809523809524,
+            "y": 392.3809523809524
+          },
+          {
+            "elapsedMs": 3428,
+            "type": "PointerRemovedEvent",
+            "kind": "touch",
+            "x": 351.23809523809524,
+            "y": 392.3809523809524
+          },
+          {
+            "elapsedMs": 6419,
+            "type": "PointerAddedEvent",
+            "kind": "touch",
+            "x": 335.23809523809524,
+            "y": 342.4761904761905
+          },
+          {
+            "elapsedMs": 6419,
+            "type": "PointerDownEvent",
+            "kind": "touch",
+            "x": 335.23809523809524,
+            "y": 342.4761904761905
+          },
+          {
+            "elapsedMs": 6424,
+            "type": "PointerUpEvent",
+            "kind": "touch",
+            "x": 335.23809523809524,
+            "y": 342.4761904761905
+          },
+          {
+            "elapsedMs": 6424,
+            "type": "PointerRemovedEvent",
+            "kind": "touch",
+            "x": 335.23809523809524,
+            "y": 342.4761904761905
+          },
+          {
+            "elapsedMs": 8391,
+            "type": "PointerAddedEvent",
+            "kind": "touch",
+            "x": 205.71428571428572,
+            "y": 483.42857142857144
+          },
+          {
+            "elapsedMs": 8391,
+            "type": "PointerDownEvent",
+            "kind": "touch",
+            "x": 205.71428571428572,
+            "y": 483.42857142857144
+          },
+          {
+            "elapsedMs": 8392,
+            "type": "PointerUpEvent",
+            "kind": "touch",
+            "x": 205.71428571428572,
+            "y": 483.42857142857144
+          },
+          {
+            "elapsedMs": 8392,
+            "type": "PointerRemovedEvent",
+            "kind": "touch",
+            "x": 205.71428571428572,
+            "y": 483.42857142857144
+          },
+          {
+            "elapsedMs": 10991,
+            "type": "PointerAddedEvent",
+            "kind": "touch",
+            "x": 200.0,
+            "y": 259.04761904761904
+          },
+          {
+            "elapsedMs": 10991,
+            "type": "PointerDownEvent",
+            "kind": "touch",
+            "x": 200.0,
+            "y": 259.04761904761904
+          },
+          {
+            "elapsedMs": 10991,
+            "type": "PointerUpEvent",
+            "kind": "touch",
+            "x": 200.0,
+            "y": 259.04761904761904
+          },
+          {
+            "elapsedMs": 10991,
+            "type": "PointerRemovedEvent",
+            "kind": "touch",
+            "x": 200.0,
+            "y": 259.04761904761904
+          },
+          {
+            "elapsedMs": 13021,
+            "type": "PointerAddedEvent",
+            "kind": "touch",
+            "x": 315.42857142857144,
+            "y": 419.8095238095238
+          },
+          {
+            "elapsedMs": 13022,
+            "type": "PointerDownEvent",
+            "kind": "touch",
+            "x": 315.42857142857144,
+            "y": 419.8095238095238
+          },
+          {
+            "elapsedMs": 13022,
+            "type": "PointerUpEvent",
+            "kind": "touch",
+            "x": 315.42857142857144,
+            "y": 419.8095238095238
+          },
+          {
+            "elapsedMs": 13022,
+            "type": "PointerRemovedEvent",
+            "kind": "touch",
+            "x": 315.42857142857144,
+            "y": 419.8095238095238
+          }
+        ],
+        "selectionSamples": [
+          {
+            "elapsedMs": 4,
+            "selections": []
+          },
+          {
+            "elapsedMs": 590,
+            "selections": [
+              {
+                "characters": 2,
+                "text": "in",
+                "start": 2503,
+                "end": 2505
+              },
+              {
+                "characters": 2,
+                "text": "in",
+                "start": 2503,
+                "end": 2505
+              },
+              {
+                "characters": 2,
+                "text": "in",
+                "start": 154,
+                "end": 156
+              }
+            ]
+          },
+          {
+            "elapsedMs": 6424,
+            "selections": []
+          }
+        ],
+        "noteSelectionSamples-note-cancel-1": [
+          {
+            "elapsedMs": 2,
+            "selections": []
+          },
+          {
+            "elapsedMs": 637,
+            "selections": [
+              {
+                "characters": 2,
+                "text": "in",
+                "start": 2503,
+                "end": 2505
+              },
+              {
+                "characters": 2,
+                "text": "in",
+                "start": 2503,
+                "end": 2505
+              },
+              {
+                "characters": 2,
+                "text": "in",
+                "start": 154,
+                "end": 156
+              }
+            ]
+          },
+          {
+            "elapsedMs": 7559,
+            "selections": []
+          }
+        ],
+        "notePointerEvents-note-cancel-1": [
+          {
+            "elapsedMs": 128,
+            "type": "PointerAddedEvent",
+            "kind": "touch",
+            "x": 216.76190476190476,
+            "y": 427.42857142857144
+          },
+          {
+            "elapsedMs": 128,
+            "type": "PointerDownEvent",
+            "kind": "touch",
+            "x": 216.76190476190476,
+            "y": 427.42857142857144
+          },
+          {
+            "elapsedMs": 135,
+            "type": "PointerMoveEvent",
+            "kind": "touch",
+            "x": 216.76190476190476,
+            "y": 427.42857142857144
+          },
+          {
+            "elapsedMs": 186,
+            "type": "PointerMoveEvent",
+            "kind": "touch",
+            "x": 216.76190476190476,
+            "y": 427.42857142857144
+          },
+          {
+            "elapsedMs": 237,
+            "type": "PointerMoveEvent",
+            "kind": "touch",
+            "x": 216.76190476190476,
+            "y": 427.42857142857144
+          },
+          {
+            "elapsedMs": 294,
+            "type": "PointerMoveEvent",
+            "kind": "touch",
+            "x": 216.76190476190476,
+            "y": 427.42857142857144
+          },
+          {
+            "elapsedMs": 344,
+            "type": "PointerMoveEvent",
+            "kind": "touch",
+            "x": 216.76190476190476,
+            "y": 427.42857142857144
+          },
+          {
+            "elapsedMs": 395,
+            "type": "PointerMoveEvent",
+            "kind": "touch",
+            "x": 216.76190476190476,
+            "y": 427.42857142857144
+          },
+          {
+            "elapsedMs": 445,
+            "type": "PointerMoveEvent",
+            "kind": "touch",
+            "x": 216.76190476190476,
+            "y": 427.42857142857144
+          },
+          {
+            "elapsedMs": 495,
+            "type": "PointerMoveEvent",
+            "kind": "touch",
+            "x": 216.76190476190476,
+            "y": 427.42857142857144
+          },
+          {
+            "elapsedMs": 552,
+            "type": "PointerMoveEvent",
+            "kind": "touch",
+            "x": 216.76190476190476,
+            "y": 427.42857142857144
+          },
+          {
+            "elapsedMs": 602,
+            "type": "PointerMoveEvent",
+            "kind": "touch",
+            "x": 216.76190476190476,
+            "y": 427.42857142857144
+          },
+          {
+            "elapsedMs": 654,
+            "type": "PointerMoveEvent",
+            "kind": "touch",
+            "x": 216.76190476190476,
+            "y": 427.42857142857144
+          },
+          {
+            "elapsedMs": 705,
+            "type": "PointerMoveEvent",
+            "kind": "touch",
+            "x": 216.76190476190476,
+            "y": 427.42857142857144
+          },
+          {
+            "elapsedMs": 761,
+            "type": "PointerMoveEvent",
+            "kind": "touch",
+            "x": 216.76190476190476,
+            "y": 427.42857142857144
+          },
+          {
+            "elapsedMs": 813,
+            "type": "PointerMoveEvent",
+            "kind": "touch",
+            "x": 216.76190476190476,
+            "y": 427.42857142857144
+          },
+          {
+            "elapsedMs": 869,
+            "type": "PointerMoveEvent",
+            "kind": "touch",
+            "x": 216.76190476190476,
+            "y": 427.42857142857144
+          },
+          {
+            "elapsedMs": 919,
+            "type": "PointerMoveEvent",
+            "kind": "touch",
+            "x": 216.76190476190476,
+            "y": 427.42857142857144
+          },
+          {
+            "elapsedMs": 969,
+            "type": "PointerMoveEvent",
+            "kind": "touch",
+            "x": 216.76190476190476,
+            "y": 427.42857142857144
+          },
+          {
+            "elapsedMs": 1020,
+            "type": "PointerMoveEvent",
+            "kind": "touch",
+            "x": 216.76190476190476,
+            "y": 427.42857142857144
+          },
+          {
+            "elapsedMs": 1028,
+            "type": "PointerUpEvent",
+            "kind": "touch",
+            "x": 216.76190476190476,
+            "y": 427.42857142857144
+          },
+          {
+            "elapsedMs": 1028,
+            "type": "PointerRemovedEvent",
+            "kind": "touch",
+            "x": 216.76190476190476,
+            "y": 427.42857142857144
+          },
+          {
+            "elapsedMs": 4512,
+            "type": "PointerAddedEvent",
+            "kind": "touch",
+            "x": 351.23809523809524,
+            "y": 392.3809523809524
+          },
+          {
+            "elapsedMs": 4512,
+            "type": "PointerDownEvent",
+            "kind": "touch",
+            "x": 351.23809523809524,
+            "y": 392.3809523809524
+          },
+          {
+            "elapsedMs": 4513,
+            "type": "PointerUpEvent",
+            "kind": "touch",
+            "x": 351.23809523809524,
+            "y": 392.3809523809524
+          },
+          {
+            "elapsedMs": 4513,
+            "type": "PointerRemovedEvent",
+            "kind": "touch",
+            "x": 351.23809523809524,
+            "y": 392.3809523809524
+          },
+          {
+            "elapsedMs": 7533,
+            "type": "PointerAddedEvent",
+            "kind": "touch",
+            "x": 335.23809523809524,
+            "y": 342.4761904761905
+          },
+          {
+            "elapsedMs": 7533,
+            "type": "PointerDownEvent",
+            "kind": "touch",
+            "x": 335.23809523809524,
+            "y": 342.4761904761905
+          },
+          {
+            "elapsedMs": 7538,
+            "type": "PointerUpEvent",
+            "kind": "touch",
+            "x": 335.23809523809524,
+            "y": 342.4761904761905
+          },
+          {
+            "elapsedMs": 7538,
+            "type": "PointerRemovedEvent",
+            "kind": "touch",
+            "x": 335.23809523809524,
+            "y": 342.4761904761905
+          },
+          {
+            "elapsedMs": 9541,
+            "type": "PointerAddedEvent",
+            "kind": "touch",
+            "x": 205.71428571428572,
+            "y": 483.42857142857144
+          },
+          {
+            "elapsedMs": 9541,
+            "type": "PointerDownEvent",
+            "kind": "touch",
+            "x": 205.71428571428572,
+            "y": 483.42857142857144
+          },
+          {
+            "elapsedMs": 9541,
+            "type": "PointerUpEvent",
+            "kind": "touch",
+            "x": 205.71428571428572,
+            "y": 483.42857142857144
+          },
+          {
+            "elapsedMs": 9541,
+            "type": "PointerRemovedEvent",
+            "kind": "touch",
+            "x": 205.71428571428572,
+            "y": 483.42857142857144
+          },
+          {
+            "elapsedMs": 12222,
+            "type": "PointerAddedEvent",
+            "kind": "touch",
+            "x": 241.52380952380952,
+            "y": 419.8095238095238
+          },
+          {
+            "elapsedMs": 12222,
+            "type": "PointerDownEvent",
+            "kind": "touch",
+            "x": 241.52380952380952,
+            "y": 419.8095238095238
+          },
+          {
+            "elapsedMs": 12223,
+            "type": "PointerUpEvent",
+            "kind": "touch",
+            "x": 241.52380952380952,
+            "y": 419.8095238095238
+          },
+          {
+            "elapsedMs": 12223,
+            "type": "PointerRemovedEvent",
+            "kind": "touch",
+            "x": 241.52380952380952,
+            "y": 419.8095238095238
+          }
+        ],
+        "noteSelectionSamples-note-cancel-2": [
+          {
+            "elapsedMs": 2,
+            "selections": []
+          },
+          {
+            "elapsedMs": 586,
+            "selections": [
+              {
+                "characters": 2,
+                "text": "in",
+                "start": 2503,
+                "end": 2505
+              },
+              {
+                "characters": 2,
+                "text": "in",
+                "start": 2503,
+                "end": 2505
+              },
+              {
+                "characters": 2,
+                "text": "in",
+                "start": 154,
+                "end": 156
+              }
+            ]
+          },
+          {
+            "elapsedMs": 7496,
+            "selections": []
+          }
+        ],
+        "notePointerEvents-note-cancel-2": [
+          {
+            "elapsedMs": 68,
+            "type": "PointerAddedEvent",
+            "kind": "touch",
+            "x": 216.76190476190476,
+            "y": 427.42857142857144
+          },
+          {
+            "elapsedMs": 68,
+            "type": "PointerDownEvent",
+            "kind": "touch",
+            "x": 216.76190476190476,
+            "y": 427.42857142857144
+          },
+          {
+            "elapsedMs": 75,
+            "type": "PointerMoveEvent",
+            "kind": "touch",
+            "x": 216.76190476190476,
+            "y": 427.42857142857144
+          },
+          {
+            "elapsedMs": 127,
+            "type": "PointerMoveEvent",
+            "kind": "touch",
+            "x": 216.76190476190476,
+            "y": 427.42857142857144
+          },
+          {
+            "elapsedMs": 184,
+            "type": "PointerMoveEvent",
+            "kind": "touch",
+            "x": 216.76190476190476,
+            "y": 427.42857142857144
+          },
+          {
+            "elapsedMs": 235,
+            "type": "PointerMoveEvent",
+            "kind": "touch",
+            "x": 216.76190476190476,
+            "y": 427.42857142857144
+          },
+          {
+            "elapsedMs": 293,
+            "type": "PointerMoveEvent",
+            "kind": "touch",
+            "x": 216.76190476190476,
+            "y": 427.42857142857144
+          },
+          {
+            "elapsedMs": 343,
+            "type": "PointerMoveEvent",
+            "kind": "touch",
+            "x": 216.76190476190476,
+            "y": 427.42857142857144
+          },
+          {
+            "elapsedMs": 395,
+            "type": "PointerMoveEvent",
+            "kind": "touch",
+            "x": 216.76190476190476,
+            "y": 427.42857142857144
+          },
+          {
+            "elapsedMs": 451,
+            "type": "PointerMoveEvent",
+            "kind": "touch",
+            "x": 216.76190476190476,
+            "y": 427.42857142857144
+          },
+          {
+            "elapsedMs": 502,
+            "type": "PointerMoveEvent",
+            "kind": "touch",
+            "x": 216.76190476190476,
+            "y": 427.42857142857144
+          },
+          {
+            "elapsedMs": 560,
+            "type": "PointerMoveEvent",
+            "kind": "touch",
+            "x": 216.76190476190476,
+            "y": 427.42857142857144
+          },
+          {
+            "elapsedMs": 618,
+            "type": "PointerMoveEvent",
+            "kind": "touch",
+            "x": 216.76190476190476,
+            "y": 427.42857142857144
+          },
+          {
+            "elapsedMs": 669,
+            "type": "PointerMoveEvent",
+            "kind": "touch",
+            "x": 216.76190476190476,
+            "y": 427.42857142857144
+          },
+          {
+            "elapsedMs": 727,
+            "type": "PointerMoveEvent",
+            "kind": "touch",
+            "x": 216.76190476190476,
+            "y": 427.42857142857144
+          },
+          {
+            "elapsedMs": 777,
+            "type": "PointerMoveEvent",
+            "kind": "touch",
+            "x": 216.76190476190476,
+            "y": 427.42857142857144
+          },
+          {
+            "elapsedMs": 827,
+            "type": "PointerMoveEvent",
+            "kind": "touch",
+            "x": 216.76190476190476,
+            "y": 427.42857142857144
+          },
+          {
+            "elapsedMs": 877,
+            "type": "PointerMoveEvent",
+            "kind": "touch",
+            "x": 216.76190476190476,
+            "y": 427.42857142857144
+          },
+          {
+            "elapsedMs": 928,
+            "type": "PointerMoveEvent",
+            "kind": "touch",
+            "x": 216.76190476190476,
+            "y": 427.42857142857144
+          },
+          {
+            "elapsedMs": 968,
+            "type": "PointerUpEvent",
+            "kind": "touch",
+            "x": 216.76190476190476,
+            "y": 427.42857142857144
+          },
+          {
+            "elapsedMs": 968,
+            "type": "PointerRemovedEvent",
+            "kind": "touch",
+            "x": 216.76190476190476,
+            "y": 427.42857142857144
+          },
+          {
+            "elapsedMs": 3446,
+            "type": "PointerAddedEvent",
+            "kind": "touch",
+            "x": 351.23809523809524,
+            "y": 392.3809523809524
+          },
+          {
+            "elapsedMs": 3446,
+            "type": "PointerDownEvent",
+            "kind": "touch",
+            "x": 351.23809523809524,
+            "y": 392.3809523809524
+          },
+          {
+            "elapsedMs": 3447,
+            "type": "PointerUpEvent",
+            "kind": "touch",
+            "x": 351.23809523809524,
+            "y": 392.3809523809524
+          },
+          {
+            "elapsedMs": 3447,
+            "type": "PointerRemovedEvent",
+            "kind": "touch",
+            "x": 351.23809523809524,
+            "y": 392.3809523809524
+          },
+          {
+            "elapsedMs": 7456,
+            "type": "PointerAddedEvent",
+            "kind": "touch",
+            "x": 335.23809523809524,
+            "y": 342.4761904761905
+          },
+          {
+            "elapsedMs": 7456,
+            "type": "PointerDownEvent",
+            "kind": "touch",
+            "x": 335.23809523809524,
+            "y": 342.4761904761905
+          },
+          {
+            "elapsedMs": 7463,
+            "type": "PointerUpEvent",
+            "kind": "touch",
+            "x": 335.23809523809524,
+            "y": 342.4761904761905
+          },
+          {
+            "elapsedMs": 7463,
+            "type": "PointerRemovedEvent",
+            "kind": "touch",
+            "x": 335.23809523809524,
+            "y": 342.4761904761905
+          },
+          {
+            "elapsedMs": 9483,
+            "type": "PointerAddedEvent",
+            "kind": "touch",
+            "x": 205.71428571428572,
+            "y": 483.42857142857144
+          },
+          {
+            "elapsedMs": 9483,
+            "type": "PointerDownEvent",
+            "kind": "touch",
+            "x": 205.71428571428572,
+            "y": 483.42857142857144
+          },
+          {
+            "elapsedMs": 9483,
+            "type": "PointerUpEvent",
+            "kind": "touch",
+            "x": 205.71428571428572,
+            "y": 483.42857142857144
+          },
+          {
+            "elapsedMs": 9483,
+            "type": "PointerRemovedEvent",
+            "kind": "touch",
+            "x": 205.71428571428572,
+            "y": 483.42857142857144
+          },
+          {
+            "elapsedMs": 12103,
+            "type": "PointerAddedEvent",
+            "kind": "touch",
+            "x": 241.52380952380952,
+            "y": 419.8095238095238
+          },
+          {
+            "elapsedMs": 12103,
+            "type": "PointerDownEvent",
+            "kind": "touch",
+            "x": 241.52380952380952,
+            "y": 419.8095238095238
+          },
+          {
+            "elapsedMs": 12104,
+            "type": "PointerUpEvent",
+            "kind": "touch",
+            "x": 241.52380952380952,
+            "y": 419.8095238095238
+          },
+          {
+            "elapsedMs": 12104,
+            "type": "PointerRemovedEvent",
+            "kind": "touch",
+            "x": 241.52380952380952,
+            "y": 419.8095238095238
+          }
+        ],
+        "nativeNoteCancellation": true,
+        "noteSelectionSamples-note-save": [
+          {
+            "elapsedMs": 4,
+            "selections": []
+          },
+          {
+            "elapsedMs": 590,
+            "selections": [
+              {
+                "characters": 2,
+                "text": "in",
+                "start": 2503,
+                "end": 2505
+              },
+              {
+                "characters": 2,
+                "text": "in",
+                "start": 2503,
+                "end": 2505
+              },
+              {
+                "characters": 2,
+                "text": "in",
+                "start": 154,
+                "end": 156
+              }
+            ]
+          },
+          {
+            "elapsedMs": 6424,
+            "selections": []
+          }
+        ],
+        "notePointerEvents-note-save": [
+          {
+            "elapsedMs": 81,
+            "type": "PointerAddedEvent",
+            "kind": "touch",
+            "x": 216.76190476190476,
+            "y": 427.42857142857144
+          },
+          {
+            "elapsedMs": 81,
+            "type": "PointerDownEvent",
+            "kind": "touch",
+            "x": 216.76190476190476,
+            "y": 427.42857142857144
+          },
+          {
+            "elapsedMs": 89,
+            "type": "PointerMoveEvent",
+            "kind": "touch",
+            "x": 216.76190476190476,
+            "y": 427.42857142857144
+          },
+          {
+            "elapsedMs": 139,
+            "type": "PointerMoveEvent",
+            "kind": "touch",
+            "x": 216.76190476190476,
+            "y": 427.42857142857144
+          },
+          {
+            "elapsedMs": 191,
+            "type": "PointerMoveEvent",
+            "kind": "touch",
+            "x": 216.76190476190476,
+            "y": 427.42857142857144
+          },
+          {
+            "elapsedMs": 247,
+            "type": "PointerMoveEvent",
+            "kind": "touch",
+            "x": 216.76190476190476,
+            "y": 427.42857142857144
+          },
+          {
+            "elapsedMs": 297,
+            "type": "PointerMoveEvent",
+            "kind": "touch",
+            "x": 216.76190476190476,
+            "y": 427.42857142857144
+          },
+          {
+            "elapsedMs": 347,
+            "type": "PointerMoveEvent",
+            "kind": "touch",
+            "x": 216.76190476190476,
+            "y": 427.42857142857144
+          },
+          {
+            "elapsedMs": 397,
+            "type": "PointerMoveEvent",
+            "kind": "touch",
+            "x": 216.76190476190476,
+            "y": 427.42857142857144
+          },
+          {
+            "elapsedMs": 447,
+            "type": "PointerMoveEvent",
+            "kind": "touch",
+            "x": 216.76190476190476,
+            "y": 427.42857142857144
+          },
+          {
+            "elapsedMs": 497,
+            "type": "PointerMoveEvent",
+            "kind": "touch",
+            "x": 216.76190476190476,
+            "y": 427.42857142857144
+          },
+          {
+            "elapsedMs": 547,
+            "type": "PointerMoveEvent",
+            "kind": "touch",
+            "x": 216.76190476190476,
+            "y": 427.42857142857144
+          },
+          {
+            "elapsedMs": 598,
+            "type": "PointerMoveEvent",
+            "kind": "touch",
+            "x": 216.76190476190476,
+            "y": 427.42857142857144
+          },
+          {
+            "elapsedMs": 656,
+            "type": "PointerMoveEvent",
+            "kind": "touch",
+            "x": 216.76190476190476,
+            "y": 427.42857142857144
+          },
+          {
+            "elapsedMs": 708,
+            "type": "PointerMoveEvent",
+            "kind": "touch",
+            "x": 216.76190476190476,
+            "y": 427.42857142857144
+          },
+          {
+            "elapsedMs": 764,
+            "type": "PointerMoveEvent",
+            "kind": "touch",
+            "x": 216.76190476190476,
+            "y": 427.42857142857144
+          },
+          {
+            "elapsedMs": 814,
+            "type": "PointerMoveEvent",
+            "kind": "touch",
+            "x": 216.76190476190476,
+            "y": 427.42857142857144
+          },
+          {
+            "elapsedMs": 864,
+            "type": "PointerMoveEvent",
+            "kind": "touch",
+            "x": 216.76190476190476,
+            "y": 427.42857142857144
+          },
+          {
+            "elapsedMs": 914,
+            "type": "PointerMoveEvent",
+            "kind": "touch",
+            "x": 216.76190476190476,
+            "y": 427.42857142857144
+          },
+          {
+            "elapsedMs": 965,
+            "type": "PointerMoveEvent",
+            "kind": "touch",
+            "x": 216.76190476190476,
+            "y": 427.42857142857144
+          },
+          {
+            "elapsedMs": 981,
+            "type": "PointerUpEvent",
+            "kind": "touch",
+            "x": 216.76190476190476,
+            "y": 427.42857142857144
+          },
+          {
+            "elapsedMs": 981,
+            "type": "PointerRemovedEvent",
+            "kind": "touch",
+            "x": 216.76190476190476,
+            "y": 427.42857142857144
+          },
+          {
+            "elapsedMs": 3427,
+            "type": "PointerAddedEvent",
+            "kind": "touch",
+            "x": 351.23809523809524,
+            "y": 392.3809523809524
+          },
+          {
+            "elapsedMs": 3427,
+            "type": "PointerDownEvent",
+            "kind": "touch",
+            "x": 351.23809523809524,
+            "y": 392.3809523809524
+          },
+          {
+            "elapsedMs": 3428,
+            "type": "PointerUpEvent",
+            "kind": "touch",
+            "x": 351.23809523809524,
+            "y": 392.3809523809524
+          },
+          {
+            "elapsedMs": 3428,
+            "type": "PointerRemovedEvent",
+            "kind": "touch",
+            "x": 351.23809523809524,
+            "y": 392.3809523809524
+          },
+          {
+            "elapsedMs": 6419,
+            "type": "PointerAddedEvent",
+            "kind": "touch",
+            "x": 335.23809523809524,
+            "y": 342.4761904761905
+          },
+          {
+            "elapsedMs": 6419,
+            "type": "PointerDownEvent",
+            "kind": "touch",
+            "x": 335.23809523809524,
+            "y": 342.4761904761905
+          },
+          {
+            "elapsedMs": 6424,
+            "type": "PointerUpEvent",
+            "kind": "touch",
+            "x": 335.23809523809524,
+            "y": 342.4761904761905
+          },
+          {
+            "elapsedMs": 6424,
+            "type": "PointerRemovedEvent",
+            "kind": "touch",
+            "x": 335.23809523809524,
+            "y": 342.4761904761905
+          },
+          {
+            "elapsedMs": 8391,
+            "type": "PointerAddedEvent",
+            "kind": "touch",
+            "x": 205.71428571428572,
+            "y": 483.42857142857144
+          },
+          {
+            "elapsedMs": 8391,
+            "type": "PointerDownEvent",
+            "kind": "touch",
+            "x": 205.71428571428572,
+            "y": 483.42857142857144
+          },
+          {
+            "elapsedMs": 8392,
+            "type": "PointerUpEvent",
+            "kind": "touch",
+            "x": 205.71428571428572,
+            "y": 483.42857142857144
+          },
+          {
+            "elapsedMs": 8392,
+            "type": "PointerRemovedEvent",
+            "kind": "touch",
+            "x": 205.71428571428572,
+            "y": 483.42857142857144
+          },
+          {
+            "elapsedMs": 10991,
+            "type": "PointerAddedEvent",
+            "kind": "touch",
+            "x": 200.0,
+            "y": 259.04761904761904
+          },
+          {
+            "elapsedMs": 10991,
+            "type": "PointerDownEvent",
+            "kind": "touch",
+            "x": 200.0,
+            "y": 259.04761904761904
+          },
+          {
+            "elapsedMs": 10991,
+            "type": "PointerUpEvent",
+            "kind": "touch",
+            "x": 200.0,
+            "y": 259.04761904761904
+          },
+          {
+            "elapsedMs": 10991,
+            "type": "PointerRemovedEvent",
+            "kind": "touch",
+            "x": 200.0,
+            "y": 259.04761904761904
+          },
+          {
+            "elapsedMs": 13021,
+            "type": "PointerAddedEvent",
+            "kind": "touch",
+            "x": 315.42857142857144,
+            "y": 419.8095238095238
+          },
+          {
+            "elapsedMs": 13022,
+            "type": "PointerDownEvent",
+            "kind": "touch",
+            "x": 315.42857142857144,
+            "y": 419.8095238095238
+          },
+          {
+            "elapsedMs": 13022,
+            "type": "PointerUpEvent",
+            "kind": "touch",
+            "x": 315.42857142857144,
+            "y": 419.8095238095238
+          },
+          {
+            "elapsedMs": 13022,
+            "type": "PointerRemovedEvent",
+            "kind": "touch",
+            "x": 315.42857142857144,
+            "y": 419.8095238095238
+          }
+        ],
+        "preHighlightProgress": {
+          "index": 59,
+          "offset": 1492,
+          "paragraph": 5,
+          "character": 0,
+          "chapter": "epub:chapter_054.xhtml#",
+          "version": 1,
+          "key": "epub:chapter_054.xhtml#",
+          "revision": "36915-fff0784-6e2e3dd4",
+          "start": 1610,
+          "end": 1610
+        },
+        "nativeHighlight": {
+          "id": "b108c827-490e-41c3-9da0-32659175fdb1",
+          "locator": {
+            "index": 59,
+            "offset": 0,
+            "paragraph": null,
+            "character": null,
+            "chapter": "epub:chapter_054.xhtml#",
+            "version": 1,
+            "key": "epub:chapter_054.xhtml#",
+            "revision": "36915-fff0784-6e2e3dd4",
+            "start": 2069,
+            "end": 2071
+          },
+          "quoteSha256": "582967534d0f909d196b97f9e6921342777aea87b46fa52df165389db1fb8ccf",
+          "color": "blue",
+          "note": "Native EPUB note 20261123",
+          "createdAt": "2026-11-23T17:21:14.000",
+          "updatedAt": "2026-11-23T17:21:21.000"
+        },
+        "renderedRss": 335781888,
+        "processPeakRss": 419086336,
+        "sourceDigest": "81bc079841a38e91a02a7776d04786a2fc311cfd300064e9fc533ce7c54cf7b4",
+        "frameworkErrors": [],
+        "conversionWarnings": [],
+        "passed": true
+      },
+      "reopen": {
+        "firstAcceptanceRun": false,
+        "sample": "moby",
+        "nativeTouch": true,
+        "nativeAnnotation": true,
+        "nativeNote": true,
+        "nativeNoteEdit": false,
+        "nativeSelection": false,
+        "nativeHandle": false,
+        "noteCancelCycles": 3,
+        "noteReproOffset": 1492,
+        "releaseBenchmark": false,
+        "benchmarkRun": "",
+        "platform": "android",
+        "debugBuild": false,
+        "buildMode": "profile",
+        "pid": 14950,
+        "baselineRss": 234496000,
+        "baselinePeakRss": 234496000,
+        "hadPublishedArtifactAtEntry": true,
+        "prepareMs": 645,
+        "preparedRss": 400285696,
+        "preparedPeakRss": 401936384,
+        "chapters": 144,
+        "canonicalCharacters": 998537,
+        "largestChapter": 59,
+        "largestChapterCharacters": 36915,
+        "formalOpenMs": 849,
+        "nativeFontProbes": [
+          {
+            "family": "FbooksEpub_2111024911cc32352a8394bc6923cb4ff6c048a771aa8e9c33231974397503ca",
+            "facesSha256": [
+              "3c9cd5358b485003d095a88385c467c9c50594d9c35625f07f9a5070b1c4fe74",
+              "4a9dd7487249ac6435796e21c7cf1f9c43c4971bd362077e76bcf85588c3fb9c",
+              "afb8f1a9bef8a50721e6925d80ac8929b67b1fa9a8a07550c64c6fbf815de601",
+              "ce3972c87801f5b159661d1eb298f43fdc918b943ef8a971aaeb87deae755c89"
+            ],
+            "width": 212.23655700683594,
+            "fallbackWidth": 234.52734375
+          }
+        ],
+        "persistedTouchLocatorAtEntry": {
+          "index": 59,
+          "offset": 1485,
+          "paragraph": 5,
+          "character": 0,
+          "chapter": "epub:chapter_054.xhtml#",
+          "version": 1,
+          "key": "epub:chapter_054.xhtml#",
+          "revision": "36915-fff0784-6e2e3dd4",
+          "start": 1610,
+          "end": 1610
+        },
+        "sameIsolateLeaseAndRecovery": true,
+        "readerReadyMs": 1203,
+        "rendererInitialLocator": {
+          "index": 59,
+          "offset": 1485,
+          "paragraph": 5,
+          "character": 0,
+          "chapter": "epub:chapter_054.xhtml#",
+          "version": 1,
+          "key": "epub:chapter_054.xhtml#",
+          "revision": "36915-fff0784-6e2e3dd4",
+          "start": 1610,
+          "end": 1610
+        },
+        "restoredScrollPixels": 1485.400001525879,
+        "nativeTouchProgressRestored": true,
+        "nativeHighlight": {
+          "id": "b108c827-490e-41c3-9da0-32659175fdb1",
+          "locator": {
+            "index": 59,
+            "offset": 0,
+            "paragraph": null,
+            "character": null,
+            "chapter": "epub:chapter_054.xhtml#",
+            "version": 1,
+            "key": "epub:chapter_054.xhtml#",
+            "revision": "36915-fff0784-6e2e3dd4",
+            "start": 2069,
+            "end": 2071
+          },
+          "quoteSha256": "582967534d0f909d196b97f9e6921342777aea87b46fa52df165389db1fb8ccf",
+          "color": "blue",
+          "note": "Native EPUB note 20261123",
+          "createdAt": "2026-11-23T17:21:14.000",
+          "updatedAt": "2026-11-23T17:21:21.000"
+        },
+        "renderedRss": 337584128,
+        "processPeakRss": 446160896,
+        "sourceDigest": "81bc079841a38e91a02a7776d04786a2fc311cfd300064e9fc533ce7c54cf7b4",
+        "frameworkErrors": [],
+        "conversionWarnings": [],
+        "passed": true
+      },
+      "hostActions": [
+        {
+          "pid": 13930,
+          "transport": "adb-input-swipe",
+          "count": 3,
+          "x": 540,
+          "fromY": 1773,
+          "toY": 730,
+          "request": {
+            "pid": 13930,
+            "x": 205.71428571428572,
+            "fromY": 675.4285714285716,
+            "toY": 278.2857142857143,
+            "devicePixelRatio": 2.625
+          }
+        },
+        {
+          "pid": 13930,
+          "transport": "adb-native-long-press-and-visible-menu",
+          "x": 577,
+          "y": 1186,
+          "menu": "Add note",
+          "phase": "note-cancel-0",
+          "typedText": "Cancelled EPUB note",
+          "prefilledTextVerified": false,
+          "requestedColor": null,
+          "request": {
+            "pid": 13930,
+            "x": 219.7359619140625,
+            "y": 451.6999969482422,
+            "devicePixelRatio": 2.625,
+            "phase": "note-cancel-0",
+            "noteText": "Cancelled EPUB note"
+          }
+        },
+        {
+          "pid": 13930,
+          "transport": "adb-native-long-press-and-visible-menu",
+          "x": 569,
+          "y": 1122,
+          "menu": "Add note",
+          "phase": "note-cancel-1",
+          "typedText": "Cancelled EPUB note",
+          "prefilledTextVerified": false,
+          "requestedColor": null,
+          "request": {
+            "pid": 13930,
+            "x": 216.626708984375,
+            "y": 427.2999954223633,
+            "devicePixelRatio": 2.625,
+            "phase": "note-cancel-1",
+            "noteText": "Cancelled EPUB note"
+          }
+        },
+        {
+          "pid": 13930,
+          "transport": "adb-native-long-press-and-visible-menu",
+          "x": 569,
+          "y": 1122,
+          "menu": "Add note",
+          "phase": "note-cancel-2",
+          "typedText": "Cancelled EPUB note",
+          "prefilledTextVerified": false,
+          "requestedColor": null,
+          "request": {
+            "pid": 13930,
+            "x": 216.626708984375,
+            "y": 427.2999954223633,
+            "devicePixelRatio": 2.625,
+            "phase": "note-cancel-2",
+            "noteText": "Cancelled EPUB note"
+          }
+        },
+        {
+          "pid": 13930,
+          "transport": "adb-native-long-press-and-visible-menu",
+          "x": 569,
+          "y": 1122,
+          "menu": "Add note",
+          "phase": "note-save",
+          "typedText": "Native EPUB note 20261123",
+          "prefilledTextVerified": false,
+          "requestedColor": "blue",
+          "request": {
+            "pid": 13930,
+            "x": 216.626708984375,
+            "y": 427.2999954223633,
+            "devicePixelRatio": 2.625,
+            "phase": "note-save",
+            "noteText": "Native EPUB note 20261123"
+          }
+        }
+      ]
+    }
+  },
+  "limitations": [
+    "Programmatic scroll to 1492 reconstructs initial diagnostic viewport; this is not native swipe acceptance or performance evidence.",
+    "ASCII public sample only. No CJK IME, RTL, all formats, or real-device claim."
+  ],
+  "validation": {
+    "targetedTests": 17,
+    "analyze": "passed"
+  }
+}
