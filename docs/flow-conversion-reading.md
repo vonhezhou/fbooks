@@ -111,6 +111,10 @@ Mansou 离线章节包装保留语义块、字体、页序、版式提示和兼�
 准确弹窗、关闭保留位置、正文锚点跳转、返回与重开通过；历史同名遮罩定位失败
 已保留并修正主机按钮定位，产品逻辑不变。
 
+用户本地[中文大书验证](epub-local-chinese-validation.md)另确认 189 章、约 147.6 万
+规范字符可通过兼容路径阅读与精确恢复；新转换仍触发编码器 100 万节点预算，
+两端准确回退为 conversionUnavailable，不据此标为语义树通过或调高安全上限。
+
 入口：[接线测试](../test/app/flow_conversion_providers_test.dart)、
 [会话测试](../test/data/reader/converting_flow_reading_session_test.dart)、
 [阅读器交互](../test/features/reader/presentation/flow_reader_page_test.dart)。

@@ -1,0 +1,296 @@
+{
+  "date": "2026-11-23",
+  "scope": "User-provided local Chinese EPUB; conversion budget rejection and simulator compatibility reading with exact restart restoration",
+  "input": {
+    "bytes": 6073156,
+    "sha256": "a31973b35b706fc1cbcf752e2d5e4f4afb46f385b313628d33be8f584cc4b8f0",
+    "zipEntries": 208,
+    "zipCrcValid": true,
+    "hasEncryptionManifest": false
+  },
+  "sampleDistribution": "User-provided local file; no source EPUB, text or screenshots distributed in repository",
+  "sourceSha256": {
+    "nativeProbe": "cafba9960379d5db865fd9efa139a886f3152477f8b1336be5f1bc1b8bcfb7b2",
+    "documentCodec": "2dacbdba693107e8ddb014bd0468fe6025945a2a499061d59a2a2d631056457e"
+  },
+  "desktopConversion": {
+    "converter_version": "fbooks-epub-4/epub_pro-5.6.0",
+    "samples": [
+      {
+        "sample": "local-chinese.epub",
+        "source_bytes": 6073156,
+        "source_digest": "a31973b35b706fc1cbcf752e2d5e4f4afb46f385b313628d33be8f584cc4b8f0",
+        "status": "failed",
+        "failed_stage": "prepare",
+        "error_type": "FormatException",
+        "source_unchanged": true,
+        "process_peak_rss_bytes": 490864640
+      }
+    ],
+    "passed": false
+  },
+  "budgetDiagnosis": {
+    "diagnosticError": "FormatException: Internal document complexity exceeded: nodes=1000001 depth=25",
+    "method": "Exact current codec with diagnostic-only error counts; same limits and same packing logic"
+  },
+  "platforms": {
+    "ios": {
+      "environment": "iOS 26.5 simulator / Debug",
+      "first": {
+        "pid": 55653,
+        "platform": "ios",
+        "buildMode": "debug",
+        "cold": true,
+        "sourceDigest": "a31973b35b706fc1cbcf752e2d5e4f4afb46f385b313628d33be8f584cc4b8f0",
+        "expectedCompatibilityReason": "conversionUnavailable",
+        "sourceBytes": 6073156,
+        "compatibilityReason": "conversionUnavailable",
+        "chapters": 189,
+        "canonicalCharacters": 1475919,
+        "largestChapter": 19,
+        "largestChapterCharacters": 20330,
+        "selectedUsesHtml": true,
+        "persistedLocatorAtEntry": {
+          "index": 19,
+          "offset": 0,
+          "paragraph": null,
+          "character": null,
+          "chapter": "epub:chapter19.html#",
+          "version": 1,
+          "key": "epub:chapter19.html#",
+          "revision": "20330-191befab-3ebfa5f7",
+          "start": 0,
+          "end": 5
+        },
+        "rendererInitialLocator": {
+          "index": 19,
+          "offset": 0,
+          "paragraph": null,
+          "character": null,
+          "chapter": "epub:chapter19.html#",
+          "version": 1,
+          "key": "epub:chapter19.html#",
+          "revision": "20330-191befab-3ebfa5f7",
+          "start": 0,
+          "end": 5
+        },
+        "savedLocator": {
+          "index": 19,
+          "offset": 1679,
+          "paragraph": 17,
+          "character": 38,
+          "chapter": "epub:chapter19.html#",
+          "version": 1,
+          "key": "epub:chapter19.html#",
+          "revision": "20330-191befab-3ebfa5f7",
+          "start": 786,
+          "end": 786
+        },
+        "nativeScrollDelta": 1616.688070157315,
+        "frameworkErrors": [],
+        "passed": true
+      },
+      "reopen": {
+        "pid": 56994,
+        "platform": "ios",
+        "buildMode": "debug",
+        "cold": false,
+        "sourceDigest": "a31973b35b706fc1cbcf752e2d5e4f4afb46f385b313628d33be8f584cc4b8f0",
+        "expectedCompatibilityReason": "conversionUnavailable",
+        "sourceBytes": 6073156,
+        "compatibilityReason": "conversionUnavailable",
+        "chapters": 189,
+        "canonicalCharacters": 1475919,
+        "largestChapter": 19,
+        "largestChapterCharacters": 20330,
+        "selectedUsesHtml": true,
+        "persistedLocatorAtEntry": {
+          "index": 19,
+          "offset": 1679,
+          "paragraph": 17,
+          "character": 38,
+          "chapter": "epub:chapter19.html#",
+          "version": 1,
+          "key": "epub:chapter19.html#",
+          "revision": "20330-191befab-3ebfa5f7",
+          "start": 786,
+          "end": 786
+        },
+        "rendererInitialLocator": {
+          "index": 19,
+          "offset": 1679,
+          "paragraph": 17,
+          "character": 38,
+          "chapter": "epub:chapter19.html#",
+          "version": 1,
+          "key": "epub:chapter19.html#",
+          "revision": "20330-191befab-3ebfa5f7",
+          "start": 786,
+          "end": 786
+        },
+        "restoredScrollPixels": 1661.400001525879,
+        "frameworkErrors": [],
+        "passed": true
+      },
+      "hostActions": [
+        {
+          "pid": 55653,
+          "transport": "wda-native-touch",
+          "count": 3,
+          "request": {
+            "pid": 55653,
+            "x": 201.0,
+            "fromY": 642.8000000000001,
+            "toY": 289.79999999999995,
+            "devicePixelRatio": 3.0
+          }
+        }
+      ],
+      "localGlyphObservation": {
+        "ocrHanCharacters": 216,
+        "matchingLinesAtLeast8Characters": 15,
+        "longestMatchedRunCapped30": 19,
+        "recognizedTextSha256": "684704101a8a53b9562f552c02f4cacd116db08fd11f474f12c8d0b3bcbd639f",
+        "screenshotUploaded": false,
+        "method": "Local Apple Vision accurate OCR, center reading area; compare recognized substrings to original EPUB HTML text locally, emit counts and digest only"
+      },
+      "cache": {
+        "publishedHeads": 0
+      }
+    },
+    "android": {
+      "environment": "Android 16 API 36 simulator / Profile",
+      "first": {
+        "pid": 10093,
+        "platform": "android",
+        "buildMode": "profile",
+        "cold": true,
+        "sourceDigest": "a31973b35b706fc1cbcf752e2d5e4f4afb46f385b313628d33be8f584cc4b8f0",
+        "expectedCompatibilityReason": "conversionUnavailable",
+        "sourceBytes": 6073156,
+        "compatibilityReason": "conversionUnavailable",
+        "chapters": 189,
+        "canonicalCharacters": 1475919,
+        "largestChapter": 19,
+        "largestChapterCharacters": 20330,
+        "selectedUsesHtml": true,
+        "persistedLocatorAtEntry": {
+          "index": 19,
+          "offset": 0,
+          "paragraph": null,
+          "character": null,
+          "chapter": "epub:chapter19.html#",
+          "version": 1,
+          "key": "epub:chapter19.html#",
+          "revision": "20330-191befab-3ebfa5f7",
+          "start": 0,
+          "end": 5
+        },
+        "rendererInitialLocator": {
+          "index": 19,
+          "offset": 0,
+          "paragraph": null,
+          "character": null,
+          "chapter": "epub:chapter19.html#",
+          "version": 1,
+          "key": "epub:chapter19.html#",
+          "revision": "20330-191befab-3ebfa5f7",
+          "start": 0,
+          "end": 5
+        },
+        "savedLocator": {
+          "index": 19,
+          "offset": 1386,
+          "paragraph": 16,
+          "character": 0,
+          "chapter": "epub:chapter19.html#",
+          "version": 1,
+          "key": "epub:chapter19.html#",
+          "revision": "20330-191befab-3ebfa5f7",
+          "start": 688,
+          "end": 688
+        },
+        "nativeScrollDelta": 1321.7260084881325,
+        "frameworkErrors": [],
+        "passed": true
+      },
+      "reopen": {
+        "pid": 10631,
+        "platform": "android",
+        "buildMode": "profile",
+        "cold": false,
+        "sourceDigest": "a31973b35b706fc1cbcf752e2d5e4f4afb46f385b313628d33be8f584cc4b8f0",
+        "expectedCompatibilityReason": "conversionUnavailable",
+        "sourceBytes": 6073156,
+        "compatibilityReason": "conversionUnavailable",
+        "chapters": 189,
+        "canonicalCharacters": 1475919,
+        "largestChapter": 19,
+        "largestChapterCharacters": 20330,
+        "selectedUsesHtml": true,
+        "persistedLocatorAtEntry": {
+          "index": 19,
+          "offset": 1386,
+          "paragraph": 16,
+          "character": 0,
+          "chapter": "epub:chapter19.html#",
+          "version": 1,
+          "key": "epub:chapter19.html#",
+          "revision": "20330-191befab-3ebfa5f7",
+          "start": 688,
+          "end": 688
+        },
+        "rendererInitialLocator": {
+          "index": 19,
+          "offset": 1386,
+          "paragraph": 16,
+          "character": 0,
+          "chapter": "epub:chapter19.html#",
+          "version": 1,
+          "key": "epub:chapter19.html#",
+          "revision": "20330-191befab-3ebfa5f7",
+          "start": 688,
+          "end": 688
+        },
+        "restoredScrollPixels": 1379.400001525879,
+        "frameworkErrors": [],
+        "passed": true
+      },
+      "hostActions": [
+        {
+          "pid": 10093,
+          "transport": "adb-input-swipe",
+          "count": 3,
+          "request": {
+            "pid": 10093,
+            "x": 205.71428571428572,
+            "fromY": 675.4285714285716,
+            "toY": 278.2857142857143,
+            "devicePixelRatio": 2.625
+          }
+        }
+      ],
+      "localGlyphObservation": {
+        "ocrHanCharacters": 235,
+        "matchingLinesAtLeast8Characters": 15,
+        "longestMatchedRunCapped30": 20,
+        "recognizedTextSha256": "c6baa7ccbd0fde5085520318af182f21cd958f012943524cf47e958d20fe0b6d",
+        "screenshotUploaded": false,
+        "method": "Local Apple Vision accurate OCR, center reading area; compare recognized substrings to original EPUB HTML text locally, emit counts and digest only"
+      },
+      "cache": {
+        "publishedHeads": 0
+      }
+    }
+  },
+  "limitations": [
+    "New converted semantic path failed the existing 1000000-node document limit. Compatibility-reading success does not resolve or mark new-path conversion passed.",
+    "Simulator-only Debug/Profile; not physical-device performance, IME, TTS or full visual acceptance.",
+    "Local screenshot OCR proves multiple recognizable matching passages in sampled reading area, not every glyph or every page."
+  ],
+  "validation": {
+    "targetedRegressionTests": 19,
+    "analyze": "passed",
+    "fullTests": 4220
+  }
+}
