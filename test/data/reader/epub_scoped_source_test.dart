@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:archive/archive.dart';
@@ -8,6 +9,7 @@ import 'package:fbooks/data/reader/epub_flow_converter.dart';
 import 'package:fbooks/data/reader/flow_document_codec.dart';
 import 'package:fbooks/data/reader/html_flow_book.dart';
 import 'package:fbooks/domain/reading/converted_flow_book.dart';
+import 'package:fbooks/domain/reading/flow_document.dart';
 import 'package:fbooks/domain/reading/flow_link.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -125,6 +127,74 @@ void main() {
       );
     },
   );
+
+  test('scoped CSS and shared image bytes survive entry-cache release', () async {
+    final archive = ZipDecoder().decodeBytes(epubConversionFixture());
+    archive.addFile(
+      ArchiveFile.string(
+        'OPS/text/b.xhtml',
+        '<html><head><link rel="stylesheet" href="../styles/main.css"/></head>'
+            '<body><p id="target">Second target</p>'
+            '<img src="../images/pixel.gif" alt="Shared pixel"/></body></html>',
+      ),
+    );
+    final bytes = Uint8List.fromList(ZipEncoder().encode(archive));
+    final eager = await EpubFlowConverter().convert(bytes);
+    final expected = await eager.book.snapshot('book');
+    final actual = await EpubFlowConverter().use(bytes, (conversion) async {
+      expect(conversion.book.styles, eager.book.styles);
+      expect(conversion.book.resources.keys, eager.book.resources.keys);
+      for (final key in eager.book.resources.keys) {
+        final resource = conversion.book.resources[key]!;
+        expect(resource.bytes, eager.book.resources[key]!.bytes);
+        expect(resource.mimeType, eager.book.resources[key]!.mimeType);
+        expect(
+          resource.bytes.lengthInBytes,
+          resource.bytes.buffer.lengthInBytes,
+        );
+      }
+      // 同一图像与样式跨章使用，来源条目可重读但渲染字节不依赖其解压缓存。
+      final first = await conversion.book.chapter(0);
+      final second = await conversion.book.chapter(1);
+      bool hasImage(List<FlowBlock> nodes) => nodes.any(
+        (block) => block.imageBytes != null || hasImage(block.children),
+      );
+      expect(hasImage(first.blocks), isTrue);
+      expect(hasImage(second.blocks), isTrue);
+      return conversion.book.snapshot('book');
+    });
+    expect(
+      FlowDocumentCodec().encode(actual.document),
+      FlowDocumentCodec().encode(expected.document),
+    );
+  });
+
+  test('scoped optional resource failures retain the same diagnostics and fallback', () async {
+    final archive = ZipDecoder().decodeBytes(epubConversionFixture());
+    final opf = utf8
+        .decode(archive.findFile('OPS/book.opf')!.content)
+        .replaceFirst(
+          '</manifest>',
+          '<item id="missing-css" href="styles/missing.css" media-type="text/css"/>'
+              '<item id="missing-image" href="images/missing.png" media-type="image/png"/></manifest>',
+        );
+    archive.addFile(ArchiveFile.string('OPS/book.opf', opf));
+    final bytes = Uint8List.fromList(ZipEncoder().encode(archive));
+    final eager = await EpubFlowConverter().convert(bytes);
+    final expected = await eager.book.snapshot('book');
+    final actual = await EpubFlowConverter().use(bytes, (conversion) async {
+      expect(conversion.unavailableResources, {
+        'styles/missing.css',
+        'images/missing.png',
+      });
+      expect(conversion.unavailableResources, eager.unavailableResources);
+      return conversion.book.snapshot('book');
+    });
+    expect(
+      FlowDocumentCodec().encode(actual.document),
+      FlowDocumentCodec().encode(expected.document),
+    );
+  });
 
   HtmlFlowBook lazy(List<String> reads) => HtmlFlowBook(
     formatKey: 'lazy',

@@ -1,0 +1,36 @@
+{
+  "baseVersion": "5.6.0",
+  "archiveVersion": "4.6.0",
+  "patchSha256": "1aa325c31deaecbb86d51d8a4c689c9a9d258e460d9c2edff9fea56d7d642fd8",
+  "addedPublicEntry": "EpubReader.openArchive(Archive)",
+  "repositoryDependencyChanged": false,
+  "date": "2026-11-24",
+  "license": "MIT",
+  "status": "prototype-only-awaiting-dependency-maintenance-decision",
+  "verification": {
+    "passed": true,
+    "samples": [
+      {
+        "sample": "moby-dick.epub",
+        "htmlEntries": 144,
+        "rawCharacters": 1322256,
+        "allSourcesEqual": true,
+        "repeatedReadsEqual": true,
+        "combinedSourcesDigest": "f09fba6d6b501e55eec87af3dd96f32b2bc553be37ff3118efb1b6d3cbc06360"
+      },
+      {
+        "sample": "wasteland-otf-obf.epub",
+        "htmlEntries": 2,
+        "rawCharacters": 51330,
+        "allSourcesEqual": true,
+        "repeatedReadsEqual": true,
+        "combinedSourcesDigest": "925a1cae3d82036fd942fcdff179d66a3ca2f95826429e3d741184277545a803"
+      }
+    ],
+    "malformedArchiveSameError": true,
+    "limits": "Temporary patched dependency API contract only. Not integrated with Fbooks source budgets, OPF recovery, worker cancellation or publication. Control uses whole ZIP bytes; no process peak-memory measurement."
+  },
+  "productPubspecChanged": false,
+  "productLockChanged": false,
+  "productIntegrationPassed": false
+}

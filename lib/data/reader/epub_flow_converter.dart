@@ -155,8 +155,9 @@ class EpubFlowConverter {
       final unavailable = <String>{};
       for (final entry in content.css.entries) {
         try {
-          styles[normalizeEpubPath(entry.key)] = await entry.value
-              .readContentAsText();
+          styles[normalizeEpubPath(entry.key)] = lazyMarkup
+              ? _readSource(entry.value.getContentFileEntry())
+              : await entry.value.readContentAsText();
         } on Exception {
           unavailable.add(entry.key);
         }
@@ -179,7 +180,9 @@ class EpubFlowConverter {
           );
           final bytes = obfuscation.decode(
             fullPath,
-            Uint8List.fromList(entry.value.getContentStream()),
+            lazyMarkup
+                ? _readBytes(entry.value.getContentFileEntry())
+                : Uint8List.fromList(entry.value.getContentStream()),
           );
           if (obfuscation.contains(fullPath)) validateFont(bytes);
           resources[normalizeEpubPath(entry.value.fileName ?? entry.key)] = (
@@ -245,12 +248,15 @@ class EpubFlowConverter {
   }
 
   // 只释放已解压内容，保留压缩入口供后续章／脚注重读；不能 clear 整个 entry。
-  String _readSource(ArchiveFile entry) {
+  String _readSource(ArchiveFile entry) => utf8.decode(_readBytes(entry));
+
+  Uint8List _readBytes(ArchiveFile entry) {
     final output = OutputMemoryStream();
     entry.writeContent(output, freeMemory: true);
     final bytes = output.getBytes();
     if (bytes.isEmpty) throw const FormatException('Empty EPUB content');
-    return utf8.decode(bytes);
+    // 资源可能随整书存活，不能让小资源持有输出流预留的整块缓冲区。
+    return Uint8List.fromList(bytes);
   }
 
   Future<List<({String title, String reference})>> _navigation(

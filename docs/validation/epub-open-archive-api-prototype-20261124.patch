@@ -1,0 +1,20 @@
+--- a/lib/src/epub_reader.dart
++++ b/lib/src/epub_reader.dart
+@@ -93,9 +93,14 @@
+       loadedBytes = bytes;
+     }
+ 
+-    // Temporarily fall back to standard ZIP while debugging compression
+-    var epubArchive = ZipDecoder().decodeBytes(loadedBytes);
+-
++    return openArchive(ZipDecoder().decodeBytes(loadedBytes));
++  }
++
++  /// Opens an existing archive without constructing an in-memory ZIP input.
++  ///
++  /// The caller owns [epubArchive] and its backing stream and must keep both
++  /// open until all reads complete. This method does not close either handle.
++  static Future<EpubBookRef> openArchive(Archive epubArchive) async {
+     final schema = await SchemaReader.readSchema(epubArchive);
+     final title = schema.package!.metadata!.titles
+         .firstWhere((String name) => true, orElse: () => '');
