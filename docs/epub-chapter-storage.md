@@ -196,3 +196,54 @@ Android 16 同样保留旧缓存及 SQLite 通过升级冒烟，准备 2860 ms�
 回执后仍需检查实际滚动位移和规范位置稳定，再由新进程校验精确恢复。
 原自动化输入的时限和保护不变。尚未启动人工滑动，不计为原生手势通过；
 无需把此前控件滚动或本轮构建成功冒充为真实触摸结果。
+
+
+## 2026-11-24：模拟器原生输入自动验收
+
+用户确认共享阅读交互优先模拟器后，复用已有 WDA／XCTest 和 ADB 驱动完成
+原生滑动及新 OS 进程精确恢复，全程无需人工滑动或真机解锁。此前人工包的
+准备记录保留为历史；人工入口是可选回退，不是这项验收的前置。
+
+| 平台 | 构建 | 接受批次的两个 PID | 三次原生滑动实际位移 | 结果 |
+| --- | --- | --- | --- | --- |
+| iOS 26.5 Simulator／iPhone 17 | Debug | 66047／66080 | 1627.24 px | 通过 |
+| Android 16／API 36 模拟器 | Profile | 3667／4175 | 1324.11 px | 通过 |
+
+样本仍为本地中文书 189 章／1475919 规范字符，两端最长章均完整渲染 20330
+字符，轻量索引、原件不变、无兼容回退及零框架错误通过。首进程保存的完整
+locator 与下一进程入口、renderer 初始位置逐字段一致；证据只提交 locator
+摘要。实际位移和应用内断言共同验收，主机回执不替代内容检查。
+
+[完整证据](validation/epub-simulator-native-scroll-20261124.json)区分两端实际
+驱动版本与环境：Android 首轮样本传输在产品启动前阻塞，保留部分文件后改为
+ADB push、应用身份复制及摘要校验，未修改原生输入／视口／报告截止时间。
+iOS 初轮已通过，随后新增 WDA 模拟器名称与前台 PID 校验，以另一空夹具专项
+复验通过；该复验是保护变更验证，不作为性能重复基准。未请求截图或人工视觉
+审核，不将模拟器注入称为真实手指、真机性能或全部硬件交互已验收。
+
+### 重复执行
+
+[模拟器主机驱动](../tool/run_epub_simulator_native_scroll.py)只接受 Android
+`emulator-*` 与 `ro.kernel.qemu=1`，或 `simctl` 中已经启动的 iOS Simulator；
+安装前检查独立应用 ID。iOS 还检查 WDA 是模拟器、名称匹配，并在触摸前核对
+前台 bundle／PID。它只退出本次测试进程，不删缓存、数据库或历史失败夹具。
+
+先在独立验收宿主使用 `tool/probe_epub_local_sample.dart` 构建，设置
+`FBOOKS_LOCAL_EPUB_SHA256` 与 `FBOOKS_LOCAL_PROBE_RUN`；
+`FBOOKS_LOCAL_CONTROLLED_SCROLL`、`FBOOKS_LOCAL_MANUAL_SCROLL` 均不启用。
+Android 可用 Profile，iOS Simulator 使用 Debug。同名夹具已存在时拒绝覆盖，
+更换 run 名并重建；输出目录也须为新目录。样本只复制到隔离模拟器，不提交正文。
+
+```sh
+python3 tool/run_epub_simulator_native_scroll.py \
+  --platform android --device emulator-5556 \
+  --app /absolute/path/to/independent-profile.apk \
+  --sample /absolute/path/to/sample.epub \
+  --source-sha256 '<sha256>' --run-name native-scroll-acceptance \
+  --output /tmp/fbooks-native-scroll-new
+```
+
+iOS 改为 `--platform ios --device '<simulator-udid>' --app /absolute/path/to/Runner.app`，
+并预先在同一模拟器启动 WDA XCTest runner。驱动默认连接本机 `18124` 端口，
+可用 `--wda-url` 指定；建立会话时关闭 WDA 自动截图。消费现成结构化结果，
+不为本轮主机脚本和文档改动重复 Flutter 全量；此前产品 4268 项基线保留其原始范围。

@@ -1,0 +1,172 @@
+{
+  "date": "2026-11-24",
+  "passed": true,
+  "scope": "simulator-native-input-and-fresh-process-recovery",
+  "applicationSourceCommit": "fc1e438bb52f0955fdfb46288ac09719419deebd",
+  "productImplementationCommit": "1befcfb",
+  "finalDriverSha256": "07180e380974377545b485fee6f64dec2ad445804a3a0ee61ed92bd312b7206f",
+  "probeSourceSha256": "1a0e11ddd3fbfe77338bd67c5ce05ba987cd307153ec2641462936782049151c",
+  "environment": {
+    "iOS": {
+      "runtime": "iOS 26.5 Simulator",
+      "deviceType": "iPhone 17",
+      "buildMode": "debug",
+      "nativeDriver": "WDA 16.17.6 / XCTest",
+      "xcode": "27.2"
+    },
+    "Android": {
+      "runtime": "Android 16 emulator",
+      "sdk": 36,
+      "abi": "arm64-v8a",
+      "buildMode": "profile",
+      "nativeDriver": "adb shell input swipe"
+    }
+  },
+  "results": {
+    "iOS": {
+      "passed": true,
+      "platform": "ios",
+      "surface": "simulator",
+      "driverSourceSha256": "07180e380974377545b485fee6f64dec2ad445804a3a0ee61ed92bd312b7206f",
+      "sourceDigest": "a31973b35b706fc1cbcf752e2d5e4f4afb46f385b313628d33be8f584cc4b8f0",
+      "sourceBytes": 6073156,
+      "nativeInput": [
+        {
+          "pid": 66047,
+          "count": 3,
+          "x": 201,
+          "fromY": 643,
+          "toY": 290,
+          "transport": "wda-xctest-native-touch"
+        }
+      ],
+      "screenshotsCaptured": false,
+      "manualInteractionRequired": false,
+      "sourceUnchanged": true,
+      "runs": [
+        {
+          "pid": 66047,
+          "buildMode": "debug",
+          "cold": true,
+          "prepareMs": 8511,
+          "chapters": 189,
+          "canonicalCharacters": 1475919,
+          "renderedChapterCharacters": 20330,
+          "chapterIndexIsLightweight": true,
+          "compatibilityReason": null,
+          "frameworkErrors": [],
+          "passed": true,
+          "persistedLocatorAtEntrySha256": "1e62cd285b104b5560bb5d663616dfe594f4d0e1c8f1fd5ffd127fa4bc5386c1",
+          "rendererInitialLocatorSha256": "1e62cd285b104b5560bb5d663616dfe594f4d0e1c8f1fd5ffd127fa4bc5386c1",
+          "savedLocatorSha256": "8393555a14a01977cbdb53c750d05fb9680bbacc1d91421e1535d5478104a69f"
+        },
+        {
+          "pid": 66080,
+          "buildMode": "debug",
+          "cold": false,
+          "prepareMs": 1748,
+          "chapters": 189,
+          "canonicalCharacters": 1475919,
+          "renderedChapterCharacters": 20330,
+          "chapterIndexIsLightweight": true,
+          "compatibilityReason": null,
+          "frameworkErrors": [],
+          "passed": true,
+          "persistedLocatorAtEntrySha256": "8393555a14a01977cbdb53c750d05fb9680bbacc1d91421e1535d5478104a69f",
+          "rendererInitialLocatorSha256": "8393555a14a01977cbdb53c750d05fb9680bbacc1d91421e1535d5478104a69f",
+          "savedLocatorSha256": "5607e418b50528ca50d65c18a2fc9c40ac810ae8319c305eeec2b200da0a2cbf"
+        }
+      ],
+      "nativeScrollDelta": 1627.2413608056443,
+      "limits": "Simulator native input injection and fresh-process position contract. Not a physical finger, hardware performance, or visual acceptance."
+    },
+    "Android": {
+      "passed": true,
+      "platform": "android",
+      "surface": "simulator",
+      "driverSourceSha256": "184ea3c4aeafa2c7534b45a6e3ccaf70292f86ffb0595c47a9d37c6e3e5c98cb",
+      "sourceDigest": "a31973b35b706fc1cbcf752e2d5e4f4afb46f385b313628d33be8f584cc4b8f0",
+      "sourceBytes": 6073156,
+      "nativeInput": [
+        {
+          "pid": 3667,
+          "count": 3,
+          "x": 540,
+          "fromY": 1773,
+          "toY": 730,
+          "transport": "adb-input-swipe"
+        }
+      ],
+      "screenshotsCaptured": false,
+      "manualInteractionRequired": false,
+      "sourceUnchanged": true,
+      "runs": [
+        {
+          "pid": 3667,
+          "buildMode": "profile",
+          "cold": true,
+          "prepareMs": 8754,
+          "chapters": 189,
+          "canonicalCharacters": 1475919,
+          "renderedChapterCharacters": 20330,
+          "chapterIndexIsLightweight": true,
+          "compatibilityReason": null,
+          "frameworkErrors": [],
+          "passed": true,
+          "persistedLocatorAtEntrySha256": "1e62cd285b104b5560bb5d663616dfe594f4d0e1c8f1fd5ffd127fa4bc5386c1",
+          "rendererInitialLocatorSha256": "1e62cd285b104b5560bb5d663616dfe594f4d0e1c8f1fd5ffd127fa4bc5386c1",
+          "savedLocatorSha256": "9aff67fcc5dc5a8bfe9c5bbcf11aae0d26133cbdbc79208d0abd32a5e549ed27"
+        },
+        {
+          "pid": 4175,
+          "buildMode": "profile",
+          "cold": false,
+          "prepareMs": 1960,
+          "chapters": 189,
+          "canonicalCharacters": 1475919,
+          "renderedChapterCharacters": 20330,
+          "chapterIndexIsLightweight": true,
+          "compatibilityReason": null,
+          "frameworkErrors": [],
+          "passed": true,
+          "persistedLocatorAtEntrySha256": "9aff67fcc5dc5a8bfe9c5bbcf11aae0d26133cbdbc79208d0abd32a5e549ed27",
+          "rendererInitialLocatorSha256": "9aff67fcc5dc5a8bfe9c5bbcf11aae0d26133cbdbc79208d0abd32a5e549ed27",
+          "savedLocatorSha256": "7f524007918c661e6bd29dab6c032f059dd22db85a3601055f9fce8386fef515"
+        }
+      ],
+      "nativeScrollDelta": 1324.1100134106484,
+      "limits": "Simulator native input injection and fresh-process position contract. Not a physical finger, hardware performance, or visual acceptance."
+    }
+  },
+  "checks": {
+    "pythonCompile": true,
+    "cliHelp": true,
+    "nonEmulatorAndroidIdRejectedBeforeAdbAndInstall": true,
+    "iOSWdaSimulatorNameAndForegroundPidChecked": true,
+    "independentAppIdsChecked": true,
+    "freshFixturesNoDeletion": true
+  },
+  "validationScope": "Host driver and documentation only; no Dart application code changed. Reused existing conversion/preflight and local SQLite assertions through real OS input. No network service business branches, no mock business logic, no repeated Flutter baseline. Previous application baseline remains 4268, not rerun in this change.",
+  "sourceVersionNote": "Android passed before iOS-only WDA identity/foreground guards were added. Each result records its actual driver hash; guarded iOS was then verified with a separate fresh fixture.",
+  "resolvedFailures": [
+    {
+      "classification": "host transport",
+      "phase": "Android fixture copy before product launch",
+      "cause": "Large exec-in plus tee transfer stalled after partial output; written bytes 607741 of 6073156.",
+      "resolution": "Stop only the identified tee child, preserve partial fixture under an aborted-transfer name, use adb push to unique staging then app-owned copy and SHA-256 validation. Native input, viewport and report deadlines unchanged.",
+      "productAcceptanceCounted": false
+    },
+    {
+      "classification": "host environment",
+      "phase": "Python syntax check",
+      "cause": "System Python attempted bytecode write to a non-writable user cache directory.",
+      "resolution": "Use dedicated temporary PYTHONPYCACHEPREFIX; syntax check passed without sandbox escalation."
+    }
+  ],
+  "limits": [
+    "Simulator OS input injection is not a physical finger or hardware-performance benchmark.",
+    "No screenshot, OCR text or private EPUB content is committed.",
+    "ZIP/resource residency, oversized single-chapter handling and release performance targets remain separate work."
+  ],
+  "unresolvedFailures": []
+}
