@@ -22,6 +22,8 @@ class HtmlFlowBook {
     required this.formatKey,
     required List<MapEntry<String, String>> files,
     required this.inspection,
+    this.readMarkup,
+    this.markupLengths = const {},
     this.resources = const {},
     this.styles = const {},
     this.resolvePath = resolveEpubPath,
@@ -61,6 +63,14 @@ class HtmlFlowBook {
   final String formatKey;
   final List<MapEntry<String, String>> _files;
   final PublicationInspection inspection;
+
+  /// 输入作用域提供的正文读取器；未提供时使用内存中的文件正文。
+  ///
+  /// 按路径读取且不缓存，调用方应等待所有读取完成后再关闭输入。
+  final Future<String> Function(String path)? readMarkup;
+
+  /// 预扫描得到的源码长度，用于无正文章头的阅读时长估计。
+  final Map<String, int> markupLengths;
   final Map<String, EpubStyleResource> resources;
   final Map<String, String> styles;
   final String? Function(String?, String?) resolvePath;
@@ -86,7 +96,8 @@ class HtmlFlowBook {
           title: _title(index),
           text: '',
           sourceKey: _key(index),
-          estimatedCharacterCount: file.value.length ~/ 2,
+          estimatedCharacterCount:
+              (markupLengths[file.key] ?? file.value.length) ~/ 2,
         ),
     ],
     tableOfContents: List.unmodifiable(_contents),
@@ -125,12 +136,15 @@ class HtmlFlowBook {
     }
   }
 
+  Future<String> _markup(int index) async =>
+      await readMarkup?.call(_files[index].key) ?? _files[index].value;
+
   Future<(FlowHtmlContent, List<FlowEmbeddedFont>)> _content(
     int index, {
     required bool resources,
   }) async {
     final file = _files[index];
-    final document = html.parse(file.value);
+    final document = html.parse(await _markup(index));
     // 样式可能影响正文空白，搜索与阅读均执行同一 CSS 转换。
     final fonts = await _styles(resources: resources)
         .resolve(document, file.key);
@@ -297,7 +311,7 @@ class HtmlFlowBook {
     for (final entry in targets.entries) {
       checkCancelled();
       if (entry.key < 0 || entry.key >= _files.length) continue;
-      final document = html.parse(_files[entry.key].value);
+      final document = html.parse(await _markup(entry.key));
       final nodes = <String, dom.Element>{};
       for (final node
           in document.body?.querySelectorAll('[id], a[name]') ??
@@ -411,8 +425,7 @@ class HtmlFlowBook {
               target.anchor,
             ) ==
             true) {
-      final source = _files[target.chapterIndex];
-      final document = html.parse(source.value);
+      final document = html.parse(await _markup(target.chapterIndex));
       final selected = document.body
           ?.querySelectorAll('[id], a[name]')
           .where(

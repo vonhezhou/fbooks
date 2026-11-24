@@ -199,21 +199,22 @@ class LocalEpubFlowConversion
     Uint8List bytes,
     FlowConversionKey key,
   ) async {
-    final converted = await EpubFlowConverter().convert(bytes);
-    final snapshot = await converted.book.snapshot(key.publicationId);
-    return FlowConversionArtifact(
-      key: key,
-      book: snapshot,
-      notices: Map.unmodifiable(
-        converted.notices.map(
-          (chapter, notices) => MapEntry(
-            chapter,
-            List<String>.unmodifiable(notices.map((notice) => notice.name)),
+    return EpubFlowConverter().use(bytes, (converted) async {
+      final snapshot = await converted.book.snapshot(key.publicationId);
+      return FlowConversionArtifact(
+        key: key,
+        book: snapshot,
+        notices: Map.unmodifiable(
+          converted.notices.map(
+            (chapter, notices) => MapEntry(
+              chapter,
+              List<String>.unmodifiable(notices.map((notice) => notice.name)),
+            ),
           ),
         ),
-      ),
-      unavailableResources: converted.unavailableResources,
-    );
+        unavailableResources: converted.unavailableResources,
+      );
+    });
   }
 
   // 只捕获输入快照与版本键，避免后台闭包携带仓储或界面取消回调。
@@ -228,21 +229,20 @@ Future<void> _runChapterConversion(
 ) async {
   final (events, bytes, key) = request;
   try {
-    final converted = await EpubFlowConverter().convert(bytes);
-    final index = await converted.book.snapshotTo(
-      key.publicationId,
-      writeChapter: (chapter) async {
-        final ack = ReceivePort();
-        try {
-          events.send((chapter, ack.sendPort));
-          await ack.first;
-        } finally {
-          ack.close();
-        }
-      },
-    );
-    events.send(
-      FlowChapterConversionResult(
+    final result = await EpubFlowConverter().use(bytes, (converted) async {
+      final index = await converted.book.snapshotTo(
+        key.publicationId,
+        writeChapter: (chapter) async {
+          final ack = ReceivePort();
+          try {
+            events.send((chapter, ack.sendPort));
+            await ack.first;
+          } finally {
+            ack.close();
+          }
+        },
+      );
+      return FlowChapterConversionResult(
         index: index,
         notices: Map.unmodifiable(
           converted.notices.map(
@@ -253,8 +253,9 @@ Future<void> _runChapterConversion(
           ),
         ),
         unavailableResources: converted.unavailableResources,
-      ),
-    );
+      );
+    });
+    events.send(result);
   } catch (error, stack) {
     events.send((error, stack));
   }

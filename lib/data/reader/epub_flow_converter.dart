@@ -1,4 +1,5 @@
 import 'dart:typed_data';
+import 'dart:convert';
 
 import 'package:archive/archive.dart';
 import 'package:epub_pro/epub_pro.dart';
@@ -45,9 +46,25 @@ class EpubFlowConverter {
   static const maxNodes = 100000;
   static const maxDepth = 128;
 
-  Future<EpubFlowConversion> convert(Uint8List bytes) async {
+  Future<EpubFlowConversion> convert(Uint8List bytes) =>
+      _read(bytes, (conversion) async => conversion);
+
+  /// 在输入有效期内按需重读清洗源码，不保留整书清洗后的 HTML。
+  ///
+  /// 回调必须等待全部读取完成；返回后正文读取被拒绝。ZIP、CSS 与资源仍随书持有。
+  Future<T> use<T>(
+    Uint8List bytes,
+    Future<T> Function(EpubFlowConversion conversion) consume,
+  ) => _read(bytes, consume, lazyMarkup: true);
+
+  Future<T> _read<T>(
+    Uint8List bytes,
+    Future<T> Function(EpubFlowConversion conversion) consume, {
+    bool lazyMarkup = false,
+  }) async {
     _validateArchive(bytes);
     final book = await openEpubBook(bytes);
+    var closed = false;
     try {
       final content = book.content;
       final package = book.schema?.package;
@@ -59,6 +76,7 @@ class EpubFlowConverter {
           item.id: item,
       };
       final files = <MapEntry<String, String>>[];
+      final markupLengths = <String, int>{};
       final notices = <String, Set<EpubConversionNotice>>{};
       final titles = <String, String>{};
       final headings = <String, List<String>>{};
@@ -105,7 +123,11 @@ class EpubFlowConverter {
         if (name == null || source == null || !visited.add(name)) {
           throw const FormatException('Invalid EPUB spine reference');
         }
-        final prepared = _prepareMarkup(await source.readContentAsText());
+        final prepared = _prepareMarkup(
+          lazyMarkup
+              ? _readSource(source.getContentFileEntry())
+              : await source.readContentAsText(),
+        );
         notices[name] = Set.unmodifiable(prepared.notices);
         if (prepared.title case final title? when title.isNotEmpty) {
           titles[name] = title;
@@ -119,7 +141,8 @@ class EpubFlowConverter {
         )) {
           layouts[name] = const {FlowLayoutFeature.fixedLayout};
         }
-        files.add(MapEntry(name, prepared.markup));
+        markupLengths[name] = prepared.markup.length;
+        files.add(MapEntry(name, lazyMarkup ? '' : prepared.markup));
         for (final prefix in legacyPrefixes[source.fileName] ?? <String>{}) {
           keyPrefixes[prefix] =
               'epub:${normalizeEpubPath(path.posix.join(book.schema?.contentDirectoryPath ?? '', name))}#';
@@ -179,6 +202,15 @@ class EpubFlowConverter {
       final converted = HtmlFlowBook(
         formatKey: 'epub',
         files: files,
+        markupLengths: Map.unmodifiable(markupLengths),
+        readMarkup: lazyMarkup
+            ? (name) async {
+                if (closed) throw StateError('EPUB source scope is closed');
+                return _prepareMarkup(
+                  _readSource(content.html[name]!.getContentFileEntry()),
+                ).markup;
+              }
+            : null,
         inspection: PublicationInspection(
           metadata: PublicationMetadataPatch(
             title: book.title,
@@ -199,14 +231,26 @@ class EpubFlowConverter {
         chapterKey: (name) =>
             'epub:${normalizeEpubPath(path.posix.join(directory, name))}#',
       );
-      return EpubFlowConversion(
-        book: converted,
-        notices: Map.unmodifiable(notices),
-        unavailableResources: Set.unmodifiable(unavailable),
+      return await consume(
+        EpubFlowConversion(
+          book: converted,
+          notices: Map.unmodifiable(notices),
+          unavailableResources: Set.unmodifiable(unavailable),
+        ),
       );
     } finally {
+      closed = true;
       await book.epubArchive.clear();
     }
+  }
+
+  // 只释放已解压内容，保留压缩入口供后续章／脚注重读；不能 clear 整个 entry。
+  String _readSource(ArchiveFile entry) {
+    final output = OutputMemoryStream();
+    entry.writeContent(output, freeMemory: true);
+    final bytes = output.getBytes();
+    if (bytes.isEmpty) throw const FormatException('Empty EPUB content');
+    return utf8.decode(bytes);
   }
 
   Future<List<({String title, String reference})>> _navigation(
