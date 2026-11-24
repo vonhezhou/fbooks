@@ -1,0 +1,127 @@
+{
+  "date": "2026-11-24",
+  "stage": "chapter-release-observation-preparation",
+  "preparationPassed": true,
+  "hardwareObservationCompleted": false,
+  "productCommit": "6fbc77f",
+  "sourceSha256": {
+    "tool/probe_epub_local_sample.dart": "f3dd60d1fba433b6fd0f7534cfdf413fa20794742fddf9e6f1611f069d9fbcbc",
+    "tool/epub_probe_reports.dart": "a608eb863eb5ca9c3c07ab12b5e7f866ebeb44ede36bb8d95b5fd358cdf74f5b",
+    "test/tool/epub_probe_reports_test.dart": "6e2559bffeaa9e41f2289384f8cc634e15c89f5e76cd25a06ffcf443ba76e773"
+  },
+  "validation": {
+    "staticAnalysis": "passed",
+    "fullSuitePassed": 4308,
+    "reportAndIdentityTestsPassed": 6,
+    "logsSha256": {
+      "fbooks-release-probe-analyze.log": "f4901aed1405e88eb4d2ddc68e1c562778648415c0b52de6bf7865f191db0c2e",
+      "fbooks-release-probe-full.log": "4ea446ab4c80d6a3ed99e1de7eed9e47a325e6f07adfad21a0fc06f2c8ca4694",
+      "fbooks-release-probe-targeted.log": "20b48b2e0ce13eb6e0972f641c148a3689cadad30fd9b05b66ce60c05d389de8",
+      "fbooks-chapter-release-ios-build.log": "1d73446600697a572d3a80bc25797cfc2898183fb4f40ae48f8a2ffcb4a58c48",
+      "fbooks-chapter-release-android-build.log": "cead8fd0c8dfe55b0a6021a0646b92c4444f1dcdae1853a701abca607b909b1e",
+      "fbooks-chapter-release-simulator.log": "296099b89a68e716a9471d2652d70a5c6f399472714d256217d03db403d3b152"
+    }
+  },
+  "packages": {
+    "ios": {
+      "bundleIdentifier": "com.github.vonhezhou.fbooks.flowConversionAcceptance",
+      "supportedPlatforms": [
+        "iPhoneOS"
+      ],
+      "developmentSignatureVerifiedWithHostAccess": true,
+      "executableSha256": "31afa4a56e701d5a3f318c47c1de30fa68a1f0dd2cb478d5d6fc38ed85199ea9",
+      "dartAotImageSha256": "0986f5ed822698f1e5502f59608c78613f9fda9a2cbad2e167d533ad5142f009",
+      "pinnedAssetSha256": "a31973b35b706fc1cbcf752e2d5e4f4afb46f385b313628d33be8f584cc4b8f0"
+    },
+    "android": {
+      "package": "com.github.vonhezhou.fbooks.flow_conversion_acceptance",
+      "debuggable": false,
+      "apkSha256": "4ba5f8e2704977d804f640df73391baca4111d2d364a58bba9b5fc56adf8c695",
+      "bytes": 51539880
+    }
+  },
+  "reportChannel": {
+    "address": "127.0.0.1",
+    "devicePort": 18766,
+    "method": "GET",
+    "allowedFiles": [
+      "report-first.json",
+      "report-reopen.json",
+      "failure.txt"
+    ],
+    "otherPathsAndMethods": 404,
+    "symbolicLinksRejected": true
+  },
+  "sample": {
+    "kind": "user-authorized local isolated copy",
+    "sourceDigest": "a31973b35b706fc1cbcf752e2d5e4f4afb46f385b313628d33be8f584cc4b8f0",
+    "canonicalCharacters": 1475919,
+    "sourceBytes": 6073156,
+    "largestChapterCharacters": 20330
+  },
+  "androidSimulatorReleaseSmoke": {
+    "passed": true,
+    "functionalOnly": true,
+    "firstConversions": 1,
+    "cacheNewProcesses": 1,
+    "runs": [
+      {
+        "pid": 10386,
+        "platform": "android",
+        "buildMode": "release",
+        "cold": true,
+        "releaseBenchmark": true,
+        "sourceDigest": "a31973b35b706fc1cbcf752e2d5e4f4afb46f385b313628d33be8f584cc4b8f0",
+        "sourceBytes": 6073156,
+        "chapters": 189,
+        "canonicalCharacters": 1475919,
+        "largestChapterCharacters": 20330,
+        "renderedChapterCharacters": 20330,
+        "scrollTransport": "flutter-scroll-position",
+        "passed": true,
+        "persistedLocatorAtEntrySha256": "1e62cd285b104b5560bb5d663616dfe594f4d0e1c8f1fd5ffd127fa4bc5386c1",
+        "rendererInitialLocatorSha256": "1e62cd285b104b5560bb5d663616dfe594f4d0e1c8f1fd5ffd127fa4bc5386c1",
+        "savedLocatorSha256": "a447ed63f7f6f0c02e216ba8bea030b037db60b7ce74db7a6421f353fb8213a3"
+      },
+      {
+        "pid": 10493,
+        "platform": "android",
+        "buildMode": "release",
+        "cold": false,
+        "releaseBenchmark": true,
+        "sourceDigest": "a31973b35b706fc1cbcf752e2d5e4f4afb46f385b313628d33be8f584cc4b8f0",
+        "sourceBytes": 6073156,
+        "chapters": 189,
+        "canonicalCharacters": 1475919,
+        "largestChapterCharacters": 20330,
+        "renderedChapterCharacters": 20330,
+        "scrollTransport": "flutter-scroll-position",
+        "passed": true,
+        "persistedLocatorAtEntrySha256": "a447ed63f7f6f0c02e216ba8bea030b037db60b7ce74db7a6421f353fb8213a3",
+        "rendererInitialLocatorSha256": "a447ed63f7f6f0c02e216ba8bea030b037db60b7ce74db7a6421f353fb8213a3",
+        "savedLocatorSha256": "d818db90dec64dd39147cd59c1e03a5a9748ab42cc4ebcc8dcfd6b4e745b2dd9"
+      }
+    ],
+    "readOnlyEndpointSuccessAndRejection": true,
+    "hostForwardRemoved": true,
+    "physicalPerformanceClaim": false
+  },
+  "nextHardwarePlan": {
+    "surfaces": [
+      "iPhone",
+      "Android physical device"
+    ],
+    "firstConversionsPerDevice": 1,
+    "cacheNewProcessesPerDevice": 5,
+    "manualSwipesRequired": false,
+    "requiresUserUnlock": true,
+    "performanceThresholdDefined": false
+  },
+  "limits": [
+    "Physical Release measurements have not run; current device readiness requires user unlock.",
+    "Simulator Release smoke validates execution/reporting and exact progress recovery, not hardware performance.",
+    "Programmatic scrolling does not count as physical finger or manual visual acceptance.",
+    "prepareMs excludes asset extraction and is not complete icon-to-readable startup latency; RSS includes Flutter/native/probe/layout.",
+    "No publication performance threshold or repeated stable cold baseline is claimed."
+  ]
+}

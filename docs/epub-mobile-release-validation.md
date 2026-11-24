@@ -62,3 +62,31 @@ iOS 读取开发签名验收容器，Android 使用上述回环报告端口，�
 
 尚无既定首转耗时、峰值内存或帧时间验收阈值，也未覆盖多设备、持续热负载和
 商店分发签名配置。因此 A6 性能验收仍保留，不能仅因 Release 构建成功而勾完。
+
+## 2026-11-24：分章新路径的 Release 观测准备
+
+上面的 Moby-Dick 数值保留为旧整书阶段历史，不用旧探针代替当前分章路径。
+当前[本地分章探针](../tool/probe_epub_local_sample.dart)已经准备好两端独立
+Release 包，iOS 开发签名验证通过，Android aapt 确认不可调试。
+[准备证据](validation/epub-chapter-release-preparation-20261124.json)记录静态分析、
+全量 4308 项、6 项报告／身份定向检查及 Android 模拟器实际 Release 功能冒烟。
+模拟器完成一次首转和一个缓存新进程，中文长篇正文、原件摘要和保存／入口
+locator 逐字段一致；这些结果不是硬件性能数据。
+
+启动参数为 `FBOOKS_LOCAL_RELEASE_BENCHMARK=true`、
+`FBOOKS_LOCAL_CONTROLLED_SCROLL=true`、
+`FBOOKS_LOCAL_PROBE_RUN=file-input-release-20261124`，并明确固定本地样本摘要。
+Release 模式和程序滚动在运行时断言；基准模式记录滚动后的结构化状态即可
+继续，不要求截图回执或手动滑动，未开启此参数的已有协议保持原样。
+
+[只读报告通道](../tool/epub_probe_reports.dart)只监听 Android 的
+`127.0.0.1:18766`，GET 白名单仍为两份报告和 `failure.txt`；缺失文件、其他
+路径、写入方法及符号链接返回 404。身份验证和隔离目录先于绑定，主机仅在
+本轮 ADB 动态转发读取，结束移除该映射。没有向网络公开书库或增加产品权限。
+
+下一步在同一授权中文隔离样本上，各做一次首转与五个缓存新进程，校验
+实际 Release 模式、原件不变、无回退和精确恢复。当前两端设备需解锁，尚未
+开始这批真机观测；独立包和驱动已准备。Release 耗时与峰值观测依赖实际
+CPU、存储及内存环境，模拟器只承担功能验证。`prepareMs` 不含资产解包，不是
+从点击图标到可读的端到端时间；RSS 含探针、Flutter、原生和布局，不是净正文
+内存。尚无发布阈值，不将准备完成或功能冒烟算作性能达标。

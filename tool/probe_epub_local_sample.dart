@@ -28,7 +28,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:path_provider/path_provider.dart';
 
 import 'epub_native_probe_paths.dart';
+import 'epub_probe_reports.dart';
 
+const _releaseBenchmark = bool.fromEnvironment(
+  'FBOOKS_LOCAL_RELEASE_BENCHMARK',
+);
 const _windowBoundary = bool.fromEnvironment('FBOOKS_WINDOW_BOUNDARY_PROBE');
 const _digest = String.fromEnvironment('FBOOKS_LOCAL_EPUB_SHA256');
 const _reason = String.fromEnvironment('FBOOKS_EXPECT_COMPATIBILITY');
@@ -75,6 +79,10 @@ Future<void> main() async {
     RegExp(r'^[a-f0-9]{64}$').hasMatch(_digest),
     'Explicit local sample digest required',
   );
+  _check(
+    !_releaseBenchmark || (kReleaseMode && _controlledScroll && !_manualScroll),
+    'Release benchmark requires Release mode and controlled scrolling',
+  );
   runApp(
     const MaterialApp(home: Scaffold(body: Text('Local EPUB acceptance'))),
   );
@@ -85,8 +93,12 @@ Future<void> main() async {
     ),
   );
   await root.create(recursive: true);
+  if (_releaseBenchmark && Platform.isAndroid) {
+    await serveEpubProbeReports(root);
+  }
   final cold = !File('${root.path}/first-complete').existsSync();
   final report = <String, Object?>{
+    'releaseBenchmark': _releaseBenchmark,
     'pid': pid,
     'platform': Platform.operatingSystem,
     'buildMode': kDebugMode ? 'debug' : (kProfileMode ? 'profile' : 'release'),
@@ -375,10 +387,15 @@ Future<void> main() async {
         await File('${root.path}/ui-ready.json').writeAsString(
           jsonEncode({'pid': pid, 'scrollPixels': scroll.position.pixels}),
         );
-        await _until(
-          () => File('${root.path}/ui-capture-done').existsSync(),
-          'Host captured UI artifact',
-        );
+        if (!_releaseBenchmark) {
+          await _until(
+            () => File('${root.path}/ui-capture-done').existsSync(),
+            'Host captured UI artifact',
+          );
+        } else {
+          report['uiAcknowledgement'] =
+              'Structured state only; no visual capture';
+        }
       } else {
         final box = context.findRenderObject()! as RenderBox;
         final origin = box.localToGlobal(Offset.zero);
