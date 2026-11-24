@@ -1,4 +1,7 @@
 import 'dart:io';
+import 'dart:convert';
+
+import 'package:archive/archive.dart';
 
 import 'package:crypto/crypto.dart';
 import 'package:fbooks/application/reader/flow_reading_session.dart';
@@ -137,6 +140,96 @@ void main() {
       expect(() => second.loadChapter(0), throwsStateError);
     },
   );
+
+  Future<void> writeFourChapters({bool corruptLast = false}) async {
+    final archive = ZipDecoder().decodeBytes(epubConversionFixture());
+    final opf = utf8
+        .decode(archive.findFile('OPS/book.opf')!.content)
+        .replaceFirst(
+          '</manifest>',
+          '<item id="c" href="text/c.xhtml" media-type="application/xhtml+xml"/>'
+              '<item id="d" href="text/d.xhtml" media-type="application/xhtml+xml"/>'
+              '</manifest>',
+        )
+        .replaceFirst(
+          '</spine>',
+          '<itemref idref="c"/><itemref idref="d"/></spine>',
+        );
+    archive.addFile(ArchiveFile.string('OPS/book.opf', opf));
+    archive.addFile(
+      ArchiveFile.string(
+        'OPS/text/c.xhtml',
+        '<html><body><p>Third 中文 chapter</p></body></html>',
+      ),
+    );
+    archive.addFile(
+      corruptLast
+          ? ArchiveFile('OPS/text/d.xhtml', 1, [255])
+          : ArchiveFile.string(
+              'OPS/text/d.xhtml',
+              '<html><body><p>Fourth chapter</p></body></html>',
+            ),
+    );
+    await source.writeAsBytes(ZipEncoder().encode(archive));
+  }
+
+  test('legacy chapter cache keeps two recently used bodies and rereads evicted source exactly', () async {
+    await writeFourChapters();
+    final reader = await factory.open(publication());
+    addTearDown(reader.close);
+    expect(reader.document.chapters, hasLength(4));
+    final first = await reader.loadChapter(0);
+    final second = await reader.loadChapter(1);
+    expect(identical(await reader.loadChapter(0), first), isTrue);
+    await reader.loadChapter(2);
+    expect(identical(await reader.loadChapter(0), first), isTrue);
+    final reloaded = await reader.loadChapter(1);
+    expect(identical(reloaded, second), isFalse);
+    expect(reloaded.text, second.text);
+    expect(reloaded.transitionalHtml, second.transitionalHtml);
+    expect(FlowTextIndex(reloaded).revision, FlowTextIndex(second).revision);
+    expect(
+      FlowTextIndex(reloaded).chapterKey,
+      FlowTextIndex(second).chapterKey,
+    );
+    final link = await (reader as FlowLinkReadingSession).loadLinkContent(
+      const FlowLinkTarget(chapterIndex: 1, anchor: 'target'),
+    );
+    expect(link!.locator.textRange!.revision, FlowTextIndex(second).revision);
+    expect(
+      (await (reader as FlowSearchReadingSession).loadSearchChapter(1)).text,
+      second.text,
+    );
+  });
+
+  test('chapter requests stay merged while more than two distinct reads are in flight and close drains them', () async {
+    await writeFourChapters();
+    final reader = await factory.open(publication());
+    addTearDown(reader.close);
+    final requests = List.generate(4, reader.loadChapter);
+    expect(identical(reader.loadChapter(0), requests.first), isTrue);
+    final closing = reader.close();
+    final chapters = await Future.wait(requests);
+    expect(chapters.map((c) => c.index), [0, 1, 2, 3]);
+    expect(chapters.last.text, contains('Fourth chapter'));
+    await closing;
+    expect(await copies(), isEmpty);
+    expect(() => reader.loadChapter(0), throwsStateError);
+  });
+
+  test('a failed chapter read can retry without discarding successful nearby bodies', () async {
+    await writeFourChapters(corruptLast: true);
+    final reader = await factory.open(publication());
+    addTearDown(reader.close);
+    final first = await reader.loadChapter(0);
+    final failed = reader.loadChapter(3);
+    await expectLater(failed, throwsFormatException);
+    final retry = reader.loadChapter(3);
+    expect(identical(retry, failed), isFalse);
+    await expectLater(retry, throwsFormatException);
+    expect(identical(await reader.loadChapter(0), first), isTrue);
+    expect((await reader.loadChapter(2)).text, contains('Third 中文 chapter'));
+  });
 
   test('worker open failure removes input and permits clean retry', () async {
     await source.writeAsString('Not an EPUB');

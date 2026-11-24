@@ -1,0 +1,46 @@
+{
+  "date": "2026-11-24",
+  "stage": "S3k-legacy-session-chapter-cache",
+  "passed": true,
+  "sourceSha256": {
+    "lib/data/reader/local_flow_reading_session.dart": "6042e24a3d51de0fde0d1a15b3654afc18a1e21e8a5405b6cccfdbeac40e4744",
+    "test/data/reader/epub_legacy_input_lifetime_test.dart": "4847e5fe95636020e4834738be83d4234d9dfe2c82d743a9d950cbb1057ad650"
+  },
+  "behavior": {
+    "completedChaptersRetained": 2,
+    "policy": "least recently used",
+    "pendingRequests": "merged separately until completion; not evicted",
+    "failure": "remove pending request; allow retry without evicting successful neighbors",
+    "close": "drain worker requests; never repopulate closed chapter/font caches"
+  },
+  "verification": {
+    "regressionBeforeFix": "evicted chapter returned identical object; expected a fresh exact reread",
+    "targetedTestsPassed": 6,
+    "moduleTestsPassed": 20,
+    "fullTestsPassed": 4313,
+    "staticAnalysis": "No issues found",
+    "diffCheck": "passed",
+    "boundary": "real temporary ZIP, disk snapshot and worker; no external service or pure-rule mocks",
+    "checks": [
+      "LRU hit refreshes recency",
+      "evicted source reread preserves text and HTML",
+      "chapter identity and canonical revision unchanged",
+      "link and search revisions consistent",
+      "four distinct pending requests retain same-chapter deduplication",
+      "close drains requests and deletes snapshot",
+      "invalid UTF-8 chapter failure permits new retry and nearby successful reads"
+    ]
+  },
+  "unchanged": [
+    "storage protocol",
+    "locator version",
+    "fixed epub_pro patch",
+    "source snapshot lease and cleanup"
+  ],
+  "limitations": [
+    "cache count is not a process memory byte limit",
+    "caller-held chapters, in-flight results, fonts, ZIP decoded entries and DOM may remain",
+    "no hardware RSS or performance improvement claim",
+    "no native UI or hardware validation required for this data-layer change"
+  ]
+}

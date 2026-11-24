@@ -59,6 +59,9 @@ iPhone 12 准备／预检为 13248／2300 ms（缓存中位数），Android 16 �
 保留原始输入范围及原件 revision 检查，不收窄兼容输入，也不放宽正式转换预算。
 所有关闭等待者共享实际回收的完成信号，结果与退出同端口排序；文件 I/O 的
 Widget 测试在 `tester.runAsync` 内管理真实会话生命周期。存储与定位版本不变。
+[S3k 兼容章缓存](epub-incremental-conversion.md#s3k兼容会话正文缓存有界化2026-11-24-完成)
+最多保留最近两章，在途请求独立合并，失败可重试，关闭后的结果不重新缓存。
+这不是进程内存上限；旧 worker 的 ZIP 解压条目、字体与完整 DOM 仍有驻留。
 
 ## Dependency direction
 

@@ -174,7 +174,8 @@ class _LazyEpubFlowReadingSession
   @override
   final bool hasMediaOverlay;
   final Future<void> Function(FlowEmbeddedFont) registerFont;
-  final _chapterCache = <int, Future<FlowChapter>>{};
+  final _chapterCache = <int, FlowChapter>{};
+  final _pendingChapters = <int, Future<FlowChapter>>{};
   final _fonts = <String, Future<FlowEmbeddedFont>>{};
   var _closed = false;
 
@@ -186,11 +187,21 @@ class _LazyEpubFlowReadingSession
     if (index < 0 || index >= chapters.length) {
       throw RangeError.index(index, chapters, 'index');
     }
-    return _chapterCache.putIfAbsent(index, () async {
+    final cached = _chapterCache.remove(index);
+    if (cached != null) {
+      _chapterCache[index] = cached;
+      return Future.value(cached);
+    }
+    // 在途请求独立合并，不随已完成正文的淘汰重复读取。
+    return _pendingChapters.putIfAbsent(index, () async {
       try {
         final chapter = await worker.loadChapter(index);
         final fonts = <FlowEmbeddedFont>[];
         for (final font in chapter.embeddedFonts) {
+          if (_closed) {
+            fonts.add(font);
+            continue;
+          }
           fonts.add(
             await _fonts.putIfAbsent(font.family, () async {
               try {
@@ -205,7 +216,7 @@ class _LazyEpubFlowReadingSession
           );
         }
         // 多章共用同一字体字节，避免章节缓存重复持有传入的完整字体副本。
-        return FlowChapter(
+        final loaded = FlowChapter(
           index: chapter.index,
           title: chapter.title,
           text: chapter.text,
@@ -217,9 +228,15 @@ class _LazyEpubFlowReadingSession
           layoutFeatures: chapter.layoutFeatures,
           embeddedFonts: List.unmodifiable(fonts),
         );
-      } catch (_) {
-        _chapterCache.remove(index);
-        rethrow;
+        if (!_closed) {
+          _chapterCache[index] = loaded;
+          while (_chapterCache.length > 2) {
+            _chapterCache.remove(_chapterCache.keys.first);
+          }
+        }
+        return loaded;
+      } finally {
+        _pendingChapters.remove(index);
       }
     });
   }
