@@ -1,0 +1,210 @@
+{
+  "date": "2026-11-24",
+  "stage": "S3h-legacy-overlay-file-backed-input",
+  "passed": true,
+  "sourceSha256": {
+    "lib/app/providers.dart": "da12ae3465be5fa3b15938ec49e4fd27b27cadca28c34b221e7b9589d371120a",
+    "lib/data/reader/epub_source_snapshots.dart": "5bc5dc21ab7c10d28e1b2bd06b6ec26d005f13f7268315d6094c8d9814f9d037",
+    "lib/data/reader/local_flow_reading_session.dart": "811db00db8aea6e2851058b05183e33c3023cc53f3d34d8e09589267144031c0",
+    "test/data/reader/epub_legacy_input_lifetime_test.dart": "e3289ce70cf24f226939617026645a30d2fade159877ae8dccb70b8f0b9244ca",
+    "test/data/reader/epub_source_snapshots_test.dart": "41bca6537b55d192040f954024c5ec5633eb5d7f9916f51c050ed4ba38322ee2",
+    "test/features/reader/presentation/flow_reader_page_test.dart": "6cf4b455f77b8e6e184ada149a0df457b5fbc27e29976e78d10a74b6d36eb6e3",
+    "tool/probe_epub_legacy_input.dart": "a0c69f5a71a46dcfe58020c7854ad3bd87cbc85ff2a850e6b4d1a31872f257d9"
+  },
+  "contracts": {
+    "legacyZipReadAsBytesRemoved": true,
+    "immutableDiskCopy": true,
+    "fingerprintWhileCopying": true,
+    "legacyInputRangePreserved": true,
+    "formalArchiveBudgetBytes": 67108864,
+    "formalInputBudgetChanged": false,
+    "originalRevisionCheckPreserved": true,
+    "resultAndExitShareEventPort": true,
+    "concurrentRequestsHaveIds": true,
+    "deleteSnapshotAfterWorkerExit": true,
+    "closeWaitersShareCompletion": true,
+    "storageAndLocatorVersionsChanged": false
+  },
+  "tests": {
+    "staticAnalysis": "passed",
+    "fullSuitePassed": 4306,
+    "targetedPassed": 36,
+    "targetedSuites": [
+      "test/data/reader/epub_source_snapshots_test.dart",
+      "test/data/reader/epub_legacy_input_lifetime_test.dart",
+      "test/data/reader/local_flow_reading_session_test.dart",
+      "test/data/audio/epub_media_overlay_session_test.dart",
+      "test/data/reader/local_epub_flow_conversion_test.dart"
+    ],
+    "coverage": [
+      "fixed unread chapter and audio resource after original replacement",
+      "revision still checks original, not snapshot",
+      "unread chapter after original unlink",
+      "concurrent search/link/anchor requests drain before close",
+      "two readers retain separate protected inputs",
+      "malformed ZIP removes its input and permits clean retry",
+      "partial copy write failure and cancellation cleanup",
+      "formal default limit unchanged; legacy explicit unbounded stream copy tested at 64 MiB plus one byte",
+      "existing font, links, range, media overlay and real conversion worker contracts"
+    ],
+    "logsSha256": {
+      "fbooks-legacy-input-analyze.log": "33e246b285e288707ef75a18b47527c9f80ca7273a5c4153d0e9472a687582f6",
+      "fbooks-legacy-input-full.log": "8599da45e030c87ebedb4fc212f22920bdf9691406df6c8d21b7d9939dc30a23",
+      "fbooks-legacy-input-targeted.log": "42bfb7118c4efbb8d8c5f3e7abd2c7dc4c016cccd8a3afee180474a2c8e1a99f",
+      "fbooks-legacy-input-link-repro.log": "af78c2769b42c6385edab3f306cc7096b66aae82920768653bbb1e2a56a75431",
+      "fbooks-legacy-input-link-fixed.log": "bacc201dbe70d6e527c0623a778c8b166c96a567ffc39d857b003bb225bdca93",
+      "fbooks-legacy-input-public.log": "409e450be5aab225c5d0b5f1260e5ae2ac2d72da5f22eebeb2b7a06869dd3bdf",
+      "fbooks-legacy-input-local.log": "775f1239d7e2638d871b858d8bf889d80796fc386b17bb5f8bfa374ec4c8d8d6",
+      "fbooks-legacy-input-native.log": "4f491ac85d1a5197aa142d4f09f854136a6b679339ae91d7c3cd4243205b2a35"
+    }
+  },
+  "nativeSimulators": {
+    "ios": {
+      "pid": 36806,
+      "platform": "ios",
+      "buildMode": "debug",
+      "sourceDigest": "ebad50880d61d5b5ffef694044ecc9256c0bcf439844ba9c5ba6cf33a42564f9",
+      "scope": "Native filesystem and real Dart worker contract only; no audio backend, media UI, gesture or hardware performance claim.",
+      "canonicalCharacters": 1599690,
+      "fixedSnapshotAfterMutationAndUnlink": true,
+      "queuedReadDrainedBeforeClose": true,
+      "twoReaderLeaseProtection": true,
+      "malformedZipRejectedAndRetryPassed": true,
+      "inputFilesAfterClose": 0,
+      "frameworkErrors": [],
+      "passed": true
+    },
+    "android": {
+      "pid": 10086,
+      "platform": "android",
+      "buildMode": "profile",
+      "sourceDigest": "ebad50880d61d5b5ffef694044ecc9256c0bcf439844ba9c5ba6cf33a42564f9",
+      "scope": "Native filesystem and real Dart worker contract only; no audio backend, media UI, gesture or hardware performance claim.",
+      "canonicalCharacters": 1599690,
+      "fixedSnapshotAfterMutationAndUnlink": true,
+      "queuedReadDrainedBeforeClose": true,
+      "twoReaderLeaseProtection": true,
+      "malformedZipRejectedAndRetryPassed": true,
+      "inputFilesAfterClose": 0,
+      "frameworkErrors": [],
+      "passed": true
+    }
+  },
+  "corpus": {
+    "public": {
+      "chapterConverterVersion": "fbooks-epub-4/epub_pro-5.6.0/chapters-2/windows-1",
+      "samples": [
+        {
+          "sample": "accessible_epub_3.epub",
+          "sourceDigest": "67f75b8e3cd1abe4bb143d91d5424191d5af3115c9d26ff029a38e19f8d16feb",
+          "firstPrepareMs": 7680,
+          "chapters": 22,
+          "canonicalCharacters": 158176,
+          "formalCacheOpenMs": [
+            709,
+            694
+          ],
+          "sourceUnchanged": true,
+          "passed": true
+        },
+        {
+          "sample": "childrens-literature.epub",
+          "sourceDigest": "191d14d07bcaefde647e494256f73d789f265c8edc46c404320641b23c86b76a",
+          "firstPrepareMs": 406,
+          "chapters": 3,
+          "canonicalCharacters": 238430,
+          "formalCacheOpenMs": [
+            161,
+            146
+          ],
+          "sourceUnchanged": true,
+          "passed": true
+        },
+        {
+          "sample": "moby-dick.epub",
+          "sourceDigest": "81bc079841a38e91a02a7776d04786a2fc311cfd300064e9fc533ce7c54cf7b4",
+          "firstPrepareMs": 8523,
+          "chapters": 144,
+          "canonicalCharacters": 998537,
+          "formalCacheOpenMs": [
+            1592,
+            1593
+          ],
+          "sourceUnchanged": true,
+          "passed": true
+        },
+        {
+          "sample": "wasteland-otf-obf.epub",
+          "sourceDigest": "f941572da9c8c816549f68163fbcb632d6f9857af42aa0a618b86e8c9c3895be",
+          "firstPrepareMs": 269,
+          "chapters": 1,
+          "canonicalCharacters": 21165,
+          "formalCacheOpenMs": [
+            57,
+            59
+          ],
+          "sourceUnchanged": true,
+          "passed": true
+        },
+        {
+          "sample": "wasteland-otf.epub",
+          "sourceDigest": "d99ea3b847d713a84cfd9cba9cccafb550fcd6af1ca6767b2dade182457deebc",
+          "firstPrepareMs": 266,
+          "chapters": 1,
+          "canonicalCharacters": 21165,
+          "formalCacheOpenMs": [
+            57,
+            60
+          ],
+          "sourceUnchanged": true,
+          "passed": true
+        }
+      ],
+      "passed": true,
+      "limits": "Host filesystem and fresh sessions only; font registration is stubbed. No mobile performance claim."
+    },
+    "userLocalIsolatedCopy": {
+      "chapterConverterVersion": "fbooks-epub-4/epub_pro-5.6.0/chapters-2/windows-1",
+      "samples": [
+        {
+          "sample": "local-chinese.epub",
+          "sourceDigest": "a31973b35b706fc1cbcf752e2d5e4f4afb46f385b313628d33be8f584cc4b8f0",
+          "firstPrepareMs": 7507,
+          "chapters": 189,
+          "canonicalCharacters": 1475919,
+          "formalCacheOpenMs": [
+            1531,
+            1511
+          ],
+          "sourceUnchanged": true,
+          "passed": true
+        }
+      ],
+      "passed": true,
+      "limits": "Host filesystem and fresh sessions only; font registration is stubbed. No mobile performance claim."
+    }
+  },
+  "resolvedFailures": [
+    {
+      "case": "new lifetime test compilation",
+      "classification": "introduced test error",
+      "cause": "Wrong MediaOverlayPlan property name.",
+      "resolution": "Use the existing revision property; targeted and full baseline pass."
+    },
+    {
+      "case": "EPUB notes preserve position and links support exact jumps and return",
+      "classification": "existing real I/O test boundary exposed by stricter close completion",
+      "cause": "Page disposal started a close future in widget fake time; teardown then waited for actual file cleanup without pumping that fake zone.",
+      "diagnosis": "Full suite stopped progressing at this case; manually interrupted and independently reproduced. Focused reproduction log is retained.",
+      "resolution": "Close the real session in tester.runAsync before page unload and keep teardown file deletion in that real I/O boundary. No skip, timeout increase or weakened production close.",
+      "verification": "Focused test and complete 4306-test suite pass."
+    }
+  ],
+  "limits": [
+    "No physical device or hardware performance result in this stage.",
+    "Native contract smoke exercises success and malformed ZIP only, not system audio backend or media UI.",
+    "Forced worker termination was not injected; its event path is guarded but not counted as independently accepted.",
+    "Disk copies add storage and I/O. Legacy chapter/decompressed-entry caches, DOMs, audio/resource loads and platform font memory can still scale with content.",
+    "No store schema, locator version, third-party source patch or platform host file changed in the product repository."
+  ]
+}

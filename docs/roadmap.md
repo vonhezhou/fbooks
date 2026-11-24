@@ -1856,3 +1856,10 @@ Border 尺寸、背景、空单元格及正文坐标；八项新增、45 项定�
 4. Prefer domain ports and format-specific locators over UI-specific state.
 5. When a decision materially changes reading behavior (for example a default
    page direction or crop policy), ask for confirmation rather than guessing.
+
+2026-11-24，S3h 已将兼容／配音 worker 的完整 ZIP 内存输入替换为受租约保护
+的磁盘快照与文件流；保留旧输入范围，正式转换的 64 MiB 预算不变。并发请求
+编号与退出通知共用端口，关闭等待实际回收，原件变化仍使配音 revision 失效，
+已打开会话继续读取原快照。36 项定向、静态分析、全量 4306 项、中英文样本
+和两端模拟器成功／损坏 ZIP 契约通过。旧解析缓存、完整章 DOM、复杂结构和
+超长连续端点仍保留边界；真机 Release 新基准及性能验收标准尚未完成。

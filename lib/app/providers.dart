@@ -703,7 +703,9 @@ final comicReaderSessionFactoryProvider = Provider<ComicReaderSessionFactory>(
 final flowReadingSessionFactoryProvider = Provider<FlowReadingSessionFactory>(
   (ref) => SourceFlowSessionFactory(
     ConvertingFlowReadingSessionFactory(
-      legacy: LocalFlowReadingSessionFactory(),
+      legacy: LocalFlowReadingSessionFactory(
+        sourceSnapshots: ref.watch(epubSourceSnapshotsProvider),
+      ),
       converter: () => ref.read(flowPublicationConverterProvider.future),
       loadRecords: (id) async {
         final progress = ref.read(readingProgressRepositoryProvider);

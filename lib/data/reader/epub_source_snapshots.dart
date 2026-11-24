@@ -26,8 +26,28 @@ class EpubSourceSnapshots {
     void Function() checkCancelled,
     Future<T> Function(File snapshot) consume,
   ) async {
-    checkCancelled();
-    if (await source.length() > EpubFlowConverter.maxArchiveBytes) {
+    final snapshot = await open(
+      source,
+      expectedDigest: digest,
+      checkCancelled: checkCancelled,
+    );
+    try {
+      return await consume(snapshot.file);
+    } finally {
+      await snapshot.close();
+    }
+  }
+
+  /// 长期阅读句柄由调用方在 worker 退出后关闭；空预算保留旧兼容输入范围。
+  Future<EpubSourceSnapshot> open(
+    File source, {
+    String? expectedDigest,
+    void Function()? checkCancelled,
+    int? maxArchiveBytes = EpubFlowConverter.maxArchiveBytes,
+  }) async {
+    final check = checkCancelled ?? () {};
+    check();
+    if (maxArchiveBytes != null && await source.length() > maxArchiveBytes) {
       throw const FormatException('EPUB archive budget exceeded');
     }
     final type = await FileSystemEntity.type(root.path, followLinks: false);
@@ -54,39 +74,65 @@ class EpubSourceSnapshots {
         }
       }
     });
-    return guard.use(() async {
-      checkCancelled();
-      final directory = await root.createTemp('.input-');
+    final lease = await guard.acquire();
+    Directory? directory;
+    try {
+      check();
+      directory = await root.createTemp('.input-');
+      final snapshot = File('${directory.path}/source.epub');
+      final result = _DigestSink();
+      final hash = sha256.startChunkedConversion(result);
+      final output = await snapshot.open(mode: FileMode.write);
       try {
-        final snapshot = File('${directory.path}/source.epub');
-        final result = _DigestSink();
-        final hash = sha256.startChunkedConversion(result);
-        final output = await snapshot.open(mode: FileMode.write);
-        try {
-          var count = 0;
-          await for (final chunk in source.openRead()) {
-            checkCancelled();
-            count += chunk.length;
-            if (count > EpubFlowConverter.maxArchiveBytes) {
-              throw const FormatException('EPUB archive budget exceeded');
-            }
-            hash.add(chunk);
-            await output.writeFrom(chunk);
+        var count = 0;
+        await for (final chunk in source.openRead()) {
+          check();
+          count += chunk.length;
+          if (maxArchiveBytes != null && count > maxArchiveBytes) {
+            throw const FormatException('EPUB archive budget exceeded');
           }
-          hash.close();
-          await output.flush();
-        } finally {
-          await output.close();
+          hash.add(chunk);
+          await output.writeFrom(chunk);
         }
-        checkCancelled();
-        if (result.value?.toString() != digest) {
-          throw const FormatException('EPUB source changed during conversion');
-        }
-        return await consume(snapshot);
+        hash.close();
+        await output.flush();
       } finally {
-        await directory.delete(recursive: true);
+        await output.close();
       }
-    });
+      check();
+      final digest = result.value!.toString();
+      if (expectedDigest != null && digest != expectedDigest) {
+        throw const FormatException('EPUB source changed during conversion');
+      }
+      return EpubSourceSnapshot._(snapshot, digest, directory, lease);
+    } catch (_) {
+      try {
+        await directory?.delete(recursive: true);
+      } finally {
+        await lease.close();
+      }
+      rethrow;
+    }
+  }
+}
+
+/// 包内文件流存活期间保持租约，关闭先删除副本再释放保护。
+class EpubSourceSnapshot {
+  EpubSourceSnapshot._(this.file, this.digest, this._directory, this._lease);
+  final File file;
+  final String digest;
+  final Directory _directory;
+  final FlowConversionCacheLease _lease;
+  Future<void>? _closing;
+
+  Future<void> close() => _closing ??= _close();
+
+  Future<void> _close() async {
+    try {
+      await _directory.delete(recursive: true);
+    } finally {
+      await _lease.close();
+    }
   }
 }
 

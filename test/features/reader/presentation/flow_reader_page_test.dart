@@ -2100,10 +2100,12 @@ void main() {
         ];
         return _TrackingLinkSession(reader, loaded);
       });
-      addTearDown(() async {
-        await session!.close();
-        await directory.delete(recursive: true);
-      });
+      addTearDown(
+        () => tester.runAsync(() async {
+          await session!.close();
+          await directory.delete(recursive: true);
+        }),
+      );
       final repository = _ReadingProgressRepository();
       await tester.pumpWidget(
         _readerApp(
@@ -2196,6 +2198,8 @@ void main() {
         1,
       );
       expect(tester.takeException(), isNull);
+      // 真实文件清理需在假时钟外完成，再卸载会调用 close 的阅读页。
+      await tester.runAsync(session.close);
       await tester.pumpWidget(const SizedBox());
     },
   );

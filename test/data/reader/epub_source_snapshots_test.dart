@@ -211,6 +211,31 @@ void main() {
     expect(await source.length(), EpubFlowConverter.maxArchiveBytes + 1);
   });
 
+  test('legacy handle preserves its input range without widening the conversion budget', () async {
+    final output = await source.open(mode: FileMode.write);
+    await output.truncate(EpubFlowConverter.maxArchiveBytes + 1);
+    await output.close();
+    final store = EpubSourceSnapshots(root);
+    await expectLater(store.open(source), throwsFormatException);
+    expect(await root.exists(), isFalse);
+    final snapshot = await store.open(source, maxArchiveBytes: null);
+    expect(await snapshot.file.length(), await source.length());
+    expect(
+      (await sha256.bind(snapshot.file.openRead()).first).toString(),
+      snapshot.digest,
+    );
+    expect(
+      await FlowConversionCacheGuard(root).maintain(() async {
+        fail('Live legacy input must remain protected');
+      }),
+      isFalse,
+    );
+    final closing = snapshot.close();
+    expect(identical(closing, snapshot.close()), isTrue);
+    await closing;
+    await expectReleased();
+  });
+
   test('grace period preserves fresh input and active leases protect all old snapshots', () async {
     final now = DateTime.now();
     final current = EpubSourceSnapshots(root, now: () => now);

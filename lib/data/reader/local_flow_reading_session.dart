@@ -1,4 +1,6 @@
 import 'package:crypto/crypto.dart';
+import 'package:archive/archive_io.dart';
+import 'package:fbooks/data/reader/epub_source_snapshots.dart';
 import 'package:fbooks/data/reader/epub_media_overlays.dart';
 import 'package:fbooks/domain/audio/media_overlay.dart';
 
@@ -42,7 +44,10 @@ final _logger = Logger('reader.flow');
 class LocalFlowReadingSessionFactory implements FlowReadingSessionFactory {
   LocalFlowReadingSessionFactory({
     Future<void> Function(FlowEmbeddedFont)? registerFont,
-  }) : _registerFont = registerFont ?? _loadFont;
+    EpubSourceSnapshots? sourceSnapshots,
+  }) : _registerFont = registerFont ?? _loadFont,
+       sourceSnapshots = sourceSnapshots ?? EpubSourceSnapshots.temporary();
+  final EpubSourceSnapshots sourceSnapshots;
   final Future<void> Function(FlowEmbeddedFont) _registerFont;
   static Future<void> _loadFont(FlowEmbeddedFont font) =>
       loadRuntimeFont(font.family, font.faces);
@@ -105,7 +110,11 @@ class LocalFlowReadingSessionFactory implements FlowReadingSessionFactory {
     String publicationId,
     String filePath,
   ) async {
-    final opened = await _EpubWorkerClient.open(publicationId, filePath);
+    final opened = await _EpubWorkerClient.open(
+      publicationId,
+      filePath,
+      sourceSnapshots,
+    );
     _logger.info('EPUB reader session opened.');
     return _LazyEpubFlowReadingSession(
       document: opened.index.document,
@@ -243,68 +252,114 @@ class _LazyEpubFlowReadingSession
   Future<Uri> prepareOverlayAudio(String resource, Uri cacheRoot) =>
       worker.prepareOverlayAudio(resource, cacheRoot);
 
+  Future<void>? _closing;
   @override
-  Future<void> close() async {
-    if (_closed) {
-      return;
-    }
+  Future<void> close() {
     _closed = true;
-    await worker.close();
+    _chapterCache.clear();
+    _fonts.clear();
+    return _closing ??= worker.close();
   }
 }
 
 class _EpubWorkerClient {
-  _EpubWorkerClient(this._isolate, this._commandPort);
+  _EpubWorkerClient(this._isolate, this._events, this._snapshot) {
+    _events.listen(_event);
+  }
 
   final Isolate _isolate;
-  final SendPort _commandPort;
+  final ReceivePort _events;
+  final EpubSourceSnapshot _snapshot;
+  final _ready = Completer<SendPort>();
+  final _exited = Completer<void>();
+  final _pending = <int, Completer<Object?>>{};
+  SendPort? _commandPort;
+  var _nextId = 0;
   var _closed = false;
+  Future<void>? _closing;
+  late Future<void> _release;
+  Object? _releaseError;
+  StackTrace? _releaseStack;
+
+  void _event(Object? event) {
+    if (event is SendPort) {
+      _commandPort = event;
+      _ready.complete(event);
+    } else if (event is (int, Object?)) {
+      _pending.remove(event.$1)?.complete(event.$2);
+    } else if (event == null) {
+      // 结果和退出共用端口，处理所有已发送的应答后才释放输入。
+      _closed = true;
+      final error = StateError('The EPUB worker exited without a response');
+      if (!_ready.isCompleted) _ready.completeError(error);
+      for (final request in _pending.values) {
+        request.completeError(error);
+      }
+      _pending.clear();
+      _release = _snapshot.close().then<void>(
+        (_) {},
+        onError: (Object error, StackTrace stack) {
+          _releaseError = error;
+          _releaseStack = stack;
+        },
+      );
+      _exited.complete();
+      _events.close();
+    }
+  }
 
   static Future<_OpenedEpubWorker> open(
     String publicationId,
     String filePath,
+    EpubSourceSnapshots snapshots,
   ) async {
-    final controlPort = ReceivePort();
-    final isolate = await Isolate.spawn<SendPort>(
-      _runEpubWorker,
-      controlPort.sendPort,
-      debugName: 'epub-reader',
+    // 兼容阅读既有输入范围不因正式转换的 64 MiB 预算收窄。
+    final snapshot = await snapshots.open(
+      File(filePath),
+      maxArchiveBytes: null,
     );
-    final commandPort = await controlPort.first as SendPort;
-    controlPort.close();
-    final worker = _EpubWorkerClient(isolate, commandPort);
+    final events = ReceivePort();
+    _EpubWorkerClient? worker;
     try {
+      final isolate = await Isolate.spawn<SendPort>(
+        _runEpubWorker,
+        events.sendPort,
+        onExit: events.sendPort,
+        onError: events.sendPort,
+        debugName: 'epub-reader',
+      );
+      worker = _EpubWorkerClient(isolate, events, snapshot);
+      await worker._ready.future;
       final index = await worker._request<_EpubDocumentIndex>(
         _OpenEpubWorkerRequest(
           publicationId: publicationId,
           filePath: filePath,
+          inputPath: snapshot.file.path,
+          digest: snapshot.digest,
         ),
       );
       return _OpenedEpubWorker(worker: worker, index: index);
     } catch (_) {
-      await worker.close();
+      if (worker != null) {
+        await worker.close();
+      } else {
+        events.close();
+        await snapshot.close();
+      }
       rethrow;
     }
   }
 
-  Future<FlowChapter> loadChapter(int index, {bool textOnly = false}) {
-    if (_closed) {
-      throw StateError('The EPUB worker is closed');
-    }
-    return _request<FlowChapter>(
-      _LoadEpubChapterWorkerRequest(index, textOnly: textOnly),
-    );
-  }
+  Future<FlowChapter> loadChapter(int index, {bool textOnly = false}) =>
+      _request<FlowChapter>(
+        _LoadEpubChapterWorkerRequest(index, textOnly: textOnly),
+      );
 
-  Future<FlowLinkContent?> loadLinkContent(FlowLinkTarget target) {
-    if (_closed) throw StateError('The EPUB worker is closed');
-    return _request<FlowLinkContent?>(_LoadEpubLinkWorkerRequest(target));
-  }
+  Future<FlowLinkContent?> loadLinkContent(FlowLinkTarget target) =>
+      _request<FlowLinkContent?>(_LoadEpubLinkWorkerRequest(target));
 
-  Future<Map<String, int>> loadUniqueAnchors(int index) {
-    if (_closed) throw StateError('The EPUB worker is closed');
-    return _request<Map<String, int>>(_LoadEpubAnchorsWorkerRequest(index));
-  }
+  Future<Map<String, int>> loadUniqueAnchors(int index) =>
+      _request<Map<String, int>>(_LoadEpubAnchorsWorkerRequest(index));
 
   Future<bool> isMediaOverlayCurrent() =>
       _request<bool>(const _CheckOverlayRevisionWorkerRequest());
@@ -313,24 +368,34 @@ class _EpubWorkerClient {
   Future<Uri> prepareOverlayAudio(String resource, Uri cacheRoot) =>
       _request<Uri>(_PrepareOverlayAudioWorkerRequest(resource, cacheRoot));
 
-  Future<void> close() async {
-    if (_closed) {
-      return;
-    }
+  Future<void> close() => _closing ??= _close();
+
+  Future<void> _close() async {
+    _closed = true;
     try {
-      await _request<Object?>(const _CloseEpubWorkerRequest());
+      if (!_exited.isCompleted) {
+        await _request<Object?>(const _CloseEpubWorkerRequest(), closing: true);
+      }
     } finally {
-      _closed = true;
       _isolate.kill(priority: Isolate.beforeNextEvent);
+      await _exited.future;
+      await _release;
+      if (_releaseError != null) {
+        Error.throwWithStackTrace(_releaseError!, _releaseStack!);
+      }
     }
   }
 
-  Future<T> _request<T>(_EpubWorkerRequest request) async {
-    final responsePort = ReceivePort();
-    _commandPort.send(_EpubWorkerCommand(request, responsePort.sendPort));
-    final response = await responsePort.first;
-    responsePort.close();
-    return switch (response) {
+  Future<T> _request<T>(
+    _EpubWorkerRequest request, {
+    bool closing = false,
+  }) async {
+    if (_closed && !closing) throw StateError('The EPUB worker is closed');
+    final id = _nextId++;
+    final response = Completer<Object?>();
+    _pending[id] = response;
+    _commandPort!.send(_EpubWorkerCommand(request, _events.sendPort, id));
+    return switch (await response.future) {
       _EpubWorkerSuccess(:final value) => value as T,
       _EpubWorkerFailure(:final message) => _workerFailure(message),
       _ => throw StateError('The EPUB worker returned an invalid response'),
@@ -354,10 +419,14 @@ class _OpenEpubWorkerRequest extends _EpubWorkerRequest {
   const _OpenEpubWorkerRequest({
     required this.publicationId,
     required this.filePath,
+    required this.inputPath,
+    required this.digest,
   });
 
   final String publicationId;
   final String filePath;
+  final String inputPath;
+  final String digest;
 }
 
 class _LoadEpubChapterWorkerRequest extends _EpubWorkerRequest {
@@ -397,10 +466,12 @@ class _CloseEpubWorkerRequest extends _EpubWorkerRequest {
 }
 
 class _EpubWorkerCommand {
-  const _EpubWorkerCommand(this.request, this.responsePort);
+  const _EpubWorkerCommand(this.request, this.responsePort, this.id);
 
   final _EpubWorkerRequest request;
   final SendPort responsePort;
+  final int id;
+  void respond(Object? response) => responsePort.send((id, response));
 }
 
 class _EpubWorkerSuccess {
@@ -419,147 +490,174 @@ Future<void> _runEpubWorker(SendPort controlPort) async {
   final commands = ReceivePort();
   controlPort.send(commands.sendPort);
   EpubBookRef? book;
+  InputFileStream? input;
+  Archive? archive;
   var chapters = const <EpubChapterRef>[];
   String? packageRevision;
   String? openedFilePath;
   MediaOverlayPlan? overlayPlan;
-  await for (final command in commands) {
-    if (command is! _EpubWorkerCommand) {
-      continue;
-    }
-    try {
-      switch (command.request) {
-        case _OpenEpubWorkerRequest(:final publicationId, :final filePath):
-          openedFilePath = filePath;
-          final bytes = await File(filePath).readAsBytes();
-          packageRevision = sha256.convert(bytes).toString();
-          book = await openEpubBook(bytes);
-          chapters = _flattenChapters(book.getChapters()).toList();
-          if (chapters.isEmpty) {
-            throw FormatException(
-              'The EPUB contains no readable spine content',
-            );
-          }
-          command.responsePort.send(
-            _EpubWorkerSuccess(
-              _buildEpubDocumentIndex(
-                publicationId,
-                chapters,
-                epubReadingDirection(book),
-                book.schema?.package?.manifest?.items.any(
-                      (item) => item.mediaOverlay?.isNotEmpty == true,
-                    ) ??
-                    false,
-              ),
-            ),
-          );
-        case _LoadEpubChapterWorkerRequest(:final index, :final textOnly):
-          final openedBook = book;
-          if (openedBook == null) {
-            throw StateError('The EPUB worker has not opened a publication');
-          }
-          if (index < 0 || index >= chapters.length) {
-            throw RangeError.index(index, chapters, 'index');
-          }
-          final loadedChapter = await _readEpubChapter(
-            openedBook,
-            chapters,
-            index,
-            textOnly: textOnly,
-          );
-          command.responsePort.send(_EpubWorkerSuccess(loadedChapter));
-        case _LoadEpubLinkWorkerRequest(:final target):
-          if (book == null) {
-            throw StateError('The EPUB worker has not opened a publication');
-          }
-          command.responsePort.send(
-            _EpubWorkerSuccess(await _readEpubLink(chapters, target)),
-          );
-        case _LoadEpubAnchorsWorkerRequest(:final index):
-          if (book == null || index < 0 || index >= chapters.length) {
-            throw const FormatException('EPUB anchor chapter is unavailable');
-          }
-          final anchors = await _readEpubOverlayLinks(chapters[index], index);
-          command.responsePort.send(_EpubWorkerSuccess({for (final entry in anchors.entries) if (entry.key != null) entry.key!: entry.value.locator.textRange!.start}));
-        case _CheckOverlayRevisionWorkerRequest():
-          if (openedFilePath == null || packageRevision == null) {
-            throw StateError('EPUB session is closed');
-          }
-          final file = File(openedFilePath);
-          final current =
-              await file.exists() &&
-              (await sha256.bind(file.openRead()).first).toString() ==
-                  packageRevision;
-          command.responsePort.send(_EpubWorkerSuccess(current));
-        case _LoadMediaOverlayWorkerRequest():
-          if (book == null || packageRevision == null) {
-            throw StateError('EPUB session is closed');
-          }
-          final links = <int, Future<Map<String?, FlowLinkContent>>>{};
-          overlayPlan ??= await readEpubMediaOverlays(
-            book,
-            chapters,
-            packageRevision,
-            (target) async {
-              final chapterLinks = await links.putIfAbsent(
-                target.chapterIndex,
-                () => _readEpubOverlayLinks(
-                  chapters[target.chapterIndex],
-                  target.chapterIndex,
-                ),
-              );
-              return chapterLinks[target.anchor?.isEmpty == true
-                  ? null
-                  : target.anchor];
-            },
-          );
-          command.responsePort.send(_EpubWorkerSuccess(overlayPlan));
-        case _PrepareOverlayAudioWorkerRequest(
-          :final resource,
-          :final cacheRoot,
-        ):
-          if (book == null ||
-              packageRevision == null ||
-              overlayPlan == null ||
-              !overlayPlan.cues.any((cue) => cue.audioResource == resource) ||
-              cacheRoot.scheme != 'file') {
-            throw StateError('Media Overlay resource is unavailable');
-          }
-          final content = epubOverlayResources(book)[resource];
-          if (content == null) {
-            throw const FormatException('Missing Media Overlay audio');
-          }
-          final directory = await Directory.fromUri(
-            cacheRoot.resolve('$packageRevision/'),
-          ).create(recursive: true);
-          final name = sha256.convert(utf8.encode(resource)).toString();
-          final extension = path.posix.extension(resource);
-          final destination = File('${directory.path}/$name$extension');
-          // 可丢弃缓存由包内资源重建，通过唯一临时文件原子替换。
-          final audioBytes = await content.read();
-          final expected = sha256.convert(audioBytes).toString();
-          final valid =
-              await destination.exists() &&
-              (await sha256.bind(destination.openRead()).first).toString() ==
-                  expected;
-          if (!valid) {
-            final stagingDirectory = await directory.createTemp('overlay-');
-            final staging = File('${stagingDirectory.path}/audio.tmp');
-            try {
-              await staging.writeAsBytes(audioBytes, flush: true);
-              await staging.rename(destination.path);
-            } finally {
-              await stagingDirectory.delete(recursive: true);
-            }
-          }
-          command.responsePort.send(_EpubWorkerSuccess(destination.uri));
-        case _CloseEpubWorkerRequest():
-          command.responsePort.send(const _EpubWorkerSuccess(null));
-          commands.close();
-          return;
+  try {
+    await for (final command in commands) {
+      if (command is! _EpubWorkerCommand) {
+        continue;
       }
-    } catch (error) {
-      command.responsePort.send(_EpubWorkerFailure(error.toString()));
+      try {
+        switch (command.request) {
+          case _OpenEpubWorkerRequest(
+            :final publicationId,
+            :final filePath,
+            :final inputPath,
+            :final digest,
+          ):
+            openedFilePath = filePath;
+            packageRevision = digest;
+            input = InputFileStream(inputPath);
+            archive = ZipDecoder().decodeStream(input);
+            book = await openEpubArchive(archive);
+            chapters = _flattenChapters(book.getChapters()).toList();
+            if (chapters.isEmpty) {
+              throw FormatException(
+                'The EPUB contains no readable spine content',
+              );
+            }
+            command.respond(
+              _EpubWorkerSuccess(
+                _buildEpubDocumentIndex(
+                  publicationId,
+                  chapters,
+                  epubReadingDirection(book),
+                  book.schema?.package?.manifest?.items.any(
+                        (item) => item.mediaOverlay?.isNotEmpty == true,
+                      ) ??
+                      false,
+                ),
+              ),
+            );
+          case _LoadEpubChapterWorkerRequest(:final index, :final textOnly):
+            final openedBook = book;
+            if (openedBook == null) {
+              throw StateError('The EPUB worker has not opened a publication');
+            }
+            if (index < 0 || index >= chapters.length) {
+              throw RangeError.index(index, chapters, 'index');
+            }
+            final loadedChapter = await _readEpubChapter(
+              openedBook,
+              chapters,
+              index,
+              textOnly: textOnly,
+            );
+            command.respond(_EpubWorkerSuccess(loadedChapter));
+          case _LoadEpubLinkWorkerRequest(:final target):
+            if (book == null) {
+              throw StateError('The EPUB worker has not opened a publication');
+            }
+            command.respond(
+              _EpubWorkerSuccess(await _readEpubLink(chapters, target)),
+            );
+          case _LoadEpubAnchorsWorkerRequest(:final index):
+            if (book == null || index < 0 || index >= chapters.length) {
+              throw const FormatException('EPUB anchor chapter is unavailable');
+            }
+            final anchors = await _readEpubOverlayLinks(chapters[index], index);
+            command.respond(
+              _EpubWorkerSuccess({
+                for (final entry in anchors.entries)
+                  if (entry.key != null)
+                    entry.key!: entry.value.locator.textRange!.start,
+              }),
+            );
+          case _CheckOverlayRevisionWorkerRequest():
+            if (openedFilePath == null || packageRevision == null) {
+              throw StateError('EPUB session is closed');
+            }
+            final file = File(openedFilePath);
+            final current =
+                await file.exists() &&
+                (await sha256.bind(file.openRead()).first).toString() ==
+                    packageRevision;
+            command.respond(_EpubWorkerSuccess(current));
+          case _LoadMediaOverlayWorkerRequest():
+            if (book == null || packageRevision == null) {
+              throw StateError('EPUB session is closed');
+            }
+            final links = <int, Future<Map<String?, FlowLinkContent>>>{};
+            overlayPlan ??= await readEpubMediaOverlays(
+              book,
+              chapters,
+              packageRevision,
+              (target) async {
+                final chapterLinks = await links.putIfAbsent(
+                  target.chapterIndex,
+                  () => _readEpubOverlayLinks(
+                    chapters[target.chapterIndex],
+                    target.chapterIndex,
+                  ),
+                );
+                return chapterLinks[target.anchor?.isEmpty == true
+                    ? null
+                    : target.anchor];
+              },
+            );
+            command.respond(_EpubWorkerSuccess(overlayPlan));
+          case _PrepareOverlayAudioWorkerRequest(
+            :final resource,
+            :final cacheRoot,
+          ):
+            if (book == null ||
+                packageRevision == null ||
+                overlayPlan == null ||
+                !overlayPlan.cues.any((cue) => cue.audioResource == resource) ||
+                cacheRoot.scheme != 'file') {
+              throw StateError('Media Overlay resource is unavailable');
+            }
+            final content = epubOverlayResources(book)[resource];
+            if (content == null) {
+              throw const FormatException('Missing Media Overlay audio');
+            }
+            final directory = await Directory.fromUri(
+              cacheRoot.resolve('$packageRevision/'),
+            ).create(recursive: true);
+            final name = sha256.convert(utf8.encode(resource)).toString();
+            final extension = path.posix.extension(resource);
+            final destination = File('${directory.path}/$name$extension');
+            // 可丢弃缓存由包内资源重建，通过唯一临时文件原子替换。
+            final audioBytes = await content.read();
+            final expected = sha256.convert(audioBytes).toString();
+            final valid =
+                await destination.exists() &&
+                (await sha256.bind(destination.openRead()).first).toString() ==
+                    expected;
+            if (!valid) {
+              final stagingDirectory = await directory.createTemp('overlay-');
+              final staging = File('${stagingDirectory.path}/audio.tmp');
+              try {
+                await staging.writeAsBytes(audioBytes, flush: true);
+                await staging.rename(destination.path);
+              } finally {
+                await stagingDirectory.delete(recursive: true);
+              }
+            }
+            command.respond(_EpubWorkerSuccess(destination.uri));
+          case _CloseEpubWorkerRequest():
+            await archive?.clear();
+            archive = null;
+            await input?.close();
+            input = null;
+            command.respond(const _EpubWorkerSuccess(null));
+            commands.close();
+            return;
+        }
+      } catch (error) {
+        command.respond(_EpubWorkerFailure(error.toString()));
+      }
+    }
+  } finally {
+    try {
+      await archive?.clear();
+    } finally {
+      await input?.close();
+      commands.close();
     }
   }
 }
