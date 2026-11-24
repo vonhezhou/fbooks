@@ -13,6 +13,7 @@ import 'package:fbooks/data/persistence/reading_locator_codec.dart';
 import 'package:fbooks/domain/library/library_source.dart';
 import 'package:fbooks/domain/publication/publication.dart';
 import 'package:fbooks/domain/publication/publication_asset.dart';
+import 'package:fbooks/domain/reading/converted_flow_book.dart';
 import 'package:fbooks/domain/reading/reading_bookmark.dart';
 import 'package:fbooks/domain/reading/reading_locator.dart';
 import 'package:fbooks/domain/reading/reading_progress.dart';
@@ -33,6 +34,8 @@ const _id = 'local-epub-acceptance';
 const _controlledScroll = bool.fromEnvironment(
   'FBOOKS_LOCAL_CONTROLLED_SCROLL',
 );
+// 人工操作使用独立回执协议，不共用自动化输入的截止时间。
+const _manualScroll = bool.fromEnvironment('FBOOKS_LOCAL_MANUAL_SCROLL');
 const _run = String.fromEnvironment(
   'FBOOKS_LOCAL_PROBE_RUN',
   defaultValue: '20261123',
@@ -62,6 +65,10 @@ List<Element> _elements() {
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  _check(
+    !_manualScroll || !_controlledScroll,
+    'Manual scroll must use native touch transport',
+  );
   _check(
     RegExp(r'^[a-f0-9]{64}$').hasMatch(_digest),
     'Explicit local sample digest required',
@@ -146,7 +153,7 @@ Future<void> main() async {
     report['rssAfterPrepareBytes'] = ProcessInfo.currentRss;
     report['scrollTransport'] = _controlledScroll
         ? 'flutter-scroll-position'
-        : 'native-touch';
+        : (_manualScroll ? 'manual-native-touch' : 'native-touch');
     if (reason.isEmpty) {
       final lightweight = session.document.chapters.every(
         (chapter) =>
@@ -365,10 +372,27 @@ Future<void> main() async {
             'devicePixelRatio': View.of(context).devicePixelRatio,
           }),
         );
-        await _until(
-          () => File('${root.path}/touch-done').existsSync(),
-          'Native local swipes completed',
-        );
+        if (_manualScroll) {
+          // 仅人工模式等待同进程回执；用户可显式取消，不延长自动化时限。
+          while (true) {
+            final cancel = File('${root.path}/touch-cancel');
+            if (await cancel.exists() &&
+                (await cancel.readAsString()).trim() == '$pid') {
+              throw const FlowConversionCancelled();
+            }
+            final done = File('${root.path}/touch-done');
+            if (await done.exists() &&
+                (await done.readAsString()).trim() == '$pid') {
+              break;
+            }
+            await Future<void>.delayed(const Duration(milliseconds: 100));
+          }
+        } else {
+          await _until(
+            () => File('${root.path}/touch-done').existsSync(),
+            'Native local swipes completed',
+          );
+        }
       }
       await _until(
         () =>

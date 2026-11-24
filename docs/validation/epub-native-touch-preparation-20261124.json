@@ -1,0 +1,38 @@
+{
+  "date": "2026-11-24",
+  "stage": "native-touch-preparation",
+  "runtimeAcceptance": "pending-human-action",
+  "productSourceCommit": "1befcfb",
+  "probeSourceSha256": "1a0e11ddd3fbfe77338bd67c5ce05ba987cd307153ec2641462936782049151c",
+  "buildMode": "profile",
+  "runName": "scoped-source-native-20261124",
+  "defines": {
+    "FBOOKS_LOCAL_MANUAL_SCROLL": true,
+    "FBOOKS_LOCAL_CONTROLLED_SCROLL": false
+  },
+  "sourceDigest": "a31973b35b706fc1cbcf752e2d5e4f4afb46f385b313628d33be8f584cc4b8f0",
+  "builds": {
+    "iOS": {
+      "passed": true,
+      "bundleId": "com.github.vonhezhou.fbooks.flowConversionAcceptance",
+      "signatureVerified": true,
+      "executableSha256": "4722f53b31e60ffe534cf4986fce910e4a3790046eb5cbf955f61700d90f5846"
+    },
+    "Android": {
+      "passed": true,
+      "packageId": "com.github.vonhezhou.fbooks.flow_conversion_acceptance",
+      "apkSha256": "ae29e7d550afbb1c59012c63ce901473f2d4375a019a4f41ab9f53bc7c8369e0"
+    }
+  },
+  "flutterAnalyze": "No issues found",
+  "manualProtocol": "Wait for matching-PID touch-done or touch-cancel. No human timeout; automated timeout unchanged. Scroll delta and stable canonical locator checks still required after acknowledgement.",
+  "limitations": [
+    "No native touch or fresh-process recovery result yet; builds do not establish runtime acceptance.",
+    "No screenshots or physical device identifiers in this evidence."
+  ],
+  "resolvedFailure": {
+    "classification": "introduced probe compile error",
+    "cause": "Missing direct import of FlowConversionCancelled.",
+    "resolution": "Import defining module; analyzer and both Profile builds passed."
+  }
+}
