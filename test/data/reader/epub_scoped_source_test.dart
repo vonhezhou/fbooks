@@ -6,6 +6,7 @@ import 'package:archive/archive.dart';
 
 import 'package:fbooks/application/library/publication_format_inspector.dart';
 import 'package:fbooks/data/reader/epub_flow_converter.dart';
+import 'package:fbooks/data/reader/epub_style_resolver.dart';
 import 'package:fbooks/data/reader/flow_document_codec.dart';
 import 'package:fbooks/data/reader/html_flow_book.dart';
 import 'package:fbooks/domain/reading/converted_flow_book.dart';
@@ -66,6 +67,8 @@ void main() {
         ),
       );
       await expectLater(escaped.chapter(0), throwsStateError);
+      expect(() => escaped.readResource!('images/pixel.gif'), throwsStateError);
+      expect(() => escaped.readCss!('styles/main.css'), throwsStateError);
       await expectLater(
         escaped.linkContent(
           const FlowLinkTarget(chapterIndex: 1, anchor: 'target'),
@@ -142,10 +145,14 @@ void main() {
     final eager = await EpubFlowConverter().convert(bytes);
     final expected = await eager.book.snapshot('book');
     final actual = await EpubFlowConverter().use(bytes, (conversion) async {
-      expect(conversion.book.styles, eager.book.styles);
-      expect(conversion.book.resources.keys, eager.book.resources.keys);
+      expect(conversion.book.styles, isEmpty);
+      for (final key in eager.book.styles.keys) {
+        expect(conversion.book.readCss!(key), eager.book.styles[key]);
+      }
+      expect(conversion.book.resources, isEmpty);
+      expect(conversion.book.readResource, isNotNull);
       for (final key in eager.book.resources.keys) {
-        final resource = conversion.book.resources[key]!;
+        final resource = conversion.book.readResource!(key)!;
         expect(resource.bytes, eager.book.resources[key]!.bytes);
         expect(resource.mimeType, eager.book.resources[key]!.mimeType);
         expect(
@@ -194,6 +201,159 @@ void main() {
       FlowDocumentCodec().encode(actual.document),
       FlowDocumentCodec().encode(expected.document),
     );
+  });
+
+  test(
+    'lazy CSS preserves full layout and applies during text-only search',
+    () async {
+      final reads = <String>[];
+      const css = 'p { font-style: italic; white-space: pre-wrap; }';
+      HtmlFlowBook make({bool lazy = false}) => HtmlFlowBook(
+        formatKey: 'css',
+        inspection: const PublicationInspection(),
+        files: const [
+          MapEntry(
+            'a.xhtml',
+            '<head><link rel="stylesheet" href="a.css"/></head><body><p>A  B</p></body>',
+          ),
+        ],
+        styles: lazy ? const {} : const {'a.css': css},
+        preserveBlockStyles: true,
+        readCss: lazy
+            ? (name) {
+                reads.add(name);
+                return css;
+              }
+            : null,
+      );
+      final expected = await make().snapshot('book');
+      final lazy = make(lazy: true);
+      final actual = await lazy.snapshot('book');
+      expect(
+        FlowDocumentCodec().encode(actual.document),
+        FlowDocumentCodec().encode(expected.document),
+      );
+      expect(reads, ['a.css']);
+      final search = await lazy.chapter(0, textOnly: true);
+      expect(search.text, actual.document.chapters.single.text);
+      expect(reads, ['a.css', 'a.css']);
+      expect(lazy.styles, isEmpty);
+    },
+  );
+
+  test('binary reads are shared inside one chapter, reloaded across chapters and absent in search', () async {
+    final pixel = ZipDecoder()
+        .decodeBytes(epubConversionFixture())
+        .findFile('OPS/images/pixel.gif')!
+        .content;
+    final reads = <String>[];
+    final book = HtmlFlowBook(
+      formatKey: 'lazy',
+      inspection: const PublicationInspection(),
+      files: const [
+        MapEntry('a.xhtml', '<p>Alpha</p><img src="a.gif"/><img src="a.gif"/>'),
+        MapEntry('b.xhtml', '<p>Beta</p><img src="b.gif"/>'),
+      ],
+      readResource: (name) {
+        reads.add(name);
+        return (bytes: pixel, mimeType: 'image/gif');
+      },
+    );
+    final first = await book.chapter(0);
+    expect(reads, ['a.gif']);
+    await book.chapter(1);
+    await book.chapter(0);
+    expect(reads, ['a.gif', 'b.gif', 'a.gif']);
+    final search = await book.chapter(0, textOnly: true);
+    expect(search.text, first.text);
+    expect(reads, ['a.gif', 'b.gif', 'a.gif']);
+    expect(book.resources, isEmpty);
+  });
+
+  test('lazy SVG raster references produce the same embedded image as eager resources', () async {
+    final pixel = ZipDecoder()
+        .decodeBytes(epubConversionFixture())
+        .findFile('OPS/images/pixel.gif')!
+        .content;
+    final resources = <String, EpubStyleResource>{
+      'wrapper.svg': (
+        bytes: Uint8List.fromList(
+          utf8.encode(
+            '<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10">'
+            '<image href="pixel.gif" width="10" height="10"/></svg>',
+          ),
+        ),
+        mimeType: 'image/svg+xml',
+      ),
+      'pixel.gif': (bytes: pixel, mimeType: 'image/gif'),
+    };
+    HtmlFlowBook make({bool lazy = false}) => HtmlFlowBook(
+      formatKey: 'svg',
+      inspection: const PublicationInspection(),
+      files: const [
+        MapEntry('a.xhtml', '<p>Before</p><img src="wrapper.svg" alt="SVG"/>'),
+      ],
+      resources: lazy ? const {} : resources,
+      readResource: lazy ? (name) => resources[name] : null,
+    );
+    final expected = await make().snapshot('book');
+    final actual = await make(lazy: true).snapshot('book');
+    expect(
+      FlowDocumentCodec().encode(actual.document),
+      FlowDocumentCodec().encode(expected.document),
+    );
+    bool hasSvg(List<FlowBlock> blocks) => blocks.any(
+      (block) =>
+          block.imageMediaType == 'image/svg+xml' && block.imageBytes != null ||
+          hasSvg(block.children),
+    );
+    expect(hasSvg(actual.document.chapters.single.blocks), isTrue);
+  });
+
+  test('decoded cache evicts over budget and oversized resources bypass it', () async {
+    final archive = ZipDecoder().decodeBytes(epubConversionFixture());
+    final limit = EpubFlowConverter.maxResourceCacheBytes;
+    final sizes = {
+      'a.png': limit ~/ 2 + 1,
+      'b.png': limit ~/ 2 + 1,
+      'large.png': limit + 1,
+    };
+    final entries = StringBuffer();
+    for (final entry in sizes.entries) {
+      archive.addFile(
+        ArchiveFile(
+          'OPS/images/${entry.key}',
+          entry.value,
+          Uint8List(entry.value),
+        ),
+      );
+      entries.write(
+        '<item id="${entry.key}" href="images/${entry.key}" media-type="image/png"/>',
+      );
+    }
+    archive.addFile(
+      ArchiveFile.string(
+        'OPS/book.opf',
+        utf8
+            .decode(archive.findFile('OPS/book.opf')!.content)
+            .replaceFirst('</manifest>', '$entries</manifest>'),
+      ),
+    );
+    final bytes = Uint8List.fromList(ZipEncoder().encode(archive));
+    await EpubFlowConverter().use(bytes, (conversion) async {
+      final read = conversion.book.readResource!;
+      expect(conversion.book.resources, isEmpty);
+      final first = read('images/a.png')!;
+      expect(identical(first.bytes, read('images/a.png')!.bytes), isTrue);
+      read('images/b.png');
+      final reloaded = read('images/a.png')!;
+      expect(reloaded.bytes, first.bytes);
+      expect(identical(reloaded.bytes, first.bytes), isFalse);
+      final large = read('images/large.png')!;
+      expect(large.bytes.length, limit + 1);
+      expect(identical(large.bytes, read('images/large.png')!.bytes), isFalse);
+      expect(identical(reloaded.bytes, read('images/a.png')!.bytes), isTrue);
+    });
   });
 
   HtmlFlowBook lazy(List<String> reads) => HtmlFlowBook(

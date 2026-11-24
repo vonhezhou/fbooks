@@ -44,6 +44,8 @@ class EpubFlowConverter {
   static const maxExpandedBytes = 128 * 1024 * 1024;
   static const maxEntryBytes = 16 * 1024 * 1024;
   static const maxEntries = 4096;
+  static const maxResourceCacheBytes = 8 * 1024 * 1024;
+  static const maxStylesheetCacheBytes = 2 * 1024 * 1024;
   static const maxNodes = 100000;
   static const maxDepth = 128;
 
@@ -102,6 +104,14 @@ class EpubFlowConverter {
     required bool lazyMarkup,
   }) async {
     var closed = false;
+    final resourceCache = _DecodedInputCache<EpubStyleResource>(
+      maxResourceCacheBytes,
+      (resource) => resource.bytes.length,
+    );
+    final cssCache = _DecodedInputCache<String>(
+      maxStylesheetCacheBytes,
+      (source) => source.length * 2,
+    );
     try {
       final content = book.content;
       final package = book.schema?.package;
@@ -189,17 +199,24 @@ class EpubFlowConverter {
         throw const FormatException('No readable EPUB spine');
       }
       final styles = <String, String>{};
+      final cssReaders = <String, String Function()>{};
       final unavailable = <String>{};
       for (final entry in content.css.entries) {
         try {
-          styles[normalizeEpubPath(entry.key)] = lazyMarkup
-              ? _readSource(entry.value.getContentFileEntry())
-              : await entry.value.readContentAsText();
+          final key = normalizeEpubPath(entry.key);
+          if (lazyMarkup) {
+            String load() => _readSource(entry.value.getContentFileEntry());
+            load();
+            cssReaders[key] = load;
+          } else {
+            styles[key] = await entry.value.readContentAsText();
+          }
         } on Exception {
           unavailable.add(entry.key);
         }
       }
       final resources = <String, EpubStyleResource>{};
+      final resourceReaders = <String, EpubStyleResource Function()>{};
       final fontFiles = {
         ...content.fonts,
         // epub_pro 尚未将现代 font/ttf、font/otf 等 MIME 别名归入 fonts。
@@ -215,17 +232,29 @@ class EpubFlowConverter {
               entry.value.fileName ?? entry.key,
             ),
           );
-          final bytes = obfuscation.decode(
-            fullPath,
-            lazyMarkup
-                ? _readBytes(entry.value.getContentFileEntry())
-                : Uint8List.fromList(entry.value.getContentStream()),
-          );
-          if (obfuscation.contains(fullPath)) validateFont(bytes);
-          resources[normalizeEpubPath(entry.value.fileName ?? entry.key)] = (
-            bytes: bytes,
-            mimeType: entry.value.contentMimeType ?? 'application/octet-stream',
-          );
+          EpubStyleResource load() {
+            final bytes = obfuscation.decode(
+              fullPath,
+              lazyMarkup
+                  ? _readBytes(entry.value.getContentFileEntry())
+                  : Uint8List.fromList(entry.value.getContentStream()),
+            );
+            if (obfuscation.contains(fullPath)) validateFont(bytes);
+            return (
+              bytes: bytes,
+              mimeType:
+                  entry.value.contentMimeType ?? 'application/octet-stream',
+            );
+          }
+
+          final key = normalizeEpubPath(entry.value.fileName ?? entry.key);
+          if (lazyMarkup) {
+            // 仍预检所有声明资源以保留诊断；仅登记读取器，不累计解码后的整书字节。
+            load();
+            resourceReaders[key] = load;
+          } else {
+            resources[key] = load();
+          }
         } on Exception {
           unavailable.add(entry.key);
         }
@@ -258,7 +287,22 @@ class EpubFlowConverter {
           ),
         ),
         resources: resources,
+        readResource: lazyMarkup
+            ? (name) {
+                if (closed) throw StateError('EPUB source scope is closed');
+                return resourceCache.read(
+                  name,
+                  () => resourceReaders[name]?.call(),
+                );
+              }
+            : null,
         styles: styles,
+        readCss: lazyMarkup
+            ? (name) {
+                if (closed) throw StateError('EPUB source scope is closed');
+                return cssCache.read(name, () => cssReaders[name]?.call());
+              }
+            : null,
         navigation: relativeNavigation,
         preserveBlockStyles: true,
         listMarkerMode: FlowListMarkerMode.decoration,
@@ -280,6 +324,8 @@ class EpubFlowConverter {
       );
     } finally {
       closed = true;
+      resourceCache.clear();
+      cssCache.clear();
     }
   }
 
@@ -533,5 +579,39 @@ class EpubFlowConverter {
       headingAnchors: List.unmodifiable(headingAnchors),
       footnoteAnchors: Set.unmodifiable(footnoteAnchors),
     );
+  }
+}
+
+// 仅缓存源解码值，不承担当前章／输出树／平台字体的总内存预算。
+class _DecodedInputCache<T extends Object> {
+  _DecodedInputCache(this.maxBytes, this.sizeOf);
+  final int maxBytes;
+  final int Function(T) sizeOf;
+  final _entries = <String, T>{};
+  var _bytes = 0;
+
+  T? read(String name, T? Function() load) {
+    final cached = _entries.remove(name);
+    if (cached != null) {
+      _entries[name] = cached;
+      return cached;
+    }
+    final value = load();
+    if (value != null) {
+      final size = sizeOf(value);
+      if (size <= maxBytes) {
+        while (_bytes + size > maxBytes) {
+          _bytes -= sizeOf(_entries.remove(_entries.keys.first)!);
+        }
+        _entries[name] = value;
+        _bytes += size;
+      }
+    }
+    return value;
+  }
+
+  void clear() {
+    _entries.clear();
+    _bytes = 0;
   }
 }

@@ -23,6 +23,8 @@ class HtmlFlowBook {
     required List<MapEntry<String, String>> files,
     required this.inspection,
     this.readMarkup,
+    this.readResource,
+    this.readCss,
     this.markupLengths = const {},
     this.resources = const {},
     this.styles = const {},
@@ -71,7 +73,15 @@ class HtmlFlowBook {
 
   /// 预扫描得到的源码长度，用于无正文章头的阅读时长估计。
   final Map<String, int> markupLengths;
+
+  /// 输入作用域内的按需二进制资源读取器，缺省使用 [resources]。
+  ///
+  /// 每次内容解析只缓存其请求过的资源，搜索不读取二进制。
+  final EpubStyleResource? Function(String path)? readResource;
   final Map<String, EpubStyleResource> resources;
+
+  /// 输入作用域内的按需 CSS 读取器，缺省使用 [styles]。
+  final String? Function(String path)? readCss;
   final Map<String, String> styles;
   final String? Function(String?, String?) resolvePath;
   final bool preserveBlockStyles;
@@ -145,9 +155,21 @@ class HtmlFlowBook {
   }) async {
     final file = _files[index];
     final document = html.parse(await _markup(index));
+    final loaded = <String, EpubStyleResource?>{};
+    EpubStyleResource? resolveResource(String? target) {
+      if (!resources || target == null) return null;
+      return loaded.putIfAbsent(
+        target,
+        () => readResource?.call(target) ?? this.resources[target],
+      );
+    }
+
     // 样式可能影响正文空白，搜索与阅读均执行同一 CSS 转换。
-    final fonts = await _styles(resources: resources)
-        .resolve(document, file.key);
+    final fonts = await EpubStyleResolver(
+      resolvePath: resolvePath,
+      readCss: (target) async => readCss?.call(target) ?? styles[target],
+      readResource: (target) async => resolveResource(target),
+    ).resolve(document, file.key);
     var content = parseFlowHtml(
       document.outerHtml,
       includeImages: resources,
@@ -157,7 +179,7 @@ class HtmlFlowBook {
       resolveImage: resources
           ? (reference) {
               final target = resolvePath(file.key, reference);
-              final resource = _resource(target);
+              final resource = resolveResource(target);
               if (resource == null) return null;
               if (resource.mimeType == 'image/svg+xml' ||
                   looksLikeSvg(resource.bytes)) {
@@ -165,7 +187,8 @@ class HtmlFlowBook {
                   return LocalSvgImage(resource.bytes)
                       .prepare(
                         resolveRaster: (reference) =>
-                            _resource(resolvePath(target, reference))?.bytes,
+                            resolveResource(resolvePath(target, reference))
+                                ?.bytes,
                       )
                       .bytes;
                 } on FormatException {
@@ -190,14 +213,6 @@ class HtmlFlowBook {
     }
     return (content, fonts);
   }
-
-  EpubStyleResource? _resource(String? target) => resources[target];
-
-  EpubStyleResolver _styles({required bool resources}) => EpubStyleResolver(
-    resolvePath: resolvePath,
-    readCss: (target) async => styles[target],
-    readResource: (target) async => resources ? _resource(target) : null,
-  );
 
   Future<FlowChapter> chapter(int index, {bool textOnly = false}) async {
     final (content, fonts) = await _content(index, resources: !textOnly);
