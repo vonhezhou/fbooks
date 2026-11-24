@@ -1,0 +1,67 @@
+{
+  "date": "2026-11-24",
+  "stage": "legacy-html-selection-frame-registration-fix",
+  "rootCause": {
+    "description": "Nested body registration changes hasContent during a frame-end microtask; the outer region queues a post-frame update while scheduler is idle but does not request the next frame. The first gesture therefore sees no selectable content.",
+    "notAnRtlOffsetFailure": true,
+    "diagnosis": [
+      "body delegate receives direct select-word event and selects exact Arabic word",
+      "outer region hasContent false before first gesture in original code",
+      "Flutter delegate adds post-frame callback in idle phase without scheduling a frame",
+      "test binding pump only draws when hasScheduledFrame is true; six pump calls did not imply six rendered frames"
+    ]
+  },
+  "fix": {
+    "component": "FlowTextSelection",
+    "behavior": "listen for hasContent transitions and call ensureVisualUpdate; remove listener on dispose",
+    "noFixedDelayOrGestureRetry": true,
+    "noSdkPatch": true,
+    "notTriggeredByEndpointOnlyChanges": true
+  },
+  "sourceSha256": {
+    "lib/features/reader/presentation/flow_text_selection.dart": "513a8f61a24bbd2768dd16e71816842978f2087f06616e09ec1a9514131b6657",
+    "test/features/reader/presentation/rtl_selection_test.dart": "8a2f8859c2e5ff2f60cba819646d5c1f5717e11d9cae7606eef4198efd042764"
+  },
+  "verification": {
+    "beforeFixPlatformFailures": 2,
+    "beforeFixAssertion": "outer selection region ready before the first gesture: expected true, actual false",
+    "defaultFontTestsPassed": 7,
+    "realFontModuleTestsPassed": 74,
+    "realFont": "Arial with Arabic glyphs",
+    "platformVariants": [
+      "android",
+      "ios"
+    ],
+    "paths": [
+      "legacy transitional HTML",
+      "semantic blocks"
+    ],
+    "checks": [
+      "outer region ready before first pointer down",
+      "first long press selects exact word",
+      "end drag preserves start",
+      "start drag preserves end",
+      "real narrow toolbar overflow or next page",
+      "exact selected text and global v1 annotation quote",
+      "existing whole selection and window regressions"
+    ],
+    "staticAnalysis": "No issues found",
+    "mocks": "none; actual Flutter layout, selection delegates and pointer injection",
+    "externalContractTests": "not required; no external service or OS integration changed",
+    "fullTestsPassed": 4317,
+    "diffCheck": "passed"
+  },
+  "unchanged": [
+    "locator and storage protocols",
+    "reading preferences",
+    "Flutter SDK",
+    "EPUB conversion budgets"
+  ],
+  "limitations": [
+    "Widget event injection; native simulator and physical touch not reverified",
+    "cross-page endpoints and every bidirectional combination not verified",
+    "no new OS process persistence claim"
+  ],
+  "supersedesUnresolvedObservation": "epub-rtl-handles-20261124.json#legacy-html-rtl-selection-establishment",
+  "passed": true
+}

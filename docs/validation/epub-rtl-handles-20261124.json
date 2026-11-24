@@ -67,7 +67,9 @@
         "fbooks-rtl-handles-font.log": "f994fa060e7a6fc6d72078cd7c8755d09cbfb9d56682f8043c696d870a768136",
         "fbooks-rtl-handles-hit.log": "b3eb4488896de1fe176ad1deb35c2bc4b1efc536d4bcb7428af5002673e39135",
         "fbooks-rtl-handles-doubletap.log": "664cee623bc979d2d87467518b6b59f3a81ee6a83eaa239ddf9c0cf11cbe1c80"
-      }
+      },
+      "resolutionEvidence": "epub-selection-registration-20261124.json",
+      "currentStatus": "resolved in subsequent frame-registration fix; original failure observations retained"
     }
   ],
   "performanceDecision": "deferred by user until functional work is complete; <=1 second proposal is not an accepted release threshold",

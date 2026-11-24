@@ -32,6 +32,21 @@ class _FlowTextSelectionState extends State<FlowTextSelection> {
   int? _modifierPointer;
   final _area = GlobalKey<SelectionAreaState>();
   bool _selectingAll = false;
+  bool _hasContent = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _selection.addListener(_selectionContentChanged);
+  }
+
+  void _selectionContentChanged() {
+    final hasContent = _selection.value.hasContent;
+    if (_hasContent == hasContent) return;
+    _hasContent = hasContent;
+    // 嵌套正文在帧末微任务注册时，外层区域会把更新留到下一帧；确保该帧被调度。
+    WidgetsBinding.instance.ensureVisualUpdate();
+  }
 
   Future<void> _selectAll(SelectionChangedCause cause) async {
     if (_selectingAll) return;
@@ -59,6 +74,7 @@ class _FlowTextSelectionState extends State<FlowTextSelection> {
 
   @override
   void dispose() {
+    _selection.removeListener(_selectionContentChanged);
     _selection.dispose();
     super.dispose();
   }
