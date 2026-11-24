@@ -29,10 +29,7 @@ class LocalEpubFlowConversion
     }
 
     checkCancelled();
-    final (file, bytes, digest, asset) = await _source(
-      publication,
-      checkCancelled,
-    );
+    final (file, digest, asset) = await _source(publication, checkCancelled);
     final key = FlowConversionKey(
       publicationId: publication.id,
       assetId: asset.id,
@@ -45,13 +42,14 @@ class LocalEpubFlowConversion
     final cached = await repository.load(key);
     checkCancelled();
     if (cached != null) {
-      await _checkSource(file, digest);
+      await _checkSource(file, digest, checkCancelled);
       checkCancelled();
       return cached;
     }
+    final bytes = await _snapshot(file, digest, checkCancelled);
     final artifact = await _background(bytes, key);
     checkCancelled();
-    await _checkSource(file, digest);
+    await _checkSource(file, digest, checkCancelled);
     checkCancelled();
     await repository.publish(artifact, isCancelled: isCancelled);
     return artifact;
@@ -71,7 +69,8 @@ class LocalEpubFlowConversion
       throw UnsupportedError('Chapter repository is unavailable');
     }
     final chapterStore = repository as FlowChapterArtifactRepository;
-    final (file, bytes, digest, asset) = await _source(publication, check);
+    final (file, digest, asset) = await _source(publication, check);
+    check();
     final key = FlowConversionKey(
       publicationId: publication.id,
       assetId: asset.id,
@@ -85,10 +84,11 @@ class LocalEpubFlowConversion
       artifact = await chapterStore.openChapters(key);
       check();
       if (artifact == null) {
+        final bytes = await _snapshot(file, digest, check);
         await chapterStore.publishChapters(
           key,
           produce: (write) => _backgroundChapters(bytes, key, write, check),
-          beforePublish: () => _checkSource(file, digest),
+          beforePublish: () => _checkSource(file, digest, check),
           isCancelled: isCancelled,
         );
         check();
@@ -99,7 +99,7 @@ class LocalEpubFlowConversion
           );
         }
       }
-      await _checkSource(file, digest);
+      await _checkSource(file, digest, check);
       check();
       return artifact;
     } catch (_) {
@@ -108,7 +108,7 @@ class LocalEpubFlowConversion
     }
   }
 
-  Future<(File, Uint8List, String, PublicationAsset)> _source(
+  Future<(File, String, PublicationAsset)> _source(
     Publication publication,
     void Function() checkCancelled,
   ) async {
@@ -122,20 +122,57 @@ class LocalEpubFlowConversion
       throw const FormatException('A local EPUB asset is required');
     }
     final file = File.fromUri(asset.location);
+    final digest = await _fingerprint(file, checkCancelled);
+    return (file, digest, asset);
+  }
+
+  // 命中缓存只做有界流式指纹；不为查询派生产物积累整包字节。
+  static Future<String> _fingerprint(
+    File file,
+    void Function() checkCancelled,
+  ) async {
+    checkCancelled();
     if (await file.length() > EpubFlowConverter.maxArchiveBytes) {
       throw const FormatException('EPUB archive budget exceeded');
     }
+    var count = 0;
+    final digest = await sha256
+        .bind(
+          file.openRead().map((chunk) {
+            checkCancelled();
+            count += chunk.length;
+            if (count > EpubFlowConverter.maxArchiveBytes) {
+              throw const FormatException('EPUB archive budget exceeded');
+            }
+            return chunk;
+          }),
+        )
+        .first;
+    checkCancelled();
+    return digest.toString();
+  }
+
+  // 冷转换仍使用不可变字节快照；查询期间原件变化时，不能用旧键转换新内容。
+  static Future<Uint8List> _snapshot(
+    File file,
+    String digest,
+    void Function() checkCancelled,
+  ) async {
+    checkCancelled();
     final buffer = BytesBuilder(copy: false);
     await for (final chunk in file.openRead()) {
+      checkCancelled();
       if (buffer.length + chunk.length > EpubFlowConverter.maxArchiveBytes) {
         throw const FormatException('EPUB archive budget exceeded');
       }
-      checkCancelled();
       buffer.add(chunk);
     }
     final bytes = buffer.takeBytes();
-    final digest = sha256.convert(bytes).toString();
-    return (file, bytes, digest, asset);
+    checkCancelled();
+    if (sha256.convert(bytes).toString() != digest) {
+      throw const FormatException('EPUB source changed during conversion');
+    }
+    return bytes;
   }
 
   static Future<FlowChapterConversionResult> _backgroundChapters(
@@ -177,20 +214,12 @@ class LocalEpubFlowConversion
     }
   }
 
-  Future<void> _checkSource(File file, String digest) async {
-    var count = 0;
-    final current = await sha256
-        .bind(
-          file.openRead().map((chunk) {
-            count += chunk.length;
-            if (count > EpubFlowConverter.maxArchiveBytes) {
-              throw const FormatException('EPUB archive budget exceeded');
-            }
-            return chunk;
-          }),
-        )
-        .first;
-    if (current.toString() != digest) {
+  Future<void> _checkSource(
+    File file,
+    String digest,
+    void Function() check,
+  ) async {
+    if (await _fingerprint(file, check) != digest) {
       throw const FormatException('EPUB source changed during conversion');
     }
   }

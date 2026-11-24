@@ -9,19 +9,51 @@ import 'package:fbooks/domain/publication/publication.dart';
 import 'package:fbooks/domain/publication/publication_asset.dart';
 import 'package:fbooks/domain/reading/converted_flow_book.dart';
 import 'package:fbooks/domain/reading/flow_conversion_artifact.dart';
+import 'package:fbooks/domain/reading/flow_document.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../support/epub_conversion_fixture.dart';
 
-class _OnMissRepository implements FlowConversionArtifactRepository {
+class _OnMissRepository
+    implements FlowConversionArtifactRepository, FlowChapterArtifactRepository {
   _OnMissRepository(this.delegate, this.onMiss);
   final FlowConversionArtifactRepository delegate;
   final Future<void> Function() onMiss;
+  var chapterPublications = 0;
   @override
   Future<FlowConversionArtifact?> load(FlowConversionKey key) async {
     final result = await delegate.load(key);
     if (result == null) await onMiss();
     return result;
+  }
+
+  @override
+  Future<FlowChapterConversionArtifact?> openChapters(
+    FlowConversionKey key,
+  ) async {
+    final result = await (delegate as FlowChapterArtifactRepository)
+        .openChapters(key);
+    if (result == null) await onMiss();
+    return result;
+  }
+
+  @override
+  Future<void> publishChapters(
+    FlowConversionKey key, {
+    required Future<FlowChapterConversionResult> Function(
+      Future<void> Function(FlowChapter) writeChapter,
+    )
+    produce,
+    Future<void> Function()? beforePublish,
+    bool Function()? isCancelled,
+  }) {
+    chapterPublications++;
+    return (delegate as FlowChapterArtifactRepository).publishChapters(
+      key,
+      produce: produce,
+      beforePublish: beforePublish,
+      isCancelled: isCancelled,
+    );
   }
 
   @override
@@ -136,6 +168,59 @@ void main() {
     }
   });
 
+  test('changed source after chapter lookup is rejected before staging or worker launch', () async {
+    final changed = epubConversionFixture(
+      first: '<p>New content after lookup</p>',
+    );
+    final realRepository = LocalFlowConversionArtifacts(cache);
+    final repository = _OnMissRepository(realRepository, () async {
+      await source.writeAsBytes(changed, flush: true);
+    });
+    await expectLater(
+      LocalEpubFlowConversion(repository).convertChapters(publication()),
+      throwsA(
+        isA<FormatException>().having(
+          (error) => error.message,
+          'reason',
+          'EPUB source changed during conversion',
+        ),
+      ),
+    );
+    expect(repository.chapterPublications, 0);
+    expect(await source.readAsBytes(), changed);
+    expect(await cache.exists(), isFalse);
+    final next = await LocalEpubFlowConversion(realRepository)
+        .convertChapters(publication());
+    try {
+      expect(
+        (await next.reader.loadChapter(0)).text,
+        'New content after lookup',
+      );
+    } finally {
+      await next.reader.close();
+    }
+  });
+
+  test('cancellation after chapter lookup rejects the cold snapshot before staging', () async {
+    var cancelled = false;
+    final original = await source.readAsBytes();
+    final realRepository = LocalFlowConversionArtifacts(cache);
+    final repository = _OnMissRepository(realRepository, () async {
+      cancelled = true;
+    });
+    await expectLater(
+      LocalEpubFlowConversion(repository)
+          .convertChapters(publication(), isCancelled: () => cancelled),
+      throwsA(isA<FlowConversionCancelled>()),
+    );
+    expect(repository.chapterPublications, 0);
+    expect(await source.readAsBytes(), original);
+    expect(await cache.exists(), isFalse);
+    final next = await LocalEpubFlowConversion(realRepository)
+        .convertChapters(publication());
+    await next.reader.close();
+  });
+
   test('chapter worker cancellation aborts partial output and a later retry succeeds', () async {
     var cancelled = false;
     final repository = LocalFlowConversionArtifacts(
@@ -223,30 +308,33 @@ void main() {
     );
   });
 
-  test('cancelling while the isolate works prevents publish and permits a clean retry', () async {
-    var cancelled = false;
-    final repository = LocalFlowConversionArtifacts(cache);
-    final service = LocalEpubFlowConversion(
-      _OnMissRepository(repository, () async {
-        Timer.run(() => cancelled = true);
-      }),
-    );
-    final original = await source.readAsBytes();
-    await expectLater(
-      service.convert(publication(), isCancelled: () => cancelled),
-      throwsA(isA<FlowConversionCancelled>()),
-    );
-    expect(await cache.exists(), isFalse);
-    expect(await source.readAsBytes(), original);
-    expect(
-      (await LocalEpubFlowConversion(repository).convert(publication()))
-          .book
-          .document
-          .chapters
-          .length,
-      2,
-    );
-  });
+  test(
+    'cancelling on a cache miss prevents publish and permits a clean retry',
+    () async {
+      var cancelled = false;
+      final repository = LocalFlowConversionArtifacts(cache);
+      final service = LocalEpubFlowConversion(
+        _OnMissRepository(repository, () async {
+          Timer.run(() => cancelled = true);
+        }),
+      );
+      final original = await source.readAsBytes();
+      await expectLater(
+        service.convert(publication(), isCancelled: () => cancelled),
+        throwsA(isA<FlowConversionCancelled>()),
+      );
+      expect(await cache.exists(), isFalse);
+      expect(await source.readAsBytes(), original);
+      expect(
+        (await LocalEpubFlowConversion(repository).convert(publication()))
+            .book
+            .document
+            .chapters
+            .length,
+        2,
+      );
+    },
+  );
 
   test('a source edit during conversion is preserved and cannot publish stale derived content', () async {
     final changed = epubConversionFixture(
