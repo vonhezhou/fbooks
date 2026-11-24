@@ -155,6 +155,7 @@ class FlowContentViewport extends StatefulWidget {
 
 class _FlowContentViewportState extends State<FlowContentViewport> {
   final _contentKey = GlobalKey();
+  final _selectionViewportKey = GlobalKey();
   final _scroll = ScrollController();
   late TextOffsetLocator _position = widget.position;
   List<double> _breaks = [0, 1];
@@ -168,6 +169,7 @@ class _FlowContentViewportState extends State<FlowContentViewport> {
   bool _scheduled = false;
   bool _ready = false;
   int _revision = 0;
+  int _selectionContext = 0;
   Size _pageSize = Size.zero;
   FlowPagePreview? _preview;
   Completer<void>? _previewReady;
@@ -200,6 +202,7 @@ class _FlowContentViewportState extends State<FlowContentViewport> {
         (!_samePosition(oldWidget.position, widget.position) &&
             !_samePosition(widget.position, _position))) {
       _position = widget.position;
+      _selectionContext++;
       _revision++;
       _clearPreview();
     }
@@ -337,7 +340,11 @@ class _FlowContentViewportState extends State<FlowContentViewport> {
       while (cursor < spans.length && spans[cursor].bottom <= end + 0.01) {
         cursor++;
       }
-      if (cursor < spans.length &&
+      // 只有当前页已有前文才在下一个块前断页，避免超高首块的小数像素
+      // 顶部间隙被发布为空白页；超高块仍可在连续页中访问。
+      if (cursor > 0 &&
+          spans[cursor - 1].bottom > start + 0.01 &&
+          cursor < spans.length &&
           spans[cursor].top < end &&
           spans[cursor].top > start + 0.01) {
         end = spans[cursor].top;
@@ -757,6 +764,7 @@ class _FlowContentViewportState extends State<FlowContentViewport> {
 
   void _turn(int delta) {
     if (!_ready) return;
+    _selectionContext++;
     if (!_paged) {
       final current = _scroll.offset;
       final target = (current + delta * _height).clamp(
@@ -790,6 +798,81 @@ class _FlowContentViewportState extends State<FlowContentViewport> {
     }
   }
 
+  bool _turnForSelection(int direction) {
+    if (!_ready || !_paged || _doublePage || widget.previewOnly) return false;
+    final next = _page + direction;
+    // 只在当前正文带中翻页，不调用章／窗口边界导航。
+    if (next < 0 || next >= _breaks.length - 1) return false;
+    _revision++;
+    _clearPreview();
+    _showPage(next);
+    return true;
+  }
+
+  Rect? _selectionViewport() {
+    final box = _selectionViewportKey.currentContext?.findRenderObject();
+    if (box is! RenderBox || !box.hasSize) return null;
+    return box.localToGlobal(Offset.zero) & box.size;
+  }
+
+  Offset _selectionEdgePosition(Offset position) {
+    final page = _selectionViewport();
+    if (page == null) return position;
+    final body = widget.pagePadding.deflateRect(page);
+    if (body.width <= .02 || body.height <= .02) return position;
+    var distance = double.infinity;
+    Offset? target;
+    // 留白中的裸坐标会被 Flutter 当作整个 Selectable 的首尾；按可见字形夹取，
+    // 既支持页边停留，也不把段落边距误当作整章边界。
+    for (
+      var i = widget.leadingNonContentParagraphs;
+      i < _paragraphs.length;
+      i++
+    ) {
+      final paragraph = _paragraphs[i];
+      if (paragraph.registrar == null ||
+          (widget.textIndex != null && _textOffsets[i] == null)) {
+        continue;
+      }
+      final transform = paragraph.getTransformTo(null);
+      final bounds = MatrixUtils.transformRect(
+        transform,
+        Offset.zero & paragraph.size,
+      );
+      if (!bounds.overlaps(body)) continue;
+      final text = paragraph.text.toPlainText();
+      final nearest = paragraph
+          .getPositionForOffset(paragraph.globalToLocal(position))
+          .offset;
+      for (final character in [nearest, nearest - 1]) {
+        if (character < 0 || character >= text.length) continue;
+        for (final box in paragraph.getBoxesForSelection(
+          TextSelection(baseOffset: character, extentOffset: character + 1),
+        )) {
+          final glyph = MatrixUtils.transformRect(
+            transform,
+            box.toRect(),
+          ).intersect(body);
+          if (glyph.width <= .02 || glyph.height <= .02) continue;
+          final candidate = Offset(
+            position.dx.clamp(glyph.left + .01, glyph.right - .01),
+            position.dy.clamp(glyph.top + .01, glyph.bottom - .01),
+          );
+          final delta = (candidate - position).distanceSquared;
+          if (delta < distance) {
+            distance = delta;
+            target = candidate;
+          }
+        }
+      }
+    }
+    return target ??
+        Offset(
+          position.dx.clamp(body.left + .01, body.right - .01),
+          position.dy.clamp(body.top + .01, body.bottom - .01),
+        );
+  }
+
   FlowPagination get _pagination => FlowPagination(
     pageIndex: _page,
     pageCount: _breaks.length - 1,
@@ -816,6 +899,7 @@ class _FlowContentViewportState extends State<FlowContentViewport> {
     onNextPage: () => _turn(1),
     onPageSelected: (index) {
       if (!_ready) return;
+      _selectionContext++;
       _revision++;
       _clearPreview();
       _showPage(index.clamp(0, _breaks.length - 2));
@@ -897,6 +981,18 @@ class _FlowContentViewportState extends State<FlowContentViewport> {
                     onAnnotate: widget.onAnnotate,
                     onSelectionChanged: widget.onSelectionChanged,
                     onSelectAll: widget.onSelectAll,
+                    onSelectionPageTurn: _paged && !_doublePage
+                        ? _turnForSelection
+                        : null,
+                    selectionViewport: _selectionViewport,
+                    selectionEdgePosition: _selectionEdgePosition,
+                    selectionRightToLeft: widget.rightToLeft,
+                    pageTurnContext: (
+                      widget.contentRevision,
+                      _selectionContext,
+                      _pageSize,
+                      widget.mode,
+                    ),
                     child: content,
                   );
                 }
@@ -927,6 +1023,7 @@ class _FlowContentViewportState extends State<FlowContentViewport> {
                   );
                 }
                 return ColoredBox(
+                  key: right ? null : _selectionViewportKey,
                   color: widget.paperColor,
                   child: Padding(
                     padding: padding,
@@ -1037,7 +1134,9 @@ class _FlowContentViewportState extends State<FlowContentViewport> {
             widget.controlsBuilder!(context, _pagination)
           else
             Row(
-              textDirection: widget.rightToLeft ? TextDirection.rtl : TextDirection.ltr,
+              textDirection: widget.rightToLeft
+                  ? TextDirection.rtl
+                  : TextDirection.ltr,
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 IconButton(
@@ -1045,7 +1144,11 @@ class _FlowContentViewportState extends State<FlowContentViewport> {
                   onPressed: _page > 0 || widget.onPreviousChapter != null
                       ? () => _turn(-1)
                       : null,
-                  icon: Icon(widget.rightToLeft ? Icons.chevron_right : Icons.chevron_left),
+                  icon: Icon(
+                    widget.rightToLeft
+                        ? Icons.chevron_right
+                        : Icons.chevron_left,
+                  ),
                 ),
                 Flexible(
                   child: Text(
@@ -1061,7 +1164,11 @@ class _FlowContentViewportState extends State<FlowContentViewport> {
                       _page < _breaks.length - 2 || widget.onNextChapter != null
                       ? () => _turn(1)
                       : null,
-                  icon: Icon(widget.rightToLeft ? Icons.chevron_left : Icons.chevron_right),
+                  icon: Icon(
+                    widget.rightToLeft
+                        ? Icons.chevron_left
+                        : Icons.chevron_right,
+                  ),
                 ),
               ],
             ),

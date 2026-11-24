@@ -20,6 +20,53 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:fbooks/l10n/app_localizations.dart';
 
 void main() {
+  for (final prefix in [false, true]) {
+    testWidgets(
+      'oversized first span does not create a blank page prefix=$prefix',
+      (tester) async {
+        tester.view.physicalSize = const Size(390, 700);
+        tester.view.devicePixelRatio = 1;
+        addTearDown(tester.view.resetPhysicalSize);
+        addTearDown(tester.view.resetDevicePixelRatio);
+        await tester.pumpWidget(
+          MaterialApp(
+            home: Scaffold(
+              body: FlowContentViewport(
+                position: const TextOffsetLocator(chapterIndex: 0, offset: 0),
+                mode: TextReadingMode.paged,
+                onPositionChanged: (_) {},
+                controlsBuilder: (_, _) => const SizedBox.shrink(),
+                child: Column(
+                  children: [
+                    if (prefix)
+                      const SizedBox(height: 50, child: Text('Earlier text')),
+                    Padding(
+                      padding: const EdgeInsets.only(top: .25),
+                      child: Semantics(
+                        image: true,
+                        child: const SizedBox(
+                          height: 1800,
+                          width: double.infinity,
+                          child: ColoredBox(color: Colors.blue),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+        final clip = tester.renderObject<RenderClipRect>(
+          find.byType(ClipRect).last,
+        );
+        // 有前文时在超高块前断页；没有前文时不能仅为小数像素留白创建一页。
+        expect(clip.clipper!.getClip(clip.size).height, prefix ? 50.25 : 700);
+        expect(tester.takeException(), isNull);
+      },
+    );
+  }
   for (final width in [390.0, 800.0, 1280.0]) {
     for (final kind in [PointerDeviceKind.touch, PointerDeviceKind.mouse]) {
       testWidgets('ordinary $kind drag turns text pages at $width', (

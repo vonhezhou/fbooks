@@ -1,0 +1,1504 @@
+{
+  "date": "2026-11-24",
+  "feature": "同章单页已加载正文的手柄页边停留跨页",
+  "scope": {
+    "modes": [
+      "paged",
+      "horizontal"
+    ],
+    "directions": [
+      "LTR",
+      "RTL"
+    ],
+    "edgeInsetLogicalPixels": 24,
+    "dwellMs": 500,
+    "nativeScope": "Android 16 API36 emulator / iOS26.5 simulator; RTL end handle; semantic and legacy; Debug component probe; synthetic text only",
+    "excluded": [
+      "scroll",
+      "doublePage",
+      "crossChapter",
+      "unloadedWindowExpansion",
+      "nativeStartHandleAndLTRPaging",
+      "nativeSelectAllLongEndpoint",
+      "physicalDevices",
+      "fullAppPersistence",
+      "performanceAcceptance"
+    ]
+  },
+  "verification": {
+    "crossPageWidgetVariants": 64,
+    "emptyPageRegressions": 2,
+    "realArabicFontModuleTests": 140,
+    "fullSuiteTests": 4383,
+    "analyze": "No issues found",
+    "pythonSyntax": "ast.parse passed; bytecode-cache write was denied by sandbox and is not needed",
+    "originalRed": {
+      "variants": 2,
+      "expectedPage": 1,
+      "actualPage": 0
+    },
+    "emptyPageRed": {
+      "expectedClipHeight": 700,
+      "actualClipHeight": 0.25
+    },
+    "logs": {
+      "defaultFontCrossPage64": {
+        "path": "/private/tmp/fbooks-selection-paging-final64.log",
+        "sha256": "c1a59611f79e242f1afd1a2fda152bfe75c617d545055143b34fd7799ac8ff94"
+      },
+      "realFontModule140": {
+        "path": "/private/tmp/fbooks-selection-paging-real-font-final140.log",
+        "sha256": "4192bd7c239e7ffd8cdc428079ae63be596ff87c806cc4c8ce528cd7a36f2af5"
+      },
+      "staticAnalysis": {
+        "path": "/private/tmp/fbooks-selection-paging-final-analyze.log",
+        "sha256": "59f4459001fcab434bbfaf6352f93e295ede4742da59245a697eb3d501130a8d"
+      },
+      "fullSuite4383": {
+        "path": "/private/tmp/fbooks-selection-paging-final-full.log",
+        "sha256": "2b6f429017e3309ec96315981fd35946caff19f8bc8248f2f3bb9824a5c8f8f9"
+      },
+      "originalImplementationRed": {
+        "path": "/private/tmp/fbooks-selection-paging-original-red.log",
+        "sha256": "1983df1921c7af6537954bf1e3cbe4531d32c4e4684491ec902a5847a1b5b1b0"
+      },
+      "emptyFirstPageRed": {
+        "path": "/private/tmp/fbooks-paging-empty-first-page-red.log",
+        "sha256": "16358fa7d69693fb75038e15a16f13a0a4dd5fcdac3eb31cb58a331f516ac9f2"
+      },
+      "emptyFirstPageGreen": {
+        "path": "/private/tmp/fbooks-paging-empty-first-page-green.log",
+        "sha256": "e2126e375cb41c2d6ecb9dea0bf41f9931e02748316f1706197518c5342eb5b5"
+      }
+    }
+  },
+  "sourceSha256": {
+    "lib/features/reader/presentation/flow_content_viewport.dart": "7bde0d5d4c28e2db009f549683b816131637d167ea423ce76f0d7ebbcfd5c0ee",
+    "lib/features/reader/presentation/flow_text_selection.dart": "26d20571794124e671671833b4452fd9f7fc3c36eeebae9499b49911667cae04",
+    "test/features/reader/presentation/flow_selection_paging_test.dart": "d98199b75d0e80d8018c4c38538e2398beaa1475132c0c510f8c99cca808e103",
+    "test/features/reader/presentation/flow_content_viewport_test.dart": "29b257d32f90bd210abd5e14dde097c1c47a38dd44eaca47505ee1ab470c8b7b",
+    "tool/probe_flow_selection_paging.dart": "ecf019264420fffcc2b545ea103df5d41e4c0d78161ef8f0629356738ad6a2c4",
+    "tool/run_flow_selection_paging.py": "545ffeff5bc643f44caf5ccd47919171c5a0e6d10c36481986b2f1cec8b0e5f7"
+  },
+  "nativeRuns": [
+    {
+      "name": "android-semantic-fixed",
+      "reportSha256": "4f11ffed576b4dc083e4c581b84ce6fbcd52e47575133fb41f4aff7d1b64bcdf",
+      "report": {
+        "pid": 10987,
+        "platform": "android",
+        "buildMode": "debug",
+        "rtl": true,
+        "legacy": false,
+        "sourceSha256": "0a5bddaecfd894833aafd1fbb6fba6bf91ca0ae552ab93d78392117cdea95f89",
+        "canonicalCharacters": 6710,
+        "passed": true,
+        "initialSelection": {
+          "start": 696,
+          "end": 703
+        },
+        "finalSelection": {
+          "start": 696,
+          "end": 3170
+        },
+        "pageAtRelease": 2,
+        "pageAfterReleaseWait": 2,
+        "releaseMs": 5381,
+        "fixedStartStayed": true,
+        "pageSamples": [
+          {
+            "ms": 686,
+            "page": 0
+          },
+          {
+            "ms": 4415,
+            "page": 1
+          },
+          {
+            "ms": 4933,
+            "page": 2
+          }
+        ],
+        "pointerEvents": [
+          {
+            "ms": 2147,
+            "type": "PointerDownEvent",
+            "pointer": 1,
+            "kind": "touch",
+            "x": 222.47619047619048,
+            "y": 498.6666666666667,
+            "selection": null
+          },
+          {
+            "ms": 3031,
+            "type": "PointerUpEvent",
+            "pointer": 1,
+            "kind": "touch",
+            "x": 222.47619047619048,
+            "y": 498.6666666666667,
+            "selection": {
+              "start": 696,
+              "end": 703,
+              "page": 0,
+              "textSha256": "ace946e49f3a18289bf69e53ce7916de6b7dba14b7fbf36978333299687c4f81"
+            }
+          },
+          {
+            "ms": 3188,
+            "type": "PointerDownEvent",
+            "pointer": 2,
+            "kind": "touch",
+            "x": 188.1904761904762,
+            "y": 523.047619047619,
+            "selection": {
+              "start": 696,
+              "end": 703,
+              "page": 0,
+              "textSha256": "ace946e49f3a18289bf69e53ce7916de6b7dba14b7fbf36978333299687c4f81"
+            }
+          },
+          {
+            "ms": 5381,
+            "type": "PointerUpEvent",
+            "pointer": 2,
+            "kind": "touch",
+            "x": 4.9523809523809526,
+            "y": 457.14285714285717,
+            "selection": {
+              "start": 696,
+              "end": 3170,
+              "page": 2,
+              "textSha256": "6f57b147fbb92c57aea3914ab5f151a0a1aa048082588442d387ebea8091e212"
+            }
+          },
+          {
+            "ms": 8680,
+            "type": "PointerDownEvent",
+            "pointer": 3,
+            "kind": "touch",
+            "x": 342.85714285714283,
+            "y": 481.14285714285717,
+            "selection": {
+              "start": 696,
+              "end": 3170,
+              "page": 2,
+              "textSha256": "6f57b147fbb92c57aea3914ab5f151a0a1aa048082588442d387ebea8091e212"
+            }
+          },
+          {
+            "ms": 8682,
+            "type": "PointerUpEvent",
+            "pointer": 3,
+            "kind": "touch",
+            "x": 342.85714285714283,
+            "y": 481.14285714285717,
+            "selection": {
+              "start": 696,
+              "end": 3170,
+              "page": 2,
+              "textSha256": "6f57b147fbb92c57aea3914ab5f151a0a1aa048082588442d387ebea8091e212"
+            }
+          },
+          {
+            "ms": 10731,
+            "type": "PointerDownEvent",
+            "pointer": 4,
+            "kind": "touch",
+            "x": 326.85714285714283,
+            "y": 531.047619047619,
+            "selection": {
+              "start": 696,
+              "end": 3170,
+              "page": 2,
+              "textSha256": "6f57b147fbb92c57aea3914ab5f151a0a1aa048082588442d387ebea8091e212"
+            }
+          },
+          {
+            "ms": 10736,
+            "type": "PointerUpEvent",
+            "pointer": 4,
+            "kind": "touch",
+            "x": 326.85714285714283,
+            "y": 531.047619047619,
+            "selection": {
+              "start": 696,
+              "end": 3170,
+              "page": 2,
+              "textSha256": "6f57b147fbb92c57aea3914ab5f151a0a1aa048082588442d387ebea8091e212"
+            }
+          }
+        ],
+        "quoteSha256": "d571f4a748deb842813bcb543fdd1112f4492c21a2b5b187ea1c33392f023401",
+        "canonicalAnnotation": {
+          "key": "paging:synthetic",
+          "revision": "6710-3bbafc7b-58721025",
+          "start": 570,
+          "end": 2608
+        },
+        "readingLocator": {
+          "index": 0,
+          "offset": 1637,
+          "paragraph": 18,
+          "character": 137,
+          "chapter": null,
+          "version": 1,
+          "key": "paging:synthetic",
+          "revision": "6710-3bbafc7b-58721025",
+          "start": 2118,
+          "end": 2118
+        },
+        "frameworkErrors": []
+      },
+      "actions": [
+        {
+          "source": {
+            "hitTest": [
+              "TextSpan",
+              "RenderParagraph",
+              "RenderMouseRegion",
+              "RenderPadding",
+              "RenderFlex",
+              "RenderConstrainedBox",
+              "RenderPointerListener",
+              "RenderSemanticsGestureHandler",
+              "RenderPointerListener",
+              "RenderPointerListener",
+              "RenderLeaderLayer",
+              "RenderTapRegion",
+              "_RenderPageContentBoundary",
+              "_RenderSizeChangedWithCallback",
+              "RenderConstrainedOverflowBox",
+              "RenderClipRect",
+              "RenderPadding",
+              "_RenderColoredBox",
+              "RenderStack",
+              "RenderStack",
+              "RenderPointerListener",
+              "RenderSemanticsGestureHandler",
+              "RenderPointerListener",
+              "_RenderLayoutBuilder",
+              "RenderSemanticsAnnotations",
+              "RenderSemanticsAnnotations",
+              "_RenderLayoutBuilder",
+              "RenderFlex",
+              "_RenderLayoutBuilder",
+              "RenderPadding",
+              "RenderCustomMultiChildLayoutBox",
+              "_RenderInkFeatures",
+              "RenderPhysicalModel",
+              "RenderSemanticsAnnotations",
+              "RenderRepaintBoundary",
+              "RenderIgnorePointer",
+              "RenderAnimatedOpacity",
+              "RenderAnimatedOpacity",
+              "_RenderColoredBox",
+              "RenderAnimatedOpacity",
+              "RenderIgnorePointer",
+              "RenderAnimatedOpacity",
+              "RenderRepaintBoundary",
+              "RenderSemanticsAnnotations",
+              "RenderOffstage",
+              "RenderSemanticsAnnotations",
+              "_RenderTheater",
+              "RenderAbsorbPointer",
+              "RenderPointerListener",
+              "RenderSemanticsAnnotations",
+              "RenderCustomPaint",
+              "RenderSemanticsAnnotations",
+              "RenderSemanticsAnnotations",
+              "RenderSemanticsAnnotations",
+              "RenderTapRegionSurface",
+              "RenderSemanticsAnnotations",
+              "RenderSemanticsAnnotations",
+              "_ReusableRenderView",
+              "WidgetsFlutterBinding"
+            ],
+            "viewport": "Rect.fromLTRB(0.0, 24.0, 411.4, 890.3)",
+            "pid": 10987,
+            "x": 222.34800502232144,
+            "y": 498.5,
+            "devicePixelRatio": 2.625
+          },
+          "target": null,
+          "holdMs": 900,
+          "transport": "adb-input-swipe"
+        },
+        {
+          "source": {
+            "x": 188.07896205357144,
+            "y": 523.0,
+            "devicePixelRatio": 2.625
+          },
+          "target": {
+            "pid": 10987,
+            "handle": {
+              "x": 188.07896205357144,
+              "y": 523.0
+            },
+            "x": 5.0,
+            "y": 457.14285714285717,
+            "devicePixelRatio": 2.625
+          },
+          "holdMs": 1300
+        }
+      ],
+      "initialTarget": {
+        "hitTest": [
+          "TextSpan",
+          "RenderParagraph",
+          "RenderMouseRegion",
+          "RenderPadding",
+          "RenderFlex",
+          "RenderConstrainedBox",
+          "RenderPointerListener",
+          "RenderSemanticsGestureHandler",
+          "RenderPointerListener",
+          "RenderPointerListener",
+          "RenderLeaderLayer",
+          "RenderTapRegion",
+          "_RenderPageContentBoundary",
+          "_RenderSizeChangedWithCallback",
+          "RenderConstrainedOverflowBox",
+          "RenderClipRect",
+          "RenderPadding",
+          "_RenderColoredBox",
+          "RenderStack",
+          "RenderStack",
+          "RenderPointerListener",
+          "RenderSemanticsGestureHandler",
+          "RenderPointerListener",
+          "_RenderLayoutBuilder",
+          "RenderSemanticsAnnotations",
+          "RenderSemanticsAnnotations",
+          "_RenderLayoutBuilder",
+          "RenderFlex",
+          "_RenderLayoutBuilder",
+          "RenderPadding",
+          "RenderCustomMultiChildLayoutBox",
+          "_RenderInkFeatures",
+          "RenderPhysicalModel",
+          "RenderSemanticsAnnotations",
+          "RenderRepaintBoundary",
+          "RenderIgnorePointer",
+          "RenderAnimatedOpacity",
+          "RenderAnimatedOpacity",
+          "_RenderColoredBox",
+          "RenderAnimatedOpacity",
+          "RenderIgnorePointer",
+          "RenderAnimatedOpacity",
+          "RenderRepaintBoundary",
+          "RenderSemanticsAnnotations",
+          "RenderOffstage",
+          "RenderSemanticsAnnotations",
+          "_RenderTheater",
+          "RenderAbsorbPointer",
+          "RenderPointerListener",
+          "RenderSemanticsAnnotations",
+          "RenderCustomPaint",
+          "RenderSemanticsAnnotations",
+          "RenderSemanticsAnnotations",
+          "RenderSemanticsAnnotations",
+          "RenderTapRegionSurface",
+          "RenderSemanticsAnnotations",
+          "RenderSemanticsAnnotations",
+          "_ReusableRenderView",
+          "WidgetsFlutterBinding"
+        ],
+        "viewport": "Rect.fromLTRB(0.0, 24.0, 411.4, 890.3)",
+        "pid": 10987,
+        "x": 222.34800502232144,
+        "y": 498.5,
+        "devicePixelRatio": 2.625
+      },
+      "artifactsSha256": {
+        "report.json": "4f11ffed576b4dc083e4c581b84ce6fbcd52e47575133fb41f4aff7d1b64bcdf",
+        "drag-request.json": "b921319326ca6544b3713f36e225ceaafd860d01f3b7b41315f95a10f11911ba",
+        "menu-request.json": "cb8e003c29f6e06899d01623554b082dd532d4ca8bb4bb48bb91d14d4d3b30a0",
+        "menu.xml": "33048489563e4f9b03729e5af250c2eead26eb2c45fc8d9223ce441d50036c39",
+        "select-request.json": "cf1fe495eaeeaa068a63101ebde977596f823a6eed4fded4b181e9714416367d",
+        "actions.json": "db37933225a5ee6ed62d02c1635d4395bac348ef976f397ad4e15c0ef469a836"
+      }
+    },
+    {
+      "name": "android-legacy",
+      "reportSha256": "27d848eac67f6963d0ea7c4270b8f04cc53b7675ba2112a1b16e99463fd9e3c6",
+      "report": {
+        "pid": 11350,
+        "platform": "android",
+        "buildMode": "debug",
+        "rtl": true,
+        "legacy": true,
+        "sourceSha256": "0a5bddaecfd894833aafd1fbb6fba6bf91ca0ae552ab93d78392117cdea95f89",
+        "canonicalCharacters": 6710,
+        "passed": true,
+        "initialSelection": {
+          "start": 422,
+          "end": 429
+        },
+        "finalSelection": {
+          "start": 422,
+          "end": 2052
+        },
+        "pageAtRelease": 2,
+        "pageAfterReleaseWait": 2,
+        "releaseMs": 5313,
+        "fixedStartStayed": true,
+        "pageSamples": [
+          {
+            "ms": 611,
+            "page": 0
+          },
+          {
+            "ms": 4352,
+            "page": 1
+          },
+          {
+            "ms": 4872,
+            "page": 2
+          }
+        ],
+        "pointerEvents": [
+          {
+            "ms": 2081,
+            "type": "PointerDownEvent",
+            "pointer": 1,
+            "kind": "touch",
+            "x": 186.28571428571428,
+            "y": 483.42857142857144,
+            "selection": null
+          },
+          {
+            "ms": 2965,
+            "type": "PointerUpEvent",
+            "pointer": 1,
+            "kind": "touch",
+            "x": 186.28571428571428,
+            "y": 483.42857142857144,
+            "selection": {
+              "start": 422,
+              "end": 429,
+              "page": 0,
+              "textSha256": "ace946e49f3a18289bf69e53ce7916de6b7dba14b7fbf36978333299687c4f81"
+            }
+          },
+          {
+            "ms": 3120,
+            "type": "PointerDownEvent",
+            "pointer": 2,
+            "kind": "touch",
+            "x": 152.0,
+            "y": 508.1904761904762,
+            "selection": {
+              "start": 422,
+              "end": 429,
+              "page": 0,
+              "textSha256": "ace946e49f3a18289bf69e53ce7916de6b7dba14b7fbf36978333299687c4f81"
+            }
+          },
+          {
+            "ms": 5313,
+            "type": "PointerUpEvent",
+            "pointer": 2,
+            "kind": "touch",
+            "x": 4.9523809523809526,
+            "y": 457.14285714285717,
+            "selection": {
+              "start": 422,
+              "end": 2052,
+              "page": 2,
+              "textSha256": "f6a9fe7e9480681fef75a559dc91f115e310a7baf9e60111de57dc5e15d7c866"
+            }
+          },
+          {
+            "ms": 8538,
+            "type": "PointerDownEvent",
+            "pointer": 3,
+            "kind": "touch",
+            "x": 342.85714285714283,
+            "y": 518.4761904761905,
+            "selection": {
+              "start": 422,
+              "end": 2052,
+              "page": 2,
+              "textSha256": "f6a9fe7e9480681fef75a559dc91f115e310a7baf9e60111de57dc5e15d7c866"
+            }
+          },
+          {
+            "ms": 8539,
+            "type": "PointerUpEvent",
+            "pointer": 3,
+            "kind": "touch",
+            "x": 342.85714285714283,
+            "y": 518.4761904761905,
+            "selection": {
+              "start": 422,
+              "end": 2052,
+              "page": 2,
+              "textSha256": "f6a9fe7e9480681fef75a559dc91f115e310a7baf9e60111de57dc5e15d7c866"
+            }
+          },
+          {
+            "ms": 10595,
+            "type": "PointerDownEvent",
+            "pointer": 4,
+            "kind": "touch",
+            "x": 326.85714285714283,
+            "y": 568.7619047619048,
+            "selection": {
+              "start": 422,
+              "end": 2052,
+              "page": 2,
+              "textSha256": "f6a9fe7e9480681fef75a559dc91f115e310a7baf9e60111de57dc5e15d7c866"
+            }
+          },
+          {
+            "ms": 10599,
+            "type": "PointerUpEvent",
+            "pointer": 4,
+            "kind": "touch",
+            "x": 326.85714285714283,
+            "y": 568.7619047619048,
+            "selection": {
+              "start": 422,
+              "end": 2052,
+              "page": 2,
+              "textSha256": "f6a9fe7e9480681fef75a559dc91f115e310a7baf9e60111de57dc5e15d7c866"
+            }
+          }
+        ],
+        "quoteSha256": "4df8c88326cebc91edffefbadfe45f346774720ffb63245a212be48ff87f87b3",
+        "canonicalAnnotation": {
+          "key": "paging:synthetic",
+          "revision": "6710-3bbafc7b-58721025",
+          "start": 348,
+          "end": 1700
+        },
+        "readingLocator": {
+          "index": 0,
+          "offset": 1626,
+          "paragraph": 12,
+          "character": 37,
+          "chapter": null,
+          "version": 1,
+          "key": "paging:synthetic",
+          "revision": "6710-3bbafc7b-58721025",
+          "start": 1364,
+          "end": 1364
+        },
+        "frameworkErrors": []
+      },
+      "actions": [
+        {
+          "source": {
+            "hitTest": [
+              "TextSpan",
+              "RenderParagraph",
+              "RenderMouseRegion",
+              "RenderPadding",
+              "RenderDecoratedBox",
+              "RenderCSSBox",
+              "_RenderScaledInlineWidget",
+              "RenderSemanticsAnnotations",
+              "RenderParagraph",
+              "RenderMouseRegion",
+              "RenderPadding",
+              "RenderDecoratedBox",
+              "RenderCSSBox",
+              "_RenderScaledInlineWidget",
+              "RenderSemanticsAnnotations",
+              "RenderParagraph",
+              "RenderMouseRegion",
+              "RenderPadding",
+              "RenderDecoratedBox",
+              "RenderCSSBox",
+              "_RenderScaledInlineWidget",
+              "RenderSemanticsAnnotations",
+              "RenderParagraph",
+              "RenderMouseRegion",
+              "RenderPadding",
+              "RenderDecoratedBox",
+              "RenderCSSBox",
+              "RenderFlex",
+              "RenderConstrainedBox",
+              "RenderPointerListener",
+              "RenderSemanticsGestureHandler",
+              "RenderPointerListener",
+              "RenderPointerListener",
+              "RenderLeaderLayer",
+              "RenderTapRegion",
+              "_RenderPageContentBoundary",
+              "_RenderSizeChangedWithCallback",
+              "RenderConstrainedOverflowBox",
+              "RenderClipRect",
+              "RenderPadding",
+              "_RenderColoredBox",
+              "RenderStack",
+              "RenderStack",
+              "RenderPointerListener",
+              "RenderSemanticsGestureHandler",
+              "RenderPointerListener",
+              "_RenderLayoutBuilder",
+              "RenderSemanticsAnnotations",
+              "RenderSemanticsAnnotations",
+              "_RenderLayoutBuilder",
+              "RenderFlex",
+              "_RenderLayoutBuilder",
+              "RenderPadding",
+              "RenderCustomMultiChildLayoutBox",
+              "_RenderInkFeatures",
+              "RenderPhysicalModel",
+              "RenderSemanticsAnnotations",
+              "RenderRepaintBoundary",
+              "RenderIgnorePointer",
+              "RenderAnimatedOpacity",
+              "RenderAnimatedOpacity",
+              "_RenderColoredBox",
+              "RenderAnimatedOpacity",
+              "RenderIgnorePointer",
+              "RenderAnimatedOpacity",
+              "RenderRepaintBoundary",
+              "RenderSemanticsAnnotations",
+              "RenderOffstage",
+              "RenderSemanticsAnnotations",
+              "_RenderTheater",
+              "RenderAbsorbPointer",
+              "RenderPointerListener",
+              "RenderSemanticsAnnotations",
+              "RenderCustomPaint",
+              "RenderSemanticsAnnotations",
+              "RenderSemanticsAnnotations",
+              "RenderSemanticsAnnotations",
+              "RenderTapRegionSurface",
+              "RenderSemanticsAnnotations",
+              "RenderSemanticsAnnotations",
+              "_ReusableRenderView",
+              "WidgetsFlutterBinding"
+            ],
+            "viewport": "Rect.fromLTRB(0.0, 24.0, 411.4, 890.3)",
+            "pid": 11350,
+            "x": 186.34803118024558,
+            "y": 483.5,
+            "devicePixelRatio": 2.625
+          },
+          "target": null,
+          "holdMs": 900,
+          "transport": "adb-input-swipe"
+        },
+        {
+          "source": {
+            "x": 152.07898821149558,
+            "y": 508.0,
+            "devicePixelRatio": 2.625
+          },
+          "target": {
+            "pid": 11350,
+            "handle": {
+              "x": 152.07898821149558,
+              "y": 508.0
+            },
+            "x": 5.0,
+            "y": 457.14285714285717,
+            "devicePixelRatio": 2.625
+          },
+          "holdMs": 1300
+        }
+      ],
+      "initialTarget": {
+        "hitTest": [
+          "TextSpan",
+          "RenderParagraph",
+          "RenderMouseRegion",
+          "RenderPadding",
+          "RenderDecoratedBox",
+          "RenderCSSBox",
+          "_RenderScaledInlineWidget",
+          "RenderSemanticsAnnotations",
+          "RenderParagraph",
+          "RenderMouseRegion",
+          "RenderPadding",
+          "RenderDecoratedBox",
+          "RenderCSSBox",
+          "_RenderScaledInlineWidget",
+          "RenderSemanticsAnnotations",
+          "RenderParagraph",
+          "RenderMouseRegion",
+          "RenderPadding",
+          "RenderDecoratedBox",
+          "RenderCSSBox",
+          "_RenderScaledInlineWidget",
+          "RenderSemanticsAnnotations",
+          "RenderParagraph",
+          "RenderMouseRegion",
+          "RenderPadding",
+          "RenderDecoratedBox",
+          "RenderCSSBox",
+          "RenderFlex",
+          "RenderConstrainedBox",
+          "RenderPointerListener",
+          "RenderSemanticsGestureHandler",
+          "RenderPointerListener",
+          "RenderPointerListener",
+          "RenderLeaderLayer",
+          "RenderTapRegion",
+          "_RenderPageContentBoundary",
+          "_RenderSizeChangedWithCallback",
+          "RenderConstrainedOverflowBox",
+          "RenderClipRect",
+          "RenderPadding",
+          "_RenderColoredBox",
+          "RenderStack",
+          "RenderStack",
+          "RenderPointerListener",
+          "RenderSemanticsGestureHandler",
+          "RenderPointerListener",
+          "_RenderLayoutBuilder",
+          "RenderSemanticsAnnotations",
+          "RenderSemanticsAnnotations",
+          "_RenderLayoutBuilder",
+          "RenderFlex",
+          "_RenderLayoutBuilder",
+          "RenderPadding",
+          "RenderCustomMultiChildLayoutBox",
+          "_RenderInkFeatures",
+          "RenderPhysicalModel",
+          "RenderSemanticsAnnotations",
+          "RenderRepaintBoundary",
+          "RenderIgnorePointer",
+          "RenderAnimatedOpacity",
+          "RenderAnimatedOpacity",
+          "_RenderColoredBox",
+          "RenderAnimatedOpacity",
+          "RenderIgnorePointer",
+          "RenderAnimatedOpacity",
+          "RenderRepaintBoundary",
+          "RenderSemanticsAnnotations",
+          "RenderOffstage",
+          "RenderSemanticsAnnotations",
+          "_RenderTheater",
+          "RenderAbsorbPointer",
+          "RenderPointerListener",
+          "RenderSemanticsAnnotations",
+          "RenderCustomPaint",
+          "RenderSemanticsAnnotations",
+          "RenderSemanticsAnnotations",
+          "RenderSemanticsAnnotations",
+          "RenderTapRegionSurface",
+          "RenderSemanticsAnnotations",
+          "RenderSemanticsAnnotations",
+          "_ReusableRenderView",
+          "WidgetsFlutterBinding"
+        ],
+        "viewport": "Rect.fromLTRB(0.0, 24.0, 411.4, 890.3)",
+        "pid": 11350,
+        "x": 186.34803118024558,
+        "y": 483.5,
+        "devicePixelRatio": 2.625
+      },
+      "artifactsSha256": {
+        "report.json": "27d848eac67f6963d0ea7c4270b8f04cc53b7675ba2112a1b16e99463fd9e3c6",
+        "drag-request.json": "02f65f4d7193e185f001997357daf35c7e1772bede3d3f55eb0f2d571aef58fd",
+        "menu-request.json": "24846be7aa9c93abc47378caec35d35fa4a745421fb5bc5ebb32bbdb805d9145",
+        "menu.xml": "8dd2017c82654f97ebc851ffb4a452ba8db62d47268d3a9a7cbf18ff197aea89",
+        "select-request.json": "dd7d61157d39ca8201898e68f03f33612e087ba2ba32e18f1a424be3d6bc4549",
+        "actions.json": "848010324fe3046946bf5c8fc2e5454018f5efa52ba63d313b070f517fee8e0a"
+      }
+    },
+    {
+      "name": "ios-semantic-final",
+      "reportSha256": "8d33ceaff6970dbfd864bed96a064d029d924d1b86d4ea4054afc54ebea1e18e",
+      "report": {
+        "pid": 94152,
+        "platform": "ios",
+        "buildMode": "debug",
+        "rtl": true,
+        "legacy": false,
+        "sourceSha256": "0a5bddaecfd894833aafd1fbb6fba6bf91ca0ae552ab93d78392117cdea95f89",
+        "canonicalCharacters": 6710,
+        "passed": true,
+        "initialSelection": {
+          "start": 561,
+          "end": 568
+        },
+        "finalSelection": {
+          "start": 561,
+          "end": 3034
+        },
+        "pageAtRelease": 2,
+        "pageAfterReleaseWait": 2,
+        "releaseMs": 4968,
+        "fixedStartStayed": true,
+        "pageSamples": [
+          {
+            "ms": 434,
+            "page": 0
+          },
+          {
+            "ms": 4105,
+            "page": 1
+          },
+          {
+            "ms": 4638,
+            "page": 2
+          }
+        ],
+        "pointerEvents": [
+          {
+            "ms": 1820,
+            "type": "PointerDownEvent",
+            "pointer": 1,
+            "kind": "touch",
+            "x": 210.0,
+            "y": 437.0,
+            "selection": null
+          },
+          {
+            "ms": 2718,
+            "type": "PointerUpEvent",
+            "pointer": 1,
+            "kind": "touch",
+            "x": 210.0,
+            "y": 437.0,
+            "selection": {
+              "start": 561,
+              "end": 568,
+              "page": 0,
+              "textSha256": "ace946e49f3a18289bf69e53ce7916de6b7dba14b7fbf36978333299687c4f81"
+            }
+          },
+          {
+            "ms": 3065,
+            "type": "PointerDownEvent",
+            "pointer": 2,
+            "kind": "touch",
+            "x": 190.0,
+            "y": 435.0,
+            "selection": {
+              "start": 561,
+              "end": 568,
+              "page": 0,
+              "textSha256": "ace946e49f3a18289bf69e53ce7916de6b7dba14b7fbf36978333299687c4f81"
+            }
+          },
+          {
+            "ms": 4968,
+            "type": "PointerUpEvent",
+            "pointer": 2,
+            "kind": "touch",
+            "x": 5.0,
+            "y": 451.0,
+            "selection": {
+              "start": 561,
+              "end": 3034,
+              "page": 2,
+              "textSha256": "fe949ad94a35b21b62dea3019a123af9c609a7a8961c3679adcd242a3edadbff"
+            }
+          },
+          {
+            "ms": 6302,
+            "type": "PointerDownEvent",
+            "pointer": 3,
+            "kind": "touch",
+            "x": 225.33333333333334,
+            "y": 538.6666666666666,
+            "selection": {
+              "start": 561,
+              "end": 3034,
+              "page": 2,
+              "textSha256": "fe949ad94a35b21b62dea3019a123af9c609a7a8961c3679adcd242a3edadbff"
+            }
+          },
+          {
+            "ms": 6381,
+            "type": "PointerUpEvent",
+            "pointer": 3,
+            "kind": "touch",
+            "x": 225.33333333333334,
+            "y": 538.6666666666666,
+            "selection": {
+              "start": 561,
+              "end": 3034,
+              "page": 2,
+              "textSha256": "fe949ad94a35b21b62dea3019a123af9c609a7a8961c3679adcd242a3edadbff"
+            }
+          }
+        ],
+        "quoteSha256": "8789abc0a095fc5a715fe0f90d81963bd81dfb202458576b41fc6d996fdc0dbc",
+        "canonicalAnnotation": {
+          "key": "paging:synthetic",
+          "revision": "6710-3bbafc7b-58721025",
+          "start": 459,
+          "end": 2496
+        },
+        "readingLocator": {
+          "index": 0,
+          "offset": 1458,
+          "paragraph": 17,
+          "character": 102,
+          "chapter": null,
+          "version": 1,
+          "key": "paging:synthetic",
+          "revision": "6710-3bbafc7b-58721025",
+          "start": 1977,
+          "end": 1977
+        },
+        "frameworkErrors": []
+      },
+      "actions": [
+        {
+          "source": {
+            "hitTest": [
+              "TextSpan",
+              "RenderParagraph",
+              "RenderMouseRegion",
+              "RenderPadding",
+              "RenderFlex",
+              "RenderConstrainedBox",
+              "RenderPointerListener",
+              "RenderSemanticsGestureHandler",
+              "RenderPointerListener",
+              "RenderPointerListener",
+              "RenderLeaderLayer",
+              "RenderTapRegion",
+              "_RenderPageContentBoundary",
+              "_RenderSizeChangedWithCallback",
+              "RenderConstrainedOverflowBox",
+              "RenderClipRect",
+              "RenderPadding",
+              "_RenderColoredBox",
+              "RenderStack",
+              "RenderStack",
+              "RenderPointerListener",
+              "RenderSemanticsGestureHandler",
+              "RenderPointerListener",
+              "_RenderLayoutBuilder",
+              "RenderSemanticsAnnotations",
+              "RenderSemanticsAnnotations",
+              "_RenderLayoutBuilder",
+              "RenderFlex",
+              "_RenderLayoutBuilder",
+              "RenderPadding",
+              "RenderCustomMultiChildLayoutBox",
+              "_RenderInkFeatures",
+              "RenderPhysicalModel",
+              "RenderSemanticsAnnotations",
+              "RenderRepaintBoundary",
+              "RenderIgnorePointer",
+              "RenderStack",
+              "RenderDecoratedBox",
+              "RenderRepaintBoundary",
+              "RenderSemanticsAnnotations",
+              "RenderOffstage",
+              "RenderSemanticsAnnotations",
+              "_RenderTheater",
+              "RenderAbsorbPointer",
+              "RenderPointerListener",
+              "RenderSemanticsAnnotations",
+              "RenderCustomPaint",
+              "RenderSemanticsAnnotations",
+              "RenderSemanticsAnnotations",
+              "RenderSemanticsAnnotations",
+              "RenderTapRegionSurface",
+              "RenderSemanticsAnnotations",
+              "RenderSemanticsAnnotations",
+              "RenderSemanticsAnnotations",
+              "_ReusableRenderView",
+              "WidgetsFlutterBinding"
+            ],
+            "viewport": "Rect.fromLTRB(0.0, 62.0, 402.0, 840.0)",
+            "pid": 94152,
+            "x": 210.4921417236328,
+            "y": 436.5000009536743,
+            "devicePixelRatio": 3.0
+          },
+          "target": null,
+          "holdMs": 900
+        },
+        {
+          "source": {
+            "x": 190.42523193359375,
+            "y": 434.75,
+            "devicePixelRatio": 3.0
+          },
+          "target": {
+            "pid": 94152,
+            "handle": {
+              "x": 190.42523193359375,
+              "y": 434.75
+            },
+            "x": 5.0,
+            "y": 451.0,
+            "devicePixelRatio": 3.0
+          },
+          "holdMs": 1300
+        }
+      ],
+      "initialTarget": {
+        "hitTest": [
+          "TextSpan",
+          "RenderParagraph",
+          "RenderMouseRegion",
+          "RenderPadding",
+          "RenderFlex",
+          "RenderConstrainedBox",
+          "RenderPointerListener",
+          "RenderSemanticsGestureHandler",
+          "RenderPointerListener",
+          "RenderPointerListener",
+          "RenderLeaderLayer",
+          "RenderTapRegion",
+          "_RenderPageContentBoundary",
+          "_RenderSizeChangedWithCallback",
+          "RenderConstrainedOverflowBox",
+          "RenderClipRect",
+          "RenderPadding",
+          "_RenderColoredBox",
+          "RenderStack",
+          "RenderStack",
+          "RenderPointerListener",
+          "RenderSemanticsGestureHandler",
+          "RenderPointerListener",
+          "_RenderLayoutBuilder",
+          "RenderSemanticsAnnotations",
+          "RenderSemanticsAnnotations",
+          "_RenderLayoutBuilder",
+          "RenderFlex",
+          "_RenderLayoutBuilder",
+          "RenderPadding",
+          "RenderCustomMultiChildLayoutBox",
+          "_RenderInkFeatures",
+          "RenderPhysicalModel",
+          "RenderSemanticsAnnotations",
+          "RenderRepaintBoundary",
+          "RenderIgnorePointer",
+          "RenderStack",
+          "RenderDecoratedBox",
+          "RenderRepaintBoundary",
+          "RenderSemanticsAnnotations",
+          "RenderOffstage",
+          "RenderSemanticsAnnotations",
+          "_RenderTheater",
+          "RenderAbsorbPointer",
+          "RenderPointerListener",
+          "RenderSemanticsAnnotations",
+          "RenderCustomPaint",
+          "RenderSemanticsAnnotations",
+          "RenderSemanticsAnnotations",
+          "RenderSemanticsAnnotations",
+          "RenderTapRegionSurface",
+          "RenderSemanticsAnnotations",
+          "RenderSemanticsAnnotations",
+          "RenderSemanticsAnnotations",
+          "_ReusableRenderView",
+          "WidgetsFlutterBinding"
+        ],
+        "viewport": "Rect.fromLTRB(0.0, 62.0, 402.0, 840.0)",
+        "pid": 94152,
+        "x": 210.4921417236328,
+        "y": 436.5000009536743,
+        "devicePixelRatio": 3.0
+      },
+      "artifactsSha256": {
+        "report.json": "8d33ceaff6970dbfd864bed96a064d029d924d1b86d4ea4054afc54ebea1e18e",
+        "drag-request.json": "c7057a4cc2adb322e5fcc0955c1c5baf273127eb1c28703991decee65f34dbd3",
+        "menu-request.json": "22ae752f6e7b11f72a8f27abbfc44e85b1ed93acd6913f5522ba3ecb0e709437",
+        "menu.xml": "d9e96d3c82d5bcee31b7945e9968a3aafc80fe2384fbb587dc7cdacc77cff6aa",
+        "select-request.json": "9584388b8da9c603fade85dd3cabff3cdf59207381f3432ef9a7beae726fe6a7",
+        "actions.json": "005da220f644ba911c8bec313ada1f1655c707f62a38597c04954d0e7fca24b9"
+      }
+    },
+    {
+      "name": "ios-legacy",
+      "reportSha256": "47aeed538b4fbf820e92fa7b648ef4f06f6b527be7718831fa28034f3c7685b9",
+      "report": {
+        "pid": 93414,
+        "platform": "ios",
+        "buildMode": "debug",
+        "rtl": true,
+        "legacy": true,
+        "sourceSha256": "0a5bddaecfd894833aafd1fbb6fba6bf91ca0ae552ab93d78392117cdea95f89",
+        "canonicalCharacters": 6710,
+        "passed": true,
+        "initialSelection": {
+          "start": 422,
+          "end": 429
+        },
+        "finalSelection": {
+          "start": 422,
+          "end": 1917
+        },
+        "pageAtRelease": 2,
+        "pageAfterReleaseWait": 2,
+        "releaseMs": 4990,
+        "fixedStartStayed": true,
+        "pageSamples": [
+          {
+            "ms": 501,
+            "page": 0
+          },
+          {
+            "ms": 4142,
+            "page": 1
+          },
+          {
+            "ms": 4690,
+            "page": 2
+          }
+        ],
+        "pointerEvents": [
+          {
+            "ms": 1883,
+            "type": "PointerDownEvent",
+            "pointer": 1,
+            "kind": "touch",
+            "x": 175.0,
+            "y": 509.0,
+            "selection": null
+          },
+          {
+            "ms": 2774,
+            "type": "PointerUpEvent",
+            "pointer": 1,
+            "kind": "touch",
+            "x": 175.0,
+            "y": 509.0,
+            "selection": {
+              "start": 422,
+              "end": 429,
+              "page": 0,
+              "textSha256": "ace946e49f3a18289bf69e53ce7916de6b7dba14b7fbf36978333299687c4f81"
+            }
+          },
+          {
+            "ms": 3084,
+            "type": "PointerDownEvent",
+            "pointer": 2,
+            "kind": "touch",
+            "x": 155.0,
+            "y": 507.0,
+            "selection": {
+              "start": 422,
+              "end": 429,
+              "page": 0,
+              "textSha256": "ace946e49f3a18289bf69e53ce7916de6b7dba14b7fbf36978333299687c4f81"
+            }
+          },
+          {
+            "ms": 4990,
+            "type": "PointerUpEvent",
+            "pointer": 2,
+            "kind": "touch",
+            "x": 5.0,
+            "y": 451.0,
+            "selection": {
+              "start": 422,
+              "end": 1917,
+              "page": 2,
+              "textSha256": "f3dbfc03d614f092071a1f498f6964c360da2980f484d9882938349ead7ef2c1"
+            }
+          },
+          {
+            "ms": 6317,
+            "type": "PointerDownEvent",
+            "pointer": 3,
+            "kind": "touch",
+            "x": 225.33333333333334,
+            "y": 536.6666666666666,
+            "selection": {
+              "start": 422,
+              "end": 1917,
+              "page": 2,
+              "textSha256": "f3dbfc03d614f092071a1f498f6964c360da2980f484d9882938349ead7ef2c1"
+            }
+          },
+          {
+            "ms": 6383,
+            "type": "PointerUpEvent",
+            "pointer": 3,
+            "kind": "touch",
+            "x": 225.33333333333334,
+            "y": 536.6666666666666,
+            "selection": {
+              "start": 422,
+              "end": 1917,
+              "page": 2,
+              "textSha256": "f3dbfc03d614f092071a1f498f6964c360da2980f484d9882938349ead7ef2c1"
+            }
+          }
+        ],
+        "quoteSha256": "efa985df6650baf37b801bd74370b5ad55de9b7821817424da06ea0fafa02f88",
+        "canonicalAnnotation": {
+          "key": "paging:synthetic",
+          "revision": "6710-3bbafc7b-58721025",
+          "start": 348,
+          "end": 1588
+        },
+        "readingLocator": {
+          "index": 0,
+          "offset": 1450,
+          "paragraph": 11,
+          "character": 37,
+          "chapter": null,
+          "version": 1,
+          "key": "paging:synthetic",
+          "revision": "6710-3bbafc7b-58721025",
+          "start": 1252,
+          "end": 1252
+        },
+        "frameworkErrors": []
+      },
+      "actions": [
+        {
+          "source": {
+            "hitTest": [
+              "TextSpan",
+              "RenderParagraph",
+              "RenderMouseRegion",
+              "RenderPadding",
+              "RenderDecoratedBox",
+              "RenderCSSBox",
+              "_RenderScaledInlineWidget",
+              "RenderSemanticsAnnotations",
+              "RenderParagraph",
+              "RenderMouseRegion",
+              "RenderPadding",
+              "RenderDecoratedBox",
+              "RenderCSSBox",
+              "_RenderScaledInlineWidget",
+              "RenderSemanticsAnnotations",
+              "RenderParagraph",
+              "RenderMouseRegion",
+              "RenderPadding",
+              "RenderDecoratedBox",
+              "RenderCSSBox",
+              "_RenderScaledInlineWidget",
+              "RenderSemanticsAnnotations",
+              "RenderParagraph",
+              "RenderMouseRegion",
+              "RenderPadding",
+              "RenderDecoratedBox",
+              "RenderCSSBox",
+              "RenderFlex",
+              "RenderConstrainedBox",
+              "RenderPointerListener",
+              "RenderSemanticsGestureHandler",
+              "RenderPointerListener",
+              "RenderPointerListener",
+              "RenderLeaderLayer",
+              "RenderTapRegion",
+              "_RenderPageContentBoundary",
+              "_RenderSizeChangedWithCallback",
+              "RenderConstrainedOverflowBox",
+              "RenderClipRect",
+              "RenderPadding",
+              "_RenderColoredBox",
+              "RenderStack",
+              "RenderStack",
+              "RenderPointerListener",
+              "RenderSemanticsGestureHandler",
+              "RenderPointerListener",
+              "_RenderLayoutBuilder",
+              "RenderSemanticsAnnotations",
+              "RenderSemanticsAnnotations",
+              "_RenderLayoutBuilder",
+              "RenderFlex",
+              "_RenderLayoutBuilder",
+              "RenderPadding",
+              "RenderCustomMultiChildLayoutBox",
+              "_RenderInkFeatures",
+              "RenderPhysicalModel",
+              "RenderSemanticsAnnotations",
+              "RenderRepaintBoundary",
+              "RenderIgnorePointer",
+              "RenderStack",
+              "RenderDecoratedBox",
+              "RenderRepaintBoundary",
+              "RenderSemanticsAnnotations",
+              "RenderOffstage",
+              "RenderSemanticsAnnotations",
+              "_RenderTheater",
+              "RenderAbsorbPointer",
+              "RenderPointerListener",
+              "RenderSemanticsAnnotations",
+              "RenderCustomPaint",
+              "RenderSemanticsAnnotations",
+              "RenderSemanticsAnnotations",
+              "RenderSemanticsAnnotations",
+              "RenderTapRegionSurface",
+              "RenderSemanticsAnnotations",
+              "RenderSemanticsAnnotations",
+              "RenderSemanticsAnnotations",
+              "_ReusableRenderView",
+              "WidgetsFlutterBinding"
+            ],
+            "viewport": "Rect.fromLTRB(0.0, 62.0, 402.0, 840.0)",
+            "pid": 93414,
+            "x": 174.7909698486328,
+            "y": 508.5000009536743,
+            "devicePixelRatio": 3.0
+          },
+          "target": null,
+          "holdMs": 900
+        },
+        {
+          "source": {
+            "x": 154.72406005859375,
+            "y": 506.75,
+            "devicePixelRatio": 3.0
+          },
+          "target": {
+            "pid": 93414,
+            "handle": {
+              "x": 154.72406005859375,
+              "y": 506.75
+            },
+            "x": 5.0,
+            "y": 451.0,
+            "devicePixelRatio": 3.0
+          },
+          "holdMs": 1300
+        }
+      ],
+      "initialTarget": {
+        "hitTest": [
+          "TextSpan",
+          "RenderParagraph",
+          "RenderMouseRegion",
+          "RenderPadding",
+          "RenderDecoratedBox",
+          "RenderCSSBox",
+          "_RenderScaledInlineWidget",
+          "RenderSemanticsAnnotations",
+          "RenderParagraph",
+          "RenderMouseRegion",
+          "RenderPadding",
+          "RenderDecoratedBox",
+          "RenderCSSBox",
+          "_RenderScaledInlineWidget",
+          "RenderSemanticsAnnotations",
+          "RenderParagraph",
+          "RenderMouseRegion",
+          "RenderPadding",
+          "RenderDecoratedBox",
+          "RenderCSSBox",
+          "_RenderScaledInlineWidget",
+          "RenderSemanticsAnnotations",
+          "RenderParagraph",
+          "RenderMouseRegion",
+          "RenderPadding",
+          "RenderDecoratedBox",
+          "RenderCSSBox",
+          "RenderFlex",
+          "RenderConstrainedBox",
+          "RenderPointerListener",
+          "RenderSemanticsGestureHandler",
+          "RenderPointerListener",
+          "RenderPointerListener",
+          "RenderLeaderLayer",
+          "RenderTapRegion",
+          "_RenderPageContentBoundary",
+          "_RenderSizeChangedWithCallback",
+          "RenderConstrainedOverflowBox",
+          "RenderClipRect",
+          "RenderPadding",
+          "_RenderColoredBox",
+          "RenderStack",
+          "RenderStack",
+          "RenderPointerListener",
+          "RenderSemanticsGestureHandler",
+          "RenderPointerListener",
+          "_RenderLayoutBuilder",
+          "RenderSemanticsAnnotations",
+          "RenderSemanticsAnnotations",
+          "_RenderLayoutBuilder",
+          "RenderFlex",
+          "_RenderLayoutBuilder",
+          "RenderPadding",
+          "RenderCustomMultiChildLayoutBox",
+          "_RenderInkFeatures",
+          "RenderPhysicalModel",
+          "RenderSemanticsAnnotations",
+          "RenderRepaintBoundary",
+          "RenderIgnorePointer",
+          "RenderStack",
+          "RenderDecoratedBox",
+          "RenderRepaintBoundary",
+          "RenderSemanticsAnnotations",
+          "RenderOffstage",
+          "RenderSemanticsAnnotations",
+          "_RenderTheater",
+          "RenderAbsorbPointer",
+          "RenderPointerListener",
+          "RenderSemanticsAnnotations",
+          "RenderCustomPaint",
+          "RenderSemanticsAnnotations",
+          "RenderSemanticsAnnotations",
+          "RenderSemanticsAnnotations",
+          "RenderTapRegionSurface",
+          "RenderSemanticsAnnotations",
+          "RenderSemanticsAnnotations",
+          "RenderSemanticsAnnotations",
+          "_ReusableRenderView",
+          "WidgetsFlutterBinding"
+        ],
+        "viewport": "Rect.fromLTRB(0.0, 62.0, 402.0, 840.0)",
+        "pid": 93414,
+        "x": 174.7909698486328,
+        "y": 508.5000009536743,
+        "devicePixelRatio": 3.0
+      },
+      "artifactsSha256": {
+        "report.json": "47aeed538b4fbf820e92fa7b648ef4f06f6b527be7718831fa28034f3c7685b9",
+        "drag-request.json": "5b9b001b48d996ed52abc4f4dc6c342828424d4abd1c0cf27a2ef2df936e7f6d",
+        "menu-request.json": "97de4b163dfce88b58abb0a00840bc7edd1c9db73b0d1ad9d611f4db42f401a0",
+        "menu.xml": "378ff6a218ba75cca4b2220c6af5aad455a382719eac9cd66bdfd80e69484156",
+        "select-request.json": "51f7df5727710b627633293a6eac543467b01eb07ee33cec769fb4161a7d8374",
+        "actions.json": "8b674d5f6276a62f8982cf1c6068f45a73e95bc8e8c455fb7af675cace0f999f"
+      }
+    }
+  ],
+  "historicalFailures": [
+    {
+      "name": "android-semantic",
+      "category": "existing_pagination_defect",
+      "error": "Bad state: First native long press",
+      "reportSha256": "30846e3b7d2f6f72b1b25e1da433d1fa14697bd7d2a12e2d90bae0ef9ade422c",
+      "resolution": "首个超高区间前 0.2 像素被拆为首分页；补 0.25 像素无前文／有前文回归后修复，仅当前页已有前文时才提前断页。"
+    },
+    {
+      "name": "android-semantic-diagnostic",
+      "category": "probe_geometry_and_existing_defect",
+      "error": "Bad state: First native long press",
+      "reportSha256": "bc66e4d6e9ed850de4650ec4eb2761fdf36cf4763205532a11d83e54e86a34cd",
+      "resolution": "改为词内真实字符仍失败，不能据此认为触摸目标修正已解决；后续真实命中路径与裁剪矩形定位空白首分页。"
+    },
+    {
+      "name": "android-semantic-atomic",
+      "category": "existing_pagination_defect",
+      "error": "Bad state: First native long press",
+      "reportSha256": "c21385cc21dfca438e4e7cafac49fc4ad1ba1898910573f1508d6336f3c42de8",
+      "resolution": "原子 swipe 长按仍失败，排除分段命令是唯一原因。"
+    },
+    {
+      "name": "android-semantic-stable",
+      "category": "existing_pagination_defect",
+      "error": "Bad state: First native long press",
+      "reportSha256": "6030b6bcba2add0ede7173659fb5e39f1cc56c7c621907eb12f0c4a1c536e92d",
+      "resolution": "稳定平台指标消除初始坐标偏移，但仍不能命中文字；0.2 像素裁剪才是主要原因。"
+    },
+    {
+      "name": "ios-semantic",
+      "category": "probe_protocol",
+      "error": "Bad state: Native edge dwell repeats across at least two pages",
+      "reportSha256": "522ee82096464cfc8f85d3133c8220f46dbc2cdcacb93b3d3ed66c9c3c0c5fd6",
+      "resolution": "改为首次 up 后读取真实手柄、同一次 WDA actions 内使用已验证的静止 move 持指；未增加结果超时。"
+    }
+  ],
+  "cleanup": {
+    "dedicatedAndroidEmulatorStopped": true,
+    "dedicatedIOSSimulatorStopped": true,
+    "isolatedProbeProcessesStopped": true,
+    "wdaStoppedBySimulatorShutdown": true,
+    "userLibraryTouched": false
+  },
+  "limitations": "原生探针未连接数据库，不证明本轮批注的新进程持久化；既有 RTL 滚动恢复另有证据。共享 Flutter 变体覆盖的方向与端点不推广为同范围原生覆盖。性能优化按用户要求后置。"
+}
