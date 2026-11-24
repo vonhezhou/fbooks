@@ -38,6 +38,22 @@ void main() {
             .content;
         final book = await openEpubBook(bytes);
         addTearDown(book.epubArchive.clear);
+        final archive = ZipDecoder().decodeBytes(bytes);
+        final originalEntry = archive.findFile('OPS/book.opf');
+        final fromArchive = await openEpubArchive(archive);
+        addTearDown(archive.clear);
+        expect(identical(fromArchive.epubArchive, archive), isTrue);
+        expect(
+          identical(archive.findFile('OPS/book.opf'), originalEntry),
+          isTrue,
+        );
+        expect(
+          fromArchive.schema!.package!.manifest!.items
+              .singleWhere((item) => item.id == 'nav')
+              .properties,
+          properties,
+        );
+        expect(archive.findFile('OPS/book.opf')!.content, opf);
         expect(
           book.schema!.package!.manifest!.items
               .singleWhere((item) => item.id == 'nav')

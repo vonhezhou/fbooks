@@ -332,11 +332,10 @@ packages:
   epub_pro:
     dependency: "direct main"
     description:
-      name: epub_pro
-      sha256: "2f405dcf31e45abf4e714acf99ca85e6bea61643160f5a51239f3077f6d3f06a"
-      url: "https://pub.flutter-io.cn"
-    source: hosted
-    version: "5.6.0"
+      path: "third_party/epub_pro"
+      relative: true
+    source: path
+    version: "5.6.0+fbooks.1"
   fake_async:
     dependency: transitive
     description:

@@ -25,6 +25,7 @@ import 'package:logging/logging.dart';
 import 'package:fbooks/domain/reading/flow_conversion_artifact.dart';
 import 'package:fbooks/data/reader/local_flow_conversion_artifacts.dart';
 import 'package:fbooks/data/reader/local_epub_flow_conversion.dart';
+import 'package:fbooks/data/reader/epub_source_snapshots.dart';
 import 'package:fbooks/application/audio/audio_controller.dart';
 import 'package:fbooks/application/audio/local_audio_importer.dart';
 import 'package:fbooks/data/audio/drift_audio_track_repository.dart';
@@ -473,11 +474,17 @@ final flowConversionArtifactsProvider =
       return store;
     });
 
-final flowPublicationConverterProvider = FutureProvider<FlowPublicationConverter>(
-  (ref) async => LocalEpubFlowConversion(
-    await ref.watch(flowConversionArtifactsProvider.future),
-  ),
+final epubSourceSnapshotsProvider = Provider<EpubSourceSnapshots>(
+  (ref) => EpubSourceSnapshots.temporary(),
 );
+
+final flowPublicationConverterProvider =
+    FutureProvider<FlowPublicationConverter>(
+      (ref) async => LocalEpubFlowConversion(
+        await ref.watch(flowConversionArtifactsProvider.future),
+        sourceSnapshots: ref.watch(epubSourceSnapshotsProvider),
+      ),
+    );
 
 final opdsCredentialsRepositoryProvider = Provider<OpdsCredentialsRepository>(
   (ref) => SecureOpdsCredentialsRepository(),

@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:fbooks/application/reader/converted_flow_reading_session.dart';
 import 'package:fbooks/data/reader/local_epub_flow_conversion.dart';
+import 'package:fbooks/data/reader/epub_source_snapshots.dart';
 import 'package:fbooks/data/reader/local_flow_conversion_artifacts.dart';
 import 'package:fbooks/domain/library/library_source.dart';
 import 'package:fbooks/domain/publication/publication.dart';
@@ -97,9 +98,15 @@ void main() {
 
   test('chapter conversion publishes a lightweight snapshot and reuses it without writes', () async {
     final original = await source.readAsBytes();
+    final inputs = Directory('${directory.path}/inputs');
     final first = await LocalEpubFlowConversion(
       LocalFlowConversionArtifacts(cache),
+      sourceSnapshots: EpubSourceSnapshots(inputs),
     ).convertChapters(publication());
+    expect(
+      await inputs.list().where((entry) => entry is Directory).toList(),
+      isEmpty,
+    );
     try {
       expect(
         first.result.index.document.chapters.every(
@@ -117,6 +124,8 @@ void main() {
           write: (_, _) async =>
               throw const FileSystemException('writes disabled'),
         ),
+        // 原件路径是文件，作为快照目录必然无效；缓存命中不应接触它。
+        sourceSnapshots: EpubSourceSnapshots(Directory(source.path)),
       ).convertChapters(publication());
       try {
         expect(
@@ -223,16 +232,31 @@ void main() {
 
   test('chapter worker cancellation aborts partial output and a later retry succeeds', () async {
     var cancelled = false;
+    final inputs = Directory('${directory.path}/inputs');
     final repository = LocalFlowConversionArtifacts(
       cache,
       write: (file, bytes) async {
         await file.writeAsBytes(bytes, flush: true);
-        if (file.path.endsWith('/0.json')) cancelled = true;
+        if (file.path.endsWith('/0.json')) {
+          expect(
+            await inputs
+                .list()
+                .where(
+                  (entry) =>
+                      entry is Directory && entry.path.contains('/.input-'),
+                )
+                .length,
+            1,
+          );
+          cancelled = true;
+        }
       },
     );
     await expectLater(
-      LocalEpubFlowConversion(repository)
-          .convertChapters(publication(), isCancelled: () => cancelled),
+      LocalEpubFlowConversion(
+        repository,
+        sourceSnapshots: EpubSourceSnapshots(inputs),
+      ).convertChapters(publication(), isCancelled: () => cancelled),
       throwsA(isA<FlowConversionCancelled>()),
     );
     expect(
@@ -248,6 +272,10 @@ void main() {
           .where((file) => file.path.contains('/.stage-'))
           .length,
       0,
+    );
+    expect(
+      await inputs.list().where((entry) => entry is Directory).toList(),
+      isEmpty,
     );
     final retried = await LocalEpubFlowConversion(
       LocalFlowConversionArtifacts(cache),
@@ -275,6 +303,7 @@ void main() {
         write: (_, _) async =>
             throw const FileSystemException('writes unavailable'),
       ),
+      sourceSnapshots: EpubSourceSnapshots(Directory(source.path)),
     ).convert(publication());
     expect(cached.key.sourceDigest, artifact.key.sourceDigest);
     expect(

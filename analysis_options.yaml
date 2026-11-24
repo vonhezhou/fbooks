@@ -11,6 +11,8 @@ include: package:flutter_lints/flutter.yaml
 
 analyzer:
   exclude:
+    # 固定第三方源码沿用上游风格；应用侧类型和真实契约仍由 analyze／测试检查。
+    - third_party/**
     - build/**
     - android/**
     - ios/**

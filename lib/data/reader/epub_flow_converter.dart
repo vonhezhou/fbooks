@@ -1,7 +1,8 @@
 import 'dart:typed_data';
+import 'dart:io';
 import 'dart:convert';
 
-import 'package:archive/archive.dart';
+import 'package:archive/archive_io.dart';
 import 'package:epub_pro/epub_pro.dart';
 import 'package:fbooks/data/reader/epub_book_opener.dart';
 import 'package:fbooks/data/fonts/font_validation.dart';
@@ -62,8 +63,44 @@ class EpubFlowConverter {
     Future<T> Function(EpubFlowConversion conversion) consume, {
     bool lazyMarkup = false,
   }) async {
-    _validateArchive(bytes);
+    _validateArchive(InputMemoryStream(bytes));
     final book = await openEpubBook(bytes);
+    try {
+      return await _readBook(book, consume, lazyMarkup: lazyMarkup);
+    } finally {
+      await book.epubArchive.clear();
+    }
+  }
+
+  /// 在文件流作用域内转换，不将完整 ZIP 读入内存。
+  ///
+  /// [file] 须是调用方保护的不可变输入快照；回调完成后关闭 archive 和文件流。
+  Future<T> useFile<T>(
+    File file,
+    Future<T> Function(EpubFlowConversion conversion) consume,
+  ) async {
+    final input = InputFileStream(file.path);
+    Archive? archive;
+    try {
+      _validateArchive(input);
+      input.position = 0;
+      archive = ZipDecoder().decodeStream(input);
+      final book = await openEpubArchive(archive);
+      return await _readBook(book, consume, lazyMarkup: true);
+    } finally {
+      try {
+        await archive?.clear();
+      } finally {
+        await input.close();
+      }
+    }
+  }
+
+  Future<T> _readBook<T>(
+    EpubBookRef book,
+    Future<T> Function(EpubFlowConversion conversion) consume, {
+    required bool lazyMarkup,
+  }) async {
     var closed = false;
     try {
       final content = book.content;
@@ -243,7 +280,6 @@ class EpubFlowConverter {
       );
     } finally {
       closed = true;
-      await book.epubArchive.clear();
     }
   }
 
@@ -335,8 +371,8 @@ class EpubFlowConverter {
     ).toString();
   }
 
-  void _validateArchive(Uint8List bytes) {
-    if (bytes.length > maxArchiveBytes) {
+  void _validateArchive(InputStream input) {
+    if (input.length > maxArchiveBytes) {
       throw const FormatException('EPUB archive budget exceeded');
     }
     final directory = ZipDirectory();
@@ -344,7 +380,7 @@ class EpubFlowConverter {
     var count = 0;
     final names = <String>{};
     for (final header in directory.headers(
-      InputMemoryStream(bytes),
+      input.subset(position: 0),
       files: true,
     )) {
       final name = header.filename;
@@ -373,7 +409,7 @@ class EpubFlowConverter {
       }
     }
     // 先完成全包体积检查，再解压关键 XML，避免深层目录在第三方 DOM 构建前耗尽栈。
-    for (final header in directory.headers(InputMemoryStream(bytes))) {
+    for (final header in directory.headers(input.subset(position: 0))) {
       if (!const {
         '.xml',
         '.opf',

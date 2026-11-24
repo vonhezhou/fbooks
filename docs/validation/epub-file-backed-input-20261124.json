@@ -1,0 +1,398 @@
+{
+  "date": "2026-11-24",
+  "stage": "S3e-file-backed-conversion-input",
+  "passed": true,
+  "sourceSha256": {
+    "lib/data/reader/epub_source_snapshots.dart": "e928c22531b66d3f2dc4d4dedd1b2e35331d12e6af4e2922de5660ed1517b3f5",
+    "lib/data/reader/epub_book_opener.dart": "e09de44d5ad1f99a3b662a74ebbe284b3c079dea48810556be2acf043ebdae87",
+    "lib/data/reader/epub_flow_converter.dart": "b12706f4fd41d42c7e2091ca3d8767185429b58e31003d0fa023c9789f630aba",
+    "lib/data/reader/local_epub_flow_conversion.dart": "94b5c45cc3cd9c751b66e8ffd27ef80f671dcfafbb93cea3a466d29b70cbc9de",
+    "lib/app/providers.dart": "3ac06ff67f4d07aba9680da62c9b0334e20a0e7d869d4406221982fbb3c1aa22",
+    "third_party/epub_pro/lib/src/epub_reader.dart": "d707957a68aaa2f9dafb6967c77a247f2ac6553c93237501eb3f1a9d06e1c002"
+  },
+  "dependency": {
+    "baseVersion": "epub_pro 5.6.0",
+    "localVersion": "5.6.0+fbooks.1",
+    "archiveVersion": "4.6.0",
+    "otherLockEntriesChanged": false,
+    "license": "MIT",
+    "upstreamCodeChanges": "Only public Archive input entry; original metadata/ref construction delegated unchanged."
+  },
+  "converterKeyUnchanged": "fbooks-epub-4/epub_pro-5.6.0/chapters-1",
+  "verification": {
+    "targetedTests": 33,
+    "newRegressionTests": 12,
+    "fullTests": 4284,
+    "flutterAnalyze": "No issues found",
+    "publicChapters": {
+      "chapterConverterVersion": "fbooks-epub-4/epub_pro-5.6.0/chapters-1",
+      "samples": [
+        {
+          "sample": "accessible_epub_3.epub",
+          "sourceDigest": "67f75b8e3cd1abe4bb143d91d5424191d5af3115c9d26ff029a38e19f8d16feb",
+          "firstPrepareMs": 7288,
+          "chapters": 22,
+          "canonicalCharacters": 158176,
+          "formalCacheOpenMs": [
+            709,
+            669
+          ],
+          "sourceUnchanged": true,
+          "passed": true
+        },
+        {
+          "sample": "childrens-literature.epub",
+          "sourceDigest": "191d14d07bcaefde647e494256f73d789f265c8edc46c404320641b23c86b76a",
+          "firstPrepareMs": 369,
+          "chapters": 3,
+          "canonicalCharacters": 238430,
+          "formalCacheOpenMs": [
+            149,
+            147
+          ],
+          "sourceUnchanged": true,
+          "passed": true
+        },
+        {
+          "sample": "moby-dick.epub",
+          "sourceDigest": "81bc079841a38e91a02a7776d04786a2fc311cfd300064e9fc533ce7c54cf7b4",
+          "firstPrepareMs": 8300,
+          "chapters": 144,
+          "canonicalCharacters": 998537,
+          "formalCacheOpenMs": [
+            1614,
+            1585
+          ],
+          "sourceUnchanged": true,
+          "passed": true
+        },
+        {
+          "sample": "wasteland-otf-obf.epub",
+          "sourceDigest": "f941572da9c8c816549f68163fbcb632d6f9857af42aa0a618b86e8c9c3895be",
+          "firstPrepareMs": 260,
+          "chapters": 1,
+          "canonicalCharacters": 21165,
+          "formalCacheOpenMs": [
+            58,
+            57
+          ],
+          "sourceUnchanged": true,
+          "passed": true
+        },
+        {
+          "sample": "wasteland-otf.epub",
+          "sourceDigest": "d99ea3b847d713a84cfd9cba9cccafb550fcd6af1ca6767b2dade182457deebc",
+          "firstPrepareMs": 275,
+          "chapters": 1,
+          "canonicalCharacters": 21165,
+          "formalCacheOpenMs": [
+            60,
+            52
+          ],
+          "sourceUnchanged": true,
+          "passed": true
+        }
+      ],
+      "passed": true,
+      "limits": "Host filesystem and fresh sessions only; font registration is stubbed. No mobile performance claim."
+    },
+    "publicWholeControl": {
+      "converter_version": "fbooks-epub-4/epub_pro-5.6.0",
+      "samples": [
+        {
+          "sample": "accessible_epub_3.epub",
+          "source_bytes": 4051892,
+          "source_digest": "67f75b8e3cd1abe4bb143d91d5424191d5af3115c9d26ff029a38e19f8d16feb",
+          "first_prepare_ms": 7660,
+          "converted_chapters": 22,
+          "canonical_characters": 158176,
+          "unavailable_resources": [],
+          "cache_read_ms": 323,
+          "document_bytes": 8898612,
+          "formal_open_ms": 403,
+          "compatibility_reason": null,
+          "legacy_chapters": 22,
+          "selected_first_uses_html": false,
+          "reopen_ms": 382,
+          "status": "passed",
+          "source_unchanged": true,
+          "process_peak_rss_bytes": 417480704
+        },
+        {
+          "sample": "childrens-literature.epub",
+          "source_bytes": 161291,
+          "source_digest": "191d14d07bcaefde647e494256f73d789f265c8edc46c404320641b23c86b76a",
+          "first_prepare_ms": 370,
+          "converted_chapters": 3,
+          "canonical_characters": 238430,
+          "unavailable_resources": [],
+          "cache_read_ms": 88,
+          "document_bytes": 1364945,
+          "formal_open_ms": 153,
+          "compatibility_reason": null,
+          "legacy_chapters": 3,
+          "selected_first_uses_html": false,
+          "reopen_ms": 156,
+          "status": "passed",
+          "source_unchanged": true,
+          "process_peak_rss_bytes": 417480704
+        },
+        {
+          "sample": "moby-dick.epub",
+          "source_bytes": 1628868,
+          "source_digest": "81bc079841a38e91a02a7776d04786a2fc311cfd300064e9fc533ce7c54cf7b4",
+          "first_prepare_ms": 8284,
+          "converted_chapters": 144,
+          "canonical_characters": 998537,
+          "unavailable_resources": [],
+          "cache_read_ms": 312,
+          "document_bytes": 6972053,
+          "formal_open_ms": 549,
+          "compatibility_reason": null,
+          "legacy_chapters": 144,
+          "selected_first_uses_html": false,
+          "reopen_ms": 569,
+          "status": "passed",
+          "source_unchanged": true,
+          "process_peak_rss_bytes": 417480704
+        },
+        {
+          "sample": "wasteland-otf-obf.epub",
+          "source_bytes": 745225,
+          "source_digest": "f941572da9c8c816549f68163fbcb632d6f9857af42aa0a618b86e8c9c3895be",
+          "first_prepare_ms": 295,
+          "converted_chapters": 1,
+          "canonical_characters": 21165,
+          "unavailable_resources": [],
+          "cache_read_ms": 78,
+          "document_bytes": 2436770,
+          "formal_open_ms": 101,
+          "compatibility_reason": null,
+          "legacy_chapters": 1,
+          "selected_first_uses_html": false,
+          "reopen_ms": 94,
+          "status": "passed",
+          "source_unchanged": true,
+          "process_peak_rss_bytes": 417480704
+        },
+        {
+          "sample": "wasteland-otf.epub",
+          "source_bytes": 743824,
+          "source_digest": "d99ea3b847d713a84cfd9cba9cccafb550fcd6af1ca6767b2dade182457deebc",
+          "first_prepare_ms": 295,
+          "converted_chapters": 1,
+          "canonical_characters": 21165,
+          "unavailable_resources": [],
+          "cache_read_ms": 77,
+          "document_bytes": 2436766,
+          "formal_open_ms": 99,
+          "compatibility_reason": null,
+          "legacy_chapters": 1,
+          "selected_first_uses_html": false,
+          "reopen_ms": 93,
+          "status": "passed",
+          "source_unchanged": true,
+          "process_peak_rss_bytes": 417480704
+        }
+      ],
+      "passed": true
+    },
+    "localChinese": {
+      "passed": true,
+      "sourceDigest": "a31973b35b706fc1cbcf752e2d5e4f4afb46f385b313628d33be8f584cc4b8f0",
+      "sourceBytes": 6073156,
+      "chapterConverterVersion": "fbooks-epub-4/epub_pro-5.6.0/chapters-1",
+      "chapters": 189,
+      "canonicalCharacters": 1475919,
+      "longestChapter": 19,
+      "chapterBytes": 27599403,
+      "resourceBytes": 3821345,
+      "resources": 8,
+      "wholeDocumentFiles": 0,
+      "firstPrepareMs": 7370,
+      "formalCacheOpenMs": [
+        1527,
+        1558
+      ],
+      "lightweightFormalIndex": true,
+      "allChaptersCanonicalRoundtrip": true,
+      "oldLocatorAndFreshSessionRecovery": true,
+      "lifetimeLeaseProtectionAndRelease": true,
+      "sourceUnchanged": true,
+      "limits": "Host filesystem and fresh sessions, not fresh OS processes or mobile performance. Font registration is stubbed; source ZIP/HTML still retained. Complete compatibility text is compared in chapter pairs; no total peak-memory claim."
+    },
+    "simulatorNativeInput": {
+      "ios": {
+        "passed": true,
+        "platform": "ios",
+        "surface": "simulator",
+        "driverSourceSha256": "07180e380974377545b485fee6f64dec2ad445804a3a0ee61ed92bd312b7206f",
+        "sourceDigest": "a31973b35b706fc1cbcf752e2d5e4f4afb46f385b313628d33be8f584cc4b8f0",
+        "sourceBytes": 6073156,
+        "nativeInput": [
+          {
+            "pid": 97917,
+            "count": 3,
+            "x": 201,
+            "fromY": 643,
+            "toY": 290,
+            "transport": "wda-xctest-native-touch"
+          }
+        ],
+        "screenshotsCaptured": false,
+        "manualInteractionRequired": false,
+        "sourceUnchanged": true,
+        "runs": [
+          {
+            "pid": 97917,
+            "buildMode": "debug",
+            "cold": true,
+            "prepareMs": 8975,
+            "chapters": 189,
+            "canonicalCharacters": 1475919,
+            "renderedChapterCharacters": 20330,
+            "chapterIndexIsLightweight": true,
+            "compatibilityReason": null,
+            "frameworkErrors": [],
+            "passed": true,
+            "persistedLocatorAtEntrySha256": "1e62cd285b104b5560bb5d663616dfe594f4d0e1c8f1fd5ffd127fa4bc5386c1",
+            "rendererInitialLocatorSha256": "1e62cd285b104b5560bb5d663616dfe594f4d0e1c8f1fd5ffd127fa4bc5386c1",
+            "savedLocatorSha256": "ed1b3a8e77088daf46dae93b3b0caa7eae5fba8dbec92d464d720158364e29cc"
+          },
+          {
+            "pid": 97949,
+            "buildMode": "debug",
+            "cold": false,
+            "prepareMs": 1732,
+            "chapters": 189,
+            "canonicalCharacters": 1475919,
+            "renderedChapterCharacters": 20330,
+            "chapterIndexIsLightweight": true,
+            "compatibilityReason": null,
+            "frameworkErrors": [],
+            "passed": true,
+            "persistedLocatorAtEntrySha256": "ed1b3a8e77088daf46dae93b3b0caa7eae5fba8dbec92d464d720158364e29cc",
+            "rendererInitialLocatorSha256": "ed1b3a8e77088daf46dae93b3b0caa7eae5fba8dbec92d464d720158364e29cc",
+            "savedLocatorSha256": "5607e418b50528ca50d65c18a2fc9c40ac810ae8319c305eeec2b200da0a2cbf"
+          }
+        ],
+        "nativeScrollDelta": 1617.591497586637,
+        "limits": "Simulator native input injection and fresh-process position contract. Not a physical finger, hardware performance, or visual acceptance."
+      },
+      "android": {
+        "passed": true,
+        "platform": "android",
+        "surface": "simulator",
+        "driverSourceSha256": "07180e380974377545b485fee6f64dec2ad445804a3a0ee61ed92bd312b7206f",
+        "sourceDigest": "a31973b35b706fc1cbcf752e2d5e4f4afb46f385b313628d33be8f584cc4b8f0",
+        "sourceBytes": 6073156,
+        "nativeInput": [
+          {
+            "pid": 3483,
+            "count": 3,
+            "x": 540,
+            "fromY": 1773,
+            "toY": 730,
+            "transport": "adb-input-swipe"
+          }
+        ],
+        "screenshotsCaptured": false,
+        "manualInteractionRequired": false,
+        "sourceUnchanged": true,
+        "runs": [
+          {
+            "pid": 3483,
+            "buildMode": "profile",
+            "cold": true,
+            "prepareMs": 8926,
+            "chapters": 189,
+            "canonicalCharacters": 1475919,
+            "renderedChapterCharacters": 20330,
+            "chapterIndexIsLightweight": true,
+            "compatibilityReason": null,
+            "frameworkErrors": [],
+            "passed": true,
+            "persistedLocatorAtEntrySha256": "1e62cd285b104b5560bb5d663616dfe594f4d0e1c8f1fd5ffd127fa4bc5386c1",
+            "rendererInitialLocatorSha256": "1e62cd285b104b5560bb5d663616dfe594f4d0e1c8f1fd5ffd127fa4bc5386c1",
+            "savedLocatorSha256": "ea20ffe7819ce9459634502116ae2956a877fe98671269143a8b7efa9e2035b0"
+          },
+          {
+            "pid": 3994,
+            "buildMode": "profile",
+            "cold": false,
+            "prepareMs": 1810,
+            "chapters": 189,
+            "canonicalCharacters": 1475919,
+            "renderedChapterCharacters": 20330,
+            "chapterIndexIsLightweight": true,
+            "compatibilityReason": null,
+            "frameworkErrors": [],
+            "passed": true,
+            "persistedLocatorAtEntrySha256": "ea20ffe7819ce9459634502116ae2956a877fe98671269143a8b7efa9e2035b0",
+            "rendererInitialLocatorSha256": "ea20ffe7819ce9459634502116ae2956a877fe98671269143a8b7efa9e2035b0",
+            "savedLocatorSha256": "0ea63de45547b6d697c626b0fd49f54f4e2b113a4e0c2b14a925c1b083d77143"
+          }
+        ],
+        "nativeScrollDelta": 1335.379201239485,
+        "limits": "Simulator native input injection and fresh-process position contract. Not a physical finger, hardware performance, or visual acceptance."
+      }
+    },
+    "snapshotCleanupAfterSimulatorRuns": {
+      "iOS": {
+        "rootWithinContainer": "tmp/fbooks-epub-inputs-v1",
+        "remainingEntries": [
+          ".maintenance-lock"
+        ]
+      },
+      "Android": {
+        "rootWithinContainer": "code_cache/fbooks-epub-inputs-v1",
+        "remainingEntries": [
+          ".maintenance-lock"
+        ]
+      }
+    }
+  },
+  "safety": {
+    "archiveBudgetBytes": 67108864,
+    "expandedBudgetBytes": 134217728,
+    "entryBudgetBytes": 16777216,
+    "maxEntries": 4096,
+    "abandonedInputGraceDays": 7,
+    "activeInputsProtectedByExistingLeaseGuard": true,
+    "workerExitBeforeInputDeletion": true,
+    "partialWriteFailureClosesAndRemovesInput": true,
+    "sourceReadOnly": true,
+    "navigationRecoveryDoesNotRepackArchive": true
+  },
+  "diagnosticOnly": {
+    "diagnosticOnly": true,
+    "byteParseAndSnapshotMs": 7177,
+    "fileParseAndSnapshotMs": 6947,
+    "coldPublishMs": 8729,
+    "readAll144ChaptersMs": 1378,
+    "formalCacheOpen0": 1630,
+    "formalCacheOpen1": 1609
+  },
+  "resolvedFailures": [
+    {
+      "classification": "introduced test compile error",
+      "case": "strengthened local conversion cancellation test loading",
+      "cause": "Snapshot root parameter was placed in the adjacent test scope, leaving inputs undefined; shared compiler also reported another file loading failure.",
+      "resolution": "Move parameter to worker cancellation case; all 33 targeted and 4284 baseline tests passed."
+    },
+    {
+      "classification": "host resource contention, supported by isolated phase observations",
+      "case": "public chapter corpus moby-dick.epub",
+      "observed": "30-second timeout; cold publish 21705 ms during concurrent platform builds and simulator boot. Teardown removed the artifact directory and caused a secondary invalid-directory error.",
+      "diagnosis": "Independent staged profile: memory parse/snapshot 7177 ms, file parse/snapshot 6947 ms, publish 8729 ms, all-chapter reads 1378 ms, cache opens 1630/1609 ms. No code change to the file conversion path was needed.",
+      "resolution": "Preserve failed batch; complete builds and simulator boot, then run public acceptance serially in a fresh fixture with the original 30-second timeout and all assertions unchanged. Both corpora and full baseline passed.",
+      "performanceConclusion": "A host scheduling diagnosis, not an accepted hardware-performance improvement."
+    }
+  ],
+  "limits": [
+    "Only the conversion input boundary is file-backed. The legacy compatibility/media worker can still retain whole ZIP bytes.",
+    "CSS strings and decoded resource map still live for the book scope. Oversized single-chapter windowing remains unimplemented.",
+    "Simulator native input is not physical hardware performance or manual visual acceptance. Windows/Linux native runtime was not exercised."
+  ],
+  "unresolvedAcceptanceFailures": []
+}

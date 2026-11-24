@@ -8,14 +8,24 @@ import 'package:xml/xml.dart';
 // epub_pro 5.6.0 把合法的 properties token 列表按单字符串比较。
 // 仅处理已确认的目录识别错误；普通书不重打包，其他解析错误原样传播。
 Future<EpubBookRef> openEpubBook(Uint8List bytes) async {
+  final archive = ZipDecoder().decodeBytes(bytes);
   try {
-    return await EpubReader.openBook(bytes);
+    return await openEpubArchive(archive);
+  } catch (_) {
+    await archive.clear();
+    rethrow;
+  }
+}
+
+/// 在调用方持有的 Archive 上解析，目录修复不重打包整书。
+Future<EpubBookRef> openEpubArchive(Archive archive) async {
+  try {
+    return await EpubReader.openArchive(archive);
   } on Exception catch (error) {
     if (error.toString() !=
         'Exception: EPUB parsing error: TOC item, not found in EPUB manifest.') {
       rethrow;
     }
-    final archive = ZipDecoder().decodeBytes(bytes);
     final container = archive.findFile('META-INF/container.xml');
     if (container == null) rethrow;
     final rootfiles =
@@ -53,11 +63,13 @@ Future<EpubBookRef> openEpubBook(Uint8List bytes) async {
     if (id == null || id.isEmpty || properties == 'nav') rethrow;
     navigation.setAttribute('properties', 'nav');
     archive.addFile(ArchiveFile.string(packagePath!, document.toXmlString()));
-    final parsed = await EpubReader.openBook(ZipEncoder().encode(archive));
+    late EpubBookRef parsed;
+    try {
+      parsed = await EpubReader.openArchive(archive);
+    } finally {
+      archive.addFile(original);
+    }
     // 解析完成后恢复原始包字节与公开 schema，后续标识符、降级判断及追溯不读简化视图。
-    parsed.epubArchive.addFile(
-      ArchiveFile(packagePath, originalBytes.length, originalBytes),
-    );
     final schema = parsed.schema!;
     final package = schema.package!;
     final manifest = EpubManifest(

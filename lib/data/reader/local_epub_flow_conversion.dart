@@ -1,9 +1,10 @@
 import 'dart:io';
 import 'dart:isolate';
-import 'dart:typed_data';
+import 'dart:async';
 
 import 'package:crypto/crypto.dart';
 import 'package:fbooks/data/reader/epub_flow_converter.dart';
+import 'package:fbooks/data/reader/epub_source_snapshots.dart';
 import 'package:fbooks/data/reader/flow_document_codec.dart';
 import 'package:fbooks/domain/reading/converted_flow_book.dart';
 import 'package:fbooks/domain/reading/flow_conversion_artifact.dart';
@@ -13,8 +14,13 @@ import 'package:fbooks/domain/publication/publication_asset.dart';
 
 class LocalEpubFlowConversion
     implements FlowPublicationConverter, FlowChapterPublicationConverter {
-  LocalEpubFlowConversion(this.repository);
+  LocalEpubFlowConversion(
+    this.repository, {
+    EpubSourceSnapshots? sourceSnapshots,
+  }) : sourceSnapshots = sourceSnapshots ?? EpubSourceSnapshots.temporary();
+
   final FlowConversionArtifactRepository repository;
+  final EpubSourceSnapshots sourceSnapshots;
   static const converterVersion = 'fbooks-epub-4/epub_pro-5.6.0';
   static const profileVersion = 1;
   static const chapterConverterVersion = '$converterVersion/chapters-1';
@@ -46,8 +52,12 @@ class LocalEpubFlowConversion
       checkCancelled();
       return cached;
     }
-    final bytes = await _snapshot(file, digest, checkCancelled);
-    final artifact = await _background(bytes, key);
+    final artifact = await sourceSnapshots.use(
+      file,
+      digest,
+      checkCancelled,
+      (snapshot) => _background(snapshot.path, key),
+    );
     checkCancelled();
     await _checkSource(file, digest, checkCancelled);
     checkCancelled();
@@ -84,12 +94,17 @@ class LocalEpubFlowConversion
       artifact = await chapterStore.openChapters(key);
       check();
       if (artifact == null) {
-        final bytes = await _snapshot(file, digest, check);
-        await chapterStore.publishChapters(
-          key,
-          produce: (write) => _backgroundChapters(bytes, key, write, check),
-          beforePublish: () => _checkSource(file, digest, check),
-          isCancelled: isCancelled,
+        await sourceSnapshots.use(
+          file,
+          digest,
+          check,
+          (snapshot) => chapterStore.publishChapters(
+            key,
+            produce: (write) =>
+                _backgroundChapters(snapshot.path, key, write, check),
+            beforePublish: () => _checkSource(file, digest, check),
+            isCancelled: isCancelled,
+          ),
         );
         check();
         artifact = await chapterStore.openChapters(key);
@@ -152,46 +167,27 @@ class LocalEpubFlowConversion
     return digest.toString();
   }
 
-  // 冷转换仍使用不可变字节快照；查询期间原件变化时，不能用旧键转换新内容。
-  static Future<Uint8List> _snapshot(
-    File file,
-    String digest,
-    void Function() checkCancelled,
-  ) async {
-    checkCancelled();
-    final buffer = BytesBuilder(copy: false);
-    await for (final chunk in file.openRead()) {
-      checkCancelled();
-      if (buffer.length + chunk.length > EpubFlowConverter.maxArchiveBytes) {
-        throw const FormatException('EPUB archive budget exceeded');
-      }
-      buffer.add(chunk);
-    }
-    final bytes = buffer.takeBytes();
-    checkCancelled();
-    if (sha256.convert(bytes).toString() != digest) {
-      throw const FormatException('EPUB source changed during conversion');
-    }
-    return bytes;
-  }
-
   static Future<FlowChapterConversionResult> _backgroundChapters(
-    Uint8List bytes,
+    String inputPath,
     FlowConversionKey key,
     Future<void> Function(FlowChapter) write,
     void Function() check,
   ) async {
     final events = ReceivePort();
+    final messages = StreamIterator<Object?>(events);
+    var exited = false;
     Isolate? worker;
     try {
       worker = await Isolate.spawn(
         _runChapterConversion,
-        (events.sendPort, bytes, key),
+        (events.sendPort, inputPath, key),
         onError: events.sendPort,
         onExit: events.sendPort,
         debugName: 'epub-chapter-conversion',
       );
-      await for (final event in events) {
+      while (await messages.moveNext()) {
+        final event = messages.current;
+        if (event == null) exited = true;
         check();
         if (event is (FlowChapter, SendPort)) {
           await write(event.$1);
@@ -210,6 +206,13 @@ class LocalEpubFlowConversion
       throw StateError('EPUB chapter worker stopped');
     } finally {
       worker?.kill(priority: Isolate.immediate);
+      // 同一事件端口保留结果／退出顺序；收到真正的退出通知后才允许删除磁盘输入。
+      if (worker != null && !exited) {
+        while (await messages.moveNext()) {
+          if (messages.current == null) break;
+        }
+      }
+      await messages.cancel();
       events.close();
     }
   }
@@ -225,10 +228,10 @@ class LocalEpubFlowConversion
   }
 
   static Future<FlowConversionArtifact> _convert(
-    Uint8List bytes,
+    String inputPath,
     FlowConversionKey key,
   ) async {
-    return EpubFlowConverter().use(bytes, (converted) async {
+    return EpubFlowConverter().useFile(File(inputPath), (converted) async {
       final snapshot = await converted.book.snapshot(key.publicationId);
       return FlowConversionArtifact(
         key: key,
@@ -248,17 +251,19 @@ class LocalEpubFlowConversion
 
   // 只捕获输入快照与版本键，避免后台闭包携带仓储或界面取消回调。
   static Future<FlowConversionArtifact> _background(
-    Uint8List bytes,
+    String inputPath,
     FlowConversionKey key,
-  ) => Isolate.run(() => _convert(bytes, key));
+  ) => Isolate.run(() => _convert(inputPath, key));
 }
 
 Future<void> _runChapterConversion(
-  (SendPort, Uint8List, FlowConversionKey) request,
+  (SendPort, String, FlowConversionKey) request,
 ) async {
-  final (events, bytes, key) = request;
+  final (events, inputPath, key) = request;
   try {
-    final result = await EpubFlowConverter().use(bytes, (converted) async {
+    final result = await EpubFlowConverter().useFile(File(inputPath), (
+      converted,
+    ) async {
       final index = await converted.book.snapshotTo(
         key.publicationId,
         writeChapter: (chapter) async {

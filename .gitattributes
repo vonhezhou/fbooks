@@ -1,1 +1,5 @@
 *.pdf binary
+
+# 第三方许可证和历史日志保留发布原文。
+third_party/epub_pro/LICENSE -whitespace
+third_party/epub_pro/CHANGELOG.md -whitespace
