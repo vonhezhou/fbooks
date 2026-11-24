@@ -55,7 +55,9 @@
         "default font and Arial reproduce",
         "actual RenderParagraph hit confirmed",
         "short non-wrapping sample reproduces",
-        "double-tap and mouse-drag diagnostic also failed to establish range"
+        "double-tap and mouse-drag diagnostic also failed to establish range",
+        "six additional zero-duration frames and real event turn did not establish initial selection",
+        "same select-word event directly dispatched to body delegate selects the exact word; outer region routing or registration remains suspect"
       ],
       "rootCause": "unconfirmed",
       "acceptance": "not passed",
