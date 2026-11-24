@@ -13,6 +13,7 @@ import 'package:fbooks/data/persistence/local_database.dart';
 import 'package:fbooks/data/persistence/reading_locator_codec.dart';
 import 'package:fbooks/data/reader/flow_conversion_cache_guard.dart';
 import 'package:fbooks/data/reader/local_epub_flow_conversion.dart';
+import 'package:fbooks/data/reader/local_flow_reading_session.dart';
 import 'package:fbooks/data/reader/local_flow_conversion_artifacts.dart';
 import 'package:fbooks/domain/library/library_source.dart';
 import 'package:fbooks/domain/publication/publication.dart';
@@ -50,6 +51,7 @@ const _nativeNoteEdit = bool.fromEnvironment('FBOOKS_NATIVE_NOTE_EDIT');
 const _nativeNote =
     bool.fromEnvironment('FBOOKS_NATIVE_NOTE') || _nativeNoteEdit;
 const _nativeHandle = bool.fromEnvironment('FBOOKS_NATIVE_HANDLE');
+const _legacyRtl = bool.fromEnvironment('FBOOKS_RTL_LEGACY');
 const _nativeSelection =
     bool.fromEnvironment('FBOOKS_NATIVE_SELECTION') || _nativeHandle;
 const _noteText = 'Native EPUB note 20261123';
@@ -71,6 +73,12 @@ const _nativeTouch =
 const _releaseBenchmark = bool.fromEnvironment('FBOOKS_RELEASE_BENCHMARK');
 const _benchmarkRun = String.fromEnvironment('FBOOKS_BENCHMARK_RUN');
 const _samples = {
+  'rtl': (
+    file: 'rtl-selection.epub',
+    digest: '7d52fe1da7ab873133a913c65dceae6b251fd09fe11b68ca92f7e1c500f6619c',
+    title: 'Synthetic RTL selection acceptance',
+    fonts: false,
+  ),
   'moby': (
     file: 'moby-dick.epub',
     digest: '81bc079841a38e91a02a7776d04786a2fc311cfd300064e9fc533ce7c54cf7b4',
@@ -128,7 +136,7 @@ List<Element> _elements() {
   return result;
 }
 
-// 从实际字形读取公开英文样本的触摸目标，避免视口中心落在词间空白。
+// 从实际字形读取样本的触摸目标，避免视口中心落在词间空白；RTL 夹具仅取阿拉伯词。
 Offset _nativeWordTarget(Offset center, Rect viewport) {
   Offset? target;
   var distance = double.infinity;
@@ -143,7 +151,7 @@ Offset _nativeWordTarget(Offset center, Rect viewport) {
     RegExpMatch? nearest;
     var characterDistance = double.infinity;
     for (final word in RegExp(
-      r'[A-Za-z]{2,}',
+      _sampleId == 'rtl' ? r'[\u0621-\u064A]{2,}' : r'[A-Za-z]{2,}',
     ).allMatches(paragraph.text.toPlainText())) {
       final delta = hit < word.start
           ? word.start - hit
@@ -174,6 +182,10 @@ Offset _nativeWordTarget(Offset center, Rect viewport) {
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  _check(
+    !_legacyRtl || (_sampleId == 'rtl' && _nativeHandle),
+    'Legacy RTL mode requires the synthetic handle fixture',
+  );
   final sample = _samples[_sampleId];
   if (sample == null) {
     throw ArgumentError.value(_sampleId, 'FBOOKS_EPUB_SAMPLE');
@@ -193,7 +205,7 @@ Future<void> main() async {
           : _noteReproOffset > 0
           ? 'epub-$_sampleId-note-repro-v2-20261123'
           : _nativeHandle
-          ? 'epub-$_sampleId-handle-20261123'
+          ? 'epub-$_sampleId${_legacyRtl ? '-legacy' : ''}-handle-20261123'
           : _nativeNoteEdit
           ? 'epub-$_sampleId-note-edit-v3-20261123'
           : _nativeSelection
@@ -241,6 +253,7 @@ Future<void> main() async {
     'nativeNoteEdit': _nativeNoteEdit,
     'nativeSelection': _nativeSelection,
     'nativeHandle': _nativeHandle,
+    'legacyRtl': _legacyRtl,
     'noteCancelCycles': _noteCancelCycles,
     'noteReproOffset': _noteReproOffset,
     'releaseBenchmark': _releaseBenchmark,
@@ -285,11 +298,31 @@ Future<void> main() async {
       ),
     ),
   );
+  // 历史整书回收契约与正式分章 UI 缓存独立，避免旧版本维护删除分章产物。
+  final chapterCache = Directory('${root.path}/chapter-cache');
+  final chapterReader = LocalEpubFlowConversion(
+    LocalFlowConversionArtifacts(
+      chapterCache,
+      write: (_, _) async => throw const FileSystemException(
+        'Published chapter artifact must not be rewritten',
+      ),
+    ),
+  );
   final container = ProviderContainer(
     overrides: [
       localDatabaseProvider.overrideWithValue(database),
-      flowConversionDirectoryProvider.overrideWith((ref) async => cache),
-      flowPublicationConverterProvider.overrideWith((ref) async => reader),
+      if (_legacyRtl)
+        flowReadingSessionFactoryProvider.overrideWith(
+          (ref) => LocalFlowReadingSessionFactory(
+            sourceSnapshots: ref.watch(epubSourceSnapshotsProvider),
+          ),
+        ),
+      flowConversionDirectoryProvider.overrideWith(
+        (ref) async => _nativeTouch ? chapterCache : cache,
+      ),
+      flowPublicationConverterProvider.overrideWith(
+        (ref) async => _nativeTouch ? chapterReader : reader,
+      ),
     ],
   );
   try {
@@ -336,6 +369,18 @@ Future<void> main() async {
     final clock = Stopwatch()..start();
     final artifact = await (cold ? LocalEpubFlowConversion(store) : reader)
         .convert(publication);
+    if (_nativeTouch) {
+      // 原生 UI 探针同时预置正式分章缓存；只预置旧整书缓存会让只读工厂回退。
+      final chapters =
+          await (cold
+                  ? LocalEpubFlowConversion(
+                      LocalFlowConversionArtifacts(chapterCache),
+                    )
+                  : chapterReader)
+              .convertChapters(publication);
+      await chapters.reader.close();
+      report['chapterCachePrepared'] = true;
+    }
     report['prepareMs'] = clock.elapsedMilliseconds;
     report['preparedRss'] = ProcessInfo.currentRss;
     report['preparedPeakRss'] = ProcessInfo.maxRss;
@@ -354,12 +399,20 @@ Future<void> main() async {
         .read(flowReadingSessionFactoryProvider)
         .open(publication);
     report['formalOpenMs'] = clock.elapsedMilliseconds;
+    report['compatibilityReason'] = session is FlowCompatibilityReadingSession
+        ? (session as FlowCompatibilityReadingSession).compatibilityReason?.name
+        : null;
     _check(
-      (session as FlowCompatibilityReadingSession).compatibilityReason == null,
-      'Formal semantic path',
+      _legacyRtl ||
+          (session as FlowCompatibilityReadingSession).compatibilityReason ==
+              null,
+      'Expected reader path',
     );
     final chapter = await session.loadChapter(largest);
-    _check(!chapter.hasTransitionalHtml, 'Largest chapter uses semantic tree');
+    _check(
+      chapter.hasTransitionalHtml == _legacyRtl,
+      'Expected chapter representation',
+    );
     _check(
       !sample.fonts || chapter.embeddedFonts.isNotEmpty,
       'Expected embedded fonts',
@@ -575,7 +628,7 @@ Future<void> main() async {
         .firstWhere((w) => !w.previewOnly);
     _check(
       renderer.chapter.index == largest &&
-          !renderer.chapter.hasTransitionalHtml,
+          renderer.chapter.hasTransitionalHtml == _legacyRtl,
       'Visible largest chapter',
     );
     final scroll = _elements()
@@ -718,7 +771,7 @@ Future<void> main() async {
             final viewportCenter = box.localToGlobal(
               box.size.center(Offset.zero),
             );
-            final center = _nativeNote
+            final center = _nativeNote || _nativeHandle
                 ? _nativeWordTarget(
                     viewportCenter,
                     box.localToGlobal(Offset.zero) & box.size,
@@ -788,6 +841,7 @@ Future<void> main() async {
                     final delegate = widget.delegate!;
                     final range = delegate.getSelection();
                     if (_nativeHandle &&
+                        widget.child is Listener &&
                         delegate is StaticSelectionContainerDelegate &&
                         delegate.value.startSelectionPoint != null &&
                         delegate.value.endSelectionPoint != null) {
@@ -798,9 +852,7 @@ Future<void> main() async {
                         final point = start
                             ? delegate.value.startSelectionPoint!
                             : delegate.value.endSelectionPoint!;
-                        final type = start
-                            ? TextSelectionHandleType.left
-                            : TextSelectionHandleType.right;
+                        final type = point.handleType;
                         final anchor = controls.getHandleAnchor(
                           type,
                           point.lineHeight,
@@ -1002,17 +1054,21 @@ Future<void> main() async {
           'Formal renderer receives persisted highlight',
         );
         if (cold) {
-          // 高亮重排后像素 offset 可能取整变化；规范范围必须不动，重开比较最终实际记录。
+          // 高亮重排会改变像素及段落布局提示；全章规范范围必须不动，重开比较完整最终记录。
           await Future<void>.delayed(const Duration(milliseconds: 500));
           final finalProgress = ReadingLocatorCodec.encode(
             (await progressRepository.load(_sampleId))!.locator,
           );
           final before = Map<String, Object?>.from(
             report['savedTouchLocator']! as Map,
-          )..remove('offset');
+          );
           final after = Map<String, Object?>.from(
             jsonDecode(finalProgress.value) as Map,
-          )..remove('offset');
+          );
+          for (final hint in ['offset', 'paragraph', 'character']) {
+            before.remove(hint);
+            after.remove(hint);
+          }
           _check(
             jsonEncode(before) == jsonEncode(after),
             'Highlight preserves exact canonical reading position',

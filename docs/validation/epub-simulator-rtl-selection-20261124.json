@@ -1,0 +1,485 @@
+{
+  "date": "2026-11-24",
+  "stage": "RTL-native-simulator-selection-and-restart",
+  "functionalAcceptancePassed": true,
+  "productCommit": "1c7a5d0",
+  "sourceSha256": {
+    "tool/probe_epub_native_corpus.dart": "6f8d05ee5d4d739897595bc34e016e47b67f41e0e9cdbd53d8d4eaad1d89be8a",
+    "tool/generate_epub_rtl_fixture.py": "db19a20f102768e9bb262ba84777128c9b67901b7fa5da28e253ba7edef3e240",
+    "test/fixtures/epub/rtl-selection.epub": "7d52fe1da7ab873133a913c65dceae6b251fd09fe11b68ca92f7e1c500f6619c"
+  },
+  "sample": {
+    "kind": "synthetic Arabic RTL and English LTR paragraphs; no private book input",
+    "bytes": 2131,
+    "canonicalUtf16Units": 26150,
+    "chapters": 1,
+    "generation": "python3 tool/generate_epub_rtl_fixture.py; fixed ZIP metadata",
+    "sourceDigest": "7d52fe1da7ab873133a913c65dceae6b251fd09fe11b68ca92f7e1c500f6619c"
+  },
+  "simulators": {
+    "ios": "iOS Simulator 26.5",
+    "android": "Android 16 / API 36 / arm64-v8a"
+  },
+  "runs": [
+    {
+      "platform": "ios",
+      "readerPath": "semantic",
+      "buildMode": "debug",
+      "nativeTransport": "WDA/XCUITest",
+      "firstPid": 77428,
+      "reopenedPid": 77943,
+      "passed": true,
+      "nativeSwipes": 3,
+      "nativeScrollDelta": 1613.1738740305877,
+      "handleRanges": {
+        "initial": {
+          "startOffset": 2665,
+          "endOffset": 2671,
+          "characters": 6
+        },
+        "end": {
+          "startOffset": 2665,
+          "endOffset": 2850,
+          "characters": 185
+        },
+        "start": {
+          "startOffset": 2614,
+          "endOffset": 2850,
+          "characters": 236
+        }
+      },
+      "handleRangeCoordinateSystem": "aggregate rendered selection offsets; distinct from normalized canonical v1 offsets",
+      "nativeHandleIndependentPointers": true,
+      "savedFinalLocator": {
+        "index": 0,
+        "offset": 1711,
+        "paragraph": 12,
+        "character": 0,
+        "chapter": "epub:body.xhtml#first",
+        "version": 1,
+        "key": "epub:body.xhtml#first",
+        "revision": "26150-9b83e29f-45c0b965",
+        "start": 1918,
+        "end": 1918
+      },
+      "reopenedEntryLocator": {
+        "index": 0,
+        "offset": 1711,
+        "paragraph": 12,
+        "character": 0,
+        "chapter": "epub:body.xhtml#first",
+        "version": 1,
+        "key": "epub:body.xhtml#first",
+        "revision": "26150-9b83e29f-45c0b965",
+        "start": 1918,
+        "end": 1918
+      },
+      "rendererInitialLocator": {
+        "index": 0,
+        "offset": 1711,
+        "paragraph": 12,
+        "character": 0,
+        "chapter": "epub:body.xhtml#first",
+        "version": 1,
+        "key": "epub:body.xhtml#first",
+        "revision": "26150-9b83e29f-45c0b965",
+        "start": 1918,
+        "end": 1918
+      },
+      "savedAnnotation": {
+        "id": "822032ed-f32f-4d7d-b509-f7ce2e3c7484",
+        "locator": {
+          "index": 0,
+          "offset": 0,
+          "paragraph": null,
+          "character": null,
+          "chapter": "epub:body.xhtml#first",
+          "version": 1,
+          "key": "epub:body.xhtml#first",
+          "revision": "26150-9b83e29f-45c0b965",
+          "start": 2195,
+          "end": 2394
+        },
+        "quoteSha256": "bc7d65c3ba964f4f6cbacdd86e103030904ad178bb5555b013c5b762692edb02",
+        "color": "yellow",
+        "note": "",
+        "createdAt": "2026-11-24T18:16:28.000",
+        "updatedAt": "2026-11-24T18:16:28.000"
+      },
+      "annotationRestoredExactly": true,
+      "highlightCanonicalPositionUnchanged": true,
+      "layoutHintsChanged": true,
+      "sourceDigest": "7d52fe1da7ab873133a913c65dceae6b251fd09fe11b68ca92f7e1c500f6619c",
+      "canonicalCharacters": 26150,
+      "frameworkErrors": [],
+      "conversionWarnings": [],
+      "reportSha256": {
+        "first": "c5b402f4668293939e352dab888c8a59fdd0242fe27949354c83d40562b88892",
+        "reopen": "912a23a2ddda64e1fd9e1d1b5893a10ffd3be669fd10802befc2971c526c7998"
+      }
+    },
+    {
+      "platform": "ios",
+      "readerPath": "legacy",
+      "buildMode": "debug",
+      "nativeTransport": "WDA/XCUITest",
+      "firstPid": 78829,
+      "reopenedPid": 79330,
+      "passed": true,
+      "nativeSwipes": 3,
+      "nativeScrollDelta": 1589.0453042446743,
+      "handleRanges": {
+        "initial": {
+          "startOffset": 2343,
+          "endOffset": 2350,
+          "characters": 7
+        },
+        "end": {
+          "startOffset": 2343,
+          "endOffset": 2505,
+          "characters": 162
+        },
+        "start": {
+          "startOffset": 2322,
+          "endOffset": 2505,
+          "characters": 183
+        }
+      },
+      "handleRangeCoordinateSystem": "aggregate rendered selection offsets; distinct from normalized canonical v1 offsets",
+      "nativeHandleIndependentPointers": true,
+      "savedFinalLocator": {
+        "index": 0,
+        "offset": 1636,
+        "paragraph": 10,
+        "character": 39,
+        "chapter": "epub:body.xhtml#first",
+        "version": 1,
+        "key": "epub:body.xhtml#first",
+        "revision": "26150-9b83e29f-45c0b965",
+        "start": 1625,
+        "end": 1625
+      },
+      "reopenedEntryLocator": {
+        "index": 0,
+        "offset": 1636,
+        "paragraph": 10,
+        "character": 39,
+        "chapter": "epub:body.xhtml#first",
+        "version": 1,
+        "key": "epub:body.xhtml#first",
+        "revision": "26150-9b83e29f-45c0b965",
+        "start": 1625,
+        "end": 1625
+      },
+      "rendererInitialLocator": {
+        "index": 0,
+        "offset": 1636,
+        "paragraph": 10,
+        "character": 39,
+        "chapter": "epub:body.xhtml#first",
+        "version": 1,
+        "key": "epub:body.xhtml#first",
+        "revision": "26150-9b83e29f-45c0b965",
+        "start": 1625,
+        "end": 1625
+      },
+      "savedAnnotation": {
+        "id": "9a48ea05-5951-4859-9a8b-7d8ce8531bd9",
+        "locator": {
+          "index": 0,
+          "offset": 0,
+          "paragraph": null,
+          "character": null,
+          "chapter": "epub:body.xhtml#first",
+          "version": 1,
+          "key": "epub:body.xhtml#first",
+          "revision": "26150-9b83e29f-45c0b965",
+          "start": 1956,
+          "end": 2109
+        },
+        "quoteSha256": "cd26e6569cc1d8b6d46b22f3b2d776c5dd02cdf453722fdc137d69fa0e966aad",
+        "color": "yellow",
+        "note": "",
+        "createdAt": "2026-11-24T18:17:43.000",
+        "updatedAt": "2026-11-24T18:17:43.000"
+      },
+      "annotationRestoredExactly": true,
+      "highlightCanonicalPositionUnchanged": true,
+      "layoutHintsChanged": true,
+      "sourceDigest": "7d52fe1da7ab873133a913c65dceae6b251fd09fe11b68ca92f7e1c500f6619c",
+      "canonicalCharacters": 26150,
+      "frameworkErrors": [],
+      "conversionWarnings": [],
+      "reportSha256": {
+        "first": "94d0cf2da8348bbb56cb2ff991fd4b235e44ba5fb3a587b0deb1635e7f919ab4",
+        "reopen": "f94a3fe738b31dfa7af5c1e06cff1fc1b6bd2821a84bd244bba44fe7b1c1dbef"
+      }
+    },
+    {
+      "platform": "android",
+      "readerPath": "semantic",
+      "buildMode": "debug",
+      "nativeTransport": "ADB input",
+      "firstPid": 10270,
+      "reopenedPid": 10553,
+      "passed": true,
+      "nativeSwipes": 3,
+      "nativeScrollDelta": 1311.3943299082862,
+      "handleRanges": {
+        "initial": {
+          "startOffset": 2559,
+          "endOffset": 2563,
+          "characters": 4
+        },
+        "end": {
+          "startOffset": 2559,
+          "endOffset": 2694,
+          "characters": 135
+        },
+        "start": {
+          "startOffset": 2510,
+          "endOffset": 2694,
+          "characters": 184
+        }
+      },
+      "handleRangeCoordinateSystem": "aggregate rendered selection offsets; distinct from normalized canonical v1 offsets",
+      "nativeHandleIndependentPointers": true,
+      "savedFinalLocator": {
+        "index": 0,
+        "offset": 1402,
+        "paragraph": 11,
+        "character": 54,
+        "chapter": "epub:body.xhtml#first",
+        "version": 1,
+        "key": "epub:body.xhtml#first",
+        "revision": "26150-9b83e29f-45c0b965",
+        "start": 1674,
+        "end": 1674
+      },
+      "reopenedEntryLocator": {
+        "index": 0,
+        "offset": 1402,
+        "paragraph": 11,
+        "character": 54,
+        "chapter": "epub:body.xhtml#first",
+        "version": 1,
+        "key": "epub:body.xhtml#first",
+        "revision": "26150-9b83e29f-45c0b965",
+        "start": 1674,
+        "end": 1674
+      },
+      "rendererInitialLocator": {
+        "index": 0,
+        "offset": 1402,
+        "paragraph": 11,
+        "character": 54,
+        "chapter": "epub:body.xhtml#first",
+        "version": 1,
+        "key": "epub:body.xhtml#first",
+        "revision": "26150-9b83e29f-45c0b965",
+        "start": 1674,
+        "end": 1674
+      },
+      "savedAnnotation": {
+        "id": "df54f277-541f-4cd8-aa28-b3aaea4a0641",
+        "locator": {
+          "index": 0,
+          "offset": 0,
+          "paragraph": null,
+          "character": null,
+          "chapter": "epub:body.xhtml#first",
+          "version": 1,
+          "key": "epub:body.xhtml#first",
+          "revision": "26150-9b83e29f-45c0b965",
+          "start": 2108,
+          "end": 2263
+        },
+        "quoteSha256": "32c7b65d0afee9d2ec0d2a800cb3a778a6f49ac4c8a8b6b8ce7c83e07d43f10b",
+        "color": "yellow",
+        "note": "",
+        "createdAt": "2026-11-24T18:24:17.000",
+        "updatedAt": "2026-11-24T18:24:17.000"
+      },
+      "annotationRestoredExactly": true,
+      "highlightCanonicalPositionUnchanged": true,
+      "layoutHintsChanged": true,
+      "sourceDigest": "7d52fe1da7ab873133a913c65dceae6b251fd09fe11b68ca92f7e1c500f6619c",
+      "canonicalCharacters": 26150,
+      "frameworkErrors": [],
+      "conversionWarnings": [],
+      "reportSha256": {
+        "first": "6168c49c99b3c819d5f323889f64a0bd1fdd59313a44f56fa3b51ab0b1ea7b65",
+        "reopen": "39f06dccc30ba2d4eab8124aa78595fe2e302b89d2057b15e9b6f6b9cfce2b8e"
+      },
+      "package": {
+        "sha256": "754056693cfc93f1d94e548207e17c42ae578d7cd97aa85d2b9cb5f8a2d8b563",
+        "bytes": 140660266,
+        "mode": "debug"
+      }
+    },
+    {
+      "platform": "android",
+      "readerPath": "legacy",
+      "buildMode": "debug",
+      "nativeTransport": "ADB input",
+      "firstPid": 10675,
+      "reopenedPid": 10973,
+      "passed": true,
+      "nativeSwipes": 3,
+      "nativeScrollDelta": 1310.6005909920877,
+      "handleRanges": {
+        "initial": {
+          "startOffset": 2271,
+          "endOffset": 2277,
+          "characters": 6
+        },
+        "end": {
+          "startOffset": 2271,
+          "endOffset": 2354,
+          "characters": 83
+        },
+        "start": {
+          "startOffset": 2220,
+          "endOffset": 2354,
+          "characters": 134
+        }
+      },
+      "handleRangeCoordinateSystem": "aggregate rendered selection offsets; distinct from normalized canonical v1 offsets",
+      "nativeHandleIndependentPointers": true,
+      "savedFinalLocator": {
+        "index": 0,
+        "offset": 1434,
+        "paragraph": 9,
+        "character": 258,
+        "chapter": "epub:body.xhtml#first",
+        "version": 1,
+        "key": "epub:body.xhtml#first",
+        "revision": "26150-9b83e29f-45c0b965",
+        "start": 1520,
+        "end": 1520
+      },
+      "reopenedEntryLocator": {
+        "index": 0,
+        "offset": 1434,
+        "paragraph": 9,
+        "character": 258,
+        "chapter": "epub:body.xhtml#first",
+        "version": 1,
+        "key": "epub:body.xhtml#first",
+        "revision": "26150-9b83e29f-45c0b965",
+        "start": 1520,
+        "end": 1520
+      },
+      "rendererInitialLocator": {
+        "index": 0,
+        "offset": 1434,
+        "paragraph": 9,
+        "character": 258,
+        "chapter": "epub:body.xhtml#first",
+        "version": 1,
+        "key": "epub:body.xhtml#first",
+        "revision": "26150-9b83e29f-45c0b965",
+        "start": 1520,
+        "end": 1520
+      },
+      "savedAnnotation": {
+        "id": "e8c8a570-7196-404d-bebb-5fc25e8dc1fe",
+        "locator": {
+          "index": 0,
+          "offset": 0,
+          "paragraph": null,
+          "character": null,
+          "chapter": "epub:body.xhtml#first",
+          "version": 1,
+          "key": "epub:body.xhtml#first",
+          "revision": "26150-9b83e29f-45c0b965",
+          "start": 1869,
+          "end": 1983
+        },
+        "quoteSha256": "b6cf1c0f975ebf0a37d8742e2477462c39d15497d7f3042fa907c08f5e799ed2",
+        "color": "yellow",
+        "note": "",
+        "createdAt": "2026-11-24T18:25:48.000",
+        "updatedAt": "2026-11-24T18:25:48.000"
+      },
+      "annotationRestoredExactly": true,
+      "highlightCanonicalPositionUnchanged": true,
+      "layoutHintsChanged": true,
+      "sourceDigest": "7d52fe1da7ab873133a913c65dceae6b251fd09fe11b68ca92f7e1c500f6619c",
+      "canonicalCharacters": 26150,
+      "frameworkErrors": [],
+      "conversionWarnings": [],
+      "reportSha256": {
+        "first": "2b4d7a5843ff4349ca555bc7d16707870c23c82a20768f8ab4f735e3456f4079",
+        "reopen": "4b71c9ab9083d920685df4c6a9c14240dec6633ffd357c23a50e46d26d629fe3"
+      },
+      "package": {
+        "sha256": "e3dccebcd4db6e4cd9d24359baec9eda80bc512eb28c5cc94bc40e42650853e1",
+        "bytes": 190246621,
+        "mode": "debug"
+      }
+    }
+  ],
+  "probeCorrections": [
+    "prime separate chapter cache for actual current formal reader; retain old whole-cache cleanup contract in separate root",
+    "choose actual Arabic glyph for RTL fixture",
+    "use actual SelectionPoint.handleType",
+    "observe only application aggregate SelectionContainer, not leaf paragraphs",
+    "ignore only pixel/paragraph/character layout hints across highlight; canonical fields still equal; new process compares complete final locator"
+  ],
+  "verification": {
+    "fixtureChapterConversionAndFormalRecoveryPassed": true,
+    "staticAnalysis": "No issues found",
+    "nativePathsPassed": 4,
+    "independentProcessesPassed": 8,
+    "externalServices": "none; real local file, SQLite, worker and native simulator input",
+    "fullTestsPassed": 4317,
+    "diffCheck": "passed"
+  },
+  "failuresAndResolution": [
+    {
+      "classification": "probe orchestration",
+      "failure": "standalone Dart absolute import resolved under lib; iOS missing App.framework and Android compile failure",
+      "resolution": "copy probe and relative helpers into verified independent hosts; builds pass"
+    },
+    {
+      "classification": "probe wiring",
+      "failure": "only whole cache primed, then read-only current factory needs chapter cache; after priming both old cache-count assumption fails",
+      "resolution": "separate historical whole-cache contract and actual chapter-reader cache; formal no-fallback assertion retained"
+    },
+    {
+      "classification": "probe observation",
+      "failure": "leaf paragraph selection overwrote aggregate range, appearing to move opposite endpoint",
+      "resolution": "collect application aggregate selection only; independent endpoint invariants pass"
+    },
+    {
+      "classification": "probe assertion",
+      "failure": "layout paragraph and character hints changed after highlight while canonical range stayed at 1918",
+      "resolution": "compare all canonical fields before/after; persist and compare full final locator across fresh processes"
+    },
+    {
+      "classification": "environment",
+      "failure": "configured Flutter Maven mirror did not resolve current Profile and Debug engine artifacts",
+      "resolution": "Debug arm64 build uses content-hash-verified cached matching engine in temporary host-only Maven repository; Profile build remains unverified"
+    }
+  ],
+  "localEngineArtifactsSha256": {
+    "flutter_embedding_debug-1.0.0-89c39edfdfae2949f6806e4a315c0c08522238b7.pom": "c23c23f58e2342076114b02d538da0f4ded875c8f18a85b99782d7686cd2e5dc",
+    "flutter_embedding_debug-1.0.0-89c39edfdfae2949f6806e4a315c0c08522238b7.jar": "fc692b9475ec4120e5eb7d01b33eb0732bb5877e9a65021bb8c150564706e2fe",
+    "arm64_v8a_debug-1.0.0-89c39edfdfae2949f6806e4a315c0c08522238b7.jar": "da6ef39e5a45fa839f0eb45d8a30ea43c6034bc18913bc709cb0d40992f3f335",
+    "arm64_v8a_debug-1.0.0-89c39edfdfae2949f6806e4a315c0c08522238b7.pom": "724369cda4ceff18c59519586f5c81be33b0eb56f7c8d40cf954907da063de36"
+  },
+  "cleanup": {
+    "acceptanceProcessesStopped": true,
+    "iosDedicatedSimulatorShutdown": true,
+    "androidDedicatedSimulatorShutdown": true
+  },
+  "limitations": [
+    "selection long press follows three native scrolls; this is not a zero-prior-input startup test",
+    "single logical chapter scroll mode; no paginated cross-page endpoints or all bidi combinations",
+    "synthetic normal-length chapter; no native select-all/very-long endpoint claim",
+    "simulators, not physical fingers or hardware",
+    "Debug only; no performance threshold or RSS/time improvement claim",
+    "probe prepares full whole/chapter data and is not a product memory benchmark"
+  ]
+}
