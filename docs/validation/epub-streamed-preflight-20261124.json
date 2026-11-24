@@ -227,8 +227,20 @@
         "limits": "One AOT warm-upgrade contract smoke on existing S2 cache and SQLite, not a performance comparison, native gesture or visual acceptance."
       },
       "Android": {
-        "status": "pending-device-unlock",
-        "packageBuilt": true
+        "passed": true,
+        "platform": "Android",
+        "physicalDevice": "23117RK66C",
+        "buildMode": "profile",
+        "cold": false,
+        "prepareMs": 2860,
+        "oldCacheAndDatabasePreserved": true,
+        "sourceDigest": "a31973b35b706fc1cbcf752e2d5e4f4afb46f385b313628d33be8f584cc4b8f0",
+        "oldSavedLocatorSha256": "bc2d0816b4035d8c2ee47dffc0fd0d8b3326350f95f7f014597623167baaf993",
+        "upgradedEntryLocatorSha256": "bc2d0816b4035d8c2ee47dffc0fd0d8b3326350f95f7f014597623167baaf993",
+        "renderedChapterCharacters": 20330,
+        "frameworkErrors": [],
+        "compatibilityReason": null,
+        "limits": "One AOT warm-upgrade contract smoke on existing S2 cache and SQLite, not a performance comparison, native gesture or visual acceptance."
       }
     }
   },
