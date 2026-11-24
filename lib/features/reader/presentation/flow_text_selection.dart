@@ -39,6 +39,8 @@ class _FlowTextSelectionState extends State<FlowTextSelection> {
     try {
       await widget.onSelectAll?.call();
       await WidgetsBinding.instance.endOfFrame;
+      // 嵌套选择容器还会在帧末微任务中登记新段落并重放旧端点，先排空再全选。
+      await Future<void>.delayed(Duration.zero);
       if (mounted) _area.currentState?.selectableRegion.selectAll(cause);
     } catch (_) {
       if (mounted) {

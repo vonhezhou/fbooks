@@ -1,0 +1,47 @@
+{
+  "date": "2026-11-24",
+  "stage": "S3j-whole-chapter-selection",
+  "passed": true,
+  "sourceSha256": {
+    "lib/features/reader/presentation/flow_text_selection.dart": "7c0f59f37277e263886e8dc47b09f72d1d976012b215cd2b39545cebdc05dfcc",
+    "test/features/reader/presentation/flow_window_chapter_view_test.dart": "d8a2cd45f2afa65049dcb70b3783c975be5e99bcf4a827888fcd01d1ce596327"
+  },
+  "regression": {
+    "cause": "selectAll dispatched before nested selection registration and endpoint replay microtasks completed",
+    "fix": "drain frame-end microtasks through the next event turn before selectAll",
+    "sampleCanonicalUtf16Units": 112850,
+    "initialBandCanonicalUtf16Units": 7522,
+    "sampleRawUtf16Units": 142939,
+    "platformWidgetVariants": [
+      "android",
+      "ios"
+    ],
+    "checks": [
+      "actual complete selected content",
+      "end handle shortens range while start is unchanged",
+      "selection exceeds initial band multiple times",
+      "exact source quote and global v1 annotation range",
+      "widget reconstruction restores global endpoint and windowed reading",
+      "full chapter loaded once",
+      "paginated keyboard select-all includes actual full content"
+    ]
+  },
+  "verification": {
+    "targetedPlatformVariantsPassed": 2,
+    "moduleTestsPassed": 56,
+    "fullTestsPassed": 4310,
+    "staticAnalysis": "No issues found",
+    "diffCheck": "passed"
+  },
+  "notVerified": [
+    "native long selection handles",
+    "RTL or cross-page long endpoints",
+    "manual phone/tablet/desktop visuals",
+    "new OS process for this selection test",
+    "hardware performance for this fix"
+  ],
+  "notImplemented": [
+    "automatic expansion of unloaded windows during active drag"
+  ],
+  "scope": "Widget injection; programmatic scroll only reveals the end handle; earlier Release observation packages predate this fix"
+}

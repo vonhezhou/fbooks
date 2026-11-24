@@ -8,6 +8,8 @@ import 'package:fbooks/features/reader/presentation/flow_content_viewport.dart';
 import 'package:fbooks/features/reader/presentation/flow_reader_page.dart';
 import 'package:fbooks/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/cupertino.dart'
+    show cupertinoTextSelectionHandleControls;
 import 'package:flutter/gestures.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -215,6 +217,195 @@ void main() {
   );
 
   testWidgets(
+    'whole selection adjusts an end handle beyond the initial window band and restores globally',
+    (tester) async {
+      final original = chapter();
+      final full = FlowTextIndex(original);
+      final reader = _Windows(original);
+      final windows = reader.chapterWindows(0)!;
+      TextOffsetLocator? annotation;
+      String? quote;
+      TextOffsetLocator? saved;
+      var fullReads = 0;
+      Widget app(TextOffsetLocator initial, {Key? key}) => MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: Scaffold(
+          body: FlowWindowChapterView(
+            key: key,
+            reader: reader,
+            windows: windows,
+            loadChapter: () async {
+              fullReads++;
+              return original;
+            },
+            initialPosition: initial,
+            preferences: const TextReadingPreferences(
+              mode: TextReadingMode.scroll,
+            ),
+            onPositionChanged: (value) => saved = value,
+            onChapterSelected: (_) {},
+            onPaginationChanged: (_) {},
+            onAnnotate: (locator, value, _) async {
+              annotation = locator;
+              quote = value;
+            },
+          ),
+        ),
+      );
+      await tester.pumpWidget(
+        app(const TextOffsetLocator(chapterIndex: 0, offset: 0)),
+      );
+      await tester.pumpAndSettle();
+      final initialLength = tester
+          .widget<FlowChapterRenderer>(find.byType(FlowChapterRenderer))
+          .windowTextIndex!
+          .text
+          .length;
+      expect(initialLength, lessThan(full.text.length ~/ 3));
+      final paragraph = tester.renderObject<RenderParagraph>(
+        find
+            .byWidgetPredicate(
+              (w) =>
+                  w is RichText &&
+                  w.text.toPlainText().startsWith('Paragraph 0.'),
+            )
+            .last,
+      );
+      final box = paragraph
+          .getBoxesForSelection(
+            const TextSelection(baseOffset: 14, extentOffset: 18),
+          )
+          .first;
+      await tester.longPressAt(paragraph.localToGlobal(box.toRect().center));
+      await tester.pumpAndSettle();
+      await tester.tap(
+        find
+            .byWidgetPredicate(
+              (w) => w is Text && (w.data ?? '').toLowerCase() == 'select all',
+            )
+            .first,
+      );
+      await tester.pumpAndSettle();
+      expect(fullReads, 1);
+      StaticSelectionContainerDelegate selection() =>
+          tester
+                  .widget<SelectionContainer>(
+                    find.byWidgetPredicate(
+                      (w) => w is SelectionContainer && w.child is Listener,
+                    ),
+                  )
+                  .delegate!
+              as StaticSelectionContainerDelegate;
+      var delegate = selection();
+      final allText = FlowTextIndex.normalize(
+        delegate.getSelectedContent()!.plainText,
+      );
+      expect(
+        allText == full.text,
+        isTrue,
+        reason:
+            'Full selection expected ${full.text.length} canonical units, got ${allText.length}',
+      );
+      final before = delegate.getSelection()!;
+      expect(before.startOffset, 0);
+      final scroll = tester
+          .stateList<ScrollableState>(find.byType(Scrollable))
+          .singleWhere(
+            (s) =>
+                s.position.axis == Axis.vertical &&
+                s.context
+                        .findAncestorWidgetOfExactType<SingleChildScrollView>()
+                        ?.key ==
+                    const Key('flow-content-scroll'),
+          );
+      // 仅定位到可见章尾以操作实际手柄，不把程序跳转当作原生滚动验收。
+      scroll.position.jumpTo(scroll.position.maxScrollExtent);
+      await tester.pumpAndSettle();
+      delegate = selection();
+      final point = delegate.value.endSelectionPoint!;
+      final platform = Theme.of(
+        tester.element(find.byType(FlowChapterRenderer)),
+      ).platform;
+      final controls = platform == TargetPlatform.iOS
+          ? cupertinoTextSelectionHandleControls
+          : materialTextSelectionHandleControls;
+      final global = MatrixUtils.transformPoint(
+        delegate.getTransformTo(null),
+        point.localPosition,
+      );
+      final handleSize = controls.getHandleSize(point.lineHeight);
+      final origin =
+          global -
+          controls.getHandleAnchor(
+            TextSelectionHandleType.right,
+            point.lineHeight,
+          );
+      // Android 章尾手柄的中心可能越出屏幕，只注入仍可见的手柄部分。
+      final viewport =
+          Offset.zero &
+          (tester.view.physicalSize / tester.view.devicePixelRatio);
+      final visible = (origin & handleSize).intersect(viewport);
+      expect(visible.isEmpty, isFalse);
+      final center = visible.center;
+      expect(tester.hitTestOnBinding(center).path.length, greaterThan(2));
+      final gesture = await tester.startGesture(center);
+      await gesture.moveBy(const Offset(0, -40));
+      await tester.pump();
+      await gesture.moveBy(const Offset(0, -140));
+      await tester.pump();
+      await gesture.up();
+      await tester.pumpAndSettle();
+      final after = selection().getSelection()!;
+      expect(after.startOffset, before.startOffset);
+      expect(after.endOffset, lessThan(before.endOffset));
+      final selected = FlowTextIndex.normalize(
+        selection().getSelectedContent()!.plainText,
+      );
+      expect(selected.length, greaterThan(initialLength * 3));
+      await tester.tap(find.text('Highlight'));
+      await tester.pumpAndSettle();
+      final range = annotation!.textRange!;
+      expect(range.start, 0);
+      expect(range.end, selected.length);
+      expect(full.validate(range), TextRangeStatus.resolved);
+      expect(
+        quote == full.textFor(range),
+        isTrue,
+        reason: 'Annotation quote preserves the exact source span',
+      );
+      final restore = TextOffsetLocator(
+        chapterIndex: 0,
+        chapterId: full.chapterKey,
+        offset: 0,
+        textRange: full.range(range.end, range.end),
+      );
+      await tester.pumpWidget(const SizedBox());
+      await tester.pumpWidget(
+        app(restore, key: const ValueKey('restored selection endpoint')),
+      );
+      await tester.pumpAndSettle();
+      expect(saved!.textRange!.start, range.end);
+      expect(saved!.textRange!.revision, full.revision);
+      expect(fullReads, 1);
+      expect(
+        tester
+            .widget<FlowChapterRenderer>(find.byType(FlowChapterRenderer))
+            .chapter
+            .text
+            .length,
+        lessThan(original.text.length ~/ 3),
+      );
+      expect(tester.takeException(), isNull);
+      await tester.pumpWidget(const SizedBox());
+    },
+    variant: TargetPlatformVariant({
+      TargetPlatform.android,
+      TargetPlatform.iOS,
+    }),
+  );
+
+  testWidgets(
     'offscreen preview releases the previous selection freeze and reads the true chapter end',
     (tester) async {
       final original = chapter();
@@ -331,6 +522,20 @@ void main() {
             .chapter
             .text,
         original.text,
+      );
+      final selected = tester
+          .widget<SelectionContainer>(
+            find.byWidgetPredicate(
+              (w) => w is SelectionContainer && w.child is Listener,
+            ),
+          )
+          .delegate!
+          .getSelectedContent();
+      expect(
+        FlowTextIndex.normalize(selected!.plainText) ==
+            FlowTextIndex(original).text,
+        isTrue,
+        reason: 'Keyboard select-all covers the whole logical chapter',
       );
       expect(tester.takeException(), isNull);
       await tester.pumpWidget(const SizedBox());
