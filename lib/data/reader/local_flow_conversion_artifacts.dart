@@ -6,6 +6,8 @@ import 'dart:typed_data';
 
 import 'package:crypto/crypto.dart';
 import 'package:fbooks/application/reader/flow_text_index.dart';
+import 'package:fbooks/application/reader/flow_chapter_windows.dart';
+import 'package:fbooks/domain/reading/flow_chapter_window.dart';
 import 'package:fbooks/data/reader/flow_document_codec.dart';
 import 'package:fbooks/data/reader/flow_conversion_cache_guard.dart';
 import 'package:fbooks/domain/reading/converted_flow_book.dart';

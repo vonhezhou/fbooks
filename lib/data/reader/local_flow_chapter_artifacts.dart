@@ -80,9 +80,10 @@ class _LocalFlowChapterArtifacts {
       'chapterDigests',
       'resources',
       'chapterStorageVersion',
+      'chapterWindows',
     });
-    if (decoded['version'] != 3 ||
-        decoded['chapterStorageVersion'] != 1 ||
+    if (decoded['version'] != 4 ||
+        decoded['chapterStorageVersion'] != 2 ||
         jsonEncode(decoded['key']) != jsonEncode(store._key(key)) ||
         decoded['documentDigest'] != sha256.convert(header).toString()) {
       return null;
@@ -119,17 +120,52 @@ class _LocalFlowChapterArtifacts {
         digests.any((value) => !_hash.hasMatch(value))) {
       return null;
     }
+    final windowEntries = decoded['chapterWindows'] as List;
+    if (windowEntries.length != digests.length) return null;
+    final windows = <FlowChapterWindowIndex?>[];
+    final windowDigests = <List<String>>[];
+    for (final (i, entry) in windowEntries.indexed) {
+      if (entry == null) {
+        windows.add(null);
+        windowDigests.add(const []);
+        continue;
+      }
+      final map = entry as Map<String, dynamic>;
+      store._keys(map, {'revision', 'ends', 'digests'});
+      final windowIndex = FlowChapterWindowIndex(
+        chapterIndex: i,
+        chapterKey: index.document.chapters[i].sourceKey!,
+        revision: map['revision'] as String,
+        ends: (map['ends'] as List).cast<int>(),
+      );
+      final hashes = List<String>.unmodifiable(
+        (map['digests'] as List).cast<String>(),
+      );
+      if (hashes.length != windowIndex.ends.length ||
+          hashes.any((hash) => !_hash.hasMatch(hash)) ||
+          windowIndex.characterCount !=
+              index.document.chapters[i].estimatedCharacterCount) {
+        return null;
+      }
+      windows.add(windowIndex);
+      windowDigests.add(hashes);
+    }
     final resources = Map<String, int>.unmodifiable(
       (decoded['resources'] as Map<String, dynamic>).cast<String, int>(),
     );
     _validateResources(resources);
     // 仅检查文件存在、类型和大小；正文及资源摘要在实际读取时校验。
     for (var i = 0; i < digests.length; i++) {
-      if (!await _fileWithin(
-        File(path.join(snapshot.path, 'chapters', '$i.json')),
-        FlowDocumentCodec.maxFileBytes,
-      )) {
-        return null;
+      final names = windows[i] == null
+          ? ['$i.json']
+          : [for (var w = 0; w < windows[i]!.ends.length; w++) '$i-$w.json'];
+      for (final file in names) {
+        if (!await _fileWithin(
+          File(path.join(snapshot.path, 'chapters', file)),
+          FlowDocumentCodec.maxFileBytes,
+        )) {
+          return null;
+        }
       }
     }
     for (final entry in resources.entries) {
@@ -145,6 +181,17 @@ class _LocalFlowChapterArtifacts {
       reader: _LocalFlowChapterReader(
         lease: lease,
         index: index,
+        windows: windows,
+        readWindow: (i, w) => _readWindow(
+          directory,
+          snapshot,
+          name,
+          i,
+          w,
+          windows[i]!,
+          windowDigests[i],
+          resources,
+        ),
         read: (i) => _readChapter(
           directory,
           snapshot,
@@ -153,6 +200,8 @@ class _LocalFlowChapterArtifacts {
           index,
           digests,
           resources,
+          windows[i],
+          windowDigests[i],
         ),
       ),
     );
@@ -171,6 +220,8 @@ class _LocalFlowChapterArtifacts {
     ConvertedFlowBookIndex index,
     List<String> digests,
     Map<String, int> resources,
+    FlowChapterWindowIndex? windows,
+    List<String> windowDigests,
   ) async {
     try {
       for (final entry in [
@@ -184,30 +235,39 @@ class _LocalFlowChapterArtifacts {
           throw const FormatException('Invalid chapter snapshot directory');
         }
       }
-      final bytes = await store._read(
-        File(path.join(snapshot.path, 'chapters', '$i.json')),
-        FlowDocumentCodec.maxFileBytes,
-      );
-      if (bytes == null || sha256.convert(bytes).toString() != digests[i]) {
-        throw const FormatException('Invalid chapter snapshot digest');
-      }
-      final chapter = await FlowDocumentCodec().decodeChapterParts(
-        bytes,
-        readResource: (hash, remaining) async {
-          final length = resources[hash];
-          if (length == null || length > remaining) {
-            throw const FormatException('Invalid snapshot resource reference');
-          }
-          final resource = await store._read(
-            File(path.join(snapshot.path, 'resources', hash)),
-            length,
+      final FlowChapter chapter;
+      if (windows == null) {
+        chapter = await _readPart(snapshot, '$i.json', digests[i], resources);
+      } else {
+        final parts = <FlowChapter>[];
+        for (var w = 0; w < windows.ends.length; w++) {
+          parts.add(
+            (await _readWindow(
+              directory,
+              snapshot,
+              name,
+              i,
+              w,
+              windows,
+              windowDigests,
+              resources,
+            )).content,
           );
-          if (resource == null || resource.length != length) {
-            throw const FormatException('Missing snapshot resource');
-          }
-          return resource;
-        },
-      );
+        }
+        final first = parts.first;
+        chapter = FlowChapter(
+          index: i,
+          title: first.title,
+          sourceKey: first.sourceKey,
+          text: parts.map((p) => p.text).join('\n'),
+          blocks: List.unmodifiable(parts.expand((p) => p.blocks)),
+          embeddedFonts: first.embeddedFonts,
+          layoutFeatures: first.layoutFeatures,
+        );
+        if (FlowTextIndex(chapter).revision != windows.revision) {
+          throw const FormatException('Invalid full chapter window revision');
+        }
+      }
       final header = index.document.chapters[i];
       final text = FlowTextIndex(chapter).text;
       if (chapter.index != i ||
@@ -221,6 +281,82 @@ class _LocalFlowChapterArtifacts {
         throw const FormatException('Invalid chapter snapshot identity');
       }
       return chapter;
+    } on FormatException {
+      await _invalidate(directory, name);
+      rethrow;
+    } on FileSystemException catch (error) {
+      if (error.osError?.errorCode == 2) await _invalidate(directory, name);
+      rethrow;
+    }
+  }
+
+  Future<FlowChapter> _readPart(
+    Directory snapshot,
+    String file,
+    String digest,
+    Map<String, int> resources,
+  ) async {
+    final bytes = await store._read(
+      File(path.join(snapshot.path, 'chapters', file)),
+      FlowDocumentCodec.maxFileBytes,
+    );
+    if (bytes == null || sha256.convert(bytes).toString() != digest) {
+      throw const FormatException('Invalid chapter snapshot digest');
+    }
+    return FlowDocumentCodec().decodeChapterParts(
+      bytes,
+      readResource: (hash, remaining) async {
+        final length = resources[hash];
+        if (length == null || length > remaining) {
+          throw const FormatException('Invalid snapshot resource reference');
+        }
+        final resource = await store._read(
+          File(path.join(snapshot.path, 'resources', hash)),
+          length,
+        );
+        if (resource == null || resource.length != length) {
+          throw const FormatException('Missing snapshot resource');
+        }
+        return resource;
+      },
+    );
+  }
+
+  Future<FlowChapterWindow> _readWindow(
+    Directory directory,
+    Directory snapshot,
+    String name,
+    int i,
+    int w,
+    FlowChapterWindowIndex windows,
+    List<String> digests,
+    Map<String, int> resources,
+  ) async {
+    try {
+      for (final entry in [
+        root,
+        directory,
+        snapshot,
+        Directory(path.join(snapshot.path, 'chapters')),
+        Directory(path.join(snapshot.path, 'resources')),
+      ]) {
+        if (!await store._isDirectory(entry)) {
+          throw const FormatException('Invalid window snapshot directory');
+        }
+      }
+      final chapter = await _readPart(
+        snapshot,
+        '$i-$w.json',
+        digests[w],
+        resources,
+      );
+      if (chapter.index != i ||
+          chapter.sourceKey != windows.chapterKey ||
+          FlowTextIndex(chapter).text.length !=
+              windows.ends[w] - windows.start(w)) {
+        throw const FormatException('Invalid chapter window identity');
+      }
+      return FlowChapterWindow(index: windows, window: w, content: chapter);
     } on FormatException {
       await _invalidate(directory, name);
       rethrow;
@@ -279,6 +415,7 @@ class _LocalFlowChapterArtifacts {
         await Directory(path.join(stage.path, 'chapters')).create();
         await Directory(path.join(stage.path, 'resources')).create();
         final digests = <String>[];
+        final chapterWindows = <Map<String, Object>?>[];
         final canonical =
             <({String? key, String title, int characters, String digest})>[];
         final resources = <String, int>{};
@@ -298,28 +435,46 @@ class _LocalFlowChapterArtifacts {
             final operation = () async {
               writing = true;
               try {
-                final parts = await _encodeChapter(chapter);
-                check();
-                for (final entry in parts.resources.entries) {
-                  if (!resources.containsKey(entry.key)) {
-                    resources[entry.key] = entry.value.length;
-                    _validateResources(resources);
-                    await store._write(
-                      File(path.join(stage.path, 'resources', entry.key)),
-                      entry.value,
-                    );
-                    check();
+                final windows = partitionFlowChapter(chapter);
+                final pieces = windows.isEmpty
+                    ? [chapter]
+                    : [for (final w in windows) w.content];
+                final hashes = <String>[];
+                for (final (w, piece) in pieces.indexed) {
+                  final parts = await _encodeChapter(piece);
+                  check();
+                  for (final entry in parts.resources.entries) {
+                    if (!resources.containsKey(entry.key)) {
+                      resources[entry.key] = entry.value.length;
+                      _validateResources(resources);
+                      await store._write(
+                        File(path.join(stage.path, 'resources', entry.key)),
+                        entry.value,
+                      );
+                      check();
+                    }
                   }
+                  final file = windows.isEmpty
+                      ? '${chapter.index}.json'
+                      : '${chapter.index}-$w.json';
+                  await store._write(
+                    File(path.join(stage.path, 'chapters', file)),
+                    parts.chapterBytes,
+                  );
+                  check();
+                  hashes.add(sha256.convert(parts.chapterBytes).toString());
                 }
-                await store._write(
-                  File(
-                    path.join(stage.path, 'chapters', '${chapter.index}.json'),
-                  ),
-                  parts.chapterBytes,
-                );
-                check();
                 final text = FlowTextIndex(chapter).text;
-                digests.add(sha256.convert(parts.chapterBytes).toString());
+                digests.add(hashes.first);
+                chapterWindows.add(
+                  windows.isEmpty
+                      ? null
+                      : {
+                          'revision': windows.first.index.revision,
+                          'ends': windows.first.index.ends,
+                          'digests': hashes,
+                        },
+                );
                 canonical.add((
                   key: chapter.sourceKey,
                   title: chapter.title,
@@ -382,8 +537,9 @@ class _LocalFlowChapterArtifacts {
           ),
         ) as Map<String, dynamic>;
         decoded.addAll({
-          'version': 3,
-          'chapterStorageVersion': 1,
+          'version': 4,
+          'chapterStorageVersion': 2,
+          'chapterWindows': chapterWindows,
           'canonicalTextDigests': index.canonicalTextDigests,
           'chapterDigests': digests,
           'resources': resources,
@@ -475,15 +631,61 @@ class _LocalFlowChapterArtifacts {
   }
 }
 
-class _LocalFlowChapterReader implements FlowChapterReader {
+class _LocalFlowChapterReader
+    implements FlowChapterReader, FlowChapterWindowReader {
   _LocalFlowChapterReader({
     required this.lease,
     required this.index,
     required this.read,
+    required this.windows,
+    required this.readWindow,
   });
   final FlowConversionCacheLease lease;
   final ConvertedFlowBookIndex index;
   final Future<FlowChapter> Function(int) read;
+  final List<FlowChapterWindowIndex?> windows;
+  final Future<FlowChapterWindow> Function(int, int) readWindow;
+  final _windowCache = <(int, int), FlowChapterWindow>{};
+  final _windowPending = <(int, int), Future<FlowChapterWindow>>{};
+
+  @override
+  FlowChapterWindowIndex? chapterWindows(int chapter) {
+    if (_closed) throw StateError('Chapter snapshot is closed');
+    return windows[chapter];
+  }
+
+  @override
+  Future<FlowChapterWindow> loadWindow(int chapter, int window) {
+    if (_closed) return Future.error(StateError('Chapter snapshot is closed'));
+    final index = windows[chapter];
+    if (index == null || window < 0 || window >= index.ends.length) {
+      return Future.error(RangeError.value(window));
+    }
+    final key = (chapter, window);
+    final cached = _windowCache.remove(key);
+    if (cached != null) {
+      _windowCache[key] = cached;
+      return Future.value(cached);
+    }
+    return _windowPending.putIfAbsent(
+      key,
+      () => lease
+          .run(() => readWindow(chapter, window))
+          .then((value) {
+            if (!_closed) {
+              _windowCache[key] = value;
+              while (_windowCache.length > 3) {
+                _windowCache.remove(_windowCache.keys.first);
+              }
+            }
+            return value;
+          })
+          .whenComplete(() {
+            _windowPending.remove(key);
+          }),
+    );
+  }
+
   final _cache = <int, FlowChapter>{};
   final _pending = <int, Future<FlowChapter>>{};
   var _closed = false;
@@ -505,7 +707,7 @@ class _LocalFlowChapterReader implements FlowChapterReader {
       () => lease
           .run(() => read(i))
           .then((chapter) {
-            if (!_closed) {
+            if (!_closed && windows[i] == null) {
               _cache[i] = chapter;
               while (_cache.length > 2) {
                 _cache.remove(_cache.keys.first);
@@ -523,6 +725,7 @@ class _LocalFlowChapterReader implements FlowChapterReader {
   Future<void> close() {
     _closed = true;
     _cache.clear();
+    _windowCache.clear();
     return _closing ??= lease.close();
   }
 }

@@ -9,6 +9,7 @@ import 'package:fbooks/domain/publication/publication.dart';
 import 'package:fbooks/domain/reading/converted_flow_book.dart';
 import 'package:fbooks/domain/reading/flow_conversion_artifact.dart';
 import 'package:fbooks/domain/reading/flow_document.dart';
+import 'package:fbooks/domain/reading/flow_chapter_window.dart';
 import 'package:fbooks/domain/reading/flow_link.dart';
 import 'package:fbooks/domain/reading/reading_locator.dart';
 import 'package:fbooks/domain/reading/reading_progress.dart';
@@ -417,7 +418,8 @@ class _SelectedFlowSession
         FlowLinkReadingSession,
         FlowAnchorReadingSession,
         FlowMediaOverlayReadingSession,
-        FlowCompatibilityReadingSession {
+        FlowCompatibilityReadingSession,
+        FlowChapterWindowReader {
   _SelectedFlowSession(
     this.reader, {
     this.mediaDelegate,
@@ -446,6 +448,25 @@ class _SelectedFlowSession
   Future<FlowChapter> loadChapter(int index) {
     _checkOpen();
     return reader.loadChapter(index);
+  }
+
+  @override
+  FlowChapterWindowIndex? chapterWindows(int chapter) {
+    _checkOpen();
+    final source = reader;
+    return source is FlowChapterWindowReader
+        ? (source as FlowChapterWindowReader).chapterWindows(chapter)
+        : null;
+  }
+
+  @override
+  Future<FlowChapterWindow> loadWindow(int chapter, int window) {
+    _checkOpen();
+    final source = reader;
+    if (source is! FlowChapterWindowReader) {
+      throw StateError('No chapter windows');
+    }
+    return (source as FlowChapterWindowReader).loadWindow(chapter, window);
   }
 
   @override

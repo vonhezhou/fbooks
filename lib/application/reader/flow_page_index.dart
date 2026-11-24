@@ -10,6 +10,7 @@ class FlowPageIndex {
   final List<int> characterCounts;
   final double charactersPerPage;
   final _measured = <int, int>{};
+  final _windowEstimates = <int, int>{};
   double? _cachedDensity;
 
   bool get isEstimated => _measured.length < characterCounts.length;
@@ -60,6 +61,7 @@ class FlowPageIndex {
 
   int pageCount(int chapter) =>
       _measured[chapter] ??
+      _windowEstimates[chapter] ??
       math.max(1, (characterCounts[chapter] / _estimatedDensity).ceil());
 
   int get totalPages => List.generate(
@@ -75,7 +77,16 @@ class FlowPageIndex {
     return offset;
   }
 
-  bool update(int chapter, int count) {
+  bool update(int chapter, int count, {bool estimated = false}) {
+    if (estimated) {
+      if (_measured.containsKey(chapter) ||
+          _windowEstimates[chapter] == count) {
+        return false;
+      }
+      _windowEstimates[chapter] = math.max(1, count);
+      return true;
+    }
+    _windowEstimates.remove(chapter);
     if (_measured[chapter] == count) return false;
     _measured[chapter] = math.max(1, count);
     _cachedDensity = null;

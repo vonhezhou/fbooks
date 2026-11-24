@@ -1,0 +1,365 @@
+{
+  "date": "2026-11-24",
+  "stage": "S3g-linear-chapter-windows-first-scope",
+  "passed": true,
+  "sourceSha256": {
+    "lib/application/reader/converted_flow_reading_session.dart": "3d892d1d6e3f4c1dfa001f2718c2eabd761fc7694cd465ece02f4cdc2bae26ae",
+    "lib/application/reader/flow_chapter_windows.dart": "914e2a2c42cb883241a7a712682a6f3a6cf01f3ae4599c61c8849882164f2a67",
+    "lib/application/reader/flow_page_index.dart": "4a57169fe387478702b2b85f8e85d818ada053051f153cdc20a6f73d6dcf3b4b",
+    "lib/application/reader/flow_text_index.dart": "b9feacc58bbef8ff930a090d1013d27a49157aa64c0e345297b95eb6bfe88255",
+    "lib/data/reader/converting_flow_reading_session.dart": "60d48519a2a8e0e378b9819558a32364489b6017d8560fb71ca612150d8c2bf3",
+    "lib/data/reader/local_epub_flow_conversion.dart": "f2c2e0716a38e1fd756e1ec6f1fd0a8ad612dbf20ca384471970c4831cb4757d",
+    "lib/data/reader/local_flow_chapter_artifacts.dart": "ff6d7d1452466043d0d6f9c21bdb0b2d8ab7b9bbad0980045c2deb75630c43c0",
+    "lib/data/reader/local_flow_conversion_artifacts.dart": "636af464a9d23dc10dc60bcbf7d40c10d7891a832993624edac4c400e2d2df01",
+    "lib/domain/reading/flow_chapter_window.dart": "c12ef6aeda3d1fbec79b48baa57167e9b936c402ae870c21d613814e1a17be9a",
+    "lib/features/reader/presentation/flow_content_viewport.dart": "59c3e817189ed005ad26461457df6fe506056f8f85c8ea29ac283a976799becd",
+    "lib/features/reader/presentation/flow_reader_page.dart": "7b6763fe53aee8490da7d5f0681f30b5cbc392daa949ad1c593b2f7c9f656d87",
+    "lib/features/reader/presentation/flow_text_selection.dart": "1fadb6f35a2983215ccd60572d129ee07903369943c0be5691ec17f4d9c6e4be",
+    "lib/features/reader/presentation/flow_window_chapter_view.dart": "36c180a70fc8bc0d9502f88259873508d02ba05a94be7854e7619b105a7a8dce",
+    "test/application/reader/flow_chapter_windows_test.dart": "31ddb7ac6ac6ed35f20a4b4ec5bc8f0313fa7d9f7866d5b3ea4132125b58d4a0",
+    "test/application/reader/flow_page_index_test.dart": "9f83d820fed5c006b06cbbdf224599a43b272f2c6c03f8feb87454c3613fd32d",
+    "test/data/reader/local_epub_flow_conversion_test.dart": "c63fa5f8c39cf2ed5af50917e518083e4265fd428d45145bc7bdba9a9644fe0f",
+    "test/data/reader/local_flow_chapter_artifacts_test.dart": "1045cc33961db9727106378e253e208dcf2f89393a1fb5463801a3fe5aea26c4",
+    "test/features/reader/presentation/flow_window_chapter_view_test.dart": "86159b496bd445461657d4e75f28379e56571fe4e22028e7790ef683abbd3567",
+    "tool/probe_epub_local_sample.dart": "8ee3fcb27a58456188bc2c9d642a95e141811789df17f251e42980e583be0078",
+    "tool/run_epub_simulator_native_scroll.py": "7a1925f2537bbe71c4a232cd83deb6ba8d98a417f54c2d95a2993f0db7563450"
+  },
+  "contracts": {
+    "targetCanonicalUtf16Units": 32768,
+    "manifestVersion": 4,
+    "chapterStorageVersion": 2,
+    "converterVersion": "fbooks-epub-4/epub_pro-5.6.0/chapters-2/windows-1",
+    "wholeChapterApiPreserved": true,
+    "globalV1LocatorsPreserved": true,
+    "inputSafetyBudgetsIncreased": false,
+    "windowCacheEntries": 3,
+    "activeBodyWindows": 3,
+    "neighborPreviewWindows": 1,
+    "wholeWindowedChapterCached": false
+  },
+  "tests": {
+    "staticAnalysis": "passed",
+    "fullSuitePassed": 4302,
+    "finalWindowWidgetTestsPassed": 7,
+    "widgetSizes": [
+      [
+        390,
+        844
+      ],
+      [
+        800,
+        1000
+      ],
+      [
+        1280,
+        900
+      ]
+    ],
+    "touchSelectionVariants": [
+      "android",
+      "ios"
+    ],
+    "coverage": [
+      "exact raw paragraph regrouping including whitespace and surrogate pairs",
+      "global revision and v1 coordinate projection; cross-window quotes and annotation endpoints",
+      "complex structures and oversized atomic paragraphs stay whole",
+      "million-character file-backed independent worker, fixed snapshot and cache reuse",
+      "window cache eviction, shared fonts, full materialization without resident whole-chapter cache",
+      "partial window write failure, old head preservation and old corruption versus a new publication",
+      "active window reader prevents retirement until closed",
+      "cross-window literal search and full chapter speech passage coordinate continuity",
+      "native scroll, canonical progress, body retirement and exact fresh-process recovery",
+      "explicit whole-chapter select all; pixel-only legacy positions retain whole rendering",
+      "offscreen selection freeze release, true logical boundary preview and activation position",
+      "estimated pagination does not become measured chapter pagination"
+    ],
+    "logsSha256": {
+      "fbooks-window-final-analyze.log": "a12edf9cccbc4412e6f3c662341118dd07b827f0a5fa9335ac6bd8435eb98549",
+      "fbooks-window-final-full.log": "29c874c4cba9247ddeef521d80d987a4bd9470543743e5fd516439b5cd3f08fa",
+      "fbooks-window-final-preview.log": "b31c140b917512a8f2e014ce25bd4c8e07e4d1b937c99854972b049e34ffa114",
+      "fbooks-window-public.log": "992c0928b629d8196f15e1578ccc529f7005d8c9bdc1a2084d8b944d1f363c74",
+      "fbooks-window-local.log": "0798c1355e79e9838aeac8a310a70388e19bce00d992d48ff60fe956331301ae"
+    }
+  },
+  "corpus": {
+    "public": {
+      "chapterConverterVersion": "fbooks-epub-4/epub_pro-5.6.0/chapters-2/windows-1",
+      "samples": [
+        {
+          "sample": "accessible_epub_3.epub",
+          "sourceDigest": "67f75b8e3cd1abe4bb143d91d5424191d5af3115c9d26ff029a38e19f8d16feb",
+          "firstPrepareMs": 6854,
+          "chapters": 22,
+          "canonicalCharacters": 158176,
+          "formalCacheOpenMs": [
+            678,
+            641
+          ],
+          "sourceUnchanged": true,
+          "passed": true
+        },
+        {
+          "sample": "childrens-literature.epub",
+          "sourceDigest": "191d14d07bcaefde647e494256f73d789f265c8edc46c404320641b23c86b76a",
+          "firstPrepareMs": 363,
+          "chapters": 3,
+          "canonicalCharacters": 238430,
+          "formalCacheOpenMs": [
+            138,
+            131
+          ],
+          "sourceUnchanged": true,
+          "passed": true
+        },
+        {
+          "sample": "moby-dick.epub",
+          "sourceDigest": "81bc079841a38e91a02a7776d04786a2fc311cfd300064e9fc533ce7c54cf7b4",
+          "firstPrepareMs": 7818,
+          "chapters": 144,
+          "canonicalCharacters": 998537,
+          "formalCacheOpenMs": [
+            1501,
+            1523
+          ],
+          "sourceUnchanged": true,
+          "passed": true
+        },
+        {
+          "sample": "wasteland-otf-obf.epub",
+          "sourceDigest": "f941572da9c8c816549f68163fbcb632d6f9857af42aa0a618b86e8c9c3895be",
+          "firstPrepareMs": 265,
+          "chapters": 1,
+          "canonicalCharacters": 21165,
+          "formalCacheOpenMs": [
+            51,
+            54
+          ],
+          "sourceUnchanged": true,
+          "passed": true
+        },
+        {
+          "sample": "wasteland-otf.epub",
+          "sourceDigest": "d99ea3b847d713a84cfd9cba9cccafb550fcd6af1ca6767b2dade182457deebc",
+          "firstPrepareMs": 243,
+          "chapters": 1,
+          "canonicalCharacters": 21165,
+          "formalCacheOpenMs": [
+            55,
+            50
+          ],
+          "sourceUnchanged": true,
+          "passed": true
+        }
+      ],
+      "passed": true,
+      "limits": "Host filesystem and fresh sessions only; font registration is stubbed. No mobile performance claim."
+    },
+    "userLocalIsolatedCopy": {
+      "chapterConverterVersion": "fbooks-epub-4/epub_pro-5.6.0/chapters-2/windows-1",
+      "samples": [
+        {
+          "sample": "local-chinese.epub",
+          "sourceDigest": "a31973b35b706fc1cbcf752e2d5e4f4afb46f385b313628d33be8f584cc4b8f0",
+          "firstPrepareMs": 6974,
+          "chapters": 189,
+          "canonicalCharacters": 1475919,
+          "formalCacheOpenMs": [
+            1425,
+            1408
+          ],
+          "sourceUnchanged": true,
+          "passed": true
+        }
+      ],
+      "passed": true,
+      "limits": "Host filesystem and fresh sessions only; font registration is stubbed. No mobile performance claim."
+    }
+  },
+  "syntheticNativeSample": {
+    "sourceDigest": "ebad50880d61d5b5ffef694044ecc9256c0bcf439844ba9c5ba6cf33a42564f9",
+    "bytes": 15056,
+    "canonicalCharacters": 1599690,
+    "logicalChapters": 1,
+    "windows": 50,
+    "generator": "One h1 Window chapter and 1200 p elements; paragraph i is Paragraph i. followed by 30 copies of the pattern.",
+    "paragraphPattern": "中文 ordinary paragraph and stable reading position. "
+  },
+  "nativeSimulators": {
+    "ios": {
+      "passed": true,
+      "platform": "ios",
+      "surface": "simulator",
+      "driverSourceSha256": "7a1925f2537bbe71c4a232cd83deb6ba8d98a417f54c2d95a2993f0db7563450",
+      "sourceDigest": "ebad50880d61d5b5ffef694044ecc9256c0bcf439844ba9c5ba6cf33a42564f9",
+      "sourceBytes": 15056,
+      "nativeInput": [
+        {
+          "pid": 24576,
+          "count": 3,
+          "x": 201,
+          "fromY": 643,
+          "toY": 290,
+          "transport": "wda-xctest-native-touch"
+        }
+      ],
+      "screenshotsCaptured": false,
+      "manualInteractionRequired": false,
+      "sourceUnchanged": true,
+      "runs": [
+        {
+          "pid": 24576,
+          "buildMode": "debug",
+          "cold": true,
+          "prepareMs": 1562,
+          "chapters": 1,
+          "canonicalCharacters": 1599690,
+          "renderedChapterCharacters": 95894,
+          "chapterIndexIsLightweight": true,
+          "compatibilityReason": null,
+          "frameworkErrors": [],
+          "passed": true,
+          "persistedLocatorAtEntrySha256": "45d69f164d1487859ce1dd8bc76b8bf4319022748b85c535f2367c17e4ea7e15",
+          "rendererInitialLocatorSha256": "45d69f164d1487859ce1dd8bc76b8bf4319022748b85c535f2367c17e4ea7e15",
+          "savedLocatorSha256": "26f6172b07fb2feef5bdf7e90df92155e2174e20e3e3933c000e2ee39e95e246"
+        },
+        {
+          "pid": 24597,
+          "buildMode": "debug",
+          "cold": false,
+          "prepareMs": 1134,
+          "chapters": 1,
+          "canonicalCharacters": 1599690,
+          "renderedChapterCharacters": 95904,
+          "chapterIndexIsLightweight": true,
+          "compatibilityReason": null,
+          "frameworkErrors": [],
+          "passed": true,
+          "persistedLocatorAtEntrySha256": "26f6172b07fb2feef5bdf7e90df92155e2174e20e3e3933c000e2ee39e95e246",
+          "rendererInitialLocatorSha256": "26f6172b07fb2feef5bdf7e90df92155e2174e20e3e3933c000e2ee39e95e246",
+          "savedLocatorSha256": "26f6172b07fb2feef5bdf7e90df92155e2174e20e3e3933c000e2ee39e95e246"
+        }
+      ],
+      "nativeScrollDelta": -28980.081588745117,
+      "nativeCanonicalDelta": 1633,
+      "windowBoundaryCrossed": true,
+      "limits": "Simulator native input injection and fresh-process position contract. Not a physical finger, hardware performance, or visual acceptance.",
+      "windowCount": 50,
+      "initialBodyGlobalStart": 0,
+      "initialBodyGlobalEnd": 95894,
+      "afterSwipeBodyGlobalStart": 31958,
+      "reopenedBodyGlobalStart": 31958,
+      "reopenedBodyGlobalEnd": 127862
+    },
+    "android": {
+      "passed": true,
+      "platform": "android",
+      "surface": "simulator",
+      "driverSourceSha256": "7a1925f2537bbe71c4a232cd83deb6ba8d98a417f54c2d95a2993f0db7563450",
+      "sourceDigest": "ebad50880d61d5b5ffef694044ecc9256c0bcf439844ba9c5ba6cf33a42564f9",
+      "sourceBytes": 15056,
+      "nativeInput": [
+        {
+          "pid": 11156,
+          "count": 3,
+          "x": 540,
+          "fromY": 1773,
+          "toY": 730,
+          "transport": "adb-input-swipe"
+        }
+      ],
+      "screenshotsCaptured": false,
+      "manualInteractionRequired": false,
+      "sourceUnchanged": true,
+      "runs": [
+        {
+          "pid": 11156,
+          "buildMode": "profile",
+          "cold": true,
+          "prepareMs": 1923,
+          "chapters": 1,
+          "canonicalCharacters": 1599690,
+          "renderedChapterCharacters": 95894,
+          "chapterIndexIsLightweight": true,
+          "compatibilityReason": null,
+          "frameworkErrors": [],
+          "passed": true,
+          "persistedLocatorAtEntrySha256": "45d69f164d1487859ce1dd8bc76b8bf4319022748b85c535f2367c17e4ea7e15",
+          "rendererInitialLocatorSha256": "45d69f164d1487859ce1dd8bc76b8bf4319022748b85c535f2367c17e4ea7e15",
+          "savedLocatorSha256": "b13a4d5ef781a5ba1bd2756d29038b7a75812efd86522cdb98a240da79cf1c32"
+        },
+        {
+          "pid": 11419,
+          "buildMode": "profile",
+          "cold": false,
+          "prepareMs": 1359,
+          "chapters": 1,
+          "canonicalCharacters": 1599690,
+          "renderedChapterCharacters": 95904,
+          "chapterIndexIsLightweight": true,
+          "compatibilityReason": null,
+          "frameworkErrors": [],
+          "passed": true,
+          "persistedLocatorAtEntrySha256": "b13a4d5ef781a5ba1bd2756d29038b7a75812efd86522cdb98a240da79cf1c32",
+          "rendererInitialLocatorSha256": "b13a4d5ef781a5ba1bd2756d29038b7a75812efd86522cdb98a240da79cf1c32",
+          "savedLocatorSha256": "b13a4d5ef781a5ba1bd2756d29038b7a75812efd86522cdb98a240da79cf1c32"
+        }
+      ],
+      "nativeScrollDelta": -27714.0,
+      "nativeCanonicalDelta": 1463,
+      "windowBoundaryCrossed": true,
+      "limits": "Simulator native input injection and fresh-process position contract. Not a physical finger, hardware performance, or visual acceptance.",
+      "windowCount": 50,
+      "initialBodyGlobalStart": 0,
+      "initialBodyGlobalEnd": 95894,
+      "afterSwipeBodyGlobalStart": 31958,
+      "reopenedBodyGlobalStart": 31958,
+      "reopenedBodyGlobalEnd": 127862
+    }
+  },
+  "resolvedFailures": [
+    {
+      "classification": "test fixture",
+      "case": "desktop scroll displacement",
+      "cause": "A tiny test window band was shorter than the desktop viewport.",
+      "resolution": "Use a scrollable paragraph fixture; all three sizes pass without timeout changes."
+    },
+    {
+      "classification": "introduced implementation",
+      "case": "preview callback compilation",
+      "cause": "Conditional callback inference lost the precise preview function type.",
+      "resolution": "Use an explicitly typed preview method; final analyzer and suite pass."
+    },
+    {
+      "classification": "introduced test",
+      "case": "cross-window search assertion",
+      "cause": "Only the final per-section search update was collected.",
+      "resolution": "Collect every section update and verify a hit straddling the boundary."
+    },
+    {
+      "classification": "test harness",
+      "case": "cross-window annotation gesture",
+      "cause": "An unsupported toolbar API and a right-click path did not preserve the intended dragged range.",
+      "resolution": "Use actual long-press, incremental touch drag and the visible Highlight action; both platform variants pass. Mouse cross-window interaction is not claimed."
+    },
+    {
+      "classification": "environment",
+      "case": "Android profile build",
+      "cause": "Original mirror lacked the exact Flutter engine Maven artifacts.",
+      "resolution": "Fetch the same engine version from storage.flutter-io.cn. Frozen build and native acceptance pass."
+    },
+    {
+      "classification": "introduced implementation",
+      "case": "offscreen preview and reactivation",
+      "cause": "Stale selection flags and old-body callbacks could overwrite a new requested position before replacement body commit.",
+      "resolution": "Reset interaction state on preview transitions; separate read and committed-body generations and guard explicit navigation. Regression and full suite pass."
+    }
+  ],
+  "limits": [
+    "Simulator native touch injection is not physical finger, hardware performance, or manual visual acceptance.",
+    "No manual phone/tablet/desktop visual inspection was performed; these sizes have widget geometry and coordinate regression only.",
+    "A live selection freezes the loaded band; automatic expansion across unloaded windows is not implemented. Explicit Select All enters whole-chapter layout; very long endpoint adjustment is not accepted by this evidence.",
+    "Tables, multi-paragraph decorated containers, images/formulas, fixed/vertical layout and oversized paragraphs remain atomic under existing budgets.",
+    "HTML parsing, legacy/media input, compatibility proof, search/speech/link reads and explicit whole-selection may materialize a full chapter or ZIP.",
+    "Probe itself retains whole text for proof. Its RSS is not a bounded-window memory measurement; no hardware performance threshold is defined."
+  ]
+}

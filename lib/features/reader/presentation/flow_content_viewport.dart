@@ -28,6 +28,7 @@ class FlowPageSnapshotController {
   _FlowContentViewportState? _state;
   Completer<void> _ready = Completer<void>();
   Future<void> Function()? prepare;
+  Future<void> Function(bool fromEnd)? prepareBoundary;
 
   void _attach(_FlowContentViewportState state) {
     if (_state == null && _ready.isCompleted) _ready = Completer<void>();
@@ -41,7 +42,11 @@ class FlowPageSnapshotController {
   }
 
   Future<ui.Image?> captureBoundary({required bool fromEnd}) async {
-    await prepare?.call();
+    if (prepareBoundary case final prepare?) {
+      await prepare(fromEnd);
+    } else {
+      await prepare?.call();
+    }
     await _ready.future;
     final state = _state;
     if (state == null || !state.mounted || !state._ready) return null;
@@ -62,10 +67,12 @@ class FlowPagination {
     required this.onPreviousPage,
     required this.onNextPage,
     required this.onPageSelected,
+    this.isEstimated = false,
     this.progression,
     this.scrollBy,
   });
 
+  final bool isEstimated;
   final int pageIndex;
   final int pageCount;
   // 当前章节已显示内容的比例，用于计算全书阅读进度。
@@ -105,6 +112,8 @@ class FlowContentViewport extends StatefulWidget {
     this.snapshotController,
     this.captureChapterPage,
     this.textIndex,
+    this.onSelectionChanged,
+    this.onSelectAll,
     this.leadingNonContentParagraphs = 0,
     this.preserveSelectionWhitespace = false,
   });
@@ -114,6 +123,8 @@ class FlowContentViewport extends StatefulWidget {
   final List<ReadingAnnotation> annotations;
   final void Function(TextRange range, bool withNote)? onAnnotate;
   final FlowTextIndex? textIndex;
+  final ValueChanged<bool>? onSelectionChanged;
+  final Future<void> Function()? onSelectAll;
   final int leadingNonContentParagraphs;
 
   /// 直接语义正文保留空白字符；HTML 的 SelectableText 代理另有包装片段归并规则。
@@ -363,7 +374,8 @@ class _FlowContentViewportState extends State<FlowContentViewport> {
           if (start == null) continue;
           final end = start + FlowTextIndex.normalize(text).length;
           if (range.start >= start &&
-              (range.start < end || range.start == index!.text.length)) {
+              (range.start < end ||
+                  (range.start == end && end == index!.end))) {
             paragraphIndex = i;
             characterOffset = FlowTextIndex.paragraphOffset(
               text,
@@ -486,7 +498,7 @@ class _FlowContentViewportState extends State<FlowContentViewport> {
       final start = _textOffsets[anchorParagraph];
       if (start == null &&
           anchorParagraph < widget.leadingNonContentParagraphs) {
-        range = index.range(0, 0);
+        range = index.range(index.start, index.start);
       } else if (start != null) {
         final offset =
             start +
@@ -883,6 +895,8 @@ class _FlowContentViewportState extends State<FlowContentViewport> {
                           selectedText,
                         ),
                     onAnnotate: widget.onAnnotate,
+                    onSelectionChanged: widget.onSelectionChanged,
+                    onSelectAll: widget.onSelectAll,
                     child: content,
                   );
                 }

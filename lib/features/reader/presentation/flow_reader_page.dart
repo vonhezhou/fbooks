@@ -53,6 +53,7 @@ import 'package:fbooks/domain/reading/reading_mode.dart';
 import 'package:fbooks/domain/reading/reader_display_preferences.dart';
 import 'package:fbooks/application/reader/flow_page_index.dart';
 import 'package:fbooks/application/reader/flow_text_index.dart';
+import 'package:fbooks/domain/reading/flow_chapter_window.dart';
 import 'package:flutter/gestures.dart';
 import 'package:fbooks/app/providers.dart';
 import 'package:fbooks/app/theme.dart';
@@ -80,6 +81,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fbooks/features/reader/presentation/reader_background_image.dart';
 import 'package:fbooks/domain/reading/flow_box_insets.dart';
 import 'package:fbooks/domain/reading/flow_box_decoration.dart';
+
+part 'flow_window_chapter_view.dart';
 
 class FlowReaderPage extends ConsumerWidget {
   const FlowReaderPage({
@@ -384,7 +387,36 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager>
 
   void _updatePagination(int index, FlowPagination value, Object? layoutKey) {
     if (!mounted || layoutKey != _layoutKey) return;
-    final changed = _pageIndex.update(index, value.pageCount);
+    final changed = _pageIndex.update(
+      index,
+      value.pageCount,
+      estimated: value.isEstimated,
+    );
+    final count = _pageIndex.pageCount(index);
+    if (value.isEstimated && value.pageCount != count) {
+      // 此排版已有整章实测时，正文带的估算页坐标需投影到同一页码域。
+      final local = value;
+      value = FlowPagination(
+        isEstimated: true,
+        pageCount: count,
+        pageIndex: (local.pageIndex * count / local.pageCount).floor().clamp(
+          0,
+          count - 1,
+        ),
+        progression: local.progression,
+        canGoBack: local.canGoBack,
+        canGoForward: local.canGoForward,
+        scrollBy: local.scrollBy,
+        onPreviousPage: local.onPreviousPage,
+        onNextPage: local.onNextPage,
+        onPageSelected: (page) => local.onPageSelected(
+          (page * local.pageCount / count).floor().clamp(
+            0,
+            local.pageCount - 1,
+          ),
+        ),
+      );
+    }
     if (index == _currentChapter) {
       if (value.progression case final progression?) {
         _chapterProgressions[index] = progression;
@@ -908,7 +940,20 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager>
                                 FlowPageSnapshotController.new,
                               )
                               .captureBoundary(fromEnd: direction < 0),
-                          loadChapter: () => _loadChapter(index),
+                          windowReader:
+                              widget.session is FlowChapterWindowReader
+                              ? widget.session as FlowChapterWindowReader
+                              : null,
+                          loadChapter: () {
+                            final session = widget.session;
+                            final windows = session is FlowChapterWindowReader
+                                ? (session as FlowChapterWindowReader)
+                                      .chapterWindows(index)
+                                : null;
+                            return windows == null
+                                ? _loadChapter(index)
+                                : session.loadChapter(index);
+                          },
                           initialChapter: _loadedChapters[index],
                           loadAdjacentChapter: (direction) =>
                               _loadChapter(index + direction),
@@ -1176,19 +1221,28 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager>
     bool Function() isCurrent,
   ) async {
     final target = _pageIndex.locateProgression(progression);
-    final chapter = await _loadChapter(target.chapter);
+    final session = widget.session;
+    final windows = session is FlowChapterWindowReader
+        ? (session as FlowChapterWindowReader).chapterWindows(target.chapter)
+        : null;
+    final chapter = windows == null ? await _loadChapter(target.chapter) : null;
     if (!isCurrent()) return;
-    final index = FlowTextIndex(chapter);
-    final offset = (target.progression * index.text.length).round().clamp(
-      0,
-      index.text.length,
-    );
+    final index = chapter == null ? null : FlowTextIndex(chapter);
+    final length = windows?.characterCount ?? index!.text.length;
+    final offset = (target.progression * length).round().clamp(0, length);
     _goToTextLocator(
       TextOffsetLocator(
         chapterIndex: target.chapter,
         offset: 0,
-        chapterId: chapter.sourceKey,
-        textRange: index.range(offset, offset),
+        chapterId: windows?.chapterKey ?? chapter!.sourceKey,
+        textRange: windows == null
+            ? index!.range(offset, offset)
+            : TextRange(
+                chapterKey: windows.chapterKey,
+                revision: windows.revision,
+                start: offset,
+                end: offset,
+              ),
       ),
       showControls: false,
     );
@@ -1199,10 +1253,16 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager>
     _pendingPosition = position;
     final range = position.textRange;
     final chapter = _loadedChapters[position.chapterIndex];
-    if (range != null && chapter != null) {
+    final session = widget.session;
+    final windows = session is FlowChapterWindowReader
+        ? (session as FlowChapterWindowReader).chapterWindows(
+            position.chapterIndex,
+          )
+        : null;
+    if (range != null && (chapter != null || windows != null)) {
       final length = _syncChapterLengths.putIfAbsent(
         position.chapterIndex,
-        () => FlowTextIndex(chapter).text.length,
+        () => windows?.characterCount ?? FlowTextIndex(chapter!).text.length,
       );
       reportPairedPosition(
         _pageIndex.progression(
@@ -1384,6 +1444,7 @@ Future<void> _showTableOfContents(
 class _DeferredFlowChapterView extends StatefulWidget {
   const _DeferredFlowChapterView({
     required this.loadChapter,
+    this.windowReader,
     this.initialChapter,
     this.previewOnly = false,
     this.snapshotController,
@@ -1403,6 +1464,7 @@ class _DeferredFlowChapterView extends StatefulWidget {
     required this.onPaginationChanged,
   });
 
+  final FlowChapterWindowReader? windowReader;
   final Future<FlowChapter> Function() loadChapter;
   final FlowChapter? initialChapter;
   final bool previewOnly;
@@ -1439,19 +1501,25 @@ class _DeferredFlowChapterViewState extends State<_DeferredFlowChapterView> {
   @override
   void initState() {
     super.initState();
-    if (!widget.previewOnly) _chapter = widget.loadChapter();
+    if (!widget.previewOnly && _windows == null) {
+      _chapter = widget.loadChapter();
+    }
     widget.snapshotController?.prepare = _prepare;
   }
 
   @override
   void didUpdateWidget(covariant _DeferredFlowChapterView oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (!widget.previewOnly && _chapter == null) {
+    if (!widget.previewOnly && _chapter == null && _windows == null) {
       _chapter = widget.loadChapter();
     }
   }
 
+  FlowChapterWindowIndex? get _windows =>
+      widget.windowReader?.chapterWindows(widget.initialPosition.chapterIndex);
+
   Future<void> _prepare() async {
+    if (_windows != null) return;
     if (_chapter == null || _failed) {
       _failed = false;
       final chapter = widget.loadChapter();
@@ -1475,7 +1543,28 @@ class _DeferredFlowChapterViewState extends State<_DeferredFlowChapterView> {
   }
 
   @override
-  Widget build(BuildContext context) => _chapter == null
+  Widget build(BuildContext context) => _windows != null
+      ? FlowWindowChapterView(
+          reader: widget.windowReader!,
+          windows: _windows!,
+          loadChapter: widget.loadChapter,
+          loadAdjacentChapter: widget.loadAdjacentChapter,
+          initialPosition: widget.initialPosition,
+          positionRequest: widget.positionRequest,
+          annotations: widget.annotations,
+          onAnnotate: widget.onAnnotate,
+          onPreviousChapter: widget.onPreviousChapter,
+          onNextChapter: widget.onNextChapter,
+          onPositionChanged: widget.onPositionChanged,
+          onChapterSelected: widget.onChapterSelected,
+          onLinkSelected: widget.onLinkSelected,
+          preferences: widget.preferences,
+          renderer: widget.renderer,
+          previewOnly: widget.previewOnly,
+          snapshotController: widget.snapshotController,
+          onPaginationChanged: widget.onPaginationChanged,
+        )
+      : _chapter == null
       ? const SizedBox.expand()
       : FutureBuilder<FlowChapter>(
           future: _chapter,
@@ -1527,6 +1616,11 @@ class FlowChapterRenderer extends StatefulWidget {
   const FlowChapterRenderer({
     super.key,
     required this.chapter,
+    this.windowTextIndex,
+    this.prepareWindowBoundary,
+    this.showChapterTitle = true,
+    this.onSelectionChanged,
+    this.onSelectAll,
     required this.initialPosition,
     this.positionRequest = 0,
     this.annotations = const [],
@@ -1545,6 +1639,11 @@ class FlowChapterRenderer extends StatefulWidget {
     this.captureChapterPage,
   });
 
+  final FlowTextIndex? windowTextIndex;
+  final Future<FlowPagePreview?> Function(int)? prepareWindowBoundary;
+  final bool showChapterTitle;
+  final ValueChanged<bool>? onSelectionChanged;
+  final Future<void> Function()? onSelectAll;
   final FlowChapter chapter;
   final bool previewOnly;
   final FlowPageSnapshotController? snapshotController;
@@ -1587,6 +1686,24 @@ class _FlowChapterRendererState extends State<FlowChapterRenderer> {
     super.dispose();
   }
 
+  Future<FlowPagePreview?> _prepareAdjacentPreview(int direction) async {
+    final chapter = await widget.loadAdjacentChapter!(direction);
+    if (!mounted) return null;
+    return (onReady) => FlowChapterRenderer(
+      chapter: chapter,
+      initialPosition: TextOffsetLocator(
+        chapterIndex: chapter.index,
+        offset: direction > 0 ? 0 : 1 << 31,
+      ),
+      preferences: widget.preferences,
+      previewOnly: true,
+      annotations: widget.annotations,
+      onPositionChanged: (_) {},
+      onChapterSelected: (_) {},
+      onPaginationChanged: (_) => onReady(),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return LayoutBuilder(
@@ -1603,7 +1720,7 @@ class _FlowChapterRendererState extends State<FlowChapterRenderer> {
         );
         if (!identical(_indexedChapter, widget.chapter)) {
           _indexedChapter = widget.chapter;
-          _textIndex = FlowTextIndex(widget.chapter);
+          _textIndex = widget.windowTextIndex ?? FlowTextIndex(widget.chapter);
         }
         return FlowContentViewport(
           positionRequest: widget.positionRequest,
@@ -1628,12 +1745,14 @@ class _FlowChapterRendererState extends State<FlowChapterRenderer> {
                 },
           renderer: widget.renderer,
           textIndex: _textIndex,
+          onSelectionChanged: widget.onSelectionChanged,
+          onSelectAll: widget.onSelectAll,
           preserveSelectionWhitespace:
               widget.chapter.blocks.isNotEmpty ||
               !widget.chapter.hasTransitionalHtml,
-          leadingNonContentParagraphs: widget.chapter.layoutFeatures.isEmpty
-              ? 1
-              : 2,
+          leadingNonContentParagraphs:
+              (widget.showChapterTitle ? 1 : 0) +
+              (widget.chapter.layoutFeatures.isEmpty ? 0 : 1),
           doublePage: widget.preferences.usesDoublePage,
           rightToLeft: widget.preferences.rightToLeft,
           pagePadding: EdgeInsets.fromLTRB(
@@ -1663,25 +1782,11 @@ class _FlowChapterRendererState extends State<FlowChapterRenderer> {
           previewOnly: widget.previewOnly,
           snapshotController: widget.snapshotController,
           captureChapterPage: widget.captureChapterPage,
-          prepareChapter: widget.loadAdjacentChapter == null
-              ? null
-              : (direction) async {
-                  final chapter = await widget.loadAdjacentChapter!(direction);
-                  if (!mounted) return null;
-                  return (onReady) => FlowChapterRenderer(
-                    chapter: chapter,
-                    initialPosition: TextOffsetLocator(
-                      chapterIndex: chapter.index,
-                      offset: direction > 0 ? 0 : 1 << 31,
-                    ),
-                    preferences: widget.preferences,
-                    previewOnly: true,
-                    annotations: widget.annotations,
-                    onPositionChanged: (_) {},
-                    onChapterSelected: (_) {},
-                    onPaginationChanged: (_) => onReady(),
-                  );
-                },
+          prepareChapter:
+              widget.prepareWindowBoundary ??
+              (widget.loadAdjacentChapter == null
+                  ? null
+                  : _prepareAdjacentPreview),
           position: widget.initialPosition,
           mode: widget.preferences.mode,
           onPositionChanged: widget.onPositionChanged,
@@ -1739,15 +1844,16 @@ class _FlowChapterRendererState extends State<FlowChapterRenderer> {
       () => Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          SelectionContainer.disabled(
-            child: Text(
-              widget.chapter.title,
-              style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                color: _foregroundColor(widget.preferences.appearance),
+          if (widget.showChapterTitle)
+            SelectionContainer.disabled(
+              child: Text(
+                widget.chapter.title,
+                style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+                  color: _foregroundColor(widget.preferences.appearance),
+                ),
               ),
             ),
-          ),
-          const SizedBox(height: 28),
+          if (widget.showChapterTitle) const SizedBox(height: 28),
           if (widget.chapter.layoutFeatures.isNotEmpty)
             FlowLayoutNotice(features: widget.chapter.layoutFeatures),
           // EPUB currently supplies this transitional adapter. The

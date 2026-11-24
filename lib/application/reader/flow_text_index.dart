@@ -15,19 +15,42 @@ enum TextRangeStatus {
 class FlowTextIndex {
   FlowTextIndex(FlowChapter chapter)
     : chapterKey = chapter.sourceKey ?? 'chapter:${chapter.index}',
-      sourceText = chapter.text;
+      sourceText = chapter.text,
+      start = 0,
+      _wholeRevision = null,
+      _wholeLength = null;
+
+  /// 局部正文的坐标投影；revision 来自已经完整验证的章节目录。
+  FlowTextIndex.window({
+    required FlowChapter content,
+    required this.chapterKey,
+    required String revision,
+    required this.start,
+    required int chapterLength,
+  }) : sourceText = content.text,
+       _wholeRevision = revision,
+       _wholeLength = chapterLength {
+    if (start < 0 || chapterLength < start + normalize(content.text).length) {
+      throw ArgumentError('Window exceeds chapter content');
+    }
+  }
 
   final String chapterKey;
   final String sourceText;
   late final String text = normalize(sourceText);
-  late final String revision = _fingerprint(text);
+  final int start;
+  final String? _wholeRevision;
+  final int? _wholeLength;
+  int get end => start + text.length;
+  int get chapterLength => _wholeLength ?? text.length;
+  late final String revision = _wholeRevision ?? _fingerprint(text);
 
   static final _ignored = RegExp(r'[\s\u00a0\ufffc]');
 
   static String normalize(String value) => value.replaceAll(_ignored, '');
 
   TextRange range(int start, int end) {
-    if (start < 0 || end < start || end > text.length) {
+    if (start < this.start || end < start || end > this.end) {
       throw RangeError('Text range exceeds chapter content');
     }
     return TextRange(
@@ -61,7 +84,7 @@ class FlowTextIndex {
     }
     if (ranges.length != 1) return null;
     final (from, to) = ranges.single;
-    return range(from, to);
+    return range(this.start + from, this.start + to);
   }
 
   Set<int> _selectionOffsets(List<String> paragraphs, int offset) {
@@ -100,10 +123,11 @@ class FlowTextIndex {
   /// 返回原文引文，保留范围内部的换行与空格。
   String? textFor(TextRange range) {
     if (validate(range) != TextRangeStatus.resolved) return null;
+    if (range.start < start || range.end > end) return null;
     if (range.start == range.end) return '';
     return sourceText.substring(
-      paragraphOffset(sourceText, range.start),
-      paragraphOffset(sourceText, range.end - 1) + 1,
+      paragraphOffset(sourceText, range.start - start),
+      paragraphOffset(sourceText, range.end - start - 1) + 1,
     );
   }
 
@@ -111,7 +135,7 @@ class FlowTextIndex {
     if (range.version != 1) return TextRangeStatus.unsupportedVersion;
     if (range.chapterKey != chapterKey) return TextRangeStatus.missingChapter;
     if (range.revision != revision) return TextRangeStatus.changedContent;
-    if (range.end > text.length) return TextRangeStatus.unmapped;
+    if (range.end > chapterLength) return TextRangeStatus.unmapped;
     return TextRangeStatus.resolved;
   }
 
@@ -132,7 +156,7 @@ class FlowTextIndex {
       if (!text.startsWith(normalized, cursor)) {
         return List.filled(paragraphs.length, null);
       }
-      offsets.add(cursor);
+      offsets.add(start + cursor);
       cursor += normalized.length;
     }
     return cursor == text.length

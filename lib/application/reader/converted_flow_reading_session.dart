@@ -3,6 +3,7 @@ import 'package:fbooks/application/reader/flow_text_index.dart';
 import 'package:fbooks/domain/reading/converted_flow_book.dart';
 import 'package:fbooks/domain/reading/flow_conversion_artifact.dart';
 import 'package:fbooks/domain/reading/flow_document.dart';
+import 'package:fbooks/domain/reading/flow_chapter_window.dart';
 import 'package:fbooks/domain/reading/flow_link.dart';
 import 'package:fbooks/domain/reading/reading_locator.dart';
 
@@ -11,7 +12,8 @@ class ConvertedFlowReadingSession
         FlowReadingSession,
         FlowSearchReadingSession,
         FlowLinkReadingSession,
-        FlowAnchorReadingSession {
+        FlowAnchorReadingSession,
+        FlowChapterWindowReader {
   ConvertedFlowReadingSession(this.book, {this.registerFont}) : _reader = null;
 
   /// 在已证明全文兼容后，为旧整书接口沿用原记录的章节身份。
@@ -116,9 +118,47 @@ class ConvertedFlowReadingSession
   }
 
   @override
-  Future<FlowChapter> loadChapter(int index) async {
+  FlowChapterWindowIndex? chapterWindows(int chapter) {
     _checkOpen();
-    final chapter = await _chapter(index);
+    final reader = _reader;
+    final original = reader is FlowChapterWindowReader
+        ? (reader as FlowChapterWindowReader).chapterWindows(chapter)
+        : null;
+    return original == null
+        ? null
+        : FlowChapterWindowIndex(
+            chapterIndex: chapter,
+            chapterKey: document.chapters[chapter].sourceKey!,
+            revision: original.revision,
+            ends: original.ends,
+          );
+  }
+
+  @override
+  Future<FlowChapterWindow> loadWindow(int chapter, int window) async {
+    _checkOpen();
+    final reader = _reader;
+    if (reader is! FlowChapterWindowReader) {
+      throw StateError('No chapter windows');
+    }
+    final value = await (reader as FlowChapterWindowReader).loadWindow(
+      chapter,
+      window,
+    );
+    final content = _withKey(
+      value.content,
+      document.chapters[chapter].sourceKey,
+    );
+    await _registerFonts(content);
+    _checkOpen();
+    return FlowChapterWindow(
+      index: chapterWindows(chapter)!,
+      window: window,
+      content: content,
+    );
+  }
+
+  Future<void> _registerFonts(FlowChapter chapter) async {
     for (final font in chapter.embeddedFonts) {
       await _fonts.putIfAbsent(font.family, () async {
         try {
@@ -128,6 +168,13 @@ class ConvertedFlowReadingSession
         }
       });
     }
+  }
+
+  @override
+  Future<FlowChapter> loadChapter(int index) async {
+    _checkOpen();
+    final chapter = await _chapter(index);
+    await _registerFonts(chapter);
     _checkOpen();
     return chapter;
   }

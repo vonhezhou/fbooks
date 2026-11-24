@@ -2,6 +2,11 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:fbooks/application/reader/converted_flow_reading_session.dart';
+import 'package:fbooks/application/reader/flow_text_index.dart';
+import 'package:fbooks/application/reader/book_text_search.dart';
+import 'package:fbooks/application/speech/speech_passage.dart';
+import 'package:fbooks/domain/reading/reading_locator.dart';
+import 'package:fbooks/domain/reading/flow_chapter_window.dart';
 import 'package:fbooks/data/reader/local_epub_flow_conversion.dart';
 import 'package:fbooks/data/reader/epub_source_snapshots.dart';
 import 'package:fbooks/data/reader/local_flow_conversion_artifacts.dart';
@@ -94,6 +99,76 @@ void main() {
     source = File('${directory.path}/original.epub');
     cache = Directory('${directory.path}/cache');
     await source.writeAsBytes(epubConversionFixture());
+  });
+
+  test('file-backed worker publishes million-character paragraph windows and preserves legacy chapter keys', () async {
+    final text = '中文 ordinary paragraph ' * 50;
+    await source.writeAsBytes(
+      epubConversionFixture(
+        first:
+            '<html><body><h1 id="first">Heading</h1>${List.generate(1200, (i) => '<p>$i $text</p>').join()}</body></html>',
+      ),
+    );
+    final service = LocalEpubFlowConversion(
+      LocalFlowConversionArtifacts(cache),
+    );
+    final artifact = await service.convertChapters(publication());
+    final reader = artifact.reader as FlowChapterWindowReader;
+    final windows = reader.chapterWindows(0)!;
+    expect(windows.characterCount, greaterThan(1000000));
+    final whole = await artifact.reader.loadChapter(0);
+    final full = FlowTextIndex(whole);
+    expect(windows.revision, full.revision);
+    final session = ConvertedFlowReadingSession.chapters(
+      artifact,
+      chapterKeys: ['legacy:a', 'legacy:b'],
+    );
+    final renamed = session.chapterWindows(0)!;
+    expect(renamed.chapterKey, 'legacy:a');
+    final middle = await session.loadWindow(0, renamed.ends.length ~/ 2);
+    expect(middle.content.sourceKey, 'legacy:a');
+    expect(middle.content.text.length, lessThan(40000));
+    expect(FlowTextIndex(await session.loadChapter(0)).revision, full.revision);
+    final loaded = await session.loadChapter(0);
+    final renamedFull = FlowTextIndex(loaded);
+    final boundary = renamed.ends[1];
+    final sourceOffset = FlowTextIndex.paragraphOffset(loaded.text, boundary);
+    final query = loaded.text.substring(sourceOffset - 12, sourceOffset + 12);
+    final updates = await const BookTextSearch()
+        .search(FlowBookSearchSource(session), query, BookSearchRequest())
+        .toList();
+    final hits = [for (final update in updates) ...update.hits];
+    expect(
+      hits.any((hit) {
+        final range = (hit.locator as TextOffsetLocator).textRange!;
+        return range.start < boundary &&
+            range.end > boundary &&
+            renamedFull.validate(range) == TextRangeStatus.resolved;
+      }),
+      isTrue,
+    );
+    final passages = speechPassages(loaded);
+    expect(passages.any((p) => p.locator.textRange!.end == boundary), isTrue);
+    expect(passages.any((p) => p.locator.textRange!.start == boundary), isTrue);
+    expect(
+      passages.every(
+        (p) =>
+            renamedFull.validate(p.locator.textRange!) ==
+            TextRangeStatus.resolved,
+      ),
+      isTrue,
+    );
+    expect(
+      passages.map((p) => FlowTextIndex.normalize(p.text)).join(),
+      renamedFull.text,
+    );
+    await session.close();
+    final reopen = await service.convertChapters(publication());
+    expect(
+      (reopen.reader as FlowChapterWindowReader).chapterWindows(0)!.ends,
+      windows.ends,
+    );
+    await reopen.reader.close();
   });
 
   test('chapter conversion publishes a lightweight snapshot and reuses it without writes', () async {

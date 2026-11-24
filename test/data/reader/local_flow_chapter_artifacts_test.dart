@@ -4,6 +4,7 @@ import 'dart:io';
 
 import 'package:crypto/crypto.dart';
 import 'package:fbooks/application/reader/flow_text_index.dart';
+import 'package:fbooks/domain/reading/flow_chapter_window.dart';
 import 'package:fbooks/data/reader/flow_conversion_cache_guard.dart';
 import 'package:fbooks/data/reader/flow_document_codec.dart';
 import 'package:fbooks/data/reader/local_flow_conversion_artifacts.dart';
@@ -112,6 +113,116 @@ void main() {
     root = await Directory.systemTemp.createTemp('fbooks-chapter-store-');
     store = LocalFlowConversionArtifacts(root);
     addTearDown(() => root.delete(recursive: true));
+  });
+
+  FlowChapter longChapter([String letter = '甲']) {
+    final blocks = [
+      for (var i = 0; i < 1200; i++)
+        FlowBlock.group([
+          FlowBlock.text([
+            FlowInline(text: '$i $letter${List.filled(900, letter).join()}'),
+          ]),
+        ], boxKind: FlowBlockKind.paragraph),
+    ];
+    return FlowChapter(
+      index: 0,
+      title: 'Long',
+      sourceKey: 'test:0',
+      embeddedFonts: [
+        FlowEmbeddedFont(family: 'Shared', faces: [containerFont()]),
+      ],
+      text: flowBlocksText(blocks),
+      blocks: blocks,
+    );
+  }
+
+  test('million-character windows keep exact full chapter identity without retaining materialized chapters', () async {
+    final original = longChapter();
+    await store.publishChapters(
+      key,
+      produce: (write) async {
+        await write(original);
+        return result([original]);
+      },
+    );
+    final artifact = (await store.openChapters(key))!;
+    addTearDown(artifact.reader.close);
+    final reader = artifact.reader as FlowChapterWindowReader;
+    final index = reader.chapterWindows(0)!;
+    final full = FlowTextIndex(original);
+    expect(index.characterCount, greaterThan(1000000));
+    expect(index.revision, full.revision);
+    final last = await reader.loadWindow(0, index.ends.length - 1);
+    expect(last.end, full.text.length);
+    expect(last.content.embeddedFonts.single.faces.single, containerFont());
+    expect(
+      await Directory('${(await snapshot()).path}/resources').list().length,
+      1,
+    );
+    expect(FlowTextIndex(last.content).text.length, last.end - last.start);
+    expect(last.content.text.length, lessThan(40000));
+    final windows = [
+      for (var w = 0; w < index.ends.length; w++) await reader.loadWindow(0, w),
+    ];
+    expect(windows.map((w) => w.content.text).join('\n'), original.text);
+    expect(identical(windows.first, await reader.loadWindow(0, 0)), isFalse);
+    final loaded = await artifact.reader.loadChapter(0);
+    expect(loaded.text, original.text);
+    expect(
+      FlowTextIndex(loaded).validate(full.range(32760, 32790)),
+      TextRangeStatus.resolved,
+    );
+    expect(identical(loaded, await artifact.reader.loadChapter(0)), isFalse);
+    expect(await retire(), isFalse);
+    await artifact.reader.close();
+    expect(await retire(), isTrue);
+  });
+
+  test('window failures preserve old head and corrupt old windows cannot invalidate a newer publication', () async {
+    final original = longChapter();
+    Future<FlowChapterConversionResult> emit(
+      Future<void> Function(FlowChapter) write,
+    ) async {
+      await write(original);
+      return result([original]);
+    }
+
+    await store.publishChapters(key, produce: emit);
+    final oldSnapshot = await snapshot();
+    final old = (await store.openChapters(key))!;
+    addTearDown(old.reader.close);
+    final broken = LocalFlowConversionArtifacts(
+      root,
+      write: (file, bytes) async {
+        if (path.basename(file.path) == '0-1.json') {
+          throw const FileSystemException('Injected window failure');
+        }
+        await file.writeAsBytes(bytes);
+      },
+    );
+    await expectLater(
+      broken.publishChapters(key, produce: emit),
+      throwsA(isA<FileSystemException>()),
+    );
+    final reopened = (await store.openChapters(key))!;
+    expect((await reopened.reader.loadChapter(0)).text, original.text);
+    await reopened.reader.close();
+    await store.publishChapters(key, produce: emit);
+    await File('${oldSnapshot.path}/chapters/0-1.json')
+        .writeAsString('corrupt');
+    await expectLater(
+      (old.reader as FlowChapterWindowReader).loadWindow(0, 1),
+      throwsFormatException,
+    );
+    final current = (await store.openChapters(key))!;
+    await current.reader.close();
+    expect(
+      await root
+          .list(recursive: true)
+          .where((e) => path.basename(e.path).startsWith('.stage-'))
+          .length,
+      0,
+    );
   });
 
   test('publishes shared resources and loads validated chapters with a two-chapter cache', () async {

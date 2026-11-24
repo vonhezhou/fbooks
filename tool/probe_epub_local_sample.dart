@@ -14,6 +14,7 @@ import 'package:fbooks/domain/library/library_source.dart';
 import 'package:fbooks/domain/publication/publication.dart';
 import 'package:fbooks/domain/publication/publication_asset.dart';
 import 'package:fbooks/domain/reading/converted_flow_book.dart';
+import 'package:fbooks/domain/reading/flow_chapter_window.dart';
 import 'package:fbooks/domain/reading/reading_bookmark.dart';
 import 'package:fbooks/domain/reading/reading_locator.dart';
 import 'package:fbooks/domain/reading/reading_progress.dart';
@@ -28,6 +29,7 @@ import 'package:path_provider/path_provider.dart';
 
 import 'epub_native_probe_paths.dart';
 
+const _windowBoundary = bool.fromEnvironment('FBOOKS_WINDOW_BOUNDARY_PROBE');
 const _digest = String.fromEnvironment('FBOOKS_LOCAL_EPUB_SHA256');
 const _reason = String.fromEnvironment('FBOOKS_EXPECT_COMPATIBILITY');
 const _id = 'local-epub-acceptance';
@@ -186,6 +188,17 @@ Future<void> main() async {
     }
     final chapter = await session.loadChapter(largest);
     final index = FlowTextIndex(chapter);
+    final windows = session is FlowChapterWindowReader
+        ? (session as FlowChapterWindowReader).chapterWindows(largest)
+        : null;
+    if (_windowBoundary) {
+      _check(
+        windows != null && windows.ends.length > 4,
+        'Large chapter has windows',
+      );
+    }
+    report['chapterWindowCount'] = windows?.ends.length;
+    final initialCanonical = _windowBoundary ? windows!.ends[1] - 200 : 0;
     report.addAll({
       'canonicalCharacters': total,
       'largestChapter': largest,
@@ -200,7 +213,7 @@ Future<void> main() async {
       chapterIndex: largest,
       chapterId: chapter.sourceKey,
       offset: 0,
-      textRange: index.range(0, 5),
+      textRange: index.range(initialCanonical, initialCanonical + 5),
     );
     if (cold) {
       await bookmarks.add(
@@ -281,9 +294,15 @@ Future<void> main() async {
         .text
         .length;
     _check(
-      FlowTextIndex(renderer.chapter).text.length == largestLength,
-      'Visible chapter retains full canonical content',
+      windows == null
+          ? FlowTextIndex(renderer.chapter).text.length == largestLength
+          : renderer.windowTextIndex?.chapterLength == largestLength &&
+                renderer.windowTextIndex?.revision == index.revision &&
+                FlowTextIndex(renderer.chapter).text.length < largestLength,
+      'Visible body retains full chapter coordinates with bounded window content',
     );
+    report['renderedWindowStart'] = renderer.windowTextIndex?.start;
+    report['renderedWindowEnd'] = renderer.windowTextIndex?.end;
     report['rendererInitialLocator'] = jsonDecode(
       ReadingLocatorCodec.encode(renderer.initialPosition).value,
     );
@@ -396,7 +415,7 @@ Future<void> main() async {
       }
       await _until(
         () =>
-            scroll.position.pixels > before + 100 &&
+            (_windowBoundary || scroll.position.pixels > before + 100) &&
             !scroll.position.isScrollingNotifier.value,
         'Local vertical viewport moved',
       );
@@ -425,6 +444,29 @@ Future<void> main() async {
         );
         await Future<void>.delayed(const Duration(milliseconds: 25));
       } while (true);
+      if (_windowBoundary) {
+        final saved = (await progress.load(_id))!.locator as TextOffsetLocator;
+        final visible = _elements()
+            .map((e) => e.widget)
+            .whereType<FlowChapterRenderer>()
+            .firstWhere((r) => !r.previewOnly);
+        final delta =
+            saved.textRange!.start -
+            (entry as TextOffsetLocator).textRange!.start;
+        _check(delta > 0, 'Native touch advances global canonical position');
+        _check(
+          visible.windowTextIndex!.start > renderer.windowTextIndex!.start,
+          'Native touch crosses window boundary and retires earlier body',
+        );
+        _check(
+          visible.chapter.text.length < chapter.text.length ~/ 4,
+          'Visible body remains bounded',
+        );
+        report['nativeCanonicalDelta'] = delta;
+        report['windowBoundaryCrossed'] = true;
+        report['renderedWindowStartAfterSwipe'] =
+            visible.windowTextIndex!.start;
+      }
       report[_controlledScroll
               ? 'controlledScrollDelta'
               : 'nativeScrollDelta'] =

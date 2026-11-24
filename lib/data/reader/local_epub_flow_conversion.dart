@@ -23,7 +23,8 @@ class LocalEpubFlowConversion
   final EpubSourceSnapshots sourceSnapshots;
   static const converterVersion = 'fbooks-epub-4/epub_pro-5.6.0';
   static const profileVersion = 1;
-  static const chapterConverterVersion = '$converterVersion/chapters-1';
+  static const chapterConverterVersion =
+      '$converterVersion/chapters-2/windows-1';
 
   @override
   Future<FlowConversionArtifact> convert(

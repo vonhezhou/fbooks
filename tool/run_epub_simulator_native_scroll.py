@@ -165,12 +165,19 @@ def main():
                     require(report['sourceDigest'] == args.source_sha256, 'Wrong source')
                     require(report['scrollTransport'] == 'native-touch', 'Native mode required')
                     require(report['chapterIndexIsLightweight'], 'Full-body index detected')
-                    require(report['renderedChapterCharacters'] == report['largestChapterCharacters'],
-                            'Longest chapter incomplete')
+                    if report.get('chapterWindowCount'):
+                        require(report['renderedWindowEnd'] - report['renderedWindowStart'] ==
+                                report['renderedChapterCharacters'] < report['largestChapterCharacters'],
+                                'Invalid bounded window projection')
+                    else:
+                        require(report['renderedChapterCharacters'] == report['largestChapterCharacters'],
+                                'Longest chapter incomplete')
                     require(not report['frameworkErrors'] and report['compatibilityReason'] is None,
                             'Framework error or compatibility fallback')
                     if label == 'first':
-                        require(acted and report['nativeScrollDelta'] > 100, 'No actual native scroll')
+                        require(acted and ((report.get('windowBoundaryCrossed') is True and
+                                           report.get('nativeCanonicalDelta', 0) > 0) or
+                                          report['nativeScrollDelta'] > 100), 'No actual native scroll')
                     reports.append(report)
                     print(f'{args.platform} {label}: passed', flush=True)
                     break
@@ -224,6 +231,8 @@ def main():
                            'persistedLocatorAtEntry', 'rendererInitialLocator', 'savedLocator']}}
                             for r in reports],
                    'nativeScrollDelta': first['nativeScrollDelta'],
+                   'nativeCanonicalDelta': first.get('nativeCanonicalDelta'),
+                   'windowBoundaryCrossed': first.get('windowBoundaryCrossed'),
                    'limits': 'Simulator native input injection and fresh-process position contract. '
                              'Not a physical finger, hardware performance, or visual acceptance.'}
         (args.output / 'host-actions.json').write_text(json.dumps(actions, indent=2) + '\n')

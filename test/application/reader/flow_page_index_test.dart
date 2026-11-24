@@ -2,6 +2,21 @@ import 'package:fbooks/application/reader/flow_page_index.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+  test('window page estimates do not become measured chapter counts or calibrate other chapters', () {
+    final index = FlowPageIndex(
+      characterCounts: [1000, 1000],
+      charactersPerPage: 100,
+    );
+    index.update(0, 20, estimated: true);
+    expect(index.pageCount(0), 20);
+    expect(index.pageCount(1), 10);
+    expect(index.isEstimated, isTrue);
+    index.update(0, 25);
+    expect(index.pageCount(0), 25);
+    index.update(0, 8, estimated: true);
+    expect(index.pageCount(0), 25);
+    expect(index.isEstimated, isTrue);
+  });
   test('relative book positions invert character-weighted progress across empty chapters', () {
     final index = FlowPageIndex(
       characterCounts: [100, 0, 900],
