@@ -1,0 +1,248 @@
+{
+  "date": "2026-11-24",
+  "stage": "S3a",
+  "passed": true,
+  "sourceSha256": {
+    "lib/application/reader/flow_reading_migration.dart": "d00f4711e448de22dfc0787ca23337e9800023e9ea23541e3c36d2bdd204808a",
+    "lib/application/reader/converted_flow_reading_session.dart": "7d972d89cc507f9bdd7772cf7dd4de1744ed610223374285902c804c9da6ac77",
+    "lib/data/reader/converting_flow_reading_session.dart": "e5ba2d33507d1ac276fbcdf6702b63ca84def565cc583bfa6ec1c945f98d2a30"
+  },
+  "converterKeyUnchanged": "fbooks-epub-4/epub_pro-5.6.0/chapters-1",
+  "verification": {
+    "targetedTests": 42,
+    "fullTests": 4262,
+    "flutterAnalyze": "No issues found",
+    "publicChapterCorpus": {
+      "chapterConverterVersion": "fbooks-epub-4/epub_pro-5.6.0/chapters-1",
+      "samples": [
+        {
+          "sample": "accessible_epub_3.epub",
+          "sourceDigest": "67f75b8e3cd1abe4bb143d91d5424191d5af3115c9d26ff029a38e19f8d16feb",
+          "firstPrepareMs": 7119,
+          "chapters": 22,
+          "canonicalCharacters": 158176,
+          "formalCacheOpenMs": [
+            682,
+            662
+          ],
+          "sourceUnchanged": true,
+          "passed": true
+        },
+        {
+          "sample": "childrens-literature.epub",
+          "sourceDigest": "191d14d07bcaefde647e494256f73d789f265c8edc46c404320641b23c86b76a",
+          "firstPrepareMs": 338,
+          "chapters": 3,
+          "canonicalCharacters": 238430,
+          "formalCacheOpenMs": [
+            147,
+            142
+          ],
+          "sourceUnchanged": true,
+          "passed": true
+        },
+        {
+          "sample": "moby-dick.epub",
+          "sourceDigest": "81bc079841a38e91a02a7776d04786a2fc311cfd300064e9fc533ce7c54cf7b4",
+          "firstPrepareMs": 7964,
+          "chapters": 144,
+          "canonicalCharacters": 998537,
+          "formalCacheOpenMs": [
+            1526,
+            1528
+          ],
+          "sourceUnchanged": true,
+          "passed": true
+        },
+        {
+          "sample": "wasteland-otf-obf.epub",
+          "sourceDigest": "f941572da9c8c816549f68163fbcb632d6f9857af42aa0a618b86e8c9c3895be",
+          "firstPrepareMs": 258,
+          "chapters": 1,
+          "canonicalCharacters": 21165,
+          "formalCacheOpenMs": [
+            56,
+            51
+          ],
+          "sourceUnchanged": true,
+          "passed": true
+        },
+        {
+          "sample": "wasteland-otf.epub",
+          "sourceDigest": "d99ea3b847d713a84cfd9cba9cccafb550fcd6af1ca6767b2dade182457deebc",
+          "firstPrepareMs": 252,
+          "chapters": 1,
+          "canonicalCharacters": 21165,
+          "formalCacheOpenMs": [
+            56,
+            52
+          ],
+          "sourceUnchanged": true,
+          "passed": true
+        }
+      ],
+      "passed": true,
+      "limits": "Host filesystem and fresh sessions only; font registration is stubbed. No mobile performance claim."
+    },
+    "publicWholeControl": {
+      "converter_version": "fbooks-epub-4/epub_pro-5.6.0",
+      "samples": [
+        {
+          "sample": "accessible_epub_3.epub",
+          "source_bytes": 4051892,
+          "source_digest": "67f75b8e3cd1abe4bb143d91d5424191d5af3115c9d26ff029a38e19f8d16feb",
+          "first_prepare_ms": 7072,
+          "converted_chapters": 22,
+          "canonical_characters": 158176,
+          "unavailable_resources": [],
+          "cache_read_ms": 318,
+          "document_bytes": 8898612,
+          "formal_open_ms": 394,
+          "compatibility_reason": null,
+          "legacy_chapters": 22,
+          "selected_first_uses_html": false,
+          "reopen_ms": 365,
+          "status": "passed",
+          "source_unchanged": true,
+          "process_peak_rss_bytes": 428097536
+        },
+        {
+          "sample": "childrens-literature.epub",
+          "source_bytes": 161291,
+          "source_digest": "191d14d07bcaefde647e494256f73d789f265c8edc46c404320641b23c86b76a",
+          "first_prepare_ms": 343,
+          "converted_chapters": 3,
+          "canonical_characters": 238430,
+          "unavailable_resources": [],
+          "cache_read_ms": 86,
+          "document_bytes": 1364945,
+          "formal_open_ms": 147,
+          "compatibility_reason": null,
+          "legacy_chapters": 3,
+          "selected_first_uses_html": false,
+          "reopen_ms": 149,
+          "status": "passed",
+          "source_unchanged": true,
+          "process_peak_rss_bytes": 428097536
+        },
+        {
+          "sample": "moby-dick.epub",
+          "source_bytes": 1628868,
+          "source_digest": "81bc079841a38e91a02a7776d04786a2fc311cfd300064e9fc533ce7c54cf7b4",
+          "first_prepare_ms": 7721,
+          "converted_chapters": 144,
+          "canonical_characters": 998537,
+          "unavailable_resources": [],
+          "cache_read_ms": 302,
+          "document_bytes": 6972053,
+          "formal_open_ms": 531,
+          "compatibility_reason": null,
+          "legacy_chapters": 144,
+          "selected_first_uses_html": false,
+          "reopen_ms": 536,
+          "status": "passed",
+          "source_unchanged": true,
+          "process_peak_rss_bytes": 428097536
+        },
+        {
+          "sample": "wasteland-otf-obf.epub",
+          "source_bytes": 745225,
+          "source_digest": "f941572da9c8c816549f68163fbcb632d6f9857af42aa0a618b86e8c9c3895be",
+          "first_prepare_ms": 303,
+          "converted_chapters": 1,
+          "canonical_characters": 21165,
+          "unavailable_resources": [],
+          "cache_read_ms": 75,
+          "document_bytes": 2436770,
+          "formal_open_ms": 96,
+          "compatibility_reason": null,
+          "legacy_chapters": 1,
+          "selected_first_uses_html": false,
+          "reopen_ms": 90,
+          "status": "passed",
+          "source_unchanged": true,
+          "process_peak_rss_bytes": 428097536
+        },
+        {
+          "sample": "wasteland-otf.epub",
+          "source_bytes": 743824,
+          "source_digest": "d99ea3b847d713a84cfd9cba9cccafb550fcd6af1ca6767b2dade182457deebc",
+          "first_prepare_ms": 290,
+          "converted_chapters": 1,
+          "canonical_characters": 21165,
+          "unavailable_resources": [],
+          "cache_read_ms": 74,
+          "document_bytes": 2436766,
+          "formal_open_ms": 89,
+          "compatibility_reason": null,
+          "legacy_chapters": 1,
+          "selected_first_uses_html": false,
+          "reopen_ms": 95,
+          "status": "passed",
+          "source_unchanged": true,
+          "process_peak_rss_bytes": 428097536
+        }
+      ],
+      "passed": true
+    },
+    "localChinese": {
+      "passed": true,
+      "sourceDigest": "a31973b35b706fc1cbcf752e2d5e4f4afb46f385b313628d33be8f584cc4b8f0",
+      "sourceBytes": 6073156,
+      "chapterConverterVersion": "fbooks-epub-4/epub_pro-5.6.0/chapters-1",
+      "chapters": 189,
+      "canonicalCharacters": 1475919,
+      "longestChapter": 19,
+      "chapterBytes": 27599403,
+      "resourceBytes": 3821345,
+      "resources": 8,
+      "wholeDocumentFiles": 0,
+      "firstPrepareMs": 7036,
+      "formalCacheOpenMs": [
+        1447,
+        1404
+      ],
+      "lightweightFormalIndex": true,
+      "allChaptersCanonicalRoundtrip": true,
+      "oldLocatorAndFreshSessionRecovery": true,
+      "lifetimeLeaseProtectionAndRelease": true,
+      "sourceUnchanged": true,
+      "limits": "Host filesystem and fresh sessions, not fresh OS processes or mobile performance. Font registration is stubbed; source ZIP/HTML still retained. Complete compatibility text is compared in chapter pairs; no total peak-memory claim."
+    },
+    "physicalWarmUpgrade": {
+      "iOS": {
+        "passed": true,
+        "platform": "iOS",
+        "physicalDevice": "iPhone 12",
+        "buildMode": "profile",
+        "cold": false,
+        "prepareMs": 2359,
+        "oldCacheAndDatabasePreserved": true,
+        "sourceDigest": "a31973b35b706fc1cbcf752e2d5e4f4afb46f385b313628d33be8f584cc4b8f0",
+        "oldSavedLocatorSha256": "c20e10450f4ea6b0366d51919afc482ee2177ccf70ab3b6c660487305131b2df",
+        "upgradedEntryLocatorSha256": "c20e10450f4ea6b0366d51919afc482ee2177ccf70ab3b6c660487305131b2df",
+        "renderedChapterCharacters": 20330,
+        "frameworkErrors": [],
+        "compatibilityReason": null,
+        "limits": "One AOT warm-upgrade contract smoke on existing S2 cache and SQLite, not a performance comparison, native gesture or visual acceptance."
+      },
+      "Android": {
+        "status": "pending-device-unlock",
+        "packageBuilt": true
+      }
+    }
+  },
+  "limits": [
+    "Full canonical text compared in chapter pairs, not digest-only proof.",
+    "Source ZIP, prepared HTML, resources, index, anchors and records are not bounded by one chapter.",
+    "Whole conversion API still retains its whole-book artifact.",
+    "Host timings are observations, not mobile performance improvement evidence."
+  ],
+  "resolvedFailures": [
+    {
+      "kind": "test compilation",
+      "cause": "List.unmodifiable inference and missing required annotation fields",
+      "resolution": "Explicit List<String> and required annotation fields; targeted and full checks passed."
+    }
+  ]
+}

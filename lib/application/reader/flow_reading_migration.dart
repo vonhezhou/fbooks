@@ -72,8 +72,50 @@ class FlowReadingMigrationPlan {
     required this.target,
     Map<String, String> chapterAliases = const {},
   }) {
-    _index(legacy, _legacy);
-    _index(target, _target);
+    _prove(chapterAliases);
+  }
+
+  /// 以完整正文校验一对同索引章节，不将原索引重新编号。
+  ///
+  /// 仅代表该章的证明；整书调用方还须验证完整目录身份、所有章节及锚点。
+  FlowReadingMigrationPlan.chapter({
+    required String publicationId,
+    required FlowChapter legacyChapter,
+    required FlowChapter targetChapter,
+    Map<String, String> chapterAliases = const {},
+  }) : legacy = FlowDocument(
+         publicationId: publicationId,
+         chapters: [legacyChapter],
+       ),
+       target = FlowDocument(
+         publicationId: publicationId,
+         chapters: [targetChapter],
+       ) {
+    if (legacyChapter.index < 0 || targetChapter.index != legacyChapter.index) {
+      _issues.add(
+        const FlowMigrationIssue(FlowMigrationIssueKind.invalidChapterIndex),
+      );
+    }
+    _prove(
+      chapterAliases,
+      legacyIndexOffset: legacyChapter.index,
+      targetIndexOffset: targetChapter.index,
+    );
+  }
+
+  void _prove(
+    Map<String, String> chapterAliases, {
+    int legacyIndexOffset = 0,
+    int targetIndexOffset = 0,
+  }) {
+    _index(legacy, _legacy, indexOffset: legacyIndexOffset);
+    _index(target, _target, indexOffset: targetIndexOffset);
+    _legacyByIndex.addEntries(
+      _legacy.values.map((chapter) => MapEntry(chapter.index, chapter)),
+    );
+    _targetByIndex.addEntries(
+      _target.values.map((chapter) => MapEntry(chapter.index, chapter)),
+    );
     if (legacy.publicationId != target.publicationId) {
       _issues.add(
         const FlowMigrationIssue(FlowMigrationIssueKind.foreignPublication),
@@ -125,6 +167,8 @@ class FlowReadingMigrationPlan {
   final _legacy = <String, FlowChapter>{};
   final _target = <String, FlowChapter>{};
   final _mappedTargets = <String, FlowChapter>{};
+  final _legacyByIndex = <int, FlowChapter>{};
+  final _targetByIndex = <int, FlowChapter>{};
   final _issues = <FlowMigrationIssue>[];
   List<FlowMigrationIssue> get issues => List.unmodifiable(_issues);
   bool get documentsMatch => _issues.isEmpty;
@@ -178,11 +222,19 @@ class FlowReadingMigrationPlan {
         targetAnchors.length != target.chapters.length) {
       return const [FlowMigrationIssue(FlowMigrationIssueKind.changedAnchors)];
     }
+    final beforeByIndex = {
+      for (final (i, chapter) in legacy.chapters.indexed)
+        chapter.index: legacyAnchors[i],
+    };
+    final afterByIndex = {
+      for (final (i, chapter) in target.chapters.indexed)
+        chapter.index: targetAnchors[i],
+    };
     return List.unmodifiable([
       for (final chapter in legacy.chapters)
         if (!_sameAnchors(
-          legacyAnchors[chapter.index],
-          targetAnchors[_mappedTargets[chapter.sourceKey]!.index],
+          beforeByIndex[chapter.index]!,
+          afterByIndex[_mappedTargets[chapter.sourceKey]!.index]!,
         ))
           FlowMigrationIssue(
             FlowMigrationIssueKind.changedAnchors,
@@ -195,14 +247,18 @@ class FlowReadingMigrationPlan {
       before.length == after.length &&
       before.entries.every((entry) => after[entry.key] == entry.value);
 
-  void _index(FlowDocument document, Map<String, FlowChapter> output) {
+  void _index(
+    FlowDocument document,
+    Map<String, FlowChapter> output, {
+    int indexOffset = 0,
+  }) {
     if (document.chapters.isEmpty) {
       _issues.add(
         const FlowMigrationIssue(FlowMigrationIssueKind.missingChapter),
       );
     }
     for (final (index, chapter) in document.chapters.indexed) {
-      if (chapter.index != index) {
+      if (chapter.index != index + indexOffset) {
         _issues.add(
           const FlowMigrationIssue(FlowMigrationIssueKind.invalidChapterIndex),
         );
@@ -246,10 +302,7 @@ class FlowReadingMigrationPlan {
     final key =
         range?.chapterKey ??
         locator.chapterId ??
-        (locator.chapterIndex >= 0 &&
-                locator.chapterIndex < legacy.chapters.length
-            ? legacy.chapters[locator.chapterIndex].sourceKey
-            : null);
+        _legacyByIndex[locator.chapterIndex]?.sourceKey;
     final before = _legacy[key];
     final after = _mappedTargets[key] ?? (range != null ? _target[key] : null);
     if (after == null || (before == null && range == null)) {
@@ -370,7 +423,7 @@ class FlowReadingMigrationPlan {
         annotation.id,
       );
       if (locator == null) continue;
-      final index = FlowTextIndex(target.chapters[locator.chapterIndex]);
+      final index = FlowTextIndex(_targetByIndex[locator.chapterIndex]!);
       if (FlowTextIndex.normalize(index.textFor(locator.textRange!) ?? '') !=
           FlowTextIndex.normalize(annotation.quote)) {
         failures.add(

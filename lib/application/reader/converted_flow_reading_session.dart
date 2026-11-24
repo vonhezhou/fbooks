@@ -14,6 +14,14 @@ class ConvertedFlowReadingSession
         FlowAnchorReadingSession {
   ConvertedFlowReadingSession(this.book, {this.registerFont}) : _reader = null;
 
+  /// 在已证明全文兼容后，为旧整书接口沿用原记录的章节身份。
+  ConvertedFlowReadingSession.withChapterKeys(
+    ConvertedFlowBook book, {
+    required List<String> chapterKeys,
+    this.registerFont,
+  }) : _reader = null,
+       book = _withKeys(book, chapterKeys);
+
   ConvertedFlowReadingSession.chapters(
     FlowChapterConversionArtifact artifact, {
     required List<String> chapterKeys,
@@ -26,29 +34,44 @@ class ConvertedFlowReadingSession
     List<String> keys,
   ) {
     final index = artifact.result.index;
-    if (keys.length != index.document.chapters.length ||
+    return _withKeys(
+      ConvertedFlowBook(
+        document: index.document,
+        anchors: index.anchors,
+        footnotes: index.footnotes,
+        chapterKeyPrefixes: index.chapterKeyPrefixes,
+      ),
+      keys,
+    );
+  }
+
+  static ConvertedFlowBook _withKeys(
+    ConvertedFlowBook book,
+    List<String> keys,
+  ) {
+    if (keys.length != book.document.chapters.length ||
         keys.any((key) => key.isEmpty) ||
         keys.toSet().length != keys.length) {
       throw ArgumentError('Chapter identities must match the snapshot');
     }
     final renamed = {
-      for (final (i, chapter) in index.document.chapters.indexed)
+      for (final (i, chapter) in book.document.chapters.indexed)
         chapter.sourceKey: keys[i],
     };
     return ConvertedFlowBook(
       document: FlowDocument(
-        publicationId: index.document.publicationId,
-        tableOfContents: index.document.tableOfContents,
-        pageDirection: index.document.pageDirection,
+        publicationId: book.document.publicationId,
+        tableOfContents: book.document.tableOfContents,
+        pageDirection: book.document.pageDirection,
         chapters: [
-          for (final (i, chapter) in index.document.chapters.indexed)
+          for (final (i, chapter) in book.document.chapters.indexed)
             _withKey(chapter, keys[i]),
         ],
       ),
-      anchors: index.anchors,
-      footnotes: index.footnotes,
+      anchors: book.anchors,
+      footnotes: book.footnotes,
       chapterKeyPrefixes: Map.unmodifiable(
-        index.chapterKeyPrefixes.map(
+        book.chapterKeyPrefixes.map(
           (prefix, key) => MapEntry(prefix, renamed[key]!),
         ),
       ),

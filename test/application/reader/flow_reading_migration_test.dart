@@ -56,6 +56,192 @@ void main() {
     updatedAt: date.add(const Duration(days: 2)),
   );
 
+  test('chapter proof preserves nonzero index, aliases, annotations and anchor coordinates', () {
+    const before = FlowChapter(
+      index: 7,
+      title: '',
+      text: 'Chapter seven 中文😀',
+      sourceKey: 'old:7',
+    );
+    const after = FlowChapter(
+      index: 7,
+      title: '',
+      text: 'Chapter\nseven 中文😀',
+      sourceKey: 'new:7',
+    );
+    final source = FlowTextIndex(before);
+    final position = TextOffsetLocator(
+      chapterIndex: 7,
+      offset: 0,
+      chapterId: 'old:7',
+      textRange: source.range(0, 7),
+    );
+    final plan = FlowReadingMigrationPlan.chapter(
+      publicationId: 'book',
+      legacyChapter: before,
+      targetChapter: after,
+      chapterAliases: const {'old:7': 'new:7'},
+    );
+    expect(plan.documentsMatch, isTrue);
+    final mapped = plan.mapData(
+      progress: ReadingProgress(
+        publicationId: 'book',
+        locator: position,
+        updatedAt: date,
+      ),
+      annotations: [
+        ReadingAnnotation(
+          id: 'seven',
+          note: 'Kept',
+          updatedAt: date,
+          publicationId: 'book',
+          locator: position,
+          quote: 'Chapter',
+          color: AnnotationColor.pink,
+          createdAt: date,
+        ),
+      ],
+    );
+    expect(mapped.canApply, isTrue);
+    expect((mapped.progress!.locator as TextOffsetLocator).chapterIndex, 7);
+    expect(
+      (mapped.annotations.single.locator as TextOffsetLocator).chapterId,
+      'new:7',
+    );
+    expect(
+      plan.compareAnchors(
+        legacyAnchors: [
+          {'at': 3},
+        ],
+        targetAnchors: [
+          {'at': 3},
+        ],
+      ),
+      isEmpty,
+    );
+    expect(
+      plan
+          .compareAnchors(
+            legacyAnchors: [
+              {'at': 3},
+            ],
+            targetAnchors: [
+              {'at': 4},
+            ],
+          )
+          .single
+          .kind,
+      FlowMigrationIssueKind.changedAnchors,
+    );
+    expect(position.chapterId, 'old:7');
+  });
+
+  test('chapter proof rejects reindexing, changed full text, invalid ranges and foreign records', () {
+    const before = FlowChapter(
+      index: 3,
+      title: '',
+      text: 'Original body',
+      sourceKey: 'chapter:3',
+    );
+    final valid = FlowReadingMigrationPlan.chapter(
+      publicationId: 'book',
+      legacyChapter: before,
+      targetChapter: before,
+    );
+    for (final after in [
+      const FlowChapter(
+        index: 0,
+        title: '',
+        text: 'Original body',
+        sourceKey: 'chapter:3',
+      ),
+      const FlowChapter(
+        index: 3,
+        title: '',
+        text: 'Changed body',
+        sourceKey: 'chapter:3',
+      ),
+    ]) {
+      expect(
+        FlowReadingMigrationPlan.chapter(
+          publicationId: 'book',
+          legacyChapter: before,
+          targetChapter: after,
+        ).documentsMatch,
+        isFalse,
+      );
+    }
+    const negative = FlowChapter(
+      index: -1,
+      title: '',
+      text: 'Body',
+      sourceKey: 'negative',
+    );
+    expect(
+      FlowReadingMigrationPlan.chapter(
+        publicationId: 'book',
+        legacyChapter: negative,
+        targetChapter: negative,
+      ).documentsMatch,
+      isFalse,
+    );
+    expect(
+      valid
+          .mapLocator(const TextOffsetLocator(chapterIndex: 3, offset: 10))
+          .issue!
+          .kind,
+      FlowMigrationIssueKind.unsupportedLocator,
+    );
+    final range = FlowTextIndex(before).range(0, 8);
+    final position = TextOffsetLocator(
+      chapterIndex: 3,
+      offset: 0,
+      chapterId: 'chapter:3',
+      textRange: range,
+    );
+    expect(
+      valid
+          .mapData(
+            annotations: [
+              ReadingAnnotation(
+                id: 'wrong',
+                note: 'Kept',
+                updatedAt: date,
+                publicationId: 'book',
+                locator: position,
+                quote: 'Incorrect',
+                color: AnnotationColor.pink,
+                createdAt: date,
+              ),
+            ],
+          )
+          .issues
+          .single
+          .kind,
+      FlowMigrationIssueKind.quoteMismatch,
+    );
+    expect(
+      valid
+          .mapData(
+            progress: ReadingProgress(
+              publicationId: 'foreign',
+              locator: position,
+              updatedAt: date,
+            ),
+          )
+          .issues
+          .single
+          .kind,
+      FlowMigrationIssueKind.foreignPublication,
+    );
+    expect(
+      valid
+          .mapLocator(const TextOffsetLocator(chapterIndex: 2, offset: 0))
+          .issue,
+      isNotNull,
+    );
+  });
+
   test('stable ranges survive chapter reorder while all user metadata and originals stay intact', () {
     final before = annotation();
     final bookmark = ReadingBookmark(

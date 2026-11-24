@@ -11,6 +11,9 @@ import 'package:fbooks/domain/reading/flow_conversion_artifact.dart';
 import 'package:fbooks/domain/reading/flow_document.dart';
 import 'package:fbooks/domain/reading/flow_link.dart';
 import 'package:fbooks/domain/reading/reading_locator.dart';
+import 'package:fbooks/domain/reading/reading_progress.dart';
+import 'package:fbooks/domain/reading/reading_bookmark.dart';
+import 'package:fbooks/domain/reading/reading_annotation.dart';
 import 'package:logging/logging.dart';
 
 final _logger = Logger('reader.conversion');
@@ -107,144 +110,31 @@ class ConvertingFlowReadingSessionFactory
               artifact.book.document.chapters.length) {
         return fallback(FlowCompatibilityReason.changedDocument);
       }
-      Future<FlowChapter> loadSearch(int index) async {
-        checkCancelled();
-        return search.loadSearchChapter(index);
-      }
-
-      Future<Map<String, int>> loadAnchors(int index) async {
-        checkCancelled();
-        return anchors.loadUniqueAnchors(index);
-      }
-
-      final before = FlowDocument(
-        publicationId: publication.id,
-        pageDirection: old.document.pageDirection,
-        tableOfContents: old.document.tableOfContents,
-        chapters: [
-          for (var i = 0; i < old.document.chapters.length; i++)
-            await loadSearch(i),
-        ],
+      final proof = await _verifyChapters(
+        publication.id,
+        old,
+        search,
+        anchors,
+        artifact.book,
+        chapterArtifact == null
+            ? (i) async => artifact.book.document.chapters[i]
+            : chapterArtifact.reader.loadChapter,
+        checkCancelled,
       );
-      checkCancelled();
-      // 预检仍比较完整正文；仅保留文字证明，不把所有章节渲染树重新常驻内存。
-      final targetChapters = <FlowChapter>[];
-      if (chapterArtifact != null) {
-        for (var i = 0; i < artifact.book.document.chapters.length; i++) {
-          checkCancelled();
-          final chapter = await chapterArtifact.reader.loadChapter(i);
-          targetChapters.add(
-            FlowChapter(
-              index: chapter.index,
-              title: chapter.title,
-              text: chapter.text,
-              sourceKey: chapter.sourceKey,
-            ),
-          );
-        }
-      }
-      final proofBook = chapterArtifact == null
-          ? artifact.book
-          : ConvertedFlowBook(
-              document: FlowDocument(
-                publicationId: artifact.book.document.publicationId,
-                tableOfContents: artifact.book.document.tableOfContents,
-                pageDirection: artifact.book.document.pageDirection,
-                chapters: targetChapters,
-              ),
-              anchors: artifact.book.anchors,
-              footnotes: artifact.book.footnotes,
-              chapterKeyPrefixes: artifact.book.chapterKeyPrefixes,
-            );
-      final plan = FlowReadingMigrationPlan(
-        legacy: before,
-        target: proofBook.document,
-        chapterAliases: epubFlowChapterAliases(before, artifact.book),
-      );
-      // 保留无范围章首、目录及配音的数字索引契约；首期不切换章节重排的书。
-      if (!plan.documentsMatch ||
-          before.chapters.any(
-            (chapter) =>
-                plan
-                    .mapLocator(_chapterStart(chapter))
-                    .replacement
-                    ?.chapterIndex !=
-                chapter.index,
-          )) {
-        return fallback(FlowCompatibilityReason.changedDocument);
-      }
-      final identityView = plan.legacyIdentityView(proofBook);
+      if (proof.reason != null) return fallback(proof.reason!);
       final converted = selected = chapterArtifact == null
-          ? ConvertedFlowReadingSession(
-              identityView,
+          ? ConvertedFlowReadingSession.withChapterKeys(
+              artifact.book,
+              chapterKeys: proof.keys,
               registerFont: registerFont,
             )
           : ConvertedFlowReadingSession.chapters(
               chapterArtifact,
-              chapterKeys: identityView.document.chapters
-                  .map((chapter) => chapter.sourceKey!)
-                  .toList(),
+              chapterKeys: proof.keys,
               registerFont: registerFont,
             );
-      final anchorIssues = plan.compareAnchors(
-        legacyAnchors: [
-          for (var i = 0; i < before.chapters.length; i++) await loadAnchors(i),
-        ],
-        targetAnchors: [
-          for (var i = 0; i < before.chapters.length; i++)
-            await converted.loadUniqueAnchors(i),
-        ],
-      );
       checkCancelled();
-      if (anchorIssues.isNotEmpty) {
-        return fallback(FlowCompatibilityReason.changedAnchors);
-      }
-      // 校验旧身份视图，记录保留原样；不把新缓存身份写进用户数据库。
-      final identity = FlowReadingMigrationPlan(
-        legacy: before,
-        target: identityView.document,
-      );
-      FlowReadingCompatibilityRecords records;
-      try {
-        records = await loadRecords(publication.id);
-      } on Exception {
-        return fallback(FlowCompatibilityReason.recordsUnavailable);
-      }
-      checkCancelled();
-      if (!identity
-              .mapData(
-                progress: records.progress,
-                bookmarks: records.bookmarks,
-                annotations: records.annotations,
-              )
-              .canApply ||
-          records.speechLocators.any(
-            (locator) => identity.mapLocator(locator).issue != null,
-          )) {
-        return fallback(FlowCompatibilityReason.unsupportedRecords);
-      }
-      final media = old is FlowMediaOverlayReadingSession
-          ? old as FlowMediaOverlayReadingSession
-          : null;
-      if (media?.hasMediaOverlay == true) {
-        final overlay = await media!.loadMediaOverlay();
-        if (overlay == null ||
-            !await media.isMediaOverlayCurrent() ||
-            overlay.cues.any((cue) {
-              final result = identity.mapLocator(cue.locator);
-              if (result.issue != null) return true;
-              final position = result.replacement!;
-              final index = FlowTextIndex(
-                identityView.document.chapters[position.chapterIndex],
-              );
-              return FlowTextIndex.normalize(
-                    index.textFor(position.textRange!) ?? '',
-                  ) !=
-                  FlowTextIndex.normalize(cue.text);
-            })) {
-          return fallback(FlowCompatibilityReason.mediaOverlayMismatch);
-        }
-        checkCancelled();
+      if (proof.retainLegacy) {
         transferred = true;
         return _SelectedFlowSession(converted, mediaDelegate: old);
       }
@@ -279,6 +169,238 @@ class ConvertingFlowReadingSessionFactory
       }
     }
   }
+
+  Future<
+    ({List<String> keys, bool retainLegacy, FlowCompatibilityReason? reason})
+  >
+  _verifyChapters(
+    String publicationId,
+    FlowReadingSession old,
+    FlowSearchReadingSession search,
+    FlowAnchorReadingSession anchors,
+    ConvertedFlowBook book,
+    Future<FlowChapter> Function(int) readAfter,
+    void Function() check,
+  ) async {
+    ({List<String> keys, bool retainLegacy, FlowCompatibilityReason? reason})
+    fail(FlowCompatibilityReason reason) =>
+        (keys: const [], retainLegacy: false, reason: reason);
+    final headers = FlowDocument(
+      publicationId: publicationId,
+      chapters: [
+        for (final chapter in old.document.chapters)
+          FlowChapter(
+            index: chapter.index,
+            title: chapter.title,
+            text: '',
+            sourceKey: chapter.sourceKey,
+          ),
+      ],
+    );
+    final targetHeaders = FlowDocument(
+      publicationId: book.document.publicationId,
+      chapters: [
+        for (final chapter in book.document.chapters)
+          FlowChapter(
+            index: chapter.index,
+            title: chapter.title,
+            text: '',
+            sourceKey: chapter.sourceKey,
+          ),
+      ],
+    );
+    final aliases = epubFlowChapterAliases(headers, book);
+    // 空章头只验证完整身份与顺序；不作为正文或存量记录的证明。
+    final shape = FlowReadingMigrationPlan(
+      legacy: headers,
+      target: targetHeaders,
+      chapterAliases: aliases,
+    );
+    if (!shape.documentsMatch ||
+        headers.chapters.any(
+          (chapter) =>
+              shape
+                  .mapLocator(_chapterStart(chapter))
+                  .replacement
+                  ?.chapterIndex !=
+              chapter.index,
+        )) {
+      return fail(FlowCompatibilityReason.changedDocument);
+    }
+    Future<FlowChapter> readBefore(int i) async {
+      check();
+      final chapter = await search.loadSearchChapter(i);
+      if (chapter.index != i ||
+          chapter.sourceKey != headers.chapters[i].sourceKey) {
+        throw const FormatException(
+          'Legacy chapter identity changed during preflight',
+        );
+      }
+      return chapter;
+    }
+
+    // 当前一对正文用完即释放；不得积累 before/target 文字文档或用摘要代替全文比较。
+    for (var i = 0; i < headers.chapters.length; i++) {
+      final before = await readBefore(i);
+      check();
+      final after = await readAfter(i);
+      if (after.index != i ||
+          after.sourceKey != targetHeaders.chapters[i].sourceKey ||
+          !FlowReadingMigrationPlan.chapter(
+            publicationId: publicationId,
+            legacyChapter: before,
+            targetChapter: after,
+            chapterAliases: aliases,
+          ).documentsMatch) {
+        return fail(FlowCompatibilityReason.changedDocument);
+      }
+    }
+    final anchorIssues = shape.compareAnchors(
+      legacyAnchors: [
+        for (var i = 0; i < headers.chapters.length; i++)
+          await anchors.loadUniqueAnchors(i),
+      ],
+      targetAnchors: [
+        for (final chapter in book.anchors)
+          {
+            for (final entry in chapter.entries)
+              if (entry.value.length == 1) entry.key: entry.value.single,
+          },
+      ],
+    );
+    check();
+    if (anchorIssues.isNotEmpty) {
+      return fail(FlowCompatibilityReason.changedAnchors);
+    }
+    FlowReadingCompatibilityRecords records;
+    try {
+      records = await loadRecords(publicationId);
+    } on Exception {
+      return fail(FlowCompatibilityReason.recordsUnavailable);
+    }
+    check();
+    final positions = {
+      for (final chapter in headers.chapters) chapter.sourceKey!: chapter.index,
+    };
+    int? chapterFor(ReadingLocator locator) {
+      if (locator is! TextOffsetLocator) return null;
+      final key = locator.textRange?.chapterKey ?? locator.chapterId;
+      if (key != null) return positions[key];
+      final i = locator.chapterIndex;
+      return i >= 0 && i < headers.chapters.length ? i : null;
+    }
+
+    final groups = <int, _ChapterProofRecords>{};
+    _ChapterProofRecords? group(ReadingLocator locator) {
+      final i = chapterFor(locator);
+      return i == null ? null : groups.putIfAbsent(i, _ChapterProofRecords.new);
+    }
+
+    if (records.progress case final progress?) {
+      final target = group(progress.locator);
+      if (target == null) {
+        return fail(FlowCompatibilityReason.unsupportedRecords);
+      }
+      target.progress = progress;
+    }
+    for (final bookmark in records.bookmarks) {
+      final target = group(bookmark.locator);
+      if (target == null) {
+        return fail(FlowCompatibilityReason.unsupportedRecords);
+      }
+      target.bookmarks.add(bookmark);
+    }
+    for (final annotation in records.annotations) {
+      final target = group(annotation.locator);
+      if (target == null) {
+        return fail(FlowCompatibilityReason.unsupportedRecords);
+      }
+      target.annotations.add(annotation);
+    }
+    for (final locator in records.speechLocators) {
+      final target = group(locator);
+      if (target == null) {
+        return fail(FlowCompatibilityReason.unsupportedRecords);
+      }
+      target.speech.add(locator);
+    }
+    // 全文与锚点已证明不变；只为实际记录所在章重读旧正文，按同一旧身份规则检查。
+    for (final entry in groups.entries) {
+      final before = await readBefore(entry.key);
+      final identity = FlowReadingMigrationPlan.chapter(
+        publicationId: publicationId,
+        legacyChapter: before,
+        targetChapter: before,
+      );
+      final data = entry.value;
+      if (!identity
+              .mapData(
+                progress: data.progress,
+                bookmarks: data.bookmarks,
+                annotations: data.annotations,
+              )
+              .canApply ||
+          data.speech.any(
+            (locator) => identity.mapLocator(locator).issue != null,
+          )) {
+        return fail(FlowCompatibilityReason.unsupportedRecords);
+      }
+    }
+    final media = old is FlowMediaOverlayReadingSession
+        ? old as FlowMediaOverlayReadingSession
+        : null;
+    if (media?.hasMediaOverlay == true) {
+      final overlay = await media!.loadMediaOverlay();
+      if (overlay == null || !await media.isMediaOverlayCurrent()) {
+        return fail(FlowCompatibilityReason.mediaOverlayMismatch);
+      }
+      final cues = <int, List<MediaOverlayCue>>{};
+      for (final cue in overlay.cues) {
+        final i = chapterFor(cue.locator);
+        if (i == null) {
+          return fail(FlowCompatibilityReason.mediaOverlayMismatch);
+        }
+        (cues[i] ??= []).add(cue);
+      }
+      for (final entry in cues.entries) {
+        final before = await readBefore(entry.key);
+        final identity = FlowReadingMigrationPlan.chapter(
+          publicationId: publicationId,
+          legacyChapter: before,
+          targetChapter: before,
+        );
+        final text = FlowTextIndex(before);
+        for (final cue in entry.value) {
+          final mapped = identity.mapLocator(cue.locator);
+          if (mapped.issue != null ||
+              FlowTextIndex.normalize(
+                    text.textFor(mapped.replacement!.textRange!) ?? '',
+                  ) !=
+                  FlowTextIndex.normalize(cue.text)) {
+            return fail(FlowCompatibilityReason.mediaOverlayMismatch);
+          }
+        }
+      }
+      if (!await media.isMediaOverlayCurrent()) {
+        return fail(FlowCompatibilityReason.mediaOverlayMismatch);
+      }
+    }
+    check();
+    return (
+      keys: List<String>.unmodifiable(
+        headers.chapters.map((chapter) => chapter.sourceKey!),
+      ),
+      retainLegacy: media?.hasMediaOverlay == true,
+      reason: null,
+    );
+  }
+}
+
+class _ChapterProofRecords {
+  ReadingProgress? progress;
+  final bookmarks = <ReadingBookmark>[];
+  final annotations = <ReadingAnnotation>[];
+  final speech = <ReadingLocator>[];
 }
 
 // 兼容性检查不依据布局坐标恢复位置，章首只用于核对一对一索引。

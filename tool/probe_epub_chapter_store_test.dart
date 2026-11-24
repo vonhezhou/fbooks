@@ -200,7 +200,7 @@ void main() {
         'oldLocatorAndFreshSessionRecovery': true,
         'lifetimeLeaseProtectionAndRelease': true,
         'sourceUnchanged': true,
-        'limits': 'Host filesystem and fresh sessions, not fresh OS processes or mobile performance. Font registration is stubbed; source ZIP and full compatibility text are still retained during preparation.',
+        'limits': 'Host filesystem and fresh sessions, not fresh OS processes or mobile performance. Font registration is stubbed; source ZIP/HTML still retained. Complete compatibility text is compared in chapter pairs; no total peak-memory claim.',
       };
       await File('${root.path}/report.json')
           .writeAsString(const JsonEncoder.withIndent('  ').convert(report));

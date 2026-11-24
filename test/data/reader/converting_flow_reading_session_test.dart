@@ -30,12 +30,13 @@ import '../../support/minimal_font_fixture.dart';
 import '../../support/media_overlay_fixture.dart';
 
 class _ObserveLegacy implements FlowReadingSessionFactory {
+  FlowReadingSession Function(FlowReadingSession)? decorate;
   final opened = <FlowReadingSession>[];
   @override
   Future<FlowReadingSession> open(Publication publication) async {
     final session = await LocalFlowReadingSessionFactory().open(publication);
     opened.add(session);
-    return session;
+    return decorate?.call(session) ?? session;
   }
 }
 
@@ -107,6 +108,185 @@ void main() {
     converter: () async => conversion ?? converter,
     loadRecords: loadRecords ?? (_) async => records,
     registerFont: registerFont,
+  );
+
+  test('streamed proof checks the final chapter before records and releases a rejected reader', () async {
+    late _ObservedChapterReader reader;
+    final order = <String>[];
+    legacy.decorate = (session) =>
+        _OrderedSearchSession(session, (i) => order.add('old$i'));
+    var recordsLoaded = false;
+    final backend = _ChapterConverter((cancelled) async {
+      final artifact = await converter.convertChapters(
+        publication,
+        isCancelled: cancelled,
+      );
+      reader = _ObservedChapterReader(artifact.reader, (chapter) {
+        order.add('new${chapter.index}');
+        return chapter.index == 1
+            ? FlowChapter(
+                index: 1,
+                title: chapter.title,
+                text: 'Late changed text',
+                sourceKey: chapter.sourceKey,
+                blocks: const [
+                  FlowBlock.text([FlowInline(text: 'Late changed text')]),
+                ],
+              )
+            : chapter;
+      });
+      return FlowChapterConversionArtifact(
+        key: artifact.key,
+        result: artifact.result,
+        reader: reader,
+      );
+    });
+    final selected = await factory(
+      conversion: backend,
+      loadRecords: (_) async {
+        recordsLoaded = true;
+        return const FlowReadingCompatibilityRecords();
+      },
+    ).open(publication);
+    try {
+      expect(
+        (selected as FlowCompatibilityReadingSession).compatibilityReason,
+        FlowCompatibilityReason.changedDocument,
+      );
+      expect(reader.seen, [0, 1]);
+      expect(order, ['old0', 'new0', 'old1', 'new1']);
+      expect(reader.closed, isTrue);
+      expect(recordsLoaded, isFalse);
+      expect((await selected.loadChapter(0)).hasTransitionalHtml, isTrue);
+    } finally {
+      await selected.close();
+    }
+  });
+
+  test('streamed record validation uses explicit identity on nonzero chapters and validates every group', () async {
+    final old = await legacy.open(publication);
+    final first = await (old as FlowSearchReadingSession).loadSearchChapter(0);
+    final second = await (old as FlowSearchReadingSession).loadSearchChapter(1);
+    await old.close();
+    final secondIndex = FlowTextIndex(second);
+    // 明确身份优先于陈旧数字索引，与既有完整迁移规则保持一致。
+    final position = TextOffsetLocator(
+      chapterIndex: 0,
+      chapterId: second.sourceKey,
+      offset: 0,
+      textRange: secondIndex.range(0, 6),
+    );
+    final firstPosition = TextOffsetLocator(
+      chapterIndex: 0,
+      chapterId: first.sourceKey,
+      offset: 0,
+      textRange: FlowTextIndex(first).range(0, 5),
+    );
+    final time = DateTime.utc(2026, 11, 24);
+    ReadingAnnotation annotation(String quote) => ReadingAnnotation(
+      id: 'first-note',
+      note: 'Kept',
+      updatedAt: time,
+      publicationId: publication.id,
+      locator: firstPosition,
+      quote: quote,
+      color: AnnotationColor.green,
+      createdAt: time,
+    );
+    records = FlowReadingCompatibilityRecords(
+      progress: ReadingProgress(
+        publicationId: publication.id,
+        locator: position,
+        updatedAt: time,
+      ),
+      bookmarks: [
+        ReadingBookmark(
+          id: 'second-bookmark',
+          publicationId: publication.id,
+          name: 'Second',
+          locator: position,
+          createdAt: time,
+        ),
+      ],
+      annotations: [annotation('First')],
+      speechLocators: [position],
+    );
+    final good = await factory().open(publication);
+    try {
+      expect(
+        (good as FlowCompatibilityReadingSession).compatibilityReason,
+        isNull,
+      );
+      expect(
+        FlowTextIndex(await good.loadChapter(1)).validate(position.textRange!),
+        TextRangeStatus.resolved,
+      );
+      expect(identical(records.progress!.locator, position), isTrue);
+      expect((records.progress!.locator as TextOffsetLocator).chapterIndex, 0);
+    } finally {
+      await good.close();
+    }
+    for (final invalid in [
+      FlowReadingCompatibilityRecords(
+        progress: records.progress,
+        annotations: [annotation('Wrong quote')],
+      ),
+      FlowReadingCompatibilityRecords(
+        progress: records.progress,
+        speechLocators: [
+          TextOffsetLocator(
+            chapterIndex: 1,
+            chapterId: second.sourceKey,
+            offset: 30,
+          ),
+        ],
+      ),
+    ]) {
+      records = invalid;
+      final rejected = await factory().open(publication);
+      try {
+        expect(
+          (rejected as FlowCompatibilityReadingSession).compatibilityReason,
+          FlowCompatibilityReason.unsupportedRecords,
+        );
+        expect(
+          await FlowConversionCacheGuard(Directory('${directory.path}/cache'))
+              .maintain(() async {}),
+          isTrue,
+        );
+      } finally {
+        await rejected.close();
+      }
+    }
+  });
+
+  test(
+    'streamed media proof rejects a source edit after chapter preparation',
+    () async {
+      await source.writeAsBytes(mediaOverlayFixture());
+      final backend = _ChapterConverter((cancelled) async {
+        final artifact = await converter.convertChapters(
+          publication,
+          isCancelled: cancelled,
+        );
+        await source.writeAsBytes(epubConversionFixture());
+        return artifact;
+      });
+      final rejected = await factory(conversion: backend).open(publication);
+      try {
+        expect(
+          (rejected as FlowCompatibilityReadingSession).compatibilityReason,
+          FlowCompatibilityReason.mediaOverlayMismatch,
+        );
+        expect(
+          await FlowConversionCacheGuard(Directory('${directory.path}/cache'))
+              .maintain(() async {}),
+          isTrue,
+        );
+      } finally {
+        await rejected.close();
+      }
+    },
   );
 
   test('formal chapter session holds its lease until close and cancellation after preflight releases it', () async {
@@ -485,4 +665,64 @@ void main() {
     expect(session, same(legacy.opened.single));
     expect((await session.loadChapter(0)).text, 'Plain text');
   });
+}
+
+class _ChapterConverter
+    implements FlowPublicationConverter, FlowChapterPublicationConverter {
+  _ChapterConverter(this.action);
+  final Future<FlowChapterConversionArtifact> Function(bool Function()?) action;
+  @override
+  Future<FlowChapterConversionArtifact> convertChapters(
+    Publication publication, {
+    bool Function()? isCancelled,
+  }) => action(isCancelled);
+  @override
+  Future<FlowConversionArtifact> convert(
+    Publication publication, {
+    bool Function()? isCancelled,
+  }) => throw UnimplementedError('Chapter interface required');
+}
+
+class _ObservedChapterReader implements FlowChapterReader {
+  _ObservedChapterReader(this.delegate, this.transform);
+  final FlowChapterReader delegate;
+  final FlowChapter Function(FlowChapter) transform;
+  final seen = <int>[];
+  var closed = false;
+  @override
+  Future<FlowChapter> loadChapter(int index) async {
+    seen.add(index);
+    return transform(await delegate.loadChapter(index));
+  }
+
+  @override
+  Future<void> close() {
+    closed = true;
+    return delegate.close();
+  }
+}
+
+class _OrderedSearchSession
+    implements
+        FlowReadingSession,
+        FlowSearchReadingSession,
+        FlowAnchorReadingSession {
+  _OrderedSearchSession(this.delegate, this.onSearch);
+  final FlowReadingSession delegate;
+  final void Function(int) onSearch;
+  @override
+  FlowDocument get document => delegate.document;
+  @override
+  Future<FlowChapter> loadChapter(int index) => delegate.loadChapter(index);
+  @override
+  Future<FlowChapter> loadSearchChapter(int index) {
+    onSearch(index);
+    return (delegate as FlowSearchReadingSession).loadSearchChapter(index);
+  }
+
+  @override
+  Future<Map<String, int>> loadUniqueAnchors(int index) =>
+      (delegate as FlowAnchorReadingSession).loadUniqueAnchors(index);
+  @override
+  Future<void> close() => delegate.close();
 }
