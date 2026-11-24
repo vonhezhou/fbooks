@@ -1,0 +1,73 @@
+{
+  "date": "2026-11-24",
+  "scope": "semantic RTL mobile-control endpoint Widget regression",
+  "semanticHandleVariantsPassed": [
+    "android",
+    "ios"
+  ],
+  "sourceSha256": {
+    "test/features/reader/presentation/rtl_selection_test.dart": "821316f49683c4982e72d5caffb764090ebea89a15cc6966df10428cbd94726b"
+  },
+  "viewportLogicalPixels": [
+    390,
+    844
+  ],
+  "gestures": [
+    "long press on actual Arabic glyph boxes",
+    "drag end handle using actual handleType",
+    "drag start handle while preserving end",
+    "open Android overflow or iOS next toolbar page",
+    "tap Highlight"
+  ],
+  "assertions": [
+    "initial selected word is exact",
+    "end drag keeps start offset unchanged",
+    "start drag keeps end offset unchanged",
+    "global v1 range resolves",
+    "saved source quote equals indexed original text",
+    "normalized quote equals actual selected content"
+  ],
+  "verification": {
+    "defaultFontModuleTestsPassed": 5,
+    "realFontRelatedModuleTestsPassed": 16,
+    "realFont": "Arial, system font with Arabic glyphs",
+    "staticAnalysis": "No issues found",
+    "fullTestsPassed": 4315,
+    "diffCheck": "passed"
+  },
+  "notVerified": [
+    "native simulator or hardware input",
+    "cross-page endpoints",
+    "new OS process persistence",
+    "all bidirectional combinations"
+  ],
+  "unresolved": [
+    {
+      "id": "legacy-html-rtl-selection-establishment",
+      "classification": "new observation in existing implementation; no production changes in this batch",
+      "sample": "raw HTML Arabic p dir=rtl followed by English p dir=ltr",
+      "variants": [
+        "android",
+        "ios"
+      ],
+      "observation": "custom selection container has no selected content after long press",
+      "diagnostics": [
+        "default font and Arial reproduce",
+        "actual RenderParagraph hit confirmed",
+        "short non-wrapping sample reproduces",
+        "double-tap and mouse-drag diagnostic also failed to establish range"
+      ],
+      "rootCause": "unconfirmed",
+      "acceptance": "not passed",
+      "impact": "legacy HTML RTL input path; semantic handle success does not cover this failure",
+      "failedDiagnosticLogSha256": {
+        "fbooks-rtl-handles-targeted.log": "276f0123dce1f5726bf678ecb4af1996a6f7589f81b6c925fd77b34224fff136",
+        "fbooks-rtl-handles-font.log": "f994fa060e7a6fc6d72078cd7c8755d09cbfb9d56682f8043c696d870a768136",
+        "fbooks-rtl-handles-hit.log": "b3eb4488896de1fe176ad1deb35c2bc4b1efc536d4bcb7428af5002673e39135",
+        "fbooks-rtl-handles-doubletap.log": "664cee623bc979d2d87467518b6b59f3a81ee6a83eaa239ddf9c0cf11cbe1c80"
+      }
+    }
+  ],
+  "performanceDecision": "deferred by user until functional work is complete; <=1 second proposal is not an accepted release threshold",
+  "productChanges": false
+}
