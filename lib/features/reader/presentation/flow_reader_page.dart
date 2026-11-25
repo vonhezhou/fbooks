@@ -1,3 +1,4 @@
+import 'package:fbooks/features/audio/presentation/playback_chrome.dart';
 import 'package:fbooks/domain/audio/audio_playback.dart';
 import 'package:fbooks/domain/audio/media_overlay.dart';
 import 'package:fbooks/features/audio/presentation/media_overlay_player.dart';
@@ -613,6 +614,8 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager>
       canNavigate: _loadedChapters.containsKey(_currentChapter),
       publicationId: widget.publicationId,
       controlsVisible: _controlsVisible || chapterCount == 0,
+      playbackCompactAvailable: widget.preferences.horizontalPadding >= 116,
+      playbackBackground: _backgroundColor(widget.preferences.appearance),
       layoutIdentity: _layoutKey,
       rightToLeft: widget.preferences.rightToLeft,
       onPrevious: () {
@@ -1745,7 +1748,10 @@ class _FlowChapterRendererState extends State<FlowChapterRenderer> {
                 },
           renderer: widget.renderer,
           textIndex: _textIndex,
-          onSelectionChanged: widget.onSelectionChanged,
+          onSelectionChanged: (selected) {
+            widget.onSelectionChanged?.call(selected);
+            PlaybackSelectionNotification(selected).dispatch(context);
+          },
           onSelectAll: widget.onSelectAll,
           preserveSelectionWhitespace:
               widget.chapter.blocks.isNotEmpty ||

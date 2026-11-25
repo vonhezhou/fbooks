@@ -2185,4 +2185,10 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get mansouNoSources => '没有符合条件的内部源';
+
+  @override
+  String get collapsePlayback => '收起播放器';
+
+  @override
+  String get expandPlayback => '展开播放器';
 }

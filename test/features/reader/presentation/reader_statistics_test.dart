@@ -73,6 +73,10 @@ void main() {
                         : const ReaderStatistics(
                             publicationId: 'book',
                             child: Scaffold(
+                              appBar: PreferredSize(
+                                preferredSize: Size.fromHeight(56),
+                                child: ReaderTimerButton(),
+                              ),
                               body: Center(child: Text('Content')),
                             ),
                           ),
@@ -97,21 +101,49 @@ void main() {
     await tester.pump();
   }
 
+  testWidgets('timer controls and details preserve the reading viewport', (
+    tester,
+  ) async {
+    await pump(tester);
+    final content = find.byType(Scaffold).last;
+    final before = tester.getRect(content);
+    expect(find.byKey(const Key('reading-timer-bar')), findsNothing);
+    await advance(tester, 5);
+    expect(tester.getRect(content), before);
+    await tester.tap(find.byKey(const Key('reading-timer-status')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('reading-timer-toggle')));
+    await tester.pump();
+    await tester.tap(find.byTooltip('Close'));
+    await tester.pumpAndSettle();
+    expect(tester.getRect(content), before);
+    expect(state(tester).timer!.manualPaused, isTrue);
+  });
+
   testWidgets('visible timer, idle recovery and explicit manual resume', (
     tester,
   ) async {
     await pump(tester);
     await advance(tester, 5);
-    expect(find.text('Timing 00:05'), findsOneWidget);
+    expect(find.byTooltip('Timing 00:05'), findsOneWidget);
+    await tester.tap(find.byKey(const Key('reading-timer-status')));
+    await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('reading-timer-toggle')));
     await tester.pump();
     expect(state(tester).timer!.status, ReadingTimerStatus.manualPause);
+    await tester.tap(find.byTooltip('Close'));
+    await tester.pumpAndSettle();
     await advance(tester, 400);
     coordinator.activity('book');
     await tester.pump(const Duration(seconds: 1));
     expect(state(tester).record!.durationMs, 5000);
+    await tester.tap(find.byKey(const Key('reading-timer-status')));
+    await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('reading-timer-toggle')));
     await tester.pump();
+    await tester.tap(find.byTooltip('Close'));
+    await tester.pumpAndSettle();
+    coordinator.activity('book');
     await advance(tester, 5);
     expect(state(tester).record!.durationMs, 10000);
     await advance(tester, 400);
@@ -164,7 +196,7 @@ void main() {
       state(tester).pause();
       await tester.pumpAndSettle();
       await tester.pump(const Duration(seconds: 1));
-      expect(find.textContaining('Statistics pending'), findsOneWidget);
+      expect(find.byTooltip('Statistics pending 00:08'), findsOneWidget);
       final container = ProviderScope.containerOf(
         tester.element(find.byType(ReaderStatistics)),
       );
@@ -231,7 +263,7 @@ void main() {
       preferences.failLoad = true;
       await pump(tester);
       expect(find.text('Content'), findsOneWidget);
-      expect(find.textContaining('Statistics unavailable'), findsOneWidget);
+      expect(find.byTooltip('Statistics unavailable 00:00'), findsOneWidget);
       preferences.failLoad = false;
       await tester.tap(find.byKey(const Key('reading-timer-status')));
       await tester.pumpAndSettle();

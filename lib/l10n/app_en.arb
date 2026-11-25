@@ -980,5 +980,7 @@
   "mansouQualityDegraded": "Degraded quality",
   "mansouQualityIsolated": "Quality cooldown",
   "mansouSearchSelectionUnavailable": "Some selected server sources are no longer available. Review your search scope.",
-  "mansouNoSources": "No matching sources"
+  "mansouNoSources": "No matching sources",
+  "collapsePlayback": "Collapse player",
+  "expandPlayback": "Expand player"
 }

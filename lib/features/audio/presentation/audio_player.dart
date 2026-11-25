@@ -1,3 +1,5 @@
+import 'package:fbooks/features/audio/presentation/playback_chrome.dart';
+
 import 'dart:async';
 
 import 'package:fbooks/app/providers.dart';
@@ -14,6 +16,8 @@ Future<void> showAudioPlayer(
 }) => showModalBottomSheet<void>(
   context: context,
   isScrollControlled: true,
+  showDragHandle: true,
+  clipBehavior: Clip.antiAlias,
   useSafeArea: true,
   constraints: const BoxConstraints(maxWidth: 640),
   builder: (_) => AudioPlayerPanel(publicationId: publicationId, title: title),
@@ -41,44 +45,20 @@ class AudioMiniPlayer extends ConsumerWidget {
   final VoidCallback onOpen;
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final controller = ref.read(audioControllerProvider);
     final l10n = AppLocalizations.of(context);
-    return Material(
-      color: Theme.of(context).colorScheme.surfaceContainer,
-      child: SafeArea(
-        top: false,
-        child: SizedBox(
-          height: 52,
-          child: Row(
-            children: [
-              IconButton(
-                tooltip: value.running ? l10n.audioPause : l10n.audioPlay,
-                onPressed: () =>
-                    value.running ? controller.pause() : controller.play(),
-                icon: Icon(value.running ? Icons.pause : Icons.play_arrow),
-              ),
-              Expanded(
-                child: InkWell(
-                  onTap: onOpen,
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 8),
-                    child: Text(
-                      '${audioStatus(l10n, value.status)} · ${value.bookTitle} · ${audioTime(value.position)}',
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                  ),
-                ),
-              ),
-              IconButton(
-                tooltip: l10n.audioStop,
-                onPressed: controller.stop,
-                icon: const Icon(Icons.close),
-              ),
-            ],
-          ),
-        ),
-      ),
+    return PlaybackControls(
+      title: value.bookTitle,
+      subtitle:
+          '${audioStatus(l10n, value.status)} · ${audioTime(value.position)}',
+      running: value.running,
+      playLabel: l10n.audioPlay,
+      pauseLabel: l10n.audioPause,
+      stopLabel: l10n.audioStop,
+      onToggle: () => value.running
+          ? ref.read(audioControllerProvider).pause()
+          : ref.read(audioControllerProvider).play(),
+      onStop: () => ref.read(audioControllerProvider).stop(),
+      onOpen: onOpen,
     );
   }
 }

@@ -1,3 +1,4 @@
+import 'package:fbooks/features/audio/presentation/playback_chrome.dart';
 import 'package:fbooks/domain/reading/reader_hardware_keys.dart';
 import 'package:logging/logging.dart';
 
@@ -93,6 +94,9 @@ class ReaderAssistance extends ConsumerStatefulWidget {
     this.layoutIdentity,
     this.onResetZoom,
     this.controlsVisible = false,
+    this.selectionActive = false,
+    this.playbackCompactAvailable = false,
+    this.playbackBackground,
     this.canNavigate = true,
     this.publicationId,
   });
@@ -104,6 +108,9 @@ class ReaderAssistance extends ConsumerStatefulWidget {
   final Object? layoutIdentity;
   final VoidCallback? onResetZoom;
   final bool controlsVisible;
+  final bool selectionActive;
+  final bool playbackCompactAvailable;
+  final Color? playbackBackground;
   final bool canNavigate;
   final String? publicationId;
 
@@ -628,12 +635,20 @@ class ReaderAssistanceState extends ConsumerState<ReaderAssistance>
         ),
       ),
     );
+    final playbackRegion = ReaderPlaybackRegion(
+      controlsVisible: widget.controlsVisible,
+      active: ReaderPaneScope.isActive(context),
+      selectionActive: widget.selectionActive,
+      compactAvailable: widget.playbackCompactAvailable,
+      background: widget.playbackBackground,
+      child: child,
+    );
     return widget.publicationId == null
-        ? child
+        ? playbackRegion
         : ReaderStatistics(
             key: ValueKey('statistics-${widget.publicationId}'),
             publicationId: widget.publicationId!,
-            child: child,
+            child: playbackRegion,
           );
   }
 }

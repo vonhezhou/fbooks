@@ -821,13 +821,7 @@ void main() {
         );
         expect(
           tester.getRect(stage),
-          Offset.zero &
-              Size(
-                size.width,
-                tester
-                    .getTopLeft(find.byKey(const Key('reading-timer-bar')))
-                    .dy,
-              ),
+          Offset.zero & Size(size.width, size.height),
         );
         expect(
           tester.getTopLeft(find.byKey(const Key('comic-reader-toolbar'))),

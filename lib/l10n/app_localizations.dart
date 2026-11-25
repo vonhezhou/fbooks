@@ -4186,6 +4186,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No matching sources'**
   String get mansouNoSources;
+
+  /// No description provided for @collapsePlayback.
+  ///
+  /// In en, this message translates to:
+  /// **'Collapse player'**
+  String get collapsePlayback;
+
+  /// No description provided for @expandPlayback.
+  ///
+  /// In en, this message translates to:
+  /// **'Expand player'**
+  String get expandPlayback;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

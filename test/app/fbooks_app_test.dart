@@ -231,7 +231,7 @@ void main() {
     await tester.pump(const Duration(seconds: 1));
     expect(tester.takeException(), isNull);
     await mouse.removePointer();
-    await tester.tap(find.text('Paused · one'));
+    await tester.tap(find.byTooltip('Expand player'));
     await tester.pumpAndSettle();
     expect(find.byType(SpeechPlayer), findsOneWidget);
     expect(tester.takeException(), isNull);

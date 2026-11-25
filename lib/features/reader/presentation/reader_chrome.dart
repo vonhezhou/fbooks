@@ -1,3 +1,4 @@
+import 'package:fbooks/features/reader/presentation/reader_statistics.dart';
 import 'package:fbooks/features/audio/presentation/audio_player.dart';
 
 import 'dart:async';
@@ -252,6 +253,10 @@ class ReaderToolbar extends ConsumerWidget implements PreferredSizeWidget {
                             progress!,
                             const SizedBox(width: 8),
                           ],
+                          ReaderTimerButton(
+                            foregroundColor: foreground,
+                            compact: MediaQuery.sizeOf(context).width < 1000,
+                          ),
                           ...actions,
                           if (isDesktopTargetPlatform &&
                               !usesMacOSWindowControls &&

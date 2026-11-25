@@ -1,3 +1,4 @@
+import 'package:fbooks/features/audio/presentation/playback_chrome.dart';
 import 'package:fbooks/app/providers.dart';
 import 'package:fbooks/domain/audio/audio_playback.dart';
 import 'package:fbooks/domain/audio/media_overlay.dart';
@@ -14,6 +15,8 @@ Future<void> showMediaOverlayPlayer(
   context: context,
   useSafeArea: true,
   isScrollControlled: true,
+  showDragHandle: true,
+  clipBehavior: Clip.antiAlias,
   constraints: const BoxConstraints(maxWidth: 640),
   builder: (_) =>
       MediaOverlayPlayer(publicationId: publicationId, title: title),
@@ -30,40 +33,19 @@ class MediaOverlayMiniPlayer extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
-    final controller = ref.read(mediaOverlayControllerProvider);
-    return Material(
-      color: Theme.of(context).colorScheme.surfaceContainer,
-      child: SafeArea(
-        top: false,
-        child: SizedBox(
-          height: 52,
-          child: Row(
-            children: [
-              IconButton(
-                tooltip: value.running ? l10n.audioPause : l10n.audioPlay,
-                icon: Icon(value.running ? Icons.pause : Icons.play_arrow),
-                onPressed: () =>
-                    value.running ? controller.pause() : controller.play(),
-              ),
-              Expanded(
-                child: InkWell(
-                  onTap: onOpen,
-                  child: Text(
-                    '${l10n.mediaOverlayTitle} · ${value.title} · ${audioStatus(l10n, value.status)}',
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                ),
-              ),
-              IconButton(
-                tooltip: l10n.audioStop,
-                icon: const Icon(Icons.close),
-                onPressed: controller.stop,
-              ),
-            ],
-          ),
-        ),
-      ),
+    return PlaybackControls(
+      title: value.title,
+      subtitle:
+          '${l10n.mediaOverlayTitle} · ${audioStatus(l10n, value.status)}',
+      running: value.running,
+      playLabel: l10n.audioPlay,
+      pauseLabel: l10n.audioPause,
+      stopLabel: l10n.audioStop,
+      onToggle: () => value.running
+          ? ref.read(mediaOverlayControllerProvider).pause()
+          : ref.read(mediaOverlayControllerProvider).play(),
+      onStop: () => ref.read(mediaOverlayControllerProvider).stop(),
+      onOpen: onOpen,
     );
   }
 }

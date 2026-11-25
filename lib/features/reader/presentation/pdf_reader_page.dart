@@ -62,6 +62,7 @@ class _PdfReaderPageState extends ConsumerState<PdfReaderPage>
   final _pdfFrame = GlobalKey();
   var _zoomed = false;
   var _selectingText = false;
+  bool _hasSelectedText = false;
   double? _fittedZoom;
 
   late Future<Publication?> _publication;
@@ -181,6 +182,8 @@ class _PdfReaderPageState extends ConsumerState<PdfReaderPage>
       canNavigate: _pageCount > 0 && _viewer.isReady,
       publicationId: widget.publicationId,
       controlsVisible: _controlsVisible || _pageCount == 0,
+      selectionActive: _selectingText || _hasSelectedText,
+      playbackBackground: background,
       onResetZoom: _resetZoom,
       layoutIdentity: (
         preferences.readingMode,
@@ -386,8 +389,17 @@ class _PdfReaderPageState extends ConsumerState<PdfReaderPage>
         initialPageNumber: initialPage,
         params: PdfViewerParams(
           backgroundColor: background,
-          textSelectionParams: const PdfTextSelectionParams(
+          textSelectionParams: PdfTextSelectionParams(
             showContextMenuAutomatically: true,
+            onTextSelectionChange: (selection) {
+              final selected = selection.hasSelectedText;
+              WidgetsBinding.instance.addPostFrameCallback((_) {
+                if (mounted && _hasSelectedText != selected) {
+                  setState(() => _hasSelectedText = selected);
+                }
+              });
+              WidgetsBinding.instance.ensureVisualUpdate();
+            },
           ),
           customizeContextMenuItems: (params, items) {
             final delegate = params.textSelectionDelegate;

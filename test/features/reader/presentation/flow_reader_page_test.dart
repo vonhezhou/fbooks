@@ -1643,13 +1643,7 @@ void main() {
           findsNothing,
         );
         final stage = find.byKey(const Key('text-reader-stage-gesture'));
-        expect(
-          tester.getSize(stage),
-          Size(
-            size.width,
-            tester.getTopLeft(find.byKey(const Key('reading-timer-bar'))).dy,
-          ),
-        );
+        expect(tester.getSize(stage), Size(size.width, size.height));
         await tester.tapAt(tester.getCenter(stage));
         await tester.pump(kDoubleTapTimeout);
         await tester.pumpAndSettle();
@@ -1661,13 +1655,7 @@ void main() {
         await tester.pump(kDoubleTapTimeout);
         await tester.pumpAndSettle();
         expect(find.byTooltip('Reading settings').hitTestable(), findsNothing);
-        expect(
-          tester.getSize(stage),
-          Size(
-            size.width,
-            tester.getTopLeft(find.byKey(const Key('reading-timer-bar'))).dy,
-          ),
-        );
+        expect(tester.getSize(stage), Size(size.width, size.height));
         expect(tester.takeException(), isNull);
       },
     );
@@ -2409,20 +2397,14 @@ void main() {
       );
       expect(footer.left, 0);
       expect(footer.right, 1200);
-      expect(
-        footer.bottom,
-        tester.getTopLeft(find.byKey(const Key('reading-timer-bar'))).dy,
-      );
+      expect(footer.bottom, 820);
       expect(
         find.byKey(const Key('text-reader-desktop-table-of-contents')),
         findsNothing,
       );
       expect(
         tester.getSize(find.byKey(const Key('text-reader-content'))),
-        Size(
-          1200,
-          tester.getTopLeft(find.byKey(const Key('reading-timer-bar'))).dy,
-        ),
+        Size(1200, 820),
       );
       expect(find.byTooltip('Reading settings').hitTestable(), findsOneWidget);
       expect(tester.takeException(), isNull);

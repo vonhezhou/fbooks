@@ -2188,4 +2188,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get mansouNoSources => 'No matching sources';
+
+  @override
+  String get collapsePlayback => 'Collapse player';
+
+  @override
+  String get expandPlayback => 'Expand player';
 }

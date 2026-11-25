@@ -17,9 +17,13 @@ String formatReadingDuration(Duration value) {
 Future<void> showReadingStatistics(
   BuildContext context, {
   String? publicationId,
+  Widget? sessionControls,
 }) => showDialog<void>(
   context: context,
-  builder: (_) => ReadingStatisticsDialog(publicationId: publicationId),
+  builder: (_) => ReadingStatisticsDialog(
+    publicationId: publicationId,
+    sessionControls: sessionControls,
+  ),
 );
 
 class ReadingStatisticsTile extends StatelessWidget {
@@ -34,7 +38,12 @@ class ReadingStatisticsTile extends StatelessWidget {
 }
 
 class ReadingStatisticsDialog extends ConsumerStatefulWidget {
-  const ReadingStatisticsDialog({super.key, this.publicationId});
+  const ReadingStatisticsDialog({
+    super.key,
+    this.publicationId,
+    this.sessionControls,
+  });
+  final Widget? sessionControls;
   final String? publicationId;
   @override
   ConsumerState<ReadingStatisticsDialog> createState() =>
@@ -131,6 +140,7 @@ class _ReadingStatisticsDialogState
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
+            if (widget.sessionControls != null) widget.sessionControls!,
             if (widget.publicationId != null &&
                 titles[widget.publicationId] != null)
               Text(

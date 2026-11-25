@@ -1,3 +1,6 @@
+import 'dart:async';
+
+import 'package:fbooks/features/audio/presentation/playback_chrome.dart';
 import 'package:fbooks/features/audio/presentation/media_overlay_player.dart';
 import 'package:fbooks/features/audio/presentation/audio_player.dart';
 import 'package:fbooks/app/providers.dart';
@@ -10,12 +13,14 @@ Future<void> showSpeechPlayer(BuildContext context, {SpeechQueueItem? start}) =>
     showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
+      showDragHandle: true,
+      clipBehavior: Clip.antiAlias,
       useSafeArea: true,
       constraints: const BoxConstraints(maxWidth: 640),
       builder: (_) => SpeechPlayer(start: start),
     );
 
-class SpeechPlaybackHost extends ConsumerWidget {
+class SpeechPlaybackHost extends ConsumerStatefulWidget {
   const SpeechPlaybackHost({
     super.key,
     required this.child,
@@ -24,88 +29,161 @@ class SpeechPlaybackHost extends ConsumerWidget {
     this.onOverlayOpen,
   });
   final Widget child;
-  final VoidCallback onOpen;
-  final void Function(String publicationId, String title)? onAudioOpen;
-  final void Function(String publicationId, String title)? onOverlayOpen;
+  final FutureOr<void> Function() onOpen;
+  final FutureOr<void> Function(String publicationId, String title)?
+  onAudioOpen;
+  final FutureOr<void> Function(String publicationId, String title)?
+  onOverlayOpen;
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<SpeechPlaybackHost> createState() => _SpeechPlaybackHostState();
+}
+
+class _SpeechPlaybackHostState extends ConsumerState<SpeechPlaybackHost> {
+  final _chrome = PlaybackChromeController();
+  bool _collapsed = false;
+  bool _panelOpen = false;
+  bool _controlsVisible = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _chrome.addListener(_chromeChanged);
+  }
+
+  void _chromeChanged() {
+    final readers = _chrome.value.values.where((layout) => layout.active);
+    final visible = readers.isNotEmpty && readers.last.controlsVisible;
+    if (visible && !_controlsVisible) _collapsed = false;
+    _controlsVisible = visible;
+  }
+
+  @override
+  void dispose() {
+    _chrome.dispose();
+    super.dispose();
+  }
+
+  Future<void> _open(FutureOr<void> Function() callback) async {
+    setState(() => _panelOpen = true);
+    try {
+      await callback();
+    } finally {
+      if (mounted) setState(() => _panelOpen = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final value = ref.watch(speechPlaybackProvider).asData?.value;
     final current = value?.current;
     final audio = ref.watch(audioPlaybackProvider).asData?.value;
     final overlay = ref.watch(mediaOverlayPlaybackProvider).asData?.value;
     final l10n = AppLocalizations.of(context);
-    return Column(
-      children: [
-        Expanded(
-          child: LayoutBuilder(
-            builder: (context, constraints) => MediaQuery(
-              data: MediaQuery.of(context).copyWith(size: constraints.biggest),
-              child: child,
-            ),
+    Widget? player;
+    if (overlay?.publicationId != null &&
+        (overlay!.running ||
+            (audio?.running != true && value?.running != true))) {
+      player = MediaOverlayMiniPlayer(
+        value: overlay,
+        onOpen: () => _open(
+          () =>
+              widget.onOverlayOpen?.call(overlay.publicationId!, overlay.title),
+        ),
+      );
+    } else if (audio != null &&
+        audio.track != null &&
+        (audio.running || value?.running != true)) {
+      player = AudioMiniPlayer(
+        value: audio,
+        onOpen: () => _open(
+          () => widget.onAudioOpen?.call(
+            audio.track!.publicationId,
+            audio.bookTitle,
           ),
         ),
-        if (overlay?.publicationId != null &&
-            (overlay!.running ||
-                (audio?.running != true && value?.running != true)))
-          MediaOverlayMiniPlayer(
-            value: overlay,
-            onOpen: () =>
-                onOverlayOpen?.call(overlay.publicationId!, overlay.title),
-          )
-        else if (audio != null &&
-            audio.track != null &&
-            (audio.running || value?.running != true))
-          AudioMiniPlayer(
-            value: audio,
-            onOpen: () =>
-                onAudioOpen?.call(audio.track!.publicationId, audio.bookTitle),
-          )
-        else if (current != null)
-          Material(
-            color: Theme.of(context).colorScheme.surfaceContainer,
-            child: SafeArea(
-              top: false,
-              child: SizedBox(
-                height: 52,
-                child: Row(
-                  children: [
-                    const SizedBox(width: 8),
-                    IconButton(
-                      tooltip: value!.running
-                          ? l10n.speechPause
-                          : l10n.speechPlay,
-                      icon: Icon(
-                        value.running ? Icons.pause : Icons.play_arrow,
-                      ),
-                      onPressed: () => value.running
-                          ? ref.read(speechControllerProvider).pause()
-                          : ref.read(speechControllerProvider).play(),
-                    ),
-                    Expanded(
-                      child: InkWell(
-                        onTap: onOpen,
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(vertical: 8),
-                          child: Text(
-                            '${speechStatus(context, value)} · ${current.title}',
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
+      );
+    } else if (current != null) {
+      player = PlaybackControls(
+        title: current.title,
+        subtitle: speechStatus(context, value!),
+        running: value.running,
+        icon: Icons.record_voice_over_outlined,
+        playLabel: l10n.speechPlay,
+        pauseLabel: l10n.speechPause,
+        stopLabel: l10n.speechStop,
+        onToggle: () => value.running
+            ? ref.read(speechControllerProvider).pause()
+            : ref.read(speechControllerProvider).play(),
+        onStop: () => ref.read(speechControllerProvider).stop(),
+        onOpen: () => _open(widget.onOpen),
+      );
+    }
+    return PlaybackChromeScope(
+      controller: _chrome,
+      child: Stack(
+        fit: StackFit.expand,
+        children: [
+          widget.child,
+          if (player != null)
+            ValueListenableBuilder(
+              valueListenable: _chrome,
+              builder: (context, layouts, _) {
+                final readers = layouts.values.where((layout) => layout.active);
+                final reader = readers.isEmpty ? null : readers.last;
+                if (MediaQuery.viewInsetsOf(context).bottom > 0 ||
+                    _panelOpen ||
+                    reader?.selectionActive == true ||
+                    (reader != null && !reader.visible)) {
+                  return const SizedBox.shrink();
+                }
+                final compact = reader != null
+                    ? !reader.controlsVisible || _collapsed
+                    : _collapsed;
+                if (compact && reader != null && !reader.compactAvailable) {
+                  return const SizedBox.shrink();
+                }
+                final colors = Theme.of(context).colorScheme;
+                final background = reader?.background;
+                final scheme = background == null
+                    ? colors
+                    : ColorScheme.fromSeed(
+                        seedColor: background,
+                        brightness: ThemeData.estimateBrightnessForColor(
+                          background,
+                        ),
+                        surface: background,
+                      );
+                return Positioned.fill(
+                  child: SafeArea(
+                    child: Align(
+                      alignment: compact
+                          ? Alignment.centerRight
+                          : Alignment.bottomCenter,
+                      child: Padding(
+                        padding: const EdgeInsets.fromLTRB(12, 12, 12, 88),
+                        child: ConstrainedBox(
+                          constraints: BoxConstraints(
+                            maxWidth: compact ? 104 : 460,
+                          ),
+                          child: Theme(
+                            data: Theme.of(context)
+                                .copyWith(colorScheme: scheme),
+                            child: PlaybackChromeStyle(
+                              compact: compact,
+                              onCollapse: () =>
+                                  setState(() => _collapsed = true),
+                              child: player!,
+                            ),
                           ),
                         ),
                       ),
                     ),
-                    IconButton(
-                      tooltip: l10n.speechStop,
-                      icon: const Icon(Icons.close),
-                      onPressed: () =>
-                          ref.read(speechControllerProvider).stop(),
-                    ),
-                  ],
-                ),
-              ),
+                  ),
+                );
+              },
             ),
-          ),
-      ],
+        ],
+      ),
     );
   }
 }

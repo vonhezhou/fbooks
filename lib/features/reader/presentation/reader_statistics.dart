@@ -46,6 +46,13 @@ class ReaderStatisticsState extends ConsumerState<ReaderStatistics>
   bool _positionReady = false;
   int _observedGeneration = 0;
   int _seconds = 0;
+  final _updates = ValueNotifier<int>(0);
+
+  void _changed(VoidCallback change) {
+    change();
+    if (mounted) _updates.value++;
+  }
+
   ReadingTimer? get timer => _core;
   ReadingSessionRecord? get record =>
       _core?.snapshot(_clock.elapsed, _clock.now);
@@ -79,7 +86,7 @@ class ReaderStatisticsState extends ConsumerState<ReaderStatistics>
       if (!mounted) return;
       _core?.advance(_clock.elapsed, _clock.now);
       if (++_seconds % 5 == 0) _save();
-      setState(() {});
+      _changed(() {});
     });
   }
 
@@ -89,11 +96,11 @@ class ReaderStatisticsState extends ConsumerState<ReaderStatistics>
       (generation) {
         if (generation > _observedGeneration) _observedGeneration = generation;
         if (_core != null && _core!.generation < generation && mounted) {
-          setState(() => _reset(generation));
+          _changed(() => _reset(generation));
         }
       },
       onError: (Object _) {
-        if (mounted) setState(() => _loadFailed = true);
+        if (mounted) _changed(() => _loadFailed = true);
       },
     );
   }
@@ -105,7 +112,7 @@ class ReaderStatisticsState extends ConsumerState<ReaderStatistics>
         _repository.generation(),
       ]);
       if (!mounted) return;
-      setState(() {
+      _changed(() {
         _preferences = values[0] as ReadingStatisticsPreferences;
         _loadFailed = false;
         final generation = (values[1] as int) > _observedGeneration
@@ -123,7 +130,7 @@ class ReaderStatisticsState extends ConsumerState<ReaderStatistics>
       });
       _watchGeneration();
     } catch (_) {
-      if (mounted) setState(() => _loadFailed = true);
+      if (mounted) _changed(() => _loadFailed = true);
     }
   }
 
@@ -198,7 +205,7 @@ class ReaderStatisticsState extends ConsumerState<ReaderStatistics>
     _lifecycleVisible = state == AppLifecycleState.resumed;
     _visibility();
     _save();
-    if (mounted) setState(() {});
+    if (mounted) _changed(() {});
   }
 
   void _save() {
@@ -209,12 +216,12 @@ class ReaderStatisticsState extends ConsumerState<ReaderStatistics>
   void pause() {
     _core?.pause(_clock.elapsed, _clock.now);
     _save();
-    if (mounted) setState(() {});
+    if (mounted) _changed(() {});
   }
 
   void resume() {
     _core?.resume(_clock.elapsed, _clock.now);
-    if (mounted) setState(() {});
+    if (mounted) _changed(() {});
   }
 
   @override
@@ -226,6 +233,7 @@ class ReaderStatisticsState extends ConsumerState<ReaderStatistics>
     unawaited(_generations?.cancel());
     FocusManager.instance.removeEarlyKeyEventHandler(_keyActivity);
     WidgetsBinding.instance.removeObserver(this);
+    _updates.dispose();
     super.dispose();
   }
 
@@ -241,101 +249,134 @@ class ReaderStatisticsState extends ConsumerState<ReaderStatistics>
         );
       }
     });
-    final l10n = AppLocalizations.of(context);
-    final snapshot = record;
-    final status = _core?.status ?? ReadingTimerStatus.preparing;
-    final failed = _loadFailed || (_core != null && _writer.failed(_core!.id));
-    final label = _loadFailed
-        ? l10n.readingStatsUnavailable
-        : failed
-        ? l10n.readingStatsSavePending
-        : switch (status) {
-            ReadingTimerStatus.preparing => l10n.readingTimerPreparing,
-            ReadingTimerStatus.counting => l10n.readingTimerCounting,
-            ReadingTimerStatus.idle => l10n.readingTimerIdle,
-            ReadingTimerStatus.manualPause => l10n.readingTimerManualPause,
-            ReadingTimerStatus.waiting => l10n.readingTimerWaiting,
-          };
-    final counting = status == ReadingTimerStatus.counting;
     return Listener(
       onPointerDown: (_) => activity(),
       onPointerSignal: (event) {
         if (event is PointerScrollEvent) activity();
       },
-      child: Column(
-        children: [
-          Expanded(
-            child: MediaQuery.removePadding(
-              context: context,
-              removeBottom: true,
-              child: widget.child,
+      child: _ReaderStatisticsScope(
+        state: this,
+        notifier: _updates,
+        child: widget.child,
+      ),
+    );
+  }
+
+  String _label(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    if (_loadFailed) return l10n.readingStatsUnavailable;
+    if (_core != null && _writer.failed(_core!.id)) {
+      return l10n.readingStatsSavePending;
+    }
+    return switch (_core?.status ?? ReadingTimerStatus.preparing) {
+      ReadingTimerStatus.preparing => l10n.readingTimerPreparing,
+      ReadingTimerStatus.counting => l10n.readingTimerCounting,
+      ReadingTimerStatus.idle => l10n.readingTimerIdle,
+      ReadingTimerStatus.manualPause => l10n.readingTimerManualPause,
+      ReadingTimerStatus.waiting => l10n.readingTimerWaiting,
+    };
+  }
+
+  Future<void> _show(BuildContext context) async {
+    _save();
+    if (_loadFailed) {
+      ref.invalidate(readingStatisticsPreferencesProvider);
+      await _load();
+      return;
+    }
+    if (_core != null && _writer.failed(_core!.id)) await _writer.flush();
+    if (!context.mounted || !mounted) return;
+    await showReadingStatistics(
+      context,
+      publicationId: widget.publicationId,
+      sessionControls: ValueListenableBuilder(
+        valueListenable: _updates,
+        builder: (context, _, _) {
+          final l10n = AppLocalizations.of(context);
+          final paused = _core?.manualPaused ?? false;
+          return ListTile(
+            contentPadding: EdgeInsets.zero,
+            leading: Icon(
+              paused ? Icons.timer_off_outlined : Icons.timer_outlined,
             ),
-          ),
-          Material(
-            key: const Key('reading-timer-bar'),
-            color: Theme.of(context).colorScheme.surfaceContainerHigh,
-            child: SafeArea(
-              top: false,
-              minimum: const EdgeInsets.symmetric(horizontal: 12),
-              child: SizedBox(
-                height: 48,
-                child: Row(
-                  mainAxisSize: MainAxisSize.max,
-                  children: [
-                    Expanded(
-                      child: TextButton.icon(
-                        key: const Key('reading-timer-status'),
-                        style: TextButton.styleFrom(
-                          alignment: Alignment.centerLeft,
-                        ),
-                        onPressed: () async {
-                          _save();
-                          if (_loadFailed) {
-                            ref.invalidate(
-                              readingStatisticsPreferencesProvider,
-                            );
-                            await _load();
-                            return;
-                          }
-                          if (failed) await _writer.flush();
-                          if (context.mounted) {
-                            await showReadingStatistics(
-                              context,
-                              publicationId: widget.publicationId,
-                            );
-                          }
-                        },
-                        icon: Icon(
-                          failed ? Icons.sync_problem : Icons.timer_outlined,
-                          size: 18,
-                        ),
-                        label: Text(
-                          '$label ${formatReadingDuration(Duration(milliseconds: snapshot?.durationMs ?? 0))}',
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                        ),
-                      ),
-                    ),
-                    IconButton(
-                      key: const Key('reading-timer-toggle'),
-                      tooltip: counting
-                          ? l10n.readingTimerPause
-                          : l10n.readingTimerResume,
-                      onPressed: _core == null
-                          ? null
-                          : (counting ? pause : resume),
-                      icon: Icon(
-                        counting ? Icons.pause : Icons.play_arrow,
-                        size: 20,
-                      ),
-                    ),
-                  ],
-                ),
+            title: Text(
+              formatReadingDuration(
+                Duration(milliseconds: record?.durationMs ?? 0),
               ),
             ),
-          ),
-        ],
+            subtitle: Text(_label(context)),
+            trailing: TextButton(
+              key: const Key('reading-timer-toggle'),
+              onPressed: _core == null ? null : (paused ? resume : pause),
+              child: Text(
+                paused ? l10n.readingTimerResume : l10n.readingTimerPause,
+              ),
+            ),
+          );
+        },
       ),
+    );
+  }
+}
+
+class _ReaderStatisticsScope extends InheritedNotifier<ValueNotifier<int>> {
+  const _ReaderStatisticsScope({
+    required this.state,
+    required super.notifier,
+    required super.child,
+  });
+  final ReaderStatisticsState state;
+}
+
+class ReaderTimerButton extends StatelessWidget {
+  const ReaderTimerButton({
+    super.key,
+    this.foregroundColor,
+    this.compact = false,
+  });
+  final bool compact;
+  final Color? foregroundColor;
+
+  @override
+  Widget build(BuildContext context) {
+    final state = context
+        .dependOnInheritedWidgetOfExactType<_ReaderStatisticsScope>()
+        ?.state;
+    if (state == null) return const SizedBox.shrink();
+    final failed =
+        state._loadFailed ||
+        (state._core != null && state._writer.failed(state._core!.id));
+    final duration = formatReadingDuration(
+      Duration(milliseconds: state.record?.durationMs ?? 0),
+    );
+    final icon = Icon(
+      failed
+          ? Icons.sync_problem
+          : state._core?.manualPaused == true
+          ? Icons.timer_off_outlined
+          : Icons.timer_outlined,
+      size: 17,
+    );
+    return Tooltip(
+      message: '${state._label(context)} $duration',
+      child: compact
+          ? IconButton(
+              key: const Key('reading-timer-status'),
+              color: foregroundColor,
+              onPressed: () => state._show(context),
+              icon: icon,
+            )
+          : TextButton.icon(
+              key: const Key('reading-timer-status'),
+              style: TextButton.styleFrom(
+                foregroundColor: foregroundColor,
+                minimumSize: const Size(48, 48),
+                padding: const EdgeInsets.symmetric(horizontal: 8),
+              ),
+              onPressed: () => state._show(context),
+              icon: icon,
+              label: Text(duration, style: const TextStyle(fontSize: 12)),
+            ),
     );
   }
 }
