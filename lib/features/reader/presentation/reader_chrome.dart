@@ -1,3 +1,4 @@
+import 'package:fbooks/features/audio/presentation/playback_chrome.dart';
 import 'package:fbooks/features/reader/presentation/reader_statistics.dart';
 import 'package:fbooks/features/audio/presentation/audio_player.dart';
 
@@ -103,8 +104,17 @@ class ReaderToolbar extends ConsumerWidget implements PreferredSizeWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final assistance = ReaderAssistance.of(context);
     final pane = ReaderPaneScope.maybeOf(context);
+    final playback = pane?.active == false
+        ? null
+        : PlaybackChromeScope.playbackOf(context);
     final effectiveActions = [
       ...readingActions,
+      if (playback != null)
+        ReaderToolbarAction(
+          label: AppLocalizations.of(context).expandPlayback,
+          icon: Icons.tune_rounded,
+          onPressed: playback.onOpen,
+        ),
       if (publicationId != null)
         ReaderToolbarAction(
           label: AppLocalizations.of(context).audioTitle,
@@ -209,7 +219,8 @@ class ReaderToolbar extends ConsumerWidget implements PreferredSizeWidget {
                           ),
                           ...leadingActions,
                           if (effectiveActions.isNotEmpty &&
-                              MediaQuery.sizeOf(context).width < 800)
+                              MediaQuery.sizeOf(context).width <
+                                  (playback == null ? 800 : 1000))
                             PopupMenuButton<ReaderToolbarAction>(
                               tooltip: AppLocalizations.of(context)
                                   .readingActions,
@@ -248,11 +259,14 @@ class ReaderToolbar extends ConsumerWidget implements PreferredSizeWidget {
                                 : titleText,
                           ),
                           if (progress != null &&
-                              MediaQuery.sizeOf(context).width >= 600) ...[
+                              MediaQuery.sizeOf(context).width >=
+                                  (playback == null ? 600 : 1000)) ...[
                             const SizedBox(width: 12),
                             progress!,
                             const SizedBox(width: 8),
                           ],
+                          if (pane?.active != false)
+                            ReaderPlaybackButton(foregroundColor: foreground),
                           ReaderTimerButton(
                             foregroundColor: foreground,
                             compact: MediaQuery.sizeOf(context).width < 1000,

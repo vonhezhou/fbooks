@@ -9,6 +9,7 @@ import 'package:fbooks/domain/speech/speech_playback.dart';
 import 'package:fbooks/domain/reading/reading_locator.dart';
 import 'package:fbooks/features/audio/presentation/playback_chrome.dart';
 import 'package:fbooks/features/speech/presentation/speech_player.dart';
+import 'package:fbooks/features/reader/presentation/reader_chrome.dart';
 import 'package:fbooks/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
@@ -17,6 +18,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../../support/audio_fakes.dart';
+import '../../../support/reader_settings_expectations.dart';
 
 const _capture = String.fromEnvironment('PLAYBACK_UI_CAPTURE');
 const _page = Key('reading-viewport');
@@ -48,29 +50,47 @@ class _ReaderState extends State<_Reader> {
           selectionActive: selection,
           child: Scaffold(
             body: SafeArea(
-              child: SizedBox.expand(
-                key: _page,
-                child: SingleChildScrollView(
-                  controller: widget.scroll,
-                  padding: EdgeInsets.symmetric(
-                    horizontal: marginAvailable ? 124 : 24,
-                    vertical: 80,
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      const Text('MOBY DICK', style: TextStyle(fontSize: 28)),
-                      for (var i = 0; i < 40; i++)
-                        Padding(
-                          padding: const EdgeInsets.symmetric(vertical: 12),
-                          child: Text(
-                            'Call me Ishmael. Some years ago, having little or no money in my purse, I thought I would sail about a little and see the watery part of the world. Paragraph $i.',
-                            style: const TextStyle(fontSize: 18, height: 1.7),
+              child: Stack(
+                fit: StackFit.expand,
+                children: [
+                  SizedBox.expand(
+                    key: _page,
+                    child: SingleChildScrollView(
+                      controller: widget.scroll,
+                      padding: EdgeInsets.symmetric(
+                        horizontal: marginAvailable ? 124 : 24,
+                        vertical: 80,
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          const Text(
+                            'MOBY DICK',
+                            style: TextStyle(fontSize: 28),
                           ),
-                        ),
-                    ],
+                          for (var i = 0; i < 40; i++)
+                            Padding(
+                              padding: const EdgeInsets.symmetric(vertical: 12),
+                              child: Text(
+                                'Call me Ishmael. Some years ago, having little or no money in my purse, I thought I would sail about a little and see the watery part of the world. Paragraph $i.',
+                                style: const TextStyle(
+                                  fontSize: 18,
+                                  height: 1.7,
+                                ),
+                              ),
+                            ),
+                        ],
+                      ),
+                    ),
                   ),
-                ),
+                  if (controls)
+                    const Positioned(
+                      top: 0,
+                      left: 0,
+                      right: 0,
+                      child: ReaderToolbar(title: 'Moby Dick'),
+                    ),
+                ],
               ),
             ),
           ),
@@ -152,6 +172,7 @@ void main() {
                 key: _captureKey,
                 child: MaterialApp(
                   navigatorKey: navigator,
+                  debugShowCheckedModeBanner: false,
                   theme: ThemeData(
                     brightness: brightness,
                     fontFamily: _capture.isEmpty ? null : 'ReviewFont',
@@ -214,7 +235,11 @@ void main() {
               ),
             );
             await tester.pumpAndSettle();
-            expect(find.byKey(const Key('playback-controls')), findsOneWidget);
+            expect(find.byKey(const Key('playback-controls')), findsNothing);
+            expect(
+              find.byKey(const Key('reader-playback-toggle')),
+              findsOneWidget,
+            );
             unchanged();
           }
           if (_capture.isNotEmpty) {
@@ -238,7 +263,7 @@ void main() {
               '${size.width.toInt()}-${brightness.name}',
             );
           }
-          await tester.tap(find.byTooltip('Expand player'));
+          await tapReaderAction(tester, 'Expand player');
           await tester.pumpAndSettle();
           expect(find.text('Player details'), findsOneWidget);
           expect(find.byKey(const Key('playback-controls')), findsNothing);
@@ -275,10 +300,18 @@ void main() {
             readerKey.currentState!.controls = true;
           });
           await tester.pumpAndSettle();
-          await tester.tap(find.byTooltip('Collapse player'));
-          await tester.pumpAndSettle();
           expect(find.byTooltip('Collapse player'), findsNothing);
-          expect(find.byTooltip('Expand player'), findsOneWidget);
+          expect(find.byKey(const Key('playback-controls')), findsNothing);
+          readerKey.currentState!.change(
+            () => readerKey.currentState!.controls = false,
+          );
+          await tester.pumpAndSettle();
+          expect(
+            PlaybackChromeStyle.of(
+              tester.element(find.byKey(const Key('playback-controls'))),
+            )!.compact,
+            isTrue,
+          );
           speech.add(const SpeechPlayback());
           audio.add(
             AudioPlayback(

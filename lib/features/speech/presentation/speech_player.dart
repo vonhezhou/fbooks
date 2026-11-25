@@ -42,21 +42,6 @@ class _SpeechPlaybackHostState extends ConsumerState<SpeechPlaybackHost> {
   final _chrome = PlaybackChromeController();
   bool _collapsed = false;
   bool _panelOpen = false;
-  bool _controlsVisible = false;
-
-  @override
-  void initState() {
-    super.initState();
-    _chrome.addListener(_chromeChanged);
-  }
-
-  void _chromeChanged() {
-    final readers = _chrome.value.values.where((layout) => layout.active);
-    final visible = readers.isNotEmpty && readers.last.controlsVisible;
-    if (visible && !_controlsVisible) _collapsed = false;
-    _controlsVisible = visible;
-  }
-
   @override
   void dispose() {
     _chrome.dispose();
@@ -80,21 +65,33 @@ class _SpeechPlaybackHostState extends ConsumerState<SpeechPlaybackHost> {
     final overlay = ref.watch(mediaOverlayPlaybackProvider).asData?.value;
     final l10n = AppLocalizations.of(context);
     Widget? player;
+    PlaybackToolbarControl? playback;
     if (overlay?.publicationId != null &&
         (overlay!.running ||
             (audio?.running != true && value?.running != true))) {
-      player = MediaOverlayMiniPlayer(
-        value: overlay,
+      playback = (
+        running: overlay.running,
+        playLabel: l10n.audioPlay,
+        pauseLabel: l10n.audioPause,
+        onToggle: () => overlay.running
+            ? ref.read(mediaOverlayControllerProvider).pause()
+            : ref.read(mediaOverlayControllerProvider).play(),
         onOpen: () => _open(
           () =>
               widget.onOverlayOpen?.call(overlay.publicationId!, overlay.title),
         ),
       );
+      player = MediaOverlayMiniPlayer(value: overlay, onOpen: playback.onOpen);
     } else if (audio != null &&
         audio.track != null &&
         (audio.running || value?.running != true)) {
-      player = AudioMiniPlayer(
-        value: audio,
+      playback = (
+        running: audio.running,
+        playLabel: l10n.audioPlay,
+        pauseLabel: l10n.audioPause,
+        onToggle: () => audio.running
+            ? ref.read(audioControllerProvider).pause()
+            : ref.read(audioControllerProvider).play(),
         onOpen: () => _open(
           () => widget.onAudioOpen?.call(
             audio.track!.publicationId,
@@ -102,24 +99,33 @@ class _SpeechPlaybackHostState extends ConsumerState<SpeechPlaybackHost> {
           ),
         ),
       );
+      player = AudioMiniPlayer(value: audio, onOpen: playback.onOpen);
     } else if (current != null) {
+      playback = (
+        running: value!.running,
+        playLabel: l10n.speechPlay,
+        pauseLabel: l10n.speechPause,
+        onToggle: () => value.running
+            ? ref.read(speechControllerProvider).pause()
+            : ref.read(speechControllerProvider).play(),
+        onOpen: () => _open(widget.onOpen),
+      );
       player = PlaybackControls(
         title: current.title,
-        subtitle: speechStatus(context, value!),
+        subtitle: speechStatus(context, value),
         running: value.running,
         icon: Icons.record_voice_over_outlined,
         playLabel: l10n.speechPlay,
         pauseLabel: l10n.speechPause,
         stopLabel: l10n.speechStop,
-        onToggle: () => value.running
-            ? ref.read(speechControllerProvider).pause()
-            : ref.read(speechControllerProvider).play(),
+        onToggle: playback.onToggle,
         onStop: () => ref.read(speechControllerProvider).stop(),
-        onOpen: () => _open(widget.onOpen),
+        onOpen: playback.onOpen,
       );
     }
     return PlaybackChromeScope(
       controller: _chrome,
+      playback: playback,
       child: Stack(
         fit: StackFit.expand,
         children: [
@@ -136,10 +142,10 @@ class _SpeechPlaybackHostState extends ConsumerState<SpeechPlaybackHost> {
                     (reader != null && !reader.visible)) {
                   return const SizedBox.shrink();
                 }
-                final compact = reader != null
-                    ? !reader.controlsVisible || _collapsed
-                    : _collapsed;
-                if (compact && reader != null && !reader.compactAvailable) {
+                // 阅读页只允许留白中的胶囊，唤出工具栏也不展开底部播放条。
+                final compact = reader != null || _collapsed;
+                if (reader != null &&
+                    (reader.controlsVisible || !reader.compactAvailable)) {
                   return const SizedBox.shrink();
                 }
                 final colors = Theme.of(context).colorScheme;

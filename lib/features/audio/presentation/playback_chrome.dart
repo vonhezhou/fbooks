@@ -31,13 +31,47 @@ class PlaybackChromeController
   }
 }
 
+typedef PlaybackToolbarControl = ({
+  bool running,
+  String playLabel,
+  String pauseLabel,
+  VoidCallback onToggle,
+  VoidCallback onOpen,
+});
+
+class ReaderPlaybackButton extends StatelessWidget {
+  const ReaderPlaybackButton({super.key, this.foregroundColor});
+  final Color? foregroundColor;
+
+  @override
+  Widget build(BuildContext context) {
+    final playback = PlaybackChromeScope.playbackOf(context);
+    if (playback == null) return const SizedBox.shrink();
+    return IconButton(
+      key: const Key('reader-playback-toggle'),
+      tooltip: playback.running ? playback.pauseLabel : playback.playLabel,
+      color: foregroundColor,
+      onPressed: playback.onToggle,
+      icon: Icon(
+        playback.running ? Icons.pause_rounded : Icons.play_arrow_rounded,
+      ),
+    );
+  }
+}
+
 class PlaybackChromeScope extends InheritedWidget {
   const PlaybackChromeScope({
     super.key,
     required this.controller,
+    this.playback,
     required super.child,
   });
   final PlaybackChromeController controller;
+  final PlaybackToolbarControl? playback;
+
+  static PlaybackToolbarControl? playbackOf(BuildContext context) => context
+      .dependOnInheritedWidgetOfExactType<PlaybackChromeScope>()
+      ?.playback;
 
   static PlaybackChromeController? of(BuildContext context) => context
       .dependOnInheritedWidgetOfExactType<PlaybackChromeScope>()
@@ -45,7 +79,7 @@ class PlaybackChromeScope extends InheritedWidget {
 
   @override
   bool updateShouldNotify(PlaybackChromeScope oldWidget) =>
-      controller != oldWidget.controller;
+      controller != oldWidget.controller || playback != oldWidget.playback;
 }
 
 class PlaybackSelectionNotification extends Notification {
