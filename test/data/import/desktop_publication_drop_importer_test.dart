@@ -225,8 +225,14 @@ void main() {
         ),
         LocalPublicationDrop(location: other.uri),
       ]);
-      expect(result!.duplicates.single.location, book.uri);
-      expect(result.unsupported.single.location, other.uri);
+      expect(
+        result!.duplicates.single.location,
+        File(await book.resolveSymbolicLinks()).uri,
+      );
+      expect(
+        result.unsupported.single.location,
+        File(await other.resolveSymbolicLinks()).uri,
+      );
     },
   );
 }

@@ -149,8 +149,11 @@ class LocalPublicationImporter {
         );
       }
 
+      // 快照路径每次不同；按原来源去重，显式内容版本仍保持最高优先级。
       if (await _repository.findByAssetLocation(
-            candidate.contentIdentity ?? candidate.location,
+            candidate.contentIdentity ??
+                candidate.sourceLocation ??
+                candidate.location,
           ) !=
           null) {
         duplicates.add(candidate);

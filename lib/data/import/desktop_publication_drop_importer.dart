@@ -5,6 +5,7 @@ import 'package:desktop_drop/desktop_drop.dart';
 import 'package:crypto/crypto.dart';
 import 'package:fbooks/application/library/local_publication_drop_importer.dart';
 import 'package:fbooks/application/library/local_publication_importer.dart';
+import 'package:fbooks/data/reader/local_document_bundle.dart';
 import 'package:fbooks/domain/publication/publication.dart';
 import 'package:logging/logging.dart';
 import 'package:path/path.dart' as path;
@@ -73,9 +74,18 @@ class DesktopPublicationDropImporter implements LocalPublicationDropImporter {
             final shared = await sha256
                 .bind(File.fromUri(location).openRead())
                 .first;
-            final selected = await sha256
-                .bind(File.fromUri(candidate.location).openRead())
-                .first;
+            final selectedFile = File.fromUri(candidate.location);
+            final Digest selected;
+            if (path.extension(selectedFile.path) == '.fbooksdoc') {
+              // Android SAF 返回资源快照，应比较其中的入口而非 ZIP 容器。
+              final bundle = decodeLocalDocumentBundle(
+                await selectedFile.readAsBytes(),
+                isMarkdown: format == PublicationFormat.markdown,
+              );
+              selected = sha256.convert(bundle.files[bundle.documents.first]!);
+            } else {
+              selected = await sha256.bind(selectedFile.openRead()).first;
+            }
             if (shared != selected) {
               throw const FormatException(
                 'Select the shared document within its resource folder',
@@ -85,7 +95,9 @@ class DesktopPublicationDropImporter implements LocalPublicationDropImporter {
         } else {
           candidate = LocalPublicationCandidate(
             fileName: path.basename(filePath),
-            location: location,
+            // Finder 与系统打开可能分别给出 /private/tmp 和 /tmp 等别名。
+            // 访问权已持有；统一来源身份，但格式仍按用户所选文件名识别。
+            location: File(await File(filePath).resolveSymbolicLinks()).uri,
             sourceLocation: drop.sourceLocation,
           );
         }
