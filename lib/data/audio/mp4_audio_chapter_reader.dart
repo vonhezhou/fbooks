@@ -87,25 +87,17 @@ List<AudioChapter> _read(String name) {
   final file = File(name).openSync();
   try {
     final length = file.lengthSync();
-    var offset = 0;
-    var boxes = 0;
-    while (offset < length) {
-      if (++boxes > _maxChapters) _invalid();
-      final header = _readAt(file, offset, 8, length);
-      var size = _u32(header, 0);
-      var headerSize = 8;
-      if (size == 1) {
-        size = _u64(_readAt(file, offset + 8, 8, length), 0);
-        headerSize = 16;
-      } else if (size == 0) {
-        size = length - offset;
-      }
-      if (size < headerSize || size > length - offset) _invalid();
-      if (latin1.decode(header.sublist(4)) == 'moov') {
-        if (size - headerSize > _maxMetadata) _invalid();
+    for (final box in _fileBoxes(file, length)) {
+      if (box.type == 'moov') {
+        if (box.size - box.headerSize > _maxMetadata) _invalid();
         final moov = _Box(
           'moov',
-          _readAt(file, offset + headerSize, size - headerSize, length),
+          _readAt(
+            file,
+            box.offset + box.headerSize,
+            box.size - box.headerSize,
+            length,
+          ),
         );
         // Nero 的单字节数量最多 255；有 QuickTime 完整目录时优先使用它。
         final quickTime = _quickTime(moov, file, length);
@@ -113,11 +105,38 @@ List<AudioChapter> _read(String name) {
         final nero = moov.child('udta')?.child('chpl');
         return nero == null ? const [] : _nero(nero.data);
       }
-      offset += size;
     }
     return const [];
   } finally {
     file.closeSync();
+  }
+}
+
+Iterable<({String type, int offset, int size, int headerSize})> _fileBoxes(
+  RandomAccessFile file,
+  int length,
+) sync* {
+  var offset = 0;
+  var count = 0;
+  while (offset < length) {
+    if (++count > _maxChapters) _invalid();
+    final header = _readAt(file, offset, 8, length);
+    var size = _u32(header, 0);
+    var headerSize = 8;
+    if (size == 1) {
+      size = _u64(_readAt(file, offset + 8, 8, length), 0);
+      headerSize = 16;
+    } else if (size == 0) {
+      size = length - offset;
+    }
+    if (size < headerSize || size > length - offset) _invalid();
+    yield (
+      type: latin1.decode(header.sublist(4)),
+      offset: offset,
+      size: size,
+      headerSize: headerSize,
+    );
+    offset += size;
   }
 }
 
@@ -175,17 +194,9 @@ List<AudioChapter> _quickTime(_Box moov, RandomAccessFile file, int length) {
     final tkhd = track.child('tkhd')?.data;
     if (tkhd == null || tkhd.isEmpty) continue;
     if (!references.contains(_u32(tkhd, tkhd[0] == 1 ? 20 : 12))) continue;
-    // 非零媒体起点或复杂编辑会改变时间映射，不能猜测章节的播放位置。
     final edits = track.child('edts')?.child('elst')?.data;
-    if (edits != null) {
-      if (edits.length < 8 || edits[0] > 1) _invalid();
-      if (_u32(edits, 4) != 1) return const [];
-      if (edits[0] == 1) {
-        if (_u64(edits, 16) != 0 || _u32(edits, 24) != 0x10000) return const [];
-      } else {
-        if (_u32(edits, 12) != 0 || _u32(edits, 16) != 0x10000) return const [];
-      }
-    }
+    final timeline = edits == null ? null : _chapterTimeline(moov, edits);
+    if (edits != null && timeline == null) return const [];
     final mdia = track.child('mdia');
     final mdhd = mdia?.child('mdhd')?.data;
     final stbl = mdia?.child('minf')?.child('stbl');
@@ -268,23 +279,7 @@ List<AudioChapter> _quickTime(_Box moov, RandomAccessFile file, int length) {
         final size = sizes[sample];
         totalText += size;
         if (size < 2 || totalText > _maxMetadata) _invalid();
-        final bytes = _readAt(file, position, size, length);
-        final textLength = ByteData.sublistView(bytes).getUint16(0);
-        if (textLength > size - 2) _invalid();
-        final text = bytes.sublist(2, textLength + 2);
-        final String title;
-        if (text.length >= 2 &&
-            ((text[0] == 0xfe && text[1] == 0xff) ||
-                (text[0] == 0xff && text[1] == 0xfe))) {
-          if (text.length.isOdd) _invalid();
-          final data = ByteData.sublistView(Uint8List.fromList(text));
-          final endian = text[0] == 0xfe ? Endian.big : Endian.little;
-          title = String.fromCharCodes([
-            for (var n = 2; n < text.length; n += 2) data.getUint16(n, endian),
-          ]);
-        } else {
-          title = utf8.decode(text);
-        }
+        final title = _chapterTitle(_readAt(file, position, size, length));
         result.add(
           AudioChapter(
             title: title,
@@ -296,9 +291,311 @@ List<AudioChapter> _quickTime(_Box moov, RandomAccessFile file, int length) {
       }
     }
     if (sample != count) _invalid();
-    return _validate(result);
+    final fragments = _fragmentSamples(
+      moov,
+      file,
+      length,
+      _u32(tkhd, tkhd[0] == 1 ? 20 : 12),
+      time,
+      _maxChapters - count,
+    );
+    if (fragments == null) return const [];
+    for (final fragment in fragments) {
+      totalText += fragment.size;
+      if (fragment.size < 2 || totalText > _maxMetadata) _invalid();
+      final title = _chapterTitle(
+        _readAt(file, fragment.position, fragment.size, length),
+      );
+      if (times.isNotEmpty && fragment.time <= times.last) _invalid();
+      times.add(fragment.time);
+      result.add(
+        AudioChapter(
+          title: title,
+          start: Duration(microseconds: _microseconds(fragment.time, scale)),
+        ),
+      );
+      final end = _checkedTicks(fragment.time, fragment.duration);
+      if (end > time) time = end;
+    }
+    return _validate(
+      timeline == null
+          ? result
+          : _mapEdits(result, times, time, scale, timeline),
+    );
   }
   return const [];
+}
+
+String _chapterTitle(Uint8List bytes) {
+  if (bytes.length < 2) _invalid();
+  final textLength = ByteData.sublistView(bytes).getUint16(0);
+  if (textLength > bytes.length - 2) _invalid();
+  final text = Uint8List.sublistView(bytes, 2, textLength + 2);
+  if (text.length >= 2 &&
+      ((text[0] == 0xfe && text[1] == 0xff) ||
+          (text[0] == 0xff && text[1] == 0xfe))) {
+    if (text.length.isOdd) _invalid();
+    final data = ByteData.sublistView(text);
+    final endian = text[0] == 0xfe ? Endian.big : Endian.little;
+    return String.fromCharCodes([
+      for (var n = 2; n < text.length; n += 2) data.getUint16(n, endian),
+    ]);
+  }
+  return utf8.decode(text);
+}
+
+typedef _FragmentSample = ({int position, int size, int time, int duration});
+
+int _checkedTicks(int time, int delta) {
+  final result = BigInt.from(time) + BigInt.from(delta);
+  if (result < BigInt.zero || result > BigInt.from(0x7fffffffffffffff)) {
+    _invalid();
+  }
+  return result.toInt();
+}
+
+List<_FragmentSample>? _fragmentSamples(
+  _Box moov,
+  RandomAccessFile file,
+  int length,
+  int trackId,
+  int initialTime,
+  int remaining,
+) {
+  final mvex = moov.child('mvex');
+  if (mvex == null) return const [];
+  final defaults = mvex.children
+      .where((box) => box.type == 'trex' && _u32(box.data, 4) == trackId)
+      .toList();
+  if (defaults.length != 1) return null;
+  final trex = defaults.single.data;
+  if (trex.length != 24) _invalid();
+  if (_u32(trex, 0) != 0 || _u32(trex, 8) != 1) return null;
+  final samples = <_FragmentSample>[];
+  var decodeEnd = initialTime;
+  var metadata = moov.data.length;
+  for (final box in _fileBoxes(file, length)) {
+    if (box.type != 'moof') continue;
+    metadata += box.size - box.headerSize;
+    if (metadata > _maxMetadata) _invalid();
+    final moof = _Box(
+      'moof',
+      _readAt(
+        file,
+        box.offset + box.headerSize,
+        box.size - box.headerSize,
+        length,
+      ),
+    );
+    var trafIndex = 0;
+    for (final traf in moof.children.where((box) => box.type == 'traf')) {
+      final firstTraf = trafIndex++ == 0;
+      final tfhd = traf.child('tfhd')?.data;
+      if (tfhd == null) _invalid();
+      if (_u32(tfhd, 4) != trackId) continue;
+      final flags = _u32(tfhd, 0);
+      if (flags & ~0x03003b != 0) return null;
+      var cursor = 8;
+      final int base;
+      if (flags & 1 != 0) {
+        base = _u64(tfhd, cursor);
+        cursor += 8;
+      } else if (flags & 0x020000 != 0 || firstTraf) {
+        base = box.offset;
+      } else {
+        // 后续 traf 的隐式基址依赖其他轨的数据布局，尚不猜测该组合。
+        return null;
+      }
+      if (flags & 2 != 0) {
+        if (_u32(tfhd, cursor) != 1) return null;
+        cursor += 4;
+      }
+      var duration = _u32(trex, 12);
+      var size = _u32(trex, 16);
+      if (flags & 8 != 0) {
+        duration = _u32(tfhd, cursor);
+        cursor += 4;
+      }
+      if (flags & 16 != 0) {
+        size = _u32(tfhd, cursor);
+        cursor += 4;
+      }
+      if (flags & 32 != 0) {
+        _u32(tfhd, cursor);
+        cursor += 4;
+      }
+      if (cursor != tfhd.length) _invalid();
+      var clock = decodeEnd;
+      final tfdt = traf.child('tfdt')?.data;
+      if (tfdt != null) {
+        if (tfdt.isEmpty ||
+            tfdt[0] > 1 ||
+            tfdt.length != (tfdt[0] == 1 ? 12 : 8)) {
+          _invalid();
+        }
+        clock = tfdt[0] == 1 ? _u64(tfdt, 4) : _u32(tfdt, 4);
+      }
+      if (clock < decodeEnd) _invalid();
+      int? position;
+      for (final run in traf.children.where((box) => box.type == 'trun')) {
+        final data = run.data;
+        if (data.length < 8 || data[0] > 1) _invalid();
+        final runFlags = _u32(data, 0) & 0xffffff;
+        if (runFlags & ~0xf05 != 0) return null;
+        final count = _u32(data, 4);
+        if (count > remaining - samples.length ||
+            flags & 0x010000 != 0 && count > 0) {
+          _invalid();
+        }
+        var entry = 8;
+        if (runFlags & 1 != 0) {
+          _u32(data, entry);
+          position = base + ByteData.sublistView(data).getInt32(entry);
+          entry += 4;
+        } else if (position == null) {
+          if (flags & 1 == 0) {
+            if (count > 0) return null;
+          } else {
+            position = base;
+          }
+        }
+        if (runFlags & 4 != 0) {
+          _u32(data, entry);
+          entry += 4;
+        }
+        var stride = 0;
+        for (final flag in [0x100, 0x200, 0x400, 0x800]) {
+          if (runFlags & flag != 0) stride += 4;
+        }
+        if (data.length != entry + count * stride) _invalid();
+        for (var i = 0; i < count; i++) {
+          final sampleDuration = runFlags & 0x100 != 0
+              ? _u32(data, entry)
+              : duration;
+          if (runFlags & 0x100 != 0) entry += 4;
+          final sampleSize = runFlags & 0x200 != 0 ? _u32(data, entry) : size;
+          if (runFlags & 0x200 != 0) entry += 4;
+          if (runFlags & 0x400 != 0) entry += 4;
+          if (runFlags & 0x800 != 0) {
+            _u32(data, entry);
+            entry += 4;
+          }
+          if (sampleDuration == 0 || sampleSize < 2) _invalid();
+          samples.add((
+            position: position!,
+            size: sampleSize,
+            // 章节与普通 stts 路径保持同一 DTS 时钟；CTO 不改章节定位。
+            time: clock,
+            duration: sampleDuration,
+          ));
+          position += sampleSize;
+          clock = _checkedTicks(clock, sampleDuration);
+        }
+      }
+      decodeEnd = clock;
+    }
+  }
+  return samples;
+}
+
+typedef _ChapterTimeline = ({
+  int movieScale,
+  List<({int duration, int mediaTime})> edits,
+});
+
+_ChapterTimeline? _chapterTimeline(_Box moov, Uint8List bytes) {
+  if (bytes.length < 8 || bytes[0] > 1) _invalid();
+  final count = _u32(bytes, 4);
+  final stride = bytes[0] == 1 ? 20 : 12;
+  if (count > _maxChapters || bytes.length != 8 + count * stride) _invalid();
+  if (count == 0) return null;
+  final edits = <({int duration, int mediaTime})>[];
+  final data = ByteData.sublistView(bytes);
+  for (var i = 0; i < count; i++) {
+    final offset = 8 + i * stride;
+    final duration = bytes[0] == 1 ? _u64(bytes, offset) : _u32(bytes, offset);
+    final mediaTime = bytes[0] == 1
+        ? data.getInt64(offset + 8)
+        : data.getInt32(offset + 4);
+    if (mediaTime < -1) _invalid();
+    // 非正常速度与驻留编辑继续明确降级，不猜测播放器的时间换算。
+    if (_u32(bytes, offset + stride - 4) != 0x10000) return null;
+    edits.add((duration: duration, mediaTime: mediaTime));
+  }
+  final movie = moov.child('mvhd')?.data;
+  if (movie == null || movie.isEmpty || movie[0] > 1) _invalid();
+  final scale = _u32(movie, movie[0] == 1 ? 20 : 12);
+  if (scale == 0) _invalid();
+  return (movieScale: scale, edits: edits);
+}
+
+List<AudioChapter> _mapEdits(
+  List<AudioChapter> chapters,
+  List<int> times,
+  int mediaEnd,
+  int mediaScale,
+  _ChapterTimeline timeline,
+) {
+  final result = <AudioChapter>[];
+  final movieScale = BigInt.from(timeline.movieScale);
+  final scale = BigInt.from(mediaScale);
+  final denominator = movieScale * scale;
+  var presentation = BigInt.zero;
+  var lastSample = -1;
+  BigInt? lastEnd;
+  for (final edit in timeline.edits) {
+    final duration = BigInt.from(edit.duration);
+    final unbounded = timeline.edits.length == 1 && edit.duration == 0;
+    if (edit.mediaTime >= 0 && (edit.duration > 0 || unbounded)) {
+      // 找到裁剪起点正在显示的章节，不能只保留起点落在区间内的章节标题。
+      var low = 0;
+      var high = times.length;
+      while (low < high) {
+        final middle = (low + high) ~/ 2;
+        final end = middle + 1 < times.length ? times[middle + 1] : mediaEnd;
+        if (end <= edit.mediaTime) {
+          low = middle + 1;
+        } else {
+          high = middle;
+        }
+      }
+      final origin = BigInt.from(edit.mediaTime) * movieScale;
+      final limit = unbounded
+          ? BigInt.from(mediaEnd) * movieScale
+          : origin + duration * scale;
+      for (var i = low; i < times.length; i++) {
+        final start = BigInt.from(times[i]) * movieScale;
+        if (start >= limit) break;
+        final end =
+            BigInt.from(i + 1 < times.length ? times[i + 1] : mediaEnd) *
+            movieScale;
+        final mappedStart =
+            presentation * scale + (start > origin ? start : origin) - origin;
+        final mappedEnd =
+            presentation * scale + (end < limit ? end : limit) - origin;
+        // 连续编辑切开同一章节时合并，不人为增加重复章节标记；空编辑间隔保留。
+        if (lastSample != i || lastEnd != mappedStart) {
+          if (result.length >= _maxChapters) _invalid();
+          final microseconds =
+              mappedStart * BigInt.from(1000000) ~/ denominator;
+          if (microseconds < BigInt.zero ||
+              microseconds > BigInt.from(0x7fffffffffffffff)) {
+            _invalid();
+          }
+          result.add(
+            AudioChapter(
+              title: chapters[i].title,
+              start: Duration(microseconds: microseconds.toInt()),
+            ),
+          );
+        }
+        lastSample = i;
+        lastEnd = mappedEnd;
+      }
+    }
+    presentation += duration;
+  }
+  return result;
 }
 
 int _microseconds(int ticks, int scale) {
