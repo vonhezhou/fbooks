@@ -10,6 +10,21 @@ class DriftBookCollectionRepository implements BookCollectionRepository {
   final LocalDatabase _database;
 
   @override
+  Future<void> createWithPublications(
+    BookCollection collection,
+    Set<PublicationId> publicationIds,
+  ) async {
+    final ids = Set<PublicationId>.of(publicationIds);
+    await _database.transaction(() async {
+      if (await findById(collection.id) != null) {
+        throw StateError('Collection already exists');
+      }
+      await save(collection);
+      await setPublications(collection.id, ids, included: true);
+    });
+  }
+
+  @override
   Future<void> addPublication(
     String collectionId,
     PublicationId publicationId,

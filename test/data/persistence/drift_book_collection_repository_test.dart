@@ -30,6 +30,93 @@ void main() {
     ),
   );
 
+  for (final failure in ['second-member', 'missing-book', 'read-only']) {
+    test('new collection rolls back $failure and retries atomically', () async {
+      openDatabase();
+      await seedBook('first');
+      if (failure != 'missing-book') await seedBook('second');
+      final collection = BookCollection(
+        id: 'new',
+        name: 'New collection',
+        kind: BookCollectionKind.custom,
+        createdAt: DateTime(2026),
+        updatedAt: DateTime(2026),
+      );
+      if (failure == 'second-member') {
+        await database.customStatement(
+          "CREATE TRIGGER fail_new_second BEFORE INSERT ON stored_collection_publications WHEN NEW.publication_id = 'second' BEGIN SELECT RAISE(ABORT, 'second member failure'); END",
+        );
+      } else if (failure == 'read-only') {
+        await database.customStatement('PRAGMA query_only=ON');
+      }
+      await expectLater(
+        repository.createWithPublications(collection, {'first', 'second'}),
+        throwsA(
+          failure == 'missing-book'
+              ? isA<StateError>()
+              : predicate(
+                  (Object error) => '$error'.contains(
+                    failure == 'second-member'
+                        ? 'second member failure'
+                        : 'readonly',
+                  ),
+                ),
+        ),
+      );
+      expect(await repository.findById(collection.id), isNull);
+      expect(await repository.listPublicationIds(collection.id), isEmpty);
+      if (failure == 'second-member') {
+        await database.customStatement('DROP TRIGGER fail_new_second');
+      } else if (failure == 'read-only') {
+        await database.customStatement('PRAGMA query_only=OFF');
+      } else {
+        await seedBook('second');
+      }
+      await repository.createWithPublications(collection, {'first', 'second'});
+      expect((await repository.listCollections()).single.name, collection.name);
+      expect(
+        await repository.listPublicationIds(collection.id),
+        unorderedEquals(['first', 'second']),
+      );
+      await expectLater(
+        repository.createWithPublications(collection, {'first', 'second'}),
+        throwsStateError,
+      );
+      expect(await repository.listCollections(), hasLength(1));
+    });
+  }
+
+  test(
+    'new collection cannot replace an existing collection or its members',
+    () async {
+      openDatabase();
+      await seedBook('first');
+      final existing = BookCollection(
+        id: 'existing',
+        name: 'Keep original',
+        kind: BookCollectionKind.custom,
+        createdAt: DateTime(2026),
+        updatedAt: DateTime(2026),
+      );
+      await repository.createWithPublications(existing, {'first'});
+      await expectLater(
+        repository.createWithPublications(
+          BookCollection(
+            id: existing.id,
+            name: 'Must not replace',
+            kind: existing.kind,
+            createdAt: existing.createdAt,
+            updatedAt: existing.updatedAt,
+          ),
+          {},
+        ),
+        throwsStateError,
+      );
+      expect((await repository.findById(existing.id))!.name, existing.name);
+      expect(await repository.listPublicationIds(existing.id), ['first']);
+    },
+  );
+
   test('batch add rolls back earlier members and system creation, then retries idempotently', () async {
     openDatabase();
     await seedBook('first');

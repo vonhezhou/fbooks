@@ -1524,6 +1524,15 @@ class _BookCollectionRepository implements BookCollectionRepository {
   @override
   Future<BookCollection?> findById(String id) async => null;
   @override
+  Future<void> createWithPublications(
+    BookCollection collection,
+    Set<PublicationId> publicationIds,
+  ) async {
+    await save(collection);
+    await setPublications(collection.id, publicationIds, included: true);
+  }
+
+  @override
   Future<void> save(BookCollection collection) async {}
   @override
   Future<void> delete(String id) async {}

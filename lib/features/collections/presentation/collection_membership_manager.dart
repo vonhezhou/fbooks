@@ -83,45 +83,11 @@ class _CollectionMembershipManager extends ConsumerWidget {
       ),
       actions: [
         TextButton(
-          onPressed: () async {
-            final controller = TextEditingController();
-            final name = await showDialog<String>(
-              context: context,
-              builder: (context) => FbooksDialog(
-                title: Text(AppLocalizations.of(context).newCollection),
-                content: TextField(
-                  controller: controller,
-                  autofocus: true,
-                  decoration: InputDecoration(
-                    labelText: AppLocalizations.of(context).name,
-                  ),
-                ),
-                actions: [
-                  TextButton(
-                    onPressed: () => Navigator.pop(context),
-                    child: Text(AppLocalizations.of(context).cancel),
-                  ),
-                  FilledButton(
-                    onPressed: () =>
-                        Navigator.pop(context, controller.text.trim()),
-                    child: Text(AppLocalizations.of(context).create),
-                  ),
-                ],
-              ),
-            );
-            if (name == null || name.isEmpty) return;
-            final collection = BookCollection(
-              id: const Uuid().v4(),
-              name: name,
-              kind: BookCollectionKind.custom,
-              createdAt: DateTime.now(),
-              updatedAt: DateTime.now(),
-            );
-            await repository.save(collection);
-            for (final id in publicationIds) {
-              await repository.addPublication(collection.id, id);
-            }
-          },
+          onPressed: () => showDialog<void>(
+            context: context,
+            builder: (_) =>
+                _NewCollectionDialog(publicationIds: Set.of(publicationIds)),
+          ),
           child: Text(AppLocalizations.of(context).newCollection),
         ),
         FilledButton(
@@ -129,6 +95,107 @@ class _CollectionMembershipManager extends ConsumerWidget {
           child: Text(AppLocalizations.of(context).done),
         ),
       ],
+    );
+  }
+}
+
+class _NewCollectionDialog extends ConsumerStatefulWidget {
+  const _NewCollectionDialog({required this.publicationIds});
+
+  final Set<PublicationId> publicationIds;
+
+  @override
+  ConsumerState<_NewCollectionDialog> createState() =>
+      _NewCollectionDialogState();
+}
+
+class _NewCollectionDialogState extends ConsumerState<_NewCollectionDialog> {
+  final _controller = TextEditingController();
+  final _id = const Uuid().v4();
+  var _saving = false;
+  var _failed = false;
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  Future<void> _create() async {
+    final name = _controller.text.trim();
+    if (_saving || name.isEmpty) return;
+    setState(() {
+      _saving = true;
+      _failed = false;
+    });
+    try {
+      final now = DateTime.now();
+      await ref
+          .read(bookCollectionRepositoryProvider)
+          .createWithPublications(
+            BookCollection(
+              id: _id,
+              name: name,
+              kind: BookCollectionKind.custom,
+              createdAt: now,
+              updatedAt: now,
+            ),
+            widget.publicationIds,
+          );
+      if (mounted) Navigator.pop(context);
+    } catch (_) {
+      if (mounted) {
+        setState(() {
+          _saving = false;
+          _failed = true;
+        });
+      }
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    return PopScope(
+      canPop: !_saving,
+      child: FbooksDialog(
+        canClose: !_saving,
+        title: Text(l10n.newCollection),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            TextField(
+              controller: _controller,
+              autofocus: true,
+              enabled: !_saving,
+              onChanged: (_) => setState(() {}),
+              decoration: InputDecoration(labelText: l10n.name),
+            ),
+            if (_failed)
+              Padding(
+                padding: const EdgeInsets.only(top: 12),
+                child: Text(
+                  l10n.collectionMembershipSaveFailed,
+                  key: const Key('new-collection-error'),
+                  style: TextStyle(color: Theme.of(context).colorScheme.error),
+                ),
+              ),
+          ],
+        ),
+        actions: [
+          TextButton(
+            onPressed: _saving ? null : () => Navigator.pop(context),
+            child: Text(l10n.cancel),
+          ),
+          FilledButton(
+            onPressed: _saving || _controller.text.trim().isEmpty
+                ? null
+                : _create,
+            child: Text(l10n.create),
+          ),
+        ],
+      ),
     );
   }
 }

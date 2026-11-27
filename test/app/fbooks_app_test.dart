@@ -2250,6 +2250,15 @@ class _EmptyBookCollectionRepository implements BookCollectionRepository {
   ) async {}
 
   @override
+  Future<void> createWithPublications(
+    BookCollection collection,
+    Set<PublicationId> publicationIds,
+  ) async {
+    await save(collection);
+    await setPublications(collection.id, publicationIds, included: true);
+  }
+
+  @override
   Future<void> save(BookCollection collection) async {}
 
   @override
@@ -2309,6 +2318,15 @@ class _FixedBookCollectionRepository implements BookCollectionRepository {
     String collectionId,
     PublicationId publicationId,
   ) async {}
+
+  @override
+  Future<void> createWithPublications(
+    BookCollection collection,
+    Set<PublicationId> publicationIds,
+  ) async {
+    await save(collection);
+    await setPublications(collection.id, publicationIds, included: true);
+  }
 
   @override
   Future<void> save(BookCollection collection) async {}
