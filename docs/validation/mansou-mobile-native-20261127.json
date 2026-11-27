@@ -1,0 +1,2826 @@
+{
+  "date": "2026-11-27",
+  "scope": "Production Mansou management page, real NUC list, simulator native input, and writes restricted to two newly created novel test sources per group",
+  "platforms": {
+    "ios": {
+      "serverScopeAndCleanup": {
+        "endpoint": "http://192.168.30.147:3210/",
+        "authMode": "none",
+        "sources": [
+          {
+            "id": "local:64e392ce4bfd7971",
+            "name": "Fbooks acceptance d6fe177806c5458cabd8510821b2297b 0",
+            "url": "https://fbooks-acceptance-d6fe177806c5458cabd8510821b2297b-0.invalid/"
+          },
+          {
+            "id": "local:9bdbaac34e379ddb",
+            "name": "Fbooks acceptance d6fe177806c5458cabd8510821b2297b 1",
+            "url": "https://fbooks-acceptance-d6fe177806c5458cabd8510821b2297b-1.invalid/"
+          }
+        ],
+        "beforeCounts": {
+          "novels": 320,
+          "comics": 3
+        },
+        "passed": true,
+        "cleanupPassed": true,
+        "calls": [
+          {
+            "method": "GET",
+            "path": "novels/sources",
+            "status": 200
+          },
+          {
+            "method": "GET",
+            "path": "sources/metadata",
+            "status": 200
+          },
+          {
+            "method": "GET",
+            "path": "auth/session",
+            "status": 200
+          },
+          {
+            "method": "POST",
+            "path": "novels/sources/import",
+            "status": 200
+          },
+          {
+            "method": "GET",
+            "path": "novels/sources",
+            "status": 200
+          },
+          {
+            "method": "GET",
+            "path": "novels/sources/local%3A64e392ce4bfd7971/rule",
+            "status": 200
+          },
+          {
+            "method": "GET",
+            "path": "novels/sources/local%3A9bdbaac34e379ddb/rule",
+            "status": 200
+          },
+          {
+            "method": "POST",
+            "path": "novels/sources/batch",
+            "status": 200
+          },
+          {
+            "method": "GET",
+            "path": "novels/sources",
+            "status": 200
+          },
+          {
+            "method": "GET",
+            "path": "sources/metadata",
+            "status": 200
+          }
+        ],
+        "clientExitCode": 0,
+        "afterCounts": {
+          "novels": 320,
+          "comics": 3
+        },
+        "originalNovelStatesSha256": "765d9e5c3feb075336415c7a0f903ae4d2b516411e0f09aeb8433d91fbae358f",
+        "originalComicStatesSha256": "63363f42292a25a31422c46da0f31deea5085800deba69d65d31f81c331adb96"
+      },
+      "nativeSummary": {
+        "passed": true,
+        "platform": "ios-simulator",
+        "mansou": true,
+        "processes": [
+          75885,
+          75977
+        ],
+        "actions": [
+          {
+            "kind": "native-scroll",
+            "up": true,
+            "pid": 75885
+          },
+          {
+            "kind": "native-scroll",
+            "up": false,
+            "pid": 75885
+          },
+          {
+            "kind": "native-touch",
+            "label": "mansou-query",
+            "pid": 75885,
+            "target": {
+              "x": 201.0,
+              "y": 226.0,
+              "width": 370.0,
+              "height": 48.0,
+              "text": null
+            }
+          },
+          {
+            "kind": "native-keyboard",
+            "text": "Fbooks acceptance d6fe177806c5458cabd8510821b2297b",
+            "pid": 75885
+          },
+          {
+            "kind": "native-touch",
+            "label": "select-visible-managed-sources",
+            "pid": 75885,
+            "target": {
+              "x": 40.0,
+              "y": 330.0,
+              "width": 48.0,
+              "height": 48.0,
+              "selected": false
+            }
+          },
+          {
+            "kind": "native-touch",
+            "label": "Enable",
+            "pid": 75885,
+            "target": {
+              "x": 276.1517639160156,
+              "y": 330.0,
+              "width": 70.0825424194336,
+              "height": 48.0
+            }
+          },
+          {
+            "kind": "native-touch",
+            "label": "Retry",
+            "pid": 75885,
+            "target": {
+              "x": 267.05281829833984,
+              "y": 474.0,
+              "width": 64.0,
+              "height": 48.0
+            }
+          },
+          {
+            "kind": "native-touch",
+            "label": "select-visible-managed-sources",
+            "pid": 75885,
+            "target": {
+              "x": 40.0,
+              "y": 330.0,
+              "width": 48.0,
+              "height": 48.0,
+              "selected": false
+            }
+          },
+          {
+            "kind": "native-touch",
+            "label": "Disable",
+            "pid": 75885,
+            "target": {
+              "x": 348.5965175628662,
+              "y": 330.0,
+              "width": 74.80696487426758,
+              "height": 48.0
+            }
+          },
+          {
+            "kind": "native-touch",
+            "label": "favorite-novel-local:64e392ce4bfd7971",
+            "pid": 75885,
+            "target": {
+              "x": 290.0,
+              "y": 412.5,
+              "width": 48.0,
+              "height": 48.0,
+              "selected": false
+            }
+          },
+          {
+            "kind": "native-touch",
+            "label": "favorite-novel-local:64e392ce4bfd7971",
+            "pid": 75885,
+            "target": {
+              "x": 290.0,
+              "y": 412.5,
+              "width": 48.0,
+              "height": 48.0,
+              "selected": true
+            }
+          }
+        ],
+        "snapshots": [
+          {
+            "label": "sources-loaded",
+            "pid": 75885,
+            "file": "000-sources-loaded.json"
+          },
+          {
+            "label": "before-scroll",
+            "pid": 75885,
+            "file": "001-before-scroll.json"
+          },
+          {
+            "label": "after-scroll",
+            "pid": 75885,
+            "file": "002-after-scroll.json"
+          },
+          {
+            "label": "before-scroll",
+            "pid": 75885,
+            "file": "003-before-scroll.json"
+          },
+          {
+            "label": "after-scroll",
+            "pid": 75885,
+            "file": "004-after-scroll.json"
+          },
+          {
+            "label": "before-2",
+            "pid": 75885,
+            "file": "005-before-2.json"
+          },
+          {
+            "label": "before-2",
+            "pid": 75885,
+            "file": "006-before-2.json"
+          },
+          {
+            "label": "before-2",
+            "pid": 75885,
+            "file": "007-before-2.json"
+          },
+          {
+            "label": "before-2",
+            "pid": 75885,
+            "file": "008-before-2.json"
+          },
+          {
+            "label": "before-2",
+            "pid": 75885,
+            "file": "009-before-2.json"
+          },
+          {
+            "label": "before-2",
+            "pid": 75885,
+            "file": "010-before-2.json"
+          },
+          {
+            "label": "after-3",
+            "pid": 75885,
+            "file": "011-after-3.json"
+          },
+          {
+            "label": "keyboard-3",
+            "pid": 75885,
+            "file": "012-keyboard-3.json"
+          },
+          {
+            "label": "typed-4",
+            "pid": 75885,
+            "file": "013-typed-4.json"
+          },
+          {
+            "label": "keyboard-dismissed",
+            "pid": 75885,
+            "file": "014-keyboard-dismissed.json"
+          },
+          {
+            "label": "keyboard-dismissed",
+            "pid": 75885,
+            "file": "015-keyboard-dismissed.json"
+          },
+          {
+            "label": "test-source-filter",
+            "pid": 75885,
+            "file": "016-test-source-filter.json"
+          },
+          {
+            "label": "before-4",
+            "pid": 75885,
+            "file": "017-before-4.json"
+          },
+          {
+            "label": "before-4",
+            "pid": 75885,
+            "file": "018-before-4.json"
+          },
+          {
+            "label": "after-5",
+            "pid": 75885,
+            "file": "019-after-5.json"
+          },
+          {
+            "label": "two-test-sources-selected",
+            "pid": 75885,
+            "file": "020-two-test-sources-selected.json"
+          },
+          {
+            "label": "before-5",
+            "pid": 75885,
+            "file": "021-before-5.json"
+          },
+          {
+            "label": "before-5",
+            "pid": 75885,
+            "file": "022-before-5.json"
+          },
+          {
+            "label": "after-6",
+            "pid": 75885,
+            "file": "023-after-6.json"
+          },
+          {
+            "label": "batch-failure",
+            "pid": 75885,
+            "file": "024-batch-failure.json"
+          },
+          {
+            "label": "before-6",
+            "pid": 75885,
+            "file": "025-before-6.json"
+          },
+          {
+            "label": "before-6",
+            "pid": 75885,
+            "file": "026-before-6.json"
+          },
+          {
+            "label": "after-7",
+            "pid": 75885,
+            "file": "027-after-7.json"
+          },
+          {
+            "label": "batch-retried",
+            "pid": 75885,
+            "file": "028-batch-retried.json"
+          },
+          {
+            "label": "before-7",
+            "pid": 75885,
+            "file": "029-before-7.json"
+          },
+          {
+            "label": "before-7",
+            "pid": 75885,
+            "file": "030-before-7.json"
+          },
+          {
+            "label": "after-8",
+            "pid": 75885,
+            "file": "031-after-8.json"
+          },
+          {
+            "label": "before-8",
+            "pid": 75885,
+            "file": "032-before-8.json"
+          },
+          {
+            "label": "before-8",
+            "pid": 75885,
+            "file": "033-before-8.json"
+          },
+          {
+            "label": "after-9",
+            "pid": 75885,
+            "file": "034-after-9.json"
+          },
+          {
+            "label": "batch-disabled",
+            "pid": 75885,
+            "file": "035-batch-disabled.json"
+          },
+          {
+            "label": "before-9",
+            "pid": 75885,
+            "file": "036-before-9.json"
+          },
+          {
+            "label": "before-9",
+            "pid": 75885,
+            "file": "037-before-9.json"
+          },
+          {
+            "label": "after-10",
+            "pid": 75885,
+            "file": "038-after-10.json"
+          },
+          {
+            "label": "favorite-on",
+            "pid": 75885,
+            "file": "039-favorite-on.json"
+          },
+          {
+            "label": "before-10",
+            "pid": 75885,
+            "file": "040-before-10.json"
+          },
+          {
+            "label": "before-10",
+            "pid": 75885,
+            "file": "041-before-10.json"
+          },
+          {
+            "label": "after-11",
+            "pid": 75885,
+            "file": "042-after-11.json"
+          },
+          {
+            "label": "favorite-off",
+            "pid": 75885,
+            "file": "043-favorite-off.json"
+          },
+          {
+            "label": "reopened",
+            "pid": 75977,
+            "file": "044-reopened.json"
+          }
+        ],
+        "simulatedFailure": "503 injected at management service boundary; not a NUC 503",
+        "limitations": [
+          "ASCII simulator input only; physical devices and required-auth deployment unverified"
+        ]
+      },
+      "selectedStates": {
+        "000-sources-loaded.json": {
+          "label": "sources-loaded",
+          "pid": 75885,
+          "keyboardInset": 0.0,
+          "pointerDowns": [],
+          "managementCalls": [],
+          "testControls": {
+            "select-visible-managed-sources": {
+              "x": 40.0,
+              "y": 330.0,
+              "width": 48.0,
+              "height": 48.0,
+              "selected": false
+            }
+          },
+          "frameworkErrors": []
+        },
+        "001-before-scroll.json": {
+          "label": "before-scroll",
+          "pid": 75885,
+          "keyboardInset": 0.0,
+          "pointerDowns": [],
+          "managementCalls": [],
+          "testControls": {
+            "select-visible-managed-sources": {
+              "x": 40.0,
+              "y": 330.0,
+              "width": 48.0,
+              "height": 48.0,
+              "selected": false
+            }
+          },
+          "frameworkErrors": []
+        },
+        "002-after-scroll.json": {
+          "label": "after-scroll",
+          "pid": 75885,
+          "keyboardInset": 0.0,
+          "pointerDowns": [
+            {
+              "kind": "touch",
+              "x": 201.0,
+              "y": 699.0
+            }
+          ],
+          "managementCalls": [],
+          "testControls": {
+            "select-visible-managed-sources": {
+              "x": 40.0,
+              "y": -567.7304026637347,
+              "width": 48.0,
+              "height": 48.0,
+              "selected": false
+            }
+          },
+          "frameworkErrors": []
+        },
+        "003-before-scroll.json": {
+          "label": "before-scroll",
+          "pid": 75885,
+          "keyboardInset": 0.0,
+          "pointerDowns": [
+            {
+              "kind": "touch",
+              "x": 201.0,
+              "y": 699.0
+            }
+          ],
+          "managementCalls": [],
+          "testControls": {
+            "select-visible-managed-sources": {
+              "x": 40.0,
+              "y": -588.6054498662374,
+              "width": 48.0,
+              "height": 48.0,
+              "selected": false
+            }
+          },
+          "frameworkErrors": []
+        },
+        "004-after-scroll.json": {
+          "label": "after-scroll",
+          "pid": 75885,
+          "keyboardInset": 0.0,
+          "pointerDowns": [
+            {
+              "kind": "touch",
+              "x": 201.0,
+              "y": 699.0
+            },
+            {
+              "kind": "touch",
+              "x": 201.0,
+              "y": 262.0
+            }
+          ],
+          "managementCalls": [],
+          "testControls": {
+            "select-visible-managed-sources": {
+              "x": 40.0,
+              "y": 262.8880535014566,
+              "width": 48.0,
+              "height": 48.0,
+              "selected": false
+            }
+          },
+          "frameworkErrors": []
+        },
+        "016-test-source-filter.json": {
+          "label": "test-source-filter",
+          "pid": 75885,
+          "keyboardInset": 0.0,
+          "pointerDowns": [
+            {
+              "kind": "touch",
+              "x": 201.0,
+              "y": 699.0
+            },
+            {
+              "kind": "touch",
+              "x": 201.0,
+              "y": 262.0
+            },
+            {
+              "kind": "touch",
+              "x": 201.0,
+              "y": 226.0
+            }
+          ],
+          "managementCalls": [],
+          "testControls": {
+            "select-visible-managed-sources": {
+              "x": 40.0,
+              "y": 330.0,
+              "width": 48.0,
+              "height": 48.0,
+              "selected": false
+            },
+            "select-novel-local:64e392ce4bfd7971": {
+              "x": 52.0,
+              "y": 412.5,
+              "width": 48.0,
+              "height": 48.0,
+              "selected": false
+            },
+            "favorite-novel-local:64e392ce4bfd7971": {
+              "x": 290.0,
+              "y": 412.5,
+              "width": 48.0,
+              "height": 48.0,
+              "selected": false
+            },
+            "enabled-novel-local:64e392ce4bfd7971": {
+              "x": 344.0,
+              "y": 412.5,
+              "width": 60.0,
+              "height": 48.0,
+              "selected": false
+            },
+            "select-novel-local:9bdbaac34e379ddb": {
+              "x": 52.0,
+              "y": 550.5,
+              "width": 48.0,
+              "height": 48.0,
+              "selected": false
+            },
+            "favorite-novel-local:9bdbaac34e379ddb": {
+              "x": 290.0,
+              "y": 550.5,
+              "width": 48.0,
+              "height": 48.0,
+              "selected": false
+            },
+            "enabled-novel-local:9bdbaac34e379ddb": {
+              "x": 344.0,
+              "y": 550.5,
+              "width": 60.0,
+              "height": 48.0,
+              "selected": false
+            }
+          },
+          "frameworkErrors": []
+        },
+        "020-two-test-sources-selected.json": {
+          "label": "two-test-sources-selected",
+          "pid": 75885,
+          "keyboardInset": 0.0,
+          "pointerDowns": [
+            {
+              "kind": "touch",
+              "x": 201.0,
+              "y": 699.0
+            },
+            {
+              "kind": "touch",
+              "x": 201.0,
+              "y": 262.0
+            },
+            {
+              "kind": "touch",
+              "x": 201.0,
+              "y": 226.0
+            },
+            {
+              "kind": "touch",
+              "x": 40.0,
+              "y": 330.0
+            }
+          ],
+          "managementCalls": [],
+          "testControls": {
+            "select-visible-managed-sources": {
+              "x": 40.0,
+              "y": 330.0,
+              "width": 48.0,
+              "height": 48.0,
+              "selected": true
+            },
+            "select-novel-local:64e392ce4bfd7971": {
+              "x": 52.0,
+              "y": 412.5,
+              "width": 48.0,
+              "height": 48.0,
+              "selected": true
+            },
+            "favorite-novel-local:64e392ce4bfd7971": {
+              "x": 290.0,
+              "y": 412.5,
+              "width": 48.0,
+              "height": 48.0,
+              "selected": false
+            },
+            "enabled-novel-local:64e392ce4bfd7971": {
+              "x": 344.0,
+              "y": 412.5,
+              "width": 60.0,
+              "height": 48.0,
+              "selected": false
+            },
+            "select-novel-local:9bdbaac34e379ddb": {
+              "x": 52.0,
+              "y": 550.5,
+              "width": 48.0,
+              "height": 48.0,
+              "selected": true
+            },
+            "favorite-novel-local:9bdbaac34e379ddb": {
+              "x": 290.0,
+              "y": 550.5,
+              "width": 48.0,
+              "height": 48.0,
+              "selected": false
+            },
+            "enabled-novel-local:9bdbaac34e379ddb": {
+              "x": 344.0,
+              "y": 550.5,
+              "width": 60.0,
+              "height": 48.0,
+              "selected": false
+            }
+          },
+          "frameworkErrors": []
+        },
+        "024-batch-failure.json": {
+          "label": "batch-failure",
+          "pid": 75885,
+          "keyboardInset": 0.0,
+          "pointerDowns": [
+            {
+              "kind": "touch",
+              "x": 201.0,
+              "y": 699.0
+            },
+            {
+              "kind": "touch",
+              "x": 201.0,
+              "y": 262.0
+            },
+            {
+              "kind": "touch",
+              "x": 201.0,
+              "y": 226.0
+            },
+            {
+              "kind": "touch",
+              "x": 40.0,
+              "y": 330.0
+            },
+            {
+              "kind": "touch",
+              "x": 276.0,
+              "y": 330.0
+            }
+          ],
+          "managementCalls": [
+            {
+              "action": "enabled",
+              "ids": [
+                "local:64e392ce4bfd7971",
+                "local:9bdbaac34e379ddb"
+              ],
+              "value": true,
+              "simulatedFailure": true
+            }
+          ],
+          "testControls": {
+            "select-visible-managed-sources": {
+              "x": 40.0,
+              "y": 330.0,
+              "width": 48.0,
+              "height": 48.0,
+              "selected": true
+            },
+            "select-novel-local:64e392ce4bfd7971": {
+              "x": 52.0,
+              "y": 572.5,
+              "width": 48.0,
+              "height": 48.0,
+              "selected": true
+            },
+            "favorite-novel-local:64e392ce4bfd7971": {
+              "x": 290.0,
+              "y": 572.5,
+              "width": 48.0,
+              "height": 48.0,
+              "selected": false
+            },
+            "enabled-novel-local:64e392ce4bfd7971": {
+              "x": 344.0,
+              "y": 572.5,
+              "width": 60.0,
+              "height": 48.0,
+              "selected": false
+            },
+            "select-novel-local:9bdbaac34e379ddb": {
+              "x": 52.0,
+              "y": 750.5,
+              "width": 48.0,
+              "height": 48.0,
+              "selected": true
+            },
+            "favorite-novel-local:9bdbaac34e379ddb": {
+              "x": 290.0,
+              "y": 750.5,
+              "width": 48.0,
+              "height": 48.0,
+              "selected": false
+            },
+            "enabled-novel-local:9bdbaac34e379ddb": {
+              "x": 344.0,
+              "y": 750.5,
+              "width": 60.0,
+              "height": 48.0,
+              "selected": false
+            }
+          },
+          "frameworkErrors": []
+        },
+        "028-batch-retried.json": {
+          "label": "batch-retried",
+          "pid": 75885,
+          "keyboardInset": 0.0,
+          "pointerDowns": [
+            {
+              "kind": "touch",
+              "x": 201.0,
+              "y": 699.0
+            },
+            {
+              "kind": "touch",
+              "x": 201.0,
+              "y": 262.0
+            },
+            {
+              "kind": "touch",
+              "x": 201.0,
+              "y": 226.0
+            },
+            {
+              "kind": "touch",
+              "x": 40.0,
+              "y": 330.0
+            },
+            {
+              "kind": "touch",
+              "x": 276.0,
+              "y": 330.0
+            },
+            {
+              "kind": "touch",
+              "x": 267.0,
+              "y": 474.0
+            }
+          ],
+          "managementCalls": [
+            {
+              "action": "enabled",
+              "ids": [
+                "local:64e392ce4bfd7971",
+                "local:9bdbaac34e379ddb"
+              ],
+              "value": true,
+              "simulatedFailure": true
+            },
+            {
+              "action": "enabled",
+              "ids": [
+                "local:64e392ce4bfd7971",
+                "local:9bdbaac34e379ddb"
+              ],
+              "value": true,
+              "simulatedFailure": false
+            }
+          ],
+          "testControls": {
+            "select-visible-managed-sources": {
+              "x": 40.0,
+              "y": 330.0,
+              "width": 48.0,
+              "height": 48.0,
+              "selected": false
+            },
+            "select-novel-local:64e392ce4bfd7971": {
+              "x": 52.0,
+              "y": 412.5,
+              "width": 48.0,
+              "height": 48.0,
+              "selected": false
+            },
+            "favorite-novel-local:64e392ce4bfd7971": {
+              "x": 290.0,
+              "y": 412.5,
+              "width": 48.0,
+              "height": 48.0,
+              "selected": false
+            },
+            "enabled-novel-local:64e392ce4bfd7971": {
+              "x": 344.0,
+              "y": 412.5,
+              "width": 60.0,
+              "height": 48.0,
+              "selected": true
+            },
+            "select-novel-local:9bdbaac34e379ddb": {
+              "x": 52.0,
+              "y": 550.5,
+              "width": 48.0,
+              "height": 48.0,
+              "selected": false
+            },
+            "favorite-novel-local:9bdbaac34e379ddb": {
+              "x": 290.0,
+              "y": 550.5,
+              "width": 48.0,
+              "height": 48.0,
+              "selected": false
+            },
+            "enabled-novel-local:9bdbaac34e379ddb": {
+              "x": 344.0,
+              "y": 550.5,
+              "width": 60.0,
+              "height": 48.0,
+              "selected": true
+            }
+          },
+          "frameworkErrors": []
+        },
+        "035-batch-disabled.json": {
+          "label": "batch-disabled",
+          "pid": 75885,
+          "keyboardInset": 0.0,
+          "pointerDowns": [
+            {
+              "kind": "touch",
+              "x": 201.0,
+              "y": 699.0
+            },
+            {
+              "kind": "touch",
+              "x": 201.0,
+              "y": 262.0
+            },
+            {
+              "kind": "touch",
+              "x": 201.0,
+              "y": 226.0
+            },
+            {
+              "kind": "touch",
+              "x": 40.0,
+              "y": 330.0
+            },
+            {
+              "kind": "touch",
+              "x": 276.0,
+              "y": 330.0
+            },
+            {
+              "kind": "touch",
+              "x": 267.0,
+              "y": 474.0
+            },
+            {
+              "kind": "touch",
+              "x": 40.0,
+              "y": 330.0
+            },
+            {
+              "kind": "touch",
+              "x": 349.0,
+              "y": 330.0
+            }
+          ],
+          "managementCalls": [
+            {
+              "action": "enabled",
+              "ids": [
+                "local:64e392ce4bfd7971",
+                "local:9bdbaac34e379ddb"
+              ],
+              "value": true,
+              "simulatedFailure": true
+            },
+            {
+              "action": "enabled",
+              "ids": [
+                "local:64e392ce4bfd7971",
+                "local:9bdbaac34e379ddb"
+              ],
+              "value": true,
+              "simulatedFailure": false
+            },
+            {
+              "action": "enabled",
+              "ids": [
+                "local:64e392ce4bfd7971",
+                "local:9bdbaac34e379ddb"
+              ],
+              "value": false,
+              "simulatedFailure": false
+            }
+          ],
+          "testControls": {
+            "select-visible-managed-sources": {
+              "x": 40.0,
+              "y": 330.0,
+              "width": 48.0,
+              "height": 48.0,
+              "selected": false
+            },
+            "select-novel-local:64e392ce4bfd7971": {
+              "x": 52.0,
+              "y": 412.5,
+              "width": 48.0,
+              "height": 48.0,
+              "selected": false
+            },
+            "favorite-novel-local:64e392ce4bfd7971": {
+              "x": 290.0,
+              "y": 412.5,
+              "width": 48.0,
+              "height": 48.0,
+              "selected": false
+            },
+            "enabled-novel-local:64e392ce4bfd7971": {
+              "x": 344.0,
+              "y": 412.5,
+              "width": 60.0,
+              "height": 48.0,
+              "selected": false
+            },
+            "select-novel-local:9bdbaac34e379ddb": {
+              "x": 52.0,
+              "y": 550.5,
+              "width": 48.0,
+              "height": 48.0,
+              "selected": false
+            },
+            "favorite-novel-local:9bdbaac34e379ddb": {
+              "x": 290.0,
+              "y": 550.5,
+              "width": 48.0,
+              "height": 48.0,
+              "selected": false
+            },
+            "enabled-novel-local:9bdbaac34e379ddb": {
+              "x": 344.0,
+              "y": 550.5,
+              "width": 60.0,
+              "height": 48.0,
+              "selected": false
+            }
+          },
+          "frameworkErrors": []
+        },
+        "039-favorite-on.json": {
+          "label": "favorite-on",
+          "pid": 75885,
+          "keyboardInset": 0.0,
+          "pointerDowns": [
+            {
+              "kind": "touch",
+              "x": 201.0,
+              "y": 699.0
+            },
+            {
+              "kind": "touch",
+              "x": 201.0,
+              "y": 262.0
+            },
+            {
+              "kind": "touch",
+              "x": 201.0,
+              "y": 226.0
+            },
+            {
+              "kind": "touch",
+              "x": 40.0,
+              "y": 330.0
+            },
+            {
+              "kind": "touch",
+              "x": 276.0,
+              "y": 330.0
+            },
+            {
+              "kind": "touch",
+              "x": 267.0,
+              "y": 474.0
+            },
+            {
+              "kind": "touch",
+              "x": 40.0,
+              "y": 330.0
+            },
+            {
+              "kind": "touch",
+              "x": 349.0,
+              "y": 330.0
+            },
+            {
+              "kind": "touch",
+              "x": 290.0,
+              "y": 412.0
+            }
+          ],
+          "managementCalls": [
+            {
+              "action": "enabled",
+              "ids": [
+                "local:64e392ce4bfd7971",
+                "local:9bdbaac34e379ddb"
+              ],
+              "value": true,
+              "simulatedFailure": true
+            },
+            {
+              "action": "enabled",
+              "ids": [
+                "local:64e392ce4bfd7971",
+                "local:9bdbaac34e379ddb"
+              ],
+              "value": true,
+              "simulatedFailure": false
+            },
+            {
+              "action": "enabled",
+              "ids": [
+                "local:64e392ce4bfd7971",
+                "local:9bdbaac34e379ddb"
+              ],
+              "value": false,
+              "simulatedFailure": false
+            },
+            {
+              "action": "favorite",
+              "ids": [
+                "local:64e392ce4bfd7971"
+              ],
+              "value": true
+            }
+          ],
+          "testControls": {
+            "select-visible-managed-sources": {
+              "x": 40.0,
+              "y": 330.0,
+              "width": 48.0,
+              "height": 48.0,
+              "selected": false
+            },
+            "select-novel-local:64e392ce4bfd7971": {
+              "x": 52.0,
+              "y": 412.5,
+              "width": 48.0,
+              "height": 48.0,
+              "selected": false
+            },
+            "favorite-novel-local:64e392ce4bfd7971": {
+              "x": 290.0,
+              "y": 412.5,
+              "width": 48.0,
+              "height": 48.0,
+              "selected": true
+            },
+            "enabled-novel-local:64e392ce4bfd7971": {
+              "x": 344.0,
+              "y": 412.5,
+              "width": 60.0,
+              "height": 48.0,
+              "selected": false
+            },
+            "select-novel-local:9bdbaac34e379ddb": {
+              "x": 52.0,
+              "y": 550.5,
+              "width": 48.0,
+              "height": 48.0,
+              "selected": false
+            },
+            "favorite-novel-local:9bdbaac34e379ddb": {
+              "x": 290.0,
+              "y": 550.5,
+              "width": 48.0,
+              "height": 48.0,
+              "selected": false
+            },
+            "enabled-novel-local:9bdbaac34e379ddb": {
+              "x": 344.0,
+              "y": 550.5,
+              "width": 60.0,
+              "height": 48.0,
+              "selected": false
+            }
+          },
+          "frameworkErrors": []
+        },
+        "043-favorite-off.json": {
+          "label": "favorite-off",
+          "pid": 75885,
+          "keyboardInset": 0.0,
+          "pointerDowns": [
+            {
+              "kind": "touch",
+              "x": 201.0,
+              "y": 699.0
+            },
+            {
+              "kind": "touch",
+              "x": 201.0,
+              "y": 262.0
+            },
+            {
+              "kind": "touch",
+              "x": 201.0,
+              "y": 226.0
+            },
+            {
+              "kind": "touch",
+              "x": 40.0,
+              "y": 330.0
+            },
+            {
+              "kind": "touch",
+              "x": 276.0,
+              "y": 330.0
+            },
+            {
+              "kind": "touch",
+              "x": 267.0,
+              "y": 474.0
+            },
+            {
+              "kind": "touch",
+              "x": 40.0,
+              "y": 330.0
+            },
+            {
+              "kind": "touch",
+              "x": 349.0,
+              "y": 330.0
+            },
+            {
+              "kind": "touch",
+              "x": 290.0,
+              "y": 412.0
+            },
+            {
+              "kind": "touch",
+              "x": 290.0,
+              "y": 412.0
+            }
+          ],
+          "managementCalls": [
+            {
+              "action": "enabled",
+              "ids": [
+                "local:64e392ce4bfd7971",
+                "local:9bdbaac34e379ddb"
+              ],
+              "value": true,
+              "simulatedFailure": true
+            },
+            {
+              "action": "enabled",
+              "ids": [
+                "local:64e392ce4bfd7971",
+                "local:9bdbaac34e379ddb"
+              ],
+              "value": true,
+              "simulatedFailure": false
+            },
+            {
+              "action": "enabled",
+              "ids": [
+                "local:64e392ce4bfd7971",
+                "local:9bdbaac34e379ddb"
+              ],
+              "value": false,
+              "simulatedFailure": false
+            },
+            {
+              "action": "favorite",
+              "ids": [
+                "local:64e392ce4bfd7971"
+              ],
+              "value": true
+            },
+            {
+              "action": "favorite",
+              "ids": [
+                "local:64e392ce4bfd7971"
+              ],
+              "value": false
+            }
+          ],
+          "testControls": {
+            "select-visible-managed-sources": {
+              "x": 40.0,
+              "y": 330.0,
+              "width": 48.0,
+              "height": 48.0,
+              "selected": false
+            },
+            "select-novel-local:64e392ce4bfd7971": {
+              "x": 52.0,
+              "y": 412.5,
+              "width": 48.0,
+              "height": 48.0,
+              "selected": false
+            },
+            "favorite-novel-local:64e392ce4bfd7971": {
+              "x": 290.0,
+              "y": 412.5,
+              "width": 48.0,
+              "height": 48.0,
+              "selected": false
+            },
+            "enabled-novel-local:64e392ce4bfd7971": {
+              "x": 344.0,
+              "y": 412.5,
+              "width": 60.0,
+              "height": 48.0,
+              "selected": false
+            },
+            "select-novel-local:9bdbaac34e379ddb": {
+              "x": 52.0,
+              "y": 550.5,
+              "width": 48.0,
+              "height": 48.0,
+              "selected": false
+            },
+            "favorite-novel-local:9bdbaac34e379ddb": {
+              "x": 290.0,
+              "y": 550.5,
+              "width": 48.0,
+              "height": 48.0,
+              "selected": false
+            },
+            "enabled-novel-local:9bdbaac34e379ddb": {
+              "x": 344.0,
+              "y": 550.5,
+              "width": 60.0,
+              "height": 48.0,
+              "selected": false
+            }
+          },
+          "frameworkErrors": []
+        },
+        "044-reopened.json": {
+          "label": "reopened",
+          "pid": 75977,
+          "keyboardInset": 0.0,
+          "pointerDowns": [],
+          "managementCalls": [],
+          "testControls": {
+            "select-visible-managed-sources": {
+              "x": 40.0,
+              "y": 330.0,
+              "width": 48.0,
+              "height": 48.0,
+              "selected": false
+            }
+          },
+          "frameworkErrors": []
+        }
+      },
+      "rawDirectory": "/private/tmp/fbooks-mansou-native-ios-20261127-02",
+      "rawFiles": {
+        "client.log": "e365c5390b7b99b1ded77f9314ce6d1bd972739489b0aea48e288addf68c8399",
+        "manifest.json": "be4c05e3ec2d99deb57fe547fc4e9a10028e80c607ea5daf516429232e43f6cb",
+        "native/000-sources-loaded.json": "0a7d8b3381dc60d529de38b18e8a9f87c22c224800bd0f259e90bc8a084d1f83",
+        "native/001-before-scroll.json": "c3bb8350feba70c10fd455b653cb72718cf85ec9ec3baf1a7db4533b29bc33a6",
+        "native/002-after-scroll.json": "fba63d966ee5417cb61eadce8e4a852f27d75941680e44048e965bee18464d3f",
+        "native/003-before-scroll.json": "b32fdfa9d461d056b4f055e6ed1b7c159d13d870c90b9c4204f99e73e5fd9f58",
+        "native/004-after-scroll.json": "1de30f1e544c41e1792e6f7035265487963fa6b39789e1eea9efe7b46a5d0715",
+        "native/005-before-2.json": "f28d3bbf3d0de917df97d621054d9c59062f16ac8fe0f0f38f641c241cc28f96",
+        "native/006-before-2.json": "c3c011af6500032ebe8e6b85aa40c8d249d7ac9e451ac70af5b02d25078ef365",
+        "native/007-before-2.json": "f6088db1268846e51b305a159dcb627537a1c9444866ac283d55e8ad4231283d",
+        "native/008-before-2.json": "55ee557b4e798777dbfe4a140cce0a148df78420232c1446431f5f1ef4617a4d",
+        "native/009-before-2.json": "83e1ef2560cdf030dd93e97086eff1f391fbcab7511d82009fcb870aeea48af4",
+        "native/010-before-2.json": "db7c657b2adeb94aefd4086d8f7960bceb6efbe63e57cc65e4d4d2b801ed5084",
+        "native/011-after-3.json": "279902e4c24e57611d226fb4b66f420f4cbf6a6069d27c885768217959616003",
+        "native/012-keyboard-3.json": "1acc93ec0f1750ec9673e725a4e8af9d009013ace50972df051f0baa492e0972",
+        "native/013-typed-4.json": "4f6cce2ca5dac2ae95525883236147fa07b9497f8878b9c2885242ad98300d1a",
+        "native/014-keyboard-dismissed.json": "9d5d15dfc7de47118509eddac54882c3d1f63774f7795c4ab25de14ae913caf3",
+        "native/015-keyboard-dismissed.json": "9d266015c67030da7008c995737ec6a74967d1032c08a3a1bbfd14dc05180e6e",
+        "native/016-test-source-filter.json": "674b9ea9af6c851efe81940a6b3774be4a11fcff8db7b3a669e69010e4f49230",
+        "native/017-before-4.json": "6f1f700171039af48467d16670e6de2caa1502f5c40503545fa4bbb941dacab3",
+        "native/018-before-4.json": "cb57202777a45befb790bb140a6010b44047eb0db67728751ceb8ac4a2f8d738",
+        "native/019-after-5.json": "5155665a1f8c4830b90cd801145adb9689aba1884c03ec26ba6da4ff1ef20ebd",
+        "native/020-two-test-sources-selected.json": "29f87ead5696676bc3fabe0192e9f3cfac63b37ff3fe7afc164ccd5d5fec4569",
+        "native/021-before-5.json": "ced209885c5358703f8147344a6c0a32989afc6404e1552d300385c4826abe74",
+        "native/022-before-5.json": "89d8321193101aa7735809611a64b2eb3e065a612867c863ddcad5d37eaacd5f",
+        "native/023-after-6.json": "be7f5e96e2c8b8a5eb078d5f10a42581ba6fe796abace10808c021fd78b1c572",
+        "native/024-batch-failure.json": "70c06cd1243455fa15b11607198688b40c06a7a7b9d7aa7c43f95e4708a49050",
+        "native/025-before-6.json": "302542cd30b7ac1857a9dc038f725048c16ae5a1751c4d91185f380477556846",
+        "native/026-before-6.json": "362102d21ee848c234133c494b68e144f59b9e178a546c93bdff819d13ef6090",
+        "native/027-after-7.json": "fd72a763c78eec9402bffbf55ee6ef06136a64d6d41158a2e6010bea33de61d2",
+        "native/028-batch-retried.json": "d5d4b000aa7dc9d6a2919d395dfef37c73c3a1e2893c06a9c1915585c2c2485c",
+        "native/029-before-7.json": "9760b78544074279fb8763002a98f8251ea1539257ee6ae9d8ae65b119ac78d5",
+        "native/030-before-7.json": "5e804379ef305f94e4ac42db9e4ffc7f0543a80e1e3efe7e72914149ba164087",
+        "native/031-after-8.json": "cb6aa6457d826b849273c35d8beae1270e0535201682cd249941a732e4390c7b",
+        "native/032-before-8.json": "5288e7a41109325f01d4be3a0234c13a5e51bf85aced4ce2c9e3fc792f020a45",
+        "native/033-before-8.json": "cf3c2248c6d5c8beeae9e9cf362721ec025f442f90da5dc6dc3f371c6a11f7e1",
+        "native/034-after-9.json": "bc377927d52bc8a43fe5780e01f34b99b0bf1fe8c0891bf5d0db18ddac853aaa",
+        "native/035-batch-disabled.json": "9b2e86528d21ff9caaad7d52bd0a135cecec45467d5f2a7d947c4feac4e0e216",
+        "native/036-before-9.json": "73cbc160691ef103e2d26ecd99da15b7644046955007fcdc7fe75854aef635c9",
+        "native/037-before-9.json": "4f12aa066e78661ce0628e92eaccc09d57cbeee8cf3e88f90abdfa716501f892",
+        "native/038-after-10.json": "602475ec8dd7c70e7ffc0d41c500f6f93dd11192fefa7465449a4e6321c44f95",
+        "native/039-favorite-on.json": "7f1408e52ed3117fa3c80db1226b3c9c86d498672235d371008a85ca8570beba",
+        "native/040-before-10.json": "27664d94930c6f89ac4bf25f243c214e14b034a23c14e0440fb996524b5de46d",
+        "native/041-before-10.json": "21dce0d2a0d5efbf43dce167a5212d71d00e2dd29f4caab1fc97c5d2674ee62e",
+        "native/042-after-11.json": "fd652616fc1ead01084cb614c0ab68be664dfb463be865a401082aad0b89e840",
+        "native/043-favorite-off.json": "55b060eee8a3be532808953b7241a75bc36097dd42cd5f9f920a050102a6930a",
+        "native/044-reopened.json": "79af700731c7a4a3c471674b82a5f345d8bbfb7413fad1f082439695f0d441cc",
+        "native/summary.json": "b329cae281d69cde40481f2a12ba17355cb87dcb4777a7e955c5dba84b951a94",
+        "summary.json": "c1b6e94c32e7322f759704bb3d6e0715bcdf538347729e85f21a4ad8ff0e75a3"
+      }
+    },
+    "android": {
+      "serverScopeAndCleanup": {
+        "endpoint": "http://192.168.30.147:3210/",
+        "authMode": "none",
+        "sources": [
+          {
+            "id": "local:2e3a71eed93978a9",
+            "name": "Fbooks acceptance e48145f1c0c04b2988f923e23de29c89 0",
+            "url": "https://fbooks-acceptance-e48145f1c0c04b2988f923e23de29c89-0.invalid/"
+          },
+          {
+            "id": "local:e5e0da97ab33c85e",
+            "name": "Fbooks acceptance e48145f1c0c04b2988f923e23de29c89 1",
+            "url": "https://fbooks-acceptance-e48145f1c0c04b2988f923e23de29c89-1.invalid/"
+          }
+        ],
+        "beforeCounts": {
+          "novels": 320,
+          "comics": 3
+        },
+        "passed": true,
+        "cleanupPassed": true,
+        "calls": [
+          {
+            "method": "GET",
+            "path": "novels/sources",
+            "status": 200
+          },
+          {
+            "method": "GET",
+            "path": "sources/metadata",
+            "status": 200
+          },
+          {
+            "method": "GET",
+            "path": "auth/session",
+            "status": 200
+          },
+          {
+            "method": "POST",
+            "path": "novels/sources/import",
+            "status": 200
+          },
+          {
+            "method": "GET",
+            "path": "novels/sources",
+            "status": 200
+          },
+          {
+            "method": "GET",
+            "path": "novels/sources/local%3A2e3a71eed93978a9/rule",
+            "status": 200
+          },
+          {
+            "method": "GET",
+            "path": "novels/sources/local%3Ae5e0da97ab33c85e/rule",
+            "status": 200
+          },
+          {
+            "method": "POST",
+            "path": "novels/sources/batch",
+            "status": 200
+          },
+          {
+            "method": "GET",
+            "path": "novels/sources",
+            "status": 200
+          },
+          {
+            "method": "GET",
+            "path": "sources/metadata",
+            "status": 200
+          }
+        ],
+        "clientExitCode": 0,
+        "afterCounts": {
+          "novels": 320,
+          "comics": 3
+        },
+        "originalNovelStatesSha256": "765d9e5c3feb075336415c7a0f903ae4d2b516411e0f09aeb8433d91fbae358f",
+        "originalComicStatesSha256": "63363f42292a25a31422c46da0f31deea5085800deba69d65d31f81c331adb96"
+      },
+      "nativeSummary": {
+        "passed": true,
+        "platform": "android-simulator",
+        "mansou": true,
+        "processes": [
+          28786,
+          29608
+        ],
+        "actions": [
+          {
+            "kind": "native-scroll",
+            "up": true,
+            "pid": 28786
+          },
+          {
+            "kind": "native-scroll",
+            "up": false,
+            "pid": 28786
+          },
+          {
+            "kind": "native-touch",
+            "label": "mansou-query",
+            "pid": 28786,
+            "target": {
+              "x": 205.71428571428572,
+              "y": 168.0,
+              "width": 379.42857142857144,
+              "height": 48.0,
+              "text": null
+            }
+          },
+          {
+            "kind": "native-keyboard",
+            "text": "Fbooks acceptance e48145f1c0c04b2988f923e23de29c89",
+            "pid": 28786
+          },
+          {
+            "kind": "native-touch",
+            "label": "select-visible-managed-sources",
+            "pid": 28786,
+            "target": {
+              "x": 40.0,
+              "y": 272.0,
+              "width": 48.0,
+              "height": 48.0,
+              "selected": false
+            }
+          },
+          {
+            "kind": "native-touch",
+            "label": "Enable",
+            "pid": 28786,
+            "target": {
+              "x": 290.94077845982144,
+              "y": 272.0,
+              "width": 66.7845687866211,
+              "height": 48.0
+            }
+          },
+          {
+            "kind": "native-touch",
+            "label": "Retry",
+            "pid": 28786,
+            "target": {
+              "x": 279.97408076695035,
+              "y": 416.0,
+              "width": 64.0,
+              "height": 48.0
+            }
+          },
+          {
+            "kind": "native-touch",
+            "label": "select-visible-managed-sources",
+            "pid": 28786,
+            "target": {
+              "x": 40.0,
+              "y": 272.0,
+              "width": 48.0,
+              "height": 48.0,
+              "selected": false
+            }
+          },
+          {
+            "kind": "native-touch",
+            "label": "Disable",
+            "pid": 28786,
+            "target": {
+              "x": 359.8808171408517,
+              "y": 272.0,
+              "width": 71.09550857543945,
+              "height": 48.0
+            }
+          },
+          {
+            "kind": "native-touch",
+            "label": "favorite-novel-local:2e3a71eed93978a9",
+            "pid": 28786,
+            "target": {
+              "x": 299.42857142857144,
+              "y": 354.5,
+              "width": 48.0,
+              "height": 48.0,
+              "selected": false
+            }
+          },
+          {
+            "kind": "native-touch",
+            "label": "favorite-novel-local:2e3a71eed93978a9",
+            "pid": 28786,
+            "target": {
+              "x": 299.42857142857144,
+              "y": 354.5,
+              "width": 48.0,
+              "height": 48.0,
+              "selected": true
+            }
+          }
+        ],
+        "snapshots": [
+          {
+            "label": "sources-loaded",
+            "pid": 28786,
+            "file": "000-sources-loaded.json"
+          },
+          {
+            "label": "before-scroll",
+            "pid": 28786,
+            "file": "001-before-scroll.json"
+          },
+          {
+            "label": "after-scroll",
+            "pid": 28786,
+            "file": "002-after-scroll.json"
+          },
+          {
+            "label": "before-scroll",
+            "pid": 28786,
+            "file": "003-before-scroll.json"
+          },
+          {
+            "label": "after-scroll",
+            "pid": 28786,
+            "file": "004-after-scroll.json"
+          },
+          {
+            "label": "return-to-search-header",
+            "pid": 28786,
+            "file": "005-return-to-search-header.json"
+          },
+          {
+            "label": "before-2",
+            "pid": 28786,
+            "file": "006-before-2.json"
+          },
+          {
+            "label": "before-2",
+            "pid": 28786,
+            "file": "007-before-2.json"
+          },
+          {
+            "label": "after-3",
+            "pid": 28786,
+            "file": "008-after-3.json"
+          },
+          {
+            "label": "keyboard-3",
+            "pid": 28786,
+            "file": "009-keyboard-3.json"
+          },
+          {
+            "label": "keyboard-3",
+            "pid": 28786,
+            "file": "010-keyboard-3.json"
+          },
+          {
+            "label": "typed-4",
+            "pid": 28786,
+            "file": "011-typed-4.json"
+          },
+          {
+            "label": "keyboard-dismissed",
+            "pid": 28786,
+            "file": "012-keyboard-dismissed.json"
+          },
+          {
+            "label": "test-source-filter",
+            "pid": 28786,
+            "file": "013-test-source-filter.json"
+          },
+          {
+            "label": "before-4",
+            "pid": 28786,
+            "file": "014-before-4.json"
+          },
+          {
+            "label": "before-4",
+            "pid": 28786,
+            "file": "015-before-4.json"
+          },
+          {
+            "label": "after-5",
+            "pid": 28786,
+            "file": "016-after-5.json"
+          },
+          {
+            "label": "two-test-sources-selected",
+            "pid": 28786,
+            "file": "017-two-test-sources-selected.json"
+          },
+          {
+            "label": "before-5",
+            "pid": 28786,
+            "file": "018-before-5.json"
+          },
+          {
+            "label": "before-5",
+            "pid": 28786,
+            "file": "019-before-5.json"
+          },
+          {
+            "label": "after-6",
+            "pid": 28786,
+            "file": "020-after-6.json"
+          },
+          {
+            "label": "batch-failure",
+            "pid": 28786,
+            "file": "021-batch-failure.json"
+          },
+          {
+            "label": "before-6",
+            "pid": 28786,
+            "file": "022-before-6.json"
+          },
+          {
+            "label": "before-6",
+            "pid": 28786,
+            "file": "023-before-6.json"
+          },
+          {
+            "label": "after-7",
+            "pid": 28786,
+            "file": "024-after-7.json"
+          },
+          {
+            "label": "batch-retried",
+            "pid": 28786,
+            "file": "025-batch-retried.json"
+          },
+          {
+            "label": "before-7",
+            "pid": 28786,
+            "file": "026-before-7.json"
+          },
+          {
+            "label": "before-7",
+            "pid": 28786,
+            "file": "027-before-7.json"
+          },
+          {
+            "label": "after-8",
+            "pid": 28786,
+            "file": "028-after-8.json"
+          },
+          {
+            "label": "before-8",
+            "pid": 28786,
+            "file": "029-before-8.json"
+          },
+          {
+            "label": "before-8",
+            "pid": 28786,
+            "file": "030-before-8.json"
+          },
+          {
+            "label": "after-9",
+            "pid": 28786,
+            "file": "031-after-9.json"
+          },
+          {
+            "label": "batch-disabled",
+            "pid": 28786,
+            "file": "032-batch-disabled.json"
+          },
+          {
+            "label": "before-9",
+            "pid": 28786,
+            "file": "033-before-9.json"
+          },
+          {
+            "label": "before-9",
+            "pid": 28786,
+            "file": "034-before-9.json"
+          },
+          {
+            "label": "after-10",
+            "pid": 28786,
+            "file": "035-after-10.json"
+          },
+          {
+            "label": "favorite-on",
+            "pid": 28786,
+            "file": "036-favorite-on.json"
+          },
+          {
+            "label": "before-10",
+            "pid": 28786,
+            "file": "037-before-10.json"
+          },
+          {
+            "label": "before-10",
+            "pid": 28786,
+            "file": "038-before-10.json"
+          },
+          {
+            "label": "after-11",
+            "pid": 28786,
+            "file": "039-after-11.json"
+          },
+          {
+            "label": "favorite-off",
+            "pid": 28786,
+            "file": "040-favorite-off.json"
+          },
+          {
+            "label": "reopened",
+            "pid": 29608,
+            "file": "041-reopened.json"
+          }
+        ],
+        "simulatedFailure": "503 injected at management service boundary; not a NUC 503",
+        "limitations": [
+          "ASCII simulator input only; physical devices and required-auth deployment unverified"
+        ]
+      },
+      "selectedStates": {
+        "000-sources-loaded.json": {
+          "label": "sources-loaded",
+          "pid": 28786,
+          "keyboardInset": 0.0,
+          "pointerDowns": [],
+          "managementCalls": [],
+          "testControls": {
+            "select-visible-managed-sources": {
+              "x": 40.0,
+              "y": 272.0,
+              "width": 48.0,
+              "height": 48.0,
+              "selected": false
+            }
+          },
+          "frameworkErrors": []
+        },
+        "001-before-scroll.json": {
+          "label": "before-scroll",
+          "pid": 28786,
+          "keyboardInset": 0.0,
+          "pointerDowns": [],
+          "managementCalls": [],
+          "testControls": {
+            "select-visible-managed-sources": {
+              "x": 40.0,
+              "y": 272.0,
+              "width": 48.0,
+              "height": 48.0,
+              "selected": false
+            }
+          },
+          "frameworkErrors": []
+        },
+        "002-after-scroll.json": {
+          "label": "after-scroll",
+          "pid": 28786,
+          "keyboardInset": 0.0,
+          "pointerDowns": [
+            {
+              "kind": "touch",
+              "x": 205.71428571428572,
+              "y": 731.4285714285714
+            }
+          ],
+          "managementCalls": [],
+          "testControls": {
+            "select-visible-managed-sources": {
+              "x": 40.0,
+              "y": -185.14285714285683,
+              "width": 48.0,
+              "height": 48.0,
+              "selected": false
+            }
+          },
+          "frameworkErrors": []
+        },
+        "003-before-scroll.json": {
+          "label": "before-scroll",
+          "pid": 28786,
+          "keyboardInset": 0.0,
+          "pointerDowns": [
+            {
+              "kind": "touch",
+              "x": 205.71428571428572,
+              "y": 731.4285714285714
+            }
+          ],
+          "managementCalls": [],
+          "testControls": {
+            "select-visible-managed-sources": {
+              "x": 40.0,
+              "y": -185.14285714285683,
+              "width": 48.0,
+              "height": 48.0,
+              "selected": false
+            }
+          },
+          "frameworkErrors": []
+        },
+        "004-after-scroll.json": {
+          "label": "after-scroll",
+          "pid": 28786,
+          "keyboardInset": 0.0,
+          "pointerDowns": [
+            {
+              "kind": "touch",
+              "x": 205.71428571428572,
+              "y": 731.4285714285714
+            },
+            {
+              "kind": "touch",
+              "x": 205.71428571428572,
+              "y": 274.2857142857143
+            }
+          ],
+          "managementCalls": [],
+          "testControls": {
+            "select-visible-managed-sources": {
+              "x": 40.0,
+              "y": 272.0,
+              "width": 48.0,
+              "height": 48.0,
+              "selected": false
+            }
+          },
+          "frameworkErrors": []
+        },
+        "013-test-source-filter.json": {
+          "label": "test-source-filter",
+          "pid": 28786,
+          "keyboardInset": 0.0,
+          "pointerDowns": [
+            {
+              "kind": "touch",
+              "x": 205.71428571428572,
+              "y": 731.4285714285714
+            },
+            {
+              "kind": "touch",
+              "x": 205.71428571428572,
+              "y": 274.2857142857143
+            },
+            {
+              "kind": "touch",
+              "x": 205.71428571428572,
+              "y": 168.0
+            }
+          ],
+          "managementCalls": [],
+          "testControls": {
+            "select-visible-managed-sources": {
+              "x": 40.0,
+              "y": 272.0,
+              "width": 48.0,
+              "height": 48.0,
+              "selected": false
+            },
+            "select-novel-local:2e3a71eed93978a9": {
+              "x": 52.0,
+              "y": 354.5,
+              "width": 48.0,
+              "height": 48.0,
+              "selected": false
+            },
+            "favorite-novel-local:2e3a71eed93978a9": {
+              "x": 299.42857142857144,
+              "y": 354.5,
+              "width": 48.0,
+              "height": 48.0,
+              "selected": false
+            },
+            "enabled-novel-local:2e3a71eed93978a9": {
+              "x": 353.42857142857144,
+              "y": 354.5,
+              "width": 60.0,
+              "height": 48.0,
+              "selected": false
+            },
+            "select-novel-local:e5e0da97ab33c85e": {
+              "x": 52.0,
+              "y": 491.5,
+              "width": 48.0,
+              "height": 48.0,
+              "selected": false
+            },
+            "favorite-novel-local:e5e0da97ab33c85e": {
+              "x": 299.42857142857144,
+              "y": 491.5,
+              "width": 48.0,
+              "height": 48.0,
+              "selected": false
+            },
+            "enabled-novel-local:e5e0da97ab33c85e": {
+              "x": 353.42857142857144,
+              "y": 491.5,
+              "width": 60.0,
+              "height": 48.0,
+              "selected": false
+            }
+          },
+          "frameworkErrors": []
+        },
+        "017-two-test-sources-selected.json": {
+          "label": "two-test-sources-selected",
+          "pid": 28786,
+          "keyboardInset": 0.0,
+          "pointerDowns": [
+            {
+              "kind": "touch",
+              "x": 205.71428571428572,
+              "y": 731.4285714285714
+            },
+            {
+              "kind": "touch",
+              "x": 205.71428571428572,
+              "y": 274.2857142857143
+            },
+            {
+              "kind": "touch",
+              "x": 205.71428571428572,
+              "y": 168.0
+            },
+            {
+              "kind": "touch",
+              "x": 40.0,
+              "y": 272.0
+            }
+          ],
+          "managementCalls": [],
+          "testControls": {
+            "select-visible-managed-sources": {
+              "x": 40.0,
+              "y": 272.0,
+              "width": 48.0,
+              "height": 48.0,
+              "selected": true
+            },
+            "select-novel-local:2e3a71eed93978a9": {
+              "x": 52.0,
+              "y": 354.5,
+              "width": 48.0,
+              "height": 48.0,
+              "selected": true
+            },
+            "favorite-novel-local:2e3a71eed93978a9": {
+              "x": 299.42857142857144,
+              "y": 354.5,
+              "width": 48.0,
+              "height": 48.0,
+              "selected": false
+            },
+            "enabled-novel-local:2e3a71eed93978a9": {
+              "x": 353.42857142857144,
+              "y": 354.5,
+              "width": 60.0,
+              "height": 48.0,
+              "selected": false
+            },
+            "select-novel-local:e5e0da97ab33c85e": {
+              "x": 52.0,
+              "y": 491.5,
+              "width": 48.0,
+              "height": 48.0,
+              "selected": true
+            },
+            "favorite-novel-local:e5e0da97ab33c85e": {
+              "x": 299.42857142857144,
+              "y": 491.5,
+              "width": 48.0,
+              "height": 48.0,
+              "selected": false
+            },
+            "enabled-novel-local:e5e0da97ab33c85e": {
+              "x": 353.42857142857144,
+              "y": 491.5,
+              "width": 60.0,
+              "height": 48.0,
+              "selected": false
+            }
+          },
+          "frameworkErrors": []
+        },
+        "021-batch-failure.json": {
+          "label": "batch-failure",
+          "pid": 28786,
+          "keyboardInset": 0.0,
+          "pointerDowns": [
+            {
+              "kind": "touch",
+              "x": 205.71428571428572,
+              "y": 731.4285714285714
+            },
+            {
+              "kind": "touch",
+              "x": 205.71428571428572,
+              "y": 274.2857142857143
+            },
+            {
+              "kind": "touch",
+              "x": 205.71428571428572,
+              "y": 168.0
+            },
+            {
+              "kind": "touch",
+              "x": 40.0,
+              "y": 272.0
+            },
+            {
+              "kind": "touch",
+              "x": 291.04761904761904,
+              "y": 272.0
+            }
+          ],
+          "managementCalls": [
+            {
+              "action": "enabled",
+              "ids": [
+                "local:2e3a71eed93978a9",
+                "local:e5e0da97ab33c85e"
+              ],
+              "value": true,
+              "simulatedFailure": true
+            }
+          ],
+          "testControls": {
+            "select-visible-managed-sources": {
+              "x": 40.0,
+              "y": 272.0,
+              "width": 48.0,
+              "height": 48.0,
+              "selected": true
+            },
+            "select-novel-local:2e3a71eed93978a9": {
+              "x": 52.0,
+              "y": 514.5,
+              "width": 48.0,
+              "height": 48.0,
+              "selected": true
+            },
+            "favorite-novel-local:2e3a71eed93978a9": {
+              "x": 299.42857142857144,
+              "y": 514.5,
+              "width": 48.0,
+              "height": 48.0,
+              "selected": false
+            },
+            "enabled-novel-local:2e3a71eed93978a9": {
+              "x": 353.42857142857144,
+              "y": 514.5,
+              "width": 60.0,
+              "height": 48.0,
+              "selected": false
+            },
+            "select-novel-local:e5e0da97ab33c85e": {
+              "x": 52.0,
+              "y": 691.5,
+              "width": 48.0,
+              "height": 48.0,
+              "selected": true
+            },
+            "favorite-novel-local:e5e0da97ab33c85e": {
+              "x": 299.42857142857144,
+              "y": 691.5,
+              "width": 48.0,
+              "height": 48.0,
+              "selected": false
+            },
+            "enabled-novel-local:e5e0da97ab33c85e": {
+              "x": 353.42857142857144,
+              "y": 691.5,
+              "width": 60.0,
+              "height": 48.0,
+              "selected": false
+            }
+          },
+          "frameworkErrors": []
+        },
+        "025-batch-retried.json": {
+          "label": "batch-retried",
+          "pid": 28786,
+          "keyboardInset": 0.0,
+          "pointerDowns": [
+            {
+              "kind": "touch",
+              "x": 205.71428571428572,
+              "y": 731.4285714285714
+            },
+            {
+              "kind": "touch",
+              "x": 205.71428571428572,
+              "y": 274.2857142857143
+            },
+            {
+              "kind": "touch",
+              "x": 205.71428571428572,
+              "y": 168.0
+            },
+            {
+              "kind": "touch",
+              "x": 40.0,
+              "y": 272.0
+            },
+            {
+              "kind": "touch",
+              "x": 291.04761904761904,
+              "y": 272.0
+            },
+            {
+              "kind": "touch",
+              "x": 280.0,
+              "y": 416.0
+            }
+          ],
+          "managementCalls": [
+            {
+              "action": "enabled",
+              "ids": [
+                "local:2e3a71eed93978a9",
+                "local:e5e0da97ab33c85e"
+              ],
+              "value": true,
+              "simulatedFailure": true
+            },
+            {
+              "action": "enabled",
+              "ids": [
+                "local:2e3a71eed93978a9",
+                "local:e5e0da97ab33c85e"
+              ],
+              "value": true,
+              "simulatedFailure": false
+            }
+          ],
+          "testControls": {
+            "select-visible-managed-sources": {
+              "x": 40.0,
+              "y": 272.0,
+              "width": 48.0,
+              "height": 48.0,
+              "selected": false
+            },
+            "select-novel-local:2e3a71eed93978a9": {
+              "x": 52.0,
+              "y": 354.5,
+              "width": 48.0,
+              "height": 48.0,
+              "selected": false
+            },
+            "favorite-novel-local:2e3a71eed93978a9": {
+              "x": 299.42857142857144,
+              "y": 354.5,
+              "width": 48.0,
+              "height": 48.0,
+              "selected": false
+            },
+            "enabled-novel-local:2e3a71eed93978a9": {
+              "x": 353.42857142857144,
+              "y": 354.5,
+              "width": 60.0,
+              "height": 48.0,
+              "selected": true
+            },
+            "select-novel-local:e5e0da97ab33c85e": {
+              "x": 52.0,
+              "y": 491.5,
+              "width": 48.0,
+              "height": 48.0,
+              "selected": false
+            },
+            "favorite-novel-local:e5e0da97ab33c85e": {
+              "x": 299.42857142857144,
+              "y": 491.5,
+              "width": 48.0,
+              "height": 48.0,
+              "selected": false
+            },
+            "enabled-novel-local:e5e0da97ab33c85e": {
+              "x": 353.42857142857144,
+              "y": 491.5,
+              "width": 60.0,
+              "height": 48.0,
+              "selected": true
+            }
+          },
+          "frameworkErrors": []
+        },
+        "032-batch-disabled.json": {
+          "label": "batch-disabled",
+          "pid": 28786,
+          "keyboardInset": 0.0,
+          "pointerDowns": [
+            {
+              "kind": "touch",
+              "x": 205.71428571428572,
+              "y": 731.4285714285714
+            },
+            {
+              "kind": "touch",
+              "x": 205.71428571428572,
+              "y": 274.2857142857143
+            },
+            {
+              "kind": "touch",
+              "x": 205.71428571428572,
+              "y": 168.0
+            },
+            {
+              "kind": "touch",
+              "x": 40.0,
+              "y": 272.0
+            },
+            {
+              "kind": "touch",
+              "x": 291.04761904761904,
+              "y": 272.0
+            },
+            {
+              "kind": "touch",
+              "x": 280.0,
+              "y": 416.0
+            },
+            {
+              "kind": "touch",
+              "x": 40.0,
+              "y": 272.0
+            },
+            {
+              "kind": "touch",
+              "x": 360.0,
+              "y": 272.0
+            }
+          ],
+          "managementCalls": [
+            {
+              "action": "enabled",
+              "ids": [
+                "local:2e3a71eed93978a9",
+                "local:e5e0da97ab33c85e"
+              ],
+              "value": true,
+              "simulatedFailure": true
+            },
+            {
+              "action": "enabled",
+              "ids": [
+                "local:2e3a71eed93978a9",
+                "local:e5e0da97ab33c85e"
+              ],
+              "value": true,
+              "simulatedFailure": false
+            },
+            {
+              "action": "enabled",
+              "ids": [
+                "local:2e3a71eed93978a9",
+                "local:e5e0da97ab33c85e"
+              ],
+              "value": false,
+              "simulatedFailure": false
+            }
+          ],
+          "testControls": {
+            "select-visible-managed-sources": {
+              "x": 40.0,
+              "y": 272.0,
+              "width": 48.0,
+              "height": 48.0,
+              "selected": false
+            },
+            "select-novel-local:2e3a71eed93978a9": {
+              "x": 52.0,
+              "y": 354.5,
+              "width": 48.0,
+              "height": 48.0,
+              "selected": false
+            },
+            "favorite-novel-local:2e3a71eed93978a9": {
+              "x": 299.42857142857144,
+              "y": 354.5,
+              "width": 48.0,
+              "height": 48.0,
+              "selected": false
+            },
+            "enabled-novel-local:2e3a71eed93978a9": {
+              "x": 353.42857142857144,
+              "y": 354.5,
+              "width": 60.0,
+              "height": 48.0,
+              "selected": false
+            },
+            "select-novel-local:e5e0da97ab33c85e": {
+              "x": 52.0,
+              "y": 491.5,
+              "width": 48.0,
+              "height": 48.0,
+              "selected": false
+            },
+            "favorite-novel-local:e5e0da97ab33c85e": {
+              "x": 299.42857142857144,
+              "y": 491.5,
+              "width": 48.0,
+              "height": 48.0,
+              "selected": false
+            },
+            "enabled-novel-local:e5e0da97ab33c85e": {
+              "x": 353.42857142857144,
+              "y": 491.5,
+              "width": 60.0,
+              "height": 48.0,
+              "selected": false
+            }
+          },
+          "frameworkErrors": []
+        },
+        "036-favorite-on.json": {
+          "label": "favorite-on",
+          "pid": 28786,
+          "keyboardInset": 0.0,
+          "pointerDowns": [
+            {
+              "kind": "touch",
+              "x": 205.71428571428572,
+              "y": 731.4285714285714
+            },
+            {
+              "kind": "touch",
+              "x": 205.71428571428572,
+              "y": 274.2857142857143
+            },
+            {
+              "kind": "touch",
+              "x": 205.71428571428572,
+              "y": 168.0
+            },
+            {
+              "kind": "touch",
+              "x": 40.0,
+              "y": 272.0
+            },
+            {
+              "kind": "touch",
+              "x": 291.04761904761904,
+              "y": 272.0
+            },
+            {
+              "kind": "touch",
+              "x": 280.0,
+              "y": 416.0
+            },
+            {
+              "kind": "touch",
+              "x": 40.0,
+              "y": 272.0
+            },
+            {
+              "kind": "touch",
+              "x": 360.0,
+              "y": 272.0
+            },
+            {
+              "kind": "touch",
+              "x": 299.42857142857144,
+              "y": 354.6666666666667
+            }
+          ],
+          "managementCalls": [
+            {
+              "action": "enabled",
+              "ids": [
+                "local:2e3a71eed93978a9",
+                "local:e5e0da97ab33c85e"
+              ],
+              "value": true,
+              "simulatedFailure": true
+            },
+            {
+              "action": "enabled",
+              "ids": [
+                "local:2e3a71eed93978a9",
+                "local:e5e0da97ab33c85e"
+              ],
+              "value": true,
+              "simulatedFailure": false
+            },
+            {
+              "action": "enabled",
+              "ids": [
+                "local:2e3a71eed93978a9",
+                "local:e5e0da97ab33c85e"
+              ],
+              "value": false,
+              "simulatedFailure": false
+            },
+            {
+              "action": "favorite",
+              "ids": [
+                "local:2e3a71eed93978a9"
+              ],
+              "value": true
+            }
+          ],
+          "testControls": {
+            "select-visible-managed-sources": {
+              "x": 40.0,
+              "y": 272.0,
+              "width": 48.0,
+              "height": 48.0,
+              "selected": false
+            },
+            "select-novel-local:2e3a71eed93978a9": {
+              "x": 52.0,
+              "y": 354.5,
+              "width": 48.0,
+              "height": 48.0,
+              "selected": false
+            },
+            "favorite-novel-local:2e3a71eed93978a9": {
+              "x": 299.42857142857144,
+              "y": 354.5,
+              "width": 48.0,
+              "height": 48.0,
+              "selected": true
+            },
+            "enabled-novel-local:2e3a71eed93978a9": {
+              "x": 353.42857142857144,
+              "y": 354.5,
+              "width": 60.0,
+              "height": 48.0,
+              "selected": false
+            },
+            "select-novel-local:e5e0da97ab33c85e": {
+              "x": 52.0,
+              "y": 491.5,
+              "width": 48.0,
+              "height": 48.0,
+              "selected": false
+            },
+            "favorite-novel-local:e5e0da97ab33c85e": {
+              "x": 299.42857142857144,
+              "y": 491.5,
+              "width": 48.0,
+              "height": 48.0,
+              "selected": false
+            },
+            "enabled-novel-local:e5e0da97ab33c85e": {
+              "x": 353.42857142857144,
+              "y": 491.5,
+              "width": 60.0,
+              "height": 48.0,
+              "selected": false
+            }
+          },
+          "frameworkErrors": []
+        },
+        "040-favorite-off.json": {
+          "label": "favorite-off",
+          "pid": 28786,
+          "keyboardInset": 0.0,
+          "pointerDowns": [
+            {
+              "kind": "touch",
+              "x": 205.71428571428572,
+              "y": 731.4285714285714
+            },
+            {
+              "kind": "touch",
+              "x": 205.71428571428572,
+              "y": 274.2857142857143
+            },
+            {
+              "kind": "touch",
+              "x": 205.71428571428572,
+              "y": 168.0
+            },
+            {
+              "kind": "touch",
+              "x": 40.0,
+              "y": 272.0
+            },
+            {
+              "kind": "touch",
+              "x": 291.04761904761904,
+              "y": 272.0
+            },
+            {
+              "kind": "touch",
+              "x": 280.0,
+              "y": 416.0
+            },
+            {
+              "kind": "touch",
+              "x": 40.0,
+              "y": 272.0
+            },
+            {
+              "kind": "touch",
+              "x": 360.0,
+              "y": 272.0
+            },
+            {
+              "kind": "touch",
+              "x": 299.42857142857144,
+              "y": 354.6666666666667
+            },
+            {
+              "kind": "touch",
+              "x": 299.42857142857144,
+              "y": 354.6666666666667
+            }
+          ],
+          "managementCalls": [
+            {
+              "action": "enabled",
+              "ids": [
+                "local:2e3a71eed93978a9",
+                "local:e5e0da97ab33c85e"
+              ],
+              "value": true,
+              "simulatedFailure": true
+            },
+            {
+              "action": "enabled",
+              "ids": [
+                "local:2e3a71eed93978a9",
+                "local:e5e0da97ab33c85e"
+              ],
+              "value": true,
+              "simulatedFailure": false
+            },
+            {
+              "action": "enabled",
+              "ids": [
+                "local:2e3a71eed93978a9",
+                "local:e5e0da97ab33c85e"
+              ],
+              "value": false,
+              "simulatedFailure": false
+            },
+            {
+              "action": "favorite",
+              "ids": [
+                "local:2e3a71eed93978a9"
+              ],
+              "value": true
+            },
+            {
+              "action": "favorite",
+              "ids": [
+                "local:2e3a71eed93978a9"
+              ],
+              "value": false
+            }
+          ],
+          "testControls": {
+            "select-visible-managed-sources": {
+              "x": 40.0,
+              "y": 272.0,
+              "width": 48.0,
+              "height": 48.0,
+              "selected": false
+            },
+            "select-novel-local:2e3a71eed93978a9": {
+              "x": 52.0,
+              "y": 354.5,
+              "width": 48.0,
+              "height": 48.0,
+              "selected": false
+            },
+            "favorite-novel-local:2e3a71eed93978a9": {
+              "x": 299.42857142857144,
+              "y": 354.5,
+              "width": 48.0,
+              "height": 48.0,
+              "selected": false
+            },
+            "enabled-novel-local:2e3a71eed93978a9": {
+              "x": 353.42857142857144,
+              "y": 354.5,
+              "width": 60.0,
+              "height": 48.0,
+              "selected": false
+            },
+            "select-novel-local:e5e0da97ab33c85e": {
+              "x": 52.0,
+              "y": 491.5,
+              "width": 48.0,
+              "height": 48.0,
+              "selected": false
+            },
+            "favorite-novel-local:e5e0da97ab33c85e": {
+              "x": 299.42857142857144,
+              "y": 491.5,
+              "width": 48.0,
+              "height": 48.0,
+              "selected": false
+            },
+            "enabled-novel-local:e5e0da97ab33c85e": {
+              "x": 353.42857142857144,
+              "y": 491.5,
+              "width": 60.0,
+              "height": 48.0,
+              "selected": false
+            }
+          },
+          "frameworkErrors": []
+        },
+        "041-reopened.json": {
+          "label": "reopened",
+          "pid": 29608,
+          "keyboardInset": 0.0,
+          "pointerDowns": [],
+          "managementCalls": [],
+          "testControls": {
+            "select-visible-managed-sources": {
+              "x": 40.0,
+              "y": 272.0,
+              "width": 48.0,
+              "height": 48.0,
+              "selected": false
+            }
+          },
+          "frameworkErrors": []
+        }
+      },
+      "rawDirectory": "/private/tmp/fbooks-mansou-native-android-20261127-03",
+      "rawFiles": {
+        "client.log": "a9cf99ca4a9f6ecab1bef468560405be916029601d060adf6035837eda97fd12",
+        "manifest.json": "3d7eadccbce3e00f04be1bb9c580fc7db9a1eae6f29c60408fb47a88f8c71f0b",
+        "native/000-sources-loaded.json": "ee55c26f23735c08ceeaa670288873d3d3a0b5b5cf2b8bae462c089fdf25a8f8",
+        "native/001-before-scroll.json": "cc9d4621331685b3c6b2e6336395e16b822c67d6299dc8b9ec925ec18b04245a",
+        "native/002-after-scroll.json": "6752f3db7c036635777b62aa94548537d6d68a6aed5912bee7ad5149b52d9f08",
+        "native/003-before-scroll.json": "807fcaaa1066a0c2eb12db6e523624f6bd386e1090a6025343b3f56be752492f",
+        "native/004-after-scroll.json": "b9f19c39a292093ff67b40cc837ece87def701f6a59b358ceaab7f9c3e917876",
+        "native/005-return-to-search-header.json": "42dacb342d83db0a3df7ff0a270a6d3e2e1943ccc5f89a3954d99dcadd293382",
+        "native/006-before-2.json": "6cf90c3b0639b5e24bab718711cc4567a13fd2e7f7313af621fee3a5b2f3842e",
+        "native/007-before-2.json": "c90798ae1be05454373611d22b71827fe4c07f2417d7133e5a1a362aa47efef1",
+        "native/008-after-3.json": "b658bf3f92f9e68af55620621ba873e96cdcd0bf6592e4e9f232075f51c863e8",
+        "native/009-keyboard-3.json": "04b8f5ac33fb664981a78b2006db112c3bb0a990293d2c994f07661f37f063a4",
+        "native/010-keyboard-3.json": "afeedf6a71d9d9868e7ed9c99d32d0652d6a2487962587e779bd770c7813bb2e",
+        "native/011-typed-4.json": "8732e1b592f65caf9145109f28eda90a2e0d21d4b89b0a329fe6235a01f9f300",
+        "native/012-keyboard-dismissed.json": "c85844456de6181cde63304b560d17398ee342ba7ebbfb1f1749c8c0ad079f5d",
+        "native/013-test-source-filter.json": "6a6dfc9ed419f84a268316b9a0d87fd7f0c9d83ea7c6be9fa0a793fc319e9e26",
+        "native/014-before-4.json": "d6e464b5cf829c94d3491d71c2289856476e6dc149f5f8e47e2dd037a582dadb",
+        "native/015-before-4.json": "55be58d76f788d49152634ce8e42d51dc57e05735d9e676e8a5e83950d424478",
+        "native/016-after-5.json": "8b682baeb0ff57d2f32678e7684def2924d11c4354b22e535a1a377d4254677b",
+        "native/017-two-test-sources-selected.json": "534abafc8e6c93e54f400d6f1b343073c56b9613789975b9dfaa5ddcb7f2ad5b",
+        "native/018-before-5.json": "9e7b3f28ccc908d5b1c8c1fcd4d34a0afad5b60c82e207245254ea07305db30d",
+        "native/019-before-5.json": "285bc41e4fbc046f961b7c1c9f83c75d06937f3cb41bba4555d7de0ad8cb8fd6",
+        "native/020-after-6.json": "0802d35cdccfb35e3ee0b89602f500940340abb6f9fa09e35f6c86e3ddab056d",
+        "native/021-batch-failure.json": "a6ab5755deeb50d48027edbd05684d1c72988228fc2a6faaabb3f1b78aade637",
+        "native/022-before-6.json": "4e167a7556b8439845b55cb00eb1ba5e3ae3793fe19fc00445c7605dde8c39bf",
+        "native/023-before-6.json": "56e30d3adde89df68b66159ecee134ee74b2961bf6bc4f7668377420e007f7fc",
+        "native/024-after-7.json": "93b7d5908e3be097cf6cae67da2d4beb53871f2b705aa880d6e7e18103c1ec42",
+        "native/025-batch-retried.json": "785be7c68d612a0c5c21ec8b344d699f396e6ea2b5f9856bb9ceceed479eabb2",
+        "native/026-before-7.json": "0090451d0234e588e48c6ee85a064d751cb38a3e1d6d6b196adf83dfaa0d9a11",
+        "native/027-before-7.json": "bcd77a3b285a78a3e525861a311ae56c956786cf9eeeb48f15af427ff71a71e6",
+        "native/028-after-8.json": "9cbb7bf8ffeae9879f394445cb30e29e08c5c1943b42f6e4c53431426355e32a",
+        "native/029-before-8.json": "830eedde20a85511e0b7bd6c16cbc7c23356f9592b360af12f050fe5af8e9ae8",
+        "native/030-before-8.json": "a4736c37483e3baabc0efdda6f2edcbbd427699f8618a5379f0b8047cb493a0e",
+        "native/031-after-9.json": "49c554d3fe9788935918f3719f73e8b858fb4b8e482b4937da49641fc182b46b",
+        "native/032-batch-disabled.json": "9daf31f9dc1b7f1fd97c00ec8c1ff628e739c6b8b9df0c6fe5fd7f332ef99a57",
+        "native/033-before-9.json": "a232efde37f357d6cc1068b2e495f1be9ca467a987474a26b65f69accef3bc40",
+        "native/034-before-9.json": "4d8b8f801abdd4162be2d90525d97967f131d2512d0067d7d859d81701d9a0e8",
+        "native/035-after-10.json": "e2bb9624d359a8a37822f5cfdff7f9e9106bdd41484393787c45fb80fcf5403f",
+        "native/036-favorite-on.json": "2bc9829a005920547bca56982370957b0afbe3e57a7a7f4aa118ed853bb9ca51",
+        "native/037-before-10.json": "c9446761489cc9bd4c4dc016a8b10c84ac279fc9e7362c256717de4c02136c8b",
+        "native/038-before-10.json": "721b166d911ef0076e15bd57a587059ddae4dfd2080bc654a29a0033807e0e97",
+        "native/039-after-11.json": "a631ec41fc0da0730ebbeb1a53dc9b3810c163c7c6f6208a780190beba3fe56f",
+        "native/040-favorite-off.json": "4e262e3bf451b0603b5aba1718b5908b11f6718faf6f2bfcc9e167335d0a6151",
+        "native/041-reopened.json": "a6f6a92ab955d443657cbded228feb14428ba1b5ba5a9778409effbb68cb8785",
+        "native/native-ready-28786.xml": "c1e60b27d20751bbcceb9a3a35941b1cca8c5505edd61e5f1492f45b483ba6e9",
+        "native/native-ready-29608.xml": "c1e60b27d20751bbcceb9a3a35941b1cca8c5505edd61e5f1492f45b483ba6e9",
+        "native/summary.json": "702a19c3c6284d1008d05c0186cd511961a8897eefaa98b92d03e39e63a997c2",
+        "summary.json": "99407f424ad1e89d20f0827b159b2412e59097bca801c643502b170a695a6cb5"
+      }
+    }
+  },
+  "failures": [
+    {
+      "platform": "android",
+      "run": "01",
+      "classification": "host-protocol",
+      "cause": "Successful enable clears selection; driver clicked disabled Disable without reselecting. No request was sent for that click.",
+      "error": "",
+      "cleanupPassed": true,
+      "rawFailureSha256": "0dd9f89c9b5c2ab50449adbfd5fa3330b3e7c8f62c0df478edf0afbff98c06fa"
+    },
+    {
+      "platform": "ios",
+      "run": "01",
+      "classification": "host-protocol",
+      "cause": "Search target rectangle moved during reverse-scroll bounce; pointer was delivered but editor did not focus.",
+      "error": "Native software keyboard absent",
+      "cleanupPassed": true,
+      "rawFailureSha256": "1420d57fe1b16225e684ed851a5599991e9c33991dd4b53814bb89ff3b320a73"
+    },
+    {
+      "platform": "android",
+      "run": "02",
+      "classification": "host-protocol",
+      "cause": "Reverse fling did not fully restore header. Search target y=-140.9456846446643dp was offscreen; no delivered pointer or management write.",
+      "error": "Native touch not delivered",
+      "cleanupPassed": true,
+      "rawFailureSha256": "1d12b57036d33a02bf07913798e833bf4d51798a5f14258a4914ca8f9f1e09bc"
+    }
+  ],
+  "validation": {
+    "mockAndLocalHttp": 10,
+    "liveHttpContract": 1,
+    "nativeWriteGuards": 2,
+    "fullTests": 5303,
+    "analyze": "passed"
+  },
+  "limitations": [
+    "Simulators and ASCII keyboard only; physical devices and CJK IME unverified.",
+    "503 is explicitly injected at the management service boundary; it is not a real NUC 503. HTTP404 semantics were independently checked using the production client.",
+    "Only newly created novel test sources may be written. Comic management writes and required-auth real deployment remain unverified.",
+    "Dedicated shell opens the production page directly; Settings navigation and every filter combination are not covered.",
+    "Second OS process page startup and absence of new writes are checked; exact re-filtered source flags after reopening are not asserted."
+  ],
+  "artifacts": {
+    "iosKernelSha256": "3c3f1b23d587fc2acdf43801a18d8d67648afb8e019634fed2524b20e9977e4f",
+    "androidApkSha256": "f4d5a6c80db8354be7f33535199056f083c6a7ee932d53ba369e2d069f2ed401"
+  },
+  "probeFiles": {
+    "tool/probe_library_mobile.dart": "fb81478d1f0d0e9a5cbd4879e4b1b22a6e1360c4d0438d0ae6ee1db9a277b98e",
+    "tool/mansou_native_probe_client.dart": "a7d53a6661aa8e505680d895e98b49c59eb5839016741fc78c65c45efd71d568",
+    "tool/run_library_mobile.py": "b355662b50b900c16ad5cac25643ee5370c32dcf03a7ae15af378de81abfc91a",
+    "tool/run_mansou_live_administration.py": "bad3906851ded649576ec9800acc25a1b3e929733dc275b7e7265bbc1d64cb9b"
+  },
+  "fullTestLogSha256": "f540e6d737312365db192bc3b3243e32d8225ca9495c025cedc8f2281346de12"
+}

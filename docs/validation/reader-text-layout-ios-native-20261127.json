@@ -1,0 +1,149 @@
+{
+  "date": "2026-11-27",
+  "scope": "独立iOS本书行高、段距、首行缩进、字距及关闭覆盖",
+  "result": "受控通过；量具前置条件及断言失败保留",
+  "buildEvidence": "reader-text-slider-commit-ios-native-20261127.json",
+  "verificationPlan": {
+    "controlled": "无新增产品代码，沿用滑块修复的3项回归、82项阅读器模块、分析和全量5339项；作用域失败恢复由既有Widget回归覆盖。",
+    "native": "正式阅读设置内点按四项偏好，读取实际屏幕与最终持久化，新PID重开核对正文和完整locator，再关闭本书覆盖核对全局隔离。",
+    "notVerified": "真机、平板桌面、Android本轮原生、剩余边距滑块未验；不重复外部HTTP业务分支。"
+  },
+  "accepted": [
+    "行高1.7至1.9、段距0至8px、首行缩进0至2字、字距0至1px在真实屏幕和持久化一致。",
+    "PID61865至62329重开四项偏好完全保持，完整text-range locator保持第二章start/end377，全局文字偏好空。",
+    "首行缩进使观察由整章文本变为22个带U+FFFC缩进占位的段落节点；仅移除各段首单个占位符并按原换行连接，与冻结936字全文逐字一致，SHA256 be1ba03aa0fc2fb31ff1f985c618ecb964d98fff385f7a78aa51a530c578c134。",
+    "正式关闭仅为本书设置，原生开关value0，覆盖键移除且全局偏好仍空，完整377 locator保持；未直接写偏好文件。"
+  ],
+  "failures": [
+    {
+      "classification": "量具未检查操作前置条件",
+      "detail": "116齿轮坐标在工具栏显示后尚未确认面板时发送，未进入设置；117滚动实际进入正文选区并到下一页，未保存批注。原截图保留。118按真实阅读设置按钮确认面板后开始新组，119先记录本轮实际起点377；不声称与上一组351相同。"
+    },
+    {
+      "classification": "量具浮点精度",
+      "detail": "122精确相等1.9失败，实际序列化1.9000000000000001；同份快照按一位小数显示精度核对通过，无重复产品输入。"
+    },
+    {
+      "classification": "量具正文投影假设",
+      "detail": "127用最长单个Text作为整章得到114字，摘要失败；126同份快照实际包含全部段落。128按实际缩进占位投影还原936字并与冻结全文逐字相同，不重开或重试产品动作。随后的截图因前置断言中止未生成，不当作产品失败。"
+    }
+  ],
+  "rawEvidenceDirectory": "/private/tmp/fbooks-independent-ios-native-20261127",
+  "keyEvidence": [
+    "117-next-sliders.webp",
+    "119-next-preferences-before.json",
+    "120-next-layout-result.webp",
+    "122-next-reflow-contract.json",
+    "123-next-float-observation.json",
+    "127-next-restored-contract.json",
+    "128-next-final-contract.json",
+    "128-next-restored.webp",
+    "131-reset-off.json",
+    "132-reset-contract.json",
+    "133-reset-body.json"
+  ],
+  "screenshots": [
+    {
+      "file": "120-next-layout-result.webp",
+      "originalBytes": 189383,
+      "originalSize": [
+        1206,
+        2622
+      ],
+      "optimizedBytes": 27266,
+      "optimizedSize": [
+        736,
+        1600
+      ]
+    },
+    {
+      "file": "128-next-restored.webp",
+      "originalBytes": 289754,
+      "originalSize": [
+        1206,
+        2622
+      ],
+      "optimizedBytes": 74006,
+      "optimizedSize": [
+        736,
+        1600
+      ]
+    }
+  ],
+  "knowledgeReview": "无需新增技能；同步清单和lessons：依赖前一步面板的手势必须确认页面，正文投影应按实际结构校验，浮点值按业务精度比较。",
+  "nativeContract": {
+    "oldPid": 61865,
+    "newPid": 62329,
+    "bookPreferences": {
+      "version": 1,
+      "mode": "paged",
+      "doublePage": false,
+      "direction": "automatic",
+      "fontSize": 26.0,
+      "fontId": "",
+      "fallbackFontId": "",
+      "lineHeight": 1.9000000000000001,
+      "horizontalPadding": 24.0,
+      "topPadding": 16.0,
+      "bottomPadding": 8.0,
+      "paragraphSpacing": 8.0,
+      "firstLineIndent": 2,
+      "letterSpacing": 1.0,
+      "alignment": "inherit",
+      "appearance": "light"
+    },
+    "globalTextPreferences": {},
+    "progress": [
+      [
+        "1763e306-82e4-5bf6-8eeb-e7c838bc074f",
+        "text-range",
+        "{\"index\":1,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":\"https://www.feifanks.com/book/80368/2.html\",\"version\":1,\"key\":\"https://www.feifanks.com/book/80368/2.html\",\"revision\":\"915-f617d191-196c0195\",\"start\":377,\"end\":377}",
+        0.0008905991484846802,
+        1795774668
+      ]
+    ],
+    "locatorExact": true,
+    "bodyCharacters": 936,
+    "bodySha256": "be1ba03aa0fc2fb31ff1f985c618ecb964d98fff385f7a78aa51a530c578c134",
+    "frameworkErrors": [],
+    "paragraphProjection": {
+      "paragraphs": 22,
+      "rule": "Only strip one leading U+FFFC indent widget marker per paragraph, join original paragraphs with newline. Exact comparison against frozen chapter text; no other normalization.",
+      "exactFrozenBody": true,
+      "earlierFailure": "LongestText assumption invalid once indentation renders individual paragraph Text widgets; raw127 result retained."
+    }
+  },
+  "resetContract": {
+    "switch": {
+      "type": "XCUIElementTypeSwitch",
+      "value": "0",
+      "name": "仅为本书设置\n修改将保存为所有继承书籍的全局默认值。",
+      "label": "仅为本书设置\n修改将保存为所有继承书籍的全局默认值。",
+      "enabled": "true",
+      "visible": "true",
+      "accessible": "true",
+      "x": "24",
+      "y": "147",
+      "width": "354",
+      "height": "72",
+      "index": "1",
+      "traits": "ToggleButton, Button"
+    },
+    "textPreferences": {},
+    "progress": [
+      [
+        "1763e306-82e4-5bf6-8eeb-e7c838bc074f",
+        "text-range",
+        "{\"index\":1,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":\"https://www.feifanks.com/book/80368/2.html\",\"version\":1,\"key\":\"https://www.feifanks.com/book/80368/2.html\",\"revision\":\"915-f617d191-196c0195\",\"start\":377,\"end\":377}",
+        0.0010809939128850967,
+        1795774818
+      ]
+    ],
+    "annotationTables": [
+      [
+        "stored_reading_annotations"
+      ]
+    ]
+  },
+  "annotationCountAfterReset": 0
+}

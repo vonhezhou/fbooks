@@ -1,0 +1,1569 @@
+{
+  "date": "2026-11-27",
+  "scope": "Android 复杂编辑与碎片 M4B 的原生目录、暂停／播放跳章及新进程恢复",
+  "result": "受控范围通过，首次时长失败及量具／系统中断保留；整项不勾完",
+  "host": {
+    "applicationId": "com.github.vonhezhou.fbooks.systemOpenAcceptance",
+    "serial": "emulator-5554",
+    "avds": [
+      "Codex_Font_Visual_API_36",
+      "Codex_Audio_UI_API_36_20261127"
+    ],
+    "apkSha256": "adb20c1266d68661332f4d61f144a923fe68a388cc28758b19614adb2465f9b6",
+    "pids": [
+      15453,
+      16827,
+      4171,
+      6470
+    ]
+  },
+  "accepted": [
+    "复杂样本目录 1／4／8 秒，取消及暂停 4→8→1 秒原生点击成立",
+    "复杂样本播放中点尾声，原生 Pause／尾声／8 秒成立，最终持久化 8604 ms；新 PID 暂停 8 秒、原轨道 ID／revision 恢复",
+    "复杂样本从保存位置实际续播到 12000 ms 完成；不计预期末尾前暂停通过",
+    "碎片样本目录 0／3／7 秒，真实尾声点击后续快照确认暂停 7 秒；SQLite 7000 ms、新 PID 6470 暂停 7 秒与尾声恢复",
+    "同一碎片请求先 finish false，后诊断观测下原生 Retry finish true，11→12 本；原 11 ID 与 FB2 书签笔记完整行保持"
+  ],
+  "retainedFailures": [
+    {
+      "classification": "已有产品或后端时长异常，根因未定",
+      "detail": "干净临时实例恢复原暂存请求后首次导入 Audio duration unavailable。首次 Retry 点击未产生新的 request／finish 事件，不能认定后端再次失败。随后同 PID 原文件、同字节托管诊断副本 inspector 与 engine 均得到 12014 ms；另一次带诊断断点的原生 Retry 成功。不能据后续成功覆盖首轮失败。",
+      "unresolved": "尚未捕获首次 setFilePath 的实际 null／zero 值及调用栈，不添加超时、章节估时或自动重试兜底。"
+    },
+    {
+      "classification": "量具采集时序",
+      "detail": "碎片尾声点击后立即快照仍为关闭中的目录，断言失败；后续只读快照已是 7 秒。补验再次点击因目录已关闭而在输入前拒绝。原失败保留，后续稳定状态独立采纳。实时点击新增三份相同几何后才发一次触摸，2 秒不稳定则拒绝。"
+    },
+    {
+      "classification": "量具暂停时机",
+      "detail": "复杂音频预期 9..11 秒暂停未达，实际完成到 12000 ms；只能确认解码续播到末尾。"
+    },
+    {
+      "classification": "原生观察协议",
+      "detail": "标准 dump 因时钟不 idle 失败；旧 runner 缺类初始化 abort 仍打印 OK。新采集要求有效 base64 XML 和节点，拒绝 abort／FAILURES；原失败保存。"
+    },
+    {
+      "classification": "系统环境中断，应用因果未定",
+      "detail": "旧 AVD AudioService ANR 后 activity 消失、keystore2 崩溃／SystemServer 重启；重启仍启动阻塞。未取得完整 ANR 线程栈。备份并保留旧数据，在新临时 AVD 安装同 SHA APK，恢复 DB／files／prefs 接续，非原实例原地恢复，也不算产品备份 UI 验收。"
+    }
+  ],
+  "diagnostics": {
+    "pathReport": "source/copy 54693 bytes，SHA 990bdca9b2fc1e1ba5914b91845bc44555709aec8665801c58be19191912901b，二者 inspector 12014 ms，自有诊断副本已清理",
+    "retryBreakpoints": "原生 Retry 进入 SnackBarAction→ObservedSource.retryPending，两个正式 inspect 返回 Duration 对象；不把断点组当无调试干预首轮成功，未读取两个对象的毫秒值",
+    "cleanup": "临时断点已移除；Flutter attach d 安全断开，无热重载／重启产品源码"
+  },
+  "validation": {
+    "mockUnit": "8 项 Python 原生回执与稳定落点回归通过；只 mock 外部层级／时钟／ADB",
+    "externalContract": "无服务接口修改；实际 Android 音频后端、原生 UI 与 SQLite 契约",
+    "baseline": "本阶段无新增产品 Dart 修改，沿用 flutter analyze 与 flutter test 5336 项通过基线",
+    "notVerified": "未验证声音实际发出、实体设备、耳机、平板与桌面；iOS 独立继续"
+  },
+  "preservationChecks": {
+    "stored_reading_bookmarks": {
+      "rows": 1,
+      "unchanged": true
+    },
+    "stored_reading_annotations": {
+      "rows": 1,
+      "unchanged": true
+    },
+    "publications": {
+      "oldCount": 11,
+      "newCount": 12,
+      "oldIdsPreserved": true,
+      "newIds": [
+        "61d579c7-de0e-4f72-a52d-c7a24ac3bd4d"
+      ]
+    }
+  },
+  "limits": [
+    "复杂样本原生总时长 Android12秒／此前iOS13秒差异保留，不推断声音内容精确同步",
+    "新临时 AVD 未迁移 /sdcard 原来源，仅托管资产与待处理队列",
+    "非正常编辑速率、跨轨隐式基址与其他章节编码边界不变"
+  ],
+  "knowledgeReview": "无需新增技能；将实时采集有效载荷、动画落点与后续观察不得覆盖首次失败的规则补入 lessons，roadmap／backlog 同步受控范围。",
+  "rawEvidenceDirectory": "/private/tmp/fbooks-audio-chapter-touch-android-native-20261127",
+  "observations": [
+    {
+      "file": "01-received-reader.json",
+      "sha256": "26691c2deb83305c19faa5645d1905979023fab4ebd229136ee90344f62f47e1",
+      "pid": 15453,
+      "action": {
+        "click": null,
+        "text": null,
+        "swipe": null,
+        "key": null
+      },
+      "readers": [
+        {
+          "id": "a55f493d-121a-40cb-a4c6-9a24f2eb6320",
+          "format": "audio"
+        }
+      ],
+      "publicationCount": 11,
+      "systemEvents": [
+        {
+          "kind": "request",
+          "id": "share-1f336c89-0dbb-4d17-aa0d-cff7018230c3",
+          "urls": [
+            "file:///data/user/0/com.github.vonhezhou.fbooks.systemOpenAcceptance/files/share-inbox/requests/1f336c89-0dbb-4d17-aa0d-cff7018230c3/0/09-chapters-complex.m4b"
+          ],
+          "persistent": true
+        },
+        {
+          "kind": "finish",
+          "id": "share-1f336c89-0dbb-4d17-aa0d-cff7018230c3",
+          "succeeded": true
+        }
+      ],
+      "nativeLabels": [
+        "09-chapters-complex\nPaused · 0:00:00",
+        "Close",
+        "Reading actions",
+        "09-chapters-complex",
+        "Play",
+        "Import audio files",
+        "Import MP3, M4A or M4B tracks for this book. Audio and text resume independently. Import the original file again to repair a missing track.",
+        "09-chapters-complex",
+        "0:00:00 / 0:00:12",
+        "0%",
+        "1.0×",
+        "Previous track",
+        "Play",
+        "Next track",
+        "Table of contents",
+        "09-chapters-complex",
+        "Show menu",
+        "Play",
+        "End playback",
+        "Expand player",
+        "Collapse player"
+      ],
+      "frameworkErrors": []
+    },
+    {
+      "file": "02-chapter-menu.json",
+      "sha256": "9f1bfc45e15c7cc6e78ee316789e5e686dbfd9b1d4fb20a0fed2d4a6cd25ae6d",
+      "pid": 15453,
+      "action": {
+        "click": "Table of contents",
+        "text": null,
+        "swipe": null,
+        "key": null
+      },
+      "readers": [
+        {
+          "id": "a55f493d-121a-40cb-a4c6-9a24f2eb6320",
+          "format": "audio"
+        }
+      ],
+      "publicationCount": 11,
+      "systemEvents": [
+        {
+          "kind": "request",
+          "id": "share-1f336c89-0dbb-4d17-aa0d-cff7018230c3",
+          "urls": [
+            "file:///data/user/0/com.github.vonhezhou.fbooks.systemOpenAcceptance/files/share-inbox/requests/1f336c89-0dbb-4d17-aa0d-cff7018230c3/0/09-chapters-complex.m4b"
+          ],
+          "persistent": true
+        },
+        {
+          "kind": "finish",
+          "id": "share-1f336c89-0dbb-4d17-aa0d-cff7018230c3",
+          "succeeded": true
+        }
+      ],
+      "nativeLabels": [
+        "09-chapters-complex\nPaused · 0:00:00",
+        "Table of contents",
+        "Close table of contents",
+        "开篇\n0:00:01",
+        "Chapter two\n0:00:04",
+        "尾声\n0:00:08",
+        "Scrim",
+        "Play",
+        "End playback",
+        "Expand player",
+        "Collapse player"
+      ],
+      "frameworkErrors": []
+    },
+    {
+      "file": "03-menu-cancel.json",
+      "sha256": "19d816e4f6ffb3762a1a5cd601229c9ce9073f3b7b45b262ec8f00dec2b28aa5",
+      "pid": 15453,
+      "action": {
+        "click": "Close table of contents",
+        "text": null,
+        "swipe": null,
+        "key": null
+      },
+      "readers": [
+        {
+          "id": "a55f493d-121a-40cb-a4c6-9a24f2eb6320",
+          "format": "audio"
+        }
+      ],
+      "publicationCount": 11,
+      "systemEvents": [
+        {
+          "kind": "request",
+          "id": "share-1f336c89-0dbb-4d17-aa0d-cff7018230c3",
+          "urls": [
+            "file:///data/user/0/com.github.vonhezhou.fbooks.systemOpenAcceptance/files/share-inbox/requests/1f336c89-0dbb-4d17-aa0d-cff7018230c3/0/09-chapters-complex.m4b"
+          ],
+          "persistent": true
+        },
+        {
+          "kind": "finish",
+          "id": "share-1f336c89-0dbb-4d17-aa0d-cff7018230c3",
+          "succeeded": true
+        }
+      ],
+      "nativeLabels": [
+        "09-chapters-complex\nPaused · 0:00:00",
+        "Close",
+        "Reading actions",
+        "09-chapters-complex",
+        "Play",
+        "Import audio files",
+        "Import MP3, M4A or M4B tracks for this book. Audio and text resume independently. Import the original file again to repair a missing track.",
+        "09-chapters-complex",
+        "0:00:00 / 0:00:12",
+        "0%",
+        "1.0×",
+        "Previous track",
+        "Play",
+        "Next track",
+        "Table of contents",
+        "09-chapters-complex",
+        "Show menu",
+        "Play",
+        "End playback",
+        "Expand player",
+        "Collapse player"
+      ],
+      "frameworkErrors": []
+    },
+    {
+      "file": "04-reopen-menu.json",
+      "sha256": "244e9d19740e0d2fdcff438668f6323f475c74e47446a72f558cc097513a518e",
+      "pid": 15453,
+      "action": {
+        "click": "Table of contents",
+        "text": null,
+        "swipe": null,
+        "key": null
+      },
+      "readers": [
+        {
+          "id": "a55f493d-121a-40cb-a4c6-9a24f2eb6320",
+          "format": "audio"
+        }
+      ],
+      "publicationCount": 11,
+      "systemEvents": [
+        {
+          "kind": "request",
+          "id": "share-1f336c89-0dbb-4d17-aa0d-cff7018230c3",
+          "urls": [
+            "file:///data/user/0/com.github.vonhezhou.fbooks.systemOpenAcceptance/files/share-inbox/requests/1f336c89-0dbb-4d17-aa0d-cff7018230c3/0/09-chapters-complex.m4b"
+          ],
+          "persistent": true
+        },
+        {
+          "kind": "finish",
+          "id": "share-1f336c89-0dbb-4d17-aa0d-cff7018230c3",
+          "succeeded": true
+        }
+      ],
+      "nativeLabels": [
+        "09-chapters-complex\nPaused · 0:00:00",
+        "Table of contents",
+        "Close table of contents",
+        "开篇\n0:00:01",
+        "Chapter two\n0:00:04",
+        "尾声\n0:00:08",
+        "Scrim",
+        "Play",
+        "End playback",
+        "Expand player",
+        "Collapse player"
+      ],
+      "frameworkErrors": []
+    },
+    {
+      "file": "05-paused-chapter-two.json",
+      "sha256": "9e4febc7b2539c8e70a535c8d80f7f871d7cf9cfc749a96182bea2f42decdf1d",
+      "pid": 15453,
+      "action": {
+        "click": "Chapter two\n0:00:04",
+        "text": null,
+        "swipe": null,
+        "key": null
+      },
+      "readers": [
+        {
+          "id": "a55f493d-121a-40cb-a4c6-9a24f2eb6320",
+          "format": "audio"
+        }
+      ],
+      "publicationCount": 11,
+      "systemEvents": [
+        {
+          "kind": "request",
+          "id": "share-1f336c89-0dbb-4d17-aa0d-cff7018230c3",
+          "urls": [
+            "file:///data/user/0/com.github.vonhezhou.fbooks.systemOpenAcceptance/files/share-inbox/requests/1f336c89-0dbb-4d17-aa0d-cff7018230c3/0/09-chapters-complex.m4b"
+          ],
+          "persistent": true
+        },
+        {
+          "kind": "finish",
+          "id": "share-1f336c89-0dbb-4d17-aa0d-cff7018230c3",
+          "succeeded": true
+        }
+      ],
+      "nativeLabels": [
+        "09-chapters-complex\nPaused · 0:00:04",
+        "Close",
+        "Reading actions",
+        "09-chapters-complex",
+        "Play",
+        "Import audio files",
+        "Import MP3, M4A or M4B tracks for this book. Audio and text resume independently. Import the original file again to repair a missing track.",
+        "09-chapters-complex",
+        "0:00:04 / 0:00:12",
+        "33%",
+        "1.0×",
+        "Previous track",
+        "Play",
+        "Next track",
+        "Table of contents · Chapter two",
+        "09-chapters-complex",
+        "Show menu",
+        "Play",
+        "End playback",
+        "Expand player",
+        "Collapse player"
+      ],
+      "frameworkErrors": []
+    },
+    {
+      "file": "06-paused-menu-two.json",
+      "sha256": "4f4b13500f00979585b8444db1d142b262c65295ad7bc734663154354051ac18",
+      "pid": 15453,
+      "action": {
+        "click": "Table of contents · Chapter two",
+        "text": null,
+        "swipe": null,
+        "key": null
+      },
+      "readers": [
+        {
+          "id": "a55f493d-121a-40cb-a4c6-9a24f2eb6320",
+          "format": "audio"
+        }
+      ],
+      "publicationCount": 11,
+      "systemEvents": [
+        {
+          "kind": "request",
+          "id": "share-1f336c89-0dbb-4d17-aa0d-cff7018230c3",
+          "urls": [
+            "file:///data/user/0/com.github.vonhezhou.fbooks.systemOpenAcceptance/files/share-inbox/requests/1f336c89-0dbb-4d17-aa0d-cff7018230c3/0/09-chapters-complex.m4b"
+          ],
+          "persistent": true
+        },
+        {
+          "kind": "finish",
+          "id": "share-1f336c89-0dbb-4d17-aa0d-cff7018230c3",
+          "succeeded": true
+        }
+      ],
+      "nativeLabels": [
+        "09-chapters-complex\nPaused · 0:00:04",
+        "Table of contents",
+        "Close table of contents",
+        "开篇\n0:00:01",
+        "Chapter two\n0:00:04",
+        "尾声\n0:00:08",
+        "Scrim",
+        "Play",
+        "End playback",
+        "Expand player",
+        "Collapse player"
+      ],
+      "frameworkErrors": []
+    },
+    {
+      "file": "07-paused-tail.json",
+      "sha256": "9bb297337bf568e7fd94f7e6b642e7da0b3dfff5a66f9c296d961bcd1dff4419",
+      "pid": 15453,
+      "action": {
+        "click": "尾声\n0:00:08",
+        "text": null,
+        "swipe": null,
+        "key": null
+      },
+      "readers": [
+        {
+          "id": "a55f493d-121a-40cb-a4c6-9a24f2eb6320",
+          "format": "audio"
+        }
+      ],
+      "publicationCount": 11,
+      "systemEvents": [
+        {
+          "kind": "request",
+          "id": "share-1f336c89-0dbb-4d17-aa0d-cff7018230c3",
+          "urls": [
+            "file:///data/user/0/com.github.vonhezhou.fbooks.systemOpenAcceptance/files/share-inbox/requests/1f336c89-0dbb-4d17-aa0d-cff7018230c3/0/09-chapters-complex.m4b"
+          ],
+          "persistent": true
+        },
+        {
+          "kind": "finish",
+          "id": "share-1f336c89-0dbb-4d17-aa0d-cff7018230c3",
+          "succeeded": true
+        }
+      ],
+      "nativeLabels": [
+        "09-chapters-complex\nPaused · 0:00:08",
+        "Close",
+        "Reading actions",
+        "09-chapters-complex",
+        "Play",
+        "Import audio files",
+        "Import MP3, M4A or M4B tracks for this book. Audio and text resume independently. Import the original file again to repair a missing track.",
+        "09-chapters-complex",
+        "0:00:08 / 0:00:12",
+        "67%",
+        "1.0×",
+        "Previous track",
+        "Play",
+        "Next track",
+        "Table of contents · 尾声",
+        "09-chapters-complex",
+        "Show menu",
+        "Play",
+        "End playback",
+        "Expand player",
+        "Collapse player"
+      ],
+      "frameworkErrors": []
+    },
+    {
+      "file": "08-paused-menu-tail.json",
+      "sha256": "0856ad5556fc211614fd202d6d18f7d450395ac5c7efa4b306fa3c40e3e47475",
+      "pid": 15453,
+      "action": {
+        "click": "Table of contents · 尾声",
+        "text": null,
+        "swipe": null,
+        "key": null
+      },
+      "readers": [
+        {
+          "id": "a55f493d-121a-40cb-a4c6-9a24f2eb6320",
+          "format": "audio"
+        }
+      ],
+      "publicationCount": 11,
+      "systemEvents": [
+        {
+          "kind": "request",
+          "id": "share-1f336c89-0dbb-4d17-aa0d-cff7018230c3",
+          "urls": [
+            "file:///data/user/0/com.github.vonhezhou.fbooks.systemOpenAcceptance/files/share-inbox/requests/1f336c89-0dbb-4d17-aa0d-cff7018230c3/0/09-chapters-complex.m4b"
+          ],
+          "persistent": true
+        },
+        {
+          "kind": "finish",
+          "id": "share-1f336c89-0dbb-4d17-aa0d-cff7018230c3",
+          "succeeded": true
+        }
+      ],
+      "nativeLabels": [
+        "09-chapters-complex\nPaused · 0:00:08",
+        "Table of contents",
+        "Close table of contents",
+        "开篇\n0:00:01",
+        "Chapter two\n0:00:04",
+        "尾声\n0:00:08",
+        "Scrim",
+        "Play",
+        "End playback",
+        "Expand player",
+        "Collapse player"
+      ],
+      "frameworkErrors": []
+    },
+    {
+      "file": "09-paused-first.json",
+      "sha256": "b07cc10001b31881c700af17185e8814fed7691486b41376c3682f35e758966f",
+      "pid": 15453,
+      "action": {
+        "click": "开篇\n0:00:01",
+        "text": null,
+        "swipe": null,
+        "key": null
+      },
+      "readers": [
+        {
+          "id": "a55f493d-121a-40cb-a4c6-9a24f2eb6320",
+          "format": "audio"
+        }
+      ],
+      "publicationCount": 11,
+      "systemEvents": [
+        {
+          "kind": "request",
+          "id": "share-1f336c89-0dbb-4d17-aa0d-cff7018230c3",
+          "urls": [
+            "file:///data/user/0/com.github.vonhezhou.fbooks.systemOpenAcceptance/files/share-inbox/requests/1f336c89-0dbb-4d17-aa0d-cff7018230c3/0/09-chapters-complex.m4b"
+          ],
+          "persistent": true
+        },
+        {
+          "kind": "finish",
+          "id": "share-1f336c89-0dbb-4d17-aa0d-cff7018230c3",
+          "succeeded": true
+        }
+      ],
+      "nativeLabels": [
+        "09-chapters-complex\nPaused · 0:00:01",
+        "Close",
+        "Reading actions",
+        "09-chapters-complex",
+        "Play",
+        "Import audio files",
+        "Import MP3, M4A or M4B tracks for this book. Audio and text resume independently. Import the original file again to repair a missing track.",
+        "09-chapters-complex",
+        "0:00:01 / 0:00:12",
+        "8%",
+        "1.0×",
+        "Previous track",
+        "Play",
+        "Next track",
+        "Table of contents · 开篇",
+        "09-chapters-complex",
+        "Show menu",
+        "Play",
+        "End playback",
+        "Expand player",
+        "Collapse player"
+      ],
+      "frameworkErrors": []
+    },
+    {
+      "file": "16-before-restart-library.json",
+      "sha256": "ebeaf50170765f48a8a1d74893b64f3a168524054330c6aef1f92f511f78dbb9",
+      "pid": 15453,
+      "action": {
+        "click": "Close",
+        "text": null,
+        "swipe": null,
+        "key": null
+      },
+      "readers": [],
+      "publicationCount": 11,
+      "systemEvents": [
+        {
+          "kind": "request",
+          "id": "share-1f336c89-0dbb-4d17-aa0d-cff7018230c3",
+          "urls": [
+            "file:///data/user/0/com.github.vonhezhou.fbooks.systemOpenAcceptance/files/share-inbox/requests/1f336c89-0dbb-4d17-aa0d-cff7018230c3/0/09-chapters-complex.m4b"
+          ],
+          "persistent": true
+        },
+        {
+          "kind": "finish",
+          "id": "share-1f336c89-0dbb-4d17-aa0d-cff7018230c3",
+          "succeeded": true
+        }
+      ],
+      "nativeLabels": [
+        "09-chapters-complex\nPaused · 0:00:08",
+        "Library",
+        "All",
+        "Filter and sort",
+        "Show list",
+        "Select books",
+        "06-audio\n0%",
+        "Book actions",
+        "07-audio\n0%",
+        "Book actions",
+        "09-chapters-complex\n72%",
+        "10-batch-a\n100%",
+        "Add books",
+        "Library\nTab 1 of 5",
+        "Collections\nTab 2 of 5",
+        "Browse\nTab 3 of 5",
+        "Search\nTab 4 of 5",
+        "Settings\nTab 5 of 5",
+        "Play",
+        "End playback",
+        "Expand player",
+        "Collapse player"
+      ],
+      "frameworkErrors": []
+    },
+    {
+      "file": "18-restored-library.json",
+      "sha256": "6a7ad3d013cb7475eb667f8a15ff76a1f31134fa7aabb8572e21196ea1baa0a6",
+      "pid": 16827,
+      "action": {
+        "click": null,
+        "text": null,
+        "swipe": null,
+        "key": null
+      },
+      "readers": [],
+      "publicationCount": 11,
+      "systemEvents": [],
+      "nativeLabels": [
+        "09-chapters-complex\nPaused · 0:00:08",
+        "Library",
+        "All",
+        "Filter and sort",
+        "Show list",
+        "Select books",
+        "06-audio\n0%",
+        "Book actions",
+        "07-audio\n0%",
+        "Book actions",
+        "09-chapters-complex\n72%",
+        "10-batch-a\n100%",
+        "Add books",
+        "Library\nTab 1 of 5",
+        "Collections\nTab 2 of 5",
+        "Browse\nTab 3 of 5",
+        "Search\nTab 4 of 5",
+        "Settings\nTab 5 of 5",
+        "Play",
+        "End playback",
+        "Expand player",
+        "Collapse player"
+      ],
+      "frameworkErrors": []
+    },
+    {
+      "file": "20-expanded-restored-player.json",
+      "sha256": "f57789ec5cac57a4056fc5a8f3f042a5cc2f935749e2065ba3a61840788427f0",
+      "pid": 16827,
+      "action": {
+        "click": "Expand player",
+        "text": null,
+        "swipe": null,
+        "key": null
+      },
+      "readers": [],
+      "publicationCount": 11,
+      "systemEvents": [],
+      "nativeLabels": [
+        "Dismiss",
+        "Audiobook",
+        "Close",
+        "09-chapters-complex",
+        "Import audio files",
+        "Import MP3, M4A or M4B tracks for this book. Audio and text resume independently. Import the original file again to repair a missing track.",
+        "09-chapters-complex",
+        "0:00:08 / 0:00:12",
+        "72%",
+        "1.0×",
+        "Previous track",
+        "Play",
+        "Next track",
+        "Table of contents · 尾声",
+        "09-chapters-complex",
+        "Show menu",
+        "Scrim"
+      ],
+      "frameworkErrors": []
+    },
+    {
+      "file": "23-resumed-decoder-paused.json",
+      "sha256": "ace29094728b19e1d586d0f35df665c030c044c0c655d07520b8195cc680d473",
+      "pid": 16827,
+      "action": {
+        "click": null,
+        "text": null,
+        "swipe": null,
+        "key": null
+      },
+      "readers": [],
+      "publicationCount": 11,
+      "systemEvents": [],
+      "nativeLabels": [
+        "Dismiss",
+        "Audiobook",
+        "Close",
+        "09-chapters-complex",
+        "Import audio files",
+        "Import MP3, M4A or M4B tracks for this book. Audio and text resume independently. Import the original file again to repair a missing track.",
+        "09-chapters-complex",
+        "0:00:08 / 0:00:12",
+        "72%",
+        "1.0×",
+        "Previous track",
+        "Play",
+        "Next track",
+        "Table of contents · 尾声",
+        "09-chapters-complex",
+        "Show menu",
+        "Scrim"
+      ],
+      "frameworkErrors": []
+    },
+    {
+      "file": "25-clock-resume-paused.json",
+      "sha256": "ce2b1a755fdd3b1808b2c3b6c139dd53e2f6994a073393bca0d364bf0530ca83",
+      "pid": 16827,
+      "action": {
+        "click": null,
+        "text": null,
+        "swipe": null,
+        "key": null
+      },
+      "readers": [],
+      "publicationCount": 11,
+      "systemEvents": [],
+      "nativeLabels": [
+        "Dismiss",
+        "Audiobook",
+        "Close",
+        "09-chapters-complex",
+        "Import audio files",
+        "Import MP3, M4A or M4B tracks for this book. Audio and text resume independently. Import the original file again to repair a missing track.",
+        "09-chapters-complex",
+        "0:00:12 / 0:00:12",
+        "100%",
+        "1.0×",
+        "Previous track",
+        "Play",
+        "Next track",
+        "Table of contents · 尾声",
+        "09-chapters-complex",
+        "Show menu",
+        "Scrim"
+      ],
+      "frameworkErrors": []
+    },
+    {
+      "file": "26-resumed-library.json",
+      "sha256": "970dd2f23da53fd78d094c5fa5520b9a4730e44d4e803d9d575e5cdacd12a3cc",
+      "pid": 16827,
+      "action": {
+        "click": "Close",
+        "text": null,
+        "swipe": null,
+        "key": null
+      },
+      "readers": [],
+      "publicationCount": 11,
+      "systemEvents": [],
+      "nativeLabels": [
+        "09-chapters-complex\nPaused · 0:00:12",
+        "Library",
+        "All",
+        "Filter and sort",
+        "Show list",
+        "Select books",
+        "06-audio\n0%",
+        "Book actions",
+        "07-audio\n0%",
+        "Book actions",
+        "09-chapters-complex\n72%",
+        "10-batch-a\n100%",
+        "Add books",
+        "Library\nTab 1 of 5",
+        "Collections\nTab 2 of 5",
+        "Browse\nTab 3 of 5",
+        "Search\nTab 4 of 5",
+        "Settings\nTab 5 of 5",
+        "Play",
+        "End playback",
+        "Expand player",
+        "Collapse player"
+      ],
+      "frameworkErrors": []
+    },
+    {
+      "file": "clean-02-retry-click.json",
+      "sha256": "e80e2483f5eda931c9220893014beb3a89df5bd48f702ace579f5eb7aca4aebc",
+      "pid": 4171,
+      "action": {
+        "click": "Retry",
+        "text": null,
+        "swipe": null,
+        "key": null
+      },
+      "readers": [],
+      "publicationCount": 11,
+      "systemEvents": [
+        {
+          "kind": "request",
+          "id": "share-9eb2ff18-b6b9-4926-8f96-a9083dfb02bd",
+          "urls": [
+            "file:///data/user/0/com.github.vonhezhou.fbooks.systemOpenAcceptance/files/share-inbox/requests/9eb2ff18-b6b9-4926-8f96-a9083dfb02bd/0/10-chapters-fragmented.m4b"
+          ],
+          "persistent": true
+        },
+        {
+          "kind": "finish",
+          "id": "share-9eb2ff18-b6b9-4926-8f96-a9083dfb02bd",
+          "succeeded": false
+        }
+      ],
+      "nativeLabels": [
+        "Library",
+        "All",
+        "Filter and sort",
+        "Show list",
+        "Select books",
+        "06-audio\n0%",
+        "Book actions",
+        "07-audio\n0%",
+        "Book actions",
+        "09-chapters-complex\n100%",
+        "10-batch-a\n100%",
+        "Unable to add publications: Bad state: Audio duration unavailable",
+        "Retry",
+        "Add books",
+        "Library\nTab 1 of 5",
+        "Collections\nTab 2 of 5",
+        "Browse\nTab 3 of 5",
+        "Search\nTab 4 of 5",
+        "Settings\nTab 5 of 5",
+        "Play",
+        "Expand player"
+      ],
+      "frameworkErrors": []
+    },
+    {
+      "file": "clean-03-retry-outcome.json",
+      "sha256": "ba4b38ce52630043e8b6a2e2bd37efe53aca851ab65424bcb33be1c22d623428",
+      "pid": 4171,
+      "action": {
+        "click": null,
+        "text": null,
+        "swipe": null,
+        "key": null
+      },
+      "readers": [],
+      "publicationCount": 11,
+      "systemEvents": [
+        {
+          "kind": "request",
+          "id": "share-9eb2ff18-b6b9-4926-8f96-a9083dfb02bd",
+          "urls": [
+            "file:///data/user/0/com.github.vonhezhou.fbooks.systemOpenAcceptance/files/share-inbox/requests/9eb2ff18-b6b9-4926-8f96-a9083dfb02bd/0/10-chapters-fragmented.m4b"
+          ],
+          "persistent": true
+        },
+        {
+          "kind": "finish",
+          "id": "share-9eb2ff18-b6b9-4926-8f96-a9083dfb02bd",
+          "succeeded": false
+        }
+      ],
+      "nativeLabels": [
+        "Library",
+        "All",
+        "Filter and sort",
+        "Show list",
+        "Select books",
+        "06-audio\n0%",
+        "Book actions",
+        "07-audio\n0%",
+        "Book actions",
+        "09-chapters-complex\n100%",
+        "10-batch-a\n100%",
+        "Unable to add publications: Bad state: Audio duration unavailable",
+        "Retry",
+        "Add books",
+        "Library\nTab 1 of 5",
+        "Collections\nTab 2 of 5",
+        "Browse\nTab 3 of 5",
+        "Search\nTab 4 of 5",
+        "Settings\nTab 5 of 5",
+        "Play",
+        "Expand player"
+      ],
+      "frameworkErrors": []
+    },
+    {
+      "file": "clean-04-instrumented-retry.json",
+      "sha256": "44f4a8f2577d1801ae5c4d7cab5df6b1a9aadf41724b6c195eb5713c2952720d",
+      "pid": 4171,
+      "action": {
+        "click": "Retry",
+        "text": null,
+        "swipe": null,
+        "key": null
+      },
+      "readers": [],
+      "publicationCount": 11,
+      "systemEvents": [
+        {
+          "kind": "request",
+          "id": "share-9eb2ff18-b6b9-4926-8f96-a9083dfb02bd",
+          "urls": [
+            "file:///data/user/0/com.github.vonhezhou.fbooks.systemOpenAcceptance/files/share-inbox/requests/9eb2ff18-b6b9-4926-8f96-a9083dfb02bd/0/10-chapters-fragmented.m4b"
+          ],
+          "persistent": true
+        },
+        {
+          "kind": "finish",
+          "id": "share-9eb2ff18-b6b9-4926-8f96-a9083dfb02bd",
+          "succeeded": false
+        }
+      ],
+      "nativeLabels": [
+        "Opening files…",
+        "Play",
+        "Expand player"
+      ],
+      "frameworkErrors": []
+    },
+    {
+      "file": "clean-05-instrumented-retry-outcome.json",
+      "sha256": "e654a3a843ecb036cfbbd2ee0e3f4813c4e3318a0f5ca0d8dd4c018850727c38",
+      "pid": 4171,
+      "action": {
+        "click": null,
+        "text": null,
+        "swipe": null,
+        "key": null
+      },
+      "readers": [
+        {
+          "id": "61d579c7-de0e-4f72-a52d-c7a24ac3bd4d",
+          "format": "audio"
+        }
+      ],
+      "publicationCount": 12,
+      "systemEvents": [
+        {
+          "kind": "request",
+          "id": "share-9eb2ff18-b6b9-4926-8f96-a9083dfb02bd",
+          "urls": [
+            "file:///data/user/0/com.github.vonhezhou.fbooks.systemOpenAcceptance/files/share-inbox/requests/9eb2ff18-b6b9-4926-8f96-a9083dfb02bd/0/10-chapters-fragmented.m4b"
+          ],
+          "persistent": true
+        },
+        {
+          "kind": "finish",
+          "id": "share-9eb2ff18-b6b9-4926-8f96-a9083dfb02bd",
+          "succeeded": false
+        },
+        {
+          "kind": "request",
+          "id": "share-9eb2ff18-b6b9-4926-8f96-a9083dfb02bd",
+          "urls": [
+            "file:///data/user/0/com.github.vonhezhou.fbooks.systemOpenAcceptance/files/share-inbox/requests/9eb2ff18-b6b9-4926-8f96-a9083dfb02bd/0/10-chapters-fragmented.m4b"
+          ],
+          "persistent": true
+        },
+        {
+          "kind": "finish",
+          "id": "share-9eb2ff18-b6b9-4926-8f96-a9083dfb02bd",
+          "succeeded": true
+        }
+      ],
+      "nativeLabels": [
+        "Close",
+        "Reading actions",
+        "10-chapters-fragmented",
+        "Play",
+        "Import audio files",
+        "Import MP3, M4A or M4B tracks for this book. Audio and text resume independently. Import the original file again to repair a missing track.",
+        "10-chapters-fragmented",
+        "0:00:00 / 0:00:12",
+        "0%",
+        "1.0×",
+        "Previous track",
+        "Play",
+        "Next track",
+        "Table of contents · 开篇",
+        "10-chapters-fragmented",
+        "Show menu",
+        "Play",
+        "Expand player"
+      ],
+      "frameworkErrors": []
+    },
+    {
+      "file": "clean-06-fragment-toc.json",
+      "sha256": "437003a436793e15a23442c43bb99cc245609ab85eba0829e7a9c5846deb89b8",
+      "pid": 4171,
+      "action": {
+        "click": "Table of contents · 开篇",
+        "text": null,
+        "swipe": null,
+        "key": null
+      },
+      "readers": [
+        {
+          "id": "61d579c7-de0e-4f72-a52d-c7a24ac3bd4d",
+          "format": "audio"
+        }
+      ],
+      "publicationCount": 12,
+      "systemEvents": [
+        {
+          "kind": "request",
+          "id": "share-9eb2ff18-b6b9-4926-8f96-a9083dfb02bd",
+          "urls": [
+            "file:///data/user/0/com.github.vonhezhou.fbooks.systemOpenAcceptance/files/share-inbox/requests/9eb2ff18-b6b9-4926-8f96-a9083dfb02bd/0/10-chapters-fragmented.m4b"
+          ],
+          "persistent": true
+        },
+        {
+          "kind": "finish",
+          "id": "share-9eb2ff18-b6b9-4926-8f96-a9083dfb02bd",
+          "succeeded": false
+        },
+        {
+          "kind": "request",
+          "id": "share-9eb2ff18-b6b9-4926-8f96-a9083dfb02bd",
+          "urls": [
+            "file:///data/user/0/com.github.vonhezhou.fbooks.systemOpenAcceptance/files/share-inbox/requests/9eb2ff18-b6b9-4926-8f96-a9083dfb02bd/0/10-chapters-fragmented.m4b"
+          ],
+          "persistent": true
+        },
+        {
+          "kind": "finish",
+          "id": "share-9eb2ff18-b6b9-4926-8f96-a9083dfb02bd",
+          "succeeded": true
+        }
+      ],
+      "nativeLabels": [
+        "Table of contents",
+        "Close table of contents",
+        "开篇\n0:00:00",
+        "Chapter two\n0:00:03",
+        "尾声\n0:00:07",
+        "Scrim",
+        "Play",
+        "Expand player"
+      ],
+      "frameworkErrors": []
+    },
+    {
+      "file": "clean-07-fragment-tail.json",
+      "sha256": "ccda5a6eae6190bc083fd5e9e2bd0011727a91635ffc68f78d6b2a67b5585064",
+      "pid": 4171,
+      "action": {
+        "click": "尾声\n0:00:07",
+        "text": null,
+        "swipe": null,
+        "key": null
+      },
+      "readers": [
+        {
+          "id": "61d579c7-de0e-4f72-a52d-c7a24ac3bd4d",
+          "format": "audio"
+        }
+      ],
+      "publicationCount": 12,
+      "systemEvents": [
+        {
+          "kind": "request",
+          "id": "share-9eb2ff18-b6b9-4926-8f96-a9083dfb02bd",
+          "urls": [
+            "file:///data/user/0/com.github.vonhezhou.fbooks.systemOpenAcceptance/files/share-inbox/requests/9eb2ff18-b6b9-4926-8f96-a9083dfb02bd/0/10-chapters-fragmented.m4b"
+          ],
+          "persistent": true
+        },
+        {
+          "kind": "finish",
+          "id": "share-9eb2ff18-b6b9-4926-8f96-a9083dfb02bd",
+          "succeeded": false
+        },
+        {
+          "kind": "request",
+          "id": "share-9eb2ff18-b6b9-4926-8f96-a9083dfb02bd",
+          "urls": [
+            "file:///data/user/0/com.github.vonhezhou.fbooks.systemOpenAcceptance/files/share-inbox/requests/9eb2ff18-b6b9-4926-8f96-a9083dfb02bd/0/10-chapters-fragmented.m4b"
+          ],
+          "persistent": true
+        },
+        {
+          "kind": "finish",
+          "id": "share-9eb2ff18-b6b9-4926-8f96-a9083dfb02bd",
+          "succeeded": true
+        }
+      ],
+      "nativeLabels": [
+        "Table of contents",
+        "Close table of contents",
+        "开篇\n0:00:00",
+        "Chapter two\n0:00:03",
+        "尾声\n0:00:07",
+        "Scrim",
+        "Play",
+        "Expand player"
+      ],
+      "frameworkErrors": []
+    },
+    {
+      "file": "clean-08-current.json",
+      "sha256": "df87912ab0900f1381cbcb3c1995a5c693bd0874f33fc80da77e3ca909d065f2",
+      "pid": 4171,
+      "action": {
+        "click": null,
+        "text": null,
+        "swipe": null,
+        "key": null
+      },
+      "readers": [
+        {
+          "id": "61d579c7-de0e-4f72-a52d-c7a24ac3bd4d",
+          "format": "audio"
+        }
+      ],
+      "publicationCount": 12,
+      "systemEvents": [
+        {
+          "kind": "request",
+          "id": "share-9eb2ff18-b6b9-4926-8f96-a9083dfb02bd",
+          "urls": [
+            "file:///data/user/0/com.github.vonhezhou.fbooks.systemOpenAcceptance/files/share-inbox/requests/9eb2ff18-b6b9-4926-8f96-a9083dfb02bd/0/10-chapters-fragmented.m4b"
+          ],
+          "persistent": true
+        },
+        {
+          "kind": "finish",
+          "id": "share-9eb2ff18-b6b9-4926-8f96-a9083dfb02bd",
+          "succeeded": false
+        },
+        {
+          "kind": "request",
+          "id": "share-9eb2ff18-b6b9-4926-8f96-a9083dfb02bd",
+          "urls": [
+            "file:///data/user/0/com.github.vonhezhou.fbooks.systemOpenAcceptance/files/share-inbox/requests/9eb2ff18-b6b9-4926-8f96-a9083dfb02bd/0/10-chapters-fragmented.m4b"
+          ],
+          "persistent": true
+        },
+        {
+          "kind": "finish",
+          "id": "share-9eb2ff18-b6b9-4926-8f96-a9083dfb02bd",
+          "succeeded": true
+        }
+      ],
+      "nativeLabels": [
+        "Close",
+        "Reading actions",
+        "10-chapters-fragmented",
+        "Play",
+        "Import audio files",
+        "Import MP3, M4A or M4B tracks for this book. Audio and text resume independently. Import the original file again to repair a missing track.",
+        "10-chapters-fragmented",
+        "0:00:07 / 0:00:12",
+        "58%",
+        "1.0×",
+        "Previous track",
+        "Play",
+        "Next track",
+        "Table of contents · 尾声",
+        "10-chapters-fragmented",
+        "Show menu",
+        "Play",
+        "Expand player"
+      ],
+      "frameworkErrors": []
+    },
+    {
+      "file": "clean-09-fragment-closed.json",
+      "sha256": "592e578dd28ccd37ed21bd3dcb13f74be32cc872f9ed950d6e7a6915fc617939",
+      "pid": 4171,
+      "action": {
+        "click": "Close",
+        "text": null,
+        "swipe": null,
+        "key": null
+      },
+      "readers": [
+        {
+          "id": "61d579c7-de0e-4f72-a52d-c7a24ac3bd4d",
+          "format": "audio"
+        }
+      ],
+      "publicationCount": 12,
+      "systemEvents": [
+        {
+          "kind": "request",
+          "id": "share-9eb2ff18-b6b9-4926-8f96-a9083dfb02bd",
+          "urls": [
+            "file:///data/user/0/com.github.vonhezhou.fbooks.systemOpenAcceptance/files/share-inbox/requests/9eb2ff18-b6b9-4926-8f96-a9083dfb02bd/0/10-chapters-fragmented.m4b"
+          ],
+          "persistent": true
+        },
+        {
+          "kind": "finish",
+          "id": "share-9eb2ff18-b6b9-4926-8f96-a9083dfb02bd",
+          "succeeded": false
+        },
+        {
+          "kind": "request",
+          "id": "share-9eb2ff18-b6b9-4926-8f96-a9083dfb02bd",
+          "urls": [
+            "file:///data/user/0/com.github.vonhezhou.fbooks.systemOpenAcceptance/files/share-inbox/requests/9eb2ff18-b6b9-4926-8f96-a9083dfb02bd/0/10-chapters-fragmented.m4b"
+          ],
+          "persistent": true
+        },
+        {
+          "kind": "finish",
+          "id": "share-9eb2ff18-b6b9-4926-8f96-a9083dfb02bd",
+          "succeeded": true
+        }
+      ],
+      "nativeLabels": [],
+      "frameworkErrors": []
+    },
+    {
+      "file": "clean-11-new-process.json",
+      "sha256": "307e022b34763b4de3d97ca6f0f0ca3d70e4650058cf598040412aaa88d4b75d",
+      "pid": 6470,
+      "action": {
+        "click": null,
+        "text": null,
+        "swipe": null,
+        "key": null
+      },
+      "readers": [],
+      "publicationCount": 12,
+      "systemEvents": [],
+      "nativeLabels": [
+        "10-chapters-fragmented\nPaused · 0:00:07",
+        "Library",
+        "All",
+        "Filter and sort",
+        "Show list",
+        "Select books",
+        "06-audio\n0%",
+        "Book actions",
+        "07-audio\n0%",
+        "Book actions",
+        "09-chapters-complex\n100%",
+        "10-batch-a\n100%",
+        "Add books",
+        "Library\nTab 1 of 5",
+        "Collections\nTab 2 of 5",
+        "Browse\nTab 3 of 5",
+        "Search\nTab 4 of 5",
+        "Settings\nTab 5 of 5",
+        "Play",
+        "End playback",
+        "Expand player",
+        "Collapse player"
+      ],
+      "frameworkErrors": []
+    },
+    {
+      "file": "clean-12-restored-player.json",
+      "sha256": "829c5c7a73a635eb2215f8bfeadb2aeed4c3d188b1ab53c28e80a05363bd8c5f",
+      "pid": 6470,
+      "action": {
+        "click": "Expand player",
+        "text": null,
+        "swipe": null,
+        "key": null
+      },
+      "readers": [],
+      "publicationCount": 12,
+      "systemEvents": [],
+      "nativeLabels": [
+        "Dismiss",
+        "Audiobook",
+        "Close",
+        "10-chapters-fragmented",
+        "Import audio files",
+        "Import MP3, M4A or M4B tracks for this book. Audio and text resume independently. Import the original file again to repair a missing track.",
+        "10-chapters-fragmented",
+        "0:00:07 / 0:00:12",
+        "58%",
+        "1.0×",
+        "Previous track",
+        "Play",
+        "Next track",
+        "Table of contents · 尾声",
+        "10-chapters-fragmented",
+        "Show menu",
+        "Scrim"
+      ],
+      "frameworkErrors": []
+    },
+    {
+      "file": "live-15-playing-seek-paused.json",
+      "sha256": "67aa467678f06df60f15c065efc7819dad41ca13492c39c2ab330db5031c0ae7",
+      "pid": 15453,
+      "action": {
+        "click": null,
+        "text": null,
+        "swipe": null,
+        "key": null
+      },
+      "readers": [
+        {
+          "id": "a55f493d-121a-40cb-a4c6-9a24f2eb6320",
+          "format": "audio"
+        }
+      ],
+      "publicationCount": 11,
+      "systemEvents": [
+        {
+          "kind": "request",
+          "id": "share-1f336c89-0dbb-4d17-aa0d-cff7018230c3",
+          "urls": [
+            "file:///data/user/0/com.github.vonhezhou.fbooks.systemOpenAcceptance/files/share-inbox/requests/1f336c89-0dbb-4d17-aa0d-cff7018230c3/0/09-chapters-complex.m4b"
+          ],
+          "persistent": true
+        },
+        {
+          "kind": "finish",
+          "id": "share-1f336c89-0dbb-4d17-aa0d-cff7018230c3",
+          "succeeded": true
+        }
+      ],
+      "nativeLabels": [
+        "09-chapters-complex\nPaused · 0:00:08",
+        "Close",
+        "Reading actions",
+        "09-chapters-complex",
+        "Play",
+        "Import audio files",
+        "Import MP3, M4A or M4B tracks for this book. Audio and text resume independently. Import the original file again to repair a missing track.",
+        "09-chapters-complex",
+        "0:00:08 / 0:00:12",
+        "72%",
+        "1.0×",
+        "Previous track",
+        "Play",
+        "Next track",
+        "Table of contents · 尾声",
+        "09-chapters-complex",
+        "Show menu",
+        "Play",
+        "End playback",
+        "Expand player",
+        "Collapse player"
+      ],
+      "frameworkErrors": []
+    },
+    {
+      "file": "live-setup-first.json",
+      "sha256": "fe31169c1ab8241ff427a64bd626905f04d6205a42e65078f20e1bce868ebef3",
+      "pid": 15453,
+      "action": {
+        "click": "开篇\n0:00:01",
+        "text": null,
+        "swipe": null,
+        "key": null
+      },
+      "readers": [
+        {
+          "id": "a55f493d-121a-40cb-a4c6-9a24f2eb6320",
+          "format": "audio"
+        }
+      ],
+      "publicationCount": 11,
+      "systemEvents": [
+        {
+          "kind": "request",
+          "id": "share-1f336c89-0dbb-4d17-aa0d-cff7018230c3",
+          "urls": [
+            "file:///data/user/0/com.github.vonhezhou.fbooks.systemOpenAcceptance/files/share-inbox/requests/1f336c89-0dbb-4d17-aa0d-cff7018230c3/0/09-chapters-complex.m4b"
+          ],
+          "persistent": true
+        },
+        {
+          "kind": "finish",
+          "id": "share-1f336c89-0dbb-4d17-aa0d-cff7018230c3",
+          "succeeded": true
+        }
+      ],
+      "nativeLabels": [
+        "09-chapters-complex\nPaused · 0:00:01",
+        "Table of contents",
+        "Close table of contents",
+        "开篇\n0:00:01",
+        "Chapter two\n0:00:04",
+        "尾声\n0:00:08",
+        "Scrim",
+        "Play",
+        "End playback",
+        "Expand player",
+        "Collapse player"
+      ],
+      "frameworkErrors": []
+    },
+    {
+      "file": "live-setup-menu-recovered.json",
+      "sha256": "713e07c3a01ac11f106499a92d8193c676253ab7a2ad88f92eea9776dbf62824",
+      "pid": 15453,
+      "action": {
+        "click": null,
+        "text": null,
+        "swipe": null,
+        "key": null
+      },
+      "readers": [
+        {
+          "id": "a55f493d-121a-40cb-a4c6-9a24f2eb6320",
+          "format": "audio"
+        }
+      ],
+      "publicationCount": 11,
+      "systemEvents": [
+        {
+          "kind": "request",
+          "id": "share-1f336c89-0dbb-4d17-aa0d-cff7018230c3",
+          "urls": [
+            "file:///data/user/0/com.github.vonhezhou.fbooks.systemOpenAcceptance/files/share-inbox/requests/1f336c89-0dbb-4d17-aa0d-cff7018230c3/0/09-chapters-complex.m4b"
+          ],
+          "persistent": true
+        },
+        {
+          "kind": "finish",
+          "id": "share-1f336c89-0dbb-4d17-aa0d-cff7018230c3",
+          "succeeded": true
+        }
+      ],
+      "nativeLabels": [
+        "09-chapters-complex\nPlayback finished · 0:00:12",
+        "Table of contents",
+        "Close table of contents",
+        "开篇\n0:00:01",
+        "Chapter two\n0:00:04",
+        "尾声\n0:00:08",
+        "Scrim",
+        "Play",
+        "End playback",
+        "Expand player",
+        "Collapse player"
+      ],
+      "frameworkErrors": []
+    }
+  ],
+  "rawFileManifest": [
+    {
+      "file": "10-before-play.xml",
+      "bytes": 14089,
+      "sha256": "2f239d90caedf80a53a206249884a253e9b5723608f251226833340a01e43df0"
+    },
+    {
+      "file": "21-before-resume-play.xml",
+      "bytes": 13634,
+      "sha256": "28c4c8d34331ac5f4fb21b29b8b0b188b93b1b6ef48a5607772bad81513db414"
+    },
+    {
+      "file": "22-before-resume-pause.xml",
+      "bytes": 13633,
+      "sha256": "e223d278b9ea88b28b546a3696c521cdcf1ad23c5546236a02760dbbfa9b42d2"
+    },
+    {
+      "file": "24-decoded-clock-before-pause.xml",
+      "bytes": 13579,
+      "sha256": "d240c8eef34449775043b99a9c25fe92d964a1154b06fc9cf55b44270dec07ed"
+    },
+    {
+      "file": "android-crash-buffer.txt",
+      "bytes": 2983,
+      "sha256": "0cd55737964fbeed2133e64391da247b858421be88972f8a461a34bea62bd584"
+    },
+    {
+      "file": "clean-restored-before-launch.sqlite",
+      "bytes": 122880,
+      "sha256": "a67b1068283c8cf38c8c75829537141caf829e754b1c0de01890267bed6fa1fe"
+    },
+    {
+      "file": "clean-startup-logcat.txt",
+      "bytes": 452643,
+      "sha256": "4e1107da25fcd5b6eab69b97a4c770a16361c49e829a664a36a1cde24bc46170"
+    },
+    {
+      "file": "duration-diagnostic.txt",
+      "bytes": 483,
+      "sha256": "d4a3005f5e76c0b1568bbb64c5bc5a44e12f395c8ba554aeb89b5005208450e6"
+    },
+    {
+      "file": "fragment-pre-restart.sqlite",
+      "bytes": 122880,
+      "sha256": "36478d98c69002647495c0d3e1301223e3a30e97082cc184b3d569190282555a"
+    },
+    {
+      "file": "last-anr-traces.txt",
+      "bytes": 29,
+      "sha256": "00e588ca7373644620f128b53adc85ff5e14c76bd96faee9831ec14e3d710a2c"
+    },
+    {
+      "file": "last-anr.txt",
+      "bytes": 29,
+      "sha256": "00e588ca7373644620f128b53adc85ff5e14c76bd96faee9831ec14e3d710a2c"
+    },
+    {
+      "file": "live-10-before-play.xml",
+      "bytes": 14089,
+      "sha256": "2f239d90caedf80a53a206249884a253e9b5723608f251226833340a01e43df0"
+    },
+    {
+      "file": "live-11-playing-before-menu.xml",
+      "bytes": 14037,
+      "sha256": "0877af6fd4f0fa49760f17a1a34e786e6b583e1abbe885613ea500aff02f8ef3"
+    },
+    {
+      "file": "live-12-playing-before-target.xml",
+      "bytes": 8606,
+      "sha256": "39279f26ed1111f1584d723f634c245ec9c3ce40164b2986fe6d648209f8b3f7"
+    },
+    {
+      "file": "live-13-playing-before-pause.xml",
+      "bytes": 14097,
+      "sha256": "c2de5377fdf10a29d22e7a497ba4354232f2a7b22036f28cb14ff0c66c51fc35"
+    },
+    {
+      "file": "live-dump-smoke.xml",
+      "bytes": 14047,
+      "sha256": "bfb0c6dbb3f7462066c3d7db2db95d6790e309cdf2cd7cd206d39c9624cfbfc2"
+    },
+    {
+      "file": "post-reboot-logcat.txt",
+      "bytes": 360046,
+      "sha256": "ddf75dd2bae2244b9179c6b3544b56041db428855809db957c9d440aa740ae13"
+    },
+    {
+      "file": "post-reboot-processes.txt",
+      "bytes": 7967,
+      "sha256": "a3733978c5e2b571a7deea4596c2be371cd3a57a86566917ba038b77e9af49cc"
+    },
+    {
+      "file": "post-reboot-storage.txt",
+      "bytes": 100,
+      "sha256": "aa1cc0adc36737bb317ec54307b700753eb5062f00be2fe194a11c46706fb5ef"
+    },
+    {
+      "file": "post-resume.sqlite",
+      "bytes": 122880,
+      "sha256": "a67b1068283c8cf38c8c75829537141caf829e754b1c0de01890267bed6fa1fe"
+    },
+    {
+      "file": "pre-reboot-logcat.txt",
+      "bytes": 644162,
+      "sha256": "290e4a819a2ee39093034d88d1b5ccdfe35c24dafaca3c83c93d4856e8a56513"
+    },
+    {
+      "file": "pre-reboot-processes.txt",
+      "bytes": 7568,
+      "sha256": "c2f2dd1292ea4c56c91e47753676ceda40c3c17fdbc983d78bb44e26df56c3c4"
+    },
+    {
+      "file": "pre-restart.sqlite",
+      "bytes": 122880,
+      "sha256": "7cb660c75c9d44bba65006b980d34d1baacd06fc15159c1fa0c89b26c55f8de9"
+    }
+  ]
+}

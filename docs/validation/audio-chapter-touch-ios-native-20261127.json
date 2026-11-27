@@ -1,0 +1,1446 @@
+{
+  "date": "2026-11-27",
+  "scope": "iOS 复杂编辑及碎片 M4B 原生章节触摸、播放中跳章和新进程恢复",
+  "result": "两样本受控范围通过，量具数量／路径及弹窗阻塞失败保留",
+  "host": {
+    "simulator": "44527D82-470D-4556-8B33-B871CFA5AE1F",
+    "bundle": "com.github.vonhezhou.fbooks.systemOpenAcceptance",
+    "sender": "com.github.vonhezhou.fbooks.openSamples20261127",
+    "pids": [
+      20910,
+      2157,
+      5296
+    ],
+    "artifacts": {
+      "Runner": "2170fb2bbe4921b0e7cd4072a8ad5b08adbb9ed6814e34491b3b4c32b6a93e53",
+      "Runner.debug.dylib": "b6dcc919f3a8b43e642c1ab512735d24bbdf31cc7d99560faede88e3a0a183b7",
+      "Frameworks/App.framework/flutter_assets/kernel_blob.bin": "5e80abf4970d53d35759fc1680ca8fef7f8e360eae6b7c2dcd9afbe670c87ee3"
+    },
+    "matchesPriorBuild05": true
+  },
+  "method": "真实 Files 长按→打开方式→隔离接收应用；WDA 原生按钮，未注入导入、播放、跳章或保存回调。播放组临时将 WDA idle 等待关闭，finally 恢复 waitForIdleTimeout10／animationCoolOffTimeout2。",
+  "accepted": [
+    "复杂样本目录 1／4／8 秒，暂停点尾声8秒，再回开篇1秒；播放中点尾声8秒仍播放，实际暂停，保存8570 ms",
+    "碎片样本目录0／3／7秒，暂停尾声7秒，再回开篇0秒；播放中点尾声7秒仍播放，实际暂停，保存7603 ms",
+    "两个样本分别在新 OS PID 恢复暂停，播放器时间、尾声章节、原轨道 ID／revision保持；复杂记录在碎片组后仍8570 ms",
+    "碎片请求因现有播放器弹窗等待，关闭实际右上关闭按钮后同一请求完成，11→12本；原十本ID全保持，两个托管文件SHA等于原fixture和revision"
+  ],
+  "failures": [
+    {
+      "classification": "量具参数错误",
+      "detail": "复杂样本正式请求与加载已成功，驱动错误以导入后10本断言，实际导入前10本、导入后11本，30秒失败保留。未重新导入；01-complex-actual独立核对实际11本、正确reader与13秒时长。"
+    },
+    {
+      "classification": "量具跨平台路径假设",
+      "detail": "复杂样本关闭并停止后，工具错误找Application Support/fbooks.sqlite而失败；实际Documents/fbooks.sqlite。未重复播放，resume_restart_complex从读快照接续启动新进程。"
+    },
+    {
+      "classification": "量具前置弹窗未结束",
+      "detail": "碎片原请求已接收，但现有播放器模态框未关闭，30秒截止保留；遵循正式等对话框结束契约，关闭后同一请求finish成功，无重复交接。"
+    },
+    {
+      "classification": "量具重复标签目标",
+      "detail": "播放器两个关闭标签，首次选择顶部handle按钮后页面保持；按真实几何选右上x>300的关闭按钮后模态框结束，不把第一个回执当关闭成功。"
+    }
+  ],
+  "validation": {
+    "mockUnit": "本阶段没有产品或仓库工具逻辑改动，无新增mock；Android工具8项回归在本阶段已通过",
+    "externalContract": "两端正式原生音频后端及UI／SQLite；无外部服务接口修改",
+    "baseline": "产品源码沿用flutter analyze与全量5336项通过基线，本阶段不重复全量"
+  },
+  "limits": [
+    "手机尺寸模拟器，未验证实体iPhone、实际发声、耳机与中断",
+    "Android复杂总时长12秒、iOS13秒差异仍保留，不推断内容精确同步",
+    "原iOS多文件仅一个URL的历史失败不被本次单文件通过覆盖",
+    "非正常编辑速率、跨轨隐式基址和其他编码仍保持受限边界"
+  ],
+  "preservation": {
+    "oldIds": [
+      "2070926c-6d2f-4b46-a712-81a61a2fc2b8",
+      "3f9a912e-71fb-416d-8d92-d4afa99cadcd",
+      "65350e31-f50d-4411-a946-9197fbb0e001",
+      "67341b08-2c56-4336-892d-bd00b69a121b",
+      "7302b3ab-0a76-4004-9dcf-0f461874f1b3",
+      "ad44e89a-4887-4a09-b6a6-8c698521b134",
+      "bf832d36-3dfb-454d-b161-6b289fe26d98",
+      "d90b001c-a5ce-4b6c-861f-4f3e28c7c237",
+      "ea6b54ca-1644-4889-9965-9ae6887e73d1",
+      "ffbd6aa7-bc20-4602-9f15-ecea3bdb9aa0"
+    ],
+    "oldCount": 10,
+    "newCount": 12,
+    "oldIdsPreserved": true,
+    "tracks": [
+      {
+        "trackId": "602e733d-7579-4ce5-9ce6-4f90c8d0ccd0:primary-audio",
+        "revision": "7b2994a8e31802a5b5ce6091b6113fe7c216a0a8c996920d7d997aba87a59d0e",
+        "managedSha256": "7b2994a8e31802a5b5ce6091b6113fe7c216a0a8c996920d7d997aba87a59d0e",
+        "positionMs": 8570
+      },
+      {
+        "trackId": "f1e3c391-6ca4-42e3-9bd7-f6b8eb53c09b:primary-audio",
+        "revision": "990bdca9b2fc1e1ba5914b91845bc44555709aec8665801c58be19191912901b",
+        "managedSha256": "990bdca9b2fc1e1ba5914b91845bc44555709aec8665801c58be19191912901b",
+        "positionMs": 7603
+      }
+    ]
+  },
+  "knowledgeReview": "无需新增技能；数量按当前基数、按平台定位数据库、模态框和重复标签先核实后操作的规则补入既有lessons。",
+  "rawEvidenceDirectory": "/private/tmp/fbooks-audio-chapter-touch-ios-native-20261127",
+  "observations": [
+    {
+      "file": "01-complex-actual.json",
+      "sha256": "404c95ec5a526e519ec5377677e1d245fae4c77343b08b3f3487b07b4c2965c5",
+      "pid": 20910,
+      "publicationCount": 11,
+      "readers": [
+        {
+          "id": "602e733d-7579-4ce5-9ce6-4f90c8d0ccd0",
+          "format": "audio"
+        }
+      ],
+      "nativeLabels": [
+        "Fbooks System Open V2",
+        "09-chapters-complex\n已暂停 · 0:00:00",
+        "关闭",
+        "阅读操作",
+        "09-chapters-complex",
+        "播放",
+        "导入音频文件",
+        "为本书导入 MP3、M4A 或 M4B 音轨，音频与正文分别续播续读。音轨缺失时可重新导入源文件修复。",
+        "09-chapters-complex",
+        "0:00:00 / 0:00:13",
+        "1.0×",
+        "上一音轨",
+        "播放",
+        "下一音轨",
+        "目录",
+        "09-chapters-complex",
+        "显示菜单",
+        "播放",
+        "结束播放",
+        "展开播放器",
+        "收起播放器"
+      ],
+      "systemEvents": [
+        {
+          "kind": "request",
+          "id": "B9F4FF2E-83A3-4E4E-9325-B8ADEBFC2A5B",
+          "urls": [
+            "file:///Users/von/Library/Developer/CoreSimulator/Devices/44527D82-470D-4556-8B33-B871CFA5AE1F/data/Containers/Data/Application/42085061-5BF4-40C4-A24A-28A86CF8C858/Documents/11-batch-b.txt"
+          ],
+          "persistent": false
+        },
+        {
+          "kind": "finish",
+          "id": "B9F4FF2E-83A3-4E4E-9325-B8ADEBFC2A5B",
+          "succeeded": true
+        },
+        {
+          "kind": "request",
+          "id": "0ED550BA-15E6-4529-8979-E6AB9671C72E",
+          "urls": [
+            "file:///Users/von/Library/Developer/CoreSimulator/Devices/44527D82-470D-4556-8B33-B871CFA5AE1F/data/Containers/Data/Application/42085061-5BF4-40C4-A24A-28A86CF8C858/Documents/09-chapters-complex.m4b"
+          ],
+          "persistent": false
+        },
+        {
+          "kind": "finish",
+          "id": "0ED550BA-15E6-4529-8979-E6AB9671C72E",
+          "succeeded": true
+        }
+      ],
+      "frameworkErrors": []
+    },
+    {
+      "file": "02-complex-toc.json",
+      "sha256": "99dddb4696e81ea50d139dd655c70533cc82a12a1e21984a23a21f7213676e67",
+      "pid": 20910,
+      "publicationCount": 11,
+      "readers": [
+        {
+          "id": "602e733d-7579-4ce5-9ce6-4f90c8d0ccd0",
+          "format": "audio"
+        }
+      ],
+      "nativeLabels": [
+        "Fbooks System Open V2",
+        "09-chapters-complex\n已暂停 · 0:00:00",
+        "目录",
+        "关闭目录",
+        "开篇\n0:00:01",
+        "Chapter two\n0:00:04",
+        "尾声\n0:00:08",
+        "纱罩",
+        "播放",
+        "结束播放",
+        "展开播放器",
+        "收起播放器"
+      ],
+      "systemEvents": [
+        {
+          "kind": "request",
+          "id": "B9F4FF2E-83A3-4E4E-9325-B8ADEBFC2A5B",
+          "urls": [
+            "file:///Users/von/Library/Developer/CoreSimulator/Devices/44527D82-470D-4556-8B33-B871CFA5AE1F/data/Containers/Data/Application/42085061-5BF4-40C4-A24A-28A86CF8C858/Documents/11-batch-b.txt"
+          ],
+          "persistent": false
+        },
+        {
+          "kind": "finish",
+          "id": "B9F4FF2E-83A3-4E4E-9325-B8ADEBFC2A5B",
+          "succeeded": true
+        },
+        {
+          "kind": "request",
+          "id": "0ED550BA-15E6-4529-8979-E6AB9671C72E",
+          "urls": [
+            "file:///Users/von/Library/Developer/CoreSimulator/Devices/44527D82-470D-4556-8B33-B871CFA5AE1F/data/Containers/Data/Application/42085061-5BF4-40C4-A24A-28A86CF8C858/Documents/09-chapters-complex.m4b"
+          ],
+          "persistent": false
+        },
+        {
+          "kind": "finish",
+          "id": "0ED550BA-15E6-4529-8979-E6AB9671C72E",
+          "succeeded": true
+        }
+      ],
+      "frameworkErrors": []
+    },
+    {
+      "file": "03-complex-tail.json",
+      "sha256": "0d1028082d74449ef5333ddf5103bab1e7d2cbf2cb396f31dd5de270e318dde0",
+      "pid": 20910,
+      "publicationCount": 11,
+      "readers": [
+        {
+          "id": "602e733d-7579-4ce5-9ce6-4f90c8d0ccd0",
+          "format": "audio"
+        }
+      ],
+      "nativeLabels": [
+        "Fbooks System Open V2",
+        "09-chapters-complex\n已暂停 · 0:00:08",
+        "播放",
+        "结束播放",
+        "展开播放器",
+        "收起播放器"
+      ],
+      "systemEvents": [
+        {
+          "kind": "request",
+          "id": "B9F4FF2E-83A3-4E4E-9325-B8ADEBFC2A5B",
+          "urls": [
+            "file:///Users/von/Library/Developer/CoreSimulator/Devices/44527D82-470D-4556-8B33-B871CFA5AE1F/data/Containers/Data/Application/42085061-5BF4-40C4-A24A-28A86CF8C858/Documents/11-batch-b.txt"
+          ],
+          "persistent": false
+        },
+        {
+          "kind": "finish",
+          "id": "B9F4FF2E-83A3-4E4E-9325-B8ADEBFC2A5B",
+          "succeeded": true
+        },
+        {
+          "kind": "request",
+          "id": "0ED550BA-15E6-4529-8979-E6AB9671C72E",
+          "urls": [
+            "file:///Users/von/Library/Developer/CoreSimulator/Devices/44527D82-470D-4556-8B33-B871CFA5AE1F/data/Containers/Data/Application/42085061-5BF4-40C4-A24A-28A86CF8C858/Documents/09-chapters-complex.m4b"
+          ],
+          "persistent": false
+        },
+        {
+          "kind": "finish",
+          "id": "0ED550BA-15E6-4529-8979-E6AB9671C72E",
+          "succeeded": true
+        }
+      ],
+      "frameworkErrors": []
+    },
+    {
+      "file": "04-complex-tail-settled.json",
+      "sha256": "c89db715ee59907dc711276712893e12903e33e95566d0d3e28735dfffe18d8f",
+      "pid": 20910,
+      "publicationCount": 11,
+      "readers": [
+        {
+          "id": "602e733d-7579-4ce5-9ce6-4f90c8d0ccd0",
+          "format": "audio"
+        }
+      ],
+      "nativeLabels": [
+        "Fbooks System Open V2",
+        "09-chapters-complex\n已暂停 · 0:00:08",
+        "关闭",
+        "阅读操作",
+        "09-chapters-complex",
+        "播放",
+        "导入音频文件",
+        "为本书导入 MP3、M4A 或 M4B 音轨，音频与正文分别续播续读。音轨缺失时可重新导入源文件修复。",
+        "09-chapters-complex",
+        "0:00:08 / 0:00:13",
+        "1.0×",
+        "上一音轨",
+        "播放",
+        "下一音轨",
+        "目录 · 尾声",
+        "09-chapters-complex",
+        "显示菜单",
+        "播放",
+        "结束播放",
+        "展开播放器",
+        "收起播放器"
+      ],
+      "systemEvents": [
+        {
+          "kind": "request",
+          "id": "B9F4FF2E-83A3-4E4E-9325-B8ADEBFC2A5B",
+          "urls": [
+            "file:///Users/von/Library/Developer/CoreSimulator/Devices/44527D82-470D-4556-8B33-B871CFA5AE1F/data/Containers/Data/Application/42085061-5BF4-40C4-A24A-28A86CF8C858/Documents/11-batch-b.txt"
+          ],
+          "persistent": false
+        },
+        {
+          "kind": "finish",
+          "id": "B9F4FF2E-83A3-4E4E-9325-B8ADEBFC2A5B",
+          "succeeded": true
+        },
+        {
+          "kind": "request",
+          "id": "0ED550BA-15E6-4529-8979-E6AB9671C72E",
+          "urls": [
+            "file:///Users/von/Library/Developer/CoreSimulator/Devices/44527D82-470D-4556-8B33-B871CFA5AE1F/data/Containers/Data/Application/42085061-5BF4-40C4-A24A-28A86CF8C858/Documents/09-chapters-complex.m4b"
+          ],
+          "persistent": false
+        },
+        {
+          "kind": "finish",
+          "id": "0ED550BA-15E6-4529-8979-E6AB9671C72E",
+          "succeeded": true
+        }
+      ],
+      "frameworkErrors": []
+    },
+    {
+      "file": "05-complex-first-menu.json",
+      "sha256": "44cea237e23050942bd53d195f4556601574826fd3792a19242c72c02550a575",
+      "pid": 20910,
+      "publicationCount": 11,
+      "readers": [
+        {
+          "id": "602e733d-7579-4ce5-9ce6-4f90c8d0ccd0",
+          "format": "audio"
+        }
+      ],
+      "nativeLabels": [
+        "Fbooks System Open V2",
+        "09-chapters-complex\n已暂停 · 0:00:08",
+        "目录",
+        "关闭目录",
+        "开篇\n0:00:01",
+        "Chapter two\n0:00:04",
+        "尾声\n0:00:08",
+        "纱罩",
+        "播放",
+        "结束播放",
+        "展开播放器",
+        "收起播放器"
+      ],
+      "systemEvents": [
+        {
+          "kind": "request",
+          "id": "B9F4FF2E-83A3-4E4E-9325-B8ADEBFC2A5B",
+          "urls": [
+            "file:///Users/von/Library/Developer/CoreSimulator/Devices/44527D82-470D-4556-8B33-B871CFA5AE1F/data/Containers/Data/Application/42085061-5BF4-40C4-A24A-28A86CF8C858/Documents/11-batch-b.txt"
+          ],
+          "persistent": false
+        },
+        {
+          "kind": "finish",
+          "id": "B9F4FF2E-83A3-4E4E-9325-B8ADEBFC2A5B",
+          "succeeded": true
+        },
+        {
+          "kind": "request",
+          "id": "0ED550BA-15E6-4529-8979-E6AB9671C72E",
+          "urls": [
+            "file:///Users/von/Library/Developer/CoreSimulator/Devices/44527D82-470D-4556-8B33-B871CFA5AE1F/data/Containers/Data/Application/42085061-5BF4-40C4-A24A-28A86CF8C858/Documents/09-chapters-complex.m4b"
+          ],
+          "persistent": false
+        },
+        {
+          "kind": "finish",
+          "id": "0ED550BA-15E6-4529-8979-E6AB9671C72E",
+          "succeeded": true
+        }
+      ],
+      "frameworkErrors": []
+    },
+    {
+      "file": "06-complex-first.json",
+      "sha256": "2129d48aa0ee5cd44bf51aedc056db63b87eb8c199bb36bfff89ce96757a3689",
+      "pid": 20910,
+      "publicationCount": 11,
+      "readers": [
+        {
+          "id": "602e733d-7579-4ce5-9ce6-4f90c8d0ccd0",
+          "format": "audio"
+        }
+      ],
+      "nativeLabels": [
+        "Fbooks System Open V2",
+        "09-chapters-complex\n已暂停 · 0:00:01",
+        "播放",
+        "结束播放",
+        "展开播放器",
+        "收起播放器"
+      ],
+      "systemEvents": [
+        {
+          "kind": "request",
+          "id": "B9F4FF2E-83A3-4E4E-9325-B8ADEBFC2A5B",
+          "urls": [
+            "file:///Users/von/Library/Developer/CoreSimulator/Devices/44527D82-470D-4556-8B33-B871CFA5AE1F/data/Containers/Data/Application/42085061-5BF4-40C4-A24A-28A86CF8C858/Documents/11-batch-b.txt"
+          ],
+          "persistent": false
+        },
+        {
+          "kind": "finish",
+          "id": "B9F4FF2E-83A3-4E4E-9325-B8ADEBFC2A5B",
+          "succeeded": true
+        },
+        {
+          "kind": "request",
+          "id": "0ED550BA-15E6-4529-8979-E6AB9671C72E",
+          "urls": [
+            "file:///Users/von/Library/Developer/CoreSimulator/Devices/44527D82-470D-4556-8B33-B871CFA5AE1F/data/Containers/Data/Application/42085061-5BF4-40C4-A24A-28A86CF8C858/Documents/09-chapters-complex.m4b"
+          ],
+          "persistent": false
+        },
+        {
+          "kind": "finish",
+          "id": "0ED550BA-15E6-4529-8979-E6AB9671C72E",
+          "succeeded": true
+        }
+      ],
+      "frameworkErrors": []
+    },
+    {
+      "file": "07-complex-playing.json",
+      "sha256": "d42b1541a9f2f198c018cc0178e6879be53537861f057939241f690706b68600",
+      "pid": 20910,
+      "publicationCount": 11,
+      "readers": [
+        {
+          "id": "602e733d-7579-4ce5-9ce6-4f90c8d0ccd0",
+          "format": "audio"
+        }
+      ],
+      "nativeLabels": [
+        "Fbooks System Open V2",
+        "09-chapters-complex\n正在播放 · 0:00:01",
+        "关闭",
+        "阅读操作",
+        "09-chapters-complex",
+        "暂停",
+        "导入音频文件",
+        "为本书导入 MP3、M4A 或 M4B 音轨，音频与正文分别续播续读。音轨缺失时可重新导入源文件修复。",
+        "09-chapters-complex",
+        "0:00:01 / 0:00:13",
+        "1.0×",
+        "上一音轨",
+        "暂停",
+        "下一音轨",
+        "目录 · 开篇",
+        "09-chapters-complex",
+        "显示菜单",
+        "暂停",
+        "结束播放",
+        "展开播放器",
+        "收起播放器"
+      ],
+      "systemEvents": [
+        {
+          "kind": "request",
+          "id": "B9F4FF2E-83A3-4E4E-9325-B8ADEBFC2A5B",
+          "urls": [
+            "file:///Users/von/Library/Developer/CoreSimulator/Devices/44527D82-470D-4556-8B33-B871CFA5AE1F/data/Containers/Data/Application/42085061-5BF4-40C4-A24A-28A86CF8C858/Documents/11-batch-b.txt"
+          ],
+          "persistent": false
+        },
+        {
+          "kind": "finish",
+          "id": "B9F4FF2E-83A3-4E4E-9325-B8ADEBFC2A5B",
+          "succeeded": true
+        },
+        {
+          "kind": "request",
+          "id": "0ED550BA-15E6-4529-8979-E6AB9671C72E",
+          "urls": [
+            "file:///Users/von/Library/Developer/CoreSimulator/Devices/44527D82-470D-4556-8B33-B871CFA5AE1F/data/Containers/Data/Application/42085061-5BF4-40C4-A24A-28A86CF8C858/Documents/09-chapters-complex.m4b"
+          ],
+          "persistent": false
+        },
+        {
+          "kind": "finish",
+          "id": "0ED550BA-15E6-4529-8979-E6AB9671C72E",
+          "succeeded": true
+        }
+      ],
+      "frameworkErrors": []
+    },
+    {
+      "file": "08-complex-playing-menu.json",
+      "sha256": "0322a875aba395a6eb9454b32dab8221256a0de6731a99ece3d3ddee17d02577",
+      "pid": 20910,
+      "publicationCount": 11,
+      "readers": [
+        {
+          "id": "602e733d-7579-4ce5-9ce6-4f90c8d0ccd0",
+          "format": "audio"
+        }
+      ],
+      "nativeLabels": [
+        "Fbooks System Open V2",
+        "09-chapters-complex\n正在播放 · 0:00:01",
+        "目录",
+        "关闭目录",
+        "开篇\n0:00:01",
+        "Chapter two\n0:00:04",
+        "尾声\n0:00:08",
+        "纱罩",
+        "暂停",
+        "结束播放",
+        "展开播放器",
+        "收起播放器"
+      ],
+      "systemEvents": [
+        {
+          "kind": "request",
+          "id": "B9F4FF2E-83A3-4E4E-9325-B8ADEBFC2A5B",
+          "urls": [
+            "file:///Users/von/Library/Developer/CoreSimulator/Devices/44527D82-470D-4556-8B33-B871CFA5AE1F/data/Containers/Data/Application/42085061-5BF4-40C4-A24A-28A86CF8C858/Documents/11-batch-b.txt"
+          ],
+          "persistent": false
+        },
+        {
+          "kind": "finish",
+          "id": "B9F4FF2E-83A3-4E4E-9325-B8ADEBFC2A5B",
+          "succeeded": true
+        },
+        {
+          "kind": "request",
+          "id": "0ED550BA-15E6-4529-8979-E6AB9671C72E",
+          "urls": [
+            "file:///Users/von/Library/Developer/CoreSimulator/Devices/44527D82-470D-4556-8B33-B871CFA5AE1F/data/Containers/Data/Application/42085061-5BF4-40C4-A24A-28A86CF8C858/Documents/09-chapters-complex.m4b"
+          ],
+          "persistent": false
+        },
+        {
+          "kind": "finish",
+          "id": "0ED550BA-15E6-4529-8979-E6AB9671C72E",
+          "succeeded": true
+        }
+      ],
+      "frameworkErrors": []
+    },
+    {
+      "file": "09-complex-playing-tail.json",
+      "sha256": "73663421b0b4836eaeb9be073f9ed5f8823893437a1bd3fdddea6cab41495447",
+      "pid": 20910,
+      "publicationCount": 11,
+      "readers": [
+        {
+          "id": "602e733d-7579-4ce5-9ce6-4f90c8d0ccd0",
+          "format": "audio"
+        }
+      ],
+      "nativeLabels": [
+        "Fbooks System Open V2",
+        "09-chapters-complex\n正在播放 · 0:00:08",
+        "暂停",
+        "结束播放",
+        "展开播放器",
+        "收起播放器"
+      ],
+      "systemEvents": [
+        {
+          "kind": "request",
+          "id": "B9F4FF2E-83A3-4E4E-9325-B8ADEBFC2A5B",
+          "urls": [
+            "file:///Users/von/Library/Developer/CoreSimulator/Devices/44527D82-470D-4556-8B33-B871CFA5AE1F/data/Containers/Data/Application/42085061-5BF4-40C4-A24A-28A86CF8C858/Documents/11-batch-b.txt"
+          ],
+          "persistent": false
+        },
+        {
+          "kind": "finish",
+          "id": "B9F4FF2E-83A3-4E4E-9325-B8ADEBFC2A5B",
+          "succeeded": true
+        },
+        {
+          "kind": "request",
+          "id": "0ED550BA-15E6-4529-8979-E6AB9671C72E",
+          "urls": [
+            "file:///Users/von/Library/Developer/CoreSimulator/Devices/44527D82-470D-4556-8B33-B871CFA5AE1F/data/Containers/Data/Application/42085061-5BF4-40C4-A24A-28A86CF8C858/Documents/09-chapters-complex.m4b"
+          ],
+          "persistent": false
+        },
+        {
+          "kind": "finish",
+          "id": "0ED550BA-15E6-4529-8979-E6AB9671C72E",
+          "succeeded": true
+        }
+      ],
+      "frameworkErrors": []
+    },
+    {
+      "file": "10-complex-paused.json",
+      "sha256": "0e2da8e495cb219c9be2e2491300009a5fa0064f44ea30b61f88294cc6e62bdd",
+      "pid": 20910,
+      "publicationCount": 11,
+      "readers": [
+        {
+          "id": "602e733d-7579-4ce5-9ce6-4f90c8d0ccd0",
+          "format": "audio"
+        }
+      ],
+      "nativeLabels": [
+        "Fbooks System Open V2",
+        "09-chapters-complex\n已暂停 · 0:00:08",
+        "关闭",
+        "阅读操作",
+        "09-chapters-complex",
+        "播放",
+        "导入音频文件",
+        "为本书导入 MP3、M4A 或 M4B 音轨，音频与正文分别续播续读。音轨缺失时可重新导入源文件修复。",
+        "09-chapters-complex",
+        "0:00:08 / 0:00:13",
+        "1.0×",
+        "上一音轨",
+        "播放",
+        "下一音轨",
+        "目录 · 尾声",
+        "09-chapters-complex",
+        "显示菜单",
+        "播放",
+        "结束播放",
+        "展开播放器",
+        "收起播放器"
+      ],
+      "systemEvents": [
+        {
+          "kind": "request",
+          "id": "B9F4FF2E-83A3-4E4E-9325-B8ADEBFC2A5B",
+          "urls": [
+            "file:///Users/von/Library/Developer/CoreSimulator/Devices/44527D82-470D-4556-8B33-B871CFA5AE1F/data/Containers/Data/Application/42085061-5BF4-40C4-A24A-28A86CF8C858/Documents/11-batch-b.txt"
+          ],
+          "persistent": false
+        },
+        {
+          "kind": "finish",
+          "id": "B9F4FF2E-83A3-4E4E-9325-B8ADEBFC2A5B",
+          "succeeded": true
+        },
+        {
+          "kind": "request",
+          "id": "0ED550BA-15E6-4529-8979-E6AB9671C72E",
+          "urls": [
+            "file:///Users/von/Library/Developer/CoreSimulator/Devices/44527D82-470D-4556-8B33-B871CFA5AE1F/data/Containers/Data/Application/42085061-5BF4-40C4-A24A-28A86CF8C858/Documents/09-chapters-complex.m4b"
+          ],
+          "persistent": false
+        },
+        {
+          "kind": "finish",
+          "id": "0ED550BA-15E6-4529-8979-E6AB9671C72E",
+          "succeeded": true
+        }
+      ],
+      "frameworkErrors": []
+    },
+    {
+      "file": "11-complex-closed.json",
+      "sha256": "95494c5dd0388169f7b334ba1ca56b429db4f6284af286b83107c532cb1c5978",
+      "pid": 20910,
+      "publicationCount": 11,
+      "readers": [
+        {
+          "id": "602e733d-7579-4ce5-9ce6-4f90c8d0ccd0",
+          "format": "audio"
+        }
+      ],
+      "nativeLabels": [
+        "Fbooks System Open V2",
+        "09-chapters-complex\n已暂停 · 0:00:08",
+        "播放",
+        "结束播放",
+        "展开播放器",
+        "收起播放器"
+      ],
+      "systemEvents": [
+        {
+          "kind": "request",
+          "id": "B9F4FF2E-83A3-4E4E-9325-B8ADEBFC2A5B",
+          "urls": [
+            "file:///Users/von/Library/Developer/CoreSimulator/Devices/44527D82-470D-4556-8B33-B871CFA5AE1F/data/Containers/Data/Application/42085061-5BF4-40C4-A24A-28A86CF8C858/Documents/11-batch-b.txt"
+          ],
+          "persistent": false
+        },
+        {
+          "kind": "finish",
+          "id": "B9F4FF2E-83A3-4E4E-9325-B8ADEBFC2A5B",
+          "succeeded": true
+        },
+        {
+          "kind": "request",
+          "id": "0ED550BA-15E6-4529-8979-E6AB9671C72E",
+          "urls": [
+            "file:///Users/von/Library/Developer/CoreSimulator/Devices/44527D82-470D-4556-8B33-B871CFA5AE1F/data/Containers/Data/Application/42085061-5BF4-40C4-A24A-28A86CF8C858/Documents/09-chapters-complex.m4b"
+          ],
+          "persistent": false
+        },
+        {
+          "kind": "finish",
+          "id": "0ED550BA-15E6-4529-8979-E6AB9671C72E",
+          "succeeded": true
+        }
+      ],
+      "frameworkErrors": []
+    },
+    {
+      "file": "12-complex-new-process.json",
+      "sha256": "d8a7eb5c812a963b4a1d8ca909fca933ac938b7e71590f1473b0410b61c53f53",
+      "pid": 2157,
+      "publicationCount": 11,
+      "readers": [],
+      "nativeLabels": [
+        "Fbooks System Open V2",
+        "09-chapters-complex\n已暂停 · 0:00:08",
+        "书库",
+        "搜索书籍",
+        "全部",
+        "筛选与排序",
+        "列表视图",
+        "选择书籍",
+        "06-audio\n0%\n06-audio",
+        "书籍操作",
+        "07-audio\n0%\n07-audio",
+        "书籍操作",
+        "08-audio\n0%\n08-audio",
+        "09-chapters-complex\n66%\n09-chapters-complex",
+        "添加书籍",
+        "书库\n第 1 个标签，共 5 个",
+        "书单\n第 2 个标签，共 5 个",
+        "浏览\n第 3 个标签，共 5 个",
+        "搜索\n第 4 个标签，共 5 个",
+        "设置\n第 5 个标签，共 5 个",
+        "播放",
+        "结束播放",
+        "展开播放器",
+        "收起播放器"
+      ],
+      "systemEvents": [],
+      "frameworkErrors": []
+    },
+    {
+      "file": "13-complex-restored-player.json",
+      "sha256": "524fd5675c50f1c6d7ecbdafd6840954f6b63a165c483c72b121ef4bdbbc44c6",
+      "pid": 2157,
+      "publicationCount": 11,
+      "readers": [],
+      "nativeLabels": [
+        "Fbooks System Open V2",
+        "关闭",
+        "有声书",
+        "关闭",
+        "09-chapters-complex",
+        "导入音频文件",
+        "为本书导入 MP3、M4A 或 M4B 音轨，音频与正文分别续播续读。音轨缺失时可重新导入源文件修复。",
+        "09-chapters-complex",
+        "0:00:08 / 0:00:13",
+        "1.0×",
+        "上一音轨",
+        "播放",
+        "下一音轨",
+        "目录 · 尾声",
+        "09-chapters-complex",
+        "显示菜单",
+        "纱罩"
+      ],
+      "systemEvents": [],
+      "frameworkErrors": []
+    },
+    {
+      "file": "14-fragment-import-status.json",
+      "sha256": "4409db71ea24a83edfd54dc2759e7f6075089ff43bd9f4b61ef2161c9bf0bac6",
+      "pid": 2157,
+      "publicationCount": 11,
+      "readers": [],
+      "nativeLabels": [
+        "Fbooks System Open V2",
+        "关闭",
+        "有声书",
+        "关闭",
+        "09-chapters-complex",
+        "导入音频文件",
+        "为本书导入 MP3、M4A 或 M4B 音轨，音频与正文分别续播续读。音轨缺失时可重新导入源文件修复。",
+        "09-chapters-complex",
+        "0:00:08 / 0:00:13",
+        "1.0×",
+        "上一音轨",
+        "播放",
+        "下一音轨",
+        "目录 · 尾声",
+        "09-chapters-complex",
+        "显示菜单",
+        "纱罩"
+      ],
+      "systemEvents": [
+        {
+          "kind": "request",
+          "id": "39FEE3AB-9222-4AF6-B7CE-D641E84C9712",
+          "urls": [
+            "file:///Users/von/Library/Developer/CoreSimulator/Devices/44527D82-470D-4556-8B33-B871CFA5AE1F/data/Containers/Data/Application/42085061-5BF4-40C4-A24A-28A86CF8C858/Documents/10-chapters-fragmented.m4b"
+          ],
+          "persistent": false
+        }
+      ],
+      "frameworkErrors": []
+    },
+    {
+      "file": "15-dismiss-existing-player.json",
+      "sha256": "4409db71ea24a83edfd54dc2759e7f6075089ff43bd9f4b61ef2161c9bf0bac6",
+      "pid": 2157,
+      "publicationCount": 11,
+      "readers": [],
+      "nativeLabels": [
+        "Fbooks System Open V2",
+        "关闭",
+        "有声书",
+        "关闭",
+        "09-chapters-complex",
+        "导入音频文件",
+        "为本书导入 MP3、M4A 或 M4B 音轨，音频与正文分别续播续读。音轨缺失时可重新导入源文件修复。",
+        "09-chapters-complex",
+        "0:00:08 / 0:00:13",
+        "1.0×",
+        "上一音轨",
+        "播放",
+        "下一音轨",
+        "目录 · 尾声",
+        "09-chapters-complex",
+        "显示菜单",
+        "纱罩"
+      ],
+      "systemEvents": [
+        {
+          "kind": "request",
+          "id": "39FEE3AB-9222-4AF6-B7CE-D641E84C9712",
+          "urls": [
+            "file:///Users/von/Library/Developer/CoreSimulator/Devices/44527D82-470D-4556-8B33-B871CFA5AE1F/data/Containers/Data/Application/42085061-5BF4-40C4-A24A-28A86CF8C858/Documents/10-chapters-fragmented.m4b"
+          ],
+          "persistent": false
+        }
+      ],
+      "frameworkErrors": []
+    },
+    {
+      "file": "16-fragment-received.json",
+      "sha256": "4409db71ea24a83edfd54dc2759e7f6075089ff43bd9f4b61ef2161c9bf0bac6",
+      "pid": 2157,
+      "publicationCount": 11,
+      "readers": [],
+      "nativeLabels": [
+        "Fbooks System Open V2",
+        "关闭",
+        "有声书",
+        "关闭",
+        "09-chapters-complex",
+        "导入音频文件",
+        "为本书导入 MP3、M4A 或 M4B 音轨，音频与正文分别续播续读。音轨缺失时可重新导入源文件修复。",
+        "09-chapters-complex",
+        "0:00:08 / 0:00:13",
+        "1.0×",
+        "上一音轨",
+        "播放",
+        "下一音轨",
+        "目录 · 尾声",
+        "09-chapters-complex",
+        "显示菜单",
+        "纱罩"
+      ],
+      "systemEvents": [
+        {
+          "kind": "request",
+          "id": "39FEE3AB-9222-4AF6-B7CE-D641E84C9712",
+          "urls": [
+            "file:///Users/von/Library/Developer/CoreSimulator/Devices/44527D82-470D-4556-8B33-B871CFA5AE1F/data/Containers/Data/Application/42085061-5BF4-40C4-A24A-28A86CF8C858/Documents/10-chapters-fragmented.m4b"
+          ],
+          "persistent": false
+        }
+      ],
+      "frameworkErrors": []
+    },
+    {
+      "file": "17-player-close-button.json",
+      "sha256": "9b21da473889af6c17d8521260e852ecc1264ceda255aa50addc11aa8774a51b",
+      "pid": 2157,
+      "publicationCount": 11,
+      "readers": [],
+      "nativeLabels": [
+        "Fbooks System Open V2",
+        "09-chapters-complex\n已暂停 · 0:00:08",
+        "播放",
+        "结束播放",
+        "展开播放器",
+        "收起播放器"
+      ],
+      "systemEvents": [
+        {
+          "kind": "request",
+          "id": "39FEE3AB-9222-4AF6-B7CE-D641E84C9712",
+          "urls": [
+            "file:///Users/von/Library/Developer/CoreSimulator/Devices/44527D82-470D-4556-8B33-B871CFA5AE1F/data/Containers/Data/Application/42085061-5BF4-40C4-A24A-28A86CF8C858/Documents/10-chapters-fragmented.m4b"
+          ],
+          "persistent": false
+        }
+      ],
+      "frameworkErrors": []
+    },
+    {
+      "file": "18-fragment-after-modal.json",
+      "sha256": "2edba065605cab05f3ba62ff4e9918b4be68c3ec32c98f1f287089e59b03d0de",
+      "pid": 2157,
+      "publicationCount": 12,
+      "readers": [
+        {
+          "id": "f1e3c391-6ca4-42e3-9bd7-f6b8eb53c09b",
+          "format": "audio"
+        }
+      ],
+      "nativeLabels": [
+        "Fbooks System Open V2",
+        "10-chapters-fragmented\n已暂停 · 0:00:00",
+        "关闭",
+        "阅读操作",
+        "10-chapters-fragmented",
+        "播放",
+        "导入音频文件",
+        "为本书导入 MP3、M4A 或 M4B 音轨，音频与正文分别续播续读。音轨缺失时可重新导入源文件修复。",
+        "10-chapters-fragmented",
+        "0:00:00 / 0:00:12",
+        "1.0×",
+        "上一音轨",
+        "播放",
+        "下一音轨",
+        "目录 · 开篇",
+        "10-chapters-fragmented",
+        "显示菜单",
+        "播放",
+        "结束播放",
+        "展开播放器",
+        "收起播放器"
+      ],
+      "systemEvents": [
+        {
+          "kind": "request",
+          "id": "39FEE3AB-9222-4AF6-B7CE-D641E84C9712",
+          "urls": [
+            "file:///Users/von/Library/Developer/CoreSimulator/Devices/44527D82-470D-4556-8B33-B871CFA5AE1F/data/Containers/Data/Application/42085061-5BF4-40C4-A24A-28A86CF8C858/Documents/10-chapters-fragmented.m4b"
+          ],
+          "persistent": false
+        },
+        {
+          "kind": "finish",
+          "id": "39FEE3AB-9222-4AF6-B7CE-D641E84C9712",
+          "succeeded": true
+        }
+      ],
+      "frameworkErrors": []
+    },
+    {
+      "file": "19-fragment-toc.json",
+      "sha256": "edcb8d6368ce9d4023b527d33165e387063accbdbe79ffe24043e87e35ee5ce9",
+      "pid": 2157,
+      "publicationCount": 12,
+      "readers": [
+        {
+          "id": "f1e3c391-6ca4-42e3-9bd7-f6b8eb53c09b",
+          "format": "audio"
+        }
+      ],
+      "nativeLabels": [
+        "Fbooks System Open V2",
+        "10-chapters-fragmented\n已暂停 · 0:00:00",
+        "目录",
+        "关闭目录",
+        "开篇\n0:00:00",
+        "Chapter two\n0:00:03",
+        "尾声\n0:00:07",
+        "纱罩",
+        "播放",
+        "结束播放",
+        "展开播放器",
+        "收起播放器"
+      ],
+      "systemEvents": [
+        {
+          "kind": "request",
+          "id": "39FEE3AB-9222-4AF6-B7CE-D641E84C9712",
+          "urls": [
+            "file:///Users/von/Library/Developer/CoreSimulator/Devices/44527D82-470D-4556-8B33-B871CFA5AE1F/data/Containers/Data/Application/42085061-5BF4-40C4-A24A-28A86CF8C858/Documents/10-chapters-fragmented.m4b"
+          ],
+          "persistent": false
+        },
+        {
+          "kind": "finish",
+          "id": "39FEE3AB-9222-4AF6-B7CE-D641E84C9712",
+          "succeeded": true
+        }
+      ],
+      "frameworkErrors": []
+    },
+    {
+      "file": "20-fragment-tail.json",
+      "sha256": "2552b6787d1a1af7ad9c53124008850a28ef56da463432947d57b0280c57e988",
+      "pid": 2157,
+      "publicationCount": 12,
+      "readers": [
+        {
+          "id": "f1e3c391-6ca4-42e3-9bd7-f6b8eb53c09b",
+          "format": "audio"
+        }
+      ],
+      "nativeLabels": [
+        "Fbooks System Open V2",
+        "10-chapters-fragmented\n已暂停 · 0:00:07",
+        "播放",
+        "结束播放",
+        "展开播放器",
+        "收起播放器"
+      ],
+      "systemEvents": [
+        {
+          "kind": "request",
+          "id": "39FEE3AB-9222-4AF6-B7CE-D641E84C9712",
+          "urls": [
+            "file:///Users/von/Library/Developer/CoreSimulator/Devices/44527D82-470D-4556-8B33-B871CFA5AE1F/data/Containers/Data/Application/42085061-5BF4-40C4-A24A-28A86CF8C858/Documents/10-chapters-fragmented.m4b"
+          ],
+          "persistent": false
+        },
+        {
+          "kind": "finish",
+          "id": "39FEE3AB-9222-4AF6-B7CE-D641E84C9712",
+          "succeeded": true
+        }
+      ],
+      "frameworkErrors": []
+    },
+    {
+      "file": "21-fragment-tail-settled.json",
+      "sha256": "5308ec873a2bb705eb51f8c3ef0f25aea97c5c8c908f66b22646581b09e54a87",
+      "pid": 2157,
+      "publicationCount": 12,
+      "readers": [
+        {
+          "id": "f1e3c391-6ca4-42e3-9bd7-f6b8eb53c09b",
+          "format": "audio"
+        }
+      ],
+      "nativeLabels": [
+        "Fbooks System Open V2",
+        "10-chapters-fragmented\n已暂停 · 0:00:07",
+        "关闭",
+        "阅读操作",
+        "10-chapters-fragmented",
+        "播放",
+        "导入音频文件",
+        "为本书导入 MP3、M4A 或 M4B 音轨，音频与正文分别续播续读。音轨缺失时可重新导入源文件修复。",
+        "10-chapters-fragmented",
+        "0:00:07 / 0:00:12",
+        "1.0×",
+        "上一音轨",
+        "播放",
+        "下一音轨",
+        "目录 · 尾声",
+        "10-chapters-fragmented",
+        "显示菜单",
+        "播放",
+        "结束播放",
+        "展开播放器",
+        "收起播放器"
+      ],
+      "systemEvents": [
+        {
+          "kind": "request",
+          "id": "39FEE3AB-9222-4AF6-B7CE-D641E84C9712",
+          "urls": [
+            "file:///Users/von/Library/Developer/CoreSimulator/Devices/44527D82-470D-4556-8B33-B871CFA5AE1F/data/Containers/Data/Application/42085061-5BF4-40C4-A24A-28A86CF8C858/Documents/10-chapters-fragmented.m4b"
+          ],
+          "persistent": false
+        },
+        {
+          "kind": "finish",
+          "id": "39FEE3AB-9222-4AF6-B7CE-D641E84C9712",
+          "succeeded": true
+        }
+      ],
+      "frameworkErrors": []
+    },
+    {
+      "file": "22-fragment-first-menu.json",
+      "sha256": "e5775413e8cd3fe24f5d76fb9feb214453874494ba11d63a10ef5d5a4b1e8c61",
+      "pid": 2157,
+      "publicationCount": 12,
+      "readers": [
+        {
+          "id": "f1e3c391-6ca4-42e3-9bd7-f6b8eb53c09b",
+          "format": "audio"
+        }
+      ],
+      "nativeLabels": [
+        "Fbooks System Open V2",
+        "10-chapters-fragmented\n已暂停 · 0:00:07",
+        "目录",
+        "关闭目录",
+        "开篇\n0:00:00",
+        "Chapter two\n0:00:03",
+        "尾声\n0:00:07",
+        "纱罩",
+        "播放",
+        "结束播放",
+        "展开播放器",
+        "收起播放器"
+      ],
+      "systemEvents": [
+        {
+          "kind": "request",
+          "id": "39FEE3AB-9222-4AF6-B7CE-D641E84C9712",
+          "urls": [
+            "file:///Users/von/Library/Developer/CoreSimulator/Devices/44527D82-470D-4556-8B33-B871CFA5AE1F/data/Containers/Data/Application/42085061-5BF4-40C4-A24A-28A86CF8C858/Documents/10-chapters-fragmented.m4b"
+          ],
+          "persistent": false
+        },
+        {
+          "kind": "finish",
+          "id": "39FEE3AB-9222-4AF6-B7CE-D641E84C9712",
+          "succeeded": true
+        }
+      ],
+      "frameworkErrors": []
+    },
+    {
+      "file": "23-fragment-first.json",
+      "sha256": "605b50ff856da49f9404c2b82094f46d03ff1c9b5c3210b193c2da36e47380d8",
+      "pid": 2157,
+      "publicationCount": 12,
+      "readers": [
+        {
+          "id": "f1e3c391-6ca4-42e3-9bd7-f6b8eb53c09b",
+          "format": "audio"
+        }
+      ],
+      "nativeLabels": [
+        "Fbooks System Open V2",
+        "10-chapters-fragmented\n已暂停 · 0:00:00",
+        "播放",
+        "结束播放",
+        "展开播放器",
+        "收起播放器"
+      ],
+      "systemEvents": [
+        {
+          "kind": "request",
+          "id": "39FEE3AB-9222-4AF6-B7CE-D641E84C9712",
+          "urls": [
+            "file:///Users/von/Library/Developer/CoreSimulator/Devices/44527D82-470D-4556-8B33-B871CFA5AE1F/data/Containers/Data/Application/42085061-5BF4-40C4-A24A-28A86CF8C858/Documents/10-chapters-fragmented.m4b"
+          ],
+          "persistent": false
+        },
+        {
+          "kind": "finish",
+          "id": "39FEE3AB-9222-4AF6-B7CE-D641E84C9712",
+          "succeeded": true
+        }
+      ],
+      "frameworkErrors": []
+    },
+    {
+      "file": "24-fragment-playing.json",
+      "sha256": "d8ae736d7784f5c544caf60ca55e3973839966a0faf1ccc4608fd22d3f72dfe9",
+      "pid": 2157,
+      "publicationCount": 12,
+      "readers": [
+        {
+          "id": "f1e3c391-6ca4-42e3-9bd7-f6b8eb53c09b",
+          "format": "audio"
+        }
+      ],
+      "nativeLabels": [
+        "Fbooks System Open V2",
+        "10-chapters-fragmented\n正在播放 · 0:00:00",
+        "关闭",
+        "阅读操作",
+        "10-chapters-fragmented",
+        "暂停",
+        "导入音频文件",
+        "为本书导入 MP3、M4A 或 M4B 音轨，音频与正文分别续播续读。音轨缺失时可重新导入源文件修复。",
+        "10-chapters-fragmented",
+        "0:00:00 / 0:00:12",
+        "1.0×",
+        "上一音轨",
+        "暂停",
+        "下一音轨",
+        "目录 · 开篇",
+        "10-chapters-fragmented",
+        "显示菜单",
+        "暂停",
+        "结束播放",
+        "展开播放器",
+        "收起播放器"
+      ],
+      "systemEvents": [
+        {
+          "kind": "request",
+          "id": "39FEE3AB-9222-4AF6-B7CE-D641E84C9712",
+          "urls": [
+            "file:///Users/von/Library/Developer/CoreSimulator/Devices/44527D82-470D-4556-8B33-B871CFA5AE1F/data/Containers/Data/Application/42085061-5BF4-40C4-A24A-28A86CF8C858/Documents/10-chapters-fragmented.m4b"
+          ],
+          "persistent": false
+        },
+        {
+          "kind": "finish",
+          "id": "39FEE3AB-9222-4AF6-B7CE-D641E84C9712",
+          "succeeded": true
+        }
+      ],
+      "frameworkErrors": []
+    },
+    {
+      "file": "25-fragment-playing-menu.json",
+      "sha256": "ea39d0c484d2d29051b77708198c649408c8ddaa17ce1d89b66a14b4b6c78d47",
+      "pid": 2157,
+      "publicationCount": 12,
+      "readers": [
+        {
+          "id": "f1e3c391-6ca4-42e3-9bd7-f6b8eb53c09b",
+          "format": "audio"
+        }
+      ],
+      "nativeLabels": [
+        "Fbooks System Open V2",
+        "10-chapters-fragmented\n正在播放 · 0:00:00",
+        "目录",
+        "关闭目录",
+        "开篇\n0:00:00",
+        "Chapter two\n0:00:03",
+        "尾声\n0:00:07",
+        "纱罩",
+        "暂停",
+        "结束播放",
+        "展开播放器",
+        "收起播放器"
+      ],
+      "systemEvents": [
+        {
+          "kind": "request",
+          "id": "39FEE3AB-9222-4AF6-B7CE-D641E84C9712",
+          "urls": [
+            "file:///Users/von/Library/Developer/CoreSimulator/Devices/44527D82-470D-4556-8B33-B871CFA5AE1F/data/Containers/Data/Application/42085061-5BF4-40C4-A24A-28A86CF8C858/Documents/10-chapters-fragmented.m4b"
+          ],
+          "persistent": false
+        },
+        {
+          "kind": "finish",
+          "id": "39FEE3AB-9222-4AF6-B7CE-D641E84C9712",
+          "succeeded": true
+        }
+      ],
+      "frameworkErrors": []
+    },
+    {
+      "file": "26-fragment-playing-tail.json",
+      "sha256": "60bae1a011eaadb8684399b53b5fe8a8c76d71ea340f680923b93e17218fa8e3",
+      "pid": 2157,
+      "publicationCount": 12,
+      "readers": [
+        {
+          "id": "f1e3c391-6ca4-42e3-9bd7-f6b8eb53c09b",
+          "format": "audio"
+        }
+      ],
+      "nativeLabels": [
+        "Fbooks System Open V2",
+        "10-chapters-fragmented\n正在播放 · 0:00:07",
+        "暂停",
+        "结束播放",
+        "展开播放器",
+        "收起播放器"
+      ],
+      "systemEvents": [
+        {
+          "kind": "request",
+          "id": "39FEE3AB-9222-4AF6-B7CE-D641E84C9712",
+          "urls": [
+            "file:///Users/von/Library/Developer/CoreSimulator/Devices/44527D82-470D-4556-8B33-B871CFA5AE1F/data/Containers/Data/Application/42085061-5BF4-40C4-A24A-28A86CF8C858/Documents/10-chapters-fragmented.m4b"
+          ],
+          "persistent": false
+        },
+        {
+          "kind": "finish",
+          "id": "39FEE3AB-9222-4AF6-B7CE-D641E84C9712",
+          "succeeded": true
+        }
+      ],
+      "frameworkErrors": []
+    },
+    {
+      "file": "27-fragment-paused.json",
+      "sha256": "71fb63cbde1d4b0221984d2d40ab5a5fd44dae660565ebbf4c946a14a7162b19",
+      "pid": 2157,
+      "publicationCount": 12,
+      "readers": [
+        {
+          "id": "f1e3c391-6ca4-42e3-9bd7-f6b8eb53c09b",
+          "format": "audio"
+        }
+      ],
+      "nativeLabels": [
+        "Fbooks System Open V2",
+        "10-chapters-fragmented\n已暂停 · 0:00:07",
+        "关闭",
+        "阅读操作",
+        "10-chapters-fragmented",
+        "播放",
+        "导入音频文件",
+        "为本书导入 MP3、M4A 或 M4B 音轨，音频与正文分别续播续读。音轨缺失时可重新导入源文件修复。",
+        "10-chapters-fragmented",
+        "0:00:07 / 0:00:12",
+        "1.0×",
+        "上一音轨",
+        "播放",
+        "下一音轨",
+        "目录 · 尾声",
+        "10-chapters-fragmented",
+        "显示菜单",
+        "播放",
+        "结束播放",
+        "展开播放器",
+        "收起播放器"
+      ],
+      "systemEvents": [
+        {
+          "kind": "request",
+          "id": "39FEE3AB-9222-4AF6-B7CE-D641E84C9712",
+          "urls": [
+            "file:///Users/von/Library/Developer/CoreSimulator/Devices/44527D82-470D-4556-8B33-B871CFA5AE1F/data/Containers/Data/Application/42085061-5BF4-40C4-A24A-28A86CF8C858/Documents/10-chapters-fragmented.m4b"
+          ],
+          "persistent": false
+        },
+        {
+          "kind": "finish",
+          "id": "39FEE3AB-9222-4AF6-B7CE-D641E84C9712",
+          "succeeded": true
+        }
+      ],
+      "frameworkErrors": []
+    },
+    {
+      "file": "28-fragment-closed.json",
+      "sha256": "d8644db6d9939b1b944fd66afe74fb7badf4b8b07b42951d9c2aa6b54dddfb1d",
+      "pid": 2157,
+      "publicationCount": 12,
+      "readers": [
+        {
+          "id": "f1e3c391-6ca4-42e3-9bd7-f6b8eb53c09b",
+          "format": "audio"
+        }
+      ],
+      "nativeLabels": [
+        "Fbooks System Open V2",
+        "10-chapters-fragmented\n已暂停 · 0:00:07",
+        "播放",
+        "结束播放",
+        "展开播放器",
+        "收起播放器"
+      ],
+      "systemEvents": [
+        {
+          "kind": "request",
+          "id": "39FEE3AB-9222-4AF6-B7CE-D641E84C9712",
+          "urls": [
+            "file:///Users/von/Library/Developer/CoreSimulator/Devices/44527D82-470D-4556-8B33-B871CFA5AE1F/data/Containers/Data/Application/42085061-5BF4-40C4-A24A-28A86CF8C858/Documents/10-chapters-fragmented.m4b"
+          ],
+          "persistent": false
+        },
+        {
+          "kind": "finish",
+          "id": "39FEE3AB-9222-4AF6-B7CE-D641E84C9712",
+          "succeeded": true
+        }
+      ],
+      "frameworkErrors": []
+    },
+    {
+      "file": "29-fragment-new-process.json",
+      "sha256": "ac1d8fabcc3a6e7faa7fd58aa481e5f9ffa058036dbcea6ef08846e773e859c0",
+      "pid": 5296,
+      "publicationCount": 12,
+      "readers": [],
+      "nativeLabels": [
+        "Fbooks System Open V2",
+        "10-chapters-fragmented\n已暂停 · 0:00:07",
+        "书库",
+        "搜索书籍",
+        "全部",
+        "筛选与排序",
+        "列表视图",
+        "选择书籍",
+        "06-audio\n0%\n06-audio",
+        "书籍操作",
+        "07-audio\n0%\n07-audio",
+        "书籍操作",
+        "08-audio\n0%\n08-audio",
+        "09-chapters-complex\n66%\n09-chapters-complex",
+        "添加书籍",
+        "书库\n第 1 个标签，共 5 个",
+        "书单\n第 2 个标签，共 5 个",
+        "浏览\n第 3 个标签，共 5 个",
+        "搜索\n第 4 个标签，共 5 个",
+        "设置\n第 5 个标签，共 5 个",
+        "播放",
+        "结束播放",
+        "展开播放器",
+        "收起播放器"
+      ],
+      "systemEvents": [],
+      "frameworkErrors": []
+    },
+    {
+      "file": "30-fragment-restored-player.json",
+      "sha256": "145614f3b34f76ff9970412b02ca81b915fc43e6e03a87036c48f74d179e6eac",
+      "pid": 5296,
+      "publicationCount": 12,
+      "readers": [],
+      "nativeLabels": [
+        "Fbooks System Open V2",
+        "关闭",
+        "有声书",
+        "关闭",
+        "10-chapters-fragmented",
+        "导入音频文件",
+        "为本书导入 MP3、M4A 或 M4B 音轨，音频与正文分别续播续读。音轨缺失时可重新导入源文件修复。",
+        "10-chapters-fragmented",
+        "0:00:07 / 0:00:12",
+        "1.0×",
+        "上一音轨",
+        "播放",
+        "下一音轨",
+        "目录 · 尾声",
+        "10-chapters-fragmented",
+        "显示菜单",
+        "纱罩"
+      ],
+      "systemEvents": [],
+      "frameworkErrors": []
+    }
+  ]
+}

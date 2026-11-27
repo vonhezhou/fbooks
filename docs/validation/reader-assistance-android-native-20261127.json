@@ -1,0 +1,339 @@
+{
+  "date": "2026-11-27",
+  "scope": "Android FB2 阅读辅助原生按键、编辑面板与生命周期",
+  "result": "受控音量按键、跨章快捷键与恢复通过；首个 PageDown 未见导航的原因待定",
+  "host": {
+    "applicationId": "com.github.vonhezhou.fbooks.systemOpenAcceptance",
+    "device": "emulator-5554",
+    "avd": "Codex_Font_Visual_API_36",
+    "pids": [
+      10324,
+      11638
+    ],
+    "buildEvidence": "system-open-android-native-20261127.json",
+    "apkSha256": "adb20c1266d68661332f4d61f144a923fe68a388cc28758b19614adb2465f9b6"
+  },
+  "method": "正式菜单开关与共享偏好，ADB 原生 VOLUME_UP/DOWN、PAGE_UP/DOWN、DPAD_LEFT/RIGHT 事件；未调用阅读或保存回调。退到桌面后核对系统焦点，再发送后台音量键。只操作专用模拟器与独立包。",
+  "accepted": [
+    "音量翻页默认开关为 false；首次音量下键后仍为原第 2 章",
+    "后续 PageUp 2→1、PageDown 1→2→3、方向左键 3→2 与右键 2→3，真实章节正文与编号对应",
+    "正式启用开关后，音量下键 2→3、上键 3→2；一次按键只到相邻章",
+    "搜索编辑框中的 afNote20261127 在 PageDown 与音量下键后保持；退出搜索仍在第 2 章，ruler/focus 偏好均未被字符误触开启",
+    "真实桌面拥有焦点时发送音量下键，恢复前台仍为第 3 章；前台音量下键 3→4、上键 4→3",
+    "持久化 volumeKeys=true，新 PID 恢复原书第 3 章，音量键 3→4→3，正式设置仍为开启",
+    "通过 UI 关闭测试开关，音量下键后仍在第 3 章；最终保存为 false，原书签与批注完整行保持"
+  ],
+  "observationsNeedingMoreEvidence": [
+    {
+      "snapshot": "07-page-down.json",
+      "fact": "首个 PageDown 后分页框仍为 2，正文仍为 First section，未观察到可见导航。",
+      "correction": "查阅正式代码确认：分页框是全书页码，不是章节号；之前将其解释成章节号有误。原始原生树保留，不据此推断键路由原因。",
+      "classification": "已有行为或环境输入路由问题，原因尚未确认；本阶段无产品代码修改。",
+      "investigation": "查阅 ReaderAssistance 的焦点、编辑和当前路由门控，以及 FlowPagination 的页／章导航；后续明确的跨章按键成功保留为独立结果，没有用重复按键覆盖本观察。",
+      "remaining": "需补充键事件实际路由和章内分页状态的联合观测，区分产品处理与系统输入。"
+    }
+  ],
+  "retainedFailures": [
+    {
+      "classification": "量具系统摘要字段",
+      "detail": "已按 Home 退到桌面，但 dumpsys window windows 未返回预期焦点字段，驱动断言退出，未发送后台音量键。改读 dumpsys window，确认 NexusLauncher 实际焦点与桌面树后接续；原失败不计整组通过。"
+    }
+  ],
+  "limits": [
+    "模拟器原生键事件不替代物理外部翻页器、厂商真机或长按连发验收",
+    "首个 PageDown 未见导航的原因仍未确认，后续成功不覆盖该观察",
+    "编辑态仅核对查询、章节和辅助偏好，未证明全部章内像素位置不变",
+    "未覆盖自定义快捷键冲突／重绑、RTL 按键方向、双窗焦点或自动滚动专项",
+    "未新增视觉验收；结构化原生树与 SQLite 足以核对本轮已声明范围"
+  ],
+  "validation": {
+    "mockUnit": "无产品代码修改，不新增重复规则测试",
+    "externalContract": "无外部服务；实际 Android 原生键接线由本轮验证",
+    "baseline": "沿用 flutter analyze 与全量 flutter test 5336 项已通过结果，本阶段未重复全量",
+    "tool": "Python 内存编译、CLI 帮助、JSON 与链接检查、git diff --check",
+    "nativeSwitchAssertions": {
+      "04-assistance": "false",
+      "14-enable-volume": "true",
+      "36-restored-enabled": "true",
+      "37-disable-volume": "false"
+    },
+    "pageOrQueryAssertions": {
+      "06-disabled-volume": "2",
+      "08-page-up": "1",
+      "09-page-down-from-one": "2",
+      "10-page-down-from-two": "3",
+      "11-arrow-left": "2",
+      "16-volume-next": "3",
+      "17-volume-previous": "2",
+      "21-editing-page-down": "afNote20261127",
+      "22-editing-volume-down": "afNote20261127",
+      "23-editing-close": "2",
+      "24-arrow-right": "3",
+      "26-resumed-reader": "3",
+      "27-resumed-volume-next": "4",
+      "28-resumed-volume-previous": "3",
+      "39-disabled-volume": "3"
+    }
+  },
+  "knowledgeReview": "将全书页码、章内分页与保存章节索引的区别补入既有 lessons；无需新增或修改技能。",
+  "enabledPersistence": {
+    "flutter.reader-assistance.v1": {
+      "version": 1,
+      "speed": 30.0,
+      "ruler": false,
+      "focus": false,
+      "volumeKeys": true,
+      "position": 0.45,
+      "bandHeight": 120.0,
+      "shortcuts": {}
+    }
+  },
+  "finalVerification": {
+    "preferences": {
+      "flutter.reader-assistance.v1": {
+        "version": 1,
+        "speed": 30.0,
+        "ruler": false,
+        "focus": false,
+        "volumeKeys": false,
+        "position": 0.45,
+        "bandHeight": 120.0,
+        "shortcuts": {}
+      }
+    },
+    "database": {
+      "stored_reading_bookmarks": [
+        {
+          "id": "78a4c521-fe1c-4ec5-82eb-1eb4bc8844bf",
+          "publication_id": "9c6b670d-563f-402f-b252-fcf7ab447b6c",
+          "name": "FB2Note20261127",
+          "locator_type": "text-range",
+          "locator_value": "{\"index\":3,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":\"fb2:id-bm90ZQ.html\",\"version\":1,\"key\":\"fb2:id-bm90ZQ.html\",\"revision\":\"24-219ca2a1-2f470e0b\",\"start\":7,\"end\":15}",
+          "created_at": 1795757789
+        }
+      ],
+      "stored_reading_annotations": [
+        {
+          "id": "9588e78a-27c9-4526-9e95-43da6b773cf7",
+          "publication_id": "9c6b670d-563f-402f-b252-fcf7ab447b6c",
+          "locator_type": "text-range",
+          "locator_value": "{\"index\":3,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":\"fb2:id-bm90ZQ.html\",\"version\":1,\"key\":\"fb2:id-bm90ZQ.html\",\"revision\":\"24-219ca2a1-2f470e0b\",\"start\":7,\"end\":18}",
+          "quote": "Footnote tex",
+          "color": "yellow",
+          "note": "FB2UpdatedNote20261127",
+          "created_at": 1795758176,
+          "updated_at": 1795758293
+        }
+      ],
+      "stored_reading_progresses": [
+        {
+          "publication_id": "9c6b670d-563f-402f-b252-fcf7ab447b6c",
+          "locator_type": "text-range",
+          "locator_value": "{\"index\":2,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":\"fb2:id-c2Vjb25k.html\",\"version\":1,\"key\":\"fb2:id-c2Vjb25k.html\",\"revision\":\"55-3b23ac2c-fb78ce52\",\"start\":0,\"end\":0}",
+          "progression": 0.8530465949820788,
+          "updated_at": 1795759688
+        }
+      ]
+    }
+  },
+  "backgroundFocus": [
+    "mCurrentFocus=Window{c71d2f u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}",
+    "mFocusedApp=ActivityRecord{48403587 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t2}"
+  ],
+  "artifacts": {
+    "directory": "/private/tmp/fbooks-assistance-android-native-20261127",
+    "snapshots": [
+      {
+        "file": "01-list.json",
+        "sha256": "5ccb8ebdd3c1e06ae13e608d2eef7f578fbe57452538a1e4758c5aabeb5da949",
+        "pid": 10324
+      },
+      {
+        "file": "02-body.json",
+        "sha256": "b7c8c03e961d5d1b28b24859f97064e4ccd385d291875e877d6af6729cce92bc",
+        "pid": 10324
+      },
+      {
+        "file": "03-actions.json",
+        "sha256": "81980c89a3fd7a6038c8a23d4332f94cee42a5300db0b9adb3fa4d0da524e858",
+        "pid": 10324
+      },
+      {
+        "file": "04-assistance.json",
+        "sha256": "eea41fc48690087eb7fabf797f7697862dd9541d8faeb2969263bf8edde44499",
+        "pid": 10324
+      },
+      {
+        "file": "05-close-default.json",
+        "sha256": "44025b675ff8d6795d75320bbc1a313b7da28c461e6567f66e2e954fa6571698",
+        "pid": 10324
+      },
+      {
+        "file": "06-disabled-volume.json",
+        "sha256": "fa76e50ed08cb4846a2901f591c0a728e548afb6165569c41d8950c7542cf0d2",
+        "pid": 10324
+      },
+      {
+        "file": "07-page-down.json",
+        "sha256": "4fac84de50f878f5b2e8a65e317f5bf84d78051e798d75148646d435255686bc",
+        "pid": 10324
+      },
+      {
+        "file": "08-page-up.json",
+        "sha256": "19d043d6e6dbbfa388908700ea935b84749381c586479561c0f8c140df100e65",
+        "pid": 10324
+      },
+      {
+        "file": "09-page-down-from-one.json",
+        "sha256": "18f390506f11c193ae25c4f8d95758dbd79a8a4050dcf7f10a4810bc40bcb03f",
+        "pid": 10324
+      },
+      {
+        "file": "10-page-down-from-two.json",
+        "sha256": "ddbf2b6cbf3e5dc430c7b9970049b623186a0e20991f672e7758f3d92839a362",
+        "pid": 10324
+      },
+      {
+        "file": "11-arrow-left.json",
+        "sha256": "50b0bf2f9d839b1df9c80857d67df49ef4dca5ad1072c0cb9b1f5a72f90e8b6d",
+        "pid": 10324
+      },
+      {
+        "file": "12-actions.json",
+        "sha256": "7921a283b705e5ae323cd12531106ebc86740533e5a42e3a005fc903af7b13d6",
+        "pid": 10324
+      },
+      {
+        "file": "13-assistance.json",
+        "sha256": "9bd707fbec50e5bf7f574c1c883917b90396045ae4040a00aa96b26873cce167",
+        "pid": 10324
+      },
+      {
+        "file": "14-enable-volume.json",
+        "sha256": "254858f8b892e4b4878bdd7c49fc2a52f6620745705c746df95cb35d4f923844",
+        "pid": 10324
+      },
+      {
+        "file": "15-close-enabled.json",
+        "sha256": "448c7ab03fd76e99b0cff3c874297f1410fc66356ae77eab0c72bcc727e7f1e5",
+        "pid": 10324
+      },
+      {
+        "file": "16-volume-next.json",
+        "sha256": "1b4da8772f9e8e79240edbc44fe728f2164242cc1957bf2938ff87b7b785419b",
+        "pid": 10324
+      },
+      {
+        "file": "17-volume-previous.json",
+        "sha256": "1b309ad3969c61c5c5aa04bac6b7dcd04a94ff0a6ebd8c6e6d90ccfcc7a5aa07",
+        "pid": 10324
+      },
+      {
+        "file": "18-actions.json",
+        "sha256": "40c1dde182b7c34311c19c8faceb121ac9fab796be118e2a1b92e77fb6f6d443",
+        "pid": 10324
+      },
+      {
+        "file": "19-search.json",
+        "sha256": "d65b2db303576860c181a32df505c191ac55844dfe95717a6e1cca30ec843ca2",
+        "pid": 10324
+      },
+      {
+        "file": "20-editing-input.json",
+        "sha256": "f1e90176343c6f2aa53a7a491d5eadfb0128f071b340eb427c3083078a4ef9dd",
+        "pid": 10324
+      },
+      {
+        "file": "21-editing-page-down.json",
+        "sha256": "576437296597dc2f04d0b773aa586eaafa21c70e24d454c9bd7e5ad642c60068",
+        "pid": 10324
+      },
+      {
+        "file": "22-editing-volume-down.json",
+        "sha256": "692959dfab7ad4833894d36ac28f75a5bfd606bb3f46304eb729ff636a51301b",
+        "pid": 10324
+      },
+      {
+        "file": "23-editing-close.json",
+        "sha256": "163c2255e325b8757934b614fb7ce40692d52ac664517fd0b07605f26e247862",
+        "pid": 10324
+      },
+      {
+        "file": "24-arrow-right.json",
+        "sha256": "ac3012b8efcbff45ee5a5f7fc0e7a221e1dd362019add9fdc3c9a7cfec110e46",
+        "pid": 10324
+      },
+      {
+        "file": "26-resumed-reader.json",
+        "sha256": "32739e6b31f1e71753985ba5b30974d95fc4ee19cc48dd356832e7e7d4527801",
+        "pid": 10324
+      },
+      {
+        "file": "27-resumed-volume-next.json",
+        "sha256": "a14543f7fd9b5e31d1019c11e66d17c129b3a0ec5176dee7e0b1c3c4dd2d4caa",
+        "pid": 10324
+      },
+      {
+        "file": "28-resumed-volume-previous.json",
+        "sha256": "bc13cc7ae6a88e50711c2fb71e3b536df34b3f2e85b1d2c6468e151b6868f8d1",
+        "pid": 10324
+      },
+      {
+        "file": "29-close-before-restart.json",
+        "sha256": "9156aff5729e9b905a10711cf0ecc01620cee767b2c6fdee518c62a5e03ce882",
+        "pid": 10324
+      },
+      {
+        "file": "31-restarted-list.json",
+        "sha256": "5d7caa8d04f292ce8eebac3923a959d2dd657048a6e387c3a31104be95b7a16a",
+        "pid": 11638
+      },
+      {
+        "file": "32-restarted-body.json",
+        "sha256": "27570f99f9bfbca257d7441ecf23d9c5a01b0737db39eb46394aad34e9b64445",
+        "pid": 11638
+      },
+      {
+        "file": "33-restarted-next.json",
+        "sha256": "d1df67b2cf9d904dd025244721752ebf9edfb655eacdde02abf24955cde4890c",
+        "pid": 11638
+      },
+      {
+        "file": "34-restarted-previous.json",
+        "sha256": "2996196136f2ef6453ab006cef2c73bd5535356d5624bc3cb3e225a394188243",
+        "pid": 11638
+      },
+      {
+        "file": "35-actions.json",
+        "sha256": "d07e98c7487a6beb182bbcbc7c111ddae8a90664c854d2d39672a08bb6d595b8",
+        "pid": 11638
+      },
+      {
+        "file": "36-restored-enabled.json",
+        "sha256": "a69ee3a3b1a8fa2d5977d917fae77a028ce4b3e61230b96e90dcac58aa85c25d",
+        "pid": 11638
+      },
+      {
+        "file": "37-disable-volume.json",
+        "sha256": "1aeeff015b972bd518f19f534180339985baf9e5b92d9a48b91738f04f8569e0",
+        "pid": 11638
+      },
+      {
+        "file": "38-close-disabled.json",
+        "sha256": "63b14cd0499adb6161c544642b1e6df7c133d09fdceb86fb1abb92a9bcd3c6fe",
+        "pid": 11638
+      },
+      {
+        "file": "39-disabled-volume.json",
+        "sha256": "ee127b2999d0c86727aaf2b459431c93e5f41f610d469e7530b9fabfa6a98ae7",
+        "pid": 11638
+      },
+      {
+        "file": "40-final-library.json",
+        "sha256": "753eb3c76d7ac17b4b2e9a9b947b875940ab812e3bf082b344190559bd954291",
+        "pid": 11638
+      }
+    ],
+    "driver": "tool/run_android_reader_native.py"
+  }
+}

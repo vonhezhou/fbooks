@@ -1,0 +1,1762 @@
+{
+  "date": "2026-11-27",
+  "scope": "Atomic create-with-initial-members and retained-draft retry in the multi-book membership manager",
+  "source": {
+    "files": 496,
+    "sha256": "87ef392bb9964a522116d525438b8d9396d3feacb8a49624a4f2e8c0b195fc2c"
+  },
+  "changes": [
+    "Explicit createWithPublications transaction rejects existing collection IDs and rolls back collection plus all earlier members on any failure.",
+    "New collection dialog stays open on failure, retains draft and member target, blocks duplicate submission and dismissal while saving, disposes controller with route."
+  ],
+  "validation": {
+    "analyze": "passed",
+    "directTests": 19,
+    "newTests": 7,
+    "fullTests": 5301,
+    "visualRealFontTests": 7,
+    "sizes": [
+      390,
+      800,
+      1280
+    ],
+    "visualReview": "Failure message, retained name and Cancel/Create controls fit in all three renders. Widget captures are not native tablet/desktop input evidence."
+  },
+  "platforms": {
+    "ios": {
+      "summary": {
+        "passed": true,
+        "platform": "ios-simulator",
+        "nativeInput": true,
+        "processes": [
+          67660,
+          67821
+        ],
+        "actions": [
+          {
+            "kind": "native-touch",
+            "label": "Edit first",
+            "pid": 67660,
+            "target": {
+              "x": 68.71337509155273,
+              "y": 142.0,
+              "width": 106.34478759765625,
+              "height": 48.0
+            }
+          },
+          {
+            "kind": "native-touch",
+            "label": "metadata-title",
+            "pid": 67660,
+            "target": {
+              "x": 201.0,
+              "y": 413.0,
+              "width": 314.0,
+              "height": 72.0,
+              "text": "Source first"
+            }
+          },
+          {
+            "kind": "native-keyboard",
+            "text": "Cancelled native draft",
+            "pid": 67660
+          },
+          {
+            "kind": "native-touch",
+            "label": "Cancel",
+            "pid": 67660,
+            "target": {
+              "x": 228.52640914916992,
+              "y": 474.0,
+              "width": 82.94718170166016,
+              "height": 48.0
+            }
+          },
+          {
+            "kind": "native-touch",
+            "label": "Edit first",
+            "pid": 67660,
+            "target": {
+              "x": 68.71337509155273,
+              "y": 142.0,
+              "width": 106.34478759765625,
+              "height": 48.0
+            }
+          },
+          {
+            "kind": "native-touch",
+            "label": "metadata-rating-4",
+            "pid": 67660,
+            "target": {
+              "x": 212.0,
+              "y": 293.0,
+              "width": 48.0,
+              "height": 48.0
+            }
+          },
+          {
+            "kind": "native-touch",
+            "label": "metadata-title",
+            "pid": 67660,
+            "target": {
+              "x": 201.0,
+              "y": 413.0,
+              "width": 314.0,
+              "height": 72.0,
+              "text": "Source first"
+            }
+          },
+          {
+            "kind": "native-keyboard",
+            "text": "Saved native title",
+            "pid": 67660
+          },
+          {
+            "kind": "native-touch",
+            "label": "metadata-save",
+            "pid": 67660,
+            "target": {
+              "x": 318.0,
+              "y": 474.0,
+              "width": 80.0,
+              "height": 48.0
+            }
+          },
+          {
+            "kind": "native-touch",
+            "label": "metadata-save",
+            "pid": 67660,
+            "target": {
+              "x": 318.0,
+              "y": 474.0,
+              "width": 80.0,
+              "height": 48.0
+            }
+          },
+          {
+            "kind": "native-touch",
+            "label": "Manage both",
+            "pid": 67660,
+            "target": {
+              "x": 68.71337509155273,
+              "y": 190.0,
+              "width": 137.42675018310547,
+              "height": 48.0
+            }
+          },
+          {
+            "kind": "native-touch",
+            "label": "collection-membership-custom",
+            "pid": 67660,
+            "target": {
+              "x": 201.0,
+              "y": 426.5,
+              "width": 314.0,
+              "height": 56.0,
+              "selected": false
+            }
+          },
+          {
+            "kind": "native-touch",
+            "label": "collection-membership-retry-custom",
+            "pid": 67660,
+            "target": {
+              "x": 152.0,
+              "y": 514.5,
+              "width": 80.0,
+              "height": 48.0
+            }
+          },
+          {
+            "kind": "native-touch",
+            "label": "delete-collection-membership-custom",
+            "pid": 67660,
+            "target": {
+              "x": 322.0,
+              "y": 426.5,
+              "width": 48.0,
+              "height": 48.0
+            }
+          },
+          {
+            "kind": "native-touch",
+            "label": "Cancel",
+            "pid": 67660,
+            "target": {
+              "x": 228.1869239807129,
+              "y": 527.0,
+              "width": 82.94718170166016,
+              "height": 48.0
+            }
+          },
+          {
+            "kind": "native-touch",
+            "label": "delete-collection-membership-custom",
+            "pid": 67660,
+            "target": {
+              "x": 322.0,
+              "y": 426.5,
+              "width": 48.0,
+              "height": 48.0
+            }
+          },
+          {
+            "kind": "native-touch",
+            "label": "Delete",
+            "pid": 67660,
+            "target": {
+              "x": 317.8302574157715,
+              "y": 527.0,
+              "width": 80.33948516845703,
+              "height": 48.0
+            }
+          },
+          {
+            "kind": "native-touch",
+            "label": "collection-membership-retry-custom",
+            "pid": 67660,
+            "target": {
+              "x": 152.0,
+              "y": 514.5,
+              "width": 80.0,
+              "height": 48.0
+            }
+          },
+          {
+            "kind": "native-touch",
+            "label": "Cancel",
+            "pid": 67660,
+            "target": {
+              "x": 228.1869239807129,
+              "y": 527.0,
+              "width": 82.94718170166016,
+              "height": 48.0
+            }
+          },
+          {
+            "kind": "native-touch",
+            "label": "delete-collection-membership-custom",
+            "pid": 67660,
+            "target": {
+              "x": 322.0,
+              "y": 426.5,
+              "width": 48.0,
+              "height": 48.0
+            }
+          },
+          {
+            "kind": "native-touch",
+            "label": "Delete",
+            "pid": 67660,
+            "target": {
+              "x": 317.8302574157715,
+              "y": 527.0,
+              "width": 80.33948516845703,
+              "height": 48.0
+            }
+          },
+          {
+            "kind": "native-touch",
+            "label": "New collection",
+            "pid": 67660,
+            "target": {
+              "x": 201.49023818969727,
+              "y": 715.5,
+              "width": 137.01952362060547,
+              "height": 48.0
+            }
+          },
+          {
+            "kind": "native-touch",
+            "label": "new-collection-name",
+            "pid": 67660,
+            "target": {
+              "x": 201.0,
+              "y": 289.5,
+              "width": 314.0,
+              "height": 72.0,
+              "text": ""
+            }
+          },
+          {
+            "kind": "native-keyboard",
+            "text": "Native created",
+            "pid": 67660
+          },
+          {
+            "kind": "native-touch",
+            "label": "Create",
+            "pid": 67660,
+            "target": {
+              "x": 317.1783866882324,
+              "y": 390.5,
+              "width": 81.64322662353516,
+              "height": 48.0
+            }
+          },
+          {
+            "kind": "native-touch",
+            "label": "Create",
+            "pid": 67660,
+            "target": {
+              "x": 317.1783866882324,
+              "y": 417.5,
+              "width": 81.64322662353516,
+              "height": 48.0
+            }
+          },
+          {
+            "kind": "native-touch",
+            "label": "Done",
+            "pid": 67660,
+            "target": {
+              "x": 318.0,
+              "y": 715.5,
+              "width": 80.0,
+              "height": 48.0
+            }
+          }
+        ],
+        "snapshots": [
+          {
+            "label": "initial",
+            "pid": 67660,
+            "file": "000-initial.json"
+          },
+          {
+            "label": "before-0",
+            "pid": 67660,
+            "file": "001-before-0.json"
+          },
+          {
+            "label": "after-1",
+            "pid": 67660,
+            "file": "002-after-1.json"
+          },
+          {
+            "label": "before-1",
+            "pid": 67660,
+            "file": "003-before-1.json"
+          },
+          {
+            "label": "after-2",
+            "pid": 67660,
+            "file": "004-after-2.json"
+          },
+          {
+            "label": "keyboard-2",
+            "pid": 67660,
+            "file": "005-keyboard-2.json"
+          },
+          {
+            "label": "typed-3",
+            "pid": 67660,
+            "file": "006-typed-3.json"
+          },
+          {
+            "label": "before-3",
+            "pid": 67660,
+            "file": "007-before-3.json"
+          },
+          {
+            "label": "after-4",
+            "pid": 67660,
+            "file": "008-after-4.json"
+          },
+          {
+            "label": "cancelled",
+            "pid": 67660,
+            "file": "009-cancelled.json"
+          },
+          {
+            "label": "before-4",
+            "pid": 67660,
+            "file": "010-before-4.json"
+          },
+          {
+            "label": "after-5",
+            "pid": 67660,
+            "file": "011-after-5.json"
+          },
+          {
+            "label": "before-5",
+            "pid": 67660,
+            "file": "012-before-5.json"
+          },
+          {
+            "label": "after-6",
+            "pid": 67660,
+            "file": "013-after-6.json"
+          },
+          {
+            "label": "before-6",
+            "pid": 67660,
+            "file": "014-before-6.json"
+          },
+          {
+            "label": "after-7",
+            "pid": 67660,
+            "file": "015-after-7.json"
+          },
+          {
+            "label": "keyboard-7",
+            "pid": 67660,
+            "file": "016-keyboard-7.json"
+          },
+          {
+            "label": "typed-8",
+            "pid": 67660,
+            "file": "017-typed-8.json"
+          },
+          {
+            "label": "read-only",
+            "pid": 67660,
+            "file": "018-read-only.json"
+          },
+          {
+            "label": "before-8",
+            "pid": 67660,
+            "file": "019-before-8.json"
+          },
+          {
+            "label": "after-9",
+            "pid": 67660,
+            "file": "020-after-9.json"
+          },
+          {
+            "label": "metadata-failed",
+            "pid": 67660,
+            "file": "021-metadata-failed.json"
+          },
+          {
+            "label": "writable",
+            "pid": 67660,
+            "file": "022-writable.json"
+          },
+          {
+            "label": "before-9",
+            "pid": 67660,
+            "file": "023-before-9.json"
+          },
+          {
+            "label": "after-10",
+            "pid": 67660,
+            "file": "024-after-10.json"
+          },
+          {
+            "label": "metadata-saved",
+            "pid": 67660,
+            "file": "025-metadata-saved.json"
+          },
+          {
+            "label": "before-10",
+            "pid": 67660,
+            "file": "026-before-10.json"
+          },
+          {
+            "label": "after-11",
+            "pid": 67660,
+            "file": "027-after-11.json"
+          },
+          {
+            "label": "collection-read-only",
+            "pid": 67660,
+            "file": "028-collection-read-only.json"
+          },
+          {
+            "label": "before-11",
+            "pid": 67660,
+            "file": "029-before-11.json"
+          },
+          {
+            "label": "after-12",
+            "pid": 67660,
+            "file": "030-after-12.json"
+          },
+          {
+            "label": "membership-failed",
+            "pid": 67660,
+            "file": "031-membership-failed.json"
+          },
+          {
+            "label": "collection-writable",
+            "pid": 67660,
+            "file": "032-collection-writable.json"
+          },
+          {
+            "label": "before-12",
+            "pid": 67660,
+            "file": "033-before-12.json"
+          },
+          {
+            "label": "after-13",
+            "pid": 67660,
+            "file": "034-after-13.json"
+          },
+          {
+            "label": "membership-saved",
+            "pid": 67660,
+            "file": "035-membership-saved.json"
+          },
+          {
+            "label": "before-13",
+            "pid": 67660,
+            "file": "036-before-13.json"
+          },
+          {
+            "label": "after-14",
+            "pid": 67660,
+            "file": "037-after-14.json"
+          },
+          {
+            "label": "before-14",
+            "pid": 67660,
+            "file": "038-before-14.json"
+          },
+          {
+            "label": "after-15",
+            "pid": 67660,
+            "file": "039-after-15.json"
+          },
+          {
+            "label": "delete-cancelled",
+            "pid": 67660,
+            "file": "040-delete-cancelled.json"
+          },
+          {
+            "label": "delete-read-only",
+            "pid": 67660,
+            "file": "041-delete-read-only.json"
+          },
+          {
+            "label": "before-15",
+            "pid": 67660,
+            "file": "042-before-15.json"
+          },
+          {
+            "label": "after-16",
+            "pid": 67660,
+            "file": "043-after-16.json"
+          },
+          {
+            "label": "before-16",
+            "pid": 67660,
+            "file": "044-before-16.json"
+          },
+          {
+            "label": "after-17",
+            "pid": 67660,
+            "file": "045-after-17.json"
+          },
+          {
+            "label": "delete-failed",
+            "pid": 67660,
+            "file": "046-delete-failed.json"
+          },
+          {
+            "label": "delete-writable",
+            "pid": 67660,
+            "file": "047-delete-writable.json"
+          },
+          {
+            "label": "before-17",
+            "pid": 67660,
+            "file": "048-before-17.json"
+          },
+          {
+            "label": "after-18",
+            "pid": 67660,
+            "file": "049-after-18.json"
+          },
+          {
+            "label": "delete-reconfirmed",
+            "pid": 67660,
+            "file": "050-delete-reconfirmed.json"
+          },
+          {
+            "label": "before-18",
+            "pid": 67660,
+            "file": "051-before-18.json"
+          },
+          {
+            "label": "after-19",
+            "pid": 67660,
+            "file": "052-after-19.json"
+          },
+          {
+            "label": "delete-retry-cancelled",
+            "pid": 67660,
+            "file": "053-delete-retry-cancelled.json"
+          },
+          {
+            "label": "before-19",
+            "pid": 67660,
+            "file": "054-before-19.json"
+          },
+          {
+            "label": "after-20",
+            "pid": 67660,
+            "file": "055-after-20.json"
+          },
+          {
+            "label": "before-20",
+            "pid": 67660,
+            "file": "056-before-20.json"
+          },
+          {
+            "label": "after-21",
+            "pid": 67660,
+            "file": "057-after-21.json"
+          },
+          {
+            "label": "deleted",
+            "pid": 67660,
+            "file": "058-deleted.json"
+          },
+          {
+            "label": "before-21",
+            "pid": 67660,
+            "file": "059-before-21.json"
+          },
+          {
+            "label": "after-22",
+            "pid": 67660,
+            "file": "060-after-22.json"
+          },
+          {
+            "label": "before-22",
+            "pid": 67660,
+            "file": "061-before-22.json"
+          },
+          {
+            "label": "after-23",
+            "pid": 67660,
+            "file": "062-after-23.json"
+          },
+          {
+            "label": "keyboard-23",
+            "pid": 67660,
+            "file": "063-keyboard-23.json"
+          },
+          {
+            "label": "typed-24",
+            "pid": 67660,
+            "file": "064-typed-24.json"
+          },
+          {
+            "label": "create-read-only",
+            "pid": 67660,
+            "file": "065-create-read-only.json"
+          },
+          {
+            "label": "before-24",
+            "pid": 67660,
+            "file": "066-before-24.json"
+          },
+          {
+            "label": "after-25",
+            "pid": 67660,
+            "file": "067-after-25.json"
+          },
+          {
+            "label": "create-failed",
+            "pid": 67660,
+            "file": "068-create-failed.json"
+          },
+          {
+            "label": "create-writable",
+            "pid": 67660,
+            "file": "069-create-writable.json"
+          },
+          {
+            "label": "before-25",
+            "pid": 67660,
+            "file": "070-before-25.json"
+          },
+          {
+            "label": "after-26",
+            "pid": 67660,
+            "file": "071-after-26.json"
+          },
+          {
+            "label": "created",
+            "pid": 67660,
+            "file": "072-created.json"
+          },
+          {
+            "label": "before-26",
+            "pid": 67660,
+            "file": "073-before-26.json"
+          },
+          {
+            "label": "after-27",
+            "pid": 67660,
+            "file": "074-after-27.json"
+          },
+          {
+            "label": "restored",
+            "pid": 67821,
+            "file": "075-restored.json"
+          }
+        ],
+        "limitations": [
+          "ASCII input only; no CJK IME or physical-device claim",
+          "Production dialogs and repositories in isolated shell; navigation not covered",
+          "Tablet/desktop native input and full app navigation not covered"
+        ]
+      },
+      "states": {
+        "initial": {
+          "pid": 67660,
+          "publications": {
+            "first": {
+              "title": "Source first",
+              "authors": [
+                "Source author"
+              ],
+              "rating": null,
+              "sourceTitle": "Source first"
+            },
+            "second": {
+              "title": "Source second",
+              "authors": [
+                "Source author"
+              ],
+              "rating": null,
+              "sourceTitle": "Source second"
+            }
+          },
+          "collections": {
+            "custom": {
+              "name": "Native collection",
+              "members": []
+            }
+          },
+          "keyboardInset": 0.0,
+          "pointerDowns": [],
+          "frameworkErrors": []
+        },
+        "create-failed": {
+          "pid": 67660,
+          "publications": {
+            "first": {
+              "title": "Saved native title",
+              "authors": [
+                "Source author"
+              ],
+              "rating": 4,
+              "sourceTitle": "Source first"
+            },
+            "second": {
+              "title": "Source second",
+              "authors": [
+                "Source author"
+              ],
+              "rating": null,
+              "sourceTitle": "Source second"
+            }
+          },
+          "collections": {},
+          "keyboardInset": 336.0,
+          "pointerDowns": [
+            {
+              "kind": "touch",
+              "x": 69.0,
+              "y": 142.0
+            },
+            {
+              "kind": "touch",
+              "x": 201.0,
+              "y": 413.0
+            },
+            {
+              "kind": "touch",
+              "x": 229.0,
+              "y": 474.0
+            },
+            {
+              "kind": "touch",
+              "x": 69.0,
+              "y": 142.0
+            },
+            {
+              "kind": "touch",
+              "x": 212.0,
+              "y": 293.0
+            },
+            {
+              "kind": "touch",
+              "x": 201.0,
+              "y": 413.0
+            },
+            {
+              "kind": "touch",
+              "x": 318.0,
+              "y": 474.0
+            },
+            {
+              "kind": "touch",
+              "x": 318.0,
+              "y": 474.0
+            },
+            {
+              "kind": "touch",
+              "x": 69.0,
+              "y": 190.0
+            },
+            {
+              "kind": "touch",
+              "x": 201.0,
+              "y": 426.0
+            },
+            {
+              "kind": "touch",
+              "x": 152.0,
+              "y": 514.0
+            },
+            {
+              "kind": "touch",
+              "x": 322.0,
+              "y": 426.0
+            },
+            {
+              "kind": "touch",
+              "x": 228.0,
+              "y": 527.0
+            },
+            {
+              "kind": "touch",
+              "x": 322.0,
+              "y": 426.0
+            },
+            {
+              "kind": "touch",
+              "x": 318.0,
+              "y": 527.0
+            },
+            {
+              "kind": "touch",
+              "x": 152.0,
+              "y": 514.0
+            },
+            {
+              "kind": "touch",
+              "x": 228.0,
+              "y": 527.0
+            },
+            {
+              "kind": "touch",
+              "x": 322.0,
+              "y": 426.0
+            },
+            {
+              "kind": "touch",
+              "x": 318.0,
+              "y": 527.0
+            },
+            {
+              "kind": "touch",
+              "x": 201.0,
+              "y": 716.0
+            },
+            {
+              "kind": "touch",
+              "x": 201.0,
+              "y": 290.0
+            },
+            {
+              "kind": "touch",
+              "x": 317.0,
+              "y": 390.0
+            }
+          ],
+          "frameworkErrors": [],
+          "retainedDraft": "Native created",
+          "errorShown": true
+        },
+        "created": {
+          "pid": 67660,
+          "publications": {
+            "first": {
+              "title": "Saved native title",
+              "authors": [
+                "Source author"
+              ],
+              "rating": 4,
+              "sourceTitle": "Source first"
+            },
+            "second": {
+              "title": "Source second",
+              "authors": [
+                "Source author"
+              ],
+              "rating": null,
+              "sourceTitle": "Source second"
+            }
+          },
+          "collections": {
+            "9e20d901-45f9-4ae9-afe0-5905b5542957": {
+              "name": "Native created",
+              "members": [
+                "first",
+                "second"
+              ]
+            }
+          },
+          "keyboardInset": 0.0,
+          "pointerDowns": [
+            {
+              "kind": "touch",
+              "x": 69.0,
+              "y": 142.0
+            },
+            {
+              "kind": "touch",
+              "x": 201.0,
+              "y": 413.0
+            },
+            {
+              "kind": "touch",
+              "x": 229.0,
+              "y": 474.0
+            },
+            {
+              "kind": "touch",
+              "x": 69.0,
+              "y": 142.0
+            },
+            {
+              "kind": "touch",
+              "x": 212.0,
+              "y": 293.0
+            },
+            {
+              "kind": "touch",
+              "x": 201.0,
+              "y": 413.0
+            },
+            {
+              "kind": "touch",
+              "x": 318.0,
+              "y": 474.0
+            },
+            {
+              "kind": "touch",
+              "x": 318.0,
+              "y": 474.0
+            },
+            {
+              "kind": "touch",
+              "x": 69.0,
+              "y": 190.0
+            },
+            {
+              "kind": "touch",
+              "x": 201.0,
+              "y": 426.0
+            },
+            {
+              "kind": "touch",
+              "x": 152.0,
+              "y": 514.0
+            },
+            {
+              "kind": "touch",
+              "x": 322.0,
+              "y": 426.0
+            },
+            {
+              "kind": "touch",
+              "x": 228.0,
+              "y": 527.0
+            },
+            {
+              "kind": "touch",
+              "x": 322.0,
+              "y": 426.0
+            },
+            {
+              "kind": "touch",
+              "x": 318.0,
+              "y": 527.0
+            },
+            {
+              "kind": "touch",
+              "x": 152.0,
+              "y": 514.0
+            },
+            {
+              "kind": "touch",
+              "x": 228.0,
+              "y": 527.0
+            },
+            {
+              "kind": "touch",
+              "x": 322.0,
+              "y": 426.0
+            },
+            {
+              "kind": "touch",
+              "x": 318.0,
+              "y": 527.0
+            },
+            {
+              "kind": "touch",
+              "x": 201.0,
+              "y": 716.0
+            },
+            {
+              "kind": "touch",
+              "x": 201.0,
+              "y": 290.0
+            },
+            {
+              "kind": "touch",
+              "x": 317.0,
+              "y": 390.0
+            },
+            {
+              "kind": "touch",
+              "x": 317.0,
+              "y": 418.0
+            }
+          ],
+          "frameworkErrors": []
+        },
+        "restored": {
+          "pid": 67821,
+          "publications": {
+            "first": {
+              "title": "Saved native title",
+              "authors": [
+                "Source author"
+              ],
+              "rating": 4,
+              "sourceTitle": "Source first"
+            },
+            "second": {
+              "title": "Source second",
+              "authors": [
+                "Source author"
+              ],
+              "rating": null,
+              "sourceTitle": "Source second"
+            }
+          },
+          "collections": {
+            "9e20d901-45f9-4ae9-afe0-5905b5542957": {
+              "name": "Native created",
+              "members": [
+                "first",
+                "second"
+              ]
+            }
+          },
+          "keyboardInset": 0.0,
+          "pointerDowns": [],
+          "frameworkErrors": []
+        }
+      },
+      "rawDirectory": "/private/tmp/fbooks-library-ios-20261127-06",
+      "rawFiles": {
+        "000-initial.json": "82c1736385dc58d5cb06f65de48c1dbbc7c7ee10dc4f3b578d637627b8b6ee72",
+        "001-before-0.json": "660cb8624be0279bf1fcb93c1b5bad2e0623ccce9df978704df8242406b07cf3",
+        "002-after-1.json": "427c9a17bf2c2c1d1dfbf20aeb6120cb4e362c0445bcc94b7ee5f1654e71a406",
+        "003-before-1.json": "9c2acbdaf6c23a03590316e22c3963b3e5a3e33693baef64eb29eb220492de19",
+        "004-after-2.json": "ff581c6c0b082808f46318a5fa53a280e7d55af30495ffde1063663ce16c621e",
+        "005-keyboard-2.json": "f3ae7700d3ac79711b55cec58a1d2f18018ae4a01414908dd20103b911d465cf",
+        "006-typed-3.json": "f45f7caae4fa198e177d565503e6a1285aaa10c21fe7228ee74a79c44fbcc494",
+        "007-before-3.json": "d6cf027f166b100fe6c5e328ac27d02379c4a79fe2079879e36a530c464a9c5a",
+        "008-after-4.json": "7b61eda28647dbae9fdbb8f8b19049d341b2a0f9eeef017b7a5446b7db98e209",
+        "009-cancelled.json": "09f6a85fe2bb5fad26d5b221afcc980adc7ff4f3bcfa24b2527a1b2c8a97eb6e",
+        "010-before-4.json": "9c49c67d58cdb9c563aea6add1bb3bfe4103f39c4ba42be451c17ddd970244c8",
+        "011-after-5.json": "43c1e3e3a8702dcb6a64c1de667f2007891cc1a6cc2283865b5f3c1fc7768cc2",
+        "012-before-5.json": "ca727807d5fe7739053ede592dea4bb6725fe767b0e387c5b68a97793e2fe789",
+        "013-after-6.json": "754bf1613ecc30ef4a4fa3d56684805399ef00a36c1e5b33ddf28aab90afc861",
+        "014-before-6.json": "e1d3e9c9955f507944fbed19fe9bffae317d32a50ac28bbf6084eea6084a5f01",
+        "015-after-7.json": "fba58debffe4001452a6e3753ea403e79b75e765f61281d84dcac9acc16ff946",
+        "016-keyboard-7.json": "cc66afbf6ba7135cb4a24818e709ad133a905ab906a07b36b8afb8fb390f1242",
+        "017-typed-8.json": "cec0c6628c324cda388e8481c6dc6ff89d3d4ee5ffcfd3ce839f66e8cc85d9ef",
+        "018-read-only.json": "d2daec0e54a9a94d098f18fcfaa5f793f29a4a77b827299d109be2ea8516149c",
+        "019-before-8.json": "c4bf65f546aab1b18e04fb83ba975ed83b543608d4fbeb035353f217375884bb",
+        "020-after-9.json": "38eab7d3d2e3e9522bb70589cfc35c47c587e6284af325f187d640934071eac2",
+        "021-metadata-failed.json": "56ac91789172450014deee16f3b557a5ddec97c3434df8b668f4e9053b3bbb83",
+        "022-writable.json": "f3c33910088ae6ba9041f4f67a54bb4092280d8e8dc3c32d6587784e706b6c9e",
+        "023-before-9.json": "4eb5b1ac5ac39d8fbdef017ea971efef6e260c388bb0470f9fb32ad63761a77b",
+        "024-after-10.json": "46b649a8a1616a4b2c0fa9f6b102ead5ef58cc080142a79e154bb6365a5e12fc",
+        "025-metadata-saved.json": "972cca9c3bfc90d1d143e55fcbc612ecc8b8906d5c35375eb56340a19928ace2",
+        "026-before-10.json": "bafc5fa71aad61e8281181851cf0ea2866ebfab8d5d716e9d9497c6df7bfad0c",
+        "027-after-11.json": "6514c0121a5b25125ab900c3b7b6a9e642412a1014e5a4177db2f6a87fe67841",
+        "028-collection-read-only.json": "4ef8ba4ff778cfbce8814ae706761cccdd9344d5f42ac84124ce926eee8cbd31",
+        "029-before-11.json": "24de205a48743c5c9fa6cb1c5e24e51d4c9f9b851f527840a749c9dec0d6e5a9",
+        "030-after-12.json": "730397e4e391ef8e7669b92f14347946f5eb341399ae67a9221356e7911a03f6",
+        "031-membership-failed.json": "f631130304a4dda9a474128ece75a0d06f9d506ff84da7f69799e2c364a653c1",
+        "032-collection-writable.json": "e7da317935fb671b05fd1ade5f695aeb1ce0abe5f1cf55b5d4d2b2d158161ed9",
+        "033-before-12.json": "1187558d965dda80c46100d5cfc1ca9477dd41abaaa79d5207f3bb31f17b5da0",
+        "034-after-13.json": "6ab7b3441cd1c3bc3116872a73e524be75054f0dc4ad4ca5b5f660ca0789b90b",
+        "035-membership-saved.json": "96887249a948425245b7b338f0c8af1cdd3210fa7872f9ac563195bc28530100",
+        "036-before-13.json": "925f1c64a483ee98ad48d56d6920a8cf1a2603f0e2b1901219756d2ed01b2086",
+        "037-after-14.json": "44e41a482e8ce82cf704627ce80aa4419074ce8c8a438e22634fd5646a842974",
+        "038-before-14.json": "1878077a0767190692ea7c499d799556f0611c9aaca34a82aa5bb8e598f51952",
+        "039-after-15.json": "914521e1c02b645211750085a59de1810774ba3dedbc8d0d41ce7742c7c431ef",
+        "040-delete-cancelled.json": "512f2d279be3fac87be467c53112c4e750637ab9c80d00dc9f0917571b33468f",
+        "041-delete-read-only.json": "ecab60a7f84a1e3968eeb0b9f98d65801c368745195aa27c7ae5b3c907b7738a",
+        "042-before-15.json": "4b77b31b40970a9f2c15e07d86489e3d503cb4514a490d98b410eb567a1bc42d",
+        "043-after-16.json": "36bc4a077bd78a9d4c91aca25bff402640207d6040ae9516c903c62fb4d5a9c1",
+        "044-before-16.json": "f52f6865d4254e918c3ebd2116298c3bdc3709b93e016cf191768e07eee07264",
+        "045-after-17.json": "3e85f6cefc33e917197042b51524e58fb7c99c43c4c5d7741881af86d0e5c326",
+        "046-delete-failed.json": "40ae43e6fc53d0df9a0900314a62e7272a4a12fcf1d4fc811af7c25afcbeeb6c",
+        "047-delete-writable.json": "54a20ab960f0b7208c6e02b15fee1139c09221de5c2d440013935aa1408570f1",
+        "048-before-17.json": "56f3a6d5309831d911bd26f451bc802d5acb9e0ce931bc8c979a1a0cafbd2f26",
+        "049-after-18.json": "fb9ae02617197a9f3dd59cbe79f8b5144bcbb87e99d21cc6daf8f4e60e4e6301",
+        "050-delete-reconfirmed.json": "faaf5a8cf8fb72005cc9c603605335960ff6e700d5b6283d07bae9d832e0dedc",
+        "051-before-18.json": "7b4ced2ef8575a6b4c744cce49fdc1f3e66de810631474255342e237c3bd3f77",
+        "052-after-19.json": "82c545a32e5955e6d1150ece38555933053fc2bab88f93bd290ef0edf2bd481f",
+        "053-delete-retry-cancelled.json": "3f8b67b4222fd5e2248c3498da7403ceb9524c9f4547458a6009a44538ca72e1",
+        "054-before-19.json": "5c0feb53d03892352fbb4122a3f8673f9513bdea22f9e38bf074c5e81f1dfa5b",
+        "055-after-20.json": "de3e5fb60d4f920514adb0620d5829f465120cc8cc5022e7d62da714e7f2d895",
+        "056-before-20.json": "9d1e143d3ec0683fe3c911847c7feaec6dc1293b7d48359f8cf4a357d4bfea42",
+        "057-after-21.json": "855be254d13e77a0dc5dc5b04da1b1586728b6230b7de1b5886a268e21dd1497",
+        "058-deleted.json": "44093364a5b48640874815f1a46c651664cafb9bd5aad3ba733744e0a13e08f6",
+        "059-before-21.json": "954afef557bfa761809a8af44826c58ad78e5434a9cd90b573ff63d4a669c9a8",
+        "060-after-22.json": "12810aa1a4c6ae165d1aa841771a2937be29153652b6fe07ab32fea8dabfb7d3",
+        "061-before-22.json": "66325f4a7d2da7bc40a826fefd1a5bd9d7d93b7f17bf217aaed8ad2abdef4377",
+        "062-after-23.json": "e3fa2a78a8008a3928324a780d04bb9b3001eed61eabd5b5824a12a04ce2301e",
+        "063-keyboard-23.json": "25af09b551d40313bb8bd7ad64f813f2e75b01904a71861044c108cfbaa92199",
+        "064-typed-24.json": "1af72ddca0ae3bc1a52868d1abcc40bcf456c1a298e51b7c782b99fef2138e4d",
+        "065-create-read-only.json": "2c5ed02ab36e6e49caab86a5ba05cbf5f4d43207b57a565237eed4a1f32a7c76",
+        "066-before-24.json": "f2735b810a4a4c4e548791d3b75c73a993550f69d5ac742ad1c986b56da2021f",
+        "067-after-25.json": "64b1c6786e91d6393450fab4d87c70a8768d57873b24c05604b47a5710f7d9cb",
+        "068-create-failed.json": "61368c504c32d494beca7f472e89dcabdd2ae66b58084e2d214853e7f8388e0f",
+        "069-create-writable.json": "faf281b9000443d7062a4db66daf9b3e8e7c2a394ae911c403e27a7516a6f9ea",
+        "070-before-25.json": "cb10c41c7bb537b286dd5bff8c6adb5b7aa38bb65d9057ffff403a205aa22958",
+        "071-after-26.json": "65039447064627d15331615d6c52d80dbf8ffa874421bd2a1f42115ea84cb4b5",
+        "072-created.json": "cffdcd6a6c3381cedf8024a518b96b433138b24a4177cc64cc724fc0643cd11f",
+        "073-before-26.json": "b9d587e2ee2c1d8ead6e5ebfb4fac7e5a875590feac1d95a60b5d2254d9cf910",
+        "074-after-27.json": "cdd1a991a220721fcf1430b57a20f9f8f7ce93f43f74e311da3432194290443b",
+        "075-restored.json": "dc750c53ada5887a66a6991171a4b1a69f1c27f8e696f2bf334fec901bf0888c",
+        "summary.json": "4dbce84bd167cad4dcc7ee45860b384d0c4777fa0223e86f0e5ac082790c4284"
+      }
+    },
+    "android": {
+      "summary": {
+        "passed": true,
+        "platform": "android-simulator",
+        "nativeInput": true,
+        "creationOnly": true,
+        "processes": [
+          25563,
+          26064
+        ],
+        "actions": [
+          {
+            "kind": "native-touch",
+            "label": "Manage both",
+            "pid": 25563,
+            "target": {
+              "x": 65.69892501831055,
+              "y": 152.0,
+              "width": 131.3978500366211,
+              "height": 48.0
+            }
+          },
+          {
+            "kind": "native-touch",
+            "label": "New collection",
+            "pid": 25563,
+            "target": {
+              "x": 214.497125353132,
+              "y": 721.6428571428571,
+              "width": 129.8628921508789,
+              "height": 48.0
+            }
+          },
+          {
+            "kind": "native-keyboard",
+            "text": "Native created",
+            "pid": 25563
+          },
+          {
+            "kind": "native-touch",
+            "label": "Create",
+            "pid": 25563,
+            "target": {
+              "x": 327.42857142857144,
+              "y": 391.45238095238096,
+              "width": 80.0,
+              "height": 48.0
+            }
+          },
+          {
+            "kind": "native-touch",
+            "label": "Create",
+            "pid": 25563,
+            "target": {
+              "x": 327.42857142857144,
+              "y": 418.45238095238096,
+              "width": 80.0,
+              "height": 48.0
+            }
+          },
+          {
+            "kind": "native-touch",
+            "label": "Done",
+            "pid": 25563,
+            "target": {
+              "x": 327.42857142857144,
+              "y": 721.6428571428571,
+              "width": 80.0,
+              "height": 48.0
+            }
+          }
+        ],
+        "snapshots": [
+          {
+            "label": "initial",
+            "pid": 25563,
+            "file": "000-initial.json"
+          },
+          {
+            "label": "before-0",
+            "pid": 25563,
+            "file": "001-before-0.json"
+          },
+          {
+            "label": "after-1",
+            "pid": 25563,
+            "file": "002-after-1.json"
+          },
+          {
+            "label": "before-1",
+            "pid": 25563,
+            "file": "003-before-1.json"
+          },
+          {
+            "label": "after-2",
+            "pid": 25563,
+            "file": "004-after-2.json"
+          },
+          {
+            "label": "keyboard-2",
+            "pid": 25563,
+            "file": "005-keyboard-2.json"
+          },
+          {
+            "label": "keyboard-2",
+            "pid": 25563,
+            "file": "006-keyboard-2.json"
+          },
+          {
+            "label": "typed-3",
+            "pid": 25563,
+            "file": "007-typed-3.json"
+          },
+          {
+            "label": "create-read-only",
+            "pid": 25563,
+            "file": "008-create-read-only.json"
+          },
+          {
+            "label": "before-3",
+            "pid": 25563,
+            "file": "009-before-3.json"
+          },
+          {
+            "label": "after-4",
+            "pid": 25563,
+            "file": "010-after-4.json"
+          },
+          {
+            "label": "create-failed",
+            "pid": 25563,
+            "file": "011-create-failed.json"
+          },
+          {
+            "label": "create-writable",
+            "pid": 25563,
+            "file": "012-create-writable.json"
+          },
+          {
+            "label": "before-4",
+            "pid": 25563,
+            "file": "013-before-4.json"
+          },
+          {
+            "label": "after-5",
+            "pid": 25563,
+            "file": "014-after-5.json"
+          },
+          {
+            "label": "created",
+            "pid": 25563,
+            "file": "015-created.json"
+          },
+          {
+            "label": "before-5",
+            "pid": 25563,
+            "file": "016-before-5.json"
+          },
+          {
+            "label": "after-6",
+            "pid": 25563,
+            "file": "017-after-6.json"
+          },
+          {
+            "label": "restored",
+            "pid": 26064,
+            "file": "018-restored.json"
+          }
+        ],
+        "limitations": [
+          "ASCII input only; no CJK IME or physical-device claim",
+          "Production dialogs and repositories in isolated shell; navigation not covered",
+          "Tablet/desktop native input and full app navigation not covered"
+        ]
+      },
+      "states": {
+        "initial": {
+          "pid": 25563,
+          "publications": {
+            "first": {
+              "title": "Saved native title",
+              "authors": [
+                "Source author"
+              ],
+              "rating": 4,
+              "sourceTitle": "Source first"
+            },
+            "second": {
+              "title": "Source second",
+              "authors": [
+                "Source author"
+              ],
+              "rating": null,
+              "sourceTitle": "Source second"
+            }
+          },
+          "collections": {},
+          "keyboardInset": 0.0,
+          "pointerDowns": [],
+          "frameworkErrors": []
+        },
+        "create-failed": {
+          "pid": 25563,
+          "publications": {
+            "first": {
+              "title": "Saved native title",
+              "authors": [
+                "Source author"
+              ],
+              "rating": 4,
+              "sourceTitle": "Source first"
+            },
+            "second": {
+              "title": "Source second",
+              "authors": [
+                "Source author"
+              ],
+              "rating": null,
+              "sourceTitle": "Source second"
+            }
+          },
+          "collections": {},
+          "keyboardInset": 336.3809523809524,
+          "pointerDowns": [
+            {
+              "kind": "touch",
+              "x": 65.52380952380952,
+              "y": 152.0
+            },
+            {
+              "kind": "touch",
+              "x": 214.47619047619048,
+              "y": 721.5238095238095
+            },
+            {
+              "kind": "touch",
+              "x": 327.6190476190476,
+              "y": 391.6190476190476
+            }
+          ],
+          "frameworkErrors": [],
+          "retainedDraft": "Native created",
+          "errorShown": true
+        },
+        "created": {
+          "pid": 25563,
+          "publications": {
+            "first": {
+              "title": "Saved native title",
+              "authors": [
+                "Source author"
+              ],
+              "rating": 4,
+              "sourceTitle": "Source first"
+            },
+            "second": {
+              "title": "Source second",
+              "authors": [
+                "Source author"
+              ],
+              "rating": null,
+              "sourceTitle": "Source second"
+            }
+          },
+          "collections": {
+            "d7c53f53-f816-43aa-9715-23bf2481ab2c": {
+              "name": "Native created",
+              "members": [
+                "first",
+                "second"
+              ]
+            }
+          },
+          "keyboardInset": 0.0,
+          "pointerDowns": [
+            {
+              "kind": "touch",
+              "x": 65.52380952380952,
+              "y": 152.0
+            },
+            {
+              "kind": "touch",
+              "x": 214.47619047619048,
+              "y": 721.5238095238095
+            },
+            {
+              "kind": "touch",
+              "x": 327.6190476190476,
+              "y": 391.6190476190476
+            },
+            {
+              "kind": "touch",
+              "x": 327.6190476190476,
+              "y": 418.2857142857143
+            }
+          ],
+          "frameworkErrors": []
+        },
+        "restored": {
+          "pid": 26064,
+          "publications": {
+            "first": {
+              "title": "Saved native title",
+              "authors": [
+                "Source author"
+              ],
+              "rating": 4,
+              "sourceTitle": "Source first"
+            },
+            "second": {
+              "title": "Source second",
+              "authors": [
+                "Source author"
+              ],
+              "rating": null,
+              "sourceTitle": "Source second"
+            }
+          },
+          "collections": {
+            "d7c53f53-f816-43aa-9715-23bf2481ab2c": {
+              "name": "Native created",
+              "members": [
+                "first",
+                "second"
+              ]
+            }
+          },
+          "keyboardInset": 0.0,
+          "pointerDowns": [],
+          "frameworkErrors": []
+        }
+      },
+      "rawDirectory": "/private/tmp/fbooks-library-android-20261127-09",
+      "rawFiles": {
+        "000-initial.json": "d95ca6e88b9a8241355bd7bcab5759ba4313c5dead90c0e68763e8f0b8fa49e3",
+        "001-before-0.json": "7c1f5841ed27b9d9acfba00a176cd7b8322d8d47fdeaeb9ff3399409668ceb79",
+        "002-after-1.json": "3af209c061aed7ef77257b5bbeccb5e0b2784babd5355349f30f3afd503e2137",
+        "003-before-1.json": "58aff0f4af9dbc47152dc62d936fc46c2ff58ea7b8ea471c9e8798e8eeaef880",
+        "004-after-2.json": "e18f981fe820f97fa5330f5ef43a9f3bb1a2fa286ebafbe8768cc6b7c8941e62",
+        "005-keyboard-2.json": "bb69a73e39969d9dd1b9636bbb628634d620f4364aa6574ee0d45a9dd33b3405",
+        "006-keyboard-2.json": "c1b255322b5a53cf9d38291ab8c153d99855964df1a2644a5921338af9394e43",
+        "007-typed-3.json": "cfef8720a10d30b30f79deb3b8eb265a88244905fccc03b586d4579000f85241",
+        "008-create-read-only.json": "b8a049483f1c0d6990ac8ac23ef794fe05009ecfb945b510e6da3efd4e471c4d",
+        "009-before-3.json": "89eedb2358737999a298d35ee054eb17cc4fc36d8210cdaa594a77ead3d3992b",
+        "010-after-4.json": "c4a6ea53cb42f537d580250e29d0e350c4720e8fe338f8f949dcf5512194466c",
+        "011-create-failed.json": "69331b58a634483a1b0ac5ac69dd9cf5b8c2896dd18cb59b1c0b041467889fa5",
+        "012-create-writable.json": "e7862550c176b52542a4c58ac095bcbb3e3337b932f467ad4a07c266e160b97e",
+        "013-before-4.json": "3ffafce12d26cbc7ef2f2806406ceeb99ab582b24f3b80565e279bcca85c2ed9",
+        "014-after-5.json": "2e23e112ce85eacfdd05be8705645e72321143343a6e0de5c74efd2989380fd8",
+        "015-created.json": "8b57cad63d548cc8631f0285cb71e08d7b3a97c0ee04c1fb3addc2f192f60879",
+        "016-before-5.json": "0a3f26a5f6cb875a3d66d92e9e543cf73829c47bd79daf6a1d7950cdd5bcf609",
+        "017-after-6.json": "d5c637f1c0e366a62cdc8d497bac28f7b90e9bf3a3d245deede1857cd5b90f99",
+        "018-restored.json": "cd49724a45b1924a175dedd1b5162dfd416c8018bd0dd3edabe92da19131ae67",
+        "native-ready-25563.xml": "1d8f4153a3faa9c64eec32f6b95d2e98d2b55fc383959d586d33218fe47cc2aa",
+        "native-ready-26064.xml": "1d8f4153a3faa9c64eec32f6b95d2e98d2b55fc383959d586d33218fe47cc2aa",
+        "summary.json": "0dd6421755860ea1ec3121557bae342d6947a1ae764237378100603dd1fbd03c"
+      }
+    }
+  },
+  "failures": [
+    {
+      "platform": "ios",
+      "run": "05",
+      "classification": "host-native-readiness",
+      "error": "Native touch not delivered",
+      "pid": 66416,
+      "rawSha256": "9c9d9ecd0507aad9fb776c4730b0bb4caf751018bfe2fcf7d4efbcffb9d41afd"
+    },
+    {
+      "platform": "android",
+      "run": "05",
+      "classification": "host-adb-exec-out-error-semantics",
+      "error": "Expecting value: line 1 column 1 (char 0)",
+      "pid": 21064,
+      "rawSha256": "6238e7baf5ce687b9c75a98d46831e1137c49e38c8a2e2a602e0c9bf4e8868e3"
+    },
+    {
+      "platform": "android",
+      "run": "06",
+      "classification": "host-keyboard-ready-sampling",
+      "error": "Native software keyboard absent",
+      "pid": 21384,
+      "rawSha256": "15ee172c27423a0ff9caaaed95deadff0766662b3b13714f1524f059f73dff3a"
+    },
+    {
+      "platform": "android",
+      "run": "07",
+      "classification": "host-autofocus-stale-target",
+      "error": "Native software keyboard absent",
+      "pid": 21771,
+      "rawSha256": "a04b03283ea986ddd2ce0d1c623ef4ab03b0524a8553fc876ecdbd3d1c1b69fe"
+    },
+    {
+      "platform": "android",
+      "run": "08",
+      "classification": "host-continuation-missing-entry",
+      "error": "Control not found: New collection",
+      "pid": 24236,
+      "rawSha256": "c192e891f1a705334077080b009fffd280b69e8fc3af8d456cc3c3afb608e103"
+    }
+  ],
+  "limitations": [
+    "ASCII simulator keyboards only; no physical devices or CJK IME claim.",
+    "Production dialogs and repositories are tested in an isolated entry shell; other collection editors and full application navigation remain outside scope.",
+    "Android new-collection error contract is an explicit continuation after accepted metadata and deletion steps; no complete second full suite is claimed.",
+    "EPUB performance evidence retains original frozen package identities; unrelated collection changes do not update those identities."
+  ],
+  "androidAcceptedPreCreationSteps": {
+    "rawDirectory": "/private/tmp/fbooks-library-android-20261127-07",
+    "states": {
+      "metadata-saved": {
+        "file": "025-metadata-saved.json",
+        "sha256": "f6f2b406b147dd4e14a9cde181fbdf20ff5bb719c7d909afd338501167b2a654",
+        "pid": 21771,
+        "publications": {
+          "first": {
+            "title": "Saved native title",
+            "authors": [
+              "Source author"
+            ],
+            "rating": 4,
+            "sourceTitle": "Source first"
+          },
+          "second": {
+            "title": "Source second",
+            "authors": [
+              "Source author"
+            ],
+            "rating": null,
+            "sourceTitle": "Source second"
+          }
+        },
+        "collections": {
+          "custom": {
+            "name": "Native collection",
+            "members": []
+          }
+        }
+      },
+      "membership-saved": {
+        "file": "035-membership-saved.json",
+        "sha256": "43ed44bd77a3e5f4766731ed668e9f1244475554ff7c694b809df521e3eaa60e",
+        "pid": 21771,
+        "publications": {
+          "first": {
+            "title": "Saved native title",
+            "authors": [
+              "Source author"
+            ],
+            "rating": 4,
+            "sourceTitle": "Source first"
+          },
+          "second": {
+            "title": "Source second",
+            "authors": [
+              "Source author"
+            ],
+            "rating": null,
+            "sourceTitle": "Source second"
+          }
+        },
+        "collections": {
+          "custom": {
+            "name": "Native collection",
+            "members": [
+              "first",
+              "second"
+            ]
+          }
+        }
+      },
+      "delete-failed": {
+        "file": "046-delete-failed.json",
+        "sha256": "a721a87daeffea896289fcf221a2300370bd904ae6a660e745bde28aad26815a",
+        "pid": 21771,
+        "publications": {
+          "first": {
+            "title": "Saved native title",
+            "authors": [
+              "Source author"
+            ],
+            "rating": 4,
+            "sourceTitle": "Source first"
+          },
+          "second": {
+            "title": "Source second",
+            "authors": [
+              "Source author"
+            ],
+            "rating": null,
+            "sourceTitle": "Source second"
+          }
+        },
+        "collections": {
+          "custom": {
+            "name": "Native collection",
+            "members": [
+              "first",
+              "second"
+            ]
+          }
+        }
+      },
+      "deleted": {
+        "file": "058-deleted.json",
+        "sha256": "52b346ac3ab61adb9e050a113ad20e63675d27253aef9e28729620210efbe749",
+        "pid": 21771,
+        "publications": {
+          "first": {
+            "title": "Saved native title",
+            "authors": [
+              "Source author"
+            ],
+            "rating": 4,
+            "sourceTitle": "Source first"
+          },
+          "second": {
+            "title": "Source second",
+            "authors": [
+              "Source author"
+            ],
+            "rating": null,
+            "sourceTitle": "Source second"
+          }
+        },
+        "collections": {}
+      }
+    },
+    "fullRunPassed": false,
+    "failure": "Second input click used a pre-reflow autofocus rectangle and dismissed the new dialog; replaced by waiting for native autofocus keyboard without another click."
+  },
+  "driverRootCauseProof": {
+    "adbMissingFileExecOut": {
+      "exitCode": 0,
+      "stdout": "cat: …/not-present-diagnostic.json: No such file or directory",
+      "stderr": ""
+    },
+    "adbMissingFileShell": {
+      "exitCode": 1,
+      "stdout": "",
+      "stderr": "cat: …/not-present-diagnostic.json: No such file or directory"
+    },
+    "androidLateKeyboardInsetDp": 336.3809523809524,
+    "inputReadiness": "Native window focus, enabled entry, iOS hittable state, delivered app pointer events and keyboard height; original 30-second waits retained, no input command replay."
+  },
+  "widgetRed": {
+    "test": "new collection rolls back second member failure and keeps draft for retry width 390.0",
+    "classification": "existing-product-bug",
+    "error": "Uncaught SQLite second-member insert failure; no retained-draft recovery UI",
+    "logSha256": "500dccf643a88614f95de639533482a52bc1e2bf8c320744214a1efe33e11c43"
+  },
+  "firstGreenFailure": {
+    "classification": "new-test-readiness",
+    "cause": "Text entry scheduled an enabled-button rebuild; test tapped the old disabled button before pumping. Added one pump and explicit enabled assertion; no product timeout or skip."
+  },
+  "logs": {
+    "fbooks-collection-create-analyze-20261127-01.log": "33e246b285e288707ef75a18b47527c9f80ca7273a5c4153d0e9472a687582f6",
+    "fbooks-collection-create-green-20261127-03.log": "eead15123443e6c5891984b9102320cf06c318b326ed85aa408c9a7d73d34c5a",
+    "fbooks-collection-create-full-tests-20261127-01.log": "84b0ade0bc5774462b48c697e16b9975e18bd8df86f63f0d6419752409840c8b",
+    "fbooks-collection-create-visual-20261127-01.log": "70bb12c25bbd690c432d967221a90271fb0abe6f8b600bb4d04a5500f7248bd3"
+  },
+  "images": [
+    {
+      "original": {
+        "width": 390,
+        "height": 900,
+        "format": "png",
+        "bytes": 35289,
+        "sha256": "ad9b985492f6432e06a5cedbd15ce346f3fb9998d4f9afe8da3c7f233d460962"
+      },
+      "uploadedCrop": {
+        "width": 390,
+        "height": 440,
+        "format": "png",
+        "bytes": 25354,
+        "sha256": "793a64d971877d0faa8827e3c6e9653416de7105860e44c590f6211a1e005d42"
+      },
+      "alternativeJpegBytes": 26247,
+      "choice": "Crop PNG retained legible text and was smaller than JPEG85. Original retained locally."
+    },
+    {
+      "original": {
+        "width": 800,
+        "height": 900,
+        "format": "png",
+        "bytes": 38249,
+        "sha256": "dc7eec4610af5d05d321d309ca0ff09384664165508d2bb21db99f78385400ae"
+      },
+      "uploadedCrop": {
+        "width": 540,
+        "height": 440,
+        "format": "png",
+        "bytes": 26922,
+        "sha256": "a381a99e35faa48a70cb0d68a86e57245314e0b473d563673390684fe67cddfe"
+      },
+      "alternativeJpegBytes": 30012,
+      "choice": "Crop PNG retained legible text and was smaller than JPEG85. Original retained locally."
+    },
+    {
+      "original": {
+        "width": 1280,
+        "height": 900,
+        "format": "png",
+        "bytes": 40936,
+        "sha256": "e3875c5d1d40c6387167d2224b6032175c2bf1b18b8fd41d59f749333ba8b1a6"
+      },
+      "uploadedCrop": {
+        "width": 540,
+        "height": 440,
+        "format": "png",
+        "bytes": 26921,
+        "sha256": "eb2cf38ad4571d01bffeb231a1590aae2ab89a46e03bbdd382c99855f5fa0202"
+      },
+      "alternativeJpegBytes": 30012,
+      "choice": "Crop PNG retained legible text and was smaller than JPEG85. Original retained locally."
+    }
+  ],
+  "artifacts": {
+    "iosKernelSha256": "3e132ea5326495e29a4b4219b9c2004cd071dc8a4e96f68881521923d50b45b4",
+    "androidApkSha256": "eff05a910fb5499311c97822cb0328fbb491dd6fa5aa93779a64c081d3c12ce6"
+  }
+}

@@ -1,0 +1,225 @@
+{
+  "date": "2026-11-27",
+  "scope": "B2 macOS 原生文件操作收尾",
+  "result": "受控范围通过",
+  "host": {
+    "path": "/private/tmp/fbooks-desktop-file-acceptance-20261127",
+    "bundleIdentifier": "com.github.vonhezhou.fbooks.flowConversionAcceptance",
+    "isolation": "独立宿主、专用 bundle 与容器；未修改正式平台宿主或用户书库",
+    "buildLog": "/private/tmp/fbooks-desktop-file-build-20261127-05.log",
+    "sourceNote": "build-05 与当前探针唯一后续差异为 if 增加花括号修正 lint，业务语义相同",
+    "macOS": "27.2.1",
+    "formalMainFlutterWindowUnmodified": true,
+    "artifacts": {
+      "Contents/MacOS/FbooksFileAcceptance": "3c0ccc8d1f97367b0c60d6f4ac46fbf392f0ac507cf1929e69793aef2ef2a642",
+      "Contents/MacOS/FbooksFileAcceptance.debug.dylib": "84b00b8901dbc9e443993d936307ca2473e6856a787d457c886ae03b84790643",
+      "Contents/Frameworks/App.framework/Versions/A/App": "0719a4cbad3fb8c1ba2e70d704c2d038286bcb5519106be0256d8835cab4304c",
+      "Contents/Frameworks/App.framework/Versions/A/Resources/flutter_assets/kernel_blob.bin": "ad144f72b801e4def47a2cf4c4af6a0bdbd232b80bd243e98db8908ad026128a"
+    }
+  },
+  "contracts": {
+    "picker": "正式系统目录和字体选择器，不注入返回值；导航输入读回并核对目录后确认",
+    "readonlyExport": {
+      "mode": "0555",
+      "error": "PathAccessException",
+      "residue": []
+    },
+    "finder": {
+      "observation": "读取 Finder 最终 selection，独立于 NSWorkspace 回执",
+      "selected": "/Users/von/Library/Containers/com.github.vonhezhou.fbooks.flowConversionAcceptance/Data/Library/Application Support/com.github.vonhezhou.fbooks.flowConversionAcceptance/desktop-files-native-20261127-01/source, with spaces.txt",
+      "matchesOriginal": true
+    },
+    "font": {
+      "invalid": "自有 broken.ttf 返回 FormatException，未新增字体",
+      "valid": "系统 Arial.ttf 经系统文件选择器及正式 FontLoader 导入",
+      "availableAfterNewProcess": true,
+      "sha256": "525979822591a3447cfc49d943d6f7683508e25543407871c0ed8fed05fd2bd9",
+      "originalFontSha256Unchanged": true
+    },
+    "successfulExport": {
+      "file": "/private/tmp/fbooks-desktop-file-cases-20261127/output-final/book-Native export acceptance-ae7ac5e0-07b3-4d73-b3cf-4bfd7b04e276.txt",
+      "bytes": 80,
+      "sha256": "b14b11b2f4571384d27c08be77a4a84283a5f01fdb4fd27a0c50830d1be54aac",
+      "matchesOriginal": true
+    },
+    "restart": {
+      "before": 92318,
+      "after": 95097,
+      "fontIdsAtEntry": [
+        "525979822591a3447cfc49d943d6f7683508e25543407871c0ed8fed05fd2bd9"
+      ]
+    },
+    "originalBookSha256": "b14b11b2f4571384d27c08be77a4a84283a5f01fdb4fd27a0c50830d1be54aac"
+  },
+  "retainedFailures": [
+    {
+      "classification": "Finder 重复定位补验不一致",
+      "detail": "跨工具调用读取时曾保留 before-restart.json，随后十秒观察仍不匹配，不计通过。独立 NSWorkspace 调用成功；再在同一驱动内主动选择该验收 JSON 后，正式原生快捷键、应用新增回执和 Finder 原件选中连续核对通过。前台切换影响为推断，未证明系统原因，保留不一致结果，不宣称所有窗口状态稳定。"
+    },
+    {
+      "classification": "量具导航时序",
+      "detail": "首轮 selected=true 但无法确认指定目录，不计通过，未删除身份不明输出。后续逐步读回路径与当前目录"
+    },
+    {
+      "classification": "量具焦点错误",
+      "detail": "两轮未观察到导航／目录面板；保留状态并取消未提交操作，改为 HardwareKeyboard 入口和前台状态等待，原 10 秒截止不变"
+    },
+    {
+      "classification": "量具错误预期",
+      "detail": "错误预期显示名 Arial；实际保留 Arial.ttf，改按 SHA256 与 available 核对，未改产品"
+    },
+    {
+      "classification": "探针 lint",
+      "detail": "if 缺少花括号已修正"
+    },
+    {
+      "classification": "环境截图",
+      "detail": "screencapture 裁剪返回 could not create image from rect，未取得截图，不宣称字形视觉通过"
+    },
+    {
+      "classification": "Python 缓存沙箱",
+      "detail": "py_compile 写系统缓存被拒，改用内存 compile；证据生成的中文 stdin 发生编码错误，改从 UTF-8 JSON 文件读取，未计为验收失败"
+    }
+  ],
+  "limits": [
+    "直接调用正式服务，未替代完整书库页面导航或 Finder 实际拖放",
+    "字体字形本轮未作视觉检查，历史字形验收单独保留",
+    "Windows/Linux 原生运行无环境，继续待验"
+  ],
+  "validation": {
+    "productBaseline": "flutter analyze passed; flutter test 5327 passed；B2 仅新增工具，产品未再改动",
+    "driver": "带 PID、路径守卫的最终连续导出和字体选择通过；Python 内存语法检查通过"
+  },
+  "raw": {
+    "initialSuccessfulRun": {
+      "pid": 92318,
+      "ready": true,
+      "busy": false,
+      "source": "/Users/von/Library/Containers/com.github.vonhezhou.fbooks.flowConversionAcceptance/Data/Library/Application Support/com.github.vonhezhou.fbooks.flowConversionAcceptance/desktop-files-native-20261127-01/source, with spaces.txt",
+      "sourceSha256": "b14b11b2f4571384d27c08be77a4a84283a5f01fdb4fd27a0c50830d1be54aac",
+      "fontsAtEntry": [],
+      "fonts": [
+        {
+          "id": "525979822591a3447cfc49d943d6f7683508e25543407871c0ed8fed05fd2bd9",
+          "name": "Arial.ttf",
+          "available": true
+        }
+      ],
+      "events": [
+        {
+          "kind": "export",
+          "errorType": "PathAccessException"
+        },
+        {
+          "kind": "export",
+          "selected": true
+        },
+        {
+          "kind": "reveal",
+          "location": "/Users/von/Library/Containers/com.github.vonhezhou.fbooks.flowConversionAcceptance/Data/Library/Application Support/com.github.vonhezhou.fbooks.flowConversionAcceptance/desktop-files-native-20261127-01/source, with spaces.txt",
+          "selected": true
+        },
+        {
+          "kind": "font",
+          "errorType": "FormatException"
+        },
+        {
+          "kind": "font",
+          "id": "525979822591a3447cfc49d943d6f7683508e25543407871c0ed8fed05fd2bd9",
+          "selected": true
+        }
+      ],
+      "frameworkErrors": []
+    },
+    "newProcess": {
+      "pid": 95097,
+      "ready": true,
+      "busy": false,
+      "source": "/Users/von/Library/Containers/com.github.vonhezhou.fbooks.flowConversionAcceptance/Data/Library/Application Support/com.github.vonhezhou.fbooks.flowConversionAcceptance/desktop-files-native-20261127-01/source, with spaces.txt",
+      "sourceSha256": "b14b11b2f4571384d27c08be77a4a84283a5f01fdb4fd27a0c50830d1be54aac",
+      "fontsAtEntry": [
+        "525979822591a3447cfc49d943d6f7683508e25543407871c0ed8fed05fd2bd9"
+      ],
+      "fonts": [
+        {
+          "id": "525979822591a3447cfc49d943d6f7683508e25543407871c0ed8fed05fd2bd9",
+          "name": "Arial.ttf",
+          "available": true
+        }
+      ],
+      "events": [],
+      "frameworkErrors": []
+    },
+    "finalHardwareDriverRun": {
+      "pid": 3780,
+      "ready": true,
+      "busy": false,
+      "source": "/Users/von/Library/Containers/com.github.vonhezhou.fbooks.flowConversionAcceptance/Data/Library/Application Support/com.github.vonhezhou.fbooks.flowConversionAcceptance/desktop-files-native-20261127-01/source, with spaces.txt",
+      "sourceSha256": "b14b11b2f4571384d27c08be77a4a84283a5f01fdb4fd27a0c50830d1be54aac",
+      "fontsAtEntry": [
+        "525979822591a3447cfc49d943d6f7683508e25543407871c0ed8fed05fd2bd9"
+      ],
+      "fonts": [
+        {
+          "id": "525979822591a3447cfc49d943d6f7683508e25543407871c0ed8fed05fd2bd9",
+          "name": "Arial.ttf",
+          "available": true
+        }
+      ],
+      "events": [
+        {
+          "kind": "export",
+          "errorType": "PathAccessException"
+        },
+        {
+          "kind": "export",
+          "selected": true
+        },
+        {
+          "kind": "font",
+          "errorType": "FormatException"
+        },
+        {
+          "kind": "font",
+          "id": "525979822591a3447cfc49d943d6f7683508e25543407871c0ed8fed05fd2bd9",
+          "selected": true
+        },
+        {
+          "kind": "reveal",
+          "location": "/Users/von/Library/Containers/com.github.vonhezhou.fbooks.flowConversionAcceptance/Data/Library/Application Support/com.github.vonhezhou.fbooks.flowConversionAcceptance/desktop-files-native-20261127-01/source, with spaces.txt",
+          "selected": true
+        },
+        {
+          "kind": "reveal",
+          "location": "/Users/von/Library/Containers/com.github.vonhezhou.fbooks.flowConversionAcceptance/Data/Library/Application Support/com.github.vonhezhou.fbooks.flowConversionAcceptance/desktop-files-native-20261127-01/source, with spaces.txt",
+          "selected": true
+        }
+      ],
+      "frameworkErrors": []
+    },
+    "driverFocusFailure": {
+      "pid": 99292,
+      "ready": true,
+      "busy": false,
+      "source": "/Users/von/Library/Containers/com.github.vonhezhou.fbooks.flowConversionAcceptance/Data/Library/Application Support/com.github.vonhezhou.fbooks.flowConversionAcceptance/desktop-files-native-20261127-01/source, with spaces.txt",
+      "sourceSha256": "b14b11b2f4571384d27c08be77a4a84283a5f01fdb4fd27a0c50830d1be54aac",
+      "fontsAtEntry": [
+        "525979822591a3447cfc49d943d6f7683508e25543407871c0ed8fed05fd2bd9"
+      ],
+      "fonts": [
+        {
+          "id": "525979822591a3447cfc49d943d6f7683508e25543407871c0ed8fed05fd2bd9",
+          "name": "Arial.ttf",
+          "available": true
+        }
+      ],
+      "events": [
+        {
+          "kind": "export",
+          "selected": false
+        }
+      ],
+      "frameworkErrors": []
+    }
+  }
+}

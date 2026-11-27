@@ -1,0 +1,425 @@
+{
+  "date": "2026-11-27",
+  "scope": "Bounded QuickTime chapter edit-list mapping and fragment text samples, preserving chapter DTS and existing player clock",
+  "implementation": {
+    "edits": [
+      "Movie/media timescales, v0/v1 signed media time, empty lead-in, nonzero trim, reordered rate-1 segments, contiguous same-chapter coalescing",
+      "Single zero-duration edit spans subsequent media; count, byte and integer bounds remain"
+    ],
+    "fragments": [
+      "Text/tx3g chapter references with trex/tfhd/tfdt v0/v1 and trun duration/size defaults",
+      "Explicit base offset or default-base-is-moof; explicit and known preceding-run continuation offsets",
+      "Chapter marker DTS remains consistent with stts and FFmpeg chapter extraction; CTO bytes do not shift chapter locators"
+    ],
+    "budgets": {
+      "metadataBytes": 33554432,
+      "titleSampleBytes": 33554432,
+      "chaptersAndEntries": 10000,
+      "wholeMdatRead": false
+    }
+  },
+  "validation": {
+    "directTests": 37,
+    "audioModuleTests": 95,
+    "fullTests": 5327,
+    "globalAnalyze": "passed",
+    "ffprobeMatchedFiles": 11,
+    "ffprobeDistinctFiles": 12
+  },
+  "sources": {
+    "w3cFragmentZeroEdit": "https://www.w3.org/TR/mse-byte-stream-format-isobmff/",
+    "ffmpegChapterAndRunCode": {
+      "url": "https://github.com/FFmpeg/FFmpeg/blob/master/libavformat/mov.c",
+      "blobSha": "14e8dbc9bc7332ec675dec156b394eaa8b223b1a",
+      "functions": [
+        "mov_read_chapters",
+        "mov_read_trun"
+      ]
+    },
+    "bentoContinuation": {
+      "url": "https://github.com/axiomatic-systems/Bento4/blob/master/Source/C%2B%2B/Core/Ap4FragmentSampleTable.cpp",
+      "blobSha": "84e5ded61fb3f5116f7787d761077bda8caf66b9",
+      "function": "AP4_FragmentSampleTable::AddTrun"
+    },
+    "ffprobeVersion": "9.1"
+  },
+  "ffprobe": {
+    "reference-complex-edits.m4b": {
+      "sha256": "7b2994a8e31802a5b5ce6091b6113fe7c216a0a8c996920d7d997aba87a59d0e",
+      "chapters": [
+        {
+          "title": "开篇",
+          "startMs": 1000
+        },
+        {
+          "title": "Chapter two",
+          "startMs": 4000
+        },
+        {
+          "title": "尾声",
+          "startMs": 8000
+        }
+      ]
+    },
+    "reference-explicit-base-v0.m4b": {
+      "sha256": "5c083eef94c445392ab5f4e8aaf392a68afebd6694358345f7ddf7bf39a123e8",
+      "chapters": [
+        {
+          "title": "开篇",
+          "startMs": 0
+        },
+        {
+          "title": "Chapter two",
+          "startMs": 3000
+        },
+        {
+          "title": "尾声",
+          "startMs": 7000
+        }
+      ]
+    },
+    "reference-fragment-edits.m4b": {
+      "sha256": "dc596a56a263895e7707774067cfd894d08baad82153a7ada5296530d08b62a4",
+      "chapters": [
+        {
+          "title": "开篇",
+          "startMs": 1000
+        },
+        {
+          "title": "Chapter two",
+          "startMs": 4000
+        },
+        {
+          "title": "尾声",
+          "startMs": 8000
+        }
+      ]
+    },
+    "reference-implicit-runs.m4b": {
+      "sha256": "490e3a9c26190918fda95b7376ae259b18c5489dbb0c3f709c0d3619e0a3dc27",
+      "chapters": [
+        {
+          "title": "开篇",
+          "startMs": 0
+        },
+        {
+          "title": "",
+          "startMs": 3000
+        },
+        {
+          "title": "|traf",
+          "startMs": 7000
+        }
+      ],
+      "crossEngineDifference": "FFmpeg resets absent data_offset to base_data_offset; Bento4 uses continuing payload_offset. Kept as explicit interoperability difference."
+    },
+    "reference-negative-cto.m4b": {
+      "sha256": "206c507866e78f2a0773416b8c16c5e4e2f69be4792abb97b664c219aaee196e",
+      "chapters": [
+        {
+          "title": "开篇",
+          "startMs": 0
+        },
+        {
+          "title": "Chapter two",
+          "startMs": 3000
+        },
+        {
+          "title": "尾声",
+          "startMs": 7000
+        }
+      ]
+    },
+    "reference-no-tfdt.m4b": {
+      "sha256": "e43ef8b4f399f1eb0d5f478c11d4e70cbd27b2ace21032d734448efdf9c46392",
+      "chapters": [
+        {
+          "title": "开篇",
+          "startMs": 0
+        },
+        {
+          "title": "Chapter two",
+          "startMs": 3000
+        },
+        {
+          "title": "尾声",
+          "startMs": 7000
+        }
+      ]
+    },
+    "reference-signed-cto.m4b": {
+      "sha256": "e02a75bf6be6d4fb5079229bf900a3ad43d7f31b3946d513af9f3a469cb7ccac",
+      "chapters": [
+        {
+          "title": "开篇",
+          "startMs": 1000
+        },
+        {
+          "title": "Chapter two",
+          "startMs": 4000
+        },
+        {
+          "title": "尾声",
+          "startMs": 8000
+        }
+      ]
+    },
+    "reference-split-runs.m4b": {
+      "sha256": "3809968c3071c855f11a0c034654989aed0fb7e5180a5a105051e262f1910aa2",
+      "chapters": [
+        {
+          "title": "开篇",
+          "startMs": 0
+        },
+        {
+          "title": "Chapter two",
+          "startMs": 3000
+        },
+        {
+          "title": "尾声",
+          "startMs": 7000
+        }
+      ]
+    },
+    "reference-trex-defaults.m4b": {
+      "sha256": "d80d52e39787b9b526645c5746b53077ffeb842b35292b01f5dec592288ab5b0",
+      "chapters": [
+        {
+          "title": "开篇",
+          "startMs": 0
+        }
+      ]
+    },
+    "reference-unsigned-cto.m4b": {
+      "sha256": "7d5751d4511a6a7443b4ef5e6886a464c7221fdaa9cd6a11d1a5201693f55037",
+      "chapters": [
+        {
+          "title": "开篇",
+          "startMs": 0
+        },
+        {
+          "title": "Chapter two",
+          "startMs": 3000
+        },
+        {
+          "title": "尾声",
+          "startMs": 7000
+        }
+      ]
+    },
+    "reference-zero-edit-false.m4b": {
+      "sha256": "b4c2fbf86f82962eaf55b7e7b46b7fc182658731b9130edafea092a97234f19e",
+      "chapters": [
+        {
+          "title": "开篇",
+          "startMs": 0
+        },
+        {
+          "title": "Chapter two",
+          "startMs": 3000
+        },
+        {
+          "title": "尾声",
+          "startMs": 7000
+        }
+      ]
+    },
+    "reference-zero-edit-true.m4b": {
+      "sha256": "2a7e66fa4bbca1c36bb6fb90a36f8118969f9a9d1f194a267474d121d48b85ec",
+      "chapters": [
+        {
+          "title": "开篇",
+          "startMs": 0
+        },
+        {
+          "title": "Chapter two",
+          "startMs": 3000
+        },
+        {
+          "title": "尾声",
+          "startMs": 7000
+        }
+      ]
+    }
+  },
+  "native": {
+    "ios": {
+      "pid": 82352,
+      "platform": "ios",
+      "passed": true,
+      "samples": [
+        {
+          "name": "ordinary",
+          "sha256": "01801fc0561641c0c6b5b739b5ee98fb7c7ecef3faea6b6f569e6aa064ebcb61",
+          "durationMs": 12000,
+          "chapterMs": [
+            0,
+            3000,
+            7000
+          ],
+          "pausedSeekMs": [
+            0,
+            3000,
+            7000
+          ]
+        },
+        {
+          "name": "complex",
+          "sha256": "7b2994a8e31802a5b5ce6091b6113fe7c216a0a8c996920d7d997aba87a59d0e",
+          "durationMs": 13000,
+          "chapterMs": [
+            1000,
+            4000,
+            8000
+          ],
+          "pausedSeekMs": [
+            1000,
+            4000,
+            8000
+          ]
+        },
+        {
+          "name": "fragmented",
+          "sha256": "990bdca9b2fc1e1ba5914b91845bc44555709aec8665801c58be19191912901b",
+          "durationMs": 12000,
+          "chapterMs": [
+            0,
+            3000,
+            7000
+          ],
+          "pausedSeekMs": [
+            0,
+            3000,
+            7000
+          ]
+        }
+      ],
+      "chapterErrorRecovered": true,
+      "nativeLoadErrorType": "PlayerException",
+      "nativeLoadErrorRecovered": true,
+      "frameworkErrors": [],
+      "engineErrors": [
+        {
+          "type": "PlayerException",
+          "expectedMissingFile": true
+        }
+      ]
+    },
+    "android": {
+      "pid": 30111,
+      "platform": "android",
+      "passed": true,
+      "samples": [
+        {
+          "name": "ordinary",
+          "sha256": "01801fc0561641c0c6b5b739b5ee98fb7c7ecef3faea6b6f569e6aa064ebcb61",
+          "durationMs": 12000,
+          "chapterMs": [
+            0,
+            3000,
+            7000
+          ],
+          "pausedSeekMs": [
+            0,
+            3000,
+            7000
+          ]
+        },
+        {
+          "name": "complex",
+          "sha256": "7b2994a8e31802a5b5ce6091b6113fe7c216a0a8c996920d7d997aba87a59d0e",
+          "durationMs": 12000,
+          "chapterMs": [
+            1000,
+            4000,
+            8000
+          ],
+          "pausedSeekMs": [
+            1000,
+            4000,
+            8000
+          ]
+        },
+        {
+          "name": "fragmented",
+          "sha256": "990bdca9b2fc1e1ba5914b91845bc44555709aec8665801c58be19191912901b",
+          "durationMs": 12014,
+          "chapterMs": [
+            0,
+            3000,
+            7000
+          ],
+          "pausedSeekMs": [
+            0,
+            3000,
+            7000
+          ]
+        }
+      ],
+      "chapterErrorRecovered": true,
+      "nativeLoadErrorType": "PlayerException",
+      "nativeLoadErrorRecovered": true,
+      "frameworkErrors": [],
+      "engineErrors": [
+        {
+          "type": "PlayerException",
+          "expectedMissingFile": true
+        }
+      ]
+    }
+  },
+  "limitations": [
+    "Rate changes and dwell edits remain unsupported and use independent Nero fallback where present.",
+    "Later traf implicit base that requires another track data layout is not guessed. Existing text/tx3g, metadata/entry/title bounds remain; no universal MP4 layout or codec claim.",
+    "Implicit continuation is checked by direct sample bytes and Bento4 source behavior; FFmpeg9.1 reads wrong titles for that fixture, so it is not counted as cross-engine match.",
+    "macOS AVFoundation chapter-metadata API returned no chapter groups for all initial reference files; this API was not used as a chapter-time oracle or called a successful metadata comparison.",
+    "Native contract is paused engine load/seek, not real finger chapter-list interaction, playback during chapter switches, hardware interruption or a new performance claim.",
+    "Native duration differences are preserved: iOS complex sample13000ms vs Android12000ms; Android fragmented12014ms vs iOS12000ms. Chapter starts are within both, and engine duration remains authoritative."
+  ],
+  "failures": [
+    {
+      "classification": "existing-product-gap",
+      "stage": "edit red",
+      "logSha256": "9cb07aa6653ad0b18172d99214b0f6c431cf0a6fd1a5a104e682abc30644a39b",
+      "tests": [
+        "nonzero media trim",
+        "empty edit lead-in"
+      ]
+    },
+    {
+      "classification": "existing-product-gap",
+      "stage": "fragment red",
+      "logSha256": "e96802207e41df234627edbdf97da49788e43e2c84ef6342d28ddd6cbde2a558",
+      "test": "fragment without Nero"
+    },
+    {
+      "classification": "candidate-clock-assumption",
+      "stage": "independent reference comparison",
+      "detail": "Initial fragment candidate added CTO to chapter markers; FFmpeg source and the existing stts path require chapter DTS. Corrected before delivery, with signed/unsigned/negative CTO regression. Original ffprobe readings retained.",
+      "initialReferenceSha256": "6a738e9a70d0084de19c144472f30993eb936fdfd654cec00d389ab63815c091"
+    },
+    {
+      "classification": "lint",
+      "detail": "Multiline guards formatted without braces were corrected; no diagnostic suppression or skipped tests."
+    }
+  ],
+  "originalFixtures": {
+    "chapters-complex-edits.m4b": "7b2994a8e31802a5b5ce6091b6113fe7c216a0a8c996920d7d997aba87a59d0e",
+    "chapters-fragmented.m4b": "990bdca9b2fc1e1ba5914b91845bc44555709aec8665801c58be19191912901b",
+    "chapters.m4b": "01801fc0561641c0c6b5b739b5ee98fb7c7ecef3faea6b6f569e6aa064ebcb61"
+  },
+  "productAndProbeSha256": {
+    "lib/data/audio/mp4_audio_chapter_reader.dart": "8636579c2324ede93ffbe06df38e316e5a2deb2473c85e3dc53b56dcd7e0d8c1",
+    "tool/probe_audio_chapters_native.dart": "61b6f9243f6b63b4ba7f8ee64afe0065e9aeb354f79341da091cd340949e453f",
+    "tool/run_audio_chapters_native.py": "b9e1f6db7bfc191bea1c21ec1a2955119be5f96aee7b4ba30d2934bb5ccec5b6"
+  },
+  "logs": {
+    "fbooks-audio-module-tests-20261127-01.log": "0971f13948cf898d5e4910f7a3f7a4b15b1dfb5da6b86fe8010e09bdce23bcca",
+    "fbooks-audio-global-analyze-20261127-01.log": "fb7bbf468e94c8b055c49d218ec3e8e7281e44717135cb118f9ecb6bbf60d826",
+    "fbooks-audio-full-tests-20261127-01.log": "7a953099bf3798f3e40dd3e0c50e830fe5aba75f79c150d7b50c7de8dcef2a80"
+  },
+  "nativeArtifacts": {
+    "iosKernelSha256": "60afaa7474b323e4653f44f6c4ed5ecb483168a94e900b008c2b1b870973c981",
+    "androidApkSha256": "cf273a7f9b417e7cf8657bb2edd8a7c9251638195464da214e3903629299e82d"
+  }
+}

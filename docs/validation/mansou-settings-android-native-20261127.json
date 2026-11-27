@@ -1,0 +1,870 @@
+{
+  "date": "2026-11-27",
+  "scope": "Android Mansou 正式设置导航与只读筛选",
+  "result": "受控范围通过；认证实例、漫画写入和真机输入法保持待验",
+  "host": {
+    "avd": "Codex_Audio_UI_API_36_20261127",
+    "serial": "emulator-5554",
+    "package": "com.github.vonhezhou.fbooks.systemOpenAcceptance",
+    "pids": [
+      6470,
+      8473
+    ],
+    "buildEvidence": "audio-chapter-touch-android-native-20261127.json"
+  },
+  "method": "从正式 Settings 标签依次进入 Manage source、Add source、Mansou、服务器菜单与 Manage server sources；原生 ASCII 输入与点击。只新增并最终移除本机唯一配置，未执行任何源行写入。",
+  "accepted": [
+    "真实完整设置路径进入管理页，显示服务器名与共享修改范围提示",
+    "漫画筛选只显示 3 源；禁用与仅收藏筛选显示 No matching sources；重置恢复 3 源",
+    "小说筛选显示小说条目；NativeNoMatch20261127 查询为空结果，正常 Back 返回来源列表",
+    "新 PID 恢复本机配置，移除取消保持，再次确认精确清理临时配置",
+    "服务器 3 漫画及 320 小说身份、名称、启停、收藏保持；12 本书、书签、笔记与 4 条音轨完整行保持"
+  ],
+  "failures": [
+    {
+      "classification": "量具无障碍连接与实时几何守卫",
+      "detail": "实时 runner 刚连接时可先得到无语义宿主容器；初次 Dismiss／Close 未找到，未发输入。补有界语义等待后关闭成功；Manage source 连续几何未稳定守卫拒绝，暂停后切标准 idle 采集接续，未延长原截止。"
+    },
+    {
+      "classification": "量具边界假设",
+      "detail": "Favorites 筛选选中后宽度增加，过窄 x2<800 守卫拒绝重置。18-favorite-filter-reset 实际仍选中，不当作重置成功；修正为已核对顶部 y<800 范围后 19-favorite-actually-reset 独立确认恢复。"
+    }
+  ],
+  "validation": {
+    "mockUnit": "10 项 Python 原生载荷、几何稳定、空语义与缺目标拒绝回归通过；仅 mock 外部采集、时钟及 ADB",
+    "externalContract": "真实 NUC 只读 GET 元数据前后比较；无服务器写入",
+    "baseline": "无新增产品 Dart 修改，沿用 analyze 与全量 5336 项通过基线",
+    "notVerified": "iOS 完整路径独立继续；未验证真机中文输入法、认证实例和漫画写入"
+  },
+  "cleanup": "NativeSettings20261127 本机配置已删除；原暂停播放器位置保持。",
+  "rawEvidenceDirectory": "/private/tmp/fbooks-mansou-settings-android-20261127",
+  "knowledgeReview": "无需新增技能；连接初期空语义、暂停导航采用标准 idle、重复标签按真实几何与可点击属性区分的规则补入既有 lessons。",
+  "observations": [
+    {
+      "file": "01-current.json",
+      "sha256": "0fe9b05b19601e3737327a4369e1df4de512f65f5268ffbd01c1193ec0411716",
+      "pid": 6470,
+      "action": {
+        "click": null,
+        "text": null,
+        "swipe": null,
+        "key": null
+      },
+      "nativeLabels": [
+        "Dismiss",
+        "Audiobook",
+        "Close",
+        "10-chapters-fragmented",
+        "Import audio files",
+        "Import MP3, M4A or M4B tracks for this book. Audio and text resume independently. Import the original file again to repair a missing track.",
+        "10-chapters-fragmented",
+        "0:00:07 / 0:00:12",
+        "58%",
+        "1.0×",
+        "Previous track",
+        "Play",
+        "Next track",
+        "Table of contents · 尾声",
+        "10-chapters-fragmented",
+        "Show menu",
+        "Scrim"
+      ],
+      "frameworkErrors": []
+    },
+    {
+      "file": "02-close-player.json",
+      "sha256": "253f1bbbe63d94c041c553b2376cf89797ab2cda396eb485ccad3f2a3d6dcf87",
+      "pid": 6470,
+      "action": {
+        "click": "Close",
+        "text": null,
+        "swipe": null,
+        "key": null
+      },
+      "nativeLabels": [],
+      "frameworkErrors": []
+    },
+    {
+      "file": "03-settings.json",
+      "sha256": "46d3ab88bf47ed2f873dbfc577159901d60dd6c692b396e20315918624d74eba",
+      "pid": 6470,
+      "action": {
+        "click": "Settings\nTab 5 of 5",
+        "text": null,
+        "swipe": null,
+        "key": null
+      },
+      "nativeLabels": [
+        "10-chapters-fragmented\nPaused · 0:00:07",
+        "Settings",
+        "Manage source",
+        "Appearance\nColor mode\nFollow the system or choose a permanent reading environment.\nLanguage\nSystem default",
+        "Light",
+        "Dark",
+        "System",
+        "Diagnostics",
+        "Log level\nChoose how much local diagnostic detail to retain.\nInfo",
+        "Log directory\nLocal diagnostics are unavailable for this session.",
+        "Data management",
+        "Add books",
+        "Library\nTab 1 of 5",
+        "Collections\nTab 2 of 5",
+        "Browse\nTab 3 of 5",
+        "Search\nTab 4 of 5",
+        "Settings\nTab 5 of 5",
+        "Play",
+        "End playback",
+        "Expand player",
+        "Collapse player"
+      ],
+      "frameworkErrors": []
+    },
+    {
+      "file": "04-sources.json",
+      "sha256": "6f7ecf62f9bc2085946390b2cd36157b308ef785e41ce9766fc69058a62ce20c",
+      "pid": 6470,
+      "action": {
+        "click": "Manage source",
+        "text": null,
+        "swipe": null,
+        "key": null
+      },
+      "nativeLabels": [
+        "10-chapters-fragmented\nPaused · 0:00:07",
+        "Back",
+        "Manage source",
+        "Add source",
+        "Add an OPDS catalog, a Mansou server, or an Audiobookshelf server",
+        "Play",
+        "End playback",
+        "Expand player",
+        "Collapse player"
+      ],
+      "frameworkErrors": []
+    },
+    {
+      "file": "05-add-source.json",
+      "sha256": "e511ee32f6ac107c8a12c0ab1a9f923a98a8cb83e86300996056b6b0a8b81308",
+      "pid": 6470,
+      "action": {
+        "click": "Add source",
+        "text": null,
+        "swipe": null,
+        "key": null
+      },
+      "nativeLabels": [
+        "10-chapters-fragmented\nPaused · 0:00:07",
+        "Add source",
+        "Close",
+        "OPDS",
+        "Mansou",
+        "Audiobookshelf",
+        "Dismiss",
+        "Play",
+        "End playback",
+        "Expand player",
+        "Collapse player"
+      ],
+      "frameworkErrors": []
+    },
+    {
+      "file": "06-add-mansou.json",
+      "sha256": "33d21b2c987d0e8b212c515cf4b5e10f20634174ac5b5abb04e786cee9a10442",
+      "pid": 6470,
+      "action": {
+        "click": "Mansou",
+        "text": null,
+        "swipe": null,
+        "key": null
+      },
+      "nativeLabels": [
+        "Add Mansou server",
+        "Close",
+        "Create an API Token in Mansou account settings. Leave blank for servers using AUTH_MODE=none.",
+        "Cancel",
+        "Save",
+        "Dismiss"
+      ],
+      "frameworkErrors": []
+    },
+    {
+      "file": "07-filled-source.json",
+      "sha256": "8fab6f221705709c1c0dcecf9392c01a18b96bd129ffe9a0decbdcb4576ec07e",
+      "pid": 6470,
+      "action": {
+        "click": null,
+        "text": null,
+        "swipe": null,
+        "key": null
+      },
+      "nativeLabels": [
+        "Add Mansou server",
+        "Close",
+        "http://192.168.30.147:3210/",
+        "Create an API Token in Mansou account settings. Leave blank for servers using AUTH_MODE=none.",
+        "NativeSettings20261127",
+        "Cancel",
+        "Save",
+        "Dismiss"
+      ],
+      "frameworkErrors": []
+    },
+    {
+      "file": "08-saved-source.json",
+      "sha256": "9d5eb96436f082c108281abd325e16947cce4c6c2e31fbdfa030e79d055799ed",
+      "pid": 6470,
+      "action": {
+        "click": "Save",
+        "text": null,
+        "swipe": null,
+        "key": null
+      },
+      "nativeLabels": [
+        "10-chapters-fragmented\nPaused · 0:00:07",
+        "Back",
+        "Manage source",
+        "Add source",
+        "NativeSettings20261127\nMansou · 192.168.30.147",
+        "Manage source",
+        "Play",
+        "End playback",
+        "Expand player",
+        "Collapse player"
+      ],
+      "frameworkErrors": []
+    },
+    {
+      "file": "09-server-menu.json",
+      "sha256": "d6494866804e273e2f11617603339320c9ccc7cf840ef839d40f3c96c8b8015d",
+      "pid": 6470,
+      "action": {
+        "click": null,
+        "text": null,
+        "swipe": null,
+        "key": null
+      },
+      "nativeLabels": [
+        "10-chapters-fragmented\nPaused · 0:00:07",
+        "Edit catalog",
+        "Manage server sources",
+        "Downloads",
+        "Test connection",
+        "Remove",
+        "Dismiss menu",
+        "Play",
+        "End playback",
+        "Expand player",
+        "Collapse player"
+      ],
+      "frameworkErrors": []
+    },
+    {
+      "file": "10-managed-sources.json",
+      "sha256": "b6e779b38ab01537d678cee246d54e2a7a1b44725fcfaa182882426cc393450d",
+      "pid": 6470,
+      "action": {
+        "click": "Manage server sources",
+        "text": null,
+        "swipe": null,
+        "key": null
+      },
+      "nativeLabels": [
+        "10-chapters-fragmented\nPaused · 0:00:07",
+        "Back",
+        "Manage server sources",
+        "Retry",
+        "Server: NativeSettings20261127. Changes apply to everyone using this server; search scope is a local preference.",
+        "All",
+        "All states",
+        "Favorites",
+        "0 selected",
+        "Enable",
+        "Disable",
+        "拷贝漫画\nComics · 1.4.3 · 本地导入\nHealth unknown · Observing · 50/100",
+        "Favorites",
+        "禁漫天堂\nComics · 1.4.0 · 本地导入\nHealth unknown · Observing · 50/100",
+        "Favorites",
+        "Z-Library\nComics · 1 · 内置数据源\nHealth unknown · Observing · 50/100",
+        "Favorites",
+        "格格党小说 \nBooks · 喵公子书源\nHealth unknown · Observing · 50/100",
+        "Favorites",
+        "非凡看书\nBooks · 喵公子书源\nHealth unknown · Observing · 50/100",
+        "Favorites",
+        "顶点小说\nBooks · 喵公子书源\nHealth unknown · Observing · 50/100",
+        "Favorites",
+        "小说精华阁\nBooks · 喵公子书源\nHealth unknown · Observing · 50/100",
+        "Favorites",
+        "Play",
+        "End playback",
+        "Expand player",
+        "Collapse player"
+      ],
+      "frameworkErrors": []
+    },
+    {
+      "file": "11-kind-menu.json",
+      "sha256": "64e55c73fe57d13b88a7ce7a0ea22fd8f0dedc7987e1a7c0324b3eeec23d3b07",
+      "pid": 6470,
+      "action": {
+        "click": "All",
+        "text": null,
+        "swipe": null,
+        "key": null
+      },
+      "nativeLabels": [
+        "10-chapters-fragmented\nPaused · 0:00:07",
+        "All",
+        "Comics",
+        "Books",
+        "Dismiss",
+        "Play",
+        "End playback",
+        "Expand player",
+        "Collapse player"
+      ],
+      "frameworkErrors": []
+    },
+    {
+      "file": "12-comics-only.json",
+      "sha256": "cb9e0e91cf8f58ce588647fa9c22cf51abfe8c7681517167b06ceda52dd791b5",
+      "pid": 6470,
+      "action": {
+        "click": "Comics",
+        "text": null,
+        "swipe": null,
+        "key": null
+      },
+      "nativeLabels": [
+        "10-chapters-fragmented\nPaused · 0:00:07",
+        "Back",
+        "Manage server sources",
+        "Retry",
+        "Server: NativeSettings20261127. Changes apply to everyone using this server; search scope is a local preference.",
+        "Comics",
+        "All states",
+        "Favorites",
+        "0 selected",
+        "Enable",
+        "Disable",
+        "拷贝漫画\nComics · 1.4.3 · 本地导入\nHealth unknown · Observing · 50/100",
+        "Favorites",
+        "禁漫天堂\nComics · 1.4.0 · 本地导入\nHealth unknown · Observing · 50/100",
+        "Favorites",
+        "Z-Library\nComics · 1 · 内置数据源\nHealth unknown · Observing · 50/100",
+        "Favorites",
+        "Play",
+        "End playback",
+        "Expand player",
+        "Collapse player"
+      ],
+      "frameworkErrors": []
+    },
+    {
+      "file": "13-status-menu.json",
+      "sha256": "0e7f4899bf6629a9771cdebe2a97ffe99882177ab950a5409c8afbbee0a0e6c7",
+      "pid": 6470,
+      "action": {
+        "click": "All states",
+        "text": null,
+        "swipe": null,
+        "key": null
+      },
+      "nativeLabels": [
+        "10-chapters-fragmented\nPaused · 0:00:07",
+        "All states",
+        "Enabled",
+        "Disabled",
+        "Dismiss",
+        "Play",
+        "End playback",
+        "Expand player",
+        "Collapse player"
+      ],
+      "frameworkErrors": []
+    },
+    {
+      "file": "14-disabled-comics.json",
+      "sha256": "ecb5e2b451c2c28abb550d907be50d83cb7a56cc2d139eeed1d989a8b5998a89",
+      "pid": 6470,
+      "action": {
+        "click": "Disabled",
+        "text": null,
+        "swipe": null,
+        "key": null
+      },
+      "nativeLabels": [
+        "10-chapters-fragmented\nPaused · 0:00:07",
+        "Back",
+        "Manage server sources",
+        "Retry",
+        "Server: NativeSettings20261127. Changes apply to everyone using this server; search scope is a local preference.",
+        "Comics",
+        "Disabled",
+        "Favorites",
+        "0 selected",
+        "Enable",
+        "Disable",
+        "No matching sources",
+        "Play",
+        "End playback",
+        "Expand player",
+        "Collapse player"
+      ],
+      "frameworkErrors": []
+    },
+    {
+      "file": "15-reset-status-menu.json",
+      "sha256": "5286127de08414a378f51a18064e8d73f4371a846f23da4ae35d84e62b79ebc8",
+      "pid": 6470,
+      "action": {
+        "click": "Disabled",
+        "text": null,
+        "swipe": null,
+        "key": null
+      },
+      "nativeLabels": [
+        "10-chapters-fragmented\nPaused · 0:00:07",
+        "All states",
+        "Enabled",
+        "Disabled",
+        "Dismiss",
+        "Play",
+        "End playback",
+        "Expand player",
+        "Collapse player"
+      ],
+      "frameworkErrors": []
+    },
+    {
+      "file": "16-all-states-restored.json",
+      "sha256": "5e962fbc178442848fcb024aed45e28a448ffc9f79eaa47bb07051b13bc360e1",
+      "pid": 6470,
+      "action": {
+        "click": "All states",
+        "text": null,
+        "swipe": null,
+        "key": null
+      },
+      "nativeLabels": [
+        "10-chapters-fragmented\nPaused · 0:00:07",
+        "Back",
+        "Manage server sources",
+        "Retry",
+        "Server: NativeSettings20261127. Changes apply to everyone using this server; search scope is a local preference.",
+        "Comics",
+        "All states",
+        "Favorites",
+        "0 selected",
+        "Enable",
+        "Disable",
+        "拷贝漫画\nComics · 1.4.3 · 本地导入\nHealth unknown · Observing · 50/100",
+        "Favorites",
+        "禁漫天堂\nComics · 1.4.0 · 本地导入\nHealth unknown · Observing · 50/100",
+        "Favorites",
+        "Z-Library\nComics · 1 · 内置数据源\nHealth unknown · Observing · 50/100",
+        "Favorites",
+        "Play",
+        "End playback",
+        "Expand player",
+        "Collapse player"
+      ],
+      "frameworkErrors": []
+    },
+    {
+      "file": "17-favorite-comics-empty.json",
+      "sha256": "49c56916514fc44a9c64c75a4099b5b6b11427589cafdf4717bc7ac4f7f19603",
+      "pid": 6470,
+      "action": {
+        "click": null,
+        "text": null,
+        "swipe": null,
+        "key": null
+      },
+      "nativeLabels": [
+        "10-chapters-fragmented\nPaused · 0:00:07",
+        "Back",
+        "Manage server sources",
+        "Retry",
+        "Server: NativeSettings20261127. Changes apply to everyone using this server; search scope is a local preference.",
+        "Comics",
+        "All states",
+        "Favorites",
+        "0 selected",
+        "Enable",
+        "Disable",
+        "No matching sources",
+        "Play",
+        "End playback",
+        "Expand player",
+        "Collapse player"
+      ],
+      "frameworkErrors": []
+    },
+    {
+      "file": "18-favorite-filter-reset.json",
+      "sha256": "f16d26025dac0006ff70328e7d9b438d280b23fbbcb927ec7f5372ac217cbbb3",
+      "pid": 6470,
+      "action": {
+        "click": null,
+        "text": null,
+        "swipe": null,
+        "key": null
+      },
+      "nativeLabels": [
+        "10-chapters-fragmented\nPaused · 0:00:07",
+        "Back",
+        "Manage server sources",
+        "Retry",
+        "Server: NativeSettings20261127. Changes apply to everyone using this server; search scope is a local preference.",
+        "Comics",
+        "All states",
+        "Favorites",
+        "0 selected",
+        "Enable",
+        "Disable",
+        "No matching sources",
+        "Play",
+        "End playback",
+        "Expand player",
+        "Collapse player"
+      ],
+      "frameworkErrors": []
+    },
+    {
+      "file": "19-favorite-actually-reset.json",
+      "sha256": "95d38cabc00adb985a2e619679f80047f3f59383ade6b81b21745cf50da315a2",
+      "pid": 6470,
+      "action": {
+        "click": null,
+        "text": null,
+        "swipe": null,
+        "key": null
+      },
+      "nativeLabels": [
+        "10-chapters-fragmented\nPaused · 0:00:07",
+        "Back",
+        "Manage server sources",
+        "Retry",
+        "Server: NativeSettings20261127. Changes apply to everyone using this server; search scope is a local preference.",
+        "Comics",
+        "All states",
+        "Favorites",
+        "0 selected",
+        "Enable",
+        "Disable",
+        "拷贝漫画\nComics · 1.4.3 · 本地导入\nHealth unknown · Observing · 50/100",
+        "Favorites",
+        "禁漫天堂\nComics · 1.4.0 · 本地导入\nHealth unknown · Observing · 50/100",
+        "Favorites",
+        "Z-Library\nComics · 1 · 内置数据源\nHealth unknown · Observing · 50/100",
+        "Favorites",
+        "Play",
+        "End playback",
+        "Expand player",
+        "Collapse player"
+      ],
+      "frameworkErrors": []
+    },
+    {
+      "file": "20-switch-kind.json",
+      "sha256": "cd9f429c4b25bd91162765814c317d4b29aaab83da587c8e74db8c9d98dc3463",
+      "pid": 6470,
+      "action": {
+        "click": "Comics",
+        "text": null,
+        "swipe": null,
+        "key": null
+      },
+      "nativeLabels": [
+        "10-chapters-fragmented\nPaused · 0:00:07",
+        "All",
+        "Comics",
+        "Books",
+        "Dismiss",
+        "Play",
+        "End playback",
+        "Expand player",
+        "Collapse player"
+      ],
+      "frameworkErrors": []
+    },
+    {
+      "file": "21-books-only.json",
+      "sha256": "d2d147a66fb450d648733da5e62a0184a1ec20d4237383e61e83a3dd7a85697e",
+      "pid": 6470,
+      "action": {
+        "click": "Books",
+        "text": null,
+        "swipe": null,
+        "key": null
+      },
+      "nativeLabels": [
+        "10-chapters-fragmented\nPaused · 0:00:07",
+        "Back",
+        "Manage server sources",
+        "Retry",
+        "Server: NativeSettings20261127. Changes apply to everyone using this server; search scope is a local preference.",
+        "Books",
+        "All states",
+        "Favorites",
+        "0 selected",
+        "Enable",
+        "Disable",
+        "格格党小说 \nBooks · 喵公子书源\nHealth unknown · Observing · 50/100",
+        "Favorites",
+        "非凡看书\nBooks · 喵公子书源\nHealth unknown · Observing · 50/100",
+        "Favorites",
+        "顶点小说\nBooks · 喵公子书源\nHealth unknown · Observing · 50/100",
+        "Favorites",
+        "小说精华阁\nBooks · 喵公子书源\nHealth unknown · Observing · 50/100",
+        "Favorites",
+        "骑士小说\nBooks · 喵公子书源\nHealth unknown · Observing · 50/100",
+        "Favorites",
+        "耽美小说网\nBooks · 喵公子书源\nHealth unknown · Observing · 50/100",
+        "Favorites",
+        "ryw笔趣阁78\nBooks · 喵公子书源\nHealth unknown · Observing · 50/100",
+        "Favorites",
+        "Play",
+        "End playback",
+        "Expand player",
+        "Collapse player"
+      ],
+      "frameworkErrors": []
+    },
+    {
+      "file": "22-no-match-query.json",
+      "sha256": "f83c9cb4925ffa3cb868b2be456e1c87306a1394ca2cae1341dae59a29a35c86",
+      "pid": 6470,
+      "action": {
+        "click": null,
+        "text": "NativeNoMatch20261127",
+        "swipe": null,
+        "key": null
+      },
+      "nativeLabels": [
+        "Back",
+        "Manage server sources",
+        "Retry",
+        "Server: NativeSettings20261127. Changes apply to everyone using this server; search scope is a local preference.",
+        "NativeNoMatch20261127",
+        "Books",
+        "All states",
+        "Favorites",
+        "0 selected",
+        "Enable",
+        "Disable",
+        "No matching sources"
+      ],
+      "frameworkErrors": []
+    },
+    {
+      "file": "23-back-to-sources.json",
+      "sha256": "a7bcaf2ef33bee89b6d34fc13e2391c8634e2b9c927a0094033c0697d16f0ee2",
+      "pid": 6470,
+      "action": {
+        "click": "Back",
+        "text": null,
+        "swipe": null,
+        "key": null
+      },
+      "nativeLabels": [
+        "10-chapters-fragmented\nPaused · 0:00:07",
+        "Back",
+        "Manage source",
+        "Add source",
+        "NativeSettings20261127\nMansou · 192.168.30.147",
+        "Manage source",
+        "Play",
+        "End playback",
+        "Expand player",
+        "Collapse player"
+      ],
+      "frameworkErrors": []
+    },
+    {
+      "file": "25-new-process-settings.json",
+      "sha256": "12403278d0affbf403e7a73edfe8a49d674173cb7bea34169cf9da1524c72fe8",
+      "pid": 8473,
+      "action": {
+        "click": "Settings\nTab 5 of 5",
+        "text": null,
+        "swipe": null,
+        "key": null
+      },
+      "nativeLabels": [
+        "10-chapters-fragmented\nPaused · 0:00:07",
+        "Settings",
+        "Manage source",
+        "Appearance\nColor mode\nFollow the system or choose a permanent reading environment.\nLanguage\nSystem default",
+        "Light",
+        "Dark",
+        "System",
+        "Diagnostics",
+        "Log level\nChoose how much local diagnostic detail to retain.\nInfo",
+        "Log directory\nLocal diagnostics are unavailable for this session.",
+        "Data management",
+        "Library\nTab 1 of 5",
+        "Collections\nTab 2 of 5",
+        "Browse\nTab 3 of 5",
+        "Search\nTab 4 of 5",
+        "Settings\nTab 5 of 5",
+        "Play",
+        "End playback",
+        "Expand player",
+        "Collapse player"
+      ],
+      "frameworkErrors": []
+    },
+    {
+      "file": "26-new-process-sources.json",
+      "sha256": "841d28dfc99e67af783920d964acefd43f58621edd9dae940619337510367ce2",
+      "pid": 8473,
+      "action": {
+        "click": "Manage source",
+        "text": null,
+        "swipe": null,
+        "key": null
+      },
+      "nativeLabels": [
+        "10-chapters-fragmented\nPaused · 0:00:07",
+        "Back",
+        "Manage source",
+        "Add source",
+        "NativeSettings20261127\nMansou · 192.168.30.147",
+        "Manage source",
+        "Play",
+        "End playback",
+        "Expand player",
+        "Collapse player"
+      ],
+      "frameworkErrors": []
+    },
+    {
+      "file": "27-remove-local-confirm.json",
+      "sha256": "f2b6521a803f8b45f46ea2718bb4650e722dfe360b4af3c29f75ffc379c9c5c8",
+      "pid": 8473,
+      "action": {
+        "click": "Remove",
+        "text": null,
+        "swipe": null,
+        "key": null
+      },
+      "nativeLabels": [
+        "10-chapters-fragmented\nPaused · 0:00:07",
+        "Remove server",
+        "Close",
+        "NativeSettings20261127",
+        "Cancel",
+        "Remove",
+        "Dismiss",
+        "Play",
+        "End playback",
+        "Expand player",
+        "Collapse player"
+      ],
+      "frameworkErrors": []
+    },
+    {
+      "file": "28-remove-cancelled.json",
+      "sha256": "7827cd306f814fed6e16ff7092ae7115c7fb64399592dfcbfb01f71f20f830ad",
+      "pid": 8473,
+      "action": {
+        "click": "Cancel",
+        "text": null,
+        "swipe": null,
+        "key": null
+      },
+      "nativeLabels": [
+        "10-chapters-fragmented\nPaused · 0:00:07",
+        "Back",
+        "Manage source",
+        "Add source",
+        "NativeSettings20261127\nMansou · 192.168.30.147",
+        "Manage source",
+        "Play",
+        "End playback",
+        "Expand player",
+        "Collapse player"
+      ],
+      "frameworkErrors": []
+    },
+    {
+      "file": "29-remove-reconfirmed.json",
+      "sha256": "849762fe398b8d3da7341fefba57593a450ec343c96f1f559b88eecff93ce06a",
+      "pid": 8473,
+      "action": {
+        "click": "Remove",
+        "text": null,
+        "swipe": null,
+        "key": null
+      },
+      "nativeLabels": [
+        "10-chapters-fragmented\nPaused · 0:00:07",
+        "Remove server",
+        "Close",
+        "NativeSettings20261127",
+        "Cancel",
+        "Remove",
+        "Dismiss",
+        "Play",
+        "End playback",
+        "Expand player",
+        "Collapse player"
+      ],
+      "frameworkErrors": []
+    },
+    {
+      "file": "30-local-config-cleaned.json",
+      "sha256": "5d5206cb6beea5e8e0f2778232ad799edb6eb4f7a31f02f4e8e5eb837c9976c0",
+      "pid": 8473,
+      "action": {
+        "click": "Remove",
+        "text": null,
+        "swipe": null,
+        "key": null
+      },
+      "nativeLabels": [
+        "10-chapters-fragmented\nPaused · 0:00:07",
+        "Back",
+        "Manage source",
+        "Add source",
+        "Add an OPDS catalog, a Mansou server, or an Audiobookshelf server",
+        "Play",
+        "End playback",
+        "Expand player",
+        "Collapse player"
+      ],
+      "frameworkErrors": []
+    }
+  ],
+  "serverPreservation": {
+    "same": true,
+    "comicCount": 3,
+    "novelCount": 320,
+    "fields": [
+      "identity",
+      "name",
+      "enabled",
+      "favorite"
+    ]
+  },
+  "libraryPreservation": {
+    "stored_publications": {
+      "rows": 12,
+      "unchanged": true
+    },
+    "stored_reading_bookmarks": {
+      "rows": 1,
+      "unchanged": true
+    },
+    "stored_reading_annotations": {
+      "rows": 1,
+      "unchanged": true
+    },
+    "stored_audio_tracks": {
+      "rows": 4,
+      "unchanged": true
+    },
+    "temporaryLocalConfigRemoved": true
+  }
+}

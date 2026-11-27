@@ -1,0 +1,477 @@
+{
+  "date": "2026-11-27",
+  "scope": "Android 正式字体导入、缺字与托管字体不可用降级",
+  "result": "受控原生及视觉范围通过；未修改产品代码",
+  "host": {
+    "applicationId": "com.github.vonhezhou.fbooks.systemOpenAcceptance",
+    "avd": "Codex_Font_Visual_API_36",
+    "device": "emulator-5554",
+    "api": 36,
+    "pixels": [
+      1080,
+      2400
+    ],
+    "density": 420,
+    "pids": [
+      8225,
+      9359,
+      9732,
+      9998
+    ],
+    "buildEvidence": "system-open-android-native-20261127.json",
+    "apkSha256": "adb20c1266d68661332f4d61f144a923fe68a388cc28758b19614adb2465f9b6"
+  },
+  "method": "正式 FB2 阅读设置与 Android 系统文件选择器；实际点击，正式验证器、运行时字体加载与共享偏好，不注入文件返回或设置回调。只操作独立包、自有模拟器样本与本机字体副本。",
+  "accepted": [
+    "39 字节坏 TTF 从真实系统面板选取后拒绝，显示错误、未创建字体目录；同入口重试有效 Georgia 成功",
+    "字体 SHA 身份、379588 字节托管副本及保存偏好核对；实际拉丁与西里尔衬线字形与基线不同",
+    "独立检查 Georgia Unicode cmap：中与 emoji 均为 glyph 0；正文的中文与彩色 emoji 仍清晰，受控缺字降级通过",
+    "仅删除模拟器自有来源副本；新 PID 仍选 Georgia，正文同区域裁剪逐字节一致",
+    "暂停独立包并暂移托管 font.bin，新进程明确标示 Unavailable 和系统降级；正文裁剪等同系统基线",
+    "finally 恢复 font.bin 并校验原 SHA；再新进程恢复可用与 Georgia 原裁剪，字体偏好不变",
+    "十本书 ID 全程保持；最终 SQLite 书签与批注整行等同上阶段记录，原 FB2 SHA 未变，恢复在第 2 章"
+  ],
+  "retainedFailures": [
+    {
+      "classification": "量具截图就绪",
+      "detail": "首次关闭设置后立即截图仍捕获设置退场，baseline-original.png 与 baseline-crop.jpg 作废；后续先核对 First section 原生树及设置已移除，再采集 baseline-ready 图。未将旧图算作正文基线。"
+    },
+    {
+      "classification": "量具系统面板布局",
+      "detail": "重开字体选择器返回目录顶部，首次 13-georgia.ttf 定位失败，未产生选择事件；按新树滚动后实际选择成功。原驱动失败不计首次整组通过。"
+    },
+    {
+      "classification": "归档脚本环境",
+      "detail": "首轮内联归档脚本的非 UTF-8 输入在解析阶段退出，未生成报告；改为补丁写入 JSON，再用 ASCII 脚本补齐核验后的结构化记录。"
+    }
+  ],
+  "validation": {
+    "mockUnit": "本阶段无产品逻辑修改，不新增重复单测",
+    "externalContract": "无外部服务接口；真实 OS 文件面板与字体注册由本次原生验收覆盖",
+    "baseline": "沿用已通过的 flutter analyze 和全量 flutter test 5336 项；本阶段未重复全量",
+    "tool": "Python 内存编译、命令帮助、JSON 解析和 git diff --check",
+    "nativeAssertions": {
+      "07-bad-font-result": "Font import failed. Choose a valid TTF or OTF file up to 40 MiB and retry.",
+      "10b-georgia-selected": "Font\n13-georgia.ttf",
+      "15-restored-font-setting": "Font\n13-georgia.ttf",
+      "19-unavailable-setting": "The selected font is unavailable. System fallback is being used.",
+      "22-restored-available": "Font\n13-georgia.ttf"
+    }
+  },
+  "limits": [
+    "仅 Android 手机尺寸模拟器与小 FB2 样本；未覆盖平板、真机或所有格式",
+    "仅采样中文、emoji、拉丁与西里尔字形，不代表完整字体字符集或全书排版验收",
+    "显式备用自定义字体、其他字体格式和字体集合未在本轮验证",
+    "故障注入只暂移隔离容器自有字体，没有修改用户应用、用户字体或本机系统字体"
+  ],
+  "knowledgeReview": "截图先核对退场完成、相同裁剪复用沿用既有 lessons；无新的产品架构事实，无需新技能。",
+  "fontCoverage": {
+    "file": "/System/Library/Fonts/Supplemental/Georgia.ttf",
+    "bytes": 379588,
+    "sha256": "4f54eb299fccea7f103edeb0d92437359bfd4441811d53222b82b335369f6218",
+    "unicodeCmapFormats": [
+      4,
+      4
+    ],
+    "glyphIds": {
+      "A": [
+        36,
+        36
+      ],
+      "中": [
+        0,
+        0
+      ],
+      "😀": [
+        0,
+        0
+      ],
+      "П": [
+        503,
+        503
+      ]
+    },
+    "purpose": "Georgia 有拉丁／西里尔字形，但无中文与 emoji；后两者可用于真实降级采样"
+  },
+  "managedFont": {
+    "preferences": {
+      "flutter.text-reading-preferences.v1": {
+        "version": 1,
+        "mode": "paged",
+        "doublePage": false,
+        "direction": "automatic",
+        "fontSize": 18.0,
+        "fontId": "4f54eb299fccea7f103edeb0d92437359bfd4441811d53222b82b335369f6218",
+        "fallbackFontId": "",
+        "lineHeight": 1.7,
+        "horizontalPadding": 24.0,
+        "topPadding": 16.0,
+        "bottomPadding": 8.0,
+        "paragraphSpacing": 0.0,
+        "firstLineIndent": 0,
+        "letterSpacing": 0.0,
+        "alignment": "inherit",
+        "appearance": "light"
+      }
+    },
+    "managedSha256": "4f54eb299fccea7f103edeb0d92437359bfd4441811d53222b82b335369f6218",
+    "removedOnlyOwnEmulatorSource": "/sdcard/Download/FbooksSystemOpen20261127/13-georgia.ttf"
+  },
+  "restoration": {
+    "restored": true,
+    "sha256": "4f54eb299fccea7f103edeb0d92437359bfd4441811d53222b82b335369f6218"
+  },
+  "finalVerification": {
+    "recoveredCropIdentical": true,
+    "preservedDatabase": {
+      "stored_reading_bookmarks": [
+        {
+          "id": "78a4c521-fe1c-4ec5-82eb-1eb4bc8844bf",
+          "publication_id": "9c6b670d-563f-402f-b252-fcf7ab447b6c",
+          "name": "FB2Note20261127",
+          "locator_type": "text-range",
+          "locator_value": "{\"index\":3,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":\"fb2:id-bm90ZQ.html\",\"version\":1,\"key\":\"fb2:id-bm90ZQ.html\",\"revision\":\"24-219ca2a1-2f470e0b\",\"start\":7,\"end\":15}",
+          "created_at": 1795757789
+        }
+      ],
+      "stored_reading_annotations": [
+        {
+          "id": "9588e78a-27c9-4526-9e95-43da6b773cf7",
+          "publication_id": "9c6b670d-563f-402f-b252-fcf7ab447b6c",
+          "locator_type": "text-range",
+          "locator_value": "{\"index\":3,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":\"fb2:id-bm90ZQ.html\",\"version\":1,\"key\":\"fb2:id-bm90ZQ.html\",\"revision\":\"24-219ca2a1-2f470e0b\",\"start\":7,\"end\":18}",
+          "quote": "Footnote tex",
+          "color": "yellow",
+          "note": "FB2UpdatedNote20261127",
+          "created_at": 1795758176,
+          "updated_at": 1795758293
+        }
+      ],
+      "stored_reading_progresses": [
+        {
+          "publication_id": "9c6b670d-563f-402f-b252-fcf7ab447b6c",
+          "locator_type": "text-range",
+          "locator_value": "{\"index\":1,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":\"fb2:id-Zmlyc3Q.html\",\"version\":1,\"key\":\"fb2:id-Zmlyc3Q.html\",\"revision\":\"237-e18a3ebc-118d0c5c\",\"start\":12,\"end\":12}",
+          "progression": 0.5824372759856631,
+          "updated_at": 1795759053
+        }
+      ]
+    },
+    "preferences": {
+      "flutter.text-reading-preferences.v1": {
+        "version": 1,
+        "mode": "paged",
+        "doublePage": false,
+        "direction": "automatic",
+        "fontSize": 18.0,
+        "fontId": "4f54eb299fccea7f103edeb0d92437359bfd4441811d53222b82b335369f6218",
+        "fallbackFontId": "",
+        "lineHeight": 1.7,
+        "horizontalPadding": 24.0,
+        "topPadding": 16.0,
+        "bottomPadding": 8.0,
+        "paragraphSpacing": 0.0,
+        "firstLineIndent": 0,
+        "letterSpacing": 0.0,
+        "alignment": "inherit",
+        "appearance": "light"
+      }
+    },
+    "managedSha256": "4f54eb299fccea7f103edeb0d92437359bfd4441811d53222b82b335369f6218",
+    "sourceFb2Unchanged": true
+  },
+  "sourceDeletedVisual": {
+    "sameCropBytes": true,
+    "before": "160cc5358ccabcb8e12092ad42c0cd0d1dc41e3868fcccf6b44d05122a3cdbee",
+    "after": "160cc5358ccabcb8e12092ad42c0cd0d1dc41e3868fcccf6b44d05122a3cdbee"
+  },
+  "unavailableVisual": {
+    "sameAsSystemBaseline": true,
+    "baselineSha256": "cd0c4670d183fb4ce6ca2b5d70d5b7a5aebe2b5019fa19c08081f6186c9526f5",
+    "unavailableSha256": "cd0c4670d183fb4ce6ca2b5d70d5b7a5aebe2b5019fa19c08081f6186c9526f5"
+  },
+  "visuals": [
+    {
+      "stage": "baseline-ready",
+      "original": {
+        "path": "/private/tmp/fbooks-font-android-native-20261127/baseline-ready-original.png",
+        "pixels": [
+          1080,
+          2400
+        ],
+        "bytes": 185391,
+        "format": "PNG"
+      },
+      "optimized": {
+        "path": "/private/tmp/fbooks-font-android-native-20261127/baseline-ready-crop.jpg",
+        "crop": [
+          40,
+          300,
+          1040,
+          700
+        ],
+        "pixels": [
+          1000,
+          400
+        ],
+        "bytes": 57502,
+        "format": "JPEG",
+        "quality": 85,
+        "sha256": "cd0c4670d183fb4ce6ca2b5d70d5b7a5aebe2b5019fa19c08081f6186c9526f5"
+      },
+      "uploaded": true
+    },
+    {
+      "stage": "georgia",
+      "original": {
+        "path": "/private/tmp/fbooks-font-android-native-20261127/georgia-original.png",
+        "pixels": [
+          1080,
+          2400
+        ],
+        "bytes": 194961,
+        "format": "PNG"
+      },
+      "optimized": {
+        "path": "/private/tmp/fbooks-font-android-native-20261127/georgia-crop.jpg",
+        "crop": [
+          40,
+          300,
+          1040,
+          700
+        ],
+        "pixels": [
+          1000,
+          400
+        ],
+        "bytes": 61370,
+        "format": "JPEG",
+        "quality": 85,
+        "sha256": "160cc5358ccabcb8e12092ad42c0cd0d1dc41e3868fcccf6b44d05122a3cdbee"
+      },
+      "uploaded": true
+    },
+    {
+      "stage": "source-deleted",
+      "original": {
+        "path": "/private/tmp/fbooks-font-android-native-20261127/source-deleted-original.png",
+        "pixels": [
+          1080,
+          2400
+        ],
+        "bytes": 194414,
+        "format": "PNG"
+      },
+      "optimized": {
+        "path": "/private/tmp/fbooks-font-android-native-20261127/source-deleted-crop.jpg",
+        "crop": [
+          40,
+          300,
+          1040,
+          700
+        ],
+        "pixels": [
+          1000,
+          400
+        ],
+        "bytes": 61370,
+        "format": "JPEG",
+        "quality": 85,
+        "sha256": "160cc5358ccabcb8e12092ad42c0cd0d1dc41e3868fcccf6b44d05122a3cdbee"
+      },
+      "uploaded": false
+    },
+    {
+      "stage": "unavailable",
+      "original": {
+        "path": "/private/tmp/fbooks-font-android-native-20261127/unavailable-original.png",
+        "pixels": [
+          1080,
+          2400
+        ],
+        "bytes": 177943,
+        "format": "PNG"
+      },
+      "optimized": {
+        "path": "/private/tmp/fbooks-font-android-native-20261127/unavailable-crop.jpg",
+        "crop": [
+          40,
+          300,
+          1040,
+          700
+        ],
+        "pixels": [
+          1000,
+          400
+        ],
+        "bytes": 57502,
+        "format": "JPEG",
+        "quality": 85,
+        "sha256": "cd0c4670d183fb4ce6ca2b5d70d5b7a5aebe2b5019fa19c08081f6186c9526f5"
+      },
+      "uploaded": false
+    },
+    {
+      "stage": "recovered",
+      "original": {
+        "path": "/private/tmp/fbooks-font-android-native-20261127/recovered-original.png",
+        "pixels": [
+          1080,
+          2400
+        ],
+        "bytes": 194737,
+        "format": "PNG"
+      },
+      "optimized": {
+        "path": "/private/tmp/fbooks-font-android-native-20261127/recovered-crop.jpg",
+        "crop": [
+          40,
+          300,
+          1040,
+          700
+        ],
+        "pixels": [
+          1000,
+          400
+        ],
+        "bytes": 61370,
+        "format": "JPEG",
+        "quality": 85,
+        "sha256": "160cc5358ccabcb8e12092ad42c0cd0d1dc41e3868fcccf6b44d05122a3cdbee"
+      },
+      "uploaded": false
+    }
+  ],
+  "artifacts": {
+    "directory": "/private/tmp/fbooks-font-android-native-20261127",
+    "snapshots": [
+      {
+        "file": "01-close-annotations.json",
+        "sha256": "30c6425dca59969662ee30850244550b09be86f2d15dbd7099f1da99a153531e",
+        "pid": 8225
+      },
+      {
+        "file": "02-first-section.json",
+        "sha256": "64534aeb3696c2280090fbe91d29132ca3fced18c36dac1d181f6dac51aa4e2b",
+        "pid": 8225
+      },
+      {
+        "file": "03-reading-settings.json",
+        "sha256": "41564778bfc099e31e95be0c363b15b52c228df43e532adfb63633320a2d078c",
+        "pid": 8225
+      },
+      {
+        "file": "04-settings.json",
+        "sha256": "d3227323a25f70d95deaba5e4d6f649782a0b5eb010ac6986c19c99e63b968ef",
+        "pid": 8225
+      },
+      {
+        "file": "05-system-font-picker.json",
+        "sha256": "0585ec82d23db2868da4a4612b7d846073bc34c277fc672d8b284eeac91db1c5",
+        "pid": 8225
+      },
+      {
+        "file": "06-picker-lower.json",
+        "sha256": "d94caeaae3b2e22af67cdff9ee3dfe3024ebcdae19d64803a75933f37f304256",
+        "pid": 8225
+      },
+      {
+        "file": "07-bad-font-result.json",
+        "sha256": "cce96d4ec208e6c19e941ad762f047e88a6c2c191ee530fdb06c176de7a3f3d3",
+        "pid": 8225
+      },
+      {
+        "file": "08-settings-retry.json",
+        "sha256": "c7ac1035497e9c952e2211d2dfbcab25bbac7bdd0539816e4fb511d66d77f3a6",
+        "pid": 8225
+      },
+      {
+        "file": "09-picker-retry.json",
+        "sha256": "ba821584c5f9f022d9b8417543cad8d4430fc7a047f690c876668d2d3d67863e",
+        "pid": 8225
+      },
+      {
+        "file": "10a-picker-lower.json",
+        "sha256": "e98c80b9457552fc80c05ea51d1846815686dbbc22b84e93f032ea888fb8cdfc",
+        "pid": 8225
+      },
+      {
+        "file": "10b-georgia-selected.json",
+        "sha256": "9a7ac7811d3753222e28918ed20fc7ed2978e11ade403c09e696734738bd9c2c",
+        "pid": 8225
+      },
+      {
+        "file": "11-imported-body.json",
+        "sha256": "5f099d4a122c2be73eeeb6700174e439829d9312f35d726c773e686bda9f9d11",
+        "pid": 8225
+      },
+      {
+        "file": "12-close-reader.json",
+        "sha256": "7d06fce38578d6263571539346458f4b43a61c447e8284dadff71c088ba7671a",
+        "pid": 8225
+      },
+      {
+        "file": "13-restarted-list.json",
+        "sha256": "1135e8669a9bbd917dec52873cc99bd4b7b23b64bd0d731d75aa14f6ddbfdc65",
+        "pid": 9359
+      },
+      {
+        "file": "14-restarted-body.json",
+        "sha256": "cbe594ac08d55a781520ae190e2c078a9c36eb3be43e72780b384264d7447daa",
+        "pid": 9359
+      },
+      {
+        "file": "15-restored-font-setting.json",
+        "sha256": "05bbb35d85f99cbd4669b248dac8eb684d2d02864781834ddf271979177cedec",
+        "pid": 9359
+      },
+      {
+        "file": "16-close-before-unavailable.json",
+        "sha256": "a811bee7800e6b7233e7414292f70872353da6e859ab74331966b152f09fe466",
+        "pid": 9359
+      },
+      {
+        "file": "17-unavailable-list.json",
+        "sha256": "14d77a824266a32ae1d7a3f727a8e736461c154566b87f24538f48424c484633",
+        "pid": 9732
+      },
+      {
+        "file": "18-unavailable-body.json",
+        "sha256": "5320e902bbae125e5f63acf4503a6deffd5f9e2d55c9c8dfa022989b02f5d04e",
+        "pid": 9732
+      },
+      {
+        "file": "19-unavailable-setting.json",
+        "sha256": "ccfb91b8ce19d6e1de53ffba03fa5174e0b071c1584311376070708660478d4e",
+        "pid": 9732
+      },
+      {
+        "file": "20-restored-list.json",
+        "sha256": "ba4bfc5efebc268f8c88d64d32815d09d35c648c914b67bfae81e5fcc8c6bab6",
+        "pid": 9998
+      },
+      {
+        "file": "21-restored-body.json",
+        "sha256": "a35132342f27a97ade6d24a86e94e4c09707d484d8a509420e07ab4302154749",
+        "pid": 9998
+      },
+      {
+        "file": "22-restored-available.json",
+        "sha256": "c14f9ed69768c82424721de38dda89421b749c14b25e726c5ac06452b362da7c",
+        "pid": 9998
+      },
+      {
+        "file": "23-restored-body-ready.json",
+        "sha256": "a16bc2a177476e93b9dea899864091028a6bd16f06c48f13c62064e2207594c5",
+        "pid": 9998
+      },
+      {
+        "file": "24-final-library.json",
+        "sha256": "14387c8d380fd47e3c9cb1af18a76ed6dec9842fb991c4036ec61fa58156eaf1",
+        "pid": 9998
+      }
+    ],
+    "driver": "tool/run_android_reader_native.py",
+    "failureRecoveryScript": "/private/tmp/fbooks-font-android-native-20261127/unavailable.py"
+  }
+}

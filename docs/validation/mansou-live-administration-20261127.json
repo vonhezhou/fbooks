@@ -1,0 +1,149 @@
+{
+  "date": "2026-11-27",
+  "scope": "NUC immutable deployment identity, current none-auth mode, and novel test-source administration using production Fbooks client",
+  "deployment": {
+    "container": "venera_web-mansou-1",
+    "imageTag": "mansou:novel-b0b79d6",
+    "immutableImage": "sha256:51de3358bde0993e63303400b4d6f4c88ddce5e0573630db70ab7b40fe0c41a4",
+    "running": true,
+    "ociRevisionLabel": null,
+    "revisionInterpretation": "Tag is observed; no unrecorded full Git commit is inferred from it."
+  },
+  "readOnly": [
+    {
+      "endpoint": "/api/v1/health",
+      "http": 200,
+      "bytes": 27,
+      "response": {
+        "ok": true,
+        "name": "mansou"
+      }
+    },
+    {
+      "endpoint": "/api/v1/auth/status",
+      "error": "HTTPError",
+      "detail": "HTTP Error 404: Not Found"
+    },
+    {
+      "endpoint": "/api/v1/sources/metadata",
+      "http": 200,
+      "bytes": 1944,
+      "count": 3
+    },
+    {
+      "endpoint": "/api/v1/novels/sources",
+      "http": 200,
+      "bytes": 136683,
+      "keys": [
+        "sources",
+        "subscriptions"
+      ],
+      "sourceCount": 320
+    }
+  ],
+  "auth": {
+    "endpoint": "/api/v1/auth/session",
+    "http": 200,
+    "mode": "none",
+    "authenticated": false
+  },
+  "live": {
+    "endpoint": "http://192.168.30.147:3210/",
+    "authMode": "none",
+    "sources": [
+      {
+        "id": "local:9144384cb3472fbf",
+        "name": "Fbooks acceptance 81ad014100314d36b3cf3c3aa03a03b4 0",
+        "url": "https://fbooks-acceptance-81ad014100314d36b3cf3c3aa03a03b4-0.invalid/"
+      },
+      {
+        "id": "local:6f7709ee56b13073",
+        "name": "Fbooks acceptance 81ad014100314d36b3cf3c3aa03a03b4 1",
+        "url": "https://fbooks-acceptance-81ad014100314d36b3cf3c3aa03a03b4-1.invalid/"
+      }
+    ],
+    "beforeCounts": {
+      "novels": 320,
+      "comics": 3
+    },
+    "passed": true,
+    "cleanupPassed": true,
+    "calls": [
+      {
+        "method": "GET",
+        "path": "novels/sources",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "sources/metadata",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "auth/session",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "novels/sources/import",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "novels/sources",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "novels/sources/local%3A9144384cb3472fbf/rule",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "novels/sources/local%3A6f7709ee56b13073/rule",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "novels/sources/batch",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "novels/sources",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "sources/metadata",
+        "status": 200
+      }
+    ],
+    "clientExitCode": 0,
+    "afterCounts": {
+      "novels": 320,
+      "comics": 3
+    },
+    "originalNovelStatesSha256": "765d9e5c3feb075336415c7a0f903ae4d2b516411e0f09aeb8433d91fbae358f",
+    "originalComicStatesSha256": "63363f42292a25a31422c46da0f31deea5085800deba69d65d31f81c331adb96"
+  },
+  "validation": {
+    "mockAndLocalHttpTests": 10,
+    "liveProductionClientTests": 1,
+    "analyze": "passed"
+  },
+  "limitations": [
+    "No existing source was a write target. Verification compares original names, enabled and favorite fields; it is not a full database byte comparison.",
+    "Two unique synthetic novel sources were default disabled, used only for administration, never searched or downloaded, and removed in finally after raw-rule identity checks.",
+    "Comic management writes and a real required-auth deployment remain unverified. No plugin install or auth/deployment change was made.",
+    "Initial /auth/status HTTP404 was a wrong diagnostic route; source review confirmed /auth/session, which returned200."
+  ],
+  "files": {
+    "summary.json": "fde842c8c23088b71318848d3402bef4a75ae88c2a8f34ad7fcb0151aad303e5",
+    "manifest.json": "78bab7c830a62e49836f8b847ad48832a7528d507c7830ba9c4d8bca11309ff9",
+    "client.log": "086f63cf97136960a19b91246501c634b8fce7c608bef7c2b22913ead98f4671",
+    "run_mansou_live_administration.py": "e60e0065fbb356436d5b7f94b1c852d4b52ca0d0499ce5ab8169a47e6485b239",
+    "probe_mansou_live_administration_test.dart": "9facd99a4a1523df696e0f523875923502868fa0386cda5fb09f2c58bd43ff75"
+  }
+}

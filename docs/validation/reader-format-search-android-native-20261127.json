@@ -1,0 +1,493 @@
+{
+  "date": "2026-11-27",
+  "scope": "Android MOBI6、KF8、Markdown、HTML 的原生书内搜索与新进程定位",
+  "result": "四格式受控范围通过；KF8 采纳第三进程的就绪正文，原布局前快照与驱动失败保留",
+  "host": {
+    "applicationId": "com.github.vonhezhou.fbooks.systemOpenAcceptance",
+    "device": "emulator-5554",
+    "avd": "Codex_Font_Visual_API_36",
+    "pids": [
+      12166,
+      14196,
+      14865
+    ],
+    "buildEvidence": "system-open-android-native-20261127.json",
+    "apkSha256": "adb20c1266d68661332f4d61f144a923fe68a388cc28758b19614adb2465f9b6"
+  },
+  "method": "正式书库、Reading actions 和搜索编辑框，原生 ASCII 输入与实际命中点击；不注入阅读、搜索或保存回调。正常关闭阅读器后停止独立包，复制 SQLite 作只读对照。",
+  "accepted": [
+    "MOBI6 搜索 stable 命中 1 条，摘要含实际中文与 emoji；点击后进入对应正文，保存 38..44 范围",
+    "Markdown 搜索 Native 命中 1 条并实际点击，保存 markdown:04-markdown.md 的 14..20 范围",
+    "HTML 原记录 0cbb00f9-c921-483d-b62c-19bcbb3eb27e 搜索 Native 命中 1 条并实际点击，保存 10..16 范围",
+    "KF8《爱丽丝》搜索 waistcoat 命中 2 条，点击首项从扉页进入 I. Down the Rabbit-Hole，保存 part0001.html 的 798..807 范围",
+    "四种格式在新 PID 实际重开，正式 locator_type 与 locator_value 精确保持；KF8 正文另在第三 PID 等待真实原生内容后确认",
+    "全部十本书 ID 保持、11 份原始样本 SHA-256 不变；原 FB2 书签和笔记完整行保持",
+    "reader ID 校验在书库状态的负向检查成功拒绝，保留快照；正文断言在 KF8 就绪快照实际通过"
+  ],
+  "retainedFailures": [
+    {
+      "classification": "量具路由与落点",
+      "detail": "首次 MOBI 行点击后仍停书库，未核对目的地便中心触摸，误开隔离 TXT 10-batch-a。已关闭错误阅读器并通过 UI 结束本机暂停播放器，再打开正确 MOBI；新增 reader ID 校验阻止后续依赖动作。未证明首个点击未生效的具体遮挡原因。",
+      "impact": "仅自有验收库的 10-batch-a 产生正常阅读进度 100%，没有删除或改写原件；不宣称所有书籍进度未变。"
+    },
+    {
+      "classification": "量具正文就绪资格",
+      "detail": "第二 PID 的 33-kf8-reopen-open.json 有正式阅读路由，但原生正文尚为空，不计正文恢复通过；随后四格式 SQLite locator 对照仍通过。第三 PID 独立补验：只读等待正文出现后，41-kf8-third-process-body-ready.json 同时核对书 ID 与实际正文。"
+    },
+    {
+      "classification": "原生观察环境",
+      "detail": "第三 PID 启动时 uiautomator 十秒内无新根节点，未发送 Show list 点击。检查确认 Awake、应用焦点和无 Flutter 错误；正常 Home／恢复后同 PID 获得新树，接续原未发送操作。不复用旧 XML、不扩大原截止、不把原失败整组转绿。"
+    }
+  ],
+  "validation": {
+    "mockUnit": "本阶段无产品代码修改；搜索负向规则已在 FB2 及既有自动测试覆盖，不逐格式重复",
+    "externalContract": "无外部服务接口；本次验证正式解析、搜索与 UI 接线及真实 SQLite 保存",
+    "baseline": "沿用 flutter analyze 与全量 flutter test 5336 项已通过结果，本阶段未重复全量",
+    "tool": "Python 内存编译、CLI 帮助、实际目的地负向／正文正向校验、JSON 与链接检查、git diff --check",
+    "nativeMatchCounts": {
+      "06a-mobi-hits": "1 matches",
+      "14-markdown-hits": "1 matches",
+      "21-html-hits": "1 matches",
+      "28-kf8-hits": "2 matches"
+    }
+  },
+  "limits": [
+    "仅 Android 手机尺寸模拟器与这四个样本，不扩大为全部格式、真机或平板验收",
+    "本轮用原生内容与稳定 locator 验证跳转，未新增高亮矩形或全页面视觉验收",
+    "KF8 第二进程布局前快照不算正文通过；第三进程在生命周期恢复后单独补足，不称首次整组全绿",
+    "历史 HTML 重复记录仍保留，本轮未合并或删除",
+    "自有坏字体来源副本已按 SHA 确认后清理；托管有效字体仍保留"
+  ],
+  "knowledgeReview": "将全书页码、章内分页与保存章节索引的区别补入 architecture；原生目的地和正文就绪规则补入既有 lessons，无需新建或修改技能。",
+  "sourceChecks": [
+    {
+      "name": "01-mobi.mobi",
+      "sha256": "a99559bc723853f3858f163c1bcec875ce22a73f8fc692c34199b8a2ec2c5158",
+      "unchanged": true
+    },
+    {
+      "name": "02-kf8.azw3",
+      "sha256": "79081fced6ab90adcf0c3294980774dcf073c74437680f85a74f19f5a24ab9ef",
+      "unchanged": true
+    },
+    {
+      "name": "03-fb2.fb2",
+      "sha256": "2d22234a44114977f67efcf997a485559b61ff28a8fb414e049f63ff0e94052b",
+      "unchanged": true
+    },
+    {
+      "name": "04-markdown.md",
+      "sha256": "0a7b8f420c7100c7417b4132afe07f8f3a08e9d133136012c45c6b9b2a956de4",
+      "unchanged": true
+    },
+    {
+      "name": "05-html.html",
+      "sha256": "5e3a34c637d7d708bf5d1c1bd8b7033d55bd8d63e4c087016f1e5dbb3e0a3f53",
+      "unchanged": true
+    },
+    {
+      "name": "06-audio.mp3",
+      "sha256": "d7055e20ec257a7379a2a4885c856033925fabb272707540cba1778df5b52998",
+      "unchanged": true
+    },
+    {
+      "name": "07-audio.m4a",
+      "sha256": "01801fc0561641c0c6b5b739b5ee98fb7c7ecef3faea6b6f569e6aa064ebcb61",
+      "unchanged": true
+    },
+    {
+      "name": "08-audio.m4b",
+      "sha256": "01801fc0561641c0c6b5b739b5ee98fb7c7ecef3faea6b6f569e6aa064ebcb61",
+      "unchanged": true
+    },
+    {
+      "name": "09-encrypted.mobi",
+      "sha256": "029b8696a1185f828f621346391166e360fafa2fc52b4eed64e237a5e467369c",
+      "unchanged": true
+    },
+    {
+      "name": "10-batch-a.txt",
+      "sha256": "c5e836258a89345a64d39667fd536a6b4542ebf890de15227c1c402cc3360dbb",
+      "unchanged": true
+    },
+    {
+      "name": "11-batch-b.txt",
+      "sha256": "154e2573da9b29344e2d4328ee8815a0ad44cdd7c94cdbe2b4c488a223b95505",
+      "unchanged": true
+    }
+  ],
+  "beforeRestartProgress": [
+    {
+      "publication_id": "01a99776-7c93-40b5-8ea4-d02768b85084",
+      "locator_type": "text-range",
+      "locator_value": "{\"index\":0,\"offset\":0,\"paragraph\":2,\"character\":0,\"chapter\":\"markdown:04-markdown.md\",\"version\":1,\"key\":\"markdown:04-markdown.md\",\"revision\":\"44-ebc06a1a-2f368c28\",\"start\":14,\"end\":20}",
+      "progression": 1.0,
+      "updated_at": 1795760251
+    },
+    {
+      "publication_id": "0cbb00f9-c921-483d-b62c-19bcbb3eb27e",
+      "locator_type": "text-range",
+      "locator_value": "{\"index\":0,\"offset\":0,\"paragraph\":2,\"character\":0,\"chapter\":\"html:05-html.html\",\"version\":1,\"key\":\"html:05-html.html\",\"revision\":\"40-22876516-db95d672\",\"start\":10,\"end\":16}",
+      "progression": 1.0,
+      "updated_at": 1795760327
+    },
+    {
+      "publication_id": "26722fc1-62d4-4365-a785-31e2bcba4ebf",
+      "locator_type": "text-range",
+      "locator_value": "{\"index\":0,\"offset\":0,\"paragraph\":4,\"character\":7,\"chapter\":\"mobi:index.html\",\"version\":1,\"key\":\"mobi:index.html\",\"revision\":\"67-6a5bdab4-b8750bba\",\"start\":38,\"end\":44}",
+      "progression": 1.0,
+      "updated_at": 1795760085
+    },
+    {
+      "publication_id": "f190b140-f4fa-48f2-9d84-d311d4a4c070",
+      "locator_type": "text-range",
+      "locator_value": "{\"index\":1,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":\"mobi:part0001.html\",\"version\":1,\"key\":\"mobi:part0001.html\",\"revision\":\"9113-e0035676-75fa1f42\",\"start\":798,\"end\":807}",
+      "progression": 0.01785259743850184,
+      "updated_at": 1795760427
+    }
+  ],
+  "afterSecondProcessProgress": [
+    {
+      "publication_id": "01a99776-7c93-40b5-8ea4-d02768b85084",
+      "locator_type": "text-range",
+      "locator_value": "{\"index\":0,\"offset\":0,\"paragraph\":2,\"character\":0,\"chapter\":\"markdown:04-markdown.md\",\"version\":1,\"key\":\"markdown:04-markdown.md\",\"revision\":\"44-ebc06a1a-2f368c28\",\"start\":14,\"end\":20}",
+      "progression": 1.0,
+      "updated_at": 1795760593
+    },
+    {
+      "publication_id": "0cbb00f9-c921-483d-b62c-19bcbb3eb27e",
+      "locator_type": "text-range",
+      "locator_value": "{\"index\":0,\"offset\":0,\"paragraph\":2,\"character\":0,\"chapter\":\"html:05-html.html\",\"version\":1,\"key\":\"html:05-html.html\",\"revision\":\"40-22876516-db95d672\",\"start\":10,\"end\":16}",
+      "progression": 1.0,
+      "updated_at": 1795760609
+    },
+    {
+      "publication_id": "26722fc1-62d4-4365-a785-31e2bcba4ebf",
+      "locator_type": "text-range",
+      "locator_value": "{\"index\":0,\"offset\":0,\"paragraph\":4,\"character\":7,\"chapter\":\"mobi:index.html\",\"version\":1,\"key\":\"mobi:index.html\",\"revision\":\"67-6a5bdab4-b8750bba\",\"start\":38,\"end\":44}",
+      "progression": 1.0,
+      "updated_at": 1795760575
+    },
+    {
+      "publication_id": "f190b140-f4fa-48f2-9d84-d311d4a4c070",
+      "locator_type": "text-range",
+      "locator_value": "{\"index\":1,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":\"mobi:part0001.html\",\"version\":1,\"key\":\"mobi:part0001.html\",\"revision\":\"9113-e0035676-75fa1f42\",\"start\":798,\"end\":807}",
+      "progression": 0.01785259743850184,
+      "updated_at": 1795760557
+    }
+  ],
+  "finalVerification": {
+    "progress": [
+      {
+        "publication_id": "01a99776-7c93-40b5-8ea4-d02768b85084",
+        "locator_type": "text-range",
+        "locator_value": "{\"index\":0,\"offset\":0,\"paragraph\":2,\"character\":0,\"chapter\":\"markdown:04-markdown.md\",\"version\":1,\"key\":\"markdown:04-markdown.md\",\"revision\":\"44-ebc06a1a-2f368c28\",\"start\":14,\"end\":20}",
+        "progression": 1.0,
+        "updated_at": 1795760593
+      },
+      {
+        "publication_id": "0cbb00f9-c921-483d-b62c-19bcbb3eb27e",
+        "locator_type": "text-range",
+        "locator_value": "{\"index\":0,\"offset\":0,\"paragraph\":2,\"character\":0,\"chapter\":\"html:05-html.html\",\"version\":1,\"key\":\"html:05-html.html\",\"revision\":\"40-22876516-db95d672\",\"start\":10,\"end\":16}",
+        "progression": 1.0,
+        "updated_at": 1795760609
+      },
+      {
+        "publication_id": "26722fc1-62d4-4365-a785-31e2bcba4ebf",
+        "locator_type": "text-range",
+        "locator_value": "{\"index\":0,\"offset\":0,\"paragraph\":4,\"character\":7,\"chapter\":\"mobi:index.html\",\"version\":1,\"key\":\"mobi:index.html\",\"revision\":\"67-6a5bdab4-b8750bba\",\"start\":38,\"end\":44}",
+        "progression": 1.0,
+        "updated_at": 1795760575
+      },
+      {
+        "publication_id": "f190b140-f4fa-48f2-9d84-d311d4a4c070",
+        "locator_type": "text-range",
+        "locator_value": "{\"index\":1,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":\"mobi:part0001.html\",\"version\":1,\"key\":\"mobi:part0001.html\",\"revision\":\"9113-e0035676-75fa1f42\",\"start\":798,\"end\":807}",
+        "progression": 0.01785259743850184,
+        "updated_at": 1795760931
+      }
+    ],
+    "preservedFb2Records": {
+      "stored_reading_bookmarks": [
+        {
+          "id": "78a4c521-fe1c-4ec5-82eb-1eb4bc8844bf",
+          "publication_id": "9c6b670d-563f-402f-b252-fcf7ab447b6c",
+          "name": "FB2Note20261127",
+          "locator_type": "text-range",
+          "locator_value": "{\"index\":3,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":\"fb2:id-bm90ZQ.html\",\"version\":1,\"key\":\"fb2:id-bm90ZQ.html\",\"revision\":\"24-219ca2a1-2f470e0b\",\"start\":7,\"end\":15}",
+          "created_at": 1795757789
+        }
+      ],
+      "stored_reading_annotations": [
+        {
+          "id": "9588e78a-27c9-4526-9e95-43da6b773cf7",
+          "publication_id": "9c6b670d-563f-402f-b252-fcf7ab447b6c",
+          "locator_type": "text-range",
+          "locator_value": "{\"index\":3,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":\"fb2:id-bm90ZQ.html\",\"version\":1,\"key\":\"fb2:id-bm90ZQ.html\",\"revision\":\"24-219ca2a1-2f470e0b\",\"start\":7,\"end\":18}",
+          "quote": "Footnote tex",
+          "color": "yellow",
+          "note": "FB2UpdatedNote20261127",
+          "created_at": 1795758176,
+          "updated_at": 1795758293
+        }
+      ]
+    },
+    "locatorValuesIdentical": true
+  },
+  "artifacts": {
+    "directory": "/private/tmp/fbooks-format-search-android-native-20261127",
+    "snapshots": [
+      {
+        "file": "01-list.json",
+        "sha256": "9dcae6225647904dbe68b532db4303a14f67df544503b7e1fa826eff2610535e",
+        "pid": 12166
+      },
+      {
+        "file": "02-mobi-body.json",
+        "sha256": "2385fb5ec07fd7f48c09b10134190530f56839ee1777a6af7a3cc904b4eb2480",
+        "pid": 12166
+      },
+      {
+        "file": "02a-current-state.json",
+        "sha256": "b6749a13ae06a486dc1d8b7c85ba5da52154793b97e079f6300f1b0cab5e5ec7",
+        "pid": 12166
+      },
+      {
+        "file": "02b-wrong-reader-close.json",
+        "sha256": "c0f3a7b188f9c9e8158e33c512a91ac9e31e809ad8a354a128be3ddd40aeee6d",
+        "pid": 12166
+      },
+      {
+        "file": "02c-end-paused-player.json",
+        "sha256": "5533fe23bf02ec8dcad6a53863151f587530be669f3b6cc4eb6fa354763372a0",
+        "pid": 12166
+      },
+      {
+        "file": "02d-mobi-body.json",
+        "sha256": "c48212ec1244b5e2df6d3e67177bbd5d7128ca57762cabd5ff4062b77f0f57dc",
+        "pid": 12166
+      },
+      {
+        "file": "03a-mobi-actions.json",
+        "sha256": "4d1c015032129db1eb357d11d242df191227fa00bcfa6c0880ab0b4e66409076",
+        "pid": 12166
+      },
+      {
+        "file": "04a-mobi-search.json",
+        "sha256": "bf9f5e60132fd5ecf922ad6ffb1a0c40062d4c29c9f7fde0c0dee55d06f4a14b",
+        "pid": 12166
+      },
+      {
+        "file": "05a-mobi-query.json",
+        "sha256": "d79d8785504bb3a58acdeb6056ecd7f3cdfe3b1eec5bf0524f4f9bc892fe8332",
+        "pid": 12166
+      },
+      {
+        "file": "06a-mobi-hits.json",
+        "sha256": "e70d3c61bbd490b3b32d62d9aebaca7e23a3c995abbeed09a0a546cf97208d36",
+        "pid": 12166
+      },
+      {
+        "file": "07-mobi-hit-jump.json",
+        "sha256": "43c1ccfaca696b10e0cf67e56b1f0535c76167a105b62b21ca950790371e9e66",
+        "pid": 12166
+      },
+      {
+        "file": "08-mobi-close.json",
+        "sha256": "25c33d6f18b9f40d18564e672f2dd3f8befb24cf23acecb08380990251cc4a8d",
+        "pid": 12166
+      },
+      {
+        "file": "09-lower-library.json",
+        "sha256": "caaed9db68d36608f9902c6b8e1b17b258767e5afb444eeb683104e7757a7ec9",
+        "pid": 12166
+      },
+      {
+        "file": "09a-library-guard.json",
+        "sha256": "0a63907f3f7423b584384a7fe462c005f3de7d18443161066a8e6b5ac09afdb6",
+        "pid": 12166
+      },
+      {
+        "file": "10-markdown-body.json",
+        "sha256": "d6dd38d327f7654220b5a74236a59e0baaf506fcfe2e06f13090ed9bf91541a9",
+        "pid": 12166
+      },
+      {
+        "file": "11-markdown-actions.json",
+        "sha256": "17972767ffa497feaf2c2d24e4a459ee381cf31650d499ef0ce3dbbc7424b164",
+        "pid": 12166
+      },
+      {
+        "file": "12-markdown-search.json",
+        "sha256": "535b00b21794d2ed169e3640bac67a5cae93cd983a6aab7cd3a9beb98e9da180",
+        "pid": 12166
+      },
+      {
+        "file": "13-markdown-query.json",
+        "sha256": "85667056b938c870b91e63465ef3c4162d1e3623d9c445664ded5b505e60dd10",
+        "pid": 12166
+      },
+      {
+        "file": "14-markdown-hits.json",
+        "sha256": "b31325a6eea20c814c29336867c1c0cec45a7ff959e9b2a227cb43123e8057e0",
+        "pid": 12166
+      },
+      {
+        "file": "15-markdown-jump.json",
+        "sha256": "d461d4174bae844b4eea689fec92e43be73c09bdd29b3bee6c9befc2acc439b7",
+        "pid": 12166
+      },
+      {
+        "file": "16-markdown-close.json",
+        "sha256": "424bcc84e549c6fe4e66b739c178599a0a94a8ba98252319a129f1025fd344c3",
+        "pid": 12166
+      },
+      {
+        "file": "17-html-body.json",
+        "sha256": "70fc49672ef0b541cd9e4c464ab5b1fdb61d876feb6ee302340efde8ce710488",
+        "pid": 12166
+      },
+      {
+        "file": "18-html-actions.json",
+        "sha256": "cfbe2b9783d0ee17079b3d9f2ade15d752b971d0d1ceb9979fba939f87e9599e",
+        "pid": 12166
+      },
+      {
+        "file": "19-html-search.json",
+        "sha256": "9d9cb375492f78ee6f667a6775f894092530788648449bae912baceb55033eb7",
+        "pid": 12166
+      },
+      {
+        "file": "20-html-query.json",
+        "sha256": "114f87b557b39bd34bfb9e422b1741dc5a849f22dc6ce6374fa2a9433cf7adca",
+        "pid": 12166
+      },
+      {
+        "file": "21-html-hits.json",
+        "sha256": "f57d6af250367180a8d0d48f059a8e8c821fc5d1b2ea582e5def267800fbc94c",
+        "pid": 12166
+      },
+      {
+        "file": "22-html-jump.json",
+        "sha256": "275567b221b4aa8ca74a59d836f20abd8629c19c6ddaaa22dbf49d0310bd4c2a",
+        "pid": 12166
+      },
+      {
+        "file": "23-html-close.json",
+        "sha256": "8cc7b9d78ba8661417f7ea3e04c6a16ffc7b70a3336d65ea2761098f17ba5eea",
+        "pid": 12166
+      },
+      {
+        "file": "24-kf8-body.json",
+        "sha256": "b4f46e721fa87021ca7783265ea46d102408b4e800ae4a4d97eb3f965e599834",
+        "pid": 12166
+      },
+      {
+        "file": "25-kf8-actions.json",
+        "sha256": "9bc51c3b00c1a52c0755eed8c752c49ee9448e2eaacdb896e25a63f47236e78e",
+        "pid": 12166
+      },
+      {
+        "file": "26-kf8-search.json",
+        "sha256": "62d1995bc336a78cca824d4983279a29077eb87c47f5bb70349493f785d74328",
+        "pid": 12166
+      },
+      {
+        "file": "27-kf8-query.json",
+        "sha256": "c57e8a07dd8c69d9db024e87880b2c7e76587f3133a60237411c7fea689ef4bc",
+        "pid": 12166
+      },
+      {
+        "file": "28-kf8-hits.json",
+        "sha256": "b265389946df0d6c38e705f84058fd79418a8e9ed11da84b5c845c3a44201ba5",
+        "pid": 12166
+      },
+      {
+        "file": "29-kf8-jump.json",
+        "sha256": "b96038289878eb3071ab861c20f3154bc18de4396b29eb377fcac5a3cb6faad1",
+        "pid": 12166
+      },
+      {
+        "file": "30-kf8-close.json",
+        "sha256": "bbaef39c0159cf96002502af17576641bccdf473e5135787dd99b5d610d837c7",
+        "pid": 12166
+      },
+      {
+        "file": "32-restarted-list.json",
+        "sha256": "ae958c3f1097580d729d2b49a911b287e92e418f80b36a0798ea69d0fb2ec3b1",
+        "pid": 14196
+      },
+      {
+        "file": "33-kf8-reopen-close.json",
+        "sha256": "5b406ff01442e527c9e4f3ac20c061ab78df323786f4f1a17f934f69df9b533b",
+        "pid": 14196
+      },
+      {
+        "file": "33-kf8-reopen-open.json",
+        "sha256": "6d300cb28b7103c0d14ff78da6a8ef617e88777098d7dddee1fd09f312a2742b",
+        "pid": 14196
+      },
+      {
+        "file": "34-mobi-reopen-close.json",
+        "sha256": "c5374cf47c01a5e61b1189f4baa4220488967526c22a1060eee69f40cc97d717",
+        "pid": 14196
+      },
+      {
+        "file": "34-mobi-reopen-open.json",
+        "sha256": "4b0dd081e559ddd8d91740a117d2efc40b2a9544d268e8eb3856c1910518f3bb",
+        "pid": 14196
+      },
+      {
+        "file": "35-restarted-lower.json",
+        "sha256": "e66773fb2a5ce7102a669f8f3ddeee8e84f501155cf1ba0dfe5d38cf7f9588f9",
+        "pid": 14196
+      },
+      {
+        "file": "36-markdown-reopen-close.json",
+        "sha256": "1f6526048963085b312c4adfaf9629102042b3c13885b9a99c824f8a9db2ff89",
+        "pid": 14196
+      },
+      {
+        "file": "36-markdown-reopen-open.json",
+        "sha256": "295eddf010a738e49c094752eb0318adde08895633ceb2579489905b4b628109",
+        "pid": 14196
+      },
+      {
+        "file": "37-html-reopen-close.json",
+        "sha256": "72401e83b0b4cb666a72afc502867113db558e9370f677434703347d2e9513ae",
+        "pid": 14196
+      },
+      {
+        "file": "37-html-reopen-open.json",
+        "sha256": "667eda349a3331a6da47cc30f7d4d9568f8bc468936407bb79ea8fb42affbb1c",
+        "pid": 14196
+      },
+      {
+        "file": "39a-lifecycle-recovered-library.json",
+        "sha256": "30dc6ffb456a40ecd3cb32d3418bc323aee851fa5c547a589992f46127f0267c",
+        "pid": 14865
+      },
+      {
+        "file": "39b-recovered-list.json",
+        "sha256": "4231fcff495007283fb5675643b354557de29e329e8356a75b8dd7b824428303",
+        "pid": 14865
+      },
+      {
+        "file": "40-kf8-third-process-route.json",
+        "sha256": "ddb560901d1d516353323e44ff6e66c002b66b5fa688e0f9e6a6e79c1c7f0034",
+        "pid": 14865
+      },
+      {
+        "file": "41-kf8-third-process-body-ready.json",
+        "sha256": "edb8faa7f4225e561dc7a53c32e2b2da2ad896ffc6fad2892f6c74140d7f9bbe",
+        "pid": 14865
+      },
+      {
+        "file": "42-final-library.json",
+        "sha256": "24f25e2ef0c484e7020313d5c21deb436af4926c820fc8ff9f92821a4a8ffd58",
+        "pid": 14865
+      }
+    ],
+    "driver": "tool/run_android_reader_native.py"
+  }
+}

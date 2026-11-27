@@ -1,0 +1,808 @@
+{
+  "date": "2026-11-27",
+  "scope": "macOS Finder 实际鼠标拖放与系统打开身份恢复",
+  "result": "受控拖放、真实路径修复与最终基线通过",
+  "method": "专用 Finder 窗口读取文件名和图标几何；CGWindowList 校验拖动两端最上层窗口 PID，目标必须为浮动的隔离接收窗口；CGEvent 发真实鼠标拖动。正式 desktop_drop、导入、SQLite 和托管存储均未注入回调。",
+  "host": {
+    "path": "/private/tmp/fbooks-system-open-macos-host-20261127",
+    "bundleIdentifier": "com.github.vonhezhou.fbooks.systemOpenAcceptance",
+    "window": "800×600，专用验收窗口浮动置顶，仅用于避免其他 Finder 窗口遮挡",
+    "buildLog": "/private/tmp/fbooks-system-open-macos-build-20261127-03.log",
+    "isolation": "新包、独立容器和正式数据库初始化；正式平台宿主不变。临时 MainFlutterWindow 仅增加身份查询。",
+    "artifacts": {
+      "Contents/MacOS/FbooksSystemOpenAcceptance": "936e6d0174e19ad3a97e36088569be7afa40659ecc5952fd32514fc8ba0819f3",
+      "Contents/MacOS/FbooksSystemOpenAcceptance.debug.dylib": "e52fb8e1c8e6ad07c07b313f679e3ed31a18aa7cb2be27763a71fe71b592243d",
+      "Contents/Frameworks/App.framework/Versions/A/Resources/flutter_assets/kernel_blob.bin": "8305b6d8337079ebbb84b9d03d75818dc28a58d5e5ec5696695e6c7f7aa6965d"
+    },
+    "formalAppDelegateUnmodified": true
+  },
+  "accepted": [
+    "两个自有 TXT 分别从 Finder 实际拖入，原件仍在且托管副本逐字节一致",
+    "重复拖放等待正式已存在反馈，不新增 ID",
+    "不支持的 CBR 扩展名样本被拒绝，书库两本不变；随后有效 TXT 可继续响应",
+    "修复后新样本经 /private/tmp 拖入，再从 /tmp 别名真实系统冷启动打开，保持同一书籍 ID、实际正文和四本总量；旧失败记录未改动"
+  ],
+  "productFix": {
+    "file": "lib/data/import/desktop_publication_drop_importer.dart",
+    "cause": "修复前拖放记为 file:///private/tmp/...，系统打开实收 file:///tmp/...。按 URI 去重时把同一文件新增为第三本。",
+    "change": "持有访问权后解析普通文件符号链接，用真实路径作为导入来源；保留所选文件名识别格式，显式 sourceLocation 不改变。目录／文档资源选择继续由既有选择器处理。",
+    "tests": "四项新真实符号链接／SQLite 回归先红，修复后与直接模块共 21 项通过；覆盖两个入口方向、不同目标扩展名及失效后恢复。存储目录边界替身实际写入字节。",
+    "limits": "不迁移或合并历史重复书籍，也不回填所有历史别名记录；既有书籍和阅读状态保持。",
+    "sourceSha256": "a4906cda342d71cc3197c85643160167bffb11a8961a0491039479896341e657"
+  },
+  "retainedFailures": [
+    {
+      "classification": "量具目标遮挡",
+      "detail": "首轮未核实最上层窗口，三十秒无导入。自有样本实际被移入先前 B2 的专用验收 Finder 目录；按完整字节确认后移回，未改动用户文件。后续专用目标浮动并在发事件前核对两端顶层窗口 PID。"
+    },
+    {
+      "classification": "量具源路径检查失败",
+      "detail": "紧接首轮的驱动因样本已移走而无法解析 alias，未发第二次鼠标事件。"
+    },
+    {
+      "classification": "量具 Swift 编译错误",
+      "detail": "CFDictionary 条件转换被编译器拒绝，改为 Swift 字典后桥接；错误组没有发送鼠标事件。"
+    },
+    {
+      "classification": "已有产品缺陷",
+      "detail": "冷启动系统打开出现别名 URI，新增重复书并使两本总量断言失败，三十秒截止保留。正文可读不等于原书 ID 保持。通过正式最小修复和新独立样本补验；失败组第三本保留。"
+    },
+    {
+      "classification": "既有断言与新契约不符",
+      "detail": "混合结果测试要求原始 /var URI，修复后为 /private/var。按实际 resolveSymbolicLinks 校正路径预期，保留清理失败、聚合与其他约束。未跳过或增大超时。"
+    }
+  ],
+  "limits": [
+    "仅 macOS 专用 800×600 窗口；没有改变产品布局或默认阅读行为",
+    "本轮是两个文件分别拖放，未作为同时多文件拖放／目录拖放的原生证据",
+    "未使用截图判断字形或视觉风格；真实窗口归属、OS 鼠标事件和文件／数据库结果用于判断接口契约",
+    "Windows/Linux 仍无运行环境"
+  ],
+  "nativeRuns": {
+    "single-window-guarded-v2": {
+      "rawPath": "/private/tmp/fbooks-finder-drop-native-20261127/single-window-guarded-v2/report.json",
+      "sha256": "0cd171645469fe76dcf6a0db82995f17640e45330d3838b8dfaf632032cfc61d",
+      "nativeEvent": "Native Finder drag: (296.0, 295.0) -> (1200.0, 480.0); sourcePID=717, targetPID=17345, layer=3\n",
+      "state": {
+        "pid": 17345,
+        "publications": [
+          {
+            "id": "8f52c7eb-80a6-4f19-9bae-b519ad77877a",
+            "title": "drag source, one",
+            "format": "text",
+            "assets": [
+              "file:///private/tmp/fbooks-finder-drop-input-20261127/drag%20source,%20one.txt",
+              "file:///Users/von/Library/Containers/com.github.vonhezhou.fbooks.systemOpenAcceptance/Data/Library/Application%20Support/com.github.vonhezhou.fbooks.systemOpenAcceptance/fbooks/library/0b9c9b59-2320-4f2b-831b-64108693f9fe.txt"
+            ]
+          }
+        ],
+        "readers": [],
+        "dropTargets": [
+          {
+            "x": 0.0,
+            "y": 0.0,
+            "width": 800.0,
+            "height": 600.0
+          }
+        ],
+        "visibleTexts": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "搜索书籍",
+          "",
+          "",
+          "",
+          "全部",
+          "漫画",
+          "电子书",
+          "有声书",
+          "drag source, one",
+          "TXT",
+          "",
+          "书库",
+          "已添加 1 项，0 项已在书库中，0 项不受支持。",
+          ""
+        ],
+        "systemEvents": [],
+        "frameworkErrors": []
+      }
+    },
+    "second-window-guarded": {
+      "rawPath": "/private/tmp/fbooks-finder-drop-native-20261127/second-window-guarded/report.json",
+      "sha256": "13cfec1176619e6a72b7161eef75ca4ac079f78c3c37dab120f08f6a3f2c5600",
+      "nativeEvent": "Native Finder drag: (296.0, 275.0) -> (1200.0, 480.0); sourcePID=717, targetPID=17345, layer=3\n",
+      "state": {
+        "pid": 17345,
+        "publications": [
+          {
+            "id": "8f52c7eb-80a6-4f19-9bae-b519ad77877a",
+            "title": "drag source, one",
+            "format": "text",
+            "assets": [
+              "file:///private/tmp/fbooks-finder-drop-input-20261127/drag%20source,%20one.txt",
+              "file:///Users/von/Library/Containers/com.github.vonhezhou.fbooks.systemOpenAcceptance/Data/Library/Application%20Support/com.github.vonhezhou.fbooks.systemOpenAcceptance/fbooks/library/0b9c9b59-2320-4f2b-831b-64108693f9fe.txt"
+            ]
+          },
+          {
+            "id": "a6c5dce3-97f7-49af-9f55-7cd33e3dd984",
+            "title": "drag source two",
+            "format": "text",
+            "assets": [
+              "file:///private/tmp/fbooks-finder-drop-input-20261127/drag%20source%20two.txt",
+              "file:///Users/von/Library/Containers/com.github.vonhezhou.fbooks.systemOpenAcceptance/Data/Library/Application%20Support/com.github.vonhezhou.fbooks.systemOpenAcceptance/fbooks/library/58dc56e3-9f82-4a04-a740-d978281fd06b.txt"
+            ]
+          }
+        ],
+        "readers": [],
+        "dropTargets": [
+          {
+            "x": 0.0,
+            "y": 0.0,
+            "width": 800.0,
+            "height": 600.0
+          }
+        ],
+        "visibleTexts": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "搜索书籍",
+          "",
+          "",
+          "",
+          "全部",
+          "漫画",
+          "电子书",
+          "有声书",
+          "drag source two",
+          "TXT",
+          "",
+          "drag source, one",
+          "书库",
+          "已添加 1 项，0 项已在书库中，0 项不受支持。",
+          ""
+        ],
+        "systemEvents": [],
+        "frameworkErrors": []
+      }
+    },
+    "duplicate-window-guarded": {
+      "rawPath": "/private/tmp/fbooks-finder-drop-native-20261127/duplicate-window-guarded/report.json",
+      "sha256": "2eb7a9499e7748c7fd570434c6b51da64ee6ddad614026f16275f6e0660e5393",
+      "nativeEvent": "Native Finder drag: (296.0, 295.0) -> (1200.0, 480.0); sourcePID=717, targetPID=17345, layer=3\n",
+      "state": {
+        "pid": 17345,
+        "publications": [
+          {
+            "id": "8f52c7eb-80a6-4f19-9bae-b519ad77877a",
+            "title": "drag source, one",
+            "format": "text",
+            "assets": [
+              "file:///private/tmp/fbooks-finder-drop-input-20261127/drag%20source,%20one.txt",
+              "file:///Users/von/Library/Containers/com.github.vonhezhou.fbooks.systemOpenAcceptance/Data/Library/Application%20Support/com.github.vonhezhou.fbooks.systemOpenAcceptance/fbooks/library/0b9c9b59-2320-4f2b-831b-64108693f9fe.txt"
+            ]
+          },
+          {
+            "id": "a6c5dce3-97f7-49af-9f55-7cd33e3dd984",
+            "title": "drag source two",
+            "format": "text",
+            "assets": [
+              "file:///private/tmp/fbooks-finder-drop-input-20261127/drag%20source%20two.txt",
+              "file:///Users/von/Library/Containers/com.github.vonhezhou.fbooks.systemOpenAcceptance/Data/Library/Application%20Support/com.github.vonhezhou.fbooks.systemOpenAcceptance/fbooks/library/58dc56e3-9f82-4a04-a740-d978281fd06b.txt"
+            ]
+          }
+        ],
+        "readers": [],
+        "dropTargets": [
+          {
+            "x": 0.0,
+            "y": 0.0,
+            "width": 800.0,
+            "height": 600.0
+          }
+        ],
+        "visibleTexts": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "搜索书籍",
+          "",
+          "",
+          "",
+          "全部",
+          "漫画",
+          "电子书",
+          "有声书",
+          "drag source two",
+          "TXT",
+          "",
+          "drag source, one",
+          "书库",
+          "已添加 0 项，1 项已在书库中，0 项不受支持。",
+          ""
+        ],
+        "systemEvents": [],
+        "frameworkErrors": []
+      }
+    },
+    "unsupported-window-guarded": {
+      "rawPath": "/private/tmp/fbooks-finder-drop-native-20261127/unsupported-window-guarded/report.json",
+      "sha256": "17fb021fc15f59428b3fa63920292aabacfc3f40f34116d9f1309aaa60a1ca35",
+      "nativeEvent": "Native Finder drag: (296.0, 315.0) -> (1200.0, 480.0); sourcePID=717, targetPID=17345, layer=3\n",
+      "state": {
+        "pid": 17345,
+        "publications": [
+          {
+            "id": "8f52c7eb-80a6-4f19-9bae-b519ad77877a",
+            "title": "drag source, one",
+            "format": "text",
+            "assets": [
+              "file:///private/tmp/fbooks-finder-drop-input-20261127/drag%20source,%20one.txt",
+              "file:///Users/von/Library/Containers/com.github.vonhezhou.fbooks.systemOpenAcceptance/Data/Library/Application%20Support/com.github.vonhezhou.fbooks.systemOpenAcceptance/fbooks/library/0b9c9b59-2320-4f2b-831b-64108693f9fe.txt"
+            ]
+          },
+          {
+            "id": "a6c5dce3-97f7-49af-9f55-7cd33e3dd984",
+            "title": "drag source two",
+            "format": "text",
+            "assets": [
+              "file:///private/tmp/fbooks-finder-drop-input-20261127/drag%20source%20two.txt",
+              "file:///Users/von/Library/Containers/com.github.vonhezhou.fbooks.systemOpenAcceptance/Data/Library/Application%20Support/com.github.vonhezhou.fbooks.systemOpenAcceptance/fbooks/library/58dc56e3-9f82-4a04-a740-d978281fd06b.txt"
+            ]
+          }
+        ],
+        "readers": [],
+        "dropTargets": [
+          {
+            "x": 0.0,
+            "y": 0.0,
+            "width": 800.0,
+            "height": 600.0
+          }
+        ],
+        "visibleTexts": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "搜索书籍",
+          "",
+          "",
+          "",
+          "全部",
+          "漫画",
+          "电子书",
+          "有声书",
+          "drag source two",
+          "TXT",
+          "",
+          "drag source, one",
+          "书库",
+          "已添加 0 项，0 项已在书库中，1 项不受支持。",
+          ""
+        ],
+        "systemEvents": [],
+        "frameworkErrors": []
+      }
+    },
+    "recovery-window-guarded": {
+      "rawPath": "/private/tmp/fbooks-finder-drop-native-20261127/recovery-window-guarded/report.json",
+      "sha256": "082dc19af7fad7a32b6cc6995c2f8550b39533fb524709deb5afc964fb694170",
+      "nativeEvent": "Native Finder drag: (296.0, 275.0) -> (1200.0, 480.0); sourcePID=717, targetPID=17345, layer=3\n",
+      "state": {
+        "pid": 17345,
+        "publications": [
+          {
+            "id": "8f52c7eb-80a6-4f19-9bae-b519ad77877a",
+            "title": "drag source, one",
+            "format": "text",
+            "assets": [
+              "file:///private/tmp/fbooks-finder-drop-input-20261127/drag%20source,%20one.txt",
+              "file:///Users/von/Library/Containers/com.github.vonhezhou.fbooks.systemOpenAcceptance/Data/Library/Application%20Support/com.github.vonhezhou.fbooks.systemOpenAcceptance/fbooks/library/0b9c9b59-2320-4f2b-831b-64108693f9fe.txt"
+            ]
+          },
+          {
+            "id": "a6c5dce3-97f7-49af-9f55-7cd33e3dd984",
+            "title": "drag source two",
+            "format": "text",
+            "assets": [
+              "file:///private/tmp/fbooks-finder-drop-input-20261127/drag%20source%20two.txt",
+              "file:///Users/von/Library/Containers/com.github.vonhezhou.fbooks.systemOpenAcceptance/Data/Library/Application%20Support/com.github.vonhezhou.fbooks.systemOpenAcceptance/fbooks/library/58dc56e3-9f82-4a04-a740-d978281fd06b.txt"
+            ]
+          }
+        ],
+        "readers": [],
+        "dropTargets": [
+          {
+            "x": 0.0,
+            "y": 0.0,
+            "width": 800.0,
+            "height": 600.0
+          }
+        ],
+        "visibleTexts": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "搜索书籍",
+          "",
+          "",
+          "",
+          "全部",
+          "漫画",
+          "电子书",
+          "有声书",
+          "drag source two",
+          "TXT",
+          "",
+          "drag source, one",
+          "书库",
+          "已添加 0 项，1 项已在书库中，0 项不受支持。",
+          ""
+        ],
+        "systemEvents": [],
+        "frameworkErrors": []
+      }
+    },
+    "fixed-canonical-drop": {
+      "rawPath": "/private/tmp/fbooks-finder-drop-native-20261127/fixed-canonical-drop/report.json",
+      "sha256": "3cb5b81e6f3fd5806cdf0a2a2776f0e634c70ccc3742101a28345c3673826a49",
+      "nativeEvent": "Native Finder drag: (296.0, 275.0) -> (1200.0, 480.0); sourcePID=717, targetPID=19036, layer=3\n",
+      "state": {
+        "pid": 19036,
+        "publications": [
+          {
+            "id": "8f52c7eb-80a6-4f19-9bae-b519ad77877a",
+            "title": "drag source, one",
+            "format": "text",
+            "assets": [
+              "file:///private/tmp/fbooks-finder-drop-input-20261127/drag%20source,%20one.txt",
+              "file:///Users/von/Library/Containers/com.github.vonhezhou.fbooks.systemOpenAcceptance/Data/Library/Application%20Support/com.github.vonhezhou.fbooks.systemOpenAcceptance/fbooks/library/0b9c9b59-2320-4f2b-831b-64108693f9fe.txt"
+            ]
+          },
+          {
+            "id": "a6c5dce3-97f7-49af-9f55-7cd33e3dd984",
+            "title": "drag source two",
+            "format": "text",
+            "assets": [
+              "file:///private/tmp/fbooks-finder-drop-input-20261127/drag%20source%20two.txt",
+              "file:///Users/von/Library/Containers/com.github.vonhezhou.fbooks.systemOpenAcceptance/Data/Library/Application%20Support/com.github.vonhezhou.fbooks.systemOpenAcceptance/fbooks/library/58dc56e3-9f82-4a04-a740-d978281fd06b.txt"
+            ]
+          },
+          {
+            "id": "dd25685a-3ded-4ad9-be91-d3cb1958a69e",
+            "title": "drag source, one",
+            "format": "text",
+            "assets": [
+              "file:///tmp/fbooks-finder-drop-input-20261127/drag%20source,%20one.txt",
+              "file:///Users/von/Library/Containers/com.github.vonhezhou.fbooks.systemOpenAcceptance/Data/Library/Application%20Support/com.github.vonhezhou.fbooks.systemOpenAcceptance/fbooks/library/14858fdb-67af-46ad-90f6-be253d069e37.txt"
+            ]
+          },
+          {
+            "id": "986ebcab-508d-4b37-990d-d3d7d3191e22",
+            "title": "canonical source",
+            "format": "text",
+            "assets": [
+              "file:///private/tmp/fbooks-finder-drop-input-20261127/canonical%20source.txt",
+              "file:///Users/von/Library/Containers/com.github.vonhezhou.fbooks.systemOpenAcceptance/Data/Library/Application%20Support/com.github.vonhezhou.fbooks.systemOpenAcceptance/fbooks/library/04b8d132-089d-4cb2-8bc7-49385af9e6ea.txt"
+            ]
+          }
+        ],
+        "readers": [],
+        "dropTargets": [
+          {
+            "x": 0.0,
+            "y": 0.0,
+            "width": 800.0,
+            "height": 600.0
+          }
+        ],
+        "visibleTexts": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "搜索书籍",
+          "",
+          "",
+          "",
+          "全部",
+          "漫画",
+          "电子书",
+          "有声书",
+          "canonical source",
+          "TXT",
+          "",
+          "drag source two",
+          "drag source, one",
+          "100%",
+          "书库",
+          "已添加 1 项，0 项已在书库中，0 项不受支持。",
+          ""
+        ],
+        "systemEvents": [],
+        "frameworkErrors": []
+      }
+    }
+  },
+  "fixedColdOpen": {
+    "before": {
+      "pid": 19036,
+      "publications": [
+        {
+          "id": "8f52c7eb-80a6-4f19-9bae-b519ad77877a",
+          "title": "drag source, one",
+          "format": "text",
+          "assets": [
+            "file:///private/tmp/fbooks-finder-drop-input-20261127/drag%20source,%20one.txt",
+            "file:///Users/von/Library/Containers/com.github.vonhezhou.fbooks.systemOpenAcceptance/Data/Library/Application%20Support/com.github.vonhezhou.fbooks.systemOpenAcceptance/fbooks/library/0b9c9b59-2320-4f2b-831b-64108693f9fe.txt"
+          ]
+        },
+        {
+          "id": "a6c5dce3-97f7-49af-9f55-7cd33e3dd984",
+          "title": "drag source two",
+          "format": "text",
+          "assets": [
+            "file:///private/tmp/fbooks-finder-drop-input-20261127/drag%20source%20two.txt",
+            "file:///Users/von/Library/Containers/com.github.vonhezhou.fbooks.systemOpenAcceptance/Data/Library/Application%20Support/com.github.vonhezhou.fbooks.systemOpenAcceptance/fbooks/library/58dc56e3-9f82-4a04-a740-d978281fd06b.txt"
+          ]
+        },
+        {
+          "id": "dd25685a-3ded-4ad9-be91-d3cb1958a69e",
+          "title": "drag source, one",
+          "format": "text",
+          "assets": [
+            "file:///tmp/fbooks-finder-drop-input-20261127/drag%20source,%20one.txt",
+            "file:///Users/von/Library/Containers/com.github.vonhezhou.fbooks.systemOpenAcceptance/Data/Library/Application%20Support/com.github.vonhezhou.fbooks.systemOpenAcceptance/fbooks/library/14858fdb-67af-46ad-90f6-be253d069e37.txt"
+          ]
+        },
+        {
+          "id": "986ebcab-508d-4b37-990d-d3d7d3191e22",
+          "title": "canonical source",
+          "format": "text",
+          "assets": [
+            "file:///private/tmp/fbooks-finder-drop-input-20261127/canonical%20source.txt",
+            "file:///Users/von/Library/Containers/com.github.vonhezhou.fbooks.systemOpenAcceptance/Data/Library/Application%20Support/com.github.vonhezhou.fbooks.systemOpenAcceptance/fbooks/library/04b8d132-089d-4cb2-8bc7-49385af9e6ea.txt"
+          ]
+        }
+      ],
+      "readers": [],
+      "dropTargets": [
+        {
+          "x": 0.0,
+          "y": 0.0,
+          "width": 800.0,
+          "height": 600.0
+        }
+      ],
+      "visibleTexts": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "搜索书籍",
+        "",
+        "",
+        "",
+        "全部",
+        "漫画",
+        "电子书",
+        "有声书",
+        "canonical source",
+        "TXT",
+        "",
+        "drag source two",
+        "drag source, one",
+        "100%",
+        "书库",
+        ""
+      ],
+      "systemEvents": [],
+      "frameworkErrors": []
+    },
+    "after": {
+      "pid": 19126,
+      "publications": [
+        {
+          "id": "8f52c7eb-80a6-4f19-9bae-b519ad77877a",
+          "title": "drag source, one",
+          "format": "text",
+          "assets": [
+            "file:///private/tmp/fbooks-finder-drop-input-20261127/drag%20source,%20one.txt",
+            "file:///Users/von/Library/Containers/com.github.vonhezhou.fbooks.systemOpenAcceptance/Data/Library/Application%20Support/com.github.vonhezhou.fbooks.systemOpenAcceptance/fbooks/library/0b9c9b59-2320-4f2b-831b-64108693f9fe.txt"
+          ]
+        },
+        {
+          "id": "a6c5dce3-97f7-49af-9f55-7cd33e3dd984",
+          "title": "drag source two",
+          "format": "text",
+          "assets": [
+            "file:///private/tmp/fbooks-finder-drop-input-20261127/drag%20source%20two.txt",
+            "file:///Users/von/Library/Containers/com.github.vonhezhou.fbooks.systemOpenAcceptance/Data/Library/Application%20Support/com.github.vonhezhou.fbooks.systemOpenAcceptance/fbooks/library/58dc56e3-9f82-4a04-a740-d978281fd06b.txt"
+          ]
+        },
+        {
+          "id": "dd25685a-3ded-4ad9-be91-d3cb1958a69e",
+          "title": "drag source, one",
+          "format": "text",
+          "assets": [
+            "file:///tmp/fbooks-finder-drop-input-20261127/drag%20source,%20one.txt",
+            "file:///Users/von/Library/Containers/com.github.vonhezhou.fbooks.systemOpenAcceptance/Data/Library/Application%20Support/com.github.vonhezhou.fbooks.systemOpenAcceptance/fbooks/library/14858fdb-67af-46ad-90f6-be253d069e37.txt"
+          ]
+        },
+        {
+          "id": "986ebcab-508d-4b37-990d-d3d7d3191e22",
+          "title": "canonical source",
+          "format": "text",
+          "assets": [
+            "file:///private/tmp/fbooks-finder-drop-input-20261127/canonical%20source.txt",
+            "file:///Users/von/Library/Containers/com.github.vonhezhou.fbooks.systemOpenAcceptance/Data/Library/Application%20Support/com.github.vonhezhou.fbooks.systemOpenAcceptance/fbooks/library/04b8d132-089d-4cb2-8bc7-49385af9e6ea.txt"
+          ]
+        }
+      ],
+      "readers": [
+        {
+          "id": "986ebcab-508d-4b37-990d-d3d7d3191e22",
+          "format": "text"
+        },
+        {
+          "flow": "986ebcab-508d-4b37-990d-d3d7d3191e22"
+        }
+      ],
+      "dropTargets": [
+        {
+          "x": -252.44228871663407,
+          "y": 0.0,
+          "width": 800.0,
+          "height": 600.0
+        }
+      ],
+      "visibleTexts": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "搜索书籍",
+        "",
+        "",
+        "",
+        "全部",
+        "漫画",
+        "电子书",
+        "有声书",
+        "canonical source",
+        "TXT",
+        "",
+        "drag source two",
+        "drag source, one",
+        "100%",
+        "书库",
+        "",
+        "Finder canonical path recovery 20261127.\n",
+        "已到全书最后一页",
+        "",
+        "上一页",
+        "/ 1",
+        "下一页",
+        "",
+        "",
+        "",
+        "󰓶",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "第 1 / 1 章",
+        "",
+        ""
+      ],
+      "systemEvents": [
+        {
+          "kind": "request",
+          "id": "E66E46E6-D9F8-41F0-A33C-F5E452E4C133",
+          "urls": [
+            "file:///tmp/fbooks-finder-drop-input-20261127/canonical%20source.txt"
+          ],
+          "persistent": false
+        },
+        {
+          "kind": "finish",
+          "id": "E66E46E6-D9F8-41F0-A33C-F5E452E4C133",
+          "succeeded": true
+        }
+      ],
+      "frameworkErrors": []
+    }
+  },
+  "failedColdOpen": {
+    "pid": 17685,
+    "publications": [
+      {
+        "id": "8f52c7eb-80a6-4f19-9bae-b519ad77877a",
+        "title": "drag source, one",
+        "format": "text",
+        "assets": [
+          "file:///private/tmp/fbooks-finder-drop-input-20261127/drag%20source,%20one.txt",
+          "file:///Users/von/Library/Containers/com.github.vonhezhou.fbooks.systemOpenAcceptance/Data/Library/Application%20Support/com.github.vonhezhou.fbooks.systemOpenAcceptance/fbooks/library/0b9c9b59-2320-4f2b-831b-64108693f9fe.txt"
+        ]
+      },
+      {
+        "id": "a6c5dce3-97f7-49af-9f55-7cd33e3dd984",
+        "title": "drag source two",
+        "format": "text",
+        "assets": [
+          "file:///private/tmp/fbooks-finder-drop-input-20261127/drag%20source%20two.txt",
+          "file:///Users/von/Library/Containers/com.github.vonhezhou.fbooks.systemOpenAcceptance/Data/Library/Application%20Support/com.github.vonhezhou.fbooks.systemOpenAcceptance/fbooks/library/58dc56e3-9f82-4a04-a740-d978281fd06b.txt"
+        ]
+      },
+      {
+        "id": "dd25685a-3ded-4ad9-be91-d3cb1958a69e",
+        "title": "drag source, one",
+        "format": "text",
+        "assets": [
+          "file:///tmp/fbooks-finder-drop-input-20261127/drag%20source,%20one.txt",
+          "file:///Users/von/Library/Containers/com.github.vonhezhou.fbooks.systemOpenAcceptance/Data/Library/Application%20Support/com.github.vonhezhou.fbooks.systemOpenAcceptance/fbooks/library/14858fdb-67af-46ad-90f6-be253d069e37.txt"
+        ]
+      }
+    ],
+    "readers": [
+      {
+        "id": "dd25685a-3ded-4ad9-be91-d3cb1958a69e",
+        "format": "text"
+      },
+      {
+        "flow": "dd25685a-3ded-4ad9-be91-d3cb1958a69e"
+      }
+    ],
+    "dropTargets": [
+      {
+        "x": -266.66666666666663,
+        "y": 0.0,
+        "width": 800.0,
+        "height": 600.0
+      }
+    ],
+    "visibleTexts": [
+      "",
+      "",
+      "",
+      "",
+      "",
+      "搜索书籍",
+      "",
+      "",
+      "",
+      "全部",
+      "漫画",
+      "电子书",
+      "有声书",
+      "drag source two",
+      "TXT",
+      "",
+      "drag source, one",
+      "书库",
+      "",
+      "Finder native drag one 20261127.\n",
+      "已到全书最后一页",
+      "",
+      "上一页",
+      "/ 1",
+      "下一页",
+      "",
+      "",
+      "",
+      "󰓶",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "第 1 / 1 章",
+      "",
+      ""
+    ],
+    "systemEvents": [
+      {
+        "kind": "request",
+        "id": "03E9C13D-B5B6-4C0F-AB18-B5AA69520197",
+        "urls": [
+          "file:///tmp/fbooks-finder-drop-input-20261127/drag%20source,%20one.txt"
+        ],
+        "persistent": false
+      },
+      {
+        "kind": "finish",
+        "id": "03E9C13D-B5B6-4C0F-AB18-B5AA69520197",
+        "succeeded": true
+      }
+    ],
+    "frameworkErrors": []
+  },
+  "firstObscuredDrop": {
+    "pid": 16465,
+    "publications": [],
+    "readers": [],
+    "dropTargets": [
+      {
+        "x": 0.0,
+        "y": 0.0,
+        "width": 800.0,
+        "height": 600.0
+      }
+    ],
+    "visibleTexts": [
+      "",
+      "",
+      "",
+      "",
+      "",
+      "搜索书籍",
+      "",
+      "",
+      "",
+      "全部",
+      "漫画",
+      "电子书",
+      "有声书",
+      "",
+      "你的书库将在这里显示。",
+      "先导入本地出版物或连接 OPDS 来源。",
+      "书库",
+      ""
+    ],
+    "systemEvents": [],
+    "frameworkErrors": []
+  },
+  "swiftCompileFailure": {
+    "error": "Command '['/usr/bin/swift', '/Users/von/Codes/private/fbooks/tool/finder_drop_native.swift', '296.0', '295.0', '1200', '480', '717', '17345']' returned non-zero exit status 1."
+  },
+  "sourceFiles": {
+    "/private/tmp/fbooks-finder-drop-input-20261127/.DS_Store": {
+      "bytes": 6148,
+      "sha256": "d65165279105ca6773180500688df4bdc69a2c7b771752f0a46ef120b7fd8ec3"
+    },
+    "/private/tmp/fbooks-finder-drop-input-20261127/canonical source.txt": {
+      "bytes": 41,
+      "sha256": "755bbbded8acdc88804a016ffd4c0f5c8651a2b5762c8ab815b2d221f4283ed8"
+    },
+    "/private/tmp/fbooks-finder-drop-input-20261127/drag source two.txt": {
+      "bytes": 33,
+      "sha256": "85dd52f4799db394dad35352bbd1f81b6dbb279da6bf055320e118037a9c862b"
+    },
+    "/private/tmp/fbooks-finder-drop-input-20261127/drag source, one.txt": {
+      "bytes": 33,
+      "sha256": "1ce2cd245519086fb371930d566360cac7948b0c5db4a9488929e7a800369cf7"
+    },
+    "/private/tmp/fbooks-finder-drop-input-20261127/unsupported.cbr": {
+      "bytes": 42,
+      "sha256": "22611691758e9746875e7916b29f9264791d6453b9937487324fb6ea101e246a"
+    }
+  },
+  "validation": {
+    "directTests": 21,
+    "newPathIdentityTests": 4,
+    "fullTests": 5331,
+    "analyze": "passed",
+    "logs": [
+      "/private/tmp/fbooks-path-identity-red-20261127.log",
+      "/private/tmp/fbooks-path-identity-direct-20261127.log",
+      "/private/tmp/fbooks-path-identity-direct-20261127-02.log",
+      "/private/tmp/fbooks-path-identity-global-analyze-20261127.log",
+      "/private/tmp/fbooks-path-identity-full-tests-20261127.log"
+    ]
+  }
+}

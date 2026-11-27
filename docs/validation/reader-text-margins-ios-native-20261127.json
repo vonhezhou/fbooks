@@ -1,0 +1,105 @@
+{
+  "date": "2026-11-27",
+  "scope": "独立iOS文字上下与水平边距原生输入、新进程恢复和清理",
+  "result": "受控通过",
+  "buildEvidence": "reader-text-slider-commit-ios-native-20261127.json",
+  "verificationPlan": "无新增产品代码，沿用3项滑块回归、模块82项、分析和全量5339项；正式本书设置内点按三项边距，只读比较屏幕、最终文件和新PID恢复；不重复外部HTTP业务分支。",
+  "accepted": [
+    "上边距16至32px、下边距8至24px、水平边距24至40px在实际屏幕与最终持久化一致。",
+    "PID62329至62877恢复后配置完全相同，完整text-range locator保持第二章start/end377，936字正文与冻结摘要一致，无框架错误。",
+    "正式开关关闭本书覆盖，最终文字偏好键全部移除，全局仍为空，批注数0，377 locator保持；未直接写偏好文件。"
+  ],
+  "limits": "仅独立iOS模拟器此书取样；不是各档位穷举、其他平台或手机真机验收。此组无新增失败；前两组的量具失败与旧代码先红仍独立保留。",
+  "rawEvidenceDirectory": "/private/tmp/fbooks-independent-ios-native-20261127",
+  "keyEvidence": [
+    "135-margins-book-scope.json",
+    "136-margins-stable.webp",
+    "137-margins-before.json",
+    "138-margins-actions.json",
+    "138-margins-result.webp",
+    "139-margins-before-restart.json",
+    "144-margins-contract.json",
+    "144-margins-restored.webp",
+    "148-margins-cleanup-contract.json",
+    "149-margins-cleanup-body.json"
+  ],
+  "screenshots": [
+    {
+      "file": "138-margins-result.webp",
+      "originalSize": [
+        1206,
+        2622
+      ],
+      "originalBytes": 183094,
+      "optimizedSize": [
+        736,
+        1600
+      ],
+      "optimizedBytes": 25446
+    },
+    {
+      "file": "144-margins-restored.webp",
+      "originalSize": [
+        1206,
+        2622
+      ],
+      "originalBytes": 399334,
+      "optimizedSize": [
+        736,
+        1600
+      ],
+      "optimizedBytes": 106208
+    }
+  ],
+  "knowledgeReview": "无需新增技能或架构文档；现有设置与作用域实现未变，清单与roadmap同步本组受控范围。",
+  "nativeContract": {
+    "oldPid": 62329,
+    "newPid": 62877,
+    "bookPreferences": {
+      "version": 1,
+      "mode": "paged",
+      "doublePage": false,
+      "direction": "automatic",
+      "fontSize": 18.0,
+      "fontId": "",
+      "fallbackFontId": "",
+      "lineHeight": 1.7,
+      "horizontalPadding": 40.0,
+      "topPadding": 32.0,
+      "bottomPadding": 24.0,
+      "paragraphSpacing": 0.0,
+      "firstLineIndent": 0,
+      "letterSpacing": 0.0,
+      "alignment": "inherit",
+      "appearance": "light"
+    },
+    "globalTextPreferences": {},
+    "progress": [
+      [
+        "1763e306-82e4-5bf6-8eeb-e7c838bc074f",
+        "text-range",
+        "{\"index\":1,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":\"https://www.feifanks.com/book/80368/2.html\",\"version\":1,\"key\":\"https://www.feifanks.com/book/80368/2.html\",\"revision\":\"915-f617d191-196c0195\",\"start\":377,\"end\":377}",
+        0.001026448724836717,
+        1795775020
+      ]
+    ],
+    "locatorExact": true,
+    "bodyCharacters": 936,
+    "bodySha256": "be1ba03aa0fc2fb31ff1f985c618ecb964d98fff385f7a78aa51a530c578c134",
+    "frameworkErrors": []
+  },
+  "cleanupContract": {
+    "textPreferences": {},
+    "annotationCount": 0,
+    "progress": [
+      [
+        "1763e306-82e4-5bf6-8eeb-e7c838bc074f",
+        "text-range",
+        "{\"index\":1,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":\"https://www.feifanks.com/book/80368/2.html\",\"version\":1,\"key\":\"https://www.feifanks.com/book/80368/2.html\",\"revision\":\"915-f617d191-196c0195\",\"start\":377,\"end\":377}",
+        0.0010809939128850967,
+        1795775071
+      ]
+    ],
+    "scopeSwitchOff": true
+  }
+}

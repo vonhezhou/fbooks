@@ -1,0 +1,483 @@
+{
+  "date": "2026-11-27",
+  "scope": "Android FB2 原生目录、脚注、搜索、书签与选文笔记",
+  "result": "受控范围通过；未修改产品代码",
+  "host": {
+    "device": "emulator-5554",
+    "avd": "Codex_Font_Visual_API_36",
+    "api": 36,
+    "pixels": [
+      1080,
+      2400
+    ],
+    "density": 420,
+    "applicationId": "com.github.vonhezhou.fbooks.systemOpenAcceptance",
+    "pids": [
+      4312,
+      6802,
+      8225
+    ],
+    "buildEvidence": "system-open-android-native-20261127.json",
+    "apkSha256": "adb20c1266d68661332f4d61f144a923fe68a388cc28758b19614adb2465f9b6"
+  },
+  "method": "正式 FbooksApp 和正式数据库；uiautomator 新树定位，ADB 真实点击／长按／结束手柄拖动。ASCII 经原生 input text 事件进入正式编辑框并逐次读回；未注入阅读、搜索或保存回调。数据库仅在专用包停止后复制到本地只读查询。",
+  "publication": {
+    "id": "9c6b670d-563f-402f-b252-fcf7ab447b6c",
+    "format": "fb2",
+    "sourceSha256": "2d22234a44114977f67efcf997a485559b61ff28a8fb414e049f63ff0e94052b",
+    "sourceUnchanged": true,
+    "libraryCount": 10
+  },
+  "accepted": [
+    "目录 First section 进入第 2 章；Note 弹出 Footnote text. Back，关闭仍在原章；Show in text 跳第 4 章，Back 返回第 2 章",
+    "无结果查询 zzNoMatch20261127 与 Footnote 全书唯一命中；实际结果点击进入脚注第 4 章",
+    "书签草稿 DiscardedFB2 取消不新增；FB2Note20261127 保存，从第 2 章点击书签跳到第 4 章；新 PID 列表恢复",
+    "脚注正文真实长按引用 Footnote，笔记 DiscardedNote 取消后正式批注列表仍为空",
+    "结束手柄从 (280,590) 拖至 (362,590)，引用扩大为 Footnote tex；保存 FB2TouchNote20261127，正式列表确认",
+    "已有笔记编辑并保存 FB2UpdatedNote20261127；数据库仅一条准确引用／笔记，第三个 OS 进程正式列表恢复",
+    "三个 OS 进程全部十本 ID 保持，观察无 frameworkErrors；原书签记录和保存 locator 保持，原始 FB2 SHA 不变"
+  ],
+  "keyboard": {
+    "evidence": [
+      "mCurClient=ClientState{881ec1b mUid=10217 mPid=6802 mSelfReportedDisplayId=0}",
+      "mInputShown=true",
+      "mIsInputViewShown=true mStatusIcon=0"
+    ],
+    "claim": "软键盘实际显示，ASCII 用原生文本事件输入；未覆盖逐键触摸或中文输入法"
+  },
+  "persistence": {
+    "beforeFirstRestart": {
+      "stored_reading_bookmarks": [
+        {
+          "id": "78a4c521-fe1c-4ec5-82eb-1eb4bc8844bf",
+          "publication_id": "9c6b670d-563f-402f-b252-fcf7ab447b6c",
+          "name": "FB2Note20261127",
+          "locator_type": "text-range",
+          "locator_value": "{\"index\":3,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":\"fb2:id-bm90ZQ.html\",\"version\":1,\"key\":\"fb2:id-bm90ZQ.html\",\"revision\":\"24-219ca2a1-2f470e0b\",\"start\":7,\"end\":15}",
+          "created_at": 1795757789
+        }
+      ],
+      "stored_reading_progresses": [
+        {
+          "publication_id": "9c6b670d-563f-402f-b252-fcf7ab447b6c",
+          "locator_type": "text-range",
+          "locator_value": "{\"index\":3,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":\"fb2:id-bm90ZQ.html\",\"version\":1,\"key\":\"fb2:id-bm90ZQ.html\",\"revision\":\"24-219ca2a1-2f470e0b\",\"start\":7,\"end\":15}",
+          "progression": 1.0,
+          "updated_at": 1795757878
+        }
+      ]
+    },
+    "afterNoteEdit": {
+      "stored_reading_bookmarks": [
+        {
+          "id": "78a4c521-fe1c-4ec5-82eb-1eb4bc8844bf",
+          "publication_id": "9c6b670d-563f-402f-b252-fcf7ab447b6c",
+          "name": "FB2Note20261127",
+          "locator_type": "text-range",
+          "locator_value": "{\"index\":3,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":\"fb2:id-bm90ZQ.html\",\"version\":1,\"key\":\"fb2:id-bm90ZQ.html\",\"revision\":\"24-219ca2a1-2f470e0b\",\"start\":7,\"end\":15}",
+          "created_at": 1795757789
+        }
+      ],
+      "stored_reading_progresses": [
+        {
+          "publication_id": "9c6b670d-563f-402f-b252-fcf7ab447b6c",
+          "locator_type": "text-range",
+          "locator_value": "{\"index\":3,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":\"fb2:id-bm90ZQ.html\",\"version\":1,\"key\":\"fb2:id-bm90ZQ.html\",\"revision\":\"24-219ca2a1-2f470e0b\",\"start\":7,\"end\":15}",
+          "progression": 1.0,
+          "updated_at": 1795758324
+        }
+      ],
+      "stored_reading_annotations": [
+        {
+          "id": "9588e78a-27c9-4526-9e95-43da6b773cf7",
+          "publication_id": "9c6b670d-563f-402f-b252-fcf7ab447b6c",
+          "locator_type": "text-range",
+          "locator_value": "{\"index\":3,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":\"fb2:id-bm90ZQ.html\",\"version\":1,\"key\":\"fb2:id-bm90ZQ.html\",\"revision\":\"24-219ca2a1-2f470e0b\",\"start\":7,\"end\":18}",
+          "quote": "Footnote tex",
+          "color": "yellow",
+          "note": "FB2UpdatedNote20261127",
+          "created_at": 1795758176,
+          "updated_at": 1795758293
+        }
+      ]
+    }
+  },
+  "nativeAssertions": [
+    {
+      "snapshot": "09-no-match-input.json",
+      "requiredValue": "No matches found"
+    },
+    {
+      "snapshot": "11-footnote-match.json",
+      "requiredValue": "1 matches"
+    },
+    {
+      "snapshot": "16-bookmark-cancel.json",
+      "requiredValue": "No bookmarks yet"
+    },
+    {
+      "snapshot": "18-bookmark-save.json",
+      "requiredValue": "FB2Note20261127"
+    },
+    {
+      "snapshot": "28-restored-bookmark.json",
+      "requiredValue": "FB2Note20261127"
+    },
+    {
+      "snapshot": "32-add-note.json",
+      "requiredValue": "Footnote"
+    },
+    {
+      "snapshot": "36-cancelled-note-empty.json",
+      "requiredValue": "No annotations yet"
+    },
+    {
+      "snapshot": "38-expanded-quote.json",
+      "requiredValue": "Footnote tex"
+    },
+    {
+      "snapshot": "42-saved-annotation.json",
+      "requiredValue": "Footnote tex\nFB2TouchNote20261127"
+    },
+    {
+      "snapshot": "46-edit-note-save.json",
+      "requiredValue": "Footnote tex\nFB2UpdatedNote20261127"
+    },
+    {
+      "snapshot": "51-restored-note.json",
+      "requiredValue": "Footnote tex\nFB2UpdatedNote20261127"
+    }
+  ],
+  "visualEvidence": {
+    "purpose": "定位真实结束手柄",
+    "original": {
+      "path": "/private/tmp/fbooks-reader-android-native-20261127/selection-original.png",
+      "pixels": [
+        1080,
+        2400
+      ],
+      "format": "PNG",
+      "bytes": 80551
+    },
+    "uploaded": {
+      "path": "/private/tmp/fbooks-reader-android-native-20261127/selection-crop.jpg",
+      "crop": [
+        0,
+        300,
+        900,
+        650
+      ],
+      "pixels": [
+        900,
+        350
+      ],
+      "format": "JPEG",
+      "quality": 85,
+      "bytes": 40438
+    },
+    "fallback": "当前系统 Python 无 Pillow，使用已有 sips 本地裁剪后上传；原图保留。"
+  },
+  "retainedFailures": [
+    {
+      "classification": "量具定位",
+      "detail": "首次空标签匹配根节点，查询未输入；08-no-match.json 不计搜索无结果通过。按 EditText 唯一定位后，准确查询 09 通过。"
+    },
+    {
+      "classification": "量具原生快捷键",
+      "detail": "Ctrl+A 未全选，Footnote 被追加在旧文本后；准确文本断言失败，10-footnote-match.json 不计目标查询通过。改按实际文本长度删除并读回后，11 通过。"
+    },
+    {
+      "classification": "量具入口假设",
+      "detail": "第二进程阅读工具栏隐藏，Reading actions 不存在；正常手势展开后接续。第三进程回到卡片布局，列表标签不存在；读取新树切为列表后接续。不把这些驱动失败计入通过。"
+    },
+    {
+      "classification": "本地图片工具环境",
+      "detail": "系统 Python 缺 PIL，首次截图脚本在任何 UI 操作前退出；后续用 sips 成功。"
+    }
+  ],
+  "validation": {
+    "mockUnit": "无产品逻辑变动，不新增重复单测",
+    "externalContract": "无外部服务接口",
+    "native": "上述正式模拟器路径与只读 SQLite 核对",
+    "baseline": "产品源码沿用上一阶段 flutter analyze 与全量 flutter test 5336 项通过；本阶段未重复全量",
+    "tool": "新 Python 驱动内存编译和 git diff --check"
+  },
+  "limits": [
+    "仅此 FB2 小样本与 Android 手机尺寸模拟器；不替代其他文字格式、平板或真机",
+    "未验证中文输入法、逐键触摸、长文跨页拖选、全部反向手柄组合",
+    "局部图片仅核对手柄；字体导入／缺字字形及完整页面视觉另验",
+    "本阶段没有新增书签删除／重命名和批注失败重试专项"
+  ],
+  "artifacts": {
+    "directory": "/private/tmp/fbooks-reader-android-native-20261127",
+    "snapshots": [
+      {
+        "file": "01-first-section.json",
+        "sha256": "a0c0cc0dcc7ea6f69b135494522d1cd249843c83c30b5a07850e4cada824ba9a",
+        "pid": 4312
+      },
+      {
+        "file": "02-note.json",
+        "sha256": "c3887e40f47d2f8ab4723f20ae8ac0726b7d66e1bb29ab19d55b2f4f00e41797",
+        "pid": 4312
+      },
+      {
+        "file": "03-close-note.json",
+        "sha256": "6bb796808afc2214da98a2bd182bd89734857a40b251b6c2946e801a23c196c4",
+        "pid": 4312
+      },
+      {
+        "file": "04-reopen-note.json",
+        "sha256": "feccede1c32f9e9e34e2af348f3ae64206ccaff0e914e12a3b048063ec02cd19",
+        "pid": 4312
+      },
+      {
+        "file": "05-note-text.json",
+        "sha256": "1374ff0ffd8215cd36a0ccd7d15d4073958c50c295d6bb365b5259e2c02b5161",
+        "pid": 4312
+      },
+      {
+        "file": "06-note-back.json",
+        "sha256": "81adc37135edb9824140df03efcd8421c02deb0fd2693b21ad9f59f639532177",
+        "pid": 4312
+      },
+      {
+        "file": "07-search-open.json",
+        "sha256": "0d31974c8bf7673bf240376a66cf3e877d8b015157ca60c2a12077f138fce713",
+        "pid": 4312
+      },
+      {
+        "file": "08-no-match.json",
+        "sha256": "6fd4d08d84a3fa6057d5984b2267de28a918a955754ca6817745aea3116d49cd",
+        "pid": 4312
+      },
+      {
+        "file": "09-no-match-input.json",
+        "sha256": "19776cffe24d2b955c3c8ceef1b5c13f584718552a617d04e463ba16f3375ec7",
+        "pid": 4312
+      },
+      {
+        "file": "10-footnote-match.json",
+        "sha256": "ab0f6ba5ad44f0d0b8b6e047f8bd17c519c6a1d47cc9eea331bdcfa1e9797836",
+        "pid": 4312
+      },
+      {
+        "file": "11-footnote-match.json",
+        "sha256": "808ff11b01a759e81e89f73b24418d5d443b36c143722b241be952774a854d85",
+        "pid": 4312
+      },
+      {
+        "file": "12-search-jump.json",
+        "sha256": "e613ceca708fd4ff1a685a7f1d8075c3cdda2d6f35f47f16688430284856551c",
+        "pid": 4312
+      },
+      {
+        "file": "13-actions.json",
+        "sha256": "bcf0786274c7e97e3e3ad5f1495079a4b97e1961b467131efdaefe32db0bee12",
+        "pid": 4312
+      },
+      {
+        "file": "14-bookmarks.json",
+        "sha256": "e52c7d140251adffed3d57038f7668048c1aecab6e05d7961f70f24ab17f6f2b",
+        "pid": 4312
+      },
+      {
+        "file": "15-bookmark-add.json",
+        "sha256": "d1a30f5c17bc4c53574ea41e97d10b5a6df2fb9857a206db3e185a984fe873ce",
+        "pid": 4312
+      },
+      {
+        "file": "16-bookmark-cancel.json",
+        "sha256": "cff117d897672f8f8a97d4208e96aede29d4dbf4e79ac428b63ef8ce0c806d4a",
+        "pid": 4312
+      },
+      {
+        "file": "17-bookmark-add.json",
+        "sha256": "6016f433c7b836d1c497aa9f2c4411fe84b6919f508443cf207f55e20a3f26dc",
+        "pid": 4312
+      },
+      {
+        "file": "18-bookmark-save.json",
+        "sha256": "5b07349df71c2ba0c156870493aadc15842d0162d60a28c685d57e0e48493a3b",
+        "pid": 4312
+      },
+      {
+        "file": "19-bookmarks-close.json",
+        "sha256": "a9527624e6b08fe2d3e10e27fab5c186a715bfb8659e47ab3aa4d55a8e138e1f",
+        "pid": 4312
+      },
+      {
+        "file": "20-back-first-section.json",
+        "sha256": "adca38353388d465a6194a0472dd942abe44208ac75a7c6d99d7faeb62b66cd0",
+        "pid": 4312
+      },
+      {
+        "file": "21-actions.json",
+        "sha256": "ac029ee0603eaf34b71c13adef1728bef4dce63bc24fae36ed71c1f6ae201005",
+        "pid": 4312
+      },
+      {
+        "file": "22-bookmarks.json",
+        "sha256": "d560824289edbd5eb9369e966e7dadfd64f70f3f922aa14a6111cfa65c23e9a5",
+        "pid": 4312
+      },
+      {
+        "file": "23-bookmark-jump.json",
+        "sha256": "8b6274066e4ad69a16a9c54adcd304d94ab6a0dd2e110eadb418eee25ad08d91",
+        "pid": 4312
+      },
+      {
+        "file": "24-close-reader.json",
+        "sha256": "5dfe9521aed86b9706400cdf0ff724eb9208e1f630625b2933ac8e1b3889b3f0",
+        "pid": 4312
+      },
+      {
+        "file": "25-restarted-library.json",
+        "sha256": "749119614cb03e6927f5461fc3c76480c5c2ff253c62490c1966832062c6141a",
+        "pid": 6802
+      },
+      {
+        "file": "26-reopen-fb2.json",
+        "sha256": "2c51164b7f3f293b48acdf90cb7d4828e693a4a06a13fe10a696bf1b84b090d5",
+        "pid": 6802
+      },
+      {
+        "file": "27-actions.json",
+        "sha256": "43ec0d7f6529ec368883d710b558c3fc56b87b0a3fcb3e7c3dea8eb49fd8824c",
+        "pid": 6802
+      },
+      {
+        "file": "28-restored-bookmark.json",
+        "sha256": "d38a883351d583352a1a8b2e1f209f586809b9b329fb12c724fadbbb1dd15114",
+        "pid": 6802
+      },
+      {
+        "file": "29-restored-bookmarks-close.json",
+        "sha256": "e05e5b9e5e39af86ea3dccd88f015f06edeb2b748f31e065dca468ae1c86eec2",
+        "pid": 6802
+      },
+      {
+        "file": "30-longpress.json",
+        "sha256": "f404025de0c3ac37675317471d7a1a172e8c4e0e93faaf0696902b1cee51cbd0",
+        "pid": 6802
+      },
+      {
+        "file": "31-selection-more.json",
+        "sha256": "f26a44f75f33c53ab7f8a636f980c1c2bed5960ec098f9b396dc89984619be3a",
+        "pid": 6802
+      },
+      {
+        "file": "32-add-note.json",
+        "sha256": "dc6072247814fbe02a4214fbe795c7f7827da2193d38ae8095b1adaa2d1dea8d",
+        "pid": 6802
+      },
+      {
+        "file": "33-note-cancel-input.json",
+        "sha256": "218f947cfd6c2a67dce9e43b2a3cb8be5a8029d969ef6ccc337fe4bfd43843c7",
+        "pid": 6802
+      },
+      {
+        "file": "34-note-cancel.json",
+        "sha256": "95084d22f4ba8021adfb62b142b44984b17f37afd8a007856d8795a3afd21075",
+        "pid": 6802
+      },
+      {
+        "file": "35-actions.json",
+        "sha256": "319ced3f78d59c1b19b7caea47ca3773d8f9039fa4097a9e291940c704c5b3af",
+        "pid": 6802
+      },
+      {
+        "file": "36-cancelled-note-empty.json",
+        "sha256": "10be9c28a6ededd46cbd8430c9ad5e7c57ad93da1437593ebf22cd29034a07ff",
+        "pid": 6802
+      },
+      {
+        "file": "37-drag-menu.json",
+        "sha256": "44c2a2beeec5df050066a564b4e8e898f680a3e3a5677a71855bdf87a85ae3cb",
+        "pid": 6802
+      },
+      {
+        "file": "38-expanded-quote.json",
+        "sha256": "05b119e3cc3fd3887b2cda2808cb57f519540df6c0f1a6be74e6f83961ebf6a3",
+        "pid": 6802
+      },
+      {
+        "file": "39-note-input.json",
+        "sha256": "141a269697f489d6b716df909d977b9777bed77ca438f448f343813c89eae334",
+        "pid": 6802
+      },
+      {
+        "file": "40-note-saved.json",
+        "sha256": "280e4145189dd06dbc44ee2c5e2f1f0117b508e42579a5a15dc00f8952ed10fb",
+        "pid": 6802
+      },
+      {
+        "file": "41-actions.json",
+        "sha256": "244c025b55e64373fd908652c79ea6c3780b2bb966f8533e9b8a7ea509dbca9d",
+        "pid": 6802
+      },
+      {
+        "file": "42-saved-annotation.json",
+        "sha256": "7f03247080052b15c745ca14dd94e27d2811a7b92efccca93fae357cb47f64b9",
+        "pid": 6802
+      },
+      {
+        "file": "43-annotation-menu.json",
+        "sha256": "d9bf10a46fea3a555d5e46e5a63a3e599c4f24c88db4db2509209280271ce161",
+        "pid": 6802
+      },
+      {
+        "file": "44-edit-note.json",
+        "sha256": "e127f6ea9ab3e963ae12379f88bdad6a258fee18ea8d4db7041e3badbe6af8d3",
+        "pid": 6802
+      },
+      {
+        "file": "45-edit-note-input.json",
+        "sha256": "b9101e11b6058d8aa6cf43bd11ddb94fbe19d8556f2e60139be2ae10c689aa75",
+        "pid": 6802
+      },
+      {
+        "file": "46-edit-note-save.json",
+        "sha256": "b31ef838a5c3facc32269fc02fe284808a49b97be4b2accd7c1a5f3e8c3979c6",
+        "pid": 6802
+      },
+      {
+        "file": "47-annotations-close.json",
+        "sha256": "9b5418d810ec3034181816c9d67864ac0f464a37c48672e117a6716c71ccaff7",
+        "pid": 6802
+      },
+      {
+        "file": "48-reader-close.json",
+        "sha256": "09d09e13a2e8f8bb3bcae8d35370bfbc6da5df35a4fbe2e7561b28ec11d1fb91",
+        "pid": 6802
+      },
+      {
+        "file": "49-third-process-library.json",
+        "sha256": "1a8d3ef27585e60f8fe96d6ef3ec58afed310860fe7c0c37bb02821a8d97f9c8",
+        "pid": 8225
+      },
+      {
+        "file": "49b-show-list.json",
+        "sha256": "2ffeadbf56df7577f321a99e60467ba666f8e285376fb950ca9089c85ee72307",
+        "pid": 8225
+      },
+      {
+        "file": "49c-third-process-reader.json",
+        "sha256": "85b9eda3c276c48cdf21fc2b7a501b9f308ab7430cdcb973f288f77250819a14",
+        "pid": 8225
+      },
+      {
+        "file": "50-actions.json",
+        "sha256": "399a46d0b7f5ddd4d2bfa0bc8651cdf671788b4fe2a0fd80c0ebf8435c46d051",
+        "pid": 8225
+      },
+      {
+        "file": "51-restored-note.json",
+        "sha256": "762d3dd5afaf80345451eb5a98484eef99e53685562a153d0a29960bcd532131",
+        "pid": 8225
+      }
+    ],
+    "driver": "tool/run_android_reader_native.py"
+  },
+  "knowledgeReview": "通用原生编辑定位／选区结果核对规则补入既有 lessons；使用现有技能，无需新建或修改技能。"
+}

@@ -1,0 +1,534 @@
+{
+  "date": "2026-11-27",
+  "scope": "独立 iOS 模拟器 Mansou 单源原生搜索、在线章节与新进程恢复",
+  "result": "受控范围通过；量具失败保留，真机、平板及下载仍未验",
+  "method": "全新专用实例、相同冻结包 SHA 和独立 WDA 端口。通过正式设置、范围复选框、原生 Unicode 文本事件、搜索／键盘提交／滚动／目录点击，不注入业务回调或 locator。",
+  "accepted": [
+    "持久化范围只含非凡看书一个小说源，取消本地书库和整台服务器全选后才提交关键词",
+    "搜索按钮与软键盘完成键分别提交，4 次原生滚动精确打开斗破苍穹／天蚕土豆；目录实际加载后点击在线阅读",
+    "第一章 969 字、第二章 936 字原生正文与独立真实预览逐字一致；通过阅读器目录第 2／1654 章条目真实跳转",
+    "正常关闭保存 text-range 索引 1 与真实第二章 URL；返回搜索保留关键词和范围",
+    "新 PID 46819 从书库重开实际第二章；publication_id、locator_type 和完整 locator_value 精确保持；优化截图确认第二章首屏实际显示"
+  ],
+  "failures": [
+    {
+      "classification": "量具动态字段名",
+      "detail": "输入成功后空框占位 name 消失，后续定位失败时尚未搜索。按实际 value 确认原输入后接续，未重复输入；旧 iOS HTTP 404 不据此直接定因。"
+    },
+    {
+      "classification": "量具语义节点类型假设",
+      "detail": "第二章正文由 Other 承载，初始固定 StaticText 的断言失败；同一快照按可见标题和正文重新核对，未重复跳章。"
+    },
+    {
+      "classification": "环境沙箱 IPC",
+      "detail": "未提权 simctl 容器查询不可用，授权读取后定位，非产品崩溃；随后记录并使用容器路径。"
+    },
+    {
+      "classification": "量具 locator 字段假设",
+      "detail": "初次读 chapterIndex 导致 KeyError；实际 text-range 使用 index／chapter／key。按真实字段核对同一记录，未重做阅读。"
+    },
+    {
+      "classification": "归档脚本编码",
+      "detail": "归档脚本 stdin 编码错误，仓库报告未写入；改为结构化多行内容生成，原生证据未重跑。"
+    }
+  ],
+  "validation": {
+    "baseline": "无产品 Dart 修改，沿用分析与全量 5336 项通过基线",
+    "related": "沿用正式适配器 5 项和量具 15 项回归，本阶段新增原生接线及 SQLite 保存验证",
+    "artifactAudit": "三个关键产物 SHA 与此前 build-05 一致"
+  },
+  "limits": [
+    "仅独立手机尺寸模拟器、一本书前两章，不替代真机、平板或全部书源验收",
+    "原生 Unicode 文本事件与键盘可见，不宣称真机中文输入法或逐键触摸",
+    "未验证服务器下载／取消、离线缓存、漫画写入和需认证部署",
+    "新实例 0→1 本自有验收书与本机配置保留供后续验收；原实例未迁移或删除",
+    "语义可含整章已加载文本，视觉仅核对首屏，不宣称整章同时绘制"
+  ],
+  "rawEvidenceDirectory": "/private/tmp/fbooks-independent-ios-native-20261127",
+  "knowledgeReview": "无需新增技能；补充可独立建实例继续推进、动态占位名和可变原生语义角色规则，清单同步受控范围。",
+  "host": {
+    "udid": "50A7CA6E-56A6-4C12-ADD1-436E2D83A166",
+    "name": "FbooksIndependent20261127",
+    "runtime": "com.apple.CoreSimulator.SimRuntime.iOS-26-5",
+    "port": 50708,
+    "bundle": "com.github.vonhezhou.fbooks.systemOpenAcceptance",
+    "appPath": "/Users/von/Library/Developer/CoreSimulator/Devices/44527D82-470D-4556-8B33-B871CFA5AE1F/data/Containers/Bundle/Application/A4ED4060-40F3-4A0C-B440-CA8C1261384E/Runner.app",
+    "artifacts": {
+      "Runner": "2170fb2bbe4921b0e7cd4072a8ad5b08adbb9ed6814e34491b3b4c32b6a93e53",
+      "Runner.debug.dylib": "b6dcc919f3a8b43e642c1ab512735d24bbdf31cc7d99560faede88e3a0a183b7",
+      "Frameworks/App.framework/flutter_assets/kernel_blob.bin": "5e80abf4970d53d35759fc1680ca8fef7f8e360eae6b7c2dcd9afbe670c87ee3"
+    },
+    "dataPolicy": "Fresh isolated data; no existing library restored",
+    "xctestrun": "/private/tmp/fbooks-independent-ios-native-20261127/independent.xctestrun",
+    "dataContainer": "/Users/von/Library/Developer/CoreSimulator/Devices/50A7CA6E-56A6-4C12-ADD1-436E2D83A166/data/Containers/Data/Application/279D4BAD-4686-40F7-9F03-02338A8B81BF"
+  },
+  "firstChapter": {
+    "bookId": "1763e306-82e4-5bf6-8eeb-e7c838bc074f",
+    "pid": 41172,
+    "nativeBodyPresent": true,
+    "widgetBodyMatchesPriorPreview": true,
+    "nativeContainsPriorPreview": true,
+    "previewCharacters": 969,
+    "previewSha256": "402eefca454c1d931b37648947264aa163ef4517d7203200d78272375e57d74e"
+  },
+  "secondChapter": {
+    "bookId": "1763e306-82e4-5bf6-8eeb-e7c838bc074f",
+    "pid": 41172,
+    "nativeNodeType": "XCUIElementTypeOther",
+    "nativeBodyPresent": true,
+    "widgetMatchesPriorPreview": true,
+    "nativeContainsPriorPreview": true,
+    "characters": 936,
+    "sha256": "be1ba03aa0fc2fb31ff1f985c618ecb964d98fff385f7a78aa51a530c578c134",
+    "evidenceFile": "32-second-chapter-ready.json"
+  },
+  "restart": {
+    "beforePid": 41172,
+    "afterPid": 46819,
+    "bookId": "1763e306-82e4-5bf6-8eeb-e7c838bc074f",
+    "nativeBodyPresent": true,
+    "nativeContainsPriorPreview": true,
+    "previewCharacters": 936,
+    "previewSha256": "be1ba03aa0fc2fb31ff1f985c618ecb964d98fff385f7a78aa51a530c578c134",
+    "exactLocatorPreserved": true,
+    "before": {
+      "publication_id": "1763e306-82e4-5bf6-8eeb-e7c838bc074f",
+      "locator_type": "text-range",
+      "locator_value": "{\"index\":1,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":\"https://www.feifanks.com/book/80368/2.html\",\"version\":1,\"key\":\"https://www.feifanks.com/book/80368/2.html\",\"revision\":\"915-f617d191-196c0195\",\"start\":0,\"end\":0}",
+      "progression": 0.0008424898717803357,
+      "updated_at": 1795770910
+    },
+    "after": {
+      "publication_id": "1763e306-82e4-5bf6-8eeb-e7c838bc074f",
+      "locator_type": "text-range",
+      "locator_value": "{\"index\":1,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":\"https://www.feifanks.com/book/80368/2.html\",\"version\":1,\"key\":\"https://www.feifanks.com/book/80368/2.html\",\"revision\":\"915-f617d191-196c0195\",\"start\":0,\"end\":0}",
+      "progression": 0.0008424898717803357,
+      "updated_at": 1795771169
+    },
+    "nativeNodeType": "XCUIElementTypeStaticText"
+  },
+  "scopeContract": {
+    "sourceId": "mansou:http://192.168.30.147:3210/",
+    "scope": [
+      "fbooks-search://novel/mansou:http:%2F%2F192.168.30.147:3210%2F/35977593-8df1-409e-93fd-f38445e4a4b5:aa891c7a49c2772d"
+    ],
+    "singleSourceVerified": true
+  },
+  "imageOptimization": {
+    "original": {
+      "pixels": [
+        1206,
+        2622
+      ],
+      "format": "PNG",
+      "bytes": 448601
+    },
+    "optimized": {
+      "pixels": [
+        736,
+        1600
+      ],
+      "format": "WebP",
+      "quality": 82,
+      "bytes": 109504
+    }
+  },
+  "observations": [
+    {
+      "file": "01-initial.json",
+      "sha256": "60d80f556ebefb9c9576b5121aee4663121b77ccdc1481e4653c2f86fbd6d512",
+      "pid": 41172,
+      "publications": 0,
+      "readers": [],
+      "activeBundle": "com.github.vonhezhou.fbooks.systemOpenAcceptance"
+    },
+    {
+      "file": "02-settings.json",
+      "sha256": "bb0063f52f39129a280b1b5f2c710a3cccdb369c8ee4bdd83c66bdd19e0ddaf9",
+      "pid": 41172,
+      "publications": 0,
+      "readers": [],
+      "activeBundle": "com.github.vonhezhou.fbooks.systemOpenAcceptance"
+    },
+    {
+      "file": "03-sources.json",
+      "sha256": "eb7089de57f1d3037d6301aa05b5e3ce5814ab60731a532ed3bca4e86a2b32ff",
+      "pid": 41172,
+      "publications": 0,
+      "readers": [],
+      "activeBundle": "com.github.vonhezhou.fbooks.systemOpenAcceptance"
+    },
+    {
+      "file": "04-add-source.json",
+      "sha256": "9c2d021a29e8af6ff6dfab50514e557dd7de4e79b169a7a8cf770a3837265d8f",
+      "pid": 41172,
+      "publications": 0,
+      "readers": [],
+      "activeBundle": "com.github.vonhezhou.fbooks.systemOpenAcceptance"
+    },
+    {
+      "file": "05-mansou.json",
+      "sha256": "d046b65c426d3a06221b8a37da2547b5c226930a1d9458e980c4b6a7063ea3bd",
+      "pid": 41172,
+      "publications": 0,
+      "readers": [],
+      "activeBundle": "com.github.vonhezhou.fbooks.systemOpenAcceptance"
+    },
+    {
+      "file": "06-source-fields.json",
+      "sha256": "80def1a15406179d251b64625e1c464ae28011a400e433e453376b2f4bd1407d",
+      "pid": 41172,
+      "publications": 0,
+      "readers": [],
+      "activeBundle": "com.github.vonhezhou.fbooks.systemOpenAcceptance"
+    },
+    {
+      "file": "07-source-saved.json",
+      "sha256": "7efa9db0dc13a059cff0b02a808c2c961572560f1aef103ffdfa60db37dca170",
+      "pid": 41172,
+      "publications": 0,
+      "readers": [],
+      "activeBundle": "com.github.vonhezhou.fbooks.systemOpenAcceptance"
+    },
+    {
+      "file": "08-settings-return.json",
+      "sha256": "9afc611d7582dd51cc55242e231cb0591e2183ada09b534c8a492db59ce4d6ae",
+      "pid": 41172,
+      "publications": 0,
+      "readers": [],
+      "activeBundle": "com.github.vonhezhou.fbooks.systemOpenAcceptance"
+    },
+    {
+      "file": "09-search.json",
+      "sha256": "e93e3ec84000037cd41cce7401eed22d02434b8f031817460f02eef8acade47c",
+      "pid": 41172,
+      "publications": 0,
+      "readers": [],
+      "activeBundle": "com.github.vonhezhou.fbooks.systemOpenAcceptance"
+    },
+    {
+      "file": "10-scope-dialog.json",
+      "sha256": "00d5b72046c42c900a858be69f9e10e791402d994eea46df904940bcc2d43eee",
+      "pid": 41172,
+      "publications": 0,
+      "readers": [],
+      "activeBundle": "com.github.vonhezhou.fbooks.systemOpenAcceptance"
+    },
+    {
+      "file": "11-no-global-scope.json",
+      "sha256": "3fb3d085320430c6881c6261c0b4c73b6d538a36b26c3b966c50913cd8fb7986",
+      "pid": 41172,
+      "publications": 0,
+      "readers": [],
+      "activeBundle": "com.github.vonhezhou.fbooks.systemOpenAcceptance"
+    },
+    {
+      "file": "12-expanded-internal-sources.json",
+      "sha256": "a1dca64cbfb15ce8af815bd72ef5c12e3a09cfb19580982dcd6dfdcf285f9385",
+      "pid": 41172,
+      "publications": 0,
+      "readers": [],
+      "activeBundle": "com.github.vonhezhou.fbooks.systemOpenAcceptance"
+    },
+    {
+      "file": "13-scope-scrolled.json",
+      "sha256": "2d05b429cb608b6463475666f354c1b266151363e9c5f622626f4008705b48a5",
+      "pid": 41172,
+      "publications": 0,
+      "readers": [],
+      "activeBundle": "com.github.vonhezhou.fbooks.systemOpenAcceptance"
+    },
+    {
+      "file": "14-single-source-selected.json",
+      "sha256": "64608bc556642a7f56264135edbcb076e7731cabbafc5675ece41efe4ebcc7a8",
+      "pid": 41172,
+      "publications": 0,
+      "readers": [],
+      "activeBundle": "com.github.vonhezhou.fbooks.systemOpenAcceptance"
+    },
+    {
+      "file": "15-scope-saved.json",
+      "sha256": "c213f3f8b4e2deade5e9c8f7e0889bf2d9419067ad0b1e47508051868e51befd",
+      "pid": 41172,
+      "publications": 0,
+      "readers": [],
+      "activeBundle": "com.github.vonhezhou.fbooks.systemOpenAcceptance"
+    },
+    {
+      "file": "17-query-read-back.json",
+      "sha256": "edb16a3c27fe6bbe4ef041eaa038d2ef98bc7a833d028317c9aab768b5ae93bc",
+      "pid": 41172,
+      "publications": 0,
+      "readers": [],
+      "activeBundle": "com.github.vonhezhou.fbooks.systemOpenAcceptance"
+    },
+    {
+      "file": "18-search-submitted.json",
+      "sha256": "0b41e0fca977a8cab05fe40aa7f800606159361b1f047959cf6e16bba1f36e58",
+      "pid": 41172,
+      "publications": 0,
+      "readers": [],
+      "activeBundle": "com.github.vonhezhou.fbooks.systemOpenAcceptance"
+    },
+    {
+      "file": "19-search-result-ready.json",
+      "sha256": "c7557408351a4518a657d95f262adfa37b99c7e482b661cef4247ccbeeef2ba7",
+      "pid": 41172,
+      "publications": 0,
+      "readers": [],
+      "activeBundle": "com.github.vonhezhou.fbooks.systemOpenAcceptance"
+    },
+    {
+      "file": "20-keyboard-submit.json",
+      "sha256": "4557ee424029e5aafaeac3427c87b8b9a740057f2af924066a19dda9b38b9a6c",
+      "pid": 41172,
+      "publications": 0,
+      "readers": [],
+      "activeBundle": "com.github.vonhezhou.fbooks.systemOpenAcceptance"
+    },
+    {
+      "file": "21-search-settled.json",
+      "sha256": "8e5713b608e00834447da641ad72299d7424e1631f8780b3fe8d2506771d1692",
+      "pid": 41172,
+      "publications": 0,
+      "readers": [],
+      "activeBundle": "com.github.vonhezhou.fbooks.systemOpenAcceptance"
+    },
+    {
+      "file": "22-scroll-01.json",
+      "sha256": "2dc1bb9618db693f6397cf9c266581d8cf840ade8d68022b129ea60da9864952",
+      "pid": 41172,
+      "publications": 0,
+      "readers": [],
+      "activeBundle": "com.github.vonhezhou.fbooks.systemOpenAcceptance"
+    },
+    {
+      "file": "22-scroll-02.json",
+      "sha256": "e4f2b71765b1e6eed216672137a46518914d7a92313cca03d9714c74edaf4d01",
+      "pid": 41172,
+      "publications": 0,
+      "readers": [],
+      "activeBundle": "com.github.vonhezhou.fbooks.systemOpenAcceptance"
+    },
+    {
+      "file": "22-scroll-03.json",
+      "sha256": "ec859401d05b39a3f9b0848f23f5d0e7dc743c3d83d0fbcde52a57896790e21e",
+      "pid": 41172,
+      "publications": 0,
+      "readers": [],
+      "activeBundle": "com.github.vonhezhou.fbooks.systemOpenAcceptance"
+    },
+    {
+      "file": "22-scroll-04.json",
+      "sha256": "6d1e1b2d0143a31362005b2011af5a3784c933a5e26fa8887fcee406a2efcbaa",
+      "pid": 41172,
+      "publications": 0,
+      "readers": [],
+      "activeBundle": "com.github.vonhezhou.fbooks.systemOpenAcceptance"
+    },
+    {
+      "file": "22-target-book-visible.json",
+      "sha256": "8b1dd82036c32fcfbdeec0741eaab165c764a5deefe1b57dc15e7bcb372302a9",
+      "pid": 41172,
+      "publications": 0,
+      "readers": [],
+      "activeBundle": "com.github.vonhezhou.fbooks.systemOpenAcceptance"
+    },
+    {
+      "file": "23-book-details.json",
+      "sha256": "b4e9a80a0a8d879fd5f0e9bfe639e094d3fef9e8967254e9f4e9393e0197b115",
+      "pid": 41172,
+      "publications": 0,
+      "readers": [],
+      "activeBundle": "com.github.vonhezhou.fbooks.systemOpenAcceptance"
+    },
+    {
+      "file": "24-details-ready.json",
+      "sha256": "4a839408323bcaee9bcef305eff83610d7cd99486bf0bcc036d2a69d87da8280",
+      "pid": 41172,
+      "publications": 0,
+      "readers": [],
+      "activeBundle": "com.github.vonhezhou.fbooks.systemOpenAcceptance"
+    },
+    {
+      "file": "25-online-read.json",
+      "sha256": "1c41c9710a280d355cca9ed7561773f1447961b2d8ff4a0d70ab7cf2595e76c7",
+      "pid": 41172,
+      "publications": 1,
+      "readers": [],
+      "activeBundle": "com.github.vonhezhou.fbooks.systemOpenAcceptance"
+    },
+    {
+      "file": "26-first-chapter-ready.json",
+      "sha256": "56a507e61f23ca3876dd31e6f1fd0df08025f0f5dcf05b7b2ac968714576561a",
+      "pid": 41172,
+      "publications": 1,
+      "readers": [
+        {
+          "id": "1763e306-82e4-5bf6-8eeb-e7c838bc074f",
+          "format": "text"
+        },
+        {
+          "flow": "1763e306-82e4-5bf6-8eeb-e7c838bc074f"
+        }
+      ],
+      "activeBundle": "com.github.vonhezhou.fbooks.systemOpenAcceptance"
+    },
+    {
+      "file": "28-reader-toolbar.json",
+      "sha256": "1c6d93e2e1385adf4d96349a203de747a63660e1109aeb77f4d77df696cbb4ac",
+      "pid": 41172,
+      "publications": 1,
+      "readers": [
+        {
+          "id": "1763e306-82e4-5bf6-8eeb-e7c838bc074f",
+          "format": "text"
+        },
+        {
+          "flow": "1763e306-82e4-5bf6-8eeb-e7c838bc074f"
+        }
+      ],
+      "activeBundle": "com.github.vonhezhou.fbooks.systemOpenAcceptance"
+    },
+    {
+      "file": "29-reading-actions.json",
+      "sha256": "1844bd5247ed0a8bdcebec48773929592795a76c6236558fb58ddc26e6e688e5",
+      "pid": 41172,
+      "publications": 1,
+      "readers": [
+        {
+          "id": "1763e306-82e4-5bf6-8eeb-e7c838bc074f",
+          "format": "text"
+        },
+        {
+          "flow": "1763e306-82e4-5bf6-8eeb-e7c838bc074f"
+        }
+      ],
+      "activeBundle": "com.github.vonhezhou.fbooks.systemOpenAcceptance"
+    },
+    {
+      "file": "30-toc.json",
+      "sha256": "555628ffb76597878c1bfee1085dc6a53737d8adad6fa6f92d2ea329ffdf8d30",
+      "pid": 41172,
+      "publications": 1,
+      "readers": [
+        {
+          "id": "1763e306-82e4-5bf6-8eeb-e7c838bc074f",
+          "format": "text"
+        },
+        {
+          "flow": "1763e306-82e4-5bf6-8eeb-e7c838bc074f"
+        }
+      ],
+      "activeBundle": "com.github.vonhezhou.fbooks.systemOpenAcceptance"
+    },
+    {
+      "file": "31-second-chapter-selected.json",
+      "sha256": "d1d9488bc79838a774c7fcf61a72213672a549f09c4d9f4da11b5ba5f1ae4b0b",
+      "pid": 41172,
+      "publications": 1,
+      "readers": [
+        {
+          "id": "1763e306-82e4-5bf6-8eeb-e7c838bc074f",
+          "format": "text"
+        },
+        {
+          "flow": "1763e306-82e4-5bf6-8eeb-e7c838bc074f"
+        }
+      ],
+      "activeBundle": "com.github.vonhezhou.fbooks.systemOpenAcceptance"
+    },
+    {
+      "file": "32-second-chapter-ready.json",
+      "sha256": "9a4afe39dab170d737588be97660f68b27409588838024b1ffae57ec78f3d2b8",
+      "pid": 41172,
+      "publications": 1,
+      "readers": [
+        {
+          "id": "1763e306-82e4-5bf6-8eeb-e7c838bc074f",
+          "format": "text"
+        },
+        {
+          "flow": "1763e306-82e4-5bf6-8eeb-e7c838bc074f"
+        }
+      ],
+      "activeBundle": "com.github.vonhezhou.fbooks.systemOpenAcceptance"
+    },
+    {
+      "file": "34-close-second.json",
+      "sha256": "60a9cf40c27b212476e982666c31e5da5a4f35df601098817d7befcc4ce8c1aa",
+      "pid": 41172,
+      "publications": 1,
+      "readers": [
+        {
+          "id": "1763e306-82e4-5bf6-8eeb-e7c838bc074f",
+          "format": "text"
+        },
+        {
+          "flow": "1763e306-82e4-5bf6-8eeb-e7c838bc074f"
+        }
+      ],
+      "activeBundle": "com.github.vonhezhou.fbooks.systemOpenAcceptance"
+    },
+    {
+      "file": "36-return-search.json",
+      "sha256": "c4ea670426fbdd81a32fc8d8b3b5d2548d5e0b9f37153bc7b652fa526469c8f6",
+      "pid": 41172,
+      "publications": 1,
+      "readers": [],
+      "activeBundle": "com.github.vonhezhou.fbooks.systemOpenAcceptance"
+    },
+    {
+      "file": "37-search-state-returned.json",
+      "sha256": "88fb33660ab802bb3ced6662e7d662270bd811e20a02aed60ff92322ab10c34a",
+      "pid": 41172,
+      "publications": 1,
+      "readers": [],
+      "activeBundle": "com.github.vonhezhou.fbooks.systemOpenAcceptance"
+    },
+    {
+      "file": "38-new-process.json",
+      "sha256": "dc3ef8991b06a4c5531d42d3c5f922dca07be0a5e63e2479c697908bd022a3ab",
+      "pid": 46819,
+      "publications": 1,
+      "readers": [],
+      "activeBundle": "com.github.vonhezhou.fbooks.systemOpenAcceptance"
+    },
+    {
+      "file": "39-reopened-from-library.json",
+      "sha256": "3c6b08dea16631bd9df0bfa53704661ab26b8075dea4da8af0d80cca474b2a64",
+      "pid": 46819,
+      "publications": 1,
+      "readers": [],
+      "activeBundle": "com.github.vonhezhou.fbooks.systemOpenAcceptance"
+    },
+    {
+      "file": "40-restored-second-body.json",
+      "sha256": "a5c412c291d8f27027fc3d14328096bf2f695fe5f00a1c9497959f6e54c77d0d",
+      "pid": 46819,
+      "publications": 1,
+      "readers": [
+        {
+          "id": "1763e306-82e4-5bf6-8eeb-e7c838bc074f",
+          "format": "text"
+        },
+        {
+          "flow": "1763e306-82e4-5bf6-8eeb-e7c838bc074f"
+        }
+      ],
+      "activeBundle": "com.github.vonhezhou.fbooks.systemOpenAcceptance"
+    }
+  ],
+  "serverPreservation": {
+    "same": true,
+    "comicCount": 3,
+    "novelCount": 320,
+    "fields": [
+      "identity",
+      "name",
+      "enabled",
+      "favorite"
+    ],
+    "healthExcluded": true
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "date": "2026-11-27",
+  "scope": "文字偏好滑块松手提交与独立 iOS 原生复验",
+  "result": "通过；原生量具失败独立保留",
+  "rootCause": "原 onChanged 开始异步保存后父层立即禁用控件，截断连续拖动。真实手势3项回归在旧代码失败，修复后通过。",
+  "change": "共用文字滑块在拖动中维护本地预览，onChangeEnd一次提交；沿用原全局/本书作用域与保存失败回滚。",
+  "verificationPlan": {
+    "controlled": "Completer隔离持久化边界，验证松手前无写入、释放后只写最终值、作用域隔离和失败回滚；先直接3项，再阅读器模块82项，最后项目要求的分析与全量。",
+    "native": "独立iOS正式设置原生触摸，屏幕与最终偏好文件对照，新PID重开核对完整locator和正文摘要。无新HTTP接口，不重复真实网络业务分支。",
+    "notVerified": "本轮Android原生、手机真机、平板与桌面实际拖动未验；模块已有三尺寸Widget回归通过。"
+  },
+  "validation": {
+    "directTests": 3,
+    "readerModuleTests": 82,
+    "analyze": "No issues found",
+    "fullTests": 5339,
+    "fullTestLog": "/private/tmp/fbooks-slider-full-test-20261127.log"
+  },
+  "host": {
+    "udid": "50A7CA6E-56A6-4C12-ADD1-436E2D83A166",
+    "bundle": "com.github.vonhezhou.fbooks.systemOpenAcceptance",
+    "oldPid": 60370,
+    "newPid": 61865,
+    "kernelSha256": "87b82556ec1a3d7a576ec1f8b181ce92dfc7de03b97a8e3c44a31debf3c1b10a",
+    "buildEvidence": "/private/tmp/fbooks-independent-ios-native-20261127/slider-fixed-build.json"
+  },
+  "contract": {
+    "bookId": "1763e306-82e4-5bf6-8eeb-e7c838bc074f",
+    "fontSize": 26,
+    "globalTextPreferences": {},
+    "locatorType": "text-range",
+    "locatorValue": {"index":1,"offset":0,"paragraph":null,"character":null,"chapter":"https://www.feifanks.com/book/80368/2.html","version":1,"key":"https://www.feifanks.com/book/80368/2.html","revision":"915-f617d191-196c0195","start":351,"end":351},
+    "locatorExactAfterRestart": true,
+    "bodyCharacters": 936,
+    "bodySha256": "be1ba03aa0fc2fb31ff1f985c618ecb964d98fff385f7a78aa51a530c578c134",
+    "frameworkErrors": []
+  },
+  "failures": [
+    "已有产品缺陷由先红测试确认。旧84原生立即读盘19pt仅为当时观察，考虑异步落盘，不据此断言最终稳定值。",
+    "86书库原生节点与旧定位不同，87工具栏已隐藏，两次未发点击；92滚动中截图与96静止图位置不同，95未达目标保留。",
+    "97/101/103/107在手势后0.5秒读取plist可能滞后。107即时为18，随后没有新手势的110屏幕与文件均为26。不能据即时值定因手势阈值；107校准说明为当时假设，不是已证实根因。未改产品阈值或超时，未将旧失败改绿。",
+    "重开等待错误短语已知道的秘密失败，同份114快照已含936字正文；以冻结摘要对照确认，无重复开书或重启。",
+    "首次模块命令因SDK缓存不可写失败，升级执行后82项通过；首次归档stdin编码失败，改用apply_patch，不重复产品动作。"
+  ],
+  "rawEvidenceDirectory": "/private/tmp/fbooks-independent-ios-native-20261127",
+  "keyEvidence": ["84-font-drag-result.json", "97-fixed-normalize18.json", "101-fixed-pointer-drag.json", "103-fixed-held-normalize18.json", "106-fixed-tap18.json", "107-fixed-calibrated18to26.json", "110-fixed-readonly-settled.webp", "112-fixed-before-restart.json", "114-fixed-reopened.json", "115-fixed-restart-contract.json"],
+  "retainedState": "独立实例仅一本文字验收书，保留26pt本书覆盖供后续验收；全局文字偏好空，未写服务器状态。",
+  "knowledgeReview": "无需新增技能；清单、roadmap与lessons同步拖动提交边界、异步落盘与完整正文取证。"
+}

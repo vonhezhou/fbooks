@@ -1,0 +1,44 @@
+{
+  "date": "2026-11-27",
+  "scope": "iOS 独立有声书控制中心按钮补验",
+  "result": "未验证：专用模拟器控制中心无媒体控件，未发送系统播放／暂停事件",
+  "host": {
+    "simulator": "44527D82-470D-4556-8B33-B871CFA5AE1F",
+    "bundle": "com.github.vonhezhou.fbooks.systemOpenAcceptance",
+    "pid": 5296
+  },
+  "observations": [
+    "碎片样本在本地播放器暂停回开篇 0 秒",
+    "真实右上边缘下拉后 SpringBoard 控制中心仅有添加控制、电源及系统状态，无媒体控件；原生树与局部截图一致",
+    "进入添加控制编辑态后仅有底部添加控制按钮；点击仍未出现控件库，未盲点无标识区域",
+    "按 Home 退出并恢复应用，书库 12 本，播放器暂停 0 秒"
+  ],
+  "classification": "模拟器系统 UI 环境缺口，未证明应用媒体集成根因；本组未通过",
+  "cleanup": "已退出编辑态并恢复隔离应用，未新增控件，未修改产品代码",
+  "imageOptimization": {
+    "original": {
+      "pixels": [
+        1206,
+        2622
+      ],
+      "format": "PNG",
+      "bytes": 1399146
+    },
+    "submitted": {
+      "pixels": [
+        736,
+        1600
+      ],
+      "format": "WebP",
+      "bytes": 6526,
+      "quality": 82
+    },
+    "visibility": "只判断控件是否存在；原图保留"
+  },
+  "validation": {
+    "notVerified": "系统播放、暂停、切轨与锁屏均未验证",
+    "tests": "无产品代码修改；Android 工具 8 项回归通过"
+  },
+  "rawEvidenceDirectory": "/private/tmp/fbooks-audiobook-control-center-ios-native-20261127",
+  "knowledgeReview": "无需新增技能；记录系统 UI 缺口并保留清单未完成状态。"
+}

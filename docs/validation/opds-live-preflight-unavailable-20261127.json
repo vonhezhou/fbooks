@@ -1,0 +1,67 @@
+{
+  "date": "2026-11-27",
+  "scope": "公开 OPDS 真实目录契约预检",
+  "result": "未完成：未取得可用目录，认证与服务响应问题保留",
+  "sources": [
+    {
+      "url": "https://standardebooks.org/opds/new-releases",
+      "observation": "HTTP401，application/xhtml+xml，7678 bytes；没有使用凭据或尝试绕过认证",
+      "classification": "测试环境／可用凭据缺失"
+    },
+    {
+      "url": "https://www.gutenberg.org/ebooks/search.opds/?query=alice",
+      "officialEntry": "https://www.gutenberg.org/ebooks/offline_catalogs.html",
+      "observation": "官方说明提供 search.opds 入口；正式 HttpOpdsCatalogClient 实际请求返回 HTTP503，按现有契约抛 ClientException",
+      "classification": "远端服务／环境响应，具体503原因未确定"
+    }
+  ],
+  "failedCase": {
+    "name": "formal_opds.dart 正式客户端真实目录成功路径",
+    "cause": "HTTP503，无目录解析结果",
+    "introducedByThisChange": false,
+    "attempts": "Standard Ebooks HTTP预检；按官方说明定位 Project Gutenberg 入口，正式客户端请求一次；未重试、增加超时或修改客户端",
+    "unresolved": "真实 OPDS 成功目录、翻页／搜索／获取和原生阅读仍待可用来源与前台"
+  },
+  "validation": {
+    "unit": "既有 http_opds_catalog_client_test.dart 5 项通过，覆盖 OPDS1／2、分组元数据、重定向与 Basic 凭据",
+    "native": "两端模拟器前台当前被其他测试应用占用，本专项未发送原生输入",
+    "baseline": "无产品代码修改，不重复全量"
+  },
+  "rawEvidenceDirectory": "/private/tmp/fbooks-opds-live-contract-20261127",
+  "knowledgeReview": "无需新增技能；公开页面不等于免认证 OPDS，保留实际401／503与服务契约未通过边界，不能把既有mock成功升级为真实来源验收。",
+  "formalClientFailure": {
+    "passed": false,
+    "errorType": "ClientException",
+    "error": "ClientException: OPDS server returned 503, uri=https://www.gutenberg.org/ebooks/search.opds/?query=alice",
+    "stack": "#0      HttpOpdsCatalogClient.fetch (package:fbooks/data/opds/http_opds_catalog_client.dart:84:9)\n<asynchronous suspension>\n#1      main (file:///private/tmp/fbooks-opds-live-contract-20261127/formal_opds.dart:16:17)\n<asynchronous suspension>\n",
+    "calls": [
+      {
+        "url": "https://www.gutenberg.org/ebooks/search.opds/?query=alice",
+        "status": 503,
+        "contentType": "text/html; charset=utf-8"
+      }
+    ]
+  },
+  "fileManifest": [
+    {
+      "file": "feed-result.json",
+      "bytes": 211,
+      "sha256": "97dcffbd671fd759226993f1a2c30d14679d0fbad2863a5627081e617e88230d"
+    },
+    {
+      "file": "formal-opds-result.json",
+      "bytes": 609,
+      "sha256": "c08f3f278a7d60ad07b0471a9305486ae8aed976d79fe9466804ca93da98bf07"
+    },
+    {
+      "file": "formal_opds.dart",
+      "bytes": 2431,
+      "sha256": "6f4b2ccff092058a06e81f5e8f754eb18173edc83cf729eb86849e13b81dc793"
+    },
+    {
+      "file": "http-error-body.txt",
+      "bytes": 7678,
+      "sha256": "f72be3b08f13e17543ed014688663d28b0d171293651e88c362eede10b27293b"
+    }
+  ]
+}

@@ -1,0 +1,121 @@
+{
+  "date": "2026-11-27",
+  "scope": "独立 iOS Mansou 管理页名称输入、空结果及清空恢复",
+  "result": "受控通过；WDA 清空回执 404 与初始空值断言失败保留",
+  "host": {
+    "simulator": "50A7CA6E-56A6-4C12-ADD1-436E2D83A166",
+    "pid": 46819,
+    "bundle": "com.github.vonhezhou.fbooks.systemOpenAcceptance",
+    "buildEvidence": "mansou-online-ios-independent-native-20261127.json"
+  },
+  "method": "从真实设置进入已有本机配置的服务器管理页，原生 Unicode／ASCII 文本事件、系统编辑框清空；后续只读核对，不注入筛选回调。",
+  "accepted": [
+    "IndependentNoMatch20261127 完整输入读回，真实显示没有符合条件的内部源",
+    "清空后字段无 value、占位 name 恢复为搜索书源；原查询不再出现在原生树，3 个漫画源行重新可见",
+    "在线书籍完整 locator_type／locator_value 保持；服务器 3 漫画／320 小说身份、名称、启停、收藏保持"
+  ],
+  "failures": [
+    {
+      "classification": "原生自动化回执与实际结果不一致",
+      "detail": "WDA 对按旧 value 获取的元素执行 clear 返回 HTTP404 stale element reference；失败快照已显示字段清空及列表恢复。没有重复 clear，仅只读核对。此错误明确属于本次工具元素引用，旧 iOS 输入404仍不直接定因。"
+    },
+    {
+      "classification": "量具空值断言",
+      "detail": "初始断言仅接受空串或占位字符串，实际原生属性 value 为 null／XML未提供。改为根据同一原生树的空值、恢复占位名、旧查询消失及源行恢复核对，没有重复产品动作。"
+    }
+  ],
+  "validation": {
+    "baseline": "无产品Dart修改，沿用分析及全量5336项基线；现有Mansou5项与量具15项回归保持",
+    "native": "同一独立实例、正式设置路径、前台包名守卫和实际原生字段",
+    "limits": "模拟器原生文本事件不替代真机中文输入法或逐键输入；未修改服务器源或凭据"
+  },
+  "rawEvidenceDirectory": "/private/tmp/fbooks-independent-ios-native-20261127",
+  "knowledgeReview": "无需新增技能；记录 WDA404可能发生在动作已生效之后，先核对现场再决定是否补动作，避免重复清空或输入。",
+  "contract": {
+    "pid": 46819,
+    "query": "IndependentNoMatch20261127",
+    "emptyResultVisible": true,
+    "clearedReadOnlyConfirmed": true,
+    "clearRepeated": false,
+    "nativeFieldValue": null,
+    "nativeFieldName": "搜索书源",
+    "visibleComicRowsRestored": 3,
+    "clearResponse": {
+      "status": 404,
+      "error": "stale element reference",
+      "actionAlreadyApplied": true
+    },
+    "inspectionCorrection": "Empty native field omits value rather than returning empty string",
+    "onlineLocatorPreserved": true
+  },
+  "serverPreservation": {
+    "same": true,
+    "comicCount": 3,
+    "novelCount": 320,
+    "fields": [
+      "identity",
+      "name",
+      "enabled",
+      "favorite"
+    ],
+    "healthExcluded": true
+  },
+  "observations": [
+    {
+      "file": "44-close-restored-reader.json",
+      "sha256": "42b097670b5e6472074c1065c661eed215aa9da36896072d91b4e4601b95fe33",
+      "pid": 46819,
+      "activeBundle": "com.github.vonhezhou.fbooks.systemOpenAcceptance",
+      "publications": 1
+    },
+    {
+      "file": "45-admin-settings.json",
+      "sha256": "d0faf5f4798692d43c64d22192ae3d52ad8185bf540e0e50506c5edfc07e777a",
+      "pid": 46819,
+      "activeBundle": "com.github.vonhezhou.fbooks.systemOpenAcceptance",
+      "publications": 1
+    },
+    {
+      "file": "46-admin-local-source.json",
+      "sha256": "3090df102cea248961e3e003b8aa68303971525dad280e266832c72db41db88e",
+      "pid": 46819,
+      "activeBundle": "com.github.vonhezhou.fbooks.systemOpenAcceptance",
+      "publications": 1
+    },
+    {
+      "file": "47-admin-menu.json",
+      "sha256": "ff1f166a6fdb989bc08113e00226964e203c2ffd951b21bbf430b0cada936f29",
+      "pid": 46819,
+      "activeBundle": "com.github.vonhezhou.fbooks.systemOpenAcceptance",
+      "publications": 1
+    },
+    {
+      "file": "48-admin-page.json",
+      "sha256": "4041b7ea0bc8f2c37204b346b00503efde315ad7c0bd7e216bafb37d9fb452f6",
+      "pid": 46819,
+      "activeBundle": "com.github.vonhezhou.fbooks.systemOpenAcceptance",
+      "publications": 1
+    },
+    {
+      "file": "49-admin-no-match.json",
+      "sha256": "cc04f7322aac17006e52ee303c001aeb1a823bde3d8f7c4d0a2719c0239ed808",
+      "pid": 46819,
+      "activeBundle": "com.github.vonhezhou.fbooks.systemOpenAcceptance",
+      "publications": 1
+    },
+    {
+      "file": "50-admin-query-cleared.json",
+      "sha256": "f63a14f537817a715405dd03ac92bc1058124f81846a4496db74058e3c476ccf",
+      "pid": 46819,
+      "activeBundle": "com.github.vonhezhou.fbooks.systemOpenAcceptance",
+      "publications": 1
+    },
+    {
+      "file": "admin-query-failure.json",
+      "sha256": "73ceee5a390acef1ade7ad32e0cc0f1c5a9d8b92a040b0c7baa8417ef3e3ffa6",
+      "pid": 46819,
+      "activeBundle": "com.github.vonhezhou.fbooks.systemOpenAcceptance",
+      "publications": 1
+    }
+  ]
+}

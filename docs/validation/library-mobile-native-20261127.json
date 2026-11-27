@@ -1,0 +1,3629 @@
+{
+  "date": "2026-11-27",
+  "scope": "Production metadata and membership dialogs plus real SQLite in isolated mobile simulator shells; native touch, keyboard and fresh OS process restoration",
+  "productSourceBeforeCreationFix": {
+    "fileCount": 496,
+    "sha256": "7a0b734e2df71e18aea96e1f782342f327fc2c7064ca1a901d6eb5cda4e5f600"
+  },
+  "platforms": {
+    "ios": {
+      "summary": {
+        "passed": true,
+        "platform": "ios-simulator",
+        "nativeInput": true,
+        "processes": [
+          61862,
+          61942
+        ],
+        "actions": [
+          {
+            "kind": "native-touch",
+            "label": "Edit first",
+            "pid": 61862,
+            "target": {
+              "x": 68.71337509155273,
+              "y": 142.0,
+              "width": 106.34478759765625,
+              "height": 48.0
+            }
+          },
+          {
+            "kind": "native-touch",
+            "label": "metadata-title",
+            "pid": 61862,
+            "target": {
+              "x": 201.0,
+              "y": 413.0,
+              "width": 314.0,
+              "height": 72.0,
+              "text": "Source first"
+            }
+          },
+          {
+            "kind": "native-keyboard",
+            "text": "Cancelled native draft",
+            "pid": 61862
+          },
+          {
+            "kind": "native-touch",
+            "label": "Cancel",
+            "pid": 61862,
+            "target": {
+              "x": 228.52640914916992,
+              "y": 474.0,
+              "width": 82.94718170166016,
+              "height": 48.0
+            }
+          },
+          {
+            "kind": "native-touch",
+            "label": "Edit first",
+            "pid": 61862,
+            "target": {
+              "x": 68.71337509155273,
+              "y": 142.0,
+              "width": 106.34478759765625,
+              "height": 48.0
+            }
+          },
+          {
+            "kind": "native-touch",
+            "label": "metadata-rating-4",
+            "pid": 61862,
+            "target": {
+              "x": 212.0,
+              "y": 293.0,
+              "width": 48.0,
+              "height": 48.0
+            }
+          },
+          {
+            "kind": "native-touch",
+            "label": "metadata-title",
+            "pid": 61862,
+            "target": {
+              "x": 201.0,
+              "y": 413.0,
+              "width": 314.0,
+              "height": 72.0,
+              "text": "Source first"
+            }
+          },
+          {
+            "kind": "native-keyboard",
+            "text": "Saved native title",
+            "pid": 61862
+          },
+          {
+            "kind": "native-touch",
+            "label": "metadata-save",
+            "pid": 61862,
+            "target": {
+              "x": 318.0,
+              "y": 474.0,
+              "width": 80.0,
+              "height": 48.0
+            }
+          },
+          {
+            "kind": "native-touch",
+            "label": "metadata-save",
+            "pid": 61862,
+            "target": {
+              "x": 318.0,
+              "y": 474.0,
+              "width": 80.0,
+              "height": 48.0
+            }
+          },
+          {
+            "kind": "native-touch",
+            "label": "Manage both",
+            "pid": 61862,
+            "target": {
+              "x": 68.71337509155273,
+              "y": 190.0,
+              "width": 137.42675018310547,
+              "height": 48.0
+            }
+          },
+          {
+            "kind": "native-touch",
+            "label": "collection-membership-custom",
+            "pid": 61862,
+            "target": {
+              "x": 201.0,
+              "y": 426.5,
+              "width": 314.0,
+              "height": 56.0,
+              "selected": false
+            }
+          },
+          {
+            "kind": "native-touch",
+            "label": "collection-membership-retry-custom",
+            "pid": 61862,
+            "target": {
+              "x": 152.0,
+              "y": 514.5,
+              "width": 80.0,
+              "height": 48.0
+            }
+          },
+          {
+            "kind": "native-touch",
+            "label": "delete-collection-membership-custom",
+            "pid": 61862,
+            "target": {
+              "x": 322.0,
+              "y": 426.5,
+              "width": 48.0,
+              "height": 48.0
+            }
+          },
+          {
+            "kind": "native-touch",
+            "label": "Cancel",
+            "pid": 61862,
+            "target": {
+              "x": 228.1869239807129,
+              "y": 527.0,
+              "width": 82.94718170166016,
+              "height": 48.0
+            }
+          },
+          {
+            "kind": "native-touch",
+            "label": "delete-collection-membership-custom",
+            "pid": 61862,
+            "target": {
+              "x": 322.0,
+              "y": 426.5,
+              "width": 48.0,
+              "height": 48.0
+            }
+          },
+          {
+            "kind": "native-touch",
+            "label": "Delete",
+            "pid": 61862,
+            "target": {
+              "x": 317.8302574157715,
+              "y": 527.0,
+              "width": 80.33948516845703,
+              "height": 48.0
+            }
+          },
+          {
+            "kind": "native-touch",
+            "label": "collection-membership-retry-custom",
+            "pid": 61862,
+            "target": {
+              "x": 152.0,
+              "y": 514.5,
+              "width": 80.0,
+              "height": 48.0
+            }
+          },
+          {
+            "kind": "native-touch",
+            "label": "Cancel",
+            "pid": 61862,
+            "target": {
+              "x": 228.1869239807129,
+              "y": 527.0,
+              "width": 82.94718170166016,
+              "height": 48.0
+            }
+          },
+          {
+            "kind": "native-touch",
+            "label": "delete-collection-membership-custom",
+            "pid": 61862,
+            "target": {
+              "x": 322.0,
+              "y": 426.5,
+              "width": 48.0,
+              "height": 48.0
+            }
+          },
+          {
+            "kind": "native-touch",
+            "label": "Delete",
+            "pid": 61862,
+            "target": {
+              "x": 317.8302574157715,
+              "y": 527.0,
+              "width": 80.33948516845703,
+              "height": 48.0
+            }
+          },
+          {
+            "kind": "native-touch",
+            "label": "New collection",
+            "pid": 61862,
+            "target": {
+              "x": 201.49023818969727,
+              "y": 715.5,
+              "width": 137.01952362060547,
+              "height": 48.0
+            }
+          },
+          {
+            "kind": "native-touch",
+            "label": "new-collection-name",
+            "pid": 61862,
+            "target": {
+              "x": 201.0,
+              "y": 289.5,
+              "width": 314.0,
+              "height": 72.0,
+              "text": ""
+            }
+          },
+          {
+            "kind": "native-keyboard",
+            "text": "Native created",
+            "pid": 61862
+          },
+          {
+            "kind": "native-touch",
+            "label": "Create",
+            "pid": 61862,
+            "target": {
+              "x": 317.1783866882324,
+              "y": 390.5,
+              "width": 81.64322662353516,
+              "height": 48.0
+            }
+          },
+          {
+            "kind": "native-touch",
+            "label": "Done",
+            "pid": 61862,
+            "target": {
+              "x": 318.0,
+              "y": 715.5,
+              "width": 80.0,
+              "height": 48.0
+            }
+          }
+        ],
+        "snapshots": [
+          {
+            "label": "initial",
+            "pid": 61862
+          },
+          {
+            "label": "before-0",
+            "pid": 61862
+          },
+          {
+            "label": "after-1",
+            "pid": 61862
+          },
+          {
+            "label": "before-1",
+            "pid": 61862
+          },
+          {
+            "label": "after-2",
+            "pid": 61862
+          },
+          {
+            "label": "keyboard-2",
+            "pid": 61862
+          },
+          {
+            "label": "typed-3",
+            "pid": 61862
+          },
+          {
+            "label": "before-3",
+            "pid": 61862
+          },
+          {
+            "label": "after-4",
+            "pid": 61862
+          },
+          {
+            "label": "cancelled",
+            "pid": 61862
+          },
+          {
+            "label": "before-4",
+            "pid": 61862
+          },
+          {
+            "label": "after-5",
+            "pid": 61862
+          },
+          {
+            "label": "before-5",
+            "pid": 61862
+          },
+          {
+            "label": "after-6",
+            "pid": 61862
+          },
+          {
+            "label": "before-6",
+            "pid": 61862
+          },
+          {
+            "label": "after-7",
+            "pid": 61862
+          },
+          {
+            "label": "keyboard-7",
+            "pid": 61862
+          },
+          {
+            "label": "typed-8",
+            "pid": 61862
+          },
+          {
+            "label": "read-only",
+            "pid": 61862
+          },
+          {
+            "label": "before-8",
+            "pid": 61862
+          },
+          {
+            "label": "after-9",
+            "pid": 61862
+          },
+          {
+            "label": "metadata-failed",
+            "pid": 61862
+          },
+          {
+            "label": "writable",
+            "pid": 61862
+          },
+          {
+            "label": "before-9",
+            "pid": 61862
+          },
+          {
+            "label": "after-10",
+            "pid": 61862
+          },
+          {
+            "label": "metadata-saved",
+            "pid": 61862
+          },
+          {
+            "label": "before-10",
+            "pid": 61862
+          },
+          {
+            "label": "after-11",
+            "pid": 61862
+          },
+          {
+            "label": "collection-read-only",
+            "pid": 61862
+          },
+          {
+            "label": "before-11",
+            "pid": 61862
+          },
+          {
+            "label": "after-12",
+            "pid": 61862
+          },
+          {
+            "label": "membership-failed",
+            "pid": 61862
+          },
+          {
+            "label": "collection-writable",
+            "pid": 61862
+          },
+          {
+            "label": "before-12",
+            "pid": 61862
+          },
+          {
+            "label": "after-13",
+            "pid": 61862
+          },
+          {
+            "label": "membership-saved",
+            "pid": 61862
+          },
+          {
+            "label": "before-13",
+            "pid": 61862
+          },
+          {
+            "label": "after-14",
+            "pid": 61862
+          },
+          {
+            "label": "before-14",
+            "pid": 61862
+          },
+          {
+            "label": "after-15",
+            "pid": 61862
+          },
+          {
+            "label": "delete-cancelled",
+            "pid": 61862
+          },
+          {
+            "label": "delete-read-only",
+            "pid": 61862
+          },
+          {
+            "label": "before-15",
+            "pid": 61862
+          },
+          {
+            "label": "after-16",
+            "pid": 61862
+          },
+          {
+            "label": "before-16",
+            "pid": 61862
+          },
+          {
+            "label": "after-17",
+            "pid": 61862
+          },
+          {
+            "label": "delete-failed",
+            "pid": 61862
+          },
+          {
+            "label": "delete-writable",
+            "pid": 61862
+          },
+          {
+            "label": "before-17",
+            "pid": 61862
+          },
+          {
+            "label": "after-18",
+            "pid": 61862
+          },
+          {
+            "label": "delete-reconfirmed",
+            "pid": 61862
+          },
+          {
+            "label": "before-18",
+            "pid": 61862
+          },
+          {
+            "label": "after-19",
+            "pid": 61862
+          },
+          {
+            "label": "delete-retry-cancelled",
+            "pid": 61862
+          },
+          {
+            "label": "before-19",
+            "pid": 61862
+          },
+          {
+            "label": "after-20",
+            "pid": 61862
+          },
+          {
+            "label": "before-20",
+            "pid": 61862
+          },
+          {
+            "label": "after-21",
+            "pid": 61862
+          },
+          {
+            "label": "deleted",
+            "pid": 61862
+          },
+          {
+            "label": "before-21",
+            "pid": 61862
+          },
+          {
+            "label": "after-22",
+            "pid": 61862
+          },
+          {
+            "label": "before-22",
+            "pid": 61862
+          },
+          {
+            "label": "after-23",
+            "pid": 61862
+          },
+          {
+            "label": "keyboard-23",
+            "pid": 61862
+          },
+          {
+            "label": "typed-24",
+            "pid": 61862
+          },
+          {
+            "label": "before-24",
+            "pid": 61862
+          },
+          {
+            "label": "after-25",
+            "pid": 61862
+          },
+          {
+            "label": "created",
+            "pid": 61862
+          },
+          {
+            "label": "before-25",
+            "pid": 61862
+          },
+          {
+            "label": "after-26",
+            "pid": 61862
+          },
+          {
+            "label": "restored",
+            "pid": 61942
+          }
+        ],
+        "limitations": [
+          "ASCII input only; no CJK IME or physical-device claim",
+          "Production dialogs and repositories in isolated shell; navigation not covered",
+          "New-collection creation failure and tablet/desktop native input not covered"
+        ]
+      },
+      "states": {
+        "initial": {
+          "pid": 61862,
+          "publications": {
+            "first": {
+              "title": "Source first",
+              "authors": [
+                "Source author"
+              ],
+              "rating": null,
+              "sourceTitle": "Source first"
+            },
+            "second": {
+              "title": "Source second",
+              "authors": [
+                "Source author"
+              ],
+              "rating": null,
+              "sourceTitle": "Source second"
+            }
+          },
+          "collections": {
+            "custom": {
+              "name": "Native collection",
+              "members": []
+            }
+          },
+          "keyboardInset": 0.0,
+          "pointerDowns": [],
+          "frameworkErrors": []
+        },
+        "cancelled": {
+          "pid": 61862,
+          "publications": {
+            "first": {
+              "title": "Source first",
+              "authors": [
+                "Source author"
+              ],
+              "rating": null,
+              "sourceTitle": "Source first"
+            },
+            "second": {
+              "title": "Source second",
+              "authors": [
+                "Source author"
+              ],
+              "rating": null,
+              "sourceTitle": "Source second"
+            }
+          },
+          "collections": {
+            "custom": {
+              "name": "Native collection",
+              "members": []
+            }
+          },
+          "keyboardInset": 0.0,
+          "pointerDowns": [
+            {
+              "kind": "touch",
+              "x": 69.0,
+              "y": 142.0
+            },
+            {
+              "kind": "touch",
+              "x": 201.0,
+              "y": 413.0
+            },
+            {
+              "kind": "touch",
+              "x": 229.0,
+              "y": 474.0
+            }
+          ],
+          "frameworkErrors": []
+        },
+        "metadata-failed": {
+          "pid": 61862,
+          "publications": {
+            "first": {
+              "title": "Source first",
+              "authors": [
+                "Source author"
+              ],
+              "rating": null,
+              "sourceTitle": "Source first"
+            },
+            "second": {
+              "title": "Source second",
+              "authors": [
+                "Source author"
+              ],
+              "rating": null,
+              "sourceTitle": "Source second"
+            }
+          },
+          "collections": {
+            "custom": {
+              "name": "Native collection",
+              "members": []
+            }
+          },
+          "keyboardInset": 336.0,
+          "pointerDowns": [
+            {
+              "kind": "touch",
+              "x": 69.0,
+              "y": 142.0
+            },
+            {
+              "kind": "touch",
+              "x": 201.0,
+              "y": 413.0
+            },
+            {
+              "kind": "touch",
+              "x": 229.0,
+              "y": 474.0
+            },
+            {
+              "kind": "touch",
+              "x": 69.0,
+              "y": 142.0
+            },
+            {
+              "kind": "touch",
+              "x": 212.0,
+              "y": 293.0
+            },
+            {
+              "kind": "touch",
+              "x": 201.0,
+              "y": 413.0
+            },
+            {
+              "kind": "touch",
+              "x": 318.0,
+              "y": 474.0
+            }
+          ],
+          "frameworkErrors": [],
+          "retainedDraft": "Saved native title"
+        },
+        "metadata-saved": {
+          "pid": 61862,
+          "publications": {
+            "first": {
+              "title": "Saved native title",
+              "authors": [
+                "Source author"
+              ],
+              "rating": 4,
+              "sourceTitle": "Source first"
+            },
+            "second": {
+              "title": "Source second",
+              "authors": [
+                "Source author"
+              ],
+              "rating": null,
+              "sourceTitle": "Source second"
+            }
+          },
+          "collections": {
+            "custom": {
+              "name": "Native collection",
+              "members": []
+            }
+          },
+          "keyboardInset": 0.0,
+          "pointerDowns": [
+            {
+              "kind": "touch",
+              "x": 69.0,
+              "y": 142.0
+            },
+            {
+              "kind": "touch",
+              "x": 201.0,
+              "y": 413.0
+            },
+            {
+              "kind": "touch",
+              "x": 229.0,
+              "y": 474.0
+            },
+            {
+              "kind": "touch",
+              "x": 69.0,
+              "y": 142.0
+            },
+            {
+              "kind": "touch",
+              "x": 212.0,
+              "y": 293.0
+            },
+            {
+              "kind": "touch",
+              "x": 201.0,
+              "y": 413.0
+            },
+            {
+              "kind": "touch",
+              "x": 318.0,
+              "y": 474.0
+            },
+            {
+              "kind": "touch",
+              "x": 318.0,
+              "y": 474.0
+            }
+          ],
+          "frameworkErrors": []
+        },
+        "membership-failed": {
+          "pid": 61862,
+          "publications": {
+            "first": {
+              "title": "Saved native title",
+              "authors": [
+                "Source author"
+              ],
+              "rating": 4,
+              "sourceTitle": "Source first"
+            },
+            "second": {
+              "title": "Source second",
+              "authors": [
+                "Source author"
+              ],
+              "rating": null,
+              "sourceTitle": "Source second"
+            }
+          },
+          "collections": {
+            "custom": {
+              "name": "Native collection",
+              "members": []
+            }
+          },
+          "keyboardInset": 0.0,
+          "pointerDowns": [
+            {
+              "kind": "touch",
+              "x": 69.0,
+              "y": 142.0
+            },
+            {
+              "kind": "touch",
+              "x": 201.0,
+              "y": 413.0
+            },
+            {
+              "kind": "touch",
+              "x": 229.0,
+              "y": 474.0
+            },
+            {
+              "kind": "touch",
+              "x": 69.0,
+              "y": 142.0
+            },
+            {
+              "kind": "touch",
+              "x": 212.0,
+              "y": 293.0
+            },
+            {
+              "kind": "touch",
+              "x": 201.0,
+              "y": 413.0
+            },
+            {
+              "kind": "touch",
+              "x": 318.0,
+              "y": 474.0
+            },
+            {
+              "kind": "touch",
+              "x": 318.0,
+              "y": 474.0
+            },
+            {
+              "kind": "touch",
+              "x": 69.0,
+              "y": 190.0
+            },
+            {
+              "kind": "touch",
+              "x": 201.0,
+              "y": 426.0
+            }
+          ],
+          "frameworkErrors": []
+        },
+        "membership-saved": {
+          "pid": 61862,
+          "publications": {
+            "first": {
+              "title": "Saved native title",
+              "authors": [
+                "Source author"
+              ],
+              "rating": 4,
+              "sourceTitle": "Source first"
+            },
+            "second": {
+              "title": "Source second",
+              "authors": [
+                "Source author"
+              ],
+              "rating": null,
+              "sourceTitle": "Source second"
+            }
+          },
+          "collections": {
+            "custom": {
+              "name": "Native collection",
+              "members": [
+                "first",
+                "second"
+              ]
+            }
+          },
+          "keyboardInset": 0.0,
+          "pointerDowns": [
+            {
+              "kind": "touch",
+              "x": 69.0,
+              "y": 142.0
+            },
+            {
+              "kind": "touch",
+              "x": 201.0,
+              "y": 413.0
+            },
+            {
+              "kind": "touch",
+              "x": 229.0,
+              "y": 474.0
+            },
+            {
+              "kind": "touch",
+              "x": 69.0,
+              "y": 142.0
+            },
+            {
+              "kind": "touch",
+              "x": 212.0,
+              "y": 293.0
+            },
+            {
+              "kind": "touch",
+              "x": 201.0,
+              "y": 413.0
+            },
+            {
+              "kind": "touch",
+              "x": 318.0,
+              "y": 474.0
+            },
+            {
+              "kind": "touch",
+              "x": 318.0,
+              "y": 474.0
+            },
+            {
+              "kind": "touch",
+              "x": 69.0,
+              "y": 190.0
+            },
+            {
+              "kind": "touch",
+              "x": 201.0,
+              "y": 426.0
+            },
+            {
+              "kind": "touch",
+              "x": 152.0,
+              "y": 514.0
+            }
+          ],
+          "frameworkErrors": []
+        },
+        "delete-cancelled": {
+          "pid": 61862,
+          "publications": {
+            "first": {
+              "title": "Saved native title",
+              "authors": [
+                "Source author"
+              ],
+              "rating": 4,
+              "sourceTitle": "Source first"
+            },
+            "second": {
+              "title": "Source second",
+              "authors": [
+                "Source author"
+              ],
+              "rating": null,
+              "sourceTitle": "Source second"
+            }
+          },
+          "collections": {
+            "custom": {
+              "name": "Native collection",
+              "members": [
+                "first",
+                "second"
+              ]
+            }
+          },
+          "keyboardInset": 0.0,
+          "pointerDowns": [
+            {
+              "kind": "touch",
+              "x": 69.0,
+              "y": 142.0
+            },
+            {
+              "kind": "touch",
+              "x": 201.0,
+              "y": 413.0
+            },
+            {
+              "kind": "touch",
+              "x": 229.0,
+              "y": 474.0
+            },
+            {
+              "kind": "touch",
+              "x": 69.0,
+              "y": 142.0
+            },
+            {
+              "kind": "touch",
+              "x": 212.0,
+              "y": 293.0
+            },
+            {
+              "kind": "touch",
+              "x": 201.0,
+              "y": 413.0
+            },
+            {
+              "kind": "touch",
+              "x": 318.0,
+              "y": 474.0
+            },
+            {
+              "kind": "touch",
+              "x": 318.0,
+              "y": 474.0
+            },
+            {
+              "kind": "touch",
+              "x": 69.0,
+              "y": 190.0
+            },
+            {
+              "kind": "touch",
+              "x": 201.0,
+              "y": 426.0
+            },
+            {
+              "kind": "touch",
+              "x": 152.0,
+              "y": 514.0
+            },
+            {
+              "kind": "touch",
+              "x": 322.0,
+              "y": 426.0
+            },
+            {
+              "kind": "touch",
+              "x": 228.0,
+              "y": 527.0
+            }
+          ],
+          "frameworkErrors": []
+        },
+        "delete-failed": {
+          "pid": 61862,
+          "publications": {
+            "first": {
+              "title": "Saved native title",
+              "authors": [
+                "Source author"
+              ],
+              "rating": 4,
+              "sourceTitle": "Source first"
+            },
+            "second": {
+              "title": "Source second",
+              "authors": [
+                "Source author"
+              ],
+              "rating": null,
+              "sourceTitle": "Source second"
+            }
+          },
+          "collections": {
+            "custom": {
+              "name": "Native collection",
+              "members": [
+                "first",
+                "second"
+              ]
+            }
+          },
+          "keyboardInset": 0.0,
+          "pointerDowns": [
+            {
+              "kind": "touch",
+              "x": 69.0,
+              "y": 142.0
+            },
+            {
+              "kind": "touch",
+              "x": 201.0,
+              "y": 413.0
+            },
+            {
+              "kind": "touch",
+              "x": 229.0,
+              "y": 474.0
+            },
+            {
+              "kind": "touch",
+              "x": 69.0,
+              "y": 142.0
+            },
+            {
+              "kind": "touch",
+              "x": 212.0,
+              "y": 293.0
+            },
+            {
+              "kind": "touch",
+              "x": 201.0,
+              "y": 413.0
+            },
+            {
+              "kind": "touch",
+              "x": 318.0,
+              "y": 474.0
+            },
+            {
+              "kind": "touch",
+              "x": 318.0,
+              "y": 474.0
+            },
+            {
+              "kind": "touch",
+              "x": 69.0,
+              "y": 190.0
+            },
+            {
+              "kind": "touch",
+              "x": 201.0,
+              "y": 426.0
+            },
+            {
+              "kind": "touch",
+              "x": 152.0,
+              "y": 514.0
+            },
+            {
+              "kind": "touch",
+              "x": 322.0,
+              "y": 426.0
+            },
+            {
+              "kind": "touch",
+              "x": 228.0,
+              "y": 527.0
+            },
+            {
+              "kind": "touch",
+              "x": 322.0,
+              "y": 426.0
+            },
+            {
+              "kind": "touch",
+              "x": 318.0,
+              "y": 527.0
+            }
+          ],
+          "frameworkErrors": []
+        },
+        "delete-reconfirmed": {
+          "pid": 61862,
+          "publications": {
+            "first": {
+              "title": "Saved native title",
+              "authors": [
+                "Source author"
+              ],
+              "rating": 4,
+              "sourceTitle": "Source first"
+            },
+            "second": {
+              "title": "Source second",
+              "authors": [
+                "Source author"
+              ],
+              "rating": null,
+              "sourceTitle": "Source second"
+            }
+          },
+          "collections": {
+            "custom": {
+              "name": "Native collection",
+              "members": [
+                "first",
+                "second"
+              ]
+            }
+          },
+          "keyboardInset": 0.0,
+          "pointerDowns": [
+            {
+              "kind": "touch",
+              "x": 69.0,
+              "y": 142.0
+            },
+            {
+              "kind": "touch",
+              "x": 201.0,
+              "y": 413.0
+            },
+            {
+              "kind": "touch",
+              "x": 229.0,
+              "y": 474.0
+            },
+            {
+              "kind": "touch",
+              "x": 69.0,
+              "y": 142.0
+            },
+            {
+              "kind": "touch",
+              "x": 212.0,
+              "y": 293.0
+            },
+            {
+              "kind": "touch",
+              "x": 201.0,
+              "y": 413.0
+            },
+            {
+              "kind": "touch",
+              "x": 318.0,
+              "y": 474.0
+            },
+            {
+              "kind": "touch",
+              "x": 318.0,
+              "y": 474.0
+            },
+            {
+              "kind": "touch",
+              "x": 69.0,
+              "y": 190.0
+            },
+            {
+              "kind": "touch",
+              "x": 201.0,
+              "y": 426.0
+            },
+            {
+              "kind": "touch",
+              "x": 152.0,
+              "y": 514.0
+            },
+            {
+              "kind": "touch",
+              "x": 322.0,
+              "y": 426.0
+            },
+            {
+              "kind": "touch",
+              "x": 228.0,
+              "y": 527.0
+            },
+            {
+              "kind": "touch",
+              "x": 322.0,
+              "y": 426.0
+            },
+            {
+              "kind": "touch",
+              "x": 318.0,
+              "y": 527.0
+            },
+            {
+              "kind": "touch",
+              "x": 152.0,
+              "y": 514.0
+            }
+          ],
+          "frameworkErrors": []
+        },
+        "delete-retry-cancelled": {
+          "pid": 61862,
+          "publications": {
+            "first": {
+              "title": "Saved native title",
+              "authors": [
+                "Source author"
+              ],
+              "rating": 4,
+              "sourceTitle": "Source first"
+            },
+            "second": {
+              "title": "Source second",
+              "authors": [
+                "Source author"
+              ],
+              "rating": null,
+              "sourceTitle": "Source second"
+            }
+          },
+          "collections": {
+            "custom": {
+              "name": "Native collection",
+              "members": [
+                "first",
+                "second"
+              ]
+            }
+          },
+          "keyboardInset": 0.0,
+          "pointerDowns": [
+            {
+              "kind": "touch",
+              "x": 69.0,
+              "y": 142.0
+            },
+            {
+              "kind": "touch",
+              "x": 201.0,
+              "y": 413.0
+            },
+            {
+              "kind": "touch",
+              "x": 229.0,
+              "y": 474.0
+            },
+            {
+              "kind": "touch",
+              "x": 69.0,
+              "y": 142.0
+            },
+            {
+              "kind": "touch",
+              "x": 212.0,
+              "y": 293.0
+            },
+            {
+              "kind": "touch",
+              "x": 201.0,
+              "y": 413.0
+            },
+            {
+              "kind": "touch",
+              "x": 318.0,
+              "y": 474.0
+            },
+            {
+              "kind": "touch",
+              "x": 318.0,
+              "y": 474.0
+            },
+            {
+              "kind": "touch",
+              "x": 69.0,
+              "y": 190.0
+            },
+            {
+              "kind": "touch",
+              "x": 201.0,
+              "y": 426.0
+            },
+            {
+              "kind": "touch",
+              "x": 152.0,
+              "y": 514.0
+            },
+            {
+              "kind": "touch",
+              "x": 322.0,
+              "y": 426.0
+            },
+            {
+              "kind": "touch",
+              "x": 228.0,
+              "y": 527.0
+            },
+            {
+              "kind": "touch",
+              "x": 322.0,
+              "y": 426.0
+            },
+            {
+              "kind": "touch",
+              "x": 318.0,
+              "y": 527.0
+            },
+            {
+              "kind": "touch",
+              "x": 152.0,
+              "y": 514.0
+            },
+            {
+              "kind": "touch",
+              "x": 228.0,
+              "y": 527.0
+            }
+          ],
+          "frameworkErrors": []
+        },
+        "deleted": {
+          "pid": 61862,
+          "publications": {
+            "first": {
+              "title": "Saved native title",
+              "authors": [
+                "Source author"
+              ],
+              "rating": 4,
+              "sourceTitle": "Source first"
+            },
+            "second": {
+              "title": "Source second",
+              "authors": [
+                "Source author"
+              ],
+              "rating": null,
+              "sourceTitle": "Source second"
+            }
+          },
+          "collections": {},
+          "keyboardInset": 0.0,
+          "pointerDowns": [
+            {
+              "kind": "touch",
+              "x": 69.0,
+              "y": 142.0
+            },
+            {
+              "kind": "touch",
+              "x": 201.0,
+              "y": 413.0
+            },
+            {
+              "kind": "touch",
+              "x": 229.0,
+              "y": 474.0
+            },
+            {
+              "kind": "touch",
+              "x": 69.0,
+              "y": 142.0
+            },
+            {
+              "kind": "touch",
+              "x": 212.0,
+              "y": 293.0
+            },
+            {
+              "kind": "touch",
+              "x": 201.0,
+              "y": 413.0
+            },
+            {
+              "kind": "touch",
+              "x": 318.0,
+              "y": 474.0
+            },
+            {
+              "kind": "touch",
+              "x": 318.0,
+              "y": 474.0
+            },
+            {
+              "kind": "touch",
+              "x": 69.0,
+              "y": 190.0
+            },
+            {
+              "kind": "touch",
+              "x": 201.0,
+              "y": 426.0
+            },
+            {
+              "kind": "touch",
+              "x": 152.0,
+              "y": 514.0
+            },
+            {
+              "kind": "touch",
+              "x": 322.0,
+              "y": 426.0
+            },
+            {
+              "kind": "touch",
+              "x": 228.0,
+              "y": 527.0
+            },
+            {
+              "kind": "touch",
+              "x": 322.0,
+              "y": 426.0
+            },
+            {
+              "kind": "touch",
+              "x": 318.0,
+              "y": 527.0
+            },
+            {
+              "kind": "touch",
+              "x": 152.0,
+              "y": 514.0
+            },
+            {
+              "kind": "touch",
+              "x": 228.0,
+              "y": 527.0
+            },
+            {
+              "kind": "touch",
+              "x": 322.0,
+              "y": 426.0
+            },
+            {
+              "kind": "touch",
+              "x": 318.0,
+              "y": 527.0
+            }
+          ],
+          "frameworkErrors": []
+        },
+        "created": {
+          "pid": 61862,
+          "publications": {
+            "first": {
+              "title": "Saved native title",
+              "authors": [
+                "Source author"
+              ],
+              "rating": 4,
+              "sourceTitle": "Source first"
+            },
+            "second": {
+              "title": "Source second",
+              "authors": [
+                "Source author"
+              ],
+              "rating": null,
+              "sourceTitle": "Source second"
+            }
+          },
+          "collections": {
+            "5b6d7ab1-3811-421e-bd06-64458fc2a497": {
+              "name": "Native created",
+              "members": [
+                "first",
+                "second"
+              ]
+            }
+          },
+          "keyboardInset": 0.0,
+          "pointerDowns": [
+            {
+              "kind": "touch",
+              "x": 69.0,
+              "y": 142.0
+            },
+            {
+              "kind": "touch",
+              "x": 201.0,
+              "y": 413.0
+            },
+            {
+              "kind": "touch",
+              "x": 229.0,
+              "y": 474.0
+            },
+            {
+              "kind": "touch",
+              "x": 69.0,
+              "y": 142.0
+            },
+            {
+              "kind": "touch",
+              "x": 212.0,
+              "y": 293.0
+            },
+            {
+              "kind": "touch",
+              "x": 201.0,
+              "y": 413.0
+            },
+            {
+              "kind": "touch",
+              "x": 318.0,
+              "y": 474.0
+            },
+            {
+              "kind": "touch",
+              "x": 318.0,
+              "y": 474.0
+            },
+            {
+              "kind": "touch",
+              "x": 69.0,
+              "y": 190.0
+            },
+            {
+              "kind": "touch",
+              "x": 201.0,
+              "y": 426.0
+            },
+            {
+              "kind": "touch",
+              "x": 152.0,
+              "y": 514.0
+            },
+            {
+              "kind": "touch",
+              "x": 322.0,
+              "y": 426.0
+            },
+            {
+              "kind": "touch",
+              "x": 228.0,
+              "y": 527.0
+            },
+            {
+              "kind": "touch",
+              "x": 322.0,
+              "y": 426.0
+            },
+            {
+              "kind": "touch",
+              "x": 318.0,
+              "y": 527.0
+            },
+            {
+              "kind": "touch",
+              "x": 152.0,
+              "y": 514.0
+            },
+            {
+              "kind": "touch",
+              "x": 228.0,
+              "y": 527.0
+            },
+            {
+              "kind": "touch",
+              "x": 322.0,
+              "y": 426.0
+            },
+            {
+              "kind": "touch",
+              "x": 318.0,
+              "y": 527.0
+            },
+            {
+              "kind": "touch",
+              "x": 201.0,
+              "y": 716.0
+            },
+            {
+              "kind": "touch",
+              "x": 201.0,
+              "y": 290.0
+            },
+            {
+              "kind": "touch",
+              "x": 317.0,
+              "y": 390.0
+            }
+          ],
+          "frameworkErrors": []
+        },
+        "restored": {
+          "pid": 61942,
+          "publications": {
+            "first": {
+              "title": "Saved native title",
+              "authors": [
+                "Source author"
+              ],
+              "rating": 4,
+              "sourceTitle": "Source first"
+            },
+            "second": {
+              "title": "Source second",
+              "authors": [
+                "Source author"
+              ],
+              "rating": null,
+              "sourceTitle": "Source second"
+            }
+          },
+          "collections": {
+            "5b6d7ab1-3811-421e-bd06-64458fc2a497": {
+              "name": "Native created",
+              "members": [
+                "first",
+                "second"
+              ]
+            }
+          },
+          "keyboardInset": 0.0,
+          "pointerDowns": [],
+          "frameworkErrors": []
+        }
+      },
+      "rawReports": {
+        "after-1.json": "e6c114cde9e51fc28ac5fa351fbbb95d5e999f41cdc026d24f5d9144962c984c",
+        "after-10.json": "3184155d83f37d07e390aa0ba48fef83f4d968951d5592aeae8babac6ecc5b25",
+        "after-11.json": "74525ec410433cdfb9fcd3f3a9f2556efeeb7117241e098640598c3e32fcd04a",
+        "after-12.json": "1bad8ba3bfb57042711ce7fdb583e1e32e8dc105dd0e42669b30fa28ff2cfeb3",
+        "after-13.json": "5b4fdb286c5fb7e71ceaac1c83c5756b39bf5667fa03495f601fe971ca6aa057",
+        "after-14.json": "190f87e97355f0bc5ddc1f8e65ab013bacddf7c8c33175204f29b211c08563d3",
+        "after-15.json": "aa77ff4ab9bb5bff29357369367c398393c43e0d0534f752cda8fdecf92f85c5",
+        "after-16.json": "159bfaa3e6c903b0efb81fc4c17e53eb4ac9fa08115c3588316c9cf9fb733f45",
+        "after-17.json": "2a0f4594874f7424b50e1d09b4e67ae1a42518cc75214ff67ec55d7d559a643d",
+        "after-18.json": "7aacf624c9d8618cf091f5e615f293b10310158ffe4d266787f139c8297e1266",
+        "after-19.json": "16d7370d448ed3abea447c34283f9247ccba36e36796d5c2fa752cef98fb0c32",
+        "after-2.json": "aad9d1c85b89e42e2adce7d523d44bb7faf0b1d9a5b5922176f8e588d5be1b16",
+        "after-20.json": "fccb4a40795ec969bfcf36d6365f578b2f1235faf5b8931ae4b26d891dc6fee8",
+        "after-21.json": "ad049c8100252176956011316ed3fb1ddf75fd346d696bb79240bb4db37a6b4b",
+        "after-22.json": "840650e45e139a4b5b862170fc01305c870da5580764c568747ce78a8ed50504",
+        "after-23.json": "84a8d55625a2f7e692587445525b710a2cc2f1b0f40ee74ccc9c3e65b299fc02",
+        "after-25.json": "4cb63a277dfe7a0072d4f849c012f58144949cc9774b14683e16e475a590bd57",
+        "after-26.json": "0b409f9091be7c8218b408335b82e7aecc3c91b79c2ca7af6fc82c0bc99e3972",
+        "after-4.json": "31fe69ea995bb5c54e1e6923e031327db4bf472fcbd2daa98442e1933681974f",
+        "after-5.json": "2408507a2b694925fd2b6d4845d274a89a12a4ffc08361240b2dd41a642b462d",
+        "after-6.json": "315cee2cc16537dc531be78b9831d3f0dffdffbc644cd9801b4d44a976ef175c",
+        "after-7.json": "2fbf6dacd737e7c8518f496354da3c5bad8b766888287bfa569189928536eda3",
+        "after-9.json": "969f09ea8b1d7987baceb48303ae2c9a97ee8f0548ac865765bf8d0f4b5eb3d0",
+        "before-0.json": "7eb493e238ea8c6215d687abbb3a8409987457ac4b088b61a2b6a4c3185022b4",
+        "before-1.json": "de8d7da77414b1d896399f8eb843b47c504f5218a370036053d941f89dfedf2a",
+        "before-10.json": "c6542dc90ab55310b74daec9bca500ce675b39a7ca5750d776d25fb120b13231",
+        "before-11.json": "14c17e10d16c186cd1e2cd24c5fc6c666231192404da67e078818cf63241371c",
+        "before-12.json": "651518e1c0ffb0ddb26693b81808946df42176d915064e37f19c570ea71f4ca9",
+        "before-13.json": "0c1bfd2427594f61835532e9b0bb105aa152727c2b92c3df5c38784dd4aa110f",
+        "before-14.json": "9f63e7c4e796775eb4c2b9e0508f62d4d408809acd6ed91e7fc163b84006b33f",
+        "before-15.json": "022abc0bc2c63a9f5efb2ceccb9ed3133225ceeee6e1fc7ccbbc62b91289410a",
+        "before-16.json": "0078fb7facd6235a809dd616932841497958abe25d78cafa82ab4710588521e3",
+        "before-17.json": "ee687a7ea21a9554d312b74c35da053f315204a7d86fcf507a88cb4ab3dff74c",
+        "before-18.json": "b1037031632cc20dae8341544abaa31d105bfaf01d23bba0111bc14bc9d19eb1",
+        "before-19.json": "de93b035202f4210748468778f96575f6f8ecf41e6b625ea311896f2e228ba0d",
+        "before-20.json": "855e8c1999fa1207d1fe8c38ee72e4cec3a9b62c4b468b0325df3b38ae6144a7",
+        "before-21.json": "ee831a6b6de5b478518d38d98c8e312adbaf3f5eb109319e75044e33e721a53c",
+        "before-22.json": "35bbc7628040c5f283b947579b3baa392137ec7e6f066dea6092356889a34897",
+        "before-24.json": "481c196189f63a508a653b20101c3efc13c10e0f9572114f2e514e38bca5ce29",
+        "before-25.json": "43679ac247aee24f6f82f61ecbee2815f300029e630370f7823025a15dbe4c0d",
+        "before-3.json": "279eb34a8749393a2f8c9ae453243f8638bf8badcdcf4b6648f6cd6fbd65cae6",
+        "before-4.json": "21f22ce0db835c8dd647824e87cf8beeee20f36e634e5f03591c2f4330e3ebb3",
+        "before-5.json": "6b3c203f0bab9f2d424d37272f9c4a14b3bd3f940d8275c50a938067a324f2d6",
+        "before-6.json": "93ec78f49c9fb9fe69c52f30eeb98c39a6299aa291703ee045c3cf5aab96294b",
+        "before-8.json": "e3b64608eeb22eaf650eba9a2e89e3ff7a211c87871d95586d0fde55a617a501",
+        "before-9.json": "0c442f0166424e85d038763db4cdccda0d3c297efbdd9480f9f2eeb4c579b158",
+        "cancelled.json": "0b64267a9b309fbdd0c2ae722c690289857375d08de766abd1f704535c82e1cb",
+        "collection-read-only.json": "a9c65953a0e9ee79d93ca6b82bbe31710b47a251299596bcadadd9f501620d11",
+        "collection-writable.json": "9a1c409272520c350704ee6692a94e2c42c553935c7fd5e3aee90ceb1ec2d3d5",
+        "created.json": "94a02aaf8470a961f9781838daeb838423ea94b5048fa047b66702bce60cbe21",
+        "delete-cancelled.json": "9a7dc7fbb3fba6154e98affecc359f202e456f1e6154c6c02a5aa61546ee36a6",
+        "delete-failed.json": "2f99cad3bb7d05345de1011a3f9831321bf84ab641c15543217706e344375e8a",
+        "delete-read-only.json": "2ba6bc9d43707c8060968e0781877cb862e069ddc56b166d6e82537f773551e6",
+        "delete-reconfirmed.json": "5774712543ef2609e216c56f4ad4e77bef6334e3f046c187cf256698765d2da2",
+        "delete-retry-cancelled.json": "f6893011bacb1d308284911f6d1abbcde2189e3b7a3cba73893ce74be9cc8e58",
+        "delete-writable.json": "bf045dfbb6453f5fd23c0f7937f4f7d610cc20b8ff6928786666d3e030061b08",
+        "deleted.json": "76bd5b05d2ee390fc1a12caa095e3ca835177bdd62d95edc97cdc4745e286aaa",
+        "initial.json": "8cb7d9b097e63b413a90a037df4ab497eb303bd9493571f86db02dc8584efc83",
+        "keyboard-2.json": "2b6fcfc13474b7b0c9d1d4823fe22c4a14a2079b062d15c405b29f70ccc24c0f",
+        "keyboard-23.json": "57090352546ec8e3ee8e5cdf585535fd65aa996030f23054798f7115ee63db55",
+        "keyboard-7.json": "537d7a289168a630d5a63da4bbeb59e59b1113efcee4aa088c5ddc8f96315c5c",
+        "membership-failed.json": "9d30eb28888c004be1790e07e1cfa61d4dbe651d86d302a49347257ae1b39781",
+        "membership-saved.json": "3fe5fda1ba4ec4148c616d88df8cacdf0361902117d797ee2721dbd72b755f62",
+        "metadata-failed.json": "325eebc42aa82eb47af4ba5c3bf45f85cbfa6b22d48c21e4f64eb8c37fad74df",
+        "metadata-saved.json": "c4e909ebc03f8bd5a8306cb2aeba96c504c59a27246b50a4ff3678f8b90387c6",
+        "read-only.json": "e62b2c6dd20361ceb5fa5e0bfdba2c03054c6b2d285a17649fa15a0a31d3aed3",
+        "restored.json": "f5409cb243cea583c36cfd49f58df6a08adc8f89562c2f1f29e14ce1ce560e63",
+        "summary.json": "2b3d3810f4ef6ab58f83165acb0bf383398ec7a8679cec66d5b8a9f6c2f84407",
+        "typed-24.json": "ce85fe56b18b00d303fbc628fffe25f7ef3bc18e4471a7e14134bbd802b3e663",
+        "typed-3.json": "f87d48ea55074f3dbc01d46b4aee26cfedaae154c2aa7a32eb24cc5fad36ad40",
+        "typed-8.json": "830e04e481990ae744dd7d924f4baaf239acf9f1661a9328aa4609caa6c4a7d1",
+        "writable.json": "5330016ff4eb85db60c74f0f48fee3334cef6ba6ffeb44baf4d4545795c1b721"
+      },
+      "rawDirectory": "/private/tmp/fbooks-library-ios-20261127-04"
+    },
+    "android": {
+      "summary": {
+        "passed": true,
+        "platform": "android-simulator",
+        "nativeInput": true,
+        "processes": [
+          19425,
+          20843
+        ],
+        "actions": [
+          {
+            "kind": "native-touch",
+            "label": "Edit first",
+            "pid": 19425,
+            "target": {
+              "x": 65.69892501831055,
+              "y": 104.0,
+              "width": 101.705078125,
+              "height": 48.0
+            }
+          },
+          {
+            "kind": "native-touch",
+            "label": "metadata-title",
+            "pid": 19425,
+            "target": {
+              "x": 205.71428571428572,
+              "y": 395.5714285714286,
+              "width": 323.42857142857144,
+              "height": 72.0,
+              "text": "Source first"
+            }
+          },
+          {
+            "kind": "native-keyboard",
+            "text": "Cancelled native draft",
+            "pid": 19425
+          },
+          {
+            "kind": "native-touch",
+            "label": "Cancel",
+            "pid": 19425,
+            "target": {
+              "x": 239.42857142857144,
+              "y": 513.9047619047619,
+              "width": 80.0,
+              "height": 48.0
+            }
+          },
+          {
+            "kind": "native-touch",
+            "label": "Edit first",
+            "pid": 19425,
+            "target": {
+              "x": 65.69892501831055,
+              "y": 104.0,
+              "width": 101.705078125,
+              "height": 48.0
+            }
+          },
+          {
+            "kind": "native-touch",
+            "label": "metadata-rating-4",
+            "pid": 19425,
+            "target": {
+              "x": 212.0,
+              "y": 275.5714285714286,
+              "width": 48.0,
+              "height": 48.0
+            }
+          },
+          {
+            "kind": "native-touch",
+            "label": "metadata-title",
+            "pid": 19425,
+            "target": {
+              "x": 205.71428571428572,
+              "y": 395.5714285714286,
+              "width": 323.42857142857144,
+              "height": 72.0,
+              "text": "Source first"
+            }
+          },
+          {
+            "kind": "native-keyboard",
+            "text": "Saved native title",
+            "pid": 19425
+          },
+          {
+            "kind": "native-touch",
+            "label": "metadata-save",
+            "pid": 19425,
+            "target": {
+              "x": 327.42857142857144,
+              "y": 513.9047619047619,
+              "width": 80.0,
+              "height": 48.0
+            }
+          },
+          {
+            "kind": "native-touch",
+            "label": "metadata-save",
+            "pid": 19425,
+            "target": {
+              "x": 327.42857142857144,
+              "y": 513.9047619047619,
+              "width": 80.0,
+              "height": 48.0
+            }
+          },
+          {
+            "kind": "native-touch",
+            "label": "Manage both",
+            "pid": 19425,
+            "target": {
+              "x": 65.69892501831055,
+              "y": 152.0,
+              "width": 131.3978500366211,
+              "height": 48.0
+            }
+          },
+          {
+            "kind": "native-touch",
+            "label": "collection-membership-custom",
+            "pid": 19425,
+            "target": {
+              "x": 205.71428571428572,
+              "y": 432.64285714285717,
+              "width": 323.42857142857144,
+              "height": 56.0,
+              "selected": false
+            }
+          },
+          {
+            "kind": "native-touch",
+            "label": "collection-membership-retry-custom",
+            "pid": 19425,
+            "target": {
+              "x": 152.0,
+              "y": 520.6428571428571,
+              "width": 80.0,
+              "height": 48.0
+            }
+          },
+          {
+            "kind": "native-touch",
+            "label": "delete-collection-membership-custom",
+            "pid": 19425,
+            "target": {
+              "x": 331.42857142857144,
+              "y": 432.64285714285717,
+              "width": 48.0,
+              "height": 48.0
+            }
+          },
+          {
+            "kind": "native-touch",
+            "label": "Cancel",
+            "pid": 19425,
+            "target": {
+              "x": 239.42857142857144,
+              "y": 532.6428571428571,
+              "width": 80.0,
+              "height": 48.0
+            }
+          },
+          {
+            "kind": "native-touch",
+            "label": "delete-collection-membership-custom",
+            "pid": 19425,
+            "target": {
+              "x": 331.42857142857144,
+              "y": 432.64285714285717,
+              "width": 48.0,
+              "height": 48.0
+            }
+          },
+          {
+            "kind": "native-touch",
+            "label": "Delete",
+            "pid": 19425,
+            "target": {
+              "x": 327.42857142857144,
+              "y": 532.6428571428571,
+              "width": 80.0,
+              "height": 48.0
+            }
+          },
+          {
+            "kind": "native-touch",
+            "label": "collection-membership-retry-custom",
+            "pid": 19425,
+            "target": {
+              "x": 152.0,
+              "y": 520.6428571428571,
+              "width": 80.0,
+              "height": 48.0
+            }
+          },
+          {
+            "kind": "native-touch",
+            "label": "Cancel",
+            "pid": 19425,
+            "target": {
+              "x": 239.42857142857144,
+              "y": 532.6428571428571,
+              "width": 80.0,
+              "height": 48.0
+            }
+          },
+          {
+            "kind": "native-touch",
+            "label": "delete-collection-membership-custom",
+            "pid": 19425,
+            "target": {
+              "x": 331.42857142857144,
+              "y": 432.64285714285717,
+              "width": 48.0,
+              "height": 48.0
+            }
+          },
+          {
+            "kind": "native-touch",
+            "label": "Delete",
+            "pid": 19425,
+            "target": {
+              "x": 327.42857142857144,
+              "y": 532.6428571428571,
+              "width": 80.0,
+              "height": 48.0
+            }
+          },
+          {
+            "kind": "native-touch",
+            "label": "New collection",
+            "pid": 19425,
+            "target": {
+              "x": 214.497125353132,
+              "y": 721.6428571428571,
+              "width": 129.8628921508789,
+              "height": 48.0
+            }
+          },
+          {
+            "kind": "native-touch",
+            "label": "new-collection-name",
+            "pid": 19425,
+            "target": {
+              "x": 205.71428571428572,
+              "y": 290.45238095238096,
+              "width": 323.42857142857144,
+              "height": 72.0,
+              "text": ""
+            }
+          },
+          {
+            "kind": "native-keyboard",
+            "text": "Native created",
+            "pid": 19425
+          },
+          {
+            "kind": "native-touch",
+            "label": "Create",
+            "pid": 19425,
+            "target": {
+              "x": 327.42857142857144,
+              "y": 391.45238095238096,
+              "width": 80.0,
+              "height": 48.0
+            }
+          },
+          {
+            "kind": "native-touch",
+            "label": "Done",
+            "pid": 19425,
+            "target": {
+              "x": 327.42857142857144,
+              "y": 721.6428571428571,
+              "width": 80.0,
+              "height": 48.0
+            }
+          }
+        ],
+        "snapshots": [
+          {
+            "label": "initial",
+            "pid": 19425
+          },
+          {
+            "label": "before-0",
+            "pid": 19425
+          },
+          {
+            "label": "after-1",
+            "pid": 19425
+          },
+          {
+            "label": "before-1",
+            "pid": 19425
+          },
+          {
+            "label": "after-2",
+            "pid": 19425
+          },
+          {
+            "label": "keyboard-2",
+            "pid": 19425
+          },
+          {
+            "label": "typed-3",
+            "pid": 19425
+          },
+          {
+            "label": "before-3",
+            "pid": 19425
+          },
+          {
+            "label": "after-4",
+            "pid": 19425
+          },
+          {
+            "label": "cancelled",
+            "pid": 19425
+          },
+          {
+            "label": "before-4",
+            "pid": 19425
+          },
+          {
+            "label": "after-5",
+            "pid": 19425
+          },
+          {
+            "label": "before-5",
+            "pid": 19425
+          },
+          {
+            "label": "after-6",
+            "pid": 19425
+          },
+          {
+            "label": "before-6",
+            "pid": 19425
+          },
+          {
+            "label": "after-7",
+            "pid": 19425
+          },
+          {
+            "label": "keyboard-7",
+            "pid": 19425
+          },
+          {
+            "label": "typed-8",
+            "pid": 19425
+          },
+          {
+            "label": "read-only",
+            "pid": 19425
+          },
+          {
+            "label": "before-8",
+            "pid": 19425
+          },
+          {
+            "label": "after-9",
+            "pid": 19425
+          },
+          {
+            "label": "metadata-failed",
+            "pid": 19425
+          },
+          {
+            "label": "writable",
+            "pid": 19425
+          },
+          {
+            "label": "before-9",
+            "pid": 19425
+          },
+          {
+            "label": "after-10",
+            "pid": 19425
+          },
+          {
+            "label": "metadata-saved",
+            "pid": 19425
+          },
+          {
+            "label": "before-10",
+            "pid": 19425
+          },
+          {
+            "label": "after-11",
+            "pid": 19425
+          },
+          {
+            "label": "collection-read-only",
+            "pid": 19425
+          },
+          {
+            "label": "before-11",
+            "pid": 19425
+          },
+          {
+            "label": "after-12",
+            "pid": 19425
+          },
+          {
+            "label": "membership-failed",
+            "pid": 19425
+          },
+          {
+            "label": "collection-writable",
+            "pid": 19425
+          },
+          {
+            "label": "before-12",
+            "pid": 19425
+          },
+          {
+            "label": "after-13",
+            "pid": 19425
+          },
+          {
+            "label": "membership-saved",
+            "pid": 19425
+          },
+          {
+            "label": "before-13",
+            "pid": 19425
+          },
+          {
+            "label": "after-14",
+            "pid": 19425
+          },
+          {
+            "label": "before-14",
+            "pid": 19425
+          },
+          {
+            "label": "after-15",
+            "pid": 19425
+          },
+          {
+            "label": "delete-cancelled",
+            "pid": 19425
+          },
+          {
+            "label": "delete-read-only",
+            "pid": 19425
+          },
+          {
+            "label": "before-15",
+            "pid": 19425
+          },
+          {
+            "label": "after-16",
+            "pid": 19425
+          },
+          {
+            "label": "before-16",
+            "pid": 19425
+          },
+          {
+            "label": "after-17",
+            "pid": 19425
+          },
+          {
+            "label": "delete-failed",
+            "pid": 19425
+          },
+          {
+            "label": "delete-writable",
+            "pid": 19425
+          },
+          {
+            "label": "before-17",
+            "pid": 19425
+          },
+          {
+            "label": "after-18",
+            "pid": 19425
+          },
+          {
+            "label": "delete-reconfirmed",
+            "pid": 19425
+          },
+          {
+            "label": "before-18",
+            "pid": 19425
+          },
+          {
+            "label": "after-19",
+            "pid": 19425
+          },
+          {
+            "label": "delete-retry-cancelled",
+            "pid": 19425
+          },
+          {
+            "label": "before-19",
+            "pid": 19425
+          },
+          {
+            "label": "after-20",
+            "pid": 19425
+          },
+          {
+            "label": "before-20",
+            "pid": 19425
+          },
+          {
+            "label": "after-21",
+            "pid": 19425
+          },
+          {
+            "label": "deleted",
+            "pid": 19425
+          },
+          {
+            "label": "before-21",
+            "pid": 19425
+          },
+          {
+            "label": "after-22",
+            "pid": 19425
+          },
+          {
+            "label": "before-22",
+            "pid": 19425
+          },
+          {
+            "label": "after-23",
+            "pid": 19425
+          },
+          {
+            "label": "keyboard-23",
+            "pid": 19425
+          },
+          {
+            "label": "typed-24",
+            "pid": 19425
+          },
+          {
+            "label": "before-24",
+            "pid": 19425
+          },
+          {
+            "label": "after-25",
+            "pid": 19425
+          },
+          {
+            "label": "created",
+            "pid": 19425
+          },
+          {
+            "label": "before-25",
+            "pid": 19425
+          },
+          {
+            "label": "after-26",
+            "pid": 19425
+          },
+          {
+            "label": "restored",
+            "pid": 20843
+          }
+        ],
+        "limitations": [
+          "ASCII input only; no CJK IME or physical-device claim",
+          "Production dialogs and repositories in isolated shell; navigation not covered",
+          "New-collection creation failure and tablet/desktop native input not covered"
+        ]
+      },
+      "states": {
+        "initial": {
+          "pid": 19425,
+          "publications": {
+            "first": {
+              "title": "Source first",
+              "authors": [
+                "Source author"
+              ],
+              "rating": null,
+              "sourceTitle": "Source first"
+            },
+            "second": {
+              "title": "Source second",
+              "authors": [
+                "Source author"
+              ],
+              "rating": null,
+              "sourceTitle": "Source second"
+            }
+          },
+          "collections": {
+            "custom": {
+              "name": "Native collection",
+              "members": []
+            }
+          },
+          "keyboardInset": 0.0,
+          "pointerDowns": [],
+          "frameworkErrors": []
+        },
+        "cancelled": {
+          "pid": 19425,
+          "publications": {
+            "first": {
+              "title": "Source first",
+              "authors": [
+                "Source author"
+              ],
+              "rating": null,
+              "sourceTitle": "Source first"
+            },
+            "second": {
+              "title": "Source second",
+              "authors": [
+                "Source author"
+              ],
+              "rating": null,
+              "sourceTitle": "Source second"
+            }
+          },
+          "collections": {
+            "custom": {
+              "name": "Native collection",
+              "members": []
+            }
+          },
+          "keyboardInset": 0.0,
+          "pointerDowns": [
+            {
+              "kind": "touch",
+              "x": 65.52380952380952,
+              "y": 104.0
+            },
+            {
+              "kind": "touch",
+              "x": 205.71428571428572,
+              "y": 395.42857142857144
+            },
+            {
+              "kind": "touch",
+              "x": 239.23809523809524,
+              "y": 513.9047619047619
+            }
+          ],
+          "frameworkErrors": []
+        },
+        "metadata-failed": {
+          "pid": 19425,
+          "publications": {
+            "first": {
+              "title": "Source first",
+              "authors": [
+                "Source author"
+              ],
+              "rating": null,
+              "sourceTitle": "Source first"
+            },
+            "second": {
+              "title": "Source second",
+              "authors": [
+                "Source author"
+              ],
+              "rating": null,
+              "sourceTitle": "Source second"
+            }
+          },
+          "collections": {
+            "custom": {
+              "name": "Native collection",
+              "members": []
+            }
+          },
+          "keyboardInset": 336.3809523809524,
+          "pointerDowns": [
+            {
+              "kind": "touch",
+              "x": 65.52380952380952,
+              "y": 104.0
+            },
+            {
+              "kind": "touch",
+              "x": 205.71428571428572,
+              "y": 395.42857142857144
+            },
+            {
+              "kind": "touch",
+              "x": 239.23809523809524,
+              "y": 513.9047619047619
+            },
+            {
+              "kind": "touch",
+              "x": 65.52380952380952,
+              "y": 104.0
+            },
+            {
+              "kind": "touch",
+              "x": 211.8095238095238,
+              "y": 275.42857142857144
+            },
+            {
+              "kind": "touch",
+              "x": 205.71428571428572,
+              "y": 395.42857142857144
+            },
+            {
+              "kind": "touch",
+              "x": 327.6190476190476,
+              "y": 513.9047619047619
+            }
+          ],
+          "frameworkErrors": [],
+          "retainedDraft": "Saved native title"
+        },
+        "metadata-saved": {
+          "pid": 19425,
+          "publications": {
+            "first": {
+              "title": "Saved native title",
+              "authors": [
+                "Source author"
+              ],
+              "rating": 4,
+              "sourceTitle": "Source first"
+            },
+            "second": {
+              "title": "Source second",
+              "authors": [
+                "Source author"
+              ],
+              "rating": null,
+              "sourceTitle": "Source second"
+            }
+          },
+          "collections": {
+            "custom": {
+              "name": "Native collection",
+              "members": []
+            }
+          },
+          "keyboardInset": 0.0,
+          "pointerDowns": [
+            {
+              "kind": "touch",
+              "x": 65.52380952380952,
+              "y": 104.0
+            },
+            {
+              "kind": "touch",
+              "x": 205.71428571428572,
+              "y": 395.42857142857144
+            },
+            {
+              "kind": "touch",
+              "x": 239.23809523809524,
+              "y": 513.9047619047619
+            },
+            {
+              "kind": "touch",
+              "x": 65.52380952380952,
+              "y": 104.0
+            },
+            {
+              "kind": "touch",
+              "x": 211.8095238095238,
+              "y": 275.42857142857144
+            },
+            {
+              "kind": "touch",
+              "x": 205.71428571428572,
+              "y": 395.42857142857144
+            },
+            {
+              "kind": "touch",
+              "x": 327.6190476190476,
+              "y": 513.9047619047619
+            },
+            {
+              "kind": "touch",
+              "x": 327.6190476190476,
+              "y": 513.9047619047619
+            }
+          ],
+          "frameworkErrors": []
+        },
+        "membership-failed": {
+          "pid": 19425,
+          "publications": {
+            "first": {
+              "title": "Saved native title",
+              "authors": [
+                "Source author"
+              ],
+              "rating": 4,
+              "sourceTitle": "Source first"
+            },
+            "second": {
+              "title": "Source second",
+              "authors": [
+                "Source author"
+              ],
+              "rating": null,
+              "sourceTitle": "Source second"
+            }
+          },
+          "collections": {
+            "custom": {
+              "name": "Native collection",
+              "members": []
+            }
+          },
+          "keyboardInset": 0.0,
+          "pointerDowns": [
+            {
+              "kind": "touch",
+              "x": 65.52380952380952,
+              "y": 104.0
+            },
+            {
+              "kind": "touch",
+              "x": 205.71428571428572,
+              "y": 395.42857142857144
+            },
+            {
+              "kind": "touch",
+              "x": 239.23809523809524,
+              "y": 513.9047619047619
+            },
+            {
+              "kind": "touch",
+              "x": 65.52380952380952,
+              "y": 104.0
+            },
+            {
+              "kind": "touch",
+              "x": 211.8095238095238,
+              "y": 275.42857142857144
+            },
+            {
+              "kind": "touch",
+              "x": 205.71428571428572,
+              "y": 395.42857142857144
+            },
+            {
+              "kind": "touch",
+              "x": 327.6190476190476,
+              "y": 513.9047619047619
+            },
+            {
+              "kind": "touch",
+              "x": 327.6190476190476,
+              "y": 513.9047619047619
+            },
+            {
+              "kind": "touch",
+              "x": 65.52380952380952,
+              "y": 152.0
+            },
+            {
+              "kind": "touch",
+              "x": 205.71428571428572,
+              "y": 432.76190476190476
+            }
+          ],
+          "frameworkErrors": []
+        },
+        "membership-saved": {
+          "pid": 19425,
+          "publications": {
+            "first": {
+              "title": "Saved native title",
+              "authors": [
+                "Source author"
+              ],
+              "rating": 4,
+              "sourceTitle": "Source first"
+            },
+            "second": {
+              "title": "Source second",
+              "authors": [
+                "Source author"
+              ],
+              "rating": null,
+              "sourceTitle": "Source second"
+            }
+          },
+          "collections": {
+            "custom": {
+              "name": "Native collection",
+              "members": [
+                "first",
+                "second"
+              ]
+            }
+          },
+          "keyboardInset": 0.0,
+          "pointerDowns": [
+            {
+              "kind": "touch",
+              "x": 65.52380952380952,
+              "y": 104.0
+            },
+            {
+              "kind": "touch",
+              "x": 205.71428571428572,
+              "y": 395.42857142857144
+            },
+            {
+              "kind": "touch",
+              "x": 239.23809523809524,
+              "y": 513.9047619047619
+            },
+            {
+              "kind": "touch",
+              "x": 65.52380952380952,
+              "y": 104.0
+            },
+            {
+              "kind": "touch",
+              "x": 211.8095238095238,
+              "y": 275.42857142857144
+            },
+            {
+              "kind": "touch",
+              "x": 205.71428571428572,
+              "y": 395.42857142857144
+            },
+            {
+              "kind": "touch",
+              "x": 327.6190476190476,
+              "y": 513.9047619047619
+            },
+            {
+              "kind": "touch",
+              "x": 327.6190476190476,
+              "y": 513.9047619047619
+            },
+            {
+              "kind": "touch",
+              "x": 65.52380952380952,
+              "y": 152.0
+            },
+            {
+              "kind": "touch",
+              "x": 205.71428571428572,
+              "y": 432.76190476190476
+            },
+            {
+              "kind": "touch",
+              "x": 152.0,
+              "y": 520.7619047619048
+            }
+          ],
+          "frameworkErrors": []
+        },
+        "delete-cancelled": {
+          "pid": 19425,
+          "publications": {
+            "first": {
+              "title": "Saved native title",
+              "authors": [
+                "Source author"
+              ],
+              "rating": 4,
+              "sourceTitle": "Source first"
+            },
+            "second": {
+              "title": "Source second",
+              "authors": [
+                "Source author"
+              ],
+              "rating": null,
+              "sourceTitle": "Source second"
+            }
+          },
+          "collections": {
+            "custom": {
+              "name": "Native collection",
+              "members": [
+                "first",
+                "second"
+              ]
+            }
+          },
+          "keyboardInset": 0.0,
+          "pointerDowns": [
+            {
+              "kind": "touch",
+              "x": 65.52380952380952,
+              "y": 104.0
+            },
+            {
+              "kind": "touch",
+              "x": 205.71428571428572,
+              "y": 395.42857142857144
+            },
+            {
+              "kind": "touch",
+              "x": 239.23809523809524,
+              "y": 513.9047619047619
+            },
+            {
+              "kind": "touch",
+              "x": 65.52380952380952,
+              "y": 104.0
+            },
+            {
+              "kind": "touch",
+              "x": 211.8095238095238,
+              "y": 275.42857142857144
+            },
+            {
+              "kind": "touch",
+              "x": 205.71428571428572,
+              "y": 395.42857142857144
+            },
+            {
+              "kind": "touch",
+              "x": 327.6190476190476,
+              "y": 513.9047619047619
+            },
+            {
+              "kind": "touch",
+              "x": 327.6190476190476,
+              "y": 513.9047619047619
+            },
+            {
+              "kind": "touch",
+              "x": 65.52380952380952,
+              "y": 152.0
+            },
+            {
+              "kind": "touch",
+              "x": 205.71428571428572,
+              "y": 432.76190476190476
+            },
+            {
+              "kind": "touch",
+              "x": 152.0,
+              "y": 520.7619047619048
+            },
+            {
+              "kind": "touch",
+              "x": 331.42857142857144,
+              "y": 432.76190476190476
+            },
+            {
+              "kind": "touch",
+              "x": 239.23809523809524,
+              "y": 532.5714285714286
+            }
+          ],
+          "frameworkErrors": []
+        },
+        "delete-failed": {
+          "pid": 19425,
+          "publications": {
+            "first": {
+              "title": "Saved native title",
+              "authors": [
+                "Source author"
+              ],
+              "rating": 4,
+              "sourceTitle": "Source first"
+            },
+            "second": {
+              "title": "Source second",
+              "authors": [
+                "Source author"
+              ],
+              "rating": null,
+              "sourceTitle": "Source second"
+            }
+          },
+          "collections": {
+            "custom": {
+              "name": "Native collection",
+              "members": [
+                "first",
+                "second"
+              ]
+            }
+          },
+          "keyboardInset": 0.0,
+          "pointerDowns": [
+            {
+              "kind": "touch",
+              "x": 65.52380952380952,
+              "y": 104.0
+            },
+            {
+              "kind": "touch",
+              "x": 205.71428571428572,
+              "y": 395.42857142857144
+            },
+            {
+              "kind": "touch",
+              "x": 239.23809523809524,
+              "y": 513.9047619047619
+            },
+            {
+              "kind": "touch",
+              "x": 65.52380952380952,
+              "y": 104.0
+            },
+            {
+              "kind": "touch",
+              "x": 211.8095238095238,
+              "y": 275.42857142857144
+            },
+            {
+              "kind": "touch",
+              "x": 205.71428571428572,
+              "y": 395.42857142857144
+            },
+            {
+              "kind": "touch",
+              "x": 327.6190476190476,
+              "y": 513.9047619047619
+            },
+            {
+              "kind": "touch",
+              "x": 327.6190476190476,
+              "y": 513.9047619047619
+            },
+            {
+              "kind": "touch",
+              "x": 65.52380952380952,
+              "y": 152.0
+            },
+            {
+              "kind": "touch",
+              "x": 205.71428571428572,
+              "y": 432.76190476190476
+            },
+            {
+              "kind": "touch",
+              "x": 152.0,
+              "y": 520.7619047619048
+            },
+            {
+              "kind": "touch",
+              "x": 331.42857142857144,
+              "y": 432.76190476190476
+            },
+            {
+              "kind": "touch",
+              "x": 239.23809523809524,
+              "y": 532.5714285714286
+            },
+            {
+              "kind": "touch",
+              "x": 331.42857142857144,
+              "y": 432.76190476190476
+            },
+            {
+              "kind": "touch",
+              "x": 327.6190476190476,
+              "y": 532.5714285714286
+            }
+          ],
+          "frameworkErrors": []
+        },
+        "delete-reconfirmed": {
+          "pid": 19425,
+          "publications": {
+            "first": {
+              "title": "Saved native title",
+              "authors": [
+                "Source author"
+              ],
+              "rating": 4,
+              "sourceTitle": "Source first"
+            },
+            "second": {
+              "title": "Source second",
+              "authors": [
+                "Source author"
+              ],
+              "rating": null,
+              "sourceTitle": "Source second"
+            }
+          },
+          "collections": {
+            "custom": {
+              "name": "Native collection",
+              "members": [
+                "first",
+                "second"
+              ]
+            }
+          },
+          "keyboardInset": 0.0,
+          "pointerDowns": [
+            {
+              "kind": "touch",
+              "x": 65.52380952380952,
+              "y": 104.0
+            },
+            {
+              "kind": "touch",
+              "x": 205.71428571428572,
+              "y": 395.42857142857144
+            },
+            {
+              "kind": "touch",
+              "x": 239.23809523809524,
+              "y": 513.9047619047619
+            },
+            {
+              "kind": "touch",
+              "x": 65.52380952380952,
+              "y": 104.0
+            },
+            {
+              "kind": "touch",
+              "x": 211.8095238095238,
+              "y": 275.42857142857144
+            },
+            {
+              "kind": "touch",
+              "x": 205.71428571428572,
+              "y": 395.42857142857144
+            },
+            {
+              "kind": "touch",
+              "x": 327.6190476190476,
+              "y": 513.9047619047619
+            },
+            {
+              "kind": "touch",
+              "x": 327.6190476190476,
+              "y": 513.9047619047619
+            },
+            {
+              "kind": "touch",
+              "x": 65.52380952380952,
+              "y": 152.0
+            },
+            {
+              "kind": "touch",
+              "x": 205.71428571428572,
+              "y": 432.76190476190476
+            },
+            {
+              "kind": "touch",
+              "x": 152.0,
+              "y": 520.7619047619048
+            },
+            {
+              "kind": "touch",
+              "x": 331.42857142857144,
+              "y": 432.76190476190476
+            },
+            {
+              "kind": "touch",
+              "x": 239.23809523809524,
+              "y": 532.5714285714286
+            },
+            {
+              "kind": "touch",
+              "x": 331.42857142857144,
+              "y": 432.76190476190476
+            },
+            {
+              "kind": "touch",
+              "x": 327.6190476190476,
+              "y": 532.5714285714286
+            },
+            {
+              "kind": "touch",
+              "x": 152.0,
+              "y": 520.7619047619048
+            }
+          ],
+          "frameworkErrors": []
+        },
+        "delete-retry-cancelled": {
+          "pid": 19425,
+          "publications": {
+            "first": {
+              "title": "Saved native title",
+              "authors": [
+                "Source author"
+              ],
+              "rating": 4,
+              "sourceTitle": "Source first"
+            },
+            "second": {
+              "title": "Source second",
+              "authors": [
+                "Source author"
+              ],
+              "rating": null,
+              "sourceTitle": "Source second"
+            }
+          },
+          "collections": {
+            "custom": {
+              "name": "Native collection",
+              "members": [
+                "first",
+                "second"
+              ]
+            }
+          },
+          "keyboardInset": 0.0,
+          "pointerDowns": [
+            {
+              "kind": "touch",
+              "x": 65.52380952380952,
+              "y": 104.0
+            },
+            {
+              "kind": "touch",
+              "x": 205.71428571428572,
+              "y": 395.42857142857144
+            },
+            {
+              "kind": "touch",
+              "x": 239.23809523809524,
+              "y": 513.9047619047619
+            },
+            {
+              "kind": "touch",
+              "x": 65.52380952380952,
+              "y": 104.0
+            },
+            {
+              "kind": "touch",
+              "x": 211.8095238095238,
+              "y": 275.42857142857144
+            },
+            {
+              "kind": "touch",
+              "x": 205.71428571428572,
+              "y": 395.42857142857144
+            },
+            {
+              "kind": "touch",
+              "x": 327.6190476190476,
+              "y": 513.9047619047619
+            },
+            {
+              "kind": "touch",
+              "x": 327.6190476190476,
+              "y": 513.9047619047619
+            },
+            {
+              "kind": "touch",
+              "x": 65.52380952380952,
+              "y": 152.0
+            },
+            {
+              "kind": "touch",
+              "x": 205.71428571428572,
+              "y": 432.76190476190476
+            },
+            {
+              "kind": "touch",
+              "x": 152.0,
+              "y": 520.7619047619048
+            },
+            {
+              "kind": "touch",
+              "x": 331.42857142857144,
+              "y": 432.76190476190476
+            },
+            {
+              "kind": "touch",
+              "x": 239.23809523809524,
+              "y": 532.5714285714286
+            },
+            {
+              "kind": "touch",
+              "x": 331.42857142857144,
+              "y": 432.76190476190476
+            },
+            {
+              "kind": "touch",
+              "x": 327.6190476190476,
+              "y": 532.5714285714286
+            },
+            {
+              "kind": "touch",
+              "x": 152.0,
+              "y": 520.7619047619048
+            },
+            {
+              "kind": "touch",
+              "x": 239.23809523809524,
+              "y": 532.5714285714286
+            }
+          ],
+          "frameworkErrors": []
+        },
+        "deleted": {
+          "pid": 19425,
+          "publications": {
+            "first": {
+              "title": "Saved native title",
+              "authors": [
+                "Source author"
+              ],
+              "rating": 4,
+              "sourceTitle": "Source first"
+            },
+            "second": {
+              "title": "Source second",
+              "authors": [
+                "Source author"
+              ],
+              "rating": null,
+              "sourceTitle": "Source second"
+            }
+          },
+          "collections": {},
+          "keyboardInset": 0.0,
+          "pointerDowns": [
+            {
+              "kind": "touch",
+              "x": 65.52380952380952,
+              "y": 104.0
+            },
+            {
+              "kind": "touch",
+              "x": 205.71428571428572,
+              "y": 395.42857142857144
+            },
+            {
+              "kind": "touch",
+              "x": 239.23809523809524,
+              "y": 513.9047619047619
+            },
+            {
+              "kind": "touch",
+              "x": 65.52380952380952,
+              "y": 104.0
+            },
+            {
+              "kind": "touch",
+              "x": 211.8095238095238,
+              "y": 275.42857142857144
+            },
+            {
+              "kind": "touch",
+              "x": 205.71428571428572,
+              "y": 395.42857142857144
+            },
+            {
+              "kind": "touch",
+              "x": 327.6190476190476,
+              "y": 513.9047619047619
+            },
+            {
+              "kind": "touch",
+              "x": 327.6190476190476,
+              "y": 513.9047619047619
+            },
+            {
+              "kind": "touch",
+              "x": 65.52380952380952,
+              "y": 152.0
+            },
+            {
+              "kind": "touch",
+              "x": 205.71428571428572,
+              "y": 432.76190476190476
+            },
+            {
+              "kind": "touch",
+              "x": 152.0,
+              "y": 520.7619047619048
+            },
+            {
+              "kind": "touch",
+              "x": 331.42857142857144,
+              "y": 432.76190476190476
+            },
+            {
+              "kind": "touch",
+              "x": 239.23809523809524,
+              "y": 532.5714285714286
+            },
+            {
+              "kind": "touch",
+              "x": 331.42857142857144,
+              "y": 432.76190476190476
+            },
+            {
+              "kind": "touch",
+              "x": 327.6190476190476,
+              "y": 532.5714285714286
+            },
+            {
+              "kind": "touch",
+              "x": 152.0,
+              "y": 520.7619047619048
+            },
+            {
+              "kind": "touch",
+              "x": 239.23809523809524,
+              "y": 532.5714285714286
+            },
+            {
+              "kind": "touch",
+              "x": 331.42857142857144,
+              "y": 432.76190476190476
+            },
+            {
+              "kind": "touch",
+              "x": 327.6190476190476,
+              "y": 532.5714285714286
+            }
+          ],
+          "frameworkErrors": []
+        },
+        "created": {
+          "pid": 19425,
+          "publications": {
+            "first": {
+              "title": "Saved native title",
+              "authors": [
+                "Source author"
+              ],
+              "rating": 4,
+              "sourceTitle": "Source first"
+            },
+            "second": {
+              "title": "Source second",
+              "authors": [
+                "Source author"
+              ],
+              "rating": null,
+              "sourceTitle": "Source second"
+            }
+          },
+          "collections": {
+            "ed6c55f1-cfaf-4c40-88fa-da7cfe3d7e96": {
+              "name": "Native created",
+              "members": [
+                "first",
+                "second"
+              ]
+            }
+          },
+          "keyboardInset": 0.0,
+          "pointerDowns": [
+            {
+              "kind": "touch",
+              "x": 65.52380952380952,
+              "y": 104.0
+            },
+            {
+              "kind": "touch",
+              "x": 205.71428571428572,
+              "y": 395.42857142857144
+            },
+            {
+              "kind": "touch",
+              "x": 239.23809523809524,
+              "y": 513.9047619047619
+            },
+            {
+              "kind": "touch",
+              "x": 65.52380952380952,
+              "y": 104.0
+            },
+            {
+              "kind": "touch",
+              "x": 211.8095238095238,
+              "y": 275.42857142857144
+            },
+            {
+              "kind": "touch",
+              "x": 205.71428571428572,
+              "y": 395.42857142857144
+            },
+            {
+              "kind": "touch",
+              "x": 327.6190476190476,
+              "y": 513.9047619047619
+            },
+            {
+              "kind": "touch",
+              "x": 327.6190476190476,
+              "y": 513.9047619047619
+            },
+            {
+              "kind": "touch",
+              "x": 65.52380952380952,
+              "y": 152.0
+            },
+            {
+              "kind": "touch",
+              "x": 205.71428571428572,
+              "y": 432.76190476190476
+            },
+            {
+              "kind": "touch",
+              "x": 152.0,
+              "y": 520.7619047619048
+            },
+            {
+              "kind": "touch",
+              "x": 331.42857142857144,
+              "y": 432.76190476190476
+            },
+            {
+              "kind": "touch",
+              "x": 239.23809523809524,
+              "y": 532.5714285714286
+            },
+            {
+              "kind": "touch",
+              "x": 331.42857142857144,
+              "y": 432.76190476190476
+            },
+            {
+              "kind": "touch",
+              "x": 327.6190476190476,
+              "y": 532.5714285714286
+            },
+            {
+              "kind": "touch",
+              "x": 152.0,
+              "y": 520.7619047619048
+            },
+            {
+              "kind": "touch",
+              "x": 239.23809523809524,
+              "y": 532.5714285714286
+            },
+            {
+              "kind": "touch",
+              "x": 331.42857142857144,
+              "y": 432.76190476190476
+            },
+            {
+              "kind": "touch",
+              "x": 327.6190476190476,
+              "y": 532.5714285714286
+            },
+            {
+              "kind": "touch",
+              "x": 214.47619047619048,
+              "y": 721.5238095238095
+            },
+            {
+              "kind": "touch",
+              "x": 205.71428571428572,
+              "y": 290.2857142857143
+            },
+            {
+              "kind": "touch",
+              "x": 327.6190476190476,
+              "y": 391.6190476190476
+            }
+          ],
+          "frameworkErrors": []
+        },
+        "restored": {
+          "pid": 20843,
+          "publications": {
+            "first": {
+              "title": "Saved native title",
+              "authors": [
+                "Source author"
+              ],
+              "rating": 4,
+              "sourceTitle": "Source first"
+            },
+            "second": {
+              "title": "Source second",
+              "authors": [
+                "Source author"
+              ],
+              "rating": null,
+              "sourceTitle": "Source second"
+            }
+          },
+          "collections": {
+            "ed6c55f1-cfaf-4c40-88fa-da7cfe3d7e96": {
+              "name": "Native created",
+              "members": [
+                "first",
+                "second"
+              ]
+            }
+          },
+          "keyboardInset": 0.0,
+          "pointerDowns": [],
+          "frameworkErrors": []
+        }
+      },
+      "rawReports": {
+        "after-1.json": "aa9b83e6cd125054035ba42a8ab69517b8abbcef1762f5c3fc27b4dc176163f1",
+        "after-10.json": "1a17ce46c3471b379e23102d88e3ca1c9516f250efcc20e03d5ac509a42a341b",
+        "after-11.json": "489e9f36abdd0e0900412f1d4028bcb5ec23d10ef737dfc3a71c1742c61b2774",
+        "after-12.json": "1e8354514544374415455d0fc5743fd0fbae88a60df3d4ccdf007c2d348af0a8",
+        "after-13.json": "e9029c1d29b7764242206de172831486a32f8710ed5915926679e85aecadd880",
+        "after-14.json": "42b3f16822ea95a0e51705511992f4e10284e7dc619ea94956cc303cde1bbe69",
+        "after-15.json": "5f7fb4816b1d4905db47f34a95d3e57a157b05eecef1ef3a92aed061707f6f98",
+        "after-16.json": "40621ec95f2be36baeeeeaf11ac785ad857dda6d899285880e3829f315ce2c3a",
+        "after-17.json": "e9010601e53f35d9c47829c9c09b9b4138aecb9e7dbba074167294cdb8ba3368",
+        "after-18.json": "b3703a4db1de7cece41b4b65a1e879bde4dcfd1a5746b41299f4fa5163b8abfa",
+        "after-19.json": "56b028832c1deca8a45af3ba889f24dd42a8034357ea38e77d46c62d162a5ca9",
+        "after-2.json": "211afb6f73732340a4d4fc3f1dd92d7cd0b7140f7dfbd9f374ed036e06e99d17",
+        "after-20.json": "3a2a990bffdb8f775f13536b530f4d8c2f5a0c46a5f88803e373351bb88a24ba",
+        "after-21.json": "2d1f2017ba6e9541bc7bc7f41cce84439f00f3362536fd4bc807d199534d7868",
+        "after-22.json": "a29757b8347d0db07da828929e3b85d00f4b15cf6d6b99ba3e64d8e15b808f5f",
+        "after-23.json": "f23959bffc535e6d71ec806ee2ab98f6569b217d16f6f0cc0d9c7f781850cb21",
+        "after-25.json": "698c2b04e2eb108f285ff25ff82c7dc86cccea11941605e059ef4e1cc0ed9fdf",
+        "after-26.json": "cbc39d290b9a06df106f46357894f82a7ab1c2f2614acf72b55fa7a997e99233",
+        "after-4.json": "58aeb34abafaba9ed044522a66185e698d2885b1bdcc80b35d83dda95525e4aa",
+        "after-5.json": "c50ab631de530528c932f39703631a5c133abe9560d6f7730ace0754064531fd",
+        "after-6.json": "9c9a72f4e57e8fddc5065e9de1dd464107cbc5b5fbbec6c8166763b36860a651",
+        "after-7.json": "17366a636f8af74a195d650a65e1541502c11ccfeb46ea900aaa8acb75032f1e",
+        "after-9.json": "6d41a0dda481dd893104553347cb86da727be11693d4d201494c396320e00e94",
+        "before-0.json": "5c72151a789c565446a266f41087d7237fa9e67878ff8ca742c1f1a4a94e919d",
+        "before-1.json": "2df032f165b2616c24274c7b01164b5373bbecb5dc73cc935c91a1cd5c9e247a",
+        "before-10.json": "046412cfc0b2f5bb5365c752cf04f53610211a6c282dc0337262a70581568839",
+        "before-11.json": "08dc52befc6515ea301dace4636d83083c42cecb3d485dd38b7334e19ddf07d0",
+        "before-12.json": "bf31ac16d67ef085b54a4eda973981fd0c5d3cfe2243be642d0acb10a3b87103",
+        "before-13.json": "46bd171d5bb80ddabd1b76517cb44c1bd80c17830e490213eab664f20e206f6c",
+        "before-14.json": "9613795d8515121f14d540f5678cd6dadd8883a77d91a474147047d361dfb54b",
+        "before-15.json": "323ce58a7ba4a358b97d9e12cf68c0e75ca49d1bd98ce55c47ccbd21e2af0193",
+        "before-16.json": "d0ee34ea8b790735801f13b40c91eb93478aa45ed4f27b3f3405d591a9746ad3",
+        "before-17.json": "0a9bbe79e5f73dcae81f6aab65d193ac0e29cdf7b05fe6aa443e61cdb80d4ca2",
+        "before-18.json": "929e9817717ca9453bfd2846ac80e176a130fc4128fd4f1408dd6f9efa7390e3",
+        "before-19.json": "a7de9432e2b6db104de23cf22c5d841c4c601bfa310fb856df31998455266196",
+        "before-20.json": "9e79d342f2cf479eb653ececd5fb0b620fa0beb919029bff78446092ea6c114b",
+        "before-21.json": "73cbd146a803c9b2597db84a1a8d8613ff049c1e761b773140507ed9b1ac312b",
+        "before-22.json": "4eb2089270e5270e8e319739f139da49b07782ed858c67c6c8354ab2f802ec22",
+        "before-24.json": "3ec3448fc9579c7489f9bfc6e42260c5e5b4a175f8f0cac6d6b95e5f3694e5a1",
+        "before-25.json": "d5720aa422789cf867f82ceb28de497c55077320714028d18ea75f3d15adde6a",
+        "before-3.json": "7388278ca17f10e745f531805d62e0ec6c52611e54cfa1a6bdedb930c019cad2",
+        "before-4.json": "e0f6b5ce1958653b32586a4053aba5aecf5e1b176f1ef646e0a8c7fdd83d2f87",
+        "before-5.json": "03838a00b4d23271e3ec699dddc7c86246b1a434afa15c94c695ec0cef98d4e0",
+        "before-6.json": "89ed7afeeb7856cfc0485c8e4102c1d9c734521205f977b9d8c25fcb70e88495",
+        "before-8.json": "3cfc5a7076400052ca20a23e7bee0d13290c4ae39090a12c9629c0edfe836e7d",
+        "before-9.json": "8cc91d2cb2178c41f3fc800e953c5c3081400397cf7b2097d2a0247d9c46b9ab",
+        "cancelled.json": "0edae8c81871eed389dd5d54eccc233b759d066978c1dcb19b4e099c1ff9cb0c",
+        "collection-read-only.json": "0f0a3ea10867088aad715071e2d459fdf137d01facb0f4b233f2a1fa3f26230f",
+        "collection-writable.json": "77040e0cbaae89ce9df5cd0f7877273c9b53566674b723f5cd915c91de9d86ed",
+        "created.json": "da0fa040cfd549e9d6755d732435cb98afb79d41a5b0d5c15c4be7ba89f60e60",
+        "delete-cancelled.json": "112050acd899aa9760d6346ca3373b37ef1b50ef5433a8c3468564f2fa587af9",
+        "delete-failed.json": "ca49fdd425f6cc916b38efd8ad8ac4f7c43d31f672b43905be31f248222bb5bd",
+        "delete-read-only.json": "4f486dedec70f02a0ae154d7a9ad5f31617d2aba859c8f14baa6efbf7ae7e03a",
+        "delete-reconfirmed.json": "cb56ed92b754f44d09169bb3ce2aef31326e4b589cbd6f0e4aa6ef047aa3faf2",
+        "delete-retry-cancelled.json": "cf75fb8bd95d8157027ee976cbe467ff5ccd26b482068d5237cf429bea0283ec",
+        "delete-writable.json": "2c3e327d8144e38ee88474351526d84a5d3a73694d3dcf8b0fd2bc9cc168cdfa",
+        "deleted.json": "4f15f9cf1ec2f52d7c1824605a37f243f295f0231a85c0393e0f2681050934bb",
+        "initial.json": "087d381fc0885a5e1b41b5def557cc249c99d24f6b6367770ec252eece4f507c",
+        "keyboard-2.json": "908725808104f9099f3874be529542efad3638f6d166517e4eea7f663971eb61",
+        "keyboard-23.json": "ff6c229781af0cbc6bc82b7033246112fd82a912ae07c97f67e41c051f196807",
+        "keyboard-7.json": "c6e549c9cad970741bb14c16f5d52ddd8a665a4f987a18b76a5ca2997faa1201",
+        "membership-failed.json": "57db0c8c8575432729f7418a1c38b12d894584eab5070177667c50aea3574aa1",
+        "membership-saved.json": "876da6d212ce52648b8bf5353f9f3ad40be275cb11125f56faaa645a79a1468d",
+        "metadata-failed.json": "1e344c4ae4570a36acf0b5868e431a47a6c405f073f0e1c22cfd949780c1f807",
+        "metadata-saved.json": "2da6cd958eec7e1eee82c514d2314f3377b274d0cdd5e00fcbeec6cad4737944",
+        "native-ready-19425.xml": "1d8f4153a3faa9c64eec32f6b95d2e98d2b55fc383959d586d33218fe47cc2aa",
+        "native-ready-20843.xml": "1d8f4153a3faa9c64eec32f6b95d2e98d2b55fc383959d586d33218fe47cc2aa",
+        "read-only.json": "bdd6b46115eef0faecd86c2c9c656dd77b1f8a5fc53239db1376f6eab63fcdfc",
+        "restored.json": "1b395d214f1230e670cc8bdd74ceaee7b60a7062f27d8d6b7d79f032dd459bd4",
+        "summary.json": "0fe4c68914233a2c69e2b3ceaba564a79251c98ffd97c11772ae4b8221e80077",
+        "typed-24.json": "fc328f4baa439fcaedfde41adfb41a5ec0f2153fb8f39ad22eb40c8911e5655f",
+        "typed-3.json": "0c0ecd93f8f5c0c1711d656ceb0f5bc8f8916ef3a0bcb374af18d781651fc7d2",
+        "typed-8.json": "b04eb4adab1952fb1c3cf9f413f74072527916973aec17712a2989c86aa36170",
+        "writable.json": "876f6f8d499d1d5f9098a6fc0cd5609e25aeb19338953543f1cdec7afbf6c4b7"
+      },
+      "rawDirectory": "/private/tmp/fbooks-library-android-20261127-04"
+    }
+  },
+  "failures": [
+    {
+      "platform": "ios",
+      "run": "01",
+      "classification": "host-built-probe-protocol",
+      "error": "'controls'",
+      "pid": 58628,
+      "rawFailureSha256": "4f23fb80ba5c00418977b6a2263f858aeb3e2d9c9dc14bbf87d34188b8d13cad"
+    },
+    {
+      "platform": "ios",
+      "run": "03",
+      "classification": "native-touch-not-delivered",
+      "error": "Control not found: metadata-title",
+      "pid": 61263,
+      "rawFailureSha256": "02b6760aa8058f4ec5afe55d908312336f6fbcc04c8512607c4c27ccf71a07e4"
+    },
+    {
+      "platform": "android",
+      "run": "01",
+      "classification": "host-pid-readiness",
+      "error": "Command '['/Users/von/Library/Android/sdk/platform-tools/adb', '-s', 'emulator-5554', 'shell', 'pidof', 'com.github.vonhezhou.fbooks.flow_conversion_acceptance']' returned non-zero exit status 1.",
+      "pid": null,
+      "rawFailureSha256": "074e191c7752342641e0bee12d754e01dacd32b432bf60fac07b304d3065a83e"
+    },
+    {
+      "platform": "android",
+      "run": "02",
+      "classification": "host-report-readiness",
+      "error": "Expecting value: line 1 column 1 (char 0)",
+      "pid": 18935,
+      "rawFailureSha256": "5700c755cd6016db0a38731b19237de4e5fbbd3335605737fb8200c4acc9af3f"
+    },
+    {
+      "platform": "android",
+      "run": "03",
+      "classification": "native-window-input-readiness",
+      "error": "Native touch not delivered",
+      "pid": 19089,
+      "rawFailureSha256": "f52d2b5017a5622c040a4510fe5b47ff5b63a5d58a18dde359398d195f90d9a7"
+    }
+  ],
+  "validation": {
+    "directTests": 15,
+    "fullTests": 5294,
+    "analyze": "passed"
+  },
+  "limitations": [
+    "Simulators and ASCII keyboard only; no physical device, CJK IME or all tablet/desktop native behavior claim.",
+    "Isolated entry buttons open production dialogs; production navigation is outside this probe.",
+    "New collection successful creation covered; creation failure found by code review is under separate regression and remediation."
+  ],
+  "driverFixes": [
+    "iOS pointer down held by a same-position 120ms move; a diagnostic produced an actual app pointer and opened the editor. Original zero-duration failure is preserved; precise timing cause is not claimed.",
+    "Android waits for PID, focused dedicated window and native enabled entry button; reports must contain nonempty JSON with matching PID and token.",
+    "Every subsequent native tap requires a new PointerDownEvent; host action completion alone is insufficient."
+  ],
+  "tools": {
+    "probe_library_mobile.dart": "9fc84ac9bdb60d273e0957478c2e2da5d1e149fb6cf00a4c687304e8c78b82ea",
+    "run_library_mobile.py": "238afdb8290637ddca1f3b68f7a17d0a59635666eadc64f9a52b38983f2852d1"
+  },
+  "artifacts": {
+    "iosKernel": "3c179623b5a1d4881addd1126a1953d8fb150103272c65b4a2d5ba14cc5ff0f1",
+    "androidApk": "4a78fbaed05974c697d2adc8f860785f33299bb87a1a18a5884cd06db31722f9"
+  }
+}

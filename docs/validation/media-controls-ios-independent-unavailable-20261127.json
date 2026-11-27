@@ -1,0 +1,263 @@
+{
+  "date": "2026-11-27",
+  "scope": "独立 iOS 模拟器系统媒体入口预检",
+  "result": "未验证媒体按钮：实际控制中心无可用媒体控件，控件库未出现",
+  "host": {
+    "simulator": "50A7CA6E-56A6-4C12-ADD1-436E2D83A166",
+    "systemPid": 40091,
+    "appPid": 46819,
+    "bundle": "com.github.vonhezhou.fbooks.systemOpenAcceptance"
+  },
+  "observations": [
+    "初始下拉／Home 后会话接口仍回报被测应用，不能据此判定系统手势结果",
+    "独立模拟器截图确认已到主屏幕，无会话全局 activeAppInfo 正确报告 SpringBoard；将原生树范围设为实际系统目标",
+    "从真实主屏幕进入控制中心，原生树及优化截图均无媒体控件",
+    "实际点击添加控制一次并只读观察10秒，没有控件库；未盲点空白或继续重复点击",
+    "退出系统界面，重新激活隔离应用，全局前台确认正确；书库仍1本"
+  ],
+  "failureClassification": "系统界面环境未就绪，及带被测应用会话的活动应用观测偏差；未确定系统控件缺失根因，不归因于Fbooks媒体集成",
+  "validation": {
+    "native": "新独立实例、独立WDA端口、全局活动应用、指定UDID截图",
+    "notVerified": "尚未导入或播放音频；系统播放、暂停、切轨、锁屏卡片均未执行",
+    "baseline": "无产品代码修改，既有媒体后端及旧组结果保持原范围"
+  },
+  "cleanup": "已退出系统界面；未新增控件或修改音频、源管理数据，独立实例保留供后续验收。",
+  "rawEvidenceDirectory": "/private/tmp/fbooks-independent-ios-native-20261127",
+  "knowledgeReview": "无需新增技能；记录会话应用状态不能代替系统前台，全局探测与实际画面联合核对规则。",
+  "nativeSnapshots": [
+    {
+      "file": "53-admin-return.json",
+      "sha256": "f918de46b7e82c0f2154c2f65283fec0fff7022cf4c01fe69c30729392c29337",
+      "reportedApp": {
+        "processArguments": {
+          "env": {},
+          "args": []
+        },
+        "name": "",
+        "pid": 46819,
+        "bundleId": "com.github.vonhezhou.fbooks.systemOpenAcceptance"
+      },
+      "applicationStatePid": 46819,
+      "publications": 1
+    },
+    {
+      "file": "54-settings-return.json",
+      "sha256": "b1868f6168bd2ff7b782ad61f31ba277bfca298eb808ca78cf4c8eb4057f1787",
+      "reportedApp": {
+        "processArguments": {
+          "env": {},
+          "args": []
+        },
+        "name": "",
+        "pid": 46819,
+        "bundleId": "com.github.vonhezhou.fbooks.systemOpenAcceptance"
+      },
+      "applicationStatePid": 46819,
+      "publications": 1
+    },
+    {
+      "file": "55-library.json",
+      "sha256": "fc6a1ab629eb576e286013c9fd1dab411334020cf9004d15fb04546da449a87d",
+      "reportedApp": {
+        "processArguments": {
+          "env": {},
+          "args": []
+        },
+        "name": "",
+        "pid": 46819,
+        "bundleId": "com.github.vonhezhou.fbooks.systemOpenAcceptance"
+      },
+      "applicationStatePid": 46819,
+      "publications": 1
+    },
+    {
+      "file": "56-control-center-fresh.json",
+      "sha256": "847b1574b3ccf5440ded63f6c8c83536ddf5fac5050ea1d2c7f62ba7dd77c795",
+      "reportedApp": {
+        "processArguments": {
+          "env": {},
+          "args": []
+        },
+        "name": "",
+        "pid": 46819,
+        "bundleId": "com.github.vonhezhou.fbooks.systemOpenAcceptance"
+      },
+      "applicationStatePid": 46819,
+      "publications": 1
+    },
+    {
+      "file": "57-control-center-ready.json",
+      "sha256": "0a0443e1c7d01f2893f184f972508cdfe45b7f5e7a9e98d9187e5f1e02d8d2bb",
+      "reportedApp": {
+        "processArguments": {
+          "env": {},
+          "args": []
+        },
+        "name": "",
+        "pid": 46819,
+        "bundleId": "com.github.vonhezhou.fbooks.systemOpenAcceptance"
+      },
+      "applicationStatePid": 46819,
+      "publications": 1
+    },
+    {
+      "file": "58-home-for-controls.json",
+      "sha256": "97bb2916ce1d5a76697cca437738000cdbe5c0a496dafa5036707ff690ef8ea0",
+      "reportedApp": {
+        "processArguments": {
+          "env": {},
+          "args": []
+        },
+        "name": "",
+        "pid": 46819,
+        "bundleId": "com.github.vonhezhou.fbooks.systemOpenAcceptance"
+      },
+      "applicationStatePid": 46819,
+      "publications": 1
+    },
+    {
+      "file": "61-homescreen-observed.json",
+      "sha256": "36dc8451877a68da369f7eea779eb874e27b35b5e7ebee252bc36f95cdac44f8",
+      "reportedApp": {
+        "processArguments": {
+          "env": {},
+          "args": []
+        },
+        "name": "",
+        "pid": 46819,
+        "bundleId": "com.github.vonhezhou.fbooks.systemOpenAcceptance"
+      },
+      "applicationStatePid": 46819,
+      "publications": 1
+    },
+    {
+      "file": "63-global-home-observation.json",
+      "sha256": "6caf857b51f6343a68e5c8480a1e7dca59bce3bf8bfb50adf4a71b18efb57116",
+      "reportedApp": {
+        "processArguments": {
+          "env": {},
+          "args": []
+        },
+        "name": "",
+        "pid": 40091,
+        "bundleId": "com.apple.springboard"
+      },
+      "applicationStatePid": 46819,
+      "publications": 1
+    },
+    {
+      "file": "64-control-center-global.json",
+      "sha256": "7e12ae652806479f9f773e110c42769066594c0e75b19a5724364bd303507d17",
+      "reportedApp": {
+        "processArguments": {
+          "env": {},
+          "args": []
+        },
+        "name": "",
+        "pid": 40091,
+        "bundleId": "com.apple.springboard"
+      },
+      "applicationStatePid": 46819,
+      "publications": 1
+    },
+    {
+      "file": "65-controls-edit.json",
+      "sha256": "2fd87d1dd483075ad3052cfece017359a3763600a4309716fdb00720930a2736",
+      "reportedApp": {
+        "processArguments": {
+          "env": {},
+          "args": []
+        },
+        "name": "",
+        "pid": 40091,
+        "bundleId": "com.apple.springboard"
+      },
+      "applicationStatePid": 46819,
+      "publications": 1
+    },
+    {
+      "file": "66-controls-edit-ready.json",
+      "sha256": "25ccc40f54d3021c10cc1ed0066a75dae4869c4ad9d8b3c06089f9acb9781b86",
+      "reportedApp": {
+        "processArguments": {
+          "env": {},
+          "args": []
+        },
+        "name": "",
+        "pid": 40091,
+        "bundleId": "com.apple.springboard"
+      },
+      "applicationStatePid": 46819,
+      "publications": 1
+    },
+    {
+      "file": "67-control-gallery-requested.json",
+      "sha256": "51ca4cf4cd7dce42054f5b60dc5bd50de69e7ccbdaf73ac7dcebe83bb8fdcb56",
+      "reportedApp": {
+        "processArguments": {
+          "env": {},
+          "args": []
+        },
+        "name": "",
+        "pid": 40091,
+        "bundleId": "com.apple.springboard"
+      },
+      "applicationStatePid": 46819,
+      "publications": 1
+    },
+    {
+      "file": "68-control-gallery-outcome.json",
+      "sha256": "d75f04f48c0feba80f4a1029b739d75815c68a252801a529c334e5ba713ece6a",
+      "reportedApp": {
+        "processArguments": {
+          "env": {},
+          "args": []
+        },
+        "name": "",
+        "pid": 40091,
+        "bundleId": "com.apple.springboard"
+      },
+      "applicationStatePid": 46819,
+      "publications": 1
+    },
+    {
+      "file": "70-restored-after-system-probe.json",
+      "sha256": "b9f870b0067315d554efe307c86f4adbb71d8ec3bdd0a407bf688500468b44e1",
+      "reportedApp": {
+        "processArguments": {
+          "env": {},
+          "args": []
+        },
+        "name": "",
+        "pid": 46819,
+        "bundleId": "com.github.vonhezhou.fbooks.systemOpenAcceptance"
+      },
+      "applicationStatePid": 46819,
+      "publications": 1
+    }
+  ],
+  "imageOptimization": {
+    "original": {
+      "pixels": [
+        1206,
+        2622
+      ],
+      "format": "PNG",
+      "bytes": 2870651
+    },
+    "optimized": {
+      "pixels": [
+        736,
+        1600
+      ],
+      "format": "WebP",
+      "quality": 82,
+      "bytes": 12380
+    }
+  },
+  "galleryContract": {
+    "galleryExpectedLabelsObserved": false,
+    "readOnlyWaitSeconds": 10,
+    "repeatedClick": false
+  }
+}

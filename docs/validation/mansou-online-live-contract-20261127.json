@@ -1,0 +1,335 @@
+{
+  "date": "2026-11-27",
+  "scope": "真实 NUC Mansou 单源搜索、目录和预览的正式适配器契约",
+  "result": "受控服务契约通过；两端原生在线阅读因并发前台占用未执行",
+  "host": {
+    "endpoint": "http://192.168.30.147:3210/",
+    "authMode": "none",
+    "deploymentEvidence": "mansou-live-administration-20261127.json"
+  },
+  "method": "先按已有元数据明确限定单个已启用小说源做 HTTP 预检，再用正式 HttpMansouCatalog 与真实 http.Client 核对解析；网络边界只允许元数据、限定单源搜索和准确书目的目录／预览路径，拒绝源管理写入与下载任务。",
+  "accepted": [
+    "格格党小说 HTTP200 的 NDJSON 内 status:error／PARSE_MISMATCH 被保留；正式适配器映射为一个独立 FormatException 错误组、0本，不当作搜索成功",
+    "非凡看书单源返回目标《斗破苍穹》／天蚕土豆，准确 bookUrl 与 sourceKey 匹配；原始搜索73本、正式适配器72本分别保留，不假定动态结果数量固定",
+    "正式适配器解析完整1654章目录，前两章预览与独立HTTP读取的SHA256精确一致",
+    "不存在的唯一测试源身份对目录和预览均返回404，正式适配器保留MansouRequestException与statusCode",
+    "原生在线专项前确认两端目标仍为专用模拟器，但前台被其他测试应用或外部打开对话框占用；未向其他应用发输入，未保存新的配置或创建在线书籍"
+  ],
+  "previews": [
+    {
+      "title": "第一章陨落的天才",
+      "characters": 969,
+      "sha256": "402eefca454c1d931b37648947264aa163ef4517d7203200d78272375e57d74e"
+    },
+    {
+      "title": "第二章斗气大陆",
+      "characters": 936,
+      "sha256": "be1ba03aa0fc2fb31ff1f985c618ecb964d98fff385f7a78aa51a530c578c134"
+    }
+  ],
+  "retainedFailures": [
+    {
+      "classification": "真实上游规则／解析失败",
+      "detail": "格格党小说明确返回PARSE_MISMATCH：未找到搜索列表，可能跳转页、站点改版或空结果。未确定具体原因，不改规则或启停；独立可用源成功不覆盖原源失败。"
+    },
+    {
+      "classification": "原生验收环境并发干扰",
+      "detail": "iOS 前台切到其他应用，核对WDA进程SIMULATOR_UDID仍为44527D82-470D-4556-8B33-B871CFA5AE1F，且isSimulator=true；一次重新激活隔离包后再次出现外部打开对话框，停止该端输入。Android同样变为其他测试应用ActivityCenterActivity，停止输入。不把后台旧观察PID视为当前读页。"
+    }
+  ],
+  "toolChanges": [
+    "阅读器每次ADB input前核对topResumedActivity包名；其他应用或无前台时拒绝输入",
+    "实时模式有界等待目标语义与几何稳定；失败先保存现场，再报告原异常",
+    "只读快照记录实际foregroundPackage，指定reader／正文断言还须确认隔离应用在前台"
+  ],
+  "validation": {
+    "mockUnit": "既有HttpMansouCatalog 5项通过；Python量具15项通过，覆盖旧runner伪OK、损坏层级、移动／缺失目标及输入前台隔离",
+    "externalContract": "搜索成功与流内源错误、目录／预览成功及404；仅接口冒烟，不跑所有分支真实服务",
+    "baseline": "无新增产品Dart修改，沿用flutter analyze与全量5336项通过基线",
+    "tool": "临时中文无障碍输入Java仅编译／部署，未执行，JAR按SHA校验后移除；不计中文输入法或触摸验收"
+  },
+  "limits": [
+    "正式客户端契约不是移动UI阅读、翻页、locator恢复、下载／取消或平板／真机验收",
+    "认证部署和独立漫画写入源仍缺，不修改当前NUC认证或现有源设置",
+    "只比较服务器身份／名称／启停／收藏，搜索可更新服务端健康观测或缓存，不声称服务器全部数据字节不变"
+  ],
+  "rawEvidenceDirectory": "/private/tmp/fbooks-mansou-online-contract-20261127",
+  "nativeAttemptDirectories": [
+    "/private/tmp/fbooks-mansou-online-ios-native-20261127",
+    "/private/tmp/fbooks-mansou-online-android-native-20261127"
+  ],
+  "knowledgeReview": "无需新增技能；将前台包隔离、流内错误、动态数量和契约／原生验收边界补入既有lessons，清单保持真实设备与UI未完成项。",
+  "formalClient": {
+    "errorMapping": {
+      "groups": 1,
+      "books": 0,
+      "errorType": "FormatException"
+    },
+    "passed": true,
+    "bookKey": "https://www.feifanks.com/section/80368/",
+    "sourceKey": "35977593-8df1-409e-93fd-f38445e4a4b5:aa891c7a49c2772d",
+    "searchBooks": 72,
+    "chapterCount": 1654,
+    "previews": [
+      {
+        "chapter": "第一章陨落的天才",
+        "key": "https://www.feifanks.com/book/80368/1.html",
+        "characters": 969,
+        "sha256": "402eefca454c1d931b37648947264aa163ef4517d7203200d78272375e57d74e"
+      },
+      {
+        "chapter": "第二章斗气大陆",
+        "key": "https://www.feifanks.com/book/80368/2.html",
+        "characters": 936,
+        "sha256": "be1ba03aa0fc2fb31ff1f985c618ecb964d98fff385f7a78aa51a530c578c134"
+      }
+    ],
+    "calls": [
+      {
+        "method": "GET",
+        "path": "/api/v1/sources/installed",
+        "body": null,
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/novels/sources",
+        "body": null,
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/novels/search",
+        "body": {
+          "keyword": "斗破苍穹",
+          "page": 1,
+          "sourceIds": [
+            "35977593-8df1-409e-93fd-f38445e4a4b5:3410f693e896f658"
+          ]
+        },
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/sources/installed",
+        "body": null,
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/novels/sources",
+        "body": null,
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/novels/search",
+        "body": {
+          "keyword": "斗破苍穹",
+          "page": 1,
+          "sourceIds": [
+            "35977593-8df1-409e-93fd-f38445e4a4b5:aa891c7a49c2772d"
+          ]
+        },
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/novels/catalog",
+        "body": {
+          "sourceId": "35977593-8df1-409e-93fd-f38445e4a4b5:aa891c7a49c2772d",
+          "bookUrl": "https://www.feifanks.com/section/80368/"
+        },
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/novels/preview",
+        "body": {
+          "sourceId": "35977593-8df1-409e-93fd-f38445e4a4b5:aa891c7a49c2772d",
+          "bookUrl": "https://www.feifanks.com/section/80368/",
+          "chapterUrl": "https://www.feifanks.com/book/80368/1.html"
+        },
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/novels/preview",
+        "body": {
+          "sourceId": "35977593-8df1-409e-93fd-f38445e4a4b5:aa891c7a49c2772d",
+          "bookUrl": "https://www.feifanks.com/section/80368/",
+          "chapterUrl": "https://www.feifanks.com/book/80368/2.html"
+        },
+        "status": 200
+      }
+    ]
+  },
+  "formalErrors": {
+    "passed": true,
+    "checks": [
+      {
+        "operation": "catalog",
+        "errorType": "MansouRequestException",
+        "status": 404,
+        "expected": true
+      },
+      {
+        "operation": "preview",
+        "errorType": "MansouRequestException",
+        "status": 404,
+        "expected": true
+      }
+    ],
+    "calls": [
+      {
+        "method": "POST",
+        "path": "/api/v1/novels/catalog",
+        "body": {
+          "sourceId": "fbooks-acceptance-missing-online-20261127",
+          "bookUrl": "https://www.feifanks.com/section/80368/"
+        },
+        "status": 404
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/novels/preview",
+        "body": {
+          "sourceId": "fbooks-acceptance-missing-online-20261127",
+          "bookUrl": "https://www.feifanks.com/section/80368/",
+          "chapterUrl": "https://www.feifanks.com/book/80368/1.html"
+        },
+        "status": 404
+      }
+    ]
+  },
+  "preservation": {
+    "android": {
+      "stored_library_sources": {
+        "rows": 1,
+        "unchanged": true
+      },
+      "stored_publications": {
+        "rows": 12,
+        "unchanged": true
+      },
+      "stored_reading_bookmarks": {
+        "rows": 1,
+        "unchanged": true
+      },
+      "stored_reading_annotations": {
+        "rows": 1,
+        "unchanged": true
+      },
+      "stored_audio_tracks": {
+        "rows": 4,
+        "unchanged": true
+      }
+    },
+    "ios": {
+      "stored_library_sources": {
+        "rows": 1,
+        "unchanged": true
+      },
+      "stored_publications": {
+        "rows": 12,
+        "unchanged": true
+      },
+      "stored_reading_bookmarks": {
+        "rows": 0,
+        "unchanged": true
+      },
+      "stored_reading_annotations": {
+        "rows": 0,
+        "unchanged": true
+      },
+      "stored_audio_tracks": {
+        "rows": 5,
+        "unchanged": true
+      }
+    },
+    "temporaryAndroidInputJarRemoved": true,
+    "server": {
+      "comicCount": 3,
+      "novelCount": 320,
+      "identityNameEnabledFavoriteUnchanged": true,
+      "healthNotCompared": "Search can update observed health/cache"
+    }
+  },
+  "fileManifest": [
+    {
+      "file": "android-after-attempt.sqlite",
+      "bytes": 122880,
+      "sha256": "8ceca0a3df7fe90effcf94ef75ba59d874bfeba4e023008d86d05d4e3650eebc"
+    },
+    {
+      "file": "catalog-preview-result.json",
+      "bytes": 1881,
+      "sha256": "4db5e3aa5235666e34073852137c4bc2a330dea8b4e34362dfd75f792259c75b"
+    },
+    {
+      "file": "catalog.json",
+      "bytes": 208563,
+      "sha256": "226dc69c669f6efb931b3b4b54de8630608e44fe83c8f5e7557350ad2dec195c"
+    },
+    {
+      "file": "catalog_preview.py",
+      "bytes": 2093,
+      "sha256": "05a57d5b6da6a9dc32f3fbde6491f73c994d4516206d5422d6e8578fb2cc0e64"
+    },
+    {
+      "file": "formal-client-result.json",
+      "bytes": 2704,
+      "sha256": "db92296e5be9685a90a4807bdd5cad0fa6d6169cdf89139a428a07a8bcf0e20a"
+    },
+    {
+      "file": "formal-error-result.json",
+      "bytes": 883,
+      "sha256": "120ceb05d022631b9ef0ef36aea755aab72a9851cfa36c119a84cf663061016f"
+    },
+    {
+      "file": "formal_catalog.dart",
+      "bytes": 4862,
+      "sha256": "537de6e6e254e5fa54caec794ada6c25950cb9a78b8bad849dceeef131781da8"
+    },
+    {
+      "file": "formal_errors.dart",
+      "bytes": 2135,
+      "sha256": "c0de55435ba5fa16c524a3e1f4ace8f0e624ae47825e988e4eae99823955a3e2"
+    },
+    {
+      "file": "preservation-cleanup.json",
+      "bytes": 1061,
+      "sha256": "d099a4457feb41a1ab82f7e897e4af50db0493cea887e273fbc8b357f10108fd"
+    },
+    {
+      "file": "preview-1.json",
+      "bytes": 3012,
+      "sha256": "ed8f826da1604f2b33654966bf0d1bfb4c8f1b231cb4ac28cad0b58bd15373d6"
+    },
+    {
+      "file": "preview-2.json",
+      "bytes": 2912,
+      "sha256": "c24b94ee467c775164a97503ba21062791802fcd21bd517116e7f1516fb4d53d"
+    },
+    {
+      "file": "second-source-search-result.json",
+      "bytes": 375,
+      "sha256": "64eccfad41692025acd39bcc82c014edc9e40e9c3e960e3e82509a412aa2dc3b"
+    },
+    {
+      "file": "second-source-search.ndjson",
+      "bytes": 12268,
+      "sha256": "c8abb6a768c97efa6561189ba6ade0fd4816238fe5252bd8119736032553b82d"
+    },
+    {
+      "file": "single-source-search-result.json",
+      "bytes": 377,
+      "sha256": "fa1845be7661e622dfeb82c022ddc03f9c42accbfdd49f2603ee19f13eeac07f"
+    },
+    {
+      "file": "single-source-search.ndjson",
+      "bytes": 494,
+      "sha256": "2c7cd19b73fbd6890edbe0cdf67b688236080734583ba6f3df08ef963e2cd400"
+    }
+  ]
+}
