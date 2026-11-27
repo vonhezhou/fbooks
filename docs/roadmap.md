@@ -7,6 +7,14 @@ reference when the milestone is complete.
 
 ## Prioritized reader backlog
 
+2026-11-27 [独立 Android Mansou 在线阅读](validation/mansou-online-android-independent-native-20261127.json)
+补齐正式设置、本机单源范围、中文无障碍输入读回、搜索按钮及准确书名作者选择。
+原生目录显示1654章，前两章969／936字与真实预览逐字一致；第二章实际水平翻页
+保存431，PID3748→7393重开后完整locator、范围及正文保持，正文局部像素摘要相同。
+5项适配器单测通过，503个产品源码与已验收APK保持，沿用全量5342项及分析基线。
+320小说／3漫画源名称、启停和收藏保持；ADB中断、空SQLite副本与归档编码失败
+分别保留。仅独立手机尺寸模拟器，不替代真机输入法、平板、下载／取消或离线验收。
+
 2026-11-27 [Android 八项文字滑块与系统边缘修复](validation/reader-text-sliders-android-native-20261127.json)
 完成独立空库自有 TXT 的原生拖动、屏幕／落盘及 PID5652→7027 完整位置恢复。
 发现最小值滑柄68px落入78px系统返回区，段距拖动关闭面板；共用面板按系统手势

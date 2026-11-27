@@ -1,0 +1,435 @@
+{
+  "date": "2026-11-27",
+  "scope": "独立 Android Mansou 单源搜索、在线阅读、非零位置与新进程恢复",
+  "result": "受控范围通过；ADB及载荷采集失败分别保留",
+  "verificationPlan": {
+    "mockUnit": "先运行既有 HttpMansouCatalog 5项隔离单测，覆盖请求、解析、失败与取消；不新增重复业务分支测试。",
+    "realContract": "真实端只做元数据保护与目标书两章预览，UI沿正式单源搜索、目录和阅读路径；错误契约沿用既有成功/404/流内错误证据，不重跑全部网络业务分支。",
+    "native": "全新临时数据盘，从正式设置添加本机配置，保存单源范围再查询；原生读回、实际目录点击与水平翻页，保存431后正常关闭和新OS进程书库重开。",
+    "notVerified": "仅手机尺寸模拟器；真机、平板、逐键或中文输入法、其他源、需认证部署、下载/取消及离线仍未验。"
+  },
+  "host": {
+    "serial": "emulator-5556",
+    "avd": "Codex_Font_Visual_API_36",
+    "newDataImage": "/private/tmp/fbooks-mansou-online-independent-android-20261127/userdata.img",
+    "graphics": "swiftshader",
+    "bundle": "com.github.vonhezhou.fbooks.systemOpenAcceptance",
+    "pids": [
+      3748,
+      7393
+    ],
+    "apkSha256": "32c982202e9bf2ae76d96f7236f6e512963ea3d63f639f2570052acca4a63203",
+    "productSourceFiles": 503,
+    "qualifiedCommit": "f1da693",
+    "artifactQualification": "复用上轮构建包；503个产品源码摘要与提交f1da693及当前工作区完全一致，不依赖构建时Git HEAD标签判断。",
+    "sharedDevicePolicy": "未向共用emulator-5554或连接真机发送输入、安装或抢占前台。"
+  },
+  "accepted": [
+    "正式 Settings→Manage source→Add Mansou，原生URL与名称输入读回；认证模式none，Token留空。",
+    "范围取消本机书库和整台服务器全选，仅勾选非凡看书；持久化准确源身份后才提交查询。",
+    "唯一非密码编辑框通过原生无障碍ACTION_SET_TEXT输入斗破苍穹并读回，点击真实Search按钮。软键盘显示由系统input_method证据确认；不声称逐键输入法验证。",
+    "一次查询后共5次原生结果滚动，精确选中斗破苍穹/天蚕土豆，不依赖动态结果总数。",
+    "目录加载完成后Read online才实际可用；阅读器目录显示Chapter 1 of 1654，点击第二章条目真实跳转。",
+    "第一章969字、第二章936字原生整章语义与独立真实预览逐字一致；语义加载不代表整章同时绘制。",
+    "第二章水平原生翻页后UI页码4→5，保存text-range index1与规范start/end431；全书页数1656/1658与1654章节数分别记录。",
+    "正常关闭并返回搜索后查询和单源范围保持；PID3748→7393从书库重开，完整locator与偏好精确保持。",
+    "新进程仍呈现完整第二章；重启前后正文局部RGB像素SHA完全相同，复用已查看的同内容优化图，不重复上传。",
+    "全部320小说与3漫画源的身份/名称/启停/收藏保持，未创建服务器下载或修改管理状态。"
+  ],
+  "contract": {
+    "bookId": "1763e306-82e4-5bf6-8eeb-e7c838bc074f",
+    "bookUrl": "https://www.feifanks.com/section/80368/",
+    "sourceKey": "35977593-8df1-409e-93fd-f38445e4a4b5:aa891c7a49c2772d",
+    "sourceScope": [
+      "fbooks-search://novel/mansou:http:%2F%2F192.168.30.147:3210%2F/35977593-8df1-409e-93fd-f38445e4a4b5:aa891c7a49c2772d"
+    ],
+    "chapterCountFromNativeContents": 1654,
+    "previews": [
+      {
+        "chapter": 1,
+        "characters": 969,
+        "sha256": "402eefca454c1d931b37648947264aa163ef4517d7203200d78272375e57d74e",
+        "snapshot": "28-first-chapter-ready.json"
+      },
+      {
+        "chapter": 2,
+        "characters": 936,
+        "sha256": "be1ba03aa0fc2fb31ff1f985c618ecb964d98fff385f7a78aa51a530c578c134",
+        "snapshot": "33-second-chapter-ready.json"
+      },
+      {
+        "chapter": 2,
+        "characters": 936,
+        "sha256": "be1ba03aa0fc2fb31ff1f985c618ecb964d98fff385f7a78aa51a530c578c134",
+        "snapshot": "41-reopened-body-ready.json"
+      }
+    ],
+    "savedLocator": {
+      "index": 1,
+      "offset": 0,
+      "paragraph": null,
+      "character": null,
+      "chapter": "https://www.feifanks.com/book/80368/2.html",
+      "version": 1,
+      "key": "https://www.feifanks.com/book/80368/2.html",
+      "revision": "915-f617d191-196c0195",
+      "start": 431,
+      "end": 431
+    },
+    "fullLocatorExactAfterRestart": true,
+    "preferencesExactAfterRestart": true,
+    "bookCountBefore": 0,
+    "bookCountAfter": 1,
+    "bookmarksAndAnnotations": 0,
+    "frameworkErrors": [],
+    "sourceProtection": {
+      "novels": {
+        "before": 320,
+        "after": 320,
+        "stableStatesExact": true,
+        "sha256": "765d9e5c3feb075336415c7a0f903ae4d2b516411e0f09aeb8433d91fbae358f"
+      },
+      "comics": {
+        "before": 3,
+        "after": 3,
+        "stableStatesExact": true,
+        "sha256": "63363f42292a25a31422c46da0f31deea5085800deba69d65d31f81c331adb96"
+      }
+    }
+  },
+  "failures": [
+    {
+      "classification": "环境ADB连接中断，触发者未定",
+      "evidence": "37-adb-native-tree-failure.json",
+      "detail": "正常关闭阅读器后，返回前的uiautomator dump返回255；未发送Back，后续重启未执行。同模拟器仍在，PID仍3748、原详情页未变且无新增QEMU崩溃；新鲜只读确认后仅接续尚未发送动作，不重复搜索/阅读。"
+    },
+    {
+      "classification": "量具未验证SQLite载荷，首次空载荷触发者未定",
+      "evidence": "38-empty-sqlite-failure.json",
+      "detail": "新进程首帧副本38实际0字节，读取报无表；不据此判定产品清库。随后真实源文件110592字节、正式观察器与原生书库仍有原书。补充当前PID和SQLite头校验，仅同新进程快照39接续，完整位置431保持。0字节原副本保留。"
+    },
+    {
+      "classification": "诊断/归档脚本stdin编码错误，已改用文件与ASCII诊断",
+      "detail": "一次含中文诊断元数据的stdin在解释前报Non-UTF-8 SyntaxError；未重复任何原生动作，用ASCII诊断完成同记录核对，再以结构化本地UTF-8文件生成仓库报告。"
+    }
+  ],
+  "validation": {
+    "relatedMockTests": 5,
+    "relatedLog": "/private/tmp/fbooks-mansou-online-independent-android-20261127/catalog-unit.log",
+    "baseline": "无新增产品Dart修改，沿用f1da693的flutter analyze及全量5342项通过。",
+    "sourceAudit": "503文件摘要与已验收APK一致。",
+    "backup": {
+      "serial": "emulator-5556",
+      "helperSha256": "1560395e1ea83994ecf639102a2b8a53336afd1a1331f08dfee2c2b833af7511",
+      "helperRemoved": true,
+      "backupBytes": 160646144,
+      "backupSha256": "f622811968c68e07612361d31b2bfded3d5f557f034991dd3864d26ad8a6b411",
+      "backupDatabaseQuickCheck": "ok",
+      "savedStart": 431,
+      "emulatorExitCode": 0,
+      "emulatorOutput": "OK: killing emulator, bye bye\nOK\n"
+    }
+  },
+  "visual": {
+    "bodyCropPixelsExact": true,
+    "scope": "第二章非零位置的正文局部；同一裁剪[40,250,1040,2100]，不包含工具栏和系统时钟。",
+    "images": [
+      {
+        "original": {
+          "path": "/private/tmp/fbooks-mansou-online-independent-android-20261127/35-before-restart-original.png",
+          "pixels": [
+            1080,
+            2400
+          ],
+          "bytes": 527190,
+          "format": "PNG"
+        },
+        "crop": [
+          40,
+          250,
+          1040,
+          2100
+        ],
+        "croppedRgbPixelSha256": "24ac4efb5e1d0a86292efb8e5c566ce7c640692d03c2b91da0ede6dc21bcafb2",
+        "optimized": {
+          "path": "/private/tmp/fbooks-mansou-online-independent-android-20261127/35-before-restart-optimized.webp",
+          "pixels": [
+            865,
+            1600
+          ],
+          "bytes": 158940,
+          "format": ".webp"
+        }
+      },
+      {
+        "original": {
+          "path": "/private/tmp/fbooks-mansou-online-independent-android-20261127/42-after-restart-original.png",
+          "pixels": [
+            1080,
+            2400
+          ],
+          "bytes": 574825,
+          "format": "PNG"
+        },
+        "crop": [
+          40,
+          250,
+          1040,
+          2100
+        ],
+        "croppedRgbPixelSha256": "24ac4efb5e1d0a86292efb8e5c566ce7c640692d03c2b91da0ede6dc21bcafb2",
+        "optimized": {
+          "path": "/private/tmp/fbooks-mansou-online-independent-android-20261127/42-after-restart-optimized.webp",
+          "pixels": [
+            865,
+            1600
+          ],
+          "bytes": 158940,
+          "format": ".webp"
+        }
+      }
+    ]
+  },
+  "artifacts": {
+    "directory": "/private/tmp/fbooks-mansou-online-independent-android-20261127",
+    "snapshots": [
+      {
+        "file": "01-empty-library.json",
+        "sha256": "3600261955542fc84e6554b6095c61b21c982448f955233e15e39bcec0d1bfc4",
+        "pid": 3748
+      },
+      {
+        "file": "02-settings.json",
+        "sha256": "249b4ffa132279765e180b6adb278336bc328da6f92c5156648c6c7a5e42bb38",
+        "pid": 3748
+      },
+      {
+        "file": "03-sources.json",
+        "sha256": "6ad7f419d61d229caff600953f077d3cdb022f3b9a282ce83e19ea414eb03322",
+        "pid": 3748
+      },
+      {
+        "file": "04-add-source.json",
+        "sha256": "5dd49cdb6a9e84dacbe87b8e18e44edc4f587cd9e5869acbad25626c8101a921",
+        "pid": 3748
+      },
+      {
+        "file": "05-mansou-form.json",
+        "sha256": "f352091bc20874714a2c26e3c5e693bbe52c95fa94903905ff4026a5282c96c8",
+        "pid": 3748
+      },
+      {
+        "file": "06-url.json",
+        "sha256": "57beca44e4d4e6f7dce2e3ef6b363e336c40830a3d9be31640130aeb9359c1c9",
+        "pid": 3748
+      },
+      {
+        "file": "07-name.json",
+        "sha256": "a839a9293cbec95278c593c2850ad8054a4cfad0f1999af6e2f3c4d53d8d05d4",
+        "pid": 3748
+      },
+      {
+        "file": "08-saved.json",
+        "sha256": "448eef65b1d0173070dcab85eccb1302b56a45b404c92dd828d7c3c14f293898",
+        "pid": 3748
+      },
+      {
+        "file": "09-settings-return.json",
+        "sha256": "adce9cef05d14a3052a4384cefc4616d596fe169288afc0275add308a6b36b2a",
+        "pid": 3748
+      },
+      {
+        "file": "10-search-tab.json",
+        "sha256": "aac08a1621366296fee243e42c3170dffe228c083f15133d9842db4328d3dc03",
+        "pid": 3748
+      },
+      {
+        "file": "11-scope-dialog.json",
+        "sha256": "013051407ae6b68fbcb3d1bee91511f0f92d692ee6b8af54491c3fe04b2b1a91",
+        "pid": 3748
+      },
+      {
+        "file": "12-uncheck-library.json",
+        "sha256": "619a649fafe7b5c095c0464c175df4aaa3e29ae88adaad87ce3dea9d4dc50dfa",
+        "pid": 3748
+      },
+      {
+        "file": "13-expand-server.json",
+        "sha256": "583843f6adcb67379daf89e766733b2585e6876ee003150785ba3e106941deb3",
+        "pid": 3748
+      },
+      {
+        "file": "14-uncheck-server.json",
+        "sha256": "68c5a454e25769eb75c68c1640d4a98ccd4752e7da06e8b30797c0190999532f",
+        "pid": 3748
+      },
+      {
+        "file": "15-source-list.json",
+        "sha256": "447ffccd2132664bcc749bb586834f77c3d06c681bbb757ed347a9251da8ffa1",
+        "pid": 3748
+      },
+      {
+        "file": "16-single-source-selected.json",
+        "sha256": "7f08f5af0952ef662ea5f7eee686a32e6fb44c936c6d790eff62132ef09739af",
+        "pid": 3748
+      },
+      {
+        "file": "17-scope-saved.json",
+        "sha256": "2e9d4387edc4e45ce2554d6eaa99a432fccf935fad36580486c95cefe8841396",
+        "pid": 3748
+      },
+      {
+        "file": "18-query-focused.json",
+        "sha256": "e2527fa93b5f5aae6682734ab09ca335fbdc5b2b5848253fe8a08e22f14a2e89",
+        "pid": 3748
+      },
+      {
+        "file": "19-query-readback.json",
+        "sha256": "abbeae0f111f5b2c1720317736031426cfe072de452231655c87ab4477ed07f8",
+        "pid": 3748
+      },
+      {
+        "file": "20-search-submitted.json",
+        "sha256": "66a7207e93607a0f7292818df650e2909bdf03f087cea6d420360870bdf95574",
+        "pid": 3748
+      },
+      {
+        "file": "21-search-results.json",
+        "sha256": "db6c2b3d136dfcbbe1aa1be65408bed39b86e94d2547977b85ab252ebf68d102",
+        "pid": 3748
+      },
+      {
+        "file": "22-keyboard-hidden.json",
+        "sha256": "bdc7f5038e946662822a49fdc938656631b53ec6a975c51fa6641939ce626559",
+        "pid": 3748
+      },
+      {
+        "file": "23-results-scroll.json",
+        "sha256": "74014f16e51ff2be96b605cd42e6ed9e929026bb0c6e0216ab7a7d43fdee7b95",
+        "pid": 3748
+      },
+      {
+        "file": "24-scroll-1.json",
+        "sha256": "60d0f78e2529eb85cbaddee1a32400e14aad7110fc461cd51bc42663caeeafe0",
+        "pid": 3748
+      },
+      {
+        "file": "24-scroll-2.json",
+        "sha256": "27a8ff55c7949fcf2715143b6fea0898640db422ca3b4a011151ee478fb7bf3d",
+        "pid": 3748
+      },
+      {
+        "file": "24-scroll-3.json",
+        "sha256": "b447c62ac36ee788fbbd0147082f31ead3db32a3d81b594b52e0d41da4475e4b",
+        "pid": 3748
+      },
+      {
+        "file": "24-scroll-4.json",
+        "sha256": "d229daa055937e21150a254d82fd29a720c275a677d7efb7829111d97494ceeb",
+        "pid": 3748
+      },
+      {
+        "file": "24-target-found.json",
+        "sha256": "fdb09cc9418bb54b88e1d8549b2f6f8d7476889527995027920d6cb713ff73f8",
+        "pid": 3748
+      },
+      {
+        "file": "25-book-details.json",
+        "sha256": "2eea08ffa3e446350580e368bf5af16266d9a6546e346bcebe1e422087e7a2cc",
+        "pid": 3748
+      },
+      {
+        "file": "26-catalog-ready.json",
+        "sha256": "d12161b36e9420ba7379e55adfc14aa7bbdcbc868b4b1d5097d5836be2bb4e07",
+        "pid": 3748
+      },
+      {
+        "file": "27-read-online.json",
+        "sha256": "2388df5355f4fcfdb4b6d4df48c15c0a18fc9a715e25a79bfaecfc8e1e239017",
+        "pid": 3748
+      },
+      {
+        "file": "28-first-chapter-ready.json",
+        "sha256": "c1c51dc8470f78b4f49bde0e033139743cf2c3835c63e69c0e713651192a8b7c",
+        "pid": 3748
+      },
+      {
+        "file": "29-reader-toolbar.json",
+        "sha256": "ba6f946d245eb773fda24ecc627e5aa4ca390b4088e6d991e06e39884a0978f1",
+        "pid": 3748
+      },
+      {
+        "file": "30-reading-actions.json",
+        "sha256": "5afe592355e092ef4a5644d1ce8543402a7bfddc808085447d40da1937eaeb4e",
+        "pid": 3748
+      },
+      {
+        "file": "31-contents.json",
+        "sha256": "353f081a541df6037919354c2f7a1dd0645238d5a1036495553b65629e2dd6e4",
+        "pid": 3748
+      },
+      {
+        "file": "32-jump-second.json",
+        "sha256": "e5cdf030009856e5b668089520ad06a846967cbebc0c5e3cfa01b2b9ca5d82bf",
+        "pid": 3748
+      },
+      {
+        "file": "33-second-chapter-ready.json",
+        "sha256": "8e2479e0b2631dc9ca27c10682301f3bfc69972be8d409690f594ffd3b28f9c5",
+        "pid": 3748
+      },
+      {
+        "file": "34-second-native-turn.json",
+        "sha256": "f812b33d0c5510e5de2329ea567d99392c41a385eec08511737d9992afe5c97a",
+        "pid": 3748
+      },
+      {
+        "file": "36-reader-closed.json",
+        "sha256": "1f2c368ceb34931d9ee80d0eb5b6fe8fdc2748411dad72e4dbabd4dc32fc3a0a",
+        "pid": 3748
+      },
+      {
+        "file": "37a-after-adb-interruption.json",
+        "sha256": "f6afd7bebb0cc455f450c4c95e074daba5f7073374ca6e3d3c79538dc0d1666f",
+        "pid": 3748
+      },
+      {
+        "file": "37b-search-return.json",
+        "sha256": "e904d8253673bff71af12ea2218082dddc7edf260f07106179ba3ab3df786ad2",
+        "pid": 3748
+      },
+      {
+        "file": "39-restart-settled.json",
+        "sha256": "39e748394bc666f4e60915e26dd2620e588e647f66af7a3b759a4341be7d0344",
+        "pid": 7393
+      },
+      {
+        "file": "40-reopened-reader.json",
+        "sha256": "bd0a944bc93c8087b5086dce0b82b657db320e34e86b12fc69604247137aea98",
+        "pid": 7393
+      },
+      {
+        "file": "41-reopened-body-ready.json",
+        "sha256": "bc96370f51e8095327db2ec90e667860d26d37f503b638a9a681a15a37b1dece",
+        "pid": 7393
+      },
+      {
+        "file": "43-final-state.json",
+        "sha256": "2112b76cbc78a94c813fc4b5e7bd584db31b0bc4b311cab867047f89bbbc3e3e",
+        "pid": 7393
+      }
+    ],
+    "drivers": [
+      "drive.py",
+      "input.py",
+      "find_book.py",
+      "capture_body.py",
+      "NativeTextInput.java"
+    ],
+    "nativeInputJarSha256": "1560395e1ea83994ecf639102a2b8a53336afd1a1331f08dfee2c2b833af7511",
+    "backup": "final-isolated-state.tar",
+    "sourceInventory": "product-build-provenance.json"
+  },
+  "retainedState": "新建独立临时实例只有一本在线验收书及本机免认证连接；原数据未迁移或修改。状态归档校验SQLite quick_check和位置431，辅助JAR按SHA移除，已关闭本轮独立实例。",
+  "knowledgeReview": "无需新增技能；清单/roadmap同步受控原生范围，lessons补充ADB中断、SQLite载荷与观察器PID核对。架构与产品事实未变化，不重复修改architecture。"
+}
