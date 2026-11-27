@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:fbooks/domain/reading/reading_mode.dart';
 import 'package:fbooks/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
@@ -95,6 +97,7 @@ class ReaderSettingsPanel extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final systemGestures = MediaQuery.systemGestureInsetsOf(context);
     return Theme(
       data: theme.copyWith(
         sliderTheme: theme.sliderTheme.copyWith(padding: EdgeInsets.zero),
@@ -150,7 +153,13 @@ class ReaderSettingsPanel extends StatelessWidget {
               ),
               Flexible(
                 child: SingleChildScrollView(
-                  padding: const EdgeInsets.fromLTRB(24, 12, 24, 24),
+                  // 最小／最大值的滑柄也必须避开系统边缘返回手势。
+                  padding: EdgeInsets.fromLTRB(
+                    math.max(24, systemGestures.left),
+                    12,
+                    math.max(24, systemGestures.right),
+                    24,
+                  ),
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     crossAxisAlignment: CrossAxisAlignment.stretch,

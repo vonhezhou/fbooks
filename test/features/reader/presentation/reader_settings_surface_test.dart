@@ -8,6 +8,77 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+  for (final width in [390.0, 800.0, 1280.0]) {
+    testWidgets('settings slider endpoints avoid system back edges at $width', (
+      tester,
+    ) async {
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = Size(width, 844);
+      tester.view.systemGestureInsets = const FakeViewPadding(
+        left: 30,
+        right: 42,
+      );
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      addTearDown(tester.view.resetSystemGestureInsets);
+      var value = 0.0;
+      await tester.pumpWidget(
+        MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: Builder(
+            builder: (context) => Scaffold(
+              body: FilledButton(
+                onPressed: () => showReaderPanel(
+                  context,
+                  desktopKey: const Key('gesture-settings-panel'),
+                  child: StatefulBuilder(
+                    builder: (context, setState) => ReaderSettingsPanel(
+                      surfaceKey: const Key('gesture-settings-surface'),
+                      readingMode: const SizedBox.shrink(),
+                      pageLayout: const SizedBox.shrink(),
+                      background: const SizedBox.shrink(),
+                      timeSetting: const SizedBox.shrink(),
+                      children: [
+                        Slider(
+                          value: value,
+                          divisions: 12,
+                          onChanged: (next) => setState(() => value = next),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+                child: const Text('Open settings'),
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.tap(find.text('Open settings'));
+      await tester.pumpAndSettle();
+      final slider = find.byType(Slider);
+      final rect = tester.getRect(slider);
+      // 整个控件避开系统手势带，两端的滑柄才有可靠的拖动起点。
+      expect(rect.left, greaterThanOrEqualTo(30));
+      expect(rect.right, lessThanOrEqualTo(width - 42));
+      await tester.dragFrom(
+        rect.centerLeft + const Offset(4, 0),
+        Offset(rect.width - 8, 0),
+      );
+      await tester.pumpAndSettle();
+      expect(value, closeTo(1, .001));
+      await tester.dragFrom(
+        rect.centerRight - const Offset(4, 0),
+        Offset(8 - rect.width, 0),
+      );
+      await tester.pumpAndSettle();
+      expect(value, closeTo(0, .001));
+      expect(find.byKey(const Key('gesture-settings-surface')), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
+  }
+
   for (final width in [390.0, 1200.0]) {
     testWidgets(
       'contents keeps its frame and close action while loading at $width',

@@ -1,0 +1,450 @@
+{
+  "date": "2026-11-27",
+  "scope": "Android 八项文字滑块原生验收、系统返回边缘修复与三尺寸布局",
+  "result": "受控范围通过；原产品失败、环境与量具失败分别保留",
+  "verificationPlan": {
+    "controlled": "新增390/800/1280宽度的控件边界与双向端点拖动回归；旧布局手机组先红，平板和桌面两组通过。原有延迟仓储回归继续验证松手提交、作用域与失败回滚，不新增重复业务用例。",
+    "native": "全新独立数据盘只导入自有TXT，通过正式文件选择器、原生触摸与SQLite/偏好读取对照；最小值与最大值起拖、新PID完整locator恢复、原件与托管副本逐字节核对。无新增网络接口，不重复真实HTTP契约。",
+    "notVerified": "真实手机/平板硬件、原生桌面平台拖动、其他格式、深色主题及所有滑块档位组合未由本轮验收；受控宽屏仅为同一Android模拟器调整窗口。"
+  },
+  "rootCause": {
+    "classification": "已有产品布局缺陷",
+    "oldContentPaddingDp": 24,
+    "oldNativeThumbCenterPx": 68,
+    "androidBackGestureLeftRightPx": 78,
+    "observed": "16-paragraph从最小值开始拖动后设置面板关闭、段距仍0；后续依赖动作立即停止。",
+    "fix": "ReaderSettingsPanel滚动内容的左右留白分别取24dp与MediaQuery.systemGestureInsets对应侧的较大值，保持原有断点和松手保存逻辑。",
+    "fixedNativeTrackEndpointsPx": [
+      83,
+      997
+    ],
+    "nativeProof": [
+      "26-fixed-paragraph: 0→16px，面板保持",
+      "27-fixed-font-max: 26→28pt",
+      "28-fixed-font-from-max: 右端28→22pt"
+    ]
+  },
+  "validation": {
+    "newWidgetTests": 3,
+    "oldLayoutResult": "390宽度失败：实际控件左边24小于系统返回区30；其余两尺寸通过",
+    "moduleTests": 95,
+    "fullTests": 5342,
+    "analyze": "No issues found",
+    "logs": {
+      "module": "/private/tmp/fbooks-slider-system-edges-module-02-20261127.log",
+      "analyze": "/private/tmp/fbooks-slider-system-edges-analyze-20261127.log",
+      "full": "/private/tmp/fbooks-slider-system-edges-full-20261127.log"
+    }
+  },
+  "host": {
+    "serial": "emulator-5556",
+    "avd": "Codex_Font_Visual_API_36",
+    "data": "/private/tmp/fbooks-slider-android-fresh-20261127",
+    "renderer": "swiftshader",
+    "bundle": "com.github.vonhezhou.fbooks.systemOpenAcceptance",
+    "pids": {
+      "original": 3655,
+      "fixed": 5652,
+      "reopened": 7027
+    },
+    "oldApkSha256": "8ffff72dadc4efd9d452e2417abd9750d1217cc20654d5009802a69b0cdfee24",
+    "fixedApkSha256": "32c982202e9bf2ae76d96f7236f6e512963ea3d63f639f2570052acca4a63203",
+    "controlledSourceFiles": 503,
+    "changedProductSources": [
+      "lib/features/reader/presentation/reader_settings_surface.dart"
+    ],
+    "sharedInstance": "emulator-5554前台为其他应用，仅只读核对，未发送输入、安装或抢占；未操作连接真机"
+  },
+  "contract": {
+    "publicationId": "502e13af-cd52-46f6-9e56-14348c9c9e5f",
+    "publications": 1,
+    "bookPreferences": {
+      "fontSize": 22,
+      "lineHeight": 1.6,
+      "paragraphSpacing": 16,
+      "firstLineIndent": 2,
+      "letterSpacing": 1.5,
+      "topPadding": 32,
+      "bottomPadding": 24,
+      "horizontalPadding": 40
+    },
+    "globalTextPreferences": {},
+    "allOtherBookOverrides": {},
+    "locatorType": "text-range",
+    "locatorValue": {
+      "index": 0,
+      "offset": 0,
+      "paragraph": 1,
+      "character": 1,
+      "chapter": "text:body",
+      "version": 1,
+      "key": "text:body",
+      "revision": "3556-2abbb887-cc1ea7cb",
+      "start": 0,
+      "end": 0
+    },
+    "fullLocatorExactAfterRestart": true,
+    "formattingHintBoundary": "设置前后规范start/end始终0；首行缩进后legacy character提示由0变1。新进程前后完整locator逐字节一致。",
+    "bodyComparison": "原生正文仅作空白归一化，全部20段文字与原样本顺序一致；不声称原始投影换行完全相同",
+    "normalizedBodyCharacters": 4077,
+    "normalizedBodySha256": "447cf7dd7d652ba603bff8ed44303a5c4a39b7b9f0f0fd0567fb99bf86d2a4b8",
+    "managedSource": {
+      "managedPath": "/data/user/0/com.github.vonhezhou.fbooks.systemOpenAcceptance/files/fbooks/library/28c1a62f-75ab-4387-a13c-207685cfbc18.txt",
+      "bytes": 4297,
+      "sha256": "32fc8d65d7d92d3a2a657a9d9eec4948851740023f041ec6a5a228b0220a7dd1",
+      "sourceExact": true
+    },
+    "annotationsAndBookmarks": 0,
+    "frameworkErrors": []
+  },
+  "visual": {
+    "controlledWindowsPx": [
+      [
+        1080,
+        2400
+      ],
+      [
+        2100,
+        2400
+      ],
+      [
+        3360,
+        2216
+      ]
+    ],
+    "widthDp": [
+      411.43,
+      800,
+      1280
+    ],
+    "inspection": "三幅优化截图已逐一查看，八项滑块与数值、关闭入口可见，无可见溢出；桌面为侧栏，平板为居中面板。恢复手机尺寸后完整locator及偏好仍保持。",
+    "images": [
+      {
+        "original": {
+          "path": "/private/tmp/fbooks-slider-android-native-20261127/phone-layout-original.png",
+          "size": [
+            1080,
+            2400
+          ],
+          "bytes": 169012,
+          "format": "PNG"
+        },
+        "crop": [
+          0,
+          63,
+          1080,
+          2337
+        ],
+        "optimized": {
+          "path": "/private/tmp/fbooks-slider-android-native-20261127/phone-layout-optimized.webp",
+          "size": [
+            760,
+            1600
+          ],
+          "bytes": 33244,
+          "format": ".webp"
+        }
+      },
+      {
+        "original": {
+          "path": "/private/tmp/fbooks-slider-android-native-20261127/tablet-layout-original.png",
+          "size": [
+            2100,
+            2400
+          ],
+          "bytes": 216508,
+          "format": "PNG"
+        },
+        "crop": [
+          210,
+          63,
+          1890,
+          2337
+        ],
+        "optimized": {
+          "path": "/private/tmp/fbooks-slider-android-native-20261127/tablet-layout-optimized.webp",
+          "size": [
+            1182,
+            1600
+          ],
+          "bytes": 34992,
+          "format": ".webp"
+        }
+      },
+      {
+        "original": {
+          "path": "/private/tmp/fbooks-slider-android-native-20261127/desktop-layout-original.png",
+          "size": [
+            3360,
+            2216
+          ],
+          "bytes": 451119,
+          "format": "PNG"
+        },
+        "crop": [
+          2205,
+          63,
+          3308,
+          2080
+        ],
+        "optimized": {
+          "path": "/private/tmp/fbooks-slider-android-native-20261127/desktop-layout-optimized.webp",
+          "size": [
+            875,
+            1600
+          ],
+          "bytes": 28822,
+          "format": ".webp"
+        }
+      }
+    ]
+  },
+  "failures": [
+    {
+      "classification": "环境问题，已绕过",
+      "detail": "首次默认多架构构建缺少ARMv7/x86引擎Maven缓存；按实际ARM64架构成功构建，不改产品或验收超时。",
+      "evidence": "/private/tmp/fbooks-slider-android-build-20261127.log"
+    },
+    {
+      "classification": "环境问题，宿主崩溃未定根因",
+      "detail": "旧AVD克隆实例安装后QEMU SIGSEGV退出139，未进入产品验收。新组使用全新临时数据盘/软件图形，不声称原实例恢复；该系统镜像无userdata.img，初始错误initdata参数在设备启动前即被拒绝，移除后按默认初始化成功。",
+      "evidence": "/Users/von/Library/Logs/DiagnosticReports/qemu-system-aarch64-headless-2026-11-27-195121.ips"
+    },
+    {
+      "classification": "量具问题，已修正",
+      "detail": "全新空库没有偏好文件，首次只读快照失败；按实际缺省状态处理后接续，无重复启动或导入。"
+    },
+    {
+      "classification": "量具问题，已修正",
+      "detail": "首版Widget回归错误假设默认SliderTheme.trackShape非空，3组均在空断言失败；改为实际控件全局边界后，旧布局仅手机组按预期失败。",
+      "evidence": "/private/tmp/fbooks-slider-system-edges-red-20261127.log"
+    },
+    {
+      "classification": "本次实现引入，已修正",
+      "detail": "新增dart:math import首次误插文件末尾，导致模块及独立包编译失败；移至文件顶部后95项模块、构建、分析与5342项通过，原日志保留。",
+      "evidence": "/private/tmp/fbooks-slider-system-edges-module-20261127.log"
+    },
+    {
+      "classification": "量具/环境问题，已修正",
+      "detail": "图片脚本系统Python无Pillow，在动作前导入失败；复用已有Pillow解释器。手机末端可见性守卫错误使用90px，滑柄底2311px已在实际导航区2337px之内；修正守卫后从原现场只读截图，不重复滑块操作。"
+    },
+    {
+      "classification": "量具标签错误，已修正",
+      "detail": "首次源文件比对选中file_picker缓存路径；原记录改存picker-cache-source-contract.json，另核对files/fbooks/library中的正式托管副本，二者均与原件逐字节相同。"
+    }
+  ],
+  "artifacts": {
+    "directory": "/private/tmp/fbooks-slider-android-native-20261127",
+    "snapshots": [
+      {
+        "file": "03-empty-library.json",
+        "sha256": "66d8538c2bf44fc92198b55cd3f4542853076ebc8996014f90d626e848c795f0",
+        "pid": 3655
+      },
+      {
+        "file": "04-add.json",
+        "sha256": "900ca072a2ea7bd6c8f375cf13480b3e8788b0eddb7e937f6bf2613a9f508184",
+        "pid": 3655
+      },
+      {
+        "file": "05-file-picker.json",
+        "sha256": "fed51ada3b31963114564a44e2c493889e8a73cfdb0b5294c93bf84531aff1d4",
+        "pid": 3655
+      },
+      {
+        "file": "06-picker-roots.json",
+        "sha256": "45629522fe20c8a998ea26c72cca64845c58cf7cb325f0ae58756430b4b6997c",
+        "pid": 3655
+      },
+      {
+        "file": "07-downloads.json",
+        "sha256": "7448f67fee65924ee57dd6f8a669076ffe31402d417b7884b729e4ccd1e49013",
+        "pid": 3655
+      },
+      {
+        "file": "08-file-selected.json",
+        "sha256": "c9fcd8c7defebdce2f5309e276e1993256dea29e1c2e640fda807e37605113b9",
+        "pid": 3655
+      },
+      {
+        "file": "09-reader.json",
+        "sha256": "53106389ec876115ee1028571fca8ecbbca5083b65026fd4476dd8ea315ae9af",
+        "pid": 3655
+      },
+      {
+        "file": "10-toolbar.json",
+        "sha256": "0c78552ee0935a30b5fe9a7f2454ca8b20360d77086bc199d67c735d0fed0315",
+        "pid": 3655
+      },
+      {
+        "file": "11-settings.json",
+        "sha256": "56c6d21a35572307bacca288fe7f1f4b5404c46efb38326257753baf2af307a1",
+        "pid": 3655
+      },
+      {
+        "file": "12-book-scope.json",
+        "sha256": "d7ce08397592561dcfa3a814d18d392fbc76c25f261f1181e84cbbc97f7a91a4",
+        "pid": 3655
+      },
+      {
+        "file": "13-sliders.json",
+        "sha256": "b1fb404368a9e6eb75d60273fb28f45d47b2096316e328b63ccda7a8292c2f6b",
+        "pid": 3655
+      },
+      {
+        "file": "14-font.json",
+        "sha256": "917532c1a910acca7561ef5f5810825cad5648d318acf2cd6b93cce676fac4f9",
+        "pid": 3655
+      },
+      {
+        "file": "15-line.json",
+        "sha256": "5c4cf22b82df31859f7a6127f963b816947d3e730976edde49f8dd43928dc528",
+        "pid": 3655
+      },
+      {
+        "file": "16-paragraph.json",
+        "sha256": "3c7d01697f0b0b296d83b1a5a8eede58b48f8a29712b024e9529ff9776325640",
+        "pid": 3655
+      },
+      {
+        "file": "21-fixed-launch.json",
+        "sha256": "497438b14b83fa135b54d6e57a545db5743e9c42ed8ff879dd64bb8d3584decb",
+        "pid": 5652
+      },
+      {
+        "file": "22-fixed-reader.json",
+        "sha256": "98b7d2ca737bd2a06bafc67da974c1d721d088d9b778b3c3e8ce20f4ade9b05e",
+        "pid": 5652
+      },
+      {
+        "file": "23-fixed-toolbar.json",
+        "sha256": "236f014d968ab54012503280c49b7db1b52157e00521a64c2eb14a0ca70058e6",
+        "pid": 5652
+      },
+      {
+        "file": "24-fixed-settings.json",
+        "sha256": "1fc64387bd4a7532f85b70d7999062f7e7e2120897651eeecf1725786b9d677f",
+        "pid": 5652
+      },
+      {
+        "file": "25-fixed-sliders.json",
+        "sha256": "c2c032e1facfd79e2b46c671fe2d4495eea79bc20169fb3283b6aba4a543b599",
+        "pid": 5652
+      },
+      {
+        "file": "26-fixed-paragraph.json",
+        "sha256": "3abb64fdda2a4b57a51647b02628065f465c5478473bce81c2cd1b8407ea48c9",
+        "pid": 5652
+      },
+      {
+        "file": "27-fixed-font-max.json",
+        "sha256": "949037d5c72c498a240269d6f1670f7572b8f9751a26fa4e712bd38f0b89ec08",
+        "pid": 5652
+      },
+      {
+        "file": "28-fixed-font-from-max.json",
+        "sha256": "bd4955a237686845a62629559ca7a73c304d5d1faec3ec84d3af9020e334dcf4",
+        "pid": 5652
+      },
+      {
+        "file": "29-fixed-line.json",
+        "sha256": "7cb3888f2c091d95ecdfa88713818339d6cc60a61c0f2795173523eb51cff019",
+        "pid": 5652
+      },
+      {
+        "file": "30-fixed-indent.json",
+        "sha256": "963b006941474ae35fdc481c21029e647da1bf110e9371524790a41b30393ccc",
+        "pid": 5652
+      },
+      {
+        "file": "31-fixed-letter.json",
+        "sha256": "cdf1e0e814dc9edc38d62bbfe57f94e13718bba32637643d52312d57e2384d52",
+        "pid": 5652
+      },
+      {
+        "file": "32-fixed-top.json",
+        "sha256": "8c0d080a88968bb2ac017374e111a998ff3ffeb4996ae2103e14b58bdf4857ad",
+        "pid": 5652
+      },
+      {
+        "file": "33-fixed-bottom.json",
+        "sha256": "43c11c63efe599e889471c4ce7d85b895adbc2de8e4f2a2aa24c45ce319eb78e",
+        "pid": 5652
+      },
+      {
+        "file": "34-lower-settings.json",
+        "sha256": "651f18d064bdb2ad9d0df3cac545682cc54c1984e9fb0bc161b4041a45e54c29",
+        "pid": 5652
+      },
+      {
+        "file": "35-fixed-horizontal.json",
+        "sha256": "c491d11c3aaa3a1f6ee270d117d5d88d12c634d4ef1086c8d7b54c8ce5993e5a",
+        "pid": 5652
+      },
+      {
+        "file": "36-fixed-body.json",
+        "sha256": "83a6c14347c0b5cd4c74e4202d22a9aa2270bb71a323e094f0bca462547a184f",
+        "pid": 5652
+      },
+      {
+        "file": "37-restart-library.json",
+        "sha256": "6c0f100741346dbda97cc4f886e809599f1a1708ef169c9fc4c3268302ab9a96",
+        "pid": 7027
+      },
+      {
+        "file": "38-restart-settled.json",
+        "sha256": "3c5b619e989e9ae85ea6f205dc124d732f8d91bb96f298512d2bc89a313baa2d",
+        "pid": 7027
+      },
+      {
+        "file": "39-reopened-reader.json",
+        "sha256": "07a0929f6fb7a9e51a39a129565ba40ddb0c448bf2a761b23fed92cce9c13065",
+        "pid": 7027
+      },
+      {
+        "file": "40-final-phone.json",
+        "sha256": "93f44ccc978c9f62ea3dd4401cf97aff3bdb3119912ee605114ee1db06e009cd",
+        "pid": 7027
+      },
+      {
+        "file": "desktop-before-settings.json",
+        "sha256": "9557ac2f9ebd9e1da25efaa8cd05ebe67e2efdc950affbe3f921eee9e57f529c",
+        "pid": 7027
+      },
+      {
+        "file": "desktop-layout.json",
+        "sha256": "162a05c9c3d8c4bc6e0ac160b134643276047a87a1236ffa536a3b344e61764d",
+        "pid": 7027
+      },
+      {
+        "file": "phone-before-settings.json",
+        "sha256": "576be31545a509fdbc9b6d5ee6fcac8848c6481d347871927fd448ce310ea1d3",
+        "pid": 7027
+      },
+      {
+        "file": "phone-layout.json",
+        "sha256": "b1705180201d5cde1e20d7df27592739b35acf9004cd4be7ff07ed85cd7b6639",
+        "pid": 7027
+      },
+      {
+        "file": "tablet-before-settings.json",
+        "sha256": "b4fa1a615300923fea4057a4dc039a4beb8732d197ca3496a66dc6f7ef5e3edb",
+        "pid": 7027
+      },
+      {
+        "file": "tablet-layout.json",
+        "sha256": "7e864abd5df874b7009b0b6f8970d7aa8b6e89d8b56a0bec6ad1dd80482b6c23",
+        "pid": 7027
+      }
+    ],
+    "drivers": [
+      "drive.py",
+      "layout_check.py"
+    ],
+    "productSourceInventory": "fixed-build-provenance.json",
+    "originalSourceInventory": "build-provenance.json",
+    "finalDataBackup": "final-isolated-app-state.tar"
+  },
+  "retainedState": "仅新建独立临时实例的一本自有验收书，八项本书覆盖保存，全局默认未写入。结束后已恢复手机尺寸、保存状态快照并停止独立实例；未改变原有书库或服务器。",
+  "knowledgeReview": "无需新增技能；已补充共用设置边缘规则、滑块保存契约、原生/Widget验收边界至architecture，清单/roadmap及lessons同步。真机、实际平板/桌面平台拖动与其余C组任务继续保留。"
+}

@@ -7,6 +7,13 @@ reference when the milestone is complete.
 
 ## Prioritized reader backlog
 
+2026-11-27 [Android 八项文字滑块与系统边缘修复](validation/reader-text-sliders-android-native-20261127.json)
+完成独立空库自有 TXT 的原生拖动、屏幕／落盘及 PID5652→7027 完整位置恢复。
+发现最小值滑柄68px落入78px系统返回区，段距拖动关闭面板；共用面板按系统手势
+inset增加必要留白后，83px／997px两端起拖通过。3项三尺寸回归、95项模块、分析与
+全量5342项通过；手机／800dp／1280dp受控窗口截图已检查。原失败、QEMU崩溃及
+量具错误保留；真机、实际平板／桌面平台拖动及其他格式仍待验，不勾完文字阅读整项。
+
 2026-11-27 [macOS 批量拖放与系统打开](validation/macos-batch-drop-open-native-20261127.json)
 补齐Finder两个新TXT同时拖入、重复及新旧混合批次；目录真实入口确认与两章快照
 字节一致，8本新PID身份保持。系统LaunchServices实收单请求双URL，新增／重复均
