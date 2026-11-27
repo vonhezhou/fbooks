@@ -1,0 +1,49 @@
+{
+  "date": "2026-11-26",
+  "kind": "paged-pressure-window-traversal-protocol-v4",
+  "reason": "Accepted30-input pressure group remained in initial two stored windows: rendered band0..56770 at both ends; it does not prove retirement/new-tail materialization.",
+  "priorEvidence": "epub-reading-images-paged-v2-android-thirty-comparison-20261126.json",
+  "unchangedStandardProtocol": {
+    "version": 3,
+    "expectedGestures": 30,
+    "sceneDeadlineMs": 148000
+  },
+  "extendedProtocol": {
+    "version": 4,
+    "publicationId": "epub-open-images-paged",
+    "mode": "paged",
+    "expectedGestures": 90,
+    "nativeGestureMs": 350,
+    "settleMs": 450,
+    "positionProofMs": 4000,
+    "initialStateMs": 4000,
+    "sceneDeadlineMs": 436000,
+    "timingDrainMs": 2000,
+    "sameFrameTableAndDecodedImageRequiredAtStart": true,
+    "windowCandidateRequiresPriorWindowRetirementAndNewTail": true,
+    "maxRenderedBandCanonicalUnits": 98304,
+    "wholeChapterControlExemptFromWindowBandLimit": true
+  },
+  "verification": {
+    "redLog": "/tmp/fbooks-paged-pressure-v4-red-20261126.log",
+    "directDartTests": 11,
+    "directLog": "/tmp/fbooks-paged-pressure-v4-direct-20261126.log",
+    "pythonTests": 21,
+    "pythonLog": "/tmp/fbooks-paged-pressure-v4-python-final-20261126.log",
+    "analysis": "No issues found",
+    "analysisLog": "/tmp/fbooks-paged-pressure-v4-analyze-20261126.log",
+    "fullFlutterTests": 5278,
+    "fullFlutterLog": "/tmp/fbooks-paged-pressure-v4-full-20261126.log"
+  },
+  "physicalAcceptance": {
+    "androidEvidence": "epub-reading-images-paged-v2-android-ninety-comparison-20261126.json",
+    "iosEvidence": "epub-reading-images-paged-v2-ios-ninety-comparison-20261126.json",
+    "bothNativeInputFrameAndTraversalChecksPassed": true,
+    "iosTransientReadingRssPeakUnresolved": true
+  },
+  "limits": [
+    "90 inputs add traversal coverage; no earlier failed timeout is retried with longer per-step limits.",
+    "Both before/after controlled comparison sources share latest IO/proof optimizations; not original all-optimization memory baseline."
+  ],
+  "skillAssessment": "Existing testing/static-analysis skills suffice; no new skill files."
+}

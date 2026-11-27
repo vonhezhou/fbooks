@@ -1,0 +1,316 @@
+{
+  "originalBaseline": "/tmp/fbooks-open-moby-android-hardware-cache-baseline/provenance.json",
+  "differentFiles": 31,
+  "exactHashMatches": {
+    "lib/application/reader/flow_chapter_windows.dart": {
+      "kind": "git",
+      "revision": "HEAD",
+      "path": "lib/application/reader/flow_chapter_windows.dart",
+      "expectedSha256": "914e2a2c42cb883241a7a712682a6f3a6cf01f3ae4599c61c8849882164f2a67",
+      "commit": "1ed4fa0e8a71b818503d3dd348f3bcb58257d698"
+    },
+    "lib/application/reader/flow_css.dart": {
+      "kind": "git",
+      "revision": "HEAD",
+      "path": "lib/application/reader/flow_css.dart",
+      "expectedSha256": "2effde5f005b734651170160566dc1926818bf91bb5b8be676addaebb4726052",
+      "commit": "1ed4fa0e8a71b818503d3dd348f3bcb58257d698"
+    },
+    "lib/application/reader/flow_reading_session.dart": {
+      "kind": "git",
+      "revision": "HEAD",
+      "path": "lib/application/reader/flow_reading_session.dart",
+      "expectedSha256": "d87d9670231178910a8541aaefbc8ff7d069a3fcc066fe2c71d1c54c110200d2",
+      "commit": "1ed4fa0e8a71b818503d3dd348f3bcb58257d698"
+    },
+    "lib/application/reader/flow_text_index.dart": {
+      "kind": "git",
+      "revision": "HEAD",
+      "path": "lib/application/reader/flow_text_index.dart",
+      "expectedSha256": "b9feacc58bbef8ff930a090d1013d27a49157aa64c0e345297b95eb6bfe88255",
+      "commit": "1ed4fa0e8a71b818503d3dd348f3bcb58257d698"
+    },
+    "lib/data/reader/flow_document_codec.dart": {
+      "kind": "git",
+      "revision": "HEAD",
+      "path": "lib/data/reader/flow_document_codec.dart",
+      "expectedSha256": "176214c9c06a275e852f84a18765239d251448dfc9faf616e60e9039d01c68da",
+      "commit": "1ed4fa0e8a71b818503d3dd348f3bcb58257d698"
+    },
+    "lib/data/reader/flow_html_content.dart": {
+      "kind": "git",
+      "revision": "HEAD",
+      "path": "lib/data/reader/flow_html_content.dart",
+      "expectedSha256": "d1c068949cff2b865617ccdedbe70d98dc98eb4f353be6ce30e65b4ce9028995",
+      "commit": "1ed4fa0e8a71b818503d3dd348f3bcb58257d698"
+    },
+    "lib/data/reader/html_flow_book.dart": {
+      "kind": "git",
+      "revision": "HEAD",
+      "path": "lib/data/reader/html_flow_book.dart",
+      "expectedSha256": "27e81c62c49f17166875be732c878df032fd4b0ce404507a36baa45ea93f3117",
+      "commit": "1ed4fa0e8a71b818503d3dd348f3bcb58257d698"
+    },
+    "lib/data/reader/local_epub_flow_conversion.dart": {
+      "kind": "git",
+      "revision": "HEAD",
+      "path": "lib/data/reader/local_epub_flow_conversion.dart",
+      "expectedSha256": "f2c2e0716a38e1fd756e1ec6f1fd0a8ad612dbf20ca384471970c4831cb4757d",
+      "commit": "1ed4fa0e8a71b818503d3dd348f3bcb58257d698"
+    },
+    "lib/data/reader/local_flow_chapter_artifacts.dart": {
+      "kind": "git",
+      "revision": "HEAD",
+      "path": "lib/data/reader/local_flow_chapter_artifacts.dart",
+      "expectedSha256": "ff6d7d1452466043d0d6f9c21bdb0b2d8ab7b9bbad0980045c2deb75630c43c0",
+      "commit": "1ed4fa0e8a71b818503d3dd348f3bcb58257d698"
+    },
+    "lib/data/reader/local_flow_conversion_artifacts.dart": {
+      "kind": "git",
+      "revision": "HEAD",
+      "path": "lib/data/reader/local_flow_conversion_artifacts.dart",
+      "expectedSha256": "636af464a9d23dc10dc60bcbf7d40c10d7891a832993624edac4c400e2d2df01",
+      "commit": "1ed4fa0e8a71b818503d3dd348f3bcb58257d698"
+    },
+    "lib/data/reader/local_flow_reading_session.dart": {
+      "kind": "git",
+      "revision": "HEAD",
+      "path": "lib/data/reader/local_flow_reading_session.dart",
+      "expectedSha256": "6042e24a3d51de0fde0d1a15b3654afc18a1e21e8a5405b6cccfdbeac40e4744",
+      "commit": "1ed4fa0e8a71b818503d3dd348f3bcb58257d698"
+    },
+    "lib/domain/reading/flow_conversion_artifact.dart": {
+      "kind": "git",
+      "revision": "HEAD",
+      "path": "lib/domain/reading/flow_conversion_artifact.dart",
+      "expectedSha256": "93ff27176e50e9232af25dd23261833c8c6835bf6d10b565cfc78129bdebd440",
+      "commit": "1ed4fa0e8a71b818503d3dd348f3bcb58257d698"
+    },
+    "lib/features/reader/presentation/flow_block_margin_view.dart": {
+      "kind": "git",
+      "revision": "HEAD",
+      "path": "lib/features/reader/presentation/flow_block_margin_view.dart",
+      "expectedSha256": "67e89a16976fde38a5dca6b22035e77e77f205a8b83b7d0a96c1af1a7753cce0",
+      "commit": "1ed4fa0e8a71b818503d3dd348f3bcb58257d698"
+    },
+    "lib/features/audio/presentation/audio_player.dart": {
+      "kind": "git",
+      "revision": "HEAD~2",
+      "path": "lib/features/audio/presentation/audio_player.dart",
+      "expectedSha256": "e7956023a79de9a43675955c23202d0484826da2c5058c8f5ef474f01823c3d7",
+      "commit": "0ec8eda1ce3eb397b477e7c2dfdab176c03e1600"
+    },
+    "lib/features/audio/presentation/media_overlay_player.dart": {
+      "kind": "git",
+      "revision": "HEAD~2",
+      "path": "lib/features/audio/presentation/media_overlay_player.dart",
+      "expectedSha256": "aa70efa3a4cdbaef111081f1d9acffe1116eac9b8d2055295f4d67f40369728e",
+      "commit": "0ec8eda1ce3eb397b477e7c2dfdab176c03e1600"
+    },
+    "lib/features/reader/presentation/pdf_reader_page.dart": {
+      "kind": "git",
+      "revision": "HEAD~2",
+      "path": "lib/features/reader/presentation/pdf_reader_page.dart",
+      "expectedSha256": "f9acfbe667f86f5f2b55eaa218e57485cb41842bbae20d5fbcc170102abc1e01",
+      "commit": "0ec8eda1ce3eb397b477e7c2dfdab176c03e1600"
+    },
+    "lib/features/reader/presentation/reader_assistance.dart": {
+      "kind": "git",
+      "revision": "HEAD~2",
+      "path": "lib/features/reader/presentation/reader_assistance.dart",
+      "expectedSha256": "a500e7ea434384a5aecfe7b13a83c20b5428a66e2415732c00106bad3f5b0741",
+      "commit": "0ec8eda1ce3eb397b477e7c2dfdab176c03e1600"
+    },
+    "lib/features/reader/presentation/reader_chrome.dart": {
+      "kind": "git",
+      "revision": "HEAD~2",
+      "path": "lib/features/reader/presentation/reader_chrome.dart",
+      "expectedSha256": "0d6325e2de64609219a84bd206c3d6f817fdf3d3bc6d7e287731fc01b2c71661",
+      "commit": "0ec8eda1ce3eb397b477e7c2dfdab176c03e1600"
+    },
+    "lib/features/reader/presentation/reader_statistics.dart": {
+      "kind": "git",
+      "revision": "HEAD~2",
+      "path": "lib/features/reader/presentation/reader_statistics.dart",
+      "expectedSha256": "7e6a2138c9039379eccd299be1618970f611359c3db2b3acae97fae478a890b9",
+      "commit": "0ec8eda1ce3eb397b477e7c2dfdab176c03e1600"
+    },
+    "lib/features/settings/presentation/reading_statistics_settings.dart": {
+      "kind": "git",
+      "revision": "HEAD~2",
+      "path": "lib/features/settings/presentation/reading_statistics_settings.dart",
+      "expectedSha256": "2ac4eb4845974f8edc868b33e61d43ff9c3524cec926e8e10b4bcbabcc0cccae",
+      "commit": "0ec8eda1ce3eb397b477e7c2dfdab176c03e1600"
+    },
+    "lib/features/speech/presentation/speech_player.dart": {
+      "kind": "git",
+      "revision": "HEAD~2",
+      "path": "lib/features/speech/presentation/speech_player.dart",
+      "expectedSha256": "369a5a3befca9237fb80d6a470f8f6bbb455d0a28ff2ac3e91586549300c3405",
+      "commit": "0ec8eda1ce3eb397b477e7c2dfdab176c03e1600"
+    },
+    "lib/l10n/app_localizations.dart": {
+      "kind": "git",
+      "revision": "HEAD~2",
+      "path": "lib/l10n/app_localizations.dart",
+      "expectedSha256": "50ecd5b55513933c67bb7312957d9d969e4dfeacf6f3b3b7f392e56e92898187",
+      "commit": "0ec8eda1ce3eb397b477e7c2dfdab176c03e1600"
+    },
+    "lib/l10n/app_localizations_en.dart": {
+      "kind": "git",
+      "revision": "HEAD~2",
+      "path": "lib/l10n/app_localizations_en.dart",
+      "expectedSha256": "8ffcfb7f2c9eaf65c5e2a333ac9758c0f0119833cf2528df8822f0f6c74ad2ae",
+      "commit": "0ec8eda1ce3eb397b477e7c2dfdab176c03e1600"
+    },
+    "lib/l10n/app_localizations_zh.dart": {
+      "kind": "git",
+      "revision": "HEAD~2",
+      "path": "lib/l10n/app_localizations_zh.dart",
+      "expectedSha256": "829590b751a10d2e97f3cd65ddca67fb0698196d82eb23bdb654429db41e82da",
+      "commit": "0ec8eda1ce3eb397b477e7c2dfdab176c03e1600"
+    },
+    "lib/application/reader/flow_reading_migration.dart": {
+      "kind": "temporary-file",
+      "path": "/tmp/fbooks-identity-index-before-20261126.dart",
+      "expectedSha256": "a1a8ff476f9de1dc3f3752db47c21f9ffce6e621b4e6eaa6c4bd4928974745e3"
+    },
+    "lib/data/reader/converting_flow_reading_session.dart": {
+      "kind": "reconstructed-literal-history",
+      "path": "/tmp/fbooks-baseline-all-replay-20261126-02/lib/data/reader/converting_flow_reading_session.dart",
+      "expectedSha256": "853050ccecc5fb51891346455860fc61284f880858b88d41eeea2db2bf226b13"
+    },
+    "lib/features/reader/presentation/flow_content_viewport.dart": {
+      "kind": "reconstructed-literal-history",
+      "path": "/tmp/fbooks-baseline-content-viewport-exact-20261126-01.dart",
+      "expectedSha256": "60d27f287af480242e1902941a37b782d38e666286946f8fb8fab92ccad738b7"
+    },
+    "lib/features/reader/presentation/flow_reader_page.dart": {
+      "kind": "reconstructed-literal-history",
+      "path": "/tmp/fbooks-baseline-reader-page-exact-20261126-01.dart",
+      "expectedSha256": "9161f4c995a89b8cd1027b29e48075077a76d028f24075d415abfc4c1241b24a"
+    },
+    "tool/epub_open_probe_host.dart": {
+      "kind": "reconstructed-literal-history",
+      "path": "/tmp/fbooks-baseline-string-replay-20261126-01/tool/epub_open_probe_host.dart",
+      "expectedSha256": "9bb4dea541f46926d6d562069aaba48e61da7cc31d6e7e9c710241ffd56d22e3"
+    },
+    "tool/epub_open_readable_frame.dart": {
+      "kind": "reconstructed-literal-history",
+      "path": "/tmp/fbooks-baseline-string-replay-20261126-01/tool/epub_open_readable_frame.dart",
+      "expectedSha256": "82eb101361730e246844e28b7d389b4667c1d1a50cc3e8a08df5e8c42b4ec8eb"
+    },
+    "tool/probe_epub_open_baseline.dart": {
+      "kind": "reconstructed-literal-history",
+      "path": "/tmp/fbooks-baseline-string-replay-20261126-01/tool/probe_epub_open_baseline.dart",
+      "expectedSha256": "26f21943fbd4e38824753629fdad3517c9803892512a1a3b2377566266234e2b"
+    }
+  },
+  "unresolved": [],
+  "scope": "Read-only audit of HEAD/HEAD~1/HEAD~2, top-level /tmp/*.dart and corresponding fbooks_old files; not a complete filesystem or Git history search. Also inspected unresolved relative paths directly under top-level /tmp/fbooks* directories.",
+  "date": "2026-11-26",
+  "kind": "original-opening-baseline-artifact-and-source-recovery-audit",
+  "originalBaselineApkSha256": "81012edc1fa121b302675fe5b0eb6119b656eb5c937f765fd2f48492763ee7b3",
+  "apkAudit": {
+    "path": "/tmp/fbooks-original-open-baseline-apk-audit-20261126-01.json",
+    "sha256": "4a5e89656df88e8526e9767799653165181a8e7182177f92f710357e8e4c5265",
+    "scope": "Only top-level /tmp/*.apk existing at start of audit; not recursive and not a complete filesystem search.",
+    "count": 60,
+    "matches": []
+  },
+  "baselineReconstructed": false,
+  "historyFinding": "All 500 files in the original source manifest now match byte for byte. The original APK was installed from an unfrozen build output and has not been recovered; opening memory comparison remains incomplete.",
+  "sourceRecoveryHistoryArchive": "/tmp/fbooks-original-open-baseline-target-history-20261126-01.json",
+  "limits": [
+    "Missing in audited locations is not proof of absence across the filesystem.",
+    "Recovered source bytes do not prove original binary reproducibility or restore unrecorded build inputs.",
+    "Do not substitute current controlled whole-chapter reading RSS or current same-process data for matched opening RSS."
+  ],
+  "recordedSourceSnapshotReconstructed": true,
+  "recordedSourceFilesVerified": 500,
+  "recordedSourceRoot": "/tmp/fbooks-original-open-baseline-recorded-source-20261126-01",
+  "recordedSourceRecoveryEvidence": "epub-original-open-recorded-source-recovered-20261126.json",
+  "originalApkRecovered": false,
+  "baselineReconstructedMeaning": "Original historical binary and original environment are not reconstructed; the recorded 500-file source snapshot is fully recovered separately.",
+  "controlledCurrentUiOpeningMemoryComparison": {
+    "evidence": "epub-open-moby-matched-memory-android-cache-20261126.json",
+    "sample": "moby",
+    "platform": "android",
+    "cacheProcessesPerCohort": 20,
+    "latencyTargetPassed": true,
+    "openingRssP95TargetPassed": true,
+    "openingRssP95ChangePercent": -0.5043332846696003,
+    "scope": "New reconstructed old-core/current-core comparison with identical current UI, instrumentation, native host, assets and dependency versions; not historical APK recovery."
+  },
+  "controlledCurrentUiOpeningMemoryComparisons": [
+    {
+      "evidence": "epub-open-moby-matched-memory-android-cache-20261126.json",
+      "sample": "moby",
+      "platform": "android",
+      "cacheProcessesPerCohort": 20,
+      "latencyTargetPassed": true,
+      "openingRssP95TargetPassed": true,
+      "openingRssP95ChangePercent": -0.5043332846696003,
+      "scope": "New reconstructed old-core/current-core comparison with identical current UI, instrumentation, native host, assets and dependency versions; not historical APK recovery."
+    },
+    {
+      "evidence": "epub-open-moby-matched-memory-ios-cache-20261126.json",
+      "sample": "moby",
+      "platform": "ios",
+      "cacheProcessesPerCohort": 20,
+      "latencyTargetPassed": true,
+      "openingRssP95TargetPassed": true,
+      "openingRssP95ChangePercent": -0.2788193442938125,
+      "qualifiedSamples": 40,
+      "recordedCacheAttempts": 41,
+      "scope": "New reconstructed old-core/current-core comparison with identical current UI, instrumentation, native host, assets and dependency versions; thermal interruption and nonuniform pacing retained explicitly."
+    },
+    {
+      "evidence": "epub-open-local-matched-memory-android-cache-20261126.json",
+      "sample": "local",
+      "platform": "android",
+      "cacheProcessesPerCohort": 20,
+      "latencyTargetPassed": false,
+      "openingRssP95TargetPassed": true,
+      "openingRssP95ChangePercent": 1.6953826758417723,
+      "qualifiedSamples": 40,
+      "scope": "New reconstructed old-core/current-core comparison with identical current UI, instrumentation, native host, assets and dependency versions; cache latency fails 1-second target. Raw reports retained without rerun."
+    },
+    {
+      "evidence": "epub-open-local-matched-memory-ios-cache-20261126.json",
+      "sample": "local",
+      "platform": "ios",
+      "cacheProcessesPerCohort": 20,
+      "latencyTargetPassed": true,
+      "openingRssP95TargetPassed": true,
+      "openingRssP95ChangePercent": -1.6904384574749076,
+      "qualifiedSamples": 40,
+      "recordedCacheAttempts": 40,
+      "scope": "New reconstructed old-core/current-core comparison with identical current UI, instrumentation, native host, assets and dependency versions; uniform fixed 15-second pauses outside all cache measurements; no rejected attempts."
+    },
+    {
+      "evidence": "epub-open-windows-matched-memory-android-cache-20261126.json",
+      "sample": "windows",
+      "platform": "android",
+      "cacheProcessesPerCohort": 20,
+      "latencyTargetPassed": true,
+      "openingRssP95TargetPassed": false,
+      "openingRssP95ChangePercent": 6.692798901980845,
+      "qualifiedSamples": 40,
+      "recordedCacheAttempts": 40,
+      "scope": "New reconstructed old-core/current-core comparison with identical current UI and instrumentation. Original first cache report retained after seed-hint adapter interruption; no rerun. RSS P95 exceeds allowed 5% increase."
+    }
+  ],
+  "promotedSourceOpeningMemoryComparisons": [
+    {
+      "evidence": "epub-open-local-deferred-current-android-cache-20261126.json",
+      "sample": "local",
+      "platform": "android",
+      "cacheProcessesPerCohort": 20,
+      "latencyTargetPassed": false,
+      "openingRssP95TargetPassed": true,
+      "openingRssP95ChangePercent": 2.4767557913536686,
+      "scope": "New promoted source; baseline retained from original reconstructed-core cohort. New current uses15-second pauses while original baseline was unpaced. Original1092.387ms and new1060.813ms failures retained."
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "rows": [
+    {
+      "number": 1,
+      "pid": 4404,
+      "runDirectory": "20261126-moby-snapshot-worker-first-ios-01-4404-1795662036588748",
+      "readableUs": 4427753,
+      "openSampledRssPeakBytes": 170967040,
+      "processMaxRssBytes": 180502528,
+      "report": "/tmp/fbooks-moby-snapshot-worker-first-ios-20261126-01/01/report.json",
+      "sha256": "29a6748a549d0f9945783a5567816cbefc116bd80cfc297519aac166d200f1d3"
+    },
+    {
+      "number": 2,
+      "pid": 4406,
+      "runDirectory": "20261126-moby-snapshot-worker-first-ios-01-4406-1795662044712391",
+      "readableUs": 4596867,
+      "openSampledRssPeakBytes": 172359680,
+      "processMaxRssBytes": 184696832,
+      "report": "/tmp/fbooks-moby-snapshot-worker-first-ios-20261126-01/02/report.json",
+      "sha256": "b464d2a30f1f93764c1e8cbe8a576c0d0f4540149857bd7ecaed7ba7760e360d"
+    },
+    {
+      "number": 3,
+      "pid": 4407,
+      "runDirectory": "20261126-moby-snapshot-worker-first-ios-01-4407-1795662052571342",
+      "readableUs": 4762616,
+      "openSampledRssPeakBytes": 170147840,
+      "processMaxRssBytes": 179519488,
+      "report": "/tmp/fbooks-moby-snapshot-worker-first-ios-20261126-01/03/report.json",
+      "sha256": "e43c3eddf8aa833933fe4e56b45bd418c83d66b8ca4eddc38826e1abceed0608"
+    },
+    {
+      "number": 4,
+      "pid": 4408,
+      "runDirectory": "20261126-moby-snapshot-worker-first-ios-01-4408-1795662061743920",
+      "readableUs": 4845466,
+      "openSampledRssPeakBytes": 172638208,
+      "processMaxRssBytes": 184696832,
+      "report": "/tmp/fbooks-moby-snapshot-worker-first-ios-20261126-01/04/report.json",
+      "sha256": "884c2d844093b1069b32e26977d4fe2fd565ed3e53f70f1ee6abd4c0aa713a3b"
+    },
+    {
+      "number": 5,
+      "pid": 4409,
+      "runDirectory": "20261126-moby-snapshot-worker-first-ios-01-4409-1795662070954742",
+      "readableUs": 4880289,
+      "openSampledRssPeakBytes": 169426944,
+      "processMaxRssBytes": 173932544,
+      "report": "/tmp/fbooks-moby-snapshot-worker-first-ios-20261126-01/05/report.json",
+      "sha256": "77097c50a0a8414d234db13436cfd006c6a869650269d87ca27db7d3bd9d6d74"
+    }
+  ],
+  "position": {
+    "index": 3,
+    "version": 1,
+    "key": "epub:preface_001.xhtml#",
+    "revision": "424-167e7128-fb38708a",
+    "start": 20,
+    "end": 20
+  },
+  "samples": 5,
+  "distinctProcesses": 5,
+  "distinctDirectories": 5,
+  "minUs": 4427753,
+  "maxUs": 4880289,
+  "everyFirstConversionUnderTenSeconds": true,
+  "hardwareQualified": true,
+  "provenance": "/tmp/fbooks-moby-snapshot-worker-first-ios-provenance-01.json",
+  "run": "20261126-moby-snapshot-worker-first-ios-01",
+  "appFilesSha256": {
+    "Runner": "8734853833f5186a5bf97b99d23a8483605648456690f6893496d19fd315bc5f",
+    "Frameworks/App.framework/App": "85482a97b38259aa098f3b9c7e27b18f9f229a0d82eaadd5f44e6acb32e9c1dd",
+    "_CodeSignature/CodeResources": "ef329e28bea42992e64181c64dc1146a5775c9e78ea4ff31c9be27a0a8369cf4"
+  },
+  "date": "2026-11-26",
+  "kind": "ios-release-moby-snapshot-worker-five-independent-first-conversions",
+  "sameLibToolSourceAsCacheGroup": true,
+  "fullCompatibilityProofEveryOpen": true,
+  "sourceAndCanonicalPositionChecksPassed": true,
+  "limits": [
+    "Five independent directories and processes, fixed Release binary; no retries, discarded samples or OS cache coldness claim.",
+    "No matched original pre-optimization first-conversion RSS comparison."
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "date": "2026-11-26",
+  "kind": "temporary-collector-seed-layout-hint-adapter-interruption",
+  "platform": "android",
+  "sample": "windows",
+  "classification": "Collector assertion after valid measurement; not product locator drift or hardware rejection.",
+  "originalCollector": {
+    "path": "/tmp/fbooks-run-matched-memory-cache-paced-cohorts-20261126-01.py",
+    "sha256": "73708ee9c5c40022667d7be24a29577b4ef4fe6b5db149483af66fa1aa757c2e"
+  },
+  "interruptedLog": {
+    "path": "/tmp/fbooks-matched-memory-windows-cache-android-measurement-20261126-01.log",
+    "sha256": "2f48fd4060237031a982f93978f3be04b024902cad0ca91122da753c950c784d"
+  },
+  "warmup": {
+    "report": "/tmp/fbooks-matched-memory-windows-cache-android-measurement-20261126-01/warmup/baseline/report.json",
+    "sha256": "da2f1e6b31b4cf85fe40df5094224951b228c624498af533033db06e7e04593a",
+    "savedLocator": {
+      "index": 0,
+      "offset": 0,
+      "paragraph": null,
+      "character": null,
+      "chapter": null,
+      "version": 1,
+      "key": "epub:chapter.xhtml#",
+      "revision": "1599690-46aa3ca3-a5ff2325",
+      "start": 20,
+      "end": 20
+    }
+  },
+  "retainedCacheFirst": {
+    "report": "/tmp/fbooks-matched-memory-windows-cache-android-measurement-20261126-01/cache/baseline/01/report.json",
+    "sha256": "e24930e394fa9ad02a6cfa88f37a40e3096461479203e918c8711dd5129070c4",
+    "measurementAccepted": true,
+    "savedLocator": {
+      "index": 0,
+      "offset": 0,
+      "paragraph": 1,
+      "character": 23,
+      "chapter": "epub:chapter.xhtml#",
+      "version": 1,
+      "key": "epub:chapter.xhtml#",
+      "revision": "1599690-46aa3ca3-a5ff2325",
+      "start": 20,
+      "end": 20
+    },
+    "readableUs": 1933030,
+    "rssPeakBytes": 335015936
+  },
+  "normativeLocatorFieldsEqual": true,
+  "allOtherNonHintFieldsEqual": true,
+  "independentPublicFixtureCheck": {
+    "fixtureSha256": "ebad50880d61d5b5ffef694044ecc9256c0bcf439844ba9c5ba6cf33a42564f9",
+    "originalPrefixCharacters": 23,
+    "normalizedPrefixUtf16Units": 20,
+    "canonicalStart": 20
+  },
+  "viewportSource": {
+    "path": "lib/features/reader/presentation/flow_content_viewport.dart",
+    "sha256": "9b51d09c181fcb56b0a98c1aa3a13443fa57b46f8c4c4717b62e9d401df24517",
+    "restoresNormativeRangeThenDerivesParagraphHint": true
+  },
+  "recoveryCollector": {
+    "path": "/tmp/fbooks-resume-windows-cache-after-hint-adapter-20261126-01.py",
+    "sha256": "7f51079ab6bd06e743840e6352ddb9cf7dcdc45c94e5709dfde4f95d1e92744a"
+  },
+  "firstReportRerunOrOverwritten": false,
+  "remainingSamplesToCollect": 39,
+  "comparisonRule": "Initial seed may lack optional layout hints; the generated sample must restore paragraph=1/character=23 at canonical start=end=20. All 40 cached complete locators still must match exactly.",
+  "cadenceInterruption": "Original first cache report retained; an extra pause outside measurement occurred while diagnosing and correcting the temporary adapter.",
+  "limits": [
+    "Only the generated public long-chapter sample is covered by this correction.",
+    "Does not relax source identity, canonical fields, exact cache-to-cache locator equality, render settings or hardware eligibility.",
+    "Full cache timing and memory acceptance remain incomplete until both 20-process cohorts finish."
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "date": "2026-11-25",
+  "kind": "ios-no-anchor-pilot-fixture-source-location-rejection",
+  "pid": 3733,
+  "sampleSha256": "a31973b35b706fc1cbcf752e2d5e4f4afb46f385b313628d33be8f584cc4b8f0",
+  "sourceUnchanged": true,
+  "sourceLocationMatchesPublication": false,
+  "nativeCoverTapInjected": false,
+  "performanceMeasurementProduced": false,
+  "classification": "Isolated fixture preparation identity mismatch after app reinstall, before input. Container relocation is the likely cause; no old/current absolute URI pair was exported.",
+  "resolution": "Preserve old fixture; build a new isolated run directory, prepare once, and then use skip-install for the fixed-binary cache series. Do not bypass the source identity guard or rewrite old publication records.",
+  "ready": "/tmp/fbooks-local-no-anchor-ios-pilot-01/ready.json",
+  "readySha256": "8df5881029a6eb4d22e0b52e1cf7fe9d4d3bae87be6455b3f69f1caee7f2fdc0",
+  "log": "/tmp/fbooks-local-no-anchor-ios-pilot-01.log",
+  "logSha256": "0d1573ba4b80b4cc6c2c73c30533807a76f5ab6880c65d0c6904fda648ecc359"
+}

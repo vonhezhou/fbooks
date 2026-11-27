@@ -1,0 +1,48 @@
+{
+  "date": "2026-11-24",
+  "feature": "S3o 未加载窗口选区扩展：读取准备层",
+  "status": "in_progress_preparation_only",
+  "implemented": [
+    "带规范范围与取消状态的请求对象",
+    "相邻单窗读取并保留已有正文带",
+    "旧范围身份与返回窗口快照校验",
+    "并发拒绝、取消、晚到结果、显式导航和卸载保护",
+    "失败保留当前正文与真实选文，允许新请求重试",
+    "选区结束后恢复按当前位置的三窗正文带"
+  ],
+  "pending": [
+    "手柄页边／滚动边缘触发",
+    "扩展布局后按规范坐标恢复固定端点与活动端点",
+    "松手／取消在提交后的端点恢复契约",
+    "前向／反向、LTR／RTL 的实际连续选文与精确高亮",
+    "两端模拟器原生输入验收"
+  ],
+  "verification": {
+    "preparationWidgetTests": 8,
+    "fullSuiteTests": 4393,
+    "analyze": "No issues found",
+    "externalBoundary": "FlowChapterWindowReader I/O fake with gated futures and errors; real domains and canonical text are not mocked",
+    "nativeAcceptance": "not run; gesture path is not connected yet"
+  },
+  "logs": {
+    "targeted8": {
+      "path": "/tmp/fbooks-selection-boundary-preparation8.log",
+      "sha256": "76ec8bdd583a2a240b5965b65b64c960eb40227e5d21ffa2030a53079b02a0f7"
+    },
+    "staticAnalysis": {
+      "path": "/tmp/fbooks-selection-boundary-preparation-analyze.log",
+      "sha256": "33e246b285e288707ef75a18b47527c9f80ca7273a5c4153d0e9472a687582f6"
+    },
+    "full4393": {
+      "path": "/tmp/fbooks-selection-boundary-preparation-full.log",
+      "sha256": "bafb365d9a988446dcdf32913005c06300871381a9600be1ac9e28dff091b7ac"
+    }
+  },
+  "sourceSha256": {
+    "lib/features/reader/presentation/flow_selection_boundary.dart": "a9d945dc36f6b753207412d432ca91724ae79e7460e133443c95ce3ef02ce6b3",
+    "lib/features/reader/presentation/flow_window_chapter_view.dart": "815b794d74bc34b564a777ff3b69bef9a028f1792ce1b371bae6e8e899fabcf1",
+    "lib/features/reader/presentation/flow_reader_page.dart": "950471f333f1c1dae2bb67684f4f4d7e5afa6f38c686cf14a9716a71371703af",
+    "test/features/reader/presentation/flow_window_selection_boundary_test.dart": "96ff7799b5eafd2c27296b71870c3065da508406c50904254a864b0f2237db58"
+  },
+  "scope": "本阶段测试直接调用 renderer 上的准备回调并建立真实选区，不等同于用户手柄跨窗功能。未增加完整章读取，不修改存储、定位、阅读默认值或平台工程。"
+}

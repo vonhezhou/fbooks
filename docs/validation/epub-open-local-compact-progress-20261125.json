@@ -1,0 +1,138 @@
+{
+  "date": "2026-11-25",
+  "kind": "compact-chapter-storage-intermediate-profile",
+  "qualification": "Diagnostic single runs, not final acceptance. Generic default-field overlay and persistent I/O worker trials are withdrawn; single-run RSS differences do not establish causality. Full text and anchor proofs remain required.",
+  "rows": [
+    {
+      "name": "local-compact-android-first-unlocked",
+      "rawDirectory": "/tmp/fbooks-local-compact-android-first-unlocked",
+      "apkSha256": "0c145be9c8678889c76b2a987ab5728d8e52ff100a75c3a69f113add224176a7",
+      "readableUs": 8312975,
+      "rssPeakBytes": 341127168,
+      "compatibilityReason": null,
+      "sourceUnchanged": true,
+      "codecCumulative": {
+        "bytes": 19739013,
+        "parseUs": 272325,
+        "resourcesUs": 39452,
+        "unpackUs": 442499
+      },
+      "retained": true
+    },
+    {
+      "name": "local-compact-android-cache",
+      "rawDirectory": "/tmp/fbooks-local-compact-android-cache",
+      "apkSha256": "0c145be9c8678889c76b2a987ab5728d8e52ff100a75c3a69f113add224176a7",
+      "readableUs": 1921734,
+      "rssPeakBytes": 316153856,
+      "compatibilityReason": null,
+      "sourceUnchanged": true,
+      "codecCumulative": {
+        "bytes": 19739013,
+        "parseUs": 288763,
+        "resourcesUs": 45836,
+        "unpackUs": 485205
+      },
+      "retained": true
+    },
+    {
+      "name": "local-field-overlay-android-cache",
+      "rawDirectory": "/tmp/fbooks-local-field-overlay-android-cache",
+      "apkSha256": "38b27bda9d760e9bde561721b7c66a7a145c2affa0074fce2168c3beaa760885",
+      "readableUs": 1881768,
+      "rssPeakBytes": 341159936,
+      "compatibilityReason": null,
+      "sourceUnchanged": true,
+      "codecCumulative": {
+        "bytes": 19739013,
+        "parseUs": 296575,
+        "resourcesUs": 50047,
+        "unpackUs": 399652
+      },
+      "retained": false
+    },
+    {
+      "name": "fbooks-local-linear-normalization-android-cache",
+      "rawDirectory": "/tmp/fbooks-local-linear-normalization-android-cache",
+      "readableUs": 1761095,
+      "rssPeakBytes": 338391040,
+      "compatibilityReason": null,
+      "sourceUnchanged": true,
+      "retained": true
+    },
+    {
+      "name": "fbooks-local-enum-android-cache",
+      "rawDirectory": "/tmp/fbooks-local-enum-android-cache",
+      "readableUs": 1705750,
+      "rssPeakBytes": 325693440,
+      "compatibilityReason": null,
+      "sourceUnchanged": true,
+      "retained": true
+    },
+    {
+      "name": "fbooks-local-two-chapter-android-cache",
+      "rawDirectory": "/tmp/fbooks-local-two-chapter-android-cache",
+      "readableUs": 1571119,
+      "rssPeakBytes": 340172800,
+      "compatibilityReason": null,
+      "sourceUnchanged": true,
+      "retained": true
+    },
+    {
+      "name": "fbooks-local-shape-field-android-cache",
+      "rawDirectory": "/tmp/fbooks-local-shape-field-android-cache",
+      "readableUs": 1533507,
+      "rssPeakBytes": 342642688,
+      "compatibilityReason": null,
+      "sourceUnchanged": true,
+      "retained": true
+    },
+    {
+      "name": "fbooks-local-adjacent-dom-android-cache",
+      "rawDirectory": "/tmp/fbooks-local-adjacent-dom-android-cache",
+      "readableUs": 1466066,
+      "rssPeakBytes": 339132416,
+      "compatibilityReason": null,
+      "sourceUnchanged": true,
+      "retained": true
+    },
+    {
+      "name": "fbooks-local-io-worker-android-cache",
+      "rawDirectory": "/tmp/fbooks-local-io-worker-android-cache",
+      "readableUs": 1481088,
+      "rssPeakBytes": 345964544,
+      "compatibilityReason": null,
+      "sourceUnchanged": true,
+      "retained": false
+    },
+    {
+      "name": "fbooks-local-anchor-projection-android-cache",
+      "rawDirectory": "/tmp/fbooks-local-anchor-projection-android-cache",
+      "readableUs": 1436202,
+      "rssPeakBytes": 341295104,
+      "compatibilityReason": null,
+      "sourceUnchanged": true,
+      "retained": true
+    },
+    {
+      "name": "fbooks-local-decoder-worker-android-cache",
+      "rawDirectory": "/tmp/fbooks-local-decoder-worker-android-cache",
+      "readableUs": 1632637,
+      "rssPeakBytes": 344248320,
+      "compatibilityReason": null,
+      "sourceUnchanged": true,
+      "retained": false,
+      "note": "Full decode worker trial withdrawn after slower end-to-end observation."
+    },
+    {
+      "name": "fbooks-local-source-hint-android-cache",
+      "rawDirectory": "/tmp/fbooks-local-source-hint-android-cache",
+      "apkSha256": "459116974038b84d2292ab82e6a32ebdae9befb14bc361e6ba79d8fd9de6a4a3",
+      "readableUs": 1404845,
+      "rssPeakBytes": 338202624,
+      "compatibilityReason": null,
+      "sourceUnchanged": true,
+      "retained": true
+    }
+  ]
+}

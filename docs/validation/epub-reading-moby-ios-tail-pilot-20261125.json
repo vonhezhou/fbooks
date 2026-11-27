@@ -1,0 +1,68 @@
+{
+  "date": "2026-11-25",
+  "kind": "iphone-tail-fence-reading-pilot",
+  "scopeStatus": "valid forward frame association; final reverse-interval audit added afterward",
+  "sampleSha256": "81bc079841a38e91a02a7776d04786a2fc311cfd300064e9fc533ce7c54cf7b4",
+  "pid": 3651,
+  "measurementAccepted": true,
+  "metrics": {
+    "frameCount": 1677,
+    "refreshRateGroups": [
+      {
+        "refreshRateHz": 60.0,
+        "frameBudgetUs": 16666.666666666668,
+        "frameCount": 1677,
+        "buildP95Us": 5053,
+        "rasterP95Us": 1275,
+        "buildMaxUs": 8934,
+        "rasterMaxUs": 2660,
+        "buildOverBudgetCount": 0,
+        "rasterOverBudgetCount": 0,
+        "buildOverBudgetFraction": 0.0,
+        "rasterOverBudgetFraction": 0.0,
+        "buildP95Passed": true,
+        "rasterP95Passed": true
+      }
+    ],
+    "allRefreshRateGroupsPassed": true
+  },
+  "completedGestures": 30,
+  "registeredFrames": 1677,
+  "matchedFrames": 1677,
+  "pendingProofFramesAtObservation": [
+    130,
+    243,
+    298,
+    411,
+    466,
+    633,
+    800,
+    967,
+    1136,
+    1191,
+    1247,
+    1416,
+    1585,
+    1752
+  ],
+  "allPendingProofFramesEventuallyMatched": true,
+  "firstPendingFrameTiming": {
+    "frameNumber": 130,
+    "buildUs": 2494,
+    "rasterUs": 884
+  },
+  "controlFrameRequests": 1,
+  "controlFrameNumbers": [
+    1753,
+    1754
+  ],
+  "rawReport": "/tmp/fbooks-reading-paged-moby-ios-03/report.json",
+  "rawReportSha256": "4b81eddb26521e2921edf20a824562c85009d1f89f6dfdf912ae7749706b61cb",
+  "sourceProvenance": "/tmp/fbooks-reading-paged-moby-ios-provenance-03.json",
+  "sourceProvenanceSha256": "e7e335ce84a73d115cea9c045764f00a07a6b86c10156bda229aac0fd59a2b24",
+  "limits": [
+    "Original failed attempts 01/02 retained. No product library change, gesture-duration change, timeout increase or database export.",
+    "Control frames are separate and do not enter reading distributions. All registered reading frames match.",
+    "Final symmetric engine-interval audit is being measured separately; this pilot does not claim that later instrument version was tested."
+  ]
+}

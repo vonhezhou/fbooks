@@ -1,0 +1,195 @@
+{
+  "date": "2026-11-25",
+  "feature": "S3x: one native touch pointer from long press through cross-chapter selection",
+  "status": "complete_with_scope_limits",
+  "previousStage": "epub-selection-cross-chapter-corpus-20261125.json",
+  "productCodeChanged": false,
+  "productBaseline": "S3u full 5169; later pixel test and S3w real-font module 77 independently passed. Probe-only extension does not relabel or repeat the full suite.",
+  "sourceAtEvidenceTimeSha256": {
+    "tool/probe_flow_cross_chapter_selection.dart": "1083233580837c463c4381674f9e8b027231f7193ea724ebd4691c884f60632d",
+    "tool/run_flow_selection_paging.py": "6700965d79f9014882e57d7c6b188cde74d6dda34898706997658ed42ac28571"
+  },
+  "nativeCases": [
+    {
+      "platform": "android",
+      "scroll": true,
+      "rtl": false,
+      "spread": false,
+      "mixed": false,
+      "pointerId": 1,
+      "selectionPointerEventCount": 12,
+      "downCount": 1,
+      "upCount": 1,
+      "allEventsSameTouchPointer": true,
+      "report": {
+        "path": "/tmp/fbooks-cross-chapter-body-android-scroll-restored/report.json",
+        "bytes": 7499,
+        "sha256": "f369e0f53a3c0babb3fcb3a263a558ea0595462312e253cb7187c60f8ca79d89"
+      },
+      "restoreReport": {
+        "path": "/tmp/fbooks-cross-chapter-body-android-scroll-restored/restore-report.json",
+        "bytes": 2801,
+        "sha256": "055025e28c6e905d992a2be38840a29f0395a7d52cbc74c51ff34905f78ce322"
+      },
+      "firstPid": 12050,
+      "restoredPid": 12359,
+      "recordCount": 1,
+      "sameFields": [
+        "id",
+        "quote",
+        "note",
+        "color",
+        "createdAt",
+        "updatedAt",
+        "locatorType",
+        "locatorValue"
+      ],
+      "sourceRanges": {
+        "version": 1,
+        "chapters": [
+          {
+            "index": 1,
+            "offset": 0,
+            "paragraph": null,
+            "character": null,
+            "chapter": "source:1",
+            "version": 1,
+            "key": "source:1",
+            "revision": "1058-ac0e7e6b-cb3dafe5",
+            "start": 366,
+            "end": 1058
+          },
+          {
+            "index": 2,
+            "offset": 0,
+            "paragraph": null,
+            "character": null,
+            "chapter": "source:2",
+            "version": 1,
+            "key": "source:2",
+            "revision": "1058-9ae4f9e1-f94b0a05",
+            "start": 0,
+            "end": 1057
+          }
+        ]
+      },
+      "fullChapterReads": 0,
+      "releaseStable": true,
+      "oppositeEndpointStayed": true
+    },
+    {
+      "platform": "ios",
+      "scroll": false,
+      "rtl": true,
+      "spread": true,
+      "mixed": true,
+      "pointerId": 1,
+      "selectionPointerEventCount": 37,
+      "downCount": 1,
+      "upCount": 1,
+      "allEventsSameTouchPointer": true,
+      "report": {
+        "path": "/tmp/fbooks-cross-chapter-body-ios-spread/report.json",
+        "bytes": 17208,
+        "sha256": "145778204363501c522b6cc6ee3e23c1148d31f0317ea58f4de7644d473f9cd4"
+      },
+      "restoreReport": {
+        "path": "/tmp/fbooks-cross-chapter-body-ios-spread/restore-report.json",
+        "bytes": 6000,
+        "sha256": "bb1465d95443e573150d7a1a15c250e89835f5ea0b4f6baa029f6cb953130a98"
+      },
+      "firstPid": 44083,
+      "restoredPid": 44117,
+      "recordCount": 1,
+      "sameFields": [
+        "id",
+        "quote",
+        "note",
+        "color",
+        "createdAt",
+        "updatedAt",
+        "locatorType",
+        "locatorValue"
+      ],
+      "sourceRanges": {
+        "version": 1,
+        "chapters": [
+          {
+            "index": 1,
+            "offset": 0,
+            "paragraph": null,
+            "character": null,
+            "chapter": "source:1",
+            "version": 1,
+            "key": "source:1",
+            "revision": "891-e7e92bee-d1c5083c",
+            "start": 181,
+            "end": 891
+          },
+          {
+            "index": 2,
+            "offset": 0,
+            "paragraph": null,
+            "character": null,
+            "chapter": "source:2",
+            "version": 1,
+            "key": "source:2",
+            "revision": "891-fa1ab762-3ab13bc",
+            "start": 0,
+            "end": 890
+          }
+        ]
+      },
+      "fullChapterReads": 0,
+      "releaseStable": true,
+      "oppositeEndpointStayed": true
+    }
+  ],
+  "invalidCliCases": [
+    {
+      "args": [
+        "--cross-chapter",
+        "--body",
+        "--start-handle"
+      ],
+      "exitCode": 2
+    },
+    {
+      "args": [
+        "--cross-chapter",
+        "--body",
+        "--whole"
+      ],
+      "exitCode": 2
+    },
+    {
+      "args": [
+        "--cross-chapter",
+        "--body",
+        "--windowed"
+      ],
+      "exitCode": 2
+    }
+  ],
+  "environmentRecovery": {
+    "initialAttempt": {
+      "path": "/tmp/fbooks-cross-chapter-body-android-scroll.log",
+      "bytes": 899,
+      "sha256": "b1d65f5993a1bb56c24e9be9c956f422fca05b3a3a19a1c5b46936ea37db54f2"
+    },
+    "category": "environment",
+    "details": "Original emulator process and WDA were absent after the interrupted turn. Verified missing handle/process and refused port, then restored the same dedicated emulator and WDA. No product change, timeout increase or blind gesture retry."
+  },
+  "limits": [
+    "Dedicated simulators only; Android LTR scroll and iOS RTL mixed-script spread, forward body selection.",
+    "Desktop OS mouse input, physical finger feel and all input methods are not claimed.",
+    "No performance thresholds, new formats or deferred feature expansion."
+  ],
+  "assessment": "No new skill. Existing same-pointer and source-coordinate guidance reused; documentation and evidence updated.",
+  "analyze": {
+    "path": "/tmp/fbooks-cross-chapter-body-final-analyze.log",
+    "bytes": 96,
+    "sha256": "87d1fb447b3c0af0821bcdae77692b6c4fa0c70592e1d07d9592e67c589caf8c",
+    "result": "No issues found"
+  }
+}

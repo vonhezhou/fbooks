@@ -1,0 +1,663 @@
+{
+  "date": "2026-11-26",
+  "kind": "android-release-complex-image-pressure-before-after-native-scroll",
+  "sample": "32 distinct2048x1024 PNGs,182148 canonical characters",
+  "sampleSha256": "7b98dff356241bf307e46fdaf3f5167accba5ed015fe560dcfdd57b464a3b540",
+  "device": "23117RK66C / c7a3d160 / Android16",
+  "readingProtocolVersion": 3,
+  "expectedGestures": 30,
+  "mode": "scroll",
+  "rows": {
+    "baseline": {
+      "pid": 13435,
+      "runDirectory": "20261126-reading-images-baseline-scroll-android-02",
+      "metrics": {
+        "frameCount": 3611,
+        "refreshRateGroups": [
+          {
+            "refreshRateHz": 120.00000762939453,
+            "frameBudgetUs": 8333.332803514302,
+            "frameCount": 3611,
+            "buildP95Us": 1343,
+            "rasterP95Us": 2383,
+            "buildMaxUs": 2410,
+            "rasterMaxUs": 7941,
+            "buildOverBudgetCount": 0,
+            "rasterOverBudgetCount": 0,
+            "buildOverBudgetFraction": 0.0,
+            "rasterOverBudgetFraction": 0.0,
+            "buildP95Passed": true,
+            "rasterP95Passed": true
+          }
+        ],
+        "allRefreshRateGroupsPassed": true
+      },
+      "durationUs": 47658486,
+      "rssPeakBytes": 383451136,
+      "rssSampleCount": 961,
+      "processMaxRssBytes": 404103168,
+      "complexScene": {
+        "statesWithTables": 6,
+        "statesWithDecodedImages": 6,
+        "maxDecodedImageInstances": 32,
+        "maxDecodedPixelInstances": 67108864
+      },
+      "canonicalStart": {
+        "chapterIndex": 0,
+        "chapterKey": "epub:chapter.xhtml#",
+        "revision": "182148-a710746f-7e9bafa5",
+        "start": 52435,
+        "end": 52435
+      },
+      "canonicalEnd": {
+        "chapterIndex": 0,
+        "chapterKey": "epub:chapter.xhtml#",
+        "revision": "182148-a710746f-7e9bafa5",
+        "start": 85044,
+        "end": 85044
+      },
+      "measurementAccepted": true,
+      "hardwareQualified": true,
+      "performanceTargetPassed": true,
+      "sourceUnchanged": true,
+      "frameworkErrors": [],
+      "cleanupErrors": [],
+      "longFrames": [],
+      "rawFiles": {
+        "report.json": {
+          "path": "/tmp/fbooks-reading-images-baseline-scroll-android-20261126-02/final/report.json",
+          "sha256": "abc44fb1716b266c25b2e6c24f8c042cb7111b01f87caea7aac066956e8b337c"
+        },
+        "ready.json": {
+          "path": "/tmp/fbooks-reading-images-baseline-scroll-android-20261126-02/final/ready.json",
+          "sha256": "375c1e2255262411540ad78853477935d0ab3c1a300a44138cfcd1b77f82ab72"
+        },
+        "actions.json": {
+          "path": "/tmp/fbooks-reading-images-baseline-scroll-android-20261126-02/final/actions.json",
+          "sha256": "a63bdfbf2ed2d872b75736ba6d40217f5c6d79bed26758bdbafa95003243cca8"
+        },
+        "environment.json": {
+          "path": "/tmp/fbooks-reading-images-baseline-scroll-android-20261126-02/final/environment.json",
+          "sha256": "def30290842ba9a42e2e18a786ff48a40d26dad71559dc3f3cd37b88d4da284a"
+        },
+        "open/report.json": {
+          "path": "/tmp/fbooks-reading-images-baseline-scroll-android-20261126-02/final/open/report.json",
+          "sha256": "c7f8ca53abcbd8074ce0cbcfd69b5ca9cb7c57ac632308b395ab018e38d46687"
+        }
+      },
+      "windowTraversal": null,
+      "canonicalSteps": [
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-a710746f-7e9bafa5",
+          "start": 53488,
+          "end": 53488
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-a710746f-7e9bafa5",
+          "start": 54615,
+          "end": 54615
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-a710746f-7e9bafa5",
+          "start": 55720,
+          "end": 55720
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-a710746f-7e9bafa5",
+          "start": 56770,
+          "end": 56770
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-a710746f-7e9bafa5",
+          "start": 57825,
+          "end": 57825
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-a710746f-7e9bafa5",
+          "start": 58908,
+          "end": 58908
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-a710746f-7e9bafa5",
+          "start": 60013,
+          "end": 60013
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-a710746f-7e9bafa5",
+          "start": 61133,
+          "end": 61133
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-a710746f-7e9bafa5",
+          "start": 62248,
+          "end": 62248
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-a710746f-7e9bafa5",
+          "start": 63269,
+          "end": 63269
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-a710746f-7e9bafa5",
+          "start": 64350,
+          "end": 64350
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-a710746f-7e9bafa5",
+          "start": 65437,
+          "end": 65437
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-a710746f-7e9bafa5",
+          "start": 66542,
+          "end": 66542
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-a710746f-7e9bafa5",
+          "start": 67658,
+          "end": 67658
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-a710746f-7e9bafa5",
+          "start": 68691,
+          "end": 68691
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-a710746f-7e9bafa5",
+          "start": 69859,
+          "end": 69859
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-a710746f-7e9bafa5",
+          "start": 70879,
+          "end": 70879
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-a710746f-7e9bafa5",
+          "start": 71986,
+          "end": 71986
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-a710746f-7e9bafa5",
+          "start": 73109,
+          "end": 73109
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-a710746f-7e9bafa5",
+          "start": 74130,
+          "end": 74130
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-a710746f-7e9bafa5",
+          "start": 75212,
+          "end": 75212
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-a710746f-7e9bafa5",
+          "start": 76280,
+          "end": 76280
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-a710746f-7e9bafa5",
+          "start": 77408,
+          "end": 77408
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-a710746f-7e9bafa5",
+          "start": 78515,
+          "end": 78515
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-a710746f-7e9bafa5",
+          "start": 79566,
+          "end": 79566
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-a710746f-7e9bafa5",
+          "start": 80659,
+          "end": 80659
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-a710746f-7e9bafa5",
+          "start": 81704,
+          "end": 81704
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-a710746f-7e9bafa5",
+          "start": 82809,
+          "end": 82809
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-a710746f-7e9bafa5",
+          "start": 83929,
+          "end": 83929
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-a710746f-7e9bafa5",
+          "start": 85044,
+          "end": 85044
+        }
+      ]
+    },
+    "windows3": {
+      "pid": 18590,
+      "runDirectory": "20261126-reading-images-windows3-scroll-android-02",
+      "metrics": {
+        "frameCount": 3624,
+        "refreshRateGroups": [
+          {
+            "refreshRateHz": 120.00000762939453,
+            "frameBudgetUs": 8333.332803514302,
+            "frameCount": 3624,
+            "buildP95Us": 1148,
+            "rasterP95Us": 2251,
+            "buildMaxUs": 138400,
+            "rasterMaxUs": 7619,
+            "buildOverBudgetCount": 3,
+            "rasterOverBudgetCount": 0,
+            "buildOverBudgetFraction": 0.0008278145695364238,
+            "rasterOverBudgetFraction": 0.0,
+            "buildP95Passed": true,
+            "rasterP95Passed": true
+          }
+        ],
+        "allRefreshRateGroupsPassed": true
+      },
+      "durationUs": 48029125,
+      "rssPeakBytes": 344731648,
+      "rssSampleCount": 968,
+      "processMaxRssBytes": 364298240,
+      "complexScene": {
+        "statesWithTables": 6,
+        "statesWithDecodedImages": 6,
+        "maxDecodedImageInstances": 15,
+        "maxDecodedPixelInstances": 31457280
+      },
+      "canonicalStart": {
+        "chapterIndex": 0,
+        "chapterKey": "epub:chapter.xhtml#",
+        "revision": "182148-a710746f-7e9bafa5",
+        "start": 52435,
+        "end": 52435
+      },
+      "canonicalEnd": {
+        "chapterIndex": 0,
+        "chapterKey": "epub:chapter.xhtml#",
+        "revision": "182148-a710746f-7e9bafa5",
+        "start": 85044,
+        "end": 85044
+      },
+      "measurementAccepted": true,
+      "hardwareQualified": true,
+      "performanceTargetPassed": true,
+      "sourceUnchanged": true,
+      "frameworkErrors": [],
+      "cleanupErrors": [],
+      "longFrames": [
+        {
+          "frameNumber": 568,
+          "buildUs": 138400,
+          "rasterUs": 4974
+        },
+        {
+          "frameNumber": 570,
+          "buildUs": 10852,
+          "rasterUs": 2830
+        },
+        {
+          "frameNumber": 571,
+          "buildUs": 9757,
+          "rasterUs": 3050
+        }
+      ],
+      "rawFiles": {
+        "report.json": {
+          "path": "/tmp/fbooks-reading-images-windows3-scroll-android-20261126-02/final/report.json",
+          "sha256": "482de2118c5288894eee31d9615c1b021d5d8a354591e46bd7c8088002ad3610"
+        },
+        "ready.json": {
+          "path": "/tmp/fbooks-reading-images-windows3-scroll-android-20261126-02/final/ready.json",
+          "sha256": "0d9381085a3337cb8ab03ab63e4470b8003dda195a18ece779b5b0bf6052a03e"
+        },
+        "actions.json": {
+          "path": "/tmp/fbooks-reading-images-windows3-scroll-android-20261126-02/final/actions.json",
+          "sha256": "d2b0d59b661dba31dd55d2f67d63a464285e48bcb8519b5a10d6c76450921768"
+        },
+        "environment.json": {
+          "path": "/tmp/fbooks-reading-images-windows3-scroll-android-20261126-02/final/environment.json",
+          "sha256": "284b7669fc7354504729537f5c2ed2ed05fe8875914f2b83d985e76e49cd1d7b"
+        },
+        "open/report.json": {
+          "path": "/tmp/fbooks-reading-images-windows3-scroll-android-20261126-02/final/open/report.json",
+          "sha256": "27d4364de141b01529d839705eed2cb9ddf981f9e4766ccb9cddde0d9c79e75e"
+        }
+      },
+      "windowTraversal": {
+        "initialStart": 0,
+        "initialEnd": 85265,
+        "lastStart": 28385,
+        "lastEnd": 113760,
+        "maxBandCharacters": 85375
+      },
+      "canonicalSteps": [
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-a710746f-7e9bafa5",
+          "start": 53488,
+          "end": 53488
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-a710746f-7e9bafa5",
+          "start": 54615,
+          "end": 54615
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-a710746f-7e9bafa5",
+          "start": 55720,
+          "end": 55720
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-a710746f-7e9bafa5",
+          "start": 56770,
+          "end": 56770
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-a710746f-7e9bafa5",
+          "start": 57825,
+          "end": 57825
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-a710746f-7e9bafa5",
+          "start": 58908,
+          "end": 58908
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-a710746f-7e9bafa5",
+          "start": 60013,
+          "end": 60013
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-a710746f-7e9bafa5",
+          "start": 61133,
+          "end": 61133
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-a710746f-7e9bafa5",
+          "start": 62248,
+          "end": 62248
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-a710746f-7e9bafa5",
+          "start": 63238,
+          "end": 63238
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-a710746f-7e9bafa5",
+          "start": 64318,
+          "end": 64318
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-a710746f-7e9bafa5",
+          "start": 65437,
+          "end": 65437
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-a710746f-7e9bafa5",
+          "start": 66542,
+          "end": 66542
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-a710746f-7e9bafa5",
+          "start": 67658,
+          "end": 67658
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-a710746f-7e9bafa5",
+          "start": 68691,
+          "end": 68691
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-a710746f-7e9bafa5",
+          "start": 69859,
+          "end": 69859
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-a710746f-7e9bafa5",
+          "start": 70847,
+          "end": 70847
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-a710746f-7e9bafa5",
+          "start": 71955,
+          "end": 71955
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-a710746f-7e9bafa5",
+          "start": 73071,
+          "end": 73071
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-a710746f-7e9bafa5",
+          "start": 74092,
+          "end": 74092
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-a710746f-7e9bafa5",
+          "start": 75212,
+          "end": 75212
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-a710746f-7e9bafa5",
+          "start": 76280,
+          "end": 76280
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-a710746f-7e9bafa5",
+          "start": 77408,
+          "end": 77408
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-a710746f-7e9bafa5",
+          "start": 78484,
+          "end": 78484
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-a710746f-7e9bafa5",
+          "start": 79566,
+          "end": 79566
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-a710746f-7e9bafa5",
+          "start": 80621,
+          "end": 80621
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-a710746f-7e9bafa5",
+          "start": 81704,
+          "end": 81704
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-a710746f-7e9bafa5",
+          "start": 82809,
+          "end": 82809
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-a710746f-7e9bafa5",
+          "start": 83929,
+          "end": 83929
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-a710746f-7e9bafa5",
+          "start": 85044,
+          "end": 85044
+        }
+      ]
+    }
+  },
+  "canonicalStepsIdentical": false,
+  "renderSettingsIdenticalExceptWindowBand": true,
+  "initialAndFinalCanonicalPositionsIdentical": true,
+  "nativeGestureCoordinates": [
+    205.71428571428572,
+    769.4857142857143,
+    205.71428571428572,
+    168.41904761904763
+  ],
+  "readingRssPeakReductionPercent": 10.097632883267815,
+  "sourceChanges": [
+    "lib/application/reader/flow_chapter_windows.dart",
+    "lib/data/reader/local_epub_flow_conversion.dart"
+  ],
+  "artifactPair": {
+    "artifacts": [
+      {
+        "mode": "baseline",
+        "apk": "/tmp/fbooks-reading-images-baseline-scroll-android-02.apk",
+        "sha256": "5536da918904a9c0556cd6bac2cf8c6c7ae8daa2efc7acc769613451014788a8",
+        "provenance": "/tmp/fbooks-reading-images-baseline-scroll-android-02-provenance.json"
+      },
+      {
+        "mode": "windows3",
+        "apk": "/tmp/fbooks-reading-images-windows3-scroll-android-02.apk",
+        "sha256": "32a1811f5acc0ab16d181a5a1f83d77ffcdfa9e18a59ac22e0c51c877d083ba9",
+        "provenance": "/tmp/fbooks-reading-images-windows3-scroll-android-02-provenance.json"
+      }
+    ],
+    "sourceChangesOnlyTwoProductFiles": true,
+    "dependencyLocksEquivalentAfterPathNormalization": true,
+    "samePlatformSource": true,
+    "installed": false,
+    "samplesCollected": 0
+  },
+  "instrumentationChangeSinceOriginalPagedFreeze": "visible table cell glyph hit fallback, common to both scroll binaries",
+  "directTests": 26,
+  "fullTests": 5270,
+  "analysis": "No issues found",
+  "limits": [
+    "Single paired reading-scene observation; not20-process opening RSS or complete memory-matrix acceptance.",
+    "All frames/RSS samples/native actions retained in hashed raw reports, including3 long optimized build frames(max138.4ms).",
+    "Initial paged pressure scene failure retained separately; no paged performance acceptance.",
+    "No final iPhone same-instrumentation comparison or cache/first-conversion/reopen matrix implied.",
+    "Decoded pixel-instance counts are not unique allocation bytes or total process memory."
+  ],
+  "skillAssessment": "Existing Widget/Dart tests and static-analysis skills suffice; no new skill files."
+}

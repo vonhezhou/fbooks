@@ -1,0 +1,51 @@
+{
+  "date": "2026-11-25",
+  "kind": "iphone-reading-probe-diagnostic-reproduction",
+  "status": "timing-association-failed-not-a-confirmed-reader-regression",
+  "sampleSha256": "81bc079841a38e91a02a7776d04786a2fc311cfd300064e9fc533ce7c54cf7b4",
+  "pid": 3643,
+  "measurementAccepted": false,
+  "performanceTargetPassed": null,
+  "expectedGestures": 30,
+  "completedGestures": 0,
+  "lastStateDiagnostic": {
+    "phase": "current-frame-timing-unavailable",
+    "atUs": 5405662,
+    "canonicalMovementObserved": true,
+    "frameNumber": 133,
+    "pageIndex": 1,
+    "lastRegisteredFrame": 133,
+    "lastTimingFrame": 132
+  },
+  "registeredFrames": 59,
+  "timedFrames": 58,
+  "unmatchedRegisteredFrames": [
+    133
+  ],
+  "nativePointerEventCount": 23,
+  "nativeDownToUpUs": 354763,
+  "nativeFirstEvent": {
+    "type": "PointerDownEvent",
+    "pointer": 2,
+    "atUs": 613695,
+    "x": 331.66666666666663,
+    "y": 361.6666666666667
+  },
+  "nativeLastEvent": {
+    "type": "PointerUpEvent",
+    "pointer": 2,
+    "atUs": 968458,
+    "x": 58.666666666666664,
+    "y": 361.6666666666667
+  },
+  "rawReport": "/tmp/fbooks-reading-paged-moby-ios-02/report.json",
+  "rawReportSha256": "dd1ac7eb8b7fce1bc56b6bf9883c782511e260ea0f41b4f777d4fc8fbaa6ceae",
+  "sourceProvenance": "/tmp/fbooks-reading-paged-moby-ios-provenance-02.json",
+  "sourceProvenanceSha256": "323564fd86c7a7e6328d04c3c9dd5a0d4bc25fc4d5a49258b3104a9125fb1516",
+  "interpretation": "Page index advanced to 1 and canonical movement was observed. The probe rejected because last registered frame 133 had no timing; not evidence of failed native movement or a lost progress write.",
+  "limits": [
+    "Original 350 ms gesture and wait budgets retained. Fresh diagnostic root, original failure preserved.",
+    "No SQLite file export. Diagnosis uses only scoped page/input/frame telemetry.",
+    "SDK batching contract reviewed in local Flutter 3.47.9 sources; internal engine cause remains unproven."
+  ]
+}

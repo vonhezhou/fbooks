@@ -1,0 +1,219 @@
+{
+  "rows": [
+    {
+      "number": 1,
+      "pid": 28943,
+      "readableUs": 913184,
+      "openSampledRssPeakBytes": 317816832,
+      "processMaxRssBytes": 328486912,
+      "report": "/tmp/fbooks-local-snapshot-worker-android-cache-20261126-01/01/report.json",
+      "sha256": "4367db00da1016d1586ded74fbee7beaf03c685cfb7d736daee8a786419f8d68"
+    },
+    {
+      "number": 2,
+      "pid": 29739,
+      "readableUs": 934940,
+      "openSampledRssPeakBytes": 319062016,
+      "processMaxRssBytes": 330457088,
+      "report": "/tmp/fbooks-local-snapshot-worker-android-cache-20261126-01/02/report.json",
+      "sha256": "273a551d8120766d515331f4afdb98ae692338eab2b9523ad931d76ed0393c78"
+    },
+    {
+      "number": 3,
+      "pid": 31263,
+      "readableUs": 912660,
+      "openSampledRssPeakBytes": 318656512,
+      "processMaxRssBytes": 333242368,
+      "report": "/tmp/fbooks-local-snapshot-worker-android-cache-20261126-01/03/report.json",
+      "sha256": "a3d8b673121ce8757ec736594301a93997c95b2a1f494374abaa014ee37b3d99"
+    },
+    {
+      "number": 4,
+      "pid": 31826,
+      "readableUs": 926942,
+      "openSampledRssPeakBytes": 323276800,
+      "processMaxRssBytes": 333570048,
+      "report": "/tmp/fbooks-local-snapshot-worker-android-cache-20261126-01/04/report.json",
+      "sha256": "98ac8b1152956d91c32dbd12797ca5d1d792f1fe04c3e98006b6fdcc486575ab"
+    },
+    {
+      "number": 5,
+      "pid": 32162,
+      "readableUs": 924731,
+      "openSampledRssPeakBytes": 325959680,
+      "processMaxRssBytes": 333352960,
+      "report": "/tmp/fbooks-local-snapshot-worker-android-cache-20261126-01/05/report.json",
+      "sha256": "0c4d951e78332c4ab3cb64aae8de8389548eeaed7d4973e9a0bd64590b63ccb5"
+    },
+    {
+      "number": 6,
+      "pid": 32460,
+      "readableUs": 931009,
+      "openSampledRssPeakBytes": 318787584,
+      "processMaxRssBytes": 328142848,
+      "report": "/tmp/fbooks-local-snapshot-worker-android-cache-20261126-01/06/report.json",
+      "sha256": "1896fb2fd5fb685d11310880085031ef5248b2cf6aebaa345bfcc104ae4155ab"
+    },
+    {
+      "number": 7,
+      "pid": 311,
+      "readableUs": 929103,
+      "openSampledRssPeakBytes": 322048000,
+      "processMaxRssBytes": 327548928,
+      "report": "/tmp/fbooks-local-snapshot-worker-android-cache-20261126-01/07/report.json",
+      "sha256": "c5f1b789b0286f73a154be1c4b6d8f765f7a9a7f99b53d813b093199d5a2c5a4"
+    },
+    {
+      "number": 8,
+      "pid": 725,
+      "readableUs": 933158,
+      "openSampledRssPeakBytes": 320573440,
+      "processMaxRssBytes": 332193792,
+      "report": "/tmp/fbooks-local-snapshot-worker-android-cache-20261126-01/08/report.json",
+      "sha256": "79783a7b1a4be182530e39afe25cb5f639c90694ccf875d2ee34212a97ee557a"
+    },
+    {
+      "number": 9,
+      "pid": 1283,
+      "readableUs": 940154,
+      "openSampledRssPeakBytes": 320032768,
+      "processMaxRssBytes": 325447680,
+      "report": "/tmp/fbooks-local-snapshot-worker-android-cache-20261126-01/09/report.json",
+      "sha256": "5f1717d6bf710a6930936e1ac1325911406cb33eb46d522c434d981f2a2453c9"
+    },
+    {
+      "number": 10,
+      "pid": 2480,
+      "readableUs": 923081,
+      "openSampledRssPeakBytes": 316010496,
+      "processMaxRssBytes": 330190848,
+      "report": "/tmp/fbooks-local-snapshot-worker-android-cache-20261126-01/10/report.json",
+      "sha256": "94495d040241455d27fdc23a081bbac38d9c03f16fe9a5ab13262ddba7e22a44"
+    },
+    {
+      "number": 11,
+      "pid": 2987,
+      "readableUs": 951330,
+      "openSampledRssPeakBytes": 321523712,
+      "processMaxRssBytes": 329486336,
+      "report": "/tmp/fbooks-local-snapshot-worker-android-cache-20261126-01/11/report.json",
+      "sha256": "e53c8a866a4cd1fa152bd2be3b7fea725e5356399284607d8fde020a8f736970"
+    },
+    {
+      "number": 12,
+      "pid": 4018,
+      "readableUs": 952690,
+      "openSampledRssPeakBytes": 319193088,
+      "processMaxRssBytes": 331632640,
+      "report": "/tmp/fbooks-local-snapshot-worker-android-cache-20261126-01/12/report.json",
+      "sha256": "13995ae6881ba43d10985ebb1bb06f48ca5efb97118c82030c5a5a2bea39b73b"
+    },
+    {
+      "number": 13,
+      "pid": 4699,
+      "readableUs": 958600,
+      "openSampledRssPeakBytes": 317964288,
+      "processMaxRssBytes": 327700480,
+      "report": "/tmp/fbooks-local-snapshot-worker-android-cache-20261126-01/13/report.json",
+      "sha256": "ae07c9e25e5b8e367601b8c191ef0f09cb1383ef710999a69aec8d5156124ee5"
+    },
+    {
+      "number": 14,
+      "pid": 5162,
+      "readableUs": 915229,
+      "openSampledRssPeakBytes": 318136320,
+      "processMaxRssBytes": 325992448,
+      "report": "/tmp/fbooks-local-snapshot-worker-android-cache-20261126-01/14/report.json",
+      "sha256": "8a34c63f46b4713f371f1d18420952cb57de1551eec465a96ca71cee4f5a92f3"
+    },
+    {
+      "number": 15,
+      "pid": 5562,
+      "readableUs": 925545,
+      "openSampledRssPeakBytes": 319049728,
+      "processMaxRssBytes": 332873728,
+      "report": "/tmp/fbooks-local-snapshot-worker-android-cache-20261126-01/15/report.json",
+      "sha256": "d17c0c49dcd9217935ff3f2401a8de9f4d66c3d9b4c7359af610fd225dc89adf"
+    },
+    {
+      "number": 16,
+      "pid": 5943,
+      "readableUs": 951878,
+      "openSampledRssPeakBytes": 318873600,
+      "processMaxRssBytes": 324878336,
+      "report": "/tmp/fbooks-local-snapshot-worker-android-cache-20261126-01/16/report.json",
+      "sha256": "65fa1a846164de27614e17fb967de10f549abc2ab07a01ff50405bf6c0f7789c"
+    },
+    {
+      "number": 17,
+      "pid": 6298,
+      "readableUs": 919897,
+      "openSampledRssPeakBytes": 320962560,
+      "processMaxRssBytes": 330907648,
+      "report": "/tmp/fbooks-local-snapshot-worker-android-cache-20261126-01/17/report.json",
+      "sha256": "0e204461353286f857b9824a381ae46fe2eb8a066f628be6678a1f1f2b5d2df4"
+    },
+    {
+      "number": 18,
+      "pid": 6618,
+      "readableUs": 904859,
+      "openSampledRssPeakBytes": 323637248,
+      "processMaxRssBytes": 326500352,
+      "report": "/tmp/fbooks-local-snapshot-worker-android-cache-20261126-01/18/report.json",
+      "sha256": "dcbc5d20df4e0bcfcf738f705349618a81ffd147a78f1a2c8544ef4c0bc0fe61"
+    },
+    {
+      "number": 19,
+      "pid": 6966,
+      "readableUs": 924214,
+      "openSampledRssPeakBytes": 321015808,
+      "processMaxRssBytes": 330936320,
+      "report": "/tmp/fbooks-local-snapshot-worker-android-cache-20261126-01/19/report.json",
+      "sha256": "47c2c493abe9bf4ce38ec9cd45456934df8991ca4e869a83e72677fb24323ee3"
+    },
+    {
+      "number": 20,
+      "pid": 7360,
+      "readableUs": 1000934,
+      "openSampledRssPeakBytes": 318767104,
+      "processMaxRssBytes": 327540736,
+      "report": "/tmp/fbooks-local-snapshot-worker-android-cache-20261126-01/20/report.json",
+      "sha256": "b6b1a5df91fbb192f05b5cfa044b35391d3bee93534663ecd533d9f6f3f3dd9e"
+    }
+  ],
+  "position": {
+    "index": 5,
+    "version": 1,
+    "key": "epub:chapter5.html#",
+    "revision": "381-469b63e0-87413cc2",
+    "start": 20,
+    "end": 20
+  },
+  "samples": 20,
+  "distinctProcesses": 20,
+  "p95Us": 958600,
+  "minUs": 904859,
+  "maxUs": 1000934,
+  "openRssPeakP95Bytes": 323637248,
+  "openRssPeakMaxBytes": 325959680,
+  "cacheTimingTargetPassed": true,
+  "hardwareQualified": true,
+  "provenance": "/tmp/fbooks-local-snapshot-worker-android-provenance-01.json",
+  "run": "20261126-local-snapshot-worker-android-01",
+  "apkSha256": "ac20a91036ff6f93f1f654b5600544f8ec90559008c9cb2fbeab9bb4b30d23b5",
+  "date": "2026-11-26",
+  "kind": "android-release-local-snapshot-worker-twenty-new-process-cache",
+  "baselineEvidence": "epub-open-local-windows3-android-cache-20261126.json",
+  "baselineP95Us": 1066176,
+  "p95ReductionPercent": 10.089891350021011,
+  "fullCompatibilityProofEveryOpen": true,
+  "sourceAndCanonicalPositionChecksPassed": true,
+  "overOneSecondSamples": 1,
+  "baselineOpenRssPeakMaxBytes": 318676992,
+  "openRssPeakMaxChangePercent": 2.2852882959306875,
+  "limits": [
+    "RSS compared with immediately preceding stable windows3 source only; original pre-optimization same-protocol opening RSS remains missing.",
+    "One prepare conversion at 7.105999 seconds is not five-directory first-conversion acceptance.",
+    "Android cohort only; iPhone current-worker cohort and full reading matrix pending."
+  ]
+}

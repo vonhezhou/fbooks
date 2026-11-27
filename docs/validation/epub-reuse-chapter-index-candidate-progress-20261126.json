@@ -1,0 +1,143 @@
+{
+  "date": "2026-11-26",
+  "kind": "isolated-single-index-reuse-candidate-progress",
+  "motivatingFailure": "epub-open-windows-matched-memory-android-cache-20261126.json",
+  "failedRssP95ChangePercent": 6.692798901980845,
+  "sourceChange": {
+    "base": "/tmp/fbooks-current-core-current-ui-source-20261126-02",
+    "candidate": "/tmp/fbooks-reuse-chapter-index-candidate-source-20261126-01",
+    "changedProductFiles": [
+      "lib/data/reader/local_flow_chapter_artifacts.dart"
+    ],
+    "baseSha256": "a7624b6a5609af462e441bb93d9995e58597bbc838b6c6b6f29430458dbb1f7a",
+    "candidateSha256": "0217179667a220a9b2180cd64b87a8471c6e62d19c31c6968ae532980b13bb19",
+    "scope": "Reuse one per-read FlowTextIndex for complete-window revision and canonical text validation; all validation conditions retained.",
+    "workspaceProductChanged": false
+  },
+  "workspaceProductChanged": false,
+  "hypothesis": "Avoid normalizing the same reassembled complete chapter twice by reusing one per-read FlowTextIndex for both full-window revision and canonical-text validation. Conditions, digests, full comparison and record proof remain unchanged.",
+  "peakStageObservations": [
+    {
+      "number": 14,
+      "report": {
+        "path": "/tmp/fbooks-matched-memory-windows-cache-android-measurement-20261126-01/cache/current/14/report.json",
+        "sha256": "5ff30d723b97643c3381bd0122ef17c39a67b566deadef2501098c95648a8e05"
+      },
+      "peakSample": {
+        "atUs": 1850956,
+        "bytes": 380329984
+      },
+      "precedingStage": {
+        "atUs": 1516546,
+        "message": "EPUB chapter preflight 0/1."
+      },
+      "followingStage": {
+        "atUs": 1994424,
+        "message": "EPUB anchor comparison started."
+      }
+    },
+    {
+      "number": 20,
+      "report": {
+        "path": "/tmp/fbooks-matched-memory-windows-cache-android-measurement-20261126-01/cache/current/20/report.json",
+        "sha256": "67c99fdb8ee0f5b11caf3aed8dc841df27cc6ac3bbca5aa88c0e22e4ed4b25a0"
+      },
+      "peakSample": {
+        "atUs": 1703841,
+        "bytes": 375713792
+      },
+      "precedingStage": {
+        "atUs": 1376391,
+        "message": "EPUB chapter preflight 0/1."
+      },
+      "followingStage": {
+        "atUs": 1872778,
+        "message": "EPUB anchor comparison started."
+      }
+    }
+  ],
+  "qualifiedVerification": {
+    "readerAnalysis": {
+      "path": "/tmp/fbooks-reuse-chapter-index-candidate-locked-analyze-20261126-01.log",
+      "sha256": "3295469bc0f05477d5761626a72ae78f80d195026962c0a3d425c2a2d1d920be"
+    },
+    "directTests": {
+      "path": "/tmp/fbooks-reuse-chapter-index-candidate-locked-direct-tests-20261126-01.log",
+      "sha256": "5a596a726780679ea9dd08eeb8c8317cdbdd3c13cf13a8604fb2654af3282f4b"
+    },
+    "directTestCount": 86,
+    "dependencyManifestSha256": "128ddb1cf6c4dfec488253512bbe264069dbb5685c5067c67d906ac2bd57fd42",
+    "dependencyLockSha256": "083f37cbed3d9c8374f05076cab4039d933d54c0a7d7203cd5af1ac28d243914",
+    "dependencyLockMatchesWorkspace": true,
+    "offlineEnforcedLockLog": {
+      "path": "/tmp/fbooks-reuse-chapter-index-candidate-locked-pub-get-20261126-01.log",
+      "sha256": "6109a066b4b71e03d94c2b0f5db02aee9dda80d152a83c2fd4ce48894ef6dff7"
+    },
+    "verificationCoordinator": {
+      "path": "/tmp/fbooks-verify-locked-reuse-index-candidate-20261126-01.py",
+      "sha256": "402f12d52155e68df2323d76363b500e2f655e3b34d97871a278c07c939a1d8d"
+    },
+    "beforeGeneratedAstEquivalence": {
+      "path": "/tmp/fbooks-reuse-index-locked-l10n-ast-before-20261126-01.log",
+      "sha256": "8968f106280768a4618a8f9b4b49dc08dbd8969d2412e19b2a1143306b40b865"
+    },
+    "afterGeneratedAstEquivalence": {
+      "path": "/tmp/fbooks-reuse-index-locked-l10n-ast-after-20261126-01.log",
+      "sha256": "8968f106280768a4618a8f9b4b49dc08dbd8969d2412e19b2a1143306b40b865"
+    }
+  },
+  "retainedPreparationFailures": [
+    {
+      "classification": "Generated localization formatting changed during candidate-root dependency preparation; source-difference guard stopped before compile/install.",
+      "log": {
+        "path": "/tmp/fbooks-reuse-chapter-index-candidate-android-build-20261126-01.log",
+        "sha256": "a7894152e0aceb91d568bbde9f82e065ea8f1220c99aa8af157cef0a17632558"
+      },
+      "resolution": "Verified all three generated ASTs equivalent, restored original snapshot bytes."
+    },
+    {
+      "classification": "Inherited public mirror caused offline re-resolution including archive4.6.0 to4.7.1; dependency equality guard stopped before compile/install.",
+      "log": {
+        "path": "/tmp/fbooks-reuse-chapter-index-candidate-android-build-20261126-02.log",
+        "sha256": "5eb6e537d502c43d9f5d4a6a6e8df5adc3b5fd891a8fb1ae961a52b0abb6854e"
+      },
+      "driftedLock": {
+        "path": "/tmp/fbooks-reuse-chapter-index-candidate-drifted-pubspec-20261126-01.lock",
+        "sha256": "3e3e0a479b22306925b580b9857f10b05b4d003b33a3e5cf16293b84f14c07b8"
+      },
+      "initialTestLog": {
+        "path": "/tmp/fbooks-reuse-chapter-index-candidate-direct-tests-20261126-01.log",
+        "sha256": "e9466279bcb47781823f8bf6cbcc272462ad815c7610505325f4e83678d631c8"
+      },
+      "initialPassingTestsQualifiedForFrozenEnvironment": false,
+      "resolution": "Restored original lock, used its mirror with offline enforce-lockfile, then reran analysis and all86 tests under the unchanged original lock."
+    }
+  ],
+  "candidateBuildStarted": true,
+  "candidateBuildLog": "/tmp/fbooks-reuse-chapter-index-candidate-android-build-20261126-03.log",
+  "candidateApkFrozen": true,
+  "candidateTwentyProcessPerformanceAccepted": false,
+  "candidateFullFlutterSuiteRun": false,
+  "remaining": [
+    "Use fine-grained diagnostic stage logs to distinguish legacy parsing from converted-window loading around RSS peaks.",
+    "Only promote a product change after sufficient functional and performance evidence.",
+    "Complete iPhone long-chapter cache, six conversion-memory groups, Android local latency resolution and final binary audit."
+  ],
+  "limits": [
+    "Stage timestamps locate the peak within preflight; they do not prove a specific allocation stack or GC cause.",
+    "Existing86 tests and static analysis establish functional contracts, not memory improvement.",
+    "No source change has been applied to the shared workspace or immutable baseline trees. No benchmark failure erased or measurement rerun."
+  ],
+  "candidateProvenance": {
+    "path": "/tmp/fbooks-reuse-chapter-index-windows-cache-current-android-20261126-01-provenance.json",
+    "sha256": "e9f67c60a495f82537d0c79dea01375a9f07cce33e303012750675057b0f0181"
+  },
+  "candidateApkSha256": "5c43e3fc7ae4677eb59d99d04fa3797a678127a62b111bac514d80f24e24c893",
+  "candidateTwentyProcessMeasurementStarted": true,
+  "candidateTwentyProcessMeasurementCompleted": true,
+  "candidateComparisonEvidence": "epub-reuse-chapter-index-android-cache-candidate-20261126.json",
+  "decision": "Do not promote the isolated candidate: all20 processes qualified and timing passed, but opening sampled RSS P95 still exceeds the unchanged baseline+5% threshold; observed memory difference from previous current is small. Diagnose allocation overlap before further product changes.",
+  "candidateLatencyP95Us": 833149,
+  "candidateOpeningSampledRssP95Bytes": 374755328,
+  "candidateOpeningRssP95ChangeVsBaselinePercent": 6.42062042734346
+}

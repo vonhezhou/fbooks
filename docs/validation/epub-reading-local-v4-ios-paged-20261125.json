@@ -1,0 +1,110 @@
+{
+  "date": "2026-11-25",
+  "kind": "ios-release-local-parts-v4-native-paged-reading",
+  "sample": "user-authorized isolated local sample",
+  "sampleSha256": "a31973b35b706fc1cbcf752e2d5e4f4afb46f385b313628d33be8f584cc4b8f0",
+  "device": "iPhone 12 / iOS 27.2.1",
+  "pid": 3900,
+  "readingProtocolVersion": 2,
+  "measurementAccepted": true,
+  "hardwareQualified": true,
+  "performanceTargetPassed": true,
+  "expectedGestures": 30,
+  "completedGestures": 30,
+  "metrics": {
+    "frameCount": 1670,
+    "refreshRateGroups": [
+      {
+        "refreshRateHz": 60.0,
+        "frameBudgetUs": 16666.666666666668,
+        "frameCount": 1670,
+        "buildP95Us": 4962,
+        "rasterP95Us": 1039,
+        "buildMaxUs": 11665,
+        "rasterMaxUs": 10325,
+        "buildOverBudgetCount": 0,
+        "rasterOverBudgetCount": 0,
+        "buildOverBudgetFraction": 0.0,
+        "rasterOverBudgetFraction": 0.0,
+        "buildP95Passed": true,
+        "rasterP95Passed": true
+      }
+    ],
+    "allRefreshRateGroupsPassed": true
+  },
+  "durationUs": 48202993,
+  "sourceLocatorBefore": "{\"index\":19,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":\"epub:chapter19.html#\",\"version\":1,\"key\":\"epub:chapter19.html#\",\"revision\":\"20330-191befab-3ebfa5f7\",\"start\":20,\"end\":20}",
+  "sourceLocatorAfter": "{\"index\":19,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":\"epub:chapter19.html#\",\"version\":1,\"key\":\"epub:chapter19.html#\",\"revision\":\"20330-191befab-3ebfa5f7\",\"start\":9836,\"end\":9836}",
+  "sourceChapterLength": 20330,
+  "sourceStillMatchesFrozenBuild": true,
+  "sameSourcesAsV4CacheGroup": true,
+  "appFilesSha256": {
+    "Runner": "a4a1c6537f9ca21a2943c13b27b0a3dc1c77256e1a92700fce577e1d6ecfc992",
+    "Frameworks/App.framework/App": "54b2eb42f5f34bfddb3b96e8ea1250ea56d6b6f4ebce7e3652d09f49b2725aa7",
+    "_CodeSignature/CodeResources": "5b2ebab48dbd902ff1f34528befb1bed38ccc405bcfecada243d81912ce262e9"
+  },
+  "sourceProvenance": "/tmp/fbooks-reading-local-v4-ios-provenance-01.json",
+  "sourceProvenanceSha256": "d56d2c20d2e8875b442f5642c3d6869ea8729a6e8b2e323a0775a99ac1ca3872",
+  "hardwareBefore": {
+    "lowPowerMode": false,
+    "systemUptimeSeconds": 263797.9103035,
+    "appSha256": {
+      "Frameworks/App.framework/App": "54b2eb42f5f34bfddb3b96e8ea1250ea56d6b6f4ebce7e3652d09f49b2725aa7",
+      "_CodeSignature/CodeResources": "5b2ebab48dbd902ff1f34528befb1bed38ccc405bcfecada243d81912ce262e9",
+      "Runner": "a4a1c6537f9ca21a2943c13b27b0a3dc1c77256e1a92700fce577e1d6ecfc992"
+    },
+    "thermalState": 0
+  },
+  "hardwareAfter": {
+    "appSha256": {
+      "Frameworks/App.framework/App": "54b2eb42f5f34bfddb3b96e8ea1250ea56d6b6f4ebce7e3652d09f49b2725aa7",
+      "_CodeSignature/CodeResources": "5b2ebab48dbd902ff1f34528befb1bed38ccc405bcfecada243d81912ce262e9",
+      "Runner": "a4a1c6537f9ca21a2943c13b27b0a3dc1c77256e1a92700fce577e1d6ecfc992"
+    },
+    "systemUptimeSeconds": 263846.8500712917,
+    "lowPowerMode": false,
+    "thermalState": 0
+  },
+  "rssFirstBytes": 218267648,
+  "rssLastBytes": 221806592,
+  "rssSampledPeakBytes": 242106368,
+  "rssSampleCount": 976,
+  "frameAudit": {
+    "registered": 1670,
+    "timed": 1670,
+    "missing": 0,
+    "unregistered": 0,
+    "controlFrameNumbers": [
+      1765
+    ],
+    "receivedTimingCount": 1670
+  },
+  "rawFiles": {
+    "report": {
+      "path": "/tmp/fbooks-reading-local-v4-ios-01/final/report.json",
+      "sha256": "a18fcbf261e8804f13fc3db58df8e8e403207ce43b16dbd64df5ae159541fa6a"
+    },
+    "ready": {
+      "path": "/tmp/fbooks-reading-local-v4-ios-01/final/ready.json",
+      "sha256": "5ed182cf1d16cf53c09a0da468ae1b0df3ce5c537665720f598d7b6c5bbfbfcc"
+    },
+    "actions": {
+      "path": "/tmp/fbooks-reading-local-v4-ios-01/final/actions.json",
+      "sha256": "ad88f8d1464d38ca54f4780f5413eadb7a8e1a936940452a98cf4f5791053070"
+    },
+    "environment": {
+      "path": "/tmp/fbooks-reading-local-v4-ios-01/final/environment.json",
+      "sha256": "1de5041e5895ea80d2a4ba6d342fc339924a55749dfe5c249dac868d5f9d7339"
+    },
+    "opened": {
+      "path": "/tmp/fbooks-reading-local-v4-ios-01/final/open/report.json",
+      "sha256": "820f70d651fbe775d5d52a38c95f1c1b2f80452be4aa05b357bbcb080a5329dc"
+    }
+  },
+  "limits": [
+    "Single-page mesh scene in the local sample longest canonical chapter; no scroll, table/image complex-atom or ultra-long synthetic chapter acceptance.",
+    "Reading and open RSS are distinct phases; no comparable original pre-optimization reading RSS baseline or approved retention threshold.",
+    "No text, markup, original title/pathname or database exported.",
+    "All scene frames retained and controls separated; no input retry or increased timeout."
+  ]
+}

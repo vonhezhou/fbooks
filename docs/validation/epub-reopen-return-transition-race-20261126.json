@@ -1,0 +1,77 @@
+{
+  "date": "2026-11-26",
+  "kind": "existing-reopen-instrumentation-return-transition-race",
+  "classification": "Existing measurement-tool readiness race; no product lib or vendor change.",
+  "failedScene": {
+    "platform": "android",
+    "sample": "local",
+    "cycle": 1,
+    "pid": 31038,
+    "measurementAccepted": false,
+    "probeError": "TimeoutException after 0:00:30.000000: Future not completed",
+    "readyXdp": 4.0,
+    "readyYdp": 369.76190476190476,
+    "nativeTapX": 10,
+    "nativeTapY": 971
+  },
+  "secondaryFailure": "Driver deferred series validation until cycle2 and sent another back event after first rejected measurement; cycle2 ready timed out with transport disconnected.",
+  "initialOpenAccepted": true,
+  "qualifiedReopens": 0,
+  "attemptRetained": true,
+  "timeoutIncreased": false,
+  "productSourceChanged": false,
+  "fix": [
+    "Wait until cover route is current, primary animation completed and secondary animation dismissed before publishing ready coordinates.",
+    "Validate every report immediately after saving, including cycle1; stop before a next return after rejection."
+  ],
+  "regression": {
+    "widgetCases": 3,
+    "pythonCases": 9,
+    "widgetOriginalFailed": true,
+    "widgetFixedPassed": true,
+    "pythonFixedPassed": true
+  },
+  "evidence": [
+    {
+      "path": "/tmp/fbooks-reopen-grow-copy-local-android-20261126-01/initial/report.json",
+      "sha256": "650c54a97d0981d066c1c18a03bb6d3d1ef1e03370215539d71d4fbfe5d7fd34"
+    },
+    {
+      "path": "/tmp/fbooks-reopen-grow-copy-local-android-20261126-01/01/ready.json",
+      "sha256": "ff38f9627ad5842274cb8c0a029921d053c30067f7ad089be5ade536b1cecc93"
+    },
+    {
+      "path": "/tmp/fbooks-reopen-grow-copy-local-android-20261126-01/01/report.json",
+      "sha256": "2141858161d859dbe4af9505b85e2cf3ebf112879db5600ebf7703c491b5f756"
+    },
+    {
+      "path": "/tmp/fbooks-reopen-grow-copy-local-android-20261126-01/actions.json",
+      "sha256": "33df7c93016b697c87656c03c0bc417fd0764c12c623b33d5ea048d71ee48709"
+    },
+    {
+      "path": "/tmp/fbooks-reopen-grow-copy-local-android-20261126-01/environment.json",
+      "sha256": "e11097080b05cc778922aea6bb76f532122e4dd2393d479985a120224974170b"
+    },
+    {
+      "path": "/tmp/fbooks-reopen-transition-regression-red-20261126-02.log",
+      "sha256": "6f8b0f63c7ed95b97ef6127ab13838bb1030d824b2405ae78e6a27fdb597e7a8"
+    },
+    {
+      "path": "/tmp/fbooks-reopen-transition-regression-green-20261126-01.log",
+      "sha256": "9b951f36130e4ffd88ba939f2543b305ec0024fa06a3a77e15aa4e3aa11a28bf"
+    },
+    {
+      "path": "/tmp/fbooks-reopen-driver-contract-green-20261126-01.log",
+      "sha256": "c6d4a1ad85b23a9f763b37962e04a75d310b95682983715803e2c48bbb246884"
+    },
+    {
+      "path": "/tmp/fbooks-grow-copy-reopen-local-android-failure-logcat-20261126-01.log",
+      "sha256": "4d27d363ce38c1892c4f097aa29de3bb2d943fb2372d74430c8672559e5b2cc0"
+    }
+  ],
+  "remaining": [],
+  "fixedIndependentReopenEvidence": "epub-reopen-grow-copy-fixed-matrix-20261126.json",
+  "fixedIndependentReopens": 120,
+  "fixedIndependentRestorationContractsPassed": true,
+  "staticAnalysisPassed": true
+}

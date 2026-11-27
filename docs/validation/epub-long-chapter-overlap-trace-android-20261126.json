@@ -1,0 +1,76 @@
+{
+  "date": "2026-11-26",
+  "kind": "android-long-chapter-fine-grained-preflight-overlap-single-diagnostic",
+  "sample": "windows",
+  "candidateSourceUnchanged": "epub-reuse-chapter-index-candidate-progress-20261126.json",
+  "report": "/tmp/fbooks-reuse-chapter-index-windows-trace-android-measurement-20261126-01/01/report.json",
+  "reportSha256": "28a73e997d60ed64503fe2b924121674bc2461fea3b09bf98a2c936dbb93038b",
+  "environment": "/tmp/fbooks-reuse-chapter-index-windows-trace-android-measurement-20261126-01/01/environment.json",
+  "environmentSha256": "5e36676afc94e1262bd44eb9ebb646ea2a7b7a01dee8060239501bc6ff5fd189",
+  "provenance": "/tmp/fbooks-reuse-chapter-index-windows-trace-current-android-20261126-01-provenance.json",
+  "provenanceSha256": "389300ce1e253f94d55af0d49375dbcac9f5ce30d8c3173262fc0cb54180957e",
+  "apkSha256": "77684d5ccd876998746ca84270d57927d579eff3d7227b7442bcfe1a928cb165",
+  "collector": "/tmp/fbooks-run-reuse-index-trace-diagnostic-android-20261126-01.py",
+  "collectorSha256": "d3cd1d4eeebc30ade7e6ff7580ddddf9869c05f37121ba46d7986fea0e0e1a72",
+  "separateCachePreparation": {
+    "pid": 31955,
+    "readableUs": 1885071,
+    "rssPeakBytes": 376360960,
+    "processMaxRssBytes": 376360960,
+    "libraryIdleRssBytes": null,
+    "report": "/tmp/fbooks-reuse-chapter-index-windows-trace-android-measurement-20261126-01/warmup/report.json",
+    "sha256": "4dd9684c9f83ec44fda11f99d240eb6b39521974e22186ab919e91e4385f1531",
+    "environment": "/tmp/fbooks-reuse-chapter-index-windows-trace-android-measurement-20261126-01/warmup/environment.json",
+    "environmentSha256": "d2ffe24368c49f160a8fc51c804e9452693bd8eaa46e0ae30c339d21ff820b8a",
+    "rssSamplingIntervalUs": 50000,
+    "rssSampleCount": 32,
+    "clockResidualUs": 2
+  },
+  "diagnosticCacheCount": 1,
+  "acceptanceSeries": false,
+  "readableUs": 728113,
+  "openingSampledRssPeakBytes": 360726528,
+  "peakSample": {
+    "atUs": 1605948,
+    "bytes": 360726528
+  },
+  "proofRequestSpans": {
+    "legacy": {
+      "startUs": 1350281,
+      "endUs": 1483569,
+      "elapsedRequestUs": 133288
+    },
+    "converted": {
+      "startUs": 1350328,
+      "endUs": 1605782,
+      "elapsedRequestUs": 255454
+    },
+    "anchor": {
+      "startUs": 1350411,
+      "endUs": 1704903,
+      "elapsedRequestUs": 354492
+    }
+  },
+  "decodedWindowsDuringProof": 50,
+  "firstWindowDecoded": {
+    "atUs": 1354547,
+    "message": "EPUB snapshot 0-0.json decoded."
+  },
+  "lastWindowDecoded": {
+    "atUs": 1524833,
+    "message": "EPUB snapshot 0-49.json decoded."
+  },
+  "peakAfterConvertedFinishedUs": 166,
+  "anchorRequestOutstandingAtSampledPeak": true,
+  "stageLogCount": 230,
+  "stageLogObserverWorkUs": 213,
+  "sourceLocatorRenderFingerprintAndHardwareChecksPassed": true,
+  "nextHypothesis": "For an oversized single chapter, defer converted-chapter loading until the legacy text read resolves, while anchor loading stays in flight. Compare full20-process timing/RSS after functional cancellation/error-drain tests. No fixed timer, forced GC or proof reuse.",
+  "limits": [
+    "One traced cache diagnostic; not a P95 estimate and not a replacement acceptance series.",
+    "Request spans include queueing, I/O and processing; concurrent intervals cannot be summed or interpreted as CPU time.",
+    "Timestamp association locates overlap but does not prove an allocation stack, causal ownership or GC mechanism.",
+    "Logging enabled by an existing compile flag changes instrumentation; aggregate comparison remains the prior untraced20-process series.",
+    "Workspace product code and immutable reference/candidate trees remain unchanged."
+  ]
+}

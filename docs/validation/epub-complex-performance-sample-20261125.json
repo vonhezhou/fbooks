@@ -1,0 +1,42 @@
+{
+  "sampleSha256": "5bbec4dde4851d4a3993c0b54e275e917bd16ca825cfed5486304a62c3a52334",
+  "bytes": 5193,
+  "chapterKey": "epub:chapter.xhtml#",
+  "revision": "182148-a710746f-7e9bafa5",
+  "characters": 182148,
+  "readingStart": 52435,
+  "tables": 32,
+  "images": 32,
+  "groups": 32,
+  "topLevelBlocks": 32,
+  "maxTopLevelCharacters": 5699,
+  "windowed": false,
+  "date": "2026-11-25",
+  "kind": "complex-reading-synthetic-pre-window-baseline-contract",
+  "fixture": "test/fixtures/epub/complex-reading.epub",
+  "generator": "tool/generate_epub_complex_fixture.py",
+  "generatorSha256": "328b70f180fd560a8f8c304b2beccf592e257149259c9650a38df72254e58865",
+  "directDartTests": 8,
+  "pythonTests": 18,
+  "analysis": "No issues found",
+  "retainedStaticFailure": "/tmp/fbooks-complex-performance-analyze-20261125.log",
+  "staticFailureClassification": "introduced unused variable and style infos, corrected without changing measurement rules",
+  "limits": [
+    "Two separate profiles: shared64x32 layout sample and32 distinct2048x1024 image-pressure sample.",
+    "Current complex blocks remain whole; no atomic-window optimization applied.",
+    "Actual decoded pixel-instance counts are observed, not equated to unique bytes or RSS allocation.",
+    "Initial reading scene requires hit-tested visible table and decoded image; no physical performance acceptance yet."
+  ],
+  "imagesProfile": {
+    "fixture": "test/fixtures/epub/complex-reading-images.epub",
+    "sha256": "7b98dff356241bf307e46fdaf3f5167accba5ed015fe560dcfdd57b464a3b540",
+    "bytes": 275456,
+    "uniqueImages": 32,
+    "sourceWidth": 2048,
+    "sourceHeight": 1024,
+    "sourcePixelInstances": 67108864,
+    "sameCanonicalText": true,
+    "sameRevision": "182148-a710746f-7e9bafa5"
+  },
+  "fullFlutterTests": 5259
+}

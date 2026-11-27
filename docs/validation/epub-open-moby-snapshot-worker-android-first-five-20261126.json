@@ -1,0 +1,81 @@
+{
+  "rows": [
+    {
+      "number": 1,
+      "pid": 23443,
+      "runDirectory": "20261126-moby-snapshot-worker-first-android-01-23443-1795661663369601",
+      "readableUs": 6127822,
+      "openSampledRssPeakBytes": 330088448,
+      "processMaxRssBytes": 341905408,
+      "report": "/tmp/fbooks-moby-snapshot-worker-first-android-20261126-01/01/report.json",
+      "sha256": "e0e9dcf687b271297aa9e3b05bc300da1fcbd6c20a3835c9ac5d1911c8c508d1"
+    },
+    {
+      "number": 2,
+      "pid": 24148,
+      "runDirectory": "20261126-moby-snapshot-worker-first-android-01-24148-1795661673121846",
+      "readableUs": 6255006,
+      "openSampledRssPeakBytes": 314941440,
+      "processMaxRssBytes": 322891776,
+      "report": "/tmp/fbooks-moby-snapshot-worker-first-android-20261126-01/02/report.json",
+      "sha256": "8c89f3fd8a52770702b7fcc0064aceafda4882788b5b4c601ab994a344e0fab9"
+    },
+    {
+      "number": 3,
+      "pid": 24585,
+      "runDirectory": "20261126-moby-snapshot-worker-first-android-01-24585-1795661682674647",
+      "readableUs": 7001789,
+      "openSampledRssPeakBytes": 309354496,
+      "processMaxRssBytes": 317370368,
+      "report": "/tmp/fbooks-moby-snapshot-worker-first-android-20261126-01/03/report.json",
+      "sha256": "4bc0c9b36d3b191f4b60018a91456eeacc537de2bae5fb7855f8653f832fafd4"
+    },
+    {
+      "number": 4,
+      "pid": 25463,
+      "runDirectory": "20261126-moby-snapshot-worker-first-android-01-25463-1795661692393133",
+      "readableUs": 6998064,
+      "openSampledRssPeakBytes": 313057280,
+      "processMaxRssBytes": 321773568,
+      "report": "/tmp/fbooks-moby-snapshot-worker-first-android-20261126-01/04/report.json",
+      "sha256": "351ba63b37d2b10d588b7f11111c79b4237a9929e16450d7c26e906f514dc110"
+    },
+    {
+      "number": 5,
+      "pid": 25908,
+      "runDirectory": "20261126-moby-snapshot-worker-first-android-01-25908-1795661702164692",
+      "readableUs": 6999213,
+      "openSampledRssPeakBytes": 314638336,
+      "processMaxRssBytes": 320905216,
+      "report": "/tmp/fbooks-moby-snapshot-worker-first-android-20261126-01/05/report.json",
+      "sha256": "34e801795103b03c4a3abadcb7d28a90766e322d3c42781deded9bdefe447d41"
+    }
+  ],
+  "position": {
+    "index": 3,
+    "version": 1,
+    "key": "epub:preface_001.xhtml#",
+    "revision": "424-167e7128-fb38708a",
+    "start": 20,
+    "end": 20
+  },
+  "samples": 5,
+  "distinctProcesses": 5,
+  "distinctDirectories": 5,
+  "minUs": 6127822,
+  "maxUs": 7001789,
+  "everyFirstConversionUnderTenSeconds": true,
+  "hardwareQualified": true,
+  "provenance": "/tmp/fbooks-moby-snapshot-worker-first-android-provenance-01.json",
+  "run": "20261126-moby-snapshot-worker-first-android-01",
+  "apkSha256": "15c13030f8ba6edd4d8dc0c3496e7ad4edde9b39150add6e46af691c19cdeb5c",
+  "date": "2026-11-26",
+  "kind": "android-release-moby-snapshot-worker-five-independent-first-conversions",
+  "sameLibToolSourceAsCacheGroup": true,
+  "fullCompatibilityProofEveryOpen": true,
+  "sourceAndCanonicalPositionChecksPassed": true,
+  "limits": [
+    "Five independent directories and processes, fixed Release binary; no retries, discarded samples or OS cache coldness claim.",
+    "No matched original pre-optimization first-conversion RSS comparison."
+  ]
+}

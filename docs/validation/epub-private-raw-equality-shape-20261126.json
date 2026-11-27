@@ -1,0 +1,23 @@
+{
+  "kind": "host-only-private-input-raw-equality-shape-diagnostic",
+  "sampleSha256": "a31973b35b706fc1cbcf752e2d5e4f4afb46f385b313628d33be8f584cc4b8f0",
+  "chapterCount": 189,
+  "rawEqualChapterCount": 188,
+  "rawDifferentCanonicalEqualChapterCount": 1,
+  "canonicalUtf16Units": 1475919,
+  "rawEqualCanonicalUtf16Units": 1475516,
+  "chaptersAbove32768Units": 0,
+  "allCanonicalBodiesEqual": true,
+  "hardwarePerformanceAcceptance": false,
+  "privateBodyTitlesLocationsAndKeysOmitted": true,
+  "date": "2026-11-26",
+  "diagnosticScript": {
+    "path": "/tmp/fbooks-private-raw-equality-diagnostic-20261126-01_test.dart",
+    "sha256": "974b4ab6e1306e0f9a66259bc9733287da47e2ed5babd62f4254533b160a1cd9"
+  },
+  "diagnosticLog": {
+    "path": "/tmp/fbooks-private-raw-equality-diagnostic-20261126-01.log",
+    "sha256": "9a555ffb55e1df10ecfe8952ea0ff81c1f4d7d22acb0b62aa896721cb7dde54d"
+  },
+  "interpretation": "Full old and converted chapter strings equal in188 of189 chapters. Equality permits skipping deterministic canonical normalization only after reading and comparing both full strings; all mismatches retain normalization and all independent identity/anchor/latest-record checks remain."
+}

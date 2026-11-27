@@ -1,0 +1,2979 @@
+{
+  "date": "2026-11-26",
+  "kind": "ios-release-current-source-three-main-samples-native-reading-matrix",
+  "plannedCases": [
+    [
+      "local",
+      "paged"
+    ],
+    [
+      "local",
+      "scroll"
+    ],
+    [
+      "windows",
+      "paged"
+    ],
+    [
+      "windows",
+      "scroll"
+    ],
+    [
+      "moby",
+      "paged"
+    ],
+    [
+      "moby",
+      "scroll"
+    ]
+  ],
+  "completedCases": 6,
+  "allCasesCompleted": true,
+  "sourceGraphSha256": "caad91b251e229b1be02097bb4e5af672996c054935ebe2f8bdc1da74ea8c173",
+  "nativePlatformGraphSha256": "8cfea9f53253a960f7209dae7962f36fa747a28da5a697560ea3697f87b59bb5",
+  "sameProductSourceAndNativeRunnerAcrossScenes": true,
+  "nativeSourceScope": "ios/Runner",
+  "rows": [
+    {
+      "readingProbeVariant": "standard",
+      "targetProvenance": null,
+      "sample": "local",
+      "mode": "paged",
+      "report": "/tmp/fbooks-reading-grow-copy-local-paged-ios-20261126-01/report.json",
+      "reportSha256": "7759ef23e8cf6afd72882bffd6ba79527b846134b5a2cd4ac4cfafb535aed0a7",
+      "provenance": "/tmp/fbooks-reading-grow-copy-local-paged-ios-20261126-01-provenance.json",
+      "environment": "/tmp/fbooks-reading-grow-copy-local-paged-ios-20261126-01/environment.json",
+      "performanceTargetPassed": true,
+      "metrics": {
+        "frameCount": 1678,
+        "refreshRateGroups": [
+          {
+            "refreshRateHz": 60.0,
+            "frameBudgetUs": 16666.666666666668,
+            "frameCount": 1678,
+            "buildP95Us": 4960,
+            "rasterP95Us": 1053,
+            "buildMaxUs": 10177,
+            "rasterMaxUs": 7035,
+            "buildOverBudgetCount": 0,
+            "rasterOverBudgetCount": 0,
+            "buildOverBudgetFraction": 0.0,
+            "rasterOverBudgetFraction": 0.0,
+            "buildP95Passed": true,
+            "rasterP95Passed": true
+          }
+        ],
+        "allRefreshRateGroupsPassed": true
+      },
+      "rssPeakBytes": 230965248,
+      "windowTraversal": null,
+      "sampleSha256": "a31973b35b706fc1cbcf752e2d5e4f4afb46f385b313628d33be8f584cc4b8f0",
+      "appFilesSha256": {
+        "Runner": "59c3d879485f3028f795bbb7a91bab0eb373675a3087ae9c447cd8800ae4351a",
+        "Frameworks/App.framework/App": "d68369c65883fd4c47b8e2fbedfa78c96a724f0f153846aaca88535677c5c0ff",
+        "_CodeSignature/CodeResources": "0051ba45ac75335e4aeab05c6f1d4287f6907325b96baed7ca19e4d56a7d20d6"
+      },
+      "pid": 5203,
+      "readingProtocolVersion": 3,
+      "timingBudgets": {
+        "nativeGestureMs": 350,
+        "settleMs": 450,
+        "positionProofMs": 4000,
+        "initialStateMs": 4000,
+        "sceneDeadlineMs": 148000,
+        "timingDrainMs": 2000
+      },
+      "completedGestures": 30,
+      "canonicalPositions": [
+        {
+          "chapterIndex": 19,
+          "revision": "20330-191befab-3ebfa5f7",
+          "start": 20,
+          "end": 20,
+          "chapterKeySha256": "21a6e9118e8f27c54c8ec298ee5b349eb533f6cff785a6b174b40c96823c42a1"
+        },
+        {
+          "chapterIndex": 19,
+          "revision": "20330-191befab-3ebfa5f7",
+          "start": 315,
+          "end": 315,
+          "chapterKeySha256": "21a6e9118e8f27c54c8ec298ee5b349eb533f6cff785a6b174b40c96823c42a1"
+        },
+        {
+          "chapterIndex": 19,
+          "revision": "20330-191befab-3ebfa5f7",
+          "start": 660,
+          "end": 660,
+          "chapterKeySha256": "21a6e9118e8f27c54c8ec298ee5b349eb533f6cff785a6b174b40c96823c42a1"
+        },
+        {
+          "chapterIndex": 19,
+          "revision": "20330-191befab-3ebfa5f7",
+          "start": 970,
+          "end": 970,
+          "chapterKeySha256": "21a6e9118e8f27c54c8ec298ee5b349eb533f6cff785a6b174b40c96823c42a1"
+        },
+        {
+          "chapterIndex": 19,
+          "revision": "20330-191befab-3ebfa5f7",
+          "start": 1303,
+          "end": 1303,
+          "chapterKeySha256": "21a6e9118e8f27c54c8ec298ee5b349eb533f6cff785a6b174b40c96823c42a1"
+        },
+        {
+          "chapterIndex": 19,
+          "revision": "20330-191befab-3ebfa5f7",
+          "start": 1674,
+          "end": 1674,
+          "chapterKeySha256": "21a6e9118e8f27c54c8ec298ee5b349eb533f6cff785a6b174b40c96823c42a1"
+        },
+        {
+          "chapterIndex": 19,
+          "revision": "20330-191befab-3ebfa5f7",
+          "start": 1982,
+          "end": 1982,
+          "chapterKeySha256": "21a6e9118e8f27c54c8ec298ee5b349eb533f6cff785a6b174b40c96823c42a1"
+        },
+        {
+          "chapterIndex": 19,
+          "revision": "20330-191befab-3ebfa5f7",
+          "start": 2339,
+          "end": 2339,
+          "chapterKeySha256": "21a6e9118e8f27c54c8ec298ee5b349eb533f6cff785a6b174b40c96823c42a1"
+        },
+        {
+          "chapterIndex": 19,
+          "revision": "20330-191befab-3ebfa5f7",
+          "start": 2678,
+          "end": 2678,
+          "chapterKeySha256": "21a6e9118e8f27c54c8ec298ee5b349eb533f6cff785a6b174b40c96823c42a1"
+        },
+        {
+          "chapterIndex": 19,
+          "revision": "20330-191befab-3ebfa5f7",
+          "start": 3002,
+          "end": 3002,
+          "chapterKeySha256": "21a6e9118e8f27c54c8ec298ee5b349eb533f6cff785a6b174b40c96823c42a1"
+        },
+        {
+          "chapterIndex": 19,
+          "revision": "20330-191befab-3ebfa5f7",
+          "start": 3277,
+          "end": 3277,
+          "chapterKeySha256": "21a6e9118e8f27c54c8ec298ee5b349eb533f6cff785a6b174b40c96823c42a1"
+        },
+        {
+          "chapterIndex": 19,
+          "revision": "20330-191befab-3ebfa5f7",
+          "start": 3573,
+          "end": 3573,
+          "chapterKeySha256": "21a6e9118e8f27c54c8ec298ee5b349eb533f6cff785a6b174b40c96823c42a1"
+        },
+        {
+          "chapterIndex": 19,
+          "revision": "20330-191befab-3ebfa5f7",
+          "start": 3855,
+          "end": 3855,
+          "chapterKeySha256": "21a6e9118e8f27c54c8ec298ee5b349eb533f6cff785a6b174b40c96823c42a1"
+        },
+        {
+          "chapterIndex": 19,
+          "revision": "20330-191befab-3ebfa5f7",
+          "start": 4137,
+          "end": 4137,
+          "chapterKeySha256": "21a6e9118e8f27c54c8ec298ee5b349eb533f6cff785a6b174b40c96823c42a1"
+        },
+        {
+          "chapterIndex": 19,
+          "revision": "20330-191befab-3ebfa5f7",
+          "start": 4498,
+          "end": 4498,
+          "chapterKeySha256": "21a6e9118e8f27c54c8ec298ee5b349eb533f6cff785a6b174b40c96823c42a1"
+        },
+        {
+          "chapterIndex": 19,
+          "revision": "20330-191befab-3ebfa5f7",
+          "start": 4831,
+          "end": 4831,
+          "chapterKeySha256": "21a6e9118e8f27c54c8ec298ee5b349eb533f6cff785a6b174b40c96823c42a1"
+        },
+        {
+          "chapterIndex": 19,
+          "revision": "20330-191befab-3ebfa5f7",
+          "start": 5179,
+          "end": 5179,
+          "chapterKeySha256": "21a6e9118e8f27c54c8ec298ee5b349eb533f6cff785a6b174b40c96823c42a1"
+        },
+        {
+          "chapterIndex": 19,
+          "revision": "20330-191befab-3ebfa5f7",
+          "start": 5468,
+          "end": 5468,
+          "chapterKeySha256": "21a6e9118e8f27c54c8ec298ee5b349eb533f6cff785a6b174b40c96823c42a1"
+        },
+        {
+          "chapterIndex": 19,
+          "revision": "20330-191befab-3ebfa5f7",
+          "start": 5795,
+          "end": 5795,
+          "chapterKeySha256": "21a6e9118e8f27c54c8ec298ee5b349eb533f6cff785a6b174b40c96823c42a1"
+        },
+        {
+          "chapterIndex": 19,
+          "revision": "20330-191befab-3ebfa5f7",
+          "start": 6123,
+          "end": 6123,
+          "chapterKeySha256": "21a6e9118e8f27c54c8ec298ee5b349eb533f6cff785a6b174b40c96823c42a1"
+        },
+        {
+          "chapterIndex": 19,
+          "revision": "20330-191befab-3ebfa5f7",
+          "start": 6447,
+          "end": 6447,
+          "chapterKeySha256": "21a6e9118e8f27c54c8ec298ee5b349eb533f6cff785a6b174b40c96823c42a1"
+        },
+        {
+          "chapterIndex": 19,
+          "revision": "20330-191befab-3ebfa5f7",
+          "start": 6790,
+          "end": 6790,
+          "chapterKeySha256": "21a6e9118e8f27c54c8ec298ee5b349eb533f6cff785a6b174b40c96823c42a1"
+        },
+        {
+          "chapterIndex": 19,
+          "revision": "20330-191befab-3ebfa5f7",
+          "start": 7094,
+          "end": 7094,
+          "chapterKeySha256": "21a6e9118e8f27c54c8ec298ee5b349eb533f6cff785a6b174b40c96823c42a1"
+        },
+        {
+          "chapterIndex": 19,
+          "revision": "20330-191befab-3ebfa5f7",
+          "start": 7434,
+          "end": 7434,
+          "chapterKeySha256": "21a6e9118e8f27c54c8ec298ee5b349eb533f6cff785a6b174b40c96823c42a1"
+        },
+        {
+          "chapterIndex": 19,
+          "revision": "20330-191befab-3ebfa5f7",
+          "start": 7765,
+          "end": 7765,
+          "chapterKeySha256": "21a6e9118e8f27c54c8ec298ee5b349eb533f6cff785a6b174b40c96823c42a1"
+        },
+        {
+          "chapterIndex": 19,
+          "revision": "20330-191befab-3ebfa5f7",
+          "start": 8101,
+          "end": 8101,
+          "chapterKeySha256": "21a6e9118e8f27c54c8ec298ee5b349eb533f6cff785a6b174b40c96823c42a1"
+        },
+        {
+          "chapterIndex": 19,
+          "revision": "20330-191befab-3ebfa5f7",
+          "start": 8431,
+          "end": 8431,
+          "chapterKeySha256": "21a6e9118e8f27c54c8ec298ee5b349eb533f6cff785a6b174b40c96823c42a1"
+        },
+        {
+          "chapterIndex": 19,
+          "revision": "20330-191befab-3ebfa5f7",
+          "start": 8782,
+          "end": 8782,
+          "chapterKeySha256": "21a6e9118e8f27c54c8ec298ee5b349eb533f6cff785a6b174b40c96823c42a1"
+        },
+        {
+          "chapterIndex": 19,
+          "revision": "20330-191befab-3ebfa5f7",
+          "start": 9130,
+          "end": 9130,
+          "chapterKeySha256": "21a6e9118e8f27c54c8ec298ee5b349eb533f6cff785a6b174b40c96823c42a1"
+        },
+        {
+          "chapterIndex": 19,
+          "revision": "20330-191befab-3ebfa5f7",
+          "start": 9487,
+          "end": 9487,
+          "chapterKeySha256": "21a6e9118e8f27c54c8ec298ee5b349eb533f6cff785a6b174b40c96823c42a1"
+        },
+        {
+          "chapterIndex": 19,
+          "revision": "20330-191befab-3ebfa5f7",
+          "start": 9836,
+          "end": 9836,
+          "chapterKeySha256": "21a6e9118e8f27c54c8ec298ee5b349eb533f6cff785a6b174b40c96823c42a1"
+        }
+      ],
+      "strictlyForwardWithinSameSource": true,
+      "windowBands": [
+        [
+          0,
+          20330
+        ],
+        [
+          0,
+          20330
+        ],
+        [
+          0,
+          20330
+        ],
+        [
+          0,
+          20330
+        ],
+        [
+          0,
+          20330
+        ],
+        [
+          0,
+          20330
+        ],
+        [
+          0,
+          20330
+        ],
+        [
+          0,
+          20330
+        ],
+        [
+          0,
+          20330
+        ],
+        [
+          0,
+          20330
+        ],
+        [
+          0,
+          20330
+        ],
+        [
+          0,
+          20330
+        ],
+        [
+          0,
+          20330
+        ],
+        [
+          0,
+          20330
+        ],
+        [
+          0,
+          20330
+        ],
+        [
+          0,
+          20330
+        ],
+        [
+          0,
+          20330
+        ],
+        [
+          0,
+          20330
+        ],
+        [
+          0,
+          20330
+        ],
+        [
+          0,
+          20330
+        ],
+        [
+          0,
+          20330
+        ],
+        [
+          0,
+          20330
+        ],
+        [
+          0,
+          20330
+        ],
+        [
+          0,
+          20330
+        ],
+        [
+          0,
+          20330
+        ],
+        [
+          0,
+          20330
+        ],
+        [
+          0,
+          20330
+        ],
+        [
+          0,
+          20330
+        ],
+        [
+          0,
+          20330
+        ],
+        [
+          0,
+          20330
+        ],
+        [
+          0,
+          20330
+        ]
+      ],
+      "overBudgetFrames": [],
+      "rssFirstBytes": 219037696,
+      "rssLastBytes": 217858048,
+      "rssPeakSecondsFromReadingStart": 35.779385,
+      "processMaxRssBytes": 253624320,
+      "hardwareBefore": {
+        "thermalState": 0,
+        "lowPowerMode": false,
+        "appSha256": {
+          "_CodeSignature/CodeResources": "0051ba45ac75335e4aeab05c6f1d4287f6907325b96baed7ca19e4d56a7d20d6",
+          "Runner": "59c3d879485f3028f795bbb7a91bab0eb373675a3087ae9c447cd8800ae4351a",
+          "Frameworks/App.framework/App": "d68369c65883fd4c47b8e2fbedfa78c96a724f0f153846aaca88535677c5c0ff"
+        },
+        "systemUptimeSeconds": 352197.398784625
+      },
+      "hardwareAfter": {
+        "thermalState": 0,
+        "appSha256": {
+          "_CodeSignature/CodeResources": "0051ba45ac75335e4aeab05c6f1d4287f6907325b96baed7ca19e4d56a7d20d6",
+          "Runner": "59c3d879485f3028f795bbb7a91bab0eb373675a3087ae9c447cd8800ae4351a",
+          "Frameworks/App.framework/App": "d68369c65883fd4c47b8e2fbedfa78c96a724f0f153846aaca88535677c5c0ff"
+        },
+        "systemUptimeSeconds": 352246.5040442917,
+        "lowPowerMode": false
+      },
+      "renderSettingsByFrame": {
+        "362": {
+          "mode": "paged",
+          "doublePage": false,
+          "direction": "leftToRight",
+          "fontSize": 18.0,
+          "fontId": "",
+          "fallbackFontId": "",
+          "lineHeight": 1.7,
+          "horizontalPadding": 24.0,
+          "topPadding": 16.0,
+          "bottomPadding": 8.0,
+          "paragraphSpacing": 0.0,
+          "firstLineIndent": 0,
+          "letterSpacing": 0.0,
+          "alignment": "inherit",
+          "appearance": "light",
+          "renderer": "mesh",
+          "viewportWidth": 390.0,
+          "viewportHeight": 763.0,
+          "devicePixelRatio": 3.0,
+          "refreshRateHz": 60.0,
+          "textScaleAtOne": 1.0,
+          "sourceChapterLength": 20330,
+          "windowStart": 0,
+          "windowEnd": 20330
+        },
+        "363": {
+          "mode": "paged",
+          "doublePage": false,
+          "direction": "leftToRight",
+          "fontSize": 18.0,
+          "fontId": "",
+          "fallbackFontId": "",
+          "lineHeight": 1.7,
+          "horizontalPadding": 24.0,
+          "topPadding": 16.0,
+          "bottomPadding": 8.0,
+          "paragraphSpacing": 0.0,
+          "firstLineIndent": 0,
+          "letterSpacing": 0.0,
+          "alignment": "inherit",
+          "appearance": "light",
+          "renderer": "mesh",
+          "viewportWidth": 390.0,
+          "viewportHeight": 763.0,
+          "devicePixelRatio": 3.0,
+          "refreshRateHz": 60.0,
+          "textScaleAtOne": 1.0,
+          "sourceChapterLength": 20330,
+          "windowStart": 0,
+          "windowEnd": 20330
+        }
+      },
+      "sourceUnchanged": true,
+      "measurementAccepted": true,
+      "hardwareQualified": true
+    },
+    {
+      "readingProbeVariant": "standard",
+      "targetProvenance": null,
+      "sample": "local",
+      "mode": "scroll",
+      "report": "/tmp/fbooks-reading-grow-copy-local-scroll-ios-20261126-01/report.json",
+      "reportSha256": "b15afa564803e7cffa5d5ec66f787a3e20500ceddccdd7ed24dea5ce105c77aa",
+      "provenance": "/tmp/fbooks-reading-grow-copy-local-scroll-ios-20261126-01-provenance.json",
+      "environment": "/tmp/fbooks-reading-grow-copy-local-scroll-ios-20261126-01/environment.json",
+      "performanceTargetPassed": true,
+      "metrics": {
+        "frameCount": 5332,
+        "refreshRateGroups": [
+          {
+            "refreshRateHz": 60.0,
+            "frameBudgetUs": 16666.666666666668,
+            "frameCount": 5332,
+            "buildP95Us": 315,
+            "rasterP95Us": 780,
+            "buildMaxUs": 1298,
+            "rasterMaxUs": 4418,
+            "buildOverBudgetCount": 0,
+            "rasterOverBudgetCount": 0,
+            "buildOverBudgetFraction": 0.0,
+            "rasterOverBudgetFraction": 0.0,
+            "buildP95Passed": true,
+            "rasterP95Passed": true
+          }
+        ],
+        "allRefreshRateGroupsPassed": true
+      },
+      "rssPeakBytes": 227737600,
+      "windowTraversal": null,
+      "sampleSha256": "a31973b35b706fc1cbcf752e2d5e4f4afb46f385b313628d33be8f584cc4b8f0",
+      "appFilesSha256": {
+        "Runner": "5f2f9a8aeae5cc1a18ae4fe56c19bfbcfe88e30563828c55e0a814dba262f55e",
+        "Frameworks/App.framework/App": "0c27458d655e85d2bb8c1d3e907717ebe5a2af8a198cc002321a1f0c6d87b749",
+        "_CodeSignature/CodeResources": "02d673b6ecaf85186161364ba19ba689c0ce00d02ebaeb430f569f48c5a23ef2"
+      },
+      "pid": 5207,
+      "readingProtocolVersion": 3,
+      "timingBudgets": {
+        "nativeGestureMs": 350,
+        "settleMs": 450,
+        "positionProofMs": 4000,
+        "initialStateMs": 4000,
+        "sceneDeadlineMs": 148000,
+        "timingDrainMs": 2000
+      },
+      "completedGestures": 30,
+      "canonicalPositions": [
+        {
+          "chapterIndex": 19,
+          "revision": "20330-191befab-3ebfa5f7",
+          "start": 20,
+          "end": 20,
+          "chapterKeySha256": "21a6e9118e8f27c54c8ec298ee5b349eb533f6cff785a6b174b40c96823c42a1"
+        },
+        {
+          "chapterIndex": 19,
+          "revision": "20330-191befab-3ebfa5f7",
+          "start": 552,
+          "end": 552,
+          "chapterKeySha256": "21a6e9118e8f27c54c8ec298ee5b349eb533f6cff785a6b174b40c96823c42a1"
+        },
+        {
+          "chapterIndex": 19,
+          "revision": "20330-191befab-3ebfa5f7",
+          "start": 1009,
+          "end": 1009,
+          "chapterKeySha256": "21a6e9118e8f27c54c8ec298ee5b349eb533f6cff785a6b174b40c96823c42a1"
+        },
+        {
+          "chapterIndex": 19,
+          "revision": "20330-191befab-3ebfa5f7",
+          "start": 1573,
+          "end": 1573,
+          "chapterKeySha256": "21a6e9118e8f27c54c8ec298ee5b349eb533f6cff785a6b174b40c96823c42a1"
+        },
+        {
+          "chapterIndex": 19,
+          "revision": "20330-191befab-3ebfa5f7",
+          "start": 2056,
+          "end": 2056,
+          "chapterKeySha256": "21a6e9118e8f27c54c8ec298ee5b349eb533f6cff785a6b174b40c96823c42a1"
+        },
+        {
+          "chapterIndex": 19,
+          "revision": "20330-191befab-3ebfa5f7",
+          "start": 2610,
+          "end": 2610,
+          "chapterKeySha256": "21a6e9118e8f27c54c8ec298ee5b349eb533f6cff785a6b174b40c96823c42a1"
+        },
+        {
+          "chapterIndex": 19,
+          "revision": "20330-191befab-3ebfa5f7",
+          "start": 3117,
+          "end": 3117,
+          "chapterKeySha256": "21a6e9118e8f27c54c8ec298ee5b349eb533f6cff785a6b174b40c96823c42a1"
+        },
+        {
+          "chapterIndex": 19,
+          "revision": "20330-191befab-3ebfa5f7",
+          "start": 3548,
+          "end": 3548,
+          "chapterKeySha256": "21a6e9118e8f27c54c8ec298ee5b349eb533f6cff785a6b174b40c96823c42a1"
+        },
+        {
+          "chapterIndex": 19,
+          "revision": "20330-191befab-3ebfa5f7",
+          "start": 3980,
+          "end": 3980,
+          "chapterKeySha256": "21a6e9118e8f27c54c8ec298ee5b349eb533f6cff785a6b174b40c96823c42a1"
+        },
+        {
+          "chapterIndex": 19,
+          "revision": "20330-191befab-3ebfa5f7",
+          "start": 4498,
+          "end": 4498,
+          "chapterKeySha256": "21a6e9118e8f27c54c8ec298ee5b349eb533f6cff785a6b174b40c96823c42a1"
+        },
+        {
+          "chapterIndex": 19,
+          "revision": "20330-191befab-3ebfa5f7",
+          "start": 5017,
+          "end": 5017,
+          "chapterKeySha256": "21a6e9118e8f27c54c8ec298ee5b349eb533f6cff785a6b174b40c96823c42a1"
+        },
+        {
+          "chapterIndex": 19,
+          "revision": "20330-191befab-3ebfa5f7",
+          "start": 5520,
+          "end": 5520,
+          "chapterKeySha256": "21a6e9118e8f27c54c8ec298ee5b349eb533f6cff785a6b174b40c96823c42a1"
+        },
+        {
+          "chapterIndex": 19,
+          "revision": "20330-191befab-3ebfa5f7",
+          "start": 6010,
+          "end": 6010,
+          "chapterKeySha256": "21a6e9118e8f27c54c8ec298ee5b349eb533f6cff785a6b174b40c96823c42a1"
+        },
+        {
+          "chapterIndex": 19,
+          "revision": "20330-191befab-3ebfa5f7",
+          "start": 6498,
+          "end": 6498,
+          "chapterKeySha256": "21a6e9118e8f27c54c8ec298ee5b349eb533f6cff785a6b174b40c96823c42a1"
+        },
+        {
+          "chapterIndex": 19,
+          "revision": "20330-191befab-3ebfa5f7",
+          "start": 6981,
+          "end": 6981,
+          "chapterKeySha256": "21a6e9118e8f27c54c8ec298ee5b349eb533f6cff785a6b174b40c96823c42a1"
+        },
+        {
+          "chapterIndex": 19,
+          "revision": "20330-191befab-3ebfa5f7",
+          "start": 7505,
+          "end": 7505,
+          "chapterKeySha256": "21a6e9118e8f27c54c8ec298ee5b349eb533f6cff785a6b174b40c96823c42a1"
+        },
+        {
+          "chapterIndex": 19,
+          "revision": "20330-191befab-3ebfa5f7",
+          "start": 8007,
+          "end": 8007,
+          "chapterKeySha256": "21a6e9118e8f27c54c8ec298ee5b349eb533f6cff785a6b174b40c96823c42a1"
+        },
+        {
+          "chapterIndex": 19,
+          "revision": "20330-191befab-3ebfa5f7",
+          "start": 8521,
+          "end": 8521,
+          "chapterKeySha256": "21a6e9118e8f27c54c8ec298ee5b349eb533f6cff785a6b174b40c96823c42a1"
+        },
+        {
+          "chapterIndex": 19,
+          "revision": "20330-191befab-3ebfa5f7",
+          "start": 9028,
+          "end": 9028,
+          "chapterKeySha256": "21a6e9118e8f27c54c8ec298ee5b349eb533f6cff785a6b174b40c96823c42a1"
+        },
+        {
+          "chapterIndex": 19,
+          "revision": "20330-191befab-3ebfa5f7",
+          "start": 9585,
+          "end": 9585,
+          "chapterKeySha256": "21a6e9118e8f27c54c8ec298ee5b349eb533f6cff785a6b174b40c96823c42a1"
+        },
+        {
+          "chapterIndex": 19,
+          "revision": "20330-191befab-3ebfa5f7",
+          "start": 10161,
+          "end": 10161,
+          "chapterKeySha256": "21a6e9118e8f27c54c8ec298ee5b349eb533f6cff785a6b174b40c96823c42a1"
+        },
+        {
+          "chapterIndex": 19,
+          "revision": "20330-191befab-3ebfa5f7",
+          "start": 10697,
+          "end": 10697,
+          "chapterKeySha256": "21a6e9118e8f27c54c8ec298ee5b349eb533f6cff785a6b174b40c96823c42a1"
+        },
+        {
+          "chapterIndex": 19,
+          "revision": "20330-191befab-3ebfa5f7",
+          "start": 11230,
+          "end": 11230,
+          "chapterKeySha256": "21a6e9118e8f27c54c8ec298ee5b349eb533f6cff785a6b174b40c96823c42a1"
+        },
+        {
+          "chapterIndex": 19,
+          "revision": "20330-191befab-3ebfa5f7",
+          "start": 11799,
+          "end": 11799,
+          "chapterKeySha256": "21a6e9118e8f27c54c8ec298ee5b349eb533f6cff785a6b174b40c96823c42a1"
+        },
+        {
+          "chapterIndex": 19,
+          "revision": "20330-191befab-3ebfa5f7",
+          "start": 12330,
+          "end": 12330,
+          "chapterKeySha256": "21a6e9118e8f27c54c8ec298ee5b349eb533f6cff785a6b174b40c96823c42a1"
+        },
+        {
+          "chapterIndex": 19,
+          "revision": "20330-191befab-3ebfa5f7",
+          "start": 12889,
+          "end": 12889,
+          "chapterKeySha256": "21a6e9118e8f27c54c8ec298ee5b349eb533f6cff785a6b174b40c96823c42a1"
+        },
+        {
+          "chapterIndex": 19,
+          "revision": "20330-191befab-3ebfa5f7",
+          "start": 13413,
+          "end": 13413,
+          "chapterKeySha256": "21a6e9118e8f27c54c8ec298ee5b349eb533f6cff785a6b174b40c96823c42a1"
+        },
+        {
+          "chapterIndex": 19,
+          "revision": "20330-191befab-3ebfa5f7",
+          "start": 13987,
+          "end": 13987,
+          "chapterKeySha256": "21a6e9118e8f27c54c8ec298ee5b349eb533f6cff785a6b174b40c96823c42a1"
+        },
+        {
+          "chapterIndex": 19,
+          "revision": "20330-191befab-3ebfa5f7",
+          "start": 14516,
+          "end": 14516,
+          "chapterKeySha256": "21a6e9118e8f27c54c8ec298ee5b349eb533f6cff785a6b174b40c96823c42a1"
+        },
+        {
+          "chapterIndex": 19,
+          "revision": "20330-191befab-3ebfa5f7",
+          "start": 15070,
+          "end": 15070,
+          "chapterKeySha256": "21a6e9118e8f27c54c8ec298ee5b349eb533f6cff785a6b174b40c96823c42a1"
+        },
+        {
+          "chapterIndex": 19,
+          "revision": "20330-191befab-3ebfa5f7",
+          "start": 15611,
+          "end": 15611,
+          "chapterKeySha256": "21a6e9118e8f27c54c8ec298ee5b349eb533f6cff785a6b174b40c96823c42a1"
+        }
+      ],
+      "strictlyForwardWithinSameSource": true,
+      "windowBands": [
+        [
+          0,
+          20330
+        ],
+        [
+          0,
+          20330
+        ],
+        [
+          0,
+          20330
+        ],
+        [
+          0,
+          20330
+        ],
+        [
+          0,
+          20330
+        ],
+        [
+          0,
+          20330
+        ],
+        [
+          0,
+          20330
+        ],
+        [
+          0,
+          20330
+        ],
+        [
+          0,
+          20330
+        ],
+        [
+          0,
+          20330
+        ],
+        [
+          0,
+          20330
+        ],
+        [
+          0,
+          20330
+        ],
+        [
+          0,
+          20330
+        ],
+        [
+          0,
+          20330
+        ],
+        [
+          0,
+          20330
+        ],
+        [
+          0,
+          20330
+        ],
+        [
+          0,
+          20330
+        ],
+        [
+          0,
+          20330
+        ],
+        [
+          0,
+          20330
+        ],
+        [
+          0,
+          20330
+        ],
+        [
+          0,
+          20330
+        ],
+        [
+          0,
+          20330
+        ],
+        [
+          0,
+          20330
+        ],
+        [
+          0,
+          20330
+        ],
+        [
+          0,
+          20330
+        ],
+        [
+          0,
+          20330
+        ],
+        [
+          0,
+          20330
+        ],
+        [
+          0,
+          20330
+        ],
+        [
+          0,
+          20330
+        ],
+        [
+          0,
+          20330
+        ],
+        [
+          0,
+          20330
+        ]
+      ],
+      "overBudgetFrames": [],
+      "rssFirstBytes": 201932800,
+      "rssLastBytes": 212811776,
+      "rssPeakSecondsFromReadingStart": 59.712017,
+      "processMaxRssBytes": 235585536,
+      "hardwareBefore": {
+        "systemUptimeSeconds": 352297.1170233334,
+        "appSha256": {
+          "Frameworks/App.framework/App": "0c27458d655e85d2bb8c1d3e907717ebe5a2af8a198cc002321a1f0c6d87b749",
+          "Runner": "5f2f9a8aeae5cc1a18ae4fe56c19bfbcfe88e30563828c55e0a814dba262f55e",
+          "_CodeSignature/CodeResources": "02d673b6ecaf85186161364ba19ba689c0ce00d02ebaeb430f569f48c5a23ef2"
+        },
+        "thermalState": 0,
+        "lowPowerMode": false
+      },
+      "hardwareAfter": {
+        "thermalState": 0,
+        "lowPowerMode": false,
+        "systemUptimeSeconds": 352421.8971120417,
+        "appSha256": {
+          "Frameworks/App.framework/App": "0c27458d655e85d2bb8c1d3e907717ebe5a2af8a198cc002321a1f0c6d87b749",
+          "Runner": "5f2f9a8aeae5cc1a18ae4fe56c19bfbcfe88e30563828c55e0a814dba262f55e",
+          "_CodeSignature/CodeResources": "02d673b6ecaf85186161364ba19ba689c0ce00d02ebaeb430f569f48c5a23ef2"
+        }
+      },
+      "renderSettingsByFrame": {
+        "363": {
+          "mode": "scroll",
+          "doublePage": false,
+          "direction": "leftToRight",
+          "fontSize": 18.0,
+          "fontId": "",
+          "fallbackFontId": "",
+          "lineHeight": 1.7,
+          "horizontalPadding": 24.0,
+          "topPadding": 16.0,
+          "bottomPadding": 8.0,
+          "paragraphSpacing": 0.0,
+          "firstLineIndent": 0,
+          "letterSpacing": 0.0,
+          "alignment": "inherit",
+          "appearance": "light",
+          "renderer": "mesh",
+          "viewportWidth": 390.0,
+          "viewportHeight": 763.0,
+          "devicePixelRatio": 3.0,
+          "refreshRateHz": 60.0,
+          "textScaleAtOne": 1.0,
+          "sourceChapterLength": 20330,
+          "windowStart": 0,
+          "windowEnd": 20330
+        },
+        "364": {
+          "mode": "scroll",
+          "doublePage": false,
+          "direction": "leftToRight",
+          "fontSize": 18.0,
+          "fontId": "",
+          "fallbackFontId": "",
+          "lineHeight": 1.7,
+          "horizontalPadding": 24.0,
+          "topPadding": 16.0,
+          "bottomPadding": 8.0,
+          "paragraphSpacing": 0.0,
+          "firstLineIndent": 0,
+          "letterSpacing": 0.0,
+          "alignment": "inherit",
+          "appearance": "light",
+          "renderer": "mesh",
+          "viewportWidth": 390.0,
+          "viewportHeight": 763.0,
+          "devicePixelRatio": 3.0,
+          "refreshRateHz": 60.0,
+          "textScaleAtOne": 1.0,
+          "sourceChapterLength": 20330,
+          "windowStart": 0,
+          "windowEnd": 20330
+        }
+      },
+      "sourceUnchanged": true,
+      "measurementAccepted": true,
+      "hardwareQualified": true
+    },
+    {
+      "readingProbeVariant": "standard",
+      "targetProvenance": null,
+      "sample": "windows",
+      "mode": "paged",
+      "report": "/tmp/fbooks-reading-grow-copy-windows-paged-ios-20261126-01/report.json",
+      "reportSha256": "620e90140e1af9e582d9d6de24327904295d3938f8398fd6c2112fa12fcdc5be",
+      "provenance": "/tmp/fbooks-reading-grow-copy-windows-paged-ios-20261126-01-provenance.json",
+      "environment": "/tmp/fbooks-reading-grow-copy-windows-paged-ios-20261126-01/environment.json",
+      "performanceTargetPassed": true,
+      "metrics": {
+        "frameCount": 1678,
+        "refreshRateGroups": [
+          {
+            "refreshRateHz": 60.0,
+            "frameBudgetUs": 16666.666666666668,
+            "frameCount": 1678,
+            "buildP95Us": 4999,
+            "rasterP95Us": 1250,
+            "buildMaxUs": 89605,
+            "rasterMaxUs": 2368,
+            "buildOverBudgetCount": 1,
+            "rasterOverBudgetCount": 0,
+            "buildOverBudgetFraction": 0.0005959475566150178,
+            "rasterOverBudgetFraction": 0.0,
+            "buildP95Passed": true,
+            "rasterP95Passed": true
+          }
+        ],
+        "allRefreshRateGroupsPassed": true
+      },
+      "rssPeakBytes": 228786176,
+      "windowTraversal": {
+        "initialStart": 0,
+        "initialEnd": 95894,
+        "lastStart": 31958,
+        "lastEnd": 127862,
+        "maxBandCharacters": 95904
+      },
+      "sampleSha256": "ebad50880d61d5b5ffef694044ecc9256c0bcf439844ba9c5ba6cf33a42564f9",
+      "appFilesSha256": {
+        "Runner": "0b9c143d25932dfc0ac031a553121fe2cbbe24309915260431d8a8481cec90db",
+        "Frameworks/App.framework/App": "f383201cda8f838e12b308fd4b10163500ee1c64d8d14e345d678baf5e4d72e5",
+        "_CodeSignature/CodeResources": "550ca2f2bfbf618fc6a11555f7ba24ecc619c8ec9932762e6cd189e83f490e76"
+      },
+      "pid": 5211,
+      "readingProtocolVersion": 3,
+      "timingBudgets": {
+        "nativeGestureMs": 350,
+        "settleMs": 450,
+        "positionProofMs": 4000,
+        "initialStateMs": 4000,
+        "sceneDeadlineMs": 148000,
+        "timingDrainMs": 2000
+      },
+      "completedGestures": 30,
+      "canonicalPositions": [
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "1599690-46aa3ca3-a5ff2325",
+          "start": 63726,
+          "end": 63726
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "1599690-46aa3ca3-a5ff2325",
+          "start": 63926,
+          "end": 63926
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "1599690-46aa3ca3-a5ff2325",
+          "start": 63957,
+          "end": 63957
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "1599690-46aa3ca3-a5ff2325",
+          "start": 64642,
+          "end": 64642
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "1599690-46aa3ca3-a5ff2325",
+          "start": 65349,
+          "end": 65349
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "1599690-46aa3ca3-a5ff2325",
+          "start": 66028,
+          "end": 66028
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "1599690-46aa3ca3-a5ff2325",
+          "start": 66744,
+          "end": 66744
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "1599690-46aa3ca3-a5ff2325",
+          "start": 67422,
+          "end": 67422
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "1599690-46aa3ca3-a5ff2325",
+          "start": 68138,
+          "end": 68138
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "1599690-46aa3ca3-a5ff2325",
+          "start": 68814,
+          "end": 68814
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "1599690-46aa3ca3-a5ff2325",
+          "start": 69530,
+          "end": 69530
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "1599690-46aa3ca3-a5ff2325",
+          "start": 70200,
+          "end": 70200
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "1599690-46aa3ca3-a5ff2325",
+          "start": 70916,
+          "end": 70916
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "1599690-46aa3ca3-a5ff2325",
+          "start": 71594,
+          "end": 71594
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "1599690-46aa3ca3-a5ff2325",
+          "start": 72310,
+          "end": 72310
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "1599690-46aa3ca3-a5ff2325",
+          "start": 72986,
+          "end": 72986
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "1599690-46aa3ca3-a5ff2325",
+          "start": 73702,
+          "end": 73702
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "1599690-46aa3ca3-a5ff2325",
+          "start": 74372,
+          "end": 74372
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "1599690-46aa3ca3-a5ff2325",
+          "start": 75088,
+          "end": 75088
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "1599690-46aa3ca3-a5ff2325",
+          "start": 75766,
+          "end": 75766
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "1599690-46aa3ca3-a5ff2325",
+          "start": 76482,
+          "end": 76482
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "1599690-46aa3ca3-a5ff2325",
+          "start": 77158,
+          "end": 77158
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "1599690-46aa3ca3-a5ff2325",
+          "start": 77874,
+          "end": 77874
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "1599690-46aa3ca3-a5ff2325",
+          "start": 78544,
+          "end": 78544
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "1599690-46aa3ca3-a5ff2325",
+          "start": 79260,
+          "end": 79260
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "1599690-46aa3ca3-a5ff2325",
+          "start": 79941,
+          "end": 79941
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "1599690-46aa3ca3-a5ff2325",
+          "start": 80654,
+          "end": 80654
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "1599690-46aa3ca3-a5ff2325",
+          "start": 81333,
+          "end": 81333
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "1599690-46aa3ca3-a5ff2325",
+          "start": 82046,
+          "end": 82046
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "1599690-46aa3ca3-a5ff2325",
+          "start": 82728,
+          "end": 82728
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "1599690-46aa3ca3-a5ff2325",
+          "start": 83432,
+          "end": 83432
+        }
+      ],
+      "strictlyForwardWithinSameSource": true,
+      "windowBands": [
+        [
+          0,
+          95894
+        ],
+        [
+          31958,
+          127862
+        ],
+        [
+          31958,
+          127862
+        ],
+        [
+          31958,
+          127862
+        ],
+        [
+          31958,
+          127862
+        ],
+        [
+          31958,
+          127862
+        ],
+        [
+          31958,
+          127862
+        ],
+        [
+          31958,
+          127862
+        ],
+        [
+          31958,
+          127862
+        ],
+        [
+          31958,
+          127862
+        ],
+        [
+          31958,
+          127862
+        ],
+        [
+          31958,
+          127862
+        ],
+        [
+          31958,
+          127862
+        ],
+        [
+          31958,
+          127862
+        ],
+        [
+          31958,
+          127862
+        ],
+        [
+          31958,
+          127862
+        ],
+        [
+          31958,
+          127862
+        ],
+        [
+          31958,
+          127862
+        ],
+        [
+          31958,
+          127862
+        ],
+        [
+          31958,
+          127862
+        ],
+        [
+          31958,
+          127862
+        ],
+        [
+          31958,
+          127862
+        ],
+        [
+          31958,
+          127862
+        ],
+        [
+          31958,
+          127862
+        ],
+        [
+          31958,
+          127862
+        ],
+        [
+          31958,
+          127862
+        ],
+        [
+          31958,
+          127862
+        ],
+        [
+          31958,
+          127862
+        ],
+        [
+          31958,
+          127862
+        ],
+        [
+          31958,
+          127862
+        ],
+        [
+          31958,
+          127862
+        ]
+      ],
+      "overBudgetFrames": [
+        {
+          "frameNumber": 155,
+          "buildUs": 89605,
+          "rasterUs": 2368,
+          "frameBudgetUs": 16666.666666666668
+        }
+      ],
+      "rssFirstBytes": 210632704,
+      "rssLastBytes": 219873280,
+      "rssPeakSecondsFromReadingStart": 3.388269,
+      "processMaxRssBytes": 233111552,
+      "hardwareBefore": {
+        "thermalState": 0,
+        "lowPowerMode": false,
+        "systemUptimeSeconds": 352471.8484742917,
+        "appSha256": {
+          "Runner": "0b9c143d25932dfc0ac031a553121fe2cbbe24309915260431d8a8481cec90db",
+          "_CodeSignature/CodeResources": "550ca2f2bfbf618fc6a11555f7ba24ecc619c8ec9932762e6cd189e83f490e76",
+          "Frameworks/App.framework/App": "f383201cda8f838e12b308fd4b10163500ee1c64d8d14e345d678baf5e4d72e5"
+        }
+      },
+      "hardwareAfter": {
+        "systemUptimeSeconds": 352521.2713465417,
+        "thermalState": 0,
+        "lowPowerMode": false,
+        "appSha256": {
+          "Runner": "0b9c143d25932dfc0ac031a553121fe2cbbe24309915260431d8a8481cec90db",
+          "_CodeSignature/CodeResources": "550ca2f2bfbf618fc6a11555f7ba24ecc619c8ec9932762e6cd189e83f490e76",
+          "Frameworks/App.framework/App": "f383201cda8f838e12b308fd4b10163500ee1c64d8d14e345d678baf5e4d72e5"
+        }
+      },
+      "renderSettingsByFrame": {
+        "86": {
+          "mode": "paged",
+          "doublePage": false,
+          "direction": "leftToRight",
+          "fontSize": 18.0,
+          "fontId": "",
+          "fallbackFontId": "",
+          "lineHeight": 1.7,
+          "horizontalPadding": 24.0,
+          "topPadding": 16.0,
+          "bottomPadding": 8.0,
+          "paragraphSpacing": 0.0,
+          "firstLineIndent": 0,
+          "letterSpacing": 0.0,
+          "alignment": "inherit",
+          "appearance": "light",
+          "renderer": "mesh",
+          "viewportWidth": 390.0,
+          "viewportHeight": 763.0,
+          "devicePixelRatio": 3.0,
+          "refreshRateHz": 60.0,
+          "textScaleAtOne": 1.0,
+          "sourceChapterLength": 1599690,
+          "windowStart": 0,
+          "windowEnd": 95894
+        }
+      },
+      "sourceUnchanged": true,
+      "measurementAccepted": true,
+      "hardwareQualified": true
+    },
+    {
+      "readingProbeVariant": "standard",
+      "targetProvenance": null,
+      "sample": "windows",
+      "mode": "scroll",
+      "report": "/tmp/fbooks-reading-grow-copy-windows-scroll-ios-20261126-01/report.json",
+      "reportSha256": "29c9973f9af2421a25b3068e27d464780a69f55b91ac19821a073a4e46274d3c",
+      "provenance": "/tmp/fbooks-reading-grow-copy-windows-scroll-ios-20261126-01-provenance.json",
+      "environment": "/tmp/fbooks-reading-grow-copy-windows-scroll-ios-20261126-01/environment.json",
+      "performanceTargetPassed": true,
+      "metrics": {
+        "frameCount": 5367,
+        "refreshRateGroups": [
+          {
+            "refreshRateHz": 60.0,
+            "frameBudgetUs": 16666.666666666668,
+            "frameCount": 5367,
+            "buildP95Us": 238,
+            "rasterP95Us": 562,
+            "buildMaxUs": 80585,
+            "rasterMaxUs": 1938,
+            "buildOverBudgetCount": 1,
+            "rasterOverBudgetCount": 0,
+            "buildOverBudgetFraction": 0.0001863238308179616,
+            "rasterOverBudgetFraction": 0.0,
+            "buildP95Passed": true,
+            "rasterP95Passed": true
+          }
+        ],
+        "allRefreshRateGroupsPassed": true
+      },
+      "rssPeakBytes": 215187456,
+      "windowTraversal": {
+        "initialStart": 0,
+        "initialEnd": 95894,
+        "lastStart": 31958,
+        "lastEnd": 127862,
+        "maxBandCharacters": 95904
+      },
+      "sampleSha256": "ebad50880d61d5b5ffef694044ecc9256c0bcf439844ba9c5ba6cf33a42564f9",
+      "appFilesSha256": {
+        "Runner": "34d8c99bdfb6c8e50f0dde72d9cc82ca1cd97625b80c1fee06b72425c0ac1ee8",
+        "Frameworks/App.framework/App": "bfaaf5ec895d877041d37d281a1c00a843a2994b8dce19b871fb5abd21a9c151",
+        "_CodeSignature/CodeResources": "c3ee729cc6976f589e907a95e8016a2a1e629431f8aef28f1a72e84846dccc36"
+      },
+      "pid": 5215,
+      "readingProtocolVersion": 3,
+      "timingBudgets": {
+        "nativeGestureMs": 350,
+        "settleMs": 450,
+        "positionProofMs": 4000,
+        "initialStateMs": 4000,
+        "sceneDeadlineMs": 148000,
+        "timingDrainMs": 2000
+      },
+      "completedGestures": 30,
+      "canonicalPositions": [
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "1599690-46aa3ca3-a5ff2325",
+          "start": 63726,
+          "end": 63726
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "1599690-46aa3ca3-a5ff2325",
+          "start": 64784,
+          "end": 64784
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "1599690-46aa3ca3-a5ff2325",
+          "start": 65852,
+          "end": 65852
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "1599690-46aa3ca3-a5ff2325",
+          "start": 66920,
+          "end": 66920
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "1599690-46aa3ca3-a5ff2325",
+          "start": 67980,
+          "end": 67980
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "1599690-46aa3ca3-a5ff2325",
+          "start": 69044,
+          "end": 69044
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "1599690-46aa3ca3-a5ff2325",
+          "start": 70112,
+          "end": 70112
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "1599690-46aa3ca3-a5ff2325",
+          "start": 71180,
+          "end": 71180
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "1599690-46aa3ca3-a5ff2325",
+          "start": 72248,
+          "end": 72248
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "1599690-46aa3ca3-a5ff2325",
+          "start": 73308,
+          "end": 73308
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "1599690-46aa3ca3-a5ff2325",
+          "start": 74406,
+          "end": 74406
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "1599690-46aa3ca3-a5ff2325",
+          "start": 75474,
+          "end": 75474
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "1599690-46aa3ca3-a5ff2325",
+          "start": 76570,
+          "end": 76570
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "1599690-46aa3ca3-a5ff2325",
+          "start": 77638,
+          "end": 77638
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "1599690-46aa3ca3-a5ff2325",
+          "start": 78700,
+          "end": 78700
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "1599690-46aa3ca3-a5ff2325",
+          "start": 79734,
+          "end": 79734
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "1599690-46aa3ca3-a5ff2325",
+          "start": 80830,
+          "end": 80830
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "1599690-46aa3ca3-a5ff2325",
+          "start": 81898,
+          "end": 81898
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "1599690-46aa3ca3-a5ff2325",
+          "start": 82966,
+          "end": 82966
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "1599690-46aa3ca3-a5ff2325",
+          "start": 84028,
+          "end": 84028
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "1599690-46aa3ca3-a5ff2325",
+          "start": 85062,
+          "end": 85062
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "1599690-46aa3ca3-a5ff2325",
+          "start": 86158,
+          "end": 86158
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "1599690-46aa3ca3-a5ff2325",
+          "start": 87164,
+          "end": 87164
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "1599690-46aa3ca3-a5ff2325",
+          "start": 88232,
+          "end": 88232
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "1599690-46aa3ca3-a5ff2325",
+          "start": 89265,
+          "end": 89265
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "1599690-46aa3ca3-a5ff2325",
+          "start": 90330,
+          "end": 90330
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "1599690-46aa3ca3-a5ff2325",
+          "start": 91398,
+          "end": 91398
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "1599690-46aa3ca3-a5ff2325",
+          "start": 92492,
+          "end": 92492
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "1599690-46aa3ca3-a5ff2325",
+          "start": 93560,
+          "end": 93560
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "1599690-46aa3ca3-a5ff2325",
+          "start": 94620,
+          "end": 94620
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "1599690-46aa3ca3-a5ff2325",
+          "start": 95718,
+          "end": 95718
+        }
+      ],
+      "strictlyForwardWithinSameSource": true,
+      "windowBands": [
+        [
+          0,
+          95894
+        ],
+        [
+          31958,
+          127862
+        ],
+        [
+          31958,
+          127862
+        ],
+        [
+          31958,
+          127862
+        ],
+        [
+          31958,
+          127862
+        ],
+        [
+          31958,
+          127862
+        ],
+        [
+          31958,
+          127862
+        ],
+        [
+          31958,
+          127862
+        ],
+        [
+          31958,
+          127862
+        ],
+        [
+          31958,
+          127862
+        ],
+        [
+          31958,
+          127862
+        ],
+        [
+          31958,
+          127862
+        ],
+        [
+          31958,
+          127862
+        ],
+        [
+          31958,
+          127862
+        ],
+        [
+          31958,
+          127862
+        ],
+        [
+          31958,
+          127862
+        ],
+        [
+          31958,
+          127862
+        ],
+        [
+          31958,
+          127862
+        ],
+        [
+          31958,
+          127862
+        ],
+        [
+          31958,
+          127862
+        ],
+        [
+          31958,
+          127862
+        ],
+        [
+          31958,
+          127862
+        ],
+        [
+          31958,
+          127862
+        ],
+        [
+          31958,
+          127862
+        ],
+        [
+          31958,
+          127862
+        ],
+        [
+          31958,
+          127862
+        ],
+        [
+          31958,
+          127862
+        ],
+        [
+          31958,
+          127862
+        ],
+        [
+          31958,
+          127862
+        ],
+        [
+          31958,
+          127862
+        ],
+        [
+          31958,
+          127862
+        ]
+      ],
+      "overBudgetFrames": [
+        {
+          "frameNumber": 271,
+          "buildUs": 80585,
+          "rasterUs": 1938,
+          "frameBudgetUs": 16666.666666666668
+        }
+      ],
+      "rssFirstBytes": 198033408,
+      "rssLastBytes": 213663744,
+      "rssPeakSecondsFromReadingStart": 105.427931,
+      "processMaxRssBytes": 228425728,
+      "hardwareBefore": {
+        "appSha256": {
+          "_CodeSignature/CodeResources": "c3ee729cc6976f589e907a95e8016a2a1e629431f8aef28f1a72e84846dccc36",
+          "Runner": "34d8c99bdfb6c8e50f0dde72d9cc82ca1cd97625b80c1fee06b72425c0ac1ee8",
+          "Frameworks/App.framework/App": "bfaaf5ec895d877041d37d281a1c00a843a2994b8dce19b871fb5abd21a9c151"
+        },
+        "systemUptimeSeconds": 352566.9873215417,
+        "thermalState": 0,
+        "lowPowerMode": false
+      },
+      "hardwareAfter": {
+        "thermalState": 0,
+        "appSha256": {
+          "_CodeSignature/CodeResources": "c3ee729cc6976f589e907a95e8016a2a1e629431f8aef28f1a72e84846dccc36",
+          "Runner": "34d8c99bdfb6c8e50f0dde72d9cc82ca1cd97625b80c1fee06b72425c0ac1ee8",
+          "Frameworks/App.framework/App": "bfaaf5ec895d877041d37d281a1c00a843a2994b8dce19b871fb5abd21a9c151"
+        },
+        "lowPowerMode": false,
+        "systemUptimeSeconds": 352681.13792325003
+      },
+      "renderSettingsByFrame": {
+        "85": {
+          "mode": "scroll",
+          "doublePage": false,
+          "direction": "leftToRight",
+          "fontSize": 18.0,
+          "fontId": "",
+          "fallbackFontId": "",
+          "lineHeight": 1.7,
+          "horizontalPadding": 24.0,
+          "topPadding": 16.0,
+          "bottomPadding": 8.0,
+          "paragraphSpacing": 0.0,
+          "firstLineIndent": 0,
+          "letterSpacing": 0.0,
+          "alignment": "inherit",
+          "appearance": "light",
+          "renderer": "mesh",
+          "viewportWidth": 390.0,
+          "viewportHeight": 763.0,
+          "devicePixelRatio": 3.0,
+          "refreshRateHz": 60.0,
+          "textScaleAtOne": 1.0,
+          "sourceChapterLength": 1599690,
+          "windowStart": 0,
+          "windowEnd": 95894
+        },
+        "86": {
+          "mode": "scroll",
+          "doublePage": false,
+          "direction": "leftToRight",
+          "fontSize": 18.0,
+          "fontId": "",
+          "fallbackFontId": "",
+          "lineHeight": 1.7,
+          "horizontalPadding": 24.0,
+          "topPadding": 16.0,
+          "bottomPadding": 8.0,
+          "paragraphSpacing": 0.0,
+          "firstLineIndent": 0,
+          "letterSpacing": 0.0,
+          "alignment": "inherit",
+          "appearance": "light",
+          "renderer": "mesh",
+          "viewportWidth": 390.0,
+          "viewportHeight": 763.0,
+          "devicePixelRatio": 3.0,
+          "refreshRateHz": 60.0,
+          "textScaleAtOne": 1.0,
+          "sourceChapterLength": 1599690,
+          "windowStart": 0,
+          "windowEnd": 95894
+        }
+      },
+      "sourceUnchanged": true,
+      "measurementAccepted": true,
+      "hardwareQualified": true
+    },
+    {
+      "readingProbeVariant": "standard",
+      "targetProvenance": null,
+      "sample": "moby",
+      "mode": "paged",
+      "report": "/tmp/fbooks-reading-grow-copy-moby-paged-ios-20261126-01/report.json",
+      "reportSha256": "219478dedc0537d5b967943ca503ad6b0fe05cb7314a38a2a76b27da4bb2aa74",
+      "provenance": "/tmp/fbooks-reading-grow-copy-moby-paged-ios-20261126-01-provenance.json",
+      "environment": "/tmp/fbooks-reading-grow-copy-moby-paged-ios-20261126-01/environment.json",
+      "performanceTargetPassed": true,
+      "metrics": {
+        "frameCount": 1672,
+        "refreshRateGroups": [
+          {
+            "refreshRateHz": 60.0,
+            "frameBudgetUs": 16666.666666666668,
+            "frameCount": 1672,
+            "buildP95Us": 4998,
+            "rasterP95Us": 1286,
+            "buildMaxUs": 7730,
+            "rasterMaxUs": 2074,
+            "buildOverBudgetCount": 0,
+            "rasterOverBudgetCount": 0,
+            "buildOverBudgetFraction": 0.0,
+            "rasterOverBudgetFraction": 0.0,
+            "buildP95Passed": true,
+            "rasterP95Passed": true
+          }
+        ],
+        "allRefreshRateGroupsPassed": true
+      },
+      "rssPeakBytes": 201441280,
+      "windowTraversal": null,
+      "sampleSha256": "81bc079841a38e91a02a7776d04786a2fc311cfd300064e9fc533ce7c54cf7b4",
+      "appFilesSha256": {
+        "Runner": "53a79b66956a6e4bd6e8062c83358a0f3fc85f268e790bf7e0fdb46cccc8ac1a",
+        "Frameworks/App.framework/App": "51b1322ccee656491b0e4de9c683ba7f7a9fc947eafff1b6124103736c189de3",
+        "_CodeSignature/CodeResources": "46337502e0d6964f385f6c22acfb46ded9c8ba3891e7b5b3226c2eba2e9c8458"
+      },
+      "pid": 5218,
+      "readingProtocolVersion": 3,
+      "timingBudgets": {
+        "nativeGestureMs": 350,
+        "settleMs": 450,
+        "positionProofMs": 4000,
+        "initialStateMs": 4000,
+        "sceneDeadlineMs": 148000,
+        "timingDrainMs": 2000
+      },
+      "completedGestures": 30,
+      "canonicalPositions": [
+        {
+          "chapterIndex": 59,
+          "chapterKey": "epub:chapter_054.xhtml#",
+          "revision": "36915-fff0784-6e2e3dd4",
+          "start": 20,
+          "end": 20
+        },
+        {
+          "chapterIndex": 59,
+          "chapterKey": "epub:chapter_054.xhtml#",
+          "revision": "36915-fff0784-6e2e3dd4",
+          "start": 604,
+          "end": 604
+        },
+        {
+          "chapterIndex": 59,
+          "chapterKey": "epub:chapter_054.xhtml#",
+          "revision": "36915-fff0784-6e2e3dd4",
+          "start": 1466,
+          "end": 1466
+        },
+        {
+          "chapterIndex": 59,
+          "chapterKey": "epub:chapter_054.xhtml#",
+          "revision": "36915-fff0784-6e2e3dd4",
+          "start": 2226,
+          "end": 2226
+        },
+        {
+          "chapterIndex": 59,
+          "chapterKey": "epub:chapter_054.xhtml#",
+          "revision": "36915-fff0784-6e2e3dd4",
+          "start": 3039,
+          "end": 3039
+        },
+        {
+          "chapterIndex": 59,
+          "chapterKey": "epub:chapter_054.xhtml#",
+          "revision": "36915-fff0784-6e2e3dd4",
+          "start": 3876,
+          "end": 3876
+        },
+        {
+          "chapterIndex": 59,
+          "chapterKey": "epub:chapter_054.xhtml#",
+          "revision": "36915-fff0784-6e2e3dd4",
+          "start": 4742,
+          "end": 4742
+        },
+        {
+          "chapterIndex": 59,
+          "chapterKey": "epub:chapter_054.xhtml#",
+          "revision": "36915-fff0784-6e2e3dd4",
+          "start": 5603,
+          "end": 5603
+        },
+        {
+          "chapterIndex": 59,
+          "chapterKey": "epub:chapter_054.xhtml#",
+          "revision": "36915-fff0784-6e2e3dd4",
+          "start": 6466,
+          "end": 6466
+        },
+        {
+          "chapterIndex": 59,
+          "chapterKey": "epub:chapter_054.xhtml#",
+          "revision": "36915-fff0784-6e2e3dd4",
+          "start": 7304,
+          "end": 7304
+        },
+        {
+          "chapterIndex": 59,
+          "chapterKey": "epub:chapter_054.xhtml#",
+          "revision": "36915-fff0784-6e2e3dd4",
+          "start": 8125,
+          "end": 8125
+        },
+        {
+          "chapterIndex": 59,
+          "chapterKey": "epub:chapter_054.xhtml#",
+          "revision": "36915-fff0784-6e2e3dd4",
+          "start": 8965,
+          "end": 8965
+        },
+        {
+          "chapterIndex": 59,
+          "chapterKey": "epub:chapter_054.xhtml#",
+          "revision": "36915-fff0784-6e2e3dd4",
+          "start": 9810,
+          "end": 9810
+        },
+        {
+          "chapterIndex": 59,
+          "chapterKey": "epub:chapter_054.xhtml#",
+          "revision": "36915-fff0784-6e2e3dd4",
+          "start": 10623,
+          "end": 10623
+        },
+        {
+          "chapterIndex": 59,
+          "chapterKey": "epub:chapter_054.xhtml#",
+          "revision": "36915-fff0784-6e2e3dd4",
+          "start": 11473,
+          "end": 11473
+        },
+        {
+          "chapterIndex": 59,
+          "chapterKey": "epub:chapter_054.xhtml#",
+          "revision": "36915-fff0784-6e2e3dd4",
+          "start": 12275,
+          "end": 12275
+        },
+        {
+          "chapterIndex": 59,
+          "chapterKey": "epub:chapter_054.xhtml#",
+          "revision": "36915-fff0784-6e2e3dd4",
+          "start": 13120,
+          "end": 13120
+        },
+        {
+          "chapterIndex": 59,
+          "chapterKey": "epub:chapter_054.xhtml#",
+          "revision": "36915-fff0784-6e2e3dd4",
+          "start": 13946,
+          "end": 13946
+        },
+        {
+          "chapterIndex": 59,
+          "chapterKey": "epub:chapter_054.xhtml#",
+          "revision": "36915-fff0784-6e2e3dd4",
+          "start": 14718,
+          "end": 14718
+        },
+        {
+          "chapterIndex": 59,
+          "chapterKey": "epub:chapter_054.xhtml#",
+          "revision": "36915-fff0784-6e2e3dd4",
+          "start": 15544,
+          "end": 15544
+        },
+        {
+          "chapterIndex": 59,
+          "chapterKey": "epub:chapter_054.xhtml#",
+          "revision": "36915-fff0784-6e2e3dd4",
+          "start": 16374,
+          "end": 16374
+        },
+        {
+          "chapterIndex": 59,
+          "chapterKey": "epub:chapter_054.xhtml#",
+          "revision": "36915-fff0784-6e2e3dd4",
+          "start": 17235,
+          "end": 17235
+        },
+        {
+          "chapterIndex": 59,
+          "chapterKey": "epub:chapter_054.xhtml#",
+          "revision": "36915-fff0784-6e2e3dd4",
+          "start": 18053,
+          "end": 18053
+        },
+        {
+          "chapterIndex": 59,
+          "chapterKey": "epub:chapter_054.xhtml#",
+          "revision": "36915-fff0784-6e2e3dd4",
+          "start": 18895,
+          "end": 18895
+        },
+        {
+          "chapterIndex": 59,
+          "chapterKey": "epub:chapter_054.xhtml#",
+          "revision": "36915-fff0784-6e2e3dd4",
+          "start": 19716,
+          "end": 19716
+        },
+        {
+          "chapterIndex": 59,
+          "chapterKey": "epub:chapter_054.xhtml#",
+          "revision": "36915-fff0784-6e2e3dd4",
+          "start": 20482,
+          "end": 20482
+        },
+        {
+          "chapterIndex": 59,
+          "chapterKey": "epub:chapter_054.xhtml#",
+          "revision": "36915-fff0784-6e2e3dd4",
+          "start": 21296,
+          "end": 21296
+        },
+        {
+          "chapterIndex": 59,
+          "chapterKey": "epub:chapter_054.xhtml#",
+          "revision": "36915-fff0784-6e2e3dd4",
+          "start": 22120,
+          "end": 22120
+        },
+        {
+          "chapterIndex": 59,
+          "chapterKey": "epub:chapter_054.xhtml#",
+          "revision": "36915-fff0784-6e2e3dd4",
+          "start": 22905,
+          "end": 22905
+        },
+        {
+          "chapterIndex": 59,
+          "chapterKey": "epub:chapter_054.xhtml#",
+          "revision": "36915-fff0784-6e2e3dd4",
+          "start": 23761,
+          "end": 23761
+        },
+        {
+          "chapterIndex": 59,
+          "chapterKey": "epub:chapter_054.xhtml#",
+          "revision": "36915-fff0784-6e2e3dd4",
+          "start": 24594,
+          "end": 24594
+        }
+      ],
+      "strictlyForwardWithinSameSource": true,
+      "windowBands": [
+        [
+          0,
+          36915
+        ],
+        [
+          0,
+          36915
+        ],
+        [
+          0,
+          36915
+        ],
+        [
+          0,
+          36915
+        ],
+        [
+          0,
+          36915
+        ],
+        [
+          0,
+          36915
+        ],
+        [
+          0,
+          36915
+        ],
+        [
+          0,
+          36915
+        ],
+        [
+          0,
+          36915
+        ],
+        [
+          0,
+          36915
+        ],
+        [
+          0,
+          36915
+        ],
+        [
+          0,
+          36915
+        ],
+        [
+          0,
+          36915
+        ],
+        [
+          0,
+          36915
+        ],
+        [
+          0,
+          36915
+        ],
+        [
+          0,
+          36915
+        ],
+        [
+          0,
+          36915
+        ],
+        [
+          0,
+          36915
+        ],
+        [
+          0,
+          36915
+        ],
+        [
+          0,
+          36915
+        ],
+        [
+          0,
+          36915
+        ],
+        [
+          0,
+          36915
+        ],
+        [
+          0,
+          36915
+        ],
+        [
+          0,
+          36915
+        ],
+        [
+          0,
+          36915
+        ],
+        [
+          0,
+          36915
+        ],
+        [
+          0,
+          36915
+        ],
+        [
+          0,
+          36915
+        ],
+        [
+          0,
+          36915
+        ],
+        [
+          0,
+          36915
+        ],
+        [
+          0,
+          36915
+        ]
+      ],
+      "overBudgetFrames": [],
+      "rssFirstBytes": 181911552,
+      "rssLastBytes": 199294976,
+      "rssPeakSecondsFromReadingStart": 38.655773,
+      "processMaxRssBytes": 203276288,
+      "hardwareBefore": {
+        "thermalState": 0,
+        "systemUptimeSeconds": 352731.6918993334,
+        "appSha256": {
+          "Runner": "53a79b66956a6e4bd6e8062c83358a0f3fc85f268e790bf7e0fdb46cccc8ac1a",
+          "Frameworks/App.framework/App": "51b1322ccee656491b0e4de9c683ba7f7a9fc947eafff1b6124103736c189de3",
+          "_CodeSignature/CodeResources": "46337502e0d6964f385f6c22acfb46ded9c8ba3891e7b5b3226c2eba2e9c8458"
+        },
+        "lowPowerMode": false
+      },
+      "hardwareAfter": {
+        "systemUptimeSeconds": 352780.6090804167,
+        "appSha256": {
+          "Runner": "53a79b66956a6e4bd6e8062c83358a0f3fc85f268e790bf7e0fdb46cccc8ac1a",
+          "Frameworks/App.framework/App": "51b1322ccee656491b0e4de9c683ba7f7a9fc947eafff1b6124103736c189de3",
+          "_CodeSignature/CodeResources": "46337502e0d6964f385f6c22acfb46ded9c8ba3891e7b5b3226c2eba2e9c8458"
+        },
+        "thermalState": 0,
+        "lowPowerMode": false
+      },
+      "renderSettingsByFrame": {
+        "302": {
+          "mode": "paged",
+          "doublePage": false,
+          "direction": "leftToRight",
+          "fontSize": 18.0,
+          "fontId": "",
+          "fallbackFontId": "",
+          "lineHeight": 1.7,
+          "horizontalPadding": 24.0,
+          "topPadding": 16.0,
+          "bottomPadding": 8.0,
+          "paragraphSpacing": 0.0,
+          "firstLineIndent": 0,
+          "letterSpacing": 0.0,
+          "alignment": "inherit",
+          "appearance": "light",
+          "renderer": "mesh",
+          "viewportWidth": 390.0,
+          "viewportHeight": 763.0,
+          "devicePixelRatio": 3.0,
+          "refreshRateHz": 60.0,
+          "textScaleAtOne": 1.0,
+          "sourceChapterLength": 36915,
+          "windowStart": 0,
+          "windowEnd": 36915
+        },
+        "303": {
+          "mode": "paged",
+          "doublePage": false,
+          "direction": "leftToRight",
+          "fontSize": 18.0,
+          "fontId": "",
+          "fallbackFontId": "",
+          "lineHeight": 1.7,
+          "horizontalPadding": 24.0,
+          "topPadding": 16.0,
+          "bottomPadding": 8.0,
+          "paragraphSpacing": 0.0,
+          "firstLineIndent": 0,
+          "letterSpacing": 0.0,
+          "alignment": "inherit",
+          "appearance": "light",
+          "renderer": "mesh",
+          "viewportWidth": 390.0,
+          "viewportHeight": 763.0,
+          "devicePixelRatio": 3.0,
+          "refreshRateHz": 60.0,
+          "textScaleAtOne": 1.0,
+          "sourceChapterLength": 36915,
+          "windowStart": 0,
+          "windowEnd": 36915
+        }
+      },
+      "sourceUnchanged": true,
+      "measurementAccepted": true,
+      "hardwareQualified": true
+    },
+    {
+      "readingProbeVariant": "moby-scroll-shortstroke-50pct",
+      "targetProvenance": "/tmp/fbooks-reading-moby-scroll-shortstroke-target-provenance-20261126-01.json",
+      "sample": "moby",
+      "mode": "scroll",
+      "report": "/tmp/fbooks-reading-grow-copy-moby-scroll-ios-20261126-01/report.json",
+      "reportSha256": "13e0603de517caa117f80cfdb6e008b7cdb6421f35888cd5122b5c505664de3c",
+      "provenance": "/tmp/fbooks-reading-grow-copy-moby-scroll-ios-20261126-01-provenance.json",
+      "environment": "/tmp/fbooks-reading-grow-copy-moby-scroll-ios-20261126-01/environment.json",
+      "performanceTargetPassed": true,
+      "metrics": {
+        "frameCount": 5047,
+        "refreshRateGroups": [
+          {
+            "refreshRateHz": 60.0,
+            "frameBudgetUs": 16666.666666666668,
+            "frameCount": 5047,
+            "buildP95Us": 288,
+            "rasterP95Us": 763,
+            "buildMaxUs": 1160,
+            "rasterMaxUs": 1900,
+            "buildOverBudgetCount": 0,
+            "rasterOverBudgetCount": 0,
+            "buildOverBudgetFraction": 0.0,
+            "rasterOverBudgetFraction": 0.0,
+            "buildP95Passed": true,
+            "rasterP95Passed": true
+          }
+        ],
+        "allRefreshRateGroupsPassed": true
+      },
+      "rssPeakBytes": 188563456,
+      "windowTraversal": null,
+      "sampleSha256": "81bc079841a38e91a02a7776d04786a2fc311cfd300064e9fc533ce7c54cf7b4",
+      "appFilesSha256": {
+        "Runner": "96dfa1775df33aff99fa8b54eec6f99d73e300c6af483227cc640d0a3ef02b76",
+        "Frameworks/App.framework/App": "e9aabc04467da7e51f36b227bb3bab1cecd72df16a8ae7342b3c41c10d30ea1a",
+        "_CodeSignature/CodeResources": "6f28e89f35ff34fa9f6723ddb9dd2d12e71cff00ea13b5ea55c42aa1fd8c60ea"
+      },
+      "pid": 5223,
+      "readingProtocolVersion": 3,
+      "timingBudgets": {
+        "nativeGestureMs": 350,
+        "settleMs": 450,
+        "positionProofMs": 4000,
+        "initialStateMs": 4000,
+        "sceneDeadlineMs": 148000,
+        "timingDrainMs": 2000
+      },
+      "completedGestures": 30,
+      "canonicalPositions": [
+        {
+          "chapterIndex": 59,
+          "chapterKey": "epub:chapter_054.xhtml#",
+          "revision": "36915-fff0784-6e2e3dd4",
+          "start": 20,
+          "end": 20
+        },
+        {
+          "chapterIndex": 59,
+          "chapterKey": "epub:chapter_054.xhtml#",
+          "revision": "36915-fff0784-6e2e3dd4",
+          "start": 865,
+          "end": 865
+        },
+        {
+          "chapterIndex": 59,
+          "chapterKey": "epub:chapter_054.xhtml#",
+          "revision": "36915-fff0784-6e2e3dd4",
+          "start": 1789,
+          "end": 1789
+        },
+        {
+          "chapterIndex": 59,
+          "chapterKey": "epub:chapter_054.xhtml#",
+          "revision": "36915-fff0784-6e2e3dd4",
+          "start": 2664,
+          "end": 2664
+        },
+        {
+          "chapterIndex": 59,
+          "chapterKey": "epub:chapter_054.xhtml#",
+          "revision": "36915-fff0784-6e2e3dd4",
+          "start": 3508,
+          "end": 3508
+        },
+        {
+          "chapterIndex": 59,
+          "chapterKey": "epub:chapter_054.xhtml#",
+          "revision": "36915-fff0784-6e2e3dd4",
+          "start": 4485,
+          "end": 4485
+        },
+        {
+          "chapterIndex": 59,
+          "chapterKey": "epub:chapter_054.xhtml#",
+          "revision": "36915-fff0784-6e2e3dd4",
+          "start": 5419,
+          "end": 5419
+        },
+        {
+          "chapterIndex": 59,
+          "chapterKey": "epub:chapter_054.xhtml#",
+          "revision": "36915-fff0784-6e2e3dd4",
+          "start": 6388,
+          "end": 6388
+        },
+        {
+          "chapterIndex": 59,
+          "chapterKey": "epub:chapter_054.xhtml#",
+          "revision": "36915-fff0784-6e2e3dd4",
+          "start": 7304,
+          "end": 7304
+        },
+        {
+          "chapterIndex": 59,
+          "chapterKey": "epub:chapter_054.xhtml#",
+          "revision": "36915-fff0784-6e2e3dd4",
+          "start": 8243,
+          "end": 8243
+        },
+        {
+          "chapterIndex": 59,
+          "chapterKey": "epub:chapter_054.xhtml#",
+          "revision": "36915-fff0784-6e2e3dd4",
+          "start": 9153,
+          "end": 9153
+        },
+        {
+          "chapterIndex": 59,
+          "chapterKey": "epub:chapter_054.xhtml#",
+          "revision": "36915-fff0784-6e2e3dd4",
+          "start": 10061,
+          "end": 10061
+        },
+        {
+          "chapterIndex": 59,
+          "chapterKey": "epub:chapter_054.xhtml#",
+          "revision": "36915-fff0784-6e2e3dd4",
+          "start": 11009,
+          "end": 11009
+        },
+        {
+          "chapterIndex": 59,
+          "chapterKey": "epub:chapter_054.xhtml#",
+          "revision": "36915-fff0784-6e2e3dd4",
+          "start": 11937,
+          "end": 11937
+        },
+        {
+          "chapterIndex": 59,
+          "chapterKey": "epub:chapter_054.xhtml#",
+          "revision": "36915-fff0784-6e2e3dd4",
+          "start": 12871,
+          "end": 12871
+        },
+        {
+          "chapterIndex": 59,
+          "chapterKey": "epub:chapter_054.xhtml#",
+          "revision": "36915-fff0784-6e2e3dd4",
+          "start": 13803,
+          "end": 13803
+        },
+        {
+          "chapterIndex": 59,
+          "chapterKey": "epub:chapter_054.xhtml#",
+          "revision": "36915-fff0784-6e2e3dd4",
+          "start": 14682,
+          "end": 14682
+        },
+        {
+          "chapterIndex": 59,
+          "chapterKey": "epub:chapter_054.xhtml#",
+          "revision": "36915-fff0784-6e2e3dd4",
+          "start": 15585,
+          "end": 15585
+        },
+        {
+          "chapterIndex": 59,
+          "chapterKey": "epub:chapter_054.xhtml#",
+          "revision": "36915-fff0784-6e2e3dd4",
+          "start": 16519,
+          "end": 16519
+        },
+        {
+          "chapterIndex": 59,
+          "chapterKey": "epub:chapter_054.xhtml#",
+          "revision": "36915-fff0784-6e2e3dd4",
+          "start": 17474,
+          "end": 17474
+        },
+        {
+          "chapterIndex": 59,
+          "chapterKey": "epub:chapter_054.xhtml#",
+          "revision": "36915-fff0784-6e2e3dd4",
+          "start": 18378,
+          "end": 18378
+        },
+        {
+          "chapterIndex": 59,
+          "chapterKey": "epub:chapter_054.xhtml#",
+          "revision": "36915-fff0784-6e2e3dd4",
+          "start": 19263,
+          "end": 19263
+        },
+        {
+          "chapterIndex": 59,
+          "chapterKey": "epub:chapter_054.xhtml#",
+          "revision": "36915-fff0784-6e2e3dd4",
+          "start": 20174,
+          "end": 20174
+        },
+        {
+          "chapterIndex": 59,
+          "chapterKey": "epub:chapter_054.xhtml#",
+          "revision": "36915-fff0784-6e2e3dd4",
+          "start": 20998,
+          "end": 20998
+        },
+        {
+          "chapterIndex": 59,
+          "chapterKey": "epub:chapter_054.xhtml#",
+          "revision": "36915-fff0784-6e2e3dd4",
+          "start": 21923,
+          "end": 21923
+        },
+        {
+          "chapterIndex": 59,
+          "chapterKey": "epub:chapter_054.xhtml#",
+          "revision": "36915-fff0784-6e2e3dd4",
+          "start": 22836,
+          "end": 22836
+        },
+        {
+          "chapterIndex": 59,
+          "chapterKey": "epub:chapter_054.xhtml#",
+          "revision": "36915-fff0784-6e2e3dd4",
+          "start": 23724,
+          "end": 23724
+        },
+        {
+          "chapterIndex": 59,
+          "chapterKey": "epub:chapter_054.xhtml#",
+          "revision": "36915-fff0784-6e2e3dd4",
+          "start": 24670,
+          "end": 24670
+        },
+        {
+          "chapterIndex": 59,
+          "chapterKey": "epub:chapter_054.xhtml#",
+          "revision": "36915-fff0784-6e2e3dd4",
+          "start": 25555,
+          "end": 25555
+        },
+        {
+          "chapterIndex": 59,
+          "chapterKey": "epub:chapter_054.xhtml#",
+          "revision": "36915-fff0784-6e2e3dd4",
+          "start": 26407,
+          "end": 26407
+        },
+        {
+          "chapterIndex": 59,
+          "chapterKey": "epub:chapter_054.xhtml#",
+          "revision": "36915-fff0784-6e2e3dd4",
+          "start": 27293,
+          "end": 27293
+        }
+      ],
+      "strictlyForwardWithinSameSource": true,
+      "windowBands": [
+        [
+          0,
+          36915
+        ],
+        [
+          0,
+          36915
+        ],
+        [
+          0,
+          36915
+        ],
+        [
+          0,
+          36915
+        ],
+        [
+          0,
+          36915
+        ],
+        [
+          0,
+          36915
+        ],
+        [
+          0,
+          36915
+        ],
+        [
+          0,
+          36915
+        ],
+        [
+          0,
+          36915
+        ],
+        [
+          0,
+          36915
+        ],
+        [
+          0,
+          36915
+        ],
+        [
+          0,
+          36915
+        ],
+        [
+          0,
+          36915
+        ],
+        [
+          0,
+          36915
+        ],
+        [
+          0,
+          36915
+        ],
+        [
+          0,
+          36915
+        ],
+        [
+          0,
+          36915
+        ],
+        [
+          0,
+          36915
+        ],
+        [
+          0,
+          36915
+        ],
+        [
+          0,
+          36915
+        ],
+        [
+          0,
+          36915
+        ],
+        [
+          0,
+          36915
+        ],
+        [
+          0,
+          36915
+        ],
+        [
+          0,
+          36915
+        ],
+        [
+          0,
+          36915
+        ],
+        [
+          0,
+          36915
+        ],
+        [
+          0,
+          36915
+        ],
+        [
+          0,
+          36915
+        ],
+        [
+          0,
+          36915
+        ],
+        [
+          0,
+          36915
+        ],
+        [
+          0,
+          36915
+        ]
+      ],
+      "overBudgetFrames": [],
+      "rssFirstBytes": 179896320,
+      "rssLastBytes": 188039168,
+      "rssPeakSecondsFromReadingStart": 106.610373,
+      "processMaxRssBytes": 189546496,
+      "hardwareBefore": {
+        "thermalState": 0,
+        "systemUptimeSeconds": 352829.80606820836,
+        "appSha256": {
+          "Frameworks/App.framework/App": "e9aabc04467da7e51f36b227bb3bab1cecd72df16a8ae7342b3c41c10d30ea1a",
+          "Runner": "96dfa1775df33aff99fa8b54eec6f99d73e300c6af483227cc640d0a3ef02b76",
+          "_CodeSignature/CodeResources": "6f28e89f35ff34fa9f6723ddb9dd2d12e71cff00ea13b5ea55c42aa1fd8c60ea"
+        },
+        "lowPowerMode": false
+      },
+      "hardwareAfter": {
+        "lowPowerMode": false,
+        "systemUptimeSeconds": 352940.881393,
+        "thermalState": 0,
+        "appSha256": {
+          "Frameworks/App.framework/App": "e9aabc04467da7e51f36b227bb3bab1cecd72df16a8ae7342b3c41c10d30ea1a",
+          "Runner": "96dfa1775df33aff99fa8b54eec6f99d73e300c6af483227cc640d0a3ef02b76",
+          "_CodeSignature/CodeResources": "6f28e89f35ff34fa9f6723ddb9dd2d12e71cff00ea13b5ea55c42aa1fd8c60ea"
+        }
+      },
+      "renderSettingsByFrame": {
+        "300": {
+          "mode": "scroll",
+          "doublePage": false,
+          "direction": "leftToRight",
+          "fontSize": 18.0,
+          "fontId": "",
+          "fallbackFontId": "",
+          "lineHeight": 1.7,
+          "horizontalPadding": 24.0,
+          "topPadding": 16.0,
+          "bottomPadding": 8.0,
+          "paragraphSpacing": 0.0,
+          "firstLineIndent": 0,
+          "letterSpacing": 0.0,
+          "alignment": "inherit",
+          "appearance": "light",
+          "renderer": "mesh",
+          "viewportWidth": 390.0,
+          "viewportHeight": 763.0,
+          "devicePixelRatio": 3.0,
+          "refreshRateHz": 60.0,
+          "textScaleAtOne": 1.0,
+          "sourceChapterLength": 36915,
+          "windowStart": 0,
+          "windowEnd": 36915
+        },
+        "301": {
+          "mode": "scroll",
+          "doublePage": false,
+          "direction": "leftToRight",
+          "fontSize": 18.0,
+          "fontId": "",
+          "fallbackFontId": "",
+          "lineHeight": 1.7,
+          "horizontalPadding": 24.0,
+          "topPadding": 16.0,
+          "bottomPadding": 8.0,
+          "paragraphSpacing": 0.0,
+          "firstLineIndent": 0,
+          "letterSpacing": 0.0,
+          "alignment": "inherit",
+          "appearance": "light",
+          "renderer": "mesh",
+          "viewportWidth": 390.0,
+          "viewportHeight": 763.0,
+          "devicePixelRatio": 3.0,
+          "refreshRateHz": 60.0,
+          "textScaleAtOne": 1.0,
+          "sourceChapterLength": 36915,
+          "windowStart": 0,
+          "windowEnd": 36915
+        }
+      },
+      "sourceUnchanged": true,
+      "measurementAccepted": true,
+      "hardwareQualified": true
+    }
+  ],
+  "allCompletedScenesFrameTargetsPassed": true,
+  "limits": [
+    "One 30-gesture observation per scene; P95 pass does not mean no over-budget frames.",
+    "Reading RSS is not an opening RSS baseline and has no matched original pre-optimization comparison.",
+    "Current-source scenes do not retroactively update earlier opening or iPhone measurements.",
+    "Private sample body, original book name, source path and database are not archived."
+  ],
+  "probeTargets": [
+    {
+      "sample": "local",
+      "mode": "paged",
+      "variant": "standard",
+      "targetSha256": "34d092b724916221aba50bc18c6a81da5d8ebaa48cdbf71a93ff21c4c2658d99",
+      "override": null
+    },
+    {
+      "sample": "local",
+      "mode": "scroll",
+      "variant": "standard",
+      "targetSha256": "34d092b724916221aba50bc18c6a81da5d8ebaa48cdbf71a93ff21c4c2658d99",
+      "override": null
+    },
+    {
+      "sample": "windows",
+      "mode": "paged",
+      "variant": "standard",
+      "targetSha256": "34d092b724916221aba50bc18c6a81da5d8ebaa48cdbf71a93ff21c4c2658d99",
+      "override": null
+    },
+    {
+      "sample": "windows",
+      "mode": "scroll",
+      "variant": "standard",
+      "targetSha256": "34d092b724916221aba50bc18c6a81da5d8ebaa48cdbf71a93ff21c4c2658d99",
+      "override": null
+    },
+    {
+      "sample": "moby",
+      "mode": "paged",
+      "variant": "standard",
+      "targetSha256": "34d092b724916221aba50bc18c6a81da5d8ebaa48cdbf71a93ff21c4c2658d99",
+      "override": null
+    },
+    {
+      "sample": "moby",
+      "mode": "scroll",
+      "variant": "moby-scroll-shortstroke-50pct",
+      "targetSha256": "de9610db5f3c3259eb0add0bd98186e8f1b7121e2d9effbfa0abbb8ebea0ce75",
+      "override": {
+        "target": "/tmp/fbooks-reading-moby-scroll-shortstroke-20261126-01.dart",
+        "targetSha256": "de9610db5f3c3259eb0add0bd98186e8f1b7121e2d9effbfa0abbb8ebea0ce75",
+        "originalTargetSha256": "34d092b724916221aba50bc18c6a81da5d8ebaa48cdbf71a93ff21c4c2658d99",
+        "functionalDifference": "Scroll endY 15% to 35% of viewport; startY remains 85%. Relative tool imports resolved to original repository files. No diagnostics added.",
+        "geometry": {
+          "startYFraction": 0.85,
+          "endYFraction": 0.35,
+          "viewportDistanceFraction": 0.5
+        },
+        "timingUnchanged": true,
+        "expectedGestures": 30,
+        "requiresEveryGestureNewReadableCanonicalPosition": true
+      }
+    }
+  ],
+  "sameCompiledInstrumentationAcrossScenes": false,
+  "sourceGraphScope": "Repository lib/tool source graph; actual compiled override targets are recorded separately in probeTargets.",
+  "currentProductLibAndVendorMatchesWorkspace": true
+}

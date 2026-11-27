@@ -1,0 +1,510 @@
+{
+  "date": "2026-11-24",
+  "feature": "S3o 同章单页／窗口滚动的移动独立手柄跨未加载窗",
+  "status": "mobile_handle_phase_complete",
+  "scope": [
+    "Android/iOS 移动独立起止手柄",
+    "单章单页分页／窗口滚动",
+    "500 ms 边缘停留，每次相邻一窗",
+    "规范坐标、v1 revision、旧书库与完整章读取契约保持"
+  ],
+  "implemented": [
+    "提交前取消与晚到结果不发布",
+    "提交至规范恢复间原子保留选文、原始范围和手柄几何",
+    "恢复前清理嵌套委托旧屏幕端点",
+    "末尾追加保留既有页首和精确视口偏移",
+    "小窗不增加页数也可继续停留读取",
+    "失败不忙重试、离边再入重试",
+    "取消旧读取排空后重新停留可再发请求",
+    "批注等待已提交恢复，不等待已取消旧 I/O",
+    "长范围菜单锚点保持可见",
+    "选区结束回收至当前位置三窗"
+  ],
+  "verification": {
+    "relatedWidgetTests": 204,
+    "realFontCommittedReleaseTests": 32,
+    "realFontVisualCases": 6,
+    "fullSuiteTests": 4491,
+    "analyze": "No issues found",
+    "mockBoundary": "FlowChapterWindowReader 外部 I/O 使用门控 Future、错误与快照替身；真实领域范围和选文不 mock",
+    "nativeContract": "专用 Android 5556 ADB 与 iOS 44527D82-470D-4556-8B33-B871CFA5AE1F WDA/XCTest，合成 Debug 探针，无用户书库",
+    "failureContract": "读取失败／取消／晚到／导航／卸载等由门控 Widget 回归覆盖；原生只验系统输入成功及松手稳定，不伪造平台网络失败",
+    "pythonDriverSyntax": "ast.parse passed; py_compile 写入只读系统缓存失败，未作为通过依据"
+  },
+  "nativeRuns": [
+    {
+      "pid": 17313,
+      "platform": "android",
+      "buildMode": "debug",
+      "scroll": false,
+      "rtl": true,
+      "sourceSha256": "0a5bddaecfd894833aafd1fbb6fba6bf91ca0ae552ab93d78392117cdea95f89",
+      "canonicalCharacters": 6710,
+      "initialBandCharacters": 666,
+      "bandEndAtRelease": 3014,
+      "windowsAtRelease": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "fullChapterReads": 0,
+      "initialSelection": {
+        "start": 561,
+        "end": 568
+      },
+      "finalSelection": {
+        "start": 561,
+        "end": 3170
+      },
+      "canonicalAnnotation": {
+        "key": "paging:synthetic",
+        "revision": "6710-3bbafc7b-58721025",
+        "start": 459,
+        "end": 2608
+      },
+      "selectionAtPointerRelease": {
+        "start": 561,
+        "end": 3170,
+        "sourceStart": 459,
+        "sourceEnd": 2608
+      },
+      "readsAtPointerRelease": 9,
+      "readsAfterWait": 9,
+      "readingSourceAtRelease": 2118,
+      "readingSourceAfterWait": 2118,
+      "pageAtRelease": 3,
+      "pageAfterReleaseWait": 3,
+      "fixedStartStayed": true,
+      "quoteSha256": "7f3dd288e5f326c27e9be3b93f96bab992dec80b9b32ba5490af669ba576f023",
+      "frameworkErrors": [],
+      "report": {
+        "path": "/tmp/fbooks-selection-window-android-paged-final3-20261124/report.json",
+        "sha256": "7e0c7820d1dfd10070eecfdf937e36a0584715b35e5b58a3eeeb8d9be8b3bb96",
+        "bytes": 78995
+      },
+      "driverLog": {
+        "path": "/tmp/fbooks-selection-window-android-paged-final3.log",
+        "sha256": "92935234a6f3992aa62316954afb9419a2dfbca65f89f8280155671f47c61c24",
+        "bytes": 97
+      },
+      "actions": {
+        "path": "/tmp/fbooks-selection-window-android-paged-final3-20261124/actions.json",
+        "sha256": "cc8949ad8363cdb280138ea5ef7553c1a04bd80d65a02e18c870a4a8ffefac6d",
+        "bytes": 12483
+      },
+      "passed": true,
+      "nativePointerTypes": [
+        "PointerDownEvent",
+        "PointerMoveEvent",
+        "PointerUpEvent"
+      ],
+      "rawSelectionAlsoStable": true
+    },
+    {
+      "pid": 30922,
+      "platform": "ios",
+      "buildMode": "debug",
+      "scroll": false,
+      "rtl": true,
+      "sourceSha256": "0a5bddaecfd894833aafd1fbb6fba6bf91ca0ae552ab93d78392117cdea95f89",
+      "canonicalCharacters": 6710,
+      "initialBandCharacters": 666,
+      "bandEndAtRelease": 3014,
+      "windowsAtRelease": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "fullChapterReads": 0,
+      "initialSelection": {
+        "start": 426,
+        "end": 433
+      },
+      "finalSelection": {
+        "start": 426,
+        "end": 3663
+      },
+      "canonicalAnnotation": {
+        "key": "paging:synthetic",
+        "revision": "6710-3bbafc7b-58721025",
+        "start": 348,
+        "end": 3014
+      },
+      "selectionAtPointerRelease": {
+        "start": 426,
+        "end": 3663,
+        "sourceStart": 348,
+        "sourceEnd": 3014
+      },
+      "readsAtPointerRelease": 9,
+      "readsAfterWait": 9,
+      "readingSourceAtRelease": 2873,
+      "readingSourceAfterWait": 2873,
+      "pageAtRelease": 3,
+      "pageAfterReleaseWait": 3,
+      "fixedStartStayed": true,
+      "quoteSha256": "3f6fcca282cbae8a2d3c0265d8d5ffdcbb91ff4899720700823e45e337b830c7",
+      "frameworkErrors": [],
+      "report": {
+        "path": "/tmp/fbooks-selection-window-ios-paged-final3-20261124/report.json",
+        "sha256": "09dfed0df0ffa714f5777b61bea8842ceb33e65fa16f14d88d7b64a00f657c0c",
+        "bytes": 85043
+      },
+      "driverLog": {
+        "path": "/tmp/fbooks-selection-window-ios-paged-final3.log",
+        "sha256": "f6ec50cf293b36536c3514802a8c7cade5803b38e78332f44e6e743aa14eb4de",
+        "bytes": 93
+      },
+      "actions": {
+        "path": "/tmp/fbooks-selection-window-ios-paged-final3-20261124/actions.json",
+        "sha256": "99c7442eab4edc55df32705fc56876b67293c55d8534c36bb2e2e82ec7154c4e",
+        "bytes": 10941
+      },
+      "passed": true,
+      "nativePointerTypes": [
+        "PointerDownEvent",
+        "PointerMoveEvent",
+        "PointerUpEvent"
+      ],
+      "rawSelectionAlsoStable": true
+    },
+    {
+      "pid": 17665,
+      "platform": "android",
+      "buildMode": "debug",
+      "scroll": true,
+      "rtl": true,
+      "sourceSha256": "0a5bddaecfd894833aafd1fbb6fba6bf91ca0ae552ab93d78392117cdea95f89",
+      "canonicalCharacters": 6710,
+      "initialBandCharacters": 666,
+      "bandEndAtRelease": 3014,
+      "windowsAtRelease": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "fullChapterReads": 0,
+      "initialSelection": {
+        "start": 561,
+        "end": 568
+      },
+      "finalSelection": {
+        "start": 561,
+        "end": 3651
+      },
+      "canonicalAnnotation": {
+        "key": "paging:synthetic",
+        "revision": "6710-3bbafc7b-58721025",
+        "start": 459,
+        "end": 3005
+      },
+      "selectionAtPointerRelease": {
+        "start": 561,
+        "end": 3651,
+        "sourceStart": 459,
+        "sourceEnd": 3005
+      },
+      "readsAtPointerRelease": 9,
+      "readsAfterWait": 9,
+      "readingSourceAtRelease": 2006,
+      "readingSourceAfterWait": 2006,
+      "pageAtRelease": 2,
+      "pageAfterReleaseWait": 2,
+      "fixedStartStayed": true,
+      "quoteSha256": "accd9b40fa7fd76ee5d4f60fd57b85379efa62913f43493a930efa4926e17a4c",
+      "frameworkErrors": [],
+      "report": {
+        "path": "/tmp/fbooks-selection-window-android-scroll-final3-20261124/report.json",
+        "sha256": "ace3179920d2f44796e4a941d8301b5f09da1b0b9887b311564a240b483a3387",
+        "bytes": 99235
+      },
+      "driverLog": {
+        "path": "/tmp/fbooks-selection-window-android-scroll-final3.log",
+        "sha256": "825a67b39b714c4abe7a0100e6858b6b697908e330553ff8805100d04eb5b9af",
+        "bytes": 97
+      },
+      "actions": {
+        "path": "/tmp/fbooks-selection-window-android-scroll-final3-20261124/actions.json",
+        "sha256": "d35152bbad32763505d9e5110bcb7e7ad9d4483ff0b92f0b2f93372e9b72e28f",
+        "bytes": 12535
+      },
+      "passed": true,
+      "nativePointerTypes": [
+        "PointerDownEvent",
+        "PointerMoveEvent",
+        "PointerUpEvent"
+      ],
+      "rawSelectionAlsoStable": true
+    },
+    {
+      "pid": 32032,
+      "platform": "ios",
+      "buildMode": "debug",
+      "scroll": true,
+      "rtl": true,
+      "sourceSha256": "0a5bddaecfd894833aafd1fbb6fba6bf91ca0ae552ab93d78392117cdea95f89",
+      "canonicalCharacters": 6710,
+      "initialBandCharacters": 666,
+      "bandEndAtRelease": 3014,
+      "windowsAtRelease": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "fullChapterReads": 0,
+      "initialSelection": {
+        "start": 426,
+        "end": 433
+      },
+      "finalSelection": {
+        "start": 426,
+        "end": 3655
+      },
+      "canonicalAnnotation": {
+        "key": "paging:synthetic",
+        "revision": "6710-3bbafc7b-58721025",
+        "start": 348,
+        "end": 3008
+      },
+      "selectionAtPointerRelease": {
+        "start": 426,
+        "end": 3655,
+        "sourceStart": 348,
+        "sourceEnd": 3008
+      },
+      "readsAtPointerRelease": 9,
+      "readsAfterWait": 9,
+      "readingSourceAtRelease": 2089,
+      "readingSourceAfterWait": 2089,
+      "pageAtRelease": 2,
+      "pageAfterReleaseWait": 2,
+      "fixedStartStayed": true,
+      "quoteSha256": "35dd0a11e391795a4f75411c61c3bfcd7b30f178e8ef9f1fbb1de58b28850966",
+      "frameworkErrors": [],
+      "report": {
+        "path": "/tmp/fbooks-selection-window-ios-scroll-final3-20261124/report.json",
+        "sha256": "23ab40f240ea360416b885647eaa511f8a12dd118984dc1f39d7b767fe37327a",
+        "bytes": 124115
+      },
+      "driverLog": {
+        "path": "/tmp/fbooks-selection-window-ios-scroll-final3.log",
+        "sha256": "fcf2caf2b6fa53f7dbdbd39de1cba9c88951174dae94503f6ffabcf7079c8744",
+        "bytes": 93
+      },
+      "actions": {
+        "path": "/tmp/fbooks-selection-window-ios-scroll-final3-20261124/actions.json",
+        "sha256": "28d90f4c1a41cd0e425bbbfe71f5786517bc90867a12b1299cdcd895b9b332f0",
+        "bytes": 10890
+      },
+      "passed": true,
+      "nativePointerTypes": [
+        "PointerDownEvent",
+        "PointerMoveEvent",
+        "PointerUpEvent"
+      ],
+      "rawSelectionAlsoStable": true
+    }
+  ],
+  "coordinateContract": {
+    "canonical": "v1 范围忽略空白与占位；身份、revision、起止及全部规范正文必须相同",
+    "raw": "SDK 原始范围含空白，单独记录，不与规范端点混用。历史 iOS 恢复曾归并单个尾空格；最终四组原始范围也稳定",
+    "estimatedPages": "非章首正文带的全章估计页码随密度重算；Widget 用同一规范字符的实际屏幕坐标验证末尾追加视口不变；原生章首仍严格检查松手页码一致"
+  },
+  "visual": {
+    "sizes": [
+      [
+        390,
+        844
+      ],
+      [
+        800,
+        1000
+      ],
+      [
+        1280,
+        900
+      ]
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "font": "Arial; Widget 菜单保留默认绑定字形，实际原生菜单由系统树及点击验证",
+    "fullContact": {
+      "path": "/tmp/fbooks-window-menu-full-contact.jpg",
+      "sha256": "7997f85cc5a5c476a013a891bcf4b157bfe96dbc73f7b3b6b44c06aee65a17fe",
+      "bytes": 228592
+    },
+    "fullContactOriginal": {
+      "path": "/tmp/fbooks-window-menu-full-contact.png",
+      "sha256": "7d2f17f98e1356157dadbf47de2070e9b8bedee0756f07c14797451b43dcd46f",
+      "bytes": 522950
+    },
+    "detailContact": {
+      "path": "/tmp/fbooks-window-menu-contact.png",
+      "sha256": "59d1e00269aed2713b9ed9e3bb672337e3020179290955f88b842af7c7da1ae7",
+      "bytes": 140821
+    },
+    "inspection": "已检查六组全图缩小拼图与平板中心高清局部；菜单可见可点击。PNG 522950 → JPEG 228592 bytes，750×1084；原始六图保留"
+  },
+  "logs": {
+    "module204": {
+      "path": "/tmp/fbooks-selection-window-module-final.log",
+      "sha256": "12bb12c65dd4b51a65f50134029779018c1ab8bed139aaceb047a3567a66b784",
+      "bytes": 44253
+    },
+    "realFontRelease32": {
+      "path": "/tmp/fbooks-selection-window-release-font32-final.log",
+      "sha256": "7ea04915bb0723083645e8e731899d58be1c79343b19784ee5544052a1a01b43",
+      "bytes": 4933
+    },
+    "visualSix": {
+      "path": "/tmp/fbooks-selection-window-visual-final.log",
+      "sha256": "b3e1df1c20050f8ab074c454e067e911073a8e746482ab87fcf2e212f14b27c2",
+      "bytes": 559
+    },
+    "analyze": {
+      "path": "/tmp/fbooks-selection-window-release-analyze-final.log",
+      "sha256": "e9146ab8e05f428d1ccfe936ae5a5055ecff2f459ba4620b3df7e48a4d53648c",
+      "bytes": 96
+    },
+    "full4491": {
+      "path": "/tmp/fbooks-selection-window-release-full-final.log",
+      "sha256": "76b01c14c7afdaea4383c86e24b49f3702de605116d66d84e1e926c9a1083670",
+      "bytes": 1023684
+    }
+  },
+  "sourceSha256": {
+    "lib/features/reader/presentation/flow_selection_boundary.dart": "a9d945dc36f6b753207412d432ca91724ae79e7460e133443c95ce3ef02ce6b3",
+    "lib/features/reader/presentation/flow_text_selection.dart": "583e315b9793b628e0349fa1f32e30eab7e5f693ef761b9cf48e7af7d7f56734",
+    "lib/features/reader/presentation/flow_content_viewport.dart": "79116637b9b0d9eda00669dcaa8410ac95d754a8fc43de31975138fede6fcb7e",
+    "lib/features/reader/presentation/flow_reader_page.dart": "ea2a47acdd3a8c76f8a645007e7ca284f6ec678ba33bad74b8b645224e4dbbef",
+    "lib/features/reader/presentation/flow_window_chapter_view.dart": "815b794d74bc34b564a777ff3b69bef9a028f1792ce1b371bae6e8e899fabcf1",
+    "test/features/reader/presentation/flow_selection_paging_test.dart": "2937fe37d36d1df6d8a847fc32fe5be5327a8497c2e6f22677f94123054a46ab",
+    "test/features/reader/presentation/flow_window_selection_boundary_test.dart": "96ff7799b5eafd2c27296b71870c3065da508406c50904254a864b0f2237db58",
+    "test/features/reader/presentation/flow_window_chapter_view_test.dart": "6435a53d4ba2a71442ee1c1164ab570ed5b6ac34fd1b1722928d1d0fc11736ef",
+    "tool/probe_flow_selection_paging.dart": "f2a9c1764443317ae5f70941a16c2487d2e65f3bff3e647f99b3fafb1edc1889",
+    "tool/run_flow_selection_paging.py": "c0931452943f8709cde5573b1e66a2e4e35a121cdf6a9fecc9baff4285d7f2d9"
+  },
+  "historicalFailures": [
+    {
+      "path": "/tmp/fbooks-selection-window-actual-red.log",
+      "sha256": "70a3956b9d90be6e3e20af2c2570f1224611652b29832661ad984eeccb3366b1",
+      "bytes": 4595,
+      "classification": "未接线对照：原正文带未增长"
+    },
+    {
+      "path": "/tmp/fbooks-selection-window-menu-trace.log",
+      "sha256": "e8a9d54ceb7fe888acf415b2cf5d00cf7df7c194dde9ae9e7fe6941a3eeb8237",
+      "bytes": 13212,
+      "classification": "新正文登记的暂态清除选择 overlay，已以提交后快照恢复修复"
+    },
+    {
+      "path": "/tmp/fbooks-selection-window-module190.log",
+      "sha256": "da7c7730d69f67a321c4b5282f1087ff4b442af817273b6e04566f505721d4ef",
+      "bytes": 172721,
+      "classification": "已撤回的 SelectionArea key 重建方案造成 detached RenderObject 与全选回归"
+    },
+    {
+      "path": "/tmp/fbooks-selection-window-small-page-red.log",
+      "sha256": "12d1fa0d40a433db33268a4f61ff11f2c8e11eef5a6c44f66b628145136655f3",
+      "bytes": 10305,
+      "classification": "小窗未增加页数时错误停止后续读取，已修复"
+    },
+    {
+      "path": "/tmp/fbooks-selection-window-cancel-annotate-red.log",
+      "sha256": "eaefa25c4fe4ee2af60b3cb812fa07cff24107fc123454c273d3b24a2fbc244d",
+      "bytes": 4427,
+      "classification": "取消旧 I/O 不应阻止有效选区立即批注，已修复"
+    },
+    {
+      "path": "/tmp/fbooks-selection-window-visual-six.log",
+      "sha256": "7c2423f49f90953b5cf288dfbc3fba4d9fe71b5b6c6d4f49a2a2ea673a993c79",
+      "bytes": 7175,
+      "classification": "800×1000 真实字体菜单中心 y=1018，未命中，已修复锚点"
+    },
+    {
+      "path": "/tmp/fbooks-selection-window-final-module204.log",
+      "sha256": "0edbe1a50736c5e62df507aa0420167750ad9e4a66f40bfca3f83a88077c17ed",
+      "bytes": 51606,
+      "classification": "新增测试错误：未展开折叠菜单、对 Rect 使用 contains matcher，已改实际按钮几何与点击"
+    },
+    {
+      "path": "/tmp/fbooks-selection-window-page-release32-fixed.log",
+      "sha256": "f1193aadd6b0041da592b0eaf043d145d0cbfea76a136ba1cd45f08228f36159",
+      "bytes": 9194,
+      "classification": "真实字体 LTR/iOS 起点恢复失败：嵌套委托缓存旧端点，已在恢复前清理内部状态"
+    },
+    {
+      "path": "/tmp/fbooks-selection-window-append-trace.log",
+      "sha256": "a0a296991b13f2ebb0b90e93e58597f37941c361baffdc98881f6cb51d18e88a",
+      "bytes": 5547,
+      "classification": "估计全章页码随密度重算，不能作为物理视口变化证据；改断言同一规范字符屏幕坐标"
+    },
+    {
+      "path": "/tmp/fbooks-selection-window-ios-paged-release-20261124/report.json",
+      "sha256": "ddf2150039aaedba3b618039ff65eef2a055e02c9f2b3559ce65c9d1ec62645e",
+      "bytes": 57025,
+      "classification": "历史原生失败，未计最终通过",
+      "error": "Bad state: Release stops automatic page turns",
+      "pageAtRelease": 2,
+      "sourceAtRelease": 2873,
+      "sourceAfterWait": 2873
+    },
+    {
+      "path": "/tmp/fbooks-selection-window-ios-paged-append-20261124/report.json",
+      "sha256": "4224b1fb0cab38e3104742a5f5b4cef9976c005c1af37d87b03a19a8b9384212",
+      "bytes": 56758,
+      "classification": "历史原生失败，未计最终通过",
+      "error": "Bad state: Release preserves the exact selected source range",
+      "pageAtRelease": 2,
+      "sourceAtRelease": 1894,
+      "sourceAfterWait": 1894
+    }
+  ],
+  "excludedFalsePositive": {
+    "report": {
+      "path": "/tmp/fbooks-selection-window-android-paged-20261124/report.json",
+      "sha256": "82456210fdf9539219f91a32ddfe3cb0c8debf1f2f1cd10ff7832d9ea98dec20",
+      "bytes": 10000
+    },
+    "reason": "早期报告仅证明读取新窗，实际 canonical end=485 小于初始666；该报告即使 passed=true 也明确排除"
+  },
+  "pending": [
+    "同指针长按持续拖选跨未加载窗",
+    "桌面鼠标拖选跨未加载窗",
+    "双页／跨章",
+    "更广原生起止端、LTR／RTL 组合",
+    "真机手感与性能；性能标准按用户要求后置"
+  ],
+  "limitations": [
+    "合成组件探针不接数据库，不计新 OS 进程持久化",
+    "不计原生平板／桌面人工交互",
+    "不引入新格式或改变阅读默认值"
+  ],
+  "reusableKnowledgeAssessment": "无需新增或修改技能；端点提交事务、原始／规范坐标、估计页码与物理视口区分已落在本期验收文档。"
+}

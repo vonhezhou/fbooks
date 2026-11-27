@@ -1,0 +1,75 @@
+{
+  "date": "2026-11-26",
+  "kind": "android-release-moby-native-scroll-forward-scene-failure",
+  "sampleSha256": "81bc079841a38e91a02a7776d04786a2fc311cfd300064e9fc533ce7c54cf7b4",
+  "readingProtocolVersion": 3,
+  "failure": "Bad state: Native turn did not persist a new readable position",
+  "completedGestures": 28,
+  "attemptedGestures": 29,
+  "measurementAccepted": false,
+  "report": "/tmp/fbooks-reading-current-moby-scroll-android-20261126-01/report.json",
+  "reportSha256": "2b8dbbb05109ac0fa4baf805e2ed5ffb14b894c36078cbc1955b0d9e0a17c4f0",
+  "actionsSha256": "e3d4acbeb59efb56ceb1847839937aef133230e360662497f4cf4a6d1fa34a5b",
+  "provenance": "/tmp/fbooks-reading-current-moby-scroll-android-20261126-01-provenance.json",
+  "lastStateDiagnostic": {
+    "phase": "readable-proof-ready",
+    "atUs": 49127032,
+    "canonicalPosition": {
+      "chapterIndex": 59,
+      "chapterKey": "epub:chapter_054.xhtml#",
+      "revision": "36915-fff0784-6e2e3dd4",
+      "start": 36019,
+      "end": 36019
+    },
+    "canonicalMovementObserved": false,
+    "frameNumber": 4260,
+    "pageIndex": 35,
+    "lastRegisteredFrame": 4260,
+    "lastTimingFrame": 4259
+  },
+  "canonicalStart": {
+    "chapterIndex": 59,
+    "chapterKey": "epub:chapter_054.xhtml#",
+    "revision": "36915-fff0784-6e2e3dd4",
+    "start": 20,
+    "end": 20
+  },
+  "lastAcceptedCanonicalPosition": {
+    "chapterIndex": 59,
+    "chapterKey": "epub:chapter_054.xhtml#",
+    "revision": "36915-fff0784-6e2e3dd4",
+    "start": 36019,
+    "end": 36019
+  },
+  "sourceChapterLength": 36915,
+  "frameworkErrors": [],
+  "classification": "Scene forward-scroll range exhausted near chapter bottom: same persisted canonical position, only 1.9333px remaining after reopen, no framework errors. Not classified as a product regression or environment failure.",
+  "investigation": "Build a diagnostics-only target and reopen the same isolated run at its persisted position to observe actual Scrollable extents; not a retry or performance sample.",
+  "boundaryDiagnostic": {
+    "ready": "/tmp/fbooks-reading-moby-scroll-boundary-diagnostic-android-20261126-01/ready.json",
+    "readySha256": "3de6ed92cac5ce24c2156b00ef6eceb7bc0cbc050867a314d8b574aa7d89b013",
+    "canonicalPosition": {
+      "chapterIndex": 59,
+      "chapterKey": "epub:chapter_054.xhtml#",
+      "revision": "36915-fff0784-6e2e3dd4",
+      "start": 36019,
+      "end": 36019
+    },
+    "scrollMetrics": [
+      {
+        "axisDirection": "down",
+        "pixels": 29910.40000152588,
+        "minScrollExtent": 0.0,
+        "maxScrollExtent": 29912.333333333332,
+        "viewportDimension": 834.6666666666667,
+        "extentBefore": 29910.40000152588,
+        "extentAfter": 1.9333318074532144
+      }
+    ],
+    "readingGesturesInjected": 0,
+    "performanceSample": false,
+    "provenance": "/tmp/fbooks-reading-moby-scroll-boundary-diagnostic-android-20261126-01-provenance.json",
+    "provenanceSha256": "a65f4d0f31999c33c585acaee4abb3a1ad382beccc0611afa09f924f0950bcdd"
+  },
+  "nextScene": "Distinct short-stroke scrolling scene: 85% to 35% viewport height, 30 native gestures, all original time budgets and per-gesture position proofs retained. Failed full-stroke scene remains rejected."
+}

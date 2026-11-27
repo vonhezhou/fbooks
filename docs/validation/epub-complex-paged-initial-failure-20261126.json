@@ -1,0 +1,69 @@
+{
+  "date": "2026-11-26",
+  "kind": "complex-image-pressure-paged-initial-state-failure",
+  "sampleSha256": "7b98dff356241bf307e46fdaf3f5167accba5ed015fe560dcfdd57b464a3b540",
+  "readingStart": 52435,
+  "accepted": false,
+  "failure": "Bad state: Initial readable state unavailable",
+  "completedGestures": 0,
+  "lastStateDiagnostic": {
+    "phase": "complex-content-not-visible-decoded",
+    "atUs": 3976192,
+    "canonicalPosition": {
+      "chapterIndex": 0,
+      "chapterKey": "epub:chapter.xhtml#",
+      "revision": "182148-a710746f-7e9bafa5",
+      "start": 52435,
+      "end": 52435
+    },
+    "canonicalMovementObserved": true,
+    "frameNumber": 134,
+    "pageIndex": 64,
+    "lastRegisteredFrame": -1,
+    "lastTimingFrame": null,
+    "complexContent": {
+      "tables": 0,
+      "decodedImages": 0,
+      "visibleDecodedPixels": 0,
+      "decodedImageInstances": 32,
+      "decodedPixelInstances": 67108864
+    }
+  },
+  "frameworkErrors": [],
+  "openToReadableUs": 944218,
+  "openReportObservedRssBytes": 420454400,
+  "sourceUnchanged": true,
+  "reportSha256": "09d74d3a720587053cdb62e188a9e0952f6b183467de12580e2342d8c72a60c0",
+  "classification": "initial paged scene does not show image together with table; table sampling false-negative reproduced separately",
+  "performanceConclusion": "No reading performance acceptance; no native reading gestures injected",
+  "diagnosticScreenshot": {
+    "original": "/tmp/fbooks-complex-images-baseline-android-diagnostic-20261126-01.png",
+    "originalPixels": [
+      1080,
+      2400
+    ],
+    "originalBytes": 320411,
+    "viewed": "/tmp/fbooks-complex-images-baseline-android-diagnostic-20261126-01.jpg",
+    "viewedPixels": [
+      648,
+      1440
+    ],
+    "viewedBytes": 240925
+  },
+  "observerRegression": {
+    "redLog": "/tmp/fbooks-complex-table-observer-body-font-red-20261126.log",
+    "greenLog": "/tmp/fbooks-complex-observer-glyph-direct-20261126.log",
+    "directTests": 26,
+    "analysis": "No issues found",
+    "rule": "Use actual visible cell glyph hit if fixed table points miss; hidden/offscreen/covered content still excluded",
+    "fullTests": 5270,
+    "fullTestLog": "/tmp/fbooks-complex-observer-full-20261126.log",
+    "analysisLog": "/tmp/fbooks-complex-observer-analyze-20261126.log",
+    "diagnosticRefinement": "Initial small cases did not reproduce because oversized inherited debug text and height constraints clipped most rows; explicit body font and natural row heights reproduced the miss."
+  },
+  "remaining": [
+    "paged start with simultaneously visible table and image",
+    "before/after physical RSS and frame data",
+    "scroll scene comparison"
+  ]
+}

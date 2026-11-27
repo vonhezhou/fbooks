@@ -1,0 +1,1471 @@
+{
+  "date": "2026-11-24",
+  "feature": "S3p LTR 原生跨窗与反向选区固定端",
+  "status": "complete_with_scope_limits",
+  "previousStage": "epub-selection-window-handles-20261124.json",
+  "rootCause": "SDK start/end 保留选择方向，规范 TextRange 始终有序。手柄先越过另一端后扩窗，若按规范范围强制正向恢复，会把原活动端当作固定端。",
+  "fix": "提交前记录 raw.startOffset > raw.endOffset；恢复时保持方向，重基准固定端时同样按方向选取规范端点。旧定位及范围版本不变。",
+  "nativeContract": "两端专用模拟器，LTR 合成正文，同章单页分页／窗口滚动，系统长按与独立结束手柄；无数据库或用户书库",
+  "nativeRuns": [
+    {
+      "pid": 18748,
+      "platform": "android",
+      "buildMode": "debug",
+      "rtl": false,
+      "scroll": false,
+      "canonicalCharacters": 5930,
+      "sourceSha256": "e0cf7cb2479530f5b0d4e35f26ee206a57a1ea921f9a53b1ce33c4e160b5fa3b",
+      "initialBandCharacters": 784,
+      "bandEndAtRelease": 3554,
+      "windowsAtRelease": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "fullChapterReads": 0,
+      "canonicalAnnotation": {
+        "key": "paging:synthetic",
+        "revision": "5930-8f090dff-8367d5e5",
+        "start": 444,
+        "end": 3393
+      },
+      "initialSelection": {
+        "start": 517,
+        "end": 524
+      },
+      "finalSelection": {
+        "start": 517,
+        "end": 3944
+      },
+      "selectionAtPointerRelease": {
+        "start": 517,
+        "end": 3944,
+        "sourceStart": 444,
+        "sourceEnd": 3393
+      },
+      "readsAtPointerRelease": 9,
+      "readsAfterWait": 9,
+      "readingSourceAtRelease": 2898,
+      "readingSourceAfterWait": 2898,
+      "pageAtRelease": 3,
+      "pageAfterReleaseWait": 3,
+      "fixedStartStayed": true,
+      "quoteSha256": "77a152a9065bc65306174efb3560169edc7dc72d8c86d440875b2259e7ceaca8",
+      "frameworkErrors": [],
+      "selectionSamples": [
+        {
+          "ms": 1940,
+          "start": null,
+          "end": null,
+          "sourceBase": null,
+          "sourceExtent": null,
+          "page": 0,
+          "windows": [
+            0,
+            1
+          ]
+        },
+        {
+          "ms": 2495,
+          "start": 517,
+          "end": 524,
+          "sourceBase": 444,
+          "sourceExtent": 451,
+          "page": 0,
+          "windows": [
+            0,
+            1
+          ]
+        },
+        {
+          "ms": 3063,
+          "start": 517,
+          "end": 526,
+          "sourceBase": 444,
+          "sourceExtent": 452,
+          "page": 0,
+          "windows": [
+            0,
+            1
+          ]
+        },
+        {
+          "ms": 3163,
+          "start": 517,
+          "end": 528,
+          "sourceBase": 444,
+          "sourceExtent": 454,
+          "page": 0,
+          "windows": [
+            0,
+            1
+          ]
+        },
+        {
+          "ms": 3238,
+          "start": 517,
+          "end": 530,
+          "sourceBase": 444,
+          "sourceExtent": 456,
+          "page": 0,
+          "windows": [
+            0,
+            1
+          ]
+        },
+        {
+          "ms": 3339,
+          "start": 517,
+          "end": 532,
+          "sourceBase": 444,
+          "sourceExtent": 457,
+          "page": 0,
+          "windows": [
+            0,
+            1
+          ]
+        },
+        {
+          "ms": 3414,
+          "start": 517,
+          "end": 492,
+          "sourceBase": 444,
+          "sourceExtent": 423,
+          "page": 0,
+          "windows": [
+            0,
+            1
+          ]
+        },
+        {
+          "ms": 3513,
+          "start": 517,
+          "end": 494,
+          "sourceBase": 444,
+          "sourceExtent": 424,
+          "page": 0,
+          "windows": [
+            0,
+            1
+          ]
+        },
+        {
+          "ms": 3614,
+          "start": 517,
+          "end": 496,
+          "sourceBase": 444,
+          "sourceExtent": 426,
+          "page": 0,
+          "windows": [
+            0,
+            1
+          ]
+        },
+        {
+          "ms": 3714,
+          "start": 517,
+          "end": 498,
+          "sourceBase": 444,
+          "sourceExtent": 428,
+          "page": 0,
+          "windows": [
+            0,
+            1
+          ]
+        },
+        {
+          "ms": 3788,
+          "start": 517,
+          "end": 499,
+          "sourceBase": 444,
+          "sourceExtent": 428,
+          "page": 0,
+          "windows": [
+            0,
+            1
+          ]
+        },
+        {
+          "ms": 4339,
+          "start": 516,
+          "end": 1370,
+          "sourceBase": 444,
+          "sourceExtent": 1178,
+          "page": 1,
+          "windows": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "ms": 4915,
+          "start": 517,
+          "end": 1644,
+          "sourceBase": 444,
+          "sourceExtent": 1413,
+          "page": 1,
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "ms": 5464,
+          "start": 517,
+          "end": 2290,
+          "sourceBase": 444,
+          "sourceExtent": 1970,
+          "page": 2,
+          "windows": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "ms": 6047,
+          "start": 517,
+          "end": 2750,
+          "sourceBase": 444,
+          "sourceExtent": 2366,
+          "page": 2,
+          "windows": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "ms": 6600,
+          "start": 517,
+          "end": 2794,
+          "sourceBase": 444,
+          "sourceExtent": 2403,
+          "page": 2,
+          "windows": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "ms": 7114,
+          "start": 517,
+          "end": 3670,
+          "sourceBase": 444,
+          "sourceExtent": 3158,
+          "page": 3,
+          "windows": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        {
+          "ms": 7688,
+          "start": 517,
+          "end": 3944,
+          "sourceBase": 444,
+          "sourceExtent": 3393,
+          "page": 3,
+          "windows": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        },
+        {
+          "ms": 13288,
+          "start": null,
+          "end": null,
+          "sourceBase": null,
+          "sourceExtent": null,
+          "page": 3,
+          "windows": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        }
+      ],
+      "report": {
+        "path": "/tmp/fbooks-selection-window-ltr-android-paged-source-20261124/report.json",
+        "sha256": "8f44ba37826229d1674178ad407faa9abf580bb65d0c99ec197e5d9ee9ad34e9",
+        "bytes": 32924
+      },
+      "driverLog": {
+        "path": "/tmp/fbooks-selection-window-ltr-android-paged-source.log",
+        "sha256": "9382a4db80c0856b875a68d0113584449dd963bfa326739605cb4ebd6dbebefa",
+        "bytes": 97
+      },
+      "actions": {
+        "path": "/tmp/fbooks-selection-window-ltr-android-paged-source-20261124/actions.json",
+        "sha256": "bdf5b71aeab3c253c09cbe28b80d9b623c76f1b8a9a1660f148d1e03b1c98197",
+        "bytes": 12516
+      },
+      "passed": true
+    },
+    {
+      "pid": 36271,
+      "platform": "ios",
+      "buildMode": "debug",
+      "rtl": false,
+      "scroll": false,
+      "canonicalCharacters": 5930,
+      "sourceSha256": "e0cf7cb2479530f5b0d4e35f26ee206a57a1ea921f9a53b1ce33c4e160b5fa3b",
+      "initialBandCharacters": 784,
+      "bandEndAtRelease": 3554,
+      "windowsAtRelease": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "fullChapterReads": 0,
+      "canonicalAnnotation": {
+        "key": "paging:synthetic",
+        "revision": "5930-8f090dff-8367d5e5",
+        "start": 346,
+        "end": 3554
+      },
+      "initialSelection": {
+        "start": 403,
+        "end": 410
+      },
+      "finalSelection": {
+        "start": 403,
+        "end": 4130
+      },
+      "selectionAtPointerRelease": {
+        "start": 403,
+        "end": 4130,
+        "sourceStart": 346,
+        "sourceEnd": 3554
+      },
+      "readsAtPointerRelease": 9,
+      "readsAfterWait": 9,
+      "readingSourceAtRelease": 3455,
+      "readingSourceAfterWait": 3455,
+      "pageAtRelease": 4,
+      "pageAfterReleaseWait": 4,
+      "fixedStartStayed": true,
+      "quoteSha256": "105c507076909ab56808b961b21561be7a10f9ca928b3127076600d585b8c5a5",
+      "frameworkErrors": [],
+      "selectionSamples": [
+        {
+          "ms": 1674,
+          "start": null,
+          "end": null,
+          "sourceBase": null,
+          "sourceExtent": null,
+          "page": 0,
+          "windows": [
+            0,
+            1
+          ]
+        },
+        {
+          "ms": 2308,
+          "start": 403,
+          "end": 410,
+          "sourceBase": 346,
+          "sourceExtent": 353,
+          "page": 0,
+          "windows": [
+            0,
+            1
+          ]
+        },
+        {
+          "ms": 3073,
+          "start": 403,
+          "end": 411,
+          "sourceBase": 346,
+          "sourceExtent": 353,
+          "page": 0,
+          "windows": [
+            0,
+            1
+          ]
+        },
+        {
+          "ms": 3122,
+          "start": 403,
+          "end": 412,
+          "sourceBase": 346,
+          "sourceExtent": 354,
+          "page": 0,
+          "windows": [
+            0,
+            1
+          ]
+        },
+        {
+          "ms": 3172,
+          "start": 403,
+          "end": 413,
+          "sourceBase": 346,
+          "sourceExtent": 355,
+          "page": 0,
+          "windows": [
+            0,
+            1
+          ]
+        },
+        {
+          "ms": 3221,
+          "start": 403,
+          "end": 414,
+          "sourceBase": 346,
+          "sourceExtent": 356,
+          "page": 0,
+          "windows": [
+            0,
+            1
+          ]
+        },
+        {
+          "ms": 3271,
+          "start": 403,
+          "end": 415,
+          "sourceBase": 346,
+          "sourceExtent": 357,
+          "page": 0,
+          "windows": [
+            0,
+            1
+          ]
+        },
+        {
+          "ms": 3320,
+          "start": 403,
+          "end": 416,
+          "sourceBase": 346,
+          "sourceExtent": 358,
+          "page": 0,
+          "windows": [
+            0,
+            1
+          ]
+        },
+        {
+          "ms": 3372,
+          "start": 403,
+          "end": 417,
+          "sourceBase": 346,
+          "sourceExtent": 358,
+          "page": 0,
+          "windows": [
+            0,
+            1
+          ]
+        },
+        {
+          "ms": 3472,
+          "start": 403,
+          "end": 456,
+          "sourceBase": 346,
+          "sourceExtent": 392,
+          "page": 0,
+          "windows": [
+            0,
+            1
+          ]
+        },
+        {
+          "ms": 4045,
+          "start": 403,
+          "end": 1370,
+          "sourceBase": 346,
+          "sourceExtent": 1178,
+          "page": 1,
+          "windows": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "ms": 4597,
+          "start": 403,
+          "end": 1446,
+          "sourceBase": 346,
+          "sourceExtent": 1243,
+          "page": 1,
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "ms": 5147,
+          "start": 403,
+          "end": 2290,
+          "sourceBase": 346,
+          "sourceExtent": 1970,
+          "page": 2,
+          "windows": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "ms": 5723,
+          "start": 403,
+          "end": 2481,
+          "sourceBase": 346,
+          "sourceExtent": 2134,
+          "page": 2,
+          "windows": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "ms": 6271,
+          "start": 403,
+          "end": 3210,
+          "sourceBase": 346,
+          "sourceExtent": 2762,
+          "page": 3,
+          "windows": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "ms": 6822,
+          "start": 403,
+          "end": 3516,
+          "sourceBase": 346,
+          "sourceExtent": 3025,
+          "page": 3,
+          "windows": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        {
+          "ms": 7373,
+          "start": 403,
+          "end": 4130,
+          "sourceBase": 346,
+          "sourceExtent": 3554,
+          "page": 4,
+          "windows": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        }
+      ],
+      "report": {
+        "path": "/tmp/fbooks-selection-window-ltr-ios-paged-source-20261124/report.json",
+        "sha256": "e86e976950e2aca09917b4ac7606162017a4fedbda789eedf101725a368faceb",
+        "bytes": 40860
+      },
+      "driverLog": {
+        "path": "/tmp/fbooks-selection-window-ltr-ios-paged-source.log",
+        "sha256": "5b88cdbad6b1dd642595c6dec794ed57471d97b7937cb2efa6a9053384298f87",
+        "bytes": 93
+      },
+      "actions": {
+        "path": "/tmp/fbooks-selection-window-ltr-ios-paged-source-20261124/actions.json",
+        "sha256": "21cce7c29c3767b75d51cb285a8a9dc55eaa17f6aa71a66f03856aa65cb3b848",
+        "bytes": 10904
+      },
+      "passed": true
+    },
+    {
+      "pid": 19120,
+      "platform": "android",
+      "buildMode": "debug",
+      "rtl": false,
+      "scroll": true,
+      "canonicalCharacters": 5930,
+      "sourceSha256": "e0cf7cb2479530f5b0d4e35f26ee206a57a1ea921f9a53b1ce33c4e160b5fa3b",
+      "initialBandCharacters": 784,
+      "bandEndAtRelease": 3554,
+      "windowsAtRelease": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "fullChapterReads": 0,
+      "canonicalAnnotation": {
+        "key": "paging:synthetic",
+        "revision": "5930-8f090dff-8367d5e5",
+        "start": 444,
+        "end": 3546
+      },
+      "initialSelection": {
+        "start": 517,
+        "end": 524
+      },
+      "finalSelection": {
+        "start": 517,
+        "end": 4121
+      },
+      "selectionAtPointerRelease": {
+        "start": 517,
+        "end": 4121,
+        "sourceStart": 444,
+        "sourceEnd": 3546
+      },
+      "readsAtPointerRelease": 9,
+      "readsAfterWait": 9,
+      "readingSourceAtRelease": 2538,
+      "readingSourceAfterWait": 2538,
+      "pageAtRelease": 2,
+      "pageAfterReleaseWait": 2,
+      "fixedStartStayed": true,
+      "quoteSha256": "b3dc701701ed5d5b54431b35ab06a5c06879aca96af1078c8f7f1a8422f1eb7f",
+      "frameworkErrors": [],
+      "selectionSamples": [
+        {
+          "ms": 1700,
+          "start": null,
+          "end": null,
+          "sourceBase": null,
+          "sourceExtent": null,
+          "page": 0,
+          "windows": [
+            0,
+            1
+          ]
+        },
+        {
+          "ms": 2303,
+          "start": 517,
+          "end": 524,
+          "sourceBase": 444,
+          "sourceExtent": 451,
+          "page": 0,
+          "windows": [
+            0,
+            1
+          ]
+        },
+        {
+          "ms": 2874,
+          "start": 517,
+          "end": 595,
+          "sourceBase": 444,
+          "sourceExtent": 511,
+          "page": 0,
+          "windows": [
+            0,
+            1
+          ]
+        },
+        {
+          "ms": 2972,
+          "start": 517,
+          "end": 637,
+          "sourceBase": 444,
+          "sourceExtent": 548,
+          "page": 0,
+          "windows": [
+            0,
+            1
+          ]
+        },
+        {
+          "ms": 3072,
+          "start": 517,
+          "end": 679,
+          "sourceBase": 444,
+          "sourceExtent": 584,
+          "page": 0,
+          "windows": [
+            0,
+            1
+          ]
+        },
+        {
+          "ms": 3172,
+          "start": 517,
+          "end": 751,
+          "sourceBase": 444,
+          "sourceExtent": 646,
+          "page": 0,
+          "windows": [
+            0,
+            1
+          ]
+        },
+        {
+          "ms": 3272,
+          "start": 517,
+          "end": 792,
+          "sourceBase": 444,
+          "sourceExtent": 681,
+          "page": 0,
+          "windows": [
+            0,
+            1
+          ]
+        },
+        {
+          "ms": 3371,
+          "start": 517,
+          "end": 864,
+          "sourceBase": 444,
+          "sourceExtent": 743,
+          "page": 0,
+          "windows": [
+            0,
+            1
+          ]
+        },
+        {
+          "ms": 3473,
+          "start": 517,
+          "end": 905,
+          "sourceBase": 444,
+          "sourceExtent": 778,
+          "page": 0,
+          "windows": [
+            0,
+            1
+          ]
+        },
+        {
+          "ms": 3575,
+          "start": 517,
+          "end": 904,
+          "sourceBase": 444,
+          "sourceExtent": 777,
+          "page": 0,
+          "windows": [
+            0,
+            1
+          ]
+        },
+        {
+          "ms": 3721,
+          "start": 517,
+          "end": 903,
+          "sourceBase": 444,
+          "sourceExtent": 776,
+          "page": 0,
+          "windows": [
+            0,
+            1
+          ]
+        },
+        {
+          "ms": 4299,
+          "start": 517,
+          "end": 1361,
+          "sourceBase": 444,
+          "sourceExtent": 1170,
+          "page": 0,
+          "windows": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "ms": 4849,
+          "start": 517,
+          "end": 1821,
+          "sourceBase": 444,
+          "sourceExtent": 1566,
+          "page": 0,
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "ms": 5397,
+          "start": 517,
+          "end": 2281,
+          "sourceBase": 444,
+          "sourceExtent": 1962,
+          "page": 1,
+          "windows": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "ms": 5973,
+          "start": 517,
+          "end": 2741,
+          "sourceBase": 444,
+          "sourceExtent": 2358,
+          "page": 1,
+          "windows": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "ms": 6522,
+          "start": 517,
+          "end": 3201,
+          "sourceBase": 444,
+          "sourceExtent": 2754,
+          "page": 1,
+          "windows": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "ms": 7073,
+          "start": 517,
+          "end": 3661,
+          "sourceBase": 444,
+          "sourceExtent": 3150,
+          "page": 2,
+          "windows": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        {
+          "ms": 7647,
+          "start": 517,
+          "end": 4121,
+          "sourceBase": 444,
+          "sourceExtent": 3546,
+          "page": 2,
+          "windows": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        }
+      ],
+      "report": {
+        "path": "/tmp/fbooks-selection-window-ltr-android-scroll-source-20261124/report.json",
+        "sha256": "3e2238f8911c8bddf60795b6044614673bd6434d67f0b77fc33c40e3e0f9f635",
+        "bytes": 35774
+      },
+      "driverLog": {
+        "path": "/tmp/fbooks-selection-window-ltr-android-scroll-source.log",
+        "sha256": "d77b021d7073cf6f3628e67a9447ac9edf25ed89e4c0b0773d8ce2a9b03cb73b",
+        "bytes": 97
+      },
+      "actions": {
+        "path": "/tmp/fbooks-selection-window-ltr-android-scroll-source-20261124/actions.json",
+        "sha256": "b1ee514aab6640f3c56ca346249fc4270829f39c3018a3de28279940657e611b",
+        "bytes": 12373
+      },
+      "passed": true
+    },
+    {
+      "pid": 37843,
+      "platform": "ios",
+      "buildMode": "debug",
+      "rtl": false,
+      "scroll": true,
+      "canonicalCharacters": 5930,
+      "sourceSha256": "e0cf7cb2479530f5b0d4e35f26ee206a57a1ea921f9a53b1ce33c4e160b5fa3b",
+      "initialBandCharacters": 784,
+      "bandEndAtRelease": 3554,
+      "windowsAtRelease": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "fullChapterReads": 0,
+      "canonicalAnnotation": {
+        "key": "paging:synthetic",
+        "revision": "5930-8f090dff-8367d5e5",
+        "start": 346,
+        "end": 3538
+      },
+      "initialSelection": {
+        "start": 403,
+        "end": 410
+      },
+      "finalSelection": {
+        "start": 403,
+        "end": 4112
+      },
+      "selectionAtPointerRelease": {
+        "start": 403,
+        "end": 4112,
+        "sourceStart": 346,
+        "sourceEnd": 3538
+      },
+      "readsAtPointerRelease": 9,
+      "readsAfterWait": 9,
+      "readingSourceAtRelease": 2629,
+      "readingSourceAfterWait": 2629,
+      "pageAtRelease": 3,
+      "pageAfterReleaseWait": 3,
+      "fixedStartStayed": true,
+      "quoteSha256": "8479bd126097d2d8a4e40747dbc2c15e2cbe1912ed0f52aa93676eed06c6233e",
+      "frameworkErrors": [],
+      "selectionSamples": [
+        {
+          "ms": 1632,
+          "start": null,
+          "end": null,
+          "sourceBase": null,
+          "sourceExtent": null,
+          "page": 0,
+          "windows": [
+            0,
+            1
+          ]
+        },
+        {
+          "ms": 2266,
+          "start": 403,
+          "end": 410,
+          "sourceBase": 346,
+          "sourceExtent": 353,
+          "page": 0,
+          "windows": [
+            0,
+            1
+          ]
+        },
+        {
+          "ms": 3032,
+          "start": 403,
+          "end": 448,
+          "sourceBase": 346,
+          "sourceExtent": 385,
+          "page": 0,
+          "windows": [
+            0,
+            1
+          ]
+        },
+        {
+          "ms": 3056,
+          "start": 403,
+          "end": 447,
+          "sourceBase": 346,
+          "sourceExtent": 384,
+          "page": 0,
+          "windows": [
+            0,
+            1
+          ]
+        },
+        {
+          "ms": 3081,
+          "start": 403,
+          "end": 485,
+          "sourceBase": 346,
+          "sourceExtent": 417,
+          "page": 0,
+          "windows": [
+            0,
+            1
+          ]
+        },
+        {
+          "ms": 3104,
+          "start": 403,
+          "end": 522,
+          "sourceBase": 346,
+          "sourceExtent": 449,
+          "page": 0,
+          "windows": [
+            0,
+            1
+          ]
+        },
+        {
+          "ms": 3156,
+          "start": 403,
+          "end": 560,
+          "sourceBase": 346,
+          "sourceExtent": 481,
+          "page": 0,
+          "windows": [
+            0,
+            1
+          ]
+        },
+        {
+          "ms": 3180,
+          "start": 403,
+          "end": 559,
+          "sourceBase": 346,
+          "sourceExtent": 480,
+          "page": 0,
+          "windows": [
+            0,
+            1
+          ]
+        },
+        {
+          "ms": 3204,
+          "start": 403,
+          "end": 597,
+          "sourceBase": 346,
+          "sourceExtent": 513,
+          "page": 0,
+          "windows": [
+            0,
+            1
+          ]
+        },
+        {
+          "ms": 3231,
+          "start": 403,
+          "end": 634,
+          "sourceBase": 346,
+          "sourceExtent": 545,
+          "page": 0,
+          "windows": [
+            0,
+            1
+          ]
+        },
+        {
+          "ms": 3256,
+          "start": 403,
+          "end": 672,
+          "sourceBase": 346,
+          "sourceExtent": 578,
+          "page": 0,
+          "windows": [
+            0,
+            1
+          ]
+        },
+        {
+          "ms": 3281,
+          "start": 403,
+          "end": 671,
+          "sourceBase": 346,
+          "sourceExtent": 577,
+          "page": 0,
+          "windows": [
+            0,
+            1
+          ]
+        },
+        {
+          "ms": 3306,
+          "start": 403,
+          "end": 709,
+          "sourceBase": 346,
+          "sourceExtent": 609,
+          "page": 0,
+          "windows": [
+            0,
+            1
+          ]
+        },
+        {
+          "ms": 3356,
+          "start": 403,
+          "end": 784,
+          "sourceBase": 346,
+          "sourceExtent": 674,
+          "page": 0,
+          "windows": [
+            0,
+            1
+          ]
+        },
+        {
+          "ms": 3379,
+          "start": 403,
+          "end": 783,
+          "sourceBase": 346,
+          "sourceExtent": 673,
+          "page": 0,
+          "windows": [
+            0,
+            1
+          ]
+        },
+        {
+          "ms": 3406,
+          "start": 403,
+          "end": 821,
+          "sourceBase": 346,
+          "sourceExtent": 705,
+          "page": 0,
+          "windows": [
+            0,
+            1
+          ]
+        },
+        {
+          "ms": 3455,
+          "start": 403,
+          "end": 858,
+          "sourceBase": 346,
+          "sourceExtent": 738,
+          "page": 0,
+          "windows": [
+            0,
+            1
+          ]
+        },
+        {
+          "ms": 3481,
+          "start": 403,
+          "end": 896,
+          "sourceBase": 346,
+          "sourceExtent": 770,
+          "page": 0,
+          "windows": [
+            0,
+            1
+          ]
+        },
+        {
+          "ms": 3506,
+          "start": 403,
+          "end": 895,
+          "sourceBase": 346,
+          "sourceExtent": 769,
+          "page": 0,
+          "windows": [
+            0,
+            1
+          ]
+        },
+        {
+          "ms": 3580,
+          "start": 403,
+          "end": 894,
+          "sourceBase": 346,
+          "sourceExtent": 768,
+          "page": 0,
+          "windows": [
+            0,
+            1
+          ]
+        },
+        {
+          "ms": 4106,
+          "start": 403,
+          "end": 1352,
+          "sourceBase": 346,
+          "sourceExtent": 1162,
+          "page": 0,
+          "windows": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "ms": 4681,
+          "start": 403,
+          "end": 1812,
+          "sourceBase": 346,
+          "sourceExtent": 1558,
+          "page": 0,
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "ms": 5232,
+          "start": 403,
+          "end": 2272,
+          "sourceBase": 346,
+          "sourceExtent": 1954,
+          "page": 1,
+          "windows": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "ms": 5781,
+          "start": 403,
+          "end": 2732,
+          "sourceBase": 346,
+          "sourceExtent": 2350,
+          "page": 1,
+          "windows": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "ms": 6331,
+          "start": 403,
+          "end": 3192,
+          "sourceBase": 346,
+          "sourceExtent": 2746,
+          "page": 2,
+          "windows": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "ms": 6880,
+          "start": 403,
+          "end": 3652,
+          "sourceBase": 346,
+          "sourceExtent": 3142,
+          "page": 2,
+          "windows": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        {
+          "ms": 7431,
+          "start": 403,
+          "end": 4112,
+          "sourceBase": 346,
+          "sourceExtent": 3538,
+          "page": 3,
+          "windows": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        },
+        {
+          "ms": 9106,
+          "start": null,
+          "end": null,
+          "sourceBase": null,
+          "sourceExtent": null,
+          "page": 3,
+          "windows": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        }
+      ],
+      "report": {
+        "path": "/tmp/fbooks-selection-window-ltr-ios-scroll-source-20261124/report.json",
+        "sha256": "aa9d5ef4b7445025ebb463417a30aa37c97882aa19c55f61fd5df5cd66c442ac",
+        "bytes": 50363
+      },
+      "driverLog": {
+        "path": "/tmp/fbooks-selection-window-ltr-ios-scroll-source.log",
+        "sha256": "ed5daa31237d325421637511c1cce468501cf916650457d1fa0e9e2b6e455737",
+        "bytes": 93
+      },
+      "actions": {
+        "path": "/tmp/fbooks-selection-window-ltr-ios-scroll-source-20261124/actions.json",
+        "sha256": "f886e1df9375627b31d64ee583fdbc3d0633d596f328b1c6807a0eb9a8fe186f",
+        "bytes": 10851
+      },
+      "passed": true
+    }
+  ],
+  "verification": {
+    "relatedWidgetTests": 208,
+    "newReversedWidgetTests": 4,
+    "newReversedRealFontTests": 4,
+    "fullSuiteTests": 4495,
+    "analyze": "No issues found",
+    "redGreen": "相同四项逆向结束手柄向前补窗回归，旧恢复全部失败，修复全部通过；另以真实 Arial 通过",
+    "externalBoundary": "门控 FlowChapterWindowReader fake 验证业务分支；模拟器原生输入只验成功及松手稳定"
+  },
+  "coordinateObservations": {
+    "androidBeforeFix": "原规范固定端444移动到428，是真正端点身份丢失，失败保留",
+    "androidAfterFix": "首次跨窗原始起点517→516，规范 sourceBase始终444；系前导空白归并，不是正文端点移动。恢复前后完整原始偏移和逐次规范端点均保留",
+    "probeGate": "每个样本有方向的规范 sourceBase 必须非空且等于初始固定端；规范身份／revision／选区、非空白正文、读取数、阅读位置、松手页码均检查。原始偏移独立记录，不以 raw start 代替规范固定端。"
+  },
+  "historicalNativeFailures": [
+    {
+      "path": "/tmp/fbooks-selection-window-ltr-android-paged-20261124/report.json",
+      "sha256": "d9d5f53ea5b9b35cd03247618f4da481e3e7f4952da51bb3b07eabe67e6f2310",
+      "bytes": 18396
+    },
+    {
+      "path": "/tmp/fbooks-selection-window-ltr-android-paged-final-20261124/report.json",
+      "sha256": "8505a7f7ab30744f69237abd521391a7f7e8d95f6ab82da89ac0841c101e8277",
+      "bytes": 18360
+    }
+  ],
+  "logs": {
+    "reverse4Red": {
+      "path": "/tmp/fbooks-selection-window-reversed4-red.log",
+      "sha256": "52f51aba55b8bd19836bcd1bcd1514e455f6801c7475a354c2d3ca55734511f0",
+      "bytes": 8663
+    },
+    "reverse4Green": {
+      "path": "/tmp/fbooks-selection-window-reversed4-first.log",
+      "sha256": "4daff831400fe338079d44061fc7f6190b7a2ad5ffb4e588f09f73baf62e6047",
+      "bytes": 667
+    },
+    "reverse4Arial": {
+      "path": "/tmp/fbooks-selection-window-reversed4-font-final.log",
+      "sha256": "779bd5d848683767eb4eb2fc4b7587ae1b2e9cf8e0f93776b4ea3831dfa364e3",
+      "bytes": 667
+    },
+    "related208": {
+      "path": "/tmp/fbooks-selection-window-ltr-module208.log",
+      "sha256": "9b775b3067a4a732a88736eaa3f033cf1787ce5c673899937ff8dcf1ffe4b86b",
+      "bytes": 45228
+    },
+    "analyze": {
+      "path": "/tmp/fbooks-selection-window-reverse-final-analyze.log",
+      "sha256": "a12edf9cccbc4412e6f3c662341118dd07b827f0a5fa9335ac6bd8435eb98549",
+      "bytes": 96
+    },
+    "full4495": {
+      "path": "/tmp/fbooks-selection-window-reverse-full-final.log",
+      "sha256": "5a4ce6ec8d19248e00eb8ef98d4336e8e1e155ec8e69f464ccb75974c79c39f8",
+      "bytes": 1032606
+    }
+  },
+  "sourceSha256": {
+    "lib/features/reader/presentation/flow_text_selection.dart": "6495b912833c7fc269931a88f066c909ab700bb932612f02a373328d4dc0683e",
+    "test/features/reader/presentation/flow_selection_paging_test.dart": "dcaaffbffa81a42efd0b088b90f949f6c37aaa69e0ba0519406572370a5fbe12",
+    "tool/probe_flow_selection_paging.dart": "3aa6da130ac6c46ffd81b833f7bf148819872e3a6d9ebdc1bba8ca5660e4fd66",
+    "tool/run_flow_selection_paging.py": "c0931452943f8709cde5573b1e66a2e4e35a121cdf6a9fecc9baff4285d7f2d9"
+  },
+  "scopeLimits": [
+    "原生覆盖结束手柄；起止、反向补窗的完整组合由 Widget 回归覆盖，不能推广为所有原生组合",
+    "同指针长按／桌面鼠标跨窗、双页／跨章仍待推进",
+    "不计真机性能、平板桌面原生人工交互、数据库新进程持久化"
+  ],
+  "reusableKnowledgeAssessment": "无需新增技能；有序规范范围与有方向的 SDK 端点必须分别保存，已补入验收文档。"
+}

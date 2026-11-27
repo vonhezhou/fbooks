@@ -1,0 +1,102 @@
+{
+  "date": "2026-11-25",
+  "kind": "current-compact-source-hint-android-five-independent-first-conversions",
+  "sampleSha256": "81bc079841a38e91a02a7776d04786a2fc311cfd300064e9fc533ce7c54cf7b4",
+  "chapterCount": 144,
+  "device": "23117RK66C / Android 16",
+  "count": 5,
+  "independentDirectories": 5,
+  "uniquePids": 5,
+  "apkSha256": "aca1ef695e6032db2eeb8d6c3fb6cc23b427d92e00ba401bc949fedebc9ce300",
+  "sourceProvenance": "/tmp/fbooks-moby-compact-current-android-first-series/provenance.json",
+  "sourceProvenanceSha256": "69b5ad8760bfac416b68c249d63f2231668d034896c591252f82bc6451fecb56",
+  "minUs": 6164144,
+  "medianUs": 6211684,
+  "maxUs": 6547701,
+  "timeTargetPassed": true,
+  "sampledRssMaxBytes": 329707520,
+  "rssTargetPassed": null,
+  "sameRepositoryLibToolSourceAsCacheGroup": true,
+  "sameBinaryWithinGroup": true,
+  "sameBinaryAsCacheGroup": false,
+  "sameSavedLocatorAsCacheGroup": false,
+  "sameCanonicalRangeAsCacheGroup": true,
+  "locatorDifference": "The fresh-root seeded legacy locator has null optional chapterId. The cache group has the resolved chapterId. All other fields, rendered source key/revision/cursor, and render settings match.",
+  "binaryConfigurationDifferenceFromCacheGroup": [
+    "FBOOKS_OPEN_FRESH_DIRECTORY=true",
+    "FBOOKS_OPEN_RUN=20261125-moby-compact-first"
+  ],
+  "rows": [
+    {
+      "pid": 25744,
+      "runDirectory": "20261125-moby-compact-first-25744-1795595695927778",
+      "readableUs": 6236696,
+      "sampledRssPeakBytes": 329707520,
+      "savedLocator": "{\"index\":3,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":null,\"version\":1,\"key\":\"epub:preface_001.xhtml#\",\"revision\":\"424-167e7128-fb38708a\",\"start\":20,\"end\":20}",
+      "report": "/tmp/fbooks-moby-compact-current-android-first-series/01/report.json",
+      "reportSha256": "852ee5d439e63253b0e458dbe667133e0affc13a997785c97400decb7d986cf3",
+      "thermalStatusBeforeAfter": [
+        0,
+        0
+      ]
+    },
+    {
+      "pid": 26168,
+      "runDirectory": "20261125-moby-compact-first-26168-1795595706011982",
+      "readableUs": 6164144,
+      "sampledRssPeakBytes": 309219328,
+      "savedLocator": "{\"index\":3,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":null,\"version\":1,\"key\":\"epub:preface_001.xhtml#\",\"revision\":\"424-167e7128-fb38708a\",\"start\":20,\"end\":20}",
+      "report": "/tmp/fbooks-moby-compact-current-android-first-series/02/report.json",
+      "reportSha256": "58be2eabbd52000bbc55e993cdba8cdb37a1ed282c8bd4c1e416935416d9fff2",
+      "thermalStatusBeforeAfter": [
+        0,
+        0
+      ]
+    },
+    {
+      "pid": 26472,
+      "runDirectory": "20261125-moby-compact-first-26472-1795595716043936",
+      "readableUs": 6211684,
+      "sampledRssPeakBytes": 311259136,
+      "savedLocator": "{\"index\":3,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":null,\"version\":1,\"key\":\"epub:preface_001.xhtml#\",\"revision\":\"424-167e7128-fb38708a\",\"start\":20,\"end\":20}",
+      "report": "/tmp/fbooks-moby-compact-current-android-first-series/03/report.json",
+      "reportSha256": "379e04968c900fd88de147cd8fe6f961b09059fedc00261c3c9c1f00c0387f61",
+      "thermalStatusBeforeAfter": [
+        0,
+        0
+      ]
+    },
+    {
+      "pid": 28121,
+      "runDirectory": "20261125-moby-compact-first-28121-1795595726112494",
+      "readableUs": 6168359,
+      "sampledRssPeakBytes": 312975360,
+      "savedLocator": "{\"index\":3,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":null,\"version\":1,\"key\":\"epub:preface_001.xhtml#\",\"revision\":\"424-167e7128-fb38708a\",\"start\":20,\"end\":20}",
+      "report": "/tmp/fbooks-moby-compact-current-android-first-series/04/report.json",
+      "reportSha256": "4f51189eaffd5a465b872f272632844437a769279d569bcb8add376fdfbd7050",
+      "thermalStatusBeforeAfter": [
+        0,
+        0
+      ]
+    },
+    {
+      "pid": 28692,
+      "runDirectory": "20261125-moby-compact-first-28692-1795595736170868",
+      "readableUs": 6547701,
+      "sampledRssPeakBytes": 317075456,
+      "savedLocator": "{\"index\":3,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":null,\"version\":1,\"key\":\"epub:preface_001.xhtml#\",\"revision\":\"424-167e7128-fb38708a\",\"start\":20,\"end\":20}",
+      "report": "/tmp/fbooks-moby-compact-current-android-first-series/05/report.json",
+      "reportSha256": "8e6fc7d90255b262feb585f9a9d7b3cef20e98be3c3fd9edfbcca953e6dae1a6",
+      "thermalStatusBeforeAfter": [
+        0,
+        0
+      ]
+    }
+  ],
+  "limitations": [
+    "Five runs report maximum, not P95. OS file caches are not flushed.",
+    "No completed pre-optimization first-conversion RSS group with matching conditions; memory target is unproven.",
+    "Not an exact full-locator cross-state comparison; optional chapterId differs as recorded.",
+    "Other samples and sustained reading remain pending."
+  ]
+}

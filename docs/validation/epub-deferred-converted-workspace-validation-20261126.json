@@ -1,0 +1,69 @@
+{
+  "date": "2026-11-26",
+  "kind": "promoted-deferred-read-workspace-validation",
+  "promotedFiles": [
+    {
+      "path": "lib/data/reader/converting_flow_reading_session.dart",
+      "beforeSha256": "82f39790c0ca3d969edfc25e082d823bee8cb27b687c516e3145a6d51e895307",
+      "afterSha256": "81a61c028377b2494da6de5e59e26f1e4a7243d98649041276b89832ba64fd53",
+      "addedLines": 17,
+      "removedLines": 5
+    },
+    {
+      "path": "lib/data/reader/local_flow_chapter_artifacts.dart",
+      "beforeSha256": "a7624b6a5609af462e441bb93d9995e58597bbc838b6c6b6f29430458dbb1f7a",
+      "afterSha256": "0217179667a220a9b2180cd64b87a8471c6e62d19c31c6968ae532980b13bb19",
+      "addedLines": 6,
+      "removedLines": 4
+    },
+    {
+      "path": "test/data/reader/converting_flow_reading_session_test.dart",
+      "beforeSha256": "108800fbf96d79506868499c08670c90a6aab547ffc0630d9bed5bb756491a35",
+      "afterSha256": "5e5e592afe6b99f96bd7695fe4b24b6034ff69369a8c09b85cd90347fcba7ac7",
+      "addedLines": 159,
+      "removedLines": 1
+    }
+  ],
+  "candidateEvidence": "epub-deferred-converted-android-cache-candidate-20261126.json",
+  "candidateProvenance": {
+    "path": "/tmp/fbooks-deferred-converted-windows-cache-current-android-20261126-01-provenance.json",
+    "sha256": "14dd1b040b47e2209a280d2450f034065d239a672cfb46bf5cfb2ba5e0aaa814"
+  },
+  "candidateProductLibMatchesWorkspace": true,
+  "productLibFileCount": 410,
+  "productLibGraphSha256": "6b2ee7ec9d26ff69db29954d88b7d3363fc3342c1ad3641e77053a52ef4dfe5d",
+  "globalAnalysis": {
+    "path": "/tmp/fbooks-promoted-deferred-workspace-analyze-20261126-01.log",
+    "sha256": "87d1fb447b3c0af0821bcdae77692b6c4fa0c70592e1d07d9592e67c589caf8c"
+  },
+  "globalAnalysisPassed": true,
+  "fullFlutterTestLog": {
+    "path": "/tmp/fbooks-promoted-deferred-workspace-full-tests-20261126-01.log",
+    "sha256": "2222c091e8504d2265c7a7a072e3f23c10483c6397ce0315bcc6ebbbb687062e"
+  },
+  "fullFlutterTests": 5283,
+  "fullFlutterTestsPassed": true,
+  "newRegressionCases": 3,
+  "validationInputHashesUnchanged": {
+    "pubspec.yaml": "128ddb1cf6c4dfec488253512bbe264069dbb5685c5067c67d906ac2bd57fd42",
+    "pubspec.lock": "083f37cbed3d9c8374f05076cab4039d933d54c0a7d7203cd5af1ac28d243914",
+    ".dart_tool/package_config.json": "d3d324456247e20fa2e6749c31cd57925debf9947ada36777cb83f984c82e1db",
+    "lib/l10n/app_localizations.dart": "4092b3d4f4903c2314b50c882062a8176d871e5c97f79ea35ec1015f5af26570",
+    "lib/l10n/app_localizations_en.dart": "221191aa34885e17015abfa6f5142b53664844067898068eadba8e351ea13f54",
+    "lib/l10n/app_localizations_zh.dart": "ad9055f590c2ad316a7be9cee183ba719f4ef87d493055032f580c05402768b7"
+  },
+  "validationInputDriftDetected": false,
+  "commands": [
+    "flutter analyze --no-pub",
+    "flutter test --no-pub --reporter expanded"
+  ],
+  "generatedLocalizationFilesUnchanged": true,
+  "pubspecLockUnchanged": true,
+  "packageConfigurationUnchanged": true,
+  "candidatePackageFrozenBeforePromotion": true,
+  "finalAcceptanceComplete": false,
+  "limits": [
+    "Functional workspace validation and one Android long-chapter cache series only; other final-source performance cases remain incomplete.",
+    "No commit, push, library reset or historical measurement deletion performed."
+  ]
+}

@@ -1,0 +1,119 @@
+{
+  "date": "2026-11-26",
+  "kind": "complex-paged-pressure-scene-investigation",
+  "originalSampleSha256": "7b98dff356241bf307e46fdaf3f5167accba5ed015fe560dcfdd57b464a3b540",
+  "originalStart52435Evidence": "epub-complex-paged-initial-failure-20261126.json",
+  "alternativeStart63814": {
+    "accepted": false,
+    "readingGestures": 0,
+    "report": "/tmp/fbooks-images-paged63814-diagnostic-android-20261126-01/report.json",
+    "reportSha256": "c68e7b44c98c6e8a3cb42dc174adfd2f91d945674f17dfec612e92403c53f6a0",
+    "visibleTables": 1,
+    "visibleDecodedImages": 0
+  },
+  "programmaticPageScan": {
+    "diagnosticOnly": true,
+    "nativeReadingPerformanceAccepted": false,
+    "steps": 60,
+    "foundSimultaneousTableAndImage": false,
+    "firstCanonicalCursor": 63814,
+    "lastCanonicalCursor": 111246,
+    "report": "/tmp/fbooks-complex-page-scan-android-20261126-01.json",
+    "sha256": "cb6ced795017a5fb50c660930fae2eac270eaaeaa1b4b5e5f855b1fcf5f5377f",
+    "transportNote": "rows reconstructed from contiguous per-step log records; long final logcat line truncated"
+  },
+  "newPagedVariant": {
+    "file": "test/fixtures/epub/complex-reading-images-paged.epub",
+    "sha256": "0b3175b9a5790f4d51ba455f235745b4a13946b95f6d56fabf091c975ad04ddd",
+    "bytes": 275338,
+    "canonicalUnits": 182148,
+    "revision": "182148-cb040033-4838aae5",
+    "proposedReadingStart": 8,
+    "originalFixtureBytesUnchanged": true,
+    "all32PngPayloadsByteIdentical": true,
+    "sourceTextMultisetIdentical": true,
+    "domNodeTypeCountsIdentical": true,
+    "tables": 32,
+    "tableRows": 128,
+    "tableCells": 384,
+    "imageInstances": 32,
+    "sourcePixelInstances": 67108864,
+    "difference": "Moves original paragraphs after existing table/caption/image within each panel; distinct publication ID, fixture digest and canonical revision",
+    "physicalSameFrameSceneAccepted": true,
+    "start51101Diagnostic": {
+      "accepted": false,
+      "readingGestures": 0,
+      "failure": "Bad state: Initial readable state unavailable",
+      "report": "/tmp/fbooks-images-paged-v2-diagnostic-android-20261126-01/report.json",
+      "sha256": "f8c62b30d87cb6d177066259fab37c595f40aa2e020ad855a765d2987c5d0d12",
+      "lastStateDiagnostic": {
+        "phase": "complex-content-not-visible-decoded",
+        "atUs": 3979871,
+        "canonicalPosition": {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 51101,
+          "end": 51101
+        },
+        "canonicalMovementObserved": true,
+        "frameNumber": 152,
+        "pageIndex": 62,
+        "lastRegisteredFrame": -1,
+        "lastTimingFrame": null,
+        "complexContent": {
+          "tables": 1,
+          "decodedImages": 0,
+          "visibleDecodedPixels": 0,
+          "decodedImageInstances": 15,
+          "decodedPixelInstances": 31457280
+        }
+      }
+    },
+    "confirmedReadingStart": 8,
+    "preparationEvidence": {
+      "ready": "/tmp/fbooks-images-paged-v2-first-diagnostic-android-20261126-01/ready.json",
+      "sha256": "38535c3aed44986bd71a73c52368ceb4163af63b7bf6e68544a18d26967317c5",
+      "canonicalPosition": {
+        "chapterIndex": 0,
+        "chapterKey": "epub:chapter.xhtml#",
+        "revision": "182148-cb040033-4838aae5",
+        "start": 8,
+        "end": 8
+      },
+      "visibleComplex": {
+        "tables": 1,
+        "decodedImages": 1,
+        "visibleDecodedPixels": 2097152,
+        "decodedImageInstances": 10,
+        "decodedPixelInstances": 20971520
+      },
+      "scope": "initial state only; no native reading gestures or performance acceptance"
+    },
+    "comparisonScope": "Current product source with complex windowing disabled vs enabled, new paired reading scene only; not original all-optimization memory baseline."
+  },
+  "verification": {
+    "dartTests": 13,
+    "pythonTests": 20,
+    "analysis": "No issues found",
+    "directLog": "/tmp/fbooks-paged-pressure-fixture-direct-20261126.log",
+    "pythonLog": "/tmp/fbooks-paged-pressure-fixture-python-20261126.log",
+    "analysisLog": "/tmp/fbooks-paged-pressure-fixture-analyze-20261126.log",
+    "fullFlutterTests": 5278,
+    "fullFlutterLog": "/tmp/fbooks-paged-pressure-fixture-full-20261126.log"
+  },
+  "unchangedAcceptance": {
+    "initialStateMs": 4000,
+    "sameFrameVisibleTableAndDecodedImageRequired": true,
+    "nativeGesturesForPerformance": 30,
+    "oldEvidenceRetained": true
+  },
+  "skillAssessment": "Existing testing/static-analysis skills suffice; no new skill files.",
+  "physicalResults": {
+    "androidThirtyInputEvidence": "epub-reading-images-paged-v2-android-thirty-comparison-20261126.json",
+    "androidNinetyInputEvidence": "epub-reading-images-paged-v2-android-ninety-comparison-20261126.json",
+    "iosNinetyInputEvidence": "epub-reading-images-paged-v2-ios-ninety-comparison-20261126.json",
+    "bothPlatformsInitialVisibleSceneAndNativeTraversalPassed": true,
+    "iosTransientRssPeakUnresolved": true
+  }
+}

@@ -1,0 +1,271 @@
+{
+  "date": "2026-11-25",
+  "kind": "complex-atomic-window-implementation-progress",
+  "performanceAccepted": false,
+  "strategy": "complete top-level blocks; zero-canonical-length blocks attach to adjacent text without zero-length windows",
+  "cacheVersion": "windows-3/parts-4",
+  "fixtureCharacters": 182148,
+  "fixtureWindows": 7,
+  "blocksPerWindow": [
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    2
+  ],
+  "preserved": [
+    "exact source text reconstruction",
+    "global revision and legacy locators",
+    "complete table/container/list structure",
+    "existing resource and node budgets",
+    "fixed/vertical/transitional fallback",
+    "whole chapter API",
+    "leading, interleaved and trailing zero-text images/dividers retain exact order and bytes"
+  ],
+  "wholeChapterFallbacks": [
+    "chapter within target or containing no canonical text",
+    "atomic block above32768 canonical characters",
+    "unsupported layout or source mismatch"
+  ],
+  "directTests": 35,
+  "analysis": "No issues found",
+  "fullTests": 5267,
+  "redRegression": {
+    "log": "/tmp/fbooks-complex-windows-red-20261125.log",
+    "failure": "expected8 atomic windows, actual0",
+    "classification": "existing capability gap; corrected"
+  },
+  "physicalBaseline": {
+    "frozenApp": "/tmp/fbooks-reading-images-baseline-paged-ios-candidate-01.app",
+    "provenance": "/tmp/fbooks-reading-images-baseline-paged-ios-provenance-01.json",
+    "appHashesVerified": true,
+    "complexWindowing": false,
+    "samplesCollected": 0
+  },
+  "environmentFailures": [
+    {
+      "platform": "ios",
+      "stage": "XCTest automation initialization",
+      "error": "Timed out while enabling automation mode",
+      "exitCode": 65,
+      "log": "/tmp/fbooks-reading-images-baseline-wda-01.log",
+      "clickInjected": false,
+      "samplesCollected": 0,
+      "passcodeRequired": false,
+      "dedicatedWdaProcessRemaining": false,
+      "usbForwardsCleaned": true
+    },
+    {
+      "platform": "android",
+      "stage": "device readiness",
+      "showing": true,
+      "inputRestricted": true,
+      "screenState": "OFF",
+      "samplesCollected": 0
+    }
+  ],
+  "unverified": [
+    "physical before/after RSS and frame timings",
+    "native complex-table/window transitions",
+    "phone/tablet/desktop complex window visual layout"
+  ],
+  "skillAssessment": "Existing flutter-add-widget-test, Dart tests and static-analysis skills suffice; no skill files created or modified.",
+  "fullTestLog": "/tmp/fbooks-complex-windows3-full-20261125.log",
+  "productChangesSinceFrozenBaseline": [
+    "lib/application/reader/flow_chapter_windows.dart",
+    "lib/data/reader/local_epub_flow_conversion.dart"
+  ],
+  "diffCheck": "passed",
+  "priorOptimizedCandidate": {
+    "frozenApp": "/tmp/fbooks-reading-images-windows2-paged-ios-candidate-01.app",
+    "provenance": "/tmp/fbooks-reading-images-windows2-paged-ios-provenance-01.json",
+    "sourceAndDependenciesStableThroughBuild": true,
+    "sample": "images",
+    "readingMode": "paged",
+    "complexWindowing": true,
+    "windowStrategyVersion": 2,
+    "samplesCollected": 0,
+    "appFilesSha256": {
+      "Runner": "e1a4ec354dcfd0c8297c1af35bf02a4a501ed49a0f308aeb3b217994ebd7f6bf",
+      "Frameworks/App.framework/App": "eea510e63dd0c8037edd12cbcbbdf0f9026b11a5b59396190925c0b4fa10b9fb",
+      "_CodeSignature/CodeResources": "2b996a359557ce1f66a42a58a2f42b790dab74cdd5ca4b8b3f396ee4393371e1"
+    }
+  },
+  "directTestLog": "/tmp/fbooks-complex-windows3-direct-20261125.log",
+  "previousFullTests": 5260,
+  "zeroTextRegression": {
+    "log": "/tmp/fbooks-complex-zero-blocks-red-20261125.log",
+    "classification": "previous conservative fallback; corrected",
+    "failure": "expected3 windows, actual0",
+    "ends": [
+      24,
+      48,
+      72
+    ]
+  },
+  "introducedTestCompileFailures": [
+    {
+      "log": "/tmp/fbooks-complex-windows-attached-direct-20261125.log",
+      "reason": "import placed after declarations",
+      "resolved": true
+    },
+    {
+      "log": "/tmp/fbooks-complex-windows-attached-direct-fixed-20261125.log",
+      "reason": "used mediaType instead of FlowBlock.image imageMediaType",
+      "resolved": true
+    }
+  ],
+  "widgetChecks": {
+    "log": "/tmp/fbooks-complex-windows-widget-visible-20261125.log",
+    "cases": 6,
+    "sizes": [
+      [
+        390,
+        844
+      ],
+      [
+        800,
+        1000
+      ],
+      [
+        1280,
+        900
+      ]
+    ],
+    "modes": [
+      "scroll",
+      "paged"
+    ],
+    "covers": [
+      "formal HTML parsing of bordered multi-block containers and tables",
+      "canonical location in table cells",
+      "only three complete containers loaded",
+      "new location request beyond current band",
+      "same canonical locator after component reconstruction",
+      "table within actual ancestor clip and reachable by hit testing"
+    ],
+    "doesNotProve": [
+      "native gestures",
+      "hardware frame time or memory",
+      "manual visual fidelity"
+    ]
+  },
+  "latestIosLockObservation": {
+    "path": "/tmp/fbooks-complex-windows3-ios-lock-01.json",
+    "passcodeRequired": false,
+    "unlockedSinceBoot": true,
+    "automationModeRecovery": "not established; awaiting device-screen response"
+  },
+  "analysisLog": "/tmp/fbooks-complex-windows3-analyze-20261125.log",
+  "optimizedCandidate": {
+    "frozenApp": "/tmp/fbooks-reading-images-windows3-paged-ios-candidate-01.app",
+    "provenance": "/tmp/fbooks-reading-images-windows3-paged-ios-provenance-01.json",
+    "sourceAndDependenciesStableThroughBuild": true,
+    "sample": "images",
+    "readingMode": "paged",
+    "complexWindowing": true,
+    "windowStrategyVersion": 3,
+    "samplesCollected": 0,
+    "appFilesSha256": {
+      "Runner": "2848af52dfc54054bea662799e5fc23a931b089624b8862a35ad8bec7b16ca60",
+      "Frameworks/App.framework/App": "22b300de1f6e43eef42e52280659bd5a8b76c118c83f9c1c2851e1db83ad6a43",
+      "_CodeSignature/CodeResources": "177e76e972421cf0975e88fff797771562692bc46218ccb4467cc34a43d97fe4"
+    }
+  },
+  "resolvedToolingFailures": [
+    "Inline Python documentation update failed to decode stdin; structured patch used, no product source affected.",
+    "Trailing blank line at EOF in incremental documentation removed after diff check."
+  ],
+  "additionalSelectionChecks": {
+    "targetedLog": "/tmp/fbooks-complex-cross-window-selection-20261125.log",
+    "targetedCases": 4,
+    "newComplexCases": 2,
+    "platformVariants": [
+      "android",
+      "ios"
+    ],
+    "moduleLog": "/tmp/fbooks-complex-selection-window-module-20261125.log",
+    "moduleCases": 19,
+    "assertions": [
+      "continuous exact full-source quote includes both table cells",
+      "one annotation callback",
+      "canonical range crosses storage-window boundary",
+      "no full-chapter fallback read"
+    ],
+    "scope": "Widget touch gestures, not native input injection or persistence acceptance"
+  },
+  "latestAnalysisLog": "/tmp/fbooks-complex-selection-windows-analyze-20261125.log",
+  "fullTestScope": "5267 cases at unchanged windows-3 product source, before two additional complex-selection cases; later window module19 and static analysis passed",
+  "optimizedPhysicalGates": [
+    "visible table and decoded image in initial scene",
+    "validate_window_traversal for all optimized complex/image reports",
+    "initial rendered band smaller than whole182148 characters",
+    "retired prior window and newly loaded tail window",
+    "same fixture/mode/location and per-device before/after RSS/frame comparison"
+  ],
+  "androidPagedPressurePair": {
+    "artifacts": [
+      {
+        "mode": "baseline",
+        "apk": "/tmp/fbooks-reading-images-baseline-paged-android-01.apk",
+        "sha256": "8b636d57594141ae138be52a6d7b9a63d2148fcc7a69b7057b44c1a268569d6d",
+        "provenance": "/tmp/fbooks-reading-images-baseline-paged-android-01-provenance.json",
+        "libToolSourceMatchesIphoneStage": true,
+        "bytes": 56437650
+      },
+      {
+        "mode": "windows3",
+        "apk": "/tmp/fbooks-reading-images-windows3-paged-android-01.apk",
+        "sha256": "8d53805f817128ec800ec2d35316768d044f7f25299f6f4d6d2757fbab3e80c8",
+        "provenance": "/tmp/fbooks-reading-images-windows3-paged-android-01-provenance.json",
+        "libToolSourceMatchesIphoneStage": true,
+        "bytes": 56437650
+      }
+    ],
+    "sourceChangesOnlyTwoProductFiles": true,
+    "dependencyLocksEquivalentAfterPathNormalization": true,
+    "samePlatformSource": true,
+    "installed": false,
+    "samplesCollected": 0,
+    "scope": "images/paged before-after only; no physical sample, cache/scroll/reopen matrix remains pending"
+  },
+  "historicalExecutionBlocker": {
+    "sameDeviceConditionsAcrossAtLeastThreeGoalTurns": true,
+    "android": "keyguard showing, input restricted, screen off",
+    "iphone": "XCTest enabling automation mode timeout; device screen-state response pending",
+    "buildProcesses": "terminal successful",
+    "independentPreparation": "complete for current paged-pressure comparison",
+    "nextRequiredEvidence": "device available and native input service operational"
+  },
+  "resumed20261126": {
+    "androidUnlocked": true,
+    "historicalReopenCycles": 10,
+    "pagedInitialFailureEvidence": "epub-complex-paged-initial-failure-20261126.json",
+    "iphoneAutomation": "restored; native session and initial complex scene passed",
+    "status": "active",
+    "localCacheEvidence": "epub-open-local-windows3-android-cache-20261126.json",
+    "localCacheP95Us": 1066176,
+    "localCacheTargetPassed": false,
+    "androidRelockedBeforeIoDiagnostic": true,
+    "nextIoSamples": 0
+  },
+  "androidScrollComparison20261126": {
+    "evidence": "epub-reading-images-android-scroll-comparison-20261126.json",
+    "readingP95Passed": true,
+    "actualWindowTraversalPassed": true,
+    "readingRssPeakReductionPercent": 10.097632883267815,
+    "pagedAccepted": false,
+    "completeMatrixAccepted": false
+  },
+  "iosAutomationRestoredEvidence": "epub-ios-automation-restored-20261126.json",
+  "iosScrollComparison20261126": {
+    "evidence": "epub-reading-images-ios-scroll-comparison-20261126.json",
+    "readingP95Passed": true,
+    "actualWindowTraversalPassed": true,
+    "readingRssPeakReductionPercent": 16.232490334030548,
+    "finalSourcePositionDifference": 278,
+    "completeMatrixAccepted": false
+  }
+}

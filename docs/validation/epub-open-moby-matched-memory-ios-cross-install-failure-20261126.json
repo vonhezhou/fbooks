@@ -1,0 +1,30 @@
+{
+  "date": "2026-11-26",
+  "kind": "ios-matched-opening-cache-precondition-rejection-after-cross-install",
+  "sample": "moby",
+  "failedStep": "baseline cache 01, before native cover tap",
+  "sourceLocationMatchesPublication": false,
+  "measurementReportExists": false,
+  "nativeActionsFileExists": false,
+  "nativeCoverTapInjected": false,
+  "timedCacheSampleCount": 0,
+  "driverLog": "/tmp/fbooks-matched-memory-moby-cache-ios-measurement-20261126-01/cache/baseline/01-driver.log",
+  "driverLogSha256": "21b73ae0411b9e30c9d5c6e6872d537b1ba2ccebd07e74d10e492ccf68733e89",
+  "ready": "/tmp/fbooks-matched-memory-moby-cache-ios-measurement-20261126-01/cache/baseline/01/ready.json",
+  "readySha256": "777dae34be6a95cb7cea587909f44008ba6ecab2e5c23d6b3f8238ab4e1b813f",
+  "acceptedWarmupEvidence": {
+    "baseline": {
+      "report": "/tmp/fbooks-matched-memory-moby-cache-ios-measurement-20261126-01/warmup/baseline/report.json",
+      "sha256": "6a4106cebfaf711d55a843b6014dfa16bb83bf9061d4333633fe07a35ece34bb"
+    },
+    "current": {
+      "report": "/tmp/fbooks-matched-memory-moby-cache-ios-measurement-20261126-01/warmup/current/report.json",
+      "sha256": "d5c9cf7decac582f1314744f3ae1630a77b25e16053d9ae92779cc6c5d2ec3b4"
+    }
+  },
+  "classification": "Temporary comparison-harness orchestration error: baseline install/warmup, current install/warmup, then baseline reinstallation invalidates the isolated fixture source URI precondition. Not a reader latency/RSS failure.",
+  "mechanismConfidence": "Source URI mismatch after package switching is observed; data-container relocation is the likely iOS mechanism, without exporting or editing the database.",
+  "resolution": "Use new independent run identifiers. Per cohort: one install, one warmup, then 20 restarts with skip-install, then switch cohorts. Keep all source, position, thermal and app-identity guards unchanged.",
+  "existingDataDeletedOrRewritten": false,
+  "originalFailedEvidenceRetained": true
+}

@@ -1,0 +1,24 @@
+{
+  "date": "2026-11-25",
+  "kind": "scroll-anchor-trailing-line-gap-regression",
+  "rootCause": "Scroll stopped in the trailing line gap of a paragraph whose actual text is above the viewport. Existing anchor-center guard was restricted to paged mode.",
+  "fix": "Use the same anchorY visibility guard for scroll; no locator version/revision, original file, database or default mode changes.",
+  "red": "Old code saves canonical start 9 although all previous text is offscreen and next visible paragraph starts at 19.",
+  "directTests": 61,
+  "fullTests": 5255,
+  "analysis": "No issues found",
+  "logsSha256": {
+    "/tmp/fbooks-scroll-anchor-gap-red-20261125.log": "6ac0a003cf952f944a0acdd8dd2c1b684cc92361a22a2da0146323c0c440b5e1",
+    "/tmp/fbooks-scroll-anchor-gap-direct-20261125.log": "aa2cddb31d126fdc9d4796e772ade1cf67af7f5cf06b975fb8b4b2aa3c076a41",
+    "/tmp/fbooks-scroll-anchor-gap-analyze-20261125.log": "cccfcb904b3c0f749349d3d3632e5dbc1b316ec61b7bd344838b5bd5becec4aa",
+    "/tmp/fbooks-scroll-anchor-gap-full-20261125.log": "a4d274bb335ae32500da80f7169fdedeebe566da2a708bd9304136ad80f25733"
+  },
+  "coverage": [
+    "Offscreen paragraph with remaining layout gap selects next visible paragraph.",
+    "Existing paged anchors, reflow/restore, window paging, source-glyph proof and failure rejection remain tested."
+  ],
+  "limits": [
+    "Native scroll acceptance follows in a separately frozen group.",
+    "Earlier cache and reopen binaries predate this product change and are not evidence for a final same-source complete matrix."
+  ]
+}

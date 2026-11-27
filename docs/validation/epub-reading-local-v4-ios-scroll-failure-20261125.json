@@ -1,0 +1,40 @@
+{
+  "date": "2026-11-25",
+  "kind": "ios-release-local-scroll-first-batch-rejected",
+  "classification": "under investigation: saved-position or measurement geometry",
+  "measurementAccepted": false,
+  "performanceTargetPassed": null,
+  "failure": "Bad state: Native turn did not persist a new readable position",
+  "completedGestures": 5,
+  "lastStateDiagnostic": {
+    "phase": "readable-proof-unavailable",
+    "atUs": 26685254,
+    "canonicalMovementObserved": true,
+    "frameNumber": 1153,
+    "pageIndex": 9,
+    "lastRegisteredFrame": 1153,
+    "lastTimingFrame": 1152,
+    "proofRejection": "source-glyph-not-visible-or-hit"
+  },
+  "frameworkErrors": [],
+  "nativeGesturesAttempted": 6,
+  "rawFiles": {
+    "report.json": {
+      "path": "/tmp/fbooks-reading-local-v4-scroll-ios-01/final/report.json",
+      "sha256": "9cca7046d9d93bbc92afbc45837af95de25c0f4660e0499171c6a07f1657baa2"
+    },
+    "ready.json": {
+      "path": "/tmp/fbooks-reading-local-v4-scroll-ios-01/final/ready.json",
+      "sha256": "bcec91f529e7aa16ba5b8082cc9dcc495e600549cf37798473540905e6613e09"
+    },
+    "actions.json": {
+      "path": "/tmp/fbooks-reading-local-v4-scroll-ios-01/final/actions.json",
+      "sha256": "6858e593bb10d0b4dc5b20a3cbe07ef367ae6c83d072be3130f9f0bbe16e3543"
+    },
+    "environment.json": {
+      "path": "/tmp/fbooks-reading-local-v4-scroll-ios-01/final/environment.json",
+      "sha256": "5d85942d4924b16b330e08bbdeee7698db295df14b3f4f9a757fae013fb2b262"
+    }
+  },
+  "next": "Collect canonical position and glyph geometry in a separately frozen diagnostic batch; no repeated gestures in the failed batch, no timeout increase."
+}

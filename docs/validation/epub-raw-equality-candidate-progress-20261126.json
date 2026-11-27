@@ -1,0 +1,66 @@
+{
+  "date": "2026-11-26",
+  "kind": "isolated-complete-raw-equality-and-metadata-worker-candidate-progress",
+  "workspaceProductChanged": false,
+  "workspaceTestsChanged": false,
+  "sourceRoot": "/tmp/fbooks-raw-equality-candidate-source-20261126-01",
+  "baseSourceRoot": "/tmp/fbooks-snapshot-metadata-candidate-source-20261126-01",
+  "changedProductFilesFromWorkspace": [
+    "lib/application/reader/flow_reading_migration.dart",
+    "lib/data/reader/local_flow_chapter_artifacts.dart"
+  ],
+  "changedProductFilesFromMetadataCandidate": [
+    "lib/application/reader/flow_reading_migration.dart"
+  ],
+  "scope": "Read both complete chapter bodies and compare full string values before normalization. Equal raw strings need no repeated deterministic normalization; differing strings keep original normalization comparison. Identity/mapping, digests, anchors and latest records are unchanged. Metadata checks retain all worker candidate contracts. No persistent proof reuse.",
+  "qualifiedVerification": {
+    "readerAnalysis": {
+      "path": "/tmp/fbooks-raw-equality-candidate-locked-analyze-20261126-01.log",
+      "sha256": "fe05a96813fd46018f923fe636e09b96296fd751431bf34d8d891001efa80ab5"
+    },
+    "directTests": {
+      "path": "/tmp/fbooks-raw-equality-candidate-locked-direct-tests-20261126-01.log",
+      "sha256": "cff670fb590de2dcfcd70dbe79117279ab1a6bed4e74b249699953f0393437df"
+    },
+    "directTestCount": 100,
+    "offlineEnforcedLockLog": {
+      "path": "/tmp/fbooks-raw-equality-locked-pub-get-20261126-01.log",
+      "sha256": "6109a066b4b71e03d94c2b0f5db02aee9dda80d152a83c2fd4ce48894ef6dff7"
+    },
+    "verificationCoordinator": {
+      "path": "/tmp/fbooks-verify-locked-raw-equality-candidate-20261126-01.py",
+      "sha256": "ef6cc680f058327251ac1639609aefaa47b4deba3b5517ec16994d5b1914f5b6"
+    },
+    "beforeGeneratedAstEquivalence": {
+      "path": "/tmp/fbooks-raw-equality-locked-l10n-ast-before-20261126-01.log",
+      "sha256": "8968f106280768a4618a8f9b4b49dc08dbd8969d2412e19b2a1143306b40b865"
+    },
+    "afterGeneratedAstEquivalence": {
+      "path": "/tmp/fbooks-raw-equality-locked-l10n-ast-after-20261126-01.log",
+      "sha256": "8968f106280768a4618a8f9b4b49dc08dbd8969d2412e19b2a1143306b40b865"
+    }
+  },
+  "candidateFullFlutterSuiteRun": false,
+  "candidateTwentyProcessMeasurementCompleted": true,
+  "candidatePromoted": false,
+  "finalAcceptanceComplete": false,
+  "limits": [
+    "100 direct tests cover correctness contracts only; no speed claim.",
+    "Workspace5283 tests belong to previous promoted source, not this candidate.",
+    "All prior failed cohorts retained.",
+    "No private body/title/location or raw chapter keys in repository evidence."
+  ],
+  "candidateProvenance": {
+    "path": "/tmp/fbooks-raw-equality-local-cache-current-android-20261126-01-provenance.json",
+    "sha256": "654292716af038cfee11669642096cf839a7b50ac0422208c328d4f169e1a8a1"
+  },
+  "candidateApkSha256": "201053ec10ab16c35dd9b60a97dc3bcb33b16a9b350b117c256dbb872570d321",
+  "candidateApkFrozen": true,
+  "candidateTwentyProcessMeasurementStarted": true,
+  "measurementEvidence": "epub-raw-equality-android-local-cache-candidate-20261126.json",
+  "candidateTwentyProcessPerformanceAccepted": false,
+  "latencyP95Us": 1034163,
+  "openingRssP95MiB": 312.77734375,
+  "openingRssP95ChangeVsReconstructedBaselinePercent": 5.151809633870874,
+  "decision": "Do not promote combined candidate: both unchanged latency and RSS thresholds fail. Evaluate minimal raw-equality guard without metadata worker."
+}

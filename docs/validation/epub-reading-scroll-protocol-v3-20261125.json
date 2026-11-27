@@ -1,0 +1,42 @@
+{
+  "date": "2026-11-25",
+  "kind": "reading-protocol-v3-scroll-instrument-verification",
+  "directDartTests": 23,
+  "pythonTests": 15,
+  "fullFlutterTests": 5253,
+  "analysis": "No issues found",
+  "filesSha256": {
+    "tool/probe_epub_open_baseline.dart": "c597de3f149abb3faece362a490d96cb3ac04b726478d334289a498a2f663576",
+    "tool/probe_epub_reading_performance.dart": "93ab6809399589ff565019b043cd58625d5497755994a8e475c2a769cb8e723b",
+    "tool/run_epub_reading_performance.py": "2b8ae9d3c4a876f718850fdb0ce782594e9ea9284352538c0530e8dfeb18807f",
+    "tool/epub_reading_report_validation.py": "444fb7d59877017f658c43e5f62e5fa09449cd152016ee21a6be23acbd35803b",
+    "test/tool/epub_reading_report_validation_test.py": "3078fd25fa0972763607cc05296a47056aa0174942e3b2e7d3544119c7cd80f2"
+  },
+  "logsSha256": {
+    "/tmp/fbooks-reading-scroll-direct-20261125.log": "90f814ea103367491776a1df002eb864b1aaf4ac3db358a5d5aa1ee9f6934e2d",
+    "/tmp/fbooks-reading-scroll-analyze-20261125.log": "bc96785da13b677c41e17505c91ed1b122b147036f2005a982ff02c125f34d76",
+    "/tmp/fbooks-reading-scroll-full-20261125.log": "208ec0e9080eb2a0b0ea2da519878570f70bde9acb92f7dfe4cc6afb8093f590",
+    "/tmp/fbooks-reading-scroll-python-all-20261125.log": "959eb54550c242de2bae0e8b48ddc1aac0904c1c635a6f15957fa8845a25df0d",
+    "/tmp/fbooks-reading-scroll-python-final-20261125.log": "33d5724af20aad6fdc43d80c44fb74efd3f4974a46b4062bd46f3630e07c56ed"
+  },
+  "retainedFailures": [
+    {
+      "log": "/tmp/fbooks-reading-scroll-python-all-20261125.log",
+      "classification": "test invocation environment",
+      "reason": "module-style combined invocation does not provide sibling-test import path required by existing reopen tests",
+      "resolution": "run unittest discovery from test/tool; all 15 pass without changing tests or skipping cases"
+    }
+  ],
+  "contracts": [
+    "Protocol v1/v2 reader retained, v3 additionally checks native touch endpoints and scene mode consistency.",
+    "Scroll gesture is vertical upward; paged direction follows RTL/LTR, finite numeric coordinates required.",
+    "Actual down/up endpoints must be within 1 logical pixel of requested coordinates, covering physical-coordinate rounding.",
+    "Explicit --mode must match installed scene, avoiding a paged result mislabeled as scroll.",
+    "Scroll measurement uses publication-scoped preferences override only; product reading defaults and user library are unchanged.",
+    "Original frame completeness, controls, current position proof, raw percentile recomputation and timing deadlines retained."
+  ],
+  "limits": [
+    "Device scroll sampling occurs after this code verification and is recorded separately.",
+    "Full Flutter run precedes final Python-only --mode guard; Python suite rerun after that change."
+  ]
+}

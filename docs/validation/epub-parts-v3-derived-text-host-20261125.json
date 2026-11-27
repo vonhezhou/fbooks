@@ -1,0 +1,19 @@
+{
+  "date": "2026-11-25",
+  "kind": "host-parts-v3-exact-derived-text-eligibility-and-size",
+  "sampleSha256": "a31973b35b706fc1cbcf752e2d5e4f4afb46f385b313628d33be8f584cc4b8f0",
+  "chapters": 189,
+  "exactBlockTextEligibleChapters": 189,
+  "partsV2Bytes": 16269429,
+  "partsV3Bytes": 11787692,
+  "reductionPct": 27.546983978355964,
+  "oldProfile": "/tmp/fbooks-epub-derived-text-eligibility-20261125.json",
+  "oldProfileSha256": "3f2d083d647df433b5a3ab16cda9ee8c76f60458e3ded511fee24452610d1355",
+  "newProfile": "/tmp/fbooks-epub-derived-text-v3-profile-20261125.json",
+  "newProfileSha256": "f14052037d7841196dbf42715b8aa788c0489075c8107e48113f7e7232a62bee",
+  "limits": [
+    "Host structural generation/readback diagnostic, no mobile timing or memory claim.",
+    "Only exact original chapter.text == complete blocks text may be derived; distinct whitespace or raw text chapters retain their original text.",
+    "No original private filename, markup, text values or database exported."
+  ]
+}

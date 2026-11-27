@@ -1,0 +1,75 @@
+{
+  "date": "2026-11-26",
+  "kind": "single-open-fixed-input-single-chapter-investigation",
+  "beforeEvidence": "epub-open-windows-snapshot-worker-android-cache-20261126.json",
+  "beforeP95Us": 1092247,
+  "status": "retained; both platforms twenty-new-process cache and five-directory first-conversion timing targets passed; memory baseline and reading matrix pending",
+  "candidate": {
+    "singleChapterOnly": true,
+    "requiresFixedInputDigestCapability": true,
+    "scope": "local variable inside one _verifyChapters call; no cross-open state",
+    "fullTextAndAnchorProofEveryOpen": true,
+    "recordsLoadedAfterWholeProof": true,
+    "latestRecordValidationUnchanged": true,
+    "nonfixedAndMultichapterReadsUnchanged": true,
+    "sameObjectIdentityUsesSameTextIndex": true,
+    "hmacOrPersistentProofImplemented": false,
+    "directTests": 46,
+    "analysis": "No issues found",
+    "fullTests": 5277,
+    "androidP95Us": 854808,
+    "androidEvidence": "epub-open-windows-single-proof-android-cache-20261126.json",
+    "androidFirstEvidence": "epub-open-windows-single-proof-android-first-five-20261126.json",
+    "iosCacheEvidence": "epub-open-windows-single-proof-ios-cache-20261126.json",
+    "iosP95Us": 582453,
+    "iosFirstEvidence": "epub-open-windows-single-proof-ios-first-five-20261126.json"
+  },
+  "regressions": {
+    "boundaryRed": "/tmp/fbooks-single-proof-red-boundary-20261126.log",
+    "directLog": "/tmp/fbooks-single-proof-direct-20261126.log",
+    "analysisLog": "/tmp/fbooks-single-proof-analyze-20261126.log",
+    "scope": [
+      "fixed input single chapter reuses within open only",
+      "fresh invalid record rejected after a new full proof",
+      "nonfixed input reread preserved",
+      "multichapter reads and four-chapter budget preserved"
+    ],
+    "fullLog": "/tmp/fbooks-single-proof-full-20261126.log"
+  },
+  "testHarnessFailures": {
+    "initialRed": "/tmp/fbooks-single-proof-red-20261126.log",
+    "cause": "callback assertions were classified as recordsUnavailable by production exception handling; observations moved outside callback",
+    "correctedCompilation": "/tmp/fbooks-single-proof-red-corrected-20261126.log",
+    "cause2": "added observation variable initially had wrong scope; corrected before obtaining boundary red evidence"
+  },
+  "discardedFingerprintLoop": {
+    "utf16Units": 1700000,
+    "oldUs": [
+      3342,
+      3109,
+      3052,
+      2861,
+      2743,
+      2623,
+      2624,
+      2579,
+      2581
+    ],
+    "indexedUs": [
+      3285,
+      3041,
+      2898,
+      2859,
+      2767,
+      2720,
+      2604,
+      2539,
+      2544
+    ],
+    "oldMedianUs": 2743,
+    "indexedMedianUs": 2767,
+    "equivalent": true,
+    "scope": "host AOT synthetic diagnostic only"
+  },
+  "skillAssessment": "Existing Dart unit-test and static-analysis skills suffice; no new skill files."
+}

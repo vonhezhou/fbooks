@@ -1,0 +1,274 @@
+{
+  "date": "2026-11-26",
+  "kind": "snapshot-io-worker-investigation",
+  "scope": "Synthetic component results; no cache-open target claim",
+  "metadata": {
+    "files": 189,
+    "bytesPerFile": 4096,
+    "asyncEightUs": [
+      13352,
+      20151,
+      14969,
+      16986,
+      16151,
+      44955,
+      12964,
+      12492,
+      10757
+    ],
+    "workerSyncUs": [
+      2363,
+      2056,
+      2426,
+      3670,
+      1908,
+      1846,
+      1805,
+      2863,
+      1768
+    ],
+    "asyncEightMedianUs": 14969,
+    "workerSyncMedianUs": 2056,
+    "guards": [
+      "missing",
+      "symlink",
+      "oversize"
+    ],
+    "scope": "synthetic metadata diagnostic; not open acceptance",
+    "pid": 23419,
+    "apkSha256": "b9349440f6bcbc3ef63ca1b12c2f3b43aeb258f5530519aec7f6c98810f3da35",
+    "sourceSha256": "7e5432251f7e55b27813a8945ae54d0b7297f3a84c561ae216605080d4a1f623"
+  },
+  "boundedRead": {
+    "files": 189,
+    "activeReads": 4,
+    "cases": {
+      "4096": {
+        "asyncUs": [
+          131003,
+          115706,
+          94152,
+          95878,
+          97237
+        ],
+        "workerUs": [
+          52094,
+          44581,
+          33300,
+          32792,
+          34603
+        ],
+        "asyncMedianUs": 97237,
+        "workerMedianUs": 34603
+      },
+      "32768": {
+        "asyncUs": [
+          133472,
+          130128,
+          134383,
+          142198,
+          179390
+        ],
+        "workerUs": [
+          69137,
+          70360,
+          77499,
+          81788,
+          81065
+        ],
+        "asyncMedianUs": 134383,
+        "workerMedianUs": 77499
+      }
+    },
+    "scope": "synthetic bounded-read diagnostic; not acceptance",
+    "pid": 26813,
+    "apkSha256": "2f8428018a79830c5f5adc6c5d3fa63b04db14ff6df0dc5708d371cea820a47e",
+    "sourceSha256": "bb16b3d7f0fba39df6e9ce5b80d5c8edb244086fc7ffe3fd5892f0a174db7603"
+  },
+  "originalReports": [
+    {
+      "path": "/tmp/fbooks-stat-android-benchmark-20261126.json",
+      "sha256": "5bacca7a94752e5f41537cf031c9ca1ad3f89ecf4f77052bbe773dd1359139d7"
+    },
+    {
+      "path": "/tmp/fbooks-read-worker-android-benchmark-20261126.json",
+      "sha256": "2d73292753479ebc91dc74fe445a052955efc38dc86ddedee841508f4cdcd7bf"
+    }
+  ],
+  "candidate": {
+    "retained": true,
+    "metadataWorkerImplemented": false,
+    "chapterReadWorkerImplemented": true,
+    "canonicalNormalizerChanged": false,
+    "guards": "nofollow directory and file types, handle length, original length +1 growth detection, finally close, caller SHA and full content/anchors/records proof unchanged",
+    "directTests": 43,
+    "analysis": "No issues found",
+    "fullTests": 5274,
+    "directLog": "/tmp/fbooks-snapshot-worker-direct-20261126.log",
+    "analysisLog": "/tmp/fbooks-snapshot-worker-analyze-clean-20261126.log",
+    "fullLog": "/tmp/fbooks-snapshot-worker-full-20261126.log",
+    "physicalAcceptance": "P95 passed",
+    "cacheEvidence": "epub-open-local-snapshot-worker-android-cache-20261126.json",
+    "p95Us": 958600,
+    "iosCacheEvidence": "epub-open-local-snapshot-worker-ios-cache-20261126.json",
+    "iosP95Us": 830669,
+    "androidFirstEvidence": "epub-open-local-snapshot-worker-android-first-five-20261126.json",
+    "iosFirstEvidence": "epub-open-local-snapshot-worker-ios-first-five-20261126.json"
+  },
+  "environmentFailure": {
+    "initialBuild": "ARMv7 Flutter dependency absent in local Maven cache; ARM64 target build succeeded",
+    "initialAnalysis": "5 infos from two temporary diagnostic scripts accidentally copied through host tool symlink; copies removed after byte equality check, clean analysis passed"
+  },
+  "skillAssessment": "Existing Dart unit-test and static-analysis skills suffice; no new skill created.",
+  "remaining": [
+    "Related reading regressions and complex paged initial same-frame scene",
+    "Original pre-optimization matched opening RSS comparisons"
+  ],
+  "currentOpeningMatrix": [
+    {
+      "sample": "local",
+      "platform": "android",
+      "stage": "snapshot-worker",
+      "group": "cache",
+      "evidence": "epub-open-local-snapshot-worker-android-cache-20261126.json",
+      "samples": 20,
+      "timingPassed": true,
+      "p95Us": 958600,
+      "minUs": 904859,
+      "maxUs": 1000934
+    },
+    {
+      "sample": "local",
+      "platform": "android",
+      "stage": "snapshot-worker",
+      "group": "first-five",
+      "evidence": "epub-open-local-snapshot-worker-android-first-five-20261126.json",
+      "samples": 5,
+      "timingPassed": true,
+      "p95Us": null,
+      "minUs": 7147469,
+      "maxUs": 8444502
+    },
+    {
+      "sample": "local",
+      "platform": "ios",
+      "stage": "snapshot-worker",
+      "group": "cache",
+      "evidence": "epub-open-local-snapshot-worker-ios-cache-20261126.json",
+      "samples": 20,
+      "timingPassed": true,
+      "p95Us": 830669,
+      "minUs": 792867,
+      "maxUs": 831527
+    },
+    {
+      "sample": "local",
+      "platform": "ios",
+      "stage": "snapshot-worker",
+      "group": "first-five",
+      "evidence": "epub-open-local-snapshot-worker-ios-first-five-20261126.json",
+      "samples": 5,
+      "timingPassed": true,
+      "p95Us": null,
+      "minUs": 5517877,
+      "maxUs": 6050241
+    },
+    {
+      "sample": "moby",
+      "platform": "android",
+      "stage": "snapshot-worker",
+      "group": "cache",
+      "evidence": "epub-open-moby-snapshot-worker-android-cache-20261126.json",
+      "samples": 20,
+      "timingPassed": true,
+      "p95Us": 592805,
+      "minUs": 494375,
+      "maxUs": 593889
+    },
+    {
+      "sample": "moby",
+      "platform": "android",
+      "stage": "snapshot-worker",
+      "group": "first-five",
+      "evidence": "epub-open-moby-snapshot-worker-android-first-five-20261126.json",
+      "samples": 5,
+      "timingPassed": true,
+      "p95Us": null,
+      "minUs": 6127822,
+      "maxUs": 7001789
+    },
+    {
+      "sample": "moby",
+      "platform": "ios",
+      "stage": "snapshot-worker",
+      "group": "cache",
+      "evidence": "epub-open-moby-snapshot-worker-ios-cache-20261126.json",
+      "samples": 20,
+      "timingPassed": true,
+      "p95Us": 445259,
+      "minUs": 411549,
+      "maxUs": 446467
+    },
+    {
+      "sample": "moby",
+      "platform": "ios",
+      "stage": "snapshot-worker",
+      "group": "first-five",
+      "evidence": "epub-open-moby-snapshot-worker-ios-first-five-20261126.json",
+      "samples": 5,
+      "timingPassed": true,
+      "p95Us": null,
+      "minUs": 4427753,
+      "maxUs": 4880289
+    },
+    {
+      "sample": "windows",
+      "platform": "android",
+      "stage": "single-proof",
+      "group": "cache",
+      "evidence": "epub-open-windows-single-proof-android-cache-20261126.json",
+      "samples": 20,
+      "timingPassed": true,
+      "p95Us": 854808,
+      "minUs": 717602,
+      "maxUs": 854975
+    },
+    {
+      "sample": "windows",
+      "platform": "android",
+      "stage": "single-proof",
+      "group": "first-five",
+      "evidence": "epub-open-windows-single-proof-android-first-five-20261126.json",
+      "samples": 5,
+      "timingPassed": true,
+      "p95Us": null,
+      "minUs": 1776250,
+      "maxUs": 1875888
+    },
+    {
+      "sample": "windows",
+      "platform": "ios",
+      "stage": "single-proof",
+      "group": "cache",
+      "evidence": "epub-open-windows-single-proof-ios-cache-20261126.json",
+      "samples": 20,
+      "timingPassed": true,
+      "p95Us": 582453,
+      "minUs": 547965,
+      "maxUs": 585061
+    },
+    {
+      "sample": "windows",
+      "platform": "ios",
+      "stage": "single-proof",
+      "group": "first-five",
+      "evidence": "epub-open-windows-single-proof-ios-first-five-20261126.json",
+      "samples": 5,
+      "timingPassed": true,
+      "p95Us": null,
+      "minUs": 1234199,
+      "maxUs": 1251464
+    }
+  ],
+  "matrixQualification": "Each group frozen independently; local/Moby worker-stage source, windows subsequent single-open-fixed-input stage. Different stage binaries are not one final binary."
+}

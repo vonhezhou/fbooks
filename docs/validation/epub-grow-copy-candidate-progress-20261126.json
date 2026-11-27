@@ -1,0 +1,83 @@
+{
+  "date": "2026-11-26",
+  "kind": "isolated-growable-byte-copy-raw-equality-metadata-candidate-progress",
+  "sourceRoot": "/tmp/fbooks-grow-copy-candidate-source-20261126-01",
+  "baseSourceRoot": "/tmp/fbooks-raw-equality-candidate-source-20261126-01",
+  "changedLibFilesFromBase": [],
+  "changedVendoredFilesFromBase": [
+    "lib/src/ref_entities/epub_content_file_ref.dart"
+  ],
+  "changedProductFilesFromWorkspace": [
+    "lib/application/reader/flow_reading_migration.dart",
+    "lib/data/reader/local_flow_chapter_artifacts.dart",
+    "third_party/epub_pro/lib/src/ref_entities/epub_content_file_ref.dart"
+  ],
+  "workspaceProductChanged": false,
+  "workspaceTestsChanged": false,
+  "scope": "Ordinary asynchronous archive reads materialize content once and copy with typed indexed List.generate instead of growable addAll. Still independent mutable growable List<int>. Lazy branch, virtual readContentAsBytes/readHtmlContent dispatch, UTF8 decoding and errors unchanged. Also includes previously isolated metadata worker and complete raw-equality guard. Every source/body/digest/identity/anchor/latest-record proof remains.",
+  "baselineNewContractCount": 6,
+  "baselineNewContractLog": {
+    "path": "/tmp/fbooks-grow-copy-contract-baseline-20261126-01.log",
+    "sha256": "cedce337c1ac942a1fab67e54c0b04e56dd47289f42b537d4665746d7b8765de"
+  },
+  "qualifiedVerification": {
+    "readerAnalysis": {
+      "path": "/tmp/fbooks-grow-copy-candidate-locked-analyze-20261126-01.log",
+      "sha256": "46e00c8d16cdb23b04b033726c52b493ffcebc9a49f8d106d79143e94aebba4d"
+    },
+    "directTests": {
+      "path": "/tmp/fbooks-grow-copy-candidate-locked-direct-tests-20261126-01.log",
+      "sha256": "5a65ec0d3fe582e07e37aabd5208f6e113af7796f6ee22057d74b132dab3d67d"
+    },
+    "directTestCount": 316,
+    "directTestFiles": {
+      "path": "/tmp/fbooks-grow-copy-candidate-direct-test-files-20261126-01.json",
+      "sha256": "7e56f876f8e9fb1ecca3450f73c8489c6723522f4839f93c1a735c3c503ae70c"
+    },
+    "offlineEnforcedLockLog": {
+      "path": "/tmp/fbooks-grow-copy-locked-pub-get-20261126-01.log",
+      "sha256": "6109a066b4b71e03d94c2b0f5db02aee9dda80d152a83c2fd4ce48894ef6dff7"
+    },
+    "verificationCoordinator": {
+      "path": "/tmp/fbooks-verify-locked-grow-copy-candidate-20261126-01.py",
+      "sha256": "34c7ff443b2978888648794f2df94633c0528db787092ceb5a79c29b8e5d35bf"
+    },
+    "beforeGeneratedAstEquivalence": {
+      "path": "/tmp/fbooks-grow-copy-locked-l10n-ast-before-20261126-01.log",
+      "sha256": "8968f106280768a4618a8f9b4b49dc08dbd8969d2412e19b2a1143306b40b865"
+    },
+    "afterGeneratedAstEquivalence": {
+      "path": "/tmp/fbooks-grow-copy-locked-l10n-ast-after-20261126-01.log",
+      "sha256": "8968f106280768a4618a8f9b4b49dc08dbd8969d2412e19b2a1143306b40b865"
+    }
+  },
+  "candidatePromoted": true,
+  "candidateTwentyProcessMeasurementCompleted": true,
+  "candidateFullFlutterSuiteRun": true,
+  "finalAcceptanceComplete": false,
+  "limits": [
+    "New tests establish existing byte/error/growth/isolation contracts and pass before and after, not speed.",
+    "Host synthetic AOT selection and single device byte timings do not establish performance acceptance.",
+    "Workspace remains prior5283-validated product source until complete20-process latency/RSS evidence justifies promotion.",
+    "Product source qualification must compare vendored file hashes as well as lib manifest; lib-only equality is insufficient for this candidate.",
+    "No private body/title/location/raw chapter keys stored."
+  ],
+  "candidateProvenance": {
+    "path": "/tmp/fbooks-grow-copy-local-cache-current-android-20261126-01-provenance.json",
+    "sha256": "6b6a27f96c10496c1d07d17687c993832d66c537f1ca540b3e0d0e3cd70c36f3"
+  },
+  "candidateApkSha256": "51fb8848cc053416d240c55ad7ddab272cb4bd4f0519d4b3baea09d5df55e575",
+  "candidateApkFrozen": true,
+  "candidateTwentyProcessMeasurementStarted": true,
+  "measurementEvidence": "epub-grow-copy-android-local-cache-candidate-20261126.json",
+  "candidateTwentyProcessPerformanceAccepted": true,
+  "latencyP95Us": 992901,
+  "openingRssP95MiB": 308.21875,
+  "openingRssP95ChangeVsReconstructedBaselinePercent": 3.6192677417660413,
+  "decision": "Candidate meets unchanged20-process Android local cache latency/RSS thresholds. Promote exact source and tests, then require full workspace analysis/test and final-source requalification. Late-series slow values/maxima retained; no universal or causal speed claim.",
+  "workspaceValidation": {
+    "evidence": "epub-grow-copy-workspace-validation-20261126.json",
+    "sha256": "9f1a36517fc09d30884b70171256d5c1540869ebc19666bfe5952223036b77c3"
+  },
+  "promotedEvidence": "epub-open-local-grow-copy-current-android-cache-20261126.json"
+}

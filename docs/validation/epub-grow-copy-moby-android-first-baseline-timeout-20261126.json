@@ -1,0 +1,32 @@
+{
+  "date": "2026-11-26",
+  "kind": "reconstructed-old-core-moby-first-conversion-timeout",
+  "classification": "existing-reconstructed-baseline-path-failure-not-current-product-regression; exact cause still unproven",
+  "sample": "moby",
+  "platform": "android",
+  "cohort": "baseline",
+  "number": 1,
+  "probeError": "TimeoutException after 0:00:30.000000: Future not completed",
+  "measurementAccepted": false,
+  "qualifiedOpeningMeasurements": 0,
+  "report": {
+    "path": "/tmp/fbooks-grow-copy-matched-memory-moby-first-android-measurement-20261126-01/baseline/01/report.json",
+    "sha256": "3f10309bf11f7ec62c50ea439b18d32942e95e7bb5704a2c2364d41d45678765"
+  },
+  "environment": {
+    "path": "/tmp/fbooks-grow-copy-matched-memory-moby-first-android-measurement-20261126-01/baseline/01/environment.json",
+    "sha256": "8d3aec6b4eccbc6d470f43b95ee610803ebcb7f0b1c3a8029b9dc16cdfda9014"
+  },
+  "lastStageMessage": "EPUB reader session opened.",
+  "sourceUnchanged": true,
+  "frameworkErrorCount": 0,
+  "providerFailureCount": 0,
+  "currentCohortStarted": false,
+  "timeoutChanged": false,
+  "finalAcceptanceComplete": false,
+  "remaining": "Diagnose unfinished old-core conversion while preserving30s failure; do not treat incomplete RSS or missing readable time as baseline acceptance. Current-source five-directory measurements still pending.",
+  "limits": [
+    "The old15-file reconstructed core differs from currentSource9. This failure does not establish a current-source latency failure.",
+    "No admitted sample replaced, no timeout increased and no failed report deleted."
+  ]
+}

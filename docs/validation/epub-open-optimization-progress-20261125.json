@@ -1,0 +1,1037 @@
+{
+  "date": "2026-11-25",
+  "kind": "intermediate-android-release-optimization-observations",
+  "qualification": "Independent diagnostic runs, not a same-build acceptance series. Original 30-second failures remain failures. No overall performance pass.",
+  "rows": [
+    {
+      "pid": 5378,
+      "sampleSha256": "81bc079841a38e91a02a7776d04786a2fc311cfd300064e9fc533ce7c54cf7b4",
+      "savedLocator": "{\"index\":3,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":\"epub:preface_001.xhtml#\",\"version\":1,\"key\":\"epub:preface_001.xhtml#\",\"revision\":\"424-167e7128-fb38708a\",\"start\":20,\"end\":20}",
+      "openToReadableUs": 1044462,
+      "openSampledRssPeakBytes": 327704576,
+      "measurementAccepted": true,
+      "compatibilityExposed": true,
+      "compatibilityReason": null,
+      "sourceUnchanged": true,
+      "probeError": null,
+      "name": "bounded-handle-android-check",
+      "apkSha256": "4052414a60ac057e71911dd6c4b82f0a796630b8a58e9dfe2d415abf8b154080",
+      "rawDirectory": "/tmp/fbooks-bounded-handle-android-check",
+      "hardwareDevice": "23117RK66C",
+      "detailTrace": false,
+      "reportSha256": "c53bf474da1fd292114504580d1c3209de4e9912f09cc6c7b7185b34d36d6965",
+      "stageLogCount": 18,
+      "boundaryStages": [
+        {
+          "atUs": 1658208,
+          "message": "EPUB conversion artifact ready."
+        },
+        {
+          "atUs": 1658211,
+          "message": "EPUB compatibility preflight started."
+        },
+        {
+          "atUs": 1658535,
+          "message": "EPUB chapter preflight 0/144."
+        },
+        {
+          "atUs": 1786695,
+          "message": "EPUB chapter preflight 16/144."
+        },
+        {
+          "atUs": 1874606,
+          "message": "EPUB chapter preflight 32/144."
+        },
+        {
+          "atUs": 1984573,
+          "message": "EPUB chapter preflight 48/144."
+        },
+        {
+          "atUs": 2100131,
+          "message": "EPUB chapter preflight 64/144."
+        },
+        {
+          "atUs": 2175969,
+          "message": "EPUB chapter preflight 80/144."
+        },
+        {
+          "atUs": 2262309,
+          "message": "EPUB chapter preflight 96/144."
+        },
+        {
+          "atUs": 2346960,
+          "message": "EPUB chapter preflight 112/144."
+        },
+        {
+          "atUs": 2409863,
+          "message": "EPUB chapter preflight 128/144."
+        },
+        {
+          "atUs": 2506154,
+          "message": "EPUB anchor comparison started."
+        },
+        {
+          "atUs": 2506297,
+          "message": "EPUB anchor comparison finished."
+        },
+        {
+          "atUs": 2506298,
+          "message": "EPUB record loading started."
+        },
+        {
+          "atUs": 2506821,
+          "message": "EPUB record loading finished."
+        },
+        {
+          "atUs": 2507325,
+          "message": "EPUB compatibility preflight finished."
+        },
+        {
+          "atUs": 2507396,
+          "message": "EPUB legacy session close started."
+        },
+        {
+          "atUs": 2509226,
+          "message": "EPUB legacy session close finished."
+        }
+      ],
+      "cumulativeStageUs": {},
+      "renderSettingsByFrame": {
+        "164": {
+          "mode": "paged",
+          "doublePage": false,
+          "direction": "leftToRight",
+          "fontSize": 18.0,
+          "fontId": "",
+          "fallbackFontId": "",
+          "lineHeight": 1.7,
+          "horizontalPadding": 24.0,
+          "topPadding": 16.0,
+          "bottomPadding": 8.0,
+          "paragraphSpacing": 0.0,
+          "firstLineIndent": 0,
+          "letterSpacing": 0.0,
+          "alignment": "inherit",
+          "appearance": "light",
+          "renderer": "mesh",
+          "viewportWidth": 411.42857142857144,
+          "viewportHeight": 742.6666666666667,
+          "devicePixelRatio": 2.625,
+          "refreshRateHz": 120.00000762939453,
+          "textScaleAtOne": 1.0,
+          "sourceChapterLength": 424,
+          "windowStart": 0,
+          "windowEnd": 424
+        },
+        "165": {
+          "mode": "paged",
+          "doublePage": false,
+          "direction": "leftToRight",
+          "fontSize": 18.0,
+          "fontId": "",
+          "fallbackFontId": "",
+          "lineHeight": 1.7,
+          "horizontalPadding": 24.0,
+          "topPadding": 16.0,
+          "bottomPadding": 8.0,
+          "paragraphSpacing": 0.0,
+          "firstLineIndent": 0,
+          "letterSpacing": 0.0,
+          "alignment": "inherit",
+          "appearance": "light",
+          "renderer": "mesh",
+          "viewportWidth": 411.42857142857144,
+          "viewportHeight": 742.6666666666667,
+          "devicePixelRatio": 2.625,
+          "refreshRateHz": 120.00000762939453,
+          "textScaleAtOne": 1.0,
+          "sourceChapterLength": 424,
+          "windowStart": 0,
+          "windowEnd": 424
+        }
+      }
+    },
+    {
+      "pid": 7916,
+      "sampleSha256": "81bc079841a38e91a02a7776d04786a2fc311cfd300064e9fc533ce7c54cf7b4",
+      "savedLocator": "{\"index\":3,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":\"epub:preface_001.xhtml#\",\"version\":1,\"key\":\"epub:preface_001.xhtml#\",\"revision\":\"424-167e7128-fb38708a\",\"start\":20,\"end\":20}",
+      "openToReadableUs": 1077669,
+      "openSampledRssPeakBytes": 325853184,
+      "measurementAccepted": true,
+      "compatibilityExposed": true,
+      "compatibilityReason": null,
+      "sourceUnchanged": true,
+      "probeError": null,
+      "name": "bounded-handle-android-trace",
+      "apkSha256": "90919a6e2f30863b05b3d398dbca50dccc626d7b21dde57a4efc3457513a57f4",
+      "rawDirectory": "/tmp/fbooks-bounded-handle-android-trace",
+      "hardwareDevice": "23117RK66C",
+      "detailTrace": true,
+      "reportSha256": "0fae83b6d60f6058de184a15b2b4ab08a9ee3edbfeb8a7c44dac797ea5693bec",
+      "stageLogCount": 1026,
+      "boundaryStages": [
+        {
+          "atUs": 1538264,
+          "message": "EPUB conversion artifact ready."
+        },
+        {
+          "atUs": 1538268,
+          "message": "EPUB compatibility preflight started."
+        },
+        {
+          "atUs": 1538749,
+          "message": "EPUB chapter preflight 0/144."
+        },
+        {
+          "atUs": 1676934,
+          "message": "EPUB chapter preflight 16/144."
+        },
+        {
+          "atUs": 1762643,
+          "message": "EPUB chapter preflight 32/144."
+        },
+        {
+          "atUs": 1862567,
+          "message": "EPUB chapter preflight 48/144."
+        },
+        {
+          "atUs": 1972587,
+          "message": "EPUB chapter preflight 64/144."
+        },
+        {
+          "atUs": 2048467,
+          "message": "EPUB chapter preflight 80/144."
+        },
+        {
+          "atUs": 2145643,
+          "message": "EPUB chapter preflight 96/144."
+        },
+        {
+          "atUs": 2240338,
+          "message": "EPUB chapter preflight 112/144."
+        },
+        {
+          "atUs": 2305423,
+          "message": "EPUB chapter preflight 128/144."
+        },
+        {
+          "atUs": 2399973,
+          "message": "EPUB anchor comparison started."
+        },
+        {
+          "atUs": 2400139,
+          "message": "EPUB anchor comparison finished."
+        },
+        {
+          "atUs": 2400140,
+          "message": "EPUB record loading started."
+        },
+        {
+          "atUs": 2400647,
+          "message": "EPUB record loading finished."
+        },
+        {
+          "atUs": 2401351,
+          "message": "EPUB compatibility preflight finished."
+        },
+        {
+          "atUs": 2401437,
+          "message": "EPUB legacy session close started."
+        },
+        {
+          "atUs": 2402939,
+          "message": "EPUB legacy session close finished."
+        }
+      ],
+      "cumulativeStageUs": {},
+      "renderSettingsByFrame": {
+        "167": {
+          "mode": "paged",
+          "doublePage": false,
+          "direction": "leftToRight",
+          "fontSize": 18.0,
+          "fontId": "",
+          "fallbackFontId": "",
+          "lineHeight": 1.7,
+          "horizontalPadding": 24.0,
+          "topPadding": 16.0,
+          "bottomPadding": 8.0,
+          "paragraphSpacing": 0.0,
+          "firstLineIndent": 0,
+          "letterSpacing": 0.0,
+          "alignment": "inherit",
+          "appearance": "light",
+          "renderer": "mesh",
+          "viewportWidth": 411.42857142857144,
+          "viewportHeight": 742.6666666666667,
+          "devicePixelRatio": 2.625,
+          "refreshRateHz": 120.00000762939453,
+          "textScaleAtOne": 1.0,
+          "sourceChapterLength": 424,
+          "windowStart": 0,
+          "windowEnd": 424
+        },
+        "168": {
+          "mode": "paged",
+          "doublePage": false,
+          "direction": "leftToRight",
+          "fontSize": 18.0,
+          "fontId": "",
+          "fallbackFontId": "",
+          "lineHeight": 1.7,
+          "horizontalPadding": 24.0,
+          "topPadding": 16.0,
+          "bottomPadding": 8.0,
+          "paragraphSpacing": 0.0,
+          "firstLineIndent": 0,
+          "letterSpacing": 0.0,
+          "alignment": "inherit",
+          "appearance": "light",
+          "renderer": "mesh",
+          "viewportWidth": 411.42857142857144,
+          "viewportHeight": 742.6666666666667,
+          "devicePixelRatio": 2.625,
+          "refreshRateHz": 120.00000762939453,
+          "textScaleAtOne": 1.0,
+          "sourceChapterLength": 424,
+          "windowStart": 0,
+          "windowEnd": 424
+        }
+      }
+    },
+    {
+      "pid": 9693,
+      "sampleSha256": "81bc079841a38e91a02a7776d04786a2fc311cfd300064e9fc533ce7c54cf7b4",
+      "savedLocator": "{\"index\":3,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":null,\"version\":1,\"key\":\"epub:preface_001.xhtml#\",\"revision\":\"424-167e7128-fb38708a\",\"start\":20,\"end\":20}",
+      "openToReadableUs": null,
+      "openSampledRssPeakBytes": null,
+      "measurementAccepted": false,
+      "compatibilityExposed": false,
+      "compatibilityReason": null,
+      "sourceUnchanged": true,
+      "probeError": "TimeoutException after 0:00:30.000000: Future not completed",
+      "name": "first-cost-android-trace",
+      "apkSha256": "2d5b5302486fe3eac5c9545a6dd8e04e22d30f89f82a93066e6886c0d9d6de6c",
+      "rawDirectory": "/tmp/fbooks-first-cost-android-trace",
+      "hardwareDevice": "23117RK66C",
+      "detailTrace": true,
+      "reportSha256": "57fdea312c03d9180a8897015cced42f74f4b704ac6d8a0c1e707aa838e5bc14",
+      "stageLogCount": 1318,
+      "boundaryStages": [
+        {
+          "atUs": 1371071,
+          "message": "EPUB chapter publication started."
+        },
+        {
+          "atUs": 33446007,
+          "message": "EPUB chapter publication lease released."
+        },
+        {
+          "atUs": 33448205,
+          "message": "EPUB conversion source snapshot released."
+        },
+        {
+          "atUs": 33506753,
+          "message": "EPUB published chapter snapshot reopened."
+        },
+        {
+          "atUs": 33545823,
+          "message": "EPUB conversion artifact ready."
+        },
+        {
+          "atUs": 33545911,
+          "message": "EPUB compatibility preflight started."
+        },
+        {
+          "atUs": 33546921,
+          "message": "EPUB chapter preflight 0/144."
+        },
+        {
+          "atUs": 33763676,
+          "message": "EPUB chapter preflight 16/144."
+        },
+        {
+          "atUs": 33868467,
+          "message": "EPUB chapter preflight 32/144."
+        },
+        {
+          "atUs": 33970983,
+          "message": "EPUB chapter preflight 48/144."
+        },
+        {
+          "atUs": 34072865,
+          "message": "EPUB chapter preflight 64/144."
+        },
+        {
+          "atUs": 34143639,
+          "message": "EPUB chapter preflight 80/144."
+        },
+        {
+          "atUs": 34215102,
+          "message": "EPUB chapter preflight 96/144."
+        },
+        {
+          "atUs": 34291419,
+          "message": "EPUB chapter preflight 112/144."
+        },
+        {
+          "atUs": 34342580,
+          "message": "EPUB chapter preflight 128/144."
+        },
+        {
+          "atUs": 34422739,
+          "message": "EPUB anchor comparison started."
+        },
+        {
+          "atUs": 34422947,
+          "message": "EPUB anchor comparison finished."
+        },
+        {
+          "atUs": 34422948,
+          "message": "EPUB record loading started."
+        },
+        {
+          "atUs": 34424311,
+          "message": "EPUB record loading finished."
+        },
+        {
+          "atUs": 34424985,
+          "message": "EPUB compatibility preflight finished."
+        },
+        {
+          "atUs": 34425085,
+          "message": "EPUB legacy session close started."
+        },
+        {
+          "atUs": 34428456,
+          "message": "EPUB legacy session close finished."
+        }
+      ],
+      "cumulativeStageUs": {
+        "encodeAndPersist": 5246321
+      },
+      "lateDiagnosticSha256": "de84d4f7772c7e8cafc6cece958d8090aa4d705561d4efba46cb15389dfad626",
+      "renderSettingsByFrame": {}
+    },
+    {
+      "pid": 13364,
+      "sampleSha256": "81bc079841a38e91a02a7776d04786a2fc311cfd300064e9fc533ce7c54cf7b4",
+      "savedLocator": "{\"index\":3,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":null,\"version\":1,\"key\":\"epub:preface_001.xhtml#\",\"revision\":\"424-167e7128-fb38708a\",\"start\":20,\"end\":20}",
+      "openToReadableUs": null,
+      "openSampledRssPeakBytes": null,
+      "measurementAccepted": false,
+      "compatibilityExposed": false,
+      "compatibilityReason": null,
+      "sourceUnchanged": true,
+      "probeError": "TimeoutException after 0:00:30.000000: Future not completed",
+      "name": "first-content-android-trace",
+      "apkSha256": "20e20a6995ea6a71ccbfdd22584afb3b5e4b7982dc2551ca4335878439997728",
+      "rawDirectory": "/tmp/fbooks-first-content-android-trace",
+      "hardwareDevice": "23117RK66C",
+      "detailTrace": true,
+      "reportSha256": "b034eca5aaea0d20f65f8a94bf503b0949db49057acbfe21328e0b204ba68571",
+      "stageLogCount": 1750,
+      "boundaryStages": [
+        {
+          "atUs": 1412805,
+          "message": "EPUB chapter publication started."
+        },
+        {
+          "atUs": 31356887,
+          "message": "EPUB chapter publication lease released."
+        },
+        {
+          "atUs": 31359497,
+          "message": "EPUB conversion source snapshot released."
+        },
+        {
+          "atUs": 31408989,
+          "message": "EPUB published chapter snapshot reopened."
+        },
+        {
+          "atUs": 31435717,
+          "message": "EPUB conversion artifact ready."
+        },
+        {
+          "atUs": 31435722,
+          "message": "EPUB compatibility preflight started."
+        },
+        {
+          "atUs": 31436313,
+          "message": "EPUB chapter preflight 0/144."
+        },
+        {
+          "atUs": 31577838,
+          "message": "EPUB chapter preflight 16/144."
+        },
+        {
+          "atUs": 31672545,
+          "message": "EPUB chapter preflight 32/144."
+        },
+        {
+          "atUs": 31768183,
+          "message": "EPUB chapter preflight 48/144."
+        },
+        {
+          "atUs": 31879043,
+          "message": "EPUB chapter preflight 64/144."
+        },
+        {
+          "atUs": 31941758,
+          "message": "EPUB chapter preflight 80/144."
+        },
+        {
+          "atUs": 32010900,
+          "message": "EPUB chapter preflight 96/144."
+        },
+        {
+          "atUs": 32071581,
+          "message": "EPUB chapter preflight 112/144."
+        },
+        {
+          "atUs": 32122101,
+          "message": "EPUB chapter preflight 128/144."
+        },
+        {
+          "atUs": 32211497,
+          "message": "EPUB anchor comparison started."
+        },
+        {
+          "atUs": 32211658,
+          "message": "EPUB anchor comparison finished."
+        },
+        {
+          "atUs": 32211659,
+          "message": "EPUB record loading started."
+        },
+        {
+          "atUs": 32214402,
+          "message": "EPUB record loading finished."
+        },
+        {
+          "atUs": 32215295,
+          "message": "EPUB compatibility preflight finished."
+        },
+        {
+          "atUs": 32215383,
+          "message": "EPUB legacy session close started."
+        },
+        {
+          "atUs": 32217948,
+          "message": "EPUB legacy session close finished."
+        }
+      ],
+      "cumulativeStageUs": {
+        "styles resolved": 3407544,
+        "blocks parsed": 20405578,
+        "encodeAndPersist": 5043078
+      },
+      "lateDiagnosticSha256": "8438f56763a69015428b4c0043df113c4d1df30564f48b79f71510556e839df8",
+      "renderSettingsByFrame": {}
+    },
+    {
+      "pid": 14818,
+      "sampleSha256": "81bc079841a38e91a02a7776d04786a2fc311cfd300064e9fc533ce7c54cf7b4",
+      "savedLocator": "{\"index\":3,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":null,\"version\":1,\"key\":\"epub:preface_001.xhtml#\",\"revision\":\"424-167e7128-fb38708a\",\"start\":20,\"end\":20}",
+      "openToReadableUs": 23997400,
+      "openSampledRssPeakBytes": 333045760,
+      "measurementAccepted": true,
+      "compatibilityExposed": true,
+      "compatibilityReason": null,
+      "sourceUnchanged": true,
+      "probeError": null,
+      "name": "css-rule-filter-android-first",
+      "apkSha256": "ce2d6e832ee1244f89db2bf9205666ac00fd59a213e6b2856f16c5edff282881",
+      "rawDirectory": "/tmp/fbooks-css-rule-filter-android-first",
+      "hardwareDevice": "23117RK66C",
+      "detailTrace": true,
+      "reportSha256": "7c3238244c84b6d44c314934cd4941bbbd874ccaf157d390de1262fb6f191634",
+      "stageLogCount": 1750,
+      "boundaryStages": [
+        {
+          "atUs": 1497210,
+          "message": "EPUB chapter publication started."
+        },
+        {
+          "atUs": 24352158,
+          "message": "EPUB chapter publication lease released."
+        },
+        {
+          "atUs": 24355622,
+          "message": "EPUB conversion source snapshot released."
+        },
+        {
+          "atUs": 24416706,
+          "message": "EPUB published chapter snapshot reopened."
+        },
+        {
+          "atUs": 24457249,
+          "message": "EPUB conversion artifact ready."
+        },
+        {
+          "atUs": 24457256,
+          "message": "EPUB compatibility preflight started."
+        },
+        {
+          "atUs": 24458032,
+          "message": "EPUB chapter preflight 0/144."
+        },
+        {
+          "atUs": 24627535,
+          "message": "EPUB chapter preflight 16/144."
+        },
+        {
+          "atUs": 24720354,
+          "message": "EPUB chapter preflight 32/144."
+        },
+        {
+          "atUs": 24825912,
+          "message": "EPUB chapter preflight 48/144."
+        },
+        {
+          "atUs": 24929108,
+          "message": "EPUB chapter preflight 64/144."
+        },
+        {
+          "atUs": 25000392,
+          "message": "EPUB chapter preflight 80/144."
+        },
+        {
+          "atUs": 25087234,
+          "message": "EPUB chapter preflight 96/144."
+        },
+        {
+          "atUs": 25179669,
+          "message": "EPUB chapter preflight 112/144."
+        },
+        {
+          "atUs": 25246286,
+          "message": "EPUB chapter preflight 128/144."
+        },
+        {
+          "atUs": 25343797,
+          "message": "EPUB anchor comparison started."
+        },
+        {
+          "atUs": 25343957,
+          "message": "EPUB anchor comparison finished."
+        },
+        {
+          "atUs": 25343958,
+          "message": "EPUB record loading started."
+        },
+        {
+          "atUs": 25344474,
+          "message": "EPUB record loading finished."
+        },
+        {
+          "atUs": 25345063,
+          "message": "EPUB compatibility preflight finished."
+        },
+        {
+          "atUs": 25345139,
+          "message": "EPUB legacy session close started."
+        },
+        {
+          "atUs": 25347026,
+          "message": "EPUB legacy session close finished."
+        }
+      ],
+      "cumulativeStageUs": {
+        "styles resolved": 3043314,
+        "blocks parsed": 13910353,
+        "encodeAndPersist": 4678641
+      },
+      "renderSettingsByFrame": {
+        "2916": {
+          "mode": "paged",
+          "doublePage": false,
+          "direction": "leftToRight",
+          "fontSize": 18.0,
+          "fontId": "",
+          "fallbackFontId": "",
+          "lineHeight": 1.7,
+          "horizontalPadding": 24.0,
+          "topPadding": 16.0,
+          "bottomPadding": 8.0,
+          "paragraphSpacing": 0.0,
+          "firstLineIndent": 0,
+          "letterSpacing": 0.0,
+          "alignment": "inherit",
+          "appearance": "light",
+          "renderer": "mesh",
+          "viewportWidth": 411.42857142857144,
+          "viewportHeight": 742.6666666666667,
+          "devicePixelRatio": 2.625,
+          "refreshRateHz": 120.00000762939453,
+          "textScaleAtOne": 1.0,
+          "sourceChapterLength": 424,
+          "windowStart": 0,
+          "windowEnd": 424
+        },
+        "2917": {
+          "mode": "paged",
+          "doublePage": false,
+          "direction": "leftToRight",
+          "fontSize": 18.0,
+          "fontId": "",
+          "fallbackFontId": "",
+          "lineHeight": 1.7,
+          "horizontalPadding": 24.0,
+          "topPadding": 16.0,
+          "bottomPadding": 8.0,
+          "paragraphSpacing": 0.0,
+          "firstLineIndent": 0,
+          "letterSpacing": 0.0,
+          "alignment": "inherit",
+          "appearance": "light",
+          "renderer": "mesh",
+          "viewportWidth": 411.42857142857144,
+          "viewportHeight": 742.6666666666667,
+          "devicePixelRatio": 2.625,
+          "refreshRateHz": 120.00000762939453,
+          "textScaleAtOne": 1.0,
+          "sourceChapterLength": 424,
+          "windowStart": 0,
+          "windowEnd": 424
+        }
+      }
+    },
+    {
+      "pid": 16771,
+      "sampleSha256": "81bc079841a38e91a02a7776d04786a2fc311cfd300064e9fc533ce7c54cf7b4",
+      "savedLocator": "{\"index\":3,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":null,\"version\":1,\"key\":\"epub:preface_001.xhtml#\",\"revision\":\"424-167e7128-fb38708a\",\"start\":20,\"end\":20}",
+      "openToReadableUs": 16619910,
+      "openSampledRssPeakBytes": 331661312,
+      "measurementAccepted": true,
+      "compatibilityExposed": true,
+      "compatibilityReason": null,
+      "sourceUnchanged": true,
+      "probeError": null,
+      "name": "css-match-cache-android-first",
+      "apkSha256": "f7bd1b64a12fb70ce2871fc583f859c3fb00b328f6e5a5e39c3e6c12c862c567",
+      "rawDirectory": "/tmp/fbooks-css-match-cache-android-first",
+      "hardwareDevice": "23117RK66C",
+      "detailTrace": true,
+      "reportSha256": "699564b035bbde115594de3be60b0e5da3b7014231bd991995bf4f0a9f631302",
+      "stageLogCount": 1750,
+      "boundaryStages": [
+        {
+          "atUs": 1396978,
+          "message": "EPUB chapter publication started."
+        },
+        {
+          "atUs": 17118874,
+          "message": "EPUB chapter publication lease released."
+        },
+        {
+          "atUs": 17120572,
+          "message": "EPUB conversion source snapshot released."
+        },
+        {
+          "atUs": 17149646,
+          "message": "EPUB published chapter snapshot reopened."
+        },
+        {
+          "atUs": 17167372,
+          "message": "EPUB conversion artifact ready."
+        },
+        {
+          "atUs": 17167375,
+          "message": "EPUB compatibility preflight started."
+        },
+        {
+          "atUs": 17167712,
+          "message": "EPUB chapter preflight 0/144."
+        },
+        {
+          "atUs": 17275449,
+          "message": "EPUB chapter preflight 16/144."
+        },
+        {
+          "atUs": 17344081,
+          "message": "EPUB chapter preflight 32/144."
+        },
+        {
+          "atUs": 17434730,
+          "message": "EPUB chapter preflight 48/144."
+        },
+        {
+          "atUs": 17519057,
+          "message": "EPUB chapter preflight 64/144."
+        },
+        {
+          "atUs": 17588016,
+          "message": "EPUB chapter preflight 80/144."
+        },
+        {
+          "atUs": 17663549,
+          "message": "EPUB chapter preflight 96/144."
+        },
+        {
+          "atUs": 17730226,
+          "message": "EPUB chapter preflight 112/144."
+        },
+        {
+          "atUs": 17780860,
+          "message": "EPUB chapter preflight 128/144."
+        },
+        {
+          "atUs": 17870904,
+          "message": "EPUB anchor comparison started."
+        },
+        {
+          "atUs": 17871076,
+          "message": "EPUB anchor comparison finished."
+        },
+        {
+          "atUs": 17871077,
+          "message": "EPUB record loading started."
+        },
+        {
+          "atUs": 17871782,
+          "message": "EPUB record loading finished."
+        },
+        {
+          "atUs": 17872946,
+          "message": "EPUB compatibility preflight finished."
+        },
+        {
+          "atUs": 17873063,
+          "message": "EPUB legacy session close started."
+        },
+        {
+          "atUs": 17877019,
+          "message": "EPUB legacy session close finished."
+        }
+      ],
+      "cumulativeStageUs": {
+        "styles resolved": 2482985,
+        "blocks parsed": 8450840,
+        "encodeAndPersist": 4010972
+      },
+      "renderSettingsByFrame": {
+        "2039": {
+          "mode": "paged",
+          "doublePage": false,
+          "direction": "leftToRight",
+          "fontSize": 18.0,
+          "fontId": "",
+          "fallbackFontId": "",
+          "lineHeight": 1.7,
+          "horizontalPadding": 24.0,
+          "topPadding": 16.0,
+          "bottomPadding": 8.0,
+          "paragraphSpacing": 0.0,
+          "firstLineIndent": 0,
+          "letterSpacing": 0.0,
+          "alignment": "inherit",
+          "appearance": "light",
+          "renderer": "mesh",
+          "viewportWidth": 411.42857142857144,
+          "viewportHeight": 742.6666666666667,
+          "devicePixelRatio": 2.625,
+          "refreshRateHz": 120.00000762939453,
+          "textScaleAtOne": 1.0,
+          "sourceChapterLength": 424,
+          "windowStart": 0,
+          "windowEnd": 424
+        },
+        "2040": {
+          "mode": "paged",
+          "doublePage": false,
+          "direction": "leftToRight",
+          "fontSize": 18.0,
+          "fontId": "",
+          "fallbackFontId": "",
+          "lineHeight": 1.7,
+          "horizontalPadding": 24.0,
+          "topPadding": 16.0,
+          "bottomPadding": 8.0,
+          "paragraphSpacing": 0.0,
+          "firstLineIndent": 0,
+          "letterSpacing": 0.0,
+          "alignment": "inherit",
+          "appearance": "light",
+          "renderer": "mesh",
+          "viewportWidth": 411.42857142857144,
+          "viewportHeight": 742.6666666666667,
+          "devicePixelRatio": 2.625,
+          "refreshRateHz": 120.00000762939453,
+          "textScaleAtOne": 1.0,
+          "sourceChapterLength": 424,
+          "windowStart": 0,
+          "windowEnd": 424
+        }
+      }
+    },
+    {
+      "pid": 17371,
+      "sampleSha256": "81bc079841a38e91a02a7776d04786a2fc311cfd300064e9fc533ce7c54cf7b4",
+      "savedLocator": "{\"index\":3,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":null,\"version\":1,\"key\":\"epub:preface_001.xhtml#\",\"revision\":\"424-167e7128-fb38708a\",\"start\":20,\"end\":20}",
+      "openToReadableUs": 9904905,
+      "openSampledRssPeakBytes": 329801728,
+      "measurementAccepted": true,
+      "compatibilityExposed": true,
+      "compatibilityReason": null,
+      "sourceUnchanged": true,
+      "probeError": null,
+      "name": "css-parsed-rules-android-first",
+      "apkSha256": "e084a3fc77a09a89f5c185dafae346fa816dcce0a1e0ca50a39fb39c0a6df98a",
+      "rawDirectory": "/tmp/fbooks-css-parsed-rules-android-first",
+      "hardwareDevice": "23117RK66C",
+      "detailTrace": true,
+      "reportSha256": "b4a6fd4d92b52d06dc1aef54fb263cacc0ed7083f25ad4b4463bcdb817d4286a",
+      "stageLogCount": 1750,
+      "boundaryStages": [
+        {
+          "atUs": 1484470,
+          "message": "EPUB chapter publication started."
+        },
+        {
+          "atUs": 10477601,
+          "message": "EPUB chapter publication lease released."
+        },
+        {
+          "atUs": 10480411,
+          "message": "EPUB conversion source snapshot released."
+        },
+        {
+          "atUs": 10510902,
+          "message": "EPUB published chapter snapshot reopened."
+        },
+        {
+          "atUs": 10527695,
+          "message": "EPUB conversion artifact ready."
+        },
+        {
+          "atUs": 10527699,
+          "message": "EPUB compatibility preflight started."
+        },
+        {
+          "atUs": 10528022,
+          "message": "EPUB chapter preflight 0/144."
+        },
+        {
+          "atUs": 10646602,
+          "message": "EPUB chapter preflight 16/144."
+        },
+        {
+          "atUs": 10725828,
+          "message": "EPUB chapter preflight 32/144."
+        },
+        {
+          "atUs": 10807145,
+          "message": "EPUB chapter preflight 48/144."
+        },
+        {
+          "atUs": 10888324,
+          "message": "EPUB chapter preflight 64/144."
+        },
+        {
+          "atUs": 10957262,
+          "message": "EPUB chapter preflight 80/144."
+        },
+        {
+          "atUs": 11031594,
+          "message": "EPUB chapter preflight 96/144."
+        },
+        {
+          "atUs": 11090162,
+          "message": "EPUB chapter preflight 112/144."
+        },
+        {
+          "atUs": 11141511,
+          "message": "EPUB chapter preflight 128/144."
+        },
+        {
+          "atUs": 11235722,
+          "message": "EPUB anchor comparison started."
+        },
+        {
+          "atUs": 11235874,
+          "message": "EPUB anchor comparison finished."
+        },
+        {
+          "atUs": 11235874,
+          "message": "EPUB record loading started."
+        },
+        {
+          "atUs": 11236363,
+          "message": "EPUB record loading finished."
+        },
+        {
+          "atUs": 11237801,
+          "message": "EPUB compatibility preflight finished."
+        },
+        {
+          "atUs": 11237875,
+          "message": "EPUB legacy session close started."
+        },
+        {
+          "atUs": 11239464,
+          "message": "EPUB legacy session close finished."
+        }
+      ],
+      "cumulativeStageUs": {
+        "styles resolved": 2524862,
+        "blocks parsed": 1887651,
+        "encodeAndPersist": 3791245
+      },
+      "renderSettingsByFrame": {
+        "1235": {
+          "mode": "paged",
+          "doublePage": false,
+          "direction": "leftToRight",
+          "fontSize": 18.0,
+          "fontId": "",
+          "fallbackFontId": "",
+          "lineHeight": 1.7,
+          "horizontalPadding": 24.0,
+          "topPadding": 16.0,
+          "bottomPadding": 8.0,
+          "paragraphSpacing": 0.0,
+          "firstLineIndent": 0,
+          "letterSpacing": 0.0,
+          "alignment": "inherit",
+          "appearance": "light",
+          "renderer": "mesh",
+          "viewportWidth": 411.42857142857144,
+          "viewportHeight": 742.6666666666667,
+          "devicePixelRatio": 2.625,
+          "refreshRateHz": 120.00000762939453,
+          "textScaleAtOne": 1.0,
+          "sourceChapterLength": 424,
+          "windowStart": 0,
+          "windowEnd": 424
+        },
+        "1236": {
+          "mode": "paged",
+          "doublePage": false,
+          "direction": "leftToRight",
+          "fontSize": 18.0,
+          "fontId": "",
+          "fallbackFontId": "",
+          "lineHeight": 1.7,
+          "horizontalPadding": 24.0,
+          "topPadding": 16.0,
+          "bottomPadding": 8.0,
+          "paragraphSpacing": 0.0,
+          "firstLineIndent": 0,
+          "letterSpacing": 0.0,
+          "alignment": "inherit",
+          "appearance": "light",
+          "renderer": "mesh",
+          "viewportWidth": 411.42857142857144,
+          "viewportHeight": 742.6666666666667,
+          "devicePixelRatio": 2.625,
+          "refreshRateHz": 120.00000762939453,
+          "textScaleAtOne": 1.0,
+          "sourceChapterLength": 424,
+          "windowStart": 0,
+          "windowEnd": 424
+        }
+      }
+    }
+  ]
+}

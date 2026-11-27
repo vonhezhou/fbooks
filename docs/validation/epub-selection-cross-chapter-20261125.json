@@ -1,0 +1,568 @@
+{
+  "date": "2026-11-25",
+  "feature": "S3u: one cross-chapter annotation with independent source ranges",
+  "status": "complete_with_scope_limits",
+  "previousStage": "epub-selection-mixed-20261125.json",
+  "sourceAtEvidenceTimeSha256": {
+    "lib/domain/reading/reading_locator.dart": "0c553461bf029b2552031288d08bb67b2744db357b43614d3b5757f09cbdcdae",
+    "lib/domain/reading/reading_annotation.dart": "b935ed93f2833a71453e5e9197bdf57d6d0b08aaaa02c9076121df2a3de77dd2",
+    "lib/data/persistence/reading_locator_codec.dart": "4869e737fee58b16e6aefe007e73232c47bcb5a0cc45682812c8022940d22808",
+    "lib/application/reader/flow_annotation_parts.dart": "eda6bb54d87c9a1e8315a937e286bbcff971aff29805f80037252d7198a46cd8",
+    "lib/application/reader/flow_reading_migration.dart": "a1a8ff476f9de1dc3f3752db47c21f9ffce6e621b4e6eaa6c4bd4928974745e3",
+    "lib/application/reader/flow_book_selection_band.dart": "b009092b652f59ac148a7ee62482c2d46344211b5b3c5f67eb7fa2a764b80506",
+    "lib/data/reader/converting_flow_reading_session.dart": "431aaa6b3d1377b0bdd914d8abe8bb4d9c697a7898f3ec4e470f5f182a798eca",
+    "lib/features/reader/presentation/flow_reader_page.dart": "9161f4c995a89b8cd1027b29e48075077a76d028f24075d415abfc4c1241b24a",
+    "lib/features/reader/presentation/flow_book_selection_view.dart": "3eeca7b6665584cebe58870782da926e8e38c5640bb2bd7c940a0be2ba022edb",
+    "lib/features/reader/presentation/flow_content_viewport.dart": "60d27f287af480242e1902941a37b782d38e666286946f8fb8fab92ccad738b7",
+    "lib/features/reader/presentation/flow_text_selection.dart": "5181b32c026d2edfdaf57b6fbf67162f811f51e0cd8b385b12c3a334d1500dab",
+    "tool/probe_flow_cross_chapter_selection.dart": "6aa2d89353270766bc059bf19bf0c9550e6e23063eae3e32c68566d6cb62ef4e",
+    "tool/run_flow_selection_paging.py": "d6506ac0143294b66996ab907f8ae111363fe6daba43eae7317c65938a8cb67c"
+  },
+  "sourceSnapshotMeaning": "Current source snapshot. The first four native cases preceded the select-all failure recovery fix and SQLite probe extension; the final two SQLite cases use current product code. Historical native reports do not claim to be final binaries.",
+  "verification": {
+    "analyze": {
+      "path": "/tmp/fbooks-cross-chapter-final3-analyze.log",
+      "bytes": 96,
+      "sha256": "87d1fb447b3c0af0821bcdae77692b6c4fa0c70592e1d07d9592e67c589caf8c"
+    },
+    "analyzeResult": "No issues found",
+    "fullSuite": {
+      "path": "/tmp/fbooks-cross-chapter-full-test.log",
+      "bytes": 1312578,
+      "sha256": "1d5bc15c7991f625d72f9fb373ee04633fd233cdcb30edf4ce4d845ad3f774c6",
+      "passedCases": 5169
+    },
+    "fullSuiteScope": "Current product code. One pixel test and isolated probe code were added later; the pixel test was checked separately. Do not relabel this full run as 5170.",
+    "realFont": {
+      "path": "/tmp/fbooks-cross-chapter-real-font-fixed.log",
+      "bytes": 28674,
+      "sha256": "18bbd152b8e12b55472f8885b9629fb8a7061a0eb5b286689433d32801362709",
+      "passedCases": 149
+    },
+    "font": "/System/Library/Fonts/Supplemental/Arial.ttf",
+    "prependPixel": {
+      "path": "/tmp/fbooks-cross-chapter-pixel.log",
+      "bytes": 267,
+      "sha256": "cd48197e00afdc8e6a7d7a63b8e7ad9248b310fe9a2ca65e564cc6a31d63fac9",
+      "passedCases": 1
+    },
+    "pixelTolerance": 0.1,
+    "cliGuards": {
+      "path": "/tmp/fbooks-cross-chapter-cli-guards.log",
+      "bytes": 147,
+      "sha256": "8a6b86821af8a38dd5ffe402df48addcacec0c5521862a5cb17a445929e77eea",
+      "passedCases": 3
+    },
+    "nativeCases": [
+      {
+        "platform": "android",
+        "phase": "end_paged",
+        "report": {
+          "path": "/tmp/fbooks-cross-chapter-native-android-end-fixed/report.json",
+          "bytes": 14518,
+          "sha256": "b469175f5ac7b1144d35b9ca49a67c9b527992cbe76d96c54091954676e4724f"
+        },
+        "passed": true,
+        "pid": 13476,
+        "fullChapterReads": 0,
+        "locatorType": "text-multi-range",
+        "locatorValue": {
+          "version": 1,
+          "chapters": [
+            {
+              "index": 1,
+              "offset": 0,
+              "paragraph": null,
+              "character": null,
+              "chapter": "source:1",
+              "version": 1,
+              "key": "source:1",
+              "revision": "1058-ac0e7e6b-cb3dafe5",
+              "start": 366,
+              "end": 1058
+            },
+            {
+              "index": 2,
+              "offset": 0,
+              "paragraph": null,
+              "character": null,
+              "chapter": "source:2",
+              "version": 1,
+              "key": "source:2",
+              "revision": "1058-9ae4f9e1-f94b0a05",
+              "start": 0,
+              "end": 1001
+            }
+          ]
+        },
+        "pointerEvents": 126,
+        "releaseStable": true,
+        "oppositeEndpointStayed": true
+      },
+      {
+        "platform": "ios",
+        "phase": "end_paged",
+        "report": {
+          "path": "/tmp/fbooks-cross-chapter-native-ios-end/report.json",
+          "bytes": 4127,
+          "sha256": "cdebfe671f3d5fe7e7a7d63f942ad84b440810e0cfb84013b4a54537bb9c65c6"
+        },
+        "passed": true,
+        "pid": 30146,
+        "fullChapterReads": 0,
+        "locatorType": "text-multi-range",
+        "locatorValue": {
+          "version": 1,
+          "chapters": [
+            {
+              "index": 1,
+              "offset": 0,
+              "paragraph": null,
+              "character": null,
+              "chapter": "source:1",
+              "version": 1,
+              "key": "source:1",
+              "revision": "1058-ac0e7e6b-cb3dafe5",
+              "start": 366,
+              "end": 1058
+            },
+            {
+              "index": 2,
+              "offset": 0,
+              "paragraph": null,
+              "character": null,
+              "chapter": "source:2",
+              "version": 1,
+              "key": "source:2",
+              "revision": "1058-9ae4f9e1-f94b0a05",
+              "start": 0,
+              "end": 912
+            }
+          ]
+        },
+        "pointerEvents": 33,
+        "releaseStable": true,
+        "oppositeEndpointStayed": true
+      },
+      {
+        "platform": "android",
+        "phase": "start_scroll",
+        "report": {
+          "path": "/tmp/fbooks-cross-chapter-native-android-start-scroll/report.json",
+          "bytes": 14570,
+          "sha256": "27ac60cef7e37412824004bdaa93a16652b3a085762b1831296d0159ecbb38ec"
+        },
+        "passed": true,
+        "pid": 13857,
+        "fullChapterReads": 0,
+        "locatorType": "text-multi-range",
+        "locatorValue": {
+          "version": 1,
+          "chapters": [
+            {
+              "index": 0,
+              "offset": 0,
+              "paragraph": null,
+              "character": null,
+              "chapter": "source:0",
+              "version": 1,
+              "key": "source:0",
+              "revision": "1058-1fff9a39-cd0a31c5",
+              "start": 20,
+              "end": 1058
+            },
+            {
+              "index": 1,
+              "offset": 0,
+              "paragraph": null,
+              "character": null,
+              "chapter": "source:1",
+              "version": 1,
+              "key": "source:1",
+              "revision": "1058-ac0e7e6b-cb3dafe5",
+              "start": 0,
+              "end": 373
+            }
+          ]
+        },
+        "pointerEvents": 126,
+        "releaseStable": true,
+        "oppositeEndpointStayed": true
+      },
+      {
+        "platform": "ios",
+        "phase": "start_scroll",
+        "report": {
+          "path": "/tmp/fbooks-cross-chapter-native-ios-start-scroll/report.json",
+          "bytes": 4969,
+          "sha256": "69ea67c81e5577cb945eebb4c959ee0ab37fd435497a0a576ba12af4222e3efe"
+        },
+        "passed": true,
+        "pid": 31228,
+        "fullChapterReads": 0,
+        "locatorType": "text-multi-range",
+        "locatorValue": {
+          "version": 1,
+          "chapters": [
+            {
+              "index": 0,
+              "offset": 0,
+              "paragraph": null,
+              "character": null,
+              "chapter": "source:0",
+              "version": 1,
+              "key": "source:0",
+              "revision": "1058-1fff9a39-cd0a31c5",
+              "start": 17,
+              "end": 1058
+            },
+            {
+              "index": 1,
+              "offset": 0,
+              "paragraph": null,
+              "character": null,
+              "chapter": "source:1",
+              "version": 1,
+              "key": "source:1",
+              "revision": "1058-ac0e7e6b-cb3dafe5",
+              "start": 0,
+              "end": 406
+            }
+          ]
+        },
+        "pointerEvents": 42,
+        "releaseStable": true,
+        "oppositeEndpointStayed": true
+      },
+      {
+        "platform": "android",
+        "phase": "sqlite_end_paged",
+        "report": {
+          "path": "/tmp/fbooks-cross-chapter-native-android-sqlite-metrics/report.json",
+          "bytes": 12566,
+          "sha256": "ad9dd553253530de93c19415bafcb95c2ebe42a969bae2a7ff753f6a9c087fdd"
+        },
+        "passed": true,
+        "pid": 15288,
+        "fullChapterReads": 0,
+        "locatorType": "text-multi-range",
+        "locatorValue": {
+          "version": 1,
+          "chapters": [
+            {
+              "index": 1,
+              "offset": 0,
+              "paragraph": null,
+              "character": null,
+              "chapter": "source:1",
+              "version": 1,
+              "key": "source:1",
+              "revision": "1058-ac0e7e6b-cb3dafe5",
+              "start": 366,
+              "end": 1058
+            },
+            {
+              "index": 2,
+              "offset": 0,
+              "paragraph": null,
+              "character": null,
+              "chapter": "source:2",
+              "version": 1,
+              "key": "source:2",
+              "revision": "1058-9ae4f9e1-f94b0a05",
+              "start": 0,
+              "end": 1001
+            }
+          ]
+        },
+        "pointerEvents": 88,
+        "releaseStable": true,
+        "oppositeEndpointStayed": true,
+        "newProcessRecovery": {
+          "report": {
+            "path": "/tmp/fbooks-cross-chapter-native-android-sqlite-metrics/restore-report.json",
+            "bytes": 2737,
+            "sha256": "b9d5ea413b3a37c5192cef896a2213cde62c43b8c2fcd6fee40fd2629e70e048"
+          },
+          "pid": 15551,
+          "differentPid": true,
+          "recordCount": 1,
+          "exactFields": [
+            "id",
+            "quote",
+            "note",
+            "color",
+            "createdAt",
+            "updatedAt",
+            "locatorType",
+            "locatorValue"
+          ],
+          "passed": true
+        }
+      },
+      {
+        "platform": "ios",
+        "phase": "sqlite_start_scroll",
+        "report": {
+          "path": "/tmp/fbooks-cross-chapter-native-ios-sqlite/report.json",
+          "bytes": 6882,
+          "sha256": "11507ed95cb423c07e435c275ff69b8e8578aad5077c431b1568eb8da5cfbecb"
+        },
+        "passed": true,
+        "pid": 34404,
+        "fullChapterReads": 0,
+        "locatorType": "text-multi-range",
+        "locatorValue": {
+          "version": 1,
+          "chapters": [
+            {
+              "index": 0,
+              "offset": 0,
+              "paragraph": null,
+              "character": null,
+              "chapter": "source:0",
+              "version": 1,
+              "key": "source:0",
+              "revision": "1058-1fff9a39-cd0a31c5",
+              "start": 17,
+              "end": 1058
+            },
+            {
+              "index": 1,
+              "offset": 0,
+              "paragraph": null,
+              "character": null,
+              "chapter": "source:1",
+              "version": 1,
+              "key": "source:1",
+              "revision": "1058-ac0e7e6b-cb3dafe5",
+              "start": 0,
+              "end": 406
+            }
+          ]
+        },
+        "pointerEvents": 42,
+        "releaseStable": true,
+        "oppositeEndpointStayed": true,
+        "newProcessRecovery": {
+          "report": {
+            "path": "/tmp/fbooks-cross-chapter-native-ios-sqlite/restore-report.json",
+            "bytes": 2444,
+            "sha256": "8ad69ae21d4cfbb80e466564e06bc76eacdaa1b5b77fa703bbb5f02140d4b508"
+          },
+          "pid": 34433,
+          "differentPid": true,
+          "recordCount": 1,
+          "exactFields": [
+            "id",
+            "quote",
+            "note",
+            "color",
+            "createdAt",
+            "updatedAt",
+            "locatorType",
+            "locatorValue"
+          ],
+          "passed": true
+        }
+      }
+    ],
+    "visualCases": [
+      {
+        "width": 390,
+        "dark": false,
+        "original": {
+          "path": "/tmp/fbooks-cross-chapter-highlight-390.0-false.png",
+          "bytes": 78658,
+          "sha256": "bdf23d474d49731994be78e82a7245bd23ca74afbd3c87f8e75994e686b16b7e"
+        },
+        "dimensions": [
+          390,
+          844
+        ],
+        "jpeg82Bytes": 89302,
+        "reviewed": true,
+        "passed": true
+      },
+      {
+        "width": 390,
+        "dark": true,
+        "original": {
+          "path": "/tmp/fbooks-cross-chapter-highlight-390.0-true.png",
+          "bytes": 86269,
+          "sha256": "bc3f96409e915410b4fdba26105b108946e3fe0993797d98c94cd3c001060a27"
+        },
+        "dimensions": [
+          390,
+          844
+        ],
+        "jpeg82Bytes": 82847,
+        "reviewed": true,
+        "passed": true
+      },
+      {
+        "width": 800,
+        "dark": false,
+        "original": {
+          "path": "/tmp/fbooks-cross-chapter-highlight-800.0-false.png",
+          "bytes": 69813,
+          "sha256": "9356afb10b251bdaef561f13c8cdce9b36e018b1036ec521ad11271d46898980"
+        },
+        "dimensions": [
+          800,
+          844
+        ],
+        "jpeg82Bytes": 94093,
+        "reviewed": true,
+        "passed": true
+      },
+      {
+        "width": 800,
+        "dark": true,
+        "original": {
+          "path": "/tmp/fbooks-cross-chapter-highlight-800.0-true.png",
+          "bytes": 74665,
+          "sha256": "9196819ddd546f81c84256b06e93b42a9c162f97c971e8e5f8b41787d86d112c"
+        },
+        "dimensions": [
+          800,
+          844
+        ],
+        "jpeg82Bytes": 87721,
+        "reviewed": true,
+        "passed": true
+      },
+      {
+        "width": 1280,
+        "dark": false,
+        "original": {
+          "path": "/tmp/fbooks-cross-chapter-highlight-1280.0-false.png",
+          "bytes": 68767,
+          "sha256": "864115bcec9775798cceb1607a2c141b6fe3b841c6b305d4b8ee44aeee5ddb80"
+        },
+        "dimensions": [
+          1280,
+          844
+        ],
+        "jpeg82Bytes": 101573,
+        "reviewed": true,
+        "passed": true
+      },
+      {
+        "width": 1280,
+        "dark": true,
+        "original": {
+          "path": "/tmp/fbooks-cross-chapter-highlight-1280.0-true.png",
+          "bytes": 73923,
+          "sha256": "2c83bca06dcec7779a07014d77943babeedd9cc4d70f6b5b79c38af18ffe77b9"
+        },
+        "dimensions": [
+          1280,
+          844
+        ],
+        "jpeg82Bytes": 94550,
+        "reviewed": true,
+        "passed": true
+      }
+    ]
+  },
+  "storageContract": {
+    "schemaVersion": 14,
+    "newType": "text-multi-range",
+    "oldTypeUnchanged": "text-range",
+    "singleRecordFields": [
+      "id",
+      "quote",
+      "note",
+      "color",
+      "createdAt",
+      "updatedAt"
+    ],
+    "sourceFieldsPerChapter": [
+      "chapterIndex",
+      "chapterKey",
+      "revision",
+      "start",
+      "end",
+      "version"
+    ],
+    "temporaryBandIdentityPersisted": false
+  },
+  "failuresRetained": [
+    {
+      "category": "integration_fixed",
+      "reason": "Reprojected cursor cancelled selection; stale index after same-chapter reload; background animation; prepared preview reload; select-all failure invalidated old band.",
+      "logs": [
+        {
+          "path": "/tmp/fbooks-cross-chapter-view-first.log",
+          "bytes": 4804,
+          "sha256": "5aa6c85c9c5c30fa6626d569b29c98dda170cdb388fc1d35371f0a4e38d61794"
+        },
+        {
+          "path": "/tmp/fbooks-cross-chapter-root-second.log",
+          "bytes": 106031,
+          "sha256": "2cc7eabdad4c23e6af4ea5f7b319bcd561666052aed961d9295b84f558549aa7"
+        },
+        {
+          "path": "/tmp/fbooks-cross-chapter-root-preview.log",
+          "bytes": 19334,
+          "sha256": "15543b878eb15c3f231ecfd7a8122317b7cdcb4a2d063ffce622c01603855013"
+        },
+        {
+          "path": "/tmp/fbooks-cross-chapter-real-font.log",
+          "bytes": 47366,
+          "sha256": "955fad40c135e2b1cfd32b8ac9ab8142308b6116fa841c278ad4f36626190063"
+        }
+      ]
+    },
+    {
+      "category": "fixture_fixed",
+      "reason": "Incorrect expected window number; SDK releases artificial selection leases without a real selection; visual tests now use saved source ranges.",
+      "logs": [
+        {
+          "path": "/tmp/fbooks-cross-chapter-cancel-tests.log",
+          "bytes": 13299,
+          "sha256": "abcfb44d46bc6a5baddc3f1b0e9c456533908f9df98012aeaeec6cf46f1fd2af"
+        },
+        {
+          "path": "/tmp/fbooks-cross-chapter-cancel-fixed.log",
+          "bytes": 339,
+          "sha256": "4619406b49a5a034ec7a8849cf8a6ba858a6801518cfd7ce5887837b388dcf00"
+        }
+      ]
+    },
+    {
+      "category": "environment_or_probe_fixed",
+      "reason": "Missing unrelated ABI engines; initial fixture lacked semantic blocks; initial SQLite long press observed a 10 px first-pointer shift. Reused platform metrics stability instead of increasing timeout.",
+      "logs": [
+        {
+          "path": "/tmp/fbooks-cross-chapter-android-build.log",
+          "bytes": 13090,
+          "sha256": "965487231cbd8f213def2e06da5dbbee9c5ffd07b00236511d09279ae1654bb8"
+        },
+        {
+          "path": "/tmp/fbooks-cross-chapter-native-android-end.log",
+          "bytes": 542,
+          "sha256": "7ad7ee31e44393c1c43394d108b20f06e5ebae63d8da34159202dc31591e1bad"
+        },
+        {
+          "path": "/tmp/fbooks-cross-chapter-native-android-sqlite.log",
+          "bytes": 499,
+          "sha256": "c7cb6fa2c86b563426cb8b68ab9ece3df15fee08700bffc2bb8b7ba15cf9ee64"
+        },
+        {
+          "path": "/tmp/fbooks-cross-chapter-native-android-sqlite/failed-report.json",
+          "bytes": 3844,
+          "sha256": "bf3ac8bc189fc6ffba04482d61fa01b3a500b2e4e250fdba82a16b4bd818a748"
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "Native input uses dedicated simulators and synthetic LTR text, not hardware or desktop OS mouse input.",
+    "Native cases cover paged end-handle forward and scrolling start-handle backward. RTL, spreads and other directions use Widget coverage; more native bidi samples remain.",
+    "Performance thresholds, new formats, ZIP decompression caching and complex atomic structures remain outside this stage.",
+    "Historical S3s/S3t hashes and counts are unchanged."
+  ],
+  "skillAssessment": "No new skill. Existing source-coordinate, cancellation and stable-input guidance was reused; architecture, roadmap, backlog and evidence were updated."
+}

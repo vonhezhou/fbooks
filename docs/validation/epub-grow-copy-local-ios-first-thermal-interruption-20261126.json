@@ -1,0 +1,33 @@
+{
+  "date": "2026-11-26",
+  "kind": "ios-local-first-pre-click-thermal-interruption",
+  "classification": "environment-condition-not-product-test-failure",
+  "sample": "local",
+  "platform": "ios",
+  "cohort": "baseline",
+  "qualifiedProcessesRetained": 4,
+  "nextQualifiedNumber": 5,
+  "conversionClickSentForRejectedGuard": false,
+  "rejectedBeforeClickGuard": {
+    "mode": "baseline",
+    "number": 5,
+    "source": "/tmp/fbooks-grow-copy-matched-memory-local-first-ios-measurement-20261126-01/baseline-05-thermal-guard.json",
+    "sha256": "efc09e87c3a160b2470f4cbca14f96646058ef5eb1a00c66fa03dc4a5905b8be",
+    "thermalState": 1
+  },
+  "initialCollectorLog": {
+    "path": "/tmp/fbooks-grow-copy-local-ios-first-cohorts-20261126-01.log",
+    "sha256": "4b023351de762f170572578f437cd486477812bbb21fd56e65004910f91587ea"
+  },
+  "indexBeforeRecovery": {
+    "path": "/tmp/fbooks-grow-copy-matched-memory-local-first-ios-measurement-20261126-01/reports-index-before-thermal-recovery.json",
+    "sha256": "fee6ed80658502d07a8b1bb638a9a2b5875392d0a2dab2f35a83b52aa94ec0ad"
+  },
+  "remaining": "Wait for observed nominal thermalState0, then collect one additional baseline and five current independent fresh-directory processes without rerunning the first four. No timeout/threshold changes.",
+  "finalAcceptanceComplete": false,
+  "limits": [
+    "No fifth directory/process was started by this rejected pre-click guard. It is not a latency outlier exclusion.",
+    "Actual guard state and raw sample files remain unchanged.",
+    "Temporary cooling pause is outside all measurements and must be recorded with resumed execution segment."
+  ]
+}

@@ -1,0 +1,183 @@
+{
+  "date": "2026-11-25",
+  "kind": "ios-release-detailed-cache-preflight-diagnostic",
+  "sampleSha256": "a31973b35b706fc1cbcf752e2d5e4f4afb46f385b313628d33be8f584cc4b8f0",
+  "diagnosticOnly": true,
+  "sourceProvenance": "/tmp/fbooks-local-trace-ios-provenance-01.json",
+  "sourceProvenanceSha256": "10e2a60d95b2a087957641bb16080ec50d0cb2ac297fcdbd660b30f9323cf60e",
+  "rows": [
+    {
+      "pid": 3768,
+      "openToReadableUs": 1196303,
+      "preflightUs": 892867,
+      "preflightChapterParts": 189,
+      "preflightChapterBytes": 16269429,
+      "codecParseElapsedSumUs": 247064,
+      "codecResourceElapsedSumUs": 46554,
+      "codecUnpackElapsedSumUs": 224894,
+      "readWaits": {
+        "legacy read": {
+          "count": 189,
+          "sumUs": 1308949,
+          "medianUs": 6556,
+          "maxUs": 18795
+        },
+        "anchor read": {
+          "count": 189,
+          "sumUs": 1298973,
+          "medianUs": 6486,
+          "maxUs": 18751
+        },
+        "converted read": {
+          "count": 189,
+          "sumUs": 1339305,
+          "medianUs": 6446,
+          "maxUs": 18661
+        }
+      },
+      "stageLogObserverWorkUs": 528,
+      "rawReport": "/tmp/fbooks-local-trace-ios-series-01/01/report.json",
+      "rawReportSha256": "9296b4f050ee416fe939a3a8ec559fdadcb04f1839aba244ae754ab0a5180227",
+      "environmentAfter": "/tmp/fbooks-local-trace-ios-series-01/01/environment-after.json",
+      "environmentAfterSha256": "64c0ceb8e34c7f3cf5dbadcb440a01214acea8b4feecdbe32245435969426d4a"
+    },
+    {
+      "pid": 3769,
+      "openToReadableUs": 1179272,
+      "preflightUs": 882751,
+      "preflightChapterParts": 189,
+      "preflightChapterBytes": 16269429,
+      "codecParseElapsedSumUs": 237935,
+      "codecResourceElapsedSumUs": 42245,
+      "codecUnpackElapsedSumUs": 230342,
+      "readWaits": {
+        "legacy read": {
+          "count": 189,
+          "sumUs": 1223486,
+          "medianUs": 5846,
+          "maxUs": 19005
+        },
+        "anchor read": {
+          "count": 189,
+          "sumUs": 1213997,
+          "medianUs": 5834,
+          "maxUs": 18993
+        },
+        "converted read": {
+          "count": 189,
+          "sumUs": 1326636,
+          "medianUs": 6115,
+          "maxUs": 18858
+        }
+      },
+      "stageLogObserverWorkUs": 498,
+      "rawReport": "/tmp/fbooks-local-trace-ios-series-01/02/report.json",
+      "rawReportSha256": "d027442870207408c7f3d1b69d84b1ce2c50c102d05e2076767c3b627d823d21",
+      "environmentAfter": "/tmp/fbooks-local-trace-ios-series-01/02/environment-after.json",
+      "environmentAfterSha256": "5bd4abb751e2334a2ab185f47ea15ed0f3321ee2c13852e5c29789d3b3046e8c"
+    },
+    {
+      "pid": 3770,
+      "openToReadableUs": 1179326,
+      "preflightUs": 896212,
+      "preflightChapterParts": 189,
+      "preflightChapterBytes": 16269429,
+      "codecParseElapsedSumUs": 251188,
+      "codecResourceElapsedSumUs": 41533,
+      "codecUnpackElapsedSumUs": 223250,
+      "readWaits": {
+        "legacy read": {
+          "count": 189,
+          "sumUs": 1305714,
+          "medianUs": 6673,
+          "maxUs": 19429
+        },
+        "anchor read": {
+          "count": 189,
+          "sumUs": 1298212,
+          "medianUs": 6628,
+          "maxUs": 19417
+        },
+        "converted read": {
+          "count": 189,
+          "sumUs": 1326690,
+          "medianUs": 6350,
+          "maxUs": 19201
+        }
+      },
+      "stageLogObserverWorkUs": 452,
+      "rawReport": "/tmp/fbooks-local-trace-ios-series-01/03/report.json",
+      "rawReportSha256": "828050a9e4d3a445fb8cadee6c90affdb5f11159995af7319962bb386883e760",
+      "environmentAfter": "/tmp/fbooks-local-trace-ios-series-01/03/environment-after.json",
+      "environmentAfterSha256": "d51a7a8cb252ef48866019d653ad8f2d09145361f776f69fd8bc5f81792fecd9"
+    }
+  ],
+  "hostShapeProfile": "/tmp/fbooks-epub-shape-profile-20261125.json",
+  "hostShapeProfileSha256": "4cf1f69a0367f4c67069d75bd605cb0feb8e1880179fec9f67402aa408d3d033",
+  "hostShapeProfileSummary": {
+    "sampleSha256": "a31973b35b706fc1cbcf752e2d5e4f4afb46f385b313628d33be8f584cc4b8f0",
+    "chapterFiles": 189,
+    "chapterBytes": 16269429,
+    "shapes": {
+      "FlowBlock.group:children,margin,boxKind": 31486,
+      "FlowBlock.text:inlines,markerMode,markerOutside,alignment,boxKind,fontWeight,fontStyle,fontFamilies": 31479,
+      "FlowInline:text,fontWeight,fontStyle,decorationLines,fontFamily,fontFamilies": 31401,
+      "FlowBlock.group:children,padding,margin": 190,
+      "FlowChapter:index,title,text,sourceKey,embeddedFonts,blocks,layoutFeatures,inlines,estimatedCharacterCount": 189,
+      "FlowInline:text,strong,fontWeight,fontStyle,decorationLines,fontFamily,fontFamilies": 81,
+      "FlowBlock.image:imageBytes,alternativeText,imageMediaType,imageWidth,imageHeight": 8,
+      "FlowBlock.text:inlines,kind,headingLevel,markerMode,markerOutside,alignment,boxKind,fontWeight,fontStyle,fontFamilies": 1,
+      "FlowBlock.text:inlines,markerMode,markerOutside,alignment,fontWeight,fontStyle,fontFamilies": 1
+    },
+    "limits": "Host structural diagnostic only. No book title, markup, text values or original private path exported."
+  },
+  "limits": [
+    "Three diagnostic new processes with detail tracing enabled, not a twenty-process acceptance group.",
+    "Three read roles overlap; their wait sums cannot be added to get open time or treated as pure worker CPU time.",
+    "Parse/unpack elapsed segments are synchronous UI work including OS scheduling; resource elapsed includes awaits.",
+    "No book text, original private filename or database exported. Host shape profile emits only field names and occurrence counts."
+  ],
+  "syntheticJsonScanBenchmark": {
+    "data": "/tmp/fbooks-json-scan-bench-20261125.json",
+    "dataSha256": "fec70407da2940ae22b0528acf512749c3ad98c651ce2b37b1289102a4ce2d33",
+    "source": "/tmp/fbooks-json-scan-bench-20261125.dart",
+    "sourceSha256": "4640ddf1c1fa42a66ef63bc5ffe96a3ddb6d65bf1b78910bd04f806ffdeb959b",
+    "result": {
+      "syntheticOnly": true,
+      "sourceUnits": 13693834,
+      "sourceBytes": 19360234,
+      "differentialCases": 10000,
+      "oldUs": [
+        13119,
+        13891,
+        14018,
+        14247,
+        14382,
+        14582,
+        14976,
+        15290,
+        15342,
+        17449
+      ],
+      "candidateUs": [
+        9957,
+        10077,
+        10150,
+        10268,
+        10270,
+        10294,
+        10367,
+        10413,
+        10605,
+        10730
+      ],
+      "oldMedianUs": 14482.0,
+      "candidateMedianUs": 10282.0
+    },
+    "decision": "Candidate not applied: roughly 4ms host synthetic improvement, not established as a useful mobile end-to-end reduction."
+  },
+  "hostShapeProfileScript": "/tmp/fbooks-epub-shape-profile-20261125_test.dart",
+  "hostShapeProfileScriptSha256": "0073aeeff02d9906e088ca1b3ab7f3dc63f4715fbcd5eeaeb2dbdc76c02d52c7",
+  "hostShapeProfileTestLog": "/tmp/fbooks-epub-shape-profile-20261125.log",
+  "hostShapeProfileTestLogSha256": "d57c592af5316d28a4400ae5ce1eca7ccf24ee136425de8e7938ab38ae58d256"
+}

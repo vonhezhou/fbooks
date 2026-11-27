@@ -1,0 +1,82 @@
+{
+  "date": "2026-11-26",
+  "kind": "fine-grained-current-raw-only-private-sample-cache-diagnostic",
+  "diagnosticOnly": true,
+  "hardwarePerformanceAcceptance": false,
+  "candidatePromoted": false,
+  "sampleSha256": "a31973b35b706fc1cbcf752e2d5e4f4afb46f385b313628d33be8f584cc4b8f0",
+  "provenance": {
+    "path": "/tmp/fbooks-raw-only-local-detail-current-android-20261126-01-provenance.json",
+    "sha256": "622408a4e91a898149e4e8e4032e644e03e0cfea5f357c3bc4ca3af135ca6a72"
+  },
+  "report": {
+    "path": "/tmp/fbooks-raw-only-local-detail-android-measurement-20261126-01/01/report.json",
+    "sha256": "4a28d8fcc2c6bd6a33f9ec2ab398fb3cf6c9bae2f4daa3c95723ed5dd39a6d92"
+  },
+  "environment": {
+    "path": "/tmp/fbooks-raw-only-local-detail-android-measurement-20261126-01/01/environment.json",
+    "sha256": "e09c8292206fd0a081b8570f2a00327d91cb889090f2da4712c81e765b9ca840"
+  },
+  "readWaitIntervals": {
+    "legacy read": {
+      "count": 189,
+      "sumUs": 1817506,
+      "medianUs": 9234,
+      "p95Us": 17129,
+      "minUs": 690,
+      "maxUs": 18751
+    },
+    "converted read": {
+      "count": 189,
+      "sumUs": 1347859,
+      "medianUs": 6877,
+      "p95Us": 15106,
+      "minUs": 1215,
+      "maxUs": 41671
+    },
+    "anchor read": {
+      "count": 189,
+      "sumUs": 1808662,
+      "medianUs": 9209,
+      "p95Us": 17098,
+      "minUs": 379,
+      "maxUs": 18724
+    }
+  },
+  "lastCompletingReadPerChapterCounts": {
+    "converted read": 11,
+    "anchor read": 178
+  },
+  "anchorMinusLegacyCompletion": {
+    "count": 189,
+    "sumUs": 16212,
+    "medianUs": 20,
+    "p95Us": 37,
+    "minUs": 13,
+    "maxUs": 5834
+  },
+  "convertedMinusLegacyCompletion": {
+    "count": 189,
+    "sumUs": -463335,
+    "medianUs": -2404,
+    "p95Us": 1426,
+    "minUs": -13328,
+    "maxUs": 38749
+  },
+  "codecIntervals": {
+    "count": 190,
+    "bytes": 6315025,
+    "parseUs": 99983,
+    "resourcesUs": 102844,
+    "unpackUs": 208097
+  },
+  "diagnosticLatencyUs": 1024226,
+  "observerWorkUs": 1232,
+  "limits": [
+    "One trace-enabled cache process after separate cache preparation; not a20-process acceptance series.",
+    "Read/resource intervals include scheduling and concurrent work. Sums overlap and are not CPU attribution or additive elapsed time.",
+    "Anchor response usually follows legacy response by20us; last-completion counts alone cannot identify anchor processing as the bottleneck.",
+    "Next diagnostic should separate legacy worker internal parsing/transformation from target decode costs before choosing another optimization.",
+    "Only anonymous counts, numeric timings and hashes stored. Raw report remains temporary; no body, title, location or chapter keys copied."
+  ]
+}

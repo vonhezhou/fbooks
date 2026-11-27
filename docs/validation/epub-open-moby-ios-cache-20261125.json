@@ -1,0 +1,641 @@
+{
+  "date": "2026-11-25",
+  "kind": "iphone-release-new-process-cache-observation",
+  "sampleSha256": "81bc079841a38e91a02a7776d04786a2fc311cfd300064e9fc533ce7c54cf7b4",
+  "device": "iPhone 12 / iOS 27.2.1",
+  "uniquePids": 20,
+  "savedLocator": "{\"index\":3,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":\"epub:preface_001.xhtml#\",\"version\":1,\"key\":\"epub:preface_001.xhtml#\",\"revision\":\"424-167e7128-fb38708a\",\"start\":20,\"end\":20}",
+  "renderSettings": {
+    "mode": "paged",
+    "doublePage": false,
+    "direction": "leftToRight",
+    "fontSize": 18.0,
+    "fontId": "",
+    "fallbackFontId": "",
+    "lineHeight": 1.7,
+    "horizontalPadding": 24.0,
+    "topPadding": 16.0,
+    "bottomPadding": 8.0,
+    "paragraphSpacing": 0.0,
+    "firstLineIndent": 0,
+    "letterSpacing": 0.0,
+    "alignment": "inherit",
+    "appearance": "light",
+    "renderer": "mesh",
+    "viewportWidth": 390.0,
+    "viewportHeight": 629.0,
+    "devicePixelRatio": 3.0,
+    "refreshRateHz": 60.0,
+    "textScaleAtOne": 1.0,
+    "sourceChapterLength": 424,
+    "windowStart": 0,
+    "windowEnd": 424
+  },
+  "count": 20,
+  "medianUs": 714506.5,
+  "p95NearestRankUs": 719465,
+  "minUs": 697549,
+  "maxUs": 719481,
+  "rssP95Bytes": 169558016,
+  "rssMedianBytes": 167469056.0,
+  "cacheTimeTargetPassed": true,
+  "appSha256": {
+    "Runner": "5cf6dd992d4de8ca6a9418671c435be32ca17ba65c06670af56234148852183f",
+    "Frameworks/App.framework/App": "d23e3f4d59a8e92e5dea62d88dddf69ec7fd90df67d42eadc202b0716b958ac9",
+    "_CodeSignature/CodeResources": "00a62c8d688d85bee1169451e88ab54158364b4eefd8f535c15c39e82d792a88"
+  },
+  "sourceProvenanceSha256": "fa69f74b38467a982dcb2c6dfa122aab9618ad02888ed2202f908b908d1c2376",
+  "nativeHostAppDelegateSha256": "8c3df0e6cbca6e86220cfeef2433bd176deaf654b764b2816f6ec9ce03c9cd4c",
+  "rows": [
+    {
+      "pid": 3487,
+      "readableUs": 713569,
+      "interactiveObservedUs": 719371,
+      "sampledRssPeakBytes": 170344448,
+      "clockResidualUs": 3,
+      "hardwareBefore": {
+        "thermalState": 0,
+        "systemUptimeSeconds": 240894.88885825002,
+        "lowPowerMode": false,
+        "appSha256": {
+          "Runner": "5cf6dd992d4de8ca6a9418671c435be32ca17ba65c06670af56234148852183f",
+          "Frameworks/App.framework/App": "d23e3f4d59a8e92e5dea62d88dddf69ec7fd90df67d42eadc202b0716b958ac9",
+          "_CodeSignature/CodeResources": "00a62c8d688d85bee1169451e88ab54158364b4eefd8f535c15c39e82d792a88"
+        }
+      },
+      "hardwareAfter": {
+        "thermalState": 0,
+        "lowPowerMode": false,
+        "appSha256": {
+          "Runner": "5cf6dd992d4de8ca6a9418671c435be32ca17ba65c06670af56234148852183f",
+          "Frameworks/App.framework/App": "d23e3f4d59a8e92e5dea62d88dddf69ec7fd90df67d42eadc202b0716b958ac9",
+          "_CodeSignature/CodeResources": "00a62c8d688d85bee1169451e88ab54158364b4eefd8f535c15c39e82d792a88"
+        },
+        "systemUptimeSeconds": 240898.63808133334
+      },
+      "report": "/tmp/fbooks-open-moby-ios-cache-series/01/report.json",
+      "reportSha256": "acb83bbe9f0bd153091b44fb659de027ff98379e9c1551ae88bbf70453a9847e"
+    },
+    {
+      "pid": 3488,
+      "readableUs": 714749,
+      "interactiveObservedUs": 720695,
+      "sampledRssPeakBytes": 164757504,
+      "clockResidualUs": 3,
+      "hardwareBefore": {
+        "appSha256": {
+          "Runner": "5cf6dd992d4de8ca6a9418671c435be32ca17ba65c06670af56234148852183f",
+          "_CodeSignature/CodeResources": "00a62c8d688d85bee1169451e88ab54158364b4eefd8f535c15c39e82d792a88",
+          "Frameworks/App.framework/App": "d23e3f4d59a8e92e5dea62d88dddf69ec7fd90df67d42eadc202b0716b958ac9"
+        },
+        "lowPowerMode": false,
+        "thermalState": 0,
+        "systemUptimeSeconds": 240900.18702383334
+      },
+      "hardwareAfter": {
+        "systemUptimeSeconds": 240903.85587750003,
+        "thermalState": 0,
+        "appSha256": {
+          "Runner": "5cf6dd992d4de8ca6a9418671c435be32ca17ba65c06670af56234148852183f",
+          "_CodeSignature/CodeResources": "00a62c8d688d85bee1169451e88ab54158364b4eefd8f535c15c39e82d792a88",
+          "Frameworks/App.framework/App": "d23e3f4d59a8e92e5dea62d88dddf69ec7fd90df67d42eadc202b0716b958ac9"
+        },
+        "lowPowerMode": false
+      },
+      "report": "/tmp/fbooks-open-moby-ios-cache-series/02/report.json",
+      "reportSha256": "48a76cb783f7a72f965c615b26951bc1cc57660974e40532002bf6f0dedd7ffe"
+    },
+    {
+      "pid": 3489,
+      "readableUs": 713867,
+      "interactiveObservedUs": 719743,
+      "sampledRssPeakBytes": 168460288,
+      "clockResidualUs": 4,
+      "hardwareBefore": {
+        "appSha256": {
+          "Runner": "5cf6dd992d4de8ca6a9418671c435be32ca17ba65c06670af56234148852183f",
+          "Frameworks/App.framework/App": "d23e3f4d59a8e92e5dea62d88dddf69ec7fd90df67d42eadc202b0716b958ac9",
+          "_CodeSignature/CodeResources": "00a62c8d688d85bee1169451e88ab54158364b4eefd8f535c15c39e82d792a88"
+        },
+        "thermalState": 0,
+        "systemUptimeSeconds": 240905.56429825,
+        "lowPowerMode": false
+      },
+      "hardwareAfter": {
+        "appSha256": {
+          "Runner": "5cf6dd992d4de8ca6a9418671c435be32ca17ba65c06670af56234148852183f",
+          "Frameworks/App.framework/App": "d23e3f4d59a8e92e5dea62d88dddf69ec7fd90df67d42eadc202b0716b958ac9",
+          "_CodeSignature/CodeResources": "00a62c8d688d85bee1169451e88ab54158364b4eefd8f535c15c39e82d792a88"
+        },
+        "systemUptimeSeconds": 240909.3669866667,
+        "lowPowerMode": false,
+        "thermalState": 0
+      },
+      "report": "/tmp/fbooks-open-moby-ios-cache-series/03/report.json",
+      "reportSha256": "703a85d7559c6955e8c3a7bafa3a59a70161cd9825ca352334da74d7331bc71d"
+    },
+    {
+      "pid": 3490,
+      "readableUs": 718454,
+      "interactiveObservedUs": 724390,
+      "sampledRssPeakBytes": 168099840,
+      "clockResidualUs": 4,
+      "hardwareBefore": {
+        "appSha256": {
+          "_CodeSignature/CodeResources": "00a62c8d688d85bee1169451e88ab54158364b4eefd8f535c15c39e82d792a88",
+          "Runner": "5cf6dd992d4de8ca6a9418671c435be32ca17ba65c06670af56234148852183f",
+          "Frameworks/App.framework/App": "d23e3f4d59a8e92e5dea62d88dddf69ec7fd90df67d42eadc202b0716b958ac9"
+        },
+        "lowPowerMode": false,
+        "thermalState": 0,
+        "systemUptimeSeconds": 240910.87237633334
+      },
+      "hardwareAfter": {
+        "systemUptimeSeconds": 240914.66502191668,
+        "lowPowerMode": false,
+        "thermalState": 0,
+        "appSha256": {
+          "_CodeSignature/CodeResources": "00a62c8d688d85bee1169451e88ab54158364b4eefd8f535c15c39e82d792a88",
+          "Runner": "5cf6dd992d4de8ca6a9418671c435be32ca17ba65c06670af56234148852183f",
+          "Frameworks/App.framework/App": "d23e3f4d59a8e92e5dea62d88dddf69ec7fd90df67d42eadc202b0716b958ac9"
+        }
+      },
+      "report": "/tmp/fbooks-open-moby-ios-cache-series/04/report.json",
+      "reportSha256": "2c9ceec476fa1a6fbe58ae6ce05750fed5061c79a8c5c402ec14ab57012f4821"
+    },
+    {
+      "pid": 3491,
+      "readableUs": 719481,
+      "interactiveObservedUs": 726059,
+      "sampledRssPeakBytes": 168165376,
+      "clockResidualUs": 3,
+      "hardwareBefore": {
+        "thermalState": 0,
+        "systemUptimeSeconds": 240916.108138125,
+        "lowPowerMode": false,
+        "appSha256": {
+          "Runner": "5cf6dd992d4de8ca6a9418671c435be32ca17ba65c06670af56234148852183f",
+          "_CodeSignature/CodeResources": "00a62c8d688d85bee1169451e88ab54158364b4eefd8f535c15c39e82d792a88",
+          "Frameworks/App.framework/App": "d23e3f4d59a8e92e5dea62d88dddf69ec7fd90df67d42eadc202b0716b958ac9"
+        }
+      },
+      "hardwareAfter": {
+        "appSha256": {
+          "Runner": "5cf6dd992d4de8ca6a9418671c435be32ca17ba65c06670af56234148852183f",
+          "_CodeSignature/CodeResources": "00a62c8d688d85bee1169451e88ab54158364b4eefd8f535c15c39e82d792a88",
+          "Frameworks/App.framework/App": "d23e3f4d59a8e92e5dea62d88dddf69ec7fd90df67d42eadc202b0716b958ac9"
+        },
+        "lowPowerMode": false,
+        "thermalState": 0,
+        "systemUptimeSeconds": 240919.89105075
+      },
+      "report": "/tmp/fbooks-open-moby-ios-cache-series/05/report.json",
+      "reportSha256": "c956c7f9e2747e5d91f3b0e305ab957db75ff3bad77495ae374922c8409ddf55"
+    },
+    {
+      "pid": 3492,
+      "readableUs": 713437,
+      "interactiveObservedUs": 719079,
+      "sampledRssPeakBytes": 165396480,
+      "clockResidualUs": 3,
+      "hardwareBefore": {
+        "appSha256": {
+          "Runner": "5cf6dd992d4de8ca6a9418671c435be32ca17ba65c06670af56234148852183f",
+          "_CodeSignature/CodeResources": "00a62c8d688d85bee1169451e88ab54158364b4eefd8f535c15c39e82d792a88",
+          "Frameworks/App.framework/App": "d23e3f4d59a8e92e5dea62d88dddf69ec7fd90df67d42eadc202b0716b958ac9"
+        },
+        "systemUptimeSeconds": 240921.38436287502,
+        "thermalState": 0,
+        "lowPowerMode": false
+      },
+      "hardwareAfter": {
+        "thermalState": 0,
+        "lowPowerMode": false,
+        "appSha256": {
+          "Runner": "5cf6dd992d4de8ca6a9418671c435be32ca17ba65c06670af56234148852183f",
+          "_CodeSignature/CodeResources": "00a62c8d688d85bee1169451e88ab54158364b4eefd8f535c15c39e82d792a88",
+          "Frameworks/App.framework/App": "d23e3f4d59a8e92e5dea62d88dddf69ec7fd90df67d42eadc202b0716b958ac9"
+        },
+        "systemUptimeSeconds": 240925.1424154167
+      },
+      "report": "/tmp/fbooks-open-moby-ios-cache-series/06/report.json",
+      "reportSha256": "0990e80470c82322cbbba9bc80bbbb43d857e7ec1ee06d20f518a7d79ac38ee0"
+    },
+    {
+      "pid": 3493,
+      "readableUs": 714009,
+      "interactiveObservedUs": 719548,
+      "sampledRssPeakBytes": 167346176,
+      "clockResidualUs": 3,
+      "hardwareBefore": {
+        "thermalState": 0,
+        "lowPowerMode": false,
+        "appSha256": {
+          "_CodeSignature/CodeResources": "00a62c8d688d85bee1169451e88ab54158364b4eefd8f535c15c39e82d792a88",
+          "Frameworks/App.framework/App": "d23e3f4d59a8e92e5dea62d88dddf69ec7fd90df67d42eadc202b0716b958ac9",
+          "Runner": "5cf6dd992d4de8ca6a9418671c435be32ca17ba65c06670af56234148852183f"
+        },
+        "systemUptimeSeconds": 240926.66686120836
+      },
+      "hardwareAfter": {
+        "appSha256": {
+          "_CodeSignature/CodeResources": "00a62c8d688d85bee1169451e88ab54158364b4eefd8f535c15c39e82d792a88",
+          "Frameworks/App.framework/App": "d23e3f4d59a8e92e5dea62d88dddf69ec7fd90df67d42eadc202b0716b958ac9",
+          "Runner": "5cf6dd992d4de8ca6a9418671c435be32ca17ba65c06670af56234148852183f"
+        },
+        "thermalState": 0,
+        "systemUptimeSeconds": 240930.4676622917,
+        "lowPowerMode": false
+      },
+      "report": "/tmp/fbooks-open-moby-ios-cache-series/07/report.json",
+      "reportSha256": "a52cc471e72120229c33d0f1a84dd62c56f7d57764d81929e833fb7fa2139dea"
+    },
+    {
+      "pid": 3494,
+      "readableUs": 714756,
+      "interactiveObservedUs": 720979,
+      "sampledRssPeakBytes": 167002112,
+      "clockResidualUs": 3,
+      "hardwareBefore": {
+        "thermalState": 0,
+        "lowPowerMode": false,
+        "systemUptimeSeconds": 240931.92273525,
+        "appSha256": {
+          "Runner": "5cf6dd992d4de8ca6a9418671c435be32ca17ba65c06670af56234148852183f",
+          "Frameworks/App.framework/App": "d23e3f4d59a8e92e5dea62d88dddf69ec7fd90df67d42eadc202b0716b958ac9",
+          "_CodeSignature/CodeResources": "00a62c8d688d85bee1169451e88ab54158364b4eefd8f535c15c39e82d792a88"
+        }
+      },
+      "hardwareAfter": {
+        "lowPowerMode": false,
+        "systemUptimeSeconds": 240935.68903745836,
+        "appSha256": {
+          "Runner": "5cf6dd992d4de8ca6a9418671c435be32ca17ba65c06670af56234148852183f",
+          "Frameworks/App.framework/App": "d23e3f4d59a8e92e5dea62d88dddf69ec7fd90df67d42eadc202b0716b958ac9",
+          "_CodeSignature/CodeResources": "00a62c8d688d85bee1169451e88ab54158364b4eefd8f535c15c39e82d792a88"
+        },
+        "thermalState": 0
+      },
+      "report": "/tmp/fbooks-open-moby-ios-cache-series/08/report.json",
+      "reportSha256": "97f8e5aade292cba66f89120bc3864f8719254ac07722663b1c4ed308fcf4c65"
+    },
+    {
+      "pid": 3495,
+      "readableUs": 714417,
+      "interactiveObservedUs": 720094,
+      "sampledRssPeakBytes": 168001536,
+      "clockResidualUs": 4,
+      "hardwareBefore": {
+        "systemUptimeSeconds": 240937.13989208336,
+        "thermalState": 0,
+        "appSha256": {
+          "Runner": "5cf6dd992d4de8ca6a9418671c435be32ca17ba65c06670af56234148852183f",
+          "Frameworks/App.framework/App": "d23e3f4d59a8e92e5dea62d88dddf69ec7fd90df67d42eadc202b0716b958ac9",
+          "_CodeSignature/CodeResources": "00a62c8d688d85bee1169451e88ab54158364b4eefd8f535c15c39e82d792a88"
+        },
+        "lowPowerMode": false
+      },
+      "hardwareAfter": {
+        "lowPowerMode": false,
+        "thermalState": 0,
+        "appSha256": {
+          "Runner": "5cf6dd992d4de8ca6a9418671c435be32ca17ba65c06670af56234148852183f",
+          "Frameworks/App.framework/App": "d23e3f4d59a8e92e5dea62d88dddf69ec7fd90df67d42eadc202b0716b958ac9",
+          "_CodeSignature/CodeResources": "00a62c8d688d85bee1169451e88ab54158364b4eefd8f535c15c39e82d792a88"
+        },
+        "systemUptimeSeconds": 240940.91289458334
+      },
+      "report": "/tmp/fbooks-open-moby-ios-cache-series/09/report.json",
+      "reportSha256": "d0b2af8fb7d89a05bdf235001cd9f3eb53052540cf2c0a514f481bf8ef71fd42"
+    },
+    {
+      "pid": 3496,
+      "readableUs": 703323,
+      "interactiveObservedUs": 709483,
+      "sampledRssPeakBytes": 162889728,
+      "clockResidualUs": 3,
+      "hardwareBefore": {
+        "thermalState": 0,
+        "lowPowerMode": false,
+        "appSha256": {
+          "Frameworks/App.framework/App": "d23e3f4d59a8e92e5dea62d88dddf69ec7fd90df67d42eadc202b0716b958ac9",
+          "_CodeSignature/CodeResources": "00a62c8d688d85bee1169451e88ab54158364b4eefd8f535c15c39e82d792a88",
+          "Runner": "5cf6dd992d4de8ca6a9418671c435be32ca17ba65c06670af56234148852183f"
+        },
+        "systemUptimeSeconds": 240942.43524508335
+      },
+      "hardwareAfter": {
+        "thermalState": 0,
+        "systemUptimeSeconds": 240946.2408329167,
+        "appSha256": {
+          "Frameworks/App.framework/App": "d23e3f4d59a8e92e5dea62d88dddf69ec7fd90df67d42eadc202b0716b958ac9",
+          "_CodeSignature/CodeResources": "00a62c8d688d85bee1169451e88ab54158364b4eefd8f535c15c39e82d792a88",
+          "Runner": "5cf6dd992d4de8ca6a9418671c435be32ca17ba65c06670af56234148852183f"
+        },
+        "lowPowerMode": false
+      },
+      "report": "/tmp/fbooks-open-moby-ios-cache-series/10/report.json",
+      "reportSha256": "56b07045f08d3f0838f30fddb5ae8f3a4feff45de4613aa22224e01eac7f8b54"
+    },
+    {
+      "pid": 3497,
+      "readableUs": 714596,
+      "interactiveObservedUs": 720075,
+      "sampledRssPeakBytes": 165199872,
+      "clockResidualUs": 3,
+      "hardwareBefore": {
+        "systemUptimeSeconds": 240947.7725141667,
+        "thermalState": 0,
+        "lowPowerMode": false,
+        "appSha256": {
+          "Frameworks/App.framework/App": "d23e3f4d59a8e92e5dea62d88dddf69ec7fd90df67d42eadc202b0716b958ac9",
+          "_CodeSignature/CodeResources": "00a62c8d688d85bee1169451e88ab54158364b4eefd8f535c15c39e82d792a88",
+          "Runner": "5cf6dd992d4de8ca6a9418671c435be32ca17ba65c06670af56234148852183f"
+        }
+      },
+      "hardwareAfter": {
+        "lowPowerMode": false,
+        "systemUptimeSeconds": 240951.52687287502,
+        "appSha256": {
+          "Frameworks/App.framework/App": "d23e3f4d59a8e92e5dea62d88dddf69ec7fd90df67d42eadc202b0716b958ac9",
+          "_CodeSignature/CodeResources": "00a62c8d688d85bee1169451e88ab54158364b4eefd8f535c15c39e82d792a88",
+          "Runner": "5cf6dd992d4de8ca6a9418671c435be32ca17ba65c06670af56234148852183f"
+        },
+        "thermalState": 0
+      },
+      "report": "/tmp/fbooks-open-moby-ios-cache-series/11/report.json",
+      "reportSha256": "73318cfe752b4a617cf6737cb1dfd4ef86c5f0d9f0f8de43924c7bb9807206df"
+    },
+    {
+      "pid": 3498,
+      "readableUs": 715753,
+      "interactiveObservedUs": 722360,
+      "sampledRssPeakBytes": 166641664,
+      "clockResidualUs": 3,
+      "hardwareBefore": {
+        "systemUptimeSeconds": 240952.96568412503,
+        "lowPowerMode": false,
+        "appSha256": {
+          "Frameworks/App.framework/App": "d23e3f4d59a8e92e5dea62d88dddf69ec7fd90df67d42eadc202b0716b958ac9",
+          "_CodeSignature/CodeResources": "00a62c8d688d85bee1169451e88ab54158364b4eefd8f535c15c39e82d792a88",
+          "Runner": "5cf6dd992d4de8ca6a9418671c435be32ca17ba65c06670af56234148852183f"
+        },
+        "thermalState": 0
+      },
+      "hardwareAfter": {
+        "lowPowerMode": false,
+        "thermalState": 0,
+        "systemUptimeSeconds": 240956.74465920834,
+        "appSha256": {
+          "Frameworks/App.framework/App": "d23e3f4d59a8e92e5dea62d88dddf69ec7fd90df67d42eadc202b0716b958ac9",
+          "_CodeSignature/CodeResources": "00a62c8d688d85bee1169451e88ab54158364b4eefd8f535c15c39e82d792a88",
+          "Runner": "5cf6dd992d4de8ca6a9418671c435be32ca17ba65c06670af56234148852183f"
+        }
+      },
+      "report": "/tmp/fbooks-open-moby-ios-cache-series/12/report.json",
+      "reportSha256": "47b987d0b18834b96b7978e890e138a2020f1e403f81af036d01a1f2bc28da7b"
+    },
+    {
+      "pid": 3499,
+      "readableUs": 718544,
+      "interactiveObservedUs": 724273,
+      "sampledRssPeakBytes": 166576128,
+      "clockResidualUs": 3,
+      "hardwareBefore": {
+        "lowPowerMode": false,
+        "appSha256": {
+          "Frameworks/App.framework/App": "d23e3f4d59a8e92e5dea62d88dddf69ec7fd90df67d42eadc202b0716b958ac9",
+          "Runner": "5cf6dd992d4de8ca6a9418671c435be32ca17ba65c06670af56234148852183f",
+          "_CodeSignature/CodeResources": "00a62c8d688d85bee1169451e88ab54158364b4eefd8f535c15c39e82d792a88"
+        },
+        "thermalState": 0,
+        "systemUptimeSeconds": 240958.14659183336
+      },
+      "hardwareAfter": {
+        "systemUptimeSeconds": 240961.950634,
+        "appSha256": {
+          "Frameworks/App.framework/App": "d23e3f4d59a8e92e5dea62d88dddf69ec7fd90df67d42eadc202b0716b958ac9",
+          "Runner": "5cf6dd992d4de8ca6a9418671c435be32ca17ba65c06670af56234148852183f",
+          "_CodeSignature/CodeResources": "00a62c8d688d85bee1169451e88ab54158364b4eefd8f535c15c39e82d792a88"
+        },
+        "thermalState": 0,
+        "lowPowerMode": false
+      },
+      "report": "/tmp/fbooks-open-moby-ios-cache-series/13/report.json",
+      "reportSha256": "45bd2bebd1d532d1291b40196146ab10a79e1faeee528349951e62514f17cc13"
+    },
+    {
+      "pid": 3500,
+      "readableUs": 698523,
+      "interactiveObservedUs": 705537,
+      "sampledRssPeakBytes": 167591936,
+      "clockResidualUs": 3,
+      "hardwareBefore": {
+        "systemUptimeSeconds": 240963.40910825002,
+        "appSha256": {
+          "_CodeSignature/CodeResources": "00a62c8d688d85bee1169451e88ab54158364b4eefd8f535c15c39e82d792a88",
+          "Runner": "5cf6dd992d4de8ca6a9418671c435be32ca17ba65c06670af56234148852183f",
+          "Frameworks/App.framework/App": "d23e3f4d59a8e92e5dea62d88dddf69ec7fd90df67d42eadc202b0716b958ac9"
+        },
+        "thermalState": 0,
+        "lowPowerMode": false
+      },
+      "hardwareAfter": {
+        "systemUptimeSeconds": 240967.15550575,
+        "thermalState": 0,
+        "lowPowerMode": false,
+        "appSha256": {
+          "_CodeSignature/CodeResources": "00a62c8d688d85bee1169451e88ab54158364b4eefd8f535c15c39e82d792a88",
+          "Runner": "5cf6dd992d4de8ca6a9418671c435be32ca17ba65c06670af56234148852183f",
+          "Frameworks/App.framework/App": "d23e3f4d59a8e92e5dea62d88dddf69ec7fd90df67d42eadc202b0716b958ac9"
+        }
+      },
+      "report": "/tmp/fbooks-open-moby-ios-cache-series/14/report.json",
+      "reportSha256": "3829981b1b5207b87bb71166763844f0de08e2aac608ba4385a1cf312c62475b"
+    },
+    {
+      "pid": 3501,
+      "readableUs": 719465,
+      "interactiveObservedUs": 725821,
+      "sampledRssPeakBytes": 166789120,
+      "clockResidualUs": 3,
+      "hardwareBefore": {
+        "systemUptimeSeconds": 240968.69842804168,
+        "thermalState": 0,
+        "appSha256": {
+          "Runner": "5cf6dd992d4de8ca6a9418671c435be32ca17ba65c06670af56234148852183f",
+          "Frameworks/App.framework/App": "d23e3f4d59a8e92e5dea62d88dddf69ec7fd90df67d42eadc202b0716b958ac9",
+          "_CodeSignature/CodeResources": "00a62c8d688d85bee1169451e88ab54158364b4eefd8f535c15c39e82d792a88"
+        },
+        "lowPowerMode": false
+      },
+      "hardwareAfter": {
+        "systemUptimeSeconds": 240972.43077333336,
+        "appSha256": {
+          "Runner": "5cf6dd992d4de8ca6a9418671c435be32ca17ba65c06670af56234148852183f",
+          "Frameworks/App.framework/App": "d23e3f4d59a8e92e5dea62d88dddf69ec7fd90df67d42eadc202b0716b958ac9",
+          "_CodeSignature/CodeResources": "00a62c8d688d85bee1169451e88ab54158364b4eefd8f535c15c39e82d792a88"
+        },
+        "lowPowerMode": false,
+        "thermalState": 0
+      },
+      "report": "/tmp/fbooks-open-moby-ios-cache-series/15/report.json",
+      "reportSha256": "07ca901c6981e755d7ef534e4c43b8279e9ee9ffed0e6df4fdaf75219b308af3"
+    },
+    {
+      "pid": 3502,
+      "readableUs": 714644,
+      "interactiveObservedUs": 721365,
+      "sampledRssPeakBytes": 167624704,
+      "clockResidualUs": 3,
+      "hardwareBefore": {
+        "systemUptimeSeconds": 240974.05744441669,
+        "appSha256": {
+          "_CodeSignature/CodeResources": "00a62c8d688d85bee1169451e88ab54158364b4eefd8f535c15c39e82d792a88",
+          "Runner": "5cf6dd992d4de8ca6a9418671c435be32ca17ba65c06670af56234148852183f",
+          "Frameworks/App.framework/App": "d23e3f4d59a8e92e5dea62d88dddf69ec7fd90df67d42eadc202b0716b958ac9"
+        },
+        "lowPowerMode": false,
+        "thermalState": 0
+      },
+      "hardwareAfter": {
+        "thermalState": 0,
+        "systemUptimeSeconds": 240977.85021745836,
+        "appSha256": {
+          "_CodeSignature/CodeResources": "00a62c8d688d85bee1169451e88ab54158364b4eefd8f535c15c39e82d792a88",
+          "Runner": "5cf6dd992d4de8ca6a9418671c435be32ca17ba65c06670af56234148852183f",
+          "Frameworks/App.framework/App": "d23e3f4d59a8e92e5dea62d88dddf69ec7fd90df67d42eadc202b0716b958ac9"
+        },
+        "lowPowerMode": false
+      },
+      "report": "/tmp/fbooks-open-moby-ios-cache-series/16/report.json",
+      "reportSha256": "5318bbc15b92cf2647010ebd66d0daa5b0c056447b7f5b76cd30af25ed19db67"
+    },
+    {
+      "pid": 3503,
+      "readableUs": 714649,
+      "interactiveObservedUs": 720291,
+      "sampledRssPeakBytes": 169558016,
+      "clockResidualUs": 4,
+      "hardwareBefore": {
+        "lowPowerMode": false,
+        "thermalState": 0,
+        "appSha256": {
+          "Runner": "5cf6dd992d4de8ca6a9418671c435be32ca17ba65c06670af56234148852183f",
+          "_CodeSignature/CodeResources": "00a62c8d688d85bee1169451e88ab54158364b4eefd8f535c15c39e82d792a88",
+          "Frameworks/App.framework/App": "d23e3f4d59a8e92e5dea62d88dddf69ec7fd90df67d42eadc202b0716b958ac9"
+        },
+        "systemUptimeSeconds": 240979.39723254167
+      },
+      "hardwareAfter": {
+        "lowPowerMode": false,
+        "systemUptimeSeconds": 240983.12108645836,
+        "thermalState": 0,
+        "appSha256": {
+          "Runner": "5cf6dd992d4de8ca6a9418671c435be32ca17ba65c06670af56234148852183f",
+          "_CodeSignature/CodeResources": "00a62c8d688d85bee1169451e88ab54158364b4eefd8f535c15c39e82d792a88",
+          "Frameworks/App.framework/App": "d23e3f4d59a8e92e5dea62d88dddf69ec7fd90df67d42eadc202b0716b958ac9"
+        }
+      },
+      "report": "/tmp/fbooks-open-moby-ios-cache-series/17/report.json",
+      "reportSha256": "5669295e55f994ab2f0cd5b42fae3ba0824efa96f03c64d74f37d8d6f6a49696"
+    },
+    {
+      "pid": 3504,
+      "readableUs": 697549,
+      "interactiveObservedUs": 703173,
+      "sampledRssPeakBytes": 167723008,
+      "clockResidualUs": 4,
+      "hardwareBefore": {
+        "thermalState": 0,
+        "lowPowerMode": false,
+        "systemUptimeSeconds": 240984.65526841668,
+        "appSha256": {
+          "Runner": "5cf6dd992d4de8ca6a9418671c435be32ca17ba65c06670af56234148852183f",
+          "Frameworks/App.framework/App": "d23e3f4d59a8e92e5dea62d88dddf69ec7fd90df67d42eadc202b0716b958ac9",
+          "_CodeSignature/CodeResources": "00a62c8d688d85bee1169451e88ab54158364b4eefd8f535c15c39e82d792a88"
+        }
+      },
+      "hardwareAfter": {
+        "systemUptimeSeconds": 240988.41039495834,
+        "appSha256": {
+          "Runner": "5cf6dd992d4de8ca6a9418671c435be32ca17ba65c06670af56234148852183f",
+          "Frameworks/App.framework/App": "d23e3f4d59a8e92e5dea62d88dddf69ec7fd90df67d42eadc202b0716b958ac9",
+          "_CodeSignature/CodeResources": "00a62c8d688d85bee1169451e88ab54158364b4eefd8f535c15c39e82d792a88"
+        },
+        "lowPowerMode": false,
+        "thermalState": 0
+      },
+      "report": "/tmp/fbooks-open-moby-ios-cache-series/18/report.json",
+      "reportSha256": "203b6af98d30c3a865ee462c812b9e4e995e8779538abbe368626806891383de"
+    },
+    {
+      "pid": 3505,
+      "readableUs": 714091,
+      "interactiveObservedUs": 719905,
+      "sampledRssPeakBytes": 168689664,
+      "clockResidualUs": 3,
+      "hardwareBefore": {
+        "appSha256": {
+          "Frameworks/App.framework/App": "d23e3f4d59a8e92e5dea62d88dddf69ec7fd90df67d42eadc202b0716b958ac9",
+          "_CodeSignature/CodeResources": "00a62c8d688d85bee1169451e88ab54158364b4eefd8f535c15c39e82d792a88",
+          "Runner": "5cf6dd992d4de8ca6a9418671c435be32ca17ba65c06670af56234148852183f"
+        },
+        "systemUptimeSeconds": 240989.94985670835,
+        "thermalState": 0,
+        "lowPowerMode": false
+      },
+      "hardwareAfter": {
+        "thermalState": 0,
+        "appSha256": {
+          "Frameworks/App.framework/App": "d23e3f4d59a8e92e5dea62d88dddf69ec7fd90df67d42eadc202b0716b958ac9",
+          "_CodeSignature/CodeResources": "00a62c8d688d85bee1169451e88ab54158364b4eefd8f535c15c39e82d792a88",
+          "Runner": "5cf6dd992d4de8ca6a9418671c435be32ca17ba65c06670af56234148852183f"
+        },
+        "lowPowerMode": false,
+        "systemUptimeSeconds": 240993.6948545
+      },
+      "report": "/tmp/fbooks-open-moby-ios-cache-series/19/report.json",
+      "reportSha256": "00262fbf45546fa82a1d4c52940dd1c14bd235cbcc3afd98a5267065005ac695"
+    },
+    {
+      "pid": 3506,
+      "readableUs": 713585,
+      "interactiveObservedUs": 719428,
+      "sampledRssPeakBytes": 161546240,
+      "clockResidualUs": 4,
+      "hardwareBefore": {
+        "systemUptimeSeconds": 240995.17021675,
+        "appSha256": {
+          "_CodeSignature/CodeResources": "00a62c8d688d85bee1169451e88ab54158364b4eefd8f535c15c39e82d792a88",
+          "Runner": "5cf6dd992d4de8ca6a9418671c435be32ca17ba65c06670af56234148852183f",
+          "Frameworks/App.framework/App": "d23e3f4d59a8e92e5dea62d88dddf69ec7fd90df67d42eadc202b0716b958ac9"
+        },
+        "thermalState": 0,
+        "lowPowerMode": false
+      },
+      "hardwareAfter": {
+        "lowPowerMode": false,
+        "appSha256": {
+          "_CodeSignature/CodeResources": "00a62c8d688d85bee1169451e88ab54158364b4eefd8f535c15c39e82d792a88",
+          "Runner": "5cf6dd992d4de8ca6a9418671c435be32ca17ba65c06670af56234148852183f",
+          "Frameworks/App.framework/App": "d23e3f4d59a8e92e5dea62d88dddf69ec7fd90df67d42eadc202b0716b958ac9"
+        },
+        "systemUptimeSeconds": 240998.93221783335,
+        "thermalState": 0
+      },
+      "report": "/tmp/fbooks-open-moby-ios-cache-series/20/report.json",
+      "reportSha256": "563d872698173b70a4322daa447d7ee4015a2eec8d8db10fc71ecb0292c443d6"
+    }
+  ],
+  "limitations": [
+    "Cache time target passed for this publication and device.",
+    "No completed pre-optimization same-condition iPhone RSS baseline; do not claim memory reduction target passed.",
+    "Measured binary predates the proposed compact chapter format. Revalidate after that change.",
+    "OS page caches and thermal equilibrium are not controlled. Binary SHA verification reads the installed executable before arming; no publication body is opened."
+  ],
+  "earlierFailure": {
+    "directory": "/tmp/fbooks-open-moby-ios-cache-check",
+    "failure": "30-second timeout before converter provider creation in a reinstall-per-run pilot. Retained; no retry overwrites. The full causal chain has not been proven."
+  }
+}

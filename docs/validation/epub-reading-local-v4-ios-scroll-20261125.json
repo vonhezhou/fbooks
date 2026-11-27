@@ -1,0 +1,131 @@
+{
+  "date": "2026-11-25",
+  "kind": "ios-release-local-parts-v4-native-scroll-reading",
+  "sample": "user-authorized isolated local sample",
+  "sampleSha256": "a31973b35b706fc1cbcf752e2d5e4f4afb46f385b313628d33be8f584cc4b8f0",
+  "device": "iPhone 12 / iOS 27.2.1",
+  "pid": 3959,
+  "readingProtocolVersion": 3,
+  "timingBudgets": {
+    "nativeGestureMs": 350,
+    "settleMs": 450,
+    "positionProofMs": 4000,
+    "initialStateMs": 4000,
+    "sceneDeadlineMs": 148000,
+    "timingDrainMs": 2000
+  },
+  "measurementAccepted": true,
+  "hardwareQualified": true,
+  "performanceTargetPassed": true,
+  "mode": "scroll",
+  "expectedGestures": 30,
+  "completedGestures": 30,
+  "metrics": {
+    "frameCount": 5321,
+    "refreshRateGroups": [
+      {
+        "refreshRateHz": 60.0,
+        "frameBudgetUs": 16666.666666666668,
+        "frameCount": 5321,
+        "buildP95Us": 313,
+        "rasterP95Us": 786,
+        "buildMaxUs": 1303,
+        "rasterMaxUs": 7253,
+        "buildOverBudgetCount": 0,
+        "rasterOverBudgetCount": 0,
+        "buildOverBudgetFraction": 0.0,
+        "rasterOverBudgetFraction": 0.0,
+        "buildP95Passed": true,
+        "rasterP95Passed": true
+      }
+    ],
+    "allRefreshRateGroupsPassed": true
+  },
+  "durationUs": 123525419,
+  "sourceLocatorBefore": "{\"index\":19,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":\"epub:chapter19.html#\",\"version\":1,\"key\":\"epub:chapter19.html#\",\"revision\":\"20330-191befab-3ebfa5f7\",\"start\":20,\"end\":20}",
+  "sourceLocatorAfter": "{\"index\":19,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":\"epub:chapter19.html#\",\"version\":1,\"key\":\"epub:chapter19.html#\",\"revision\":\"20330-191befab-3ebfa5f7\",\"start\":15525,\"end\":15525}",
+  "sourceChapterLength": 20330,
+  "sourceStillMatchesFrozenBuild": true,
+  "sameProductSourcesAsV4CacheGroup": false,
+  "productDifferencesFromCacheGroup": [
+    "lib/features/reader/presentation/flow_content_viewport.dart"
+  ],
+  "toolDifferencesFromCacheGroup": [
+    "tool/epub_open_readable_frame.dart",
+    "tool/probe_epub_open_baseline.dart",
+    "tool/probe_epub_reading_performance.dart",
+    "tool/epub_reading_report_validation.py",
+    "tool/run_epub_reading_performance.py"
+  ],
+  "sourceProvenance": "/tmp/fbooks-reading-local-v4-scroll-budget-ios-provenance-01.json",
+  "sourceProvenanceSha256": "e0aee82ff0d7a2a7b9896e9150341a4ff4a0fd3e1cbc20c7fee2d0811a75ffe8",
+  "appFilesSha256": {
+    "Runner": "f885c45bf1320c9cce0331c090fcda1dd8b3b31b53eaff1a4916b331b3960323",
+    "Frameworks/App.framework/App": "7fb99c5c838c5353966452df82a7c231bb15184e58e2260e5bfbef3915b7177b",
+    "_CodeSignature/CodeResources": "0b5ff5a8d6a21e663cc3c85c372f309207aa173e4aa35e18d861d8eeb729bd69"
+  },
+  "hardwareBefore": {
+    "lowPowerMode": false,
+    "appSha256": {
+      "Frameworks/App.framework/App": "7fb99c5c838c5353966452df82a7c231bb15184e58e2260e5bfbef3915b7177b",
+      "Runner": "f885c45bf1320c9cce0331c090fcda1dd8b3b31b53eaff1a4916b331b3960323",
+      "_CodeSignature/CodeResources": "0b5ff5a8d6a21e663cc3c85c372f309207aa173e4aa35e18d861d8eeb729bd69"
+    },
+    "systemUptimeSeconds": 266355.23797725,
+    "thermalState": 0
+  },
+  "hardwareAfter": {
+    "lowPowerMode": false,
+    "appSha256": {
+      "Frameworks/App.framework/App": "7fb99c5c838c5353966452df82a7c231bb15184e58e2260e5bfbef3915b7177b",
+      "Runner": "f885c45bf1320c9cce0331c090fcda1dd8b3b31b53eaff1a4916b331b3960323",
+      "_CodeSignature/CodeResources": "0b5ff5a8d6a21e663cc3c85c372f309207aa173e4aa35e18d861d8eeb729bd69"
+    },
+    "systemUptimeSeconds": 266480.44552404166,
+    "thermalState": 0
+  },
+  "rssFirstBytes": 208961536,
+  "rssLastBytes": 198213632,
+  "rssSampledPeakBytes": 218365952,
+  "rssSampleCount": 2486,
+  "frameAudit": {
+    "registered": 5321,
+    "timed": 5321,
+    "missing": 0,
+    "unregistered": 0,
+    "controlFrameNumbers": [
+      5406,
+      5407
+    ],
+    "receivedTimingCount": 5324
+  },
+  "rawFiles": {
+    "report": {
+      "path": "/tmp/fbooks-reading-local-v4-scroll-budget-ios-01/final/report.json",
+      "sha256": "a331202f76ecc069d0c84cd7d27e9a739ad93805a0d91b7b364d646d5f56a8ae"
+    },
+    "ready": {
+      "path": "/tmp/fbooks-reading-local-v4-scroll-budget-ios-01/final/ready.json",
+      "sha256": "1b421267e8c1f34eb21b93c45c54efa7fffeb06f35ba3470803af63c45f058b1"
+    },
+    "actions": {
+      "path": "/tmp/fbooks-reading-local-v4-scroll-budget-ios-01/final/actions.json",
+      "sha256": "c34b48b118402311c8972cae1e35f51b991a9c61cbcb78fdfa753da3e353c59b"
+    },
+    "environment": {
+      "path": "/tmp/fbooks-reading-local-v4-scroll-budget-ios-01/final/environment.json",
+      "sha256": "0ab6aa3878ff9db8b47c814fa6926dd5331dab12aa467edc6f990218168182e3"
+    },
+    "opened": {
+      "path": "/tmp/fbooks-reading-local-v4-scroll-budget-ios-01/final/open/report.json",
+      "sha256": "f668d6b082806ad7e72b61bdc03be1c5ed83687fef8ee6a127a7a1cb97fb5076"
+    }
+  },
+  "limits": [
+    "Native vertical scroll in local ordinary longest chapter; no image/table complex-atom or ultra-long synthetic chapter acceptance.",
+    "No original pre-optimization scroll RSS baseline or approved retention threshold; does not establish full memory target.",
+    "All scene frames retained, controls separated and native endpoints checked. Whole-scene watchdog is derived as 148s from existing per-gesture budgets; prior 120s failure retained. Per-gesture proof/transport and performance limits unchanged.",
+    "Product scroll-anchor guard differs from earlier v4 cache group; source and tool changes are listed and frozen. Older groups do not establish final same-source matrix acceptance.",
+    "No book text, markup, original title/pathname or database exported."
+  ]
+}

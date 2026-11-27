@@ -1,0 +1,222 @@
+{
+  "rows": [
+    {
+      "number": 1,
+      "pid": 4308,
+      "readableUs": 862096,
+      "openSampledRssPeakBytes": 181043200,
+      "processMaxRssBytes": 197197824,
+      "report": "/tmp/fbooks-local-windows3-ios-cache-20261126-01/01/report.json",
+      "sha256": "65186cade02b1fc2b1422aac982eccc5d935595b7a81f37d20b765c857b6e59b"
+    },
+    {
+      "number": 2,
+      "pid": 4309,
+      "readableUs": 846134,
+      "openSampledRssPeakBytes": 180535296,
+      "processMaxRssBytes": 191479808,
+      "report": "/tmp/fbooks-local-windows3-ios-cache-20261126-01/02/report.json",
+      "sha256": "5144fcf5260b82ff924c7a8833a56f9bd57affbdee026ff5a09d567ae0f10b07"
+    },
+    {
+      "number": 3,
+      "pid": 4310,
+      "readableUs": 862037,
+      "openSampledRssPeakBytes": 174489600,
+      "processMaxRssBytes": 191938560,
+      "report": "/tmp/fbooks-local-windows3-ios-cache-20261126-01/03/report.json",
+      "sha256": "61b4931e922ac04761cc2b276bdeb475a7742c4caae559f37687aebb073f0d53"
+    },
+    {
+      "number": 4,
+      "pid": 4311,
+      "readableUs": 835575,
+      "openSampledRssPeakBytes": 179765248,
+      "processMaxRssBytes": 189693952,
+      "report": "/tmp/fbooks-local-windows3-ios-cache-20261126-01/04/report.json",
+      "sha256": "027f4779341d96f3d1c8a7719531040cd3b9bb4711f848ec1bac97e4e52a41ab"
+    },
+    {
+      "number": 5,
+      "pid": 4312,
+      "readableUs": 861589,
+      "openSampledRssPeakBytes": 180355072,
+      "processMaxRssBytes": 192495616,
+      "report": "/tmp/fbooks-local-windows3-ios-cache-20261126-01/05/report.json",
+      "sha256": "3f1d214e806857ad1a0c1231908d5c0732df0730afb8d85c9a1943bc39c90689"
+    },
+    {
+      "number": 6,
+      "pid": 4313,
+      "readableUs": 843268,
+      "openSampledRssPeakBytes": 177881088,
+      "processMaxRssBytes": 196018176,
+      "report": "/tmp/fbooks-local-windows3-ios-cache-20261126-01/06/report.json",
+      "sha256": "2c346bf7c6f48be69642e99df8f4cc9f6a8938123f40db8146fd04c4a37d9854"
+    },
+    {
+      "number": 7,
+      "pid": 4314,
+      "readableUs": 878834,
+      "openSampledRssPeakBytes": 177930240,
+      "processMaxRssBytes": 191922176,
+      "report": "/tmp/fbooks-local-windows3-ios-cache-20261126-01/07/report.json",
+      "sha256": "a71a4015d7bb414d3df7f8c36b578c57c4f75edc5c28587e2670711223f300ba"
+    },
+    {
+      "number": 8,
+      "pid": 4315,
+      "readableUs": 849623,
+      "openSampledRssPeakBytes": 180944896,
+      "processMaxRssBytes": 196083712,
+      "report": "/tmp/fbooks-local-windows3-ios-cache-20261126-01/08/report.json",
+      "sha256": "a1013f786dc06269da7cd65a782bcac735482f139f04424d901e93ada27ac099"
+    },
+    {
+      "number": 9,
+      "pid": 4316,
+      "readableUs": 845442,
+      "openSampledRssPeakBytes": 178880512,
+      "processMaxRssBytes": 196870144,
+      "report": "/tmp/fbooks-local-windows3-ios-cache-20261126-01/09/report.json",
+      "sha256": "ab6b239cd6e14c00621dbe7fc3db5366ac4341f2948940ca50694d6172cbe64f"
+    },
+    {
+      "number": 10,
+      "pid": 4317,
+      "readableUs": 844572,
+      "openSampledRssPeakBytes": 182272000,
+      "processMaxRssBytes": 192675840,
+      "report": "/tmp/fbooks-local-windows3-ios-cache-20261126-01/10/report.json",
+      "sha256": "f6ad1d2868b9bb611c5c09965f4f8b753cd1cdfad5be7cfb32950195dddcf0ae"
+    },
+    {
+      "number": 11,
+      "pid": 4318,
+      "readableUs": 852984,
+      "openSampledRssPeakBytes": 182124544,
+      "processMaxRssBytes": 189202432,
+      "report": "/tmp/fbooks-local-windows3-ios-cache-20261126-01/11/report.json",
+      "sha256": "d6ae545af269a43dc7601f782ec0003ea1bdf4cc03cd3d0487ec61435196a88e"
+    },
+    {
+      "number": 12,
+      "pid": 4319,
+      "readableUs": 848537,
+      "openSampledRssPeakBytes": 177111040,
+      "processMaxRssBytes": 194985984,
+      "report": "/tmp/fbooks-local-windows3-ios-cache-20261126-01/12/report.json",
+      "sha256": "5c049498f0089ec2218e0e5dd8dd43af6a9c2eaee757d2d86a65e5f28cd8768f"
+    },
+    {
+      "number": 13,
+      "pid": 4320,
+      "readableUs": 861418,
+      "openSampledRssPeakBytes": 178700288,
+      "processMaxRssBytes": 193462272,
+      "report": "/tmp/fbooks-local-windows3-ios-cache-20261126-01/13/report.json",
+      "sha256": "4042448bba798aed39553bbfe57f578035860631dd84578ad4cb310ed55a6349"
+    },
+    {
+      "number": 14,
+      "pid": 4321,
+      "readableUs": 862199,
+      "openSampledRssPeakBytes": 180568064,
+      "processMaxRssBytes": 192266240,
+      "report": "/tmp/fbooks-local-windows3-ios-cache-20261126-01/14/report.json",
+      "sha256": "1570ef3cb817c1f1340eb8951100920df8e70669c51e89b6ff6dca5ae2b34a00"
+    },
+    {
+      "number": 15,
+      "pid": 4322,
+      "readableUs": 862283,
+      "openSampledRssPeakBytes": 181682176,
+      "processMaxRssBytes": 190889984,
+      "report": "/tmp/fbooks-local-windows3-ios-cache-20261126-01/15/report.json",
+      "sha256": "8541edd05da144a3c2da3d88586cb31db94656f6add9388550fd4c5791ff7b50"
+    },
+    {
+      "number": 16,
+      "pid": 4323,
+      "readableUs": 848697,
+      "openSampledRssPeakBytes": 183730176,
+      "processMaxRssBytes": 199147520,
+      "report": "/tmp/fbooks-local-windows3-ios-cache-20261126-01/16/report.json",
+      "sha256": "913fa88caef4debd23c6b5a00bce84581eac0709c156a1a5827d09318b9e0323"
+    },
+    {
+      "number": 17,
+      "pid": 4324,
+      "readableUs": 847682,
+      "openSampledRssPeakBytes": 182534144,
+      "processMaxRssBytes": 197427200,
+      "report": "/tmp/fbooks-local-windows3-ios-cache-20261126-01/17/report.json",
+      "sha256": "654ae28b6752bb5ff1bf3fbcb141fdebd7641e384cae3c81317dda5cbd3203e5"
+    },
+    {
+      "number": 18,
+      "pid": 4325,
+      "readableUs": 844977,
+      "openSampledRssPeakBytes": 182501376,
+      "processMaxRssBytes": 188645376,
+      "report": "/tmp/fbooks-local-windows3-ios-cache-20261126-01/18/report.json",
+      "sha256": "3ef0f0a37f0b4de23c4c79bd158f9047c7278018775336e607c606e12c5669f8"
+    },
+    {
+      "number": 19,
+      "pid": 4326,
+      "readableUs": 860732,
+      "openSampledRssPeakBytes": 182845440,
+      "processMaxRssBytes": 196083712,
+      "report": "/tmp/fbooks-local-windows3-ios-cache-20261126-01/19/report.json",
+      "sha256": "3aef06688d31b3eec085416a2371b985da2b63420d5f67c17c1f0670e3738c8d"
+    },
+    {
+      "number": 20,
+      "pid": 4327,
+      "readableUs": 848338,
+      "openSampledRssPeakBytes": 182616064,
+      "processMaxRssBytes": 189087744,
+      "report": "/tmp/fbooks-local-windows3-ios-cache-20261126-01/20/report.json",
+      "sha256": "f6c4e2aec67e76b2986cc5a88b90315cd0548925eb34f5ea1f18bb567fbe318b"
+    }
+  ],
+  "position": {
+    "index": 5,
+    "version": 1,
+    "key": "epub:chapter5.html#",
+    "revision": "381-469b63e0-87413cc2",
+    "start": 20,
+    "end": 20
+  },
+  "samples": 20,
+  "distinctProcesses": 20,
+  "p95Us": 862283,
+  "minUs": 835575,
+  "maxUs": 878834,
+  "openRssPeakP95Bytes": 182845440,
+  "openRssPeakMaxBytes": 183730176,
+  "cacheTimingTargetPassed": true,
+  "hardwareQualified": true,
+  "provenance": "/tmp/fbooks-local-windows3-ios-provenance-01.json",
+  "run": "20261126-local-windows3-ios-01",
+  "appFilesSha256": {
+    "Runner": "e0ff514ba6b888601a9d210d4b9ce3890ba72aea04b362df3e8efce9f4e65ba5",
+    "Frameworks/App.framework/App": "d839d476fe9247d5c45c8dca01a6ab93a03aea7a94d3608462bdf388b1c8f333",
+    "_CodeSignature/CodeResources": "954d32beeb329170396ff6fc734379c442dcc070371eefc829f02d6c13bf77bb"
+  },
+  "date": "2026-11-26",
+  "kind": "ios-release-local-windows3-twenty-new-process-cache-frozen-cohort",
+  "sameLibToolSourceAsAndroidCache": true,
+  "sourceRoot": "/tmp/fbooks-local-windows3-frozen-source-ios-20261126-01",
+  "fullCompatibilityProofEveryOpen": true,
+  "sourceAndCanonicalPositionChecksPassed": true,
+  "worktreeDifferencesFromCohort": [
+    "lib/data/reader/flow_document_codec.dart"
+  ],
+  "limits": [
+    "Frozen cohort matches Android1.066176s source; not later resource-concurrency worktree changes.",
+    "Single prepare conversion5.619756s is not five-directory first-conversion acceptance.",
+    "No comparable original pre-optimization iPhone local-book RSS group; do not infer global memory acceptance."
+  ]
+}

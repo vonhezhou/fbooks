@@ -1,0 +1,2277 @@
+{
+  "date": "2026-11-26",
+  "kind": "ios-release-current-source-paged-pressure-ninety-input-comparison",
+  "sampleSha256": "0b3175b9a5790f4d51ba455f235745b4a13946b95f6d56fabf091c975ad04ddd",
+  "canonicalUnits": 182148,
+  "readingStart": 8,
+  "readingProtocolVersion": 4,
+  "expectedGestures": 90,
+  "artifacts": {
+    "artifacts": [
+      {
+        "mode": "whole",
+        "app": "/tmp/fbooks-reading-images-paged-v2-whole-ios-20261126-02.app",
+        "provenance": "/tmp/fbooks-reading-images-paged-v2-whole-ios-20261126-02-provenance.json",
+        "run": "20261126-reading-images-paged-v2-whole-ios-02"
+      },
+      {
+        "mode": "windows3",
+        "app": "/tmp/fbooks-reading-images-paged-v2-windows3-ios-20261126-02.app",
+        "provenance": "/tmp/fbooks-reading-images-paged-v2-windows3-ios-20261126-02-provenance.json",
+        "run": "20261126-reading-images-paged-v2-windows3-ios-02"
+      }
+    ],
+    "dependencyLocksEquivalentAfterPathNormalization": true,
+    "sameNativeRunnerSource": true,
+    "hostPubspecRestored": true
+  },
+  "rows": {
+    "whole": {
+      "mode": "whole",
+      "report": "/tmp/fbooks-reading-images-paged-v2-whole-ios-20261126-02/report.json",
+      "sha256": "ac033ea149d24bb8dfe3eb35e8f83e10d6fcffb50615e76d0d346aec37f2ee03",
+      "ready": "/tmp/fbooks-reading-images-paged-v2-whole-ios-20261126-02/ready.json",
+      "environment": "/tmp/fbooks-reading-images-paged-v2-whole-ios-20261126-02/environment.json",
+      "pid": 4467,
+      "performanceTargetPassed": true,
+      "metrics": {
+        "frameCount": 4966,
+        "refreshRateGroups": [
+          {
+            "refreshRateHz": 60.0,
+            "frameBudgetUs": 16666.666666666668,
+            "frameCount": 4966,
+            "buildP95Us": 3847,
+            "rasterP95Us": 1077,
+            "buildMaxUs": 9494,
+            "rasterMaxUs": 2858,
+            "buildOverBudgetCount": 0,
+            "rasterOverBudgetCount": 0,
+            "buildOverBudgetFraction": 0.0,
+            "rasterOverBudgetFraction": 0.0,
+            "buildP95Passed": true,
+            "rasterP95Passed": true
+          }
+        ],
+        "allRefreshRateGroupsPassed": true
+      },
+      "rssPeakBytes": 229408768,
+      "complexScene": {
+        "statesWithTables": 13,
+        "statesWithDecodedImages": 12,
+        "maxDecodedImageInstances": 32,
+        "maxDecodedPixelInstances": 67108864
+      },
+      "windowTraversal": null,
+      "canonicalStart": {
+        "chapterIndex": 0,
+        "chapterKey": "epub:chapter.xhtml#",
+        "revision": "182148-cb040033-4838aae5",
+        "start": 8,
+        "end": 8
+      },
+      "canonicalEnd": {
+        "chapterIndex": 0,
+        "chapterKey": "epub:chapter.xhtml#",
+        "revision": "182148-cb040033-4838aae5",
+        "start": 64160,
+        "end": 64160
+      },
+      "canonicalSteps": [
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 8,
+          "end": 8
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 549,
+          "end": 549
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 1318,
+          "end": 1318
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 2045,
+          "end": 2045
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 2814,
+          "end": 2814
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 3541,
+          "end": 3541
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 4310,
+          "end": 4310
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 5037,
+          "end": 5037
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 5685,
+          "end": 5685
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 6388,
+          "end": 6388
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 7157,
+          "end": 7157
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 7884,
+          "end": 7884
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 8653,
+          "end": 8653
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 9380,
+          "end": 9380
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 10135,
+          "end": 10135
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 10868,
+          "end": 10868
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 11674,
+          "end": 11674
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 12227,
+          "end": 12227
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 12996,
+          "end": 12996
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 13723,
+          "end": 13723
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 14478,
+          "end": 14478
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 15211,
+          "end": 15211
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 15974,
+          "end": 15974
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 16707,
+          "end": 16707
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 17372,
+          "end": 17372
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 17940,
+          "end": 17940
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 18706,
+          "end": 18706
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 19426,
+          "end": 19426
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 20188,
+          "end": 20188
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 20915,
+          "end": 20915
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 21684,
+          "end": 21684
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 22411,
+          "end": 22411
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 23049,
+          "end": 23049
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 23617,
+          "end": 23617
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 24383,
+          "end": 24383
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 25103,
+          "end": 25103
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 25865,
+          "end": 25865
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 26592,
+          "end": 26592
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 27361,
+          "end": 27361
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 28088,
+          "end": 28088
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 28726,
+          "end": 28726
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 29294,
+          "end": 29294
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 30060,
+          "end": 30060
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 30780,
+          "end": 30780
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 31542,
+          "end": 31542
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 32269,
+          "end": 32269
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 33038,
+          "end": 33038
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 33765,
+          "end": 33765
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 34403,
+          "end": 34403
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 34971,
+          "end": 34971
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 35737,
+          "end": 35737
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 36457,
+          "end": 36457
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 37219,
+          "end": 37219
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 37946,
+          "end": 37946
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 38715,
+          "end": 38715
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 39442,
+          "end": 39442
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 40080,
+          "end": 40080
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 40648,
+          "end": 40648
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 41414,
+          "end": 41414
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 42134,
+          "end": 42134
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 42896,
+          "end": 42896
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 43623,
+          "end": 43623
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 44392,
+          "end": 44392
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 45119,
+          "end": 45119
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 45757,
+          "end": 45757
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 46325,
+          "end": 46325
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 47091,
+          "end": 47091
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 47811,
+          "end": 47811
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 48573,
+          "end": 48573
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 49300,
+          "end": 49300
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 50069,
+          "end": 50069
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 50796,
+          "end": 50796
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 51434,
+          "end": 51434
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 52002,
+          "end": 52002
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 52768,
+          "end": 52768
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 53488,
+          "end": 53488
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 54250,
+          "end": 54250
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 54977,
+          "end": 54977
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 55746,
+          "end": 55746
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 56473,
+          "end": 56473
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 57125,
+          "end": 57125
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 57694,
+          "end": 57694
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 58461,
+          "end": 58461
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 59183,
+          "end": 59183
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 59946,
+          "end": 59946
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 60674,
+          "end": 60674
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 61444,
+          "end": 61444
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 62172,
+          "end": 62172
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 62824,
+          "end": 62824
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 63393,
+          "end": 63393
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 64160,
+          "end": 64160
+        }
+      ],
+      "strictlyForwardWithinSameSource": true,
+      "bands": [
+        [
+          0,
+          182148
+        ],
+        [
+          0,
+          182148
+        ],
+        [
+          0,
+          182148
+        ],
+        [
+          0,
+          182148
+        ],
+        [
+          0,
+          182148
+        ],
+        [
+          0,
+          182148
+        ],
+        [
+          0,
+          182148
+        ],
+        [
+          0,
+          182148
+        ],
+        [
+          0,
+          182148
+        ],
+        [
+          0,
+          182148
+        ],
+        [
+          0,
+          182148
+        ],
+        [
+          0,
+          182148
+        ],
+        [
+          0,
+          182148
+        ],
+        [
+          0,
+          182148
+        ],
+        [
+          0,
+          182148
+        ],
+        [
+          0,
+          182148
+        ],
+        [
+          0,
+          182148
+        ],
+        [
+          0,
+          182148
+        ],
+        [
+          0,
+          182148
+        ],
+        [
+          0,
+          182148
+        ],
+        [
+          0,
+          182148
+        ],
+        [
+          0,
+          182148
+        ],
+        [
+          0,
+          182148
+        ],
+        [
+          0,
+          182148
+        ],
+        [
+          0,
+          182148
+        ],
+        [
+          0,
+          182148
+        ],
+        [
+          0,
+          182148
+        ],
+        [
+          0,
+          182148
+        ],
+        [
+          0,
+          182148
+        ],
+        [
+          0,
+          182148
+        ],
+        [
+          0,
+          182148
+        ],
+        [
+          0,
+          182148
+        ],
+        [
+          0,
+          182148
+        ],
+        [
+          0,
+          182148
+        ],
+        [
+          0,
+          182148
+        ],
+        [
+          0,
+          182148
+        ],
+        [
+          0,
+          182148
+        ],
+        [
+          0,
+          182148
+        ],
+        [
+          0,
+          182148
+        ],
+        [
+          0,
+          182148
+        ],
+        [
+          0,
+          182148
+        ],
+        [
+          0,
+          182148
+        ],
+        [
+          0,
+          182148
+        ],
+        [
+          0,
+          182148
+        ],
+        [
+          0,
+          182148
+        ],
+        [
+          0,
+          182148
+        ],
+        [
+          0,
+          182148
+        ],
+        [
+          0,
+          182148
+        ],
+        [
+          0,
+          182148
+        ],
+        [
+          0,
+          182148
+        ],
+        [
+          0,
+          182148
+        ],
+        [
+          0,
+          182148
+        ],
+        [
+          0,
+          182148
+        ],
+        [
+          0,
+          182148
+        ],
+        [
+          0,
+          182148
+        ],
+        [
+          0,
+          182148
+        ],
+        [
+          0,
+          182148
+        ],
+        [
+          0,
+          182148
+        ],
+        [
+          0,
+          182148
+        ],
+        [
+          0,
+          182148
+        ],
+        [
+          0,
+          182148
+        ],
+        [
+          0,
+          182148
+        ],
+        [
+          0,
+          182148
+        ],
+        [
+          0,
+          182148
+        ],
+        [
+          0,
+          182148
+        ],
+        [
+          0,
+          182148
+        ],
+        [
+          0,
+          182148
+        ],
+        [
+          0,
+          182148
+        ],
+        [
+          0,
+          182148
+        ],
+        [
+          0,
+          182148
+        ],
+        [
+          0,
+          182148
+        ],
+        [
+          0,
+          182148
+        ],
+        [
+          0,
+          182148
+        ],
+        [
+          0,
+          182148
+        ],
+        [
+          0,
+          182148
+        ],
+        [
+          0,
+          182148
+        ],
+        [
+          0,
+          182148
+        ],
+        [
+          0,
+          182148
+        ],
+        [
+          0,
+          182148
+        ],
+        [
+          0,
+          182148
+        ],
+        [
+          0,
+          182148
+        ],
+        [
+          0,
+          182148
+        ],
+        [
+          0,
+          182148
+        ],
+        [
+          0,
+          182148
+        ],
+        [
+          0,
+          182148
+        ],
+        [
+          0,
+          182148
+        ],
+        [
+          0,
+          182148
+        ],
+        [
+          0,
+          182148
+        ],
+        [
+          0,
+          182148
+        ],
+        [
+          0,
+          182148
+        ],
+        [
+          0,
+          182148
+        ]
+      ],
+      "overBudgetFrameRecords": [],
+      "processMaxRssBytes": 301793280,
+      "durationUs": 146023096
+    },
+    "windows3": {
+      "mode": "windows3",
+      "report": "/tmp/fbooks-reading-images-paged-v2-windows3-ios-20261126-02/report.json",
+      "sha256": "e64ffb56adc7bf6bbfc59df23f2dfad8ec4b77900fc42ce0dbfd8fac30277b4d",
+      "ready": "/tmp/fbooks-reading-images-paged-v2-windows3-ios-20261126-02/ready.json",
+      "environment": "/tmp/fbooks-reading-images-paged-v2-windows3-ios-20261126-02/environment.json",
+      "pid": 4503,
+      "performanceTargetPassed": true,
+      "metrics": {
+        "frameCount": 5036,
+        "refreshRateGroups": [
+          {
+            "refreshRateHz": 60.0,
+            "frameBudgetUs": 16666.666666666668,
+            "frameCount": 5036,
+            "buildP95Us": 4988,
+            "rasterP95Us": 1161,
+            "buildMaxUs": 70336,
+            "rasterMaxUs": 3338,
+            "buildOverBudgetCount": 2,
+            "rasterOverBudgetCount": 0,
+            "buildOverBudgetFraction": 0.0003971405877680699,
+            "rasterOverBudgetFraction": 0.0,
+            "buildP95Passed": true,
+            "rasterP95Passed": true
+          }
+        ],
+        "allRefreshRateGroupsPassed": true
+      },
+      "rssPeakBytes": 244105216,
+      "complexScene": {
+        "statesWithTables": 13,
+        "statesWithDecodedImages": 12,
+        "maxDecodedImageInstances": 15,
+        "maxDecodedPixelInstances": 31457280
+      },
+      "windowTraversal": {
+        "initialStart": 0,
+        "initialEnd": 56770,
+        "lastStart": 28385,
+        "lastEnd": 113760,
+        "maxBandCharacters": 85375
+      },
+      "canonicalStart": {
+        "chapterIndex": 0,
+        "chapterKey": "epub:chapter.xhtml#",
+        "revision": "182148-cb040033-4838aae5",
+        "start": 8,
+        "end": 8
+      },
+      "canonicalEnd": {
+        "chapterIndex": 0,
+        "chapterKey": "epub:chapter.xhtml#",
+        "revision": "182148-cb040033-4838aae5",
+        "start": 64160,
+        "end": 64160
+      },
+      "canonicalSteps": [
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 8,
+          "end": 8
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 549,
+          "end": 549
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 1318,
+          "end": 1318
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 2045,
+          "end": 2045
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 2814,
+          "end": 2814
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 3541,
+          "end": 3541
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 4310,
+          "end": 4310
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 5037,
+          "end": 5037
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 5685,
+          "end": 5685
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 6388,
+          "end": 6388
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 7157,
+          "end": 7157
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 7884,
+          "end": 7884
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 8653,
+          "end": 8653
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 9380,
+          "end": 9380
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 10135,
+          "end": 10135
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 10868,
+          "end": 10868
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 11674,
+          "end": 11674
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 12227,
+          "end": 12227
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 12996,
+          "end": 12996
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 13723,
+          "end": 13723
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 14478,
+          "end": 14478
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 15211,
+          "end": 15211
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 15974,
+          "end": 15974
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 16707,
+          "end": 16707
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 17372,
+          "end": 17372
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 17940,
+          "end": 17940
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 18706,
+          "end": 18706
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 19426,
+          "end": 19426
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 20188,
+          "end": 20188
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 20915,
+          "end": 20915
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 21684,
+          "end": 21684
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 22411,
+          "end": 22411
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 23049,
+          "end": 23049
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 23617,
+          "end": 23617
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 24383,
+          "end": 24383
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 25103,
+          "end": 25103
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 25865,
+          "end": 25865
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 26592,
+          "end": 26592
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 27361,
+          "end": 27361
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 28088,
+          "end": 28088
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 28726,
+          "end": 28726
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 29294,
+          "end": 29294
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 30060,
+          "end": 30060
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 30780,
+          "end": 30780
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 31542,
+          "end": 31542
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 32269,
+          "end": 32269
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 33038,
+          "end": 33038
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 33765,
+          "end": 33765
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 34403,
+          "end": 34403
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 34971,
+          "end": 34971
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 35737,
+          "end": 35737
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 36457,
+          "end": 36457
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 37219,
+          "end": 37219
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 37946,
+          "end": 37946
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 38715,
+          "end": 38715
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 39442,
+          "end": 39442
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 40080,
+          "end": 40080
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 40648,
+          "end": 40648
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 41414,
+          "end": 41414
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 42134,
+          "end": 42134
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 42896,
+          "end": 42896
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 43623,
+          "end": 43623
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 44392,
+          "end": 44392
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 45119,
+          "end": 45119
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 45757,
+          "end": 45757
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 46325,
+          "end": 46325
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 47091,
+          "end": 47091
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 47811,
+          "end": 47811
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 48573,
+          "end": 48573
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 49300,
+          "end": 49300
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 50069,
+          "end": 50069
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 50796,
+          "end": 50796
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 51434,
+          "end": 51434
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 52002,
+          "end": 52002
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 52768,
+          "end": 52768
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 53488,
+          "end": 53488
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 54250,
+          "end": 54250
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 54977,
+          "end": 54977
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 55746,
+          "end": 55746
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 56473,
+          "end": 56473
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 57125,
+          "end": 57125
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 57694,
+          "end": 57694
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 58461,
+          "end": 58461
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 59183,
+          "end": 59183
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 59946,
+          "end": 59946
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 60674,
+          "end": 60674
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 61444,
+          "end": 61444
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 62172,
+          "end": 62172
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 62824,
+          "end": 62824
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 63393,
+          "end": 63393
+        },
+        {
+          "chapterIndex": 0,
+          "chapterKey": "epub:chapter.xhtml#",
+          "revision": "182148-cb040033-4838aae5",
+          "start": 64160,
+          "end": 64160
+        }
+      ],
+      "strictlyForwardWithinSameSource": true,
+      "bands": [
+        [
+          0,
+          56770
+        ],
+        [
+          0,
+          56770
+        ],
+        [
+          0,
+          56770
+        ],
+        [
+          0,
+          56770
+        ],
+        [
+          0,
+          56770
+        ],
+        [
+          0,
+          56770
+        ],
+        [
+          0,
+          56770
+        ],
+        [
+          0,
+          56770
+        ],
+        [
+          0,
+          56770
+        ],
+        [
+          0,
+          56770
+        ],
+        [
+          0,
+          56770
+        ],
+        [
+          0,
+          56770
+        ],
+        [
+          0,
+          56770
+        ],
+        [
+          0,
+          56770
+        ],
+        [
+          0,
+          56770
+        ],
+        [
+          0,
+          56770
+        ],
+        [
+          0,
+          56770
+        ],
+        [
+          0,
+          56770
+        ],
+        [
+          0,
+          56770
+        ],
+        [
+          0,
+          56770
+        ],
+        [
+          0,
+          56770
+        ],
+        [
+          0,
+          56770
+        ],
+        [
+          0,
+          56770
+        ],
+        [
+          0,
+          56770
+        ],
+        [
+          0,
+          56770
+        ],
+        [
+          0,
+          56770
+        ],
+        [
+          0,
+          56770
+        ],
+        [
+          0,
+          56770
+        ],
+        [
+          0,
+          56770
+        ],
+        [
+          0,
+          56770
+        ],
+        [
+          0,
+          56770
+        ],
+        [
+          0,
+          56770
+        ],
+        [
+          0,
+          56770
+        ],
+        [
+          0,
+          56770
+        ],
+        [
+          0,
+          56770
+        ],
+        [
+          0,
+          56770
+        ],
+        [
+          0,
+          56770
+        ],
+        [
+          0,
+          56770
+        ],
+        [
+          0,
+          56770
+        ],
+        [
+          0,
+          56770
+        ],
+        [
+          0,
+          85265
+        ],
+        [
+          0,
+          85265
+        ],
+        [
+          0,
+          85265
+        ],
+        [
+          0,
+          85265
+        ],
+        [
+          0,
+          85265
+        ],
+        [
+          0,
+          85265
+        ],
+        [
+          0,
+          85265
+        ],
+        [
+          0,
+          85265
+        ],
+        [
+          0,
+          85265
+        ],
+        [
+          0,
+          85265
+        ],
+        [
+          0,
+          85265
+        ],
+        [
+          0,
+          85265
+        ],
+        [
+          0,
+          85265
+        ],
+        [
+          0,
+          85265
+        ],
+        [
+          0,
+          85265
+        ],
+        [
+          0,
+          85265
+        ],
+        [
+          0,
+          85265
+        ],
+        [
+          0,
+          85265
+        ],
+        [
+          0,
+          85265
+        ],
+        [
+          0,
+          85265
+        ],
+        [
+          0,
+          85265
+        ],
+        [
+          0,
+          85265
+        ],
+        [
+          0,
+          85265
+        ],
+        [
+          0,
+          85265
+        ],
+        [
+          0,
+          85265
+        ],
+        [
+          0,
+          85265
+        ],
+        [
+          0,
+          85265
+        ],
+        [
+          0,
+          85265
+        ],
+        [
+          0,
+          85265
+        ],
+        [
+          0,
+          85265
+        ],
+        [
+          0,
+          85265
+        ],
+        [
+          0,
+          85265
+        ],
+        [
+          0,
+          85265
+        ],
+        [
+          0,
+          85265
+        ],
+        [
+          0,
+          85265
+        ],
+        [
+          0,
+          85265
+        ],
+        [
+          0,
+          85265
+        ],
+        [
+          0,
+          85265
+        ],
+        [
+          0,
+          85265
+        ],
+        [
+          0,
+          85265
+        ],
+        [
+          28385,
+          113760
+        ],
+        [
+          28385,
+          113760
+        ],
+        [
+          28385,
+          113760
+        ],
+        [
+          28385,
+          113760
+        ],
+        [
+          28385,
+          113760
+        ],
+        [
+          28385,
+          113760
+        ],
+        [
+          28385,
+          113760
+        ],
+        [
+          28385,
+          113760
+        ],
+        [
+          28385,
+          113760
+        ],
+        [
+          28385,
+          113760
+        ],
+        [
+          28385,
+          113760
+        ]
+      ],
+      "overBudgetFrameRecords": [
+        {
+          "frameNumber": 2312,
+          "buildUs": 39636,
+          "rasterUs": 688,
+          "frameBudgetUs": 16666.666666666668
+        },
+        {
+          "frameNumber": 4546,
+          "buildUs": 70336,
+          "rasterUs": 851,
+          "frameBudgetUs": 16666.666666666668
+        }
+      ],
+      "processMaxRssBytes": 250396672,
+      "durationUs": 145765499
+    }
+  },
+  "renderSettingsIdenticalExceptBand": true,
+  "canonicalStepsIdentical": true,
+  "finalCanonicalPositionsIdentical": true,
+  "nativeGestureCoordinatesIdentical": true,
+  "readingRssPeakReductionPercent": -6.406227681759757,
+  "limits": [
+    "Current-source controlled comparison of complex windowing only; not original all-optimization memory baseline.",
+    "Single paired reading-scene observation, not twenty-process opening RSS.",
+    "All over-budget frames retained; P95 pass does not mean no jank.",
+    "Decoded pixel-instance counts are not unique allocation bytes or total process memory."
+  ],
+  "rssTimelineDiagnostic": {
+    "whole": {
+      "firstRssBytes": 222986240,
+      "lastRssBytes": 227999744,
+      "peak": {
+        "atUs": 140568630,
+        "bytes": 229408768
+      },
+      "peakSecondsFromReadingStart": 139.695745,
+      "bandTransitions": [
+        {
+          "step": 1,
+          "band": [
+            0,
+            182148
+          ],
+          "atUs": 2247950,
+          "secondsFromReadingStart": 1.375065
+        }
+      ]
+    },
+    "windows3": {
+      "firstRssBytes": 175865856,
+      "lastRssBytes": 219676672,
+      "peak": {
+        "atUs": 130061934,
+        "bytes": 244105216
+      },
+      "peakSecondsFromReadingStart": 129.263572,
+      "bandTransitions": [
+        {
+          "step": 1,
+          "band": [
+            0,
+            56770
+          ],
+          "atUs": 2192759,
+          "secondsFromReadingStart": 1.394397
+        },
+        {
+          "step": 40,
+          "band": [
+            0,
+            85265
+          ],
+          "atUs": 65702101,
+          "secondsFromReadingStart": 64.903739
+        },
+        {
+          "step": 80,
+          "band": [
+            28385,
+            113760
+          ],
+          "atUs": 130548096,
+          "secondsFromReadingStart": 129.749734
+        }
+      ],
+      "overBudgetFrameGestureIntervals": [
+        {
+          "frameNumber": 2312,
+          "buildUs": 39636,
+          "rasterUs": 688,
+          "frameBudgetUs": 16666.666666666668,
+          "gesture": 40,
+          "beforeBand": [
+            0,
+            56770
+          ],
+          "afterBand": [
+            0,
+            85265
+          ]
+        },
+        {
+          "frameNumber": 4546,
+          "buildUs": 70336,
+          "rasterUs": 851,
+          "frameBudgetUs": 16666.666666666668,
+          "gesture": 80,
+          "beforeBand": [
+            0,
+            85265
+          ],
+          "afterBand": [
+            28385,
+            113760
+          ]
+        }
+      ]
+    }
+  },
+  "memoryConclusion": "Unresolved transient reading RSS peak: window candidate +6.406% vs controlled whole chapter, although end RSS is lower; no overall memory target pass.",
+  "failureClassification": "New measurement exposes an existing window-path peak; no product reader code changed in this scene turn. Exact cause unconfirmed; no evidence to classify as environment failure.",
+  "investigationNext": "Correlate prefix-retirement layout/image lifetime with the observed RSS peak; do not discard the peak or replace it with end RSS."
+}

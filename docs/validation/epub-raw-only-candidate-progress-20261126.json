@@ -1,0 +1,66 @@
+{
+  "date": "2026-11-26",
+  "kind": "isolated-complete-raw-equality-only-candidate-progress",
+  "sourceRoot": "/tmp/fbooks-raw-only-candidate-source-20261126-01",
+  "baseSourceRoot": "/tmp/fbooks-deferred-converted-candidate-source-20261126-01",
+  "changedProductFiles": [
+    "lib/application/reader/flow_reading_migration.dart"
+  ],
+  "workspaceProductChanged": false,
+  "workspaceTestsChanged": false,
+  "scope": "Complete raw-string equality guard only. Existing eight-file metadata batching retained; no new worker. All chapter reads, identities, digests, anchors and latest-record compatibility checks retained. Different raw strings still use full normalization.",
+  "initialTestFailure": {
+    "classification": "isolated-environment-setup-error",
+    "testCasesExecuted": 0,
+    "reason": "Missing copied launcher_icon/fbooks_icon.png prevented Flutter test asset bundle startup.",
+    "log": {
+      "path": "/tmp/fbooks-raw-only-candidate-locked-direct-tests-20261126-01.log",
+      "sha256": "88e8ab1d02dba5d94ae546b92571ecd5f106325e35e906936757f7437c1cde2a"
+    },
+    "resolution": "Copy exact baseline launcher_icon asset; source and dependency lock unchanged; rerun affected validation with distinct02 logs."
+  },
+  "candidatePromoted": false,
+  "candidateTwentyProcessMeasurementCompleted": true,
+  "finalAcceptanceComplete": false,
+  "qualifiedVerification": {
+    "readerAnalysis": {
+      "path": "/tmp/fbooks-raw-only-candidate-locked-analyze-20261126-02.log",
+      "sha256": "2b54a0c6eea3a6720ad48eabbee065bc110c4bd7925d84696e04fb2607513374"
+    },
+    "directTests": {
+      "path": "/tmp/fbooks-raw-only-candidate-locked-direct-tests-20261126-02.log",
+      "sha256": "5a6c404964fb8bd8673a67c8d63d23cd7dd7e615168e7274b66067b080db2db4"
+    },
+    "directTestCount": 96,
+    "offlineEnforcedLockLog": {
+      "path": "/tmp/fbooks-raw-only-locked-pub-get-20261126-01.log",
+      "sha256": "6109a066b4b71e03d94c2b0f5db02aee9dda80d152a83c2fd4ce48894ef6dff7"
+    },
+    "verificationCoordinator": {
+      "path": "/tmp/fbooks-verify-locked-raw-only-candidate-20261126-02.py",
+      "sha256": "035b1be047e32363f40b5c7fef678231ecbea38dcff115c6334223ecddcf9711"
+    },
+    "beforeGeneratedAstEquivalence": {
+      "path": "/tmp/fbooks-raw-only-locked-l10n-ast-before-20261126-02.log",
+      "sha256": "8968f106280768a4618a8f9b4b49dc08dbd8969d2412e19b2a1143306b40b865"
+    },
+    "afterGeneratedAstEquivalence": {
+      "path": "/tmp/fbooks-raw-only-locked-l10n-ast-after-20261126-02.log",
+      "sha256": "8968f106280768a4618a8f9b4b49dc08dbd8969d2412e19b2a1143306b40b865"
+    }
+  },
+  "dependencyLockMatchesWorkspace": true,
+  "candidateProvenance": {
+    "path": "/tmp/fbooks-raw-only-local-cache-current-android-20261126-01-provenance.json",
+    "sha256": "18d6447b430773ad3873cb10abf2c96e092533afe4941e40e718762ec44cbab3"
+  },
+  "candidateApkSha256": "c1dce8b4dfb8d34a3bdd60e80b030689a2f2642bb4f1dd16f591205c1a9a1c3a",
+  "candidateApkFrozen": true,
+  "candidateTwentyProcessMeasurementStarted": true,
+  "measurementEvidence": "epub-raw-only-android-local-cache-candidate-20261126.json",
+  "candidateTwentyProcessPerformanceAccepted": false,
+  "latencyP95Us": 1069938,
+  "openingRssP95MiB": 306.546875,
+  "openingRssP95ChangeVsReconstructedBaselinePercent": 3.0572043914482316,
+  "decision": "Do not promote: unchanged latency target fails despite RSS pass. Use existing fine-grained trace on same source for diagnostic only before any further candidate."
+}

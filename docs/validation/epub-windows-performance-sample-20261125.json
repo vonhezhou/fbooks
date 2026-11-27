@@ -1,0 +1,46 @@
+{
+  "sampleSha256": "ebad50880d61d5b5ffef694044ecc9256c0bcf439844ba9c5ba6cf33a42564f9",
+  "bytes": 15056,
+  "chapterKey": "epub:chapter.xhtml#",
+  "revision": "1599690-46aa3ca3-a5ff2325",
+  "characters": 1599690,
+  "windows": 50,
+  "firstEnds": [
+    31958,
+    63926,
+    95894,
+    127862
+  ],
+  "readingStart": 63726,
+  "date": "2026-11-25",
+  "kind": "ultra-long-synthetic-performance-sample-contract",
+  "fixture": "test/fixtures/epub/million-paragraphs.epub",
+  "fixtureSha256": "ebad50880d61d5b5ffef694044ecc9256c0bcf439844ba9c5ba6cf33a42564f9",
+  "contractTest": "test/tool/epub_window_performance_fixture_test.dart",
+  "contractTestSha256": "d2a1dd680c0cd35076a73f1c20c65d054d71d2880bd80023a6c2160cef113daa",
+  "expectedInitialStorageWindow": 1,
+  "crossingBoundary": 63926,
+  "maxRenderedBandCharacters": 98304,
+  "oldIdentityProjectedThroughFormalSession": true,
+  "directDartTests": 12,
+  "pythonTests": 17,
+  "analysis": "No issues found",
+  "retainedFailures": [
+    {
+      "path": "/tmp/fbooks-windows-performance-identity-20261125.log",
+      "classification": "introduced probe compile error",
+      "reason": "missing defining import for FlowChapterWindowReader; corrected"
+    },
+    {
+      "path": "/tmp/fbooks-windows-performance-identity-fixed-20261125.log",
+      "classification": "introduced probe expectation error",
+      "reason": "raw converted chapter key differs from legacy alias; validate through formal compatibility view instead"
+    }
+  ],
+  "limits": [
+    "Synthetic ordinary paragraphs, not a complex image/table sample.",
+    "Host contract record; physical results recorded in separate cache, first-conversion, paged, scroll and same-process evidence files.",
+    "Runtime acceptance requires both prior prefix retirement and materialization of a previously unloaded tail, bounded to three 32768-unit windows."
+  ],
+  "fullFlutterTests": 5256
+}

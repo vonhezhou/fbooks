@@ -1,0 +1,42 @@
+{
+  "date": "2026-11-25",
+  "kind": "ios-reopen-old-pid-report-driver-rejection",
+  "sampleSha256": "a31973b35b706fc1cbcf752e2d5e4f4afb46f385b313628d33be8f584cc4b8f0",
+  "currentPid": 3714,
+  "currentReadyCycle": 1,
+  "stalePid": 3713,
+  "staleCycle": 1,
+  "staleProbeError": "Bad state: Library calibration timeout",
+  "completedRepeatCycles": 0,
+  "nativeToolbarRevealAndCloseInjected": true,
+  "nativeCoverTapAttempted": true,
+  "classification": "New host collector rejected a prior-process report before current-process report was ready; no evidence of a reader regression.",
+  "resolution": "Observe and ignore previous PID within unchanged 30-second report wait, without repeating native inputs. Same-PID wrong-cycle reports remain fatal.",
+  "files": [
+    {
+      "path": "/tmp/fbooks-local-reopen-ios-02/initial/report.json",
+      "sha256": "16e0a9cc711102d036a5b8ab0e38af541e61fd89fa0c17c9ae69e679b0b5f33d"
+    },
+    {
+      "path": "/tmp/fbooks-local-reopen-ios-02/01/ready.json",
+      "sha256": "673900ebc67827ea5f346151ea4c64e4c2bbf3c7b21d88e1c6515baedbd23936"
+    },
+    {
+      "path": "/tmp/fbooks-local-reopen-ios-02/actions.json",
+      "sha256": "a8adec6b85351b6b06ea504dd384fb46d788afc6f8f2ccac5a35277ee781f0ed"
+    },
+    {
+      "path": "/tmp/fbooks-local-reopen-ios-02/rejected-repeat-1-report.json",
+      "sha256": "c4d0859b082f6736cbaafc4162d5196a685672f840e4b302a16b5445743d365b"
+    },
+    {
+      "path": "/tmp/fbooks-local-reopen-ios-02/environment.json",
+      "sha256": "a3bde1084e28c4d82a2a69e10c3dc4c1230f8d4e4ff8a000ce7d7413552b5f5b"
+    },
+    {
+      "path": "/tmp/fbooks-local-reopen-ios-02.log",
+      "sha256": "827a33b04ec397a021b7cb92ca6ba8e0a2b1c5c1d9b192b279bea1dea68186b0"
+    }
+  ],
+  "measurementSeriesAccepted": false
+}

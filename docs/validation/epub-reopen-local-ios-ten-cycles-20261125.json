@@ -1,0 +1,361 @@
+{
+  "date": "2026-11-25",
+  "kind": "ios-release-local-ten-native-same-process-reopens",
+  "sample": "user-authorized isolated local sample",
+  "sampleSha256": "a31973b35b706fc1cbcf752e2d5e4f4afb46f385b313628d33be8f584cc4b8f0",
+  "chapterCount": 189,
+  "device": "iPhone 12 / iOS 27.2.1",
+  "measurementSeriesAccepted": true,
+  "hardwareQualified": true,
+  "sameProcessTimingTargetPassed": null,
+  "rssTargetPassed": null,
+  "initialCacheState": "publishedArtifactPresent",
+  "initialOpenToReadableUs": 1212315,
+  "pid": 3716,
+  "repeatCount": 10,
+  "reopenP95Us": 1137957,
+  "reopenMinUs": 1104439,
+  "reopenMaxUs": 1137957,
+  "libraryIdleRssBytes": [
+    140165120,
+    191758336,
+    194641920,
+    193282048,
+    192086016,
+    198066176,
+    195313664,
+    192151552,
+    194199552,
+    203341824,
+    201785344
+  ],
+  "reportObservedRssBytes": [
+    185614336,
+    196165632,
+    196247552,
+    194379776,
+    190087168,
+    199163904,
+    194183168,
+    198393856,
+    197361664,
+    196182016,
+    201424896
+  ],
+  "libraryRssLastMinusFirstBytes": 61620224,
+  "reopenMedianUs": 1121639.0,
+  "warmLibraryRssLastMinusFirstReturnBytes": 10027008,
+  "sameSavedLocatorAcrossCycles": true,
+  "renderSettings": {
+    "mode": "paged",
+    "doublePage": false,
+    "direction": "leftToRight",
+    "fontSize": 18.0,
+    "fontId": "",
+    "fallbackFontId": "",
+    "lineHeight": 1.7,
+    "horizontalPadding": 24.0,
+    "topPadding": 16.0,
+    "bottomPadding": 8.0,
+    "paragraphSpacing": 0.0,
+    "firstLineIndent": 0,
+    "letterSpacing": 0.0,
+    "alignment": "inherit",
+    "appearance": "light",
+    "renderer": "mesh",
+    "viewportWidth": 390.0,
+    "viewportHeight": 763.0,
+    "devicePixelRatio": 3.0,
+    "refreshRateHz": 60.0,
+    "textScaleAtOne": 1.0,
+    "sourceChapterLength": 381,
+    "windowStart": 0,
+    "windowEnd": 381
+  },
+  "sourceUnchangedEveryCycle": true,
+  "appFilesSha256": {
+    "Runner": "aa7db41facc8f1e329987a8afdf0250bc25af3687ad8a49ba2c089949f0228dc",
+    "Frameworks/App.framework/App": "8519d571df8ee6d5f15f9ee8d96a1b0c59f299a92736b4ed9d18c5d4a854e3fe",
+    "_CodeSignature/CodeResources": "ab67ca7e3752409caee6bb15ba4b64cd8ee7aef66fc5dd0141ad785d77d02d4e"
+  },
+  "sourceProvenance": "/tmp/fbooks-local-reopen-ios-provenance-01.json",
+  "sourceProvenanceSha256": "a09a39bbb4e0185af99ea47d91fc493c97b44e7169e196f088855dd21cade1c9",
+  "actualDriverSnapshot": "/tmp/fbooks-local-reopen-ios-driver-03.py",
+  "actualDriverSha256": "a3f1dabdf53bc5667675f28d582291e4a7b8368c0dfca8dd139f4b47016e6fe3",
+  "environment": "/tmp/fbooks-local-reopen-ios-03/environment.json",
+  "environmentSha256": "8f7df35af6d7bc3b9b022b1cd5cda41c83765200364817e3af78f256fe351708",
+  "nativeActions": "/tmp/fbooks-local-reopen-ios-03/actions.json",
+  "nativeActionsSha256": "e085818dec623742cdb2b1ba371f3197d07799d6155f20c896be5d42baacfe45",
+  "rows": [
+    {
+      "cycle": 0,
+      "pid": 3716,
+      "readableUs": 1212315,
+      "libraryIdleRssBytes": 140165120,
+      "reportObservedRssBytes": 185614336,
+      "openSampledRssPeakBytes": 180584448,
+      "savedLocator": "{\"index\":5,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":\"epub:chapter5.html#\",\"version\":1,\"key\":\"epub:chapter5.html#\",\"revision\":\"381-469b63e0-87413cc2\",\"start\":20,\"end\":20}",
+      "report": "/tmp/fbooks-local-reopen-ios-03/initial/report.json",
+      "reportSha256": "d47ceae2a51e688afc1f1ec432f08fbbaf78e0e889f6446897d401751c33425c",
+      "ready": "/tmp/fbooks-local-reopen-ios-03/initial/ready.json",
+      "readySha256": "23d9a8ad47044ca90c197e85d4c0bdc70f5c9f094336154d0064444af1b7464b",
+      "environmentAfter": "/tmp/fbooks-local-reopen-ios-03/initial/environment-after.json",
+      "environmentAfterSha256": "5d84ebb7241b12a50f22938f7d7fb6ff828db880036aa61a3c4310d759f1dd33",
+      "thermalStateBeforeAfter": [
+        0,
+        0
+      ],
+      "lowPowerModeBeforeAfter": [
+        false,
+        false
+      ]
+    },
+    {
+      "cycle": 1,
+      "pid": 3716,
+      "readableUs": 1121143,
+      "libraryIdleRssBytes": 191758336,
+      "reportObservedRssBytes": 196165632,
+      "openSampledRssPeakBytes": 209551360,
+      "savedLocator": "{\"index\":5,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":\"epub:chapter5.html#\",\"version\":1,\"key\":\"epub:chapter5.html#\",\"revision\":\"381-469b63e0-87413cc2\",\"start\":20,\"end\":20}",
+      "report": "/tmp/fbooks-local-reopen-ios-03/01/report.json",
+      "reportSha256": "a6f1c8e5d89228a24a628256e4085f00f3955ae5e93dabbb86c44bd90d746845",
+      "ready": "/tmp/fbooks-local-reopen-ios-03/01/ready.json",
+      "readySha256": "d1743af8a81391eb92f464664ae9a0aa30f9cd18249e07f2a4e17005520913e4",
+      "environmentAfter": "/tmp/fbooks-local-reopen-ios-03/01/environment-after.json",
+      "environmentAfterSha256": "a55407b76b529d412cb5762307c9cb22552c6226271402a53df7f774df3c48b2",
+      "thermalStateBeforeAfter": [
+        0,
+        0
+      ],
+      "lowPowerModeBeforeAfter": [
+        false,
+        false
+      ]
+    },
+    {
+      "cycle": 2,
+      "pid": 3716,
+      "readableUs": 1122114,
+      "libraryIdleRssBytes": 194641920,
+      "reportObservedRssBytes": 196247552,
+      "openSampledRssPeakBytes": 210878464,
+      "savedLocator": "{\"index\":5,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":\"epub:chapter5.html#\",\"version\":1,\"key\":\"epub:chapter5.html#\",\"revision\":\"381-469b63e0-87413cc2\",\"start\":20,\"end\":20}",
+      "report": "/tmp/fbooks-local-reopen-ios-03/02/report.json",
+      "reportSha256": "8abbfd7cf6917c1cf342fab1390e5478379f0e2289b502c71b2fac22f7c73cad",
+      "ready": "/tmp/fbooks-local-reopen-ios-03/02/ready.json",
+      "readySha256": "7266ea112e5538c17b8a586eafc43252801ec84da36192f5c2c75b283bbbd52a",
+      "environmentAfter": "/tmp/fbooks-local-reopen-ios-03/02/environment-after.json",
+      "environmentAfterSha256": "4e40643f29a536b2c56653ed7d716a8a87cce72fbb473288a8edb3a87d07f9d0",
+      "thermalStateBeforeAfter": [
+        0,
+        0
+      ],
+      "lowPowerModeBeforeAfter": [
+        false,
+        false
+      ]
+    },
+    {
+      "cycle": 3,
+      "pid": 3716,
+      "readableUs": 1121651,
+      "libraryIdleRssBytes": 193282048,
+      "reportObservedRssBytes": 194379776,
+      "openSampledRssPeakBytes": 210386944,
+      "savedLocator": "{\"index\":5,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":\"epub:chapter5.html#\",\"version\":1,\"key\":\"epub:chapter5.html#\",\"revision\":\"381-469b63e0-87413cc2\",\"start\":20,\"end\":20}",
+      "report": "/tmp/fbooks-local-reopen-ios-03/03/report.json",
+      "reportSha256": "7f7eb8736ae88afe7dc8bdc805aa4f685c5742142e327f9989943a756935b329",
+      "ready": "/tmp/fbooks-local-reopen-ios-03/03/ready.json",
+      "readySha256": "b0b188375b1def3aca17d612dd760414ebf7101c64ce942e5d9438807f742837",
+      "environmentAfter": "/tmp/fbooks-local-reopen-ios-03/03/environment-after.json",
+      "environmentAfterSha256": "c274dfef29883b6b2260892b53179b4eb3478d9aa6a51d9c6f6d7a2e6bbfc287",
+      "thermalStateBeforeAfter": [
+        0,
+        0
+      ],
+      "lowPowerModeBeforeAfter": [
+        false,
+        false
+      ]
+    },
+    {
+      "cycle": 4,
+      "pid": 3716,
+      "readableUs": 1121627,
+      "libraryIdleRssBytes": 192086016,
+      "reportObservedRssBytes": 190087168,
+      "openSampledRssPeakBytes": 209502208,
+      "savedLocator": "{\"index\":5,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":\"epub:chapter5.html#\",\"version\":1,\"key\":\"epub:chapter5.html#\",\"revision\":\"381-469b63e0-87413cc2\",\"start\":20,\"end\":20}",
+      "report": "/tmp/fbooks-local-reopen-ios-03/04/report.json",
+      "reportSha256": "dd33f3e908b17f179149559e569acd4b84a91888e64bcddac4c7f54fb38ae305",
+      "ready": "/tmp/fbooks-local-reopen-ios-03/04/ready.json",
+      "readySha256": "27de11bfc9ac799e205efda7718e76c7aee0312ccf0c5644c2a4412a49d114c4",
+      "environmentAfter": "/tmp/fbooks-local-reopen-ios-03/04/environment-after.json",
+      "environmentAfterSha256": "0830eb6ab527fbbf3366ddb134372aff54fdc05dce049c7dfb6a6bb423c02530",
+      "thermalStateBeforeAfter": [
+        0,
+        0
+      ],
+      "lowPowerModeBeforeAfter": [
+        false,
+        false
+      ]
+    },
+    {
+      "cycle": 5,
+      "pid": 3716,
+      "readableUs": 1137917,
+      "libraryIdleRssBytes": 198066176,
+      "reportObservedRssBytes": 199163904,
+      "openSampledRssPeakBytes": 211959808,
+      "savedLocator": "{\"index\":5,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":\"epub:chapter5.html#\",\"version\":1,\"key\":\"epub:chapter5.html#\",\"revision\":\"381-469b63e0-87413cc2\",\"start\":20,\"end\":20}",
+      "report": "/tmp/fbooks-local-reopen-ios-03/05/report.json",
+      "reportSha256": "c35acf55ebe1fec78f67f7b6342101146fba34c3ed6b38468987d229f7956288",
+      "ready": "/tmp/fbooks-local-reopen-ios-03/05/ready.json",
+      "readySha256": "2a6bf076f6d3b601c46d19a919b63b766c01cc044af5a89137d1bef1ec74448d",
+      "environmentAfter": "/tmp/fbooks-local-reopen-ios-03/05/environment-after.json",
+      "environmentAfterSha256": "3f4ee15f7284bdff338eec5fadb18934cc8ea51c0acde3872686f16a4ab5d61b",
+      "thermalStateBeforeAfter": [
+        0,
+        0
+      ],
+      "lowPowerModeBeforeAfter": [
+        false,
+        false
+      ]
+    },
+    {
+      "cycle": 6,
+      "pid": 3716,
+      "readableUs": 1137776,
+      "libraryIdleRssBytes": 195313664,
+      "reportObservedRssBytes": 194183168,
+      "openSampledRssPeakBytes": 210337792,
+      "savedLocator": "{\"index\":5,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":\"epub:chapter5.html#\",\"version\":1,\"key\":\"epub:chapter5.html#\",\"revision\":\"381-469b63e0-87413cc2\",\"start\":20,\"end\":20}",
+      "report": "/tmp/fbooks-local-reopen-ios-03/06/report.json",
+      "reportSha256": "3a8ae4836a6215e0eb0d9e068497990c8d4719e7e07452173b9e4934a58e2c0a",
+      "ready": "/tmp/fbooks-local-reopen-ios-03/06/ready.json",
+      "readySha256": "eceda4ca4e609508b5927d44622c9eeee53950cd6b040dafb29fd37211c7741a",
+      "environmentAfter": "/tmp/fbooks-local-reopen-ios-03/06/environment-after.json",
+      "environmentAfterSha256": "01c9bee26f637fc708b5e16acc8d9036b4e33a0a2cada0e89b0e7319814c8fe7",
+      "thermalStateBeforeAfter": [
+        0,
+        0
+      ],
+      "lowPowerModeBeforeAfter": [
+        false,
+        false
+      ]
+    },
+    {
+      "cycle": 7,
+      "pid": 3716,
+      "readableUs": 1104439,
+      "libraryIdleRssBytes": 192151552,
+      "reportObservedRssBytes": 198393856,
+      "openSampledRssPeakBytes": 210075648,
+      "savedLocator": "{\"index\":5,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":\"epub:chapter5.html#\",\"version\":1,\"key\":\"epub:chapter5.html#\",\"revision\":\"381-469b63e0-87413cc2\",\"start\":20,\"end\":20}",
+      "report": "/tmp/fbooks-local-reopen-ios-03/07/report.json",
+      "reportSha256": "c670e5eb461822077d9c0f5da34c3c34067c7c9787bff0c2787a48522e8a7437",
+      "ready": "/tmp/fbooks-local-reopen-ios-03/07/ready.json",
+      "readySha256": "3e80fc6a93d44b7f3a2f0b86ec82d1ea2ef4050eeca4d859716c629038d51113",
+      "environmentAfter": "/tmp/fbooks-local-reopen-ios-03/07/environment-after.json",
+      "environmentAfterSha256": "0fc14c3bd7534d6a9f7e125390396426eb959217949c064436540c8c145755fb",
+      "thermalStateBeforeAfter": [
+        0,
+        0
+      ],
+      "lowPowerModeBeforeAfter": [
+        false,
+        false
+      ]
+    },
+    {
+      "cycle": 8,
+      "pid": 3716,
+      "readableUs": 1137957,
+      "libraryIdleRssBytes": 194199552,
+      "reportObservedRssBytes": 197361664,
+      "openSampledRssPeakBytes": 209747968,
+      "savedLocator": "{\"index\":5,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":\"epub:chapter5.html#\",\"version\":1,\"key\":\"epub:chapter5.html#\",\"revision\":\"381-469b63e0-87413cc2\",\"start\":20,\"end\":20}",
+      "report": "/tmp/fbooks-local-reopen-ios-03/08/report.json",
+      "reportSha256": "5005ffbc71e6449dde4f52b4fc6a9affd515387df251d7a77ffbf072088d0df6",
+      "ready": "/tmp/fbooks-local-reopen-ios-03/08/ready.json",
+      "readySha256": "d7b99451312e791d8e99146fe1402a1241ef283c90a6dcd41aba8a2162544832",
+      "environmentAfter": "/tmp/fbooks-local-reopen-ios-03/08/environment-after.json",
+      "environmentAfterSha256": "895f86d85652beabc7aca8a847e2da255eae2e2ef8047311afd019fbdee4442e",
+      "thermalStateBeforeAfter": [
+        0,
+        0
+      ],
+      "lowPowerModeBeforeAfter": [
+        false,
+        false
+      ]
+    },
+    {
+      "cycle": 9,
+      "pid": 3716,
+      "readableUs": 1121318,
+      "libraryIdleRssBytes": 203341824,
+      "reportObservedRssBytes": 196182016,
+      "openSampledRssPeakBytes": 210829312,
+      "savedLocator": "{\"index\":5,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":\"epub:chapter5.html#\",\"version\":1,\"key\":\"epub:chapter5.html#\",\"revision\":\"381-469b63e0-87413cc2\",\"start\":20,\"end\":20}",
+      "report": "/tmp/fbooks-local-reopen-ios-03/09/report.json",
+      "reportSha256": "98aacb0126effc6d80619dd02526e78c66ee9c23d5b9e49bee779542c4485cb2",
+      "ready": "/tmp/fbooks-local-reopen-ios-03/09/ready.json",
+      "readySha256": "ca429facd982898e07f973da37561fd4b90a07fa2eb95027a262387072ae6a91",
+      "environmentAfter": "/tmp/fbooks-local-reopen-ios-03/09/environment-after.json",
+      "environmentAfterSha256": "eaff0d9d65c269cc4bb17de23cfae20d62da5318d729c1a18f5c6bbc4d290b28",
+      "thermalStateBeforeAfter": [
+        0,
+        0
+      ],
+      "lowPowerModeBeforeAfter": [
+        false,
+        false
+      ]
+    },
+    {
+      "cycle": 10,
+      "pid": 3716,
+      "readableUs": 1108535,
+      "libraryIdleRssBytes": 201785344,
+      "reportObservedRssBytes": 201424896,
+      "openSampledRssPeakBytes": 208093184,
+      "savedLocator": "{\"index\":5,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":\"epub:chapter5.html#\",\"version\":1,\"key\":\"epub:chapter5.html#\",\"revision\":\"381-469b63e0-87413cc2\",\"start\":20,\"end\":20}",
+      "report": "/tmp/fbooks-local-reopen-ios-03/10/report.json",
+      "reportSha256": "26aaf9ab98de0342594a6e70ab6c77f83dfc473e3dbae673f1016fcce5b2a6ff",
+      "ready": "/tmp/fbooks-local-reopen-ios-03/10/ready.json",
+      "readySha256": "33fc6cb06e11fd3720e8394a1ff1682fa58af75d1d07d073ad0b76519efec28a",
+      "environmentAfter": "/tmp/fbooks-local-reopen-ios-03/10/environment-after.json",
+      "environmentAfterSha256": "ccf800fc3768991783eed1213f19ac710321de51d6cd2a1fe9797f155325f46b",
+      "thermalStateBeforeAfter": [
+        0,
+        0
+      ],
+      "lowPowerModeBeforeAfter": [
+        false,
+        false
+      ]
+    }
+  ],
+  "staleReportObservations": [
+    {
+      "name": "report.json",
+      "pid": 3713,
+      "cycleNumber": 1
+    }
+  ],
+  "reportPollObservationsByError": {
+    "HTTP Error 404: Not Found": 174
+  },
+  "limitations": [
+    "One new-process cache open followed by ten same-PID native toolbar reveals, closes and cover taps. Does not provide a twenty-process cache acceptance group.",
+    "Descriptive same-process timing and RSS trends only; no approved same-process thresholds or comparable pre-optimization repeated-open RSS group.",
+    "RSS includes normal runtime/cache warming and probe/report allocations. The difference alone cannot prove a leak.",
+    "Dart source and dependencies were stable through build. Host driver was corrected afterward; its actual content/hash is separately frozen.",
+    "Original close-locator and stale-PID collector failure batches retained; no increased 30-second measurement deadline or repeated native input within a cycle."
+  ]
+}

@@ -1,0 +1,287 @@
+{
+  "date": "2026-11-25",
+  "status": "pilot-only",
+  "releaseTargetsApproved": true,
+  "physicalDevice": "23117RK66C / Android 16",
+  "sample": "childrens-literature.epub",
+  "sampleSha256": "191d14d07bcaefde647e494256f73d789f265c8edc46c404320641b23c86b76a",
+  "firstConversion": {
+    "openToReadableUs": 1193739,
+    "sampledRssPeakBytes": 340750336,
+    "report": "/tmp/fbooks-open-children-android-hardware-first/report.json"
+  },
+  "newProcessCache": {
+    "count": 20,
+    "uniquePids": 20,
+    "medianUs": 434730.0,
+    "p95NearestRankUs": 447725,
+    "minUs": 419078,
+    "maxUs": 448071,
+    "rssMedianBytes": 308092928.0,
+    "rssP95Bytes": 314261504,
+    "rows": [
+      {
+        "pid": 19533,
+        "openToReadableUs": 427097,
+        "openToInteractiveObservedUs": 448227,
+        "sampledRssPeakBytes": 312905728,
+        "clockResidualUs": 8,
+        "sourceUnchanged": true,
+        "report": "/tmp/fbooks-open-children-android-hardware-cache-series/01/report.json",
+        "apkSha256": "47e0832408f06e9ac43b826a43cb7f13c34231d5417807acccafe9fd49beaeb8"
+      },
+      {
+        "pid": 4727,
+        "openToReadableUs": 426554,
+        "openToInteractiveObservedUs": 449574,
+        "sampledRssPeakBytes": 314241024,
+        "clockResidualUs": 5,
+        "sourceUnchanged": true,
+        "report": "/tmp/fbooks-open-children-android-hardware-cache-series/02/report.json",
+        "apkSha256": "47e0832408f06e9ac43b826a43cb7f13c34231d5417807acccafe9fd49beaeb8"
+      },
+      {
+        "pid": 5733,
+        "openToReadableUs": 420839,
+        "openToInteractiveObservedUs": 432566,
+        "sampledRssPeakBytes": 311332864,
+        "clockResidualUs": 4,
+        "sourceUnchanged": true,
+        "report": "/tmp/fbooks-open-children-android-hardware-cache-series/03/report.json",
+        "apkSha256": "47e0832408f06e9ac43b826a43cb7f13c34231d5417807acccafe9fd49beaeb8"
+      },
+      {
+        "pid": 6458,
+        "openToReadableUs": 436113,
+        "openToInteractiveObservedUs": 458959,
+        "sampledRssPeakBytes": 313778176,
+        "clockResidualUs": 7,
+        "sourceUnchanged": true,
+        "report": "/tmp/fbooks-open-children-android-hardware-cache-series/04/report.json",
+        "apkSha256": "47e0832408f06e9ac43b826a43cb7f13c34231d5417807acccafe9fd49beaeb8"
+      },
+      {
+        "pid": 6767,
+        "openToReadableUs": 429286,
+        "openToInteractiveObservedUs": 452587,
+        "sampledRssPeakBytes": 314261504,
+        "clockResidualUs": 5,
+        "sourceUnchanged": true,
+        "report": "/tmp/fbooks-open-children-android-hardware-cache-series/05/report.json",
+        "apkSha256": "47e0832408f06e9ac43b826a43cb7f13c34231d5417807acccafe9fd49beaeb8"
+      },
+      {
+        "pid": 7162,
+        "openToReadableUs": 434881,
+        "openToInteractiveObservedUs": 452254,
+        "sampledRssPeakBytes": 314793984,
+        "clockResidualUs": 8,
+        "sourceUnchanged": true,
+        "report": "/tmp/fbooks-open-children-android-hardware-cache-series/06/report.json",
+        "apkSha256": "47e0832408f06e9ac43b826a43cb7f13c34231d5417807acccafe9fd49beaeb8"
+      },
+      {
+        "pid": 7628,
+        "openToReadableUs": 422783,
+        "openToInteractiveObservedUs": 434584,
+        "sampledRssPeakBytes": 314130432,
+        "clockResidualUs": 5,
+        "sourceUnchanged": true,
+        "report": "/tmp/fbooks-open-children-android-hardware-cache-series/07/report.json",
+        "apkSha256": "47e0832408f06e9ac43b826a43cb7f13c34231d5417807acccafe9fd49beaeb8"
+      },
+      {
+        "pid": 7914,
+        "openToReadableUs": 432045,
+        "openToInteractiveObservedUs": 442987,
+        "sampledRssPeakBytes": 308846592,
+        "clockResidualUs": 5,
+        "sourceUnchanged": true,
+        "report": "/tmp/fbooks-open-children-android-hardware-cache-series/08/report.json",
+        "apkSha256": "47e0832408f06e9ac43b826a43cb7f13c34231d5417807acccafe9fd49beaeb8"
+      },
+      {
+        "pid": 8309,
+        "openToReadableUs": 442353,
+        "openToInteractiveObservedUs": 460778,
+        "sampledRssPeakBytes": 308465664,
+        "clockResidualUs": 6,
+        "sourceUnchanged": true,
+        "report": "/tmp/fbooks-open-children-android-hardware-cache-series/09/report.json",
+        "apkSha256": "47e0832408f06e9ac43b826a43cb7f13c34231d5417807acccafe9fd49beaeb8"
+      },
+      {
+        "pid": 8566,
+        "openToReadableUs": 419078,
+        "openToInteractiveObservedUs": 431458,
+        "sampledRssPeakBytes": 303951872,
+        "clockResidualUs": 5,
+        "sourceUnchanged": true,
+        "report": "/tmp/fbooks-open-children-android-hardware-cache-series/10/report.json",
+        "apkSha256": "47e0832408f06e9ac43b826a43cb7f13c34231d5417807acccafe9fd49beaeb8"
+      },
+      {
+        "pid": 8962,
+        "openToReadableUs": 448071,
+        "openToInteractiveObservedUs": 459420,
+        "sampledRssPeakBytes": 308318208,
+        "clockResidualUs": 5,
+        "sourceUnchanged": true,
+        "report": "/tmp/fbooks-open-children-android-hardware-cache-series/11/report.json",
+        "apkSha256": "47e0832408f06e9ac43b826a43cb7f13c34231d5417807acccafe9fd49beaeb8"
+      },
+      {
+        "pid": 9274,
+        "openToReadableUs": 440427,
+        "openToInteractiveObservedUs": 451895,
+        "sampledRssPeakBytes": 305483776,
+        "clockResidualUs": 5,
+        "sourceUnchanged": true,
+        "report": "/tmp/fbooks-open-children-android-hardware-cache-series/12/report.json",
+        "apkSha256": "47e0832408f06e9ac43b826a43cb7f13c34231d5417807acccafe9fd49beaeb8"
+      },
+      {
+        "pid": 9558,
+        "openToReadableUs": 445793,
+        "openToInteractiveObservedUs": 457133,
+        "sampledRssPeakBytes": 307130368,
+        "clockResidualUs": 5,
+        "sourceUnchanged": true,
+        "report": "/tmp/fbooks-open-children-android-hardware-cache-series/13/report.json",
+        "apkSha256": "47e0832408f06e9ac43b826a43cb7f13c34231d5417807acccafe9fd49beaeb8"
+      },
+      {
+        "pid": 9925,
+        "openToReadableUs": 434497,
+        "openToInteractiveObservedUs": 446026,
+        "sampledRssPeakBytes": 305258496,
+        "clockResidualUs": 4,
+        "sourceUnchanged": true,
+        "report": "/tmp/fbooks-open-children-android-hardware-cache-series/14/report.json",
+        "apkSha256": "47e0832408f06e9ac43b826a43cb7f13c34231d5417807acccafe9fd49beaeb8"
+      },
+      {
+        "pid": 10250,
+        "openToReadableUs": 439731,
+        "openToInteractiveObservedUs": 450380,
+        "sampledRssPeakBytes": 303833088,
+        "clockResidualUs": 5,
+        "sourceUnchanged": true,
+        "report": "/tmp/fbooks-open-children-android-hardware-cache-series/15/report.json",
+        "apkSha256": "47e0832408f06e9ac43b826a43cb7f13c34231d5417807acccafe9fd49beaeb8"
+      },
+      {
+        "pid": 10590,
+        "openToReadableUs": 441214,
+        "openToInteractiveObservedUs": 459345,
+        "sampledRssPeakBytes": 305614848,
+        "clockResidualUs": 4,
+        "sourceUnchanged": true,
+        "report": "/tmp/fbooks-open-children-android-hardware-cache-series/16/report.json",
+        "apkSha256": "47e0832408f06e9ac43b826a43cb7f13c34231d5417807acccafe9fd49beaeb8"
+      },
+      {
+        "pid": 10938,
+        "openToReadableUs": 428305,
+        "openToInteractiveObservedUs": 439876,
+        "sampledRssPeakBytes": 303087616,
+        "clockResidualUs": 4,
+        "sourceUnchanged": true,
+        "report": "/tmp/fbooks-open-children-android-hardware-cache-series/17/report.json",
+        "apkSha256": "47e0832408f06e9ac43b826a43cb7f13c34231d5417807acccafe9fd49beaeb8"
+      },
+      {
+        "pid": 11257,
+        "openToReadableUs": 447725,
+        "openToInteractiveObservedUs": 463939,
+        "sampledRssPeakBytes": 305360896,
+        "clockResidualUs": 5,
+        "sourceUnchanged": true,
+        "report": "/tmp/fbooks-open-children-android-hardware-cache-series/18/report.json",
+        "apkSha256": "47e0832408f06e9ac43b826a43cb7f13c34231d5417807acccafe9fd49beaeb8"
+      },
+      {
+        "pid": 11552,
+        "openToReadableUs": 434579,
+        "openToInteractiveObservedUs": 445211,
+        "sampledRssPeakBytes": 304304128,
+        "clockResidualUs": 5,
+        "sourceUnchanged": true,
+        "report": "/tmp/fbooks-open-children-android-hardware-cache-series/19/report.json",
+        "apkSha256": "47e0832408f06e9ac43b826a43cb7f13c34231d5417807acccafe9fd49beaeb8"
+      },
+      {
+        "pid": 11951,
+        "openToReadableUs": 440675,
+        "openToInteractiveObservedUs": 453710,
+        "sampledRssPeakBytes": 307867648,
+        "clockResidualUs": 5,
+        "sourceUnchanged": true,
+        "report": "/tmp/fbooks-open-children-android-hardware-cache-series/20/report.json",
+        "apkSha256": "47e0832408f06e9ac43b826a43cb7f13c34231d5417807acccafe9fd49beaeb8"
+      }
+    ]
+  },
+  "limits": [
+    "Pilot has no per-frame layout settings; later recorder revision adds those fields.",
+    "One first-conversion record; not five independent directories.",
+    "No iOS end-to-end pilot, same-process series or continuous-reading frame result.",
+    "Moby-Dick first conversion did not produce a ready session within measurement deadline; preserved as failure.",
+    "No claim of OS cold caches, controlled thermal equilibrium or approved release performance passing."
+  ],
+  "directTests": {
+    "passed": 15,
+    "log": "/tmp/fbooks-open-performance-layout-contract.log"
+  },
+  "fullTests": {
+    "passed": 5191,
+    "log": "/tmp/fbooks-performance-metrics-full-test.log"
+  },
+  "failures": [
+    {
+      "kind": "probe-layout",
+      "detail": "zero-size startup grid; fixed by awaiting native viewport",
+      "report": "/tmp/fbooks-open-instrument-android-success/report.json"
+    },
+    {
+      "kind": "measurement-deadline",
+      "detail": "Moby-Dick Debug first open did not finish in 30s",
+      "report": "/tmp/fbooks-open-moby-android-first/report.json"
+    },
+    {
+      "kind": "transport-startup",
+      "detail": "HTTP connection closed before server listening; no click injected; driver now records transient startup failures",
+      "directory": "/tmp/fbooks-open-moby-android-release-first"
+    },
+    {
+      "kind": "measurement-deadline",
+      "detail": "Moby-Dick Release simulator first open did not finish in 30s",
+      "report": "/tmp/fbooks-open-moby-android-release-transport-fixed/report.json"
+    },
+    {
+      "kind": "invalid-cache-group",
+      "detail": "Second simulator attempt had no published artifact; cannot count as cache reopen; driver now enforces precondition before injecting click",
+      "report": "/tmp/fbooks-open-moby-android-release-cache/report.json"
+    },
+    {
+      "kind": "unresolved-slow-or-incomplete-work",
+      "detail": "Moby-Dick simulator failed 30s measurement and 90s additional diagnostics; no provider failure",
+      "report": "/tmp/fbooks-open-moby-android-release-stage-diagnostic/diagnostic.json"
+    },
+    {
+      "kind": "unresolved-slow-or-incomplete-work",
+      "detail": "Moby-Dick hardware first open failed 30s measurement and 90s additional diagnostics; no provider failure; cause under investigation",
+      "report": "/tmp/fbooks-open-moby-android-hardware-first/report.json"
+    },
+    {
+      "kind": "host-build-environment",
+      "detail": "Missing official Release Maven split cache and Kotlin plugin classes in temporary host; repaired without product platform edits",
+      "logs": [
+        "/tmp/fbooks-open-baseline-release-build.log",
+        "/tmp/fbooks-open-baseline-release-build-fixed.log",
+        "/tmp/fbooks-open-baseline-release-build-verified.log"
+      ],
+      "sdkArtifacts": "/tmp/fbooks-open-release-sdk-artifacts.json"
+    }
+  ]
+}

@@ -1,0 +1,5935 @@
+{
+  "date": "2026-11-25",
+  "feature": "S3r 独立起始手柄向前扩展未加载窗口",
+  "status": "complete_with_scope_limits",
+  "previousStage": "epub-selection-window-body-20261124.json",
+  "implemented": [
+    "独立验收探针新增 FBOOKS_SELECTION_START=true / --start-handle，只用于语义窗口章，拒绝 body／whole／legacy 组合",
+    "从章中部 window8 的规范位置打开，原生长按后只拖独立起始手柄向前补窗",
+    "最终范围进入原未加载前窗、相反结束端规范身份保持；松手范围／位置／页与读取数稳定，实际高亮引文精确"
+  ],
+  "verification": {
+    "nativeCases": 8,
+    "analyze": "No issues found",
+    "productionCodeChangedSinceS3q": true,
+    "productionFilesChanged": [
+      "lib/features/reader/presentation/flow_text_selection.dart",
+      "lib/features/reader/presentation/flow_content_viewport.dart"
+    ],
+    "relatedWidgetTests": 508,
+    "sourceFontCases": 80,
+    "strengthenedCommittedRestoreCases": 80,
+    "productionFullSuiteBaseline": 4808,
+    "productionFullSuiteEvidence": "epub-selection-window-body-20261124.json",
+    "additionalFullSuiteRun": true,
+    "fullSuiteTests": 4808,
+    "fullSuiteLog": {
+      "path": "/tmp/fbooks-selection-start-full.log",
+      "bytes": 1184675,
+      "sha256": "4bad74f6e23f976f7a8b2370ef25c3f6454ec4372dad16c1f9de4433a0409027"
+    },
+    "relatedLog": {
+      "path": "/tmp/fbooks-selection-start-final3-related.log",
+      "bytes": 121007,
+      "sha256": "8e00e23e5f876d491a63644b2b158cf4c0065170b758a8fe3a80323f35d6b478"
+    },
+    "fontLog": {
+      "path": "/tmp/fbooks-selection-start-final3-font80.log",
+      "bytes": 13213,
+      "sha256": "7336329dc26d130097ee81992e0228d8ebe5951e3d791544a966af1115b8faba"
+    },
+    "reason": "原生前补窗发现 RTL 光标亲和性导致一行位移；加强既有提交后恢复用例并先红后绿，修复滚动视口按同一实际字形保持像素坐标后重跑直接模块、真实字体、全量及八组原生",
+    "cliErrorContract": {
+      "path": "/tmp/fbooks-selection-start-invalid-cli.log",
+      "bytes": 472,
+      "sha256": "c3392b8c7236474f053b5965e9e2e235efecece22713d0666704838957c1bc1a"
+    },
+    "analyzeLog": {
+      "path": "/tmp/fbooks-selection-start-final3-analyze.log",
+      "bytes": 96,
+      "sha256": "a12edf9cccbc4412e6f3c662341118dd07b827f0a5fa9335ac6bd8435eb98549"
+    }
+  },
+  "nativeRuns": [
+    {
+      "pid": 25385,
+      "platform": "android",
+      "rtl": true,
+      "scroll": false,
+      "startHandle": true,
+      "buildMode": "debug",
+      "canonicalCharacters": 6710,
+      "sourceSha256": "0a5bddaecfd894833aafd1fbb6fba6bf91ca0ae552ab93d78392117cdea95f89",
+      "initialSelection": {
+        "start": 702,
+        "end": 709
+      },
+      "initialCanonicalSelection": {
+        "start": 2918,
+        "end": 2925
+      },
+      "canonicalAnnotation": {
+        "key": "paging:synthetic",
+        "revision": "6710-3bbafc7b-58721025",
+        "start": 415,
+        "end": 2925
+      },
+      "finalSelection": {
+        "start": 506,
+        "end": 3555
+      },
+      "initialBandCharacters": 1008,
+      "initialBandStart": 2342,
+      "initialBandEnd": 3350,
+      "bandStartAtRelease": 0,
+      "bandEndAtRelease": 3350,
+      "windowsAtRelease": [
+        7,
+        8,
+        9,
+        6,
+        5,
+        4,
+        3,
+        2,
+        1,
+        0
+      ],
+      "fullChapterReads": 0,
+      "selectionAtPointerRelease": {
+        "start": 506,
+        "end": 3555,
+        "sourceStart": 415,
+        "sourceEnd": 2925
+      },
+      "readsAtPointerRelease": 10,
+      "readsAfterWait": 10,
+      "readingSourceAtRelease": 0,
+      "readingSourceAfterWait": 0,
+      "pageAtRelease": 0,
+      "pageAfterReleaseWait": 0,
+      "bandStartAtPointerRelease": 0,
+      "bandStartAfterWait": 0,
+      "oppositeEndpointStayed": true,
+      "retainedSnapshotSamples": [
+        {
+          "ms": 4306,
+          "currentBand": [
+            2342,
+            3350
+          ],
+          "start": 596,
+          "end": 709,
+          "sourceStart": 2832,
+          "sourceEnd": 2925
+        },
+        {
+          "ms": 4339,
+          "currentBand": [
+            2006,
+            3350
+          ],
+          "start": 596,
+          "end": 709,
+          "sourceStart": 2832,
+          "sourceEnd": 2925
+        },
+        {
+          "ms": 4919,
+          "currentBand": [
+            1670,
+            3350
+          ],
+          "start": 596,
+          "end": 1117,
+          "sourceStart": 2496,
+          "sourceEnd": 2925
+        },
+        {
+          "ms": 4932,
+          "currentBand": [
+            1670,
+            3350
+          ],
+          "start": 596,
+          "end": 1117,
+          "sourceStart": 2496,
+          "sourceEnd": 2925
+        },
+        {
+          "ms": 5491,
+          "currentBand": [
+            1334,
+            3350
+          ],
+          "start": 596,
+          "end": 1525,
+          "sourceStart": 2160,
+          "sourceEnd": 2925
+        },
+        {
+          "ms": 6079,
+          "currentBand": [
+            999,
+            3350
+          ],
+          "start": 596,
+          "end": 1933,
+          "sourceStart": 1824,
+          "sourceEnd": 2925
+        },
+        {
+          "ms": 6081,
+          "currentBand": [
+            999,
+            3350
+          ],
+          "start": 596,
+          "end": 1933,
+          "sourceStart": 1824,
+          "sourceEnd": 2925
+        },
+        {
+          "ms": 6686,
+          "currentBand": [
+            666,
+            3350
+          ],
+          "start": 595,
+          "end": 2340,
+          "sourceStart": 1488,
+          "sourceEnd": 2925
+        },
+        {
+          "ms": 7289,
+          "currentBand": [
+            333,
+            3350
+          ],
+          "start": 592,
+          "end": 2745,
+          "sourceStart": 1152,
+          "sourceEnd": 2925
+        },
+        {
+          "ms": 7859,
+          "currentBand": [
+            333,
+            3350
+          ],
+          "start": 591,
+          "end": 3150,
+          "sourceStart": 818,
+          "sourceEnd": 2925
+        },
+        {
+          "ms": 7914,
+          "currentBand": [
+            0,
+            3350
+          ],
+          "start": 591,
+          "end": 3150,
+          "sourceStart": 818,
+          "sourceEnd": 2925
+        },
+        {
+          "ms": 7932,
+          "currentBand": [
+            0,
+            3350
+          ],
+          "start": 591,
+          "end": 3150,
+          "sourceStart": 818,
+          "sourceEnd": 2925
+        }
+      ],
+      "pageSamples": [
+        {
+          "ms": 570,
+          "page": 2,
+          "logicalPage": 0,
+          "readingSource": 2678
+        },
+        {
+          "ms": 4353,
+          "page": 3,
+          "logicalPage": 0,
+          "readingSource": 2678
+        },
+        {
+          "ms": 4935,
+          "page": 2,
+          "logicalPage": 0,
+          "readingSource": 2678
+        },
+        {
+          "ms": 5537,
+          "page": 1,
+          "logicalPage": 0,
+          "readingSource": 1376
+        },
+        {
+          "ms": 7338,
+          "page": 0,
+          "logicalPage": 0,
+          "readingSource": 374
+        },
+        {
+          "ms": 7942,
+          "page": 1,
+          "logicalPage": 1,
+          "readingSource": 374
+        },
+        {
+          "ms": 7971,
+          "page": 0,
+          "logicalPage": 0,
+          "readingSource": 0
+        }
+      ],
+      "selectionSamples": [
+        {
+          "ms": 1934,
+          "start": null,
+          "end": null,
+          "sourceBase": null,
+          "sourceExtent": null,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "ms": 2519,
+          "start": 702,
+          "end": 709,
+          "sourceBase": 2918,
+          "sourceExtent": 2925,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "ms": 3088,
+          "start": 700,
+          "end": 709,
+          "sourceBase": 2917,
+          "sourceExtent": 2925,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "ms": 3183,
+          "start": 698,
+          "end": 709,
+          "sourceBase": 2916,
+          "sourceExtent": 2925,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "ms": 3256,
+          "start": 662,
+          "end": 709,
+          "sourceBase": 2887,
+          "sourceExtent": 2925,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "ms": 3358,
+          "start": 661,
+          "end": 709,
+          "sourceBase": 2886,
+          "sourceExtent": 2925,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "ms": 3434,
+          "start": 658,
+          "end": 709,
+          "sourceBase": 2884,
+          "sourceExtent": 2925,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "ms": 3532,
+          "start": 656,
+          "end": 709,
+          "sourceBase": 2882,
+          "sourceExtent": 2925,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "ms": 3631,
+          "start": 652,
+          "end": 709,
+          "sourceBase": 2879,
+          "sourceExtent": 2925,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "ms": 3706,
+          "start": 599,
+          "end": 709,
+          "sourceBase": 2835,
+          "sourceExtent": 2925,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "ms": 3807,
+          "start": 597,
+          "end": 709,
+          "sourceBase": 2833,
+          "sourceExtent": 2925,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "ms": 3906,
+          "start": 596,
+          "end": 709,
+          "sourceBase": 2832,
+          "sourceExtent": 2925,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "ms": 4368,
+          "start": 596,
+          "end": 1117,
+          "sourceBase": 2496,
+          "sourceExtent": 2925,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9,
+            6
+          ]
+        },
+        {
+          "ms": 4960,
+          "start": 596,
+          "end": 1525,
+          "sourceBase": 2160,
+          "sourceExtent": 2925,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9,
+            6,
+            5
+          ]
+        },
+        {
+          "ms": 5491,
+          "start": 596,
+          "end": 1525,
+          "sourceBase": 2160,
+          "sourceExtent": 2925,
+          "page": 1,
+          "windows": [
+            7,
+            8,
+            9,
+            6,
+            5,
+            4
+          ]
+        },
+        {
+          "ms": 5516,
+          "start": 596,
+          "end": 1933,
+          "sourceBase": 1824,
+          "sourceExtent": 2925,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9,
+            6,
+            5,
+            4
+          ]
+        },
+        {
+          "ms": 6132,
+          "start": 595,
+          "end": 2340,
+          "sourceBase": 1488,
+          "sourceExtent": 2925,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9,
+            6,
+            5,
+            4,
+            3
+          ]
+        },
+        {
+          "ms": 6717,
+          "start": 592,
+          "end": 2745,
+          "sourceBase": 1152,
+          "sourceExtent": 2925,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9,
+            6,
+            5,
+            4,
+            3,
+            2
+          ]
+        },
+        {
+          "ms": 7290,
+          "start": 592,
+          "end": 2745,
+          "sourceBase": 1152,
+          "sourceExtent": 2925,
+          "page": 1,
+          "windows": [
+            7,
+            8,
+            9,
+            6,
+            5,
+            4,
+            3,
+            2,
+            1
+          ]
+        },
+        {
+          "ms": 7326,
+          "start": 591,
+          "end": 3150,
+          "sourceBase": 818,
+          "sourceExtent": 2925,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9,
+            6,
+            5,
+            4,
+            3,
+            2,
+            1
+          ]
+        },
+        {
+          "ms": 7914,
+          "start": 591,
+          "end": 3150,
+          "sourceBase": 818,
+          "sourceExtent": 2925,
+          "page": 1,
+          "windows": [
+            7,
+            8,
+            9,
+            6,
+            5,
+            4,
+            3,
+            2,
+            1,
+            0
+          ]
+        },
+        {
+          "ms": 7957,
+          "start": 506,
+          "end": 3555,
+          "sourceBase": 415,
+          "sourceExtent": 2925,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9,
+            6,
+            5,
+            4,
+            3,
+            2,
+            1,
+            0
+          ]
+        },
+        {
+          "ms": 13306,
+          "start": null,
+          "end": null,
+          "sourceBase": null,
+          "sourceExtent": null,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9,
+            6,
+            5,
+            4,
+            3,
+            2,
+            1,
+            0,
+            0,
+            1
+          ]
+        }
+      ],
+      "quoteSha256": "0c71acfe3ee5be889385bb1256d886d6aa5aee65440ca19d58cb819f22fbaf6c",
+      "frameworkErrors": [],
+      "passed": true,
+      "report": {
+        "path": "/tmp/fbooks-selection-start-final3-rtl-android-paged-20261124/report.json",
+        "bytes": 98771,
+        "sha256": "62a1e1b2a2eb88983a3955c1dd14d950b5ed9eddd2e6238d07ec08d373c1b224"
+      },
+      "driverLog": {
+        "path": "/tmp/fbooks-selection-start-final3-rtl-android-paged-20261124.log",
+        "bytes": 97,
+        "sha256": "1710eb20afa66f85acef5a75f81220de4e03e495585e8575ab9d3bb83996a4d7"
+      },
+      "actions": {
+        "path": "/tmp/fbooks-selection-start-final3-rtl-android-paged-20261124/actions.json",
+        "bytes": 12401,
+        "sha256": "6076bcf8be616707972f53756d04d266da9f9a19ac5ddb55f618b52e011b5084"
+      },
+      "selectRequest": {
+        "hitTest": [
+          "TextSpan",
+          "RenderParagraph",
+          "RenderMouseRegion",
+          "RenderPadding",
+          "RenderFlex",
+          "RenderConstrainedBox",
+          "RenderPointerListener",
+          "RenderSemanticsGestureHandler",
+          "RenderPointerListener",
+          "RenderPointerListener",
+          "RenderLeaderLayer",
+          "RenderTapRegion",
+          "_RenderPageContentBoundary",
+          "_RenderSizeChangedWithCallback",
+          "RenderConstrainedOverflowBox",
+          "RenderClipRect",
+          "RenderPadding",
+          "_RenderColoredBox",
+          "RenderStack",
+          "RenderStack",
+          "RenderPointerListener",
+          "RenderSemanticsGestureHandler",
+          "RenderPointerListener",
+          "_RenderLayoutBuilder",
+          "RenderSemanticsAnnotations",
+          "RenderSemanticsAnnotations",
+          "_RenderLayoutBuilder",
+          "RenderFlex",
+          "_RenderLayoutBuilder",
+          "RenderPointerListener",
+          "RenderPadding",
+          "RenderCustomMultiChildLayoutBox",
+          "_RenderInkFeatures",
+          "RenderPhysicalModel",
+          "RenderSemanticsAnnotations",
+          "RenderRepaintBoundary",
+          "RenderIgnorePointer",
+          "RenderAnimatedOpacity",
+          "RenderAnimatedOpacity",
+          "_RenderColoredBox",
+          "RenderAnimatedOpacity",
+          "RenderIgnorePointer",
+          "RenderAnimatedOpacity",
+          "RenderRepaintBoundary",
+          "RenderSemanticsAnnotations",
+          "RenderOffstage",
+          "RenderSemanticsAnnotations",
+          "_RenderTheater",
+          "RenderAbsorbPointer",
+          "RenderPointerListener",
+          "RenderSemanticsAnnotations",
+          "RenderCustomPaint",
+          "RenderSemanticsAnnotations",
+          "RenderSemanticsAnnotations",
+          "RenderSemanticsAnnotations",
+          "RenderTapRegionSurface",
+          "RenderSemanticsAnnotations",
+          "RenderSemanticsAnnotations",
+          "_ReusableRenderView",
+          "WidgetsFlutterBinding"
+        ],
+        "viewport": "Rect.fromLTRB(0.0, 24.0, 411.4, 890.3)",
+        "pid": 25385,
+        "x": 212.23179408482144,
+        "y": 498.5,
+        "devicePixelRatio": 2.625
+      },
+      "dragRequest": {
+        "mode": "handle",
+        "hitTest": [
+          "RenderPointerListener#5f9e5 Listener ← _GestureSemantics ← RawGestureDetector ← GestureDetector ← CustomPaint ← SizedBox ← Padding ← Listener ← Padding ← Listener ← _GestureSemantics ← RawGestureDetector ← ⋯",
+          "RenderSemanticsGestureHandler#51dd6 _GestureSemantics ← RawGestureDetector ← GestureDetector ← CustomPaint ← SizedBox ← Padding ← Listener ← Padding ← Listener ← _GestureSemantics ← RawGestureDetector ← Align ← ⋯",
+          "RenderCustomPaint#8293a CustomPaint ← SizedBox ← Padding ← Listener ← Padding ← Listener ← _GestureSemantics ← RawGestureDetector ← Align ← SizedBox ← FadeTransition ← CompositedTransformFollower ← ⋯",
+          "RenderConstrainedBox#edfce relayoutBoundary=up6 SizedBox ← Padding ← Listener ← Padding ← Listener ← _GestureSemantics ← RawGestureDetector ← Align ← SizedBox ← FadeTransition ← CompositedTransformFollower ← _SelectionHandleOverlay ← ⋯",
+          "RenderPadding#2497f relayoutBoundary=up5 Padding ← Listener ← Padding ← Listener ← _GestureSemantics ← RawGestureDetector ← Align ← SizedBox ← FadeTransition ← CompositedTransformFollower ← _SelectionHandleOverlay ← ExcludeSemantics ← ⋯",
+          "RenderPointerListener#3c3fb relayoutBoundary=up4 Listener ← Padding ← Listener ← _GestureSemantics ← RawGestureDetector ← Align ← SizedBox ← FadeTransition ← CompositedTransformFollower ← _SelectionHandleOverlay ← ExcludeSemantics ← TextFieldTapRegion ← ⋯",
+          "RenderPadding#8477d relayoutBoundary=up3 Padding ← Listener ← _GestureSemantics ← RawGestureDetector ← Align ← SizedBox ← FadeTransition ← CompositedTransformFollower ← _SelectionHandleOverlay ← ExcludeSemantics ← TextFieldTapRegion ← TapRegion ← ⋯",
+          "RenderPointerListener#a36a3 relayoutBoundary=up2 Listener ← _GestureSemantics ← RawGestureDetector ← Align ← SizedBox ← FadeTransition ← CompositedTransformFollower ← _SelectionHandleOverlay ← ExcludeSemantics ← TextFieldTapRegion ← TapRegion ← DefaultTextStyle ← ⋯",
+          "RenderSemanticsGestureHandler#f0b76 relayoutBoundary=up1 _GestureSemantics ← RawGestureDetector ← Align ← SizedBox ← FadeTransition ← CompositedTransformFollower ← _SelectionHandleOverlay ← ExcludeSemantics ← TextFieldTapRegion ← TapRegion ← DefaultTextStyle ← _CaptureAll ← ⋯",
+          "RenderPositionedBox#abc8d Align ← SizedBox ← FadeTransition ← CompositedTransformFollower ← _SelectionHandleOverlay ← ExcludeSemantics ← TextFieldTapRegion ← TapRegion ← DefaultTextStyle ← _CaptureAll ← Builder ← _RenderTheaterMarker ← ⋯",
+          "RenderConstrainedBox#e9a86 SizedBox ← FadeTransition ← CompositedTransformFollower ← _SelectionHandleOverlay ← ExcludeSemantics ← TextFieldTapRegion ← TapRegion ← DefaultTextStyle ← _CaptureAll ← Builder ← _RenderTheaterMarker ← _EffectiveTickerMode ← ⋯",
+          "RenderAnimatedOpacity#1f983 FadeTransition ← CompositedTransformFollower ← _SelectionHandleOverlay ← ExcludeSemantics ← TextFieldTapRegion ← TapRegion ← DefaultTextStyle ← _CaptureAll ← Builder ← _RenderTheaterMarker ← _EffectiveTickerMode ← TickerMode ← ⋯",
+          "RenderExcludeSemantics#348b5 ExcludeSemantics ← TextFieldTapRegion ← TapRegion ← DefaultTextStyle ← _CaptureAll ← Builder ← _RenderTheaterMarker ← _EffectiveTickerMode ← TickerMode ← _OverlayEntryWidget-[LabeledGlobalKey<_OverlayEntryWidgetState>#baab5] ← _Theater ← Overlay-[LabeledGlobalKey<OverlayState>#ffc05] ← ⋯",
+          "RenderTapRegion#b2fb2 TextFieldTapRegion ← TapRegion ← DefaultTextStyle ← _CaptureAll ← Builder ← _RenderTheaterMarker ← _EffectiveTickerMode ← TickerMode ← _OverlayEntryWidget-[LabeledGlobalKey<_OverlayEntryWidgetState>#baab5] ← _Theater ← Overlay-[LabeledGlobalKey<OverlayState>#ffc05] ← UnmanagedRestorationScope ← ⋯",
+          "RenderTapRegion#f96d5 TapRegion ← DefaultTextStyle ← _CaptureAll ← Builder ← _RenderTheaterMarker ← _EffectiveTickerMode ← TickerMode ← _OverlayEntryWidget-[LabeledGlobalKey<_OverlayEntryWidgetState>#baab5] ← _Theater ← Overlay-[LabeledGlobalKey<OverlayState>#ffc05] ← UnmanagedRestorationScope ← _FocusInheritedScope ← ⋯",
+          "_RenderTheater#aa530 _Theater ← Overlay-[LabeledGlobalKey<OverlayState>#ffc05] ← UnmanagedRestorationScope ← _FocusInheritedScope ← Focus ← _FocusInheritedScope ← Focus ← FocusTraversalGroup ← AbsorbPointer ← Listener ← NotificationListener<NavigationNotification> ← HeroControllerScope ← ⋯",
+          "RenderAbsorbPointer#8e804 AbsorbPointer ← Listener ← NotificationListener<NavigationNotification> ← HeroControllerScope ← Navigator-[GlobalObjectKey<NavigatorState> _WidgetsAppState#9e1ad] ← _FocusInheritedScope ← Semantics ← FocusScope ← DefaultSelectionStyle ← _ScaffoldMessengerScope ← ScaffoldMessenger ← DefaultSelectionStyle ← ⋯",
+          "RenderPointerListener#9f419 Listener ← NotificationListener<NavigationNotification> ← HeroControllerScope ← Navigator-[GlobalObjectKey<NavigatorState> _WidgetsAppState#9e1ad] ← _FocusInheritedScope ← Semantics ← FocusScope ← DefaultSelectionStyle ← _ScaffoldMessengerScope ← ScaffoldMessenger ← DefaultSelectionStyle ← IconTheme ← ⋯",
+          "RenderSemanticsAnnotations#29cf9 Semantics ← FocusScope ← DefaultSelectionStyle ← _ScaffoldMessengerScope ← ScaffoldMessenger ← DefaultSelectionStyle ← IconTheme ← IconTheme ← InheritedCupertinoTheme ← CupertinoTheme ← _InheritedTheme ← Theme ← ⋯",
+          "RenderCustomPaint#4f9e2 CustomPaint ← Banner ← CheckedModeBanner ← Semantics ← _FocusInheritedScope ← Focus ← Title ← Directionality ← _LocalizationsScope-[GlobalKey#30b4b] ← Semantics ← Localizations ← ListenableBuilder ← ⋯",
+          "RenderSemanticsAnnotations#a5852 Semantics ← _FocusInheritedScope ← Focus ← Title ← Directionality ← _LocalizationsScope-[GlobalKey#30b4b] ← Semantics ← Localizations ← ListenableBuilder ← Semantics ← _FocusInheritedScope ← Focus ← ⋯",
+          "RenderSemanticsAnnotations#1d666 Semantics ← Localizations ← ListenableBuilder ← Semantics ← _FocusInheritedScope ← Focus ← Shortcuts ← _ShortcutRegistrarScope ← ShortcutRegistrar ← TapRegionSurface ← _FocusInheritedScope ← Focus ← ⋯",
+          "RenderSemanticsAnnotations#95ae0 Semantics ← _FocusInheritedScope ← Focus ← Shortcuts ← _ShortcutRegistrarScope ← ShortcutRegistrar ← TapRegionSurface ← _FocusInheritedScope ← Focus ← FocusTraversalGroup ← _ActionsScope ← Actions ← ⋯",
+          "RenderTapRegionSurface#00437 TapRegionSurface ← _FocusInheritedScope ← Focus ← FocusTraversalGroup ← _ActionsScope ← Actions ← Semantics ← _FocusInheritedScope ← Focus ← Shortcuts ← DefaultTextEditingShortcuts ← Semantics ← ⋯",
+          "RenderSemanticsAnnotations#aa744 Semantics ← _FocusInheritedScope ← Focus ← Shortcuts ← DefaultTextEditingShortcuts ← Semantics ← _FocusInheritedScope ← Focus ← Shortcuts ← NotificationListener<NavigationNotification> ← _SharedAppModel ← SharedAppData ← ⋯",
+          "RenderSemanticsAnnotations#5451a Semantics ← _FocusInheritedScope ← Focus ← Shortcuts ← NotificationListener<NavigationNotification> ← _SharedAppModel ← SharedAppData ← UnmanagedRestorationScope ← RestorationScope ← UnmanagedRestorationScope ← RootRestorationScope ← WidgetsApp-[GlobalObjectKey _MaterialAppState#30a2a] ← ⋯",
+          "_ReusableRenderView#bba4d _RawViewInternal-[_DeprecatedRawViewKey FlutterView#6c74d] ← RawView ← View ← [root]",
+          "<WidgetsFlutterBinding>"
+        ],
+        "handleWidgets": [
+          {
+            "widget": "RawGestureDetector",
+            "render": "RenderSemanticsGestureHandler#f0b76 relayoutBoundary=up1",
+            "rect": "Rect.fromLTRB(217.8, 499.0, 265.8, 547.0)"
+          },
+          {
+            "widget": "RawGestureDetector",
+            "render": "RenderSemanticsGestureHandler#51dd6",
+            "rect": "Rect.fromLTRB(230.8, 512.0, 252.8, 534.0)"
+          },
+          {
+            "widget": "RawGestureDetector",
+            "render": "RenderSemanticsGestureHandler#18a0d relayoutBoundary=up1",
+            "rect": "Rect.fromLTRB(154.0, 499.0, 202.0, 547.0)"
+          },
+          {
+            "widget": "RawGestureDetector",
+            "render": "RenderSemanticsGestureHandler#c7b89",
+            "rect": "Rect.fromLTRB(189.0, 512.0, 211.0, 534.0)"
+          }
+        ],
+        "pid": 25385,
+        "handle": {
+          "x": 241.80747767857144,
+          "y": 523.0
+        },
+        "x": 406.42857142857144,
+        "y": 457.14285714285717,
+        "devicePixelRatio": 2.625
+      }
+    },
+    {
+      "pid": 65390,
+      "platform": "ios",
+      "rtl": true,
+      "scroll": false,
+      "startHandle": true,
+      "buildMode": "debug",
+      "canonicalCharacters": 6710,
+      "sourceSha256": "0a5bddaecfd894833aafd1fbb6fba6bf91ca0ae552ab93d78392117cdea95f89",
+      "initialSelection": {
+        "start": 566,
+        "end": 573
+      },
+      "initialCanonicalSelection": {
+        "start": 2806,
+        "end": 2813
+      },
+      "canonicalAnnotation": {
+        "key": "paging:synthetic",
+        "revision": "6710-3bbafc7b-58721025",
+        "start": 755,
+        "end": 2813
+      },
+      "finalSelection": {
+        "start": 919,
+        "end": 3419
+      },
+      "initialBandCharacters": 1008,
+      "initialBandStart": 2342,
+      "initialBandEnd": 3350,
+      "bandStartAtRelease": 0,
+      "bandEndAtRelease": 3350,
+      "windowsAtRelease": [
+        7,
+        8,
+        9,
+        6,
+        5,
+        4,
+        3,
+        2,
+        1,
+        0
+      ],
+      "fullChapterReads": 0,
+      "selectionAtPointerRelease": {
+        "start": 514,
+        "end": 3014,
+        "sourceStart": 755,
+        "sourceEnd": 2813
+      },
+      "readsAtPointerRelease": 10,
+      "readsAfterWait": 10,
+      "readingSourceAtRelease": 711,
+      "readingSourceAfterWait": 711,
+      "pageAtRelease": 0,
+      "pageAfterReleaseWait": 0,
+      "bandStartAtPointerRelease": 0,
+      "bandStartAfterWait": 0,
+      "oppositeEndpointStayed": true,
+      "retainedSnapshotSamples": [
+        {
+          "ms": 4099,
+          "currentBand": [
+            2006,
+            3350
+          ],
+          "start": 510,
+          "end": 573,
+          "sourceStart": 2761,
+          "sourceEnd": 2813
+        },
+        {
+          "ms": 4667,
+          "currentBand": [
+            1670,
+            3350
+          ],
+          "start": 510,
+          "end": 981,
+          "sourceStart": 2425,
+          "sourceEnd": 2813
+        },
+        {
+          "ms": 5238,
+          "currentBand": [
+            1334,
+            3350
+          ],
+          "start": 510,
+          "end": 1389,
+          "sourceStart": 2089,
+          "sourceEnd": 2813
+        },
+        {
+          "ms": 5822,
+          "currentBand": [
+            999,
+            3350
+          ],
+          "start": 510,
+          "end": 1797,
+          "sourceStart": 1753,
+          "sourceEnd": 2813
+        },
+        {
+          "ms": 6386,
+          "currentBand": [
+            999,
+            3350
+          ],
+          "start": 509,
+          "end": 2204,
+          "sourceStart": 1417,
+          "sourceEnd": 2813
+        },
+        {
+          "ms": 6430,
+          "currentBand": [
+            666,
+            3350
+          ],
+          "start": 509,
+          "end": 2204,
+          "sourceStart": 1417,
+          "sourceEnd": 2813
+        },
+        {
+          "ms": 6436,
+          "currentBand": [
+            666,
+            3350
+          ],
+          "start": 509,
+          "end": 2204,
+          "sourceStart": 1417,
+          "sourceEnd": 2813
+        },
+        {
+          "ms": 6985,
+          "currentBand": [
+            666,
+            3350
+          ],
+          "start": 514,
+          "end": 2609,
+          "sourceStart": 1088,
+          "sourceEnd": 2813
+        },
+        {
+          "ms": 7033,
+          "currentBand": [
+            333,
+            3350
+          ],
+          "start": 514,
+          "end": 2609,
+          "sourceStart": 1088,
+          "sourceEnd": 2813
+        },
+        {
+          "ms": 7036,
+          "currentBand": [
+            333,
+            3350
+          ],
+          "start": 514,
+          "end": 2609,
+          "sourceStart": 1088,
+          "sourceEnd": 2813
+        },
+        {
+          "ms": 7586,
+          "currentBand": [
+            333,
+            3350
+          ],
+          "start": 514,
+          "end": 3014,
+          "sourceStart": 755,
+          "sourceEnd": 2813
+        },
+        {
+          "ms": 7639,
+          "currentBand": [
+            0,
+            3350
+          ],
+          "start": 514,
+          "end": 3014,
+          "sourceStart": 755,
+          "sourceEnd": 2813
+        },
+        {
+          "ms": 7642,
+          "currentBand": [
+            0,
+            3350
+          ],
+          "start": 514,
+          "end": 3014,
+          "sourceStart": 755,
+          "sourceEnd": 2813
+        }
+      ],
+      "pageSamples": [
+        {
+          "ms": 443,
+          "page": 5,
+          "logicalPage": 0,
+          "readingSource": 2678
+        },
+        {
+          "ms": 4105,
+          "page": 3,
+          "logicalPage": 0,
+          "readingSource": 2678
+        },
+        {
+          "ms": 4706,
+          "page": 2,
+          "logicalPage": 0,
+          "readingSource": 1712
+        },
+        {
+          "ms": 5839,
+          "page": 1,
+          "logicalPage": 0,
+          "readingSource": 1712
+        },
+        {
+          "ms": 6440,
+          "page": 2,
+          "logicalPage": 1,
+          "readingSource": 1712
+        },
+        {
+          "ms": 6473,
+          "page": 1,
+          "logicalPage": 0,
+          "readingSource": 711
+        },
+        {
+          "ms": 7039,
+          "page": 0,
+          "logicalPage": 0,
+          "readingSource": 711
+        }
+      ],
+      "selectionSamples": [
+        {
+          "ms": 1689,
+          "start": null,
+          "end": null,
+          "sourceBase": null,
+          "sourceExtent": null,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "ms": 2303,
+          "start": 566,
+          "end": 573,
+          "sourceBase": 2806,
+          "sourceExtent": 2813,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "ms": 3065,
+          "start": 565,
+          "end": 573,
+          "sourceBase": 2806,
+          "sourceExtent": 2813,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "ms": 3091,
+          "start": 564,
+          "end": 573,
+          "sourceBase": 2805,
+          "sourceExtent": 2813,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "ms": 3140,
+          "start": 563,
+          "end": 573,
+          "sourceBase": 2804,
+          "sourceExtent": 2813,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "ms": 3160,
+          "start": 562,
+          "end": 573,
+          "sourceBase": 2804,
+          "sourceExtent": 2813,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "ms": 3186,
+          "start": 561,
+          "end": 573,
+          "sourceBase": 2803,
+          "sourceExtent": 2813,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "ms": 3212,
+          "start": 559,
+          "end": 573,
+          "sourceBase": 2801,
+          "sourceExtent": 2813,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "ms": 3239,
+          "start": 557,
+          "end": 573,
+          "sourceBase": 2800,
+          "sourceExtent": 2813,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "ms": 3262,
+          "start": 556,
+          "end": 573,
+          "sourceBase": 2799,
+          "sourceExtent": 2813,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "ms": 3312,
+          "start": 554,
+          "end": 573,
+          "sourceBase": 2797,
+          "sourceExtent": 2813,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "ms": 3340,
+          "start": 553,
+          "end": 573,
+          "sourceBase": 2796,
+          "sourceExtent": 2813,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "ms": 3363,
+          "start": 552,
+          "end": 573,
+          "sourceBase": 2796,
+          "sourceExtent": 2813,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "ms": 3389,
+          "start": 549,
+          "end": 573,
+          "sourceBase": 2793,
+          "sourceExtent": 2813,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "ms": 3411,
+          "start": 550,
+          "end": 573,
+          "sourceBase": 2794,
+          "sourceExtent": 2813,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "ms": 3435,
+          "start": 551,
+          "end": 573,
+          "sourceBase": 2795,
+          "sourceExtent": 2813,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "ms": 3462,
+          "start": 548,
+          "end": 573,
+          "sourceBase": 2793,
+          "sourceExtent": 2813,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "ms": 3490,
+          "start": 546,
+          "end": 573,
+          "sourceBase": 2791,
+          "sourceExtent": 2813,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "ms": 3562,
+          "start": 510,
+          "end": 573,
+          "sourceBase": 2761,
+          "sourceExtent": 2813,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "ms": 4112,
+          "start": 510,
+          "end": 981,
+          "sourceBase": 2425,
+          "sourceExtent": 2813,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9,
+            6
+          ]
+        },
+        {
+          "ms": 4667,
+          "start": 510,
+          "end": 981,
+          "sourceBase": 2425,
+          "sourceExtent": 2813,
+          "page": 1,
+          "windows": [
+            7,
+            8,
+            9,
+            6,
+            5
+          ]
+        },
+        {
+          "ms": 4687,
+          "start": 510,
+          "end": 1389,
+          "sourceBase": 2089,
+          "sourceExtent": 2813,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9,
+            6,
+            5
+          ]
+        },
+        {
+          "ms": 5263,
+          "start": 510,
+          "end": 1797,
+          "sourceBase": 1753,
+          "sourceExtent": 2813,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9,
+            6,
+            5,
+            4
+          ]
+        },
+        {
+          "ms": 5847,
+          "start": 509,
+          "end": 2204,
+          "sourceBase": 1417,
+          "sourceExtent": 2813,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9,
+            6,
+            5,
+            4,
+            3
+          ]
+        },
+        {
+          "ms": 6430,
+          "start": 509,
+          "end": 2204,
+          "sourceBase": 1417,
+          "sourceExtent": 2813,
+          "page": 1,
+          "windows": [
+            7,
+            8,
+            9,
+            6,
+            5,
+            4,
+            3,
+            2
+          ]
+        },
+        {
+          "ms": 6461,
+          "start": 514,
+          "end": 2609,
+          "sourceBase": 1088,
+          "sourceExtent": 2813,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9,
+            6,
+            5,
+            4,
+            3,
+            2
+          ]
+        },
+        {
+          "ms": 7062,
+          "start": 514,
+          "end": 3014,
+          "sourceBase": 755,
+          "sourceExtent": 2813,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9,
+            6,
+            5,
+            4,
+            3,
+            2,
+            1
+          ]
+        },
+        {
+          "ms": 7671,
+          "start": 919,
+          "end": 3419,
+          "sourceBase": 755,
+          "sourceExtent": 2813,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9,
+            6,
+            5,
+            4,
+            3,
+            2,
+            1,
+            0
+          ]
+        }
+      ],
+      "quoteSha256": "fa5d69bf5132cc0bc0be360a007a7696fb48896557dca5388188ccbc3b60ab32",
+      "frameworkErrors": [],
+      "passed": true,
+      "report": {
+        "path": "/tmp/fbooks-selection-start-final3-rtl-ios-paged-20261124/report.json",
+        "bytes": 77459,
+        "sha256": "960ecb74cedd910d698e3080aef7452fcc75804c07593998343c1c23563ed839"
+      },
+      "driverLog": {
+        "path": "/tmp/fbooks-selection-start-final3-rtl-ios-paged-20261124.log",
+        "bytes": 93,
+        "sha256": "13c02b6c7ce12a5e93f4b732958a0d9f14da2a5a710eba050d9d4da62aef714f"
+      },
+      "actions": {
+        "path": "/tmp/fbooks-selection-start-final3-rtl-ios-paged-20261124/actions.json",
+        "bytes": 10994,
+        "sha256": "d144175812d001cbf753210d42593bffc62c9e37816c094e635891284016ce57"
+      },
+      "selectRequest": {
+        "hitTest": [
+          "TextSpan",
+          "RenderParagraph",
+          "RenderMouseRegion",
+          "RenderPadding",
+          "RenderFlex",
+          "RenderConstrainedBox",
+          "RenderPointerListener",
+          "RenderSemanticsGestureHandler",
+          "RenderPointerListener",
+          "RenderPointerListener",
+          "RenderLeaderLayer",
+          "RenderTapRegion",
+          "_RenderPageContentBoundary",
+          "_RenderSizeChangedWithCallback",
+          "RenderConstrainedOverflowBox",
+          "RenderClipRect",
+          "RenderPadding",
+          "_RenderColoredBox",
+          "RenderStack",
+          "RenderStack",
+          "RenderPointerListener",
+          "RenderSemanticsGestureHandler",
+          "RenderPointerListener",
+          "_RenderLayoutBuilder",
+          "RenderSemanticsAnnotations",
+          "RenderSemanticsAnnotations",
+          "_RenderLayoutBuilder",
+          "RenderFlex",
+          "_RenderLayoutBuilder",
+          "RenderPointerListener",
+          "RenderPadding",
+          "RenderCustomMultiChildLayoutBox",
+          "_RenderInkFeatures",
+          "RenderPhysicalModel",
+          "RenderSemanticsAnnotations",
+          "RenderRepaintBoundary",
+          "RenderIgnorePointer",
+          "RenderStack",
+          "RenderDecoratedBox",
+          "RenderRepaintBoundary",
+          "RenderSemanticsAnnotations",
+          "RenderOffstage",
+          "RenderSemanticsAnnotations",
+          "_RenderTheater",
+          "RenderAbsorbPointer",
+          "RenderPointerListener",
+          "RenderSemanticsAnnotations",
+          "RenderCustomPaint",
+          "RenderSemanticsAnnotations",
+          "RenderSemanticsAnnotations",
+          "RenderSemanticsAnnotations",
+          "RenderTapRegionSurface",
+          "RenderSemanticsAnnotations",
+          "RenderSemanticsAnnotations",
+          "RenderSemanticsAnnotations",
+          "_ReusableRenderView",
+          "WidgetsFlutterBinding"
+        ],
+        "viewport": "Rect.fromLTRB(0.0, 62.0, 402.0, 840.0)",
+        "pid": 65390,
+        "x": 200.08590698242188,
+        "y": 436.5000009536743,
+        "devicePixelRatio": 3.0
+      },
+      "dragRequest": {
+        "mode": "handle",
+        "hitTest": [
+          "RenderCustomPaint#c3a00 CustomPaint ← SizedBox ← Transform ← Padding ← Listener ← _GestureSemantics ← RawGestureDetector ← Align ← SizedBox ← FadeTransition ← CompositedTransformFollower ← _SelectionHandleOverlay ← ⋯",
+          "RenderConstrainedBox#acd0d relayoutBoundary=up5 SizedBox ← Transform ← Padding ← Listener ← _GestureSemantics ← RawGestureDetector ← Align ← SizedBox ← FadeTransition ← CompositedTransformFollower ← _SelectionHandleOverlay ← ExcludeSemantics ← ⋯",
+          "RenderPadding#ce51b relayoutBoundary=up3 Padding ← Listener ← _GestureSemantics ← RawGestureDetector ← Align ← SizedBox ← FadeTransition ← CompositedTransformFollower ← _SelectionHandleOverlay ← ExcludeSemantics ← TextFieldTapRegion ← TapRegion ← ⋯",
+          "RenderPointerListener#c0005 relayoutBoundary=up2 Listener ← _GestureSemantics ← RawGestureDetector ← Align ← SizedBox ← FadeTransition ← CompositedTransformFollower ← _SelectionHandleOverlay ← ExcludeSemantics ← TextFieldTapRegion ← TapRegion ← DefaultTextStyle ← ⋯",
+          "RenderSemanticsGestureHandler#1ad72 relayoutBoundary=up1 _GestureSemantics ← RawGestureDetector ← Align ← SizedBox ← FadeTransition ← CompositedTransformFollower ← _SelectionHandleOverlay ← ExcludeSemantics ← TextFieldTapRegion ← TapRegion ← DefaultTextStyle ← _CaptureAll ← ⋯",
+          "RenderPositionedBox#30981 Align ← SizedBox ← FadeTransition ← CompositedTransformFollower ← _SelectionHandleOverlay ← ExcludeSemantics ← TextFieldTapRegion ← TapRegion ← DefaultTextStyle ← _CaptureAll ← Builder ← _RenderTheaterMarker ← ⋯",
+          "RenderConstrainedBox#4701d SizedBox ← FadeTransition ← CompositedTransformFollower ← _SelectionHandleOverlay ← ExcludeSemantics ← TextFieldTapRegion ← TapRegion ← DefaultTextStyle ← _CaptureAll ← Builder ← _RenderTheaterMarker ← _EffectiveTickerMode ← ⋯",
+          "RenderAnimatedOpacity#8ec1c FadeTransition ← CompositedTransformFollower ← _SelectionHandleOverlay ← ExcludeSemantics ← TextFieldTapRegion ← TapRegion ← DefaultTextStyle ← _CaptureAll ← Builder ← _RenderTheaterMarker ← _EffectiveTickerMode ← TickerMode ← ⋯",
+          "RenderExcludeSemantics#63547 ExcludeSemantics ← TextFieldTapRegion ← TapRegion ← DefaultTextStyle ← _CaptureAll ← Builder ← _RenderTheaterMarker ← _EffectiveTickerMode ← TickerMode ← _OverlayEntryWidget-[LabeledGlobalKey<_OverlayEntryWidgetState>#de17a] ← _Theater ← Overlay-[LabeledGlobalKey<OverlayState>#78f8a] ← ⋯",
+          "RenderTapRegion#3d864 TextFieldTapRegion ← TapRegion ← DefaultTextStyle ← _CaptureAll ← Builder ← _RenderTheaterMarker ← _EffectiveTickerMode ← TickerMode ← _OverlayEntryWidget-[LabeledGlobalKey<_OverlayEntryWidgetState>#de17a] ← _Theater ← Overlay-[LabeledGlobalKey<OverlayState>#78f8a] ← UnmanagedRestorationScope ← ⋯",
+          "RenderTapRegion#fab53 TapRegion ← DefaultTextStyle ← _CaptureAll ← Builder ← _RenderTheaterMarker ← _EffectiveTickerMode ← TickerMode ← _OverlayEntryWidget-[LabeledGlobalKey<_OverlayEntryWidgetState>#de17a] ← _Theater ← Overlay-[LabeledGlobalKey<OverlayState>#78f8a] ← UnmanagedRestorationScope ← _FocusInheritedScope ← ⋯",
+          "_RenderTheater#6664d _Theater ← Overlay-[LabeledGlobalKey<OverlayState>#78f8a] ← UnmanagedRestorationScope ← _FocusInheritedScope ← Focus ← _FocusInheritedScope ← Focus ← FocusTraversalGroup ← AbsorbPointer ← Listener ← NotificationListener<NavigationNotification> ← HeroControllerScope ← ⋯",
+          "RenderAbsorbPointer#9bb5e AbsorbPointer ← Listener ← NotificationListener<NavigationNotification> ← HeroControllerScope ← Navigator-[GlobalObjectKey<NavigatorState> _WidgetsAppState#87c23] ← _FocusInheritedScope ← Semantics ← FocusScope ← DefaultSelectionStyle ← _ScaffoldMessengerScope ← ScaffoldMessenger ← DefaultSelectionStyle ← ⋯",
+          "RenderPointerListener#4764c Listener ← NotificationListener<NavigationNotification> ← HeroControllerScope ← Navigator-[GlobalObjectKey<NavigatorState> _WidgetsAppState#87c23] ← _FocusInheritedScope ← Semantics ← FocusScope ← DefaultSelectionStyle ← _ScaffoldMessengerScope ← ScaffoldMessenger ← DefaultSelectionStyle ← IconTheme ← ⋯",
+          "RenderSemanticsAnnotations#ec4f7 Semantics ← FocusScope ← DefaultSelectionStyle ← _ScaffoldMessengerScope ← ScaffoldMessenger ← DefaultSelectionStyle ← IconTheme ← IconTheme ← InheritedCupertinoTheme ← CupertinoTheme ← _InheritedTheme ← Theme ← ⋯",
+          "RenderCustomPaint#c27e4 CustomPaint ← Banner ← CheckedModeBanner ← Semantics ← _FocusInheritedScope ← Focus ← Title ← Directionality ← _LocalizationsScope-[GlobalKey#b2bb6] ← Semantics ← Localizations ← ListenableBuilder ← ⋯",
+          "RenderSemanticsAnnotations#fd510 Semantics ← _FocusInheritedScope ← Focus ← Title ← Directionality ← _LocalizationsScope-[GlobalKey#b2bb6] ← Semantics ← Localizations ← ListenableBuilder ← Semantics ← _FocusInheritedScope ← Focus ← ⋯",
+          "RenderSemanticsAnnotations#af326 Semantics ← Localizations ← ListenableBuilder ← Semantics ← _FocusInheritedScope ← Focus ← Shortcuts ← _ShortcutRegistrarScope ← ShortcutRegistrar ← TapRegionSurface ← _FocusInheritedScope ← Focus ← ⋯",
+          "RenderSemanticsAnnotations#5eed2 Semantics ← _FocusInheritedScope ← Focus ← Shortcuts ← _ShortcutRegistrarScope ← ShortcutRegistrar ← TapRegionSurface ← _FocusInheritedScope ← Focus ← FocusTraversalGroup ← _ActionsScope ← Actions ← ⋯",
+          "RenderTapRegionSurface#ef088 TapRegionSurface ← _FocusInheritedScope ← Focus ← FocusTraversalGroup ← _ActionsScope ← Actions ← Semantics ← _FocusInheritedScope ← Focus ← Shortcuts ← Semantics ← _FocusInheritedScope ← ⋯",
+          "RenderSemanticsAnnotations#ffa73 Semantics ← _FocusInheritedScope ← Focus ← Shortcuts ← Semantics ← _FocusInheritedScope ← Focus ← Shortcuts ← DefaultTextEditingShortcuts ← Semantics ← _FocusInheritedScope ← Focus ← ⋯",
+          "RenderSemanticsAnnotations#8ce25 Semantics ← _FocusInheritedScope ← Focus ← Shortcuts ← DefaultTextEditingShortcuts ← Semantics ← _FocusInheritedScope ← Focus ← Shortcuts ← NotificationListener<NavigationNotification> ← _SharedAppModel ← SharedAppData ← ⋯",
+          "RenderSemanticsAnnotations#f58be Semantics ← _FocusInheritedScope ← Focus ← Shortcuts ← NotificationListener<NavigationNotification> ← _SharedAppModel ← SharedAppData ← UnmanagedRestorationScope ← RestorationScope ← UnmanagedRestorationScope ← RootRestorationScope ← WidgetsApp-[GlobalObjectKey _MaterialAppState#856df] ← ⋯",
+          "_ReusableRenderView#ade25 _RawViewInternal-[_DeprecatedRawViewKey FlutterView#80ee7] ← RawView ← View ← [root]",
+          "<WidgetsFlutterBinding>"
+        ],
+        "handleWidgets": [
+          {
+            "widget": "RawGestureDetector",
+            "render": "RenderSemanticsGestureHandler#1ad72 relayoutBoundary=up1",
+            "rect": "Rect.fromLTRB(194.9, 421.3, 242.9, 469.3)"
+          },
+          {
+            "widget": "RawGestureDetector",
+            "render": "RenderSemanticsGestureHandler#9f90c relayoutBoundary=up1",
+            "rect": "Rect.fromLTRB(156.0, 410.8, 204.0, 458.8)"
+          }
+        ],
+        "pid": 65390,
+        "handle": {
+          "x": 218.8833770751953,
+          "y": 445.25
+        },
+        "x": 397.0,
+        "y": 451.0,
+        "devicePixelRatio": 3.0
+      }
+    },
+    {
+      "pid": 25766,
+      "platform": "android",
+      "rtl": true,
+      "scroll": true,
+      "startHandle": true,
+      "buildMode": "debug",
+      "canonicalCharacters": 6710,
+      "sourceSha256": "0a5bddaecfd894833aafd1fbb6fba6bf91ca0ae552ab93d78392117cdea95f89",
+      "initialSelection": {
+        "start": 702,
+        "end": 709
+      },
+      "initialCanonicalSelection": {
+        "start": 2918,
+        "end": 2925
+      },
+      "canonicalAnnotation": {
+        "key": "paging:synthetic",
+        "revision": "6710-3bbafc7b-58721025",
+        "start": 355,
+        "end": 2925
+      },
+      "finalSelection": {
+        "start": 434,
+        "end": 3555
+      },
+      "initialBandCharacters": 1008,
+      "initialBandStart": 2342,
+      "initialBandEnd": 3350,
+      "bandStartAtRelease": 0,
+      "bandEndAtRelease": 3350,
+      "windowsAtRelease": [
+        7,
+        8,
+        9,
+        6,
+        5,
+        4,
+        3,
+        2,
+        1,
+        0
+      ],
+      "fullChapterReads": 0,
+      "selectionAtPointerRelease": {
+        "start": 29,
+        "end": 3150,
+        "sourceStart": 355,
+        "sourceEnd": 2925
+      },
+      "readsAtPointerRelease": 10,
+      "readsAfterWait": 10,
+      "readingSourceAtRelease": 374,
+      "readingSourceAfterWait": 374,
+      "pageAtRelease": 1,
+      "pageAfterReleaseWait": 1,
+      "bandStartAtPointerRelease": 0,
+      "bandStartAfterWait": 0,
+      "oppositeEndpointStayed": true,
+      "retainedSnapshotSamples": [
+        {
+          "ms": 4198,
+          "currentBand": [
+            2006,
+            3350
+          ],
+          "start": 28,
+          "end": 709,
+          "sourceStart": 2364,
+          "sourceEnd": 2925
+        },
+        {
+          "ms": 4735,
+          "currentBand": [
+            2006,
+            3350
+          ],
+          "start": 28,
+          "end": 1117,
+          "sourceStart": 2028,
+          "sourceEnd": 2925
+        },
+        {
+          "ms": 4766,
+          "currentBand": [
+            1670,
+            3350
+          ],
+          "start": 28,
+          "end": 1117,
+          "sourceStart": 2028,
+          "sourceEnd": 2925
+        },
+        {
+          "ms": 5311,
+          "currentBand": [
+            1670,
+            3350
+          ],
+          "start": 28,
+          "end": 1525,
+          "sourceStart": 1692,
+          "sourceEnd": 2925
+        },
+        {
+          "ms": 5353,
+          "currentBand": [
+            1334,
+            3350
+          ],
+          "start": 28,
+          "end": 1525,
+          "sourceStart": 1692,
+          "sourceEnd": 2925
+        },
+        {
+          "ms": 5939,
+          "currentBand": [
+            999,
+            3350
+          ],
+          "start": 28,
+          "end": 1933,
+          "sourceStart": 1356,
+          "sourceEnd": 2925
+        },
+        {
+          "ms": 6510,
+          "currentBand": [
+            999,
+            3350
+          ],
+          "start": 29,
+          "end": 2340,
+          "sourceStart": 1021,
+          "sourceEnd": 2925
+        },
+        {
+          "ms": 6566,
+          "currentBand": [
+            666,
+            3350
+          ],
+          "start": 29,
+          "end": 2340,
+          "sourceStart": 1021,
+          "sourceEnd": 2925
+        },
+        {
+          "ms": 7136,
+          "currentBand": [
+            666,
+            3350
+          ],
+          "start": 29,
+          "end": 2745,
+          "sourceStart": 688,
+          "sourceEnd": 2925
+        },
+        {
+          "ms": 7186,
+          "currentBand": [
+            333,
+            3350
+          ],
+          "start": 29,
+          "end": 2745,
+          "sourceStart": 688,
+          "sourceEnd": 2925
+        },
+        {
+          "ms": 7793,
+          "currentBand": [
+            0,
+            3350
+          ],
+          "start": 29,
+          "end": 3150,
+          "sourceStart": 355,
+          "sourceEnd": 2925
+        },
+        {
+          "ms": 7796,
+          "currentBand": [
+            0,
+            3350
+          ],
+          "start": 29,
+          "end": 3150,
+          "sourceStart": 355,
+          "sourceEnd": 2925
+        }
+      ],
+      "pageSamples": [
+        {
+          "ms": 510,
+          "page": 2,
+          "logicalPage": 0,
+          "readingSource": 2678
+        },
+        {
+          "ms": 4211,
+          "page": 3,
+          "logicalPage": 0,
+          "readingSource": 2678
+        },
+        {
+          "ms": 4776,
+          "page": 2,
+          "logicalPage": 0,
+          "readingSource": 2048
+        },
+        {
+          "ms": 5359,
+          "page": 1,
+          "logicalPage": 0,
+          "readingSource": 1712
+        },
+        {
+          "ms": 7192,
+          "page": 0,
+          "logicalPage": 0,
+          "readingSource": 707
+        },
+        {
+          "ms": 7822,
+          "page": 1,
+          "logicalPage": 1,
+          "readingSource": 374
+        }
+      ],
+      "selectionSamples": [
+        {
+          "ms": 1661,
+          "start": null,
+          "end": null,
+          "sourceBase": null,
+          "sourceExtent": null,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "ms": 2282,
+          "start": 702,
+          "end": 709,
+          "sourceBase": 2918,
+          "sourceExtent": 2925,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "ms": 2834,
+          "start": 616,
+          "end": 709,
+          "sourceBase": 2849,
+          "sourceExtent": 2925,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "ms": 2935,
+          "start": 568,
+          "end": 709,
+          "sourceBase": 2808,
+          "sourceExtent": 2925,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "ms": 3061,
+          "start": 482,
+          "end": 709,
+          "sourceBase": 2738,
+          "sourceExtent": 2925,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "ms": 3135,
+          "start": 397,
+          "end": 709,
+          "sourceBase": 2669,
+          "sourceExtent": 2925,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "ms": 3236,
+          "start": 347,
+          "end": 709,
+          "sourceBase": 2627,
+          "sourceExtent": 2925,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "ms": 3310,
+          "start": 263,
+          "end": 709,
+          "sourceBase": 2558,
+          "sourceExtent": 2925,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "ms": 3412,
+          "start": 163,
+          "end": 709,
+          "sourceBase": 2475,
+          "sourceExtent": 2925,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "ms": 3516,
+          "start": 129,
+          "end": 709,
+          "sourceBase": 2448,
+          "sourceExtent": 2925,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "ms": 3585,
+          "start": 28,
+          "end": 709,
+          "sourceBase": 2364,
+          "sourceExtent": 2925,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "ms": 4221,
+          "start": 28,
+          "end": 1117,
+          "sourceBase": 2028,
+          "sourceExtent": 2925,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9,
+            6
+          ]
+        },
+        {
+          "ms": 4790,
+          "start": 28,
+          "end": 1525,
+          "sourceBase": 1692,
+          "sourceExtent": 2925,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9,
+            6,
+            5
+          ]
+        },
+        {
+          "ms": 5371,
+          "start": 28,
+          "end": 1933,
+          "sourceBase": 1356,
+          "sourceExtent": 2925,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9,
+            6,
+            5,
+            4
+          ]
+        },
+        {
+          "ms": 5982,
+          "start": 29,
+          "end": 2340,
+          "sourceBase": 1021,
+          "sourceExtent": 2925,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9,
+            6,
+            5,
+            4,
+            3
+          ]
+        },
+        {
+          "ms": 6592,
+          "start": 29,
+          "end": 2745,
+          "sourceBase": 688,
+          "sourceExtent": 2925,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9,
+            6,
+            5,
+            4,
+            3,
+            2
+          ]
+        },
+        {
+          "ms": 7216,
+          "start": 29,
+          "end": 3150,
+          "sourceBase": 355,
+          "sourceExtent": 2925,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9,
+            6,
+            5,
+            4,
+            3,
+            2,
+            1
+          ]
+        },
+        {
+          "ms": 7793,
+          "start": 29,
+          "end": 3150,
+          "sourceBase": 355,
+          "sourceExtent": 2925,
+          "page": 1,
+          "windows": [
+            7,
+            8,
+            9,
+            6,
+            5,
+            4,
+            3,
+            2,
+            1,
+            0
+          ]
+        },
+        {
+          "ms": 7832,
+          "start": 434,
+          "end": 3555,
+          "sourceBase": 355,
+          "sourceExtent": 2925,
+          "page": 1,
+          "windows": [
+            7,
+            8,
+            9,
+            6,
+            5,
+            4,
+            3,
+            2,
+            1,
+            0
+          ]
+        },
+        {
+          "ms": 13135,
+          "start": null,
+          "end": null,
+          "sourceBase": null,
+          "sourceExtent": null,
+          "page": 1,
+          "windows": [
+            7,
+            8,
+            9,
+            6,
+            5,
+            4,
+            3,
+            2,
+            1,
+            0
+          ]
+        }
+      ],
+      "quoteSha256": "dc3491cd68fdb5f00f27e3ee50b6db86c35be8facc297585b512a8a18db5740e",
+      "frameworkErrors": [],
+      "passed": true,
+      "report": {
+        "path": "/tmp/fbooks-selection-start-final3-rtl-android-scroll-20261124/report.json",
+        "bytes": 114130,
+        "sha256": "58b3a9db87b9414d7861880c7c0debb5964db8672f5ba3926a28fd09c1ecf807"
+      },
+      "driverLog": {
+        "path": "/tmp/fbooks-selection-start-final3-rtl-android-scroll-20261124.log",
+        "bytes": 97,
+        "sha256": "991b772984e729579cda9d9afa7074cc11dd9a6e18aac7085f73a2be9d13c804"
+      },
+      "actions": {
+        "path": "/tmp/fbooks-selection-start-final3-rtl-android-scroll-20261124/actions.json",
+        "bytes": 12425,
+        "sha256": "dcd486ddf84ae1506920a8075f54bec7f1b610078c8526de2f22ece954a8f679"
+      },
+      "selectRequest": {
+        "hitTest": [
+          "TextSpan",
+          "RenderParagraph",
+          "RenderMouseRegion",
+          "RenderPadding",
+          "RenderFlex",
+          "RenderConstrainedBox",
+          "RenderPointerListener",
+          "RenderSemanticsGestureHandler",
+          "RenderPointerListener",
+          "RenderPointerListener",
+          "RenderLeaderLayer",
+          "RenderTapRegion",
+          "_RenderPageContentBoundary",
+          "_RenderSizeChangedWithCallback",
+          "_RenderSingleChildViewport",
+          "RenderIgnorePointer",
+          "RenderSemanticsAnnotations",
+          "RenderPointerListener",
+          "RenderSemanticsGestureHandler",
+          "RenderPointerListener",
+          "_RenderScrollSemantics",
+          "RenderCustomPaint",
+          "_ImageFilterRenderObject",
+          "RenderClipRect",
+          "RenderClipRect",
+          "RenderPadding",
+          "_RenderColoredBox",
+          "_RenderLayoutBuilder",
+          "RenderFlex",
+          "_RenderLayoutBuilder",
+          "RenderPointerListener",
+          "RenderPadding",
+          "RenderCustomMultiChildLayoutBox",
+          "_RenderInkFeatures",
+          "RenderPhysicalModel",
+          "RenderSemanticsAnnotations",
+          "RenderRepaintBoundary",
+          "RenderIgnorePointer",
+          "RenderAnimatedOpacity",
+          "RenderAnimatedOpacity",
+          "_RenderColoredBox",
+          "RenderAnimatedOpacity",
+          "RenderIgnorePointer",
+          "RenderAnimatedOpacity",
+          "RenderRepaintBoundary",
+          "RenderSemanticsAnnotations",
+          "RenderOffstage",
+          "RenderSemanticsAnnotations",
+          "_RenderTheater",
+          "RenderAbsorbPointer",
+          "RenderPointerListener",
+          "RenderSemanticsAnnotations",
+          "RenderCustomPaint",
+          "RenderSemanticsAnnotations",
+          "RenderSemanticsAnnotations",
+          "RenderSemanticsAnnotations",
+          "RenderTapRegionSurface",
+          "RenderSemanticsAnnotations",
+          "RenderSemanticsAnnotations",
+          "_ReusableRenderView",
+          "WidgetsFlutterBinding"
+        ],
+        "viewport": "Rect.fromLTRB(0.0, 24.0, 411.4, 890.3)",
+        "pid": 25766,
+        "x": 212.23179408482144,
+        "y": 498.5,
+        "devicePixelRatio": 2.625
+      },
+      "dragRequest": {
+        "mode": "handle",
+        "hitTest": [
+          "RenderPointerListener#81d16 Listener ← _GestureSemantics ← RawGestureDetector ← GestureDetector ← CustomPaint ← SizedBox ← Padding ← Listener ← Padding ← Listener ← _GestureSemantics ← RawGestureDetector ← ⋯",
+          "RenderSemanticsGestureHandler#9d928 _GestureSemantics ← RawGestureDetector ← GestureDetector ← CustomPaint ← SizedBox ← Padding ← Listener ← Padding ← Listener ← _GestureSemantics ← RawGestureDetector ← Align ← ⋯",
+          "RenderCustomPaint#e0a5b CustomPaint ← SizedBox ← Padding ← Listener ← Padding ← Listener ← _GestureSemantics ← RawGestureDetector ← Align ← SizedBox ← FadeTransition ← CompositedTransformFollower ← ⋯",
+          "RenderConstrainedBox#086d3 relayoutBoundary=up6 SizedBox ← Padding ← Listener ← Padding ← Listener ← _GestureSemantics ← RawGestureDetector ← Align ← SizedBox ← FadeTransition ← CompositedTransformFollower ← _SelectionHandleOverlay ← ⋯",
+          "RenderPadding#dae00 relayoutBoundary=up5 Padding ← Listener ← Padding ← Listener ← _GestureSemantics ← RawGestureDetector ← Align ← SizedBox ← FadeTransition ← CompositedTransformFollower ← _SelectionHandleOverlay ← ExcludeSemantics ← ⋯",
+          "RenderPointerListener#b59b4 relayoutBoundary=up4 Listener ← Padding ← Listener ← _GestureSemantics ← RawGestureDetector ← Align ← SizedBox ← FadeTransition ← CompositedTransformFollower ← _SelectionHandleOverlay ← ExcludeSemantics ← TextFieldTapRegion ← ⋯",
+          "RenderPadding#9e67c relayoutBoundary=up3 Padding ← Listener ← _GestureSemantics ← RawGestureDetector ← Align ← SizedBox ← FadeTransition ← CompositedTransformFollower ← _SelectionHandleOverlay ← ExcludeSemantics ← TextFieldTapRegion ← TapRegion ← ⋯",
+          "RenderPointerListener#53467 relayoutBoundary=up2 Listener ← _GestureSemantics ← RawGestureDetector ← Align ← SizedBox ← FadeTransition ← CompositedTransformFollower ← _SelectionHandleOverlay ← ExcludeSemantics ← TextFieldTapRegion ← TapRegion ← DefaultTextStyle ← ⋯",
+          "RenderSemanticsGestureHandler#54412 relayoutBoundary=up1 _GestureSemantics ← RawGestureDetector ← Align ← SizedBox ← FadeTransition ← CompositedTransformFollower ← _SelectionHandleOverlay ← ExcludeSemantics ← TextFieldTapRegion ← TapRegion ← DefaultTextStyle ← _CaptureAll ← ⋯",
+          "RenderPositionedBox#b62f3 Align ← SizedBox ← FadeTransition ← CompositedTransformFollower ← _SelectionHandleOverlay ← ExcludeSemantics ← TextFieldTapRegion ← TapRegion ← DefaultTextStyle ← _CaptureAll ← Builder ← _RenderTheaterMarker ← ⋯",
+          "RenderConstrainedBox#5831c SizedBox ← FadeTransition ← CompositedTransformFollower ← _SelectionHandleOverlay ← ExcludeSemantics ← TextFieldTapRegion ← TapRegion ← DefaultTextStyle ← _CaptureAll ← Builder ← _RenderTheaterMarker ← _EffectiveTickerMode ← ⋯",
+          "RenderAnimatedOpacity#5cc22 FadeTransition ← CompositedTransformFollower ← _SelectionHandleOverlay ← ExcludeSemantics ← TextFieldTapRegion ← TapRegion ← DefaultTextStyle ← _CaptureAll ← Builder ← _RenderTheaterMarker ← _EffectiveTickerMode ← TickerMode ← ⋯",
+          "RenderExcludeSemantics#bd15a ExcludeSemantics ← TextFieldTapRegion ← TapRegion ← DefaultTextStyle ← _CaptureAll ← Builder ← _RenderTheaterMarker ← _EffectiveTickerMode ← TickerMode ← _OverlayEntryWidget-[LabeledGlobalKey<_OverlayEntryWidgetState>#99560] ← _Theater ← Overlay-[LabeledGlobalKey<OverlayState>#d0dd9] ← ⋯",
+          "RenderTapRegion#390e3 TextFieldTapRegion ← TapRegion ← DefaultTextStyle ← _CaptureAll ← Builder ← _RenderTheaterMarker ← _EffectiveTickerMode ← TickerMode ← _OverlayEntryWidget-[LabeledGlobalKey<_OverlayEntryWidgetState>#99560] ← _Theater ← Overlay-[LabeledGlobalKey<OverlayState>#d0dd9] ← UnmanagedRestorationScope ← ⋯",
+          "RenderTapRegion#d4a74 TapRegion ← DefaultTextStyle ← _CaptureAll ← Builder ← _RenderTheaterMarker ← _EffectiveTickerMode ← TickerMode ← _OverlayEntryWidget-[LabeledGlobalKey<_OverlayEntryWidgetState>#99560] ← _Theater ← Overlay-[LabeledGlobalKey<OverlayState>#d0dd9] ← UnmanagedRestorationScope ← _FocusInheritedScope ← ⋯",
+          "_RenderTheater#680f1 _Theater ← Overlay-[LabeledGlobalKey<OverlayState>#d0dd9] ← UnmanagedRestorationScope ← _FocusInheritedScope ← Focus ← _FocusInheritedScope ← Focus ← FocusTraversalGroup ← AbsorbPointer ← Listener ← NotificationListener<NavigationNotification> ← HeroControllerScope ← ⋯",
+          "RenderAbsorbPointer#103da AbsorbPointer ← Listener ← NotificationListener<NavigationNotification> ← HeroControllerScope ← Navigator-[GlobalObjectKey<NavigatorState> _WidgetsAppState#13226] ← _FocusInheritedScope ← Semantics ← FocusScope ← DefaultSelectionStyle ← _ScaffoldMessengerScope ← ScaffoldMessenger ← DefaultSelectionStyle ← ⋯",
+          "RenderPointerListener#69653 Listener ← NotificationListener<NavigationNotification> ← HeroControllerScope ← Navigator-[GlobalObjectKey<NavigatorState> _WidgetsAppState#13226] ← _FocusInheritedScope ← Semantics ← FocusScope ← DefaultSelectionStyle ← _ScaffoldMessengerScope ← ScaffoldMessenger ← DefaultSelectionStyle ← IconTheme ← ⋯",
+          "RenderSemanticsAnnotations#f8e35 Semantics ← FocusScope ← DefaultSelectionStyle ← _ScaffoldMessengerScope ← ScaffoldMessenger ← DefaultSelectionStyle ← IconTheme ← IconTheme ← InheritedCupertinoTheme ← CupertinoTheme ← _InheritedTheme ← Theme ← ⋯",
+          "RenderCustomPaint#13afd CustomPaint ← Banner ← CheckedModeBanner ← Semantics ← _FocusInheritedScope ← Focus ← Title ← Directionality ← _LocalizationsScope-[GlobalKey#e1df8] ← Semantics ← Localizations ← ListenableBuilder ← ⋯",
+          "RenderSemanticsAnnotations#f9457 Semantics ← _FocusInheritedScope ← Focus ← Title ← Directionality ← _LocalizationsScope-[GlobalKey#e1df8] ← Semantics ← Localizations ← ListenableBuilder ← Semantics ← _FocusInheritedScope ← Focus ← ⋯",
+          "RenderSemanticsAnnotations#1b9fd Semantics ← Localizations ← ListenableBuilder ← Semantics ← _FocusInheritedScope ← Focus ← Shortcuts ← _ShortcutRegistrarScope ← ShortcutRegistrar ← TapRegionSurface ← _FocusInheritedScope ← Focus ← ⋯",
+          "RenderSemanticsAnnotations#b6c5e Semantics ← _FocusInheritedScope ← Focus ← Shortcuts ← _ShortcutRegistrarScope ← ShortcutRegistrar ← TapRegionSurface ← _FocusInheritedScope ← Focus ← FocusTraversalGroup ← _ActionsScope ← Actions ← ⋯",
+          "RenderTapRegionSurface#fc8f0 TapRegionSurface ← _FocusInheritedScope ← Focus ← FocusTraversalGroup ← _ActionsScope ← Actions ← Semantics ← _FocusInheritedScope ← Focus ← Shortcuts ← DefaultTextEditingShortcuts ← Semantics ← ⋯",
+          "RenderSemanticsAnnotations#2d1ff Semantics ← _FocusInheritedScope ← Focus ← Shortcuts ← DefaultTextEditingShortcuts ← Semantics ← _FocusInheritedScope ← Focus ← Shortcuts ← NotificationListener<NavigationNotification> ← _SharedAppModel ← SharedAppData ← ⋯",
+          "RenderSemanticsAnnotations#55cbb Semantics ← _FocusInheritedScope ← Focus ← Shortcuts ← NotificationListener<NavigationNotification> ← _SharedAppModel ← SharedAppData ← UnmanagedRestorationScope ← RestorationScope ← UnmanagedRestorationScope ← RootRestorationScope ← WidgetsApp-[GlobalObjectKey _MaterialAppState#e97ce] ← ⋯",
+          "_ReusableRenderView#b9d0d _RawViewInternal-[_DeprecatedRawViewKey FlutterView#5757c] ← RawView ← View ← [root]",
+          "<WidgetsFlutterBinding>"
+        ],
+        "handleWidgets": [
+          {
+            "widget": "RawGestureDetector",
+            "render": "RenderSemanticsGestureHandler#54412 relayoutBoundary=up1",
+            "rect": "Rect.fromLTRB(217.8, 499.0, 265.8, 547.0)"
+          },
+          {
+            "widget": "RawGestureDetector",
+            "render": "RenderSemanticsGestureHandler#9d928",
+            "rect": "Rect.fromLTRB(230.8, 512.0, 252.8, 534.0)"
+          },
+          {
+            "widget": "RawGestureDetector",
+            "render": "RenderSemanticsGestureHandler#49ad9 relayoutBoundary=up1",
+            "rect": "Rect.fromLTRB(154.0, 499.0, 202.0, 547.0)"
+          },
+          {
+            "widget": "RawGestureDetector",
+            "render": "RenderSemanticsGestureHandler#c4ee7",
+            "rect": "Rect.fromLTRB(189.0, 512.0, 211.0, 534.0)"
+          }
+        ],
+        "pid": 25766,
+        "handle": {
+          "x": 241.80747767857144,
+          "y": 523.0
+        },
+        "x": 205.71428571428572,
+        "y": 29.0,
+        "devicePixelRatio": 2.625
+      }
+    },
+    {
+      "pid": 65963,
+      "platform": "ios",
+      "rtl": true,
+      "scroll": true,
+      "startHandle": true,
+      "buildMode": "debug",
+      "canonicalCharacters": 6710,
+      "sourceSha256": "0a5bddaecfd894833aafd1fbb6fba6bf91ca0ae552ab93d78392117cdea95f89",
+      "initialSelection": {
+        "start": 566,
+        "end": 573
+      },
+      "initialCanonicalSelection": {
+        "start": 2806,
+        "end": 2813
+      },
+      "canonicalAnnotation": {
+        "key": "paging:synthetic",
+        "revision": "6710-3bbafc7b-58721025",
+        "start": 686,
+        "end": 2813
+      },
+      "finalSelection": {
+        "start": 431,
+        "end": 3014
+      },
+      "initialBandCharacters": 1008,
+      "initialBandStart": 2342,
+      "initialBandEnd": 3350,
+      "bandStartAtRelease": 333,
+      "bandEndAtRelease": 3350,
+      "windowsAtRelease": [
+        7,
+        8,
+        9,
+        6,
+        5,
+        4,
+        3,
+        2,
+        1
+      ],
+      "fullChapterReads": 0,
+      "selectionAtPointerRelease": {
+        "start": 26,
+        "end": 2609,
+        "sourceStart": 686,
+        "sourceEnd": 2813
+      },
+      "readsAtPointerRelease": 9,
+      "readsAfterWait": 9,
+      "readingSourceAtRelease": 711,
+      "readingSourceAfterWait": 711,
+      "pageAtRelease": 0,
+      "pageAfterReleaseWait": 0,
+      "bandStartAtPointerRelease": 333,
+      "bandStartAfterWait": 333,
+      "oppositeEndpointStayed": true,
+      "retainedSnapshotSamples": [
+        {
+          "ms": 4662,
+          "currentBand": [
+            2342,
+            3350
+          ],
+          "start": 26,
+          "end": 573,
+          "sourceStart": 2362,
+          "sourceEnd": 2813
+        },
+        {
+          "ms": 4688,
+          "currentBand": [
+            2006,
+            3350
+          ],
+          "start": 26,
+          "end": 573,
+          "sourceStart": 2362,
+          "sourceEnd": 2813
+        },
+        {
+          "ms": 5264,
+          "currentBand": [
+            1670,
+            3350
+          ],
+          "start": 26,
+          "end": 981,
+          "sourceStart": 2026,
+          "sourceEnd": 2813
+        },
+        {
+          "ms": 5814,
+          "currentBand": [
+            1670,
+            3350
+          ],
+          "start": 26,
+          "end": 1389,
+          "sourceStart": 1690,
+          "sourceEnd": 2813
+        },
+        {
+          "ms": 5867,
+          "currentBand": [
+            1334,
+            3350
+          ],
+          "start": 26,
+          "end": 1389,
+          "sourceStart": 1690,
+          "sourceEnd": 2813
+        },
+        {
+          "ms": 6437,
+          "currentBand": [
+            1334,
+            3350
+          ],
+          "start": 26,
+          "end": 1797,
+          "sourceStart": 1354,
+          "sourceEnd": 2813
+        },
+        {
+          "ms": 6487,
+          "currentBand": [
+            999,
+            3350
+          ],
+          "start": 26,
+          "end": 1797,
+          "sourceStart": 1354,
+          "sourceEnd": 2813
+        },
+        {
+          "ms": 7092,
+          "currentBand": [
+            666,
+            3350
+          ],
+          "start": 26,
+          "end": 2204,
+          "sourceStart": 1019,
+          "sourceEnd": 2813
+        },
+        {
+          "ms": 7697,
+          "currentBand": [
+            333,
+            3350
+          ],
+          "start": 26,
+          "end": 2609,
+          "sourceStart": 686,
+          "sourceEnd": 2813
+        },
+        {
+          "ms": 7700,
+          "currentBand": [
+            333,
+            3350
+          ],
+          "start": 26,
+          "end": 2609,
+          "sourceStart": 686,
+          "sourceEnd": 2813
+        }
+      ],
+      "pageSamples": [
+        {
+          "ms": 388,
+          "page": 5,
+          "logicalPage": 0,
+          "readingSource": 2678
+        },
+        {
+          "ms": 4699,
+          "page": 3,
+          "logicalPage": 0,
+          "readingSource": 2384
+        },
+        {
+          "ms": 5283,
+          "page": 2,
+          "logicalPage": 0,
+          "readingSource": 2048
+        },
+        {
+          "ms": 6500,
+          "page": 1,
+          "logicalPage": 0,
+          "readingSource": 1376
+        },
+        {
+          "ms": 7724,
+          "page": 0,
+          "logicalPage": 0,
+          "readingSource": 711
+        }
+      ],
+      "selectionSamples": [
+        {
+          "ms": 1665,
+          "start": null,
+          "end": null,
+          "sourceBase": null,
+          "sourceExtent": null,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "ms": 2356,
+          "start": 566,
+          "end": 573,
+          "sourceBase": 2806,
+          "sourceExtent": 2813,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "ms": 3137,
+          "start": 533,
+          "end": 573,
+          "sourceBase": 2781,
+          "sourceExtent": 2813,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "ms": 3189,
+          "start": 482,
+          "end": 573,
+          "sourceBase": 2738,
+          "sourceExtent": 2813,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "ms": 3239,
+          "start": 431,
+          "end": 573,
+          "sourceBase": 2695,
+          "sourceExtent": 2813,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "ms": 3267,
+          "start": 398,
+          "end": 573,
+          "sourceBase": 2669,
+          "sourceExtent": 2813,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "ms": 3337,
+          "start": 346,
+          "end": 573,
+          "sourceBase": 2626,
+          "sourceExtent": 2813,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "ms": 3365,
+          "start": 296,
+          "end": 573,
+          "sourceBase": 2584,
+          "sourceExtent": 2813,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "ms": 3418,
+          "start": 263,
+          "end": 573,
+          "sourceBase": 2558,
+          "sourceExtent": 2813,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "ms": 3439,
+          "start": 211,
+          "end": 573,
+          "sourceBase": 2515,
+          "sourceExtent": 2813,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "ms": 3489,
+          "start": 161,
+          "end": 573,
+          "sourceBase": 2473,
+          "sourceExtent": 2813,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "ms": 3538,
+          "start": 128,
+          "end": 573,
+          "sourceBase": 2447,
+          "sourceExtent": 2813,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "ms": 3589,
+          "start": 75,
+          "end": 573,
+          "sourceBase": 2403,
+          "sourceExtent": 2813,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "ms": 3638,
+          "start": 161,
+          "end": 573,
+          "sourceBase": 2473,
+          "sourceExtent": 2813,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "ms": 4140,
+          "start": 26,
+          "end": 573,
+          "sourceBase": 2362,
+          "sourceExtent": 2813,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "ms": 4720,
+          "start": 26,
+          "end": 981,
+          "sourceBase": 2026,
+          "sourceExtent": 2813,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9,
+            6
+          ]
+        },
+        {
+          "ms": 5291,
+          "start": 26,
+          "end": 1389,
+          "sourceBase": 1690,
+          "sourceExtent": 2813,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9,
+            6,
+            5
+          ]
+        },
+        {
+          "ms": 5893,
+          "start": 26,
+          "end": 1797,
+          "sourceBase": 1354,
+          "sourceExtent": 2813,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9,
+            6,
+            5,
+            4
+          ]
+        },
+        {
+          "ms": 6514,
+          "start": 26,
+          "end": 2204,
+          "sourceBase": 1019,
+          "sourceExtent": 2813,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9,
+            6,
+            5,
+            4,
+            3
+          ]
+        },
+        {
+          "ms": 7114,
+          "start": 26,
+          "end": 2609,
+          "sourceBase": 686,
+          "sourceExtent": 2813,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9,
+            6,
+            5,
+            4,
+            3,
+            2
+          ]
+        },
+        {
+          "ms": 7733,
+          "start": 431,
+          "end": 3014,
+          "sourceBase": 686,
+          "sourceExtent": 2813,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9,
+            6,
+            5,
+            4,
+            3,
+            2,
+            1
+          ]
+        },
+        {
+          "ms": 9238,
+          "start": null,
+          "end": null,
+          "sourceBase": null,
+          "sourceExtent": null,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9,
+            6,
+            5,
+            4,
+            3,
+            2,
+            1
+          ]
+        }
+      ],
+      "quoteSha256": "6f1c66caf470beb5443536c6810e49edf7564d14be75f8311bff46168f949599",
+      "frameworkErrors": [],
+      "passed": true,
+      "report": {
+        "path": "/tmp/fbooks-selection-start-final3-rtl-ios-scroll-20261124/report.json",
+        "bytes": 117544,
+        "sha256": "84f532430dea9e197b497d8b5dbb31163ef2ae2466a0f2f6d22062ad94c14b82"
+      },
+      "driverLog": {
+        "path": "/tmp/fbooks-selection-start-final3-rtl-ios-scroll-20261124.log",
+        "bytes": 93,
+        "sha256": "ca895ad9d3161b5f848a132e5eaecdc8bdfbdb031b3ca4f8add4da52d2e2f809"
+      },
+      "actions": {
+        "path": "/tmp/fbooks-selection-start-final3-rtl-ios-scroll-20261124/actions.json",
+        "bytes": 10940,
+        "sha256": "ca90fb536160a6fcc229f289acb654ff30f99f94b347d8cfab56d86b39e2f1be"
+      },
+      "selectRequest": {
+        "hitTest": [
+          "TextSpan",
+          "RenderParagraph",
+          "RenderMouseRegion",
+          "RenderPadding",
+          "RenderFlex",
+          "RenderConstrainedBox",
+          "RenderPointerListener",
+          "RenderSemanticsGestureHandler",
+          "RenderPointerListener",
+          "RenderPointerListener",
+          "RenderLeaderLayer",
+          "RenderTapRegion",
+          "_RenderPageContentBoundary",
+          "_RenderSizeChangedWithCallback",
+          "_RenderSingleChildViewport",
+          "RenderIgnorePointer",
+          "RenderSemanticsAnnotations",
+          "RenderPointerListener",
+          "RenderSemanticsGestureHandler",
+          "RenderPointerListener",
+          "_RenderScrollSemantics",
+          "RenderClipRect",
+          "RenderPadding",
+          "_RenderColoredBox",
+          "_RenderLayoutBuilder",
+          "RenderFlex",
+          "_RenderLayoutBuilder",
+          "RenderPointerListener",
+          "RenderPadding",
+          "RenderCustomMultiChildLayoutBox",
+          "_RenderInkFeatures",
+          "RenderPhysicalModel",
+          "RenderSemanticsAnnotations",
+          "RenderRepaintBoundary",
+          "RenderIgnorePointer",
+          "RenderStack",
+          "RenderDecoratedBox",
+          "RenderRepaintBoundary",
+          "RenderSemanticsAnnotations",
+          "RenderOffstage",
+          "RenderSemanticsAnnotations",
+          "_RenderTheater",
+          "RenderAbsorbPointer",
+          "RenderPointerListener",
+          "RenderSemanticsAnnotations",
+          "RenderCustomPaint",
+          "RenderSemanticsAnnotations",
+          "RenderSemanticsAnnotations",
+          "RenderSemanticsAnnotations",
+          "RenderTapRegionSurface",
+          "RenderSemanticsAnnotations",
+          "RenderSemanticsAnnotations",
+          "RenderSemanticsAnnotations",
+          "_ReusableRenderView",
+          "WidgetsFlutterBinding"
+        ],
+        "viewport": "Rect.fromLTRB(0.0, 62.0, 402.0, 840.0)",
+        "pid": 65963,
+        "x": 200.08590698242188,
+        "y": 410.5000009536743,
+        "devicePixelRatio": 3.0
+      },
+      "dragRequest": {
+        "mode": "handle",
+        "hitTest": [
+          "RenderCustomPaint#493a1 CustomPaint ← SizedBox ← Transform ← Padding ← Listener ← _GestureSemantics ← RawGestureDetector ← Align ← SizedBox ← FadeTransition ← CompositedTransformFollower ← _SelectionHandleOverlay ← ⋯",
+          "RenderConstrainedBox#1ced8 relayoutBoundary=up5 SizedBox ← Transform ← Padding ← Listener ← _GestureSemantics ← RawGestureDetector ← Align ← SizedBox ← FadeTransition ← CompositedTransformFollower ← _SelectionHandleOverlay ← ExcludeSemantics ← ⋯",
+          "RenderPadding#0a569 relayoutBoundary=up3 Padding ← Listener ← _GestureSemantics ← RawGestureDetector ← Align ← SizedBox ← FadeTransition ← CompositedTransformFollower ← _SelectionHandleOverlay ← ExcludeSemantics ← TextFieldTapRegion ← TapRegion ← ⋯",
+          "RenderPointerListener#7cd82 relayoutBoundary=up2 Listener ← _GestureSemantics ← RawGestureDetector ← Align ← SizedBox ← FadeTransition ← CompositedTransformFollower ← _SelectionHandleOverlay ← ExcludeSemantics ← TextFieldTapRegion ← TapRegion ← DefaultTextStyle ← ⋯",
+          "RenderSemanticsGestureHandler#d3268 relayoutBoundary=up1 _GestureSemantics ← RawGestureDetector ← Align ← SizedBox ← FadeTransition ← CompositedTransformFollower ← _SelectionHandleOverlay ← ExcludeSemantics ← TextFieldTapRegion ← TapRegion ← DefaultTextStyle ← _CaptureAll ← ⋯",
+          "RenderPositionedBox#2557d Align ← SizedBox ← FadeTransition ← CompositedTransformFollower ← _SelectionHandleOverlay ← ExcludeSemantics ← TextFieldTapRegion ← TapRegion ← DefaultTextStyle ← _CaptureAll ← Builder ← _RenderTheaterMarker ← ⋯",
+          "RenderConstrainedBox#cbd85 SizedBox ← FadeTransition ← CompositedTransformFollower ← _SelectionHandleOverlay ← ExcludeSemantics ← TextFieldTapRegion ← TapRegion ← DefaultTextStyle ← _CaptureAll ← Builder ← _RenderTheaterMarker ← _EffectiveTickerMode ← ⋯",
+          "RenderAnimatedOpacity#04503 FadeTransition ← CompositedTransformFollower ← _SelectionHandleOverlay ← ExcludeSemantics ← TextFieldTapRegion ← TapRegion ← DefaultTextStyle ← _CaptureAll ← Builder ← _RenderTheaterMarker ← _EffectiveTickerMode ← TickerMode ← ⋯",
+          "RenderExcludeSemantics#158ac ExcludeSemantics ← TextFieldTapRegion ← TapRegion ← DefaultTextStyle ← _CaptureAll ← Builder ← _RenderTheaterMarker ← _EffectiveTickerMode ← TickerMode ← _OverlayEntryWidget-[LabeledGlobalKey<_OverlayEntryWidgetState>#c8cef] ← _Theater ← Overlay-[LabeledGlobalKey<OverlayState>#bf1e9] ← ⋯",
+          "RenderTapRegion#b9800 TextFieldTapRegion ← TapRegion ← DefaultTextStyle ← _CaptureAll ← Builder ← _RenderTheaterMarker ← _EffectiveTickerMode ← TickerMode ← _OverlayEntryWidget-[LabeledGlobalKey<_OverlayEntryWidgetState>#c8cef] ← _Theater ← Overlay-[LabeledGlobalKey<OverlayState>#bf1e9] ← UnmanagedRestorationScope ← ⋯",
+          "RenderTapRegion#48ac5 TapRegion ← DefaultTextStyle ← _CaptureAll ← Builder ← _RenderTheaterMarker ← _EffectiveTickerMode ← TickerMode ← _OverlayEntryWidget-[LabeledGlobalKey<_OverlayEntryWidgetState>#c8cef] ← _Theater ← Overlay-[LabeledGlobalKey<OverlayState>#bf1e9] ← UnmanagedRestorationScope ← _FocusInheritedScope ← ⋯",
+          "_RenderTheater#62b80 _Theater ← Overlay-[LabeledGlobalKey<OverlayState>#bf1e9] ← UnmanagedRestorationScope ← _FocusInheritedScope ← Focus ← _FocusInheritedScope ← Focus ← FocusTraversalGroup ← AbsorbPointer ← Listener ← NotificationListener<NavigationNotification> ← HeroControllerScope ← ⋯",
+          "RenderAbsorbPointer#109b6 AbsorbPointer ← Listener ← NotificationListener<NavigationNotification> ← HeroControllerScope ← Navigator-[GlobalObjectKey<NavigatorState> _WidgetsAppState#8b9d0] ← _FocusInheritedScope ← Semantics ← FocusScope ← DefaultSelectionStyle ← _ScaffoldMessengerScope ← ScaffoldMessenger ← DefaultSelectionStyle ← ⋯",
+          "RenderPointerListener#7018d Listener ← NotificationListener<NavigationNotification> ← HeroControllerScope ← Navigator-[GlobalObjectKey<NavigatorState> _WidgetsAppState#8b9d0] ← _FocusInheritedScope ← Semantics ← FocusScope ← DefaultSelectionStyle ← _ScaffoldMessengerScope ← ScaffoldMessenger ← DefaultSelectionStyle ← IconTheme ← ⋯",
+          "RenderSemanticsAnnotations#fe98d Semantics ← FocusScope ← DefaultSelectionStyle ← _ScaffoldMessengerScope ← ScaffoldMessenger ← DefaultSelectionStyle ← IconTheme ← IconTheme ← InheritedCupertinoTheme ← CupertinoTheme ← _InheritedTheme ← Theme ← ⋯",
+          "RenderCustomPaint#c6a05 CustomPaint ← Banner ← CheckedModeBanner ← Semantics ← _FocusInheritedScope ← Focus ← Title ← Directionality ← _LocalizationsScope-[GlobalKey#ec548] ← Semantics ← Localizations ← ListenableBuilder ← ⋯",
+          "RenderSemanticsAnnotations#72d6d Semantics ← _FocusInheritedScope ← Focus ← Title ← Directionality ← _LocalizationsScope-[GlobalKey#ec548] ← Semantics ← Localizations ← ListenableBuilder ← Semantics ← _FocusInheritedScope ← Focus ← ⋯",
+          "RenderSemanticsAnnotations#23413 Semantics ← Localizations ← ListenableBuilder ← Semantics ← _FocusInheritedScope ← Focus ← Shortcuts ← _ShortcutRegistrarScope ← ShortcutRegistrar ← TapRegionSurface ← _FocusInheritedScope ← Focus ← ⋯",
+          "RenderSemanticsAnnotations#df8a0 Semantics ← _FocusInheritedScope ← Focus ← Shortcuts ← _ShortcutRegistrarScope ← ShortcutRegistrar ← TapRegionSurface ← _FocusInheritedScope ← Focus ← FocusTraversalGroup ← _ActionsScope ← Actions ← ⋯",
+          "RenderTapRegionSurface#b64ce TapRegionSurface ← _FocusInheritedScope ← Focus ← FocusTraversalGroup ← _ActionsScope ← Actions ← Semantics ← _FocusInheritedScope ← Focus ← Shortcuts ← Semantics ← _FocusInheritedScope ← ⋯",
+          "RenderSemanticsAnnotations#831a4 Semantics ← _FocusInheritedScope ← Focus ← Shortcuts ← Semantics ← _FocusInheritedScope ← Focus ← Shortcuts ← DefaultTextEditingShortcuts ← Semantics ← _FocusInheritedScope ← Focus ← ⋯",
+          "RenderSemanticsAnnotations#c4573 Semantics ← _FocusInheritedScope ← Focus ← Shortcuts ← DefaultTextEditingShortcuts ← Semantics ← _FocusInheritedScope ← Focus ← Shortcuts ← NotificationListener<NavigationNotification> ← _SharedAppModel ← SharedAppData ← ⋯",
+          "RenderSemanticsAnnotations#b8423 Semantics ← _FocusInheritedScope ← Focus ← Shortcuts ← NotificationListener<NavigationNotification> ← _SharedAppModel ← SharedAppData ← UnmanagedRestorationScope ← RestorationScope ← UnmanagedRestorationScope ← RootRestorationScope ← WidgetsApp-[GlobalObjectKey _MaterialAppState#bacf4] ← ⋯",
+          "_ReusableRenderView#a724d _RawViewInternal-[_DeprecatedRawViewKey FlutterView#6870d] ← RawView ← View ← [root]",
+          "<WidgetsFlutterBinding>"
+        ],
+        "handleWidgets": [
+          {
+            "widget": "RawGestureDetector",
+            "render": "RenderSemanticsGestureHandler#d3268 relayoutBoundary=up1",
+            "rect": "Rect.fromLTRB(194.9, 395.3, 242.9, 443.3)"
+          },
+          {
+            "widget": "RawGestureDetector",
+            "render": "RenderSemanticsGestureHandler#664ed relayoutBoundary=up1",
+            "rect": "Rect.fromLTRB(156.0, 384.8, 204.0, 432.8)"
+          }
+        ],
+        "pid": 65963,
+        "handle": {
+          "x": 218.8833770751953,
+          "y": 419.25
+        },
+        "x": 201.0,
+        "y": 67.0,
+        "devicePixelRatio": 3.0
+      }
+    },
+    {
+      "pid": 26168,
+      "platform": "android",
+      "rtl": false,
+      "scroll": false,
+      "startHandle": true,
+      "buildMode": "debug",
+      "canonicalCharacters": 5930,
+      "sourceSha256": "e0cf7cb2479530f5b0d4e35f26ee206a57a1ea921f9a53b1ce33c4e160b5fa3b",
+      "initialSelection": {
+        "start": 637,
+        "end": 644
+      },
+      "initialCanonicalSelection": {
+        "start": 3310,
+        "end": 3317
+      },
+      "canonicalAnnotation": {
+        "key": "paging:synthetic",
+        "revision": "5930-8f090dff-8367d5e5",
+        "start": 392,
+        "end": 3317
+      },
+      "finalSelection": {
+        "start": 456,
+        "end": 3854
+      },
+      "initialBandCharacters": 1188,
+      "initialBandStart": 2762,
+      "initialBandEnd": 3950,
+      "bandStartAtRelease": 0,
+      "bandEndAtRelease": 3950,
+      "windowsAtRelease": [
+        7,
+        8,
+        9,
+        6,
+        5,
+        4,
+        3,
+        2,
+        1,
+        0
+      ],
+      "fullChapterReads": 0,
+      "selectionAtPointerRelease": {
+        "start": 456,
+        "end": 3854,
+        "sourceStart": 392,
+        "sourceEnd": 3317
+      },
+      "readsAtPointerRelease": 10,
+      "readsAfterWait": 10,
+      "readingSourceAtRelease": 784,
+      "readingSourceAfterWait": 784,
+      "pageAtRelease": 0,
+      "pageAfterReleaseWait": 0,
+      "bandStartAtPointerRelease": 0,
+      "bandStartAfterWait": 0,
+      "oppositeEndpointStayed": true,
+      "retainedSnapshotSamples": [
+        {
+          "ms": 4446,
+          "currentBand": [
+            2366,
+            3950
+          ],
+          "start": 545,
+          "end": 644,
+          "sourceStart": 3231,
+          "sourceEnd": 3317
+        },
+        {
+          "ms": 4461,
+          "currentBand": [
+            2366,
+            3950
+          ],
+          "start": 545,
+          "end": 644,
+          "sourceStart": 3231,
+          "sourceEnd": 3317
+        },
+        {
+          "ms": 5015,
+          "currentBand": [
+            1970,
+            3950
+          ],
+          "start": 545,
+          "end": 1104,
+          "sourceStart": 2835,
+          "sourceEnd": 3317
+        },
+        {
+          "ms": 5561,
+          "currentBand": [
+            1970,
+            3950
+          ],
+          "start": 545,
+          "end": 1564,
+          "sourceStart": 2439,
+          "sourceEnd": 3317
+        },
+        {
+          "ms": 5585,
+          "currentBand": [
+            1574,
+            3950
+          ],
+          "start": 545,
+          "end": 1564,
+          "sourceStart": 2439,
+          "sourceEnd": 3317
+        },
+        {
+          "ms": 6151,
+          "currentBand": [
+            1178,
+            3950
+          ],
+          "start": 545,
+          "end": 2024,
+          "sourceStart": 2043,
+          "sourceEnd": 3317
+        },
+        {
+          "ms": 6160,
+          "currentBand": [
+            1178,
+            3950
+          ],
+          "start": 545,
+          "end": 2024,
+          "sourceStart": 2043,
+          "sourceEnd": 3317
+        },
+        {
+          "ms": 6721,
+          "currentBand": [
+            784,
+            3950
+          ],
+          "start": 545,
+          "end": 2484,
+          "sourceStart": 1647,
+          "sourceEnd": 3317
+        },
+        {
+          "ms": 7261,
+          "currentBand": [
+            784,
+            3950
+          ],
+          "start": 543,
+          "end": 2942,
+          "sourceStart": 1251,
+          "sourceEnd": 3317
+        },
+        {
+          "ms": 7290,
+          "currentBand": [
+            392,
+            3950
+          ],
+          "start": 543,
+          "end": 2942,
+          "sourceStart": 1251,
+          "sourceEnd": 3317
+        },
+        {
+          "ms": 7851,
+          "currentBand": [
+            0,
+            3950
+          ],
+          "start": 540,
+          "end": 3398,
+          "sourceStart": 856,
+          "sourceEnd": 3317
+        },
+        {
+          "ms": 7860,
+          "currentBand": [
+            0,
+            3950
+          ],
+          "start": 540,
+          "end": 3398,
+          "sourceStart": 856,
+          "sourceEnd": 3317
+        }
+      ],
+      "pageSamples": [
+        {
+          "ms": 587,
+          "page": 5,
+          "logicalPage": 0,
+          "readingSource": 3158
+        },
+        {
+          "ms": 4465,
+          "page": 3,
+          "logicalPage": 0,
+          "readingSource": 3158
+        },
+        {
+          "ms": 5049,
+          "page": 2,
+          "logicalPage": 0,
+          "readingSource": 1970
+        },
+        {
+          "ms": 6165,
+          "page": 1,
+          "logicalPage": 0,
+          "readingSource": 1970
+        },
+        {
+          "ms": 6732,
+          "page": 2,
+          "logicalPage": 1,
+          "readingSource": 1970
+        },
+        {
+          "ms": 6749,
+          "page": 1,
+          "logicalPage": 0,
+          "readingSource": 784
+        },
+        {
+          "ms": 7300,
+          "page": 0,
+          "logicalPage": 0,
+          "readingSource": 784
+        }
+      ],
+      "selectionSamples": [
+        {
+          "ms": 2016,
+          "start": null,
+          "end": null,
+          "sourceBase": null,
+          "sourceExtent": null,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "ms": 2619,
+          "start": 637,
+          "end": 644,
+          "sourceBase": 3310,
+          "sourceExtent": 3317,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "ms": 3160,
+          "start": 634,
+          "end": 644,
+          "sourceBase": 3308,
+          "sourceExtent": 3317,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "ms": 3260,
+          "start": 633,
+          "end": 644,
+          "sourceBase": 3307,
+          "sourceExtent": 3317,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "ms": 3336,
+          "start": 587,
+          "end": 644,
+          "sourceBase": 3267,
+          "sourceExtent": 3317,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "ms": 3438,
+          "start": 585,
+          "end": 644,
+          "sourceBase": 3265,
+          "sourceExtent": 3317,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "ms": 3537,
+          "start": 584,
+          "end": 644,
+          "sourceBase": 3264,
+          "sourceExtent": 3317,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "ms": 3636,
+          "start": 581,
+          "end": 644,
+          "sourceBase": 3262,
+          "sourceExtent": 3317,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "ms": 3736,
+          "start": 580,
+          "end": 644,
+          "sourceBase": 3261,
+          "sourceExtent": 3317,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "ms": 3812,
+          "start": 548,
+          "end": 644,
+          "sourceBase": 3234,
+          "sourceExtent": 3317,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "ms": 3918,
+          "start": 546,
+          "end": 644,
+          "sourceBase": 3232,
+          "sourceExtent": 3317,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "ms": 4060,
+          "start": 545,
+          "end": 644,
+          "sourceBase": 3231,
+          "sourceExtent": 3317,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "ms": 4495,
+          "start": 545,
+          "end": 1104,
+          "sourceBase": 2835,
+          "sourceExtent": 3317,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9,
+            6
+          ]
+        },
+        {
+          "ms": 5015,
+          "start": 545,
+          "end": 1104,
+          "sourceBase": 2835,
+          "sourceExtent": 3317,
+          "page": 1,
+          "windows": [
+            7,
+            8,
+            9,
+            6,
+            5
+          ]
+        },
+        {
+          "ms": 5038,
+          "start": 545,
+          "end": 1564,
+          "sourceBase": 2439,
+          "sourceExtent": 3317,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9,
+            6,
+            5
+          ]
+        },
+        {
+          "ms": 5610,
+          "start": 545,
+          "end": 2024,
+          "sourceBase": 2043,
+          "sourceExtent": 3317,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9,
+            6,
+            5,
+            4
+          ]
+        },
+        {
+          "ms": 6188,
+          "start": 545,
+          "end": 2484,
+          "sourceBase": 1647,
+          "sourceExtent": 3317,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9,
+            6,
+            5,
+            4,
+            3
+          ]
+        },
+        {
+          "ms": 6721,
+          "start": 545,
+          "end": 2484,
+          "sourceBase": 1647,
+          "sourceExtent": 3317,
+          "page": 1,
+          "windows": [
+            7,
+            8,
+            9,
+            6,
+            5,
+            4,
+            3,
+            2
+          ]
+        },
+        {
+          "ms": 6738,
+          "start": 543,
+          "end": 2942,
+          "sourceBase": 1251,
+          "sourceExtent": 3317,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9,
+            6,
+            5,
+            4,
+            3,
+            2
+          ]
+        },
+        {
+          "ms": 7311,
+          "start": 540,
+          "end": 3398,
+          "sourceBase": 856,
+          "sourceExtent": 3317,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9,
+            6,
+            5,
+            4,
+            3,
+            2,
+            1
+          ]
+        },
+        {
+          "ms": 7888,
+          "start": 456,
+          "end": 3854,
+          "sourceBase": 392,
+          "sourceExtent": 3317,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9,
+            6,
+            5,
+            4,
+            3,
+            2,
+            1,
+            0
+          ]
+        }
+      ],
+      "quoteSha256": "9d4d705d8281e35f00404326643ed9e15ba9085dfc4919698485037b58098697",
+      "frameworkErrors": [],
+      "passed": true,
+      "report": {
+        "path": "/tmp/fbooks-selection-start-final3-ltr-android-paged-20261124/report.json",
+        "bytes": 37759,
+        "sha256": "57b37ad424259c07b7c58dd38ecd82f5024c06b37ea918417b6494b65ea70271"
+      },
+      "driverLog": {
+        "path": "/tmp/fbooks-selection-start-final3-ltr-android-paged-20261124.log",
+        "bytes": 97,
+        "sha256": "354da1fe8b3101be933f2d709e2209a0a0d77d0e1ccd8960073ccee23bfc42fb"
+      },
+      "actions": {
+        "path": "/tmp/fbooks-selection-start-final3-ltr-android-paged-20261124/actions.json",
+        "bytes": 12334,
+        "sha256": "6ed8682b3ca3700bea6c3234917f0e65ab11d257b94ec8871b930cef84091fe7"
+      },
+      "selectRequest": {
+        "hitTest": [
+          "TextSpan",
+          "RenderParagraph",
+          "RenderMouseRegion",
+          "RenderPadding",
+          "RenderFlex",
+          "RenderConstrainedBox",
+          "RenderPointerListener",
+          "RenderSemanticsGestureHandler",
+          "RenderPointerListener",
+          "RenderPointerListener",
+          "RenderLeaderLayer",
+          "RenderTapRegion",
+          "_RenderPageContentBoundary",
+          "_RenderSizeChangedWithCallback",
+          "RenderConstrainedOverflowBox",
+          "RenderClipRect",
+          "RenderPadding",
+          "_RenderColoredBox",
+          "RenderStack",
+          "RenderStack",
+          "RenderPointerListener",
+          "RenderSemanticsGestureHandler",
+          "RenderPointerListener",
+          "_RenderLayoutBuilder",
+          "RenderSemanticsAnnotations",
+          "RenderSemanticsAnnotations",
+          "_RenderLayoutBuilder",
+          "RenderFlex",
+          "_RenderLayoutBuilder",
+          "RenderPointerListener",
+          "RenderPadding",
+          "RenderCustomMultiChildLayoutBox",
+          "_RenderInkFeatures",
+          "RenderPhysicalModel",
+          "RenderSemanticsAnnotations",
+          "RenderRepaintBoundary",
+          "RenderIgnorePointer",
+          "RenderAnimatedOpacity",
+          "RenderAnimatedOpacity",
+          "_RenderColoredBox",
+          "RenderAnimatedOpacity",
+          "RenderIgnorePointer",
+          "RenderAnimatedOpacity",
+          "RenderRepaintBoundary",
+          "RenderSemanticsAnnotations",
+          "RenderOffstage",
+          "RenderSemanticsAnnotations",
+          "_RenderTheater",
+          "RenderAbsorbPointer",
+          "RenderPointerListener",
+          "RenderSemanticsAnnotations",
+          "RenderCustomPaint",
+          "RenderSemanticsAnnotations",
+          "RenderSemanticsAnnotations",
+          "RenderSemanticsAnnotations",
+          "RenderTapRegionSurface",
+          "RenderSemanticsAnnotations",
+          "RenderSemanticsAnnotations",
+          "_ReusableRenderView",
+          "WidgetsFlutterBinding"
+        ],
+        "viewport": "Rect.fromLTRB(0.0, 24.0, 411.4, 890.3)",
+        "pid": 26168,
+        "x": 201.35888671875,
+        "y": 493.5,
+        "devicePixelRatio": 2.625
+      },
+      "dragRequest": {
+        "mode": "handle",
+        "hitTest": [
+          "RenderPointerListener#f1d12 Listener ← _GestureSemantics ← RawGestureDetector ← GestureDetector ← CustomPaint ← SizedBox ← Transform ← Padding ← Listener ← Padding ← Listener ← _GestureSemantics ← ⋯",
+          "RenderSemanticsGestureHandler#4e1b4 _GestureSemantics ← RawGestureDetector ← GestureDetector ← CustomPaint ← SizedBox ← Transform ← Padding ← Listener ← Padding ← Listener ← _GestureSemantics ← RawGestureDetector ← ⋯",
+          "RenderCustomPaint#bc18d CustomPaint ← SizedBox ← Transform ← Padding ← Listener ← Padding ← Listener ← _GestureSemantics ← RawGestureDetector ← Align ← SizedBox ← FadeTransition ← ⋯",
+          "RenderConstrainedBox#87893 relayoutBoundary=up7 SizedBox ← Transform ← Padding ← Listener ← Padding ← Listener ← _GestureSemantics ← RawGestureDetector ← Align ← SizedBox ← FadeTransition ← CompositedTransformFollower ← ⋯",
+          "RenderPadding#b85d4 relayoutBoundary=up5 Padding ← Listener ← Padding ← Listener ← _GestureSemantics ← RawGestureDetector ← Align ← SizedBox ← FadeTransition ← CompositedTransformFollower ← _SelectionHandleOverlay ← ExcludeSemantics ← ⋯",
+          "RenderPointerListener#8a26b relayoutBoundary=up4 Listener ← Padding ← Listener ← _GestureSemantics ← RawGestureDetector ← Align ← SizedBox ← FadeTransition ← CompositedTransformFollower ← _SelectionHandleOverlay ← ExcludeSemantics ← TextFieldTapRegion ← ⋯",
+          "RenderPadding#523aa relayoutBoundary=up3 Padding ← Listener ← _GestureSemantics ← RawGestureDetector ← Align ← SizedBox ← FadeTransition ← CompositedTransformFollower ← _SelectionHandleOverlay ← ExcludeSemantics ← TextFieldTapRegion ← TapRegion ← ⋯",
+          "RenderPointerListener#fd591 relayoutBoundary=up2 Listener ← _GestureSemantics ← RawGestureDetector ← Align ← SizedBox ← FadeTransition ← CompositedTransformFollower ← _SelectionHandleOverlay ← ExcludeSemantics ← TextFieldTapRegion ← TapRegion ← DefaultTextStyle ← ⋯",
+          "RenderSemanticsGestureHandler#1bfa9 relayoutBoundary=up1 _GestureSemantics ← RawGestureDetector ← Align ← SizedBox ← FadeTransition ← CompositedTransformFollower ← _SelectionHandleOverlay ← ExcludeSemantics ← TextFieldTapRegion ← TapRegion ← DefaultTextStyle ← _CaptureAll ← ⋯",
+          "RenderPositionedBox#18954 Align ← SizedBox ← FadeTransition ← CompositedTransformFollower ← _SelectionHandleOverlay ← ExcludeSemantics ← TextFieldTapRegion ← TapRegion ← DefaultTextStyle ← _CaptureAll ← Builder ← _RenderTheaterMarker ← ⋯",
+          "RenderConstrainedBox#25d38 SizedBox ← FadeTransition ← CompositedTransformFollower ← _SelectionHandleOverlay ← ExcludeSemantics ← TextFieldTapRegion ← TapRegion ← DefaultTextStyle ← _CaptureAll ← Builder ← _RenderTheaterMarker ← _EffectiveTickerMode ← ⋯",
+          "RenderAnimatedOpacity#26b2c FadeTransition ← CompositedTransformFollower ← _SelectionHandleOverlay ← ExcludeSemantics ← TextFieldTapRegion ← TapRegion ← DefaultTextStyle ← _CaptureAll ← Builder ← _RenderTheaterMarker ← _EffectiveTickerMode ← TickerMode ← ⋯",
+          "RenderExcludeSemantics#0891c ExcludeSemantics ← TextFieldTapRegion ← TapRegion ← DefaultTextStyle ← _CaptureAll ← Builder ← _RenderTheaterMarker ← _EffectiveTickerMode ← TickerMode ← _OverlayEntryWidget-[LabeledGlobalKey<_OverlayEntryWidgetState>#f9ef1] ← _Theater ← Overlay-[LabeledGlobalKey<OverlayState>#7800b] ← ⋯",
+          "RenderTapRegion#de2e4 TextFieldTapRegion ← TapRegion ← DefaultTextStyle ← _CaptureAll ← Builder ← _RenderTheaterMarker ← _EffectiveTickerMode ← TickerMode ← _OverlayEntryWidget-[LabeledGlobalKey<_OverlayEntryWidgetState>#f9ef1] ← _Theater ← Overlay-[LabeledGlobalKey<OverlayState>#7800b] ← UnmanagedRestorationScope ← ⋯",
+          "RenderTapRegion#a20c4 TapRegion ← DefaultTextStyle ← _CaptureAll ← Builder ← _RenderTheaterMarker ← _EffectiveTickerMode ← TickerMode ← _OverlayEntryWidget-[LabeledGlobalKey<_OverlayEntryWidgetState>#f9ef1] ← _Theater ← Overlay-[LabeledGlobalKey<OverlayState>#7800b] ← UnmanagedRestorationScope ← _FocusInheritedScope ← ⋯",
+          "_RenderTheater#7a636 _Theater ← Overlay-[LabeledGlobalKey<OverlayState>#7800b] ← UnmanagedRestorationScope ← _FocusInheritedScope ← Focus ← _FocusInheritedScope ← Focus ← FocusTraversalGroup ← AbsorbPointer ← Listener ← NotificationListener<NavigationNotification> ← HeroControllerScope ← ⋯",
+          "RenderAbsorbPointer#7c24a AbsorbPointer ← Listener ← NotificationListener<NavigationNotification> ← HeroControllerScope ← Navigator-[GlobalObjectKey<NavigatorState> _WidgetsAppState#5409a] ← _FocusInheritedScope ← Semantics ← FocusScope ← DefaultSelectionStyle ← _ScaffoldMessengerScope ← ScaffoldMessenger ← DefaultSelectionStyle ← ⋯",
+          "RenderPointerListener#131ab Listener ← NotificationListener<NavigationNotification> ← HeroControllerScope ← Navigator-[GlobalObjectKey<NavigatorState> _WidgetsAppState#5409a] ← _FocusInheritedScope ← Semantics ← FocusScope ← DefaultSelectionStyle ← _ScaffoldMessengerScope ← ScaffoldMessenger ← DefaultSelectionStyle ← IconTheme ← ⋯",
+          "RenderSemanticsAnnotations#c1605 Semantics ← FocusScope ← DefaultSelectionStyle ← _ScaffoldMessengerScope ← ScaffoldMessenger ← DefaultSelectionStyle ← IconTheme ← IconTheme ← InheritedCupertinoTheme ← CupertinoTheme ← _InheritedTheme ← Theme ← ⋯",
+          "RenderCustomPaint#3ec73 CustomPaint ← Banner ← CheckedModeBanner ← Semantics ← _FocusInheritedScope ← Focus ← Title ← Directionality ← _LocalizationsScope-[GlobalKey#e9625] ← Semantics ← Localizations ← ListenableBuilder ← ⋯",
+          "RenderSemanticsAnnotations#0c4b4 Semantics ← _FocusInheritedScope ← Focus ← Title ← Directionality ← _LocalizationsScope-[GlobalKey#e9625] ← Semantics ← Localizations ← ListenableBuilder ← Semantics ← _FocusInheritedScope ← Focus ← ⋯",
+          "RenderSemanticsAnnotations#3e11e Semantics ← Localizations ← ListenableBuilder ← Semantics ← _FocusInheritedScope ← Focus ← Shortcuts ← _ShortcutRegistrarScope ← ShortcutRegistrar ← TapRegionSurface ← _FocusInheritedScope ← Focus ← ⋯",
+          "RenderSemanticsAnnotations#e8d19 Semantics ← _FocusInheritedScope ← Focus ← Shortcuts ← _ShortcutRegistrarScope ← ShortcutRegistrar ← TapRegionSurface ← _FocusInheritedScope ← Focus ← FocusTraversalGroup ← _ActionsScope ← Actions ← ⋯",
+          "RenderTapRegionSurface#59e93 TapRegionSurface ← _FocusInheritedScope ← Focus ← FocusTraversalGroup ← _ActionsScope ← Actions ← Semantics ← _FocusInheritedScope ← Focus ← Shortcuts ← DefaultTextEditingShortcuts ← Semantics ← ⋯",
+          "RenderSemanticsAnnotations#5b965 Semantics ← _FocusInheritedScope ← Focus ← Shortcuts ← DefaultTextEditingShortcuts ← Semantics ← _FocusInheritedScope ← Focus ← Shortcuts ← NotificationListener<NavigationNotification> ← _SharedAppModel ← SharedAppData ← ⋯",
+          "RenderSemanticsAnnotations#bdacf Semantics ← _FocusInheritedScope ← Focus ← Shortcuts ← NotificationListener<NavigationNotification> ← _SharedAppModel ← SharedAppData ← UnmanagedRestorationScope ← RestorationScope ← UnmanagedRestorationScope ← RootRestorationScope ← WidgetsApp-[GlobalObjectKey _MaterialAppState#beba4] ← ⋯",
+          "_ReusableRenderView#f7442 _RawViewInternal-[_DeprecatedRawViewKey FlutterView#701e0] ← RawView ← View ← [root]",
+          "<WidgetsFlutterBinding>"
+        ],
+        "handleWidgets": [
+          {
+            "widget": "RawGestureDetector",
+            "render": "RenderSemanticsGestureHandler#1bfa9 relayoutBoundary=up1",
+            "rect": "Rect.fromLTRB(130.9, 494.0, 178.9, 542.0)"
+          },
+          {
+            "widget": "RawGestureDetector",
+            "render": "RenderSemanticsGestureHandler#4e1b4",
+            "rect": "Rect.fromLTRB(165.9, 507.0, 187.9, 529.0)"
+          },
+          {
+            "widget": "RawGestureDetector",
+            "render": "RenderSemanticsGestureHandler#a7174 relayoutBoundary=up1",
+            "rect": "Rect.fromLTRB(217.9, 494.0, 265.9, 542.0)"
+          },
+          {
+            "widget": "RawGestureDetector",
+            "render": "RenderSemanticsGestureHandler#289b9",
+            "rect": "Rect.fromLTRB(230.9, 507.0, 252.9, 529.0)"
+          }
+        ],
+        "pid": 26168,
+        "handle": {
+          "x": 154.85546875,
+          "y": 518.0
+        },
+        "x": 5.0,
+        "y": 457.14285714285717,
+        "devicePixelRatio": 2.625
+      }
+    },
+    {
+      "pid": 66541,
+      "platform": "ios",
+      "rtl": false,
+      "scroll": false,
+      "startHandle": true,
+      "buildMode": "debug",
+      "canonicalCharacters": 5930,
+      "sourceSha256": "e0cf7cb2479530f5b0d4e35f26ee206a57a1ea921f9a53b1ce33c4e160b5fa3b",
+      "initialSelection": {
+        "start": 522,
+        "end": 529
+      },
+      "initialCanonicalSelection": {
+        "start": 3211,
+        "end": 3218
+      },
+      "canonicalAnnotation": {
+        "key": "paging:synthetic",
+        "revision": "5930-8f090dff-8367d5e5",
+        "start": 358,
+        "end": 3218
+      },
+      "finalSelection": {
+        "start": 417,
+        "end": 3739
+      },
+      "initialBandCharacters": 1188,
+      "initialBandStart": 2762,
+      "initialBandEnd": 3950,
+      "bandStartAtRelease": 0,
+      "bandEndAtRelease": 3950,
+      "windowsAtRelease": [
+        7,
+        8,
+        9,
+        6,
+        5,
+        4,
+        3,
+        2,
+        1,
+        0
+      ],
+      "fullChapterReads": 0,
+      "selectionAtPointerRelease": {
+        "start": 417,
+        "end": 3739,
+        "sourceStart": 358,
+        "sourceEnd": 3218
+      },
+      "readsAtPointerRelease": 10,
+      "readsAfterWait": 10,
+      "readingSourceAtRelease": 0,
+      "readingSourceAfterWait": 0,
+      "pageAtRelease": 0,
+      "pageAfterReleaseWait": 0,
+      "bandStartAtPointerRelease": 0,
+      "bandStartAfterWait": 0,
+      "oppositeEndpointStayed": true,
+      "retainedSnapshotSamples": [
+        {
+          "ms": 4053,
+          "currentBand": [
+            2366,
+            3950
+          ],
+          "start": 498,
+          "end": 529,
+          "sourceStart": 3190,
+          "sourceEnd": 3218
+        },
+        {
+          "ms": 4063,
+          "currentBand": [
+            2366,
+            3950
+          ],
+          "start": 498,
+          "end": 529,
+          "sourceStart": 3190,
+          "sourceEnd": 3218
+        },
+        {
+          "ms": 4618,
+          "currentBand": [
+            1970,
+            3950
+          ],
+          "start": 498,
+          "end": 989,
+          "sourceStart": 2794,
+          "sourceEnd": 3218
+        },
+        {
+          "ms": 5163,
+          "currentBand": [
+            1970,
+            3950
+          ],
+          "start": 498,
+          "end": 1449,
+          "sourceStart": 2398,
+          "sourceEnd": 3218
+        },
+        {
+          "ms": 5189,
+          "currentBand": [
+            1574,
+            3950
+          ],
+          "start": 498,
+          "end": 1449,
+          "sourceStart": 2398,
+          "sourceEnd": 3218
+        },
+        {
+          "ms": 5757,
+          "currentBand": [
+            1178,
+            3950
+          ],
+          "start": 498,
+          "end": 1909,
+          "sourceStart": 2002,
+          "sourceEnd": 3218
+        },
+        {
+          "ms": 5763,
+          "currentBand": [
+            1178,
+            3950
+          ],
+          "start": 498,
+          "end": 1909,
+          "sourceStart": 2002,
+          "sourceEnd": 3218
+        },
+        {
+          "ms": 6325,
+          "currentBand": [
+            784,
+            3950
+          ],
+          "start": 498,
+          "end": 2369,
+          "sourceStart": 1606,
+          "sourceEnd": 3218
+        },
+        {
+          "ms": 6863,
+          "currentBand": [
+            784,
+            3950
+          ],
+          "start": 496,
+          "end": 2827,
+          "sourceStart": 1210,
+          "sourceEnd": 3218
+        },
+        {
+          "ms": 6888,
+          "currentBand": [
+            392,
+            3950
+          ],
+          "start": 496,
+          "end": 2827,
+          "sourceStart": 1210,
+          "sourceEnd": 3218
+        },
+        {
+          "ms": 7452,
+          "currentBand": [
+            0,
+            3950
+          ],
+          "start": 493,
+          "end": 3283,
+          "sourceStart": 815,
+          "sourceEnd": 3218
+        },
+        {
+          "ms": 7464,
+          "currentBand": [
+            0,
+            3950
+          ],
+          "start": 493,
+          "end": 3283,
+          "sourceStart": 815,
+          "sourceEnd": 3218
+        }
+      ],
+      "pageSamples": [
+        {
+          "ms": 397,
+          "page": 5,
+          "logicalPage": 0,
+          "readingSource": 3158
+        },
+        {
+          "ms": 4069,
+          "page": 3,
+          "logicalPage": 0,
+          "readingSource": 3158
+        },
+        {
+          "ms": 4636,
+          "page": 4,
+          "logicalPage": 1,
+          "readingSource": 3158
+        },
+        {
+          "ms": 4653,
+          "page": 3,
+          "logicalPage": 0,
+          "readingSource": 1970
+        },
+        {
+          "ms": 5203,
+          "page": 2,
+          "logicalPage": 0,
+          "readingSource": 1970
+        },
+        {
+          "ms": 6352,
+          "page": 1,
+          "logicalPage": 0,
+          "readingSource": 784
+        },
+        {
+          "ms": 6901,
+          "page": 0,
+          "logicalPage": 0,
+          "readingSource": 784
+        },
+        {
+          "ms": 7470,
+          "page": 1,
+          "logicalPage": 1,
+          "readingSource": 784
+        },
+        {
+          "ms": 7486,
+          "page": 0,
+          "logicalPage": 0,
+          "readingSource": 0
+        }
+      ],
+      "selectionSamples": [
+        {
+          "ms": 1667,
+          "start": null,
+          "end": null,
+          "sourceBase": null,
+          "sourceExtent": null,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "ms": 2288,
+          "start": 522,
+          "end": 529,
+          "sourceBase": 3211,
+          "sourceExtent": 3218,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "ms": 3014,
+          "start": 521,
+          "end": 529,
+          "sourceBase": 3211,
+          "sourceExtent": 3218,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "ms": 3038,
+          "start": 520,
+          "end": 529,
+          "sourceBase": 3210,
+          "sourceExtent": 3218,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "ms": 3064,
+          "start": 519,
+          "end": 529,
+          "sourceBase": 3209,
+          "sourceExtent": 3218,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "ms": 3090,
+          "start": 518,
+          "end": 529,
+          "sourceBase": 3208,
+          "sourceExtent": 3218,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "ms": 3115,
+          "start": 517,
+          "end": 529,
+          "sourceBase": 3207,
+          "sourceExtent": 3218,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "ms": 3140,
+          "start": 515,
+          "end": 529,
+          "sourceBase": 3205,
+          "sourceExtent": 3218,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "ms": 3163,
+          "start": 514,
+          "end": 529,
+          "sourceBase": 3204,
+          "sourceExtent": 3218,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "ms": 3189,
+          "start": 512,
+          "end": 529,
+          "sourceBase": 3202,
+          "sourceExtent": 3218,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "ms": 3239,
+          "start": 510,
+          "end": 529,
+          "sourceBase": 3201,
+          "sourceExtent": 3218,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "ms": 3264,
+          "start": 509,
+          "end": 529,
+          "sourceBase": 3200,
+          "sourceExtent": 3218,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "ms": 3289,
+          "start": 508,
+          "end": 529,
+          "sourceBase": 3199,
+          "sourceExtent": 3218,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "ms": 3314,
+          "start": 507,
+          "end": 529,
+          "sourceBase": 3198,
+          "sourceExtent": 3218,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "ms": 3340,
+          "start": 506,
+          "end": 529,
+          "sourceBase": 3197,
+          "sourceExtent": 3218,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "ms": 3365,
+          "start": 505,
+          "end": 529,
+          "sourceBase": 3196,
+          "sourceExtent": 3218,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "ms": 3389,
+          "start": 503,
+          "end": 529,
+          "sourceBase": 3195,
+          "sourceExtent": 3218,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "ms": 3415,
+          "start": 502,
+          "end": 529,
+          "sourceBase": 3194,
+          "sourceExtent": 3218,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "ms": 3440,
+          "start": 501,
+          "end": 529,
+          "sourceBase": 3193,
+          "sourceExtent": 3218,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "ms": 3464,
+          "start": 500,
+          "end": 529,
+          "sourceBase": 3192,
+          "sourceExtent": 3218,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "ms": 3488,
+          "start": 499,
+          "end": 529,
+          "sourceBase": 3191,
+          "sourceExtent": 3218,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "ms": 3515,
+          "start": 498,
+          "end": 529,
+          "sourceBase": 3190,
+          "sourceExtent": 3218,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "ms": 4087,
+          "start": 498,
+          "end": 989,
+          "sourceBase": 2794,
+          "sourceExtent": 3218,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9,
+            6
+          ]
+        },
+        {
+          "ms": 4618,
+          "start": 498,
+          "end": 989,
+          "sourceBase": 2794,
+          "sourceExtent": 3218,
+          "page": 1,
+          "windows": [
+            7,
+            8,
+            9,
+            6,
+            5
+          ]
+        },
+        {
+          "ms": 4640,
+          "start": 498,
+          "end": 1449,
+          "sourceBase": 2398,
+          "sourceExtent": 3218,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9,
+            6,
+            5
+          ]
+        },
+        {
+          "ms": 5215,
+          "start": 498,
+          "end": 1909,
+          "sourceBase": 2002,
+          "sourceExtent": 3218,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9,
+            6,
+            5,
+            4
+          ]
+        },
+        {
+          "ms": 5788,
+          "start": 498,
+          "end": 2369,
+          "sourceBase": 1606,
+          "sourceExtent": 3218,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9,
+            6,
+            5,
+            4,
+            3
+          ]
+        },
+        {
+          "ms": 6325,
+          "start": 498,
+          "end": 2369,
+          "sourceBase": 1606,
+          "sourceExtent": 3218,
+          "page": 1,
+          "windows": [
+            7,
+            8,
+            9,
+            6,
+            5,
+            4,
+            3,
+            2
+          ]
+        },
+        {
+          "ms": 6340,
+          "start": 496,
+          "end": 2827,
+          "sourceBase": 1210,
+          "sourceExtent": 3218,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9,
+            6,
+            5,
+            4,
+            3,
+            2
+          ]
+        },
+        {
+          "ms": 6914,
+          "start": 493,
+          "end": 3283,
+          "sourceBase": 815,
+          "sourceExtent": 3218,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9,
+            6,
+            5,
+            4,
+            3,
+            2,
+            1
+          ]
+        },
+        {
+          "ms": 7452,
+          "start": 493,
+          "end": 3283,
+          "sourceBase": 815,
+          "sourceExtent": 3218,
+          "page": 1,
+          "windows": [
+            7,
+            8,
+            9,
+            6,
+            5,
+            4,
+            3,
+            2,
+            1,
+            0
+          ]
+        },
+        {
+          "ms": 7492,
+          "start": 417,
+          "end": 3739,
+          "sourceBase": 358,
+          "sourceExtent": 3218,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9,
+            6,
+            5,
+            4,
+            3,
+            2,
+            1,
+            0
+          ]
+        },
+        {
+          "ms": 8939,
+          "start": null,
+          "end": null,
+          "sourceBase": null,
+          "sourceExtent": null,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9,
+            6,
+            5,
+            4,
+            3,
+            2,
+            1,
+            0
+          ]
+        }
+      ],
+      "quoteSha256": "8eed553117c9af6b758a6be7ff387c5c57926816057240736a8ec7abe333d1a4",
+      "frameworkErrors": [],
+      "passed": true,
+      "report": {
+        "path": "/tmp/fbooks-selection-start-final3-ltr-ios-paged-20261124/report.json",
+        "bytes": 48463,
+        "sha256": "c319ae9a037ca91fea2bb07f9493091b2828b1d2929d146bcb19242268c05b1a"
+      },
+      "driverLog": {
+        "path": "/tmp/fbooks-selection-start-final3-ltr-ios-paged-20261124.log",
+        "bytes": 93,
+        "sha256": "02b5468b49cecaad24a6ea2b51310cf4ec92ff46bfb177aa85d280169f5a1dcc"
+      },
+      "actions": {
+        "path": "/tmp/fbooks-selection-start-final3-ltr-ios-paged-20261124/actions.json",
+        "bytes": 10980,
+        "sha256": "1cb7ae6ce4e0713d0375bd2d296b0c13d6a4e2c0b8c9d5ac6db8fd7d76e11345"
+      },
+      "selectRequest": {
+        "hitTest": [
+          "TextSpan",
+          "RenderParagraph",
+          "RenderMouseRegion",
+          "RenderPadding",
+          "RenderFlex",
+          "RenderConstrainedBox",
+          "RenderPointerListener",
+          "RenderSemanticsGestureHandler",
+          "RenderPointerListener",
+          "RenderPointerListener",
+          "RenderLeaderLayer",
+          "RenderTapRegion",
+          "_RenderPageContentBoundary",
+          "_RenderSizeChangedWithCallback",
+          "RenderConstrainedOverflowBox",
+          "RenderClipRect",
+          "RenderPadding",
+          "_RenderColoredBox",
+          "RenderStack",
+          "RenderStack",
+          "RenderPointerListener",
+          "RenderSemanticsGestureHandler",
+          "RenderPointerListener",
+          "_RenderLayoutBuilder",
+          "RenderSemanticsAnnotations",
+          "RenderSemanticsAnnotations",
+          "_RenderLayoutBuilder",
+          "RenderFlex",
+          "_RenderLayoutBuilder",
+          "RenderPointerListener",
+          "RenderPadding",
+          "RenderCustomMultiChildLayoutBox",
+          "_RenderInkFeatures",
+          "RenderPhysicalModel",
+          "RenderSemanticsAnnotations",
+          "RenderRepaintBoundary",
+          "RenderIgnorePointer",
+          "RenderStack",
+          "RenderDecoratedBox",
+          "RenderRepaintBoundary",
+          "RenderSemanticsAnnotations",
+          "RenderOffstage",
+          "RenderSemanticsAnnotations",
+          "_RenderTheater",
+          "RenderAbsorbPointer",
+          "RenderPointerListener",
+          "RenderSemanticsAnnotations",
+          "RenderCustomPaint",
+          "RenderSemanticsAnnotations",
+          "RenderSemanticsAnnotations",
+          "RenderSemanticsAnnotations",
+          "RenderTapRegionSurface",
+          "RenderSemanticsAnnotations",
+          "RenderSemanticsAnnotations",
+          "RenderSemanticsAnnotations",
+          "_ReusableRenderView",
+          "WidgetsFlutterBinding"
+        ],
+        "viewport": "Rect.fromLTRB(0.0, 62.0, 402.0, 840.0)",
+        "pid": 66541,
+        "x": 262.4033203125,
+        "y": 450.5,
+        "devicePixelRatio": 3.0
+      },
+      "dragRequest": {
+        "mode": "handle",
+        "hitTest": [
+          "RenderCustomPaint#cfc8c CustomPaint ← SizedBox ← Padding ← Listener ← _GestureSemantics ← RawGestureDetector ← Align ← SizedBox ← FadeTransition ← CompositedTransformFollower ← _SelectionHandleOverlay ← ExcludeSemantics ← ⋯",
+          "RenderConstrainedBox#d0277 relayoutBoundary=up4 SizedBox ← Padding ← Listener ← _GestureSemantics ← RawGestureDetector ← Align ← SizedBox ← FadeTransition ← CompositedTransformFollower ← _SelectionHandleOverlay ← ExcludeSemantics ← TextFieldTapRegion ← ⋯",
+          "RenderPadding#08740 relayoutBoundary=up3 Padding ← Listener ← _GestureSemantics ← RawGestureDetector ← Align ← SizedBox ← FadeTransition ← CompositedTransformFollower ← _SelectionHandleOverlay ← ExcludeSemantics ← TextFieldTapRegion ← TapRegion ← ⋯",
+          "RenderPointerListener#d5595 relayoutBoundary=up2 Listener ← _GestureSemantics ← RawGestureDetector ← Align ← SizedBox ← FadeTransition ← CompositedTransformFollower ← _SelectionHandleOverlay ← ExcludeSemantics ← TextFieldTapRegion ← TapRegion ← DefaultTextStyle ← ⋯",
+          "RenderSemanticsGestureHandler#75261 relayoutBoundary=up1 _GestureSemantics ← RawGestureDetector ← Align ← SizedBox ← FadeTransition ← CompositedTransformFollower ← _SelectionHandleOverlay ← ExcludeSemantics ← TextFieldTapRegion ← TapRegion ← DefaultTextStyle ← _CaptureAll ← ⋯",
+          "RenderPositionedBox#d0a9b Align ← SizedBox ← FadeTransition ← CompositedTransformFollower ← _SelectionHandleOverlay ← ExcludeSemantics ← TextFieldTapRegion ← TapRegion ← DefaultTextStyle ← _CaptureAll ← Builder ← _RenderTheaterMarker ← ⋯",
+          "RenderConstrainedBox#94287 SizedBox ← FadeTransition ← CompositedTransformFollower ← _SelectionHandleOverlay ← ExcludeSemantics ← TextFieldTapRegion ← TapRegion ← DefaultTextStyle ← _CaptureAll ← Builder ← _RenderTheaterMarker ← _EffectiveTickerMode ← ⋯",
+          "RenderAnimatedOpacity#af826 FadeTransition ← CompositedTransformFollower ← _SelectionHandleOverlay ← ExcludeSemantics ← TextFieldTapRegion ← TapRegion ← DefaultTextStyle ← _CaptureAll ← Builder ← _RenderTheaterMarker ← _EffectiveTickerMode ← TickerMode ← ⋯",
+          "RenderExcludeSemantics#19d93 ExcludeSemantics ← TextFieldTapRegion ← TapRegion ← DefaultTextStyle ← _CaptureAll ← Builder ← _RenderTheaterMarker ← _EffectiveTickerMode ← TickerMode ← _OverlayEntryWidget-[LabeledGlobalKey<_OverlayEntryWidgetState>#96cb6] ← _Theater ← Overlay-[LabeledGlobalKey<OverlayState>#723f0] ← ⋯",
+          "RenderTapRegion#d1396 TextFieldTapRegion ← TapRegion ← DefaultTextStyle ← _CaptureAll ← Builder ← _RenderTheaterMarker ← _EffectiveTickerMode ← TickerMode ← _OverlayEntryWidget-[LabeledGlobalKey<_OverlayEntryWidgetState>#96cb6] ← _Theater ← Overlay-[LabeledGlobalKey<OverlayState>#723f0] ← UnmanagedRestorationScope ← ⋯",
+          "RenderTapRegion#f73e1 TapRegion ← DefaultTextStyle ← _CaptureAll ← Builder ← _RenderTheaterMarker ← _EffectiveTickerMode ← TickerMode ← _OverlayEntryWidget-[LabeledGlobalKey<_OverlayEntryWidgetState>#96cb6] ← _Theater ← Overlay-[LabeledGlobalKey<OverlayState>#723f0] ← UnmanagedRestorationScope ← _FocusInheritedScope ← ⋯",
+          "_RenderTheater#58995 _Theater ← Overlay-[LabeledGlobalKey<OverlayState>#723f0] ← UnmanagedRestorationScope ← _FocusInheritedScope ← Focus ← _FocusInheritedScope ← Focus ← FocusTraversalGroup ← AbsorbPointer ← Listener ← NotificationListener<NavigationNotification> ← HeroControllerScope ← ⋯",
+          "RenderAbsorbPointer#ec3f6 AbsorbPointer ← Listener ← NotificationListener<NavigationNotification> ← HeroControllerScope ← Navigator-[GlobalObjectKey<NavigatorState> _WidgetsAppState#fe49d] ← _FocusInheritedScope ← Semantics ← FocusScope ← DefaultSelectionStyle ← _ScaffoldMessengerScope ← ScaffoldMessenger ← DefaultSelectionStyle ← ⋯",
+          "RenderPointerListener#2a095 Listener ← NotificationListener<NavigationNotification> ← HeroControllerScope ← Navigator-[GlobalObjectKey<NavigatorState> _WidgetsAppState#fe49d] ← _FocusInheritedScope ← Semantics ← FocusScope ← DefaultSelectionStyle ← _ScaffoldMessengerScope ← ScaffoldMessenger ← DefaultSelectionStyle ← IconTheme ← ⋯",
+          "RenderSemanticsAnnotations#2b41a Semantics ← FocusScope ← DefaultSelectionStyle ← _ScaffoldMessengerScope ← ScaffoldMessenger ← DefaultSelectionStyle ← IconTheme ← IconTheme ← InheritedCupertinoTheme ← CupertinoTheme ← _InheritedTheme ← Theme ← ⋯",
+          "RenderCustomPaint#dde05 CustomPaint ← Banner ← CheckedModeBanner ← Semantics ← _FocusInheritedScope ← Focus ← Title ← Directionality ← _LocalizationsScope-[GlobalKey#c8b10] ← Semantics ← Localizations ← ListenableBuilder ← ⋯",
+          "RenderSemanticsAnnotations#7631e Semantics ← _FocusInheritedScope ← Focus ← Title ← Directionality ← _LocalizationsScope-[GlobalKey#c8b10] ← Semantics ← Localizations ← ListenableBuilder ← Semantics ← _FocusInheritedScope ← Focus ← ⋯",
+          "RenderSemanticsAnnotations#56ef5 Semantics ← Localizations ← ListenableBuilder ← Semantics ← _FocusInheritedScope ← Focus ← Shortcuts ← _ShortcutRegistrarScope ← ShortcutRegistrar ← TapRegionSurface ← _FocusInheritedScope ← Focus ← ⋯",
+          "RenderSemanticsAnnotations#9fb62 Semantics ← _FocusInheritedScope ← Focus ← Shortcuts ← _ShortcutRegistrarScope ← ShortcutRegistrar ← TapRegionSurface ← _FocusInheritedScope ← Focus ← FocusTraversalGroup ← _ActionsScope ← Actions ← ⋯",
+          "RenderTapRegionSurface#4ef75 TapRegionSurface ← _FocusInheritedScope ← Focus ← FocusTraversalGroup ← _ActionsScope ← Actions ← Semantics ← _FocusInheritedScope ← Focus ← Shortcuts ← Semantics ← _FocusInheritedScope ← ⋯",
+          "RenderSemanticsAnnotations#9301c Semantics ← _FocusInheritedScope ← Focus ← Shortcuts ← Semantics ← _FocusInheritedScope ← Focus ← Shortcuts ← DefaultTextEditingShortcuts ← Semantics ← _FocusInheritedScope ← Focus ← ⋯",
+          "RenderSemanticsAnnotations#7d1fa Semantics ← _FocusInheritedScope ← Focus ← Shortcuts ← DefaultTextEditingShortcuts ← Semantics ← _FocusInheritedScope ← Focus ← Shortcuts ← NotificationListener<NavigationNotification> ← _SharedAppModel ← SharedAppData ← ⋯",
+          "RenderSemanticsAnnotations#02e60 Semantics ← _FocusInheritedScope ← Focus ← Shortcuts ← NotificationListener<NavigationNotification> ← _SharedAppModel ← SharedAppData ← UnmanagedRestorationScope ← RestorationScope ← UnmanagedRestorationScope ← RootRestorationScope ← WidgetsApp-[GlobalObjectKey _MaterialAppState#aed41] ← ⋯",
+          "_ReusableRenderView#5fe16 _RawViewInternal-[_DeprecatedRawViewKey FlutterView#0401b] ← RawView ← View ← [root]",
+          "<WidgetsFlutterBinding>"
+        ],
+        "handleWidgets": [
+          {
+            "widget": "RawGestureDetector",
+            "render": "RenderSemanticsGestureHandler#75261 relayoutBoundary=up1",
+            "rect": "Rect.fromLTRB(201.2, 424.8, 249.2, 472.8)"
+          },
+          {
+            "widget": "RawGestureDetector",
+            "render": "RenderSemanticsGestureHandler#775f9 relayoutBoundary=up1",
+            "rect": "Rect.fromLTRB(269.9, 435.3, 317.9, 483.3)"
+          }
+        ],
+        "pid": 66541,
+        "handle": {
+          "x": 225.1640625,
+          "y": 448.75
+        },
+        "x": 5.0,
+        "y": 451.0,
+        "devicePixelRatio": 3.0
+      }
+    },
+    {
+      "pid": 26532,
+      "platform": "android",
+      "rtl": false,
+      "scroll": true,
+      "startHandle": true,
+      "buildMode": "debug",
+      "canonicalCharacters": 5930,
+      "sourceSha256": "e0cf7cb2479530f5b0d4e35f26ee206a57a1ea921f9a53b1ce33c4e160b5fa3b",
+      "initialSelection": {
+        "start": 752,
+        "end": 759
+      },
+      "initialCanonicalSelection": {
+        "start": 3409,
+        "end": 3416
+      },
+      "canonicalAnnotation": {
+        "key": "paging:synthetic",
+        "revision": "5930-8f090dff-8367d5e5",
+        "start": 411,
+        "end": 3416
+      },
+      "finalSelection": {
+        "start": 23,
+        "end": 3513
+      },
+      "initialBandCharacters": 1188,
+      "initialBandStart": 2762,
+      "initialBandEnd": 3950,
+      "bandStartAtRelease": 392,
+      "bandEndAtRelease": 3950,
+      "windowsAtRelease": [
+        7,
+        8,
+        9,
+        6,
+        5,
+        4,
+        3,
+        2,
+        1
+      ],
+      "fullChapterReads": 0,
+      "selectionAtPointerRelease": {
+        "start": 23,
+        "end": 3513,
+        "sourceStart": 411,
+        "sourceEnd": 3416
+      },
+      "readsAtPointerRelease": 9,
+      "readsAfterWait": 9,
+      "readingSourceAtRelease": 392,
+      "readingSourceAfterWait": 392,
+      "pageAtRelease": 0,
+      "pageAfterReleaseWait": 0,
+      "bandStartAtPointerRelease": 392,
+      "bandStartAfterWait": 392,
+      "oppositeEndpointStayed": true,
+      "retainedSnapshotSamples": [
+        {
+          "ms": 4631,
+          "currentBand": [
+            2366,
+            3950
+          ],
+          "start": 23,
+          "end": 759,
+          "sourceStart": 2781,
+          "sourceEnd": 3416
+        },
+        {
+          "ms": 5196,
+          "currentBand": [
+            1970,
+            3950
+          ],
+          "start": 23,
+          "end": 1219,
+          "sourceStart": 2385,
+          "sourceEnd": 3416
+        },
+        {
+          "ms": 5201,
+          "currentBand": [
+            1970,
+            3950
+          ],
+          "start": 23,
+          "end": 1219,
+          "sourceStart": 2385,
+          "sourceEnd": 3416
+        },
+        {
+          "ms": 5762,
+          "currentBand": [
+            1574,
+            3950
+          ],
+          "start": 23,
+          "end": 1679,
+          "sourceStart": 1989,
+          "sourceEnd": 3416
+        },
+        {
+          "ms": 6301,
+          "currentBand": [
+            1574,
+            3950
+          ],
+          "start": 23,
+          "end": 2139,
+          "sourceStart": 1593,
+          "sourceEnd": 3416
+        },
+        {
+          "ms": 6325,
+          "currentBand": [
+            1178,
+            3950
+          ],
+          "start": 23,
+          "end": 2139,
+          "sourceStart": 1593,
+          "sourceEnd": 3416
+        },
+        {
+          "ms": 6875,
+          "currentBand": [
+            1178,
+            3950
+          ],
+          "start": 23,
+          "end": 2599,
+          "sourceStart": 1197,
+          "sourceEnd": 3416
+        },
+        {
+          "ms": 6917,
+          "currentBand": [
+            784,
+            3950
+          ],
+          "start": 23,
+          "end": 2599,
+          "sourceStart": 1197,
+          "sourceEnd": 3416
+        },
+        {
+          "ms": 7501,
+          "currentBand": [
+            392,
+            3950
+          ],
+          "start": 23,
+          "end": 3057,
+          "sourceStart": 803,
+          "sourceEnd": 3416
+        }
+      ],
+      "pageSamples": [
+        {
+          "ms": 492,
+          "page": 5,
+          "logicalPage": 0,
+          "readingSource": 3158
+        },
+        {
+          "ms": 4644,
+          "page": 3,
+          "logicalPage": 0,
+          "readingSource": 2762
+        },
+        {
+          "ms": 5210,
+          "page": 2,
+          "logicalPage": 0,
+          "readingSource": 2366
+        },
+        {
+          "ms": 6342,
+          "page": 1,
+          "logicalPage": 0,
+          "readingSource": 1574
+        },
+        {
+          "ms": 7511,
+          "page": 0,
+          "logicalPage": 0,
+          "readingSource": 784
+        }
+      ],
+      "selectionSamples": [
+        {
+          "ms": 1626,
+          "start": null,
+          "end": null,
+          "sourceBase": null,
+          "sourceExtent": null,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "ms": 2231,
+          "start": 752,
+          "end": 759,
+          "sourceBase": 3409,
+          "sourceExtent": 3416,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "ms": 2780,
+          "start": 708,
+          "end": 759,
+          "sourceBase": 3371,
+          "sourceExtent": 3416,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "ms": 2876,
+          "start": 638,
+          "end": 759,
+          "sourceBase": 3311,
+          "sourceExtent": 3416,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "ms": 2950,
+          "start": 594,
+          "end": 759,
+          "sourceBase": 3273,
+          "sourceExtent": 3416,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "ms": 3051,
+          "start": 524,
+          "end": 759,
+          "sourceBase": 3213,
+          "sourceExtent": 3416,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "ms": 3151,
+          "start": 451,
+          "end": 759,
+          "sourceBase": 3150,
+          "sourceExtent": 3416,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "ms": 3225,
+          "start": 410,
+          "end": 759,
+          "sourceBase": 3115,
+          "sourceExtent": 3416,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "ms": 3327,
+          "start": 337,
+          "end": 759,
+          "sourceBase": 3052,
+          "sourceExtent": 3416,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "ms": 3401,
+          "start": 296,
+          "end": 759,
+          "sourceBase": 3017,
+          "sourceExtent": 3416,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "ms": 3501,
+          "start": 224,
+          "end": 759,
+          "sourceBase": 2955,
+          "sourceExtent": 3416,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "ms": 3575,
+          "start": 253,
+          "end": 759,
+          "sourceBase": 2979,
+          "sourceExtent": 3416,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "ms": 4087,
+          "start": 23,
+          "end": 759,
+          "sourceBase": 2781,
+          "sourceExtent": 3416,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "ms": 4651,
+          "start": 23,
+          "end": 1219,
+          "sourceBase": 2385,
+          "sourceExtent": 3416,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9,
+            6
+          ]
+        },
+        {
+          "ms": 5228,
+          "start": 23,
+          "end": 1679,
+          "sourceBase": 1989,
+          "sourceExtent": 3416,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9,
+            6,
+            5
+          ]
+        },
+        {
+          "ms": 5781,
+          "start": 23,
+          "end": 2139,
+          "sourceBase": 1593,
+          "sourceExtent": 3416,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9,
+            6,
+            5,
+            4
+          ]
+        },
+        {
+          "ms": 6350,
+          "start": 23,
+          "end": 2599,
+          "sourceBase": 1197,
+          "sourceExtent": 3416,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9,
+            6,
+            5,
+            4,
+            3
+          ]
+        },
+        {
+          "ms": 6931,
+          "start": 23,
+          "end": 3057,
+          "sourceBase": 803,
+          "sourceExtent": 3416,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9,
+            6,
+            5,
+            4,
+            3,
+            2
+          ]
+        },
+        {
+          "ms": 7531,
+          "start": 23,
+          "end": 3513,
+          "sourceBase": 411,
+          "sourceExtent": 3416,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9,
+            6,
+            5,
+            4,
+            3,
+            2,
+            1
+          ]
+        },
+        {
+          "ms": 12979,
+          "start": null,
+          "end": null,
+          "sourceBase": null,
+          "sourceExtent": null,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9,
+            6,
+            5,
+            4,
+            3,
+            2,
+            1,
+            0,
+            1,
+            2
+          ]
+        }
+      ],
+      "quoteSha256": "fcdbdae2558ff4cf7ecc8635e72caa3284db6738a4f0b06cfbc5034db9f024ff",
+      "frameworkErrors": [],
+      "passed": true,
+      "report": {
+        "path": "/tmp/fbooks-selection-start-final3-ltr-android-scroll-20261124/report.json",
+        "bytes": 39576,
+        "sha256": "ab0bcf312bb935f652f64433b49c09f7b34fc7503f97f8d1d6844283da334b92"
+      },
+      "driverLog": {
+        "path": "/tmp/fbooks-selection-start-final3-ltr-android-scroll-20261124.log",
+        "bytes": 97,
+        "sha256": "0d19c1c3a639a1f1d0155fef66b489cc8df9a1b26f772756686c035c6c1137f0"
+      },
+      "actions": {
+        "path": "/tmp/fbooks-selection-start-final3-ltr-android-scroll-20261124/actions.json",
+        "bytes": 12412,
+        "sha256": "d16cb57cb8d8b3a8d36c6754c753921983518130c98e67433f63db564838eeeb"
+      },
+      "selectRequest": {
+        "hitTest": [
+          "TextSpan",
+          "RenderParagraph",
+          "RenderMouseRegion",
+          "RenderPadding",
+          "RenderFlex",
+          "RenderConstrainedBox",
+          "RenderPointerListener",
+          "RenderSemanticsGestureHandler",
+          "RenderPointerListener",
+          "RenderPointerListener",
+          "RenderLeaderLayer",
+          "RenderTapRegion",
+          "_RenderPageContentBoundary",
+          "_RenderSizeChangedWithCallback",
+          "_RenderSingleChildViewport",
+          "RenderIgnorePointer",
+          "RenderSemanticsAnnotations",
+          "RenderPointerListener",
+          "RenderSemanticsGestureHandler",
+          "RenderPointerListener",
+          "_RenderScrollSemantics",
+          "RenderCustomPaint",
+          "_ImageFilterRenderObject",
+          "RenderClipRect",
+          "RenderClipRect",
+          "RenderPadding",
+          "_RenderColoredBox",
+          "_RenderLayoutBuilder",
+          "RenderFlex",
+          "_RenderLayoutBuilder",
+          "RenderPointerListener",
+          "RenderPadding",
+          "RenderCustomMultiChildLayoutBox",
+          "_RenderInkFeatures",
+          "RenderPhysicalModel",
+          "RenderSemanticsAnnotations",
+          "RenderRepaintBoundary",
+          "RenderIgnorePointer",
+          "RenderAnimatedOpacity",
+          "RenderAnimatedOpacity",
+          "_RenderColoredBox",
+          "RenderAnimatedOpacity",
+          "RenderIgnorePointer",
+          "RenderAnimatedOpacity",
+          "RenderRepaintBoundary",
+          "RenderSemanticsAnnotations",
+          "RenderOffstage",
+          "RenderSemanticsAnnotations",
+          "_RenderTheater",
+          "RenderAbsorbPointer",
+          "RenderPointerListener",
+          "RenderSemanticsAnnotations",
+          "RenderCustomPaint",
+          "RenderSemanticsAnnotations",
+          "RenderSemanticsAnnotations",
+          "RenderSemanticsAnnotations",
+          "RenderTapRegionSurface",
+          "RenderSemanticsAnnotations",
+          "RenderSemanticsAnnotations",
+          "_ReusableRenderView",
+          "WidgetsFlutterBinding"
+        ],
+        "viewport": "Rect.fromLTRB(0.0, 24.0, 411.4, 890.3)",
+        "pid": 26532,
+        "x": 201.35888671875,
+        "y": 420.78571428571433,
+        "devicePixelRatio": 2.625
+      },
+      "dragRequest": {
+        "mode": "handle",
+        "hitTest": [
+          "RenderPointerListener#9e35e Listener ← _GestureSemantics ← RawGestureDetector ← GestureDetector ← CustomPaint ← SizedBox ← Transform ← Padding ← Listener ← Padding ← Listener ← _GestureSemantics ← ⋯",
+          "RenderSemanticsGestureHandler#a5811 _GestureSemantics ← RawGestureDetector ← GestureDetector ← CustomPaint ← SizedBox ← Transform ← Padding ← Listener ← Padding ← Listener ← _GestureSemantics ← RawGestureDetector ← ⋯",
+          "RenderCustomPaint#a28f5 CustomPaint ← SizedBox ← Transform ← Padding ← Listener ← Padding ← Listener ← _GestureSemantics ← RawGestureDetector ← Align ← SizedBox ← FadeTransition ← ⋯",
+          "RenderConstrainedBox#ef278 relayoutBoundary=up7 SizedBox ← Transform ← Padding ← Listener ← Padding ← Listener ← _GestureSemantics ← RawGestureDetector ← Align ← SizedBox ← FadeTransition ← CompositedTransformFollower ← ⋯",
+          "RenderPadding#614bd relayoutBoundary=up5 Padding ← Listener ← Padding ← Listener ← _GestureSemantics ← RawGestureDetector ← Align ← SizedBox ← FadeTransition ← CompositedTransformFollower ← _SelectionHandleOverlay ← ExcludeSemantics ← ⋯",
+          "RenderPointerListener#8b615 relayoutBoundary=up4 Listener ← Padding ← Listener ← _GestureSemantics ← RawGestureDetector ← Align ← SizedBox ← FadeTransition ← CompositedTransformFollower ← _SelectionHandleOverlay ← ExcludeSemantics ← TextFieldTapRegion ← ⋯",
+          "RenderPadding#be138 relayoutBoundary=up3 Padding ← Listener ← _GestureSemantics ← RawGestureDetector ← Align ← SizedBox ← FadeTransition ← CompositedTransformFollower ← _SelectionHandleOverlay ← ExcludeSemantics ← TextFieldTapRegion ← TapRegion ← ⋯",
+          "RenderPointerListener#aa695 relayoutBoundary=up2 Listener ← _GestureSemantics ← RawGestureDetector ← Align ← SizedBox ← FadeTransition ← CompositedTransformFollower ← _SelectionHandleOverlay ← ExcludeSemantics ← TextFieldTapRegion ← TapRegion ← DefaultTextStyle ← ⋯",
+          "RenderSemanticsGestureHandler#7f19d relayoutBoundary=up1 _GestureSemantics ← RawGestureDetector ← Align ← SizedBox ← FadeTransition ← CompositedTransformFollower ← _SelectionHandleOverlay ← ExcludeSemantics ← TextFieldTapRegion ← TapRegion ← DefaultTextStyle ← _CaptureAll ← ⋯",
+          "RenderPositionedBox#ac68e Align ← SizedBox ← FadeTransition ← CompositedTransformFollower ← _SelectionHandleOverlay ← ExcludeSemantics ← TextFieldTapRegion ← TapRegion ← DefaultTextStyle ← _CaptureAll ← Builder ← _RenderTheaterMarker ← ⋯",
+          "RenderConstrainedBox#6b290 SizedBox ← FadeTransition ← CompositedTransformFollower ← _SelectionHandleOverlay ← ExcludeSemantics ← TextFieldTapRegion ← TapRegion ← DefaultTextStyle ← _CaptureAll ← Builder ← _RenderTheaterMarker ← _EffectiveTickerMode ← ⋯",
+          "RenderAnimatedOpacity#a609c FadeTransition ← CompositedTransformFollower ← _SelectionHandleOverlay ← ExcludeSemantics ← TextFieldTapRegion ← TapRegion ← DefaultTextStyle ← _CaptureAll ← Builder ← _RenderTheaterMarker ← _EffectiveTickerMode ← TickerMode ← ⋯",
+          "RenderExcludeSemantics#30ea7 ExcludeSemantics ← TextFieldTapRegion ← TapRegion ← DefaultTextStyle ← _CaptureAll ← Builder ← _RenderTheaterMarker ← _EffectiveTickerMode ← TickerMode ← _OverlayEntryWidget-[LabeledGlobalKey<_OverlayEntryWidgetState>#ed6e8] ← _Theater ← Overlay-[LabeledGlobalKey<OverlayState>#a234c] ← ⋯",
+          "RenderTapRegion#d0877 TextFieldTapRegion ← TapRegion ← DefaultTextStyle ← _CaptureAll ← Builder ← _RenderTheaterMarker ← _EffectiveTickerMode ← TickerMode ← _OverlayEntryWidget-[LabeledGlobalKey<_OverlayEntryWidgetState>#ed6e8] ← _Theater ← Overlay-[LabeledGlobalKey<OverlayState>#a234c] ← UnmanagedRestorationScope ← ⋯",
+          "RenderTapRegion#82836 TapRegion ← DefaultTextStyle ← _CaptureAll ← Builder ← _RenderTheaterMarker ← _EffectiveTickerMode ← TickerMode ← _OverlayEntryWidget-[LabeledGlobalKey<_OverlayEntryWidgetState>#ed6e8] ← _Theater ← Overlay-[LabeledGlobalKey<OverlayState>#a234c] ← UnmanagedRestorationScope ← _FocusInheritedScope ← ⋯",
+          "_RenderTheater#c1aff _Theater ← Overlay-[LabeledGlobalKey<OverlayState>#a234c] ← UnmanagedRestorationScope ← _FocusInheritedScope ← Focus ← _FocusInheritedScope ← Focus ← FocusTraversalGroup ← AbsorbPointer ← Listener ← NotificationListener<NavigationNotification> ← HeroControllerScope ← ⋯",
+          "RenderAbsorbPointer#5f109 AbsorbPointer ← Listener ← NotificationListener<NavigationNotification> ← HeroControllerScope ← Navigator-[GlobalObjectKey<NavigatorState> _WidgetsAppState#33297] ← _FocusInheritedScope ← Semantics ← FocusScope ← DefaultSelectionStyle ← _ScaffoldMessengerScope ← ScaffoldMessenger ← DefaultSelectionStyle ← ⋯",
+          "RenderPointerListener#5054e Listener ← NotificationListener<NavigationNotification> ← HeroControllerScope ← Navigator-[GlobalObjectKey<NavigatorState> _WidgetsAppState#33297] ← _FocusInheritedScope ← Semantics ← FocusScope ← DefaultSelectionStyle ← _ScaffoldMessengerScope ← ScaffoldMessenger ← DefaultSelectionStyle ← IconTheme ← ⋯",
+          "RenderSemanticsAnnotations#35a08 Semantics ← FocusScope ← DefaultSelectionStyle ← _ScaffoldMessengerScope ← ScaffoldMessenger ← DefaultSelectionStyle ← IconTheme ← IconTheme ← InheritedCupertinoTheme ← CupertinoTheme ← _InheritedTheme ← Theme ← ⋯",
+          "RenderCustomPaint#2fe22 CustomPaint ← Banner ← CheckedModeBanner ← Semantics ← _FocusInheritedScope ← Focus ← Title ← Directionality ← _LocalizationsScope-[GlobalKey#be450] ← Semantics ← Localizations ← ListenableBuilder ← ⋯",
+          "RenderSemanticsAnnotations#cee10 Semantics ← _FocusInheritedScope ← Focus ← Title ← Directionality ← _LocalizationsScope-[GlobalKey#be450] ← Semantics ← Localizations ← ListenableBuilder ← Semantics ← _FocusInheritedScope ← Focus ← ⋯",
+          "RenderSemanticsAnnotations#32c54 Semantics ← Localizations ← ListenableBuilder ← Semantics ← _FocusInheritedScope ← Focus ← Shortcuts ← _ShortcutRegistrarScope ← ShortcutRegistrar ← TapRegionSurface ← _FocusInheritedScope ← Focus ← ⋯",
+          "RenderSemanticsAnnotations#c3b92 Semantics ← _FocusInheritedScope ← Focus ← Shortcuts ← _ShortcutRegistrarScope ← ShortcutRegistrar ← TapRegionSurface ← _FocusInheritedScope ← Focus ← FocusTraversalGroup ← _ActionsScope ← Actions ← ⋯",
+          "RenderTapRegionSurface#df4e3 TapRegionSurface ← _FocusInheritedScope ← Focus ← FocusTraversalGroup ← _ActionsScope ← Actions ← Semantics ← _FocusInheritedScope ← Focus ← Shortcuts ← DefaultTextEditingShortcuts ← Semantics ← ⋯",
+          "RenderSemanticsAnnotations#c4367 Semantics ← _FocusInheritedScope ← Focus ← Shortcuts ← DefaultTextEditingShortcuts ← Semantics ← _FocusInheritedScope ← Focus ← Shortcuts ← NotificationListener<NavigationNotification> ← _SharedAppModel ← SharedAppData ← ⋯",
+          "RenderSemanticsAnnotations#228cf Semantics ← _FocusInheritedScope ← Focus ← Shortcuts ← NotificationListener<NavigationNotification> ← _SharedAppModel ← SharedAppData ← UnmanagedRestorationScope ← RestorationScope ← UnmanagedRestorationScope ← RootRestorationScope ← WidgetsApp-[GlobalObjectKey _MaterialAppState#f78e4] ← ⋯",
+          "_ReusableRenderView#c7f18 _RawViewInternal-[_DeprecatedRawViewKey FlutterView#0eb85] ← RawView ← View ← [root]",
+          "<WidgetsFlutterBinding>"
+        ],
+        "handleWidgets": [
+          {
+            "widget": "RawGestureDetector",
+            "render": "RenderSemanticsGestureHandler#7f19d relayoutBoundary=up1",
+            "rect": "Rect.fromLTRB(130.9, 421.3, 178.9, 469.3)"
+          },
+          {
+            "widget": "RawGestureDetector",
+            "render": "RenderSemanticsGestureHandler#a5811",
+            "rect": "Rect.fromLTRB(165.9, 434.3, 187.9, 456.3)"
+          },
+          {
+            "widget": "RawGestureDetector",
+            "render": "RenderSemanticsGestureHandler#0a71e relayoutBoundary=up1",
+            "rect": "Rect.fromLTRB(217.9, 421.3, 265.9, 469.3)"
+          },
+          {
+            "widget": "RawGestureDetector",
+            "render": "RenderSemanticsGestureHandler#b1696",
+            "rect": "Rect.fromLTRB(230.9, 434.3, 252.9, 456.3)"
+          }
+        ],
+        "pid": 26532,
+        "handle": {
+          "x": 154.85546875,
+          "y": 445.28571428571433
+        },
+        "x": 205.71428571428572,
+        "y": 29.0,
+        "devicePixelRatio": 2.625
+      }
+    },
+    {
+      "pid": 67187,
+      "platform": "ios",
+      "rtl": false,
+      "scroll": true,
+      "startHandle": true,
+      "buildMode": "debug",
+      "canonicalCharacters": 5930,
+      "sourceSha256": "e0cf7cb2479530f5b0d4e35f26ee206a57a1ea921f9a53b1ce33c4e160b5fa3b",
+      "initialSelection": {
+        "start": 867,
+        "end": 874
+      },
+      "initialCanonicalSelection": {
+        "start": 3508,
+        "end": 3515
+      },
+      "canonicalAnnotation": {
+        "key": "paging:synthetic",
+        "revision": "5930-8f090dff-8367d5e5",
+        "start": 409,
+        "end": 3515
+      },
+      "finalSelection": {
+        "start": 20,
+        "end": 3628
+      },
+      "initialBandCharacters": 1188,
+      "initialBandStart": 2762,
+      "initialBandEnd": 3950,
+      "bandStartAtRelease": 392,
+      "bandEndAtRelease": 3950,
+      "windowsAtRelease": [
+        7,
+        8,
+        9,
+        6,
+        5,
+        4,
+        3,
+        2,
+        1
+      ],
+      "fullChapterReads": 0,
+      "selectionAtPointerRelease": {
+        "start": 20,
+        "end": 3628,
+        "sourceStart": 409,
+        "sourceEnd": 3515
+      },
+      "readsAtPointerRelease": 9,
+      "readsAfterWait": 9,
+      "readingSourceAtRelease": 392,
+      "readingSourceAfterWait": 392,
+      "pageAtRelease": 0,
+      "pageAfterReleaseWait": 0,
+      "bandStartAtPointerRelease": 392,
+      "bandStartAfterWait": 392,
+      "oppositeEndpointStayed": true,
+      "retainedSnapshotSamples": [
+        {
+          "ms": 4537,
+          "currentBand": [
+            2762,
+            3950
+          ],
+          "start": 20,
+          "end": 874,
+          "sourceStart": 2779,
+          "sourceEnd": 3515
+        },
+        {
+          "ms": 4563,
+          "currentBand": [
+            2762,
+            3950
+          ],
+          "start": 20,
+          "end": 874,
+          "sourceStart": 2779,
+          "sourceEnd": 3515
+        },
+        {
+          "ms": 4591,
+          "currentBand": [
+            2366,
+            3950
+          ],
+          "start": 20,
+          "end": 874,
+          "sourceStart": 2779,
+          "sourceEnd": 3515
+        },
+        {
+          "ms": 5159,
+          "currentBand": [
+            1970,
+            3950
+          ],
+          "start": 20,
+          "end": 1334,
+          "sourceStart": 2383,
+          "sourceEnd": 3515
+        },
+        {
+          "ms": 5161,
+          "currentBand": [
+            1970,
+            3950
+          ],
+          "start": 20,
+          "end": 1334,
+          "sourceStart": 2383,
+          "sourceEnd": 3515
+        },
+        {
+          "ms": 5723,
+          "currentBand": [
+            1574,
+            3950
+          ],
+          "start": 20,
+          "end": 1794,
+          "sourceStart": 1987,
+          "sourceEnd": 3515
+        },
+        {
+          "ms": 6261,
+          "currentBand": [
+            1574,
+            3950
+          ],
+          "start": 20,
+          "end": 2254,
+          "sourceStart": 1591,
+          "sourceEnd": 3515
+        },
+        {
+          "ms": 6292,
+          "currentBand": [
+            1178,
+            3950
+          ],
+          "start": 20,
+          "end": 2254,
+          "sourceStart": 1591,
+          "sourceEnd": 3515
+        },
+        {
+          "ms": 6862,
+          "currentBand": [
+            784,
+            3950
+          ],
+          "start": 20,
+          "end": 2714,
+          "sourceStart": 1195,
+          "sourceEnd": 3515
+        },
+        {
+          "ms": 7412,
+          "currentBand": [
+            392,
+            3950
+          ],
+          "start": 20,
+          "end": 3172,
+          "sourceStart": 801,
+          "sourceEnd": 3515
+        }
+      ],
+      "pageSamples": [
+        {
+          "ms": 342,
+          "page": 5,
+          "logicalPage": 0,
+          "readingSource": 3158
+        },
+        {
+          "ms": 4604,
+          "page": 3,
+          "logicalPage": 0,
+          "readingSource": 2762
+        },
+        {
+          "ms": 5737,
+          "page": 2,
+          "logicalPage": 0,
+          "readingSource": 1970
+        },
+        {
+          "ms": 6871,
+          "page": 1,
+          "logicalPage": 0,
+          "readingSource": 1178
+        },
+        {
+          "ms": 7419,
+          "page": 0,
+          "logicalPage": 0,
+          "readingSource": 784
+        }
+      ],
+      "selectionSamples": [
+        {
+          "ms": 1614,
+          "start": null,
+          "end": null,
+          "sourceBase": null,
+          "sourceExtent": null,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "ms": 2227,
+          "start": 867,
+          "end": 874,
+          "sourceBase": 3508,
+          "sourceExtent": 3515,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "ms": 2988,
+          "start": 827,
+          "end": 874,
+          "sourceBase": 3474,
+          "sourceExtent": 3515,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "ms": 3013,
+          "start": 789,
+          "end": 874,
+          "sourceBase": 3441,
+          "sourceExtent": 3515,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "ms": 3063,
+          "start": 751,
+          "end": 874,
+          "sourceBase": 3409,
+          "sourceExtent": 3515,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "ms": 3111,
+          "start": 712,
+          "end": 874,
+          "sourceBase": 3375,
+          "sourceExtent": 3515,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "ms": 3136,
+          "start": 674,
+          "end": 874,
+          "sourceBase": 3342,
+          "sourceExtent": 3515,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "ms": 3188,
+          "start": 635,
+          "end": 874,
+          "sourceBase": 3309,
+          "sourceExtent": 3515,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "ms": 3212,
+          "start": 596,
+          "end": 874,
+          "sourceBase": 3275,
+          "sourceExtent": 3515,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "ms": 3236,
+          "start": 558,
+          "end": 874,
+          "sourceBase": 3242,
+          "sourceExtent": 3515,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "ms": 3288,
+          "start": 519,
+          "end": 874,
+          "sourceBase": 3209,
+          "sourceExtent": 3515,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "ms": 3336,
+          "start": 481,
+          "end": 874,
+          "sourceBase": 3176,
+          "sourceExtent": 3515,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "ms": 3360,
+          "start": 443,
+          "end": 874,
+          "sourceBase": 3143,
+          "sourceExtent": 3515,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "ms": 3386,
+          "start": 404,
+          "end": 874,
+          "sourceBase": 3110,
+          "sourceExtent": 3515,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "ms": 3438,
+          "start": 365,
+          "end": 874,
+          "sourceBase": 3076,
+          "sourceExtent": 3515,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "ms": 3995,
+          "start": 20,
+          "end": 874,
+          "sourceBase": 2779,
+          "sourceExtent": 3515,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "ms": 4613,
+          "start": 20,
+          "end": 1334,
+          "sourceBase": 2383,
+          "sourceExtent": 3515,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9,
+            6
+          ]
+        },
+        {
+          "ms": 5189,
+          "start": 20,
+          "end": 1794,
+          "sourceBase": 1987,
+          "sourceExtent": 3515,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9,
+            6,
+            5
+          ]
+        },
+        {
+          "ms": 5740,
+          "start": 20,
+          "end": 2254,
+          "sourceBase": 1591,
+          "sourceExtent": 3515,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9,
+            6,
+            5,
+            4
+          ]
+        },
+        {
+          "ms": 6313,
+          "start": 20,
+          "end": 2714,
+          "sourceBase": 1195,
+          "sourceExtent": 3515,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9,
+            6,
+            5,
+            4,
+            3
+          ]
+        },
+        {
+          "ms": 6889,
+          "start": 20,
+          "end": 3172,
+          "sourceBase": 801,
+          "sourceExtent": 3515,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9,
+            6,
+            5,
+            4,
+            3,
+            2
+          ]
+        },
+        {
+          "ms": 7438,
+          "start": 20,
+          "end": 3628,
+          "sourceBase": 409,
+          "sourceExtent": 3515,
+          "page": 0,
+          "windows": [
+            7,
+            8,
+            9,
+            6,
+            5,
+            4,
+            3,
+            2,
+            1
+          ]
+        }
+      ],
+      "quoteSha256": "8889345febc7eb935354c57e1e5aafdf2ff863fc0ac15f90c9886f42791596c6",
+      "frameworkErrors": [],
+      "passed": true,
+      "report": {
+        "path": "/tmp/fbooks-selection-start-final3-ltr-ios-scroll-20261124/report.json",
+        "bytes": 52595,
+        "sha256": "241f7497b3b151aa3e67b87a4ad8e892339acf02e5a4ed9cd57aa62dc6eaef2a"
+      },
+      "driverLog": {
+        "path": "/tmp/fbooks-selection-start-final3-ltr-ios-scroll-20261124.log",
+        "bytes": 93,
+        "sha256": "e7c224ea81737f752d82eb1b39c858e4ce3f15c9a740d573aace5d3c49586259"
+      },
+      "actions": {
+        "path": "/tmp/fbooks-selection-start-final3-ltr-ios-scroll-20261124/actions.json",
+        "bytes": 10928,
+        "sha256": "e27d7027f681f12420b4adc7a1eb0063f8050a0e7c4c016c5cd18af3ad96271d"
+      },
+      "selectRequest": {
+        "hitTest": [
+          "TextSpan",
+          "RenderParagraph",
+          "RenderMouseRegion",
+          "RenderPadding",
+          "RenderFlex",
+          "RenderConstrainedBox",
+          "RenderPointerListener",
+          "RenderSemanticsGestureHandler",
+          "RenderPointerListener",
+          "RenderPointerListener",
+          "RenderLeaderLayer",
+          "RenderTapRegion",
+          "_RenderPageContentBoundary",
+          "_RenderSizeChangedWithCallback",
+          "_RenderSingleChildViewport",
+          "RenderIgnorePointer",
+          "RenderSemanticsAnnotations",
+          "RenderPointerListener",
+          "RenderSemanticsGestureHandler",
+          "RenderPointerListener",
+          "_RenderScrollSemantics",
+          "RenderClipRect",
+          "RenderPadding",
+          "_RenderColoredBox",
+          "_RenderLayoutBuilder",
+          "RenderFlex",
+          "_RenderLayoutBuilder",
+          "RenderPointerListener",
+          "RenderPadding",
+          "RenderCustomMultiChildLayoutBox",
+          "_RenderInkFeatures",
+          "RenderPhysicalModel",
+          "RenderSemanticsAnnotations",
+          "RenderRepaintBoundary",
+          "RenderIgnorePointer",
+          "RenderStack",
+          "RenderDecoratedBox",
+          "RenderRepaintBoundary",
+          "RenderSemanticsAnnotations",
+          "RenderOffstage",
+          "RenderSemanticsAnnotations",
+          "_RenderTheater",
+          "RenderAbsorbPointer",
+          "RenderPointerListener",
+          "RenderSemanticsAnnotations",
+          "RenderCustomPaint",
+          "RenderSemanticsAnnotations",
+          "RenderSemanticsAnnotations",
+          "RenderSemanticsAnnotations",
+          "RenderTapRegionSurface",
+          "RenderSemanticsAnnotations",
+          "RenderSemanticsAnnotations",
+          "RenderSemanticsAnnotations",
+          "_ReusableRenderView",
+          "WidgetsFlutterBinding"
+        ],
+        "viewport": "Rect.fromLTRB(0.0, 62.0, 402.0, 840.0)",
+        "pid": 67187,
+        "x": 262.4033203125,
+        "y": 451.5,
+        "devicePixelRatio": 3.0
+      },
+      "dragRequest": {
+        "mode": "handle",
+        "hitTest": [
+          "RenderCustomPaint#c653f CustomPaint ← SizedBox ← Padding ← Listener ← _GestureSemantics ← RawGestureDetector ← Align ← SizedBox ← FadeTransition ← CompositedTransformFollower ← _SelectionHandleOverlay ← ExcludeSemantics ← ⋯",
+          "RenderConstrainedBox#c6b05 relayoutBoundary=up4 SizedBox ← Padding ← Listener ← _GestureSemantics ← RawGestureDetector ← Align ← SizedBox ← FadeTransition ← CompositedTransformFollower ← _SelectionHandleOverlay ← ExcludeSemantics ← TextFieldTapRegion ← ⋯",
+          "RenderPadding#49069 relayoutBoundary=up3 Padding ← Listener ← _GestureSemantics ← RawGestureDetector ← Align ← SizedBox ← FadeTransition ← CompositedTransformFollower ← _SelectionHandleOverlay ← ExcludeSemantics ← TextFieldTapRegion ← TapRegion ← ⋯",
+          "RenderPointerListener#163cd relayoutBoundary=up2 Listener ← _GestureSemantics ← RawGestureDetector ← Align ← SizedBox ← FadeTransition ← CompositedTransformFollower ← _SelectionHandleOverlay ← ExcludeSemantics ← TextFieldTapRegion ← TapRegion ← DefaultTextStyle ← ⋯",
+          "RenderSemanticsGestureHandler#e2fc1 relayoutBoundary=up1 _GestureSemantics ← RawGestureDetector ← Align ← SizedBox ← FadeTransition ← CompositedTransformFollower ← _SelectionHandleOverlay ← ExcludeSemantics ← TextFieldTapRegion ← TapRegion ← DefaultTextStyle ← _CaptureAll ← ⋯",
+          "RenderPositionedBox#a7ae4 Align ← SizedBox ← FadeTransition ← CompositedTransformFollower ← _SelectionHandleOverlay ← ExcludeSemantics ← TextFieldTapRegion ← TapRegion ← DefaultTextStyle ← _CaptureAll ← Builder ← _RenderTheaterMarker ← ⋯",
+          "RenderConstrainedBox#93a16 SizedBox ← FadeTransition ← CompositedTransformFollower ← _SelectionHandleOverlay ← ExcludeSemantics ← TextFieldTapRegion ← TapRegion ← DefaultTextStyle ← _CaptureAll ← Builder ← _RenderTheaterMarker ← _EffectiveTickerMode ← ⋯",
+          "RenderAnimatedOpacity#acf51 FadeTransition ← CompositedTransformFollower ← _SelectionHandleOverlay ← ExcludeSemantics ← TextFieldTapRegion ← TapRegion ← DefaultTextStyle ← _CaptureAll ← Builder ← _RenderTheaterMarker ← _EffectiveTickerMode ← TickerMode ← ⋯",
+          "RenderExcludeSemantics#dcf09 ExcludeSemantics ← TextFieldTapRegion ← TapRegion ← DefaultTextStyle ← _CaptureAll ← Builder ← _RenderTheaterMarker ← _EffectiveTickerMode ← TickerMode ← _OverlayEntryWidget-[LabeledGlobalKey<_OverlayEntryWidgetState>#1a8bf] ← _Theater ← Overlay-[LabeledGlobalKey<OverlayState>#45262] ← ⋯",
+          "RenderTapRegion#f2ca5 TextFieldTapRegion ← TapRegion ← DefaultTextStyle ← _CaptureAll ← Builder ← _RenderTheaterMarker ← _EffectiveTickerMode ← TickerMode ← _OverlayEntryWidget-[LabeledGlobalKey<_OverlayEntryWidgetState>#1a8bf] ← _Theater ← Overlay-[LabeledGlobalKey<OverlayState>#45262] ← UnmanagedRestorationScope ← ⋯",
+          "RenderTapRegion#ab8d8 TapRegion ← DefaultTextStyle ← _CaptureAll ← Builder ← _RenderTheaterMarker ← _EffectiveTickerMode ← TickerMode ← _OverlayEntryWidget-[LabeledGlobalKey<_OverlayEntryWidgetState>#1a8bf] ← _Theater ← Overlay-[LabeledGlobalKey<OverlayState>#45262] ← UnmanagedRestorationScope ← _FocusInheritedScope ← ⋯",
+          "_RenderTheater#e6c98 _Theater ← Overlay-[LabeledGlobalKey<OverlayState>#45262] ← UnmanagedRestorationScope ← _FocusInheritedScope ← Focus ← _FocusInheritedScope ← Focus ← FocusTraversalGroup ← AbsorbPointer ← Listener ← NotificationListener<NavigationNotification> ← HeroControllerScope ← ⋯",
+          "RenderAbsorbPointer#d29a4 AbsorbPointer ← Listener ← NotificationListener<NavigationNotification> ← HeroControllerScope ← Navigator-[GlobalObjectKey<NavigatorState> _WidgetsAppState#70c0d] ← _FocusInheritedScope ← Semantics ← FocusScope ← DefaultSelectionStyle ← _ScaffoldMessengerScope ← ScaffoldMessenger ← DefaultSelectionStyle ← ⋯",
+          "RenderPointerListener#4ab00 Listener ← NotificationListener<NavigationNotification> ← HeroControllerScope ← Navigator-[GlobalObjectKey<NavigatorState> _WidgetsAppState#70c0d] ← _FocusInheritedScope ← Semantics ← FocusScope ← DefaultSelectionStyle ← _ScaffoldMessengerScope ← ScaffoldMessenger ← DefaultSelectionStyle ← IconTheme ← ⋯",
+          "RenderSemanticsAnnotations#b0d86 Semantics ← FocusScope ← DefaultSelectionStyle ← _ScaffoldMessengerScope ← ScaffoldMessenger ← DefaultSelectionStyle ← IconTheme ← IconTheme ← InheritedCupertinoTheme ← CupertinoTheme ← _InheritedTheme ← Theme ← ⋯",
+          "RenderCustomPaint#1a32d CustomPaint ← Banner ← CheckedModeBanner ← Semantics ← _FocusInheritedScope ← Focus ← Title ← Directionality ← _LocalizationsScope-[GlobalKey#f517a] ← Semantics ← Localizations ← ListenableBuilder ← ⋯",
+          "RenderSemanticsAnnotations#4a97c Semantics ← _FocusInheritedScope ← Focus ← Title ← Directionality ← _LocalizationsScope-[GlobalKey#f517a] ← Semantics ← Localizations ← ListenableBuilder ← Semantics ← _FocusInheritedScope ← Focus ← ⋯",
+          "RenderSemanticsAnnotations#f23dd Semantics ← Localizations ← ListenableBuilder ← Semantics ← _FocusInheritedScope ← Focus ← Shortcuts ← _ShortcutRegistrarScope ← ShortcutRegistrar ← TapRegionSurface ← _FocusInheritedScope ← Focus ← ⋯",
+          "RenderSemanticsAnnotations#c5aa5 Semantics ← _FocusInheritedScope ← Focus ← Shortcuts ← _ShortcutRegistrarScope ← ShortcutRegistrar ← TapRegionSurface ← _FocusInheritedScope ← Focus ← FocusTraversalGroup ← _ActionsScope ← Actions ← ⋯",
+          "RenderTapRegionSurface#58059 TapRegionSurface ← _FocusInheritedScope ← Focus ← FocusTraversalGroup ← _ActionsScope ← Actions ← Semantics ← _FocusInheritedScope ← Focus ← Shortcuts ← Semantics ← _FocusInheritedScope ← ⋯",
+          "RenderSemanticsAnnotations#c5de2 Semantics ← _FocusInheritedScope ← Focus ← Shortcuts ← Semantics ← _FocusInheritedScope ← Focus ← Shortcuts ← DefaultTextEditingShortcuts ← Semantics ← _FocusInheritedScope ← Focus ← ⋯",
+          "RenderSemanticsAnnotations#5462c Semantics ← _FocusInheritedScope ← Focus ← Shortcuts ← DefaultTextEditingShortcuts ← Semantics ← _FocusInheritedScope ← Focus ← Shortcuts ← NotificationListener<NavigationNotification> ← _SharedAppModel ← SharedAppData ← ⋯",
+          "RenderSemanticsAnnotations#6f2e2 Semantics ← _FocusInheritedScope ← Focus ← Shortcuts ← NotificationListener<NavigationNotification> ← _SharedAppModel ← SharedAppData ← UnmanagedRestorationScope ← RestorationScope ← UnmanagedRestorationScope ← RootRestorationScope ← WidgetsApp-[GlobalObjectKey _MaterialAppState#31b99] ← ⋯",
+          "_ReusableRenderView#fc562 _RawViewInternal-[_DeprecatedRawViewKey FlutterView#53b1f] ← RawView ← View ← [root]",
+          "<WidgetsFlutterBinding>"
+        ],
+        "handleWidgets": [
+          {
+            "widget": "RawGestureDetector",
+            "render": "RenderSemanticsGestureHandler#e2fc1 relayoutBoundary=up1",
+            "rect": "Rect.fromLTRB(201.2, 425.8, 249.2, 473.8)"
+          },
+          {
+            "widget": "RawGestureDetector",
+            "render": "RenderSemanticsGestureHandler#ad4ce relayoutBoundary=up1",
+            "rect": "Rect.fromLTRB(269.9, 436.3, 317.9, 484.3)"
+          }
+        ],
+        "pid": 67187,
+        "handle": {
+          "x": 225.1640625,
+          "y": 449.75
+        },
+        "x": 201.0,
+        "y": 67.0,
+        "devicePixelRatio": 3.0
+      }
+    }
+  ],
+  "viewportFix": "仅在同章同 revision、布局不变、滚动正文带向前扩展时，以旧树标题段落计数取得原首字形的屏幕坐标，新树测量后补偿新增高度并保留该偏移；显式导航、布局变化与普通滚动继续清除旧保护。",
+  "coordinateContract": {
+    "active": "SDK start 端向前移动，按有方向规范 sourceBase 观察",
+    "fixed": "SDK end 端与 initialCanonicalSelection.end 完全一致；每个可解析样本也须保持",
+    "transition": "选择委托提供只读 FlowSelectionSnapshot.retainedSourceRange，在范围快照保留时直接返回与旧 raw 两端、选文及几何同批保留的规范范围，恢复完成即清空；探针不把旧 raw 偏移交给新正文索引，最终新树必须自行严格解析。保留阶段也逐样本检查固定端，不忽略空值或漂移。",
+    "page": "提交前窗后局部页索引可能增加；只有正文带 start 确实向前改变时允许局部页重算，规范阅读位置／范围和读取数仍须保持，像素位置另由 Widget 精确比较。",
+    "snapshot": "规范快照在实际 retainSelection 调用时同时保留，非按文本匹配或采样推断；80 项门控提交后恢复验证章身份、revision、两端精确相等和完成后清空。",
+    "raw": "向前追加会改变局部原始偏移，固定端核对全局规范坐标，不能比较 raw end 不变"
+  },
+  "historicalFailures": [
+    {
+      "report": {
+        "path": "/tmp/fbooks-selection-start-first-rtl-android-paged-20261124/report.json",
+        "bytes": 47907,
+        "sha256": "e02b8027ddbe8a9a4bb42e735aa94b6ef1c869ec02b2607bb9b0a5bd7de4e61b"
+      },
+      "driverLog": {
+        "path": "/tmp/fbooks-selection-start-first-rtl-android-paged-20261124.log",
+        "bytes": 515,
+        "sha256": "d05c53dc5fe078a337b8383f42f55c2e3478ccb2ebfd430f69b9548df7676c08"
+      },
+      "classification": "探针采样问题：三次补窗登记期间 sourceBase/sourceExtent 为 null，被旧门禁误判固定端漂移。所有可解析样本与最终结束端均为2925，无框架异常；未修改生产范围解析或放宽最终批注校验。随后独立发现并修复滚动前补窗的字形位移，另记录回归。"
+    }
+  ],
+  "additionalHistoricalFailures": [
+    {
+      "report": {
+        "path": "/tmp/fbooks-selection-start-final-rtl-android-scroll-20261124/report.json",
+        "bytes": 62146,
+        "sha256": "f309f85191b91b76ddda7d0356592fdbbc054600c4eab49fccc8d04a60c6fd18"
+      },
+      "classification": "原生滚动暴露 locator 不变而字形位移一行；局部页重算同时被旧探针当作自动翻页。生产按旧字形补偿新增高度，探针按实际正文带变化解释局部页。"
+    },
+    {
+      "report": {
+        "path": "/tmp/fbooks-selection-start-diagnostic-ltr-ios-paged-20261124/report.json",
+        "bytes": 40161,
+        "sha256": "9d87427271116edd4bbf9423d812d3dc3949a0d57aca3d857e81bfd04f0eecb9"
+      },
+      "classification": "采样问题：旧 raw 快照在新索引下可因重复短语解析为错误有效范围，结束端3218瞬态误观测2822；撤回 null／文本匹配推断，改用与原始快照同批保留的规范范围。最终范围严格新树解析，固定端每个样本仍须保持。"
+    }
+  ],
+  "regressionLogs": {
+    "viewportRed": {
+      "path": "/tmp/fbooks-selection-start-prepend-viewport-red.log",
+      "bytes": 32016,
+      "sha256": "afde747cf59f4b10ccc9c65c401ef5abc31935a88edc51cf925b39154b1190da"
+    },
+    "viewportFirstAttempt": {
+      "path": "/tmp/fbooks-selection-start-prepend-viewport-green.log",
+      "bytes": 32016,
+      "sha256": "e35c2a1fe5594618dcfc295b0f8668a7cecb24fc8c7fcb7421bdee7b142d087b"
+    },
+    "viewportStableAttempt": {
+      "path": "/tmp/fbooks-selection-start-prepend-viewport-stable.log",
+      "bytes": 32016,
+      "sha256": "dd8326ebeecafd6cd0060a715ff5caba68d7e29c05ccce94a6f91184de0fb381"
+    },
+    "viewportFinal": {
+      "path": "/tmp/fbooks-selection-start-prepend-viewport-final.log",
+      "bytes": 13213,
+      "sha256": "a93dfd652e9a4a601740722e2a5b0cb4edae18aa40eedbd9ce4854581113ea61"
+    }
+  },
+  "visual": {
+    "cases": 6,
+    "sizes": [
+      [
+        390,
+        844
+      ],
+      [
+        800,
+        1000
+      ],
+      [
+        1280,
+        900
+      ]
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "font": "Arial 正文；Widget 菜单为测试绑定字形，原生文字另由系统树与点击核对",
+    "log": {
+      "path": "/tmp/fbooks-selection-start-visual6.log",
+      "bytes": 767,
+      "sha256": "1e40a18e0cb3e16387985629fb7ed0ec36cb105f92b36623f77ad6e59370ac3d"
+    },
+    "originals": [
+      {
+        "bytes": 143961,
+        "format": "PNG",
+        "height": 844,
+        "path": "/tmp/fbooks-start-menu-touch-390-light.png",
+        "width": 390
+      },
+      {
+        "bytes": 179866,
+        "format": "PNG",
+        "height": 1000,
+        "path": "/tmp/fbooks-start-menu-touch-800-light.png",
+        "width": 800
+      },
+      {
+        "bytes": 167501,
+        "format": "PNG",
+        "height": 900,
+        "path": "/tmp/fbooks-start-menu-touch-1280-light.png",
+        "width": 1280
+      },
+      {
+        "bytes": 141188,
+        "format": "PNG",
+        "height": 844,
+        "path": "/tmp/fbooks-start-menu-touch-390-dark.png",
+        "width": 390
+      },
+      {
+        "bytes": 176926,
+        "format": "PNG",
+        "height": 1000,
+        "path": "/tmp/fbooks-start-menu-touch-800-dark.png",
+        "width": 800
+      },
+      {
+        "bytes": 166865,
+        "format": "PNG",
+        "height": 900,
+        "path": "/tmp/fbooks-start-menu-touch-1280-dark.png",
+        "width": 1280
+      }
+    ],
+    "contact": {
+      "png": {
+        "path": "/tmp/fbooks-start-touch-contact.png",
+        "bytes": 455179,
+        "sha256": "a10a02ae4e4afdabcadb77b5bb51cafc750975c9456aed0bae49189b6c8110a7"
+      },
+      "jpeg": {
+        "path": "/tmp/fbooks-start-touch-contact.jpg",
+        "bytes": 184861,
+        "sha256": "5dd94f06979de3a1e002289b9d31f8912a0a546c3846d77d0ba485dc5594d833"
+      },
+      "pixels": [
+        720,
+        1040
+      ]
+    },
+    "inspection": "已查看三尺寸明暗六图拼图，选区与实际点击菜单可见；原图本地保留，上传前使用较小 JPEG 副本。"
+  },
+  "sourceSha256": {
+    "lib/features/reader/presentation/flow_text_selection.dart": "34984853f2c48b553ec2859a35f7cb6c9841de35ffe982aa26e8c283dc97909a",
+    "lib/features/reader/presentation/flow_content_viewport.dart": "47155f46686868fa2da1003354356d2adcb98166235a9b3105e076e086656baf",
+    "lib/features/reader/presentation/flow_reader_page.dart": "ea2a47acdd3a8c76f8a645007e7ca284f6ec678ba33bad74b8b645224e4dbbef",
+    "lib/features/reader/presentation/flow_window_chapter_view.dart": "815b794d74bc34b564a777ff3b69bef9a028f1792ce1b371bae6e8e899fabcf1",
+    "lib/features/reader/presentation/flow_selection_boundary.dart": "a9d945dc36f6b753207412d432ca91724ae79e7460e133443c95ce3ef02ce6b3",
+    "tool/probe_flow_selection_paging.dart": "5c2515298169f15e3447e6d422f29838aa873fd37976ee237d6716a4bc7cb983",
+    "tool/run_flow_selection_paging.py": "61290f47116be4775147a222dc65d1238f43f0e400391714fb40cd2309e9fe8b"
+  },
+  "scopeLimits": [
+    "同章语义路径、单页分页／窗口滚动、RTL／LTR、Android/iOS 专用模拟器",
+    "初始章中部为诊断定位，不计原生滚动导航；每组实际长按、独立起始手柄拖动和菜单点击",
+    "不接真实数据库，不计新 OS 进程批注持久化、真机手感／性能、双页／跨章或全部双向内容",
+    "前补窗视口几何另做三尺寸明暗可见菜单检查，实际结果见 visual 字段"
+  ],
+  "reusableKnowledgeAssessment": "无需新增技能；规范坐标与旧原始范围的登记过渡、固定端身份及探针错误分类写入本期验收文档。"
+}

@@ -1,0 +1,71 @@
+{
+  "date": "2026-11-25",
+  "kind": "ios-native-scroll-reveals-offscreen-progress-anchor",
+  "classification": "existing product scroll-anchor boundary exposed by new scene",
+  "measurementAccepted": false,
+  "failure": "Bad state: Native turn did not persist a new readable position",
+  "completedGestures": 9,
+  "lastStateDiagnostic": {
+    "phase": "readable-proof-unavailable",
+    "atUs": 43390748,
+    "canonicalPosition": {
+      "chapterIndex": 19,
+      "chapterKey": "epub:chapter19.html#",
+      "revision": "20330-191befab-3ebfa5f7",
+      "start": 5005,
+      "end": 5005
+    },
+    "canonicalMovementObserved": true,
+    "frameNumber": 1862,
+    "pageIndex": 15,
+    "lastRegisteredFrame": 1862,
+    "lastTimingFrame": 1861,
+    "proofGeometry": {
+      "expectedStart": 5005,
+      "target": 5005,
+      "windowStart": 0,
+      "windowEnd": 20330,
+      "viewport": [
+        0.0,
+        47.0,
+        390.0,
+        810.0
+      ],
+      "paragraphCount": 396,
+      "mappedParagraphCount": 396,
+      "targetParagraph": 131,
+      "paragraphSourceStart": 4915,
+      "rawOffset": 90,
+      "rawLength": 102,
+      "targetIsWhitespace": false,
+      "paragraphBounds": [
+        24.0,
+        -119.13751221109305,
+        366.0,
+        66.86248778890695
+      ],
+      "targetBoxes": [
+        {
+          "bounds": [
+            24.0,
+            40.822250362149134,
+            39.732421875,
+            62.302719112149134
+          ],
+          "visible": false
+        }
+      ]
+    },
+    "proofRejection": "source-glyph-not-visible-or-hit"
+  },
+  "rawReport": "/tmp/fbooks-reading-local-v4-scroll-clip-ios-01/final/report.json",
+  "rawReportSha256": "20d9c68a37ad73011a71a944f4647f40a4d969f00edb81178e06e9e856d41c95",
+  "rootCause": "Paragraph box still intersects viewport because of trailing line gap, but last text row and stored source glyph are already above actual viewport clip. Existing anchorY guard only applied to paged mode.",
+  "regression": "Synthetic test proves complete prior text is above clip yet old saved canonical start=9 instead of next visible paragraph start>=19.",
+  "fix": "Apply existing offscreen-anchor guard to scroll as well as paged mode; no locator format or source changes.",
+  "limits": [
+    "Rejected group is not performance acceptance.",
+    "This differs from earlier observer clip-center failure, which was fixed separately.",
+    "Native proof after product fix remains required."
+  ]
+}

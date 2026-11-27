@@ -1,0 +1,4036 @@
+{
+  "date": "2026-11-26",
+  "kind": "current-product-source-two-device-three-main-samples-same-process-twenty-reopens",
+  "sceneCount": 6,
+  "repeatCountPerScene": 20,
+  "totalReopens": 120,
+  "initialOpens": 6,
+  "totalReports": 126,
+  "sourceGraphSha256": "caad91b251e229b1be02097bb4e5af672996c054935ebe2f8bdc1da74ea8c173",
+  "sameProductAndProbeSourceAcrossScenes": true,
+  "allSeriesContractsVerified": true,
+  "rows": [
+    {
+      "platform": "android",
+      "sample": "local",
+      "provenance": "/tmp/fbooks-reopen-grow-copy-fixed-local-android-20261126-01-provenance.json",
+      "summary": {
+        "pid": 32131,
+        "repeatCount": 20,
+        "reopenP95Us": 827773,
+        "reopenMinUs": 793584,
+        "reopenMaxUs": 841593,
+        "libraryIdleRssBytes": [
+          321216512,
+          349532160,
+          354807808,
+          348753920,
+          342872064,
+          350027776,
+          361537536,
+          349532160,
+          352129024,
+          350638080,
+          342478848,
+          341598208,
+          343269376,
+          343789568,
+          343830528,
+          337727488,
+          342925312,
+          348975104,
+          344854528,
+          343425024,
+          348590080
+        ],
+        "reportObservedRssBytes": [
+          360759296,
+          362070016,
+          355848192,
+          362409984,
+          356909056,
+          359481344,
+          356941824,
+          359321600,
+          353320960,
+          362188800,
+          361496576,
+          350568448,
+          350846976,
+          350916608,
+          349937664,
+          350052352,
+          351268864,
+          351227904,
+          350887936,
+          355778560,
+          351293440
+        ],
+        "libraryRssLastMinusFirstBytes": 27373568,
+        "limitations": "Descriptive same-process measurements, no approved same-process timing or RSS threshold. Includes probe/runtime allocations; RSS trend alone does not prove a leak."
+      },
+      "reports": [
+        {
+          "cycle": 0,
+          "path": "/tmp/fbooks-reopen-grow-copy-fixed-local-android-20261126-01/initial/report.json",
+          "sha256": "d15aa1b67fb18f1b424052e472fc59aa8e77d129403b0a58fb7ef070c2b3859b"
+        },
+        {
+          "cycle": 1,
+          "path": "/tmp/fbooks-reopen-grow-copy-fixed-local-android-20261126-01/01/report.json",
+          "sha256": "01f6bef825d7305eeb2f42c4df3f76140e47296b23f218ad3715895556bcce74"
+        },
+        {
+          "cycle": 2,
+          "path": "/tmp/fbooks-reopen-grow-copy-fixed-local-android-20261126-01/02/report.json",
+          "sha256": "3ea2f883246a168bca6f84a492589d68d1fb7d19a5e8f5a755f7c318d80891f7"
+        },
+        {
+          "cycle": 3,
+          "path": "/tmp/fbooks-reopen-grow-copy-fixed-local-android-20261126-01/03/report.json",
+          "sha256": "45de59201aefd010884b4e89c97a83b95e9f7724d0dbebe16b19be858ae60fb0"
+        },
+        {
+          "cycle": 4,
+          "path": "/tmp/fbooks-reopen-grow-copy-fixed-local-android-20261126-01/04/report.json",
+          "sha256": "75c8d10f2847149a0f6abe35b2020f2285def9d83eb00d5a770085cbe6e009ea"
+        },
+        {
+          "cycle": 5,
+          "path": "/tmp/fbooks-reopen-grow-copy-fixed-local-android-20261126-01/05/report.json",
+          "sha256": "84c477ff8f439028248eccc616bfbf1c4d2a6afe514525e81ef3b89a987be4a9"
+        },
+        {
+          "cycle": 6,
+          "path": "/tmp/fbooks-reopen-grow-copy-fixed-local-android-20261126-01/06/report.json",
+          "sha256": "73edd46ec69cb9fa91b9528eb2a7ab2a750ab1cb3babad5cdfc9902a74436f99"
+        },
+        {
+          "cycle": 7,
+          "path": "/tmp/fbooks-reopen-grow-copy-fixed-local-android-20261126-01/07/report.json",
+          "sha256": "0964fcab74fc4cc0e8226563277feb239c38323c4c11904afb0aec77fa7c07f8"
+        },
+        {
+          "cycle": 8,
+          "path": "/tmp/fbooks-reopen-grow-copy-fixed-local-android-20261126-01/08/report.json",
+          "sha256": "607bff62191a6f5d4a26794dd190dcdcb7d5ce232099416152d6f1231f78296d"
+        },
+        {
+          "cycle": 9,
+          "path": "/tmp/fbooks-reopen-grow-copy-fixed-local-android-20261126-01/09/report.json",
+          "sha256": "dbd7beadba96c815b046c11032e77947e3f94900207b564a40b8f136728d2296"
+        },
+        {
+          "cycle": 10,
+          "path": "/tmp/fbooks-reopen-grow-copy-fixed-local-android-20261126-01/10/report.json",
+          "sha256": "37f6f65ff31b0912967a205a4d939ea763eb68dd4e528ac7afd96652fb25e9ea"
+        },
+        {
+          "cycle": 11,
+          "path": "/tmp/fbooks-reopen-grow-copy-fixed-local-android-20261126-01/11/report.json",
+          "sha256": "2906f34970154f548497db90bd4dc39d376920c1df8a2659779b62e2c7b7b945"
+        },
+        {
+          "cycle": 12,
+          "path": "/tmp/fbooks-reopen-grow-copy-fixed-local-android-20261126-01/12/report.json",
+          "sha256": "58e59b34158cd7d92c1b4376d1384d103940db01824431844b5c051a183e81f3"
+        },
+        {
+          "cycle": 13,
+          "path": "/tmp/fbooks-reopen-grow-copy-fixed-local-android-20261126-01/13/report.json",
+          "sha256": "354d0e28746acd7eace111b43f1ef92604d19bdee39db562976afceeb46838be"
+        },
+        {
+          "cycle": 14,
+          "path": "/tmp/fbooks-reopen-grow-copy-fixed-local-android-20261126-01/14/report.json",
+          "sha256": "1b30766b4d61010bce3b6f3e50c4cec22eb373f5218c8f2f04a117609032f98a"
+        },
+        {
+          "cycle": 15,
+          "path": "/tmp/fbooks-reopen-grow-copy-fixed-local-android-20261126-01/15/report.json",
+          "sha256": "4e24dcbedf62efabbf90c74b32d49c3f6d020720a9712a98fdf7cf8fddfdc9f4"
+        },
+        {
+          "cycle": 16,
+          "path": "/tmp/fbooks-reopen-grow-copy-fixed-local-android-20261126-01/16/report.json",
+          "sha256": "ca9639f965036105f9948ffcd21d73465d94543e9dbfc7f9cb956db43a75a266"
+        },
+        {
+          "cycle": 17,
+          "path": "/tmp/fbooks-reopen-grow-copy-fixed-local-android-20261126-01/17/report.json",
+          "sha256": "49d12fe0a9773dcb27b5bacbc9b8860206a305de251b57de296b203a01676236"
+        },
+        {
+          "cycle": 18,
+          "path": "/tmp/fbooks-reopen-grow-copy-fixed-local-android-20261126-01/18/report.json",
+          "sha256": "be6a7eb29b2b46d00273ad90f2d871d3b8790d94ea15a085f7c61ef0ba9f47d3"
+        },
+        {
+          "cycle": 19,
+          "path": "/tmp/fbooks-reopen-grow-copy-fixed-local-android-20261126-01/19/report.json",
+          "sha256": "af6bd190c74707b736e7589df59e32400818f827baf67966d6df64ecb93e5ee5"
+        },
+        {
+          "cycle": 20,
+          "path": "/tmp/fbooks-reopen-grow-copy-fixed-local-android-20261126-01/20/report.json",
+          "sha256": "d2450693f86bb1cb661a8f01dcc4032857e42017daf1165871f272aa99586f2a"
+        }
+      ],
+      "environment": "/tmp/fbooks-reopen-grow-copy-fixed-local-android-20261126-01/environment.json",
+      "readableUs": [
+        804795,
+        817008,
+        807612,
+        797510,
+        800261,
+        815994,
+        824556,
+        824729,
+        822822,
+        841593,
+        807789,
+        819082,
+        803293,
+        817716,
+        803495,
+        804875,
+        819754,
+        818558,
+        827773,
+        793584
+      ],
+      "initialEnvironmentEvidence": {
+        "path": "/tmp/fbooks-reopen-grow-copy-fixed-local-android-20261126-01/initial/environment.json",
+        "sha256": "8e7cef5afa4dd9ce1fd4719023a54fca307e07df158dd360194262a291926ad2"
+      },
+      "driverEnvironmentSha256": "df84bb51144e3cd5095e0f8b871aa46457122ee222115bd0f2c16f51af297955",
+      "sourceGraphSha256": "caad91b251e229b1be02097bb4e5af672996c054935ebe2f8bdc1da74ea8c173",
+      "nativeSourceGraphSha256": "bf6403e089bbe94f5b069ab345653e1e24a70d7014cee088f03ea6659d821f7b",
+      "nativeSourceScope": "android excluding generated/cache directories",
+      "sampleSha256": "a31973b35b706fc1cbcf752e2d5e4f4afb46f385b313628d33be8f584cc4b8f0",
+      "apkSha256": "e85981467ee025702558a92d46ea767d56ebbfc08945714ee9df858d256efc03",
+      "appFilesSha256": null,
+      "canonicalPosition": {
+        "index": 5,
+        "version": 1,
+        "revision": "381-469b63e0-87413cc2",
+        "start": 20,
+        "end": 20,
+        "chapterKeySha256": "8c27055ad7adf1c2685592b392ddaf74459eb65ec5e07189676a94c09fe92c15"
+      },
+      "renderSettings": {
+        "mode": "paged",
+        "doublePage": false,
+        "direction": "leftToRight",
+        "fontSize": 18.0,
+        "fontId": "",
+        "fallbackFontId": "",
+        "lineHeight": 1.7,
+        "horizontalPadding": 24.0,
+        "topPadding": 16.0,
+        "bottomPadding": 8.0,
+        "paragraphSpacing": 0.0,
+        "firstLineIndent": 0,
+        "letterSpacing": 0.0,
+        "alignment": "inherit",
+        "appearance": "light",
+        "renderer": "mesh",
+        "viewportWidth": 411.42857142857144,
+        "viewportHeight": 858.6666666666667,
+        "devicePixelRatio": 2.625,
+        "refreshRateHz": 120.00000762939453,
+        "textScaleAtOne": 1.0,
+        "sourceChapterLength": 381,
+        "windowStart": 0,
+        "windowEnd": 381
+      },
+      "sameProcessPositionAndSettingsVerified": true,
+      "cycles": [
+        {
+          "cycle": 0,
+          "pid": 32131,
+          "readableUs": 7118745,
+          "libraryIdleRssBytes": 321216512,
+          "reportObservedRssBytes": 360759296,
+          "openSampledRssPeakBytes": 351731712,
+          "processMaxRssBytes": 360759296,
+          "rssSamplingIntervalUs": 50000,
+          "sourceUnchanged": true,
+          "clockResidualUs": 7,
+          "measurementAccepted": true
+        },
+        {
+          "cycle": 1,
+          "pid": 32131,
+          "readableUs": 804795,
+          "libraryIdleRssBytes": 349532160,
+          "reportObservedRssBytes": 362070016,
+          "openSampledRssPeakBytes": 362070016,
+          "processMaxRssBytes": 367030272,
+          "rssSamplingIntervalUs": 50000,
+          "sourceUnchanged": true,
+          "clockResidualUs": 6,
+          "measurementAccepted": true
+        },
+        {
+          "cycle": 2,
+          "pid": 32131,
+          "readableUs": 817008,
+          "libraryIdleRssBytes": 354807808,
+          "reportObservedRssBytes": 355848192,
+          "openSampledRssPeakBytes": 356601856,
+          "processMaxRssBytes": 368033792,
+          "rssSamplingIntervalUs": 50000,
+          "sourceUnchanged": true,
+          "clockResidualUs": 6,
+          "measurementAccepted": true
+        },
+        {
+          "cycle": 3,
+          "pid": 32131,
+          "readableUs": 807612,
+          "libraryIdleRssBytes": 348753920,
+          "reportObservedRssBytes": 362409984,
+          "openSampledRssPeakBytes": 362360832,
+          "processMaxRssBytes": 368033792,
+          "rssSamplingIntervalUs": 50000,
+          "sourceUnchanged": true,
+          "clockResidualUs": 9,
+          "measurementAccepted": true
+        },
+        {
+          "cycle": 4,
+          "pid": 32131,
+          "readableUs": 797510,
+          "libraryIdleRssBytes": 342872064,
+          "reportObservedRssBytes": 356909056,
+          "openSampledRssPeakBytes": 356372480,
+          "processMaxRssBytes": 368435200,
+          "rssSamplingIntervalUs": 50000,
+          "sourceUnchanged": true,
+          "clockResidualUs": 5,
+          "measurementAccepted": true
+        },
+        {
+          "cycle": 5,
+          "pid": 32131,
+          "readableUs": 800261,
+          "libraryIdleRssBytes": 350027776,
+          "reportObservedRssBytes": 359481344,
+          "openSampledRssPeakBytes": 363515904,
+          "processMaxRssBytes": 368435200,
+          "rssSamplingIntervalUs": 50000,
+          "sourceUnchanged": true,
+          "clockResidualUs": 8,
+          "measurementAccepted": true
+        },
+        {
+          "cycle": 6,
+          "pid": 32131,
+          "readableUs": 815994,
+          "libraryIdleRssBytes": 361537536,
+          "reportObservedRssBytes": 356941824,
+          "openSampledRssPeakBytes": 367493120,
+          "processMaxRssBytes": 368435200,
+          "rssSamplingIntervalUs": 50000,
+          "sourceUnchanged": true,
+          "clockResidualUs": 7,
+          "measurementAccepted": true
+        },
+        {
+          "cycle": 7,
+          "pid": 32131,
+          "readableUs": 824556,
+          "libraryIdleRssBytes": 349532160,
+          "reportObservedRssBytes": 359321600,
+          "openSampledRssPeakBytes": 359374848,
+          "processMaxRssBytes": 368435200,
+          "rssSamplingIntervalUs": 50000,
+          "sourceUnchanged": true,
+          "clockResidualUs": 5,
+          "measurementAccepted": true
+        },
+        {
+          "cycle": 8,
+          "pid": 32131,
+          "readableUs": 824729,
+          "libraryIdleRssBytes": 352129024,
+          "reportObservedRssBytes": 353320960,
+          "openSampledRssPeakBytes": 356679680,
+          "processMaxRssBytes": 368435200,
+          "rssSamplingIntervalUs": 50000,
+          "sourceUnchanged": true,
+          "clockResidualUs": 3,
+          "measurementAccepted": true
+        },
+        {
+          "cycle": 9,
+          "pid": 32131,
+          "readableUs": 822822,
+          "libraryIdleRssBytes": 350638080,
+          "reportObservedRssBytes": 362188800,
+          "openSampledRssPeakBytes": 362823680,
+          "processMaxRssBytes": 368435200,
+          "rssSamplingIntervalUs": 50000,
+          "sourceUnchanged": true,
+          "clockResidualUs": 4,
+          "measurementAccepted": true
+        },
+        {
+          "cycle": 10,
+          "pid": 32131,
+          "readableUs": 841593,
+          "libraryIdleRssBytes": 342478848,
+          "reportObservedRssBytes": 361496576,
+          "openSampledRssPeakBytes": 362012672,
+          "processMaxRssBytes": 368435200,
+          "rssSamplingIntervalUs": 50000,
+          "sourceUnchanged": true,
+          "clockResidualUs": 5,
+          "measurementAccepted": true
+        },
+        {
+          "cycle": 11,
+          "pid": 32131,
+          "readableUs": 807789,
+          "libraryIdleRssBytes": 341598208,
+          "reportObservedRssBytes": 350568448,
+          "openSampledRssPeakBytes": 345157632,
+          "processMaxRssBytes": 368435200,
+          "rssSamplingIntervalUs": 50000,
+          "sourceUnchanged": true,
+          "clockResidualUs": 7,
+          "measurementAccepted": true
+        },
+        {
+          "cycle": 12,
+          "pid": 32131,
+          "readableUs": 819082,
+          "libraryIdleRssBytes": 343269376,
+          "reportObservedRssBytes": 350846976,
+          "openSampledRssPeakBytes": 350846976,
+          "processMaxRssBytes": 368435200,
+          "rssSamplingIntervalUs": 50000,
+          "sourceUnchanged": true,
+          "clockResidualUs": 7,
+          "measurementAccepted": true
+        },
+        {
+          "cycle": 13,
+          "pid": 32131,
+          "readableUs": 803293,
+          "libraryIdleRssBytes": 343789568,
+          "reportObservedRssBytes": 350916608,
+          "openSampledRssPeakBytes": 350429184,
+          "processMaxRssBytes": 368435200,
+          "rssSamplingIntervalUs": 50000,
+          "sourceUnchanged": true,
+          "clockResidualUs": 7,
+          "measurementAccepted": true
+        },
+        {
+          "cycle": 14,
+          "pid": 32131,
+          "readableUs": 817716,
+          "libraryIdleRssBytes": 343830528,
+          "reportObservedRssBytes": 349937664,
+          "openSampledRssPeakBytes": 349978624,
+          "processMaxRssBytes": 368435200,
+          "rssSamplingIntervalUs": 50000,
+          "sourceUnchanged": true,
+          "clockResidualUs": 5,
+          "measurementAccepted": true
+        },
+        {
+          "cycle": 15,
+          "pid": 32131,
+          "readableUs": 803495,
+          "libraryIdleRssBytes": 337727488,
+          "reportObservedRssBytes": 350052352,
+          "openSampledRssPeakBytes": 350564352,
+          "processMaxRssBytes": 368435200,
+          "rssSamplingIntervalUs": 50000,
+          "sourceUnchanged": true,
+          "clockResidualUs": 5,
+          "measurementAccepted": true
+        },
+        {
+          "cycle": 16,
+          "pid": 32131,
+          "readableUs": 804875,
+          "libraryIdleRssBytes": 342925312,
+          "reportObservedRssBytes": 351268864,
+          "openSampledRssPeakBytes": 355627008,
+          "processMaxRssBytes": 368435200,
+          "rssSamplingIntervalUs": 50000,
+          "sourceUnchanged": true,
+          "clockResidualUs": 7,
+          "measurementAccepted": true
+        },
+        {
+          "cycle": 17,
+          "pid": 32131,
+          "readableUs": 819754,
+          "libraryIdleRssBytes": 348975104,
+          "reportObservedRssBytes": 351227904,
+          "openSampledRssPeakBytes": 351289344,
+          "processMaxRssBytes": 368435200,
+          "rssSamplingIntervalUs": 50000,
+          "sourceUnchanged": true,
+          "clockResidualUs": 7,
+          "measurementAccepted": true
+        },
+        {
+          "cycle": 18,
+          "pid": 32131,
+          "readableUs": 818558,
+          "libraryIdleRssBytes": 344854528,
+          "reportObservedRssBytes": 350887936,
+          "openSampledRssPeakBytes": 350887936,
+          "processMaxRssBytes": 368435200,
+          "rssSamplingIntervalUs": 50000,
+          "sourceUnchanged": true,
+          "clockResidualUs": 6,
+          "measurementAccepted": true
+        },
+        {
+          "cycle": 19,
+          "pid": 32131,
+          "readableUs": 827773,
+          "libraryIdleRssBytes": 343425024,
+          "reportObservedRssBytes": 355778560,
+          "openSampledRssPeakBytes": 355778560,
+          "processMaxRssBytes": 368435200,
+          "rssSamplingIntervalUs": 50000,
+          "sourceUnchanged": true,
+          "clockResidualUs": 6,
+          "measurementAccepted": true
+        },
+        {
+          "cycle": 20,
+          "pid": 32131,
+          "readableUs": 793584,
+          "libraryIdleRssBytes": 348590080,
+          "reportObservedRssBytes": 351293440,
+          "openSampledRssPeakBytes": 356040704,
+          "processMaxRssBytes": 368435200,
+          "rssSamplingIntervalUs": 50000,
+          "sourceUnchanged": true,
+          "clockResidualUs": 7,
+          "measurementAccepted": true
+        }
+      ],
+      "reopenMedianUs": 816501.0,
+      "warmLibraryRssFirstBytes": 349532160,
+      "warmLibraryRssLastBytes": 348590080,
+      "warmLibraryRssMinBytes": 337727488,
+      "warmLibraryRssMaxBytes": 361537536,
+      "warmLibraryRssLastMinusFirstBytes": -942080,
+      "initialOpenIsSeparateFromRepeatStatistics": true,
+      "sameProcessTimingOrRssTargetApproved": false
+    },
+    {
+      "platform": "android",
+      "sample": "windows",
+      "provenance": "/tmp/fbooks-reopen-grow-copy-fixed-windows-android-20261126-01-provenance.json",
+      "summary": {
+        "pid": 2952,
+        "repeatCount": 20,
+        "reopenP95Us": 695527,
+        "reopenMinUs": 582399,
+        "reopenMaxUs": 698638,
+        "libraryIdleRssBytes": [
+          302608384,
+          355520512,
+          354230272,
+          354652160,
+          356245504,
+          355753984,
+          358821888,
+          351019008,
+          365428736,
+          355627008,
+          356433920,
+          356720640,
+          351752192,
+          353333248,
+          349966336,
+          350330880,
+          344211456,
+          355131392,
+          352964608,
+          349749248,
+          344834048
+        ],
+        "reportObservedRssBytes": [
+          356474880,
+          357400576,
+          358281216,
+          359776256,
+          358694912,
+          362717184,
+          359976960,
+          368275456,
+          359010304,
+          358985728,
+          359063552,
+          354119680,
+          355741696,
+          352600064,
+          352972800,
+          359849984,
+          358076416,
+          356216832,
+          352047104,
+          353730560,
+          350973952
+        ],
+        "libraryRssLastMinusFirstBytes": 42225664,
+        "limitations": "Descriptive same-process measurements, no approved same-process timing or RSS threshold. Includes probe/runtime allocations; RSS trend alone does not prove a leak."
+      },
+      "reports": [
+        {
+          "cycle": 0,
+          "path": "/tmp/fbooks-reopen-grow-copy-fixed-windows-android-20261126-01/initial/report.json",
+          "sha256": "e96a91e1241a4c00cb50e13b6b5b6d18d2ec0a93570de2bd4e638cc653055d79"
+        },
+        {
+          "cycle": 1,
+          "path": "/tmp/fbooks-reopen-grow-copy-fixed-windows-android-20261126-01/01/report.json",
+          "sha256": "404e721ddf867d8fc9a424a7913a353cb2c49a27af5eee27beb626c1ee42ee3a"
+        },
+        {
+          "cycle": 2,
+          "path": "/tmp/fbooks-reopen-grow-copy-fixed-windows-android-20261126-01/02/report.json",
+          "sha256": "c5e93e4522cb38b111ec121e082cd90cfb091251653520c2efeae6a6c52fd90c"
+        },
+        {
+          "cycle": 3,
+          "path": "/tmp/fbooks-reopen-grow-copy-fixed-windows-android-20261126-01/03/report.json",
+          "sha256": "594c4c843b29f0579e8278cf5df4d5fcfe27a55fd354b5d79fa5fedb4a2a6fea"
+        },
+        {
+          "cycle": 4,
+          "path": "/tmp/fbooks-reopen-grow-copy-fixed-windows-android-20261126-01/04/report.json",
+          "sha256": "05849aa17c11c30b5dbf8938d804ff4c129a99f8d3f92152745267bdc4b619ed"
+        },
+        {
+          "cycle": 5,
+          "path": "/tmp/fbooks-reopen-grow-copy-fixed-windows-android-20261126-01/05/report.json",
+          "sha256": "ffec5a043de1f2b7c6b26ba273274fe5d6df4a24ab68e9453cee3a6368611454"
+        },
+        {
+          "cycle": 6,
+          "path": "/tmp/fbooks-reopen-grow-copy-fixed-windows-android-20261126-01/06/report.json",
+          "sha256": "492bcbde769dd1b286d9c80919e2c9248c91fd2ae8ad518bf41be3386eee5e7c"
+        },
+        {
+          "cycle": 7,
+          "path": "/tmp/fbooks-reopen-grow-copy-fixed-windows-android-20261126-01/07/report.json",
+          "sha256": "3edca0b052b011fb7965135ac171da4e45b0e8a35bdb2629a4d80108d8f59fbb"
+        },
+        {
+          "cycle": 8,
+          "path": "/tmp/fbooks-reopen-grow-copy-fixed-windows-android-20261126-01/08/report.json",
+          "sha256": "cc0d80a2c9a0d6867d3aea312928b0536479f75e40eeb99effac9c0866bf9876"
+        },
+        {
+          "cycle": 9,
+          "path": "/tmp/fbooks-reopen-grow-copy-fixed-windows-android-20261126-01/09/report.json",
+          "sha256": "d69eda8db0d81191dd48dbd5283d11a8fe4316d0ad409088c8ab5132230bd430"
+        },
+        {
+          "cycle": 10,
+          "path": "/tmp/fbooks-reopen-grow-copy-fixed-windows-android-20261126-01/10/report.json",
+          "sha256": "1f5c849ff2c184988ce9a130ffe4c1743784059bbe61b020baec36e145cd8276"
+        },
+        {
+          "cycle": 11,
+          "path": "/tmp/fbooks-reopen-grow-copy-fixed-windows-android-20261126-01/11/report.json",
+          "sha256": "d30ee847547078a1ede18dd0707400f7afb96aa27658677fe934d0cfa0819746"
+        },
+        {
+          "cycle": 12,
+          "path": "/tmp/fbooks-reopen-grow-copy-fixed-windows-android-20261126-01/12/report.json",
+          "sha256": "94a14e3256e17bbab2b7ac8c7d764c99a7cdd7e0179d4ca1c59c93541e465d06"
+        },
+        {
+          "cycle": 13,
+          "path": "/tmp/fbooks-reopen-grow-copy-fixed-windows-android-20261126-01/13/report.json",
+          "sha256": "d4e85a86774a5c291a85b8ba097cadf87b2ec8b751722d3e277541b64b7dd46a"
+        },
+        {
+          "cycle": 14,
+          "path": "/tmp/fbooks-reopen-grow-copy-fixed-windows-android-20261126-01/14/report.json",
+          "sha256": "fd6678abd3bc49a888e7795cb620708d16ad9ffbcc3c506d02d304a803d1f4f2"
+        },
+        {
+          "cycle": 15,
+          "path": "/tmp/fbooks-reopen-grow-copy-fixed-windows-android-20261126-01/15/report.json",
+          "sha256": "769707c9ab122a43b686348f270ee3fa0b619e6ef76b4160338965d6aca81ddd"
+        },
+        {
+          "cycle": 16,
+          "path": "/tmp/fbooks-reopen-grow-copy-fixed-windows-android-20261126-01/16/report.json",
+          "sha256": "f61e92bd97929f4a6baff07d5358ed2ba088ce8db3bf5412e4516f4984658b6f"
+        },
+        {
+          "cycle": 17,
+          "path": "/tmp/fbooks-reopen-grow-copy-fixed-windows-android-20261126-01/17/report.json",
+          "sha256": "89500e04d0bf0b7868f98fb74298d201296069e03a606080db94b4c08ef995cf"
+        },
+        {
+          "cycle": 18,
+          "path": "/tmp/fbooks-reopen-grow-copy-fixed-windows-android-20261126-01/18/report.json",
+          "sha256": "25c3776a3367586701feae520b657d9fd1585cf0f66580bc83e3f0ec51d69829"
+        },
+        {
+          "cycle": 19,
+          "path": "/tmp/fbooks-reopen-grow-copy-fixed-windows-android-20261126-01/19/report.json",
+          "sha256": "67a67821002e364615f67d1b4b3ab659a046a24a55db87285cb6204170b934a5"
+        },
+        {
+          "cycle": 20,
+          "path": "/tmp/fbooks-reopen-grow-copy-fixed-windows-android-20261126-01/20/report.json",
+          "sha256": "a1d3f80562729ff64ae5bc0428f20d05b15c993956ebe9c78ca8900928a480c6"
+        }
+      ],
+      "environment": "/tmp/fbooks-reopen-grow-copy-fixed-windows-android-20261126-01/environment.json",
+      "readableUs": [
+        596456,
+        643485,
+        595988,
+        582399,
+        612532,
+        612776,
+        587744,
+        617502,
+        588416,
+        596804,
+        601180,
+        596422,
+        626086,
+        607818,
+        646889,
+        673634,
+        653432,
+        677070,
+        698638,
+        695527
+      ],
+      "initialEnvironmentEvidence": {
+        "path": "/tmp/fbooks-reopen-grow-copy-fixed-windows-android-20261126-01/initial/environment.json",
+        "sha256": "e5629ec23a09b6b0e4eb7afebab4d96a17aed0d91a1847828152f86afd4e57f7"
+      },
+      "driverEnvironmentSha256": "1f7b1f860c9451670733299c918434bdd230821ad7e6dcabd64fd02785c83cab",
+      "sourceGraphSha256": "caad91b251e229b1be02097bb4e5af672996c054935ebe2f8bdc1da74ea8c173",
+      "nativeSourceGraphSha256": "bf6403e089bbe94f5b069ab345653e1e24a70d7014cee088f03ea6659d821f7b",
+      "nativeSourceScope": "android excluding generated/cache directories",
+      "sampleSha256": "ebad50880d61d5b5ffef694044ecc9256c0bcf439844ba9c5ba6cf33a42564f9",
+      "apkSha256": "44b1e47a7673677b5679e881d2b95c0a9f8ba03e1b9e1a183bc9e66471fae925",
+      "appFilesSha256": null,
+      "canonicalPosition": {
+        "index": 0,
+        "version": 1,
+        "key": "epub:chapter.xhtml#",
+        "revision": "1599690-46aa3ca3-a5ff2325",
+        "start": 20,
+        "end": 20
+      },
+      "renderSettings": {
+        "mode": "paged",
+        "doublePage": false,
+        "direction": "leftToRight",
+        "fontSize": 18.0,
+        "fontId": "",
+        "fallbackFontId": "",
+        "lineHeight": 1.7,
+        "horizontalPadding": 24.0,
+        "topPadding": 16.0,
+        "bottomPadding": 8.0,
+        "paragraphSpacing": 0.0,
+        "firstLineIndent": 0,
+        "letterSpacing": 0.0,
+        "alignment": "inherit",
+        "appearance": "light",
+        "renderer": "mesh",
+        "viewportWidth": 411.42857142857144,
+        "viewportHeight": 858.6666666666667,
+        "devicePixelRatio": 2.625,
+        "refreshRateHz": 120.00000762939453,
+        "textScaleAtOne": 1.0,
+        "sourceChapterLength": 1599690,
+        "windowStart": 0,
+        "windowEnd": 63926
+      },
+      "sameProcessPositionAndSettingsVerified": true,
+      "cycles": [
+        {
+          "cycle": 0,
+          "pid": 2952,
+          "readableUs": 1723771,
+          "libraryIdleRssBytes": 302608384,
+          "reportObservedRssBytes": 356474880,
+          "openSampledRssPeakBytes": 376320000,
+          "processMaxRssBytes": 376320000,
+          "rssSamplingIntervalUs": 50000,
+          "sourceUnchanged": true,
+          "clockResidualUs": 5,
+          "measurementAccepted": true
+        },
+        {
+          "cycle": 1,
+          "pid": 2952,
+          "readableUs": 596456,
+          "libraryIdleRssBytes": 355520512,
+          "reportObservedRssBytes": 357400576,
+          "openSampledRssPeakBytes": 414433280,
+          "processMaxRssBytes": 414629888,
+          "rssSamplingIntervalUs": 50000,
+          "sourceUnchanged": true,
+          "clockResidualUs": 7,
+          "measurementAccepted": true
+        },
+        {
+          "cycle": 2,
+          "pid": 2952,
+          "readableUs": 643485,
+          "libraryIdleRssBytes": 354230272,
+          "reportObservedRssBytes": 358281216,
+          "openSampledRssPeakBytes": 397049856,
+          "processMaxRssBytes": 414629888,
+          "rssSamplingIntervalUs": 50000,
+          "sourceUnchanged": true,
+          "clockResidualUs": 8,
+          "measurementAccepted": true
+        },
+        {
+          "cycle": 3,
+          "pid": 2952,
+          "readableUs": 595988,
+          "libraryIdleRssBytes": 354652160,
+          "reportObservedRssBytes": 359776256,
+          "openSampledRssPeakBytes": 390729728,
+          "processMaxRssBytes": 414629888,
+          "rssSamplingIntervalUs": 50000,
+          "sourceUnchanged": true,
+          "clockResidualUs": 5,
+          "measurementAccepted": true
+        },
+        {
+          "cycle": 4,
+          "pid": 2952,
+          "readableUs": 582399,
+          "libraryIdleRssBytes": 356245504,
+          "reportObservedRssBytes": 358694912,
+          "openSampledRssPeakBytes": 415158272,
+          "processMaxRssBytes": 415158272,
+          "rssSamplingIntervalUs": 50000,
+          "sourceUnchanged": true,
+          "clockResidualUs": 7,
+          "measurementAccepted": true
+        },
+        {
+          "cycle": 5,
+          "pid": 2952,
+          "readableUs": 612532,
+          "libraryIdleRssBytes": 355753984,
+          "reportObservedRssBytes": 362717184,
+          "openSampledRssPeakBytes": 392368128,
+          "processMaxRssBytes": 415158272,
+          "rssSamplingIntervalUs": 50000,
+          "sourceUnchanged": true,
+          "clockResidualUs": 5,
+          "measurementAccepted": true
+        },
+        {
+          "cycle": 6,
+          "pid": 2952,
+          "readableUs": 612776,
+          "libraryIdleRssBytes": 358821888,
+          "reportObservedRssBytes": 359976960,
+          "openSampledRssPeakBytes": 387854336,
+          "processMaxRssBytes": 415158272,
+          "rssSamplingIntervalUs": 50000,
+          "sourceUnchanged": true,
+          "clockResidualUs": 6,
+          "measurementAccepted": true
+        },
+        {
+          "cycle": 7,
+          "pid": 2952,
+          "readableUs": 587744,
+          "libraryIdleRssBytes": 351019008,
+          "reportObservedRssBytes": 368275456,
+          "openSampledRssPeakBytes": 418762752,
+          "processMaxRssBytes": 422780928,
+          "rssSamplingIntervalUs": 50000,
+          "sourceUnchanged": true,
+          "clockResidualUs": 7,
+          "measurementAccepted": true
+        },
+        {
+          "cycle": 8,
+          "pid": 2952,
+          "readableUs": 617502,
+          "libraryIdleRssBytes": 365428736,
+          "reportObservedRssBytes": 359010304,
+          "openSampledRssPeakBytes": 389369856,
+          "processMaxRssBytes": 422780928,
+          "rssSamplingIntervalUs": 50000,
+          "sourceUnchanged": true,
+          "clockResidualUs": 7,
+          "measurementAccepted": true
+        },
+        {
+          "cycle": 9,
+          "pid": 2952,
+          "readableUs": 588416,
+          "libraryIdleRssBytes": 355627008,
+          "reportObservedRssBytes": 358985728,
+          "openSampledRssPeakBytes": 418742272,
+          "processMaxRssBytes": 422780928,
+          "rssSamplingIntervalUs": 50000,
+          "sourceUnchanged": true,
+          "clockResidualUs": 5,
+          "measurementAccepted": true
+        },
+        {
+          "cycle": 10,
+          "pid": 2952,
+          "readableUs": 596804,
+          "libraryIdleRssBytes": 356433920,
+          "reportObservedRssBytes": 359063552,
+          "openSampledRssPeakBytes": 419115008,
+          "processMaxRssBytes": 422780928,
+          "rssSamplingIntervalUs": 50000,
+          "sourceUnchanged": true,
+          "clockResidualUs": 261,
+          "measurementAccepted": true
+        },
+        {
+          "cycle": 11,
+          "pid": 2952,
+          "readableUs": 601180,
+          "libraryIdleRssBytes": 356720640,
+          "reportObservedRssBytes": 354119680,
+          "openSampledRssPeakBytes": 380133376,
+          "processMaxRssBytes": 422780928,
+          "rssSamplingIntervalUs": 50000,
+          "sourceUnchanged": true,
+          "clockResidualUs": 6,
+          "measurementAccepted": true
+        },
+        {
+          "cycle": 12,
+          "pid": 2952,
+          "readableUs": 596422,
+          "libraryIdleRssBytes": 351752192,
+          "reportObservedRssBytes": 355741696,
+          "openSampledRssPeakBytes": 408788992,
+          "processMaxRssBytes": 422780928,
+          "rssSamplingIntervalUs": 50000,
+          "sourceUnchanged": true,
+          "clockResidualUs": 6,
+          "measurementAccepted": true
+        },
+        {
+          "cycle": 13,
+          "pid": 2952,
+          "readableUs": 626086,
+          "libraryIdleRssBytes": 353333248,
+          "reportObservedRssBytes": 352600064,
+          "openSampledRssPeakBytes": 414076928,
+          "processMaxRssBytes": 422780928,
+          "rssSamplingIntervalUs": 50000,
+          "sourceUnchanged": true,
+          "clockResidualUs": 7,
+          "measurementAccepted": true
+        },
+        {
+          "cycle": 14,
+          "pid": 2952,
+          "readableUs": 607818,
+          "libraryIdleRssBytes": 349966336,
+          "reportObservedRssBytes": 352972800,
+          "openSampledRssPeakBytes": 380235776,
+          "processMaxRssBytes": 422780928,
+          "rssSamplingIntervalUs": 50000,
+          "sourceUnchanged": true,
+          "clockResidualUs": 5,
+          "measurementAccepted": true
+        },
+        {
+          "cycle": 15,
+          "pid": 2952,
+          "readableUs": 646889,
+          "libraryIdleRssBytes": 350330880,
+          "reportObservedRssBytes": 359849984,
+          "openSampledRssPeakBytes": 415375360,
+          "processMaxRssBytes": 422780928,
+          "rssSamplingIntervalUs": 50000,
+          "sourceUnchanged": true,
+          "clockResidualUs": 7,
+          "measurementAccepted": true
+        },
+        {
+          "cycle": 16,
+          "pid": 2952,
+          "readableUs": 673634,
+          "libraryIdleRssBytes": 344211456,
+          "reportObservedRssBytes": 358076416,
+          "openSampledRssPeakBytes": 398929920,
+          "processMaxRssBytes": 422780928,
+          "rssSamplingIntervalUs": 50000,
+          "sourceUnchanged": true,
+          "clockResidualUs": 5,
+          "measurementAccepted": true
+        },
+        {
+          "cycle": 17,
+          "pid": 2952,
+          "readableUs": 653432,
+          "libraryIdleRssBytes": 355131392,
+          "reportObservedRssBytes": 356216832,
+          "openSampledRssPeakBytes": 413081600,
+          "processMaxRssBytes": 422780928,
+          "rssSamplingIntervalUs": 50000,
+          "sourceUnchanged": true,
+          "clockResidualUs": 8,
+          "measurementAccepted": true
+        },
+        {
+          "cycle": 18,
+          "pid": 2952,
+          "readableUs": 677070,
+          "libraryIdleRssBytes": 352964608,
+          "reportObservedRssBytes": 352047104,
+          "openSampledRssPeakBytes": 410697728,
+          "processMaxRssBytes": 422780928,
+          "rssSamplingIntervalUs": 50000,
+          "sourceUnchanged": true,
+          "clockResidualUs": 5,
+          "measurementAccepted": true
+        },
+        {
+          "cycle": 19,
+          "pid": 2952,
+          "readableUs": 698638,
+          "libraryIdleRssBytes": 349749248,
+          "reportObservedRssBytes": 353730560,
+          "openSampledRssPeakBytes": 385290240,
+          "processMaxRssBytes": 422780928,
+          "rssSamplingIntervalUs": 50000,
+          "sourceUnchanged": true,
+          "clockResidualUs": 8,
+          "measurementAccepted": true
+        },
+        {
+          "cycle": 20,
+          "pid": 2952,
+          "readableUs": 695527,
+          "libraryIdleRssBytes": 344834048,
+          "reportObservedRssBytes": 350973952,
+          "openSampledRssPeakBytes": 384221184,
+          "processMaxRssBytes": 422780928,
+          "rssSamplingIntervalUs": 50000,
+          "sourceUnchanged": true,
+          "clockResidualUs": 5,
+          "measurementAccepted": true
+        }
+      ],
+      "reopenMedianUs": 612654.0,
+      "warmLibraryRssFirstBytes": 355520512,
+      "warmLibraryRssLastBytes": 344834048,
+      "warmLibraryRssMinBytes": 344211456,
+      "warmLibraryRssMaxBytes": 365428736,
+      "warmLibraryRssLastMinusFirstBytes": -10686464,
+      "initialOpenIsSeparateFromRepeatStatistics": true,
+      "sameProcessTimingOrRssTargetApproved": false
+    },
+    {
+      "platform": "android",
+      "sample": "moby",
+      "provenance": "/tmp/fbooks-reopen-grow-copy-fixed-moby-android-20261126-01-provenance.json",
+      "summary": {
+        "pid": 6239,
+        "repeatCount": 20,
+        "reopenP95Us": 527718,
+        "reopenMinUs": 440871,
+        "reopenMaxUs": 530118,
+        "libraryIdleRssBytes": [
+          308936704,
+          336814080,
+          336207872,
+          337371136,
+          338173952,
+          339075072,
+          339398656,
+          336879616,
+          337125376,
+          336248832,
+          326324224,
+          330264576,
+          328564736,
+          330723328,
+          330461184,
+          331706368,
+          330743808,
+          331526144,
+          330649600,
+          330797056,
+          330895360
+        ],
+        "reportObservedRssBytes": [
+          341295104,
+          341180416,
+          341979136,
+          342552576,
+          344182784,
+          344399872,
+          341774336,
+          342474752,
+          343216128,
+          331014144,
+          333414400,
+          334094336,
+          335618048,
+          335937536,
+          336572416,
+          335269888,
+          336797696,
+          336076800,
+          335822848,
+          335683584,
+          336359424
+        ],
+        "libraryRssLastMinusFirstBytes": 21958656,
+        "limitations": "Descriptive same-process measurements, no approved same-process timing or RSS threshold. Includes probe/runtime allocations; RSS trend alone does not prove a leak."
+      },
+      "reports": [
+        {
+          "cycle": 0,
+          "path": "/tmp/fbooks-reopen-grow-copy-fixed-moby-android-20261126-01/initial/report.json",
+          "sha256": "f3a3944d01d4f43e0464a02bf319bd681857e11f0bae535d8793c5a3d0c7b0db"
+        },
+        {
+          "cycle": 1,
+          "path": "/tmp/fbooks-reopen-grow-copy-fixed-moby-android-20261126-01/01/report.json",
+          "sha256": "3e486997d0d74781a85b080387b036af830653442c3ab180f70db38067a9c010"
+        },
+        {
+          "cycle": 2,
+          "path": "/tmp/fbooks-reopen-grow-copy-fixed-moby-android-20261126-01/02/report.json",
+          "sha256": "eeec8849fc2973e1ea32d5cebed02dfab19710acdbc4bffe78e43364431ac469"
+        },
+        {
+          "cycle": 3,
+          "path": "/tmp/fbooks-reopen-grow-copy-fixed-moby-android-20261126-01/03/report.json",
+          "sha256": "6c68e2375fb6171b24542163adba1ba4d5c46a1241b1605da119eca797261740"
+        },
+        {
+          "cycle": 4,
+          "path": "/tmp/fbooks-reopen-grow-copy-fixed-moby-android-20261126-01/04/report.json",
+          "sha256": "84675e613eecc11c301b50606ead6f5850c2c25e3b53920e3a414a168d367123"
+        },
+        {
+          "cycle": 5,
+          "path": "/tmp/fbooks-reopen-grow-copy-fixed-moby-android-20261126-01/05/report.json",
+          "sha256": "01323cfd9098906e366157d05c04bfc788b9ca0988d6ba92d1f794b3a51feb73"
+        },
+        {
+          "cycle": 6,
+          "path": "/tmp/fbooks-reopen-grow-copy-fixed-moby-android-20261126-01/06/report.json",
+          "sha256": "ed77c7d44d159f9e95c03ca5f87d9dcccd7649770d476d747ffb9eb5ccb05379"
+        },
+        {
+          "cycle": 7,
+          "path": "/tmp/fbooks-reopen-grow-copy-fixed-moby-android-20261126-01/07/report.json",
+          "sha256": "b5004006ff356a85e7a41d69f1127f7c85b997efb29b8f7f0cd7af003c354b8a"
+        },
+        {
+          "cycle": 8,
+          "path": "/tmp/fbooks-reopen-grow-copy-fixed-moby-android-20261126-01/08/report.json",
+          "sha256": "a4b624b60ef7028d42948930b8a78ec22b863cc37cf3c68e9ed82141f62c8ccf"
+        },
+        {
+          "cycle": 9,
+          "path": "/tmp/fbooks-reopen-grow-copy-fixed-moby-android-20261126-01/09/report.json",
+          "sha256": "7fc4716d8e41d8885d9985488102b1da43329d1d733d6a9e40ca47801371330b"
+        },
+        {
+          "cycle": 10,
+          "path": "/tmp/fbooks-reopen-grow-copy-fixed-moby-android-20261126-01/10/report.json",
+          "sha256": "4e36d0e522e3c5ccf9daaa1450ae5784cc46c31633bc038aff3a77ce10a58721"
+        },
+        {
+          "cycle": 11,
+          "path": "/tmp/fbooks-reopen-grow-copy-fixed-moby-android-20261126-01/11/report.json",
+          "sha256": "2580069b5ff43bebd4ddd4c0abe18d9dbe2e50f2c4e819308949d65124d5cbb7"
+        },
+        {
+          "cycle": 12,
+          "path": "/tmp/fbooks-reopen-grow-copy-fixed-moby-android-20261126-01/12/report.json",
+          "sha256": "2bc1b8d8a835bc1871736221b9138dd55be4f017a0645e623e706fcf18fc8834"
+        },
+        {
+          "cycle": 13,
+          "path": "/tmp/fbooks-reopen-grow-copy-fixed-moby-android-20261126-01/13/report.json",
+          "sha256": "6c3d02f5d129af63f1a3910224374c7a3586d3dbb6907d891c75438712bd5d4c"
+        },
+        {
+          "cycle": 14,
+          "path": "/tmp/fbooks-reopen-grow-copy-fixed-moby-android-20261126-01/14/report.json",
+          "sha256": "729ae80140f56104486115e903c3b38cf30a509ca25ff8d8e592cc329b11ca63"
+        },
+        {
+          "cycle": 15,
+          "path": "/tmp/fbooks-reopen-grow-copy-fixed-moby-android-20261126-01/15/report.json",
+          "sha256": "1047881e6860a8b395a6ff07b82d9f9dbb0d96bfdc8a0124608173b5cfadc695"
+        },
+        {
+          "cycle": 16,
+          "path": "/tmp/fbooks-reopen-grow-copy-fixed-moby-android-20261126-01/16/report.json",
+          "sha256": "8be2b471b7dc70a9bfc1fe825de56877c8acaa39b0a7ebbb41b1ba127ce4317a"
+        },
+        {
+          "cycle": 17,
+          "path": "/tmp/fbooks-reopen-grow-copy-fixed-moby-android-20261126-01/17/report.json",
+          "sha256": "e0d3a88bfe616b779a34e5cd6640cd4bbb30d9bfba08171dda375abf39bea526"
+        },
+        {
+          "cycle": 18,
+          "path": "/tmp/fbooks-reopen-grow-copy-fixed-moby-android-20261126-01/18/report.json",
+          "sha256": "a692b826b2625e944a30eacfef0b3e2e71d263d8f621c153c89612361881964c"
+        },
+        {
+          "cycle": 19,
+          "path": "/tmp/fbooks-reopen-grow-copy-fixed-moby-android-20261126-01/19/report.json",
+          "sha256": "7bc29cbfa89591a0ecd1f6737d1acc9dcc2aef344844f959548f749b5fa75fb7"
+        },
+        {
+          "cycle": 20,
+          "path": "/tmp/fbooks-reopen-grow-copy-fixed-moby-android-20261126-01/20/report.json",
+          "sha256": "0d16f83e6a5f90446d216192c8c6673e3f3e1199b81d90deebd518bce4df05d0"
+        }
+      ],
+      "environment": "/tmp/fbooks-reopen-grow-copy-fixed-moby-android-20261126-01/environment.json",
+      "readableUs": [
+        440871,
+        455749,
+        482309,
+        502522,
+        509196,
+        507426,
+        505274,
+        518543,
+        509169,
+        527718,
+        516576,
+        530118,
+        525272,
+        518544,
+        516643,
+        521511,
+        516666,
+        517709,
+        514791,
+        518652
+      ],
+      "initialEnvironmentEvidence": {
+        "path": "/tmp/fbooks-reopen-grow-copy-fixed-moby-android-20261126-01/initial/environment.json",
+        "sha256": "ed8258c66f345c5f6db23d6d6548e6f4ffc4320a5ea59dea731ee7a48f986945"
+      },
+      "driverEnvironmentSha256": "a9fd5f85b50ad01b5bc953157d584c32f48552789cc0eed1fcbe144f6e8349bb",
+      "sourceGraphSha256": "caad91b251e229b1be02097bb4e5af672996c054935ebe2f8bdc1da74ea8c173",
+      "nativeSourceGraphSha256": "bf6403e089bbe94f5b069ab345653e1e24a70d7014cee088f03ea6659d821f7b",
+      "nativeSourceScope": "android excluding generated/cache directories",
+      "sampleSha256": "81bc079841a38e91a02a7776d04786a2fc311cfd300064e9fc533ce7c54cf7b4",
+      "apkSha256": "63ec5ec23a1046ff881fb6c1a41867aeef9ae78dede6405637c786a57e6726b6",
+      "appFilesSha256": null,
+      "canonicalPosition": {
+        "index": 3,
+        "version": 1,
+        "key": "epub:preface_001.xhtml#",
+        "revision": "424-167e7128-fb38708a",
+        "start": 20,
+        "end": 20
+      },
+      "renderSettings": {
+        "mode": "paged",
+        "doublePage": false,
+        "direction": "leftToRight",
+        "fontSize": 18.0,
+        "fontId": "",
+        "fallbackFontId": "",
+        "lineHeight": 1.7,
+        "horizontalPadding": 24.0,
+        "topPadding": 16.0,
+        "bottomPadding": 8.0,
+        "paragraphSpacing": 0.0,
+        "firstLineIndent": 0,
+        "letterSpacing": 0.0,
+        "alignment": "inherit",
+        "appearance": "light",
+        "renderer": "mesh",
+        "viewportWidth": 411.42857142857144,
+        "viewportHeight": 858.6666666666667,
+        "devicePixelRatio": 2.625,
+        "refreshRateHz": 120.00000762939453,
+        "textScaleAtOne": 1.0,
+        "sourceChapterLength": 424,
+        "windowStart": 0,
+        "windowEnd": 424
+      },
+      "sameProcessPositionAndSettingsVerified": true,
+      "cycles": [
+        {
+          "cycle": 0,
+          "pid": 6239,
+          "readableUs": 6067867,
+          "libraryIdleRssBytes": 308936704,
+          "reportObservedRssBytes": 341295104,
+          "openSampledRssPeakBytes": 331649024,
+          "processMaxRssBytes": 341315584,
+          "rssSamplingIntervalUs": 50000,
+          "sourceUnchanged": true,
+          "clockResidualUs": 3,
+          "measurementAccepted": true
+        },
+        {
+          "cycle": 1,
+          "pid": 6239,
+          "readableUs": 440871,
+          "libraryIdleRssBytes": 336814080,
+          "reportObservedRssBytes": 341180416,
+          "openSampledRssPeakBytes": 341184512,
+          "processMaxRssBytes": 343306240,
+          "rssSamplingIntervalUs": 50000,
+          "sourceUnchanged": true,
+          "clockResidualUs": 7,
+          "measurementAccepted": true
+        },
+        {
+          "cycle": 2,
+          "pid": 6239,
+          "readableUs": 455749,
+          "libraryIdleRssBytes": 336207872,
+          "reportObservedRssBytes": 341979136,
+          "openSampledRssPeakBytes": 341979136,
+          "processMaxRssBytes": 343306240,
+          "rssSamplingIntervalUs": 50000,
+          "sourceUnchanged": true,
+          "clockResidualUs": 8,
+          "measurementAccepted": true
+        },
+        {
+          "cycle": 3,
+          "pid": 6239,
+          "readableUs": 482309,
+          "libraryIdleRssBytes": 337371136,
+          "reportObservedRssBytes": 342552576,
+          "openSampledRssPeakBytes": 341823488,
+          "processMaxRssBytes": 343777280,
+          "rssSamplingIntervalUs": 50000,
+          "sourceUnchanged": true,
+          "clockResidualUs": 5,
+          "measurementAccepted": true
+        },
+        {
+          "cycle": 4,
+          "pid": 6239,
+          "readableUs": 502522,
+          "libraryIdleRssBytes": 338173952,
+          "reportObservedRssBytes": 344182784,
+          "openSampledRssPeakBytes": 344190976,
+          "processMaxRssBytes": 344403968,
+          "rssSamplingIntervalUs": 50000,
+          "sourceUnchanged": true,
+          "clockResidualUs": 8,
+          "measurementAccepted": true
+        },
+        {
+          "cycle": 5,
+          "pid": 6239,
+          "readableUs": 509196,
+          "libraryIdleRssBytes": 339075072,
+          "reportObservedRssBytes": 344399872,
+          "openSampledRssPeakBytes": 343474176,
+          "processMaxRssBytes": 345853952,
+          "rssSamplingIntervalUs": 50000,
+          "sourceUnchanged": true,
+          "clockResidualUs": 6,
+          "measurementAccepted": true
+        },
+        {
+          "cycle": 6,
+          "pid": 6239,
+          "readableUs": 507426,
+          "libraryIdleRssBytes": 339398656,
+          "reportObservedRssBytes": 341774336,
+          "openSampledRssPeakBytes": 342540288,
+          "processMaxRssBytes": 346284032,
+          "rssSamplingIntervalUs": 50000,
+          "sourceUnchanged": true,
+          "clockResidualUs": 7,
+          "measurementAccepted": true
+        },
+        {
+          "cycle": 7,
+          "pid": 6239,
+          "readableUs": 505274,
+          "libraryIdleRssBytes": 336879616,
+          "reportObservedRssBytes": 342474752,
+          "openSampledRssPeakBytes": 342474752,
+          "processMaxRssBytes": 346284032,
+          "rssSamplingIntervalUs": 50000,
+          "sourceUnchanged": true,
+          "clockResidualUs": 9,
+          "measurementAccepted": true
+        },
+        {
+          "cycle": 8,
+          "pid": 6239,
+          "readableUs": 518543,
+          "libraryIdleRssBytes": 337125376,
+          "reportObservedRssBytes": 343216128,
+          "openSampledRssPeakBytes": 343216128,
+          "processMaxRssBytes": 346284032,
+          "rssSamplingIntervalUs": 50000,
+          "sourceUnchanged": true,
+          "clockResidualUs": 7,
+          "measurementAccepted": true
+        },
+        {
+          "cycle": 9,
+          "pid": 6239,
+          "readableUs": 509169,
+          "libraryIdleRssBytes": 336248832,
+          "reportObservedRssBytes": 331014144,
+          "openSampledRssPeakBytes": 344326144,
+          "processMaxRssBytes": 348180480,
+          "rssSamplingIntervalUs": 50000,
+          "sourceUnchanged": true,
+          "clockResidualUs": 8,
+          "measurementAccepted": true
+        },
+        {
+          "cycle": 10,
+          "pid": 6239,
+          "readableUs": 527718,
+          "libraryIdleRssBytes": 326324224,
+          "reportObservedRssBytes": 333414400,
+          "openSampledRssPeakBytes": 330514432,
+          "processMaxRssBytes": 348180480,
+          "rssSamplingIntervalUs": 50000,
+          "sourceUnchanged": true,
+          "clockResidualUs": 6,
+          "measurementAccepted": true
+        },
+        {
+          "cycle": 11,
+          "pid": 6239,
+          "readableUs": 516576,
+          "libraryIdleRssBytes": 330264576,
+          "reportObservedRssBytes": 334094336,
+          "openSampledRssPeakBytes": 335978496,
+          "processMaxRssBytes": 348180480,
+          "rssSamplingIntervalUs": 50000,
+          "sourceUnchanged": true,
+          "clockResidualUs": 3,
+          "measurementAccepted": true
+        },
+        {
+          "cycle": 12,
+          "pid": 6239,
+          "readableUs": 530118,
+          "libraryIdleRssBytes": 328564736,
+          "reportObservedRssBytes": 335618048,
+          "openSampledRssPeakBytes": 335646720,
+          "processMaxRssBytes": 348180480,
+          "rssSamplingIntervalUs": 50000,
+          "sourceUnchanged": true,
+          "clockResidualUs": 6,
+          "measurementAccepted": true
+        },
+        {
+          "cycle": 13,
+          "pid": 6239,
+          "readableUs": 525272,
+          "libraryIdleRssBytes": 330723328,
+          "reportObservedRssBytes": 335937536,
+          "openSampledRssPeakBytes": 335949824,
+          "processMaxRssBytes": 348180480,
+          "rssSamplingIntervalUs": 50000,
+          "sourceUnchanged": true,
+          "clockResidualUs": 7,
+          "measurementAccepted": true
+        },
+        {
+          "cycle": 14,
+          "pid": 6239,
+          "readableUs": 518544,
+          "libraryIdleRssBytes": 330461184,
+          "reportObservedRssBytes": 336572416,
+          "openSampledRssPeakBytes": 337002496,
+          "processMaxRssBytes": 348180480,
+          "rssSamplingIntervalUs": 50000,
+          "sourceUnchanged": true,
+          "clockResidualUs": 8,
+          "measurementAccepted": true
+        },
+        {
+          "cycle": 15,
+          "pid": 6239,
+          "readableUs": 516643,
+          "libraryIdleRssBytes": 331706368,
+          "reportObservedRssBytes": 335269888,
+          "openSampledRssPeakBytes": 335667200,
+          "processMaxRssBytes": 348180480,
+          "rssSamplingIntervalUs": 50000,
+          "sourceUnchanged": true,
+          "clockResidualUs": 8,
+          "measurementAccepted": true
+        },
+        {
+          "cycle": 16,
+          "pid": 6239,
+          "readableUs": 521511,
+          "libraryIdleRssBytes": 330743808,
+          "reportObservedRssBytes": 336797696,
+          "openSampledRssPeakBytes": 337797120,
+          "processMaxRssBytes": 348180480,
+          "rssSamplingIntervalUs": 50000,
+          "sourceUnchanged": true,
+          "clockResidualUs": 5,
+          "measurementAccepted": true
+        },
+        {
+          "cycle": 17,
+          "pid": 6239,
+          "readableUs": 516666,
+          "libraryIdleRssBytes": 331526144,
+          "reportObservedRssBytes": 336076800,
+          "openSampledRssPeakBytes": 337444864,
+          "processMaxRssBytes": 348180480,
+          "rssSamplingIntervalUs": 50000,
+          "sourceUnchanged": true,
+          "clockResidualUs": 6,
+          "measurementAccepted": true
+        },
+        {
+          "cycle": 18,
+          "pid": 6239,
+          "readableUs": 517709,
+          "libraryIdleRssBytes": 330649600,
+          "reportObservedRssBytes": 335822848,
+          "openSampledRssPeakBytes": 336035840,
+          "processMaxRssBytes": 348180480,
+          "rssSamplingIntervalUs": 50000,
+          "sourceUnchanged": true,
+          "clockResidualUs": 6,
+          "measurementAccepted": true
+        },
+        {
+          "cycle": 19,
+          "pid": 6239,
+          "readableUs": 514791,
+          "libraryIdleRssBytes": 330797056,
+          "reportObservedRssBytes": 335683584,
+          "openSampledRssPeakBytes": 335728640,
+          "processMaxRssBytes": 348180480,
+          "rssSamplingIntervalUs": 50000,
+          "sourceUnchanged": true,
+          "clockResidualUs": 7,
+          "measurementAccepted": true
+        },
+        {
+          "cycle": 20,
+          "pid": 6239,
+          "readableUs": 518652,
+          "libraryIdleRssBytes": 330895360,
+          "reportObservedRssBytes": 336359424,
+          "openSampledRssPeakBytes": 336674816,
+          "processMaxRssBytes": 348180480,
+          "rssSamplingIntervalUs": 50000,
+          "sourceUnchanged": true,
+          "clockResidualUs": 6,
+          "measurementAccepted": true
+        }
+      ],
+      "reopenMedianUs": 516609.5,
+      "warmLibraryRssFirstBytes": 336814080,
+      "warmLibraryRssLastBytes": 330895360,
+      "warmLibraryRssMinBytes": 326324224,
+      "warmLibraryRssMaxBytes": 339398656,
+      "warmLibraryRssLastMinusFirstBytes": -5918720,
+      "initialOpenIsSeparateFromRepeatStatistics": true,
+      "sameProcessTimingOrRssTargetApproved": false
+    },
+    {
+      "platform": "ios",
+      "sample": "local",
+      "provenance": "/tmp/fbooks-reopen-grow-copy-fixed-local-ios-20261126-01-provenance.json",
+      "summary": {
+        "pid": 5231,
+        "repeatCount": 20,
+        "reopenP95Us": 720204,
+        "reopenMinUs": 686628,
+        "reopenMaxUs": 741074,
+        "libraryIdleRssBytes": [
+          141344768,
+          191545344,
+          199983104,
+          182534144,
+          197574656,
+          184631296,
+          183517184,
+          198983680,
+          199196672,
+          201867264,
+          185286656,
+          184483840,
+          184893440,
+          197672960,
+          202178560,
+          198688768,
+          195919872,
+          199688192,
+          198410240,
+          204111872,
+          193937408
+        ],
+        "reportObservedRssBytes": [
+          180551680,
+          192020480,
+          195543040,
+          200409088,
+          196001792,
+          189661184,
+          200916992,
+          202227712,
+          194789376,
+          190038016,
+          195706880,
+          195641344,
+          199917568,
+          194560000,
+          200638464,
+          193544192,
+          189202432,
+          201261056,
+          194871296,
+          203096064,
+          203063296
+        ],
+        "libraryRssLastMinusFirstBytes": 52592640,
+        "limitations": "Descriptive same-process measurements, no approved same-process timing or RSS threshold. Includes probe/runtime allocations; RSS trend alone does not prove a leak."
+      },
+      "reports": [
+        {
+          "cycle": 0,
+          "path": "/tmp/fbooks-reopen-grow-copy-fixed-local-ios-20261126-01/initial/report.json",
+          "sha256": "046a98c72f2452fc35860f7ec58e466eee179c3ef6918da6e380888dacadd794"
+        },
+        {
+          "cycle": 1,
+          "path": "/tmp/fbooks-reopen-grow-copy-fixed-local-ios-20261126-01/01/report.json",
+          "sha256": "8c138f9516a134fc00129e4aa8a957214befc6810887e07a8b4bc436fc38dcfa"
+        },
+        {
+          "cycle": 2,
+          "path": "/tmp/fbooks-reopen-grow-copy-fixed-local-ios-20261126-01/02/report.json",
+          "sha256": "eaaf97e65a4664ccc1d30c9be511af27943e149a8bb2e1de0e67a34f30175202"
+        },
+        {
+          "cycle": 3,
+          "path": "/tmp/fbooks-reopen-grow-copy-fixed-local-ios-20261126-01/03/report.json",
+          "sha256": "3a0f93ee814f1d250046eeb732e1c62f48e9c9adaee11db97da81d7602e7a422"
+        },
+        {
+          "cycle": 4,
+          "path": "/tmp/fbooks-reopen-grow-copy-fixed-local-ios-20261126-01/04/report.json",
+          "sha256": "bc1f7baf24e49bbfd07811a986fea88e0aea2ca93affaa82ab966dd824fbbd9a"
+        },
+        {
+          "cycle": 5,
+          "path": "/tmp/fbooks-reopen-grow-copy-fixed-local-ios-20261126-01/05/report.json",
+          "sha256": "b78f05abeb52b5927d50f2fe0308d1359c966dd0f24ea2fb7fde41ab788b3a2d"
+        },
+        {
+          "cycle": 6,
+          "path": "/tmp/fbooks-reopen-grow-copy-fixed-local-ios-20261126-01/06/report.json",
+          "sha256": "6f51b132c474ae6dcf9c829a808276975b1b0151d112ec221e70154bc8934c8b"
+        },
+        {
+          "cycle": 7,
+          "path": "/tmp/fbooks-reopen-grow-copy-fixed-local-ios-20261126-01/07/report.json",
+          "sha256": "64b522d1e670d2e59d7debffd6ad86b7b6f1bed7e631d5c0fa533a961c873999"
+        },
+        {
+          "cycle": 8,
+          "path": "/tmp/fbooks-reopen-grow-copy-fixed-local-ios-20261126-01/08/report.json",
+          "sha256": "ba8c421b74557ae2dd6016d9a93ac392ee8c4342b5cca2fc99c9b2ac353538ed"
+        },
+        {
+          "cycle": 9,
+          "path": "/tmp/fbooks-reopen-grow-copy-fixed-local-ios-20261126-01/09/report.json",
+          "sha256": "e57afaaffedcc362397090237765b62f20201d5d5d3bd1d4111af7ae6a91323c"
+        },
+        {
+          "cycle": 10,
+          "path": "/tmp/fbooks-reopen-grow-copy-fixed-local-ios-20261126-01/10/report.json",
+          "sha256": "0cb93aeea29d2db53a8ecc19acb1f033ac9657286096f1df68705a0490e62d4a"
+        },
+        {
+          "cycle": 11,
+          "path": "/tmp/fbooks-reopen-grow-copy-fixed-local-ios-20261126-01/11/report.json",
+          "sha256": "8f8907edbd5615eb91e3583c26b352cad1239faa01efe1687e2a079ea07ffe9c"
+        },
+        {
+          "cycle": 12,
+          "path": "/tmp/fbooks-reopen-grow-copy-fixed-local-ios-20261126-01/12/report.json",
+          "sha256": "11db5107bbe12e3dde64cba3ba6381a6fb8b9edd07159cb400fdafacb993b3b3"
+        },
+        {
+          "cycle": 13,
+          "path": "/tmp/fbooks-reopen-grow-copy-fixed-local-ios-20261126-01/13/report.json",
+          "sha256": "e184e2fe7dbdd68eef447e7466521dd2da511c352780f88885fa75018a337576"
+        },
+        {
+          "cycle": 14,
+          "path": "/tmp/fbooks-reopen-grow-copy-fixed-local-ios-20261126-01/14/report.json",
+          "sha256": "21856e9cdb7eca3c2789bf58f3475cb5d71ffd29b36bba4d176f6ee9866eac55"
+        },
+        {
+          "cycle": 15,
+          "path": "/tmp/fbooks-reopen-grow-copy-fixed-local-ios-20261126-01/15/report.json",
+          "sha256": "653a84fbeac1cd0917f6386af2f794bebadee38c8337c4c6ef1137ee5663e03b"
+        },
+        {
+          "cycle": 16,
+          "path": "/tmp/fbooks-reopen-grow-copy-fixed-local-ios-20261126-01/16/report.json",
+          "sha256": "bd0a49ee708da30a2d6abfa29563c91328a1dd3d76ceb8b8dbb3a4a41aeac403"
+        },
+        {
+          "cycle": 17,
+          "path": "/tmp/fbooks-reopen-grow-copy-fixed-local-ios-20261126-01/17/report.json",
+          "sha256": "311fb0ebd20956861623c57131511476bb40a8019fe31162de35b6b15bcd1204"
+        },
+        {
+          "cycle": 18,
+          "path": "/tmp/fbooks-reopen-grow-copy-fixed-local-ios-20261126-01/18/report.json",
+          "sha256": "f871e049ca7d1ecbedcd3ab17204f126d0295672ed66b53ae1eef1b8c7f7bce4"
+        },
+        {
+          "cycle": 19,
+          "path": "/tmp/fbooks-reopen-grow-copy-fixed-local-ios-20261126-01/19/report.json",
+          "sha256": "fca9a1819af869b4aee7a6f53256d22f2d2d00ada0da7c7a97042eed29dcee54"
+        },
+        {
+          "cycle": 20,
+          "path": "/tmp/fbooks-reopen-grow-copy-fixed-local-ios-20261126-01/20/report.json",
+          "sha256": "6e49479fa71fd6401905762ee998523dc8779383f17949a3419ff4ac129bded3"
+        }
+      ],
+      "environment": "/tmp/fbooks-reopen-grow-copy-fixed-local-ios-20261126-01/environment.json",
+      "readableUs": [
+        704409,
+        703115,
+        687096,
+        703450,
+        703519,
+        703396,
+        686628,
+        719633,
+        703237,
+        686851,
+        703702,
+        686954,
+        720204,
+        703315,
+        703298,
+        703229,
+        687194,
+        703215,
+        741074,
+        686693
+      ],
+      "initialEnvironmentEvidence": {
+        "path": "/tmp/fbooks-reopen-grow-copy-fixed-local-ios-20261126-01/initial/environment.json",
+        "sha256": "d38eb35286a9adc73a2df850dc05aabbe3ec1355ece83b6d0ec20dd9103267f2"
+      },
+      "driverEnvironmentSha256": "42826121f450d48783197871693675467e55cf89fcd3068720f8dc2437a63454",
+      "sourceGraphSha256": "caad91b251e229b1be02097bb4e5af672996c054935ebe2f8bdc1da74ea8c173",
+      "nativeSourceGraphSha256": "8cfea9f53253a960f7209dae7962f36fa747a28da5a697560ea3697f87b59bb5",
+      "nativeSourceScope": "ios/Runner",
+      "sampleSha256": "a31973b35b706fc1cbcf752e2d5e4f4afb46f385b313628d33be8f584cc4b8f0",
+      "apkSha256": null,
+      "appFilesSha256": {
+        "Runner": "5ec1c521a6eb2423384089a74c5c8a4a91efe437cb5dda48f5431f73081f40b2",
+        "Frameworks/App.framework/App": "ad84e1dfc21a44374f39ebe4a741c2cd2be2762aa46f2028be0f3e1df744e25f",
+        "_CodeSignature/CodeResources": "7951a75c73a4d7b4f335ec20f06ba2095412feaddd208b243de305f5949b7926"
+      },
+      "canonicalPosition": {
+        "index": 5,
+        "version": 1,
+        "revision": "381-469b63e0-87413cc2",
+        "start": 20,
+        "end": 20,
+        "chapterKeySha256": "8c27055ad7adf1c2685592b392ddaf74459eb65ec5e07189676a94c09fe92c15"
+      },
+      "renderSettings": {
+        "mode": "paged",
+        "doublePage": false,
+        "direction": "leftToRight",
+        "fontSize": 18.0,
+        "fontId": "",
+        "fallbackFontId": "",
+        "lineHeight": 1.7,
+        "horizontalPadding": 24.0,
+        "topPadding": 16.0,
+        "bottomPadding": 8.0,
+        "paragraphSpacing": 0.0,
+        "firstLineIndent": 0,
+        "letterSpacing": 0.0,
+        "alignment": "inherit",
+        "appearance": "light",
+        "renderer": "mesh",
+        "viewportWidth": 390.0,
+        "viewportHeight": 763.0,
+        "devicePixelRatio": 3.0,
+        "refreshRateHz": 60.0,
+        "textScaleAtOne": 1.0,
+        "sourceChapterLength": 381,
+        "windowStart": 0,
+        "windowEnd": 381
+      },
+      "sameProcessPositionAndSettingsVerified": true,
+      "cycles": [
+        {
+          "cycle": 0,
+          "pid": 5231,
+          "readableUs": 5631980,
+          "libraryIdleRssBytes": 141344768,
+          "reportObservedRssBytes": 180551680,
+          "openSampledRssPeakBytes": 179273728,
+          "processMaxRssBytes": 194396160,
+          "rssSamplingIntervalUs": 50000,
+          "sourceUnchanged": true,
+          "clockResidualUs": 10,
+          "measurementAccepted": true,
+          "hardwareAfter": {
+            "systemUptimeSeconds": 352993.87798345834,
+            "appSha256": {
+              "Frameworks/App.framework/App": "ad84e1dfc21a44374f39ebe4a741c2cd2be2762aa46f2028be0f3e1df744e25f",
+              "_CodeSignature/CodeResources": "7951a75c73a4d7b4f335ec20f06ba2095412feaddd208b243de305f5949b7926",
+              "Runner": "5ec1c521a6eb2423384089a74c5c8a4a91efe437cb5dda48f5431f73081f40b2"
+            },
+            "thermalState": 0,
+            "lowPowerMode": false
+          },
+          "hardwareAfterEvidence": {
+            "path": "/tmp/fbooks-reopen-grow-copy-fixed-local-ios-20261126-01/initial/environment-after.json",
+            "sha256": "fa0cc97393965ec512400abf2a7f6cf0297ed28f923af99956029920d30be025"
+          }
+        },
+        {
+          "cycle": 1,
+          "pid": 5231,
+          "readableUs": 704409,
+          "libraryIdleRssBytes": 191545344,
+          "reportObservedRssBytes": 192020480,
+          "openSampledRssPeakBytes": 201146368,
+          "processMaxRssBytes": 207273984,
+          "rssSamplingIntervalUs": 50000,
+          "sourceUnchanged": true,
+          "clockResidualUs": 9,
+          "measurementAccepted": true,
+          "hardwareAfter": {
+            "appSha256": {
+              "Frameworks/App.framework/App": "ad84e1dfc21a44374f39ebe4a741c2cd2be2762aa46f2028be0f3e1df744e25f",
+              "_CodeSignature/CodeResources": "7951a75c73a4d7b4f335ec20f06ba2095412feaddd208b243de305f5949b7926",
+              "Runner": "5ec1c521a6eb2423384089a74c5c8a4a91efe437cb5dda48f5431f73081f40b2"
+            },
+            "thermalState": 0,
+            "lowPowerMode": false,
+            "systemUptimeSeconds": 352998.336476375
+          },
+          "hardwareAfterEvidence": {
+            "path": "/tmp/fbooks-reopen-grow-copy-fixed-local-ios-20261126-01/01/environment-after.json",
+            "sha256": "2f44dcc897072f98eeba2473d5ee8d9290a4e992fab970cba00191c593dde401"
+          }
+        },
+        {
+          "cycle": 2,
+          "pid": 5231,
+          "readableUs": 703115,
+          "libraryIdleRssBytes": 199983104,
+          "reportObservedRssBytes": 195543040,
+          "openSampledRssPeakBytes": 208191488,
+          "processMaxRssBytes": 209780736,
+          "rssSamplingIntervalUs": 50000,
+          "sourceUnchanged": true,
+          "clockResidualUs": 3,
+          "measurementAccepted": true,
+          "hardwareAfter": {
+            "lowPowerMode": false,
+            "systemUptimeSeconds": 353001.91248508333,
+            "thermalState": 0,
+            "appSha256": {
+              "Frameworks/App.framework/App": "ad84e1dfc21a44374f39ebe4a741c2cd2be2762aa46f2028be0f3e1df744e25f",
+              "_CodeSignature/CodeResources": "7951a75c73a4d7b4f335ec20f06ba2095412feaddd208b243de305f5949b7926",
+              "Runner": "5ec1c521a6eb2423384089a74c5c8a4a91efe437cb5dda48f5431f73081f40b2"
+            }
+          },
+          "hardwareAfterEvidence": {
+            "path": "/tmp/fbooks-reopen-grow-copy-fixed-local-ios-20261126-01/02/environment-after.json",
+            "sha256": "e438bf38ffcfcfad029679935f0c45667b4840f7f550f329afbafa8328952d75"
+          }
+        },
+        {
+          "cycle": 3,
+          "pid": 5231,
+          "readableUs": 687096,
+          "libraryIdleRssBytes": 182534144,
+          "reportObservedRssBytes": 200409088,
+          "openSampledRssPeakBytes": 206749696,
+          "processMaxRssBytes": 210124800,
+          "rssSamplingIntervalUs": 50000,
+          "sourceUnchanged": true,
+          "clockResidualUs": 5,
+          "measurementAccepted": true,
+          "hardwareAfter": {
+            "lowPowerMode": false,
+            "appSha256": {
+              "Frameworks/App.framework/App": "ad84e1dfc21a44374f39ebe4a741c2cd2be2762aa46f2028be0f3e1df744e25f",
+              "_CodeSignature/CodeResources": "7951a75c73a4d7b4f335ec20f06ba2095412feaddd208b243de305f5949b7926",
+              "Runner": "5ec1c521a6eb2423384089a74c5c8a4a91efe437cb5dda48f5431f73081f40b2"
+            },
+            "thermalState": 0,
+            "systemUptimeSeconds": 353005.4143619167
+          },
+          "hardwareAfterEvidence": {
+            "path": "/tmp/fbooks-reopen-grow-copy-fixed-local-ios-20261126-01/03/environment-after.json",
+            "sha256": "b984bfa15d9b812baf8c89644052c2575b20c476a126dac282062a05b052c7e8"
+          }
+        },
+        {
+          "cycle": 4,
+          "pid": 5231,
+          "readableUs": 703450,
+          "libraryIdleRssBytes": 197574656,
+          "reportObservedRssBytes": 196001792,
+          "openSampledRssPeakBytes": 209108992,
+          "processMaxRssBytes": 213352448,
+          "rssSamplingIntervalUs": 50000,
+          "sourceUnchanged": true,
+          "clockResidualUs": 4,
+          "measurementAccepted": true,
+          "hardwareAfter": {
+            "thermalState": 0,
+            "lowPowerMode": false,
+            "appSha256": {
+              "Frameworks/App.framework/App": "ad84e1dfc21a44374f39ebe4a741c2cd2be2762aa46f2028be0f3e1df744e25f",
+              "_CodeSignature/CodeResources": "7951a75c73a4d7b4f335ec20f06ba2095412feaddd208b243de305f5949b7926",
+              "Runner": "5ec1c521a6eb2423384089a74c5c8a4a91efe437cb5dda48f5431f73081f40b2"
+            },
+            "systemUptimeSeconds": 353008.85671766667
+          },
+          "hardwareAfterEvidence": {
+            "path": "/tmp/fbooks-reopen-grow-copy-fixed-local-ios-20261126-01/04/environment-after.json",
+            "sha256": "c3f5ee3e1183a562a456f40da63b4b5e971be63104dced9257cb6937d27cb7a2"
+          }
+        },
+        {
+          "cycle": 5,
+          "pid": 5231,
+          "readableUs": 703519,
+          "libraryIdleRssBytes": 184631296,
+          "reportObservedRssBytes": 189661184,
+          "openSampledRssPeakBytes": 209059840,
+          "processMaxRssBytes": 213352448,
+          "rssSamplingIntervalUs": 50000,
+          "sourceUnchanged": true,
+          "clockResidualUs": 4,
+          "measurementAccepted": true,
+          "hardwareAfter": {
+            "thermalState": 0,
+            "appSha256": {
+              "Frameworks/App.framework/App": "ad84e1dfc21a44374f39ebe4a741c2cd2be2762aa46f2028be0f3e1df744e25f",
+              "_CodeSignature/CodeResources": "7951a75c73a4d7b4f335ec20f06ba2095412feaddd208b243de305f5949b7926",
+              "Runner": "5ec1c521a6eb2423384089a74c5c8a4a91efe437cb5dda48f5431f73081f40b2"
+            },
+            "lowPowerMode": false,
+            "systemUptimeSeconds": 353012.63618462504
+          },
+          "hardwareAfterEvidence": {
+            "path": "/tmp/fbooks-reopen-grow-copy-fixed-local-ios-20261126-01/05/environment-after.json",
+            "sha256": "16cc9a247abf945b5c97f3ecc5895619d09af7992a0cea271e97f4e03b56de43"
+          }
+        },
+        {
+          "cycle": 6,
+          "pid": 5231,
+          "readableUs": 703396,
+          "libraryIdleRssBytes": 183517184,
+          "reportObservedRssBytes": 200916992,
+          "openSampledRssPeakBytes": 208535552,
+          "processMaxRssBytes": 213352448,
+          "rssSamplingIntervalUs": 50000,
+          "sourceUnchanged": true,
+          "clockResidualUs": 4,
+          "measurementAccepted": true,
+          "hardwareAfter": {
+            "systemUptimeSeconds": 353016.3214269167,
+            "thermalState": 0,
+            "appSha256": {
+              "Frameworks/App.framework/App": "ad84e1dfc21a44374f39ebe4a741c2cd2be2762aa46f2028be0f3e1df744e25f",
+              "_CodeSignature/CodeResources": "7951a75c73a4d7b4f335ec20f06ba2095412feaddd208b243de305f5949b7926",
+              "Runner": "5ec1c521a6eb2423384089a74c5c8a4a91efe437cb5dda48f5431f73081f40b2"
+            },
+            "lowPowerMode": false
+          },
+          "hardwareAfterEvidence": {
+            "path": "/tmp/fbooks-reopen-grow-copy-fixed-local-ios-20261126-01/06/environment-after.json",
+            "sha256": "64d87bbc8124cffb0f479971ff9ea51933a32f9fbfc36da93502716292990bcd"
+          }
+        },
+        {
+          "cycle": 7,
+          "pid": 5231,
+          "readableUs": 686628,
+          "libraryIdleRssBytes": 198983680,
+          "reportObservedRssBytes": 202227712,
+          "openSampledRssPeakBytes": 209240064,
+          "processMaxRssBytes": 213843968,
+          "rssSamplingIntervalUs": 50000,
+          "sourceUnchanged": true,
+          "clockResidualUs": 3,
+          "measurementAccepted": true,
+          "hardwareAfter": {
+            "thermalState": 0,
+            "appSha256": {
+              "Frameworks/App.framework/App": "ad84e1dfc21a44374f39ebe4a741c2cd2be2762aa46f2028be0f3e1df744e25f",
+              "_CodeSignature/CodeResources": "7951a75c73a4d7b4f335ec20f06ba2095412feaddd208b243de305f5949b7926",
+              "Runner": "5ec1c521a6eb2423384089a74c5c8a4a91efe437cb5dda48f5431f73081f40b2"
+            },
+            "lowPowerMode": false,
+            "systemUptimeSeconds": 353019.726428
+          },
+          "hardwareAfterEvidence": {
+            "path": "/tmp/fbooks-reopen-grow-copy-fixed-local-ios-20261126-01/07/environment-after.json",
+            "sha256": "e7f239c7118e3f42e3fe70e2449e9400a8378d194688eaf137570658e937c7af"
+          }
+        },
+        {
+          "cycle": 8,
+          "pid": 5231,
+          "readableUs": 719633,
+          "libraryIdleRssBytes": 199196672,
+          "reportObservedRssBytes": 194789376,
+          "openSampledRssPeakBytes": 201703424,
+          "processMaxRssBytes": 215138304,
+          "rssSamplingIntervalUs": 50000,
+          "sourceUnchanged": true,
+          "clockResidualUs": 2,
+          "measurementAccepted": true,
+          "hardwareAfter": {
+            "appSha256": {
+              "Frameworks/App.framework/App": "ad84e1dfc21a44374f39ebe4a741c2cd2be2762aa46f2028be0f3e1df744e25f",
+              "_CodeSignature/CodeResources": "7951a75c73a4d7b4f335ec20f06ba2095412feaddd208b243de305f5949b7926",
+              "Runner": "5ec1c521a6eb2423384089a74c5c8a4a91efe437cb5dda48f5431f73081f40b2"
+            },
+            "systemUptimeSeconds": 353023.4001469167,
+            "thermalState": 0,
+            "lowPowerMode": false
+          },
+          "hardwareAfterEvidence": {
+            "path": "/tmp/fbooks-reopen-grow-copy-fixed-local-ios-20261126-01/08/environment-after.json",
+            "sha256": "5e384583908dc7b96ea1d3d65c1d63d7e53273a964c5081645fb659d7796bec1"
+          }
+        },
+        {
+          "cycle": 9,
+          "pid": 5231,
+          "readableUs": 703237,
+          "libraryIdleRssBytes": 201867264,
+          "reportObservedRssBytes": 190038016,
+          "openSampledRssPeakBytes": 208863232,
+          "processMaxRssBytes": 215138304,
+          "rssSamplingIntervalUs": 50000,
+          "sourceUnchanged": true,
+          "clockResidualUs": 4,
+          "measurementAccepted": true,
+          "hardwareAfter": {
+            "thermalState": 0,
+            "appSha256": {
+              "Frameworks/App.framework/App": "ad84e1dfc21a44374f39ebe4a741c2cd2be2762aa46f2028be0f3e1df744e25f",
+              "_CodeSignature/CodeResources": "7951a75c73a4d7b4f335ec20f06ba2095412feaddd208b243de305f5949b7926",
+              "Runner": "5ec1c521a6eb2423384089a74c5c8a4a91efe437cb5dda48f5431f73081f40b2"
+            },
+            "lowPowerMode": false,
+            "systemUptimeSeconds": 353026.9278139584
+          },
+          "hardwareAfterEvidence": {
+            "path": "/tmp/fbooks-reopen-grow-copy-fixed-local-ios-20261126-01/09/environment-after.json",
+            "sha256": "348b335eb622c5c286dd51367a6125510cc23a6df77410dbad49f13046c63a87"
+          }
+        },
+        {
+          "cycle": 10,
+          "pid": 5231,
+          "readableUs": 686851,
+          "libraryIdleRssBytes": 185286656,
+          "reportObservedRssBytes": 195706880,
+          "openSampledRssPeakBytes": 209698816,
+          "processMaxRssBytes": 215138304,
+          "rssSamplingIntervalUs": 50000,
+          "sourceUnchanged": true,
+          "clockResidualUs": 4,
+          "measurementAccepted": true,
+          "hardwareAfter": {
+            "thermalState": 0,
+            "lowPowerMode": false,
+            "systemUptimeSeconds": 353030.442613625,
+            "appSha256": {
+              "Frameworks/App.framework/App": "ad84e1dfc21a44374f39ebe4a741c2cd2be2762aa46f2028be0f3e1df744e25f",
+              "_CodeSignature/CodeResources": "7951a75c73a4d7b4f335ec20f06ba2095412feaddd208b243de305f5949b7926",
+              "Runner": "5ec1c521a6eb2423384089a74c5c8a4a91efe437cb5dda48f5431f73081f40b2"
+            }
+          },
+          "hardwareAfterEvidence": {
+            "path": "/tmp/fbooks-reopen-grow-copy-fixed-local-ios-20261126-01/10/environment-after.json",
+            "sha256": "bd64fb1fe7070107ee848123a39cfbf440ec1bdd73f3bba47686747b0b3f1c8b"
+          }
+        },
+        {
+          "cycle": 11,
+          "pid": 5231,
+          "readableUs": 703702,
+          "libraryIdleRssBytes": 184483840,
+          "reportObservedRssBytes": 195641344,
+          "openSampledRssPeakBytes": 209403904,
+          "processMaxRssBytes": 215138304,
+          "rssSamplingIntervalUs": 50000,
+          "sourceUnchanged": true,
+          "clockResidualUs": 4,
+          "measurementAccepted": true,
+          "hardwareAfter": {
+            "appSha256": {
+              "Frameworks/App.framework/App": "ad84e1dfc21a44374f39ebe4a741c2cd2be2762aa46f2028be0f3e1df744e25f",
+              "_CodeSignature/CodeResources": "7951a75c73a4d7b4f335ec20f06ba2095412feaddd208b243de305f5949b7926",
+              "Runner": "5ec1c521a6eb2423384089a74c5c8a4a91efe437cb5dda48f5431f73081f40b2"
+            },
+            "lowPowerMode": false,
+            "systemUptimeSeconds": 353033.9043257917,
+            "thermalState": 0
+          },
+          "hardwareAfterEvidence": {
+            "path": "/tmp/fbooks-reopen-grow-copy-fixed-local-ios-20261126-01/11/environment-after.json",
+            "sha256": "548ef37329aa985de48ee77b8d9a353715d1569bd5992554718cfc0a020c9e5e"
+          }
+        },
+        {
+          "cycle": 12,
+          "pid": 5231,
+          "readableUs": 686954,
+          "libraryIdleRssBytes": 184893440,
+          "reportObservedRssBytes": 199917568,
+          "openSampledRssPeakBytes": 208879616,
+          "processMaxRssBytes": 215138304,
+          "rssSamplingIntervalUs": 50000,
+          "sourceUnchanged": true,
+          "clockResidualUs": 4,
+          "measurementAccepted": true,
+          "hardwareAfter": {
+            "appSha256": {
+              "Frameworks/App.framework/App": "ad84e1dfc21a44374f39ebe4a741c2cd2be2762aa46f2028be0f3e1df744e25f",
+              "_CodeSignature/CodeResources": "7951a75c73a4d7b4f335ec20f06ba2095412feaddd208b243de305f5949b7926",
+              "Runner": "5ec1c521a6eb2423384089a74c5c8a4a91efe437cb5dda48f5431f73081f40b2"
+            },
+            "thermalState": 0,
+            "lowPowerMode": false,
+            "systemUptimeSeconds": 353037.4187835417
+          },
+          "hardwareAfterEvidence": {
+            "path": "/tmp/fbooks-reopen-grow-copy-fixed-local-ios-20261126-01/12/environment-after.json",
+            "sha256": "a42823f394d30d434494310611977fb8aabd024f6318e076f49fdc87bc16bba8"
+          }
+        },
+        {
+          "cycle": 13,
+          "pid": 5231,
+          "readableUs": 720204,
+          "libraryIdleRssBytes": 197672960,
+          "reportObservedRssBytes": 194560000,
+          "openSampledRssPeakBytes": 208044032,
+          "processMaxRssBytes": 215138304,
+          "rssSamplingIntervalUs": 50000,
+          "sourceUnchanged": true,
+          "clockResidualUs": 5,
+          "measurementAccepted": true,
+          "hardwareAfter": {
+            "thermalState": 0,
+            "appSha256": {
+              "Frameworks/App.framework/App": "ad84e1dfc21a44374f39ebe4a741c2cd2be2762aa46f2028be0f3e1df744e25f",
+              "_CodeSignature/CodeResources": "7951a75c73a4d7b4f335ec20f06ba2095412feaddd208b243de305f5949b7926",
+              "Runner": "5ec1c521a6eb2423384089a74c5c8a4a91efe437cb5dda48f5431f73081f40b2"
+            },
+            "lowPowerMode": false,
+            "systemUptimeSeconds": 353040.8850384167
+          },
+          "hardwareAfterEvidence": {
+            "path": "/tmp/fbooks-reopen-grow-copy-fixed-local-ios-20261126-01/13/environment-after.json",
+            "sha256": "7d92ae865dd692a14dc8770149b7de5390e09c8c2ddfbaed0904a1d2d301d3e9"
+          }
+        },
+        {
+          "cycle": 14,
+          "pid": 5231,
+          "readableUs": 703315,
+          "libraryIdleRssBytes": 202178560,
+          "reportObservedRssBytes": 200638464,
+          "openSampledRssPeakBytes": 204816384,
+          "processMaxRssBytes": 215138304,
+          "rssSamplingIntervalUs": 50000,
+          "sourceUnchanged": true,
+          "clockResidualUs": 7,
+          "measurementAccepted": true,
+          "hardwareAfter": {
+            "appSha256": {
+              "Frameworks/App.framework/App": "ad84e1dfc21a44374f39ebe4a741c2cd2be2762aa46f2028be0f3e1df744e25f",
+              "_CodeSignature/CodeResources": "7951a75c73a4d7b4f335ec20f06ba2095412feaddd208b243de305f5949b7926",
+              "Runner": "5ec1c521a6eb2423384089a74c5c8a4a91efe437cb5dda48f5431f73081f40b2"
+            },
+            "systemUptimeSeconds": 353044.3941615417,
+            "thermalState": 0,
+            "lowPowerMode": false
+          },
+          "hardwareAfterEvidence": {
+            "path": "/tmp/fbooks-reopen-grow-copy-fixed-local-ios-20261126-01/14/environment-after.json",
+            "sha256": "40a110db14b8ddf7612e07c0df7d643c00b92fc4a4a4ff9227b7611f122d040b"
+          }
+        },
+        {
+          "cycle": 15,
+          "pid": 5231,
+          "readableUs": 703298,
+          "libraryIdleRssBytes": 198688768,
+          "reportObservedRssBytes": 193544192,
+          "openSampledRssPeakBytes": 209584128,
+          "processMaxRssBytes": 215138304,
+          "rssSamplingIntervalUs": 50000,
+          "sourceUnchanged": true,
+          "clockResidualUs": 4,
+          "measurementAccepted": true,
+          "hardwareAfter": {
+            "thermalState": 0,
+            "appSha256": {
+              "Frameworks/App.framework/App": "ad84e1dfc21a44374f39ebe4a741c2cd2be2762aa46f2028be0f3e1df744e25f",
+              "_CodeSignature/CodeResources": "7951a75c73a4d7b4f335ec20f06ba2095412feaddd208b243de305f5949b7926",
+              "Runner": "5ec1c521a6eb2423384089a74c5c8a4a91efe437cb5dda48f5431f73081f40b2"
+            },
+            "lowPowerMode": false,
+            "systemUptimeSeconds": 353048.04233970837
+          },
+          "hardwareAfterEvidence": {
+            "path": "/tmp/fbooks-reopen-grow-copy-fixed-local-ios-20261126-01/15/environment-after.json",
+            "sha256": "465c228e492f0c2b6565e44c1106b0536a87c73736636bbfaaca035bb3997ec1"
+          }
+        },
+        {
+          "cycle": 16,
+          "pid": 5231,
+          "readableUs": 703229,
+          "libraryIdleRssBytes": 195919872,
+          "reportObservedRssBytes": 189202432,
+          "openSampledRssPeakBytes": 207912960,
+          "processMaxRssBytes": 215138304,
+          "rssSamplingIntervalUs": 50000,
+          "sourceUnchanged": true,
+          "clockResidualUs": 7,
+          "measurementAccepted": true,
+          "hardwareAfter": {
+            "lowPowerMode": false,
+            "appSha256": {
+              "Frameworks/App.framework/App": "ad84e1dfc21a44374f39ebe4a741c2cd2be2762aa46f2028be0f3e1df744e25f",
+              "_CodeSignature/CodeResources": "7951a75c73a4d7b4f335ec20f06ba2095412feaddd208b243de305f5949b7926",
+              "Runner": "5ec1c521a6eb2423384089a74c5c8a4a91efe437cb5dda48f5431f73081f40b2"
+            },
+            "systemUptimeSeconds": 353051.5622273334,
+            "thermalState": 0
+          },
+          "hardwareAfterEvidence": {
+            "path": "/tmp/fbooks-reopen-grow-copy-fixed-local-ios-20261126-01/16/environment-after.json",
+            "sha256": "a52cb1b93b54f56645dcb7ddd8fceae88d5e40bbe738462b06341cc35193464e"
+          }
+        },
+        {
+          "cycle": 17,
+          "pid": 5231,
+          "readableUs": 687194,
+          "libraryIdleRssBytes": 199688192,
+          "reportObservedRssBytes": 201261056,
+          "openSampledRssPeakBytes": 204029952,
+          "processMaxRssBytes": 215138304,
+          "rssSamplingIntervalUs": 50000,
+          "sourceUnchanged": true,
+          "clockResidualUs": 7,
+          "measurementAccepted": true,
+          "hardwareAfter": {
+            "appSha256": {
+              "Frameworks/App.framework/App": "ad84e1dfc21a44374f39ebe4a741c2cd2be2762aa46f2028be0f3e1df744e25f",
+              "_CodeSignature/CodeResources": "7951a75c73a4d7b4f335ec20f06ba2095412feaddd208b243de305f5949b7926",
+              "Runner": "5ec1c521a6eb2423384089a74c5c8a4a91efe437cb5dda48f5431f73081f40b2"
+            },
+            "lowPowerMode": false,
+            "thermalState": 0,
+            "systemUptimeSeconds": 353055.0749671667
+          },
+          "hardwareAfterEvidence": {
+            "path": "/tmp/fbooks-reopen-grow-copy-fixed-local-ios-20261126-01/17/environment-after.json",
+            "sha256": "9b03d75648fa01edbb96d32566e6aa203ca0b3e8841fa19c373146ed2ea2c372"
+          }
+        },
+        {
+          "cycle": 18,
+          "pid": 5231,
+          "readableUs": 703215,
+          "libraryIdleRssBytes": 198410240,
+          "reportObservedRssBytes": 194871296,
+          "openSampledRssPeakBytes": 208601088,
+          "processMaxRssBytes": 215138304,
+          "rssSamplingIntervalUs": 50000,
+          "sourceUnchanged": true,
+          "clockResidualUs": 2,
+          "measurementAccepted": true,
+          "hardwareAfter": {
+            "systemUptimeSeconds": 353058.5498280417,
+            "thermalState": 0,
+            "appSha256": {
+              "Frameworks/App.framework/App": "ad84e1dfc21a44374f39ebe4a741c2cd2be2762aa46f2028be0f3e1df744e25f",
+              "_CodeSignature/CodeResources": "7951a75c73a4d7b4f335ec20f06ba2095412feaddd208b243de305f5949b7926",
+              "Runner": "5ec1c521a6eb2423384089a74c5c8a4a91efe437cb5dda48f5431f73081f40b2"
+            },
+            "lowPowerMode": false
+          },
+          "hardwareAfterEvidence": {
+            "path": "/tmp/fbooks-reopen-grow-copy-fixed-local-ios-20261126-01/18/environment-after.json",
+            "sha256": "0e7dafda26851de65d18f44065a8fb58fc7f0dfe293df2b78264078b50bd9375"
+          }
+        },
+        {
+          "cycle": 19,
+          "pid": 5231,
+          "readableUs": 741074,
+          "libraryIdleRssBytes": 204111872,
+          "reportObservedRssBytes": 203096064,
+          "openSampledRssPeakBytes": 208502784,
+          "processMaxRssBytes": 215138304,
+          "rssSamplingIntervalUs": 50000,
+          "sourceUnchanged": true,
+          "clockResidualUs": 6,
+          "measurementAccepted": true,
+          "hardwareAfter": {
+            "systemUptimeSeconds": 353062.07957483333,
+            "lowPowerMode": false,
+            "appSha256": {
+              "Frameworks/App.framework/App": "ad84e1dfc21a44374f39ebe4a741c2cd2be2762aa46f2028be0f3e1df744e25f",
+              "_CodeSignature/CodeResources": "7951a75c73a4d7b4f335ec20f06ba2095412feaddd208b243de305f5949b7926",
+              "Runner": "5ec1c521a6eb2423384089a74c5c8a4a91efe437cb5dda48f5431f73081f40b2"
+            },
+            "thermalState": 0
+          },
+          "hardwareAfterEvidence": {
+            "path": "/tmp/fbooks-reopen-grow-copy-fixed-local-ios-20261126-01/19/environment-after.json",
+            "sha256": "97527490d107aa163feaa5d258f461ccc6617b1ef575e1938ba033046ff9e144"
+          }
+        },
+        {
+          "cycle": 20,
+          "pid": 5231,
+          "readableUs": 686693,
+          "libraryIdleRssBytes": 193937408,
+          "reportObservedRssBytes": 203063296,
+          "openSampledRssPeakBytes": 210894848,
+          "processMaxRssBytes": 220315648,
+          "rssSamplingIntervalUs": 50000,
+          "sourceUnchanged": true,
+          "clockResidualUs": 3,
+          "measurementAccepted": true,
+          "hardwareAfter": {
+            "lowPowerMode": false,
+            "appSha256": {
+              "Frameworks/App.framework/App": "ad84e1dfc21a44374f39ebe4a741c2cd2be2762aa46f2028be0f3e1df744e25f",
+              "_CodeSignature/CodeResources": "7951a75c73a4d7b4f335ec20f06ba2095412feaddd208b243de305f5949b7926",
+              "Runner": "5ec1c521a6eb2423384089a74c5c8a4a91efe437cb5dda48f5431f73081f40b2"
+            },
+            "thermalState": 0,
+            "systemUptimeSeconds": 353065.6033599167
+          },
+          "hardwareAfterEvidence": {
+            "path": "/tmp/fbooks-reopen-grow-copy-fixed-local-ios-20261126-01/20/environment-after.json",
+            "sha256": "324f91b6cdc2838927508fa953d2de031c23537bf9004d51dde435551f225604"
+          }
+        }
+      ],
+      "reopenMedianUs": 703267.5,
+      "warmLibraryRssFirstBytes": 191545344,
+      "warmLibraryRssLastBytes": 193937408,
+      "warmLibraryRssMinBytes": 182534144,
+      "warmLibraryRssMaxBytes": 204111872,
+      "warmLibraryRssLastMinusFirstBytes": 2392064,
+      "initialOpenIsSeparateFromRepeatStatistics": true,
+      "sameProcessTimingOrRssTargetApproved": false
+    },
+    {
+      "platform": "ios",
+      "sample": "windows",
+      "provenance": "/tmp/fbooks-reopen-grow-copy-fixed-windows-ios-20261126-01-provenance.json",
+      "summary": {
+        "pid": 5235,
+        "repeatCount": 20,
+        "reopenP95Us": 461406,
+        "reopenMinUs": 425779,
+        "reopenMaxUs": 475869,
+        "libraryIdleRssBytes": [
+          138592256,
+          190595072,
+          194134016,
+          190824448,
+          193806336,
+          190595072,
+          193282048,
+          192249856,
+          195952640,
+          193445888,
+          194265088,
+          190857216,
+          190955520,
+          193855488,
+          193183744,
+          191774720,
+          193724416,
+          194215936,
+          190496768,
+          195100672,
+          191578112
+        ],
+        "reportObservedRssBytes": [
+          186171392,
+          191938560,
+          188432384,
+          192135168,
+          188530688,
+          191692800,
+          188645376,
+          193953792,
+          191561728,
+          191463424,
+          188301312,
+          188497920,
+          192479232,
+          191299584,
+          188628992,
+          192839680,
+          192626688,
+          188055552,
+          193691648,
+          187924480,
+          192675840
+        ],
+        "libraryRssLastMinusFirstBytes": 52985856,
+        "limitations": "Descriptive same-process measurements, no approved same-process timing or RSS threshold. Includes probe/runtime allocations; RSS trend alone does not prove a leak."
+      },
+      "reports": [
+        {
+          "cycle": 0,
+          "path": "/tmp/fbooks-reopen-grow-copy-fixed-windows-ios-20261126-01/initial/report.json",
+          "sha256": "9054ed74465630c8dc879473cf7cfbd0d650635909b375d0a329e68e8f1e2870"
+        },
+        {
+          "cycle": 1,
+          "path": "/tmp/fbooks-reopen-grow-copy-fixed-windows-ios-20261126-01/01/report.json",
+          "sha256": "20939a6d1cb7ed36ecd6f9702ab2d0f1af5ff3909789633e0ee9f09aba4e74af"
+        },
+        {
+          "cycle": 2,
+          "path": "/tmp/fbooks-reopen-grow-copy-fixed-windows-ios-20261126-01/02/report.json",
+          "sha256": "c45e7c9c5c4199d955c28dba2626d7f29d808704283ebf023e91b445ba460b3b"
+        },
+        {
+          "cycle": 3,
+          "path": "/tmp/fbooks-reopen-grow-copy-fixed-windows-ios-20261126-01/03/report.json",
+          "sha256": "36cb0cbcf84e8757128eb530faa9fad267ce07421854c62d5ee64bb8f5e456e4"
+        },
+        {
+          "cycle": 4,
+          "path": "/tmp/fbooks-reopen-grow-copy-fixed-windows-ios-20261126-01/04/report.json",
+          "sha256": "9d44217f22620cb4d9a41cfc2a05a475dca97e7a010eccd509d740c5f221b9b5"
+        },
+        {
+          "cycle": 5,
+          "path": "/tmp/fbooks-reopen-grow-copy-fixed-windows-ios-20261126-01/05/report.json",
+          "sha256": "e601f75c21943a4746a6cf43a0ba928fffef528bc9cdfea07cf0562f82c4270f"
+        },
+        {
+          "cycle": 6,
+          "path": "/tmp/fbooks-reopen-grow-copy-fixed-windows-ios-20261126-01/06/report.json",
+          "sha256": "16ab1e4a0b4d4648d9d9502cf6e042b8d34562bfd719ca406465e344fcec4f76"
+        },
+        {
+          "cycle": 7,
+          "path": "/tmp/fbooks-reopen-grow-copy-fixed-windows-ios-20261126-01/07/report.json",
+          "sha256": "293ee3d24f4b7802910a520a8d967e9a103670759fc4ff74fc260b5d7caa528b"
+        },
+        {
+          "cycle": 8,
+          "path": "/tmp/fbooks-reopen-grow-copy-fixed-windows-ios-20261126-01/08/report.json",
+          "sha256": "ab581323eb2d2bfb995ffcf2cae1d09e995eb2b4aa6bbbc89286c82205369047"
+        },
+        {
+          "cycle": 9,
+          "path": "/tmp/fbooks-reopen-grow-copy-fixed-windows-ios-20261126-01/09/report.json",
+          "sha256": "1cfc99f0e83d8c6e4df8407c4b2e1592ac2dba1333c9357d53fb17a1fb96113e"
+        },
+        {
+          "cycle": 10,
+          "path": "/tmp/fbooks-reopen-grow-copy-fixed-windows-ios-20261126-01/10/report.json",
+          "sha256": "73a5db165a2492f13e4e9f4a4f04e96698221ed15891eef6e276f4e25dea5561"
+        },
+        {
+          "cycle": 11,
+          "path": "/tmp/fbooks-reopen-grow-copy-fixed-windows-ios-20261126-01/11/report.json",
+          "sha256": "e47f2892de20a242acfbea194cde0a5573c55e53983846954042df5890fd44c7"
+        },
+        {
+          "cycle": 12,
+          "path": "/tmp/fbooks-reopen-grow-copy-fixed-windows-ios-20261126-01/12/report.json",
+          "sha256": "93574eadc5d2a07cb7d9f9f06baf4d4c00aa8d3e4c693d2f0bb18bd528107662"
+        },
+        {
+          "cycle": 13,
+          "path": "/tmp/fbooks-reopen-grow-copy-fixed-windows-ios-20261126-01/13/report.json",
+          "sha256": "83f79d36ec1109ea08946b15eeaca609c6b68ab3a0c7957adf2ec670a250f543"
+        },
+        {
+          "cycle": 14,
+          "path": "/tmp/fbooks-reopen-grow-copy-fixed-windows-ios-20261126-01/14/report.json",
+          "sha256": "d3d60a2e05a97576af58c08304c6cd8ffc331b65883b318645f0b216384a04ee"
+        },
+        {
+          "cycle": 15,
+          "path": "/tmp/fbooks-reopen-grow-copy-fixed-windows-ios-20261126-01/15/report.json",
+          "sha256": "837e1bd52716f66fc82fe7c40b27ba2c998f30aafb8ad78894982163a4ae5210"
+        },
+        {
+          "cycle": 16,
+          "path": "/tmp/fbooks-reopen-grow-copy-fixed-windows-ios-20261126-01/16/report.json",
+          "sha256": "d0535a3338c6e338325161668a197fa78a50eaefc37183562a49f71dc5f65a0b"
+        },
+        {
+          "cycle": 17,
+          "path": "/tmp/fbooks-reopen-grow-copy-fixed-windows-ios-20261126-01/17/report.json",
+          "sha256": "ce0380fdf3d4fa8a71d424d07f0555438b8bea196f18faef167d68e2862de3a8"
+        },
+        {
+          "cycle": 18,
+          "path": "/tmp/fbooks-reopen-grow-copy-fixed-windows-ios-20261126-01/18/report.json",
+          "sha256": "996d3cc9f118af3589f7766cdb7a92f92a29365f83d5f3741f2662b07444e5a8"
+        },
+        {
+          "cycle": 19,
+          "path": "/tmp/fbooks-reopen-grow-copy-fixed-windows-ios-20261126-01/19/report.json",
+          "sha256": "f238aeaa3bfeca1695d00260794019329724723dbe0e3cecb4e38d68132001bf"
+        },
+        {
+          "cycle": 20,
+          "path": "/tmp/fbooks-reopen-grow-copy-fixed-windows-ios-20261126-01/20/report.json",
+          "sha256": "76a6ef9e43eba2d7045538a977eaeed07be5fba39ca743ccfcddd69d25e1dd6e"
+        }
+      ],
+      "environment": "/tmp/fbooks-reopen-grow-copy-fixed-windows-ios-20261126-01/environment.json",
+      "readableUs": [
+        460940,
+        442319,
+        458294,
+        425779,
+        425831,
+        459046,
+        443170,
+        459134,
+        442384,
+        459537,
+        459114,
+        442650,
+        442347,
+        459013,
+        426741,
+        475869,
+        442633,
+        461406,
+        442210,
+        461155
+      ],
+      "initialEnvironmentEvidence": {
+        "path": "/tmp/fbooks-reopen-grow-copy-fixed-windows-ios-20261126-01/initial/environment.json",
+        "sha256": "862d19bb21236b57c7f2c9f1f774c1a173029629d685994375c38e7014e7167b"
+      },
+      "driverEnvironmentSha256": "c2822c60bdd2c634418294530250eb41416704e91f7c2f9cde8195c7d4994e7f",
+      "sourceGraphSha256": "caad91b251e229b1be02097bb4e5af672996c054935ebe2f8bdc1da74ea8c173",
+      "nativeSourceGraphSha256": "8cfea9f53253a960f7209dae7962f36fa747a28da5a697560ea3697f87b59bb5",
+      "nativeSourceScope": "ios/Runner",
+      "sampleSha256": "ebad50880d61d5b5ffef694044ecc9256c0bcf439844ba9c5ba6cf33a42564f9",
+      "apkSha256": null,
+      "appFilesSha256": {
+        "Runner": "0d4ed8b147778aec54f6a39dd26a0730829dc933dcf81e3f9a304c5b0cb30f69",
+        "Frameworks/App.framework/App": "b980cb9446f3bca6f16e9ee3b8e1e597566a9b184289d6a5b551f4cb0abd8a07",
+        "_CodeSignature/CodeResources": "9a4bc43a8972a467a4c57ac97dd9d3ad5dba443c3506238389b8bfd635f1c57d"
+      },
+      "canonicalPosition": {
+        "index": 0,
+        "version": 1,
+        "key": "epub:chapter.xhtml#",
+        "revision": "1599690-46aa3ca3-a5ff2325",
+        "start": 20,
+        "end": 20
+      },
+      "renderSettings": {
+        "mode": "paged",
+        "doublePage": false,
+        "direction": "leftToRight",
+        "fontSize": 18.0,
+        "fontId": "",
+        "fallbackFontId": "",
+        "lineHeight": 1.7,
+        "horizontalPadding": 24.0,
+        "topPadding": 16.0,
+        "bottomPadding": 8.0,
+        "paragraphSpacing": 0.0,
+        "firstLineIndent": 0,
+        "letterSpacing": 0.0,
+        "alignment": "inherit",
+        "appearance": "light",
+        "renderer": "mesh",
+        "viewportWidth": 390.0,
+        "viewportHeight": 763.0,
+        "devicePixelRatio": 3.0,
+        "refreshRateHz": 60.0,
+        "textScaleAtOne": 1.0,
+        "sourceChapterLength": 1599690,
+        "windowStart": 0,
+        "windowEnd": 63926
+      },
+      "sameProcessPositionAndSettingsVerified": true,
+      "cycles": [
+        {
+          "cycle": 0,
+          "pid": 5235,
+          "readableUs": 1190049,
+          "libraryIdleRssBytes": 138592256,
+          "reportObservedRssBytes": 186171392,
+          "openSampledRssPeakBytes": 223117312,
+          "processMaxRssBytes": 228360192,
+          "rssSamplingIntervalUs": 50000,
+          "sourceUnchanged": true,
+          "clockResidualUs": 3,
+          "measurementAccepted": true,
+          "hardwareAfter": {
+            "lowPowerMode": false,
+            "systemUptimeSeconds": 353112.293530625,
+            "appSha256": {
+              "_CodeSignature/CodeResources": "9a4bc43a8972a467a4c57ac97dd9d3ad5dba443c3506238389b8bfd635f1c57d",
+              "Runner": "0d4ed8b147778aec54f6a39dd26a0730829dc933dcf81e3f9a304c5b0cb30f69",
+              "Frameworks/App.framework/App": "b980cb9446f3bca6f16e9ee3b8e1e597566a9b184289d6a5b551f4cb0abd8a07"
+            },
+            "thermalState": 0
+          },
+          "hardwareAfterEvidence": {
+            "path": "/tmp/fbooks-reopen-grow-copy-fixed-windows-ios-20261126-01/initial/environment-after.json",
+            "sha256": "f95c733fb2703bbc8183ae9641a356ce58ff5569f742447b38ce56d6a2f72377"
+          }
+        },
+        {
+          "cycle": 1,
+          "pid": 5235,
+          "readableUs": 460940,
+          "libraryIdleRssBytes": 190595072,
+          "reportObservedRssBytes": 191938560,
+          "openSampledRssPeakBytes": 260915200,
+          "processMaxRssBytes": 266223616,
+          "rssSamplingIntervalUs": 50000,
+          "sourceUnchanged": true,
+          "clockResidualUs": 4,
+          "measurementAccepted": true,
+          "hardwareAfter": {
+            "appSha256": {
+              "_CodeSignature/CodeResources": "9a4bc43a8972a467a4c57ac97dd9d3ad5dba443c3506238389b8bfd635f1c57d",
+              "Runner": "0d4ed8b147778aec54f6a39dd26a0730829dc933dcf81e3f9a304c5b0cb30f69",
+              "Frameworks/App.framework/App": "b980cb9446f3bca6f16e9ee3b8e1e597566a9b184289d6a5b551f4cb0abd8a07"
+            },
+            "thermalState": 0,
+            "systemUptimeSeconds": 353115.64830208337,
+            "lowPowerMode": false
+          },
+          "hardwareAfterEvidence": {
+            "path": "/tmp/fbooks-reopen-grow-copy-fixed-windows-ios-20261126-01/01/environment-after.json",
+            "sha256": "fa843907bc22d7065fe744cfc420d6dd54d0321276f14a3dd288920fc27e01a2"
+          }
+        },
+        {
+          "cycle": 2,
+          "pid": 5235,
+          "readableUs": 442319,
+          "libraryIdleRssBytes": 194134016,
+          "reportObservedRssBytes": 188432384,
+          "openSampledRssPeakBytes": 251494400,
+          "processMaxRssBytes": 266223616,
+          "rssSamplingIntervalUs": 50000,
+          "sourceUnchanged": true,
+          "clockResidualUs": 6,
+          "measurementAccepted": true,
+          "hardwareAfter": {
+            "appSha256": {
+              "_CodeSignature/CodeResources": "9a4bc43a8972a467a4c57ac97dd9d3ad5dba443c3506238389b8bfd635f1c57d",
+              "Runner": "0d4ed8b147778aec54f6a39dd26a0730829dc933dcf81e3f9a304c5b0cb30f69",
+              "Frameworks/App.framework/App": "b980cb9446f3bca6f16e9ee3b8e1e597566a9b184289d6a5b551f4cb0abd8a07"
+            },
+            "thermalState": 0,
+            "systemUptimeSeconds": 353118.91383437504,
+            "lowPowerMode": false
+          },
+          "hardwareAfterEvidence": {
+            "path": "/tmp/fbooks-reopen-grow-copy-fixed-windows-ios-20261126-01/02/environment-after.json",
+            "sha256": "41ec6d65792faa9febb24dce6be3d3225d0a59730d79ebb2186957c91923dc44"
+          }
+        },
+        {
+          "cycle": 3,
+          "pid": 5235,
+          "readableUs": 458294,
+          "libraryIdleRssBytes": 190824448,
+          "reportObservedRssBytes": 192135168,
+          "openSampledRssPeakBytes": 254083072,
+          "processMaxRssBytes": 266223616,
+          "rssSamplingIntervalUs": 50000,
+          "sourceUnchanged": true,
+          "clockResidualUs": 4,
+          "measurementAccepted": true,
+          "hardwareAfter": {
+            "appSha256": {
+              "_CodeSignature/CodeResources": "9a4bc43a8972a467a4c57ac97dd9d3ad5dba443c3506238389b8bfd635f1c57d",
+              "Runner": "0d4ed8b147778aec54f6a39dd26a0730829dc933dcf81e3f9a304c5b0cb30f69",
+              "Frameworks/App.framework/App": "b980cb9446f3bca6f16e9ee3b8e1e597566a9b184289d6a5b551f4cb0abd8a07"
+            },
+            "thermalState": 0,
+            "systemUptimeSeconds": 353122.35045375,
+            "lowPowerMode": false
+          },
+          "hardwareAfterEvidence": {
+            "path": "/tmp/fbooks-reopen-grow-copy-fixed-windows-ios-20261126-01/03/environment-after.json",
+            "sha256": "1e3761d7159b27f6680d39b1b75218db98728e9c8e1243a5ed2bea1314d59704"
+          }
+        },
+        {
+          "cycle": 4,
+          "pid": 5235,
+          "readableUs": 425779,
+          "libraryIdleRssBytes": 193806336,
+          "reportObservedRssBytes": 188530688,
+          "openSampledRssPeakBytes": 242745344,
+          "processMaxRssBytes": 266223616,
+          "rssSamplingIntervalUs": 50000,
+          "sourceUnchanged": true,
+          "clockResidualUs": 3,
+          "measurementAccepted": true,
+          "hardwareAfter": {
+            "appSha256": {
+              "_CodeSignature/CodeResources": "9a4bc43a8972a467a4c57ac97dd9d3ad5dba443c3506238389b8bfd635f1c57d",
+              "Runner": "0d4ed8b147778aec54f6a39dd26a0730829dc933dcf81e3f9a304c5b0cb30f69",
+              "Frameworks/App.framework/App": "b980cb9446f3bca6f16e9ee3b8e1e597566a9b184289d6a5b551f4cb0abd8a07"
+            },
+            "thermalState": 0,
+            "systemUptimeSeconds": 353125.67781737505,
+            "lowPowerMode": false
+          },
+          "hardwareAfterEvidence": {
+            "path": "/tmp/fbooks-reopen-grow-copy-fixed-windows-ios-20261126-01/04/environment-after.json",
+            "sha256": "a1ba983373f72d169beb0debfaa48903d6d1b6e3186b71f72db02a78ccb8fba9"
+          }
+        },
+        {
+          "cycle": 5,
+          "pid": 5235,
+          "readableUs": 425831,
+          "libraryIdleRssBytes": 190595072,
+          "reportObservedRssBytes": 191692800,
+          "openSampledRssPeakBytes": 248430592,
+          "processMaxRssBytes": 266223616,
+          "rssSamplingIntervalUs": 50000,
+          "sourceUnchanged": true,
+          "clockResidualUs": 3,
+          "measurementAccepted": true,
+          "hardwareAfter": {
+            "appSha256": {
+              "_CodeSignature/CodeResources": "9a4bc43a8972a467a4c57ac97dd9d3ad5dba443c3506238389b8bfd635f1c57d",
+              "Runner": "0d4ed8b147778aec54f6a39dd26a0730829dc933dcf81e3f9a304c5b0cb30f69",
+              "Frameworks/App.framework/App": "b980cb9446f3bca6f16e9ee3b8e1e597566a9b184289d6a5b551f4cb0abd8a07"
+            },
+            "thermalState": 0,
+            "systemUptimeSeconds": 353129.05196675,
+            "lowPowerMode": false
+          },
+          "hardwareAfterEvidence": {
+            "path": "/tmp/fbooks-reopen-grow-copy-fixed-windows-ios-20261126-01/05/environment-after.json",
+            "sha256": "e0cfaafc018fc9ba57b93e1ea25184d4bc4c4124f71ab409c43441d0c8b339f7"
+          }
+        },
+        {
+          "cycle": 6,
+          "pid": 5235,
+          "readableUs": 459046,
+          "libraryIdleRssBytes": 193282048,
+          "reportObservedRssBytes": 188645376,
+          "openSampledRssPeakBytes": 238501888,
+          "processMaxRssBytes": 269189120,
+          "rssSamplingIntervalUs": 50000,
+          "sourceUnchanged": true,
+          "clockResidualUs": 4,
+          "measurementAccepted": true,
+          "hardwareAfter": {
+            "appSha256": {
+              "_CodeSignature/CodeResources": "9a4bc43a8972a467a4c57ac97dd9d3ad5dba443c3506238389b8bfd635f1c57d",
+              "Runner": "0d4ed8b147778aec54f6a39dd26a0730829dc933dcf81e3f9a304c5b0cb30f69",
+              "Frameworks/App.framework/App": "b980cb9446f3bca6f16e9ee3b8e1e597566a9b184289d6a5b551f4cb0abd8a07"
+            },
+            "thermalState": 0,
+            "systemUptimeSeconds": 353132.4067043334,
+            "lowPowerMode": false
+          },
+          "hardwareAfterEvidence": {
+            "path": "/tmp/fbooks-reopen-grow-copy-fixed-windows-ios-20261126-01/06/environment-after.json",
+            "sha256": "2942f4827b60f4c22497bd0add1f9fdee18b3ddc05e962cb59d107af293660ca"
+          }
+        },
+        {
+          "cycle": 7,
+          "pid": 5235,
+          "readableUs": 443170,
+          "libraryIdleRssBytes": 192249856,
+          "reportObservedRssBytes": 193953792,
+          "openSampledRssPeakBytes": 257064960,
+          "processMaxRssBytes": 269189120,
+          "rssSamplingIntervalUs": 50000,
+          "sourceUnchanged": true,
+          "clockResidualUs": 2,
+          "measurementAccepted": true,
+          "hardwareAfter": {
+            "appSha256": {
+              "_CodeSignature/CodeResources": "9a4bc43a8972a467a4c57ac97dd9d3ad5dba443c3506238389b8bfd635f1c57d",
+              "Runner": "0d4ed8b147778aec54f6a39dd26a0730829dc933dcf81e3f9a304c5b0cb30f69",
+              "Frameworks/App.framework/App": "b980cb9446f3bca6f16e9ee3b8e1e597566a9b184289d6a5b551f4cb0abd8a07"
+            },
+            "thermalState": 0,
+            "systemUptimeSeconds": 353135.63758287503,
+            "lowPowerMode": false
+          },
+          "hardwareAfterEvidence": {
+            "path": "/tmp/fbooks-reopen-grow-copy-fixed-windows-ios-20261126-01/07/environment-after.json",
+            "sha256": "30ff30c3999d7c1e55d6440fe65bb2de1dffb479377e3eb480bd0a1c8a6fc412"
+          }
+        },
+        {
+          "cycle": 8,
+          "pid": 5235,
+          "readableUs": 459134,
+          "libraryIdleRssBytes": 195952640,
+          "reportObservedRssBytes": 191561728,
+          "openSampledRssPeakBytes": 250085376,
+          "processMaxRssBytes": 269189120,
+          "rssSamplingIntervalUs": 50000,
+          "sourceUnchanged": true,
+          "clockResidualUs": 3,
+          "measurementAccepted": true,
+          "hardwareAfter": {
+            "appSha256": {
+              "_CodeSignature/CodeResources": "9a4bc43a8972a467a4c57ac97dd9d3ad5dba443c3506238389b8bfd635f1c57d",
+              "Runner": "0d4ed8b147778aec54f6a39dd26a0730829dc933dcf81e3f9a304c5b0cb30f69",
+              "Frameworks/App.framework/App": "b980cb9446f3bca6f16e9ee3b8e1e597566a9b184289d6a5b551f4cb0abd8a07"
+            },
+            "thermalState": 0,
+            "systemUptimeSeconds": 353139.1498323334,
+            "lowPowerMode": false
+          },
+          "hardwareAfterEvidence": {
+            "path": "/tmp/fbooks-reopen-grow-copy-fixed-windows-ios-20261126-01/08/environment-after.json",
+            "sha256": "6f19df1db30dd2068eae00f745e02ccff80787599ca1ba1c9f92ef7440c720d9"
+          }
+        },
+        {
+          "cycle": 9,
+          "pid": 5235,
+          "readableUs": 442384,
+          "libraryIdleRssBytes": 193445888,
+          "reportObservedRssBytes": 191463424,
+          "openSampledRssPeakBytes": 239337472,
+          "processMaxRssBytes": 269189120,
+          "rssSamplingIntervalUs": 50000,
+          "sourceUnchanged": true,
+          "clockResidualUs": 3,
+          "measurementAccepted": true,
+          "hardwareAfter": {
+            "appSha256": {
+              "_CodeSignature/CodeResources": "9a4bc43a8972a467a4c57ac97dd9d3ad5dba443c3506238389b8bfd635f1c57d",
+              "Runner": "0d4ed8b147778aec54f6a39dd26a0730829dc933dcf81e3f9a304c5b0cb30f69",
+              "Frameworks/App.framework/App": "b980cb9446f3bca6f16e9ee3b8e1e597566a9b184289d6a5b551f4cb0abd8a07"
+            },
+            "thermalState": 0,
+            "systemUptimeSeconds": 353142.4267680417,
+            "lowPowerMode": false
+          },
+          "hardwareAfterEvidence": {
+            "path": "/tmp/fbooks-reopen-grow-copy-fixed-windows-ios-20261126-01/09/environment-after.json",
+            "sha256": "0cb317ce59f66d9f870d9db4c0b72364b960786fbc24a8396fb3e56dbc8fb45e"
+          }
+        },
+        {
+          "cycle": 10,
+          "pid": 5235,
+          "readableUs": 459537,
+          "libraryIdleRssBytes": 194265088,
+          "reportObservedRssBytes": 188301312,
+          "openSampledRssPeakBytes": 237322240,
+          "processMaxRssBytes": 269189120,
+          "rssSamplingIntervalUs": 50000,
+          "sourceUnchanged": true,
+          "clockResidualUs": 6,
+          "measurementAccepted": true,
+          "hardwareAfter": {
+            "appSha256": {
+              "_CodeSignature/CodeResources": "9a4bc43a8972a467a4c57ac97dd9d3ad5dba443c3506238389b8bfd635f1c57d",
+              "Runner": "0d4ed8b147778aec54f6a39dd26a0730829dc933dcf81e3f9a304c5b0cb30f69",
+              "Frameworks/App.framework/App": "b980cb9446f3bca6f16e9ee3b8e1e597566a9b184289d6a5b551f4cb0abd8a07"
+            },
+            "thermalState": 0,
+            "systemUptimeSeconds": 353145.80422025,
+            "lowPowerMode": false
+          },
+          "hardwareAfterEvidence": {
+            "path": "/tmp/fbooks-reopen-grow-copy-fixed-windows-ios-20261126-01/10/environment-after.json",
+            "sha256": "af6852ad19ece9ce5d6b2424085b3dd9d754c99efa449993425e2d7595ccb973"
+          }
+        },
+        {
+          "cycle": 11,
+          "pid": 5235,
+          "readableUs": 459114,
+          "libraryIdleRssBytes": 190857216,
+          "reportObservedRssBytes": 188497920,
+          "openSampledRssPeakBytes": 264126464,
+          "processMaxRssBytes": 269189120,
+          "rssSamplingIntervalUs": 50000,
+          "sourceUnchanged": true,
+          "clockResidualUs": 5,
+          "measurementAccepted": true,
+          "hardwareAfter": {
+            "appSha256": {
+              "_CodeSignature/CodeResources": "9a4bc43a8972a467a4c57ac97dd9d3ad5dba443c3506238389b8bfd635f1c57d",
+              "Runner": "0d4ed8b147778aec54f6a39dd26a0730829dc933dcf81e3f9a304c5b0cb30f69",
+              "Frameworks/App.framework/App": "b980cb9446f3bca6f16e9ee3b8e1e597566a9b184289d6a5b551f4cb0abd8a07"
+            },
+            "thermalState": 0,
+            "systemUptimeSeconds": 353149.4003373334,
+            "lowPowerMode": false
+          },
+          "hardwareAfterEvidence": {
+            "path": "/tmp/fbooks-reopen-grow-copy-fixed-windows-ios-20261126-01/11/environment-after.json",
+            "sha256": "309f460b8cf4f7855f32695a084b4080709dc6ea2797c43a9e1fad2b44e4a6d2"
+          }
+        },
+        {
+          "cycle": 12,
+          "pid": 5235,
+          "readableUs": 442650,
+          "libraryIdleRssBytes": 190955520,
+          "reportObservedRssBytes": 192479232,
+          "openSampledRssPeakBytes": 259162112,
+          "processMaxRssBytes": 269189120,
+          "rssSamplingIntervalUs": 50000,
+          "sourceUnchanged": true,
+          "clockResidualUs": 4,
+          "measurementAccepted": true,
+          "hardwareAfter": {
+            "appSha256": {
+              "_CodeSignature/CodeResources": "9a4bc43a8972a467a4c57ac97dd9d3ad5dba443c3506238389b8bfd635f1c57d",
+              "Runner": "0d4ed8b147778aec54f6a39dd26a0730829dc933dcf81e3f9a304c5b0cb30f69",
+              "Frameworks/App.framework/App": "b980cb9446f3bca6f16e9ee3b8e1e597566a9b184289d6a5b551f4cb0abd8a07"
+            },
+            "thermalState": 0,
+            "systemUptimeSeconds": 353152.89681725,
+            "lowPowerMode": false
+          },
+          "hardwareAfterEvidence": {
+            "path": "/tmp/fbooks-reopen-grow-copy-fixed-windows-ios-20261126-01/12/environment-after.json",
+            "sha256": "e2fca6c16e2cbb365b12153790f4fc564f0e40c83c143aafbeae05a6819194cd"
+          }
+        },
+        {
+          "cycle": 13,
+          "pid": 5235,
+          "readableUs": 442347,
+          "libraryIdleRssBytes": 193855488,
+          "reportObservedRssBytes": 191299584,
+          "openSampledRssPeakBytes": 248971264,
+          "processMaxRssBytes": 269189120,
+          "rssSamplingIntervalUs": 50000,
+          "sourceUnchanged": true,
+          "clockResidualUs": 3,
+          "measurementAccepted": true,
+          "hardwareAfter": {
+            "appSha256": {
+              "_CodeSignature/CodeResources": "9a4bc43a8972a467a4c57ac97dd9d3ad5dba443c3506238389b8bfd635f1c57d",
+              "Runner": "0d4ed8b147778aec54f6a39dd26a0730829dc933dcf81e3f9a304c5b0cb30f69",
+              "Frameworks/App.framework/App": "b980cb9446f3bca6f16e9ee3b8e1e597566a9b184289d6a5b551f4cb0abd8a07"
+            },
+            "thermalState": 0,
+            "systemUptimeSeconds": 353156.24466150004,
+            "lowPowerMode": false
+          },
+          "hardwareAfterEvidence": {
+            "path": "/tmp/fbooks-reopen-grow-copy-fixed-windows-ios-20261126-01/13/environment-after.json",
+            "sha256": "9fc27899988fed6ad712aa58f62ab559139b39eecbba48fc5a45a21b1e844388"
+          }
+        },
+        {
+          "cycle": 14,
+          "pid": 5235,
+          "readableUs": 459013,
+          "libraryIdleRssBytes": 193183744,
+          "reportObservedRssBytes": 188628992,
+          "openSampledRssPeakBytes": 264290304,
+          "processMaxRssBytes": 269189120,
+          "rssSamplingIntervalUs": 50000,
+          "sourceUnchanged": true,
+          "clockResidualUs": 4,
+          "measurementAccepted": true,
+          "hardwareAfter": {
+            "appSha256": {
+              "_CodeSignature/CodeResources": "9a4bc43a8972a467a4c57ac97dd9d3ad5dba443c3506238389b8bfd635f1c57d",
+              "Runner": "0d4ed8b147778aec54f6a39dd26a0730829dc933dcf81e3f9a304c5b0cb30f69",
+              "Frameworks/App.framework/App": "b980cb9446f3bca6f16e9ee3b8e1e597566a9b184289d6a5b551f4cb0abd8a07"
+            },
+            "thermalState": 0,
+            "systemUptimeSeconds": 353159.63079975004,
+            "lowPowerMode": false
+          },
+          "hardwareAfterEvidence": {
+            "path": "/tmp/fbooks-reopen-grow-copy-fixed-windows-ios-20261126-01/14/environment-after.json",
+            "sha256": "26603fba6f52c9147c87cc324a6eea14fabbb0aba8183543aa3b205c56c33b6b"
+          }
+        },
+        {
+          "cycle": 15,
+          "pid": 5235,
+          "readableUs": 426741,
+          "libraryIdleRssBytes": 191774720,
+          "reportObservedRssBytes": 192839680,
+          "openSampledRssPeakBytes": 258965504,
+          "processMaxRssBytes": 269189120,
+          "rssSamplingIntervalUs": 50000,
+          "sourceUnchanged": true,
+          "clockResidualUs": 3,
+          "measurementAccepted": true,
+          "hardwareAfter": {
+            "appSha256": {
+              "_CodeSignature/CodeResources": "9a4bc43a8972a467a4c57ac97dd9d3ad5dba443c3506238389b8bfd635f1c57d",
+              "Runner": "0d4ed8b147778aec54f6a39dd26a0730829dc933dcf81e3f9a304c5b0cb30f69",
+              "Frameworks/App.framework/App": "b980cb9446f3bca6f16e9ee3b8e1e597566a9b184289d6a5b551f4cb0abd8a07"
+            },
+            "thermalState": 0,
+            "systemUptimeSeconds": 353162.87138437503,
+            "lowPowerMode": false
+          },
+          "hardwareAfterEvidence": {
+            "path": "/tmp/fbooks-reopen-grow-copy-fixed-windows-ios-20261126-01/15/environment-after.json",
+            "sha256": "67489eb1650a9c501a065f0d412d5ab475f6a7fb3750ffbbdae567129264ffaf"
+          }
+        },
+        {
+          "cycle": 16,
+          "pid": 5235,
+          "readableUs": 475869,
+          "libraryIdleRssBytes": 193724416,
+          "reportObservedRssBytes": 192626688,
+          "openSampledRssPeakBytes": 262520832,
+          "processMaxRssBytes": 269189120,
+          "rssSamplingIntervalUs": 50000,
+          "sourceUnchanged": true,
+          "clockResidualUs": 6,
+          "measurementAccepted": true,
+          "hardwareAfter": {
+            "appSha256": {
+              "_CodeSignature/CodeResources": "9a4bc43a8972a467a4c57ac97dd9d3ad5dba443c3506238389b8bfd635f1c57d",
+              "Runner": "0d4ed8b147778aec54f6a39dd26a0730829dc933dcf81e3f9a304c5b0cb30f69",
+              "Frameworks/App.framework/App": "b980cb9446f3bca6f16e9ee3b8e1e597566a9b184289d6a5b551f4cb0abd8a07"
+            },
+            "thermalState": 0,
+            "systemUptimeSeconds": 353166.242136,
+            "lowPowerMode": false
+          },
+          "hardwareAfterEvidence": {
+            "path": "/tmp/fbooks-reopen-grow-copy-fixed-windows-ios-20261126-01/16/environment-after.json",
+            "sha256": "34ddb98bc1e1f4e3e4c5bc7a39d018d6e7c8c49c67369e6f86442a2f5f6764e0"
+          }
+        },
+        {
+          "cycle": 17,
+          "pid": 5235,
+          "readableUs": 442633,
+          "libraryIdleRssBytes": 194215936,
+          "reportObservedRssBytes": 188055552,
+          "openSampledRssPeakBytes": 248823808,
+          "processMaxRssBytes": 269189120,
+          "rssSamplingIntervalUs": 50000,
+          "sourceUnchanged": true,
+          "clockResidualUs": 4,
+          "measurementAccepted": true,
+          "hardwareAfter": {
+            "appSha256": {
+              "_CodeSignature/CodeResources": "9a4bc43a8972a467a4c57ac97dd9d3ad5dba443c3506238389b8bfd635f1c57d",
+              "Runner": "0d4ed8b147778aec54f6a39dd26a0730829dc933dcf81e3f9a304c5b0cb30f69",
+              "Frameworks/App.framework/App": "b980cb9446f3bca6f16e9ee3b8e1e597566a9b184289d6a5b551f4cb0abd8a07"
+            },
+            "thermalState": 0,
+            "systemUptimeSeconds": 353169.56792420836,
+            "lowPowerMode": false
+          },
+          "hardwareAfterEvidence": {
+            "path": "/tmp/fbooks-reopen-grow-copy-fixed-windows-ios-20261126-01/17/environment-after.json",
+            "sha256": "5fd8372c4dade53dd495fb7c5d08098278b173b212c2c3fbb4b7c5a62a527ebd"
+          }
+        },
+        {
+          "cycle": 18,
+          "pid": 5235,
+          "readableUs": 461406,
+          "libraryIdleRssBytes": 190496768,
+          "reportObservedRssBytes": 193691648,
+          "openSampledRssPeakBytes": 248463360,
+          "processMaxRssBytes": 269189120,
+          "rssSamplingIntervalUs": 50000,
+          "sourceUnchanged": true,
+          "clockResidualUs": 5,
+          "measurementAccepted": true,
+          "hardwareAfter": {
+            "appSha256": {
+              "_CodeSignature/CodeResources": "9a4bc43a8972a467a4c57ac97dd9d3ad5dba443c3506238389b8bfd635f1c57d",
+              "Runner": "0d4ed8b147778aec54f6a39dd26a0730829dc933dcf81e3f9a304c5b0cb30f69",
+              "Frameworks/App.framework/App": "b980cb9446f3bca6f16e9ee3b8e1e597566a9b184289d6a5b551f4cb0abd8a07"
+            },
+            "thermalState": 0,
+            "systemUptimeSeconds": 353173.09126670833,
+            "lowPowerMode": false
+          },
+          "hardwareAfterEvidence": {
+            "path": "/tmp/fbooks-reopen-grow-copy-fixed-windows-ios-20261126-01/18/environment-after.json",
+            "sha256": "815969da07ab354cfd406ac023ba0c8529cc5c607a403708615834fd290f3792"
+          }
+        },
+        {
+          "cycle": 19,
+          "pid": 5235,
+          "readableUs": 442210,
+          "libraryIdleRssBytes": 195100672,
+          "reportObservedRssBytes": 187924480,
+          "openSampledRssPeakBytes": 241549312,
+          "processMaxRssBytes": 269189120,
+          "rssSamplingIntervalUs": 50000,
+          "sourceUnchanged": true,
+          "clockResidualUs": 5,
+          "measurementAccepted": true,
+          "hardwareAfter": {
+            "appSha256": {
+              "_CodeSignature/CodeResources": "9a4bc43a8972a467a4c57ac97dd9d3ad5dba443c3506238389b8bfd635f1c57d",
+              "Runner": "0d4ed8b147778aec54f6a39dd26a0730829dc933dcf81e3f9a304c5b0cb30f69",
+              "Frameworks/App.framework/App": "b980cb9446f3bca6f16e9ee3b8e1e597566a9b184289d6a5b551f4cb0abd8a07"
+            },
+            "thermalState": 0,
+            "systemUptimeSeconds": 353176.65864258335,
+            "lowPowerMode": false
+          },
+          "hardwareAfterEvidence": {
+            "path": "/tmp/fbooks-reopen-grow-copy-fixed-windows-ios-20261126-01/19/environment-after.json",
+            "sha256": "9d8a8350f84c23f4106885be48c060a66273173534e7468c6639194cbeaa0821"
+          }
+        },
+        {
+          "cycle": 20,
+          "pid": 5235,
+          "readableUs": 461155,
+          "libraryIdleRssBytes": 191578112,
+          "reportObservedRssBytes": 192675840,
+          "openSampledRssPeakBytes": 240893952,
+          "processMaxRssBytes": 269189120,
+          "rssSamplingIntervalUs": 50000,
+          "sourceUnchanged": true,
+          "clockResidualUs": 3,
+          "measurementAccepted": true,
+          "hardwareAfter": {
+            "appSha256": {
+              "_CodeSignature/CodeResources": "9a4bc43a8972a467a4c57ac97dd9d3ad5dba443c3506238389b8bfd635f1c57d",
+              "Runner": "0d4ed8b147778aec54f6a39dd26a0730829dc933dcf81e3f9a304c5b0cb30f69",
+              "Frameworks/App.framework/App": "b980cb9446f3bca6f16e9ee3b8e1e597566a9b184289d6a5b551f4cb0abd8a07"
+            },
+            "thermalState": 0,
+            "systemUptimeSeconds": 353180.0570681667,
+            "lowPowerMode": false
+          },
+          "hardwareAfterEvidence": {
+            "path": "/tmp/fbooks-reopen-grow-copy-fixed-windows-ios-20261126-01/20/environment-after.json",
+            "sha256": "1aa6c4e3e3fd553915b86549dcfb348633385098cdf7d3ac0ad5e6a2fc088dff"
+          }
+        }
+      ],
+      "reopenMedianUs": 450732.0,
+      "warmLibraryRssFirstBytes": 190595072,
+      "warmLibraryRssLastBytes": 191578112,
+      "warmLibraryRssMinBytes": 190496768,
+      "warmLibraryRssMaxBytes": 195952640,
+      "warmLibraryRssLastMinusFirstBytes": 983040,
+      "initialOpenIsSeparateFromRepeatStatistics": true,
+      "sameProcessTimingOrRssTargetApproved": false
+    },
+    {
+      "platform": "ios",
+      "sample": "moby",
+      "provenance": "/tmp/fbooks-reopen-grow-copy-fixed-moby-ios-20261126-01-provenance.json",
+      "summary": {
+        "pid": 5239,
+        "repeatCount": 20,
+        "reopenP95Us": 389685,
+        "reopenMinUs": 368670,
+        "reopenMaxUs": 389773,
+        "libraryIdleRssBytes": [
+          138756096,
+          165167104,
+          173899776,
+          175161344,
+          175783936,
+          176472064,
+          174931968,
+          180600832,
+          178601984,
+          171737088,
+          180895744,
+          177356800,
+          176603136,
+          176619520,
+          178323456,
+          178503680,
+          175128576,
+          176783360,
+          176865280,
+          177520640,
+          176553984
+        ],
+        "reportObservedRssBytes": [
+          169312256,
+          177635328,
+          178110464,
+          177946624,
+          178405376,
+          177438720,
+          173506560,
+          182878208,
+          176078848,
+          173211648,
+          179306496,
+          178651136,
+          178831360,
+          180174848,
+          179306496,
+          178208768,
+          180699136,
+          179879936,
+          178896896,
+          179273728,
+          180453376
+        ],
+        "libraryRssLastMinusFirstBytes": 37797888,
+        "limitations": "Descriptive same-process measurements, no approved same-process timing or RSS threshold. Includes probe/runtime allocations; RSS trend alone does not prove a leak."
+      },
+      "reports": [
+        {
+          "cycle": 0,
+          "path": "/tmp/fbooks-reopen-grow-copy-fixed-moby-ios-20261126-01/initial/report.json",
+          "sha256": "a7525c147e2fc1b7a36dfcd36e42a5d3df8a39b910715294cd96f383ac33eb3b"
+        },
+        {
+          "cycle": 1,
+          "path": "/tmp/fbooks-reopen-grow-copy-fixed-moby-ios-20261126-01/01/report.json",
+          "sha256": "8e28d301e748a2076d2548e21e3253386a6dadb832a36726b5024e96dcc11ca3"
+        },
+        {
+          "cycle": 2,
+          "path": "/tmp/fbooks-reopen-grow-copy-fixed-moby-ios-20261126-01/02/report.json",
+          "sha256": "ab71c8cb0b9eecebc55b00f7baae569ec96732bca42f50ff229a4752e6996b6a"
+        },
+        {
+          "cycle": 3,
+          "path": "/tmp/fbooks-reopen-grow-copy-fixed-moby-ios-20261126-01/03/report.json",
+          "sha256": "1034ab43be8c0a201126c31d319660b2a4255f45d6be316bcce7d632d66b32ac"
+        },
+        {
+          "cycle": 4,
+          "path": "/tmp/fbooks-reopen-grow-copy-fixed-moby-ios-20261126-01/04/report.json",
+          "sha256": "80afaefc1eab0b03eec9698d97ab1bfd7d73393af0ad1053b470064751102af8"
+        },
+        {
+          "cycle": 5,
+          "path": "/tmp/fbooks-reopen-grow-copy-fixed-moby-ios-20261126-01/05/report.json",
+          "sha256": "f598685efeb96a539f024fb9f5c53285d669c5b712746b8f96d90e2c3897e895"
+        },
+        {
+          "cycle": 6,
+          "path": "/tmp/fbooks-reopen-grow-copy-fixed-moby-ios-20261126-01/06/report.json",
+          "sha256": "5ada7f9713bb0d9e2343aec769a6142b4eeb0e1da2a4a3dc57d4324e13ee1cdc"
+        },
+        {
+          "cycle": 7,
+          "path": "/tmp/fbooks-reopen-grow-copy-fixed-moby-ios-20261126-01/07/report.json",
+          "sha256": "499d4865fd4b56122dc360132da30608b8d3b0efed88197a0eb9caeeb25e7484"
+        },
+        {
+          "cycle": 8,
+          "path": "/tmp/fbooks-reopen-grow-copy-fixed-moby-ios-20261126-01/08/report.json",
+          "sha256": "4eae14968a76d08da68cc0570b37620197dcd9649703e1e2934e31951e45648a"
+        },
+        {
+          "cycle": 9,
+          "path": "/tmp/fbooks-reopen-grow-copy-fixed-moby-ios-20261126-01/09/report.json",
+          "sha256": "3ce31c510d5b15f018ca9329930fcb1cff28fc43b74d8e5e47164fb0f6d96287"
+        },
+        {
+          "cycle": 10,
+          "path": "/tmp/fbooks-reopen-grow-copy-fixed-moby-ios-20261126-01/10/report.json",
+          "sha256": "a83f1faca4ae10702c991f94780081f9840d24f2c9a928cc35f03f342c2d5e55"
+        },
+        {
+          "cycle": 11,
+          "path": "/tmp/fbooks-reopen-grow-copy-fixed-moby-ios-20261126-01/11/report.json",
+          "sha256": "26ba395fc10eeffdbb1fc9848f3ad57f6c2567fc587ce4a8b676eb8825c25de4"
+        },
+        {
+          "cycle": 12,
+          "path": "/tmp/fbooks-reopen-grow-copy-fixed-moby-ios-20261126-01/12/report.json",
+          "sha256": "fbb98714a1a13e9c8c0e00359556e7b8de6dc08cfef698936079bfee56e77d41"
+        },
+        {
+          "cycle": 13,
+          "path": "/tmp/fbooks-reopen-grow-copy-fixed-moby-ios-20261126-01/13/report.json",
+          "sha256": "9b80f6987bf8eb9a63baf2593b00766550918efbcb66cf50c8ae8fd3326f0f8d"
+        },
+        {
+          "cycle": 14,
+          "path": "/tmp/fbooks-reopen-grow-copy-fixed-moby-ios-20261126-01/14/report.json",
+          "sha256": "f4639fe395a841670a2e4954b4b60029798593140d238978019ad0f1d73cab1b"
+        },
+        {
+          "cycle": 15,
+          "path": "/tmp/fbooks-reopen-grow-copy-fixed-moby-ios-20261126-01/15/report.json",
+          "sha256": "469502b66ad07346f371959234e3deed706714e6315ed36f26a148bef51c8760"
+        },
+        {
+          "cycle": 16,
+          "path": "/tmp/fbooks-reopen-grow-copy-fixed-moby-ios-20261126-01/16/report.json",
+          "sha256": "4ac26ced20bac29316d13b32e9d56eda84e01f368f7c4166e745fc398e23f191"
+        },
+        {
+          "cycle": 17,
+          "path": "/tmp/fbooks-reopen-grow-copy-fixed-moby-ios-20261126-01/17/report.json",
+          "sha256": "bacb8869006afba19acce94f2e0b639ea665eb798770b306dbc5f4a5ac1b6918"
+        },
+        {
+          "cycle": 18,
+          "path": "/tmp/fbooks-reopen-grow-copy-fixed-moby-ios-20261126-01/18/report.json",
+          "sha256": "b8df2d561db24822b7bef1d3c9d99e595f2d5e7ba6be0dca39b9f1e52272ff0b"
+        },
+        {
+          "cycle": 19,
+          "path": "/tmp/fbooks-reopen-grow-copy-fixed-moby-ios-20261126-01/19/report.json",
+          "sha256": "f05c4ac276c79a8664f308e0a3ff195f3392acd625a65818134bba0fd84336c7"
+        },
+        {
+          "cycle": 20,
+          "path": "/tmp/fbooks-reopen-grow-copy-fixed-moby-ios-20261126-01/20/report.json",
+          "sha256": "a6672b3c39e0ef0aade9431e6f3870ae6581a46ccb6159eeac44a421649a557f"
+        }
+      ],
+      "environment": "/tmp/fbooks-reopen-grow-copy-fixed-moby-ios-20261126-01/environment.json",
+      "readableUs": [
+        368774,
+        369124,
+        389685,
+        368844,
+        368760,
+        368859,
+        368834,
+        385200,
+        368779,
+        368847,
+        369338,
+        368714,
+        368921,
+        368670,
+        389773,
+        368741,
+        369022,
+        369164,
+        368965,
+        369511
+      ],
+      "initialEnvironmentEvidence": {
+        "path": "/tmp/fbooks-reopen-grow-copy-fixed-moby-ios-20261126-01/initial/environment.json",
+        "sha256": "5e03dde438bb06f25b613c92a1486edefc4bb05a8c0e4fe57b89e8f94aae1e4f"
+      },
+      "driverEnvironmentSha256": "b5a7f688dfafde6877c8c0e52327bc3ef4b2245fab6c58e94c726bd33d7bb331",
+      "sourceGraphSha256": "caad91b251e229b1be02097bb4e5af672996c054935ebe2f8bdc1da74ea8c173",
+      "nativeSourceGraphSha256": "8cfea9f53253a960f7209dae7962f36fa747a28da5a697560ea3697f87b59bb5",
+      "nativeSourceScope": "ios/Runner",
+      "sampleSha256": "81bc079841a38e91a02a7776d04786a2fc311cfd300064e9fc533ce7c54cf7b4",
+      "apkSha256": null,
+      "appFilesSha256": {
+        "Runner": "db97b0dbfdc50dc0e8d7d32cdb6f0050ddbd61c31d9f51dbeacb35764ba0f8ce",
+        "Frameworks/App.framework/App": "93ee40140ea45aa193e54a2b3eb504a9b4291d5fe3adb537fa00d380437f02da",
+        "_CodeSignature/CodeResources": "d5134eb1a3bdd78fc39fb96cb2cbcd3acccea12d45d7a9f0bd0a1fab0e5bdd37"
+      },
+      "canonicalPosition": {
+        "index": 3,
+        "version": 1,
+        "key": "epub:preface_001.xhtml#",
+        "revision": "424-167e7128-fb38708a",
+        "start": 20,
+        "end": 20
+      },
+      "renderSettings": {
+        "mode": "paged",
+        "doublePage": false,
+        "direction": "leftToRight",
+        "fontSize": 18.0,
+        "fontId": "",
+        "fallbackFontId": "",
+        "lineHeight": 1.7,
+        "horizontalPadding": 24.0,
+        "topPadding": 16.0,
+        "bottomPadding": 8.0,
+        "paragraphSpacing": 0.0,
+        "firstLineIndent": 0,
+        "letterSpacing": 0.0,
+        "alignment": "inherit",
+        "appearance": "light",
+        "renderer": "mesh",
+        "viewportWidth": 390.0,
+        "viewportHeight": 763.0,
+        "devicePixelRatio": 3.0,
+        "refreshRateHz": 60.0,
+        "textScaleAtOne": 1.0,
+        "sourceChapterLength": 424,
+        "windowStart": 0,
+        "windowEnd": 424
+      },
+      "sameProcessPositionAndSettingsVerified": true,
+      "cycles": [
+        {
+          "cycle": 0,
+          "pid": 5239,
+          "readableUs": 4765256,
+          "libraryIdleRssBytes": 138756096,
+          "reportObservedRssBytes": 169312256,
+          "openSampledRssPeakBytes": 171343872,
+          "processMaxRssBytes": 183500800,
+          "rssSamplingIntervalUs": 50000,
+          "sourceUnchanged": true,
+          "clockResidualUs": 4,
+          "measurementAccepted": true,
+          "hardwareAfter": {
+            "appSha256": {
+              "Runner": "db97b0dbfdc50dc0e8d7d32cdb6f0050ddbd61c31d9f51dbeacb35764ba0f8ce",
+              "_CodeSignature/CodeResources": "d5134eb1a3bdd78fc39fb96cb2cbcd3acccea12d45d7a9f0bd0a1fab0e5bdd37",
+              "Frameworks/App.framework/App": "93ee40140ea45aa193e54a2b3eb504a9b4291d5fe3adb537fa00d380437f02da"
+            },
+            "thermalState": 0,
+            "systemUptimeSeconds": 353229.7165406667,
+            "lowPowerMode": false
+          },
+          "hardwareAfterEvidence": {
+            "path": "/tmp/fbooks-reopen-grow-copy-fixed-moby-ios-20261126-01/initial/environment-after.json",
+            "sha256": "d2dbd1879917856349ea459d734aa88f0c393cd0c7953f4112a4109c65a7574b"
+          }
+        },
+        {
+          "cycle": 1,
+          "pid": 5239,
+          "readableUs": 368774,
+          "libraryIdleRssBytes": 165167104,
+          "reportObservedRssBytes": 177635328,
+          "openSampledRssPeakBytes": 180813824,
+          "processMaxRssBytes": 187842560,
+          "rssSamplingIntervalUs": 50000,
+          "sourceUnchanged": true,
+          "clockResidualUs": 4,
+          "measurementAccepted": true,
+          "hardwareAfter": {
+            "systemUptimeSeconds": 353233.0164305834,
+            "lowPowerMode": false,
+            "appSha256": {
+              "Runner": "db97b0dbfdc50dc0e8d7d32cdb6f0050ddbd61c31d9f51dbeacb35764ba0f8ce",
+              "_CodeSignature/CodeResources": "d5134eb1a3bdd78fc39fb96cb2cbcd3acccea12d45d7a9f0bd0a1fab0e5bdd37",
+              "Frameworks/App.framework/App": "93ee40140ea45aa193e54a2b3eb504a9b4291d5fe3adb537fa00d380437f02da"
+            },
+            "thermalState": 0
+          },
+          "hardwareAfterEvidence": {
+            "path": "/tmp/fbooks-reopen-grow-copy-fixed-moby-ios-20261126-01/01/environment-after.json",
+            "sha256": "e93127022dea135cf9f1799c026011ed5a78605476c41041483ca2af92c8f6fe"
+          }
+        },
+        {
+          "cycle": 2,
+          "pid": 5239,
+          "readableUs": 369124,
+          "libraryIdleRssBytes": 173899776,
+          "reportObservedRssBytes": 178110464,
+          "openSampledRssPeakBytes": 185729024,
+          "processMaxRssBytes": 187842560,
+          "rssSamplingIntervalUs": 50000,
+          "sourceUnchanged": true,
+          "clockResidualUs": 3,
+          "measurementAccepted": true,
+          "hardwareAfter": {
+            "appSha256": {
+              "Runner": "db97b0dbfdc50dc0e8d7d32cdb6f0050ddbd61c31d9f51dbeacb35764ba0f8ce",
+              "_CodeSignature/CodeResources": "d5134eb1a3bdd78fc39fb96cb2cbcd3acccea12d45d7a9f0bd0a1fab0e5bdd37",
+              "Frameworks/App.framework/App": "93ee40140ea45aa193e54a2b3eb504a9b4291d5fe3adb537fa00d380437f02da"
+            },
+            "systemUptimeSeconds": 353236.58484225004,
+            "thermalState": 0,
+            "lowPowerMode": false
+          },
+          "hardwareAfterEvidence": {
+            "path": "/tmp/fbooks-reopen-grow-copy-fixed-moby-ios-20261126-01/02/environment-after.json",
+            "sha256": "328e87a51360851d846d1ac9639442eada170911767f87168a4ff1486fb4ed1c"
+          }
+        },
+        {
+          "cycle": 3,
+          "pid": 5239,
+          "readableUs": 389685,
+          "libraryIdleRssBytes": 175161344,
+          "reportObservedRssBytes": 177946624,
+          "openSampledRssPeakBytes": 182730752,
+          "processMaxRssBytes": 187842560,
+          "rssSamplingIntervalUs": 50000,
+          "sourceUnchanged": true,
+          "clockResidualUs": 4,
+          "measurementAccepted": true,
+          "hardwareAfter": {
+            "appSha256": {
+              "Runner": "db97b0dbfdc50dc0e8d7d32cdb6f0050ddbd61c31d9f51dbeacb35764ba0f8ce",
+              "_CodeSignature/CodeResources": "d5134eb1a3bdd78fc39fb96cb2cbcd3acccea12d45d7a9f0bd0a1fab0e5bdd37",
+              "Frameworks/App.framework/App": "93ee40140ea45aa193e54a2b3eb504a9b4291d5fe3adb537fa00d380437f02da"
+            },
+            "thermalState": 0,
+            "systemUptimeSeconds": 353239.9390025833,
+            "lowPowerMode": false
+          },
+          "hardwareAfterEvidence": {
+            "path": "/tmp/fbooks-reopen-grow-copy-fixed-moby-ios-20261126-01/03/environment-after.json",
+            "sha256": "d0ecc352255fa5e4b33c9f9cb85cc743329781e4026a80fee5cba63d1dce0a31"
+          }
+        },
+        {
+          "cycle": 4,
+          "pid": 5239,
+          "readableUs": 368844,
+          "libraryIdleRssBytes": 175783936,
+          "reportObservedRssBytes": 178405376,
+          "openSampledRssPeakBytes": 186351616,
+          "processMaxRssBytes": 187842560,
+          "rssSamplingIntervalUs": 50000,
+          "sourceUnchanged": true,
+          "clockResidualUs": 6,
+          "measurementAccepted": true,
+          "hardwareAfter": {
+            "appSha256": {
+              "Runner": "db97b0dbfdc50dc0e8d7d32cdb6f0050ddbd61c31d9f51dbeacb35764ba0f8ce",
+              "_CodeSignature/CodeResources": "d5134eb1a3bdd78fc39fb96cb2cbcd3acccea12d45d7a9f0bd0a1fab0e5bdd37",
+              "Frameworks/App.framework/App": "93ee40140ea45aa193e54a2b3eb504a9b4291d5fe3adb537fa00d380437f02da"
+            },
+            "thermalState": 0,
+            "lowPowerMode": false,
+            "systemUptimeSeconds": 353243.36697412503
+          },
+          "hardwareAfterEvidence": {
+            "path": "/tmp/fbooks-reopen-grow-copy-fixed-moby-ios-20261126-01/04/environment-after.json",
+            "sha256": "a4c520ac6844e07f91b29a1a9fbff2f24ae0035b1a506f9edc3a6b2f0c59306e"
+          }
+        },
+        {
+          "cycle": 5,
+          "pid": 5239,
+          "readableUs": 368760,
+          "libraryIdleRssBytes": 176472064,
+          "reportObservedRssBytes": 177438720,
+          "openSampledRssPeakBytes": 186499072,
+          "processMaxRssBytes": 188760064,
+          "rssSamplingIntervalUs": 50000,
+          "sourceUnchanged": true,
+          "clockResidualUs": 5,
+          "measurementAccepted": true,
+          "hardwareAfter": {
+            "systemUptimeSeconds": 353246.8279949167,
+            "thermalState": 0,
+            "lowPowerMode": false,
+            "appSha256": {
+              "Runner": "db97b0dbfdc50dc0e8d7d32cdb6f0050ddbd61c31d9f51dbeacb35764ba0f8ce",
+              "_CodeSignature/CodeResources": "d5134eb1a3bdd78fc39fb96cb2cbcd3acccea12d45d7a9f0bd0a1fab0e5bdd37",
+              "Frameworks/App.framework/App": "93ee40140ea45aa193e54a2b3eb504a9b4291d5fe3adb537fa00d380437f02da"
+            }
+          },
+          "hardwareAfterEvidence": {
+            "path": "/tmp/fbooks-reopen-grow-copy-fixed-moby-ios-20261126-01/05/environment-after.json",
+            "sha256": "cc2152ff768cba3f69f14698c512227fdf26b77adf9653b64469811193e8ba2e"
+          }
+        },
+        {
+          "cycle": 6,
+          "pid": 5239,
+          "readableUs": 368859,
+          "libraryIdleRssBytes": 174931968,
+          "reportObservedRssBytes": 173506560,
+          "openSampledRssPeakBytes": 179519488,
+          "processMaxRssBytes": 188760064,
+          "rssSamplingIntervalUs": 50000,
+          "sourceUnchanged": true,
+          "clockResidualUs": 3,
+          "measurementAccepted": true,
+          "hardwareAfter": {
+            "appSha256": {
+              "Runner": "db97b0dbfdc50dc0e8d7d32cdb6f0050ddbd61c31d9f51dbeacb35764ba0f8ce",
+              "_CodeSignature/CodeResources": "d5134eb1a3bdd78fc39fb96cb2cbcd3acccea12d45d7a9f0bd0a1fab0e5bdd37",
+              "Frameworks/App.framework/App": "93ee40140ea45aa193e54a2b3eb504a9b4291d5fe3adb537fa00d380437f02da"
+            },
+            "systemUptimeSeconds": 353250.177146625,
+            "thermalState": 0,
+            "lowPowerMode": false
+          },
+          "hardwareAfterEvidence": {
+            "path": "/tmp/fbooks-reopen-grow-copy-fixed-moby-ios-20261126-01/06/environment-after.json",
+            "sha256": "eceac21f91c11259b5443a5ddc69de289c827df589462f9ebbebacd6892d5f72"
+          }
+        },
+        {
+          "cycle": 7,
+          "pid": 5239,
+          "readableUs": 368834,
+          "libraryIdleRssBytes": 180600832,
+          "reportObservedRssBytes": 182878208,
+          "openSampledRssPeakBytes": 186597376,
+          "processMaxRssBytes": 190005248,
+          "rssSamplingIntervalUs": 50000,
+          "sourceUnchanged": true,
+          "clockResidualUs": 3,
+          "measurementAccepted": true,
+          "hardwareAfter": {
+            "systemUptimeSeconds": 353253.5726661667,
+            "thermalState": 0,
+            "lowPowerMode": false,
+            "appSha256": {
+              "Runner": "db97b0dbfdc50dc0e8d7d32cdb6f0050ddbd61c31d9f51dbeacb35764ba0f8ce",
+              "_CodeSignature/CodeResources": "d5134eb1a3bdd78fc39fb96cb2cbcd3acccea12d45d7a9f0bd0a1fab0e5bdd37",
+              "Frameworks/App.framework/App": "93ee40140ea45aa193e54a2b3eb504a9b4291d5fe3adb537fa00d380437f02da"
+            }
+          },
+          "hardwareAfterEvidence": {
+            "path": "/tmp/fbooks-reopen-grow-copy-fixed-moby-ios-20261126-01/07/environment-after.json",
+            "sha256": "192fd4b0bfb20604331ac3982506f076b9dbc870cce53fb01825020014e2d858"
+          }
+        },
+        {
+          "cycle": 8,
+          "pid": 5239,
+          "readableUs": 385200,
+          "libraryIdleRssBytes": 178601984,
+          "reportObservedRssBytes": 176078848,
+          "openSampledRssPeakBytes": 187875328,
+          "processMaxRssBytes": 191152128,
+          "rssSamplingIntervalUs": 50000,
+          "sourceUnchanged": true,
+          "clockResidualUs": 4,
+          "measurementAccepted": true,
+          "hardwareAfter": {
+            "appSha256": {
+              "Runner": "db97b0dbfdc50dc0e8d7d32cdb6f0050ddbd61c31d9f51dbeacb35764ba0f8ce",
+              "_CodeSignature/CodeResources": "d5134eb1a3bdd78fc39fb96cb2cbcd3acccea12d45d7a9f0bd0a1fab0e5bdd37",
+              "Frameworks/App.framework/App": "93ee40140ea45aa193e54a2b3eb504a9b4291d5fe3adb537fa00d380437f02da"
+            },
+            "systemUptimeSeconds": 353256.9628001667,
+            "thermalState": 0,
+            "lowPowerMode": false
+          },
+          "hardwareAfterEvidence": {
+            "path": "/tmp/fbooks-reopen-grow-copy-fixed-moby-ios-20261126-01/08/environment-after.json",
+            "sha256": "06ad70bce0bdceedbec2905f14f37dc6387534fc955786ef0287874b420fc6e6"
+          }
+        },
+        {
+          "cycle": 9,
+          "pid": 5239,
+          "readableUs": 368779,
+          "libraryIdleRssBytes": 171737088,
+          "reportObservedRssBytes": 173211648,
+          "openSampledRssPeakBytes": 184942592,
+          "processMaxRssBytes": 191152128,
+          "rssSamplingIntervalUs": 50000,
+          "sourceUnchanged": true,
+          "clockResidualUs": 3,
+          "measurementAccepted": true,
+          "hardwareAfter": {
+            "systemUptimeSeconds": 353260.4459866667,
+            "thermalState": 0,
+            "lowPowerMode": false,
+            "appSha256": {
+              "Runner": "db97b0dbfdc50dc0e8d7d32cdb6f0050ddbd61c31d9f51dbeacb35764ba0f8ce",
+              "_CodeSignature/CodeResources": "d5134eb1a3bdd78fc39fb96cb2cbcd3acccea12d45d7a9f0bd0a1fab0e5bdd37",
+              "Frameworks/App.framework/App": "93ee40140ea45aa193e54a2b3eb504a9b4291d5fe3adb537fa00d380437f02da"
+            }
+          },
+          "hardwareAfterEvidence": {
+            "path": "/tmp/fbooks-reopen-grow-copy-fixed-moby-ios-20261126-01/09/environment-after.json",
+            "sha256": "d5df37792851b723024f8ec29054284805386b3f98d7177ac90995541c95c488"
+          }
+        },
+        {
+          "cycle": 10,
+          "pid": 5239,
+          "readableUs": 368847,
+          "libraryIdleRssBytes": 180895744,
+          "reportObservedRssBytes": 179306496,
+          "openSampledRssPeakBytes": 184565760,
+          "processMaxRssBytes": 191152128,
+          "rssSamplingIntervalUs": 50000,
+          "sourceUnchanged": true,
+          "clockResidualUs": 4,
+          "measurementAccepted": true,
+          "hardwareAfter": {
+            "appSha256": {
+              "Runner": "db97b0dbfdc50dc0e8d7d32cdb6f0050ddbd61c31d9f51dbeacb35764ba0f8ce",
+              "_CodeSignature/CodeResources": "d5134eb1a3bdd78fc39fb96cb2cbcd3acccea12d45d7a9f0bd0a1fab0e5bdd37",
+              "Frameworks/App.framework/App": "93ee40140ea45aa193e54a2b3eb504a9b4291d5fe3adb537fa00d380437f02da"
+            },
+            "systemUptimeSeconds": 353263.8069765417,
+            "thermalState": 0,
+            "lowPowerMode": false
+          },
+          "hardwareAfterEvidence": {
+            "path": "/tmp/fbooks-reopen-grow-copy-fixed-moby-ios-20261126-01/10/environment-after.json",
+            "sha256": "7a499af935bac6ec48dcc2da3d1ba74e382bcab1a4bf97c9b2c463bb60076000"
+          }
+        },
+        {
+          "cycle": 11,
+          "pid": 5239,
+          "readableUs": 369338,
+          "libraryIdleRssBytes": 177356800,
+          "reportObservedRssBytes": 178651136,
+          "openSampledRssPeakBytes": 183451648,
+          "processMaxRssBytes": 191152128,
+          "rssSamplingIntervalUs": 50000,
+          "sourceUnchanged": true,
+          "clockResidualUs": 4,
+          "measurementAccepted": true,
+          "hardwareAfter": {
+            "systemUptimeSeconds": 353267.43590108334,
+            "thermalState": 0,
+            "lowPowerMode": false,
+            "appSha256": {
+              "Runner": "db97b0dbfdc50dc0e8d7d32cdb6f0050ddbd61c31d9f51dbeacb35764ba0f8ce",
+              "_CodeSignature/CodeResources": "d5134eb1a3bdd78fc39fb96cb2cbcd3acccea12d45d7a9f0bd0a1fab0e5bdd37",
+              "Frameworks/App.framework/App": "93ee40140ea45aa193e54a2b3eb504a9b4291d5fe3adb537fa00d380437f02da"
+            }
+          },
+          "hardwareAfterEvidence": {
+            "path": "/tmp/fbooks-reopen-grow-copy-fixed-moby-ios-20261126-01/11/environment-after.json",
+            "sha256": "79b3c8ceb6a42cde035e6bfda1e51b8b5e85dc38357b1c4dc1f2c5ed9312d08f"
+          }
+        },
+        {
+          "cycle": 12,
+          "pid": 5239,
+          "readableUs": 368714,
+          "libraryIdleRssBytes": 176603136,
+          "reportObservedRssBytes": 178831360,
+          "openSampledRssPeakBytes": 181927936,
+          "processMaxRssBytes": 191152128,
+          "rssSamplingIntervalUs": 50000,
+          "sourceUnchanged": true,
+          "clockResidualUs": 4,
+          "measurementAccepted": true,
+          "hardwareAfter": {
+            "appSha256": {
+              "Runner": "db97b0dbfdc50dc0e8d7d32cdb6f0050ddbd61c31d9f51dbeacb35764ba0f8ce",
+              "_CodeSignature/CodeResources": "d5134eb1a3bdd78fc39fb96cb2cbcd3acccea12d45d7a9f0bd0a1fab0e5bdd37",
+              "Frameworks/App.framework/App": "93ee40140ea45aa193e54a2b3eb504a9b4291d5fe3adb537fa00d380437f02da"
+            },
+            "systemUptimeSeconds": 353270.7925875417,
+            "thermalState": 0,
+            "lowPowerMode": false
+          },
+          "hardwareAfterEvidence": {
+            "path": "/tmp/fbooks-reopen-grow-copy-fixed-moby-ios-20261126-01/12/environment-after.json",
+            "sha256": "ca9155d6ceec088ef7f85dcb383a322ecf15a24c2a54f65388211fcc061071f0"
+          }
+        },
+        {
+          "cycle": 13,
+          "pid": 5239,
+          "readableUs": 368921,
+          "libraryIdleRssBytes": 176619520,
+          "reportObservedRssBytes": 180174848,
+          "openSampledRssPeakBytes": 188547072,
+          "processMaxRssBytes": 191152128,
+          "rssSamplingIntervalUs": 50000,
+          "sourceUnchanged": true,
+          "clockResidualUs": 6,
+          "measurementAccepted": true,
+          "hardwareAfter": {
+            "systemUptimeSeconds": 353274.13321958337,
+            "thermalState": 0,
+            "lowPowerMode": false,
+            "appSha256": {
+              "Runner": "db97b0dbfdc50dc0e8d7d32cdb6f0050ddbd61c31d9f51dbeacb35764ba0f8ce",
+              "_CodeSignature/CodeResources": "d5134eb1a3bdd78fc39fb96cb2cbcd3acccea12d45d7a9f0bd0a1fab0e5bdd37",
+              "Frameworks/App.framework/App": "93ee40140ea45aa193e54a2b3eb504a9b4291d5fe3adb537fa00d380437f02da"
+            }
+          },
+          "hardwareAfterEvidence": {
+            "path": "/tmp/fbooks-reopen-grow-copy-fixed-moby-ios-20261126-01/13/environment-after.json",
+            "sha256": "d89b8373e931b9ee906f0cbb6447fde5bc0f5fb5a938dd46332ceef5994c1778"
+          }
+        },
+        {
+          "cycle": 14,
+          "pid": 5239,
+          "readableUs": 368670,
+          "libraryIdleRssBytes": 178323456,
+          "reportObservedRssBytes": 179306496,
+          "openSampledRssPeakBytes": 186875904,
+          "processMaxRssBytes": 191152128,
+          "rssSamplingIntervalUs": 50000,
+          "sourceUnchanged": true,
+          "clockResidualUs": 4,
+          "measurementAccepted": true,
+          "hardwareAfter": {
+            "appSha256": {
+              "Runner": "db97b0dbfdc50dc0e8d7d32cdb6f0050ddbd61c31d9f51dbeacb35764ba0f8ce",
+              "_CodeSignature/CodeResources": "d5134eb1a3bdd78fc39fb96cb2cbcd3acccea12d45d7a9f0bd0a1fab0e5bdd37",
+              "Frameworks/App.framework/App": "93ee40140ea45aa193e54a2b3eb504a9b4291d5fe3adb537fa00d380437f02da"
+            },
+            "systemUptimeSeconds": 353277.60131883336,
+            "thermalState": 0,
+            "lowPowerMode": false
+          },
+          "hardwareAfterEvidence": {
+            "path": "/tmp/fbooks-reopen-grow-copy-fixed-moby-ios-20261126-01/14/environment-after.json",
+            "sha256": "a10b640aa9dde34dab447dd561476f62b0f300ca75fc428fe56ba22f240c6ea2"
+          }
+        },
+        {
+          "cycle": 15,
+          "pid": 5239,
+          "readableUs": 389773,
+          "libraryIdleRssBytes": 178503680,
+          "reportObservedRssBytes": 178208768,
+          "openSampledRssPeakBytes": 182075392,
+          "processMaxRssBytes": 191152128,
+          "rssSamplingIntervalUs": 50000,
+          "sourceUnchanged": true,
+          "clockResidualUs": 5,
+          "measurementAccepted": true,
+          "hardwareAfter": {
+            "systemUptimeSeconds": 353280.9369315417,
+            "thermalState": 0,
+            "lowPowerMode": false,
+            "appSha256": {
+              "Runner": "db97b0dbfdc50dc0e8d7d32cdb6f0050ddbd61c31d9f51dbeacb35764ba0f8ce",
+              "_CodeSignature/CodeResources": "d5134eb1a3bdd78fc39fb96cb2cbcd3acccea12d45d7a9f0bd0a1fab0e5bdd37",
+              "Frameworks/App.framework/App": "93ee40140ea45aa193e54a2b3eb504a9b4291d5fe3adb537fa00d380437f02da"
+            }
+          },
+          "hardwareAfterEvidence": {
+            "path": "/tmp/fbooks-reopen-grow-copy-fixed-moby-ios-20261126-01/15/environment-after.json",
+            "sha256": "5d5233c53038345ca05f7ab05d70f5e62a20b722225d2faa80b24c31951cd1e7"
+          }
+        },
+        {
+          "cycle": 16,
+          "pid": 5239,
+          "readableUs": 368741,
+          "libraryIdleRssBytes": 175128576,
+          "reportObservedRssBytes": 180699136,
+          "openSampledRssPeakBytes": 188219392,
+          "processMaxRssBytes": 191152128,
+          "rssSamplingIntervalUs": 50000,
+          "sourceUnchanged": true,
+          "clockResidualUs": 6,
+          "measurementAccepted": true,
+          "hardwareAfter": {
+            "appSha256": {
+              "Runner": "db97b0dbfdc50dc0e8d7d32cdb6f0050ddbd61c31d9f51dbeacb35764ba0f8ce",
+              "_CodeSignature/CodeResources": "d5134eb1a3bdd78fc39fb96cb2cbcd3acccea12d45d7a9f0bd0a1fab0e5bdd37",
+              "Frameworks/App.framework/App": "93ee40140ea45aa193e54a2b3eb504a9b4291d5fe3adb537fa00d380437f02da"
+            },
+            "thermalState": 0,
+            "lowPowerMode": false,
+            "systemUptimeSeconds": 353284.3897265417
+          },
+          "hardwareAfterEvidence": {
+            "path": "/tmp/fbooks-reopen-grow-copy-fixed-moby-ios-20261126-01/16/environment-after.json",
+            "sha256": "c5485c919f0b5f0b8ace8affeed88d613c544a9bc12930f3f765a63b9c8e81f4"
+          }
+        },
+        {
+          "cycle": 17,
+          "pid": 5239,
+          "readableUs": 369022,
+          "libraryIdleRssBytes": 176783360,
+          "reportObservedRssBytes": 179879936,
+          "openSampledRssPeakBytes": 186761216,
+          "processMaxRssBytes": 191152128,
+          "rssSamplingIntervalUs": 50000,
+          "sourceUnchanged": true,
+          "clockResidualUs": 3,
+          "measurementAccepted": true,
+          "hardwareAfter": {
+            "systemUptimeSeconds": 353287.7405235834,
+            "thermalState": 0,
+            "lowPowerMode": false,
+            "appSha256": {
+              "Runner": "db97b0dbfdc50dc0e8d7d32cdb6f0050ddbd61c31d9f51dbeacb35764ba0f8ce",
+              "_CodeSignature/CodeResources": "d5134eb1a3bdd78fc39fb96cb2cbcd3acccea12d45d7a9f0bd0a1fab0e5bdd37",
+              "Frameworks/App.framework/App": "93ee40140ea45aa193e54a2b3eb504a9b4291d5fe3adb537fa00d380437f02da"
+            }
+          },
+          "hardwareAfterEvidence": {
+            "path": "/tmp/fbooks-reopen-grow-copy-fixed-moby-ios-20261126-01/17/environment-after.json",
+            "sha256": "e0551d6d3fbf521c5f5ab1d580d7ce6967aeec694dd89a4f98d62560fe9abe31"
+          }
+        },
+        {
+          "cycle": 18,
+          "pid": 5239,
+          "readableUs": 369164,
+          "libraryIdleRssBytes": 176865280,
+          "reportObservedRssBytes": 178896896,
+          "openSampledRssPeakBytes": 186630144,
+          "processMaxRssBytes": 191152128,
+          "rssSamplingIntervalUs": 50000,
+          "sourceUnchanged": true,
+          "clockResidualUs": 3,
+          "measurementAccepted": true,
+          "hardwareAfter": {
+            "appSha256": {
+              "Runner": "db97b0dbfdc50dc0e8d7d32cdb6f0050ddbd61c31d9f51dbeacb35764ba0f8ce",
+              "_CodeSignature/CodeResources": "d5134eb1a3bdd78fc39fb96cb2cbcd3acccea12d45d7a9f0bd0a1fab0e5bdd37",
+              "Frameworks/App.framework/App": "93ee40140ea45aa193e54a2b3eb504a9b4291d5fe3adb537fa00d380437f02da"
+            },
+            "thermalState": 0,
+            "lowPowerMode": false,
+            "systemUptimeSeconds": 353291.18214441667
+          },
+          "hardwareAfterEvidence": {
+            "path": "/tmp/fbooks-reopen-grow-copy-fixed-moby-ios-20261126-01/18/environment-after.json",
+            "sha256": "badd7dc8c83f868f5c8c193feb5d0db3415d3cf46e4733cb2470439f800195a0"
+          }
+        },
+        {
+          "cycle": 19,
+          "pid": 5239,
+          "readableUs": 368965,
+          "libraryIdleRssBytes": 177520640,
+          "reportObservedRssBytes": 179273728,
+          "openSampledRssPeakBytes": 186810368,
+          "processMaxRssBytes": 191152128,
+          "rssSamplingIntervalUs": 50000,
+          "sourceUnchanged": true,
+          "clockResidualUs": 5,
+          "measurementAccepted": true,
+          "hardwareAfter": {
+            "systemUptimeSeconds": 353294.4952685,
+            "thermalState": 0,
+            "lowPowerMode": false,
+            "appSha256": {
+              "Runner": "db97b0dbfdc50dc0e8d7d32cdb6f0050ddbd61c31d9f51dbeacb35764ba0f8ce",
+              "_CodeSignature/CodeResources": "d5134eb1a3bdd78fc39fb96cb2cbcd3acccea12d45d7a9f0bd0a1fab0e5bdd37",
+              "Frameworks/App.framework/App": "93ee40140ea45aa193e54a2b3eb504a9b4291d5fe3adb537fa00d380437f02da"
+            }
+          },
+          "hardwareAfterEvidence": {
+            "path": "/tmp/fbooks-reopen-grow-copy-fixed-moby-ios-20261126-01/19/environment-after.json",
+            "sha256": "4f9e91e3ef4524bae8dc664affed9719afbd9faf799f4edaa2c04896e734566b"
+          }
+        },
+        {
+          "cycle": 20,
+          "pid": 5239,
+          "readableUs": 369511,
+          "libraryIdleRssBytes": 176553984,
+          "reportObservedRssBytes": 180453376,
+          "openSampledRssPeakBytes": 185778176,
+          "processMaxRssBytes": 191152128,
+          "rssSamplingIntervalUs": 50000,
+          "sourceUnchanged": true,
+          "clockResidualUs": 4,
+          "measurementAccepted": true,
+          "hardwareAfter": {
+            "appSha256": {
+              "Runner": "db97b0dbfdc50dc0e8d7d32cdb6f0050ddbd61c31d9f51dbeacb35764ba0f8ce",
+              "_CodeSignature/CodeResources": "d5134eb1a3bdd78fc39fb96cb2cbcd3acccea12d45d7a9f0bd0a1fab0e5bdd37",
+              "Frameworks/App.framework/App": "93ee40140ea45aa193e54a2b3eb504a9b4291d5fe3adb537fa00d380437f02da"
+            },
+            "thermalState": 0,
+            "lowPowerMode": false,
+            "systemUptimeSeconds": 353297.9132178334
+          },
+          "hardwareAfterEvidence": {
+            "path": "/tmp/fbooks-reopen-grow-copy-fixed-moby-ios-20261126-01/20/environment-after.json",
+            "sha256": "289bada1d745f576eef37bfd6779e440327c7aead95ed5d0ea67aa0cc4334d94"
+          }
+        }
+      ],
+      "reopenMedianUs": 368890.0,
+      "warmLibraryRssFirstBytes": 165167104,
+      "warmLibraryRssLastBytes": 176553984,
+      "warmLibraryRssMinBytes": 165167104,
+      "warmLibraryRssMaxBytes": 180895744,
+      "warmLibraryRssLastMinusFirstBytes": 11386880,
+      "initialOpenIsSeparateFromRepeatStatistics": true,
+      "sameProcessTimingOrRssTargetApproved": false
+    }
+  ],
+  "validation": {
+    "existingReopenPythonContractTests": 9,
+    "productSourceUnchangedFromStaticAnalysisAnd5293Tests": true
+  },
+  "limits": [
+    "Same-process latency and RSS have no separately approved pass threshold; statistics are descriptive.",
+    "Cycle 0 includes independent initial opening/conversion and is excluded from repeat timing statistics.",
+    "Warm library RSS compares cycles 1..20 separately from the initial cold library; all raw arrays remain.",
+    "Process max RSS is a lifetime high water mark and is not reset between cycles.",
+    "RSS trend alone does not establish a leak or prove absence of leaks.",
+    "These opening scenes use their default saved positions, not the longest-chapter continuous-reading positions.",
+    "This is not a matched original pre-optimization opening RSS comparison."
+  ],
+  "currentProductLibAndVendorMatchesWorkspace": true
+}

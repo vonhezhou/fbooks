@@ -1,0 +1,39 @@
+{
+  "date": "2026-11-25",
+  "kind": "reading-glyph-actual-clip-regression",
+  "rootCause": "Using outer viewport bounds including padding made the center of a partly visible glyph fall outside the real paint clip.",
+  "fix": "Intersect each ancestor paint clip before native hit testing; preserve exact canonical target, clipping and hit-test requirement.",
+  "scope": "Measurement only; no lib product change.",
+  "directDartTests": 24,
+  "pythonTests": 15,
+  "fullFlutterTests": 5254,
+  "analysis": "No issues found",
+  "redLog": "/tmp/fbooks-reading-scroll-clip-red-valid-20261125.log",
+  "greenLog": "/tmp/fbooks-reading-scroll-clip-green-fixed-20261125.log",
+  "logsSha256": {
+    "/tmp/fbooks-reading-scroll-clip-red-20261125.log": "9d4c704d73d2997d5eafec13240776e8d3f7b45049d12bb45308af1fccefa7d2",
+    "/tmp/fbooks-reading-scroll-clip-red-compiled-20261125.log": "eecb474c19a1705f84350062c982d9d0b4ba0b1aab0ae82f9bfb90d1b5ea6767",
+    "/tmp/fbooks-reading-scroll-clip-red-fixture-20261125.log": "8d58877e974eeb3eda4572cc938fe3ed055dbb6ccc57584971fd243dea02c4a1",
+    "/tmp/fbooks-reading-scroll-clip-red-renderer-20261125.log": "051a001271b8991802352568e843f2260f58bbc76fbfc62b47cc38d46b7a929a",
+    "/tmp/fbooks-reading-scroll-clip-red-valid-20261125.log": "0f4cdc101fa6dd03a398c78ff1a92e0837fff4cb74261d44956b5591dfbc39c3",
+    "/tmp/fbooks-reading-scroll-clip-green-20261125.log": "87da22247faebaa1b9e06fd4098325cd1dfc0158ef7d7dd4782dd911dbb689df",
+    "/tmp/fbooks-reading-scroll-clip-green-fixed-20261125.log": "df57e663f7e2fc95cff7934e586db058241464cea3ac6bbcd43af9e29ed8d90d",
+    "/tmp/fbooks-reading-scroll-clip-analyze-20261125.log": "87d1fb447b3c0af0821bcdae77692b6c4fa0c70592e1d07d9592e67c589caf8c",
+    "/tmp/fbooks-reading-scroll-clip-full-20261125.log": "2c3ec3cdbc4afb0581dcadeed80334e831f0035c0419082e22213bce08d5ed91",
+    "/tmp/fbooks-reading-scroll-clip-python-20261125.log": "c0dd9c9d715217869f6096ea50bd5af48e25ade0d8c35979f1dc4238a115edef"
+  },
+  "introducedTestOrSyntaxFailures": [
+    "Missing RenderParagraph import.",
+    "Invalid one-window mock directory and unmaterialized target paragraph.",
+    "RichText-only finder misses actual custom-rendered paragraphs.",
+    "Unsupported while-case syntax; replaced with simple parent traversal."
+  ],
+  "regressions": [
+    "One logical pixel of target glyph remains visible inside padded scroll clip: old code rejects, fix hits actual target.",
+    "Offscreen target, overlay cover, wrong publication and changed revision still reject.",
+    "Paged, scroll and spread source glyph proofs retained."
+  ],
+  "limits": [
+    "Native scroll rerun recorded separately; this record is not device performance acceptance."
+  ]
+}

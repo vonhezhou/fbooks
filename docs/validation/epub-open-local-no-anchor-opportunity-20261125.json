@@ -1,0 +1,89 @@
+{
+  "date": "2026-11-25",
+  "kind": "local-no-anchor-preflight-optimization-opportunity",
+  "sampleSha256": "a31973b35b706fc1cbcf752e2d5e4f4afb46f385b313628d33be8f584cc4b8f0",
+  "rawHtmlStructuralDiagnostic": {
+    "htmlDocuments": 189,
+    "documentsWithoutNonemptyIdOrNamedAnchor": 189,
+    "diagnosticOnly": true
+  },
+  "baseline": "Frozen iPhone same-process group before no-anchor optimization; not a twenty-process cache acceptance group.",
+  "baselineEvidence": "/Users/von/Codes/private/fbooks/docs/validation/epub-reopen-local-ios-ten-cycles-20261125.json",
+  "baselineEvidenceSha256": "3b15cb8680af1c5a4f927fe56cdc6e4295bf3812b1ca25f2216225305a29aabd",
+  "preflightMedianUs": 900201.0,
+  "openMedianUs": 1121639.0,
+  "rows": [
+    {
+      "cycle": 1,
+      "openToReadableUs": 1121143,
+      "preflightUs": 908614,
+      "rawReport": "/tmp/fbooks-local-reopen-ios-03/01/report.json",
+      "rawReportSha256": "a6f1c8e5d89228a24a628256e4085f00f3955ae5e93dabbb86c44bd90d746845"
+    },
+    {
+      "cycle": 2,
+      "openToReadableUs": 1122114,
+      "preflightUs": 915765,
+      "rawReport": "/tmp/fbooks-local-reopen-ios-03/02/report.json",
+      "rawReportSha256": "8abbfd7cf6917c1cf342fab1390e5478379f0e2289b502c71b2fac22f7c73cad"
+    },
+    {
+      "cycle": 3,
+      "openToReadableUs": 1121651,
+      "preflightUs": 901077,
+      "rawReport": "/tmp/fbooks-local-reopen-ios-03/03/report.json",
+      "rawReportSha256": "7f7eb8736ae88afe7dc8bdc805aa4f685c5742142e327f9989943a756935b329"
+    },
+    {
+      "cycle": 4,
+      "openToReadableUs": 1121627,
+      "preflightUs": 894844,
+      "rawReport": "/tmp/fbooks-local-reopen-ios-03/04/report.json",
+      "rawReportSha256": "dd33f3e908b17f179149559e569acd4b84a91888e64bcddac4c7f54fb38ae305"
+    },
+    {
+      "cycle": 5,
+      "openToReadableUs": 1137917,
+      "preflightUs": 900947,
+      "rawReport": "/tmp/fbooks-local-reopen-ios-03/05/report.json",
+      "rawReportSha256": "c35acf55ebe1fec78f67f7b6342101146fba34c3ed6b38468987d229f7956288"
+    },
+    {
+      "cycle": 6,
+      "openToReadableUs": 1137776,
+      "preflightUs": 895076,
+      "rawReport": "/tmp/fbooks-local-reopen-ios-03/06/report.json",
+      "rawReportSha256": "3a8ae4836a6215e0eb0d9e068497990c8d4719e7e07452173b9e4934a58e2c0a"
+    },
+    {
+      "cycle": 7,
+      "openToReadableUs": 1104439,
+      "preflightUs": 885103,
+      "rawReport": "/tmp/fbooks-local-reopen-ios-03/07/report.json",
+      "rawReportSha256": "c670e5eb461822077d9c0f5da34c3c34067c7c9787bff0c2787a48522e8a7437"
+    },
+    {
+      "cycle": 8,
+      "openToReadableUs": 1137957,
+      "preflightUs": 899455,
+      "rawReport": "/tmp/fbooks-local-reopen-ios-03/08/report.json",
+      "rawReportSha256": "5005ffbc71e6449dde4f52b4fc6a9affd515387df251d7a77ffbf072088d0df6"
+    },
+    {
+      "cycle": 9,
+      "openToReadableUs": 1121318,
+      "preflightUs": 895567,
+      "rawReport": "/tmp/fbooks-local-reopen-ios-03/09/report.json",
+      "rawReportSha256": "98aacb0126effc6d80619dd02526e78c66ee9c23d5b9e49bee779542c4485cb2"
+    },
+    {
+      "cycle": 10,
+      "openToReadableUs": 1108535,
+      "preflightUs": 902161,
+      "rawReport": "/tmp/fbooks-local-reopen-ios-03/10/report.json",
+      "rawReportSha256": "26aaf9ab98de0342594a6e70ab6c77f83dfc473e3dbae673f1016fcce5b2a6ff"
+    }
+  ],
+  "proposedChange": "A complete parsed raw DOM with no nonempty id or a[name] proves an empty unique-anchor map. Retain full canonical chapter comparison every open, and retain original cleanup/duplicate/offset proof whenever any candidate exists.",
+  "claimedHardwareImprovement": null
+}

@@ -1,0 +1,173 @@
+{
+  "date": "2026-11-25",
+  "feature": "S3w: public EPUB cross-chapter preflight, SQLite recovery and three-chapter selection",
+  "status": "complete_with_scope_limits",
+  "previousStage": "epub-selection-cross-chapter-bidi-20261125.json",
+  "productCodeChanged": false,
+  "corpus": {
+    "samples": [
+      {
+        "sample": "accessible_epub_3.epub",
+        "sourceSha256": "67f75b8e3cd1abe4bb143d91d5424191d5af3115c9d26ff029a38e19f8d16feb",
+        "chapterCount": 22,
+        "formalPreflight": true,
+        "coldDatabaseAndReadOnlyCache": true,
+        "staleSecondRangeRejectedWithoutWrite": true,
+        "sourceRanges": {
+          "version": 1,
+          "chapters": [
+            {
+              "index": 2,
+              "offset": 0,
+              "paragraph": null,
+              "character": null,
+              "chapter": "epub:index.xhtml#",
+              "version": 1,
+              "key": "epub:index.xhtml#",
+              "revision": "986-ca0d6d29-3e442547",
+              "start": 966,
+              "end": 986
+            },
+            {
+              "index": 3,
+              "offset": 0,
+              "paragraph": null,
+              "character": null,
+              "chapter": "epub:bk01-toc.xhtml#",
+              "version": 1,
+              "key": "epub:bk01-toc.xhtml#",
+              "revision": "831-cc7caeb6-113bfdb4",
+              "start": 0,
+              "end": 20
+            }
+          ]
+        },
+        "sourceUnchanged": true,
+        "passed": true
+      },
+      {
+        "sample": "childrens-literature.epub",
+        "sourceSha256": "191d14d07bcaefde647e494256f73d789f265c8edc46c404320641b23c86b76a",
+        "chapterCount": 3,
+        "formalPreflight": true,
+        "coldDatabaseAndReadOnlyCache": true,
+        "staleSecondRangeRejectedWithoutWrite": true,
+        "sourceRanges": {
+          "version": 1,
+          "chapters": [
+            {
+              "index": 1,
+              "offset": 0,
+              "paragraph": null,
+              "character": null,
+              "chapter": "epub:nav.xhtml#",
+              "version": 1,
+              "key": "epub:nav.xhtml#",
+              "revision": "913-9528c448-ec664360",
+              "start": 893,
+              "end": 913
+            },
+            {
+              "index": 2,
+              "offset": 0,
+              "paragraph": null,
+              "character": null,
+              "chapter": "epub:s04.xhtml#pgepubid00492",
+              "version": 1,
+              "key": "epub:s04.xhtml#pgepubid00492",
+              "revision": "237517-e650ecca-a503a2ce",
+              "start": 0,
+              "end": 20
+            }
+          ]
+        },
+        "sourceUnchanged": true,
+        "passed": true
+      },
+      {
+        "sample": "moby-dick.epub",
+        "sourceSha256": "81bc079841a38e91a02a7776d04786a2fc311cfd300064e9fc533ce7c54cf7b4",
+        "chapterCount": 144,
+        "formalPreflight": true,
+        "coldDatabaseAndReadOnlyCache": true,
+        "staleSecondRangeRejectedWithoutWrite": true,
+        "sourceRanges": {
+          "version": 1,
+          "chapters": [
+            {
+              "index": 2,
+              "offset": 0,
+              "paragraph": null,
+              "character": null,
+              "chapter": "epub:toc-short.xhtml#",
+              "version": 1,
+              "key": "epub:toc-short.xhtml#",
+              "revision": "136-e98fd7fe-7772365a",
+              "start": 116,
+              "end": 136
+            },
+            {
+              "index": 3,
+              "offset": 0,
+              "paragraph": null,
+              "character": null,
+              "chapter": "epub:preface_001.xhtml#",
+              "version": 1,
+              "key": "epub:preface_001.xhtml#",
+              "revision": "424-167e7128-fb38708a",
+              "start": 0,
+              "end": 20
+            }
+          ]
+        },
+        "sourceUnchanged": true,
+        "passed": true
+      }
+    ],
+    "passed": true,
+    "limits": "Host filesystem and fresh sessions. Font registration is stubbed; no gesture or performance claim."
+  },
+  "corpusReport": {
+    "path": "/tmp/fbooks-cross-chapter-public-corpus-report.json",
+    "bytes": 3558,
+    "sha256": "9982d3f4c9c3cda1073cfb3ab86f9021a675668b3d6fdd0c9d9ffd041fa02cc6"
+  },
+  "corpusLog": {
+    "path": "/tmp/fbooks-cross-chapter-public-corpus.log",
+    "bytes": 438,
+    "sha256": "28837cf68abbca6f50c513ac95b17500fb5d68dcdad2961a33c84207a314224e"
+  },
+  "realFontModuleLog": {
+    "path": "/tmp/fbooks-cross-chapter-three-sources.log",
+    "bytes": 11157,
+    "sha256": "08fd04ed2e96118e23890ff8f021fc469e933888b1ca9fdb8ed474dd9acccab1"
+  },
+  "realFontModuleCases": 77,
+  "newThreeChapterCases": 6,
+  "threeChapterModes": [
+    "paged",
+    "scroll",
+    "double_page"
+  ],
+  "threeChapterPlatforms": [
+    "android_widget",
+    "ios_widget"
+  ],
+  "sourceAtEvidenceTimeSha256": {
+    "tool/probe_epub_cross_chapter_corpus_test.dart": "82d4d338e430512122e37b45dfb74ec44bdafacfd0174e8d35e9e582f1fedea6",
+    "test/features/reader/presentation/flow_book_selection_view_test.dart": "b46e1deab6c48836153b9919cbb64b8d0e799b4e9132818805f9551d4946fac4"
+  },
+  "limits": [
+    "Corpus selects the first two nonempty spine chapters, including navigation and preface content. It does not claim every chapter or every paragraph was annotated.",
+    "Two Wasteland samples have one chapter and are outside this cross-chapter corpus contract; the existing conversion corpus still covers them.",
+    "Font registration is stubbed for real-file preflight. Real glyphs are exercised separately in Widget selection tests.",
+    "SQLite is closed and reopened in the host process. Native new OS process recovery remains established by S3u/S3v, not by this corpus probe.",
+    "Product code is unchanged; full baseline remains the actual 5169 run, with pixel and subsequent selection tests checked separately."
+  ],
+  "assessment": "No new skill. Reused business-unit coverage and minimal real input contracts; no performance or format expansion.",
+  "analyze": {
+    "path": "/tmp/fbooks-cross-chapter-corpus-final2-analyze.log",
+    "sha256": "33e246b285e288707ef75a18b47527c9f80ca7273a5c4153d0e9472a687582f6",
+    "result": "No issues found"
+  }
+}

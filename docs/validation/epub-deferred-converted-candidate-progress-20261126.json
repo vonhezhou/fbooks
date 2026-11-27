@@ -1,0 +1,87 @@
+{
+  "date": "2026-11-26",
+  "kind": "isolated-oversized-single-chapter-deferred-converted-read-candidate-progress",
+  "motivatingFailure": "epub-open-windows-matched-memory-android-cache-20261126.json",
+  "priorUnacceptedCandidate": "epub-reuse-chapter-index-android-cache-candidate-20261126.json",
+  "diagnosticEvidence": "epub-long-chapter-overlap-trace-android-20261126.json",
+  "workspaceProductChanged": true,
+  "workspaceTestsChanged": true,
+  "sourceRoot": "/tmp/fbooks-deferred-converted-candidate-source-20261126-01",
+  "changedProductFiles": [
+    "lib/data/reader/converting_flow_reading_session.dart",
+    "lib/data/reader/local_flow_chapter_artifacts.dart"
+  ],
+  "sourceDifferenceFromIndexReuseCandidate": [
+    "lib/data/reader/converting_flow_reading_session.dart"
+  ],
+  "scope": "Only a single chapter above32768 canonical units delays target I/O until legacy text resolves. Anchors remain in flight; Future.wait drains all started reads; accepted cancellation prevents starting deferred target I/O. Existing complete-chapter index reuse retained.",
+  "normativeProofAndRecordValidationUnchanged": true,
+  "isolatedTestFile": {
+    "path": "/tmp/fbooks-deferred-converted-candidate-source-20261126-01/test/data/reader/converting_flow_reading_session_test.dart",
+    "sha256": "5e5e592afe6b99f96bd7695fe4b24b6034ff69369a8c09b85cd90347fcba7ac7"
+  },
+  "newRegressionCases": 3,
+  "redTestLog": {
+    "path": "/tmp/fbooks-deferred-converted-tests-red-20261126-01.log",
+    "sha256": "40cd03899f9a0733d85d8fba8d50f37d266d08fb30c371c5accc8fd47266b4a3"
+  },
+  "redFailureClassification": "All3 cases reproduced target I/O starting while legacy text was still gated. No compilation errors or timeouts.",
+  "greenTestLog": {
+    "path": "/tmp/fbooks-deferred-converted-tests-green-20261126-01.log",
+    "sha256": "745a25f0881f9bd6b0e9b9ff0be70e0e66bb0dc3ed0254f801a89fc7dd9d4dce"
+  },
+  "qualifiedVerification": {
+    "readerAnalysis": {
+      "path": "/tmp/fbooks-deferred-converted-candidate-locked-analyze-20261126-01.log",
+      "sha256": "0f4c9759fe6aca31eb26ef4140196fe6b02c4efd0e781ba25c8825a01fd8742f"
+    },
+    "directTests": {
+      "path": "/tmp/fbooks-deferred-converted-candidate-locked-direct-tests-20261126-01.log",
+      "sha256": "765d3704015b649b84a8457eda3673c44b61859ed947562e879d3f3aaebf348f"
+    },
+    "directTestCount": 89,
+    "dependencyManifestSha256": "128ddb1cf6c4dfec488253512bbe264069dbb5685c5067c67d906ac2bd57fd42",
+    "dependencyLockSha256": "083f37cbed3d9c8374f05076cab4039d933d54c0a7d7203cd5af1ac28d243914",
+    "dependencyLockMatchesWorkspace": true,
+    "offlineEnforcedLockLog": {
+      "path": "/tmp/fbooks-deferred-converted-locked-pub-get-20261126-01.log",
+      "sha256": "6109a066b4b71e03d94c2b0f5db02aee9dda80d152a83c2fd4ce48894ef6dff7"
+    },
+    "verificationCoordinator": {
+      "path": "/tmp/fbooks-verify-locked-deferred-converted-candidate-20261126-01.py",
+      "sha256": "e183af9859f387085fe27ebbccca94d32bf5141e38305a611bcc1643dfad45f7"
+    },
+    "beforeGeneratedAstEquivalence": {
+      "path": "/tmp/fbooks-deferred-converted-locked-l10n-ast-before-20261126-01.log",
+      "sha256": "8968f106280768a4618a8f9b4b49dc08dbd8969d2412e19b2a1143306b40b865"
+    },
+    "afterGeneratedAstEquivalence": {
+      "path": "/tmp/fbooks-deferred-converted-locked-l10n-ast-after-20261126-01.log",
+      "sha256": "8968f106280768a4618a8f9b4b49dc08dbd8969d2412e19b2a1143306b40b865"
+    }
+  },
+  "candidateProvenance": {
+    "path": "/tmp/fbooks-deferred-converted-windows-cache-current-android-20261126-01-provenance.json",
+    "sha256": "14dd1b040b47e2209a280d2450f034065d239a672cfb46bf5cfb2ba5e0aaa814"
+  },
+  "candidateApkFrozen": true,
+  "candidateApkSha256": "56f125471eebd4a62f3a784a19fe5e73646680c275588758d90d4f0d004fa320",
+  "candidateTwentyProcessMeasurementStarted": true,
+  "candidateTwentyProcessMeasurementCompleted": true,
+  "candidateTwentyProcessPerformanceAccepted": true,
+  "candidateFullFlutterSuiteRun": true,
+  "remaining": [
+    "Requalify Android local cache timing on promoted source.",
+    "Complete iPhone long-chapter cache and six five-directory conversion-memory groups.",
+    "Refresh affected opening/reading/reopen source qualification and final package audit."
+  ],
+  "limits": [
+    "Concurrency tests verify order, cancellation and error draining; they do not establish a memory or timing improvement.",
+    "Only the isolated candidate and copied test overlay changed; immutable reference trees and shared workspace remain unchanged.",
+    "No timers, forced GC, changed RSS threshold or persistent compatibility proof added."
+  ],
+  "candidatePromotedToWorkspace": true,
+  "workspaceValidationEvidence": "epub-deferred-converted-workspace-validation-20261126.json",
+  "fullFlutterTests": 5283,
+  "candidateComparisonEvidence": "epub-deferred-converted-android-cache-candidate-20261126.json"
+}

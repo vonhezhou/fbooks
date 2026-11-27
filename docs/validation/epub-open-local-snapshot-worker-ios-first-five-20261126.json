@@ -1,0 +1,85 @@
+{
+  "rows": [
+    {
+      "number": 1,
+      "pid": 4369,
+      "runDirectory": "20261126-local-snapshot-worker-first-ios-01-4369-1795661351391629",
+      "readableUs": 5517877,
+      "openSampledRssPeakBytes": 188121088,
+      "processMaxRssBytes": 196345856,
+      "report": "/tmp/fbooks-local-snapshot-worker-first-ios-20261126-01/01/report.json",
+      "sha256": "ebebbdfbd9e3bedf7d0202a14dba5ae216a6770c1b123773686f84d8566e23d3"
+    },
+    {
+      "number": 2,
+      "pid": 4371,
+      "runDirectory": "20261126-local-snapshot-worker-first-ios-01-4371-1795661360449541",
+      "readableUs": 5730862,
+      "openSampledRssPeakBytes": 180142080,
+      "processMaxRssBytes": 193708032,
+      "report": "/tmp/fbooks-local-snapshot-worker-first-ios-20261126-01/02/report.json",
+      "sha256": "63734145b9352724142202956786dde72bb43e6a339ecc4ee1ed8ce9d9a2764a"
+    },
+    {
+      "number": 3,
+      "pid": 4372,
+      "runDirectory": "20261126-local-snapshot-worker-first-ios-01-4372-1795661370519050",
+      "readableUs": 5798525,
+      "openSampledRssPeakBytes": 189710336,
+      "processMaxRssBytes": 202473472,
+      "report": "/tmp/fbooks-local-snapshot-worker-first-ios-20261126-01/03/report.json",
+      "sha256": "af3ca26d9dfb82d51c01699acd1e6dcc8e040d63b8bd6c87eb93d0e9224e5d22"
+    },
+    {
+      "number": 4,
+      "pid": 4373,
+      "runDirectory": "20261126-local-snapshot-worker-first-ios-01-4373-1795661380639202",
+      "readableUs": 5953394,
+      "openSampledRssPeakBytes": 183336960,
+      "processMaxRssBytes": 186318848,
+      "report": "/tmp/fbooks-local-snapshot-worker-first-ios-20261126-01/04/report.json",
+      "sha256": "c3483479499c559882c18a526fb2f9fc318d8d865516ecffc4921bff4a87dc5e"
+    },
+    {
+      "number": 5,
+      "pid": 4374,
+      "runDirectory": "20261126-local-snapshot-worker-first-ios-01-4374-1795661390759955",
+      "readableUs": 6050241,
+      "openSampledRssPeakBytes": 181518336,
+      "processMaxRssBytes": 191037440,
+      "report": "/tmp/fbooks-local-snapshot-worker-first-ios-20261126-01/05/report.json",
+      "sha256": "bb388446f755dfe7dfb6ca87dbb76a1bd7fb3deb6de57366dcf988aaa41985e5"
+    }
+  ],
+  "position": {
+    "index": 5,
+    "version": 1,
+    "key": "epub:chapter5.html#",
+    "revision": "381-469b63e0-87413cc2",
+    "start": 20,
+    "end": 20
+  },
+  "samples": 5,
+  "distinctProcesses": 5,
+  "distinctDirectories": 5,
+  "minUs": 5517877,
+  "maxUs": 6050241,
+  "everyFirstConversionUnderTenSeconds": true,
+  "hardwareQualified": true,
+  "provenance": "/tmp/fbooks-local-snapshot-worker-first-ios-provenance-01.json",
+  "run": "20261126-local-snapshot-worker-first-ios-01",
+  "appFilesSha256": {
+    "Runner": "41e1575cf3db6fcff989686be1507739313fcf245f14538b219b7a191d8b59ec",
+    "Frameworks/App.framework/App": "3cec98cd1c43701027826bbd373b796e32436a709dccc65f448f4afbb25dd3b6",
+    "_CodeSignature/CodeResources": "9dffeca42a52888fd84bcd0f4d9d8ac5fd17a5b4f2325fe8e507a42f888f7e99"
+  },
+  "date": "2026-11-26",
+  "kind": "ios-release-local-snapshot-worker-five-independent-first-conversions",
+  "sameLibToolSourceAsCacheGroup": true,
+  "fullCompatibilityProofEveryOpen": true,
+  "sourceAndCanonicalPositionChecksPassed": true,
+  "limits": [
+    "Five distinct application directories and processes; fixed binary, no retries or discarded samples; OS page cache not cleared.",
+    "Original pre-optimization same-protocol local first-conversion RSS baseline remains missing."
+  ]
+}

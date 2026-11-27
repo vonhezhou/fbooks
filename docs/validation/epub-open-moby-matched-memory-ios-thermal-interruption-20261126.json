@@ -1,0 +1,39 @@
+{
+  "date": "2026-11-26",
+  "kind": "ios-matched-cache-opening-hardware-condition-change",
+  "sample": "moby",
+  "cohort": "baseline",
+  "attemptNumber": 17,
+  "report": "/tmp/fbooks-matched-memory-moby-cache-ios-measurement-20261126-02/cache/baseline/17/report.json",
+  "reportSha256": "9cd4ccc8d8245542a30af810f750bf268e99a8c66d7e905957c44f6f1ef58640",
+  "environmentAfter": "/tmp/fbooks-matched-memory-moby-cache-ios-measurement-20261126-02/cache/baseline/17/environment-after.json",
+  "environmentAfterSha256": "4c6ebab16b74ec4613b4ca759a864ce55888d4173de37ece96c11274e8c02112",
+  "pid": 4771,
+  "measurementAccepted": true,
+  "hardwareQualified": false,
+  "readableUs": 2756094,
+  "openingSampledRssPeakBytes": 168853504,
+  "thermalBefore": 0,
+  "thermalAfter": 1,
+  "lowPowerModeBefore": false,
+  "lowPowerModeAfter": false,
+  "classification": "Explicit environment/hardware condition change: nominal 0 before, fair 1 after. Correctness passed; not qualified for nominal-state performance baseline. Actual throttling is not established.",
+  "completedQualifiedSamplesBeforePause": 16,
+  "rawDataRetained": true,
+  "recoveryObservation": {
+    "path": "/tmp/fbooks-matched-memory-moby-cache-ios-measurement-20261126-02/thermal-recovery-observation.json",
+    "sha256": "7c0930fe83d11802e5d4ce5b4e45e3898621fc23e5c1494b636db317411e3d63",
+    "thermalState": 0
+  },
+  "continuationPolicy": "Keep the first 16 valid reports. Do not overwrite attempt 17. Observe nominal recovery without cover taps, then collect new numbered attempts with a fixed 15-second outside-measurement pause and stop again on any non-nominal before/after state. Current cohort uses the same subsequent pacing.",
+  "continuationResult": {
+    "evidence": "epub-open-moby-matched-memory-ios-cache-20261126.json",
+    "qualifiedBaselineSamples": 20,
+    "qualifiedCurrentSamples": 20,
+    "recordedCacheAttempts": 41,
+    "rejectedThermalAttemptRetained": 17,
+    "priorQualifiedSamplesRerun": false,
+    "openingRssP95TargetPassed": true,
+    "currentCacheLatencyTargetPassed": true
+  }
+}

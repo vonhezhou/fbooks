@@ -1,0 +1,1662 @@
+{
+  "date": "2026-11-26",
+  "kind": "android-private-local-cache-latency-failure-initial-stage-comparison",
+  "previousEvidence": "epub-open-local-snapshot-worker-android-cache-20261126.json",
+  "currentEvidence": "epub-open-local-matched-memory-android-cache-20261126.json",
+  "previous": {
+    "reports": [
+      {
+        "report": "/tmp/fbooks-local-snapshot-worker-android-cache-20261126-01/01/report.json",
+        "sha256": "4367db00da1016d1586ded74fbee7beaf03c685cfb7d736daee8a786419f8d68",
+        "environment": "/tmp/fbooks-local-snapshot-worker-android-cache-20261126-01/01/environment.json",
+        "environmentSha256": "d1cc315ee23eb65916bd1dcc0f2fef736bd7025ffc1217f621bac019df231a18"
+      },
+      {
+        "report": "/tmp/fbooks-local-snapshot-worker-android-cache-20261126-01/02/report.json",
+        "sha256": "273a551d8120766d515331f4afdb98ae692338eab2b9523ad931d76ed0393c78",
+        "environment": "/tmp/fbooks-local-snapshot-worker-android-cache-20261126-01/02/environment.json",
+        "environmentSha256": "d8344e69666253b89d107cea4dae601544937afa027a881dd7ed2f74674b10ea"
+      },
+      {
+        "report": "/tmp/fbooks-local-snapshot-worker-android-cache-20261126-01/03/report.json",
+        "sha256": "a3d8b673121ce8757ec736594301a93997c95b2a1f494374abaa014ee37b3d99",
+        "environment": "/tmp/fbooks-local-snapshot-worker-android-cache-20261126-01/03/environment.json",
+        "environmentSha256": "5ec3e11d45fc58ab7177c45b9e0032a280bc443a3047766ea80b9358d7361555"
+      },
+      {
+        "report": "/tmp/fbooks-local-snapshot-worker-android-cache-20261126-01/04/report.json",
+        "sha256": "98ac8b1152956d91c32dbd12797ca5d1d792f1fe04c3e98006b6fdcc486575ab",
+        "environment": "/tmp/fbooks-local-snapshot-worker-android-cache-20261126-01/04/environment.json",
+        "environmentSha256": "2dbc7f49346c14d24f5ab06babf29fb8cdf0b08ebe2543748e17ab7568690c6c"
+      },
+      {
+        "report": "/tmp/fbooks-local-snapshot-worker-android-cache-20261126-01/05/report.json",
+        "sha256": "0c4d951e78332c4ab3cb64aae8de8389548eeaed7d4973e9a0bd64590b63ccb5",
+        "environment": "/tmp/fbooks-local-snapshot-worker-android-cache-20261126-01/05/environment.json",
+        "environmentSha256": "91f33a0fc2e35a08de37aca80149b6b5591ee4e5ee787b0b249c7a1e06340387"
+      },
+      {
+        "report": "/tmp/fbooks-local-snapshot-worker-android-cache-20261126-01/06/report.json",
+        "sha256": "1896fb2fd5fb685d11310880085031ef5248b2cf6aebaa345bfcc104ae4155ab",
+        "environment": "/tmp/fbooks-local-snapshot-worker-android-cache-20261126-01/06/environment.json",
+        "environmentSha256": "e81836e66d5edbbb3ad8c4d8c3625bc644a51a45ce7cd98c3ac7720368284b7d"
+      },
+      {
+        "report": "/tmp/fbooks-local-snapshot-worker-android-cache-20261126-01/07/report.json",
+        "sha256": "c5f1b789b0286f73a154be1c4b6d8f765f7a9a7f99b53d813b093199d5a2c5a4",
+        "environment": "/tmp/fbooks-local-snapshot-worker-android-cache-20261126-01/07/environment.json",
+        "environmentSha256": "75df19eec0bd5763a43a994897022111804a1b1aa40f123135656a52aabb4b6d"
+      },
+      {
+        "report": "/tmp/fbooks-local-snapshot-worker-android-cache-20261126-01/08/report.json",
+        "sha256": "79783a7b1a4be182530e39afe25cb5f639c90694ccf875d2ee34212a97ee557a",
+        "environment": "/tmp/fbooks-local-snapshot-worker-android-cache-20261126-01/08/environment.json",
+        "environmentSha256": "e61b55a5880b2e8711ee246ef4bd3551ef29b505da3d46a0963cc8259e139f74"
+      },
+      {
+        "report": "/tmp/fbooks-local-snapshot-worker-android-cache-20261126-01/09/report.json",
+        "sha256": "5f1717d6bf710a6930936e1ac1325911406cb33eb46d522c434d981f2a2453c9",
+        "environment": "/tmp/fbooks-local-snapshot-worker-android-cache-20261126-01/09/environment.json",
+        "environmentSha256": "4f0dcf0ccde56c7a297f3c86d612fc51dd8e5476731be446e0c65112f31e5738"
+      },
+      {
+        "report": "/tmp/fbooks-local-snapshot-worker-android-cache-20261126-01/10/report.json",
+        "sha256": "94495d040241455d27fdc23a081bbac38d9c03f16fe9a5ab13262ddba7e22a44",
+        "environment": "/tmp/fbooks-local-snapshot-worker-android-cache-20261126-01/10/environment.json",
+        "environmentSha256": "6896083ce7ae6bd5221848ef4891355779700667db25acf557e1d39cb02e715d"
+      },
+      {
+        "report": "/tmp/fbooks-local-snapshot-worker-android-cache-20261126-01/11/report.json",
+        "sha256": "e53c8a866a4cd1fa152bd2be3b7fea725e5356399284607d8fde020a8f736970",
+        "environment": "/tmp/fbooks-local-snapshot-worker-android-cache-20261126-01/11/environment.json",
+        "environmentSha256": "e1e55f638f679727a2acb830766af53818cd22194cc3221c4314a4f5df97fa04"
+      },
+      {
+        "report": "/tmp/fbooks-local-snapshot-worker-android-cache-20261126-01/12/report.json",
+        "sha256": "13995ae6881ba43d10985ebb1bb06f48ca5efb97118c82030c5a5a2bea39b73b",
+        "environment": "/tmp/fbooks-local-snapshot-worker-android-cache-20261126-01/12/environment.json",
+        "environmentSha256": "c6a558f5bdc1259a3e4a1cc6f6278397622e3f54410ee0e568be263395c68201"
+      },
+      {
+        "report": "/tmp/fbooks-local-snapshot-worker-android-cache-20261126-01/13/report.json",
+        "sha256": "ae07c9e25e5b8e367601b8c191ef0f09cb1383ef710999a69aec8d5156124ee5",
+        "environment": "/tmp/fbooks-local-snapshot-worker-android-cache-20261126-01/13/environment.json",
+        "environmentSha256": "c579afccffb0e6e0bb6edd922357016fd844284771d4c4cbfc1dc0ab4ab904fa"
+      },
+      {
+        "report": "/tmp/fbooks-local-snapshot-worker-android-cache-20261126-01/14/report.json",
+        "sha256": "8a34c63f46b4713f371f1d18420952cb57de1551eec465a96ca71cee4f5a92f3",
+        "environment": "/tmp/fbooks-local-snapshot-worker-android-cache-20261126-01/14/environment.json",
+        "environmentSha256": "321a77064d0784fdceedb68d21ee152fb8fcc03b8c0f3304d361875eb575ac3e"
+      },
+      {
+        "report": "/tmp/fbooks-local-snapshot-worker-android-cache-20261126-01/15/report.json",
+        "sha256": "d17c0c49dcd9217935ff3f2401a8de9f4d66c3d9b4c7359af610fd225dc89adf",
+        "environment": "/tmp/fbooks-local-snapshot-worker-android-cache-20261126-01/15/environment.json",
+        "environmentSha256": "8a0851df58ef8d70f625009c9a0736c90a7e58727dbb006a1ed197f48df80865"
+      },
+      {
+        "report": "/tmp/fbooks-local-snapshot-worker-android-cache-20261126-01/16/report.json",
+        "sha256": "65fa1a846164de27614e17fb967de10f549abc2ab07a01ff50405bf6c0f7789c",
+        "environment": "/tmp/fbooks-local-snapshot-worker-android-cache-20261126-01/16/environment.json",
+        "environmentSha256": "ca6331c1e89dc54d803eaf3c3d3363bec1538e3bc1ddc6d22c79414159dbe1f1"
+      },
+      {
+        "report": "/tmp/fbooks-local-snapshot-worker-android-cache-20261126-01/17/report.json",
+        "sha256": "0e204461353286f857b9824a381ae46fe2eb8a066f628be6678a1f1f2b5d2df4",
+        "environment": "/tmp/fbooks-local-snapshot-worker-android-cache-20261126-01/17/environment.json",
+        "environmentSha256": "103a3227bb0273c141c75056ac3e34051536f8486143b94edded28df0d59a236"
+      },
+      {
+        "report": "/tmp/fbooks-local-snapshot-worker-android-cache-20261126-01/18/report.json",
+        "sha256": "dcbc5d20df4e0bcfcf738f705349618a81ffd147a78f1a2c8544ef4c0bc0fe61",
+        "environment": "/tmp/fbooks-local-snapshot-worker-android-cache-20261126-01/18/environment.json",
+        "environmentSha256": "c82dd5c023af8b2028fdcb0b56a9e2a723d89709ce5fafdc1b93c8964dbaa1ed"
+      },
+      {
+        "report": "/tmp/fbooks-local-snapshot-worker-android-cache-20261126-01/19/report.json",
+        "sha256": "47c2c493abe9bf4ce38ec9cd45456934df8991ca4e869a83e72677fb24323ee3",
+        "environment": "/tmp/fbooks-local-snapshot-worker-android-cache-20261126-01/19/environment.json",
+        "environmentSha256": "6fbb119dbdfb8c04fdbb0b286a526974ba97f19819c7ad7ecb5d6b087aa40640"
+      },
+      {
+        "report": "/tmp/fbooks-local-snapshot-worker-android-cache-20261126-01/20/report.json",
+        "sha256": "b6b1a5df91fbb192f05b5cfa044b35391d3bee93534663ecd533d9f6f3f3dd9e",
+        "environment": "/tmp/fbooks-local-snapshot-worker-android-cache-20261126-01/20/environment.json",
+        "environmentSha256": "30eca6942284d338d1434570fcc1a1c78cc59e01479af13e6060ae31ec2cd7d9"
+      }
+    ],
+    "phaseMedianUs": {
+      "snapshot": 121887.5,
+      "index": 13938.5,
+      "artifact": 123137.0,
+      "preflight": 620496.5
+    },
+    "phaseValuesUs": {
+      "snapshot": [
+        120738,
+        117883,
+        117038,
+        123803,
+        122441,
+        122348,
+        121438,
+        116922,
+        126398,
+        121989,
+        127425,
+        117861,
+        121052,
+        121786,
+        114236,
+        127489,
+        127091,
+        120296,
+        122461,
+        134626
+      ],
+      "index": [
+        13906,
+        15956,
+        11948,
+        11366,
+        16072,
+        14282,
+        16453,
+        13864,
+        16036,
+        10582,
+        17926,
+        13466,
+        12152,
+        12479,
+        13971,
+        15791,
+        16644,
+        11369,
+        11528,
+        19187
+      ],
+      "artifact": [
+        122869,
+        121288,
+        121766,
+        125124,
+        123501,
+        125445,
+        121819,
+        126169,
+        119590,
+        123273,
+        126334,
+        124110,
+        125172,
+        123001,
+        119707,
+        123752,
+        120192,
+        122624,
+        122629,
+        127258
+      ],
+      "preflight": [
+        607576,
+        631836,
+        614556,
+        615938,
+        612944,
+        626236,
+        601269,
+        628420,
+        621139,
+        618085,
+        624760,
+        648504,
+        636185,
+        594281,
+        628306,
+        623790,
+        608391,
+        606576,
+        619854,
+        657512
+      ]
+    },
+    "temperatureObservations": [
+      {
+        "number": 1,
+        "temperaturesC": {
+          "Before": {
+            "battery": 28.8,
+            "skin": 32.883,
+            "CPU5": 33.9,
+            "CPU4": 34.3,
+            "CPU6": 33.9,
+            "CPU3": 34.3,
+            "CPU7": 35.6,
+            "CPU2": 33.5,
+            "CPU1": 36.8,
+            "CPU0": 36.4
+          },
+          "After": {
+            "battery": 28.9,
+            "skin": 32.813,
+            "CPU5": 45.3,
+            "CPU4": 44.9,
+            "CPU6": 43.8,
+            "CPU3": 44.6,
+            "CPU7": 47.1,
+            "CPU2": 44.2,
+            "CPU1": 47.9,
+            "CPU0": 46.7
+          }
+        }
+      },
+      {
+        "number": 2,
+        "temperaturesC": {
+          "Before": {
+            "battery": 28.9,
+            "skin": 32.837,
+            "CPU5": 62.7,
+            "CPU4": 55.2,
+            "CPU6": 56.8,
+            "CPU3": 57.2,
+            "CPU7": 65.8,
+            "CPU2": 54.8,
+            "CPU1": 56.6,
+            "CPU0": 53.9
+          },
+          "After": {
+            "battery": 28.9,
+            "skin": 33.176,
+            "CPU5": 49.3,
+            "CPU4": 48.5,
+            "CPU6": 48.1,
+            "CPU3": 49.3,
+            "CPU7": 50.7,
+            "CPU2": 48.1,
+            "CPU1": 51.9,
+            "CPU0": 50.7
+          }
+        }
+      },
+      {
+        "number": 3,
+        "temperaturesC": {
+          "Before": {
+            "battery": 28.9,
+            "skin": 33.238,
+            "CPU5": 65.1,
+            "CPU4": 58.4,
+            "CPU6": 60.3,
+            "CPU3": 59.6,
+            "CPU7": 68.1,
+            "CPU2": 57.2,
+            "CPU1": 58.6,
+            "CPU0": 55.9
+          },
+          "After": {
+            "battery": 28.9,
+            "skin": 33.785,
+            "CPU5": 50.9,
+            "CPU4": 50.9,
+            "CPU6": 49.7,
+            "CPU3": 51.3,
+            "CPU7": 52.7,
+            "CPU2": 50.9,
+            "CPU1": 53.1,
+            "CPU0": 52.7
+          }
+        }
+      },
+      {
+        "number": 4,
+        "temperaturesC": {
+          "Before": {
+            "battery": 28.9,
+            "skin": 33.873,
+            "CPU5": 67.4,
+            "CPU4": 60.3,
+            "CPU6": 62.7,
+            "CPU3": 61.5,
+            "CPU7": 71.3,
+            "CPU2": 59.6,
+            "CPU1": 61.4,
+            "CPU0": 58.2
+          },
+          "After": {
+            "battery": 28.9,
+            "skin": 34.447,
+            "CPU5": 55.2,
+            "CPU4": 52.4,
+            "CPU6": 52.4,
+            "CPU3": 52.8,
+            "CPU7": 55.1,
+            "CPU2": 52.1,
+            "CPU1": 55.9,
+            "CPU0": 54.7
+          }
+        }
+      },
+      {
+        "number": 5,
+        "temperaturesC": {
+          "Before": {
+            "battery": 28.9,
+            "skin": 34.521,
+            "CPU5": 69.0,
+            "CPU4": 61.5,
+            "CPU6": 63.1,
+            "CPU3": 62.3,
+            "CPU7": 72.1,
+            "CPU2": 60.3,
+            "CPU1": 62.2,
+            "CPU0": 60.2
+          },
+          "After": {
+            "battery": 28.9,
+            "skin": 35.031,
+            "CPU5": 52.8,
+            "CPU4": 54.4,
+            "CPU6": 51.7,
+            "CPU3": 54.0,
+            "CPU7": 55.1,
+            "CPU2": 52.8,
+            "CPU1": 56.6,
+            "CPU0": 55.9
+          }
+        }
+      },
+      {
+        "number": 6,
+        "temperaturesC": {
+          "Before": {
+            "battery": 28.9,
+            "skin": 35.096,
+            "CPU5": 69.8,
+            "CPU4": 63.9,
+            "CPU6": 64.3,
+            "CPU3": 64.3,
+            "CPU7": 74.5,
+            "CPU2": 62.7,
+            "CPU1": 64.6,
+            "CPU0": 61.4
+          },
+          "After": {
+            "battery": 28.9,
+            "skin": 35.558,
+            "CPU5": 54.4,
+            "CPU4": 54.4,
+            "CPU6": 52.8,
+            "CPU3": 53.6,
+            "CPU7": 56.3,
+            "CPU2": 52.8,
+            "CPU1": 57.0,
+            "CPU0": 56.3
+          }
+        }
+      },
+      {
+        "number": 7,
+        "temperaturesC": {
+          "Before": {
+            "battery": 28.9,
+            "skin": 35.616,
+            "CPU5": 69.8,
+            "CPU4": 63.1,
+            "CPU6": 63.9,
+            "CPU3": 65.5,
+            "CPU7": 73.3,
+            "CPU2": 61.5,
+            "CPU1": 63.8,
+            "CPU0": 60.6
+          },
+          "After": {
+            "battery": 29.2,
+            "skin": 35.998,
+            "CPU5": 54.8,
+            "CPU4": 55.2,
+            "CPU6": 53.6,
+            "CPU3": 54.8,
+            "CPU7": 56.6,
+            "CPU2": 54.4,
+            "CPU1": 57.8,
+            "CPU0": 57.0
+          }
+        }
+      },
+      {
+        "number": 8,
+        "temperaturesC": {
+          "Before": {
+            "battery": 29.2,
+            "skin": 36.052,
+            "CPU5": 71.0,
+            "CPU4": 63.1,
+            "CPU6": 64.7,
+            "CPU3": 64.3,
+            "CPU7": 74.1,
+            "CPU2": 61.9,
+            "CPU1": 63.8,
+            "CPU0": 61.4
+          },
+          "After": {
+            "battery": 29.2,
+            "skin": 36.387,
+            "CPU5": 56.4,
+            "CPU4": 55.6,
+            "CPU6": 54.0,
+            "CPU3": 55.2,
+            "CPU7": 57.4,
+            "CPU2": 54.4,
+            "CPU1": 58.2,
+            "CPU0": 57.8
+          }
+        }
+      },
+      {
+        "number": 9,
+        "temperaturesC": {
+          "Before": {
+            "battery": 29.2,
+            "skin": 36.434,
+            "CPU5": 71.0,
+            "CPU4": 63.5,
+            "CPU6": 66.3,
+            "CPU3": 63.5,
+            "CPU7": 75.7,
+            "CPU2": 62.3,
+            "CPU1": 65.0,
+            "CPU0": 62.2
+          },
+          "After": {
+            "battery": 29.2,
+            "skin": 36.735,
+            "CPU5": 57.2,
+            "CPU4": 57.2,
+            "CPU6": 55.2,
+            "CPU3": 57.2,
+            "CPU7": 59.4,
+            "CPU2": 56.4,
+            "CPU1": 60.6,
+            "CPU0": 59.4
+          }
+        }
+      },
+      {
+        "number": 10,
+        "temperaturesC": {
+          "Before": {
+            "battery": 29.5,
+            "skin": 36.77,
+            "CPU5": 72.6,
+            "CPU4": 66.7,
+            "CPU6": 65.9,
+            "CPU3": 67.8,
+            "CPU7": 75.7,
+            "CPU2": 65.9,
+            "CPU1": 67.0,
+            "CPU0": 63.4
+          },
+          "After": {
+            "battery": 29.5,
+            "skin": 37.054,
+            "CPU5": 56.4,
+            "CPU4": 56.8,
+            "CPU6": 54.8,
+            "CPU3": 56.8,
+            "CPU7": 58.2,
+            "CPU2": 56.8,
+            "CPU1": 59.4,
+            "CPU0": 58.6
+          }
+        }
+      },
+      {
+        "number": 11,
+        "temperaturesC": {
+          "Before": {
+            "battery": 29.5,
+            "skin": 37.096,
+            "CPU5": 73.0,
+            "CPU4": 65.5,
+            "CPU6": 67.4,
+            "CPU3": 65.9,
+            "CPU7": 75.7,
+            "CPU2": 63.9,
+            "CPU1": 66.6,
+            "CPU0": 63.8
+          },
+          "After": {
+            "battery": 29.5,
+            "skin": 37.363,
+            "CPU5": 56.4,
+            "CPU4": 56.4,
+            "CPU6": 55.2,
+            "CPU3": 56.4,
+            "CPU7": 58.2,
+            "CPU2": 56.0,
+            "CPU1": 59.4,
+            "CPU0": 58.6
+          }
+        }
+      },
+      {
+        "number": 12,
+        "temperaturesC": {
+          "Before": {
+            "battery": 29.5,
+            "skin": 37.4,
+            "CPU5": 74.6,
+            "CPU4": 66.7,
+            "CPU6": 67.8,
+            "CPU3": 67.1,
+            "CPU7": 78.1,
+            "CPU2": 64.3,
+            "CPU1": 67.4,
+            "CPU0": 64.2
+          },
+          "After": {
+            "battery": 29.8,
+            "skin": 37.628,
+            "CPU5": 57.6,
+            "CPU4": 58.8,
+            "CPU6": 56.4,
+            "CPU3": 57.2,
+            "CPU7": 59.8,
+            "CPU2": 56.4,
+            "CPU1": 61.0,
+            "CPU0": 59.4
+          }
+        }
+      },
+      {
+        "number": 13,
+        "temperaturesC": {
+          "Before": {
+            "battery": 29.8,
+            "skin": 37.658,
+            "CPU5": 73.8,
+            "CPU4": 65.5,
+            "CPU6": 68.2,
+            "CPU3": 67.1,
+            "CPU7": 78.1,
+            "CPU2": 65.5,
+            "CPU1": 66.6,
+            "CPU0": 63.8
+          },
+          "After": {
+            "battery": 29.8,
+            "skin": 37.861,
+            "CPU5": 57.2,
+            "CPU4": 57.2,
+            "CPU6": 56.0,
+            "CPU3": 57.6,
+            "CPU7": 58.6,
+            "CPU2": 56.4,
+            "CPU1": 60.2,
+            "CPU0": 59.4
+          }
+        }
+      },
+      {
+        "number": 14,
+        "temperaturesC": {
+          "Before": {
+            "battery": 29.8,
+            "skin": 37.903,
+            "CPU5": 75.7,
+            "CPU4": 67.4,
+            "CPU6": 69.0,
+            "CPU3": 68.6,
+            "CPU7": 77.3,
+            "CPU2": 66.3,
+            "CPU1": 67.7,
+            "CPU0": 64.2
+          },
+          "After": {
+            "battery": 29.8,
+            "skin": 38.102,
+            "CPU5": 55.6,
+            "CPU4": 55.6,
+            "CPU6": 54.4,
+            "CPU3": 55.2,
+            "CPU7": 57.0,
+            "CPU2": 54.8,
+            "CPU1": 58.2,
+            "CPU0": 57.4
+          }
+        }
+      },
+      {
+        "number": 15,
+        "temperaturesC": {
+          "Before": {
+            "battery": 29.8,
+            "skin": 38.127,
+            "CPU5": 74.9,
+            "CPU4": 66.7,
+            "CPU6": 67.8,
+            "CPU3": 67.8,
+            "CPU7": 79.6,
+            "CPU2": 67.1,
+            "CPU1": 67.0,
+            "CPU0": 63.8
+          },
+          "After": {
+            "battery": 30.1,
+            "skin": 38.313,
+            "CPU5": 57.2,
+            "CPU4": 56.8,
+            "CPU6": 56.0,
+            "CPU3": 56.8,
+            "CPU7": 59.4,
+            "CPU2": 56.0,
+            "CPU1": 59.4,
+            "CPU0": 58.6
+          }
+        }
+      },
+      {
+        "number": 16,
+        "temperaturesC": {
+          "Before": {
+            "battery": 30.1,
+            "skin": 38.325,
+            "CPU5": 73.0,
+            "CPU4": 65.5,
+            "CPU6": 67.4,
+            "CPU3": 67.8,
+            "CPU7": 78.1,
+            "CPU2": 65.5,
+            "CPU1": 67.4,
+            "CPU0": 64.6
+          },
+          "After": {
+            "battery": 30.1,
+            "skin": 38.491,
+            "CPU5": 57.6,
+            "CPU4": 59.2,
+            "CPU6": 56.0,
+            "CPU3": 58.4,
+            "CPU7": 59.4,
+            "CPU2": 57.2,
+            "CPU1": 61.4,
+            "CPU0": 61.0
+          }
+        }
+      },
+      {
+        "number": 17,
+        "temperaturesC": {
+          "Before": {
+            "battery": 30.1,
+            "skin": 38.522,
+            "CPU5": 73.8,
+            "CPU4": 68.6,
+            "CPU6": 69.0,
+            "CPU3": 69.8,
+            "CPU7": 77.7,
+            "CPU2": 67.1,
+            "CPU1": 69.3,
+            "CPU0": 65.8
+          },
+          "After": {
+            "battery": 30.1,
+            "skin": 38.687,
+            "CPU5": 57.2,
+            "CPU4": 58.8,
+            "CPU6": 56.4,
+            "CPU3": 58.0,
+            "CPU7": 59.8,
+            "CPU2": 57.2,
+            "CPU1": 60.6,
+            "CPU0": 60.6
+          }
+        }
+      },
+      {
+        "number": 18,
+        "temperaturesC": {
+          "Before": {
+            "battery": 30.1,
+            "skin": 38.717,
+            "CPU5": 74.6,
+            "CPU4": 69.0,
+            "CPU6": 69.0,
+            "CPU3": 70.2,
+            "CPU7": 80.0,
+            "CPU2": 67.1,
+            "CPU1": 68.9,
+            "CPU0": 65.8
+          },
+          "After": {
+            "battery": 30.4,
+            "skin": 38.869,
+            "CPU5": 59.2,
+            "CPU4": 59.2,
+            "CPU6": 58.0,
+            "CPU3": 58.8,
+            "CPU7": 60.2,
+            "CPU2": 58.0,
+            "CPU1": 61.8,
+            "CPU0": 61.4
+          }
+        }
+      },
+      {
+        "number": 19,
+        "temperaturesC": {
+          "Before": {
+            "battery": 30.4,
+            "skin": 38.899,
+            "CPU5": 76.5,
+            "CPU4": 69.8,
+            "CPU6": 69.4,
+            "CPU3": 72.6,
+            "CPU7": 79.2,
+            "CPU2": 69.0,
+            "CPU1": 70.5,
+            "CPU0": 67.0
+          },
+          "After": {
+            "battery": 30.4,
+            "skin": 39.063,
+            "CPU5": 59.2,
+            "CPU4": 58.8,
+            "CPU6": 56.8,
+            "CPU3": 58.0,
+            "CPU7": 61.0,
+            "CPU2": 57.6,
+            "CPU1": 61.8,
+            "CPU0": 60.6
+          }
+        }
+      },
+      {
+        "number": 20,
+        "temperaturesC": {
+          "Before": {
+            "battery": 30.4,
+            "skin": 39.088,
+            "CPU5": 75.3,
+            "CPU4": 69.0,
+            "CPU6": 69.8,
+            "CPU3": 69.0,
+            "CPU7": 77.3,
+            "CPU2": 67.1,
+            "CPU1": 69.3,
+            "CPU0": 65.8
+          },
+          "After": {
+            "battery": 30.4,
+            "skin": 39.247,
+            "CPU5": 57.2,
+            "CPU4": 57.2,
+            "CPU6": 56.0,
+            "CPU3": 56.8,
+            "CPU7": 58.2,
+            "CPU2": 56.4,
+            "CPU1": 60.2,
+            "CPU0": 59.4
+          }
+        }
+      }
+    ]
+  },
+  "current": {
+    "reports": [
+      {
+        "report": "/tmp/fbooks-matched-memory-local-cache-android-measurement-20261126-01/cache/current/01/report.json",
+        "sha256": "ecc35858e384bd0fb33a7425f27dc2b1866ac3dd215b6e27d7c64dfae8f7b92a",
+        "environment": "/tmp/fbooks-matched-memory-local-cache-android-measurement-20261126-01/cache/current/01/environment.json",
+        "environmentSha256": "15c0872f9434aeaf2e8e0f010ac206e3bbdfb8b4500a25da94eb2228030f7833"
+      },
+      {
+        "report": "/tmp/fbooks-matched-memory-local-cache-android-measurement-20261126-01/cache/current/02/report.json",
+        "sha256": "fb2caae3012ffd44833d19037a3faa369d8cba9be9535a7a19e36d4be45456ac",
+        "environment": "/tmp/fbooks-matched-memory-local-cache-android-measurement-20261126-01/cache/current/02/environment.json",
+        "environmentSha256": "008d8777b44a51b2c403f1106aac4c2caa7c89194944c735ea73e503997681f1"
+      },
+      {
+        "report": "/tmp/fbooks-matched-memory-local-cache-android-measurement-20261126-01/cache/current/03/report.json",
+        "sha256": "be8c10f684cbfeb47d54f27f67469e3447718701bf14160f763e2a39681df548",
+        "environment": "/tmp/fbooks-matched-memory-local-cache-android-measurement-20261126-01/cache/current/03/environment.json",
+        "environmentSha256": "f61660edf3e094a55ba858fb8311ef824a3aa3815822dd79324abbe45f7fe233"
+      },
+      {
+        "report": "/tmp/fbooks-matched-memory-local-cache-android-measurement-20261126-01/cache/current/04/report.json",
+        "sha256": "8649a93a2db648e62cbace7b927060d832e4d6188ac4731a8fdc294781f96b10",
+        "environment": "/tmp/fbooks-matched-memory-local-cache-android-measurement-20261126-01/cache/current/04/environment.json",
+        "environmentSha256": "1f71441dea968ff92dfa96ba4de8268f23d69042cf5758950a815a7aee55872a"
+      },
+      {
+        "report": "/tmp/fbooks-matched-memory-local-cache-android-measurement-20261126-01/cache/current/05/report.json",
+        "sha256": "9f2b91fabf69dec44959012a2da66e518e39cb7d9008074778ec347bd44111a0",
+        "environment": "/tmp/fbooks-matched-memory-local-cache-android-measurement-20261126-01/cache/current/05/environment.json",
+        "environmentSha256": "8f317f7fe586075d56ee992ce83225a6051b3030e1f484ffaca47bd46b975095"
+      },
+      {
+        "report": "/tmp/fbooks-matched-memory-local-cache-android-measurement-20261126-01/cache/current/06/report.json",
+        "sha256": "3627920c499e9e5bc44992a55cce0a669f39117a94308315f5fe06f0a689d4e7",
+        "environment": "/tmp/fbooks-matched-memory-local-cache-android-measurement-20261126-01/cache/current/06/environment.json",
+        "environmentSha256": "1d1e6d57ad34b27c639d593925ea7467d65aaaf9382abf3ad1c4e0ac31484237"
+      },
+      {
+        "report": "/tmp/fbooks-matched-memory-local-cache-android-measurement-20261126-01/cache/current/07/report.json",
+        "sha256": "2fdc1293727777f6ed6eb6a477a04f801c2adcac0ded52167e21593f9fca81bf",
+        "environment": "/tmp/fbooks-matched-memory-local-cache-android-measurement-20261126-01/cache/current/07/environment.json",
+        "environmentSha256": "3beadf0b1f19a26537684c29285113e2c28c037e068c230d3a8efe49e0c6e96d"
+      },
+      {
+        "report": "/tmp/fbooks-matched-memory-local-cache-android-measurement-20261126-01/cache/current/08/report.json",
+        "sha256": "839a59151be1d4c2de561a74e168f811d8fefb0a42cdb806831410e52f3150da",
+        "environment": "/tmp/fbooks-matched-memory-local-cache-android-measurement-20261126-01/cache/current/08/environment.json",
+        "environmentSha256": "b4612fe02913655bea50a060c404474b44fc8c964e319617774808245e538ccc"
+      },
+      {
+        "report": "/tmp/fbooks-matched-memory-local-cache-android-measurement-20261126-01/cache/current/09/report.json",
+        "sha256": "23bee73303c8011520019a8b7045b704df9a7a693e7c5435d025398ddf1c92a7",
+        "environment": "/tmp/fbooks-matched-memory-local-cache-android-measurement-20261126-01/cache/current/09/environment.json",
+        "environmentSha256": "7d42f39105c6f3a37f60e9720710d4d9104541ff2f9b3c856257f0ce2cd504d1"
+      },
+      {
+        "report": "/tmp/fbooks-matched-memory-local-cache-android-measurement-20261126-01/cache/current/10/report.json",
+        "sha256": "7f5a17006e4922f98a9580b910aa24b83a11bb3b2f0f2e4a91c4fae73955637f",
+        "environment": "/tmp/fbooks-matched-memory-local-cache-android-measurement-20261126-01/cache/current/10/environment.json",
+        "environmentSha256": "9b466902daf3701beacd5e11628e34a5d11702bad8db6bf091998165953d90f3"
+      },
+      {
+        "report": "/tmp/fbooks-matched-memory-local-cache-android-measurement-20261126-01/cache/current/11/report.json",
+        "sha256": "6472712e050b6cea1db6840aecd263b20b0aeb72f2827953fc2582df6a0c3d74",
+        "environment": "/tmp/fbooks-matched-memory-local-cache-android-measurement-20261126-01/cache/current/11/environment.json",
+        "environmentSha256": "dd5ac4a99a02b41bd5870b1ac37be16d28c7d8549da552c6a40b4ab33e62486e"
+      },
+      {
+        "report": "/tmp/fbooks-matched-memory-local-cache-android-measurement-20261126-01/cache/current/12/report.json",
+        "sha256": "a9d749ad38993135ce1251182e747c585268adcf4e47484c24bb8dfe3cf17fa5",
+        "environment": "/tmp/fbooks-matched-memory-local-cache-android-measurement-20261126-01/cache/current/12/environment.json",
+        "environmentSha256": "bfe073a63dee7c7ab1bc67318d2b7d40d0a10f5a94c82731014483573d2d768b"
+      },
+      {
+        "report": "/tmp/fbooks-matched-memory-local-cache-android-measurement-20261126-01/cache/current/13/report.json",
+        "sha256": "6248f949fd8875d4a199c593128814eb8e662af62577f58a3d1949944e03ec41",
+        "environment": "/tmp/fbooks-matched-memory-local-cache-android-measurement-20261126-01/cache/current/13/environment.json",
+        "environmentSha256": "e371951560ded26f89edaac0121e14e657d517fefef8745d993955c42020baf0"
+      },
+      {
+        "report": "/tmp/fbooks-matched-memory-local-cache-android-measurement-20261126-01/cache/current/14/report.json",
+        "sha256": "c71576b348716a9d2611c3a8d4b69645d556a6c32bfb34eca6a727ea547032db",
+        "environment": "/tmp/fbooks-matched-memory-local-cache-android-measurement-20261126-01/cache/current/14/environment.json",
+        "environmentSha256": "266ac59605802b8d4dcb7969bd63356a79382285388f447e9d4c6daea04d5353"
+      },
+      {
+        "report": "/tmp/fbooks-matched-memory-local-cache-android-measurement-20261126-01/cache/current/15/report.json",
+        "sha256": "d43acba7bea2140d39319fe1ff12cfef56501bc083afd3f39a6a295ebb93619c",
+        "environment": "/tmp/fbooks-matched-memory-local-cache-android-measurement-20261126-01/cache/current/15/environment.json",
+        "environmentSha256": "2b44edd1e9b85920f8dab5657630d321bd72abad7d4c2682787dca725cd38ae2"
+      },
+      {
+        "report": "/tmp/fbooks-matched-memory-local-cache-android-measurement-20261126-01/cache/current/16/report.json",
+        "sha256": "f0903354f12cac5da3bad5636dc0ba8308efb87c41b611095ae451cd954b4555",
+        "environment": "/tmp/fbooks-matched-memory-local-cache-android-measurement-20261126-01/cache/current/16/environment.json",
+        "environmentSha256": "a33e244eea6f271e08eea9828bce255f1e23aa94414b1813147e636c8a0259dc"
+      },
+      {
+        "report": "/tmp/fbooks-matched-memory-local-cache-android-measurement-20261126-01/cache/current/17/report.json",
+        "sha256": "92cddb49de651610dc69b62ed030386dd15eb65d9ced1d9ee6fdde31575d76c3",
+        "environment": "/tmp/fbooks-matched-memory-local-cache-android-measurement-20261126-01/cache/current/17/environment.json",
+        "environmentSha256": "5742a7afcdf71054d30b2d9137739a4f09d67d8f17dd7c1f11c1c8c6e6e05627"
+      },
+      {
+        "report": "/tmp/fbooks-matched-memory-local-cache-android-measurement-20261126-01/cache/current/18/report.json",
+        "sha256": "72ee2b9141daee434cbe0078a0e1426d75e28ce4ee3db3356f303deba4e861a9",
+        "environment": "/tmp/fbooks-matched-memory-local-cache-android-measurement-20261126-01/cache/current/18/environment.json",
+        "environmentSha256": "e639a2be5a51ac4a0f376b81cc224f2e4f2dba722a63af4d2c98e16d2abf0c24"
+      },
+      {
+        "report": "/tmp/fbooks-matched-memory-local-cache-android-measurement-20261126-01/cache/current/19/report.json",
+        "sha256": "d2a8063351eb05656998c995e5879608f829ea1ac1151143469e7d387570e324",
+        "environment": "/tmp/fbooks-matched-memory-local-cache-android-measurement-20261126-01/cache/current/19/environment.json",
+        "environmentSha256": "c5410e4315ca32ef0bb294bda9e93d53f971f4ae98d0bb1a234daf52690f8621"
+      },
+      {
+        "report": "/tmp/fbooks-matched-memory-local-cache-android-measurement-20261126-01/cache/current/20/report.json",
+        "sha256": "8b48c05a691d6440916f300c11afc264156a353141cfacd2fcba388e99b151f0",
+        "environment": "/tmp/fbooks-matched-memory-local-cache-android-measurement-20261126-01/cache/current/20/environment.json",
+        "environmentSha256": "0cd5924f97dc80d256a7abbfd6f53dfe51e821c20e0064a4489e9d74741ccadd"
+      }
+    ],
+    "phaseMedianUs": {
+      "snapshot": 144981.0,
+      "index": 16436.0,
+      "artifact": 140448.0,
+      "preflight": 702455.0
+    },
+    "phaseValuesUs": {
+      "snapshot": [
+        143478,
+        151894,
+        139508,
+        145112,
+        157621,
+        144357,
+        145061,
+        144901,
+        152221,
+        137240,
+        140826,
+        143451,
+        138023,
+        139210,
+        145980,
+        138751,
+        150218,
+        146795,
+        151488,
+        149232
+      ],
+      "index": [
+        15775,
+        16364,
+        12753,
+        17905,
+        19719,
+        14944,
+        15737,
+        20811,
+        16289,
+        18536,
+        14480,
+        19662,
+        16508,
+        13398,
+        16742,
+        12707,
+        16548,
+        17195,
+        15694,
+        16822
+      ],
+      "artifact": [
+        142776,
+        141776,
+        138470,
+        140170,
+        138535,
+        143320,
+        144220,
+        147663,
+        136430,
+        139633,
+        143197,
+        139616,
+        140726,
+        142534,
+        138878,
+        135675,
+        138601,
+        148450,
+        138986,
+        144081
+      ],
+      "preflight": [
+        706199,
+        700057,
+        704446,
+        703643,
+        703043,
+        689518,
+        698534,
+        699413,
+        711569,
+        711337,
+        695732,
+        701867,
+        682358,
+        700410,
+        703539,
+        710463,
+        705267,
+        701649,
+        699488,
+        708753
+      ]
+    },
+    "temperatureObservations": [
+      {
+        "number": 1,
+        "temperaturesC": {
+          "Before": {
+            "battery": 32.4,
+            "skin": 39.322,
+            "CPU5": 48.9,
+            "CPU4": 48.5,
+            "CPU6": 47.3,
+            "CPU3": 47.3,
+            "CPU7": 49.9,
+            "CPU2": 47.3,
+            "CPU1": 50.3,
+            "CPU0": 50.3
+          },
+          "After": {
+            "battery": 32.4,
+            "skin": 39.416,
+            "CPU5": 49.7,
+            "CPU4": 49.7,
+            "CPU6": 48.9,
+            "CPU3": 50.5,
+            "CPU7": 51.1,
+            "CPU2": 50.1,
+            "CPU1": 52.7,
+            "CPU0": 52.3
+          }
+        }
+      },
+      {
+        "number": 2,
+        "temperaturesC": {
+          "Before": {
+            "battery": 32.4,
+            "skin": 39.428,
+            "CPU5": 48.1,
+            "CPU4": 47.3,
+            "CPU6": 47.3,
+            "CPU3": 47.3,
+            "CPU7": 49.9,
+            "CPU2": 47.3,
+            "CPU1": 50.3,
+            "CPU0": 49.9
+          },
+          "After": {
+            "battery": 32.4,
+            "skin": 39.491,
+            "CPU5": 49.3,
+            "CPU4": 49.3,
+            "CPU6": 48.1,
+            "CPU3": 49.3,
+            "CPU7": 50.7,
+            "CPU2": 48.1,
+            "CPU1": 51.5,
+            "CPU0": 50.7
+          }
+        }
+      },
+      {
+        "number": 3,
+        "temperaturesC": {
+          "Before": {
+            "battery": 32.4,
+            "skin": 39.503,
+            "CPU5": 48.9,
+            "CPU4": 47.3,
+            "CPU6": 48.1,
+            "CPU3": 47.3,
+            "CPU7": 49.5,
+            "CPU2": 47.3,
+            "CPU1": 50.3,
+            "CPU0": 49.5
+          },
+          "After": {
+            "battery": 32.6,
+            "skin": 39.559,
+            "CPU5": 48.9,
+            "CPU4": 49.3,
+            "CPU6": 48.5,
+            "CPU3": 49.3,
+            "CPU7": 51.5,
+            "CPU2": 49.3,
+            "CPU1": 51.9,
+            "CPU0": 51.5
+          }
+        }
+      },
+      {
+        "number": 4,
+        "temperaturesC": {
+          "Before": {
+            "battery": 32.6,
+            "skin": 39.566,
+            "CPU5": 48.5,
+            "CPU4": 51.3,
+            "CPU6": 47.3,
+            "CPU3": 48.1,
+            "CPU7": 49.5,
+            "CPU2": 48.1,
+            "CPU1": 52.3,
+            "CPU0": 51.1
+          },
+          "After": {
+            "battery": 32.6,
+            "skin": 39.628,
+            "CPU5": 48.9,
+            "CPU4": 49.7,
+            "CPU6": 48.5,
+            "CPU3": 49.3,
+            "CPU7": 50.7,
+            "CPU2": 48.9,
+            "CPU1": 51.9,
+            "CPU0": 51.5
+          }
+        }
+      },
+      {
+        "number": 5,
+        "temperaturesC": {
+          "Before": {
+            "battery": 32.6,
+            "skin": 39.64,
+            "CPU5": 48.1,
+            "CPU4": 48.1,
+            "CPU6": 47.7,
+            "CPU3": 48.5,
+            "CPU7": 49.9,
+            "CPU2": 48.5,
+            "CPU1": 50.7,
+            "CPU0": 51.1
+          },
+          "After": {
+            "battery": 32.7,
+            "skin": 39.702,
+            "CPU5": 49.7,
+            "CPU4": 48.9,
+            "CPU6": 48.5,
+            "CPU3": 48.9,
+            "CPU7": 51.9,
+            "CPU2": 48.1,
+            "CPU1": 51.9,
+            "CPU0": 50.7
+          }
+        }
+      },
+      {
+        "number": 6,
+        "temperaturesC": {
+          "Before": {
+            "battery": 32.7,
+            "skin": 39.715,
+            "CPU5": 48.9,
+            "CPU4": 47.7,
+            "CPU6": 47.3,
+            "CPU3": 47.3,
+            "CPU7": 50.3,
+            "CPU2": 47.3,
+            "CPU1": 50.3,
+            "CPU0": 49.1
+          },
+          "After": {
+            "battery": 32.7,
+            "skin": 39.765,
+            "CPU5": 49.3,
+            "CPU4": 48.5,
+            "CPU6": 48.1,
+            "CPU3": 48.9,
+            "CPU7": 50.7,
+            "CPU2": 48.1,
+            "CPU1": 51.5,
+            "CPU0": 51.1
+          }
+        }
+      },
+      {
+        "number": 7,
+        "temperaturesC": {
+          "Before": {
+            "battery": 32.7,
+            "skin": 39.777,
+            "CPU5": 48.5,
+            "CPU4": 47.7,
+            "CPU6": 48.1,
+            "CPU3": 47.7,
+            "CPU7": 50.3,
+            "CPU2": 47.7,
+            "CPU1": 50.3,
+            "CPU0": 49.5
+          },
+          "After": {
+            "battery": 32.9,
+            "skin": 39.833,
+            "CPU5": 48.9,
+            "CPU4": 49.7,
+            "CPU6": 48.1,
+            "CPU3": 49.7,
+            "CPU7": 51.1,
+            "CPU2": 48.9,
+            "CPU1": 52.3,
+            "CPU0": 51.9
+          }
+        }
+      },
+      {
+        "number": 8,
+        "temperaturesC": {
+          "Before": {
+            "battery": 32.9,
+            "skin": 39.839,
+            "CPU5": 48.9,
+            "CPU4": 48.1,
+            "CPU6": 48.1,
+            "CPU3": 47.3,
+            "CPU7": 49.9,
+            "CPU2": 47.7,
+            "CPU1": 50.7,
+            "CPU0": 50.3
+          },
+          "After": {
+            "battery": 32.9,
+            "skin": 39.882,
+            "CPU5": 50.1,
+            "CPU4": 50.1,
+            "CPU6": 48.9,
+            "CPU3": 49.3,
+            "CPU7": 51.5,
+            "CPU2": 48.9,
+            "CPU1": 52.3,
+            "CPU0": 51.1
+          }
+        }
+      },
+      {
+        "number": 9,
+        "temperaturesC": {
+          "Before": {
+            "battery": 32.9,
+            "skin": 39.894,
+            "CPU5": 48.1,
+            "CPU4": 48.1,
+            "CPU6": 47.7,
+            "CPU3": 48.9,
+            "CPU7": 49.9,
+            "CPU2": 48.9,
+            "CPU1": 51.1,
+            "CPU0": 50.7
+          },
+          "After": {
+            "battery": 33.0,
+            "skin": 39.964,
+            "CPU5": 49.3,
+            "CPU4": 50.5,
+            "CPU6": 48.5,
+            "CPU3": 50.1,
+            "CPU7": 51.5,
+            "CPU2": 49.3,
+            "CPU1": 53.1,
+            "CPU0": 51.9
+          }
+        }
+      },
+      {
+        "number": 10,
+        "temperaturesC": {
+          "Before": {
+            "battery": 33.0,
+            "skin": 39.976,
+            "CPU5": 48.9,
+            "CPU4": 48.5,
+            "CPU6": 48.5,
+            "CPU3": 48.1,
+            "CPU7": 49.9,
+            "CPU2": 47.3,
+            "CPU1": 51.1,
+            "CPU0": 51.5
+          },
+          "After": {
+            "battery": 33.0,
+            "skin": 40.041,
+            "CPU5": 50.9,
+            "CPU4": 49.7,
+            "CPU6": 49.3,
+            "CPU3": 50.1,
+            "CPU7": 53.5,
+            "CPU2": 49.3,
+            "CPU1": 53.5,
+            "CPU0": 52.7
+          }
+        }
+      },
+      {
+        "number": 11,
+        "temperaturesC": {
+          "Before": {
+            "battery": 33.0,
+            "skin": 40.047,
+            "CPU5": 48.9,
+            "CPU4": 48.1,
+            "CPU6": 47.3,
+            "CPU3": 48.1,
+            "CPU7": 49.9,
+            "CPU2": 47.7,
+            "CPU1": 50.7,
+            "CPU0": 50.7
+          },
+          "After": {
+            "battery": 33.2,
+            "skin": 40.112,
+            "CPU5": 50.5,
+            "CPU4": 49.3,
+            "CPU6": 48.9,
+            "CPU3": 48.9,
+            "CPU7": 52.3,
+            "CPU2": 48.5,
+            "CPU1": 51.9,
+            "CPU0": 51.5
+          }
+        }
+      },
+      {
+        "number": 12,
+        "temperaturesC": {
+          "Before": {
+            "battery": 33.2,
+            "skin": 40.125,
+            "CPU5": 49.3,
+            "CPU4": 48.5,
+            "CPU6": 48.1,
+            "CPU3": 48.1,
+            "CPU7": 50.3,
+            "CPU2": 48.1,
+            "CPU1": 51.5,
+            "CPU0": 50.7
+          },
+          "After": {
+            "battery": 33.2,
+            "skin": 40.183,
+            "CPU5": 49.7,
+            "CPU4": 49.3,
+            "CPU6": 49.3,
+            "CPU3": 49.3,
+            "CPU7": 51.9,
+            "CPU2": 49.3,
+            "CPU1": 51.9,
+            "CPU0": 51.9
+          }
+        }
+      },
+      {
+        "number": 13,
+        "temperaturesC": {
+          "Before": {
+            "battery": 33.2,
+            "skin": 40.196,
+            "CPU5": 48.1,
+            "CPU4": 49.3,
+            "CPU6": 47.3,
+            "CPU3": 48.1,
+            "CPU7": 49.5,
+            "CPU2": 47.7,
+            "CPU1": 51.5,
+            "CPU0": 50.7
+          },
+          "After": {
+            "battery": 33.3,
+            "skin": 40.247,
+            "CPU5": 49.3,
+            "CPU4": 49.7,
+            "CPU6": 48.9,
+            "CPU3": 50.1,
+            "CPU7": 51.1,
+            "CPU2": 49.3,
+            "CPU1": 52.3,
+            "CPU0": 52.3
+          }
+        }
+      },
+      {
+        "number": 14,
+        "temperaturesC": {
+          "Before": {
+            "battery": 33.3,
+            "skin": 40.26,
+            "CPU5": 48.1,
+            "CPU4": 48.9,
+            "CPU6": 47.3,
+            "CPU3": 49.3,
+            "CPU7": 50.3,
+            "CPU2": 48.1,
+            "CPU1": 51.1,
+            "CPU0": 51.1
+          },
+          "After": {
+            "battery": 33.3,
+            "skin": 40.337,
+            "CPU5": 50.9,
+            "CPU4": 50.5,
+            "CPU6": 50.5,
+            "CPU3": 50.9,
+            "CPU7": 52.7,
+            "CPU2": 50.5,
+            "CPU1": 53.5,
+            "CPU0": 53.5
+          }
+        }
+      },
+      {
+        "number": 15,
+        "temperaturesC": {
+          "Before": {
+            "battery": 33.3,
+            "skin": 40.349,
+            "CPU5": 50.5,
+            "CPU4": 49.3,
+            "CPU6": 48.5,
+            "CPU3": 49.7,
+            "CPU7": 51.1,
+            "CPU2": 48.9,
+            "CPU1": 52.3,
+            "CPU0": 51.5
+          },
+          "After": {
+            "battery": 33.4,
+            "skin": 40.464,
+            "CPU5": 50.1,
+            "CPU4": 50.5,
+            "CPU6": 49.3,
+            "CPU3": 50.5,
+            "CPU7": 51.9,
+            "CPU2": 50.1,
+            "CPU1": 53.5,
+            "CPU0": 52.3
+          }
+        }
+      },
+      {
+        "number": 16,
+        "temperaturesC": {
+          "Before": {
+            "battery": 33.4,
+            "skin": 40.477,
+            "CPU5": 50.1,
+            "CPU4": 48.9,
+            "CPU6": 48.9,
+            "CPU3": 48.5,
+            "CPU7": 50.7,
+            "CPU2": 48.9,
+            "CPU1": 51.5,
+            "CPU0": 51.1
+          },
+          "After": {
+            "battery": 33.4,
+            "skin": 40.553,
+            "CPU5": 50.9,
+            "CPU4": 50.1,
+            "CPU6": 49.3,
+            "CPU3": 49.7,
+            "CPU7": 52.3,
+            "CPU2": 49.7,
+            "CPU1": 52.7,
+            "CPU0": 52.3
+          }
+        }
+      },
+      {
+        "number": 17,
+        "temperaturesC": {
+          "Before": {
+            "battery": 33.4,
+            "skin": 40.56,
+            "CPU5": 49.3,
+            "CPU4": 49.3,
+            "CPU6": 49.3,
+            "CPU3": 48.5,
+            "CPU7": 49.9,
+            "CPU2": 48.1,
+            "CPU1": 51.5,
+            "CPU0": 51.1
+          },
+          "After": {
+            "battery": 33.6,
+            "skin": 40.61,
+            "CPU5": 51.3,
+            "CPU4": 50.1,
+            "CPU6": 50.1,
+            "CPU3": 50.1,
+            "CPU7": 52.3,
+            "CPU2": 49.7,
+            "CPU1": 53.1,
+            "CPU0": 52.7
+          }
+        }
+      },
+      {
+        "number": 18,
+        "temperaturesC": {
+          "Before": {
+            "battery": 33.6,
+            "skin": 40.629,
+            "CPU5": 49.3,
+            "CPU4": 48.5,
+            "CPU6": 48.5,
+            "CPU3": 48.9,
+            "CPU7": 51.5,
+            "CPU2": 48.5,
+            "CPU1": 51.5,
+            "CPU0": 51.5
+          },
+          "After": {
+            "battery": 33.6,
+            "skin": 40.674,
+            "CPU5": 49.3,
+            "CPU4": 50.9,
+            "CPU6": 49.3,
+            "CPU3": 50.5,
+            "CPU7": 51.9,
+            "CPU2": 49.7,
+            "CPU1": 53.5,
+            "CPU0": 52.7
+          }
+        }
+      },
+      {
+        "number": 19,
+        "temperaturesC": {
+          "Before": {
+            "battery": 33.6,
+            "skin": 40.687,
+            "CPU5": 48.1,
+            "CPU4": 49.7,
+            "CPU6": 47.7,
+            "CPU3": 48.5,
+            "CPU7": 50.3,
+            "CPU2": 48.1,
+            "CPU1": 52.3,
+            "CPU0": 51.5
+          },
+          "After": {
+            "battery": 33.7,
+            "skin": 40.718,
+            "CPU5": 50.1,
+            "CPU4": 50.9,
+            "CPU6": 49.3,
+            "CPU3": 50.5,
+            "CPU7": 51.9,
+            "CPU2": 49.7,
+            "CPU1": 53.1,
+            "CPU0": 52.7
+          }
+        }
+      },
+      {
+        "number": 20,
+        "temperaturesC": {
+          "Before": {
+            "battery": 33.7,
+            "skin": 40.725,
+            "CPU5": 48.9,
+            "CPU4": 48.9,
+            "CPU6": 47.7,
+            "CPU3": 49.7,
+            "CPU7": 50.3,
+            "CPU2": 48.1,
+            "CPU1": 52.3,
+            "CPU0": 51.9
+          },
+          "After": {
+            "battery": 33.7,
+            "skin": 40.756,
+            "CPU5": 50.5,
+            "CPU4": 49.7,
+            "CPU6": 49.3,
+            "CPU3": 50.1,
+            "CPU7": 52.3,
+            "CPU2": 49.7,
+            "CPU1": 52.3,
+            "CPU0": 51.9
+          }
+        }
+      }
+    ]
+  },
+  "failureClassification": "Performance target not met; root cause unresolved. No established device eligibility failure.",
+  "limits": [
+    "Historical and current frozen builds differ; phase and temperature differences are observations, not proof of a code regression or thermal throttling.",
+    "No measurements rerun or excluded; latest qualified 20-process P95 remains failing.",
+    "Private chapter keys, titles, source paths, and body content omitted."
+  ],
+  "restedSingleProbe": {
+    "report": "/tmp/fbooks-local-current-rested-diagnostic-android-20261126-01/report.json",
+    "reportSha256": "92337090ecce25d6b68f344881a1a470d328e42ebfc564fa3e0547d07f0316a3",
+    "environment": "/tmp/fbooks-local-current-rested-diagnostic-android-20261126-01/environment.json",
+    "environmentSha256": "8f34ae90d7ec992a648562af329cb1e3a404b1bc058cced6a971b147095b5f23",
+    "sameFrozenApkSha256": "d8b76c491d045f7e94e8224c9b7a8a01e1fad72993880b3e77b03b7d198d9bbb",
+    "sameSavedLocatorAndRenderSettings": true,
+    "nominalThermalBeforeAndAfter": true,
+    "readableUs": 955272,
+    "phaseUs": {
+      "snapshot": 128742,
+      "index": 11938,
+      "artifact": 125831,
+      "preflight": 625284
+    },
+    "openingSampledRssPeakBytes": 312487936,
+    "temperaturesC": {
+      "thermalBefore": {
+        "battery": 29.9,
+        "skin": 32.819,
+        "CPU5": 34.7,
+        "CPU4": 33.9,
+        "CPU6": 33.9,
+        "CPU3": 34.3,
+        "CPU7": 36.8,
+        "CPU2": 33.5,
+        "CPU1": 36.8,
+        "CPU0": 36.4
+      },
+      "thermalAfter": {
+        "battery": 29.9,
+        "skin": 32.934,
+        "CPU5": 46.1,
+        "CPU4": 45.3,
+        "CPU6": 45.3,
+        "CPU3": 45.7,
+        "CPU7": 47.5,
+        "CPU2": 44.6,
+        "CPU1": 49.1,
+        "CPU0": 48.3
+      }
+    },
+    "qualifiedForTwentyProcessAcceptance": false,
+    "purpose": "Single diagnostic after device was idle during iPhone sampling, using skip-install with the same frozen APK and cache. Not a replacement acceptance series.",
+    "interpretation": "Multiple phase timings approach earlier cooler observations. This supports sensitivity to run conditions, but one probe does not prove thermal throttling or resolve the valid 20-process latency failure."
+  }
+}

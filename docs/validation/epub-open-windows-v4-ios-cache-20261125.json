@@ -1,0 +1,426 @@
+{
+  "date": "2026-11-25",
+  "kind": "ios-release-ultra-long-single-chapter-twenty-process-cache",
+  "sampleSha256": "ebad50880d61d5b5ffef694044ecc9256c0bcf439844ba9c5ba6cf33a42564f9",
+  "device": "iPhone 12 / iOS 27.2.1",
+  "chapterCount": 1,
+  "canonicalCharacters": 1599690,
+  "storageWindows": 50,
+  "count": 20,
+  "uniquePids": 20,
+  "measurementSeriesAccepted": true,
+  "hardwareQualified": true,
+  "timeTargetPassed": true,
+  "rssTargetPassed": null,
+  "medianUs": 717275.5,
+  "p95NearestRankUs": 739734,
+  "minUs": 696740,
+  "maxUs": 743125,
+  "rssP95Bytes": 253509632,
+  "rssMaxBytes": 267517952,
+  "savedLocator": "{\"index\":0,\"offset\":53909,\"paragraph\":38,\"character\":995,\"chapter\":\"epub:chapter.xhtml#\",\"version\":1,\"key\":\"epub:chapter.xhtml#\",\"revision\":\"1599690-46aa3ca3-a5ff2325\",\"start\":83432,\"end\":83432}",
+  "renderSettings": {
+    "mode": "paged",
+    "doublePage": false,
+    "direction": "leftToRight",
+    "fontSize": 18.0,
+    "fontId": "",
+    "fallbackFontId": "",
+    "lineHeight": 1.7,
+    "horizontalPadding": 24.0,
+    "topPadding": 16.0,
+    "bottomPadding": 8.0,
+    "paragraphSpacing": 0.0,
+    "firstLineIndent": 0,
+    "letterSpacing": 0.0,
+    "alignment": "inherit",
+    "appearance": "light",
+    "renderer": "mesh",
+    "viewportWidth": 390.0,
+    "viewportHeight": 763.0,
+    "devicePixelRatio": 3.0,
+    "refreshRateHz": 60.0,
+    "textScaleAtOne": 1.0,
+    "sourceChapterLength": 1599690,
+    "windowStart": 31958,
+    "windowEnd": 127862
+  },
+  "sourceProvenance": "/tmp/fbooks-reading-windows-v4-paged-ios-provenance-01.json",
+  "sourceProvenanceSha256": "d00a8e51f15c7710d8c13cfa5d98e432d22e9d1f7d40000554d5fc4cba5774d9",
+  "appFilesSha256": {
+    "Runner": "8995ea1c533f717dd18a2a0e4fccaf9bed35ca183a185eb9c30eb630dd65f360",
+    "Frameworks/App.framework/App": "46c063b3f482aa6f8e3aaf5a08ba82b21c8a1347f0b112f9e8f6a993bfb55f4b",
+    "_CodeSignature/CodeResources": "898b56cab814e6c43c92d724f358288f512ad4c36e19015e5d9aaf8bc6b281f1"
+  },
+  "sourceStillMatchesFrozenBuild": true,
+  "driverSnapshot": "/tmp/fbooks-open-windows-v4-ios-cache-series-01/driver.py",
+  "driverSnapshotSha256": "1548993127e1f8830f19a1e91fb638672748742a96984863b2c0649e00ffcf25",
+  "rows": [
+    {
+      "round": 1,
+      "pid": 3973,
+      "readableUs": 712248,
+      "sampledRssPeakBytes": 223641600,
+      "thermalStateBeforeAfter": [
+        0,
+        0
+      ],
+      "report": "/tmp/fbooks-open-windows-v4-ios-cache-series-01/01/report.json",
+      "reportSha256": "1eb9391a225ec6fc40261f9e1944e994817d276a031150f399296f759e696644",
+      "ready": "/tmp/fbooks-open-windows-v4-ios-cache-series-01/01/ready.json",
+      "readySha256": "ddab48bb81867e57c6f82c56ea5e40ff0de78e3cdc770f07911bad8bb7596bf7",
+      "environment": "/tmp/fbooks-open-windows-v4-ios-cache-series-01/01/environment.json",
+      "environmentSha256": "f6c0dae5411de5a4723a917db0f482c9d87d4b424d59423f764148a574777da6",
+      "environmentAfter": "/tmp/fbooks-open-windows-v4-ios-cache-series-01/01/environment-after.json",
+      "environmentAfterSha256": "b78f757a2c60272e1088f1c3a180256e8e75c4fd5f608662a7101a9a913fbc6a"
+    },
+    {
+      "round": 2,
+      "pid": 3974,
+      "readableUs": 721785,
+      "sampledRssPeakBytes": 221478912,
+      "thermalStateBeforeAfter": [
+        0,
+        0
+      ],
+      "report": "/tmp/fbooks-open-windows-v4-ios-cache-series-01/02/report.json",
+      "reportSha256": "b23588940c1546a39103cdba9a20d1052db0d38f2279c55c13750181e62a23b3",
+      "ready": "/tmp/fbooks-open-windows-v4-ios-cache-series-01/02/ready.json",
+      "readySha256": "7055f429626c74992731ce1b1c7ab756ead97baa4d1825a4ade7c59f1f637b98",
+      "environment": "/tmp/fbooks-open-windows-v4-ios-cache-series-01/02/environment.json",
+      "environmentSha256": "1d76f9bcaf8ebb3b34fc91a9db0e554f971b249c58f714d640cb47e91ff0e199",
+      "environmentAfter": "/tmp/fbooks-open-windows-v4-ios-cache-series-01/02/environment-after.json",
+      "environmentAfterSha256": "45bc325e60f88046b21521189e7045958648c32edf6cc0a3256e6b90fb736dd8"
+    },
+    {
+      "round": 3,
+      "pid": 3975,
+      "readableUs": 709635,
+      "sampledRssPeakBytes": 232030208,
+      "thermalStateBeforeAfter": [
+        0,
+        0
+      ],
+      "report": "/tmp/fbooks-open-windows-v4-ios-cache-series-01/03/report.json",
+      "reportSha256": "5032093d3017bff7b50ef4e9f2fe46fa2c9fb0d15f7a298550084563f1766a88",
+      "ready": "/tmp/fbooks-open-windows-v4-ios-cache-series-01/03/ready.json",
+      "readySha256": "80600d7eac7ff89b722bd5a0af6a38b5b8748b6e3c4521c96fc593af200715a8",
+      "environment": "/tmp/fbooks-open-windows-v4-ios-cache-series-01/03/environment.json",
+      "environmentSha256": "1e0e0e933ec76bcaa06b971e7c9b738f86a45da262caf04a5b584b5ccd0264fc",
+      "environmentAfter": "/tmp/fbooks-open-windows-v4-ios-cache-series-01/03/environment-after.json",
+      "environmentAfterSha256": "50667211ef65a975de1079a3d618efcca04f3f31c15d781bc763b8cdde28e8fd"
+    },
+    {
+      "round": 4,
+      "pid": 3976,
+      "readableUs": 713593,
+      "sampledRssPeakBytes": 224411648,
+      "thermalStateBeforeAfter": [
+        0,
+        0
+      ],
+      "report": "/tmp/fbooks-open-windows-v4-ios-cache-series-01/04/report.json",
+      "reportSha256": "67d42e14646344a209639c7caa801a8346a8a73e62c89919b2768453d2276fc6",
+      "ready": "/tmp/fbooks-open-windows-v4-ios-cache-series-01/04/ready.json",
+      "readySha256": "8b27efe087bf49c82cefe99ee6dcf291e84bd1856a7cb61cce5a2c81d3d4960f",
+      "environment": "/tmp/fbooks-open-windows-v4-ios-cache-series-01/04/environment.json",
+      "environmentSha256": "fba494cc5b23c7c4ce610a86f78650bfe8fb115b35bb9afab87008324681fdbf",
+      "environmentAfter": "/tmp/fbooks-open-windows-v4-ios-cache-series-01/04/environment-after.json",
+      "environmentAfterSha256": "53d40dc037ac0242979fe2d47b2ec18bcbb9b33d755ea4ac5f65dd283f1996ce"
+    },
+    {
+      "round": 5,
+      "pid": 3977,
+      "readableUs": 724326,
+      "sampledRssPeakBytes": 222068736,
+      "thermalStateBeforeAfter": [
+        0,
+        0
+      ],
+      "report": "/tmp/fbooks-open-windows-v4-ios-cache-series-01/05/report.json",
+      "reportSha256": "3aad7a4b46fc25650ed9d7697b2354c0d9e496ad6114e48452c06d3c3082b290",
+      "ready": "/tmp/fbooks-open-windows-v4-ios-cache-series-01/05/ready.json",
+      "readySha256": "63a9acaca0f677c8fa749e00b66cee2ae32e9950e04f6f71cb04a2a5f41b7778",
+      "environment": "/tmp/fbooks-open-windows-v4-ios-cache-series-01/05/environment.json",
+      "environmentSha256": "3537aab0840cfa375130da5987ffaf11737e7398487bca656c81225b3ce62e32",
+      "environmentAfter": "/tmp/fbooks-open-windows-v4-ios-cache-series-01/05/environment-after.json",
+      "environmentAfterSha256": "3920b14b02f6a028ae56e9d4665111a193a382ab4dacfeb7e50d35324eaa504d"
+    },
+    {
+      "round": 6,
+      "pid": 3978,
+      "readableUs": 718123,
+      "sampledRssPeakBytes": 240336896,
+      "thermalStateBeforeAfter": [
+        0,
+        0
+      ],
+      "report": "/tmp/fbooks-open-windows-v4-ios-cache-series-01/06/report.json",
+      "reportSha256": "23b606ff21201b7d2c66eb8e41cfb094d40bf56669c30b5d504af728a83d1822",
+      "ready": "/tmp/fbooks-open-windows-v4-ios-cache-series-01/06/ready.json",
+      "readySha256": "62ed301e657622ab752fde3020934a976f6fbf60acca5a6d362400af2a14ec73",
+      "environment": "/tmp/fbooks-open-windows-v4-ios-cache-series-01/06/environment.json",
+      "environmentSha256": "0a12f18a509615d6fa3d86db6a40ee60ef0e476bd15557df9c14e5ef35349fcd",
+      "environmentAfter": "/tmp/fbooks-open-windows-v4-ios-cache-series-01/06/environment-after.json",
+      "environmentAfterSha256": "46b5e9d4db1d0fa40aa885c39dbbb6981871c54fefb41936d1dd092591ed69b2"
+    },
+    {
+      "round": 7,
+      "pid": 3979,
+      "readableUs": 726725,
+      "sampledRssPeakBytes": 267517952,
+      "thermalStateBeforeAfter": [
+        0,
+        0
+      ],
+      "report": "/tmp/fbooks-open-windows-v4-ios-cache-series-01/07/report.json",
+      "reportSha256": "b75657fd2dbc056a42bae4eabf5ed3a840f1c80fe115076d2789e81baa031835",
+      "ready": "/tmp/fbooks-open-windows-v4-ios-cache-series-01/07/ready.json",
+      "readySha256": "15e7951ef7bad71f283013124c9adb025d0fd64884c47077a03d28746509a394",
+      "environment": "/tmp/fbooks-open-windows-v4-ios-cache-series-01/07/environment.json",
+      "environmentSha256": "80b7f80afc6b7a888768e7c253ceb90ec7a974a157743ebac0c55700467d31c7",
+      "environmentAfter": "/tmp/fbooks-open-windows-v4-ios-cache-series-01/07/environment-after.json",
+      "environmentAfterSha256": "163ec384ca388c8a8feaba561b5c9249fa8848c3265dd1b6ebcfd561263e1a29"
+    },
+    {
+      "round": 8,
+      "pid": 3980,
+      "readableUs": 732467,
+      "sampledRssPeakBytes": 218185728,
+      "thermalStateBeforeAfter": [
+        0,
+        0
+      ],
+      "report": "/tmp/fbooks-open-windows-v4-ios-cache-series-01/08/report.json",
+      "reportSha256": "0a617c9a946717ab7da05064e9c90682c071a76048407cdf3897e0fc0dbf29de",
+      "ready": "/tmp/fbooks-open-windows-v4-ios-cache-series-01/08/ready.json",
+      "readySha256": "b9019332a9c0374f3230fd365749a8e8c8f2cad16229c5bcdfd4be4e6ccd2bfc",
+      "environment": "/tmp/fbooks-open-windows-v4-ios-cache-series-01/08/environment.json",
+      "environmentSha256": "490e1a295d498db87238ac8af2bd3c5ce0d0539fa9ab94bd3c32dc71ed11091b",
+      "environmentAfter": "/tmp/fbooks-open-windows-v4-ios-cache-series-01/08/environment-after.json",
+      "environmentAfterSha256": "51901736ceeaddc248b6087a7095d8e8333bb947a0272758adde94dc7e455361"
+    },
+    {
+      "round": 9,
+      "pid": 3981,
+      "readableUs": 702746,
+      "sampledRssPeakBytes": 230375424,
+      "thermalStateBeforeAfter": [
+        0,
+        0
+      ],
+      "report": "/tmp/fbooks-open-windows-v4-ios-cache-series-01/09/report.json",
+      "reportSha256": "e2b4a4f84b6cb96933a0404adfb3f60a94caf31cedeb68ffdf47fdc42856aace",
+      "ready": "/tmp/fbooks-open-windows-v4-ios-cache-series-01/09/ready.json",
+      "readySha256": "c6dfe06dbe999655892a27ccba6b03c473eba48a15f53f2f3d6229f8714dd3b8",
+      "environment": "/tmp/fbooks-open-windows-v4-ios-cache-series-01/09/environment.json",
+      "environmentSha256": "c3a134ed1eb5d901cfeed5ade9786bc50b0d8140a5070ed8e5af48397a9ed375",
+      "environmentAfter": "/tmp/fbooks-open-windows-v4-ios-cache-series-01/09/environment-after.json",
+      "environmentAfterSha256": "f93375681e12c9bc7a1c02e98b5f2109ad0499e5dc75bf036d1edf686643b3d1"
+    },
+    {
+      "round": 10,
+      "pid": 3982,
+      "readableUs": 698513,
+      "sampledRssPeakBytes": 245071872,
+      "thermalStateBeforeAfter": [
+        0,
+        0
+      ],
+      "report": "/tmp/fbooks-open-windows-v4-ios-cache-series-01/10/report.json",
+      "reportSha256": "4bfaf55f939c6862c2103563dbab6c52bfbb524057643331e333b82431b5db6d",
+      "ready": "/tmp/fbooks-open-windows-v4-ios-cache-series-01/10/ready.json",
+      "readySha256": "ee8c58ac2abc4fee0eab131f7fa554b4c4d5b8df7544a5f01af8cf9e5476fe1f",
+      "environment": "/tmp/fbooks-open-windows-v4-ios-cache-series-01/10/environment.json",
+      "environmentSha256": "2fb16e5a21c9253e78f5e2fadefc92ff1ba9fe194e298a219ff1ef3761407cd9",
+      "environmentAfter": "/tmp/fbooks-open-windows-v4-ios-cache-series-01/10/environment-after.json",
+      "environmentAfterSha256": "bc3a3891a4a09c8d6ef9818003255fcabeee0f4d0f8ede6eabfee3177e1f105d"
+    },
+    {
+      "round": 11,
+      "pid": 3983,
+      "readableUs": 724316,
+      "sampledRssPeakBytes": 218742784,
+      "thermalStateBeforeAfter": [
+        0,
+        0
+      ],
+      "report": "/tmp/fbooks-open-windows-v4-ios-cache-series-01/11/report.json",
+      "reportSha256": "b3bb9ce350dfecda0ef69bfc0c6bdaba1e67bd452b7af85f7b59197c54bcc8fc",
+      "ready": "/tmp/fbooks-open-windows-v4-ios-cache-series-01/11/ready.json",
+      "readySha256": "72e43e0bfccfed4d11c6fe79f99cff7c8b549810211b171a33fa1fd9ad3e098c",
+      "environment": "/tmp/fbooks-open-windows-v4-ios-cache-series-01/11/environment.json",
+      "environmentSha256": "a9e7907905d9829fd82efa76b34b7085f1c7df92f6a50153a4e1fd67bc24b264",
+      "environmentAfter": "/tmp/fbooks-open-windows-v4-ios-cache-series-01/11/environment-after.json",
+      "environmentAfterSha256": "227bf5e62436495caac70ad6834457c2eeb3f8a7edcafc1611f93acc4e44fc30"
+    },
+    {
+      "round": 12,
+      "pid": 3984,
+      "readableUs": 707235,
+      "sampledRssPeakBytes": 228507648,
+      "thermalStateBeforeAfter": [
+        0,
+        0
+      ],
+      "report": "/tmp/fbooks-open-windows-v4-ios-cache-series-01/12/report.json",
+      "reportSha256": "8bf30e4f63788e73de2aa1fecb37e5aaef8fe70ca14d163aac6ce0bf3ea6d2c3",
+      "ready": "/tmp/fbooks-open-windows-v4-ios-cache-series-01/12/ready.json",
+      "readySha256": "69a06af31cc45116ace8775c2c7d3084d7e71c9ac546f22c7906bace5705b7d1",
+      "environment": "/tmp/fbooks-open-windows-v4-ios-cache-series-01/12/environment.json",
+      "environmentSha256": "2296381f9a30711f761f15c6856fa69dcda1fa13d77ed1a7936f2ff54eeedf95",
+      "environmentAfter": "/tmp/fbooks-open-windows-v4-ios-cache-series-01/12/environment-after.json",
+      "environmentAfterSha256": "b4fb46b8d899ac035cfa59d80d221fa7bed3541bda2eae25b965b2778a9f2678"
+    },
+    {
+      "round": 13,
+      "pid": 3985,
+      "readableUs": 739734,
+      "sampledRssPeakBytes": 226148352,
+      "thermalStateBeforeAfter": [
+        0,
+        0
+      ],
+      "report": "/tmp/fbooks-open-windows-v4-ios-cache-series-01/13/report.json",
+      "reportSha256": "78ff109382c0e36a2d4f7c6628d1ee4a94a77b69fde1ff9d84db62bdf9499727",
+      "ready": "/tmp/fbooks-open-windows-v4-ios-cache-series-01/13/ready.json",
+      "readySha256": "d9e64c543cfde1f6dcec429ff5273a072f240bb1bc11567e487797e4534691b0",
+      "environment": "/tmp/fbooks-open-windows-v4-ios-cache-series-01/13/environment.json",
+      "environmentSha256": "e19e995fa9472525c9f259ebd59caa46236919e7e8b8760727026a4f0ae45eee",
+      "environmentAfter": "/tmp/fbooks-open-windows-v4-ios-cache-series-01/13/environment-after.json",
+      "environmentAfterSha256": "9640fbc47472e8219edde7eedf0c5cc890d6053a318f994aad36138c637bf8b0"
+    },
+    {
+      "round": 14,
+      "pid": 3986,
+      "readableUs": 743125,
+      "sampledRssPeakBytes": 219512832,
+      "thermalStateBeforeAfter": [
+        0,
+        0
+      ],
+      "report": "/tmp/fbooks-open-windows-v4-ios-cache-series-01/14/report.json",
+      "reportSha256": "ec005a027017bd6e59d978c4fb01938a05df7ecd8e5238bba8aa438afeac1b0f",
+      "ready": "/tmp/fbooks-open-windows-v4-ios-cache-series-01/14/ready.json",
+      "readySha256": "a8c0f5b11fc09a7e17860ee221b0baeebc82da4bd1528a39e377b3ba9add52f3",
+      "environment": "/tmp/fbooks-open-windows-v4-ios-cache-series-01/14/environment.json",
+      "environmentSha256": "a3515302f0c9eade7c3028e02e38205800e1c593987d1224b23298eaee3a189d",
+      "environmentAfter": "/tmp/fbooks-open-windows-v4-ios-cache-series-01/14/environment-after.json",
+      "environmentAfterSha256": "1a5ef71978bdd7789f5248220009b3b71b70d14aede745df7d8cf3ba0d0a2670"
+    },
+    {
+      "round": 15,
+      "pid": 3987,
+      "readableUs": 726823,
+      "sampledRssPeakBytes": 211632128,
+      "thermalStateBeforeAfter": [
+        0,
+        0
+      ],
+      "report": "/tmp/fbooks-open-windows-v4-ios-cache-series-01/15/report.json",
+      "reportSha256": "797cff9be88434997d3e21709efc74748f0f5d4bdc852bf91d963b3a70e2f3fa",
+      "ready": "/tmp/fbooks-open-windows-v4-ios-cache-series-01/15/ready.json",
+      "readySha256": "237e8b8275f418d94f218ee9624a4f6ce187f0a68028da63238e2767baa85b4a",
+      "environment": "/tmp/fbooks-open-windows-v4-ios-cache-series-01/15/environment.json",
+      "environmentSha256": "05fe506c43ec7d175f42cc4ce9f5743bbee9ce54d3310b8e1c159a7e27456212",
+      "environmentAfter": "/tmp/fbooks-open-windows-v4-ios-cache-series-01/15/environment-after.json",
+      "environmentAfterSha256": "00df240242b1a1f9c6913767768a61a20fb95a42e87aba4d75e3eb2477799e6c"
+    },
+    {
+      "round": 16,
+      "pid": 3988,
+      "readableUs": 713572,
+      "sampledRssPeakBytes": 222380032,
+      "thermalStateBeforeAfter": [
+        0,
+        0
+      ],
+      "report": "/tmp/fbooks-open-windows-v4-ios-cache-series-01/16/report.json",
+      "reportSha256": "617b1aaf2390e7553f820c9446ffc003ca5c672bd06cf1c1a240599b8d0f19cb",
+      "ready": "/tmp/fbooks-open-windows-v4-ios-cache-series-01/16/ready.json",
+      "readySha256": "aa38ecbc34ae495bef50dd93bf27a58e11396685888646cc601f95a5416c6002",
+      "environment": "/tmp/fbooks-open-windows-v4-ios-cache-series-01/16/environment.json",
+      "environmentSha256": "3240de12351f537496ad27fd048e680895d67ad6f9284e3c6d82104f0f3043a4",
+      "environmentAfter": "/tmp/fbooks-open-windows-v4-ios-cache-series-01/16/environment-after.json",
+      "environmentAfterSha256": "f41c37e5e94673dd9c79e832d2e9bcbbaa36b22833a665562829ebfaa23da66b"
+    },
+    {
+      "round": 17,
+      "pid": 3989,
+      "readableUs": 716428,
+      "sampledRssPeakBytes": 229703680,
+      "thermalStateBeforeAfter": [
+        0,
+        0
+      ],
+      "report": "/tmp/fbooks-open-windows-v4-ios-cache-series-01/17/report.json",
+      "reportSha256": "7812d1e700634cb12ed7fdb099cd184f12d48098c63bd8faaa15182958c21a72",
+      "ready": "/tmp/fbooks-open-windows-v4-ios-cache-series-01/17/ready.json",
+      "readySha256": "962d817630e9686c32abcfdde11ddf985edff7f46df5a5835e3c136617e94ebf",
+      "environment": "/tmp/fbooks-open-windows-v4-ios-cache-series-01/17/environment.json",
+      "environmentSha256": "4cc45cfc6846f352c2e0b3a2ab4ba56e1e6c60f9710b40768dfb032039b0a283",
+      "environmentAfter": "/tmp/fbooks-open-windows-v4-ios-cache-series-01/17/environment-after.json",
+      "environmentAfterSha256": "ec9fe72e0b22d6c868aff5a843e3e9f7b308e9632a7d9a2e97b834f186511bf4"
+    },
+    {
+      "round": 18,
+      "pid": 3990,
+      "readableUs": 696740,
+      "sampledRssPeakBytes": 253509632,
+      "thermalStateBeforeAfter": [
+        0,
+        0
+      ],
+      "report": "/tmp/fbooks-open-windows-v4-ios-cache-series-01/18/report.json",
+      "reportSha256": "e506d374c053beb43b874b9ee59ccea71806439a55a8fa9fead1f8f499600080",
+      "ready": "/tmp/fbooks-open-windows-v4-ios-cache-series-01/18/ready.json",
+      "readySha256": "44baaf2c46e49449fac1229740c55b7681d92dd23c4e8e8757535f88de45c7b5",
+      "environment": "/tmp/fbooks-open-windows-v4-ios-cache-series-01/18/environment.json",
+      "environmentSha256": "fe2b1d54adf432bf3df750866e27a9bcc158c802c918b0af95025be6744ca8eb",
+      "environmentAfter": "/tmp/fbooks-open-windows-v4-ios-cache-series-01/18/environment-after.json",
+      "environmentAfterSha256": "01f62ae1a33755c96947134125a49ce008cd52332d53a8230a783ffc17467add"
+    },
+    {
+      "round": 19,
+      "pid": 3991,
+      "readableUs": 710519,
+      "sampledRssPeakBytes": 221102080,
+      "thermalStateBeforeAfter": [
+        0,
+        0
+      ],
+      "report": "/tmp/fbooks-open-windows-v4-ios-cache-series-01/19/report.json",
+      "reportSha256": "e372e2b6f24b24de0f9da45788b8bb1bc66e72df029d2fa85309705bdbd7e23a",
+      "ready": "/tmp/fbooks-open-windows-v4-ios-cache-series-01/19/ready.json",
+      "readySha256": "f119a681ea0b9713afaa474557b9fef0bf3423a4d5be5008053835687e539ee9",
+      "environment": "/tmp/fbooks-open-windows-v4-ios-cache-series-01/19/environment.json",
+      "environmentSha256": "642c0803a654d6ce00e0e5cd37cddcbf3a4c34c6808669e95eca98f2429797f1",
+      "environmentAfter": "/tmp/fbooks-open-windows-v4-ios-cache-series-01/19/environment-after.json",
+      "environmentAfterSha256": "e239dd2cfa118a9a8ff532c28bdd1380a5462bfdf88171ee83c0bd639fbd087d"
+    },
+    {
+      "round": 20,
+      "pid": 3992,
+      "readableUs": 730820,
+      "sampledRssPeakBytes": 218284032,
+      "thermalStateBeforeAfter": [
+        0,
+        0
+      ],
+      "report": "/tmp/fbooks-open-windows-v4-ios-cache-series-01/20/report.json",
+      "reportSha256": "6e6e4d33b6d198c7a27246fbd56e2aafd8bec1327d8dbda9f2f89db1bebc92bf",
+      "ready": "/tmp/fbooks-open-windows-v4-ios-cache-series-01/20/ready.json",
+      "readySha256": "d740b2bd3240454273af8a5cdc6e107bd6a23b1146ac6a412f2fcbd8d3aafb4b",
+      "environment": "/tmp/fbooks-open-windows-v4-ios-cache-series-01/20/environment.json",
+      "environmentSha256": "78a93db4dabdfbe7182e749e8f6e14ee92858a4f55c2361e026f22c2e72881df",
+      "environmentAfter": "/tmp/fbooks-open-windows-v4-ios-cache-series-01/20/environment-after.json",
+      "environmentAfterSha256": "e2a38a718997b0d0398e33fea85de4ecde159d427bec01267c4d8b7f7ad7c5e5"
+    }
+  ],
+  "limits": [
+    "Current ultra-long scene baseline; no comparable original pre-optimization RSS group and no memory reduction claim.",
+    "Saved source position 83432 retained after prior paged scene; first-conversion and reading groups start at 63726 and are reported separately.",
+    "All twenty samples and slowest/highest RSS values retained; no reinstall or source reset within cache group.",
+    "Synthetic ordinary paragraphs only, not complex image/table performance or all EPUBs."
+  ]
+}

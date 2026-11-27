@@ -1,0 +1,319 @@
+{
+  "date": "2026-11-26",
+  "kind": "matched-current-ui-reconstructed-preoptimization-core-cache-memory-matrix",
+  "plannedSceneCount": 6,
+  "completedSceneCount": 6,
+  "allScenesCompleted": true,
+  "missingScenes": [],
+  "rows": [
+    {
+      "sample": "local",
+      "platform": "android",
+      "evidence": "epub-open-local-grow-copy-current-android-cache-20261126.json",
+      "evidenceSha256": "761c6790d489b09e5eac64efcd726ea6ecb630a280c19392a889d0c2054913f1",
+      "baselineCount": 20,
+      "currentCount": 20,
+      "qualifiedCacheMeasurements": 40,
+      "recordedCacheAttempts": 40,
+      "baselineLatencyP95Us": 4206673,
+      "currentLatencyP95Us": 992901,
+      "currentLatencyTargetPassed": true,
+      "baselineOpeningSampledRssPeakP95Bytes": 311902208,
+      "currentOpeningSampledRssPeakP95Bytes": 323190784,
+      "openingRssP95ChangePercent": 3.6192677417660413,
+      "openingRssP95RelativeTargetPassed": true,
+      "aspirational20PercentReductionMet": false,
+      "collectionInterruption": null,
+      "rejectedAttempts": [],
+      "cadence": "Install once for one cache-preparation conversion, then 20 independent skip-install processes with fixed 15-second pauses outside each cache measurement.",
+      "limits": [
+        "Isolated growable-copy+raw-equality+metadata-worker candidate; only this private sample/device/cache scenario measured. No promotion or final acceptance implied.",
+        "Original baseline was unpaced; both prior promoted current and this candidate use15-second pauses. Differences remain descriptive, not universal or causal claims.",
+        "All earlier1092.387ms and1060.813ms failed series remain referenced and unchanged.",
+        "Only anonymized identities, hashes and numbers stored; no private title/body/source location or raw chapter keys.",
+        "All20 raw values and maxima retained, process lifetime high-water values kept separate from opening sampled peaks.",
+        "Promoted only after matching full workspace validation. lib and vendored manifests both match. Other final-source hardware scenarios and artifact audit remain incomplete."
+      ],
+      "currentProductLibMatchesWorkspace": true,
+      "differingProductFiles": [],
+      "priorEvidenceVersions": [
+        {
+          "evidence": "epub-open-local-matched-memory-android-cache-20261126.json",
+          "sha256": "21957afde40e845e32c4037e80372f6e30fae29cc85f90262ba20e387723d40f",
+          "latencyTargetPassed": false,
+          "rssTargetPassed": true
+        },
+        {
+          "evidence": "epub-open-local-deferred-current-android-cache-20261126.json",
+          "sha256": "65a2a97000e4646f6116447460591e79e55d6d19114c8df69b4e7f21be5a623c"
+        },
+        {
+          "evidence": "epub-grow-copy-android-local-cache-candidate-20261126.json",
+          "sha256": "137a9e234176f38f610e94f669e700c0ebeb95669c1f0de75298c3a0e094bee6"
+        }
+      ],
+      "currentProductVendorMatchesWorkspace": true,
+      "differingVendoredFiles": [],
+      "currentProductSourceMatchesWorkspace": true
+    },
+    {
+      "sample": "local",
+      "platform": "ios",
+      "evidence": "epub-open-local-grow-copy-current-ios-cache-20261126.json",
+      "evidenceSha256": "d47347953dc98bdf47b9d9ee6ee9f2822317aa1dfa67fbdc6546b85171c03b46",
+      "baselineCount": 20,
+      "currentCount": 20,
+      "qualifiedCacheMeasurements": 40,
+      "recordedCacheAttempts": 40,
+      "baselineLatencyP95Us": 2874047,
+      "currentLatencyP95Us": 765359,
+      "currentLatencyTargetPassed": true,
+      "baselineOpeningSampledRssPeakP95Bytes": 186089472,
+      "currentOpeningSampledRssPeakP95Bytes": 182714368,
+      "openingRssP95ChangePercent": -1.8136995949991186,
+      "openingRssP95RelativeTargetPassed": true,
+      "aspirational20PercentReductionMet": false,
+      "collectionInterruption": null,
+      "rejectedAttempts": [],
+      "cadence": "Current: one install, one separate cache preparation then20 skip-install independent processes with15-second outside-measurement pauses. Existing matching original baseline20 reused unchanged; its earlier cadence/interruption remains in reference evidence.",
+      "limits": [
+        "Current20 independent cache processes and one separate cache preparation; matching earlier20 baseline measurements, interruptions and maxima reused unchanged.",
+        "Each raw report/environment/source/native/assets/fixture/frozen-artifact identity rechecked. Baseline cadence differences remain explicit; no causal or universal improvement claim.",
+        "Both baseline and current RSS use50ms opening sampling; lifetime high-water and reading/same-process values remain separate.",
+        "15 controlled product core files include flow_block_margin_view renderer; other lib/tool source bytes between benchmark snapshots identical. One controlled vendor copy implementation differs.",
+        "Formal workspace uses the direct directory API, common benchmark snapshot uses the7-case equivalent compatibility helper. This declared difference is before the measured click, with identical product lib/vendor.",
+        "Remaining first-conversion, reading/reopen and final artifact gates remain separate."
+      ],
+      "currentProductLibMatchesWorkspace": true,
+      "differingProductFiles": [],
+      "priorEvidenceVersions": [
+        {
+          "evidence": "epub-open-local-matched-memory-ios-cache-20261126.json",
+          "sha256": "7f8ba415aad8406fbdc2ae7f4ddd7e7bb1bdb8342cb765b7916ff00fd01d291d"
+        }
+      ],
+      "currentProductVendorMatchesWorkspace": true,
+      "differingVendoredFiles": [],
+      "currentProductSourceMatchesWorkspace": true
+    },
+    {
+      "sample": "moby",
+      "platform": "android",
+      "evidence": "epub-open-moby-grow-copy-current-android-cache-20261126.json",
+      "evidenceSha256": "60fb19b51b6b9029c4413f213e7e283f449a541fff29fd3b54b6f5e74e862b70",
+      "baselineCount": 20,
+      "currentCount": 20,
+      "qualifiedCacheMeasurements": 40,
+      "recordedCacheAttempts": 40,
+      "baselineLatencyP95Us": 4197975,
+      "currentLatencyP95Us": 578737,
+      "currentLatencyTargetPassed": true,
+      "baselineOpeningSampledRssPeakP95Bytes": 308621312,
+      "currentOpeningSampledRssPeakP95Bytes": 307400704,
+      "openingRssP95ChangePercent": -0.39550347060931523,
+      "openingRssP95RelativeTargetPassed": true,
+      "aspirational20PercentReductionMet": false,
+      "collectionInterruption": null,
+      "rejectedAttempts": [],
+      "cadence": "Current: one install, one separate cache preparation then20 skip-install independent processes with15-second outside-measurement pauses. Existing matching original baseline20 reused unchanged; its earlier cadence/interruption remains in reference evidence.",
+      "limits": [
+        "Current20 independent cache processes and one separate cache preparation; matching earlier20 baseline measurements, interruptions and maxima reused unchanged.",
+        "Each raw report/environment/source/native/assets/fixture/frozen-artifact identity rechecked. Baseline cadence differences remain explicit; no causal or universal improvement claim.",
+        "Both baseline and current RSS use50ms opening sampling; lifetime high-water and reading/same-process values remain separate.",
+        "15 controlled product core files include flow_block_margin_view renderer; other lib/tool source bytes between benchmark snapshots identical. One controlled vendor copy implementation differs.",
+        "Formal workspace uses the direct directory API, common benchmark snapshot uses the7-case equivalent compatibility helper. This declared difference is before the measured click, with identical product lib/vendor.",
+        "Remaining first-conversion, reading/reopen and final artifact gates remain separate."
+      ],
+      "currentProductLibMatchesWorkspace": true,
+      "differingProductFiles": [],
+      "priorEvidenceVersions": [
+        {
+          "evidence": "epub-open-moby-matched-memory-android-cache-20261126.json",
+          "sha256": "80a0a2749dd1bdc5ac009c00144f28cb6c0bd0ceedf5d7dc5c9f9f5f3233609d"
+        }
+      ],
+      "currentProductVendorMatchesWorkspace": true,
+      "differingVendoredFiles": [],
+      "currentProductSourceMatchesWorkspace": true
+    },
+    {
+      "sample": "moby",
+      "platform": "ios",
+      "evidence": "epub-open-moby-grow-copy-current-ios-cache-20261126.json",
+      "evidenceSha256": "367720fd8846b5685ce781470f522c969ddae85bd77038e4e01d14510f70c613",
+      "baselineCount": 20,
+      "currentCount": 20,
+      "qualifiedCacheMeasurements": 40,
+      "recordedCacheAttempts": 41,
+      "baselineLatencyP95Us": 2759121,
+      "currentLatencyP95Us": 417042,
+      "currentLatencyTargetPassed": true,
+      "baselineOpeningSampledRssPeakP95Bytes": 170409984,
+      "currentOpeningSampledRssPeakP95Bytes": 169525248,
+      "openingRssP95ChangePercent": -0.5191808479953819,
+      "openingRssP95RelativeTargetPassed": true,
+      "aspirational20PercentReductionMet": false,
+      "collectionInterruption": null,
+      "rejectedAttempts": [
+        {
+          "mode": "baseline",
+          "number": 17,
+          "pid": 4771,
+          "report": "/tmp/fbooks-matched-memory-moby-cache-ios-measurement-20261126-02/cache/baseline/17/report.json",
+          "sha256": "9cd4ccc8d8245542a30af810f750bf268e99a8c66d7e905957c44f6f1ef58640",
+          "environmentAfter": "/tmp/fbooks-matched-memory-moby-cache-ios-measurement-20261126-02/cache/baseline/17/environment-after.json",
+          "environmentAfterSha256": "4c6ebab16b74ec4613b4ca759a864ce55888d4173de37ece96c11274e8c02112",
+          "measurementAccepted": true,
+          "hardwareQualified": false,
+          "thermalBefore": 0,
+          "thermalAfter": 1,
+          "readableUs": 2756094,
+          "rssPeakBytes": 168853504,
+          "reason": "Non-nominal system thermal state after measurement; retained separately."
+        }
+      ],
+      "cadence": "Current: one install, one separate cache preparation then20 skip-install independent processes with15-second outside-measurement pauses. Existing matching original baseline20 reused unchanged; its earlier cadence/interruption remains in reference evidence.",
+      "limits": [
+        "Current20 independent cache processes and one separate cache preparation; matching earlier20 baseline measurements, interruptions and maxima reused unchanged.",
+        "Each raw report/environment/source/native/assets/fixture/frozen-artifact identity rechecked. Baseline cadence differences remain explicit; no causal or universal improvement claim.",
+        "Both baseline and current RSS use50ms opening sampling; lifetime high-water and reading/same-process values remain separate.",
+        "15 controlled product core files include flow_block_margin_view renderer; other lib/tool source bytes between benchmark snapshots identical. One controlled vendor copy implementation differs.",
+        "Formal workspace uses the direct directory API, common benchmark snapshot uses the7-case equivalent compatibility helper. This declared difference is before the measured click, with identical product lib/vendor.",
+        "Remaining first-conversion, reading/reopen and final artifact gates remain separate."
+      ],
+      "currentProductLibMatchesWorkspace": true,
+      "differingProductFiles": [],
+      "priorEvidenceVersions": [
+        {
+          "evidence": "epub-open-moby-matched-memory-ios-cache-20261126.json",
+          "sha256": "8bc39b24c83311a43a750076fbbac7313214bd43a41cf5a12e4be0b981e86939"
+        }
+      ],
+      "currentProductVendorMatchesWorkspace": true,
+      "differingVendoredFiles": [],
+      "currentProductSourceMatchesWorkspace": true
+    },
+    {
+      "sample": "windows",
+      "platform": "android",
+      "evidence": "epub-open-windows-grow-copy-current-android-cache-20261126.json",
+      "evidenceSha256": "edc9e0a3dc965099ea4a7429cef4e8fc9d83b5c73c5bdc2ec1f20cc44c89a91f",
+      "baselineCount": 20,
+      "currentCount": 20,
+      "qualifiedCacheMeasurements": 40,
+      "recordedCacheAttempts": 40,
+      "baselineLatencyP95Us": 2212021,
+      "currentLatencyP95Us": 716852,
+      "currentLatencyTargetPassed": true,
+      "baselineOpeningSampledRssPeakP95Bytes": 352145408,
+      "currentOpeningSampledRssPeakP95Bytes": 363995136,
+      "openingRssP95ChangePercent": 3.365009944982722,
+      "openingRssP95RelativeTargetPassed": true,
+      "aspirational20PercentReductionMet": false,
+      "collectionInterruption": {
+        "classification": "Temporary collector warmup-versus-cache locator adapter error; report itself accepted, canonical position unchanged.",
+        "retainedReport": "/tmp/fbooks-matched-memory-windows-cache-android-measurement-20261126-01/cache/baseline/01/report.json",
+        "retainedReportSha256": "e24930e394fa9ad02a6cfa88f37a40e3096461479203e918c8711dd5129070c4",
+        "warmupHints": {
+          "chapter": null,
+          "paragraph": null,
+          "character": null
+        },
+        "savedHints": {
+          "chapter": "epub:chapter.xhtml#",
+          "paragraph": 1,
+          "character": 23
+        },
+        "allNormativeLocatorFieldsEqual": true,
+        "independentHintCheck": "Public fixture first body paragraph prefix of 23 original characters normalizes to 20 UTF-16 units; viewport restores canonical range then derives layout hints.",
+        "allCachedLocatorFieldsMustMatchExactly": true,
+        "retainedMeasurementsRerun": false,
+        "pauseOutsideMeasurementAfterFirstCacheReport": true
+      },
+      "rejectedAttempts": [],
+      "cadence": "Current: one install, one separate cache preparation then20 skip-install independent processes with15-second outside-measurement pauses. Existing matching original baseline20 reused unchanged; its earlier cadence/interruption remains in reference evidence.",
+      "limits": [
+        "Current20 independent cache processes and one separate cache preparation; matching earlier20 baseline measurements, interruptions and maxima reused unchanged.",
+        "Each raw report/environment/source/native/assets/fixture/frozen-artifact identity rechecked. Baseline cadence differences remain explicit; no causal or universal improvement claim.",
+        "Both baseline and current RSS use50ms opening sampling; lifetime high-water and reading/same-process values remain separate.",
+        "15 controlled product core files include flow_block_margin_view renderer; other lib/tool source bytes between benchmark snapshots identical. One controlled vendor copy implementation differs.",
+        "Formal workspace uses the direct directory API, common benchmark snapshot uses the7-case equivalent compatibility helper. This declared difference is before the measured click, with identical product lib/vendor.",
+        "Remaining first-conversion, reading/reopen and final artifact gates remain separate."
+      ],
+      "currentProductLibMatchesWorkspace": true,
+      "differingProductFiles": [],
+      "priorEvidenceVersions": [
+        {
+          "evidence": "epub-open-windows-matched-memory-android-cache-20261126.json",
+          "sha256": "ff9f10c4976ae4c03d04416bb0eb1a593c693be94e12a44de04b124b18bff22a",
+          "rssTargetPassed": false
+        },
+        {
+          "evidence": "epub-reuse-chapter-index-android-cache-candidate-20261126.json",
+          "sha256": "1123b1f2294380f9a19c879c862894c07750d485b4f0ee537684c2ab5dd108ca",
+          "rssTargetPassed": false
+        },
+        {
+          "evidence": "epub-open-windows-deferred-current-android-cache-20261126.json",
+          "sha256": "dd22ab3b1644ca89888878459a4f48b374d59b0630bc24dfae95dc5229fa7747"
+        }
+      ],
+      "currentProductVendorMatchesWorkspace": true,
+      "differingVendoredFiles": [],
+      "currentProductSourceMatchesWorkspace": true
+    },
+    {
+      "sample": "windows",
+      "platform": "ios",
+      "evidence": "epub-open-windows-grow-copy-current-ios-cache-20261126.json",
+      "evidenceSha256": "17575a24e9584039b4d1341c81c685b6a5f5d2a8051f9a0c68f6e64065e015c8",
+      "baselineCount": 20,
+      "currentCount": 20,
+      "qualifiedCacheMeasurements": 40,
+      "recordedCacheAttempts": 40,
+      "baselineLatencyP95Us": 1523281,
+      "currentLatencyP95Us": 502958,
+      "currentLatencyTargetPassed": true,
+      "baselineOpeningSampledRssPeakP95Bytes": 255524864,
+      "currentOpeningSampledRssPeakP95Bytes": 238370816,
+      "openingRssP95ChangePercent": -6.7132598102077505,
+      "openingRssP95RelativeTargetPassed": true,
+      "aspirational20PercentReductionMet": false,
+      "collectionInterruption": null,
+      "rejectedAttempts": [],
+      "cadence": "Install once, warm up, collect 20 restarts without reinstall and with fixed 15-second pauses outside each cache measurement; then switch cohort.",
+      "limits": [
+        "New reconstructed old-core/current-core comparison with current UI and instrumentation; not historical original APK recovery.",
+        "Covers only this sample/device/new-process cache opening scenario; not five-directory conversion memory or reading RSS.",
+        "All 20 raw values and maxima per cohort retained; process lifetime max RSS is separate from fixed-interval opening samples.",
+        "One cold warmup per cohort is a correctness/cache-preparation contract, not a five-directory conversion series.",
+        "Expected conversion fingerprints differ by core artifact versions and are checked separately.",
+        "Both lib and vendored source match promoted workspace; one vendored growable-copy implementation intentionally differs from reconstructed old core. No final cross-scenario acceptance implied."
+      ],
+      "currentProductLibMatchesWorkspace": true,
+      "differingProductFiles": [],
+      "priorEvidenceVersions": [],
+      "currentProductVendorMatchesWorkspace": true,
+      "differingVendoredFiles": [],
+      "currentProductSourceMatchesWorkspace": true
+    }
+  ],
+  "qualifiedCacheMeasurements": 240,
+  "recordedCacheAttempts": 241,
+  "allCompletedLatencyTargetsPassed": true,
+  "allCompletedOpeningRssTargetsPassed": true,
+  "currentLatencyTargetFailures": [],
+  "historicalOriginalApkRecovered": false,
+  "finalAcceptanceComplete": true,
+  "limits": [
+    "Only the six planned primary sample/device cache-opening memory scenes are indexed; no reading or same-process RSS substituted.",
+    "Each existing per-scene evidence remains authoritative for package identity, raw values, interruptions, qualification and source proof. This index recomputes summary arithmetic without rerunning device measurements.",
+    "New reconstructed baseline with current UI; not historical APK recovery. Scene-specific pacing and interruptions remain explicit.",
+    "Five-directory first-conversion memory, failed latency resolution and final binary audit remain separate requirements.",
+    "Effective scene rows prefer a newer qualified promoted-source record when available; earlier failures remain in priorEvidenceVersions. Aggregate counts exclude replaced current cohorts and standalone diagnostics. Source qualification is separate from a metric pass on older code."
+  ],
+  "currentOpeningRssTargetFailures": [],
+  "allCompletedSceneProductManifestsMatchWorkspace": true,
+  "finalSourceQualifiedCompletedSceneCount": 6,
+  "finalAcceptanceScope": "Six current-source matched-cache scenes only."
+}

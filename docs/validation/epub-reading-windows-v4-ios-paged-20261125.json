@@ -1,0 +1,142 @@
+{
+  "date": "2026-11-25",
+  "kind": "ios-release-ultra-long-parts-v4-native-paged-window-reading",
+  "sample": "synthetic 1599690-character single chapter",
+  "sampleSha256": "ebad50880d61d5b5ffef694044ecc9256c0bcf439844ba9c5ba6cf33a42564f9",
+  "device": "iPhone 12 / iOS 27.2.1",
+  "pid": 3972,
+  "readingProtocolVersion": 3,
+  "timingBudgets": {
+    "nativeGestureMs": 350,
+    "settleMs": 450,
+    "positionProofMs": 4000,
+    "initialStateMs": 4000,
+    "sceneDeadlineMs": 148000,
+    "timingDrainMs": 2000
+  },
+  "measurementAccepted": true,
+  "hardwareQualified": true,
+  "performanceTargetPassed": true,
+  "mode": "paged",
+  "expectedGestures": 30,
+  "completedGestures": 30,
+  "metrics": {
+    "frameCount": 1675,
+    "refreshRateGroups": [
+      {
+        "refreshRateHz": 60.0,
+        "frameBudgetUs": 16666.666666666668,
+        "frameCount": 1675,
+        "buildP95Us": 4979,
+        "rasterP95Us": 1253,
+        "buildMaxUs": 89693,
+        "rasterMaxUs": 2389,
+        "buildOverBudgetCount": 1,
+        "rasterOverBudgetCount": 0,
+        "buildOverBudgetFraction": 0.0005970149253731343,
+        "rasterOverBudgetFraction": 0.0,
+        "buildP95Passed": true,
+        "rasterP95Passed": true
+      }
+    ],
+    "allRefreshRateGroupsPassed": true
+  },
+  "windowTraversal": {
+    "initialStart": 0,
+    "initialEnd": 95894,
+    "lastStart": 31958,
+    "lastEnd": 127862,
+    "maxBandCharacters": 95904
+  },
+  "durationUs": 48887793,
+  "sourceLocatorBefore": "{\"index\":0,\"offset\":66302,\"paragraph\":48,\"character\":1312,\"chapter\":\"epub:chapter.xhtml#\",\"version\":1,\"key\":\"epub:chapter.xhtml#\",\"revision\":\"1599690-46aa3ca3-a5ff2325\",\"start\":63726,\"end\":63726}",
+  "sourceLocatorAfter": "{\"index\":0,\"offset\":53909,\"paragraph\":38,\"character\":995,\"chapter\":\"epub:chapter.xhtml#\",\"version\":1,\"key\":\"epub:chapter.xhtml#\",\"revision\":\"1599690-46aa3ca3-a5ff2325\",\"start\":83432,\"end\":83432}",
+  "sourceChapterLength": 1599690,
+  "sourceStillMatchesFrozenBuild": true,
+  "sameProductSourcesAsV4CacheGroup": false,
+  "productDifferencesFromCacheGroup": [
+    "lib/features/reader/presentation/flow_content_viewport.dart"
+  ],
+  "toolDifferencesFromCacheGroup": [
+    "tool/epub_open_readable_frame.dart",
+    "tool/probe_epub_open_baseline.dart",
+    "tool/probe_epub_reading_performance.dart",
+    "tool/epub_open_report_validation.py",
+    "tool/epub_reading_report_validation.py",
+    "tool/run_epub_open_ios_performance.py",
+    "tool/run_epub_reading_performance.py",
+    "tool/run_epub_reopen_performance.py"
+  ],
+  "sourceProvenance": "/tmp/fbooks-reading-windows-v4-paged-ios-provenance-01.json",
+  "sourceProvenanceSha256": "d00a8e51f15c7710d8c13cfa5d98e432d22e9d1f7d40000554d5fc4cba5774d9",
+  "appFilesSha256": {
+    "Runner": "8995ea1c533f717dd18a2a0e4fccaf9bed35ca183a185eb9c30eb630dd65f360",
+    "Frameworks/App.framework/App": "46c063b3f482aa6f8e3aaf5a08ba82b21c8a1347f0b112f9e8f6a993bfb55f4b",
+    "_CodeSignature/CodeResources": "898b56cab814e6c43c92d724f358288f512ad4c36e19015e5d9aaf8bc6b281f1"
+  },
+  "hardwareBefore": {
+    "lowPowerMode": false,
+    "thermalState": 0,
+    "systemUptimeSeconds": 267547.02759358333,
+    "appSha256": {
+      "Frameworks/App.framework/App": "46c063b3f482aa6f8e3aaf5a08ba82b21c8a1347f0b112f9e8f6a993bfb55f4b",
+      "_CodeSignature/CodeResources": "898b56cab814e6c43c92d724f358288f512ad4c36e19015e5d9aaf8bc6b281f1",
+      "Runner": "8995ea1c533f717dd18a2a0e4fccaf9bed35ca183a185eb9c30eb630dd65f360"
+    }
+  },
+  "hardwareAfter": {
+    "thermalState": 0,
+    "systemUptimeSeconds": 267596.97309795837,
+    "lowPowerMode": false,
+    "appSha256": {
+      "Frameworks/App.framework/App": "46c063b3f482aa6f8e3aaf5a08ba82b21c8a1347f0b112f9e8f6a993bfb55f4b",
+      "_CodeSignature/CodeResources": "898b56cab814e6c43c92d724f358288f512ad4c36e19015e5d9aaf8bc6b281f1",
+      "Runner": "8995ea1c533f717dd18a2a0e4fccaf9bed35ca183a185eb9c30eb630dd65f360"
+    }
+  },
+  "rssFirstBytes": 207044608,
+  "rssLastBytes": 207585280,
+  "rssSampledPeakBytes": 227049472,
+  "rssSampleCount": 997,
+  "frameAudit": {
+    "registered": 1675,
+    "timed": 1675,
+    "missing": 0,
+    "unregistered": 0,
+    "controlFrameNumbers": [
+      1749,
+      1750
+    ],
+    "receivedTimingCount": 1677
+  },
+  "rawFiles": {
+    "report": {
+      "path": "/tmp/fbooks-reading-windows-v4-paged-ios-01/final/report.json",
+      "sha256": "dcea6f6660630e9f73da8ff26ab9568fa5260842a8f74f7fc2713fcfb4195e13"
+    },
+    "ready": {
+      "path": "/tmp/fbooks-reading-windows-v4-paged-ios-01/final/ready.json",
+      "sha256": "288d75ae900b64e17366c6fac85f126bbd78890a5cdc9c95b2a87094b78d818f"
+    },
+    "actions": {
+      "path": "/tmp/fbooks-reading-windows-v4-paged-ios-01/final/actions.json",
+      "sha256": "af4244486a48d383d5b097c01a0b0807e270cc02ac1a7b694a1ef4f69a293500"
+    },
+    "environment": {
+      "path": "/tmp/fbooks-reading-windows-v4-paged-ios-01/final/environment.json",
+      "sha256": "b2db275756efb2c367f47c7c07ca1e3009812c662aa051f24eb880b63cb68e80"
+    },
+    "opened": {
+      "path": "/tmp/fbooks-reading-windows-v4-paged-ios-01/final/open/report.json",
+      "sha256": "ac2da3a25067ece4d0a69421eda65d907434ea24bd397148a1a27531f94d1f97"
+    }
+  },
+  "limits": [
+    "Native paged scene in synthetic ultra-long ordinary-paragraph chapter; no complex image/table or scroll acceptance.",
+    "Initial ultra-long scene baseline only; no pre-optimization comparable RSS group or accepted memory reduction claim.",
+    "All scene frames retained, controls separated and native endpoints checked. Whole-scene watchdog is derived as 148s from existing per-gesture budgets; prior 120s failure retained. Per-gesture proof/transport and performance limits unchanged.",
+    "Product scroll-anchor guard differs from earlier v4 cache group; source and tool changes are listed and frozen. Older groups do not establish final same-source matrix acceptance.",
+    "No book text, markup, original title/pathname or database exported."
+  ],
+  "referenceCacheGroup": "epub-open-local-shape-v4-ios-cache-20261125.json"
+}

@@ -1,0 +1,72 @@
+{
+  "date": "2026-11-26",
+  "kind": "promoted-grow-copy-raw-equality-metadata-worker-workspace-validation",
+  "promotedFiles": [
+    {
+      "path": "lib/application/reader/flow_reading_migration.dart",
+      "beforeSha256": "124943fa9512f03eb9341abd50696f26cedb8bb8fcf626af74e8bd75a5af572b",
+      "afterSha256": "1c25622a5254837decdd41b2f5e59e8bdc48b23924ad1a80a937697801bd0762"
+    },
+    {
+      "path": "lib/data/reader/local_flow_chapter_artifacts.dart",
+      "beforeSha256": "0217179667a220a9b2180cd64b87a8471c6e62d19c31c6968ae532980b13bb19",
+      "afterSha256": "f863acd00844fa1c7b1993f10545081b879b798042b78be0389d94ef6e32c56e"
+    },
+    {
+      "path": "third_party/epub_pro/lib/src/ref_entities/epub_content_file_ref.dart",
+      "beforeSha256": "6caada025e0128c7d241961c2e9bc0a33f3d9c2fd8ae3a00f03e32ffba14e89a",
+      "afterSha256": "a65d4ecb1fe14e5168be9ce479a2fd208c460f4f03b4f25d27a47340ea556172"
+    },
+    {
+      "path": "test/data/reader/local_flow_chapter_artifacts_test.dart",
+      "beforeSha256": "ca2e7322e7ced594a2a5721b0a9633acd4aae67a42ed23fc8d26330250de5d71",
+      "afterSha256": "e80174344de58eab3985631996866e1d60d1dfccfcdad8fde04571cc00930a13"
+    },
+    {
+      "path": "test/data/reader/epub_content_file_ref_test.dart",
+      "beforeSha256": null,
+      "afterSha256": "056fd42ac474a9aa80437f99ab9450d8de1915e9b5aad9f54f773930b685d111"
+    }
+  ],
+  "candidateEvidence": "epub-grow-copy-android-local-cache-candidate-20261126.json",
+  "candidateProvenance": {
+    "path": "/tmp/fbooks-grow-copy-local-cache-current-android-20261126-01-provenance.json",
+    "sha256": "6b6a27f96c10496c1d07d17687c993832d66c537f1ca540b3e0d0e3cd70c36f3"
+  },
+  "candidateProductLibAndVendorMatchesWorkspace": true,
+  "productLibFileCount": 410,
+  "productLibGraphSha256": "9f332a550f2d48b09847f578b5845231cda7069c6e5d25682f08fedda16864a2",
+  "vendoredGraphSha256": "c862b6589c740aca736a87c0c898cdcca0991e490d0bfd8fc72ce49b167d5a5c",
+  "globalAnalysisPassed": true,
+  "fullFlutterTestsPassed": true,
+  "validationInputHashesUnchanged": {
+    "pubspec.yaml": "128ddb1cf6c4dfec488253512bbe264069dbb5685c5067c67d906ac2bd57fd42",
+    "pubspec.lock": "083f37cbed3d9c8374f05076cab4039d933d54c0a7d7203cd5af1ac28d243914",
+    ".dart_tool/package_config.json": "d3d324456247e20fa2e6749c31cd57925debf9947ada36777cb83f984c82e1db",
+    "lib/l10n/app_localizations.dart": "4092b3d4f4903c2314b50c882062a8176d871e5c97f79ea35ec1015f5af26570",
+    "lib/l10n/app_localizations_en.dart": "221191aa34885e17015abfa6f5142b53664844067898068eadba8e351ea13f54",
+    "lib/l10n/app_localizations_zh.dart": "ad9055f590c2ad316a7be9cee183ba719f4ef87d493055032f580c05402768b7"
+  },
+  "validationInputDriftDetected": false,
+  "newRegressionCases": 10,
+  "commands": [
+    "flutter analyze --no-pub",
+    "flutter test --no-pub --reporter expanded"
+  ],
+  "finalAcceptanceComplete": false,
+  "limits": [
+    "Only one Android local cache candidate cohort qualifies this source. All other final-source device cases and binary audit remain.",
+    "Earlier failed cohorts retained. No commit, push or library changes."
+  ],
+  "globalAnalysis": {
+    "path": "/tmp/fbooks-promoted-grow-copy-workspace-analyze-20261126-01.log",
+    "sha256": "33e246b285e288707ef75a18b47527c9f80ca7273a5c4153d0e9472a687582f6",
+    "exitCode": 0
+  },
+  "fullFlutterTestLog": {
+    "path": "/tmp/fbooks-promoted-grow-copy-workspace-full-tests-20261126-01.log",
+    "sha256": "fc019e38607c826904acb8da197876331203cb3bdd86a5729467494f8a015fa5",
+    "exitCode": 0
+  },
+  "fullFlutterTests": 5293
+}

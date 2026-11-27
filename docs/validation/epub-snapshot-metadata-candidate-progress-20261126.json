@@ -1,0 +1,78 @@
+{
+  "date": "2026-11-26",
+  "kind": "isolated-snapshot-file-metadata-single-worker-candidate-progress",
+  "motivatingFailure": "epub-open-local-deferred-current-android-cache-20261126.json",
+  "workspaceProductChanged": false,
+  "workspaceTestsChanged": false,
+  "sourceRoot": "/tmp/fbooks-snapshot-metadata-candidate-source-20261126-01",
+  "baseSourceRoot": "/tmp/fbooks-deferred-converted-candidate-source-20261126-01",
+  "changedProductFiles": [
+    "lib/data/reader/local_flow_chapter_artifacts.dart"
+  ],
+  "isolatedTestFile": {
+    "path": "/tmp/fbooks-snapshot-metadata-candidate-source-20261126-01/test/data/reader/local_flow_chapter_artifacts_test.dart",
+    "sha256": "e80174344de58eab3985631996866e1d60d1dfccfcdad8fde04571cc00930a13"
+  },
+  "scope": "One short-lived static worker receives only snapshot path, compact per-chapter window counts and validated resource sizes. Check leaf type without following links, chapter maximum size and resource exact size. No content loaded/cached and no lease/future/store captured. Per-read directory/handle/digest/structure/full text/anchor/latest-record proof retained.",
+  "newContractCases": 4,
+  "originalImplementationContractLog": {
+    "path": "/tmp/fbooks-snapshot-metadata-contract-baseline-20261126-01.log",
+    "sha256": "7bc57b63d6875a922683c56d0350ee8f775cde23ea519c61ecfeb07257904ac6"
+  },
+  "originalImplementationContractCount": 4,
+  "qualifiedVerification": {
+    "readerAnalysis": {
+      "path": "/tmp/fbooks-snapshot-metadata-candidate-locked-analyze-20261126-01.log",
+      "sha256": "70661df9e645617793b6e557786cd52a96e2bf781f326371ecb77832821dbfa8"
+    },
+    "directTests": {
+      "path": "/tmp/fbooks-snapshot-metadata-candidate-locked-direct-tests-20261126-01.log",
+      "sha256": "9b6533e2be6bf1232126e4b2c9dad8a61acea5d60ca6ca83388bdc5d298405cc"
+    },
+    "directTestCount": 93,
+    "dependencyManifestSha256": "128ddb1cf6c4dfec488253512bbe264069dbb5685c5067c67d906ac2bd57fd42",
+    "dependencyLockSha256": "083f37cbed3d9c8374f05076cab4039d933d54c0a7d7203cd5af1ac28d243914",
+    "dependencyLockMatchesWorkspace": true,
+    "offlineEnforcedLockLog": {
+      "path": "/tmp/fbooks-snapshot-metadata-locked-pub-get-20261126-01.log",
+      "sha256": "6109a066b4b71e03d94c2b0f5db02aee9dda80d152a83c2fd4ce48894ef6dff7"
+    },
+    "verificationCoordinator": {
+      "path": "/tmp/fbooks-verify-locked-snapshot-metadata-candidate-20261126-01.py",
+      "sha256": "999f18f39661fc04e5f9f757872ecd69a9f3e577e3d9338ecba1adbf5f17aff9"
+    },
+    "beforeGeneratedAstEquivalence": {
+      "path": "/tmp/fbooks-snapshot-metadata-locked-l10n-ast-before-20261126-01.log",
+      "sha256": "8968f106280768a4618a8f9b4b49dc08dbd8969d2412e19b2a1143306b40b865"
+    },
+    "afterGeneratedAstEquivalence": {
+      "path": "/tmp/fbooks-snapshot-metadata-locked-l10n-ast-after-20261126-01.log",
+      "sha256": "8968f106280768a4618a8f9b4b49dc08dbd8969d2412e19b2a1143306b40b865"
+    }
+  },
+  "candidateProvenance": {
+    "path": "/tmp/fbooks-snapshot-metadata-local-cache-current-android-20261126-01-provenance.json",
+    "sha256": "ba89ebe5ceef39255a1ea4732862a77d4eaa293943655fe190e40cda572c1bfc"
+  },
+  "candidateApkSha256": "2d348c5700af48eb44b0812070408aa663fd379373dfb02dc28ad6e406450a9c",
+  "candidateApkFrozen": true,
+  "candidateTwentyProcessMeasurementStarted": true,
+  "candidateTwentyProcessMeasurementCompleted": true,
+  "candidateTwentyProcessPerformanceAccepted": false,
+  "candidateFullFlutterSuiteRun": false,
+  "remaining": [
+    "Evaluate isolated combined candidate; preserve failed20-process cohort and unchanged targets.",
+    "Promote only if measured result supports candidate, then run required workspace validation and refresh source scope.",
+    "Complete other final-source cache, first-conversion memory, reading/reopen and final binary audit."
+  ],
+  "limits": [
+    "Four corruption/repair cases pass before and after; they establish external storage contracts, not speed.",
+    "Original1060.813ms and1092.387ms failures retained with declared cadence differences.",
+    "Shared workspace remains the previously promoted implementation with5283 passed tests; that full-suite result does not cover this isolated worker candidate.",
+    "Private source-book text/title/original location are not stored in repository evidence."
+  ],
+  "measurementEvidence": "epub-snapshot-metadata-android-local-cache-candidate-20261126.json",
+  "latencyP95Us": 1040282,
+  "openingRssP95MiB": 308.10546875,
+  "decision": "Do not promote metadata worker alone: latency remains above1000000us; evaluate combination with full raw-string equality guard without weakening compatibility checks."
+}

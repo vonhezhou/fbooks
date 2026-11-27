@@ -1,0 +1,423 @@
+{
+  "date": "2026-11-26",
+  "kind": "ios-windows-five-fresh-directory-opening-memory-matched-current-ui-reconstructed-preoptimization-core",
+  "sample": "windows",
+  "sampleSha256": "ebad50880d61d5b5ffef694044ecc9256c0bcf439844ba9c5ba6cf33a42564f9",
+  "cohorts": {
+    "baseline": {
+      "artifact": {
+        "mode": "baseline",
+        "app": "/tmp/fbooks-grow-copy-matched-memory-windows-first-baseline-ios-20261126-01.app",
+        "provenance": "/tmp/fbooks-grow-copy-matched-memory-windows-first-baseline-ios-20261126-01-provenance.json",
+        "run": "20261126-grow-copy-memory-matched-windows-first-baseline-ios-01"
+      },
+      "rows": [
+        {
+          "number": 1,
+          "pid": 5007,
+          "runDirectory": "20261126-grow-copy-memory-matched-windows-first-baseline-ios-01-5007-1795691742406228",
+          "readableUs": 2610497,
+          "rssPeakBytes": 201637888,
+          "libraryIdleRssBytes": null,
+          "processMaxRssBytes": 219906048,
+          "report": "/tmp/fbooks-grow-copy-matched-memory-windows-first-ios-measurement-20261126-01/baseline/01/report.json",
+          "sha256": "ae86dae2eb0957f31b568bddebfd8b2e0143f221656374a4218f313b7ff8af08",
+          "environment": "/tmp/fbooks-grow-copy-matched-memory-windows-first-ios-measurement-20261126-01/baseline/01/environment.json",
+          "environmentSha256": "2c654efbfb44f417e0804bc9a932a25a12d74e9cac9d3b9bf18a8d87964ebbb5",
+          "environmentAfterEvidence": {
+            "path": "/tmp/fbooks-grow-copy-matched-memory-windows-first-ios-measurement-20261126-01/baseline/01/environment-after.json",
+            "sha256": "bbaa2ebe3f8869ccd930b4dbff309c57dd467e9b8d71080043384fcd3da605b1"
+          },
+          "rssSamplingIntervalUs": 50000,
+          "rssSampleCount": 43,
+          "clockResidualUs": 6
+        },
+        {
+          "number": 2,
+          "pid": 5009,
+          "runDirectory": "20261126-grow-copy-memory-matched-windows-first-baseline-ios-01-5009-1795691763774062",
+          "readableUs": 2594793,
+          "rssPeakBytes": 201916416,
+          "libraryIdleRssBytes": null,
+          "processMaxRssBytes": 215367680,
+          "report": "/tmp/fbooks-grow-copy-matched-memory-windows-first-ios-measurement-20261126-01/baseline/02/report.json",
+          "sha256": "3f669309a72aba013d3ea71cc5a993af6deed5bc8b48d2e8b95fdddcc00e3b9d",
+          "environment": "/tmp/fbooks-grow-copy-matched-memory-windows-first-ios-measurement-20261126-01/baseline/02/environment.json",
+          "environmentSha256": "5cbf6ca6d7b616e0428445b58cae2897d553b7740d1e91034d6ea367cc8d0b42",
+          "environmentAfterEvidence": {
+            "path": "/tmp/fbooks-grow-copy-matched-memory-windows-first-ios-measurement-20261126-01/baseline/02/environment-after.json",
+            "sha256": "65934c82735f335d54d5b0be2a10707acb9b8bb64c9835f954f42d5c8e152fde"
+          },
+          "rssSamplingIntervalUs": 50000,
+          "rssSampleCount": 41,
+          "clockResidualUs": 4
+        },
+        {
+          "number": 3,
+          "pid": 5010,
+          "runDirectory": "20261126-grow-copy-memory-matched-windows-first-baseline-ios-01-5010-1795691786009266",
+          "readableUs": 2647953,
+          "rssPeakBytes": 218431488,
+          "libraryIdleRssBytes": null,
+          "processMaxRssBytes": 220200960,
+          "report": "/tmp/fbooks-grow-copy-matched-memory-windows-first-ios-measurement-20261126-01/baseline/03/report.json",
+          "sha256": "7c71d0474d5673cfc4447564be4ba3653e364cf4e141df0f4372c8068b867e84",
+          "environment": "/tmp/fbooks-grow-copy-matched-memory-windows-first-ios-measurement-20261126-01/baseline/03/environment.json",
+          "environmentSha256": "7bf9ec13576b32e20c2a8f8e908faae2f559a6ddffeb5c13a4307aedf54c6f45",
+          "environmentAfterEvidence": {
+            "path": "/tmp/fbooks-grow-copy-matched-memory-windows-first-ios-measurement-20261126-01/baseline/03/environment-after.json",
+            "sha256": "7f6a7658eb01f365e3b6107a75093db599f784218f96151bd1dcc7cfd8fb75c4"
+          },
+          "rssSamplingIntervalUs": 50000,
+          "rssSampleCount": 43,
+          "clockResidualUs": 7
+        },
+        {
+          "number": 4,
+          "pid": 5011,
+          "runDirectory": "20261126-grow-copy-memory-matched-windows-first-baseline-ios-01-5011-1795691807005198",
+          "readableUs": 2645210,
+          "rssPeakBytes": 205078528,
+          "libraryIdleRssBytes": null,
+          "processMaxRssBytes": 219480064,
+          "report": "/tmp/fbooks-grow-copy-matched-memory-windows-first-ios-measurement-20261126-01/baseline/04/report.json",
+          "sha256": "2d57b3bfd8ea969159ad2cb0bfa82ade961ba6463e08246a8473b77ba58be990",
+          "environment": "/tmp/fbooks-grow-copy-matched-memory-windows-first-ios-measurement-20261126-01/baseline/04/environment.json",
+          "environmentSha256": "60de1553737e458a4067ac7a651381a5623e8f1dc9e6f2ae1f2b0584eddfdc42",
+          "environmentAfterEvidence": {
+            "path": "/tmp/fbooks-grow-copy-matched-memory-windows-first-ios-measurement-20261126-01/baseline/04/environment-after.json",
+            "sha256": "49a24131a7822514049c813531fa42665c2893180e288c3bfc9ca8c05e0d3502"
+          },
+          "rssSamplingIntervalUs": 50000,
+          "rssSampleCount": 41,
+          "clockResidualUs": 5
+        },
+        {
+          "number": 5,
+          "pid": 5012,
+          "runDirectory": "20261126-grow-copy-memory-matched-windows-first-baseline-ios-01-5012-1795691829190750",
+          "readableUs": 2599528,
+          "rssPeakBytes": 256409600,
+          "libraryIdleRssBytes": null,
+          "processMaxRssBytes": 256409600,
+          "report": "/tmp/fbooks-grow-copy-matched-memory-windows-first-ios-measurement-20261126-01/baseline/05/report.json",
+          "sha256": "b0474685082f2ab19eddfb06bee3f90fd770a6540669559429fab561c66421cb",
+          "environment": "/tmp/fbooks-grow-copy-matched-memory-windows-first-ios-measurement-20261126-01/baseline/05/environment.json",
+          "environmentSha256": "d642396787c1889b22624d4669b6d9a477049c3fcd832fd4daf68d5449316490",
+          "environmentAfterEvidence": {
+            "path": "/tmp/fbooks-grow-copy-matched-memory-windows-first-ios-measurement-20261126-01/baseline/05/environment-after.json",
+            "sha256": "40cdbcf0f2e24f4ccb6833821f1578b11ef2d935a38eea27bae06ed0c946c44c"
+          },
+          "rssSamplingIntervalUs": 50000,
+          "rssSampleCount": 42,
+          "clockResidualUs": 5
+        }
+      ],
+      "fingerprint": "9ab0646f3097b79173d36b6214e8bf6e8eba4a1ecb0b9112c5504da113db640b",
+      "count": 5,
+      "distinctProcesses": 5,
+      "distinctDirectories": 5,
+      "latencyMinUs": 2594793,
+      "latencyMaxUs": 2647953,
+      "latencyMedianUs": 2610497,
+      "openingSampledRssPeakMinBytes": 201637888,
+      "openingSampledRssPeakMaxBytes": 256409600,
+      "openingSampledRssPeakMedianBytes": 205078528
+    },
+    "current": {
+      "artifact": {
+        "mode": "current",
+        "app": "/tmp/fbooks-grow-copy-matched-memory-windows-first-current-ios-20261126-01.app",
+        "provenance": "/tmp/fbooks-grow-copy-matched-memory-windows-first-current-ios-20261126-01-provenance.json",
+        "run": "20261126-grow-copy-memory-matched-windows-first-current-ios-01"
+      },
+      "rows": [
+        {
+          "number": 1,
+          "pid": 5015,
+          "runDirectory": "20261126-grow-copy-memory-matched-windows-first-current-ios-01-5015-1795691853587868",
+          "readableUs": 1154456,
+          "rssPeakBytes": 221495296,
+          "libraryIdleRssBytes": null,
+          "processMaxRssBytes": 226508800,
+          "report": "/tmp/fbooks-grow-copy-matched-memory-windows-first-ios-measurement-20261126-01/current/01/report.json",
+          "sha256": "23402191ae465db698e8bed3edf41780838c348a0574dd889e2453c1248b2f55",
+          "environment": "/tmp/fbooks-grow-copy-matched-memory-windows-first-ios-measurement-20261126-01/current/01/environment.json",
+          "environmentSha256": "1932569cac58b02e0937c18b29734f84c9a56027daa2cb94e8406129dd3a2654",
+          "environmentAfterEvidence": {
+            "path": "/tmp/fbooks-grow-copy-matched-memory-windows-first-ios-measurement-20261126-01/current/01/environment-after.json",
+            "sha256": "704dd6e8f59ba71a49afa7b0872991af097b50559fbc356d1ba7561759796716"
+          },
+          "rssSamplingIntervalUs": 50000,
+          "rssSampleCount": 22,
+          "clockResidualUs": 6
+        },
+        {
+          "number": 2,
+          "pid": 5017,
+          "runDirectory": "20261126-grow-copy-memory-matched-windows-first-current-ios-01-5017-1795691873546559",
+          "readableUs": 1166723,
+          "rssPeakBytes": 208912384,
+          "libraryIdleRssBytes": null,
+          "processMaxRssBytes": 225001472,
+          "report": "/tmp/fbooks-grow-copy-matched-memory-windows-first-ios-measurement-20261126-01/current/02/report.json",
+          "sha256": "cd54669a7a790b1d43627d4de99ff6b9fed0f8dadff70155f546dd280e4eb5eb",
+          "environment": "/tmp/fbooks-grow-copy-matched-memory-windows-first-ios-measurement-20261126-01/current/02/environment.json",
+          "environmentSha256": "b6ee91a8ba6edd15bf2b3a5e3b40c36b0999d38dbe236f1320f8328dc14df6fe",
+          "environmentAfterEvidence": {
+            "path": "/tmp/fbooks-grow-copy-matched-memory-windows-first-ios-measurement-20261126-01/current/02/environment-after.json",
+            "sha256": "92c65ae8d718f508eb635b9c55a60aff2ef0c4d3ca6ba4310b6e3f4b9b7db04a"
+          },
+          "rssSamplingIntervalUs": 50000,
+          "rssSampleCount": 21,
+          "clockResidualUs": 7
+        },
+        {
+          "number": 3,
+          "pid": 5018,
+          "runDirectory": "20261126-grow-copy-memory-matched-windows-first-current-ios-01-5018-1795691893632609",
+          "readableUs": 1168495,
+          "rssPeakBytes": 220626944,
+          "libraryIdleRssBytes": null,
+          "processMaxRssBytes": 225132544,
+          "report": "/tmp/fbooks-grow-copy-matched-memory-windows-first-ios-measurement-20261126-01/current/03/report.json",
+          "sha256": "43d3cb67e85f13d4df877e062abd225d33dd6ee908698c9b38edca49e535daee",
+          "environment": "/tmp/fbooks-grow-copy-matched-memory-windows-first-ios-measurement-20261126-01/current/03/environment.json",
+          "environmentSha256": "765731079e0adc1e0491f9fb8febdf68e070edd500d06b13276a5a85f376b4df",
+          "environmentAfterEvidence": {
+            "path": "/tmp/fbooks-grow-copy-matched-memory-windows-first-ios-measurement-20261126-01/current/03/environment-after.json",
+            "sha256": "d7a9846ebc3c92feb2d938ba7b8e420b4e7481e44d8c6ce26ec3a9b31c6dbbc6"
+          },
+          "rssSamplingIntervalUs": 50000,
+          "rssSampleCount": 23,
+          "clockResidualUs": 4
+        },
+        {
+          "number": 4,
+          "pid": 5019,
+          "runDirectory": "20261126-grow-copy-memory-matched-windows-first-current-ios-01-5019-1795691913916016",
+          "readableUs": 1155050,
+          "rssPeakBytes": 222347264,
+          "libraryIdleRssBytes": null,
+          "processMaxRssBytes": 238534656,
+          "report": "/tmp/fbooks-grow-copy-matched-memory-windows-first-ios-measurement-20261126-01/current/04/report.json",
+          "sha256": "9ac0cd77ba247df0b9cebe6ca297ba0495f672209897799e628573f71c4c1354",
+          "environment": "/tmp/fbooks-grow-copy-matched-memory-windows-first-ios-measurement-20261126-01/current/04/environment.json",
+          "environmentSha256": "d16600743bd47fdef1a9e7018835db8d328aaf75034b5782b5ddf203ad8445db",
+          "environmentAfterEvidence": {
+            "path": "/tmp/fbooks-grow-copy-matched-memory-windows-first-ios-measurement-20261126-01/current/04/environment-after.json",
+            "sha256": "b05cd5c82af181a9fc684ae916ee1938b455d61874afb30b0477897fcb0c129f"
+          },
+          "rssSamplingIntervalUs": 50000,
+          "rssSampleCount": 21,
+          "clockResidualUs": 3
+        },
+        {
+          "number": 5,
+          "pid": 5020,
+          "runDirectory": "20261126-grow-copy-memory-matched-windows-first-current-ios-01-5020-1795691934129474",
+          "readableUs": 1167473,
+          "rssPeakBytes": 220446720,
+          "libraryIdleRssBytes": null,
+          "processMaxRssBytes": 237600768,
+          "report": "/tmp/fbooks-grow-copy-matched-memory-windows-first-ios-measurement-20261126-01/current/05/report.json",
+          "sha256": "3d598bcf62dccc0f20d644a5893eddc9cfab95d16b07935a0cf9462c023e1aa4",
+          "environment": "/tmp/fbooks-grow-copy-matched-memory-windows-first-ios-measurement-20261126-01/current/05/environment.json",
+          "environmentSha256": "fa1a7f09164b0e961dce78bb8c084e13e34971661b726aa8b1032592c557229e",
+          "environmentAfterEvidence": {
+            "path": "/tmp/fbooks-grow-copy-matched-memory-windows-first-ios-measurement-20261126-01/current/05/environment-after.json",
+            "sha256": "09aea9a16b2b2428a0d3a96e42a81fe5329066163a6efe60480ad65242bd4290"
+          },
+          "rssSamplingIntervalUs": 50000,
+          "rssSampleCount": 24,
+          "clockResidualUs": 3
+        }
+      ],
+      "fingerprint": "6ec67b2972ce54652b539b357e8a8c1e006abd3dd9487893ec56595ddbb39444",
+      "count": 5,
+      "distinctProcesses": 5,
+      "distinctDirectories": 5,
+      "latencyMinUs": 1154456,
+      "latencyMaxUs": 1168495,
+      "latencyMedianUs": 1166723,
+      "openingSampledRssPeakMinBytes": 208912384,
+      "openingSampledRssPeakMaxBytes": 222347264,
+      "openingSampledRssPeakMedianBytes": 220626944
+    }
+  },
+  "sourceDifferences": [
+    "lib/application/reader/flow_chapter_windows.dart",
+    "lib/application/reader/flow_css.dart",
+    "lib/application/reader/flow_reading_migration.dart",
+    "lib/application/reader/flow_reading_session.dart",
+    "lib/application/reader/flow_text_index.dart",
+    "lib/data/reader/converting_flow_reading_session.dart",
+    "lib/data/reader/flow_document_codec.dart",
+    "lib/data/reader/flow_html_content.dart",
+    "lib/data/reader/html_flow_book.dart",
+    "lib/data/reader/local_epub_flow_conversion.dart",
+    "lib/data/reader/local_flow_chapter_artifacts.dart",
+    "lib/data/reader/local_flow_conversion_artifacts.dart",
+    "lib/data/reader/local_flow_reading_session.dart",
+    "lib/domain/reading/flow_conversion_artifact.dart",
+    "lib/features/reader/presentation/flow_block_margin_view.dart"
+  ],
+  "baselineSourceProvenance": "epub-original-open-recorded-source-recovered-20261126.json",
+  "pairManifest": "/tmp/fbooks-grow-copy-matched-memory-windows-first-ios-pair-20261126-01.json",
+  "pairManifestSha256": "b4f3d544efded18d4521234086a46d18e1f1d072208d5f3ebaf1c2cb0c113e82",
+  "optimizedProductLibMatchesWorkspace": true,
+  "identicalRenderSettings": {
+    "mode": "paged",
+    "doublePage": false,
+    "direction": "leftToRight",
+    "fontSize": 18.0,
+    "fontId": "",
+    "fallbackFontId": "",
+    "lineHeight": 1.7,
+    "horizontalPadding": 24.0,
+    "topPadding": 16.0,
+    "bottomPadding": 8.0,
+    "paragraphSpacing": 0.0,
+    "firstLineIndent": 0,
+    "letterSpacing": 0.0,
+    "alignment": "inherit",
+    "appearance": "light",
+    "renderer": "mesh",
+    "viewportWidth": 390.0,
+    "viewportHeight": 763.0,
+    "devicePixelRatio": 3.0,
+    "refreshRateHz": 60.0,
+    "textScaleAtOne": 1.0,
+    "sourceChapterLength": 1599690,
+    "windowStart": 0,
+    "windowEnd": 63926
+  },
+  "identicalCanonicalPosition": {
+    "index": 0,
+    "version": 1,
+    "key": "epub:chapter.xhtml#",
+    "revision": "1599690-46aa3ca3-a5ff2325",
+    "start": 20,
+    "end": 20
+  },
+  "identicalSavedLocatorExceptOptionalChapterHint": {
+    "index": 0,
+    "offset": 0,
+    "paragraph": null,
+    "character": null,
+    "version": 1,
+    "key": "epub:chapter.xhtml#",
+    "revision": "1599690-46aa3ca3-a5ff2325",
+    "start": 20,
+    "end": 20
+  },
+  "currentFirstConversionPerOpenTargetUs": 10000000,
+  "currentFirstConversionAllFiveLatencyTargetPassed": true,
+  "openingRssAggregation": "Maximum of the five independent fixed-interval opening RSS sample peaks in each cohort; process lifetime high-water values remain separate.",
+  "openingRssPeakMaxAllowedMultiplier": 1.05,
+  "openingRssPeakMaxChangePercent": -13.284345047923319,
+  "openingRssPeakMaxRelativeTargetPassed": true,
+  "openingRss20PercentReductionAspirationalTargetMet": false,
+  "historicalOriginalApkRecovered": false,
+  "cohortSchedule": "Install each cohort once; five new processes with fresh directories and fixed 15-second pauses outside measurements; no cache warmup.",
+  "harnessSource": "/tmp/fbooks-run-grow-copy-matched-memory-first-cohorts-20261126-01.py",
+  "harnessSourceSha256": "3d34a0522a5d8ef2fd39722716724770e6965c864f51189148d202d917486865",
+  "harnessUnchangedSinceMeasurementStarted": true,
+  "outsideMeasurementThermalGuards": [
+    {
+      "mode": "baseline",
+      "number": 1,
+      "source": "/tmp/fbooks-grow-copy-matched-memory-windows-first-ios-measurement-20261126-01/baseline-01-thermal-guard.json",
+      "sha256": "ab759b197bfefc21fbef631a72edbe0cd06c3a9789aa8607ac902192fbfcfbad",
+      "thermalState": 0
+    },
+    {
+      "mode": "baseline",
+      "number": 2,
+      "source": "/tmp/fbooks-grow-copy-matched-memory-windows-first-ios-measurement-20261126-01/baseline-02-thermal-guard.json",
+      "sha256": "ab759b197bfefc21fbef631a72edbe0cd06c3a9789aa8607ac902192fbfcfbad",
+      "thermalState": 0
+    },
+    {
+      "mode": "baseline",
+      "number": 3,
+      "source": "/tmp/fbooks-grow-copy-matched-memory-windows-first-ios-measurement-20261126-01/baseline-03-thermal-guard.json",
+      "sha256": "ab759b197bfefc21fbef631a72edbe0cd06c3a9789aa8607ac902192fbfcfbad",
+      "thermalState": 0
+    },
+    {
+      "mode": "baseline",
+      "number": 4,
+      "source": "/tmp/fbooks-grow-copy-matched-memory-windows-first-ios-measurement-20261126-01/baseline-04-thermal-guard.json",
+      "sha256": "ab759b197bfefc21fbef631a72edbe0cd06c3a9789aa8607ac902192fbfcfbad",
+      "thermalState": 0
+    },
+    {
+      "mode": "baseline",
+      "number": 5,
+      "source": "/tmp/fbooks-grow-copy-matched-memory-windows-first-ios-measurement-20261126-01/baseline-05-thermal-guard.json",
+      "sha256": "ab759b197bfefc21fbef631a72edbe0cd06c3a9789aa8607ac902192fbfcfbad",
+      "thermalState": 0
+    },
+    {
+      "mode": "current",
+      "number": 1,
+      "source": "/tmp/fbooks-grow-copy-matched-memory-windows-first-ios-measurement-20261126-01/current-01-thermal-guard.json",
+      "sha256": "ab759b197bfefc21fbef631a72edbe0cd06c3a9789aa8607ac902192fbfcfbad",
+      "thermalState": 0
+    },
+    {
+      "mode": "current",
+      "number": 2,
+      "source": "/tmp/fbooks-grow-copy-matched-memory-windows-first-ios-measurement-20261126-01/current-02-thermal-guard.json",
+      "sha256": "ab759b197bfefc21fbef631a72edbe0cd06c3a9789aa8607ac902192fbfcfbad",
+      "thermalState": 0
+    },
+    {
+      "mode": "current",
+      "number": 3,
+      "source": "/tmp/fbooks-grow-copy-matched-memory-windows-first-ios-measurement-20261126-01/current-03-thermal-guard.json",
+      "sha256": "ab759b197bfefc21fbef631a72edbe0cd06c3a9789aa8607ac902192fbfcfbad",
+      "thermalState": 0
+    },
+    {
+      "mode": "current",
+      "number": 4,
+      "source": "/tmp/fbooks-grow-copy-matched-memory-windows-first-ios-measurement-20261126-01/current-04-thermal-guard.json",
+      "sha256": "ab759b197bfefc21fbef631a72edbe0cd06c3a9789aa8607ac902192fbfcfbad",
+      "thermalState": 0
+    },
+    {
+      "mode": "current",
+      "number": 5,
+      "source": "/tmp/fbooks-grow-copy-matched-memory-windows-first-ios-measurement-20261126-01/current-05-thermal-guard.json",
+      "sha256": "ab759b197bfefc21fbef631a72edbe0cd06c3a9789aa8607ac902192fbfcfbad",
+      "thermalState": 0
+    }
+  ],
+  "qualifiedSampleCount": 10,
+  "limits": [
+    "New reconstructed old-core/current-core comparison with current UI and instrumentation; not historical original APK recovery.",
+    "Five independent conversion directories per cohort; no cache or reading RSS mixed into conversion statistics.",
+    "All raw values and maxima retained. Five observations do not establish a stable population tail estimate.",
+    "Descriptive paired-cohort observation does not establish universal or causal memory improvement.",
+    "Both lib and vendor manifests match promoted workspace; one vendored growable-copy optimization intentionally differs from old core."
+  ],
+  "sameUiShellAndViewportSettings": true,
+  "sameSourceOutsideControlledFiles": true,
+  "sameNativeHostAssetsAndProbe": true,
+  "sameDependencyVersionsAfterPathNormalization": true,
+  "controlledSourceScope": "15 explicitly listed core files, including flow_block_margin_view renderer; all other lib/tool source bytes identical.",
+  "controlledVendoredFiles": [
+    "lib/src/ref_entities/epub_content_file_ref.dart"
+  ],
+  "sameVendoredSources": false,
+  "optimizedProductLibAndVendorMatchesWorkspace": true,
+  "workspacePromotionValidated": true,
+  "workspaceValidation": {
+    "evidence": "epub-grow-copy-workspace-validation-20261126.json",
+    "sha256": "9f1a36517fc09d30884b70171256d5c1540869ebc19666bfe5952223036b77c3",
+    "fullFlutterTests": 5293
+  },
+  "finalAcceptanceComplete": false
+}

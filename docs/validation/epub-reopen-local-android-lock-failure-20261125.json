@@ -1,0 +1,25 @@
+{
+  "date": "2026-11-25",
+  "kind": "android-same-process-reopen-prelaunch-environment-failure",
+  "classification": "environment",
+  "device": "23117RK66C / c7a3d160",
+  "reason": "Physical device locked and sleeping at prelaunch guard",
+  "nativeInputInjected": false,
+  "performanceSamples": 0,
+  "productFailure": false,
+  "logs": {
+    "initial.log": {
+      "path": "/tmp/fbooks-local-reopen-android-01/initial.log",
+      "sha256": "53332bc3ac7a5da649c2bd34527249045fb04ab884885250bd385d1f3f5251d8"
+    },
+    "initial/lock-before-launch.txt": {
+      "path": "/tmp/fbooks-local-reopen-android-01/initial/lock-before-launch.txt",
+      "sha256": "04b6a5a221440fbc4b4b66685ef04f088422c4dd0dcef55af65a29bdaa0bb5f7"
+    },
+    "environment.json": {
+      "path": "/tmp/fbooks-local-reopen-android-01/environment.json",
+      "sha256": "7b5db0cd91e3f8de2dcea3e10a96bebd75c98551d6f070767ba3a2af37768399"
+    }
+  },
+  "next": "Wait for requested manual unlock; retain failed output and use a new output directory."
+}

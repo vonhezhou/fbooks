@@ -1,0 +1,223 @@
+{
+  "rows": [
+    {
+      "number": 1,
+      "pid": 4348,
+      "readableUs": 812612,
+      "openSampledRssPeakBytes": 180649984,
+      "processMaxRssBytes": 195198976,
+      "report": "/tmp/fbooks-local-snapshot-worker-ios-cache-20261126-01/01/report.json",
+      "sha256": "ea93f83ee100bdc3b8a7950eab345dc33bec50610ed149bd64eb04ccab53c06e"
+    },
+    {
+      "number": 2,
+      "pid": 4349,
+      "readableUs": 810644,
+      "openSampledRssPeakBytes": 179077120,
+      "processMaxRssBytes": 200458240,
+      "report": "/tmp/fbooks-local-snapshot-worker-ios-cache-20261126-01/02/report.json",
+      "sha256": "c3d26f7dbe9a7cbf6549ae9aaf54231125a3f85012d608e9ae4d4a9484af69ae"
+    },
+    {
+      "number": 3,
+      "pid": 4350,
+      "readableUs": 812050,
+      "openSampledRssPeakBytes": 183582720,
+      "processMaxRssBytes": 196149248,
+      "report": "/tmp/fbooks-local-snapshot-worker-ios-cache-20261126-01/03/report.json",
+      "sha256": "51c75e1f27ee45eaf525e0a2d5c0d0778d716a8378189cba062edeb53131e82d"
+    },
+    {
+      "number": 4,
+      "pid": 4351,
+      "readableUs": 815941,
+      "openSampledRssPeakBytes": 176062464,
+      "processMaxRssBytes": 191791104,
+      "report": "/tmp/fbooks-local-snapshot-worker-ios-cache-20261126-01/04/report.json",
+      "sha256": "374344a540019f40f874534499c218b6d4aa7bfcb7adce911fa3aa3b408f5ca8"
+    },
+    {
+      "number": 5,
+      "pid": 4352,
+      "readableUs": 814513,
+      "openSampledRssPeakBytes": 178012160,
+      "processMaxRssBytes": 191660032,
+      "report": "/tmp/fbooks-local-snapshot-worker-ios-cache-20261126-01/05/report.json",
+      "sha256": "755d6a90c72294cef60ba71da8e9cb231c31e484afaa4af4598ba0c1a6d1fc1a"
+    },
+    {
+      "number": 6,
+      "pid": 4353,
+      "readableUs": 794999,
+      "openSampledRssPeakBytes": 181092352,
+      "processMaxRssBytes": 198361088,
+      "report": "/tmp/fbooks-local-snapshot-worker-ios-cache-20261126-01/06/report.json",
+      "sha256": "0adb27212415612c1852749b8fb28cc633e470f1a9ddea3ba51d5950b2e12a0d"
+    },
+    {
+      "number": 7,
+      "pid": 4354,
+      "readableUs": 794681,
+      "openSampledRssPeakBytes": 184565760,
+      "processMaxRssBytes": 198131712,
+      "report": "/tmp/fbooks-local-snapshot-worker-ios-cache-20261126-01/07/report.json",
+      "sha256": "ba996288f4d92877d65d5367d8e03561742176a7c0ef82edfa3a03e641d95f0d"
+    },
+    {
+      "number": 8,
+      "pid": 4355,
+      "readableUs": 811121,
+      "openSampledRssPeakBytes": 182304768,
+      "processMaxRssBytes": 197525504,
+      "report": "/tmp/fbooks-local-snapshot-worker-ios-cache-20261126-01/08/report.json",
+      "sha256": "ae450b345d7643ac7b1aaf63e107094387aee2a08200ae3540f13ae8c1f80d8f"
+    },
+    {
+      "number": 9,
+      "pid": 4356,
+      "readableUs": 812076,
+      "openSampledRssPeakBytes": 183369728,
+      "processMaxRssBytes": 193101824,
+      "report": "/tmp/fbooks-local-snapshot-worker-ios-cache-20261126-01/09/report.json",
+      "sha256": "926e8640f59838c135395c9b051ec930a3e4d48ac33b8becf14ef10d264f4974"
+    },
+    {
+      "number": 10,
+      "pid": 4357,
+      "readableUs": 815603,
+      "openSampledRssPeakBytes": 182829056,
+      "processMaxRssBytes": 193003520,
+      "report": "/tmp/fbooks-local-snapshot-worker-ios-cache-20261126-01/10/report.json",
+      "sha256": "974488bff79550c4194d05e655d6b9346116f2ea0bf3a841403b22ec7b94c521"
+    },
+    {
+      "number": 11,
+      "pid": 4358,
+      "readableUs": 810915,
+      "openSampledRssPeakBytes": 180879360,
+      "processMaxRssBytes": 197033984,
+      "report": "/tmp/fbooks-local-snapshot-worker-ios-cache-20261126-01/11/report.json",
+      "sha256": "77ed26d8bd2ffcbfe86b87df790f1e725c5148479531eff7ff08852513a829c1"
+    },
+    {
+      "number": 12,
+      "pid": 4359,
+      "readableUs": 792867,
+      "openSampledRssPeakBytes": 180633600,
+      "processMaxRssBytes": 194969600,
+      "report": "/tmp/fbooks-local-snapshot-worker-ios-cache-20261126-01/12/report.json",
+      "sha256": "cddacf075a944ebdf88ace687fbf5af958dc1cf4fbbfb77d628e186d6672417a"
+    },
+    {
+      "number": 13,
+      "pid": 4360,
+      "readableUs": 794767,
+      "openSampledRssPeakBytes": 181747712,
+      "processMaxRssBytes": 197787648,
+      "report": "/tmp/fbooks-local-snapshot-worker-ios-cache-20261126-01/13/report.json",
+      "sha256": "380218ce8c2e58cb21c1eee24fae47a84f9327416615808ab069b9a678f08579"
+    },
+    {
+      "number": 14,
+      "pid": 4361,
+      "readableUs": 811721,
+      "openSampledRssPeakBytes": 182599680,
+      "processMaxRssBytes": 196050944,
+      "report": "/tmp/fbooks-local-snapshot-worker-ios-cache-20261126-01/14/report.json",
+      "sha256": "e276c966779e85dc176aa2907119ab0f02826312f22366d83949236bd7ce7a37"
+    },
+    {
+      "number": 15,
+      "pid": 4362,
+      "readableUs": 810549,
+      "openSampledRssPeakBytes": 184467456,
+      "processMaxRssBytes": 190889984,
+      "report": "/tmp/fbooks-local-snapshot-worker-ios-cache-20261126-01/15/report.json",
+      "sha256": "f8d7474dc7c53f19b713d7d1f6d7b7d17b2c84287b5029e072d56a5cb576cb05"
+    },
+    {
+      "number": 16,
+      "pid": 4363,
+      "readableUs": 811447,
+      "openSampledRssPeakBytes": 179486720,
+      "processMaxRssBytes": 189317120,
+      "report": "/tmp/fbooks-local-snapshot-worker-ios-cache-20261126-01/16/report.json",
+      "sha256": "c3aedb246ce00ea13808c5603b4518e88eea474d1d0d096809ec2e39ef32da7b"
+    },
+    {
+      "number": 17,
+      "pid": 4364,
+      "readableUs": 831527,
+      "openSampledRssPeakBytes": 181518336,
+      "processMaxRssBytes": 197230592,
+      "report": "/tmp/fbooks-local-snapshot-worker-ios-cache-20261126-01/17/report.json",
+      "sha256": "05e36de5b087c3b2e49428db58d8788f28a20e8f0dfc93915c3ab2221f97f75d"
+    },
+    {
+      "number": 18,
+      "pid": 4365,
+      "readableUs": 811032,
+      "openSampledRssPeakBytes": 183484416,
+      "processMaxRssBytes": 198656000,
+      "report": "/tmp/fbooks-local-snapshot-worker-ios-cache-20261126-01/18/report.json",
+      "sha256": "ca89dcc7284643abc89fd0ca6011c1723778dfe7f116cbcf92a50ca0ab4e8e2c"
+    },
+    {
+      "number": 19,
+      "pid": 4366,
+      "readableUs": 815848,
+      "openSampledRssPeakBytes": 182583296,
+      "processMaxRssBytes": 196935680,
+      "report": "/tmp/fbooks-local-snapshot-worker-ios-cache-20261126-01/19/report.json",
+      "sha256": "50ed1475496171bfb2f3efcb302d4ac38b98762255ae7397d1123a9e2972f254"
+    },
+    {
+      "number": 20,
+      "pid": 4367,
+      "readableUs": 830669,
+      "openSampledRssPeakBytes": 181927936,
+      "processMaxRssBytes": 190087168,
+      "report": "/tmp/fbooks-local-snapshot-worker-ios-cache-20261126-01/20/report.json",
+      "sha256": "6d14a0e867cffb14b76463e21e50d6801cf2fc6fc59ce5d66c9b921105b70ec7"
+    }
+  ],
+  "position": {
+    "index": 5,
+    "version": 1,
+    "key": "epub:chapter5.html#",
+    "revision": "381-469b63e0-87413cc2",
+    "start": 20,
+    "end": 20
+  },
+  "samples": 20,
+  "distinctProcesses": 20,
+  "p95Us": 830669,
+  "minUs": 792867,
+  "maxUs": 831527,
+  "openRssPeakP95Bytes": 184467456,
+  "openRssPeakMaxBytes": 184565760,
+  "cacheTimingTargetPassed": true,
+  "hardwareQualified": true,
+  "provenance": "/tmp/fbooks-local-snapshot-worker-ios-provenance-01.json",
+  "run": "20261126-local-snapshot-worker-ios-01",
+  "appFilesSha256": {
+    "Runner": "5511d532f99eac64ce28ea2b4cf2e740e5d10411b07c81e7e20f3725ccab2838",
+    "Frameworks/App.framework/App": "63b61e5f85692b959e0012fe5d13477e5c07a83da083ff0a1ca1d922a1de6e28",
+    "_CodeSignature/CodeResources": "0ae0014b618ac3462027405d3e86f8f8cbad5900b7931f035da7eed0d739f991"
+  },
+  "date": "2026-11-26",
+  "kind": "ios-release-local-snapshot-worker-twenty-new-process-cache",
+  "baselineEvidence": "epub-open-local-windows3-ios-cache-20261126.json",
+  "baselineP95Us": 862283,
+  "p95ReductionPercent": 3.666313727627705,
+  "fullCompatibilityProofEveryOpen": true,
+  "sourceAndCanonicalPositionChecksPassed": true,
+  "sameLibToolSourceAsAndroidCache": true,
+  "baselineOpenRssPeakMaxBytes": 183730176,
+  "openRssPeakMaxChangePercent": 0.4547886570358539,
+  "limits": [
+    "Original pre-optimization same-protocol opening RSS remains missing.",
+    "Stable-source comparison is not full-memory target acceptance.",
+    "Five fresh directories and reading matrix for current worker candidate remain pending."
+  ]
+}

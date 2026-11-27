@@ -1,0 +1,4585 @@
+{
+  "date": "2026-11-24",
+  "feature": "S3q 正文同指针与桌面拖选跨未加载窗",
+  "status": "complete_with_scope_limits",
+  "previousStages": [
+    "epub-selection-window-handles-20261124.json",
+    "epub-selection-window-ltr-handles-20261124.json"
+  ],
+  "atomicTransitionContract": "同步提交逻辑页与选中端点；登记过渡只记录真实指针意图、稳定后应用，框架重放不当作用户输入；已松手仍完成最后更新，取消／导航仍丢弃旧恢复。即时只读逻辑页不等于已绘制页或持久化位置。",
+  "implemented": [
+    "仅记录正文按下，SDK 接受实际选文端点后才启动边缘停留；普通点按／滚动不因候选指针自动扩窗",
+    "触摸长按同指针；桌面沿用长按后拖选或 Alt 鼠标拖选；普通快速鼠标拖动翻页的默认规则不变",
+    "复用同章单窗读取、规范范围恢复及取消保护",
+    "SDK 原始方向与规范范围仍分开维护",
+    "按词／段拖选跨窗恢复时重建起始边界身份，反向拖回仍含完整起始词／段落",
+    "SDK 反向嵌套矩形缺失时用稳定帧的规范字形投影补齐；getter 不重入范围、布局或变换",
+    "缓存完整正文带的选中字形，由祖先裁剪；松手后普通滚轮仍能右键原选区",
+    "原生探针新增 --body / FBOOKS_SELECTION_BODY=true，初始长按至松手仅一条连续指针"
+  ],
+  "verification": {
+    "relatedWidgetTests": 508,
+    "newWidgetCasesSinceS3p": 313,
+    "newTouchWordReversalCases": 8,
+    "mouseWordParagraphCases": 8,
+    "wheelRecoveryCases": 2,
+    "altMouseCases": 12,
+    "stationaryCases": 6,
+    "pendingWindowCasesAllPointerTypes": 160,
+    "committedWindowCasesAllPointerTypes": 80,
+    "sourceFontCases": 109,
+    "windowCommitMovementCases": 48,
+    "atomicPageHandoffCases": 7,
+    "visualCases": 12,
+    "nativeCases": 8,
+    "fullSuiteTests": 4808,
+    "analyze": "No issues found",
+    "mockBoundary": "窗口 I/O 使用 gated Future、失败和晚到替身；范围、真实选文、手势识别器与字形投影不 mock",
+    "realContract": "专用 Android emulator-5556 ADB；iOS 44527D82-470D-4556-8B33-B871CFA5AE1F WDA/XCTest；成功、释放稳定及系统菜单",
+    "failureContract": "取消、导航、第二指针、卸载、字体与失败重试由 Widget 门控 I/O 覆盖，不要求真实外部系统逐分支重复"
+  },
+  "nativeRuns": [
+    {
+      "pid": 21840,
+      "platform": "android",
+      "buildMode": "debug",
+      "rtl": true,
+      "scroll": false,
+      "body": true,
+      "canonicalCharacters": 6710,
+      "sourceSha256": "0a5bddaecfd894833aafd1fbb6fba6bf91ca0ae552ab93d78392117cdea95f89",
+      "initialBandCharacters": 666,
+      "bandEndAtRelease": 3014,
+      "windowsAtRelease": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "fullChapterReads": 0,
+      "initialCanonicalSelection": {
+        "start": 459,
+        "end": 466
+      },
+      "canonicalAnnotation": {
+        "key": "paging:synthetic",
+        "revision": "6710-3bbafc7b-58721025",
+        "start": 459,
+        "end": 2649
+      },
+      "initialSelection": {
+        "start": 561,
+        "end": 568
+      },
+      "finalSelection": {
+        "start": 561,
+        "end": 3219
+      },
+      "selectionAtPointerRelease": {
+        "start": 561,
+        "end": 3219,
+        "sourceStart": 459,
+        "sourceEnd": 2649
+      },
+      "readsAtPointerRelease": 9,
+      "readsAfterWait": 9,
+      "readingSourceAtRelease": 2118,
+      "readingSourceAfterWait": 2118,
+      "pageAtRelease": 3,
+      "pageAfterReleaseWait": 3,
+      "fixedStartStayed": true,
+      "quoteSha256": "cb6c72e59aa549a07f97506ec9d565fe7c287471b72082877bf035c533c94b86",
+      "frameworkErrors": [],
+      "selectionSamples": [
+        {
+          "ms": 1969,
+          "start": null,
+          "end": null,
+          "sourceBase": null,
+          "sourceExtent": null,
+          "page": 0,
+          "windows": [
+            0,
+            1
+          ]
+        },
+        {
+          "ms": 2587,
+          "start": 561,
+          "end": 568,
+          "sourceBase": 459,
+          "sourceExtent": 466,
+          "page": 0,
+          "windows": [
+            0,
+            1
+          ]
+        },
+        {
+          "ms": 3093,
+          "start": 561,
+          "end": 576,
+          "sourceBase": 459,
+          "sourceExtent": 473,
+          "page": 0,
+          "windows": [
+            0,
+            1
+          ]
+        },
+        {
+          "ms": 3268,
+          "start": 561,
+          "end": 584,
+          "sourceBase": 459,
+          "sourceExtent": 480,
+          "page": 0,
+          "windows": [
+            0,
+            1
+          ]
+        },
+        {
+          "ms": 3444,
+          "start": 561,
+          "end": 590,
+          "sourceBase": 459,
+          "sourceExtent": 485,
+          "page": 0,
+          "windows": [
+            0,
+            1
+          ]
+        },
+        {
+          "ms": 3593,
+          "start": 561,
+          "end": 591,
+          "sourceBase": 459,
+          "sourceExtent": 485,
+          "page": 0,
+          "windows": [
+            0,
+            1
+          ]
+        },
+        {
+          "ms": 4329,
+          "start": 561,
+          "end": 726,
+          "sourceBase": 459,
+          "sourceExtent": 596,
+          "page": 1,
+          "windows": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "ms": 4349,
+          "start": 561,
+          "end": 725,
+          "sourceBase": 459,
+          "sourceExtent": 596,
+          "page": 1,
+          "windows": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "ms": 4874,
+          "start": 561,
+          "end": 1623,
+          "sourceBase": 459,
+          "sourceExtent": 1334,
+          "page": 2,
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "ms": 4894,
+          "start": 561,
+          "end": 1622,
+          "sourceBase": 459,
+          "sourceExtent": 1334,
+          "page": 2,
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "ms": 5477,
+          "start": 561,
+          "end": 1945,
+          "sourceBase": 459,
+          "sourceExtent": 1600,
+          "page": 2,
+          "windows": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "ms": 6043,
+          "start": 561,
+          "end": 1946,
+          "sourceBase": 459,
+          "sourceExtent": 1600,
+          "page": 2,
+          "windows": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "ms": 6068,
+          "start": 561,
+          "end": 1945,
+          "sourceBase": 459,
+          "sourceExtent": 1600,
+          "page": 2,
+          "windows": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "ms": 6629,
+          "start": 561,
+          "end": 2847,
+          "sourceBase": 459,
+          "sourceExtent": 2342,
+          "page": 3,
+          "windows": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "ms": 6645,
+          "start": 561,
+          "end": 2846,
+          "sourceBase": 459,
+          "sourceExtent": 2342,
+          "page": 3,
+          "windows": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "ms": 7229,
+          "start": 561,
+          "end": 3220,
+          "sourceBase": 459,
+          "sourceExtent": 2649,
+          "page": 3,
+          "windows": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        {
+          "ms": 7244,
+          "start": 561,
+          "end": 3219,
+          "sourceBase": 459,
+          "sourceExtent": 2649,
+          "page": 3,
+          "windows": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        {
+          "ms": 7829,
+          "start": 561,
+          "end": 3220,
+          "sourceBase": 459,
+          "sourceExtent": 2649,
+          "page": 3,
+          "windows": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        },
+        {
+          "ms": 7844,
+          "start": 561,
+          "end": 3219,
+          "sourceBase": 459,
+          "sourceExtent": 2649,
+          "page": 3,
+          "windows": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        },
+        {
+          "ms": 13169,
+          "start": null,
+          "end": null,
+          "sourceBase": null,
+          "sourceExtent": null,
+          "page": 3,
+          "windows": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            5,
+            6,
+            7
+          ]
+        }
+      ],
+      "report": {
+        "path": "/tmp/fbooks-selection-body-final3-rtl-android-paged-20261124/report.json",
+        "sha256": "a65ec6c460b69987693a4b22e30811e49da712f2f3302876b0c5490d7a2d1776",
+        "bytes": 82570
+      },
+      "driverLog": {
+        "path": "/tmp/fbooks-selection-body-final3-rtl-android-paged-20261124.log",
+        "sha256": "3a9b369cbdff6f824bc99deb348c0bcfa7945cbcda4882a9c765cc825a6bfe90",
+        "bytes": 97
+      },
+      "actions": {
+        "path": "/tmp/fbooks-selection-body-final3-rtl-android-paged-20261124/actions.json",
+        "sha256": "5a93566a7f51d7dbb553f4a86ab0e067ddafb7692377563d2eb5a0cdcdbe3c56",
+        "bytes": 2350
+      },
+      "bodyPointer": 1,
+      "bodyPointerEvents": [
+        {
+          "ms": 2059,
+          "type": "PointerDownEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 222.47619047619048,
+          "y": 471.6190476190476
+        },
+        {
+          "ms": 2989,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 200.76190476190476,
+          "y": 470.0952380952381
+        },
+        {
+          "ms": 3071,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 179.04761904761904,
+          "y": 468.57142857142856
+        },
+        {
+          "ms": 3160,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 157.33333333333334,
+          "y": 467.42857142857144
+        },
+        {
+          "ms": 3244,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 135.61904761904762,
+          "y": 465.9047619047619
+        },
+        {
+          "ms": 3334,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 113.52380952380952,
+          "y": 464.3809523809524
+        },
+        {
+          "ms": 3419,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 91.80952380952381,
+          "y": 462.85714285714283
+        },
+        {
+          "ms": 3502,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 70.0952380952381,
+          "y": 461.3333333333333
+        },
+        {
+          "ms": 3581,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 48.38095238095238,
+          "y": 460.1904761904762
+        },
+        {
+          "ms": 3670,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 26.666666666666668,
+          "y": 458.6666666666667
+        },
+        {
+          "ms": 3761,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 4.9523809523809526,
+          "y": 457.14285714285717
+        },
+        {
+          "ms": 7864,
+          "type": "PointerUpEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 4.9523809523809526,
+          "y": 457.14285714285717
+        }
+      ],
+      "passed": true
+    },
+    {
+      "pid": 55714,
+      "platform": "ios",
+      "buildMode": "debug",
+      "rtl": true,
+      "scroll": false,
+      "body": true,
+      "canonicalCharacters": 6710,
+      "sourceSha256": "0a5bddaecfd894833aafd1fbb6fba6bf91ca0ae552ab93d78392117cdea95f89",
+      "initialBandCharacters": 666,
+      "bandEndAtRelease": 3014,
+      "windowsAtRelease": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "fullChapterReads": 0,
+      "initialCanonicalSelection": {
+        "start": 348,
+        "end": 355
+      },
+      "canonicalAnnotation": {
+        "key": "paging:synthetic",
+        "revision": "6710-3bbafc7b-58721025",
+        "start": 348,
+        "end": 2384
+      },
+      "initialSelection": {
+        "start": 426,
+        "end": 433
+      },
+      "finalSelection": {
+        "start": 426,
+        "end": 2897
+      },
+      "selectionAtPointerRelease": {
+        "start": 426,
+        "end": 2897,
+        "sourceStart": 348,
+        "sourceEnd": 2384
+      },
+      "readsAtPointerRelease": 9,
+      "readsAfterWait": 9,
+      "readingSourceAtRelease": 1894,
+      "readingSourceAfterWait": 1894,
+      "pageAtRelease": 2,
+      "pageAfterReleaseWait": 2,
+      "fixedStartStayed": true,
+      "quoteSha256": "605cfeb0042278c4c0a65b0a21320876e96e309ef3ba32f931cf37317b17532d",
+      "frameworkErrors": [],
+      "selectionSamples": [
+        {
+          "ms": 1687,
+          "start": null,
+          "end": null,
+          "sourceBase": null,
+          "sourceExtent": null,
+          "page": 0,
+          "windows": [
+            0,
+            1
+          ]
+        },
+        {
+          "ms": 2345,
+          "start": 426,
+          "end": 433,
+          "sourceBase": 348,
+          "sourceExtent": 355,
+          "page": 0,
+          "windows": [
+            0,
+            1
+          ]
+        },
+        {
+          "ms": 2811,
+          "start": 426,
+          "end": 434,
+          "sourceBase": 348,
+          "sourceExtent": 355,
+          "page": 0,
+          "windows": [
+            0,
+            1
+          ]
+        },
+        {
+          "ms": 2835,
+          "start": 426,
+          "end": 441,
+          "sourceBase": 348,
+          "sourceExtent": 362,
+          "page": 0,
+          "windows": [
+            0,
+            1
+          ]
+        },
+        {
+          "ms": 2961,
+          "start": 426,
+          "end": 498,
+          "sourceBase": 348,
+          "sourceExtent": 408,
+          "page": 0,
+          "windows": [
+            0,
+            1
+          ]
+        },
+        {
+          "ms": 2986,
+          "start": 426,
+          "end": 505,
+          "sourceBase": 348,
+          "sourceExtent": 415,
+          "page": 0,
+          "windows": [
+            0,
+            1
+          ]
+        },
+        {
+          "ms": 3109,
+          "start": 426,
+          "end": 513,
+          "sourceBase": 348,
+          "sourceExtent": 422,
+          "page": 0,
+          "windows": [
+            0,
+            1
+          ]
+        },
+        {
+          "ms": 3236,
+          "start": 426,
+          "end": 514,
+          "sourceBase": 348,
+          "sourceExtent": 422,
+          "page": 0,
+          "windows": [
+            0,
+            1
+          ]
+        },
+        {
+          "ms": 3812,
+          "start": 426,
+          "end": 1215,
+          "sourceBase": 348,
+          "sourceExtent": 999,
+          "page": 1,
+          "windows": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "ms": 4366,
+          "start": 426,
+          "end": 1623,
+          "sourceBase": 348,
+          "sourceExtent": 1334,
+          "page": 1,
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "ms": 4409,
+          "start": 426,
+          "end": 1622,
+          "sourceBase": 348,
+          "sourceExtent": 1334,
+          "page": 1,
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "ms": 4961,
+          "start": 426,
+          "end": 1673,
+          "sourceBase": 348,
+          "sourceExtent": 1376,
+          "page": 1,
+          "windows": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "ms": 5536,
+          "start": 426,
+          "end": 2439,
+          "sourceBase": 348,
+          "sourceExtent": 2006,
+          "page": 2,
+          "windows": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "ms": 5564,
+          "start": 426,
+          "end": 2438,
+          "sourceBase": 348,
+          "sourceExtent": 2006,
+          "page": 2,
+          "windows": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "ms": 6113,
+          "start": 426,
+          "end": 2847,
+          "sourceBase": 348,
+          "sourceExtent": 2342,
+          "page": 2,
+          "windows": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "ms": 6135,
+          "start": 426,
+          "end": 2846,
+          "sourceBase": 348,
+          "sourceExtent": 2342,
+          "page": 2,
+          "windows": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "ms": 6712,
+          "start": 426,
+          "end": 2898,
+          "sourceBase": 348,
+          "sourceExtent": 2384,
+          "page": 2,
+          "windows": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        {
+          "ms": 6736,
+          "start": 426,
+          "end": 2897,
+          "sourceBase": 348,
+          "sourceExtent": 2384,
+          "page": 2,
+          "windows": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        {
+          "ms": 8710,
+          "start": null,
+          "end": null,
+          "sourceBase": null,
+          "sourceExtent": null,
+          "page": 2,
+          "windows": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        }
+      ],
+      "report": {
+        "path": "/tmp/fbooks-selection-body-final3-rtl-ios-paged-20261124/report.json",
+        "sha256": "e976abd6b96bee98c74a1704bd9d87a7b0210075748d2429fa969601a7afe7f7",
+        "bytes": 73485
+      },
+      "driverLog": {
+        "path": "/tmp/fbooks-selection-body-final3-rtl-ios-paged-20261124.log",
+        "sha256": "feadebdb324d7dff381bc5705ae88df6092b392fd9142b1eeb9ca2ea94c7017c",
+        "bytes": 93
+      },
+      "actions": {
+        "path": "/tmp/fbooks-selection-body-final3-rtl-ios-paged-20261124/actions.json",
+        "sha256": "2b8461f879393677bf6ba9e132d4b1180a568e14ff5fd9fb6923c9ad84ddf0aa",
+        "bytes": 2232
+      },
+      "bodyPointer": 1,
+      "bodyPointerEvents": [
+        {
+          "ms": 1820,
+          "type": "PointerDownEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 211.0,
+          "y": 413.0
+        },
+        {
+          "ms": 2747,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 206.66666666666666,
+          "y": 413.6666666666667
+        },
+        {
+          "ms": 2755,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 202.33333333333334,
+          "y": 414.6666666666667
+        },
+        {
+          "ms": 2772,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 197.33333333333334,
+          "y": 415.6666666666667
+        },
+        {
+          "ms": 2792,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 186.33333333333334,
+          "y": 417.6666666666667
+        },
+        {
+          "ms": 2821,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 180.66666666666666,
+          "y": 418.6666666666667
+        },
+        {
+          "ms": 2838,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 174.66666666666666,
+          "y": 419.6666666666667
+        },
+        {
+          "ms": 2855,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 168.66666666666666,
+          "y": 420.6666666666667
+        },
+        {
+          "ms": 2871,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 162.66666666666666,
+          "y": 422.0
+        },
+        {
+          "ms": 2888,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 156.33333333333331,
+          "y": 423.0
+        },
+        {
+          "ms": 2905,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 150.0,
+          "y": 424.3333333333333
+        },
+        {
+          "ms": 2924,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 143.66666666666666,
+          "y": 425.3333333333333
+        },
+        {
+          "ms": 2941,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 137.0,
+          "y": 426.6666666666667
+        },
+        {
+          "ms": 2958,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 130.66666666666666,
+          "y": 427.6666666666667
+        },
+        {
+          "ms": 2975,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 124.0,
+          "y": 429.0
+        },
+        {
+          "ms": 2992,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 117.66666666666667,
+          "y": 430.3333333333333
+        },
+        {
+          "ms": 3005,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 111.0,
+          "y": 431.3333333333333
+        },
+        {
+          "ms": 3022,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 104.33333333333333,
+          "y": 432.6666666666667
+        },
+        {
+          "ms": 3039,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 98.0,
+          "y": 434.0
+        },
+        {
+          "ms": 3055,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 91.33333333333333,
+          "y": 435.0
+        },
+        {
+          "ms": 3072,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 85.0,
+          "y": 436.3333333333333
+        },
+        {
+          "ms": 3089,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 72.0,
+          "y": 438.6666666666667
+        },
+        {
+          "ms": 3121,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 65.66666666666666,
+          "y": 439.6666666666667
+        },
+        {
+          "ms": 3139,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 59.666666666666664,
+          "y": 441.0
+        },
+        {
+          "ms": 3155,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 53.666666666666664,
+          "y": 442.0
+        },
+        {
+          "ms": 3172,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 47.666666666666664,
+          "y": 443.0
+        },
+        {
+          "ms": 3189,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 41.666666666666664,
+          "y": 444.3333333333333
+        },
+        {
+          "ms": 3205,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 36.0,
+          "y": 445.3333333333333
+        },
+        {
+          "ms": 3222,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 30.666666666666668,
+          "y": 446.3333333333333
+        },
+        {
+          "ms": 3242,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 20.333333333333332,
+          "y": 448.0
+        },
+        {
+          "ms": 3271,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 16.0,
+          "y": 449.0
+        },
+        {
+          "ms": 3289,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 11.666666666666666,
+          "y": 449.6666666666667
+        },
+        {
+          "ms": 3306,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 8.0,
+          "y": 450.3333333333333
+        },
+        {
+          "ms": 3322,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 5.0,
+          "y": 451.0
+        },
+        {
+          "ms": 7310,
+          "type": "PointerUpEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 5.0,
+          "y": 451.0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "pid": 22165,
+      "platform": "android",
+      "buildMode": "debug",
+      "rtl": true,
+      "scroll": true,
+      "body": true,
+      "canonicalCharacters": 6710,
+      "sourceSha256": "0a5bddaecfd894833aafd1fbb6fba6bf91ca0ae552ab93d78392117cdea95f89",
+      "initialBandCharacters": 666,
+      "bandEndAtRelease": 3014,
+      "windowsAtRelease": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "fullChapterReads": 0,
+      "initialCanonicalSelection": {
+        "start": 459,
+        "end": 466
+      },
+      "canonicalAnnotation": {
+        "key": "paging:synthetic",
+        "revision": "6710-3bbafc7b-58721025",
+        "start": 459,
+        "end": 2673
+      },
+      "initialSelection": {
+        "start": 561,
+        "end": 568
+      },
+      "finalSelection": {
+        "start": 561,
+        "end": 3248
+      },
+      "selectionAtPointerRelease": {
+        "start": 561,
+        "end": 3248,
+        "sourceStart": 459,
+        "sourceEnd": 2673
+      },
+      "readsAtPointerRelease": 9,
+      "readsAfterWait": 9,
+      "readingSourceAtRelease": 1670,
+      "readingSourceAfterWait": 1670,
+      "pageAtRelease": 2,
+      "pageAfterReleaseWait": 2,
+      "fixedStartStayed": true,
+      "quoteSha256": "10e0c32fe6c1ce88b4239de18259a31c3b37c1d27809a8edeb91018062af5ee0",
+      "frameworkErrors": [],
+      "selectionSamples": [
+        {
+          "ms": 1660,
+          "start": null,
+          "end": null,
+          "sourceBase": null,
+          "sourceExtent": null,
+          "page": 0,
+          "windows": [
+            0,
+            1
+          ]
+        },
+        {
+          "ms": 2259,
+          "start": 561,
+          "end": 568,
+          "sourceBase": 459,
+          "sourceExtent": 466,
+          "page": 0,
+          "windows": [
+            0,
+            1
+          ]
+        },
+        {
+          "ms": 2691,
+          "start": 561,
+          "end": 617,
+          "sourceBase": 459,
+          "sourceExtent": 507,
+          "page": 0,
+          "windows": [
+            0,
+            1
+          ]
+        },
+        {
+          "ms": 2758,
+          "start": 561,
+          "end": 703,
+          "sourceBase": 459,
+          "sourceExtent": 577,
+          "page": 0,
+          "windows": [
+            0,
+            1
+          ]
+        },
+        {
+          "ms": 2858,
+          "start": 561,
+          "end": 752,
+          "sourceBase": 459,
+          "sourceExtent": 618,
+          "page": 0,
+          "windows": [
+            0,
+            1
+          ]
+        },
+        {
+          "ms": 2934,
+          "start": 561,
+          "end": 811,
+          "sourceBase": 459,
+          "sourceExtent": 666,
+          "page": 0,
+          "windows": [
+            0,
+            1
+          ]
+        },
+        {
+          "ms": 4019,
+          "start": 561,
+          "end": 1209,
+          "sourceBase": 459,
+          "sourceExtent": 994,
+          "page": 0,
+          "windows": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "ms": 4595,
+          "start": 561,
+          "end": 1616,
+          "sourceBase": 459,
+          "sourceExtent": 1329,
+          "page": 1,
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "ms": 5170,
+          "start": 561,
+          "end": 2024,
+          "sourceBase": 459,
+          "sourceExtent": 1665,
+          "page": 1,
+          "windows": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "ms": 5792,
+          "start": 561,
+          "end": 2432,
+          "sourceBase": 459,
+          "sourceExtent": 2001,
+          "page": 1,
+          "windows": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "ms": 6346,
+          "start": 561,
+          "end": 2840,
+          "sourceBase": 459,
+          "sourceExtent": 2337,
+          "page": 2,
+          "windows": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "ms": 6950,
+          "start": 561,
+          "end": 3248,
+          "sourceBase": 459,
+          "sourceExtent": 2673,
+          "page": 2,
+          "windows": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        {
+          "ms": 13008,
+          "start": null,
+          "end": null,
+          "sourceBase": null,
+          "sourceExtent": null,
+          "page": 2,
+          "windows": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            4,
+            5,
+            6
+          ]
+        }
+      ],
+      "report": {
+        "path": "/tmp/fbooks-selection-body-final3-rtl-android-scroll-20261124/report.json",
+        "sha256": "e82d53e12002f17b51ff827f93362a0be5b9ba3f5a5175fecb048805c6984342",
+        "bytes": 89988
+      },
+      "driverLog": {
+        "path": "/tmp/fbooks-selection-body-final3-rtl-android-scroll-20261124.log",
+        "sha256": "5f218a6ef621291debf71cba232e3e3860507e59d3497f7a93df8315f9962396",
+        "bytes": 97
+      },
+      "actions": {
+        "path": "/tmp/fbooks-selection-body-final3-rtl-android-scroll-20261124/actions.json",
+        "sha256": "10d5df327791c43c013d5b5b21538c37201170091cdccd40d93758f91453db26",
+        "bytes": 2416
+      },
+      "bodyPointer": 1,
+      "bodyPointerEvents": [
+        {
+          "ms": 1739,
+          "type": "PointerDownEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 222.47619047619048,
+          "y": 471.6190476190476
+        },
+        {
+          "ms": 2668,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 220.95238095238096,
+          "y": 513.1428571428571
+        },
+        {
+          "ms": 2753,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 219.04761904761904,
+          "y": 554.2857142857143
+        },
+        {
+          "ms": 2840,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 217.52380952380952,
+          "y": 595.8095238095239
+        },
+        {
+          "ms": 2925,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 215.61904761904762,
+          "y": 636.952380952381
+        },
+        {
+          "ms": 3015,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 214.0952380952381,
+          "y": 678.4761904761905
+        },
+        {
+          "ms": 3105,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 212.57142857142858,
+          "y": 720.0
+        },
+        {
+          "ms": 3189,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 210.66666666666666,
+          "y": 761.1428571428571
+        },
+        {
+          "ms": 3275,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 209.14285714285714,
+          "y": 802.6666666666666
+        },
+        {
+          "ms": 3365,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 207.23809523809524,
+          "y": 843.8095238095239
+        },
+        {
+          "ms": 3446,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 205.71428571428572,
+          "y": 885.3333333333334
+        },
+        {
+          "ms": 7552,
+          "type": "PointerUpEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 205.71428571428572,
+          "y": 885.3333333333334
+        }
+      ],
+      "passed": true
+    },
+    {
+      "pid": 56305,
+      "platform": "ios",
+      "buildMode": "debug",
+      "rtl": true,
+      "scroll": true,
+      "body": true,
+      "canonicalCharacters": 6710,
+      "sourceSha256": "0a5bddaecfd894833aafd1fbb6fba6bf91ca0ae552ab93d78392117cdea95f89",
+      "initialBandCharacters": 666,
+      "bandEndAtRelease": 3014,
+      "windowsAtRelease": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "fullChapterReads": 0,
+      "initialCanonicalSelection": {
+        "start": 348,
+        "end": 355
+      },
+      "canonicalAnnotation": {
+        "key": "paging:synthetic",
+        "revision": "6710-3bbafc7b-58721025",
+        "start": 348,
+        "end": 2673
+      },
+      "initialSelection": {
+        "start": 426,
+        "end": 433
+      },
+      "finalSelection": {
+        "start": 426,
+        "end": 3248
+      },
+      "selectionAtPointerRelease": {
+        "start": 426,
+        "end": 3248,
+        "sourceStart": 348,
+        "sourceEnd": 2673
+      },
+      "readsAtPointerRelease": 9,
+      "readsAfterWait": 9,
+      "readingSourceAtRelease": 1753,
+      "readingSourceAfterWait": 1753,
+      "pageAtRelease": 1,
+      "pageAfterReleaseWait": 1,
+      "fixedStartStayed": true,
+      "quoteSha256": "a60d0aa87042b8e7df6cece0b9429dc6278578d66e2b6bd87adb023f1551b42e",
+      "frameworkErrors": [],
+      "selectionSamples": [
+        {
+          "ms": 1606,
+          "start": null,
+          "end": null,
+          "sourceBase": null,
+          "sourceExtent": null,
+          "page": 0,
+          "windows": [
+            0,
+            1
+          ]
+        },
+        {
+          "ms": 2293,
+          "start": 426,
+          "end": 433,
+          "sourceBase": 348,
+          "sourceExtent": 355,
+          "page": 0,
+          "windows": [
+            0,
+            1
+          ]
+        },
+        {
+          "ms": 2705,
+          "start": 426,
+          "end": 486,
+          "sourceBase": 348,
+          "sourceExtent": 399,
+          "page": 0,
+          "windows": [
+            0,
+            1
+          ]
+        },
+        {
+          "ms": 2756,
+          "start": 426,
+          "end": 539,
+          "sourceBase": 348,
+          "sourceExtent": 443,
+          "page": 0,
+          "windows": [
+            0,
+            1
+          ]
+        },
+        {
+          "ms": 2805,
+          "start": 426,
+          "end": 568,
+          "sourceBase": 348,
+          "sourceExtent": 466,
+          "page": 0,
+          "windows": [
+            0,
+            1
+          ]
+        },
+        {
+          "ms": 2830,
+          "start": 426,
+          "end": 621,
+          "sourceBase": 348,
+          "sourceExtent": 510,
+          "page": 0,
+          "windows": [
+            0,
+            1
+          ]
+        },
+        {
+          "ms": 2855,
+          "start": 426,
+          "end": 674,
+          "sourceBase": 348,
+          "sourceExtent": 554,
+          "page": 0,
+          "windows": [
+            0,
+            1
+          ]
+        },
+        {
+          "ms": 2903,
+          "start": 426,
+          "end": 703,
+          "sourceBase": 348,
+          "sourceExtent": 577,
+          "page": 0,
+          "windows": [
+            0,
+            1
+          ]
+        },
+        {
+          "ms": 2955,
+          "start": 426,
+          "end": 756,
+          "sourceBase": 348,
+          "sourceExtent": 621,
+          "page": 0,
+          "windows": [
+            0,
+            1
+          ]
+        },
+        {
+          "ms": 2980,
+          "start": 426,
+          "end": 809,
+          "sourceBase": 348,
+          "sourceExtent": 665,
+          "page": 0,
+          "windows": [
+            0,
+            1
+          ]
+        },
+        {
+          "ms": 3805,
+          "start": 426,
+          "end": 1214,
+          "sourceBase": 348,
+          "sourceExtent": 998,
+          "page": 0,
+          "windows": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "ms": 4359,
+          "start": 426,
+          "end": 1616,
+          "sourceBase": 348,
+          "sourceExtent": 1329,
+          "page": 0,
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "ms": 4958,
+          "start": 426,
+          "end": 2024,
+          "sourceBase": 348,
+          "sourceExtent": 1665,
+          "page": 0,
+          "windows": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "ms": 5510,
+          "start": 426,
+          "end": 2432,
+          "sourceBase": 348,
+          "sourceExtent": 2001,
+          "page": 1,
+          "windows": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "ms": 6081,
+          "start": 426,
+          "end": 2840,
+          "sourceBase": 348,
+          "sourceExtent": 2337,
+          "page": 1,
+          "windows": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "ms": 6661,
+          "start": 426,
+          "end": 3248,
+          "sourceBase": 348,
+          "sourceExtent": 2673,
+          "page": 1,
+          "windows": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      ],
+      "report": {
+        "path": "/tmp/fbooks-selection-body-final3-rtl-ios-scroll-20261124/report.json",
+        "sha256": "bfbe0d10e58c4bcb1f0dc113a70678f47d437b5d140ac5d196d125222cc34cf3",
+        "bytes": 119540
+      },
+      "driverLog": {
+        "path": "/tmp/fbooks-selection-body-final3-rtl-ios-scroll-20261124.log",
+        "sha256": "2b09186994c520759a0939d2b2c637cbb8e667b2699582b3915f8cba1ade4268",
+        "bytes": 93
+      },
+      "actions": {
+        "path": "/tmp/fbooks-selection-body-final3-rtl-ios-scroll-20261124/actions.json",
+        "sha256": "08c292140ba613721bf23893f9a1ac2571501678422030ffc5aee34c90f1eda2",
+        "bytes": 2183
+      },
+      "bodyPointer": 1,
+      "bodyPointerEvents": [
+        {
+          "ms": 1774,
+          "type": "PointerDownEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 211.0,
+          "y": 413.0
+        },
+        {
+          "ms": 2692,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 210.66666666666666,
+          "y": 421.6666666666667
+        },
+        {
+          "ms": 2702,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 210.66666666666666,
+          "y": 431.0
+        },
+        {
+          "ms": 2723,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 210.33333333333334,
+          "y": 441.3333333333333
+        },
+        {
+          "ms": 2734,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 210.0,
+          "y": 452.0
+        },
+        {
+          "ms": 2751,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 209.66666666666666,
+          "y": 463.3333333333333
+        },
+        {
+          "ms": 2769,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 209.66666666666666,
+          "y": 475.0
+        },
+        {
+          "ms": 2788,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 209.33333333333334,
+          "y": 487.3333333333333
+        },
+        {
+          "ms": 2802,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 209.0,
+          "y": 499.6666666666667
+        },
+        {
+          "ms": 2818,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 208.66666666666666,
+          "y": 512.3333333333333
+        },
+        {
+          "ms": 2836,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 208.33333333333334,
+          "y": 525.0
+        },
+        {
+          "ms": 2850,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 208.0,
+          "y": 538.0
+        },
+        {
+          "ms": 2869,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 207.66666666666666,
+          "y": 551.0
+        },
+        {
+          "ms": 2884,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 207.33333333333334,
+          "y": 564.3333333333333
+        },
+        {
+          "ms": 2901,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 207.0,
+          "y": 577.6666666666666
+        },
+        {
+          "ms": 2918,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 206.66666666666666,
+          "y": 591.0
+        },
+        {
+          "ms": 2934,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 206.33333333333334,
+          "y": 604.3333333333333
+        },
+        {
+          "ms": 2952,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 206.0,
+          "y": 618.0
+        },
+        {
+          "ms": 2968,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 205.66666666666666,
+          "y": 631.3333333333333
+        },
+        {
+          "ms": 2985,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 205.66666666666666,
+          "y": 644.6666666666666
+        },
+        {
+          "ms": 3001,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 205.33333333333334,
+          "y": 658.0
+        },
+        {
+          "ms": 3017,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 205.0,
+          "y": 671.3333333333333
+        },
+        {
+          "ms": 3034,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 204.66666666666666,
+          "y": 684.6666666666666
+        },
+        {
+          "ms": 3050,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 204.33333333333334,
+          "y": 697.6666666666666
+        },
+        {
+          "ms": 3067,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 204.0,
+          "y": 710.3333333333334
+        },
+        {
+          "ms": 3084,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 203.66666666666666,
+          "y": 723.0
+        },
+        {
+          "ms": 3100,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 203.33333333333334,
+          "y": 735.6666666666666
+        },
+        {
+          "ms": 3117,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 203.0,
+          "y": 748.0
+        },
+        {
+          "ms": 3134,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 202.66666666666666,
+          "y": 759.6666666666666
+        },
+        {
+          "ms": 3150,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 202.66666666666666,
+          "y": 771.3333333333334
+        },
+        {
+          "ms": 3167,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 202.33333333333334,
+          "y": 782.6666666666666
+        },
+        {
+          "ms": 3184,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 202.0,
+          "y": 793.3333333333334
+        },
+        {
+          "ms": 3200,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 201.66666666666666,
+          "y": 803.3333333333334
+        },
+        {
+          "ms": 3217,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 201.66666666666666,
+          "y": 812.6666666666666
+        },
+        {
+          "ms": 3234,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 201.33333333333334,
+          "y": 821.3333333333334
+        },
+        {
+          "ms": 3250,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 201.0,
+          "y": 829.0
+        },
+        {
+          "ms": 3267,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 201.0,
+          "y": 835.0
+        },
+        {
+          "ms": 7268,
+          "type": "PointerUpEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 201.0,
+          "y": 835.0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "pid": 22492,
+      "platform": "android",
+      "buildMode": "debug",
+      "rtl": false,
+      "scroll": false,
+      "body": true,
+      "canonicalCharacters": 5930,
+      "sourceSha256": "e0cf7cb2479530f5b0d4e35f26ee206a57a1ea921f9a53b1ce33c4e160b5fa3b",
+      "initialBandCharacters": 784,
+      "bandEndAtRelease": 3554,
+      "windowsAtRelease": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "fullChapterReads": 0,
+      "initialCanonicalSelection": {
+        "start": 444,
+        "end": 451
+      },
+      "canonicalAnnotation": {
+        "key": "paging:synthetic",
+        "revision": "5930-8f090dff-8367d5e5",
+        "start": 444,
+        "end": 3429
+      },
+      "initialSelection": {
+        "start": 517,
+        "end": 524
+      },
+      "finalSelection": {
+        "start": 517,
+        "end": 3984
+      },
+      "selectionAtPointerRelease": {
+        "start": 517,
+        "end": 3984,
+        "sourceStart": 444,
+        "sourceEnd": 3429
+      },
+      "readsAtPointerRelease": 9,
+      "readsAfterWait": 9,
+      "readingSourceAtRelease": 2898,
+      "readingSourceAfterWait": 2898,
+      "pageAtRelease": 3,
+      "pageAfterReleaseWait": 3,
+      "fixedStartStayed": true,
+      "quoteSha256": "79e0704c6aa86059eac7656502e09f454b20e6febbaae183f4a45bbd87354221",
+      "frameworkErrors": [],
+      "selectionSamples": [
+        {
+          "ms": 1896,
+          "start": null,
+          "end": null,
+          "sourceBase": null,
+          "sourceExtent": null,
+          "page": 0,
+          "windows": [
+            0,
+            1
+          ]
+        },
+        {
+          "ms": 2450,
+          "start": 517,
+          "end": 524,
+          "sourceBase": 444,
+          "sourceExtent": 451,
+          "page": 0,
+          "windows": [
+            0,
+            1
+          ]
+        },
+        {
+          "ms": 2945,
+          "start": 517,
+          "end": 530,
+          "sourceBase": 444,
+          "sourceExtent": 456,
+          "page": 0,
+          "windows": [
+            0,
+            1
+          ]
+        },
+        {
+          "ms": 3220,
+          "start": 517,
+          "end": 539,
+          "sourceBase": 444,
+          "sourceExtent": 464,
+          "page": 0,
+          "windows": [
+            0,
+            1
+          ]
+        },
+        {
+          "ms": 3471,
+          "start": 517,
+          "end": 540,
+          "sourceBase": 444,
+          "sourceExtent": 464,
+          "page": 0,
+          "windows": [
+            0,
+            1
+          ]
+        },
+        {
+          "ms": 3570,
+          "start": 524,
+          "end": 498,
+          "sourceBase": 451,
+          "sourceExtent": 428,
+          "page": 0,
+          "windows": [
+            0,
+            1
+          ]
+        },
+        {
+          "ms": 4197,
+          "start": 517,
+          "end": 1369,
+          "sourceBase": 444,
+          "sourceExtent": 1178,
+          "page": 1,
+          "windows": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "ms": 4746,
+          "start": 517,
+          "end": 1684,
+          "sourceBase": 444,
+          "sourceExtent": 1449,
+          "page": 1,
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "ms": 5298,
+          "start": 517,
+          "end": 2290,
+          "sourceBase": 444,
+          "sourceExtent": 1970,
+          "page": 2,
+          "windows": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "ms": 5319,
+          "start": 517,
+          "end": 2289,
+          "sourceBase": 444,
+          "sourceExtent": 1970,
+          "page": 2,
+          "windows": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "ms": 5849,
+          "start": 517,
+          "end": 2750,
+          "sourceBase": 444,
+          "sourceExtent": 2366,
+          "page": 2,
+          "windows": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "ms": 5871,
+          "start": 517,
+          "end": 2749,
+          "sourceBase": 444,
+          "sourceExtent": 2366,
+          "page": 2,
+          "windows": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "ms": 6394,
+          "start": 517,
+          "end": 2835,
+          "sourceBase": 444,
+          "sourceExtent": 2439,
+          "page": 2,
+          "windows": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "ms": 6420,
+          "start": 517,
+          "end": 2834,
+          "sourceBase": 444,
+          "sourceExtent": 2439,
+          "page": 2,
+          "windows": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "ms": 6952,
+          "start": 517,
+          "end": 3670,
+          "sourceBase": 444,
+          "sourceExtent": 3158,
+          "page": 3,
+          "windows": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        {
+          "ms": 6970,
+          "start": 517,
+          "end": 3669,
+          "sourceBase": 444,
+          "sourceExtent": 3158,
+          "page": 3,
+          "windows": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        {
+          "ms": 7551,
+          "start": 517,
+          "end": 3984,
+          "sourceBase": 444,
+          "sourceExtent": 3429,
+          "page": 3,
+          "windows": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        },
+        {
+          "ms": 13045,
+          "start": null,
+          "end": null,
+          "sourceBase": null,
+          "sourceExtent": null,
+          "page": 3,
+          "windows": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            6,
+            7,
+            8
+          ]
+        }
+      ],
+      "report": {
+        "path": "/tmp/fbooks-selection-body-final3-ltr-android-paged-20261124/report.json",
+        "sha256": "5f364339ad6491c4cec308187414ee737d6c8b02612f159c114c9d8e4b2817e7",
+        "bytes": 32601
+      },
+      "driverLog": {
+        "path": "/tmp/fbooks-selection-body-final3-ltr-android-paged-20261124.log",
+        "sha256": "c940e5632f12542935a3189dbe42569b54f0a346121ab61a345695c198f1b868",
+        "bytes": 97
+      },
+      "actions": {
+        "path": "/tmp/fbooks-selection-body-final3-ltr-android-paged-20261124/actions.json",
+        "sha256": "716280327f071c68f91267e46c6e0ca7993b1bf6be7628998decf3b1c714f4a0",
+        "bytes": 2377
+      },
+      "bodyPointer": 1,
+      "bodyPointerEvents": [
+        {
+          "ms": 1922,
+          "type": "PointerDownEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 201.52380952380952,
+          "y": 472.3809523809524
+        },
+        {
+          "ms": 2854,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 222.0952380952381,
+          "y": 470.85714285714283
+        },
+        {
+          "ms": 2942,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 242.66666666666666,
+          "y": 469.3333333333333
+        },
+        {
+          "ms": 3028,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 262.85714285714283,
+          "y": 467.8095238095238
+        },
+        {
+          "ms": 3118,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 283.42857142857144,
+          "y": 466.2857142857143
+        },
+        {
+          "ms": 3207,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 304.0,
+          "y": 464.76190476190476
+        },
+        {
+          "ms": 3288,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 324.57142857142856,
+          "y": 463.23809523809524
+        },
+        {
+          "ms": 3373,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 345.14285714285717,
+          "y": 461.7142857142857
+        },
+        {
+          "ms": 3464,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 365.3333333333333,
+          "y": 460.1904761904762
+        },
+        {
+          "ms": 3547,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 385.9047619047619,
+          "y": 458.6666666666667
+        },
+        {
+          "ms": 3637,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 406.4761904761905,
+          "y": 457.14285714285717
+        },
+        {
+          "ms": 7742,
+          "type": "PointerUpEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 406.4761904761905,
+          "y": 457.14285714285717
+        }
+      ],
+      "passed": true
+    },
+    {
+      "pid": 56877,
+      "platform": "ios",
+      "buildMode": "debug",
+      "rtl": false,
+      "scroll": false,
+      "body": true,
+      "canonicalCharacters": 5930,
+      "sourceSha256": "e0cf7cb2479530f5b0d4e35f26ee206a57a1ea921f9a53b1ce33c4e160b5fa3b",
+      "initialBandCharacters": 784,
+      "bandEndAtRelease": 3554,
+      "windowsAtRelease": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "fullChapterReads": 0,
+      "initialCanonicalSelection": {
+        "start": 346,
+        "end": 353
+      },
+      "canonicalAnnotation": {
+        "key": "paging:synthetic",
+        "revision": "5930-8f090dff-8367d5e5",
+        "start": 346,
+        "end": 3554
+      },
+      "initialSelection": {
+        "start": 403,
+        "end": 410
+      },
+      "finalSelection": {
+        "start": 403,
+        "end": 4129
+      },
+      "selectionAtPointerRelease": {
+        "start": 403,
+        "end": 4129,
+        "sourceStart": 346,
+        "sourceEnd": 3554
+      },
+      "readsAtPointerRelease": 9,
+      "readsAfterWait": 9,
+      "readingSourceAtRelease": 3455,
+      "readingSourceAfterWait": 3455,
+      "pageAtRelease": 4,
+      "pageAfterReleaseWait": 4,
+      "fixedStartStayed": true,
+      "quoteSha256": "105c507076909ab56808b961b21561be7a10f9ca928b3127076600d585b8c5a5",
+      "frameworkErrors": [],
+      "selectionSamples": [
+        {
+          "ms": 1635,
+          "start": null,
+          "end": null,
+          "sourceBase": null,
+          "sourceExtent": null,
+          "page": 0,
+          "windows": [
+            0,
+            1
+          ]
+        },
+        {
+          "ms": 2273,
+          "start": 403,
+          "end": 410,
+          "sourceBase": 346,
+          "sourceExtent": 353,
+          "page": 0,
+          "windows": [
+            0,
+            1
+          ]
+        },
+        {
+          "ms": 2834,
+          "start": 403,
+          "end": 416,
+          "sourceBase": 346,
+          "sourceExtent": 358,
+          "page": 0,
+          "windows": [
+            0,
+            1
+          ]
+        },
+        {
+          "ms": 3007,
+          "start": 403,
+          "end": 456,
+          "sourceBase": 346,
+          "sourceExtent": 392,
+          "page": 0,
+          "windows": [
+            0,
+            1
+          ]
+        },
+        {
+          "ms": 3688,
+          "start": 403,
+          "end": 1370,
+          "sourceBase": 346,
+          "sourceExtent": 1178,
+          "page": 1,
+          "windows": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "ms": 3710,
+          "start": 403,
+          "end": 1369,
+          "sourceBase": 346,
+          "sourceExtent": 1178,
+          "page": 1,
+          "windows": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "ms": 4233,
+          "start": 403,
+          "end": 1446,
+          "sourceBase": 346,
+          "sourceExtent": 1243,
+          "page": 1,
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "ms": 4261,
+          "start": 403,
+          "end": 1445,
+          "sourceBase": 346,
+          "sourceExtent": 1243,
+          "page": 1,
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "ms": 4784,
+          "start": 403,
+          "end": 2290,
+          "sourceBase": 346,
+          "sourceExtent": 1970,
+          "page": 2,
+          "windows": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "ms": 4811,
+          "start": 403,
+          "end": 2289,
+          "sourceBase": 346,
+          "sourceExtent": 1970,
+          "page": 2,
+          "windows": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "ms": 5365,
+          "start": 403,
+          "end": 2480,
+          "sourceBase": 346,
+          "sourceExtent": 2134,
+          "page": 2,
+          "windows": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "ms": 5914,
+          "start": 403,
+          "end": 3209,
+          "sourceBase": 346,
+          "sourceExtent": 2762,
+          "page": 3,
+          "windows": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "ms": 6464,
+          "start": 403,
+          "end": 3515,
+          "sourceBase": 346,
+          "sourceExtent": 3025,
+          "page": 3,
+          "windows": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        {
+          "ms": 7019,
+          "start": 403,
+          "end": 4130,
+          "sourceBase": 346,
+          "sourceExtent": 3554,
+          "page": 4,
+          "windows": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        },
+        {
+          "ms": 7035,
+          "start": 403,
+          "end": 4129,
+          "sourceBase": 346,
+          "sourceExtent": 3554,
+          "page": 4,
+          "windows": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        },
+        {
+          "ms": 8732,
+          "start": null,
+          "end": null,
+          "sourceBase": null,
+          "sourceExtent": null,
+          "page": 4,
+          "windows": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        }
+      ],
+      "report": {
+        "path": "/tmp/fbooks-selection-body-final3-ltr-ios-paged-20261124/report.json",
+        "sha256": "8a9a7ad96da02210ac0ae1390fdedaa1a651f7d3f06daa84544011240fc53160",
+        "bytes": 40577
+      },
+      "driverLog": {
+        "path": "/tmp/fbooks-selection-body-final3-ltr-ios-paged-20261124.log",
+        "sha256": "bb9df2a17cb6b70e3149b9dda83568d6d8cbaab006e4200268a5d5928c03555c",
+        "bytes": 93
+      },
+      "actions": {
+        "path": "/tmp/fbooks-selection-body-final3-ltr-ios-paged-20261124/actions.json",
+        "sha256": "52c5af883fde2ce2aa3095d737f3af4a743de7ac9a7900a1866c79a511f30547",
+        "bytes": 2221
+      },
+      "bodyPointer": 1,
+      "bodyPointerEvents": [
+        {
+          "ms": 1747,
+          "type": "PointerDownEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 262.0,
+          "y": 430.0
+        },
+        {
+          "ms": 2667,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 264.66666666666663,
+          "y": 430.3333333333333
+        },
+        {
+          "ms": 2677,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 267.66666666666663,
+          "y": 431.0
+        },
+        {
+          "ms": 2694,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 271.0,
+          "y": 431.3333333333333
+        },
+        {
+          "ms": 2710,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 274.66666666666663,
+          "y": 432.0
+        },
+        {
+          "ms": 2727,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 278.0,
+          "y": 432.6666666666667
+        },
+        {
+          "ms": 2743,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 282.0,
+          "y": 433.0
+        },
+        {
+          "ms": 2760,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 285.66666666666663,
+          "y": 433.6666666666667
+        },
+        {
+          "ms": 2776,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 289.66666666666663,
+          "y": 434.3333333333333
+        },
+        {
+          "ms": 2793,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 293.66666666666663,
+          "y": 435.0
+        },
+        {
+          "ms": 2814,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 298.0,
+          "y": 435.6666666666667
+        },
+        {
+          "ms": 2832,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 302.0,
+          "y": 436.3333333333333
+        },
+        {
+          "ms": 2849,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 306.3333333333333,
+          "y": 437.0
+        },
+        {
+          "ms": 2862,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 310.3333333333333,
+          "y": 437.6666666666667
+        },
+        {
+          "ms": 2876,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 314.66666666666663,
+          "y": 438.3333333333333
+        },
+        {
+          "ms": 2893,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 319.0,
+          "y": 439.0
+        },
+        {
+          "ms": 2909,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 323.3333333333333,
+          "y": 439.6666666666667
+        },
+        {
+          "ms": 2926,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 327.66666666666663,
+          "y": 440.3333333333333
+        },
+        {
+          "ms": 2943,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 332.0,
+          "y": 441.0
+        },
+        {
+          "ms": 2959,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 336.0,
+          "y": 441.6666666666667
+        },
+        {
+          "ms": 2976,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 340.3333333333333,
+          "y": 442.3333333333333
+        },
+        {
+          "ms": 2993,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 344.6666666666667,
+          "y": 443.0
+        },
+        {
+          "ms": 3011,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 349.0,
+          "y": 443.6666666666667
+        },
+        {
+          "ms": 3026,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 353.0,
+          "y": 444.0
+        },
+        {
+          "ms": 3043,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 357.0,
+          "y": 444.6666666666667
+        },
+        {
+          "ms": 3060,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 361.3333333333333,
+          "y": 445.3333333333333
+        },
+        {
+          "ms": 3076,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 365.3333333333333,
+          "y": 446.0
+        },
+        {
+          "ms": 3093,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 369.0,
+          "y": 446.6666666666667
+        },
+        {
+          "ms": 3110,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 373.0,
+          "y": 447.3333333333333
+        },
+        {
+          "ms": 3127,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 376.6666666666667,
+          "y": 448.0
+        },
+        {
+          "ms": 3145,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 380.3333333333333,
+          "y": 448.3333333333333
+        },
+        {
+          "ms": 3163,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 383.6666666666667,
+          "y": 449.0
+        },
+        {
+          "ms": 3177,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 387.0,
+          "y": 449.3333333333333
+        },
+        {
+          "ms": 3194,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 390.0,
+          "y": 450.0
+        },
+        {
+          "ms": 3210,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 392.6666666666667,
+          "y": 450.3333333333333
+        },
+        {
+          "ms": 3226,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 395.0,
+          "y": 450.6666666666667
+        },
+        {
+          "ms": 3244,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 397.0,
+          "y": 451.0
+        },
+        {
+          "ms": 7248,
+          "type": "PointerUpEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 397.0,
+          "y": 451.0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "pid": 22808,
+      "platform": "android",
+      "buildMode": "debug",
+      "rtl": false,
+      "scroll": true,
+      "body": true,
+      "canonicalCharacters": 5930,
+      "sourceSha256": "e0cf7cb2479530f5b0d4e35f26ee206a57a1ea921f9a53b1ce33c4e160b5fa3b",
+      "initialBandCharacters": 784,
+      "bandEndAtRelease": 3554,
+      "windowsAtRelease": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "fullChapterReads": 0,
+      "initialCanonicalSelection": {
+        "start": 444,
+        "end": 451
+      },
+      "canonicalAnnotation": {
+        "key": "paging:synthetic",
+        "revision": "5930-8f090dff-8367d5e5",
+        "start": 444,
+        "end": 3553
+      },
+      "initialSelection": {
+        "start": 517,
+        "end": 524
+      },
+      "finalSelection": {
+        "start": 517,
+        "end": 4128
+      },
+      "selectionAtPointerRelease": {
+        "start": 517,
+        "end": 4128,
+        "sourceStart": 444,
+        "sourceEnd": 3553
+      },
+      "readsAtPointerRelease": 9,
+      "readsAfterWait": 9,
+      "readingSourceAtRelease": 2538,
+      "readingSourceAfterWait": 2538,
+      "pageAtRelease": 2,
+      "pageAfterReleaseWait": 2,
+      "fixedStartStayed": true,
+      "quoteSha256": "1b66b0369bd0c73662c37ada07be6001a3e5bce147c5dbddc97050ec1c050ebb",
+      "frameworkErrors": [],
+      "selectionSamples": [
+        {
+          "ms": 1614,
+          "start": null,
+          "end": null,
+          "sourceBase": null,
+          "sourceExtent": null,
+          "page": 0,
+          "windows": [
+            0,
+            1
+          ]
+        },
+        {
+          "ms": 2207,
+          "start": 517,
+          "end": 524,
+          "sourceBase": 444,
+          "sourceExtent": 451,
+          "page": 0,
+          "windows": [
+            0,
+            1
+          ]
+        },
+        {
+          "ms": 2638,
+          "start": 517,
+          "end": 592,
+          "sourceBase": 444,
+          "sourceExtent": 508,
+          "page": 0,
+          "windows": [
+            0,
+            1
+          ]
+        },
+        {
+          "ms": 2713,
+          "start": 517,
+          "end": 638,
+          "sourceBase": 444,
+          "sourceExtent": 549,
+          "page": 0,
+          "windows": [
+            0,
+            1
+          ]
+        },
+        {
+          "ms": 2816,
+          "start": 517,
+          "end": 706,
+          "sourceBase": 444,
+          "sourceExtent": 606,
+          "page": 0,
+          "windows": [
+            0,
+            1
+          ]
+        },
+        {
+          "ms": 2889,
+          "start": 517,
+          "end": 752,
+          "sourceBase": 444,
+          "sourceExtent": 647,
+          "page": 0,
+          "windows": [
+            0,
+            1
+          ]
+        },
+        {
+          "ms": 2965,
+          "start": 517,
+          "end": 820,
+          "sourceBase": 444,
+          "sourceExtent": 704,
+          "page": 0,
+          "windows": [
+            0,
+            1
+          ]
+        },
+        {
+          "ms": 3038,
+          "start": 517,
+          "end": 866,
+          "sourceBase": 444,
+          "sourceExtent": 745,
+          "page": 0,
+          "windows": [
+            0,
+            1
+          ]
+        },
+        {
+          "ms": 3138,
+          "start": 517,
+          "end": 910,
+          "sourceBase": 444,
+          "sourceExtent": 783,
+          "page": 0,
+          "windows": [
+            0,
+            1
+          ]
+        },
+        {
+          "ms": 3945,
+          "start": 517,
+          "end": 1368,
+          "sourceBase": 444,
+          "sourceExtent": 1177,
+          "page": 0,
+          "windows": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "ms": 4494,
+          "start": 517,
+          "end": 1828,
+          "sourceBase": 444,
+          "sourceExtent": 1573,
+          "page": 0,
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "ms": 5041,
+          "start": 517,
+          "end": 2288,
+          "sourceBase": 444,
+          "sourceExtent": 1969,
+          "page": 1,
+          "windows": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "ms": 5591,
+          "start": 517,
+          "end": 2748,
+          "sourceBase": 444,
+          "sourceExtent": 2365,
+          "page": 1,
+          "windows": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "ms": 6175,
+          "start": 517,
+          "end": 3208,
+          "sourceBase": 444,
+          "sourceExtent": 2761,
+          "page": 1,
+          "windows": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "ms": 6764,
+          "start": 517,
+          "end": 3668,
+          "sourceBase": 444,
+          "sourceExtent": 3157,
+          "page": 2,
+          "windows": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        {
+          "ms": 7341,
+          "start": 517,
+          "end": 4128,
+          "sourceBase": 444,
+          "sourceExtent": 3553,
+          "page": 2,
+          "windows": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        },
+        {
+          "ms": 12765,
+          "start": null,
+          "end": null,
+          "sourceBase": null,
+          "sourceExtent": null,
+          "page": 2,
+          "windows": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        }
+      ],
+      "report": {
+        "path": "/tmp/fbooks-selection-body-final3-ltr-android-scroll-20261124/report.json",
+        "sha256": "294970a5a3b9f02175b4c03707f905f8749aab70b7315e5f1112b001135ee65f",
+        "bytes": 35103
+      },
+      "driverLog": {
+        "path": "/tmp/fbooks-selection-body-final3-ltr-android-scroll-20261124.log",
+        "sha256": "f615ba0dc2a4043cc69d6220a826487c982fedc07b8bed27bc22550d1376fbd8",
+        "bytes": 97
+      },
+      "actions": {
+        "path": "/tmp/fbooks-selection-body-final3-ltr-android-scroll-20261124/actions.json",
+        "sha256": "dd6ba48ceb4aae824c3583379b95e3192aba31ae6600a779d8f3d2d23b3b730f",
+        "bytes": 2413
+      },
+      "bodyPointer": 1,
+      "bodyPointerEvents": [
+        {
+          "ms": 1685,
+          "type": "PointerDownEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 201.52380952380952,
+          "y": 472.3809523809524
+        },
+        {
+          "ms": 2622,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 201.9047619047619,
+          "y": 513.5238095238095
+        },
+        {
+          "ms": 2700,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 202.28571428571428,
+          "y": 555.047619047619
+        },
+        {
+          "ms": 2792,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 202.66666666666666,
+          "y": 596.1904761904761
+        },
+        {
+          "ms": 2873,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 203.04761904761904,
+          "y": 637.7142857142857
+        },
+        {
+          "ms": 2956,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 203.42857142857142,
+          "y": 678.8571428571429
+        },
+        {
+          "ms": 3037,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 204.1904761904762,
+          "y": 720.0
+        },
+        {
+          "ms": 3123,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 204.57142857142858,
+          "y": 761.5238095238095
+        },
+        {
+          "ms": 3214,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 204.95238095238096,
+          "y": 802.6666666666666
+        },
+        {
+          "ms": 3301,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 205.33333333333334,
+          "y": 844.1904761904761
+        },
+        {
+          "ms": 3382,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 205.71428571428572,
+          "y": 885.3333333333334
+        },
+        {
+          "ms": 7487,
+          "type": "PointerUpEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 205.71428571428572,
+          "y": 885.3333333333334
+        }
+      ],
+      "passed": true
+    },
+    {
+      "pid": 57560,
+      "platform": "ios",
+      "buildMode": "debug",
+      "rtl": false,
+      "scroll": true,
+      "body": true,
+      "canonicalCharacters": 5930,
+      "sourceSha256": "e0cf7cb2479530f5b0d4e35f26ee206a57a1ea921f9a53b1ce33c4e160b5fa3b",
+      "initialBandCharacters": 784,
+      "bandEndAtRelease": 3554,
+      "windowsAtRelease": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "fullChapterReads": 0,
+      "initialCanonicalSelection": {
+        "start": 346,
+        "end": 353
+      },
+      "canonicalAnnotation": {
+        "key": "paging:synthetic",
+        "revision": "5930-8f090dff-8367d5e5",
+        "start": 346,
+        "end": 3544
+      },
+      "initialSelection": {
+        "start": 403,
+        "end": 410
+      },
+      "finalSelection": {
+        "start": 403,
+        "end": 4118
+      },
+      "selectionAtPointerRelease": {
+        "start": 403,
+        "end": 4118,
+        "sourceStart": 346,
+        "sourceEnd": 3544
+      },
+      "readsAtPointerRelease": 9,
+      "readsAfterWait": 9,
+      "readingSourceAtRelease": 2629,
+      "readingSourceAfterWait": 2629,
+      "pageAtRelease": 3,
+      "pageAfterReleaseWait": 3,
+      "fixedStartStayed": true,
+      "quoteSha256": "b593b87dbfc8bfb1a48bfbf65c1d7117cda6e0e20d629606117527eb9a7368d0",
+      "frameworkErrors": [],
+      "selectionSamples": [
+        {
+          "ms": 1598,
+          "start": null,
+          "end": null,
+          "sourceBase": null,
+          "sourceExtent": null,
+          "page": 0,
+          "windows": [
+            0,
+            1
+          ]
+        },
+        {
+          "ms": 2267,
+          "start": 403,
+          "end": 410,
+          "sourceBase": 346,
+          "sourceExtent": 353,
+          "page": 0,
+          "windows": [
+            0,
+            1
+          ]
+        },
+        {
+          "ms": 2700,
+          "start": 403,
+          "end": 445,
+          "sourceBase": 346,
+          "sourceExtent": 382,
+          "page": 0,
+          "windows": [
+            0,
+            1
+          ]
+        },
+        {
+          "ms": 2750,
+          "start": 403,
+          "end": 486,
+          "sourceBase": 346,
+          "sourceExtent": 418,
+          "page": 0,
+          "windows": [
+            0,
+            1
+          ]
+        },
+        {
+          "ms": 2772,
+          "start": 403,
+          "end": 524,
+          "sourceBase": 346,
+          "sourceExtent": 451,
+          "page": 0,
+          "windows": [
+            0,
+            1
+          ]
+        },
+        {
+          "ms": 2796,
+          "start": 403,
+          "end": 558,
+          "sourceBase": 346,
+          "sourceExtent": 480,
+          "page": 0,
+          "windows": [
+            0,
+            1
+          ]
+        },
+        {
+          "ms": 2848,
+          "start": 403,
+          "end": 600,
+          "sourceBase": 346,
+          "sourceExtent": 516,
+          "page": 0,
+          "windows": [
+            0,
+            1
+          ]
+        },
+        {
+          "ms": 2897,
+          "start": 403,
+          "end": 638,
+          "sourceBase": 346,
+          "sourceExtent": 549,
+          "page": 0,
+          "windows": [
+            0,
+            1
+          ]
+        },
+        {
+          "ms": 2922,
+          "start": 403,
+          "end": 672,
+          "sourceBase": 346,
+          "sourceExtent": 578,
+          "page": 0,
+          "windows": [
+            0,
+            1
+          ]
+        },
+        {
+          "ms": 2948,
+          "start": 403,
+          "end": 714,
+          "sourceBase": 346,
+          "sourceExtent": 614,
+          "page": 0,
+          "windows": [
+            0,
+            1
+          ]
+        },
+        {
+          "ms": 2998,
+          "start": 403,
+          "end": 745,
+          "sourceBase": 346,
+          "sourceExtent": 640,
+          "page": 0,
+          "windows": [
+            0,
+            1
+          ]
+        },
+        {
+          "ms": 3022,
+          "start": 403,
+          "end": 786,
+          "sourceBase": 346,
+          "sourceExtent": 676,
+          "page": 0,
+          "windows": [
+            0,
+            1
+          ]
+        },
+        {
+          "ms": 3047,
+          "start": 403,
+          "end": 828,
+          "sourceBase": 346,
+          "sourceExtent": 712,
+          "page": 0,
+          "windows": [
+            0,
+            1
+          ]
+        },
+        {
+          "ms": 3098,
+          "start": 403,
+          "end": 857,
+          "sourceBase": 346,
+          "sourceExtent": 737,
+          "page": 0,
+          "windows": [
+            0,
+            1
+          ]
+        },
+        {
+          "ms": 3148,
+          "start": 403,
+          "end": 900,
+          "sourceBase": 346,
+          "sourceExtent": 774,
+          "page": 0,
+          "windows": [
+            0,
+            1
+          ]
+        },
+        {
+          "ms": 3771,
+          "start": 403,
+          "end": 1358,
+          "sourceBase": 346,
+          "sourceExtent": 1168,
+          "page": 0,
+          "windows": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "ms": 4323,
+          "start": 403,
+          "end": 1818,
+          "sourceBase": 346,
+          "sourceExtent": 1564,
+          "page": 0,
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "ms": 4872,
+          "start": 403,
+          "end": 2278,
+          "sourceBase": 346,
+          "sourceExtent": 1960,
+          "page": 1,
+          "windows": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "ms": 5451,
+          "start": 403,
+          "end": 2738,
+          "sourceBase": 346,
+          "sourceExtent": 2356,
+          "page": 1,
+          "windows": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "ms": 6001,
+          "start": 403,
+          "end": 3198,
+          "sourceBase": 346,
+          "sourceExtent": 2752,
+          "page": 2,
+          "windows": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "ms": 6550,
+          "start": 403,
+          "end": 3658,
+          "sourceBase": 346,
+          "sourceExtent": 3148,
+          "page": 2,
+          "windows": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        {
+          "ms": 7103,
+          "start": 403,
+          "end": 4118,
+          "sourceBase": 346,
+          "sourceExtent": 3544,
+          "page": 3,
+          "windows": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        }
+      ],
+      "report": {
+        "path": "/tmp/fbooks-selection-body-final3-ltr-ios-scroll-20261124/report.json",
+        "sha256": "f21cd508206fd460927ecf8601e5a4c02fa935b8136450c574c65a067666bfe2",
+        "bytes": 48567
+      },
+      "driverLog": {
+        "path": "/tmp/fbooks-selection-body-final3-ltr-ios-scroll-20261124.log",
+        "sha256": "feb7ee7c8a899df3a77f2d406aec9edbe0409be0b99509eaef2341937e8e9c91",
+        "bytes": 93
+      },
+      "actions": {
+        "path": "/tmp/fbooks-selection-body-final3-ltr-ios-scroll-20261124/actions.json",
+        "sha256": "0c07c84d2e75db5f17e6a814b19af6f1de69b23752f01c6b988531cd4193de12",
+        "bytes": 2168
+      },
+      "bodyPointer": 1,
+      "bodyPointerEvents": [
+        {
+          "ms": 1742,
+          "type": "PointerDownEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 262.0,
+          "y": 430.0
+        },
+        {
+          "ms": 2669,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 260.66666666666663,
+          "y": 438.3333333333333
+        },
+        {
+          "ms": 2678,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 259.3333333333333,
+          "y": 447.3333333333333
+        },
+        {
+          "ms": 2699,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 258.0,
+          "y": 457.0
+        },
+        {
+          "ms": 2710,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 256.3333333333333,
+          "y": 467.6666666666667
+        },
+        {
+          "ms": 2728,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 254.66666666666666,
+          "y": 478.3333333333333
+        },
+        {
+          "ms": 2749,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 253.0,
+          "y": 489.6666666666667
+        },
+        {
+          "ms": 2761,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 251.33333333333334,
+          "y": 501.3333333333333
+        },
+        {
+          "ms": 2778,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 249.33333333333334,
+          "y": 513.0
+        },
+        {
+          "ms": 2793,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 247.66666666666666,
+          "y": 525.3333333333333
+        },
+        {
+          "ms": 2812,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 245.66666666666666,
+          "y": 537.6666666666666
+        },
+        {
+          "ms": 2827,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 244.0,
+          "y": 550.0
+        },
+        {
+          "ms": 2844,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 242.0,
+          "y": 562.6666666666666
+        },
+        {
+          "ms": 2862,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 240.0,
+          "y": 575.3333333333333
+        },
+        {
+          "ms": 2877,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 238.33333333333334,
+          "y": 588.0
+        },
+        {
+          "ms": 2895,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 236.33333333333334,
+          "y": 601.0
+        },
+        {
+          "ms": 2910,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 234.33333333333334,
+          "y": 613.6666666666666
+        },
+        {
+          "ms": 2929,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 230.33333333333334,
+          "y": 639.6666666666666
+        },
+        {
+          "ms": 2960,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 228.66666666666666,
+          "y": 652.3333333333333
+        },
+        {
+          "ms": 2978,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 224.66666666666666,
+          "y": 678.0
+        },
+        {
+          "ms": 3010,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 222.66666666666666,
+          "y": 690.6666666666666
+        },
+        {
+          "ms": 3027,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 221.0,
+          "y": 703.0
+        },
+        {
+          "ms": 3044,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 219.0,
+          "y": 715.3333333333334
+        },
+        {
+          "ms": 3062,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 217.33333333333334,
+          "y": 727.6666666666666
+        },
+        {
+          "ms": 3077,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 215.33333333333334,
+          "y": 739.6666666666666
+        },
+        {
+          "ms": 3094,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 213.66666666666666,
+          "y": 751.3333333333334
+        },
+        {
+          "ms": 3111,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 212.0,
+          "y": 763.0
+        },
+        {
+          "ms": 3127,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 210.33333333333334,
+          "y": 774.0
+        },
+        {
+          "ms": 3145,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 208.66666666666666,
+          "y": 784.6666666666666
+        },
+        {
+          "ms": 3160,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 207.0,
+          "y": 795.0
+        },
+        {
+          "ms": 3176,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 205.66666666666666,
+          "y": 804.6666666666666
+        },
+        {
+          "ms": 3193,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 204.33333333333334,
+          "y": 813.6666666666666
+        },
+        {
+          "ms": 3210,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 203.0,
+          "y": 822.0
+        },
+        {
+          "ms": 3226,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 202.0,
+          "y": 829.0
+        },
+        {
+          "ms": 3244,
+          "type": "PointerMoveEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 201.0,
+          "y": 835.0
+        },
+        {
+          "ms": 7247,
+          "type": "PointerUpEvent",
+          "pointer": 1,
+          "kind": "touch",
+          "x": 201.0,
+          "y": 835.0
+        }
+      ],
+      "passed": true
+    }
+  ],
+  "coordinateContract": {
+    "body": "按词／段拖选保留起始边界区间；SDK 反向越过原词时可在其两侧枢轴间切换，每个样本仍须包含起始整词，sourceBase 只能在起始词边界内",
+    "handles": "此前独立手柄仍固定单一规范端点；与 body 的整词／整段语义分别验收",
+    "raw": "SDK 原始偏移含空白；规范 key／revision／范围与实际非空白正文严格一致，原始值保留供观察",
+    "geometry": "字形矩形按 Selectable 本地坐标完整缓存，测试右键点裁剪到实际正文内边距内并验证 RenderParagraph 命中"
+  },
+  "cancellationContract": "鼠标 SDK onCancel 显式清除选择；不恢复已被清除的选区。触摸／独立手柄的已提交松手范围继续恢复。所有未提交晚到结果均不发布。",
+  "framework": {
+    "flutter": "3.47.9 stable",
+    "frameworkRevision": "c197ca5199",
+    "dart": "3.13.7",
+    "confirmedSdkGap": "MultiSelectableSelectionContainerDelegate.getSelectionGeometry 收集矩形时仅升序遍历 startIndex..endIndex，反向嵌套选择可能无矩形。应用从严格验证的规范范围投影真实字形，无 SDK 修改。"
+  },
+  "visual": {
+    "sizes": [
+      [
+        390,
+        844
+      ],
+      [
+        800,
+        1000
+      ],
+      [
+        1280,
+        900
+      ]
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "modes": [
+      "touch",
+      "mouse"
+    ],
+    "font": "Arial；Widget 菜单字形仍为测试绑定默认字形，真实移动菜单另由系统树和原生点击核对",
+    "originals": [
+      {
+        "bytes": 153889,
+        "format": "PNG",
+        "height": 844,
+        "path": "/tmp/fbooks-body-menu-touch-390-light.png",
+        "width": 390,
+        "sha256": "9caee19b44d531dc27bb2e88cae7db1bfef5fbc855219a47730a7422123157fd"
+      },
+      {
+        "bytes": 190136,
+        "format": "PNG",
+        "height": 1000,
+        "path": "/tmp/fbooks-body-menu-touch-800-light.png",
+        "width": 800,
+        "sha256": "643fdee0db2f7b626ba87ba069d8c90a2b1e329dbfaf6c6e3126b563863b7466"
+      },
+      {
+        "bytes": 185145,
+        "format": "PNG",
+        "height": 900,
+        "path": "/tmp/fbooks-body-menu-touch-1280-light.png",
+        "width": 1280,
+        "sha256": "495af65c3693f47aad8afe800a82660d8980a7f715101c3d19996f9c657b2683"
+      },
+      {
+        "bytes": 150894,
+        "format": "PNG",
+        "height": 844,
+        "path": "/tmp/fbooks-body-menu-touch-390-dark.png",
+        "width": 390,
+        "sha256": "7a7669e8f21fedc9f970f1fd510087bcf8e4671cf7ad026b9e609f00f0057ea8"
+      },
+      {
+        "bytes": 188333,
+        "format": "PNG",
+        "height": 1000,
+        "path": "/tmp/fbooks-body-menu-touch-800-dark.png",
+        "width": 800,
+        "sha256": "6d20591f5cb07a3892e325a8d78d4d4879fecaf51b500447cfa7db22d2f919ec"
+      },
+      {
+        "bytes": 184732,
+        "format": "PNG",
+        "height": 900,
+        "path": "/tmp/fbooks-body-menu-touch-1280-dark.png",
+        "width": 1280,
+        "sha256": "5db120dbbe659dbd4e574d23e3880a26d6698a59f79f56aceae4c40640a18303"
+      },
+      {
+        "bytes": 156701,
+        "format": "PNG",
+        "height": 844,
+        "path": "/tmp/fbooks-body-menu-mouse-390-light.png",
+        "width": 390,
+        "sha256": "e756161453f19ff6866b2d76b5462ebafe0e196e4f50e6797feb52ee8f8920ae"
+      },
+      {
+        "bytes": 193425,
+        "format": "PNG",
+        "height": 1000,
+        "path": "/tmp/fbooks-body-menu-mouse-800-light.png",
+        "width": 800,
+        "sha256": "4d143baa9dccaf42fc74cb667f0090c2b88f691f06a3c5e6cbba75b76951c24f"
+      },
+      {
+        "bytes": 181649,
+        "format": "PNG",
+        "height": 900,
+        "path": "/tmp/fbooks-body-menu-mouse-1280-light.png",
+        "width": 1280,
+        "sha256": "16bb976a0d5378f7893c39cfc3f52a66b8b74d85792e5bb179d3e48a72587b63"
+      },
+      {
+        "bytes": 153686,
+        "format": "PNG",
+        "height": 844,
+        "path": "/tmp/fbooks-body-menu-mouse-390-dark.png",
+        "width": 390,
+        "sha256": "44b6ade9255438104f82fd2a569920c781aec4a1c519df5d054af8cb799e234e"
+      },
+      {
+        "bytes": 191470,
+        "format": "PNG",
+        "height": 1000,
+        "path": "/tmp/fbooks-body-menu-mouse-800-dark.png",
+        "width": 800,
+        "sha256": "79c91ccac9fda6153e0c39166243e53f62fad65fac8b4ec2b6056c1490662c33"
+      },
+      {
+        "bytes": 181148,
+        "format": "PNG",
+        "height": 900,
+        "path": "/tmp/fbooks-body-menu-mouse-1280-dark.png",
+        "width": 1280,
+        "sha256": "0bb8bfaa0ed1b1fc4e9351aba097f4bd81903f9d46919dbccb02197445b5c5cf"
+      }
+    ],
+    "contacts": {
+      "touch": {
+        "png": {
+          "path": "/tmp/fbooks-body-touch-contact.png",
+          "sha256": "8ef5a725202ae40fceab702a3c98c9657ec04e21424a7e89fc374c2a0d968c2a",
+          "bytes": 480017
+        },
+        "jpeg": {
+          "path": "/tmp/fbooks-body-touch-contact.jpg",
+          "sha256": "562e2114561db7653bbdccc86c1f0f40c29d1656dbdea6b05a9cb0af87619f12",
+          "bytes": 194344
+        },
+        "pixels": [
+          720,
+          1040
+        ]
+      },
+      "mouse": {
+        "png": {
+          "path": "/tmp/fbooks-body-mouse-contact.png",
+          "sha256": "08f36b4ac3520f3419dffb8770286c5616796f19ab4bf94110f4f903b75db257",
+          "bytes": 477417
+        },
+        "jpeg": {
+          "path": "/tmp/fbooks-body-mouse-contact.jpg",
+          "sha256": "7f8c9910ea5ba565b302a2099afcf81c0b96dc0d139eb79e400748d3eba18d3c",
+          "bytes": 186868
+        },
+        "pixels": [
+          720,
+          1040
+        ]
+      }
+    },
+    "inspection": "已查看最终两张六组全图缩小拼图，菜单与选区在三尺寸可见；全部按钮另实际点击。实际像素与字节见 originals／contacts。"
+  },
+  "historicalFailures": [
+    {
+      "path": "/tmp/fbooks-selection-body-commit-move12-red.log",
+      "sha256": "f01e90c47ecc20fc790f503e020a379418d0a167ec2a755d83b502a90d34fe6d",
+      "bytes": 25555,
+      "classification": "产品问题：窗口提交后、绘制前的真实移动被旧恢复范围覆盖，离边仍继续切页；最后指针意图在登记稳定后应用并重查边缘"
+    },
+    {
+      "path": "/tmp/fbooks-selection-body-commit-move48.log",
+      "sha256": "7f80419556f63e05807def957ca3e5d88f9539e48597ebae5288209d70e49890",
+      "bytes": 29374,
+      "classification": "补充范围发现 RTL 首帧已绘制字形尚未登记；直接读取 live range 仍漏掉真实输入"
+    },
+    {
+      "path": "/tmp/fbooks-selection-body-commit-move48-rebase.log",
+      "sha256": "887a6e1b28ab95955b8e19d9d5fe06262a0f642bb578880611e03078cefc38cc",
+      "bytes": 21551,
+      "classification": "被撤回的复杂方案：在指针路由内重建范围仍无法选入尚未登记的字形，最终仅排队真实意图"
+    },
+    {
+      "path": "/tmp/fbooks-selection-body-page-handoff5-red.log",
+      "sha256": "c8b73ac5576d615a8a3c1ee39eea38e52ec23a24bb406bee9bcdff9c1e3e5ae9",
+      "bytes": 11209,
+      "classification": "产品问题：逻辑页先切换而活动端下一帧才更新，帧间松手留下未被选中的新页；现同一步提交逻辑页与活动端"
+    },
+    {
+      "path": "/tmp/fbooks-selection-body-ios-paged-final2-20261124/report.json",
+      "sha256": "3d4abe04c4e95ff3767ba9da9e4f6e40c601e84d147ca40c0da1b0a0a8a434f4",
+      "bytes": 55936,
+      "classification": "旧阶段 iOS 原生失败：松手瞬间 page2、等待后 page3；当前 final3 最新原子切页构建重新验收，不计旧记录为最终通过"
+    },
+    {
+      "path": "/tmp/fbooks-selection-window-body40-red.log",
+      "sha256": "64779aae4a1cf27bd0cfde8af975365631d487dfa9e126a815b6abdef7ed61ea",
+      "bytes": 86664,
+      "classification": "未接线对照：40 组正文指针无法扩窗"
+    },
+    {
+      "path": "/tmp/fbooks-selection-window-body40-first.log",
+      "sha256": "51917f5510123e00c848f489d53a67ed75353ea5e4e91bdc2fb2bbd3e53b80e0",
+      "bytes": 60338,
+      "classification": "首次测试未遵循桌面既有长按／Alt 入口，并把 SDK 整词反向的合法枢轴变化误判为固定端漂移；入口与语义断言已纠正"
+    },
+    {
+      "path": "/tmp/fbooks-selection-window-body40-word-geometry.log",
+      "sha256": "d24f9dabd216b8047d53b8103633c5a602273836fe204abd06c32e8da0590bd1",
+      "bytes": 30309,
+      "classification": "反向嵌套 SDK 选择矩形缺失，原选文有效却无法保持右键；已补帧后规范字形投影"
+    },
+    {
+      "path": "/tmp/fbooks-selection-window-body40-rects.log",
+      "sha256": "7998b13aeba3e15912ee58970b686f2eef5b16af1e386cb2cf9b2dcb31a12784",
+      "bytes": 1621949,
+      "classification": "已撤回：几何 getter 读取不稳定嵌套范围，引发通知重入"
+    },
+    {
+      "path": "/tmp/fbooks-selection-window-body40-stable-rects.log",
+      "sha256": "2f047c615b93234e714d2092f1d505d9a07d661e7ad3a704ec68cc8aabda993a",
+      "bytes": 1780996,
+      "classification": "已撤回：getter 查询构建前 hasSize／变换，引发尚无 renderObject 断言；最终 getter 只读本地坐标缓存"
+    },
+    {
+      "path": "/tmp/fbooks-selection-window-body-lifecycle-first.log",
+      "sha256": "013f4b7cdf127ac75491b6147cb56f6db76744f7039b2da9c51fc0a28fc02e09",
+      "bytes": 77315,
+      "classification": "SDK 鼠标取消显式 clear；共享测试误要求保留，已按实际平台契约核对为空且不提交旧读取"
+    },
+    {
+      "path": "/tmp/fbooks-selection-window-body-module-next.log",
+      "sha256": "e0742d442844e698b2eff9a9b2df7f76458d4cee5cbb4875b9dd2d23739abf4d",
+      "bytes": 5557,
+      "classification": "测试矩阵复用时循环闭包放错，编译失败；已修正并完成最终相关／全量"
+    },
+    {
+      "path": "/tmp/fbooks-selection-body-font48.log",
+      "sha256": "df47caf29811bf71cee5671131a85b2c9572fd8bf1cf0a14107e2f29ae5bd004",
+      "bytes": 15683,
+      "classification": "真实字体 LTR 滚动的右键点落在正文内边距裁剪外；命中路径无正文，并非选文或缓存范围错误"
+    },
+    {
+      "path": "/tmp/fbooks-selection-body-font48-projected.log",
+      "sha256": "37eac2d2abf865ab63fd981364a6cc4c4f8676ee4cf98f1613ffbe7179db5f6e",
+      "bytes": 15683,
+      "classification": "为诊断尝试全量替换正向矩形未解决上述测试命中问题，已撤回，仅保留 SDK 矩形缺失修复"
+    },
+    {
+      "path": "/tmp/fbooks-selection-body-menu-hit-trace.log",
+      "sha256": "3bd1a1dfd648f8a0731460aa4cba67fa548bc523f006b72e11b92ee26ecf85ad",
+      "bytes": 41393,
+      "classification": "实际命中证明裁剪区外无 RenderParagraph；最终测试仅在真实可见正文中右键，并断言命中正文"
+    },
+    {
+      "path": "/tmp/fbooks-selection-body-ios-paged.log",
+      "sha256": "b2857af8458c49fee2cca05efbba40b9ea8c530ff8124cec7e10dbd9438840cf",
+      "bytes": 385,
+      "classification": "应用检查已通过，但主机沿用长按＋手柄＋菜单至少三次 down 的旧断言；body 使用长按拖动一指针＋菜单，已修正并重验"
+    }
+  ],
+  "logs": {
+    "related": {
+      "path": "/tmp/fbooks-selection-body-final-related.log",
+      "sha256": "08d8924c71f9c35f499be649fd87c726014b3c25dc617126f046efc4b3b742e4",
+      "bytes": 121442
+    },
+    "sourceFont": {
+      "path": "/tmp/fbooks-selection-body-final-font.log",
+      "sha256": "8e4073f008bc4754b710b2221104aa471a014755183de182a786180637d3f061",
+      "bytes": 17524
+    },
+    "visual12": {
+      "path": "/tmp/fbooks-selection-body-final-visual12.log",
+      "sha256": "5115f1987f7363c66754a03965ba92b883fc98c74119aa1de6af235adfd60596",
+      "bytes": 1431
+    },
+    "analyze": {
+      "path": "/tmp/fbooks-selection-body-final-analyze.log",
+      "sha256": "3782eb398a67ee3a4041334fec9a869151d308850a2bf3304d9d63a7535a37d2",
+      "bytes": 96
+    },
+    "full": {
+      "path": "/tmp/fbooks-selection-body-final-full.log",
+      "sha256": "2d60a32973d7004f4b0535af15b16bd79540d2cf7ad3d5da664fed31ada1b8a1",
+      "bytes": 1190376
+    },
+    "wordOrigin8Red": {
+      "path": "/tmp/fbooks-selection-window-body-origin8-red.log",
+      "sha256": "dc515f6da0ec37631093308d505b7f750c319786b42f7a739fe6d8f527b709b4",
+      "bytes": 17296
+    },
+    "wordOrigin8Green": {
+      "path": "/tmp/fbooks-selection-window-body-origin8-green.log",
+      "sha256": "a8104bf04c01f24e7d2721ea58ec0103fd576a21c6006a084107581f260a2f1d",
+      "bytes": 1365
+    },
+    "wheel2Red": {
+      "path": "/tmp/fbooks-selection-body-wheel2-red.log",
+      "sha256": "5333475608c9f15362fbbacd3fa15f9f7d69bb3225f7803e0eac61d9657151ba",
+      "bytes": 4590
+    },
+    "wheel2Green": {
+      "path": "/tmp/fbooks-selection-body-wheel2-green.log",
+      "sha256": "c2bb045ace8507b5456d9c6c9db46aae87cc0dfbdb80c16c6b8a176a0da1b7df",
+      "bytes": 402
+    },
+    "mouseWordParagraph8": {
+      "path": "/tmp/fbooks-selection-body-mouse-origin8.log",
+      "sha256": "4cd70816a0352c63f734923699f727f036ac5568b9adfe429d0b58eb43e8e7ab",
+      "bytes": 1277
+    }
+  },
+  "sourceSha256": {
+    "lib/features/reader/presentation/flow_text_selection.dart": "8ea7638f1c81163547f2c6bbbfd79d7b80cbfc6533c4a2238e3dbce3c75dd379",
+    "lib/features/reader/presentation/flow_content_viewport.dart": "80c29d0ace3b371e382a88e9d0e6b6d36ff0f2ae21e8bc3e59fec102ee100f5b",
+    "lib/features/reader/presentation/flow_reader_page.dart": "ea2a47acdd3a8c76f8a645007e7ca284f6ec678ba33bad74b8b645224e4dbbef",
+    "lib/features/reader/presentation/flow_window_chapter_view.dart": "815b794d74bc34b564a777ff3b69bef9a028f1792ce1b371bae6e8e899fabcf1",
+    "lib/features/reader/presentation/flow_selection_boundary.dart": "a9d945dc36f6b753207412d432ca91724ae79e7460e133443c95ce3ef02ce6b3",
+    "test/features/reader/presentation/flow_selection_paging_test.dart": "0d5eec621adb78b14807d512d8ee347d3b56c3866a9b8c64d710f70f51b11dde",
+    "tool/probe_flow_selection_paging.dart": "11ce002347e35cd38687ca3ea59659ca7bd20513fe807548bfc2205e89bfa8c6",
+    "tool/run_flow_selection_paging.py": "89f43ad7d8f99dde3301a6f651a448fccca82fd39d63adca3f92eb569ef501c3"
+  },
+  "scopeLimits": [
+    "同章、窗口化正文、单页分页／滚动；双页／跨章仍待推进",
+    "桌面鼠标为 Widget／真实字体／视觉交互验收，不计 macOS 系统输入或 Windows/Linux 原生运行",
+    "移动原生为模拟器系统注入，不计真实手指、真机手感、厂商行为或性能发布标准",
+    "合成探针不接数据库，不计新 OS 进程批注持久化",
+    "其他格式、所有输入辅助设备和所有双向内容仍保留原边界"
+  ],
+  "reusableKnowledgeAssessment": "无需新增或修改技能；SDK 边界身份、选择几何与真实命中边界、完整本地矩形缓存和鼠标取消语义已补入相关验收文档。"
+}

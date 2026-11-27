@@ -1,0 +1,43 @@
+{
+  "date": "2026-11-25",
+  "kind": "ios-same-process-reopen-native-close-locator-failure",
+  "sampleSha256": "a31973b35b706fc1cbcf752e2d5e4f4afb46f385b313628d33be8f584cc4b8f0",
+  "pid": 3711,
+  "initialOpenAccepted": true,
+  "initialOpenToReadableUs": 6136170,
+  "completedRepeatCycles": 0,
+  "failure": "Driver predicate requiring exactly one XCUIElementTypeButton with Close/\u5173\u95ed label did not match exactly one element. Count was not retained by this driver version.",
+  "failureClassification": "New probe native accessibility locator assumption; no evidence of a reader performance regression.",
+  "nativeCloseTapInjected": false,
+  "rawReport": "/tmp/fbooks-local-reopen-ios-01/initial/report.json",
+  "rawReportSha256": "e55ac1e53ac646575ff6ad6ccf921537678c671d572018d4572ea6ede92b5934",
+  "driverLog": "/tmp/fbooks-local-reopen-ios-01.log",
+  "driverLogSha256": "f00200a8b2d6ad79804ee2fd4294fb6372ac127a386893c0a3a73d6711cb6d7f",
+  "environment": "/tmp/fbooks-local-reopen-ios-01/environment.json",
+  "environmentSha256": "9448d7ee2ce8a7e2b784f661613e5ac7e14e31e6ff98fe5f9b67eafbd3f84821",
+  "sourceProvenance": "/tmp/fbooks-local-reopen-ios-provenance-01.json",
+  "sourceProvenanceSha256": "a09a39bbb4e0185af99ea47d91fc493c97b44e7169e196f088855dd21cade1c9",
+  "measurementSeriesAccepted": false,
+  "limits": [
+    "Initial open is a single accepted sample, not a completed repeated-open performance series.",
+    "Original directory and frozen binary retained; no timeout increase or in-place rerun."
+  ],
+  "followupDiagnosticPid": 3713,
+  "followupCloseMatchesBeforeNativeCenterTap": 0,
+  "followupCloseMatchesAfterNativeCenterTap": 1,
+  "confirmedProbeCause": "Reader controls are initially hidden. A native center tap reveals the unique visible enabled close button. Original driver omitted the toolbar reveal input.",
+  "diagnosticFiles": [
+    {
+      "path": "/tmp/fbooks-local-reopen-ios-close-diagnostic-02/close-accessibility.json",
+      "sha256": "1b6190955f9ba9e45649352440c5a2e6b79144346934560d9af9aebe5228003f"
+    },
+    {
+      "path": "/tmp/fbooks-local-reopen-ios-close-diagnostic-02/close-after-center-tap.json",
+      "sha256": "e8a1bef293f15e58e8e233c192322270e60323e74d57bdc97395d977ea8f1b99"
+    },
+    {
+      "path": "/tmp/fbooks-local-reopen-ios-close-diagnostic-02/screenshot-metadata.json",
+      "sha256": "97bcaef0dd6e4de78bcb17de1fc23fd9a00735cd6374e0fe7d3a7d7876b5e23f"
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "rows": [
+    {
+      "number": 1,
+      "pid": 17940,
+      "runDirectory": "20261126-windows-single-proof-first-android-01-17940-1795663197034030",
+      "readableUs": 1863747,
+      "openSampledRssPeakBytes": 395968512,
+      "processMaxRssBytes": 396238848,
+      "report": "/tmp/fbooks-windows-single-proof-first-android-20261126-01/01/report.json",
+      "sha256": "2b3a9b6e7226d01d41ec66942360942d2cb2e989814a7f1378f3fcdcf10f1d92"
+    },
+    {
+      "number": 2,
+      "pid": 18256,
+      "runDirectory": "20261126-windows-single-proof-first-android-01-18256-1795663201810470",
+      "readableUs": 1875888,
+      "openSampledRssPeakBytes": 347095040,
+      "processMaxRssBytes": 358187008,
+      "report": "/tmp/fbooks-windows-single-proof-first-android-20261126-01/02/report.json",
+      "sha256": "2975e2c23b3a39fc70169198cdfc891ccd1dfea7972b30122583fb316629d1cd"
+    },
+    {
+      "number": 3,
+      "pid": 18560,
+      "runDirectory": "20261126-windows-single-proof-first-android-01-18560-1795663206595955",
+      "readableUs": 1776250,
+      "openSampledRssPeakBytes": 355303424,
+      "processMaxRssBytes": 355573760,
+      "report": "/tmp/fbooks-windows-single-proof-first-android-20261126-01/03/report.json",
+      "sha256": "13d5cc10db3e5efc0a318f90b124c2f3603a4da22343e4dfa0dc37112d08ebba"
+    },
+    {
+      "number": 4,
+      "pid": 20116,
+      "runDirectory": "20261126-windows-single-proof-first-android-01-20116-1795663211238768",
+      "readableUs": 1810009,
+      "openSampledRssPeakBytes": 343474176,
+      "processMaxRssBytes": 361496576,
+      "report": "/tmp/fbooks-windows-single-proof-first-android-20261126-01/04/report.json",
+      "sha256": "9a5cfbaba80653311b44a528ef4edcf99746fbba8f15b7e1454c5f75d967f4ef"
+    },
+    {
+      "number": 5,
+      "pid": 20806,
+      "runDirectory": "20261126-windows-single-proof-first-android-01-20806-1795663215886145",
+      "readableUs": 1861764,
+      "openSampledRssPeakBytes": 342134784,
+      "processMaxRssBytes": 353013760,
+      "report": "/tmp/fbooks-windows-single-proof-first-android-20261126-01/05/report.json",
+      "sha256": "715c654bfe94dd951deb5feb980eac261f79bbb6f0abdb757a4aff8ec9da6fe4"
+    }
+  ],
+  "position": {
+    "index": 0,
+    "version": 1,
+    "key": "epub:chapter.xhtml#",
+    "revision": "1599690-46aa3ca3-a5ff2325",
+    "start": 20,
+    "end": 20
+  },
+  "samples": 5,
+  "distinctProcesses": 5,
+  "distinctDirectories": 5,
+  "minUs": 1776250,
+  "maxUs": 1875888,
+  "everyFirstConversionUnderTenSeconds": true,
+  "hardwareQualified": true,
+  "provenance": "/tmp/fbooks-windows-single-proof-first-android-provenance-01.json",
+  "run": "20261126-windows-single-proof-first-android-01",
+  "apkSha256": "11d48c005f7afaff005cbfcbb224e69f7c8c89792b3d108be1ab3aeda7db6baa",
+  "date": "2026-11-26",
+  "kind": "android-release-ultra-long-single-open-fixed-input-five-first-conversions",
+  "sampleSha256": "ebad50880d61d5b5ffef694044ecc9256c0bcf439844ba9c5ba6cf33a42564f9",
+  "canonicalUnits": 1599690,
+  "windowCount": 50,
+  "sameLibToolSourceAsCacheGroup": true,
+  "fullCompatibilityProofEveryOpen": true,
+  "sourceAndCanonicalPositionChecksPassed": true,
+  "limits": [
+    "Five independent directories and processes, fixed Release binary; no retries or discarded samples, OS page cache not cleared.",
+    "No matched original pre-optimization first-conversion RSS baseline."
+  ]
+}

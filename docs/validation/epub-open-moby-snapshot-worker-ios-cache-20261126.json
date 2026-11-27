@@ -1,0 +1,219 @@
+{
+  "rows": [
+    {
+      "number": 1,
+      "pid": 4382,
+      "readableUs": 429397,
+      "openSampledRssPeakBytes": 169050112,
+      "processMaxRssBytes": 178552832,
+      "report": "/tmp/fbooks-moby-snapshot-worker-ios-cache-20261126-01/01/report.json",
+      "sha256": "95b242c5157e0d5192fd567f2f07abb5ad2bfa9e06d155fc35b87eda0887ecc0"
+    },
+    {
+      "number": 2,
+      "pid": 4383,
+      "readableUs": 433996,
+      "openSampledRssPeakBytes": 166854656,
+      "processMaxRssBytes": 179208192,
+      "report": "/tmp/fbooks-moby-snapshot-worker-ios-cache-20261126-01/02/report.json",
+      "sha256": "dd77dd6c2786ceb2a2d9cfa6a40770e20c883634b87a7b02df852462ddb986e8"
+    },
+    {
+      "number": 3,
+      "pid": 4384,
+      "readableUs": 434200,
+      "openSampledRssPeakBytes": 165969920,
+      "processMaxRssBytes": 180486144,
+      "report": "/tmp/fbooks-moby-snapshot-worker-ios-cache-20261126-01/03/report.json",
+      "sha256": "4e33c407c0ac34669819720fe5dd77b5bcfbb5937a8fad71015a109be45e5f82"
+    },
+    {
+      "number": 4,
+      "pid": 4385,
+      "readableUs": 428702,
+      "openSampledRssPeakBytes": 168017920,
+      "processMaxRssBytes": 179716096,
+      "report": "/tmp/fbooks-moby-snapshot-worker-ios-cache-20261126-01/04/report.json",
+      "sha256": "1f3428699c2014877c80436beb901a74a8f6d5d384b9cb748d8e5d1445aa27e2"
+    },
+    {
+      "number": 5,
+      "pid": 4386,
+      "readableUs": 428899,
+      "openSampledRssPeakBytes": 167182336,
+      "processMaxRssBytes": 181288960,
+      "report": "/tmp/fbooks-moby-snapshot-worker-ios-cache-20261126-01/05/report.json",
+      "sha256": "3622a785fd47527ae887b9030868ab35096cbed29702bce1dbb7008171b02669"
+    },
+    {
+      "number": 6,
+      "pid": 4387,
+      "readableUs": 428863,
+      "openSampledRssPeakBytes": 167444480,
+      "processMaxRssBytes": 178733056,
+      "report": "/tmp/fbooks-moby-snapshot-worker-ios-cache-20261126-01/06/report.json",
+      "sha256": "f34ce9315d411614eefcecd91ebcc4f096642a1e2c7476497a700323daa58a03"
+    },
+    {
+      "number": 7,
+      "pid": 4388,
+      "readableUs": 433161,
+      "openSampledRssPeakBytes": 169459712,
+      "processMaxRssBytes": 179503104,
+      "report": "/tmp/fbooks-moby-snapshot-worker-ios-cache-20261126-01/07/report.json",
+      "sha256": "8058fb82ddb8ca5a69ad44e311dd195371a81ad4c925528b8c7275631f794997"
+    },
+    {
+      "number": 8,
+      "pid": 4389,
+      "readableUs": 428717,
+      "openSampledRssPeakBytes": 168247296,
+      "processMaxRssBytes": 179077120,
+      "report": "/tmp/fbooks-moby-snapshot-worker-ios-cache-20261126-01/08/report.json",
+      "sha256": "b19b1bcb3446960cff75614d68b4650b00483a6debb11812a3f744e5ac184616"
+    },
+    {
+      "number": 9,
+      "pid": 4390,
+      "readableUs": 429102,
+      "openSampledRssPeakBytes": 161824768,
+      "processMaxRssBytes": 178946048,
+      "report": "/tmp/fbooks-moby-snapshot-worker-ios-cache-20261126-01/09/report.json",
+      "sha256": "12452eb53089db557368af8ababd95c4a355e2945b1beb88d3ae207d088cb030"
+    },
+    {
+      "number": 10,
+      "pid": 4391,
+      "readableUs": 429817,
+      "openSampledRssPeakBytes": 165986304,
+      "processMaxRssBytes": 174931968,
+      "report": "/tmp/fbooks-moby-snapshot-worker-ios-cache-20261126-01/10/report.json",
+      "sha256": "210e6d5e141ccc12840772705b69fd21e2369d082cf1a7ead0c78751671f2851"
+    },
+    {
+      "number": 11,
+      "pid": 4392,
+      "readableUs": 431984,
+      "openSampledRssPeakBytes": 159858688,
+      "processMaxRssBytes": 178651136,
+      "report": "/tmp/fbooks-moby-snapshot-worker-ios-cache-20261126-01/11/report.json",
+      "sha256": "e7e687bfdd31a969180e23fb928b8ec00571c8f9f890d48feb92b1cc03bb4e6f"
+    },
+    {
+      "number": 12,
+      "pid": 4393,
+      "readableUs": 411549,
+      "openSampledRssPeakBytes": 168673280,
+      "processMaxRssBytes": 179994624,
+      "report": "/tmp/fbooks-moby-snapshot-worker-ios-cache-20261126-01/12/report.json",
+      "sha256": "019c12632f015f49757f217c99642b0f8e111b9150068440b53165c88a707792"
+    },
+    {
+      "number": 13,
+      "pid": 4394,
+      "readableUs": 429188,
+      "openSampledRssPeakBytes": 168099840,
+      "processMaxRssBytes": 178667520,
+      "report": "/tmp/fbooks-moby-snapshot-worker-ios-cache-20261126-01/13/report.json",
+      "sha256": "95a3c7841cbc99c3643e4a14fc48cdcf200fc2a048e126222534cb4277138604"
+    },
+    {
+      "number": 14,
+      "pid": 4395,
+      "readableUs": 428227,
+      "openSampledRssPeakBytes": 169623552,
+      "processMaxRssBytes": 181010432,
+      "report": "/tmp/fbooks-moby-snapshot-worker-ios-cache-20261126-01/14/report.json",
+      "sha256": "71f075ad701adc7db4d3ac8b13e6087e01591e2680afec01090e36e049fc26a5"
+    },
+    {
+      "number": 15,
+      "pid": 4396,
+      "readableUs": 446467,
+      "openSampledRssPeakBytes": 166428672,
+      "processMaxRssBytes": 174620672,
+      "report": "/tmp/fbooks-moby-snapshot-worker-ios-cache-20261126-01/15/report.json",
+      "sha256": "6385f92837b5a20630b85fae35d60b592aa455687153d08de0d97b81ae051879"
+    },
+    {
+      "number": 16,
+      "pid": 4398,
+      "readableUs": 445259,
+      "openSampledRssPeakBytes": 162988032,
+      "processMaxRssBytes": 179552256,
+      "report": "/tmp/fbooks-moby-snapshot-worker-ios-cache-20261126-01/16/report.json",
+      "sha256": "1e7770686c3e019d63eddd08765044427bf4ac1774c0c5a8331953746bdc1dcf"
+    },
+    {
+      "number": 17,
+      "pid": 4399,
+      "readableUs": 428614,
+      "openSampledRssPeakBytes": 169345024,
+      "processMaxRssBytes": 180043776,
+      "report": "/tmp/fbooks-moby-snapshot-worker-ios-cache-20261126-01/17/report.json",
+      "sha256": "621268efed445fa17801bbc312a55afba1d988ad7a5a437fc4e2331e2571f93c"
+    },
+    {
+      "number": 18,
+      "pid": 4400,
+      "readableUs": 433179,
+      "openSampledRssPeakBytes": 165134336,
+      "processMaxRssBytes": 179814400,
+      "report": "/tmp/fbooks-moby-snapshot-worker-ios-cache-20261126-01/18/report.json",
+      "sha256": "3976676f7ba35ea9efe83fe7fef6f2e08b61368c3c7b22e1cd2820c476072d07"
+    },
+    {
+      "number": 19,
+      "pid": 4401,
+      "readableUs": 429011,
+      "openSampledRssPeakBytes": 164364288,
+      "processMaxRssBytes": 176783360,
+      "report": "/tmp/fbooks-moby-snapshot-worker-ios-cache-20261126-01/19/report.json",
+      "sha256": "c507004a430ae6d8d521bf10b7d48148870984b3d83f0567fb04d6294690d58b"
+    },
+    {
+      "number": 20,
+      "pid": 4402,
+      "readableUs": 433324,
+      "openSampledRssPeakBytes": 167067648,
+      "processMaxRssBytes": 183074816,
+      "report": "/tmp/fbooks-moby-snapshot-worker-ios-cache-20261126-01/20/report.json",
+      "sha256": "9f65e0a2879920b8babfe8a37c4cf9637b75d0fded27736f3b50b554bb372c76"
+    }
+  ],
+  "position": {
+    "index": 3,
+    "version": 1,
+    "key": "epub:preface_001.xhtml#",
+    "revision": "424-167e7128-fb38708a",
+    "start": 20,
+    "end": 20
+  },
+  "samples": 20,
+  "distinctProcesses": 20,
+  "p95Us": 445259,
+  "minUs": 411549,
+  "maxUs": 446467,
+  "openRssPeakP95Bytes": 169459712,
+  "openRssPeakMaxBytes": 169623552,
+  "cacheTimingTargetPassed": true,
+  "hardwareQualified": true,
+  "provenance": "/tmp/fbooks-moby-snapshot-worker-ios-provenance-01.json",
+  "run": "20261126-moby-snapshot-worker-ios-01",
+  "appFilesSha256": {
+    "Runner": "956cf43e83dd1a05e708d6139eb5cec2b38742ea9d0218a2d108c5e448f22c26",
+    "Frameworks/App.framework/App": "8051632fa04e0289173cf2989d7176b04a5aaff9a3848ced10053c82eb7315cf",
+    "_CodeSignature/CodeResources": "b6dc37278316abb6820d14d43cca92ce9e1c27b30b97d8130b60952a89deeea1"
+  },
+  "date": "2026-11-26",
+  "kind": "ios-release-moby-snapshot-worker-twenty-new-process-cache",
+  "sampleSha256": "81bc079841a38e91a02a7776d04786a2fc311cfd300064e9fc533ce7c54cf7b4",
+  "chapterCount": 144,
+  "fullCompatibilityProofEveryOpen": true,
+  "sourceAndCanonicalPositionChecksPassed": true,
+  "sameLibToolSourceAsAndroidCache": true,
+  "limits": [
+    "No matched original pre-optimization iPhone opening RSS baseline; no global memory target verdict.",
+    "One prepare conversion is not five-directory first-conversion acceptance."
+  ]
+}

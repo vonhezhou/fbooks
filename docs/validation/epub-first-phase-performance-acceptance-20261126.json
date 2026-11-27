@@ -1,0 +1,92 @@
+{
+  "date": "2026-11-26",
+  "kind": "epub-confirmed-first-phase-performance-acceptance",
+  "confirmedFirstPhaseTargetsPassed": true,
+  "scope": "Android23117RK66C and iPhone12; local private sample, public Moby Dick and synthetic long chapter; existing approved measurement contracts.",
+  "currentProductLibFileCount": 410,
+  "currentVendoredFileCount": 91,
+  "cacheScenes": 6,
+  "cacheLatencyP95TargetUs": 1000000,
+  "cacheQualifiedMatchedMeasurements": 240,
+  "firstConversionScenes": 6,
+  "firstConversionPerOpenTargetUs": 10000000,
+  "firstConversionQualifiedMatchedMeasurements": 60,
+  "openingRssAllowedMultiplier": 1.05,
+  "allCurrentCacheLatencyAndOpeningRssTargetsPassed": true,
+  "allCurrentFirstConversionLatencyAndOpeningRssTargetsPassed": true,
+  "readingScenes": 12,
+  "nativeReadingInputs": 360,
+  "allReadingBuildRasterP95WithinDeviceFrameBudget": true,
+  "sameProcessReopenScenes": 6,
+  "sameProcessReopens": 120,
+  "sameProcessReports": 126,
+  "sameProcessRestorationContractsPassed": true,
+  "sameProcessTimingAndRssHaveNoApprovedThreshold": true,
+  "frozenArtifactsRehashed": 30,
+  "complexReadingPriorEvidenceImpact": [
+    {
+      "platform": "android",
+      "previousProvenance": "/tmp/fbooks-reading-images-paged-v2-keyed-windows3-android-03-provenance.json",
+      "previousProvenanceSha256": "ceca73d62d81f22220ab15d064ad22d43dc033feead12c468cad63f5b41a9d49",
+      "changedProductFilesSinceComplexPressure": [
+        "lib/application/reader/flow_reading_migration.dart",
+        "lib/data/reader/converting_flow_reading_session.dart",
+        "lib/data/reader/local_flow_chapter_artifacts.dart"
+      ],
+      "presentationSourceBytesUnchanged": true,
+      "finalSourceComplexPressureNativeRunRepeated": false
+    },
+    {
+      "platform": "ios",
+      "previousProvenance": "/tmp/fbooks-reading-images-paged-v2-keyed-windows3-ios-provenance-03.json",
+      "previousProvenanceSha256": "d7ee9e761fa0741e0557bc5a31b5afdbb58b760c30d2c01e427164a41363a73c",
+      "changedProductFilesSinceComplexPressure": [
+        "lib/application/reader/flow_reading_migration.dart",
+        "lib/data/reader/converting_flow_reading_session.dart",
+        "lib/data/reader/local_flow_chapter_artifacts.dart"
+      ],
+      "presentationSourceBytesUnchanged": true,
+      "finalSourceComplexPressureNativeRunRepeated": false
+    }
+  ],
+  "measurementFixEvidence": "epub-reopen-return-transition-race-20261126.json",
+  "measurementFixWidgetTests": 3,
+  "measurementFixPythonTests": 9,
+  "measurementFixStaticAnalysisPassed": true,
+  "productSourceUnchangedFrom5293PassingTests": true,
+  "historicalOriginalApkRecovered": false,
+  "universal20PercentRssReductionAchieved": false,
+  "evidence": [
+    {
+      "name": "epub-matched-cache-memory-matrix-20261126.json",
+      "sha256": "5870865d76aab0d7bc2e9cb35b16da60e0e3c597d1ae20fb0ad43928c5ed0c2f"
+    },
+    {
+      "name": "epub-matched-first-memory-matrix-20261126.json",
+      "sha256": "057b0df85d304754a0a34f95ca9e2708cc028bf1b15f4edab0e5cf69ba93cb62"
+    },
+    {
+      "name": "epub-reading-grow-copy-android-matrix-20261126.json",
+      "sha256": "e27c2ff948762bd635a4c3d6f5985189e6db9e278502cac44047525078b5dd40"
+    },
+    {
+      "name": "epub-reading-grow-copy-ios-matrix-20261126.json",
+      "sha256": "d1437da7bec682f30fa1ea39880abb83dd0dfd13e296a97bd4fc4066211bea0e"
+    },
+    {
+      "name": "epub-reopen-grow-copy-fixed-matrix-20261126.json",
+      "sha256": "6718292f215a361fe30c876ce7410b83837848b2414d524001a72b60ffb05ba4"
+    },
+    {
+      "name": "epub-grow-copy-final-artifact-audit-20261126.json",
+      "sha256": "fcdc18e72259cf013f42d40f58b62e0b10f4c8791adff716ad3ccc629f5dff09"
+    }
+  ],
+  "limits": [
+    "Long frames remain, especially during window handover; P95 pass is not a no-jank claim.",
+    "Memory comparators reconstruct old cores with common current UI; original historical APK was not recovered.",
+    "No universal or causal speed/memory improvement claim; sample scope and cadence differences remain explicit.",
+    "Complex90-input pressure evidence is retained from identical presentation sources; later three product changes are loading/preflight/artifact paths, also exercised by current-source opening and long-chapter reading. The exact final complex-pressure binary was not remeasured.",
+    "iOS concurrent cache locking remains a future shared-directory deployment contract: current conversion cache is private to the app and extensions do not share it. No product cache relocation or new format/previously deferred scope introduced."
+  ]
+}

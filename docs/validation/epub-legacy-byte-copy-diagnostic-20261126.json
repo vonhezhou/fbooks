@@ -1,0 +1,182 @@
+{
+  "date": "2026-11-26",
+  "kind": "isolated-full-legacy-byte-read-stage-diagnostic",
+  "diagnosticOnly": true,
+  "hardwarePerformanceAcceptance": false,
+  "workspaceProductChanged": false,
+  "sampleSha256": "a31973b35b706fc1cbcf752e2d5e4f4afb46f385b313628d33be8f584cc4b8f0",
+  "report": {
+    "path": "/tmp/fbooks-byte-stage-local-detail-android-measurement-20261126-01/01/report.json",
+    "sha256": "2e5ee3de4f082c8d1af6ef5f676a47f91a2ebc6b0df8374f9c635b5b11fe7b92"
+  },
+  "environment": {
+    "path": "/tmp/fbooks-byte-stage-local-detail-android-measurement-20261126-01/01/environment.json",
+    "sha256": "714033183c6ef76e49bafffbf755f05953b45ee6f21f611e1398dce3b0681f53"
+  },
+  "provenance": {
+    "path": "/tmp/fbooks-byte-stage-local-detail-current-android-20261126-01-provenance.json",
+    "sha256": "e4cb23fbb1ee8814c21749d7ff9249a777d6445d6b35d7e18a216cbb13b5125a"
+  },
+  "stages": {
+    "byteCopy": {
+      "bytes": {
+        "count": 190,
+        "sum": 4852090,
+        "median": 28534.0,
+        "min": 798,
+        "max": 65102
+      },
+      "firstUs": {
+        "count": 190,
+        "sum": 39391,
+        "median": 135.5,
+        "min": 1,
+        "max": 3931
+      },
+      "secondUs": {
+        "count": 190,
+        "sum": 83,
+        "median": 0.0,
+        "min": 0,
+        "max": 2
+      },
+      "copyUs": {
+        "count": 190,
+        "sum": 99557,
+        "median": 307.5,
+        "min": 9,
+        "max": 3752
+      }
+    },
+    "file": {
+      "bytes": {
+        "count": 190,
+        "sum": 4852090,
+        "median": 28534.0,
+        "min": 798,
+        "max": 65102
+      },
+      "lookupUs": {
+        "count": 190,
+        "sum": 802,
+        "median": 4.0,
+        "min": 1,
+        "max": 12
+      },
+      "streamUs": {
+        "count": 190,
+        "sum": 146708,
+        "median": 497.0,
+        "min": 39,
+        "max": 4543
+      }
+    },
+    "utf8": {
+      "bytes": {
+        "count": 190,
+        "sum": 4852090,
+        "median": 28534.0,
+        "min": 798,
+        "max": 65102
+      },
+      "readUs": {
+        "count": 190,
+        "sum": 151441,
+        "median": 529.0,
+        "min": 47,
+        "max": 4556
+      },
+      "decodeUs": {
+        "count": 190,
+        "sum": 39591,
+        "median": 199.0,
+        "min": 7,
+        "max": 2501
+      }
+    }
+  },
+  "syntheticHostAotCopyDiagnostic": {
+    "syntheticOnly": true,
+    "bytesPerRound": 4852030,
+    "copyUs": {
+      "growAdd": [
+        25004,
+        21554,
+        21803,
+        20999,
+        21607,
+        21187,
+        21161,
+        20813,
+        20901
+      ],
+      "growOf": [
+        18346,
+        16464,
+        16648,
+        16572,
+        16569,
+        16523,
+        16576,
+        16522,
+        16604
+      ],
+      "growGenerate": [
+        3127,
+        3018,
+        3153,
+        3099,
+        3053,
+        3032,
+        3081,
+        3069,
+        3035
+      ],
+      "growSpread": [
+        16532,
+        16453,
+        16638,
+        16560,
+        16603,
+        16483,
+        16575,
+        16604,
+        16516
+      ],
+      "growFilled": [
+        4096,
+        4073,
+        3929,
+        4390,
+        4156,
+        4128,
+        4315,
+        4224,
+        4101
+      ],
+      "typedCopy": [
+        367,
+        201,
+        203,
+        203,
+        204,
+        200,
+        183,
+        188,
+        230
+      ]
+    },
+    "sink": 262820160,
+    "hardwarePerformanceAcceptance": false
+  },
+  "syntheticHostScriptSha256": "3a9298feacf27653305f2c773d76cdb79895bccdcd00f6962523d17bd63eb52f",
+  "syntheticHostExecutableSha256": "95415830d180301a1f7b8ca969212a99c31dd4947e9063326fb2b16502179e3c",
+  "limits": [
+    "Private source contributes only anonymous totals and hashes. No body/title/location or raw chapter keys stored.",
+    "One trace-enabled device process only, not performance acceptance. Full190 reads include189 preflight chapters plus one record revalidation.",
+    "Read/file/byte stages nest; their totals must not be added as independent elapsed or CPU time.",
+    "Host synthetic AOT microbenchmark is for implementation selection only, not Android timing or end-to-end acceptance.",
+    "List.generate retains independent mutable growable list semantics. Typed fixed-length copies are faster in synthetic data but not selected.",
+    "Next candidate must pass original byte/error/split contracts, direct reader regressions and full20-process unchanged timing/RSS targets."
+  ]
+}

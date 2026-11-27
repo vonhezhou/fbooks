@@ -1,0 +1,187 @@
+{
+  "date": "2026-11-25",
+  "feature": "S3v: RTL spread mixed-script native cross-chapter selection",
+  "status": "complete_with_scope_limits",
+  "previousStage": "epub-selection-cross-chapter-20261125.json",
+  "productCodeChanged": false,
+  "productBaseline": "S3u full 5169 plus separately verified pixel test; no redundant full suite for probe-only extension",
+  "sourceAtEvidenceTimeSha256": {
+    "tool/probe_flow_cross_chapter_selection.dart": "0ab47ec04dd62fe5237949fbb6e2e8502d0137376c770ce3dbc2ad73b865d003",
+    "tool/run_flow_selection_paging.py": "ac03617fc206d997eab9b92f59092d450d6eeec08f8f15f716cac832e34c15ed"
+  },
+  "androidProbeAtBuild": {
+    "probeSha256": "53705e6eed484747e5cfffa80ecec78c0c9dfbc992d29511aaad3af2f517cff0"
+  },
+  "androidBuildDifference": "One mechanical curly-braces fix after Android build; product code and probe behavior unchanged. iOS built after that style fix.",
+  "nativeCases": [
+    {
+      "platform": "android",
+      "startHandle": false,
+      "rtl": true,
+      "spread": true,
+      "mixed": true,
+      "glyphDirections": [
+        "ltr",
+        "rtl"
+      ],
+      "report": {
+        "path": "/tmp/fbooks-cross-chapter-bidi-android-end-spread/report.json",
+        "bytes": 17226,
+        "sha256": "e11737e6093daf7e45fa7d6889efece63a74133e145bce17ddd34f59a4939c75"
+      },
+      "restoreReport": {
+        "path": "/tmp/fbooks-cross-chapter-bidi-android-end-spread/restore-report.json",
+        "bytes": 5983,
+        "sha256": "4b5011e7d17507c7f49b7981b2ed4c898d663c56ee9f8b5b089fc0401b8f7a15"
+      },
+      "firstPid": 15698,
+      "restoredPid": 15977,
+      "recordCount": 1,
+      "sameFields": [
+        "id",
+        "quote",
+        "note",
+        "color",
+        "createdAt",
+        "updatedAt",
+        "locatorType",
+        "locatorValue"
+      ],
+      "locatorValue": {
+        "version": 1,
+        "chapters": [
+          {
+            "index": 1,
+            "offset": 0,
+            "paragraph": null,
+            "character": null,
+            "chapter": "source:1",
+            "version": 1,
+            "key": "source:1",
+            "revision": "891-e7e92bee-d1c5083c",
+            "start": 181,
+            "end": 891
+          },
+          {
+            "index": 2,
+            "offset": 0,
+            "paragraph": null,
+            "character": null,
+            "chapter": "source:2",
+            "version": 1,
+            "key": "source:2",
+            "revision": "891-fa1ab762-3ab13bc",
+            "start": 0,
+            "end": 875
+          }
+        ]
+      },
+      "pointerEvents": 101,
+      "fullChapterReads": 0,
+      "releaseStable": true,
+      "oppositeEndpointStayed": true
+    },
+    {
+      "platform": "ios",
+      "startHandle": true,
+      "rtl": true,
+      "spread": true,
+      "mixed": true,
+      "glyphDirections": [
+        "ltr",
+        "rtl"
+      ],
+      "report": {
+        "path": "/tmp/fbooks-cross-chapter-bidi-ios-start-spread/report.json",
+        "bytes": 8420,
+        "sha256": "7703b87501f739e464dfb72b726e56c1f9981e1453a17e9a08c1bedd86306933"
+      },
+      "restoreReport": {
+        "path": "/tmp/fbooks-cross-chapter-bidi-ios-start-spread/restore-report.json",
+        "bytes": 3912,
+        "sha256": "5e19ffe4ef409a14041a30b05d0758e6cd17e06741b4b58adc8ac00b714c0cdc"
+      },
+      "firstPid": 38899,
+      "restoredPid": 39021,
+      "recordCount": 1,
+      "sameFields": [
+        "id",
+        "quote",
+        "note",
+        "color",
+        "createdAt",
+        "updatedAt",
+        "locatorType",
+        "locatorValue"
+      ],
+      "locatorValue": {
+        "version": 1,
+        "chapters": [
+          {
+            "index": 0,
+            "offset": 0,
+            "paragraph": null,
+            "character": null,
+            "chapter": "source:0",
+            "version": 1,
+            "key": "source:0",
+            "revision": "891-a0f2c452-d460473c",
+            "start": 148,
+            "end": 891
+          },
+          {
+            "index": 1,
+            "offset": 0,
+            "paragraph": null,
+            "character": null,
+            "chapter": "source:1",
+            "version": 1,
+            "key": "source:1",
+            "revision": "891-e7e92bee-d1c5083c",
+            "start": 0,
+            "end": 188
+          }
+        ]
+      },
+      "pointerEvents": 42,
+      "fullChapterReads": 0,
+      "releaseStable": true,
+      "oppositeEndpointStayed": true
+    }
+  ],
+  "limits": [
+    "Two dedicated simulator cases: Android end handle forward and iOS start handle backward.",
+    "Synthetic alternating RTL/LTR paragraphs with Arabic, Latin and digits; not all books, input methods, hardware or OS desktop mouse input.",
+    "No performance threshold or new format changes."
+  ],
+  "assessment": "No new skill needed. Existing S3t and S3u selection contracts were reused.",
+  "analyze": {
+    "path": "/tmp/fbooks-cross-chapter-bidi-final-analyze.log",
+    "sha256": "cccfcb904b3c0f749349d3d3632e5dbc1b316ec61b7bd344838b5bd5becec4aa",
+    "result": "No issues found"
+  },
+  "invalidCliCases": [
+    {
+      "args": [
+        "--cross-chapter",
+        "--windowed"
+      ],
+      "exitCode": 2
+    },
+    {
+      "args": [
+        "--cross-chapter",
+        "--scroll",
+        "--spread"
+      ],
+      "exitCode": 2
+    },
+    {
+      "args": [
+        "--cross-chapter",
+        "--body"
+      ],
+      "exitCode": 2
+    }
+  ]
+}

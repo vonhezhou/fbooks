@@ -1,0 +1,16 @@
+{
+  "date": "2026-11-26",
+  "wdaReady": true,
+  "nativeSessionCreationPassed": true,
+  "nativeActiveAppQueryPassed": true,
+  "dedicatedAppForeground": true,
+  "dedicatedAppPid": 4289,
+  "kind": "ios-native-automation-restored-after-device-ready",
+  "priorFailure": "Timed out while enabling automation mode",
+  "priorFailureLog": "/tmp/fbooks-reading-images-baseline-wda-01.log",
+  "newWdaLog": "/tmp/fbooks-ios-ready-wda-20261126-03.log",
+  "deviceSettingChangeCause": "Not established; user confirmed ready, do not infer which setting changed",
+  "coverOpenPreparationPassed": true,
+  "preparePid": 4291,
+  "scope": "Native session and active-App query passed; subsequent real cover input and initial complex-scene preparation passed; not full performance acceptance"
+}

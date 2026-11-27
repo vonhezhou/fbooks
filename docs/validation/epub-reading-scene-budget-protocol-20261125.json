@@ -1,0 +1,48 @@
+{
+  "date": "2026-11-25",
+  "kind": "reading-scene-derived-watchdog-protocol",
+  "readingProtocolVersion": 3,
+  "timingBudgets": {
+    "nativeGestureMs": 350,
+    "settleMs": 450,
+    "positionProofMs": 4000,
+    "initialStateMs": 4000,
+    "sceneDeadlineMs": 148000,
+    "timingDrainMs": 2000
+  },
+  "formula": "30 * (350 + 450 + 4000) + 4000 = 148000 ms",
+  "rationaleEvidence": "docs/validation/epub-reading-scroll-scene-budget-failure-20261125.json",
+  "directDartTests": 24,
+  "pythonTests": 15,
+  "analysis": "No issues found",
+  "filesSha256": {
+    "tool/probe_epub_reading_performance.dart": "51da0e974f2c2a2c5b20722c4d85e415b1e454ff7b99d29c8cc6e57513a4b013",
+    "tool/epub_reading_report_validation.py": "e5c9553b983eedff70b079f5ffd55eb01e323611bfd5cf254d64ba6cf9990d75",
+    "test/tool/epub_reading_report_validation_test.py": "603473fa090cebacb2cacf74faaf50f13ac60a0091382a084e190bd07dc9326f"
+  },
+  "logsSha256": {
+    "/tmp/fbooks-reading-scene-budget-direct-20261125.log": "7c55aee795c0eadfbff3a49ac9e246f74a961386004eb580cc7985fd2e59f2ff",
+    "/tmp/fbooks-reading-scene-budget-analyze-20261125.log": "e9146ab8e05f428d1ccfe936ae5a5055ecff2f459ba4620b3df7e48a4d53648c",
+    "/tmp/fbooks-reading-scene-budget-python-20261125.log": "1b0240126b8c4334a7bd254c1fe302602f176952ddfc9097441c51d11934898c"
+  },
+  "unchanged": [
+    "4-second per-gesture position proof",
+    "6-second host per-gesture report wait",
+    "30 native 350ms gesture requests",
+    "frame-number completeness and raw percentile gates",
+    "2-second engine timing drain"
+  ],
+  "checks": [
+    "Actual ready/report budgets must match exact declared protocol constants; any changed value is rejected.",
+    "Native down/up coordinates still match requested scene axis and endpoints.",
+    "Failures now preserve completed gesture timeline and failure timestamp."
+  ],
+  "limits": [
+    "Native full-scene acceptance recorded separately.",
+    "Old 120s rejection retained; no partial-frame group promoted as passing.",
+    "Final stable product and tool state full Flutter baseline: 5255 passed; native scene evidence recorded separately."
+  ],
+  "finalFullFlutterTests": 5255,
+  "finalFullFlutterLog": "/tmp/fbooks-reading-scroll-final-full-20261125.log",
+  "finalFullFlutterLogSha256": "0367435a50e9fbdf05a3d89e09c96b0d646a4fb503fdef757a73f52a07655837"
+}

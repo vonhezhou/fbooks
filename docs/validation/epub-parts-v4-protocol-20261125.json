@@ -1,0 +1,45 @@
+{
+  "date": "2026-11-25",
+  "kind": "parts-v4-protocol-verification",
+  "directTests": 57,
+  "fullTests": 5253,
+  "analysis": "No issues found",
+  "filesSha256": {
+    "lib/data/reader/flow_document_codec.dart": "2c0af9d82abfec995622bd486c48cc34e0c218a9381a447ae4fb450d95dcd7c9",
+    "lib/data/reader/local_flow_chapter_artifacts.dart": "92de381455f26d9916e557e2580ebc3bd28e92ba90dd94875b0d60ad87e7b165",
+    "lib/data/reader/local_epub_flow_conversion.dart": "f1cfd019c182790def8f37d40cbc3a42a32dc4d49a6c66df32c072403e529522",
+    "test/data/reader/flow_chapter_parts_test.dart": "d953ab8210c1c50fead829fc2c5edaf8426f9eea65c06589791be14702d099d5",
+    "test/data/reader/flow_document_codec_test.dart": "7756d8d5fd46204ab30dbdcfc90c910a901f5015882a420e0b2adc2b5cbf919d"
+  },
+  "logsSha256": {
+    "/tmp/fbooks-shape-style-direct-20261125.log": "ee53da527e2db250db69ae5256a5a5a614c8bbb96726a98f1975dc5d07b30c71",
+    "/tmp/fbooks-shape-style-direct-fixed-20261125.log": "62404663ead92ba0f85645f115a55a5b827b832b59e4be68f343213520f891df",
+    "/tmp/fbooks-shape-style-direct-budget-20261125.log": "02c6c9cf9ff7b557565cdc06fda6dc968e590b4a69e348dc8d20661013d861af",
+    "/tmp/fbooks-shape-style-direct-budget-fixed-20261125.log": "f78da90ab7501f27b91fe4f65f56896df103a5c6968379de12bbcc6b52bb40ec",
+    "/tmp/fbooks-shape-style-full-20261125.log": "5517bf465cdd71a0320766f0e4b6e48f7ff019d3dfb05c4d81532ff78e15e5d9",
+    "/tmp/fbooks-shape-style-analyze-final-20261125.log": "33e246b285e288707ef75a18b47527c9f80ca7273a5c4153d0e9472a687582f6"
+  },
+  "retainedFailures": [
+    {
+      "log": "/tmp/fbooks-shape-style-direct-20261125.log",
+      "classification": "introduced test compile error",
+      "reason": "nullable fontFamilies collection access; fixed with fixture-backed non-null assertion"
+    },
+    {
+      "log": "/tmp/fbooks-shape-style-direct-budget-20261125.log",
+      "classification": "introduced test fixture error",
+      "reason": "expanded success control had stale chapter text; corrected full text to match blocks"
+    }
+  ],
+  "scope": [
+    "Legacy v1/v2/v3 read and v4 roundtrip, rich layout and external resources, stable ranges.",
+    "Different shape constants and dynamic texts, explicit null and empty lists, immutable decoded style list.",
+    "Illegal constants and fields, dynamic overlap, version downgrade, unknown structures and style indices, forward style reference.",
+    "Repeated use of a 10000-element constant list succeeds at two uses and fails at 110 by unchanged complexity budget.",
+    "Formal artifact publication, source mutation, cancellation and failure recovery."
+  ],
+  "limits": [
+    "No mobile v4 timing acceptance in this record.",
+    "Whole workspace includes other preserved changes; test results describe the source state at this run."
+  ]
+}

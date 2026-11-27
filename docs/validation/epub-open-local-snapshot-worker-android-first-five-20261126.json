@@ -1,0 +1,81 @@
+{
+  "rows": [
+    {
+      "number": 1,
+      "pid": 8141,
+      "runDirectory": "20261126-local-snapshot-worker-first-android-01-8141-1795660889225315",
+      "readableUs": 7147469,
+      "openSampledRssPeakBytes": 352378880,
+      "processMaxRssBytes": 358846464,
+      "report": "/tmp/fbooks-local-snapshot-worker-first-android-20261126-01/01/report.json",
+      "sha256": "87550a77bd4a0d8834e015ff544229a8cfe5f238a071c63a4a2a3634c6765b58"
+    },
+    {
+      "number": 2,
+      "pid": 8503,
+      "runDirectory": "20261126-local-snapshot-worker-first-android-01-8503-1795660900208321",
+      "readableUs": 7222629,
+      "openSampledRssPeakBytes": 321880064,
+      "processMaxRssBytes": 323952640,
+      "report": "/tmp/fbooks-local-snapshot-worker-first-android-20261126-01/02/report.json",
+      "sha256": "367f909bdbac02c9442e2538c8489fa0fa31773d0b313ac5e6ed245f185b1a03"
+    },
+    {
+      "number": 3,
+      "pid": 8851,
+      "runDirectory": "20261126-local-snapshot-worker-first-android-01-8851-1795660910885439",
+      "readableUs": 7261407,
+      "openSampledRssPeakBytes": 323289088,
+      "processMaxRssBytes": 333242368,
+      "report": "/tmp/fbooks-local-snapshot-worker-first-android-20261126-01/03/report.json",
+      "sha256": "557210cb3a0685fe347d9c1e0233c40b3286da3d43d7693584f6fdd4b2192980"
+    },
+    {
+      "number": 4,
+      "pid": 9625,
+      "runDirectory": "20261126-local-snapshot-worker-first-android-01-9625-1795660921572839",
+      "readableUs": 7962668,
+      "openSampledRssPeakBytes": 325861376,
+      "processMaxRssBytes": 329080832,
+      "report": "/tmp/fbooks-local-snapshot-worker-first-android-20261126-01/04/report.json",
+      "sha256": "397dab8c5346f8e49b3d96e9a49de939fd10cf3fbc4ae5a9046c0e7a614ba4cc"
+    },
+    {
+      "number": 5,
+      "pid": 10078,
+      "runDirectory": "20261126-local-snapshot-worker-first-android-01-10078-1795660932267932",
+      "readableUs": 8444502,
+      "openSampledRssPeakBytes": 329576448,
+      "processMaxRssBytes": 339091456,
+      "report": "/tmp/fbooks-local-snapshot-worker-first-android-20261126-01/05/report.json",
+      "sha256": "54bae6cb7a0fab9ffe31edb5aa5d191e836bf4c60f2ad502028cf55d1f691838"
+    }
+  ],
+  "position": {
+    "index": 5,
+    "version": 1,
+    "key": "epub:chapter5.html#",
+    "revision": "381-469b63e0-87413cc2",
+    "start": 20,
+    "end": 20
+  },
+  "samples": 5,
+  "distinctProcesses": 5,
+  "distinctDirectories": 5,
+  "minUs": 7147469,
+  "maxUs": 8444502,
+  "everyFirstConversionUnderTenSeconds": true,
+  "hardwareQualified": true,
+  "provenance": "/tmp/fbooks-local-snapshot-worker-first-android-provenance-01.json",
+  "run": "20261126-local-snapshot-worker-first-android-01",
+  "apkSha256": "6770c978d28a73e98d408e649242d13c5edc6c05f516be970ea5f702c174c3e7",
+  "date": "2026-11-26",
+  "kind": "android-release-local-snapshot-worker-five-independent-first-conversions",
+  "sameLibToolSourceAsCacheGroup": true,
+  "fullCompatibilityProofEveryOpen": true,
+  "sourceAndCanonicalPositionChecksPassed": true,
+  "limits": [
+    "No OS page cache clearing. Five distinct application directories and processes, fixed binary; no retries or discarded samples.",
+    "Original pre-optimization same-protocol local first-conversion RSS baseline remains missing."
+  ]
+}

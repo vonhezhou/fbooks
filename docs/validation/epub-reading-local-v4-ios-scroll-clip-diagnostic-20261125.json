@@ -1,0 +1,72 @@
+{
+  "date": "2026-11-25",
+  "kind": "ios-release-local-scroll-clip-geometry-diagnostic",
+  "measurementAccepted": false,
+  "failure": "Bad state: Native turn did not persist a new readable position",
+  "completedGestures": 3,
+  "lastStateDiagnostic": {
+    "phase": "readable-proof-unavailable",
+    "atUs": 18427786,
+    "canonicalPosition": {
+      "chapterIndex": 19,
+      "chapterKey": "epub:chapter19.html#",
+      "revision": "20330-191befab-3ebfa5f7",
+      "start": 2033,
+      "end": 2033
+    },
+    "canonicalMovementObserved": true,
+    "frameNumber": 795,
+    "pageIndex": 6,
+    "lastRegisteredFrame": 795,
+    "lastTimingFrame": 795,
+    "proofGeometry": {
+      "expectedStart": 2033,
+      "target": 2033,
+      "windowStart": 0,
+      "windowEnd": 20330,
+      "viewport": [
+        0.0,
+        47.0,
+        390.0,
+        810.0
+      ],
+      "paragraphCount": 396,
+      "mappedParagraphCount": 396,
+      "targetParagraph": 46,
+      "paragraphSourceStart": 1997,
+      "rawOffset": 36,
+      "rawLength": 41,
+      "targetIsWhitespace": false,
+      "paragraphBounds": [
+        24.0,
+        -24.857895065889352,
+        366.0,
+        68.14210493411065
+      ],
+      "targetBoxes": [
+        {
+          "bounds": [
+            24.0,
+            40.24210340823174,
+            42.37799072265625,
+            65.44210798586846
+          ],
+          "visible": true,
+          "hit": false
+        }
+      ]
+    },
+    "proofRejection": "source-glyph-not-visible-or-hit"
+  },
+  "sourceProvenance": "/tmp/fbooks-reading-local-v4-scroll-diagnostic-ios-provenance-01.json",
+  "sourceProvenanceSha256": "f6f4c76d1c82c50fbb09e3aaad9b888699bb08b221be94a4f8367f962ee21b23",
+  "rawReport": "/tmp/fbooks-reading-local-v4-scroll-diagnostic-ios-01/diagnostic/report.json",
+  "rawReportSha256": "06d99b16f155f508526ce6373c91a04d4a2a142213bc253a289bbd4c285d789a",
+  "conclusion": "Measurement used outer viewport including padding to clip glyph; hit point was above actual padded scroll clip. A partially visible target was incorrectly rejected.",
+  "confirmation": "Synthetic widget case leaves 1 logical pixel visible: old observer rejects, actual paint clip intersection passes. Native rerun still required.",
+  "limits": [
+    "No product locator bug established by this failure.",
+    "Native diagnostic group is not performance acceptance.",
+    "No text, markup or database exported."
+  ]
+}

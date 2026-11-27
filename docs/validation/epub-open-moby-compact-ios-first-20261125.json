@@ -1,0 +1,126 @@
+{
+  "date": "2026-11-25",
+  "kind": "current-compact-source-hint-iphone-five-independent-first-conversions",
+  "sampleSha256": "81bc079841a38e91a02a7776d04786a2fc311cfd300064e9fc533ce7c54cf7b4",
+  "chapterCount": 144,
+  "device": "iPhone 12 / iOS 27.2.1",
+  "count": 5,
+  "independentDirectories": 5,
+  "uniquePids": 5,
+  "appSha256": {
+    "Runner": "7f5350327f77ef750ac0306262cecc4d09e6811ea16275e948ed29994c32b4f6",
+    "Frameworks/App.framework/App": "9432ede13589280dfd7837588c1665fe976a61d4fd226573702ce06cfbb8084b",
+    "_CodeSignature/CodeResources": "21fe3970b4b9f56936d1096abe9e7896f021bf887b815242d65158b1db5c4dc3"
+  },
+  "sourceProvenance": "/tmp/fbooks-moby-compact-current-ios-first-series/provenance.json",
+  "sourceProvenanceSha256": "ca2d8b008a7c9859342b662603e6a6c5c6b384ee270dab4b5dff36b3275dda4f",
+  "minUs": 4549811,
+  "medianUs": 4881426,
+  "maxUs": 4981728,
+  "timeTargetPassed": true,
+  "sampledRssMaxBytes": 170950656,
+  "rssTargetPassed": null,
+  "sameRepositoryLibToolSourceAsCacheGroup": true,
+  "sameBinaryWithinGroup": true,
+  "sameBinaryAsCacheGroup": false,
+  "sameSavedLocatorAsCacheGroup": false,
+  "sameCanonicalRangeAsCacheGroup": true,
+  "locatorDifference": "The fresh-root seeded legacy locator has null optional chapterId. The cache group has the resolved chapterId. All other fields, rendered source key/revision/cursor, and render settings match.",
+  "binaryConfigurationDifferenceFromCacheGroup": [
+    "FBOOKS_OPEN_FRESH_DIRECTORY=true",
+    "FBOOKS_OPEN_RUN=20261125-moby-compact-first"
+  ],
+  "rows": [
+    {
+      "pid": 3589,
+      "runDirectory": "20261125-moby-compact-first-3589-1795595877089832",
+      "readableUs": 4549811,
+      "sampledRssPeakBytes": 169803776,
+      "savedLocator": "{\"index\":3,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":null,\"version\":1,\"key\":\"epub:preface_001.xhtml#\",\"revision\":\"424-167e7128-fb38708a\",\"start\":20,\"end\":20}",
+      "report": "/tmp/fbooks-moby-compact-current-ios-first-series/01/report.json",
+      "reportSha256": "ffc189ed871d3c69b91e3cf746d77fad7da9acf107625f77fbcd6d6ed8f1c63d",
+      "thermalStateBeforeAfter": [
+        0,
+        0
+      ],
+      "lowPowerModeBeforeAfter": [
+        false,
+        false
+      ]
+    },
+    {
+      "pid": 3591,
+      "runDirectory": "20261125-moby-compact-first-3591-1795595884948438",
+      "readableUs": 4680191,
+      "sampledRssPeakBytes": 169492480,
+      "savedLocator": "{\"index\":3,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":null,\"version\":1,\"key\":\"epub:preface_001.xhtml#\",\"revision\":\"424-167e7128-fb38708a\",\"start\":20,\"end\":20}",
+      "report": "/tmp/fbooks-moby-compact-current-ios-first-series/02/report.json",
+      "reportSha256": "36374d96b3fef09fd9fc6c4f299953a544f0ce9535b445b3f3c9e052ca8bec41",
+      "thermalStateBeforeAfter": [
+        0,
+        0
+      ],
+      "lowPowerModeBeforeAfter": [
+        false,
+        false
+      ]
+    },
+    {
+      "pid": 3592,
+      "runDirectory": "20261125-moby-compact-first-3592-1795595892883175",
+      "readableUs": 4881426,
+      "sampledRssPeakBytes": 169115648,
+      "savedLocator": "{\"index\":3,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":null,\"version\":1,\"key\":\"epub:preface_001.xhtml#\",\"revision\":\"424-167e7128-fb38708a\",\"start\":20,\"end\":20}",
+      "report": "/tmp/fbooks-moby-compact-current-ios-first-series/03/report.json",
+      "reportSha256": "e346092539fc8e95a9748a776b4d917dd56b22d9bfde63cf5c89f765b0b6ca22",
+      "thermalStateBeforeAfter": [
+        0,
+        0
+      ],
+      "lowPowerModeBeforeAfter": [
+        false,
+        false
+      ]
+    },
+    {
+      "pid": 3593,
+      "runDirectory": "20261125-moby-compact-first-3593-1795595901679301",
+      "readableUs": 4930133,
+      "sampledRssPeakBytes": 168755200,
+      "savedLocator": "{\"index\":3,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":null,\"version\":1,\"key\":\"epub:preface_001.xhtml#\",\"revision\":\"424-167e7128-fb38708a\",\"start\":20,\"end\":20}",
+      "report": "/tmp/fbooks-moby-compact-current-ios-first-series/04/report.json",
+      "reportSha256": "81fd1d5b7b99588bfbe4c8cdff27a3a03927962202896a3dbb2b49e03a91894f",
+      "thermalStateBeforeAfter": [
+        0,
+        0
+      ],
+      "lowPowerModeBeforeAfter": [
+        false,
+        false
+      ]
+    },
+    {
+      "pid": 3594,
+      "runDirectory": "20261125-moby-compact-first-3594-1795595910686683",
+      "readableUs": 4981728,
+      "sampledRssPeakBytes": 170950656,
+      "savedLocator": "{\"index\":3,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":null,\"version\":1,\"key\":\"epub:preface_001.xhtml#\",\"revision\":\"424-167e7128-fb38708a\",\"start\":20,\"end\":20}",
+      "report": "/tmp/fbooks-moby-compact-current-ios-first-series/05/report.json",
+      "reportSha256": "638254cbe27ccdd522d2eee7ec9600dcaf2e8b3d7352075197f88277d2e06cbd",
+      "thermalStateBeforeAfter": [
+        0,
+        0
+      ],
+      "lowPowerModeBeforeAfter": [
+        false,
+        false
+      ]
+    }
+  ],
+  "limitations": [
+    "Five runs report maximum, not P95. OS file caches are not flushed.",
+    "No pre-optimization iPhone first-conversion RSS baseline; memory target is unproven.",
+    "Not an exact full-locator cross-state comparison; optional chapterId differs as recorded.",
+    "Other samples and sustained reading remain pending."
+  ]
+}

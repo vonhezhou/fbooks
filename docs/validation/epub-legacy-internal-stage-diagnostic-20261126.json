@@ -1,0 +1,123 @@
+{
+  "date": "2026-11-26",
+  "kind": "isolated-numeric-internal-legacy-worker-stage-diagnostic",
+  "diagnosticOnly": true,
+  "hardwarePerformanceAcceptance": false,
+  "workspaceProductChanged": false,
+  "sampleSha256": "a31973b35b706fc1cbcf752e2d5e4f4afb46f385b313628d33be8f584cc4b8f0",
+  "workerReadCount": 190,
+  "distinctChapterCount": 189,
+  "workerStages": {
+    "read": {
+      "count": 190,
+      "sumUs": 181009,
+      "medianUs": 703.5,
+      "minUs": 41,
+      "maxUs": 6557
+    },
+    "parse": {
+      "count": 190,
+      "sumUs": 138619,
+      "medianUs": 617.5,
+      "minUs": 62,
+      "maxUs": 3518
+    },
+    "anchorPrepare": {
+      "count": 190,
+      "sumUs": 13541,
+      "medianUs": 62.0,
+      "minUs": 8,
+      "maxUs": 938
+    },
+    "chapter": {
+      "count": 190,
+      "sumUs": 83425,
+      "medianUs": 332.0,
+      "minUs": 67,
+      "maxUs": 2572
+    }
+  },
+  "chapterStages": {
+    "initialScripts": {
+      "count": 190,
+      "sumUs": 12939,
+      "medianUs": 36.0,
+      "minUs": 4,
+      "maxUs": 2190
+    },
+    "math": {
+      "count": 190,
+      "sumUs": 19396,
+      "medianUs": 76.0,
+      "minUs": 7,
+      "maxUs": 1224
+    },
+    "moveStyles": {
+      "count": 190,
+      "sumUs": 14564,
+      "medianUs": 54.5,
+      "minUs": 10,
+      "maxUs": 999
+    },
+    "heading": {
+      "count": 190,
+      "sumUs": 3599,
+      "medianUs": 11.0,
+      "minUs": 5,
+      "maxUs": 529
+    },
+    "wrap": {
+      "count": 190,
+      "sumUs": 3975,
+      "medianUs": 8.0,
+      "minUs": 6,
+      "maxUs": 2194
+    },
+    "svg": {
+      "count": 190,
+      "sumUs": 7041,
+      "medianUs": 34.0,
+      "minUs": 6,
+      "maxUs": 675
+    },
+    "extractAndConstruct": {
+      "count": 190,
+      "sumUs": 13529,
+      "medianUs": 46.0,
+      "minUs": 6,
+      "maxUs": 912
+    }
+  },
+  "report": {
+    "path": "/tmp/fbooks-legacy-stage-local-detail-android-measurement-20261126-02/01/report.json",
+    "sha256": "6f2f43629b72ac4c1936a49b6627f8ba24b68404f3f9ee3b07cf7859bb5bd7cf"
+  },
+  "environment": {
+    "path": "/tmp/fbooks-legacy-stage-local-detail-android-measurement-20261126-02/01/environment.json",
+    "sha256": "d5c3814d7467d103d6187d19b40516c7c249acdbb36833493c901b6a976fd610"
+  },
+  "provenance": {
+    "path": "/tmp/fbooks-legacy-stage-local-detail-current-android-20261126-02-provenance.json",
+    "sha256": "1ecf398488d94a0c6513de73f44ae6aa403bb1e817a3e3101e7afce3f5a9d034"
+  },
+  "diagnosticLatencyUs": 939689,
+  "observerWorkUs": 1009,
+  "priorDiagnosticTransportFailure": {
+    "classification": "diagnostic-observation-environment-error",
+    "expectedNumericTimingEventsCaptured": 0,
+    "sourceRoot": "/tmp/fbooks-legacy-stage-diagnostic-source-20261126-01",
+    "report": "/tmp/fbooks-legacy-stage-local-detail-android-measurement-20261126-01/01/report.json",
+    "reportSha256": "66cbafae0b4793febbc779ef6cf1fa18479acf175d63260161c1221f66ce63e8",
+    "logcatSha256": "7c93b27cdd76cfea5690ade451cff38de03f71472927b0ccb8ae1a5b5a219fc0",
+    "reason": "stderr emitted no matching timing records in Android process log capture. Cannot infer internal durations from that attempt.",
+    "resolution": "Separate frozen diagnostic02 sends numeric messages through existing isolate control port to main reader logger. Prior package/report retained."
+  },
+  "nextInvestigation": "Inspect full legacy text-read path: archive entry content materialization, byte copies and UTF8 decoding, then HTML parsing. Archive4.6.0 already caches decompressed entry content; do not assume repeated decompression or add a second cache without evidence.",
+  "limits": [
+    "Single diagnostic process with added timing/control messages, not a20-process acceptance cohort.",
+    "190 reads include189 distinct chapters plus one repeated record-validation chapter. No records or chapter keys copied.",
+    "Wall-clock internal intervals may include descheduling. Chapter subphases are nested within worker chapter interval and must not be added to it.",
+    "Read181.009ms, parse138.619ms, anchor preparation13.541ms and chapter83.425ms are descriptive totals for this diagnostic only.",
+    "No product optimization, dependency replacement, persistent proof reuse or full-suite claim is made from this diagnostic."
+  ]
+}

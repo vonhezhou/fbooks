@@ -1,0 +1,32 @@
+{
+  "date": "2026-11-25",
+  "kind": "reading-scene-watchdog-conflicts-with-valid-per-gesture-budget",
+  "classification": "measurement budget inconsistency exposed by scroll inertia and normal settling",
+  "measurementAccepted": false,
+  "performanceTargetPassed": null,
+  "failure": "Bad state: Native reading scene deadline exceeded",
+  "completedGestures": 28,
+  "attemptedGestures": 29,
+  "nativeDowns": 29,
+  "nativeUps": 29,
+  "lastUpUs": 117354380,
+  "lastGestureProofDeadlineUs": 121804380,
+  "oldWholeSceneDeadlineMs": 120000,
+  "derivedWholeSceneDeadlineMs": 148000,
+  "unchangedBudgets": {
+    "nativeGestureMs": 350,
+    "settleMs": 450,
+    "positionProofMs": 4000,
+    "initialStateMs": 4000,
+    "timingDrainMs": 2000,
+    "hostPerGestureWaitSeconds": 6
+  },
+  "rawReport": "/tmp/fbooks-reading-local-v4-scroll-anchor-ios-01/final/report.json",
+  "rawReportSha256": "b3c601eae3e3aadd063ab9c06d21f97d0ad0278c5f4cde5fcd8c3f48f3909115",
+  "rationale": "The old global watchdog fired before gesture 29 could consume its pre-existing legal proof window; 28 prior gestures completed actual canonical movement and glyph proof. Derive global guard from existing per-step budgets, record all budgets, keep old failed batch and all actual timings.",
+  "limits": [
+    "No frame-performance acceptance from partial 28-gesture batch.",
+    "Per-gesture deadline and frame performance gates unchanged.",
+    "New full native scene remains required."
+  ]
+}

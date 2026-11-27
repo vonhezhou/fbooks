@@ -1,0 +1,276 @@
+{
+  "date": "2026-11-25",
+  "kind": "current-compact-source-hint-android-new-process-cache",
+  "sampleSha256": "81bc079841a38e91a02a7776d04786a2fc311cfd300064e9fc533ce7c54cf7b4",
+  "chapterCount": 144,
+  "device": "23117RK66C / Android 16",
+  "count": 20,
+  "uniquePids": 20,
+  "savedLocator": "{\"index\":3,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":\"epub:preface_001.xhtml#\",\"version\":1,\"key\":\"epub:preface_001.xhtml#\",\"revision\":\"424-167e7128-fb38708a\",\"start\":20,\"end\":20}",
+  "renderSettings": {
+    "mode": "paged",
+    "doublePage": false,
+    "direction": "leftToRight",
+    "fontSize": 18.0,
+    "fontId": "",
+    "fallbackFontId": "",
+    "lineHeight": 1.7,
+    "horizontalPadding": 24.0,
+    "topPadding": 16.0,
+    "bottomPadding": 8.0,
+    "paragraphSpacing": 0.0,
+    "firstLineIndent": 0,
+    "letterSpacing": 0.0,
+    "alignment": "inherit",
+    "appearance": "light",
+    "renderer": "mesh",
+    "viewportWidth": 411.42857142857144,
+    "viewportHeight": 742.6666666666667,
+    "devicePixelRatio": 2.625,
+    "refreshRateHz": 120.00000762939453,
+    "textScaleAtOne": 1.0,
+    "sourceChapterLength": 424,
+    "windowStart": 0,
+    "windowEnd": 424
+  },
+  "apkSha256": "b3ad3108890071cf00d491ed838e782de3e6bbbe1c721848d07808e3ff0ec41f",
+  "sourceProvenance": "/tmp/fbooks-moby-compact-current-android-cache-series/provenance.json",
+  "sourceProvenanceSha256": "545ce102d5b4ae42540b3ddc162f3f40993c244859017d20137509254a2db556",
+  "medianUs": 680524.0,
+  "p95NearestRankUs": 782662,
+  "minUs": 661936,
+  "maxUs": 797368,
+  "rssP95Bytes": 310026240,
+  "rssMedianBytes": 305158144.0,
+  "timeTargetPassed": true,
+  "rssTargetPassed": true,
+  "latencyP95ReductionPercent": 80.34007518710114,
+  "rssP95ReductionPercent": 1.6131338472137324,
+  "baseline": "epub-open-moby-cache-baseline-20261125.json",
+  "rows": [
+    {
+      "pid": 13253,
+      "readableUs": 674775,
+      "sampledRssPeakBytes": 310026240,
+      "report": "/tmp/fbooks-moby-compact-current-android-cache-series/01/report.json",
+      "reportSha256": "16476b95fb55858efdec8b84fd144a88b240d3dd31defc64d66f68a6ac32e553",
+      "thermalStatusBeforeAfter": [
+        0,
+        0
+      ]
+    },
+    {
+      "pid": 14280,
+      "readableUs": 679877,
+      "sampledRssPeakBytes": 306954240,
+      "report": "/tmp/fbooks-moby-compact-current-android-cache-series/02/report.json",
+      "reportSha256": "361ed864391b991c349cf3ef57c4199a57111ccda168ee6f6b1c9da3a2607145",
+      "thermalStatusBeforeAfter": [
+        0,
+        0
+      ]
+    },
+    {
+      "pid": 15675,
+      "readableUs": 695188,
+      "sampledRssPeakBytes": 310689792,
+      "report": "/tmp/fbooks-moby-compact-current-android-cache-series/03/report.json",
+      "reportSha256": "8b780c0486320eac6315e890177bf115f47aed56fd47b21b4dac91eb31187e1a",
+      "thermalStatusBeforeAfter": [
+        0,
+        0
+      ]
+    },
+    {
+      "pid": 17091,
+      "readableUs": 682596,
+      "sampledRssPeakBytes": 305135616,
+      "report": "/tmp/fbooks-moby-compact-current-android-cache-series/04/report.json",
+      "reportSha256": "3cf55bbce1aa94f590299ec6ceb1d559a1cf1429a4b32ce64eabb547714c36fa",
+      "thermalStatusBeforeAfter": [
+        0,
+        0
+      ]
+    },
+    {
+      "pid": 17707,
+      "readableUs": 664959,
+      "sampledRssPeakBytes": 305164288,
+      "report": "/tmp/fbooks-moby-compact-current-android-cache-series/05/report.json",
+      "reportSha256": "33baddffb65827853891c6d23ce7541a8edba73214dc516227a4e1427de8d364",
+      "thermalStatusBeforeAfter": [
+        0,
+        0
+      ]
+    },
+    {
+      "pid": 18152,
+      "readableUs": 661936,
+      "sampledRssPeakBytes": 304214016,
+      "report": "/tmp/fbooks-moby-compact-current-android-cache-series/06/report.json",
+      "reportSha256": "239afdbc37fd51fef2d2eec35e131ebbdb1861889d1c8f2d57b340f00c349d1f",
+      "thermalStatusBeforeAfter": [
+        0,
+        0
+      ]
+    },
+    {
+      "pid": 18523,
+      "readableUs": 677517,
+      "sampledRssPeakBytes": 305049600,
+      "report": "/tmp/fbooks-moby-compact-current-android-cache-series/07/report.json",
+      "reportSha256": "f7fff53db7a18dc89ece664fc262ee24d25f80e524c35fd428286d3cff955006",
+      "thermalStatusBeforeAfter": [
+        0,
+        0
+      ]
+    },
+    {
+      "pid": 19191,
+      "readableUs": 691654,
+      "sampledRssPeakBytes": 303333376,
+      "report": "/tmp/fbooks-moby-compact-current-android-cache-series/08/report.json",
+      "reportSha256": "db67c49343cdf087bb91a20fd31295ac1044e160f17a78b6bff9b17b3ef3f5ff",
+      "thermalStatusBeforeAfter": [
+        0,
+        0
+      ]
+    },
+    {
+      "pid": 19789,
+      "readableUs": 670800,
+      "sampledRssPeakBytes": 303587328,
+      "report": "/tmp/fbooks-moby-compact-current-android-cache-series/09/report.json",
+      "reportSha256": "7519a70e93e6e2de26f24f3f72e1853c6edeb0fe59a036a6613111ebe60d241c",
+      "thermalStatusBeforeAfter": [
+        0,
+        0
+      ]
+    },
+    {
+      "pid": 20356,
+      "readableUs": 681171,
+      "sampledRssPeakBytes": 303996928,
+      "report": "/tmp/fbooks-moby-compact-current-android-cache-series/10/report.json",
+      "reportSha256": "dd67abcee8d5e3af4a66e1bb355582f1f1df27efcea5e9b130319746fb7bcbf8",
+      "thermalStatusBeforeAfter": [
+        0,
+        0
+      ]
+    },
+    {
+      "pid": 20973,
+      "readableUs": 678377,
+      "sampledRssPeakBytes": 304033792,
+      "report": "/tmp/fbooks-moby-compact-current-android-cache-series/11/report.json",
+      "reportSha256": "85729283b7cb29ff556611b1f04c88684b95b1c1288e5b4e1051e1fc5a0c4b61",
+      "thermalStatusBeforeAfter": [
+        0,
+        0
+      ]
+    },
+    {
+      "pid": 21559,
+      "readableUs": 673152,
+      "sampledRssPeakBytes": 305152000,
+      "report": "/tmp/fbooks-moby-compact-current-android-cache-series/12/report.json",
+      "reportSha256": "b453aee4635fc6c78a0ab35b25ab9c6069008fa623a92f03421bb2db34859d6b",
+      "thermalStatusBeforeAfter": [
+        0,
+        0
+      ]
+    },
+    {
+      "pid": 21936,
+      "readableUs": 674728,
+      "sampledRssPeakBytes": 308289536,
+      "report": "/tmp/fbooks-moby-compact-current-android-cache-series/13/report.json",
+      "reportSha256": "b8c30eaafbdc7bc4d73782ccfb90c1102c87d2274ed1f0836da1ab05feb21c28",
+      "thermalStatusBeforeAfter": [
+        0,
+        0
+      ]
+    },
+    {
+      "pid": 22345,
+      "readableUs": 689548,
+      "sampledRssPeakBytes": 306380800,
+      "report": "/tmp/fbooks-moby-compact-current-android-cache-series/14/report.json",
+      "reportSha256": "5ad13ecb39af4e975cdd4ae5797586b7a230c39ebba32da74a9c9c5cd1e75075",
+      "thermalStatusBeforeAfter": [
+        0,
+        0
+      ]
+    },
+    {
+      "pid": 22872,
+      "readableUs": 671185,
+      "sampledRssPeakBytes": 307490816,
+      "report": "/tmp/fbooks-moby-compact-current-android-cache-series/15/report.json",
+      "reportSha256": "4d259521655cf5012af128efe7436830d219936348fc30e67492de09f8d718ce",
+      "thermalStatusBeforeAfter": [
+        0,
+        0
+      ]
+    },
+    {
+      "pid": 23362,
+      "readableUs": 689147,
+      "sampledRssPeakBytes": 307671040,
+      "report": "/tmp/fbooks-moby-compact-current-android-cache-series/16/report.json",
+      "reportSha256": "a592a34008587a4aaac8d130d9c4e9c822997ef34a530bf3a5fe5af56ff4c500",
+      "thermalStatusBeforeAfter": [
+        0,
+        0
+      ]
+    },
+    {
+      "pid": 23781,
+      "readableUs": 720625,
+      "sampledRssPeakBytes": 303513600,
+      "report": "/tmp/fbooks-moby-compact-current-android-cache-series/17/report.json",
+      "reportSha256": "3f5a518b5efed6f4ba7d060b2f51c208c3bcaa5fba60b90de882cd13b87eb474",
+      "thermalStatusBeforeAfter": [
+        0,
+        0
+      ]
+    },
+    {
+      "pid": 24549,
+      "readableUs": 759358,
+      "sampledRssPeakBytes": 307580928,
+      "report": "/tmp/fbooks-moby-compact-current-android-cache-series/18/report.json",
+      "reportSha256": "75dea04b5edd6094ee634603f6d1626a3abfa6f580278b79707e79fbad4ede5a",
+      "thermalStatusBeforeAfter": [
+        0,
+        0
+      ]
+    },
+    {
+      "pid": 25090,
+      "readableUs": 797368,
+      "sampledRssPeakBytes": 305082368,
+      "report": "/tmp/fbooks-moby-compact-current-android-cache-series/19/report.json",
+      "reportSha256": "3272dd602cf90a439f3e493187f205e7b3a98749204d10b333afe4a050204dea",
+      "thermalStatusBeforeAfter": [
+        0,
+        0
+      ]
+    },
+    {
+      "pid": 25438,
+      "readableUs": 782662,
+      "sampledRssPeakBytes": 305725440,
+      "report": "/tmp/fbooks-moby-compact-current-android-cache-series/20/report.json",
+      "reportSha256": "1e2b7a6f271e57df731683cc8ae00c3297ab9dffeceaa4985ad98096921299b5",
+      "thermalStatusBeforeAfter": [
+        0,
+        0
+      ]
+    }
+  ],
+  "limitations": [
+    "This evidence covers Moby Android cache only. Chinese cache target, current iOS, five-root first conversion and sustained reading frames remain pending.",
+    "OS file caches are not flushed. Build, tests and device sampling ran serially."
+  ]
+}

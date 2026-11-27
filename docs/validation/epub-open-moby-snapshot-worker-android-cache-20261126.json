@@ -1,0 +1,253 @@
+{
+  "rows": [
+    {
+      "number": 1,
+      "pid": 10858,
+      "readableUs": 494375,
+      "openSampledRssPeakBytes": 306032640,
+      "processMaxRssBytes": 318357504,
+      "report": "/tmp/fbooks-moby-snapshot-worker-android-cache-20261126-01/01/report.json",
+      "sha256": "089eb0f5d6147a32aeff13d3df6a32d26d5609a7f5012a9516f495512dcbfae3"
+    },
+    {
+      "number": 2,
+      "pid": 11224,
+      "readableUs": 515465,
+      "openSampledRssPeakBytes": 305819648,
+      "processMaxRssBytes": 318427136,
+      "report": "/tmp/fbooks-moby-snapshot-worker-android-cache-20261126-01/02/report.json",
+      "sha256": "952321a57d54691ec19106dc02f79cd200cf80b82ed0ebbcad80ef718d43ce05"
+    },
+    {
+      "number": 3,
+      "pid": 13202,
+      "readableUs": 496301,
+      "openSampledRssPeakBytes": 305967104,
+      "processMaxRssBytes": 316567552,
+      "report": "/tmp/fbooks-moby-snapshot-worker-android-cache-20261126-01/03/report.json",
+      "sha256": "dd99ca8bb6a94d9ecd58fb720e8ae00f86c7e60fb3a37ddc0e4384361862900f"
+    },
+    {
+      "number": 4,
+      "pid": 13640,
+      "readableUs": 508308,
+      "openSampledRssPeakBytes": 305852416,
+      "processMaxRssBytes": 319664128,
+      "report": "/tmp/fbooks-moby-snapshot-worker-android-cache-20261126-01/04/report.json",
+      "sha256": "aa8c6f628ef040875fcf18d76d6211cffebf024887dc6105ea1258ed519fbd6b"
+    },
+    {
+      "number": 5,
+      "pid": 14093,
+      "readableUs": 500002,
+      "openSampledRssPeakBytes": 303878144,
+      "processMaxRssBytes": 314245120,
+      "report": "/tmp/fbooks-moby-snapshot-worker-android-cache-20261126-01/05/report.json",
+      "sha256": "857be3ed71dfa5ef8bffe62d4a9e7e1635aebdb4ee1d8d3062313a501393ac4a"
+    },
+    {
+      "number": 6,
+      "pid": 14744,
+      "readableUs": 507145,
+      "openSampledRssPeakBytes": 306814976,
+      "processMaxRssBytes": 315768832,
+      "report": "/tmp/fbooks-moby-snapshot-worker-android-cache-20261126-01/06/report.json",
+      "sha256": "32cd46f6fdfc317c8b80d3898419bcd7418598529467249ba948d0c0c3cd628c"
+    },
+    {
+      "number": 7,
+      "pid": 15240,
+      "readableUs": 505761,
+      "openSampledRssPeakBytes": 306024448,
+      "processMaxRssBytes": 318849024,
+      "report": "/tmp/fbooks-moby-snapshot-worker-android-cache-20261126-01/07/report.json",
+      "sha256": "cc0bd085c247fe02ee32963de921f5068c226cef7a47bab8a55756cdef432fd8"
+    },
+    {
+      "number": 8,
+      "pid": 16780,
+      "readableUs": 500585,
+      "openSampledRssPeakBytes": 303751168,
+      "processMaxRssBytes": 316416000,
+      "report": "/tmp/fbooks-moby-snapshot-worker-android-cache-20261126-01/08/report.json",
+      "sha256": "24a28c859285caf54d2a5793fb17f285be00266b4a56b1cdefd49707de15fe37"
+    },
+    {
+      "number": 9,
+      "pid": 17375,
+      "readableUs": 504676,
+      "openSampledRssPeakBytes": 306835456,
+      "processMaxRssBytes": 316043264,
+      "report": "/tmp/fbooks-moby-snapshot-worker-android-cache-20261126-01/09/report.json",
+      "sha256": "48f9e6983883066757851af5fafae537b1e621e9ba7450d4c5a9e3a3cc462480"
+    },
+    {
+      "number": 10,
+      "pid": 17838,
+      "readableUs": 516648,
+      "openSampledRssPeakBytes": 307859456,
+      "processMaxRssBytes": 318590976,
+      "report": "/tmp/fbooks-moby-snapshot-worker-android-cache-20261126-01/10/report.json",
+      "sha256": "79cccff96d1299c51d193d36dfdb401364ccc1ca61e9e4477e087e8e3675b1a8"
+    },
+    {
+      "number": 11,
+      "pid": 18206,
+      "readableUs": 527529,
+      "openSampledRssPeakBytes": 305504256,
+      "processMaxRssBytes": 318468096,
+      "report": "/tmp/fbooks-moby-snapshot-worker-android-cache-20261126-01/11/report.json",
+      "sha256": "723b7d013788aa9b31a277b7672e61202126dbfd3c2818b62fa52342e5793198"
+    },
+    {
+      "number": 12,
+      "pid": 18544,
+      "readableUs": 509218,
+      "openSampledRssPeakBytes": 308482048,
+      "processMaxRssBytes": 320266240,
+      "report": "/tmp/fbooks-moby-snapshot-worker-android-cache-20261126-01/12/report.json",
+      "sha256": "dbadff08d4dda498ba388de9aafb2a6b28b193102c6deac8bcb4ac69874912a0"
+    },
+    {
+      "number": 13,
+      "pid": 19239,
+      "readableUs": 506747,
+      "openSampledRssPeakBytes": 305885184,
+      "processMaxRssBytes": 317038592,
+      "report": "/tmp/fbooks-moby-snapshot-worker-android-cache-20261126-01/13/report.json",
+      "sha256": "4601d54937974f95f2253e896c3df4ff38d6af75fb42d3c37833e346e04abecb"
+    },
+    {
+      "number": 14,
+      "pid": 19795,
+      "readableUs": 515889,
+      "openSampledRssPeakBytes": 305889280,
+      "processMaxRssBytes": 318046208,
+      "report": "/tmp/fbooks-moby-snapshot-worker-android-cache-20261126-01/14/report.json",
+      "sha256": "18327ca0ef092dca9ed7071235b304591761dd0d3a6a202ce0e9b1d60ae57427"
+    },
+    {
+      "number": 15,
+      "pid": 20375,
+      "readableUs": 504974,
+      "openSampledRssPeakBytes": 306835456,
+      "processMaxRssBytes": 319938560,
+      "report": "/tmp/fbooks-moby-snapshot-worker-android-cache-20261126-01/15/report.json",
+      "sha256": "4eab4342c194dee3738fbfa12fb9ab50a7f943f1be34743cd3185dbb9227b941"
+    },
+    {
+      "number": 16,
+      "pid": 20958,
+      "readableUs": 524076,
+      "openSampledRssPeakBytes": 305242112,
+      "processMaxRssBytes": 316477440,
+      "report": "/tmp/fbooks-moby-snapshot-worker-android-cache-20261126-01/16/report.json",
+      "sha256": "c64a36858142c604a8fa6649504d88ffb5ed0c54a695c281794eeb66bc1d86e7"
+    },
+    {
+      "number": 17,
+      "pid": 21401,
+      "readableUs": 545948,
+      "openSampledRssPeakBytes": 304697344,
+      "processMaxRssBytes": 317059072,
+      "report": "/tmp/fbooks-moby-snapshot-worker-android-cache-20261126-01/17/report.json",
+      "sha256": "87d5bb04de5f7b6d0e28fb2ca7fe7e0ee42b657f5cf1039f8aa9b49f7d411403"
+    },
+    {
+      "number": 18,
+      "pid": 21816,
+      "readableUs": 592805,
+      "openSampledRssPeakBytes": 306540544,
+      "processMaxRssBytes": 316674048,
+      "report": "/tmp/fbooks-moby-snapshot-worker-android-cache-20261126-01/18/report.json",
+      "sha256": "7f267bf1fbe53efc4141e0cf7809957916b1f7b53edc96048945e8adece72cc1"
+    },
+    {
+      "number": 19,
+      "pid": 22424,
+      "readableUs": 593889,
+      "openSampledRssPeakBytes": 305123328,
+      "processMaxRssBytes": 315756544,
+      "report": "/tmp/fbooks-moby-snapshot-worker-android-cache-20261126-01/19/report.json",
+      "sha256": "a892cc8635419535cdc42b1965e51114f376f81b40548fe8c2d89e66ca314b17"
+    },
+    {
+      "number": 20,
+      "pid": 22999,
+      "readableUs": 587122,
+      "openSampledRssPeakBytes": 306417664,
+      "processMaxRssBytes": 316858368,
+      "report": "/tmp/fbooks-moby-snapshot-worker-android-cache-20261126-01/20/report.json",
+      "sha256": "9adc10d5f43a3ada0dbb466f4bea926fa45b48059ea98601121b2e43fede844c"
+    }
+  ],
+  "position": {
+    "index": 3,
+    "version": 1,
+    "key": "epub:preface_001.xhtml#",
+    "revision": "424-167e7128-fb38708a",
+    "start": 20,
+    "end": 20
+  },
+  "samples": 20,
+  "distinctProcesses": 20,
+  "p95Us": 592805,
+  "minUs": 494375,
+  "maxUs": 593889,
+  "openRssPeakP95Bytes": 307859456,
+  "openRssPeakMaxBytes": 308482048,
+  "cacheTimingTargetPassed": true,
+  "hardwareQualified": true,
+  "provenance": "/tmp/fbooks-moby-snapshot-worker-android-provenance-01.json",
+  "run": "20261126-moby-snapshot-worker-android-01",
+  "apkSha256": "c37cc0f5efe2b8d32606d2922fabdce152a6006111b0966c9efaa1249d2b4278",
+  "date": "2026-11-26",
+  "kind": "android-release-moby-snapshot-worker-twenty-new-process-cache",
+  "sampleSha256": "81bc079841a38e91a02a7776d04786a2fc311cfd300064e9fc533ce7c54cf7b4",
+  "chapterCount": 144,
+  "fullCompatibilityProofEveryOpen": true,
+  "sourceAndCanonicalPositionChecksPassed": true,
+  "currentRenderSettings": {
+    "mode": "paged",
+    "doublePage": false,
+    "direction": "leftToRight",
+    "fontSize": 18.0,
+    "fontId": "",
+    "fallbackFontId": "",
+    "lineHeight": 1.7,
+    "horizontalPadding": 24.0,
+    "topPadding": 16.0,
+    "bottomPadding": 8.0,
+    "paragraphSpacing": 0.0,
+    "firstLineIndent": 0,
+    "letterSpacing": 0.0,
+    "alignment": "inherit",
+    "appearance": "light",
+    "renderer": "mesh",
+    "viewportWidth": 411.42857142857144,
+    "viewportHeight": 858.6666666666667,
+    "devicePixelRatio": 2.625,
+    "refreshRateHz": 120.00000762939453,
+    "textScaleAtOne": 1.0,
+    "sourceChapterLength": 424,
+    "windowStart": 0,
+    "windowEnd": 424
+  },
+  "baselineComparison": {
+    "evidence": "epub-open-moby-cache-baseline-20261125.json",
+    "sameSavedLocator": true,
+    "renderSettingsDifferences": {
+      "viewportHeight": {
+        "baseline": 742.6666666666667,
+        "current": 858.6666666666667
+      }
+    },
+    "rssComparisonQualified": false,
+    "rssTargetPassed": null
+  },
+  "limits": [
+    "Original baseline viewport height differs; current RSS is retained but not used to declare the original-memory target passed.",
+    "One prepare conversion6.172467 seconds is not five-directory acceptance.",
+    "Every one of20 current processes passed independently; no retries or discarded samples."
+  ]
+}

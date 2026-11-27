@@ -1,0 +1,88 @@
+{
+  "rows": [
+    {
+      "number": 1,
+      "pid": 4442,
+      "runDirectory": "20261126-windows-single-proof-first-ios-01-4442-1795663590710118",
+      "readableUs": 1251464,
+      "openSampledRssPeakBytes": 225738752,
+      "processMaxRssBytes": 242106368,
+      "report": "/tmp/fbooks-windows-single-proof-first-ios-20261126-01/01/report.json",
+      "sha256": "02e50bf491b2616e3b01608b6e80bd9c1e03851880afc16ff9f2bf62accf63d6"
+    },
+    {
+      "number": 2,
+      "pid": 4444,
+      "runDirectory": "20261126-windows-single-proof-first-ios-01-4444-1795663595643631",
+      "readableUs": 1234199,
+      "openSampledRssPeakBytes": 231981056,
+      "processMaxRssBytes": 232488960,
+      "report": "/tmp/fbooks-windows-single-proof-first-ios-20261126-01/02/report.json",
+      "sha256": "b0c2ca6d86fcab2e897e22c050f6cbdce7560646a8a0d39a10cfca3f2f2f2841"
+    },
+    {
+      "number": 3,
+      "pid": 4445,
+      "runDirectory": "20261126-windows-single-proof-first-ios-01-4445-1795663600549878",
+      "readableUs": 1239073,
+      "openSampledRssPeakBytes": 271417344,
+      "processMaxRssBytes": 271941632,
+      "report": "/tmp/fbooks-windows-single-proof-first-ios-20261126-01/03/report.json",
+      "sha256": "7d2ed1cee959be87b446adedf866dd8fdae2b006ca9608701baa2940ea9bdde4"
+    },
+    {
+      "number": 4,
+      "pid": 4446,
+      "runDirectory": "20261126-windows-single-proof-first-ios-01-4446-1795663605425686",
+      "readableUs": 1251203,
+      "openSampledRssPeakBytes": 223133696,
+      "processMaxRssBytes": 235290624,
+      "report": "/tmp/fbooks-windows-single-proof-first-ios-20261126-01/04/report.json",
+      "sha256": "d42f49ec4af85ec6a499b7945fe79606b3495dae09eaf992063959b17d17460a"
+    },
+    {
+      "number": 5,
+      "pid": 4447,
+      "runDirectory": "20261126-windows-single-proof-first-ios-01-4447-1795663610524928",
+      "readableUs": 1251375,
+      "openSampledRssPeakBytes": 226656256,
+      "processMaxRssBytes": 256311296,
+      "report": "/tmp/fbooks-windows-single-proof-first-ios-20261126-01/05/report.json",
+      "sha256": "a6dfdf3ac7b5f72a5ebd131a17b096c44055eb8305fab428a2ede6d43e902e3f"
+    }
+  ],
+  "position": {
+    "index": 0,
+    "version": 1,
+    "key": "epub:chapter.xhtml#",
+    "revision": "1599690-46aa3ca3-a5ff2325",
+    "start": 20,
+    "end": 20
+  },
+  "samples": 5,
+  "distinctProcesses": 5,
+  "distinctDirectories": 5,
+  "minUs": 1234199,
+  "maxUs": 1251464,
+  "everyFirstConversionUnderTenSeconds": true,
+  "hardwareQualified": true,
+  "provenance": "/tmp/fbooks-windows-single-proof-first-ios-provenance-01.json",
+  "run": "20261126-windows-single-proof-first-ios-01",
+  "appFilesSha256": {
+    "Runner": "012d481dda0b5eb756badf6d0b597722458dcc59327630bdca1877995e516be1",
+    "Frameworks/App.framework/App": "fb3fbc2c0c18ed1025908f03d7d48ccd28ccc37bab7f2206e83fda5200e1824f",
+    "_CodeSignature/CodeResources": "cdfcc6bf0119d3cdd6ae1b55aa932b8c5e983058988d724806cfa301c9b0eaf8"
+  },
+  "date": "2026-11-26",
+  "kind": "ios-release-ultra-long-single-open-fixed-input-five-first-conversions",
+  "sampleSha256": "ebad50880d61d5b5ffef694044ecc9256c0bcf439844ba9c5ba6cf33a42564f9",
+  "canonicalUnits": 1599690,
+  "windowCount": 50,
+  "sameLibToolSourceAsCacheGroup": true,
+  "fullCompatibilityProofEveryOpen": true,
+  "sourceAndCanonicalPositionChecksPassed": true,
+  "limits": [
+    "Five independent directories and processes; fixed binary, no retries or discarded samples; OS cache not cleared.",
+    "No original pre-optimization matched first-conversion RSS verdict."
+  ]
+}

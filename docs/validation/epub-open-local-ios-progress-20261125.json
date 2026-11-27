@@ -1,0 +1,78 @@
+{
+  "date": "2026-11-25",
+  "kind": "iphone-local-diagnostic-single-runs",
+  "qualification": "Current compact chapter build; one first conversion and one new-process cache observation, not final acceptance. Cache exceeds 1 second; no same-device pre-optimization RSS group.",
+  "sampleSha256": "a31973b35b706fc1cbcf752e2d5e4f4afb46f385b313628d33be8f584cc4b8f0",
+  "rows": [
+    {
+      "phase": "first",
+      "rawDirectory": "/tmp/fbooks-local-current-ios-first",
+      "pid": 3551,
+      "readableUs": 6208266,
+      "rssPeakBytes": 188399616,
+      "compatibilityReason": null,
+      "sourceUnchanged": true,
+      "reportSha256": "a977acd16b3b7bf0a9764ee9c24620481d9e9a0f3fd8df1786e485868e5141b5",
+      "appSha256": {
+        "Runner": "b15efedd536d6a0d247f526741ce9f8e949012f2b29722fa6022e4945e110222",
+        "Frameworks/App.framework/App": "a21e7beae2b23660cc56fa4a80609ba9d06504a68096d20a250dffb3b236e3ba",
+        "_CodeSignature/CodeResources": "74e79b277f6776637c419858f4ba82b38ace0a3d1c0ad62a892b861635b1aabc"
+      },
+      "hardwareBefore": {
+        "appSha256": {
+          "Frameworks/App.framework/App": "a21e7beae2b23660cc56fa4a80609ba9d06504a68096d20a250dffb3b236e3ba",
+          "Runner": "b15efedd536d6a0d247f526741ce9f8e949012f2b29722fa6022e4945e110222",
+          "_CodeSignature/CodeResources": "74e79b277f6776637c419858f4ba82b38ace0a3d1c0ad62a892b861635b1aabc"
+        },
+        "lowPowerMode": false,
+        "thermalState": 0,
+        "systemUptimeSeconds": 247229.7173602917
+      },
+      "hardwareAfter": {
+        "lowPowerMode": false,
+        "appSha256": {
+          "Frameworks/App.framework/App": "a21e7beae2b23660cc56fa4a80609ba9d06504a68096d20a250dffb3b236e3ba",
+          "Runner": "b15efedd536d6a0d247f526741ce9f8e949012f2b29722fa6022e4945e110222",
+          "_CodeSignature/CodeResources": "74e79b277f6776637c419858f4ba82b38ace0a3d1c0ad62a892b861635b1aabc"
+        },
+        "systemUptimeSeconds": 247238.38101008334,
+        "thermalState": 0
+      }
+    },
+    {
+      "phase": "cache-01",
+      "rawDirectory": "/tmp/fbooks-local-current-ios-cache-01",
+      "pid": 3554,
+      "readableUs": 1234381,
+      "rssPeakBytes": 183369728,
+      "compatibilityReason": null,
+      "sourceUnchanged": true,
+      "reportSha256": "1208c6b130c76a161406cc6c0c1fb9eccbf744d7dbb7220af240b88eb47e71c5",
+      "appSha256": {
+        "Runner": "b15efedd536d6a0d247f526741ce9f8e949012f2b29722fa6022e4945e110222",
+        "Frameworks/App.framework/App": "a21e7beae2b23660cc56fa4a80609ba9d06504a68096d20a250dffb3b236e3ba",
+        "_CodeSignature/CodeResources": "74e79b277f6776637c419858f4ba82b38ace0a3d1c0ad62a892b861635b1aabc"
+      },
+      "hardwareBefore": {
+        "thermalState": 0,
+        "lowPowerMode": false,
+        "systemUptimeSeconds": 247264.33343287502,
+        "appSha256": {
+          "_CodeSignature/CodeResources": "74e79b277f6776637c419858f4ba82b38ace0a3d1c0ad62a892b861635b1aabc",
+          "Frameworks/App.framework/App": "a21e7beae2b23660cc56fa4a80609ba9d06504a68096d20a250dffb3b236e3ba",
+          "Runner": "b15efedd536d6a0d247f526741ce9f8e949012f2b29722fa6022e4945e110222"
+        }
+      },
+      "hardwareAfter": {
+        "appSha256": {
+          "_CodeSignature/CodeResources": "74e79b277f6776637c419858f4ba82b38ace0a3d1c0ad62a892b861635b1aabc",
+          "Frameworks/App.framework/App": "a21e7beae2b23660cc56fa4a80609ba9d06504a68096d20a250dffb3b236e3ba",
+          "Runner": "b15efedd536d6a0d247f526741ce9f8e949012f2b29722fa6022e4945e110222"
+        },
+        "lowPowerMode": false,
+        "thermalState": 0,
+        "systemUptimeSeconds": 247268.011766375
+      }
+    }
+  ]
+}

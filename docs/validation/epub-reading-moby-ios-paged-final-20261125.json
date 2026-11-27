@@ -1,0 +1,1119 @@
+{
+  "date": "2026-11-25",
+  "kind": "ios-release-native-paged-reading-final-instrument",
+  "sample": "Moby Dick",
+  "sampleSha256": "81bc079841a38e91a02a7776d04786a2fc311cfd300064e9fc533ce7c54cf7b4",
+  "device": "iPhone 12 / iOS 27.2.1",
+  "pid": 3687,
+  "readingProtocolVersion": 2,
+  "measurementAccepted": true,
+  "hardwareQualified": true,
+  "performanceTargetPassed": true,
+  "expectedGestures": 30,
+  "completedGestures": 30,
+  "metrics": {
+    "frameCount": 1673,
+    "refreshRateGroups": [
+      {
+        "refreshRateHz": 60.0,
+        "frameBudgetUs": 16666.666666666668,
+        "frameCount": 1673,
+        "buildP95Us": 4990,
+        "rasterP95Us": 1306,
+        "buildMaxUs": 7746,
+        "rasterMaxUs": 2085,
+        "buildOverBudgetCount": 0,
+        "rasterOverBudgetCount": 0,
+        "buildOverBudgetFraction": 0.0,
+        "rasterOverBudgetFraction": 0.0,
+        "buildP95Passed": true,
+        "rasterP95Passed": true
+      }
+    ],
+    "allRefreshRateGroupsPassed": true
+  },
+  "sourceLocatorBefore": "{\"index\":59,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":\"epub:chapter_054.xhtml#\",\"version\":1,\"key\":\"epub:chapter_054.xhtml#\",\"revision\":\"36915-fff0784-6e2e3dd4\",\"start\":20,\"end\":20}",
+  "sourceLocatorAfter": "{\"index\":59,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":\"epub:chapter_054.xhtml#\",\"version\":1,\"key\":\"epub:chapter_054.xhtml#\",\"revision\":\"36915-fff0784-6e2e3dd4\",\"start\":24594,\"end\":24594}",
+  "initialRenderSettings": {
+    "mode": "paged",
+    "doublePage": false,
+    "direction": "leftToRight",
+    "fontSize": 18.0,
+    "fontId": "",
+    "fallbackFontId": "",
+    "lineHeight": 1.7,
+    "horizontalPadding": 24.0,
+    "topPadding": 16.0,
+    "bottomPadding": 8.0,
+    "paragraphSpacing": 0.0,
+    "firstLineIndent": 0,
+    "letterSpacing": 0.0,
+    "alignment": "inherit",
+    "appearance": "light",
+    "renderer": "mesh",
+    "viewportWidth": 390.0,
+    "viewportHeight": 763.0,
+    "devicePixelRatio": 3.0,
+    "refreshRateHz": 60.0,
+    "textScaleAtOne": 1.0,
+    "sourceChapterLength": 36915,
+    "windowStart": 0,
+    "windowEnd": 36915
+  },
+  "registeredReadingFrames": 1673,
+  "matchedReadingFrames": 1673,
+  "receivedTimingCount": 1675,
+  "controlFrameRequests": 1,
+  "controlFrameNumbers": [
+    1750,
+    1751
+  ],
+  "controlTimingCount": 2,
+  "otherTimingCount": 0,
+  "readingDurationUs": 48285464,
+  "readingRssSampledPeakBytes": 200474624,
+  "frameObserverWorkUs": 3941,
+  "stateObservationElapsedUs": 4180215,
+  "sourceUnchanged": true,
+  "sourceProvenance": "/tmp/fbooks-reading-paged-moby-ios-provenance-04.json",
+  "sourceProvenanceSha256": "4fa2bd6b433820e5bd8c95a6dd5d118de56b06b285be63099a83febc2c464bab",
+  "rawReport": "/tmp/fbooks-reading-paged-moby-ios-04/report.json",
+  "rawReportSha256": "7ef41eebb86e5f1f056048f5caa7b27c44c54c5b1a7f947719dc89c7f130ae56",
+  "rawReportBytes": 497935,
+  "turns": [
+    {
+      "locator": "{\"index\":59,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":\"epub:chapter_054.xhtml#\",\"version\":1,\"key\":\"epub:chapter_054.xhtml#\",\"revision\":\"36915-fff0784-6e2e3dd4\",\"start\":604,\"end\":604}",
+      "canonicalPosition": {
+        "chapterIndex": 59,
+        "chapterKey": "epub:chapter_054.xhtml#",
+        "revision": "36915-fff0784-6e2e3dd4",
+        "start": 604,
+        "end": 604
+      },
+      "frameNumber": 132,
+      "timingPendingAtObservation": true,
+      "positionProof": {
+        "positionResolved": true,
+        "sourceGlyphHit": true,
+        "selectionRegistered": true,
+        "navigationReady": true,
+        "sourceChapterLength": 36915,
+        "visibleSourceRange": {
+          "chapterKey": "epub:chapter_054.xhtml#",
+          "revision": "36915-fff0784-6e2e3dd4",
+          "start": 604,
+          "end": 605
+        }
+      },
+      "pageIndex": 1,
+      "mode": "paged",
+      "rightToLeft": false,
+      "refreshRateHz": 60.0,
+      "devicePixelRatio": 3.0,
+      "startX": 331.5,
+      "endX": 58.5,
+      "y": 428.5
+    },
+    {
+      "locator": "{\"index\":59,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":\"epub:chapter_054.xhtml#\",\"version\":1,\"key\":\"epub:chapter_054.xhtml#\",\"revision\":\"36915-fff0784-6e2e3dd4\",\"start\":1466,\"end\":1466}",
+      "canonicalPosition": {
+        "chapterIndex": 59,
+        "chapterKey": "epub:chapter_054.xhtml#",
+        "revision": "36915-fff0784-6e2e3dd4",
+        "start": 1466,
+        "end": 1466
+      },
+      "frameNumber": 187,
+      "timingPendingAtObservation": true,
+      "positionProof": {
+        "positionResolved": true,
+        "sourceGlyphHit": true,
+        "selectionRegistered": true,
+        "navigationReady": true,
+        "sourceChapterLength": 36915,
+        "visibleSourceRange": {
+          "chapterKey": "epub:chapter_054.xhtml#",
+          "revision": "36915-fff0784-6e2e3dd4",
+          "start": 1466,
+          "end": 1467
+        }
+      },
+      "pageIndex": 2,
+      "mode": "paged",
+      "rightToLeft": false,
+      "refreshRateHz": 60.0,
+      "devicePixelRatio": 3.0,
+      "startX": 331.5,
+      "endX": 58.5,
+      "y": 428.5
+    },
+    {
+      "locator": "{\"index\":59,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":\"epub:chapter_054.xhtml#\",\"version\":1,\"key\":\"epub:chapter_054.xhtml#\",\"revision\":\"36915-fff0784-6e2e3dd4\",\"start\":2226,\"end\":2226}",
+      "canonicalPosition": {
+        "chapterIndex": 59,
+        "chapterKey": "epub:chapter_054.xhtml#",
+        "revision": "36915-fff0784-6e2e3dd4",
+        "start": 2226,
+        "end": 2226
+      },
+      "frameNumber": 243,
+      "timingPendingAtObservation": false,
+      "positionProof": {
+        "positionResolved": true,
+        "sourceGlyphHit": true,
+        "selectionRegistered": true,
+        "navigationReady": true,
+        "sourceChapterLength": 36915,
+        "visibleSourceRange": {
+          "chapterKey": "epub:chapter_054.xhtml#",
+          "revision": "36915-fff0784-6e2e3dd4",
+          "start": 2226,
+          "end": 2227
+        }
+      },
+      "pageIndex": 3,
+      "mode": "paged",
+      "rightToLeft": false,
+      "refreshRateHz": 60.0,
+      "devicePixelRatio": 3.0,
+      "startX": 331.5,
+      "endX": 58.5,
+      "y": 428.5
+    },
+    {
+      "locator": "{\"index\":59,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":\"epub:chapter_054.xhtml#\",\"version\":1,\"key\":\"epub:chapter_054.xhtml#\",\"revision\":\"36915-fff0784-6e2e3dd4\",\"start\":3039,\"end\":3039}",
+      "canonicalPosition": {
+        "chapterIndex": 59,
+        "chapterKey": "epub:chapter_054.xhtml#",
+        "revision": "36915-fff0784-6e2e3dd4",
+        "start": 3039,
+        "end": 3039
+      },
+      "frameNumber": 298,
+      "timingPendingAtObservation": false,
+      "positionProof": {
+        "positionResolved": true,
+        "sourceGlyphHit": true,
+        "selectionRegistered": true,
+        "navigationReady": true,
+        "sourceChapterLength": 36915,
+        "visibleSourceRange": {
+          "chapterKey": "epub:chapter_054.xhtml#",
+          "revision": "36915-fff0784-6e2e3dd4",
+          "start": 3039,
+          "end": 3040
+        }
+      },
+      "pageIndex": 4,
+      "mode": "paged",
+      "rightToLeft": false,
+      "refreshRateHz": 60.0,
+      "devicePixelRatio": 3.0,
+      "startX": 331.5,
+      "endX": 58.5,
+      "y": 428.5
+    },
+    {
+      "locator": "{\"index\":59,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":\"epub:chapter_054.xhtml#\",\"version\":1,\"key\":\"epub:chapter_054.xhtml#\",\"revision\":\"36915-fff0784-6e2e3dd4\",\"start\":3876,\"end\":3876}",
+      "canonicalPosition": {
+        "chapterIndex": 59,
+        "chapterKey": "epub:chapter_054.xhtml#",
+        "revision": "36915-fff0784-6e2e3dd4",
+        "start": 3876,
+        "end": 3876
+      },
+      "frameNumber": 355,
+      "timingPendingAtObservation": true,
+      "positionProof": {
+        "positionResolved": true,
+        "sourceGlyphHit": true,
+        "selectionRegistered": true,
+        "navigationReady": true,
+        "sourceChapterLength": 36915,
+        "visibleSourceRange": {
+          "chapterKey": "epub:chapter_054.xhtml#",
+          "revision": "36915-fff0784-6e2e3dd4",
+          "start": 3876,
+          "end": 3877
+        }
+      },
+      "pageIndex": 5,
+      "mode": "paged",
+      "rightToLeft": false,
+      "refreshRateHz": 60.0,
+      "devicePixelRatio": 3.0,
+      "startX": 331.5,
+      "endX": 58.5,
+      "y": 428.5
+    },
+    {
+      "locator": "{\"index\":59,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":\"epub:chapter_054.xhtml#\",\"version\":1,\"key\":\"epub:chapter_054.xhtml#\",\"revision\":\"36915-fff0784-6e2e3dd4\",\"start\":4742,\"end\":4742}",
+      "canonicalPosition": {
+        "chapterIndex": 59,
+        "chapterKey": "epub:chapter_054.xhtml#",
+        "revision": "36915-fff0784-6e2e3dd4",
+        "start": 4742,
+        "end": 4742
+      },
+      "frameNumber": 411,
+      "timingPendingAtObservation": true,
+      "positionProof": {
+        "positionResolved": true,
+        "sourceGlyphHit": true,
+        "selectionRegistered": true,
+        "navigationReady": true,
+        "sourceChapterLength": 36915,
+        "visibleSourceRange": {
+          "chapterKey": "epub:chapter_054.xhtml#",
+          "revision": "36915-fff0784-6e2e3dd4",
+          "start": 4742,
+          "end": 4743
+        }
+      },
+      "pageIndex": 6,
+      "mode": "paged",
+      "rightToLeft": false,
+      "refreshRateHz": 60.0,
+      "devicePixelRatio": 3.0,
+      "startX": 331.5,
+      "endX": 58.5,
+      "y": 428.5
+    },
+    {
+      "locator": "{\"index\":59,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":\"epub:chapter_054.xhtml#\",\"version\":1,\"key\":\"epub:chapter_054.xhtml#\",\"revision\":\"36915-fff0784-6e2e3dd4\",\"start\":5603,\"end\":5603}",
+      "canonicalPosition": {
+        "chapterIndex": 59,
+        "chapterKey": "epub:chapter_054.xhtml#",
+        "revision": "36915-fff0784-6e2e3dd4",
+        "start": 5603,
+        "end": 5603
+      },
+      "frameNumber": 466,
+      "timingPendingAtObservation": false,
+      "positionProof": {
+        "positionResolved": true,
+        "sourceGlyphHit": true,
+        "selectionRegistered": true,
+        "navigationReady": true,
+        "sourceChapterLength": 36915,
+        "visibleSourceRange": {
+          "chapterKey": "epub:chapter_054.xhtml#",
+          "revision": "36915-fff0784-6e2e3dd4",
+          "start": 5603,
+          "end": 5604
+        }
+      },
+      "pageIndex": 7,
+      "mode": "paged",
+      "rightToLeft": false,
+      "refreshRateHz": 60.0,
+      "devicePixelRatio": 3.0,
+      "startX": 331.5,
+      "endX": 58.5,
+      "y": 428.5
+    },
+    {
+      "locator": "{\"index\":59,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":\"epub:chapter_054.xhtml#\",\"version\":1,\"key\":\"epub:chapter_054.xhtml#\",\"revision\":\"36915-fff0784-6e2e3dd4\",\"start\":6466,\"end\":6466}",
+      "canonicalPosition": {
+        "chapterIndex": 59,
+        "chapterKey": "epub:chapter_054.xhtml#",
+        "revision": "36915-fff0784-6e2e3dd4",
+        "start": 6466,
+        "end": 6466
+      },
+      "frameNumber": 523,
+      "timingPendingAtObservation": false,
+      "positionProof": {
+        "positionResolved": true,
+        "sourceGlyphHit": true,
+        "selectionRegistered": true,
+        "navigationReady": true,
+        "sourceChapterLength": 36915,
+        "visibleSourceRange": {
+          "chapterKey": "epub:chapter_054.xhtml#",
+          "revision": "36915-fff0784-6e2e3dd4",
+          "start": 6466,
+          "end": 6467
+        }
+      },
+      "pageIndex": 8,
+      "mode": "paged",
+      "rightToLeft": false,
+      "refreshRateHz": 60.0,
+      "devicePixelRatio": 3.0,
+      "startX": 331.5,
+      "endX": 58.5,
+      "y": 428.5
+    },
+    {
+      "locator": "{\"index\":59,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":\"epub:chapter_054.xhtml#\",\"version\":1,\"key\":\"epub:chapter_054.xhtml#\",\"revision\":\"36915-fff0784-6e2e3dd4\",\"start\":7304,\"end\":7304}",
+      "canonicalPosition": {
+        "chapterIndex": 59,
+        "chapterKey": "epub:chapter_054.xhtml#",
+        "revision": "36915-fff0784-6e2e3dd4",
+        "start": 7304,
+        "end": 7304
+      },
+      "frameNumber": 578,
+      "timingPendingAtObservation": false,
+      "positionProof": {
+        "positionResolved": true,
+        "sourceGlyphHit": true,
+        "selectionRegistered": true,
+        "navigationReady": true,
+        "sourceChapterLength": 36915,
+        "visibleSourceRange": {
+          "chapterKey": "epub:chapter_054.xhtml#",
+          "revision": "36915-fff0784-6e2e3dd4",
+          "start": 7304,
+          "end": 7305
+        }
+      },
+      "pageIndex": 9,
+      "mode": "paged",
+      "rightToLeft": false,
+      "refreshRateHz": 60.0,
+      "devicePixelRatio": 3.0,
+      "startX": 331.5,
+      "endX": 58.5,
+      "y": 428.5
+    },
+    {
+      "locator": "{\"index\":59,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":\"epub:chapter_054.xhtml#\",\"version\":1,\"key\":\"epub:chapter_054.xhtml#\",\"revision\":\"36915-fff0784-6e2e3dd4\",\"start\":8125,\"end\":8125}",
+      "canonicalPosition": {
+        "chapterIndex": 59,
+        "chapterKey": "epub:chapter_054.xhtml#",
+        "revision": "36915-fff0784-6e2e3dd4",
+        "start": 8125,
+        "end": 8125
+      },
+      "frameNumber": 634,
+      "timingPendingAtObservation": true,
+      "positionProof": {
+        "positionResolved": true,
+        "sourceGlyphHit": true,
+        "selectionRegistered": true,
+        "navigationReady": true,
+        "sourceChapterLength": 36915,
+        "visibleSourceRange": {
+          "chapterKey": "epub:chapter_054.xhtml#",
+          "revision": "36915-fff0784-6e2e3dd4",
+          "start": 8125,
+          "end": 8126
+        }
+      },
+      "pageIndex": 10,
+      "mode": "paged",
+      "rightToLeft": false,
+      "refreshRateHz": 60.0,
+      "devicePixelRatio": 3.0,
+      "startX": 331.5,
+      "endX": 58.5,
+      "y": 428.5
+    },
+    {
+      "locator": "{\"index\":59,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":\"epub:chapter_054.xhtml#\",\"version\":1,\"key\":\"epub:chapter_054.xhtml#\",\"revision\":\"36915-fff0784-6e2e3dd4\",\"start\":8965,\"end\":8965}",
+      "canonicalPosition": {
+        "chapterIndex": 59,
+        "chapterKey": "epub:chapter_054.xhtml#",
+        "revision": "36915-fff0784-6e2e3dd4",
+        "start": 8965,
+        "end": 8965
+      },
+      "frameNumber": 691,
+      "timingPendingAtObservation": false,
+      "positionProof": {
+        "positionResolved": true,
+        "sourceGlyphHit": true,
+        "selectionRegistered": true,
+        "navigationReady": true,
+        "sourceChapterLength": 36915,
+        "visibleSourceRange": {
+          "chapterKey": "epub:chapter_054.xhtml#",
+          "revision": "36915-fff0784-6e2e3dd4",
+          "start": 8965,
+          "end": 8966
+        }
+      },
+      "pageIndex": 11,
+      "mode": "paged",
+      "rightToLeft": false,
+      "refreshRateHz": 60.0,
+      "devicePixelRatio": 3.0,
+      "startX": 331.5,
+      "endX": 58.5,
+      "y": 428.5
+    },
+    {
+      "locator": "{\"index\":59,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":\"epub:chapter_054.xhtml#\",\"version\":1,\"key\":\"epub:chapter_054.xhtml#\",\"revision\":\"36915-fff0784-6e2e3dd4\",\"start\":9810,\"end\":9810}",
+      "canonicalPosition": {
+        "chapterIndex": 59,
+        "chapterKey": "epub:chapter_054.xhtml#",
+        "revision": "36915-fff0784-6e2e3dd4",
+        "start": 9810,
+        "end": 9810
+      },
+      "frameNumber": 746,
+      "timingPendingAtObservation": false,
+      "positionProof": {
+        "positionResolved": true,
+        "sourceGlyphHit": true,
+        "selectionRegistered": true,
+        "navigationReady": true,
+        "sourceChapterLength": 36915,
+        "visibleSourceRange": {
+          "chapterKey": "epub:chapter_054.xhtml#",
+          "revision": "36915-fff0784-6e2e3dd4",
+          "start": 9810,
+          "end": 9811
+        }
+      },
+      "pageIndex": 12,
+      "mode": "paged",
+      "rightToLeft": false,
+      "refreshRateHz": 60.0,
+      "devicePixelRatio": 3.0,
+      "startX": 331.5,
+      "endX": 58.5,
+      "y": 428.5
+    },
+    {
+      "locator": "{\"index\":59,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":\"epub:chapter_054.xhtml#\",\"version\":1,\"key\":\"epub:chapter_054.xhtml#\",\"revision\":\"36915-fff0784-6e2e3dd4\",\"start\":10623,\"end\":10623}",
+      "canonicalPosition": {
+        "chapterIndex": 59,
+        "chapterKey": "epub:chapter_054.xhtml#",
+        "revision": "36915-fff0784-6e2e3dd4",
+        "start": 10623,
+        "end": 10623
+      },
+      "frameNumber": 802,
+      "timingPendingAtObservation": false,
+      "positionProof": {
+        "positionResolved": true,
+        "sourceGlyphHit": true,
+        "selectionRegistered": true,
+        "navigationReady": true,
+        "sourceChapterLength": 36915,
+        "visibleSourceRange": {
+          "chapterKey": "epub:chapter_054.xhtml#",
+          "revision": "36915-fff0784-6e2e3dd4",
+          "start": 10623,
+          "end": 10624
+        }
+      },
+      "pageIndex": 13,
+      "mode": "paged",
+      "rightToLeft": false,
+      "refreshRateHz": 60.0,
+      "devicePixelRatio": 3.0,
+      "startX": 331.5,
+      "endX": 58.5,
+      "y": 428.5
+    },
+    {
+      "locator": "{\"index\":59,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":\"epub:chapter_054.xhtml#\",\"version\":1,\"key\":\"epub:chapter_054.xhtml#\",\"revision\":\"36915-fff0784-6e2e3dd4\",\"start\":11473,\"end\":11473}",
+      "canonicalPosition": {
+        "chapterIndex": 59,
+        "chapterKey": "epub:chapter_054.xhtml#",
+        "revision": "36915-fff0784-6e2e3dd4",
+        "start": 11473,
+        "end": 11473
+      },
+      "frameNumber": 859,
+      "timingPendingAtObservation": true,
+      "positionProof": {
+        "positionResolved": true,
+        "sourceGlyphHit": true,
+        "selectionRegistered": true,
+        "navigationReady": true,
+        "sourceChapterLength": 36915,
+        "visibleSourceRange": {
+          "chapterKey": "epub:chapter_054.xhtml#",
+          "revision": "36915-fff0784-6e2e3dd4",
+          "start": 11473,
+          "end": 11474
+        }
+      },
+      "pageIndex": 14,
+      "mode": "paged",
+      "rightToLeft": false,
+      "refreshRateHz": 60.0,
+      "devicePixelRatio": 3.0,
+      "startX": 331.5,
+      "endX": 58.5,
+      "y": 428.5
+    },
+    {
+      "locator": "{\"index\":59,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":\"epub:chapter_054.xhtml#\",\"version\":1,\"key\":\"epub:chapter_054.xhtml#\",\"revision\":\"36915-fff0784-6e2e3dd4\",\"start\":12275,\"end\":12275}",
+      "canonicalPosition": {
+        "chapterIndex": 59,
+        "chapterKey": "epub:chapter_054.xhtml#",
+        "revision": "36915-fff0784-6e2e3dd4",
+        "start": 12275,
+        "end": 12275
+      },
+      "frameNumber": 914,
+      "timingPendingAtObservation": true,
+      "positionProof": {
+        "positionResolved": true,
+        "sourceGlyphHit": true,
+        "selectionRegistered": true,
+        "navigationReady": true,
+        "sourceChapterLength": 36915,
+        "visibleSourceRange": {
+          "chapterKey": "epub:chapter_054.xhtml#",
+          "revision": "36915-fff0784-6e2e3dd4",
+          "start": 12275,
+          "end": 12276
+        }
+      },
+      "pageIndex": 15,
+      "mode": "paged",
+      "rightToLeft": false,
+      "refreshRateHz": 60.0,
+      "devicePixelRatio": 3.0,
+      "startX": 331.5,
+      "endX": 58.5,
+      "y": 428.5
+    },
+    {
+      "locator": "{\"index\":59,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":\"epub:chapter_054.xhtml#\",\"version\":1,\"key\":\"epub:chapter_054.xhtml#\",\"revision\":\"36915-fff0784-6e2e3dd4\",\"start\":13120,\"end\":13120}",
+      "canonicalPosition": {
+        "chapterIndex": 59,
+        "chapterKey": "epub:chapter_054.xhtml#",
+        "revision": "36915-fff0784-6e2e3dd4",
+        "start": 13120,
+        "end": 13120
+      },
+      "frameNumber": 970,
+      "timingPendingAtObservation": true,
+      "positionProof": {
+        "positionResolved": true,
+        "sourceGlyphHit": true,
+        "selectionRegistered": true,
+        "navigationReady": true,
+        "sourceChapterLength": 36915,
+        "visibleSourceRange": {
+          "chapterKey": "epub:chapter_054.xhtml#",
+          "revision": "36915-fff0784-6e2e3dd4",
+          "start": 13120,
+          "end": 13121
+        }
+      },
+      "pageIndex": 16,
+      "mode": "paged",
+      "rightToLeft": false,
+      "refreshRateHz": 60.0,
+      "devicePixelRatio": 3.0,
+      "startX": 331.5,
+      "endX": 58.5,
+      "y": 428.5
+    },
+    {
+      "locator": "{\"index\":59,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":\"epub:chapter_054.xhtml#\",\"version\":1,\"key\":\"epub:chapter_054.xhtml#\",\"revision\":\"36915-fff0784-6e2e3dd4\",\"start\":13946,\"end\":13946}",
+      "canonicalPosition": {
+        "chapterIndex": 59,
+        "chapterKey": "epub:chapter_054.xhtml#",
+        "revision": "36915-fff0784-6e2e3dd4",
+        "start": 13946,
+        "end": 13946
+      },
+      "frameNumber": 1026,
+      "timingPendingAtObservation": false,
+      "positionProof": {
+        "positionResolved": true,
+        "sourceGlyphHit": true,
+        "selectionRegistered": true,
+        "navigationReady": true,
+        "sourceChapterLength": 36915,
+        "visibleSourceRange": {
+          "chapterKey": "epub:chapter_054.xhtml#",
+          "revision": "36915-fff0784-6e2e3dd4",
+          "start": 13946,
+          "end": 13947
+        }
+      },
+      "pageIndex": 17,
+      "mode": "paged",
+      "rightToLeft": false,
+      "refreshRateHz": 60.0,
+      "devicePixelRatio": 3.0,
+      "startX": 331.5,
+      "endX": 58.5,
+      "y": 428.5
+    },
+    {
+      "locator": "{\"index\":59,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":\"epub:chapter_054.xhtml#\",\"version\":1,\"key\":\"epub:chapter_054.xhtml#\",\"revision\":\"36915-fff0784-6e2e3dd4\",\"start\":14718,\"end\":14718}",
+      "canonicalPosition": {
+        "chapterIndex": 59,
+        "chapterKey": "epub:chapter_054.xhtml#",
+        "revision": "36915-fff0784-6e2e3dd4",
+        "start": 14718,
+        "end": 14718
+      },
+      "frameNumber": 1081,
+      "timingPendingAtObservation": false,
+      "positionProof": {
+        "positionResolved": true,
+        "sourceGlyphHit": true,
+        "selectionRegistered": true,
+        "navigationReady": true,
+        "sourceChapterLength": 36915,
+        "visibleSourceRange": {
+          "chapterKey": "epub:chapter_054.xhtml#",
+          "revision": "36915-fff0784-6e2e3dd4",
+          "start": 14718,
+          "end": 14719
+        }
+      },
+      "pageIndex": 18,
+      "mode": "paged",
+      "rightToLeft": false,
+      "refreshRateHz": 60.0,
+      "devicePixelRatio": 3.0,
+      "startX": 331.5,
+      "endX": 58.5,
+      "y": 428.5
+    },
+    {
+      "locator": "{\"index\":59,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":\"epub:chapter_054.xhtml#\",\"version\":1,\"key\":\"epub:chapter_054.xhtml#\",\"revision\":\"36915-fff0784-6e2e3dd4\",\"start\":15544,\"end\":15544}",
+      "canonicalPosition": {
+        "chapterIndex": 59,
+        "chapterKey": "epub:chapter_054.xhtml#",
+        "revision": "36915-fff0784-6e2e3dd4",
+        "start": 15544,
+        "end": 15544
+      },
+      "frameNumber": 1138,
+      "timingPendingAtObservation": true,
+      "positionProof": {
+        "positionResolved": true,
+        "sourceGlyphHit": true,
+        "selectionRegistered": true,
+        "navigationReady": true,
+        "sourceChapterLength": 36915,
+        "visibleSourceRange": {
+          "chapterKey": "epub:chapter_054.xhtml#",
+          "revision": "36915-fff0784-6e2e3dd4",
+          "start": 15544,
+          "end": 15545
+        }
+      },
+      "pageIndex": 19,
+      "mode": "paged",
+      "rightToLeft": false,
+      "refreshRateHz": 60.0,
+      "devicePixelRatio": 3.0,
+      "startX": 331.5,
+      "endX": 58.5,
+      "y": 428.5
+    },
+    {
+      "locator": "{\"index\":59,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":\"epub:chapter_054.xhtml#\",\"version\":1,\"key\":\"epub:chapter_054.xhtml#\",\"revision\":\"36915-fff0784-6e2e3dd4\",\"start\":16374,\"end\":16374}",
+      "canonicalPosition": {
+        "chapterIndex": 59,
+        "chapterKey": "epub:chapter_054.xhtml#",
+        "revision": "36915-fff0784-6e2e3dd4",
+        "start": 16374,
+        "end": 16374
+      },
+      "frameNumber": 1193,
+      "timingPendingAtObservation": true,
+      "positionProof": {
+        "positionResolved": true,
+        "sourceGlyphHit": true,
+        "selectionRegistered": true,
+        "navigationReady": true,
+        "sourceChapterLength": 36915,
+        "visibleSourceRange": {
+          "chapterKey": "epub:chapter_054.xhtml#",
+          "revision": "36915-fff0784-6e2e3dd4",
+          "start": 16374,
+          "end": 16375
+        }
+      },
+      "pageIndex": 20,
+      "mode": "paged",
+      "rightToLeft": false,
+      "refreshRateHz": 60.0,
+      "devicePixelRatio": 3.0,
+      "startX": 331.5,
+      "endX": 58.5,
+      "y": 428.5
+    },
+    {
+      "locator": "{\"index\":59,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":\"epub:chapter_054.xhtml#\",\"version\":1,\"key\":\"epub:chapter_054.xhtml#\",\"revision\":\"36915-fff0784-6e2e3dd4\",\"start\":17235,\"end\":17235}",
+      "canonicalPosition": {
+        "chapterIndex": 59,
+        "chapterKey": "epub:chapter_054.xhtml#",
+        "revision": "36915-fff0784-6e2e3dd4",
+        "start": 17235,
+        "end": 17235
+      },
+      "frameNumber": 1249,
+      "timingPendingAtObservation": true,
+      "positionProof": {
+        "positionResolved": true,
+        "sourceGlyphHit": true,
+        "selectionRegistered": true,
+        "navigationReady": true,
+        "sourceChapterLength": 36915,
+        "visibleSourceRange": {
+          "chapterKey": "epub:chapter_054.xhtml#",
+          "revision": "36915-fff0784-6e2e3dd4",
+          "start": 17235,
+          "end": 17236
+        }
+      },
+      "pageIndex": 21,
+      "mode": "paged",
+      "rightToLeft": false,
+      "refreshRateHz": 60.0,
+      "devicePixelRatio": 3.0,
+      "startX": 331.5,
+      "endX": 58.5,
+      "y": 428.5
+    },
+    {
+      "locator": "{\"index\":59,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":\"epub:chapter_054.xhtml#\",\"version\":1,\"key\":\"epub:chapter_054.xhtml#\",\"revision\":\"36915-fff0784-6e2e3dd4\",\"start\":18053,\"end\":18053}",
+      "canonicalPosition": {
+        "chapterIndex": 59,
+        "chapterKey": "epub:chapter_054.xhtml#",
+        "revision": "36915-fff0784-6e2e3dd4",
+        "start": 18053,
+        "end": 18053
+      },
+      "frameNumber": 1305,
+      "timingPendingAtObservation": false,
+      "positionProof": {
+        "positionResolved": true,
+        "sourceGlyphHit": true,
+        "selectionRegistered": true,
+        "navigationReady": true,
+        "sourceChapterLength": 36915,
+        "visibleSourceRange": {
+          "chapterKey": "epub:chapter_054.xhtml#",
+          "revision": "36915-fff0784-6e2e3dd4",
+          "start": 18053,
+          "end": 18054
+        }
+      },
+      "pageIndex": 22,
+      "mode": "paged",
+      "rightToLeft": false,
+      "refreshRateHz": 60.0,
+      "devicePixelRatio": 3.0,
+      "startX": 331.5,
+      "endX": 58.5,
+      "y": 428.5
+    },
+    {
+      "locator": "{\"index\":59,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":\"epub:chapter_054.xhtml#\",\"version\":1,\"key\":\"epub:chapter_054.xhtml#\",\"revision\":\"36915-fff0784-6e2e3dd4\",\"start\":18895,\"end\":18895}",
+      "canonicalPosition": {
+        "chapterIndex": 59,
+        "chapterKey": "epub:chapter_054.xhtml#",
+        "revision": "36915-fff0784-6e2e3dd4",
+        "start": 18895,
+        "end": 18895
+      },
+      "frameNumber": 1360,
+      "timingPendingAtObservation": false,
+      "positionProof": {
+        "positionResolved": true,
+        "sourceGlyphHit": true,
+        "selectionRegistered": true,
+        "navigationReady": true,
+        "sourceChapterLength": 36915,
+        "visibleSourceRange": {
+          "chapterKey": "epub:chapter_054.xhtml#",
+          "revision": "36915-fff0784-6e2e3dd4",
+          "start": 18895,
+          "end": 18896
+        }
+      },
+      "pageIndex": 23,
+      "mode": "paged",
+      "rightToLeft": false,
+      "refreshRateHz": 60.0,
+      "devicePixelRatio": 3.0,
+      "startX": 331.5,
+      "endX": 58.5,
+      "y": 428.5
+    },
+    {
+      "locator": "{\"index\":59,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":\"epub:chapter_054.xhtml#\",\"version\":1,\"key\":\"epub:chapter_054.xhtml#\",\"revision\":\"36915-fff0784-6e2e3dd4\",\"start\":19716,\"end\":19716}",
+      "canonicalPosition": {
+        "chapterIndex": 59,
+        "chapterKey": "epub:chapter_054.xhtml#",
+        "revision": "36915-fff0784-6e2e3dd4",
+        "start": 19716,
+        "end": 19716
+      },
+      "frameNumber": 1416,
+      "timingPendingAtObservation": false,
+      "positionProof": {
+        "positionResolved": true,
+        "sourceGlyphHit": true,
+        "selectionRegistered": true,
+        "navigationReady": true,
+        "sourceChapterLength": 36915,
+        "visibleSourceRange": {
+          "chapterKey": "epub:chapter_054.xhtml#",
+          "revision": "36915-fff0784-6e2e3dd4",
+          "start": 19716,
+          "end": 19717
+        }
+      },
+      "pageIndex": 24,
+      "mode": "paged",
+      "rightToLeft": false,
+      "refreshRateHz": 60.0,
+      "devicePixelRatio": 3.0,
+      "startX": 331.5,
+      "endX": 58.5,
+      "y": 428.5
+    },
+    {
+      "locator": "{\"index\":59,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":\"epub:chapter_054.xhtml#\",\"version\":1,\"key\":\"epub:chapter_054.xhtml#\",\"revision\":\"36915-fff0784-6e2e3dd4\",\"start\":20482,\"end\":20482}",
+      "canonicalPosition": {
+        "chapterIndex": 59,
+        "chapterKey": "epub:chapter_054.xhtml#",
+        "revision": "36915-fff0784-6e2e3dd4",
+        "start": 20482,
+        "end": 20482
+      },
+      "frameNumber": 1471,
+      "timingPendingAtObservation": false,
+      "positionProof": {
+        "positionResolved": true,
+        "sourceGlyphHit": true,
+        "selectionRegistered": true,
+        "navigationReady": true,
+        "sourceChapterLength": 36915,
+        "visibleSourceRange": {
+          "chapterKey": "epub:chapter_054.xhtml#",
+          "revision": "36915-fff0784-6e2e3dd4",
+          "start": 20482,
+          "end": 20483
+        }
+      },
+      "pageIndex": 25,
+      "mode": "paged",
+      "rightToLeft": false,
+      "refreshRateHz": 60.0,
+      "devicePixelRatio": 3.0,
+      "startX": 331.5,
+      "endX": 58.5,
+      "y": 428.5
+    },
+    {
+      "locator": "{\"index\":59,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":\"epub:chapter_054.xhtml#\",\"version\":1,\"key\":\"epub:chapter_054.xhtml#\",\"revision\":\"36915-fff0784-6e2e3dd4\",\"start\":21296,\"end\":21296}",
+      "canonicalPosition": {
+        "chapterIndex": 59,
+        "chapterKey": "epub:chapter_054.xhtml#",
+        "revision": "36915-fff0784-6e2e3dd4",
+        "start": 21296,
+        "end": 21296
+      },
+      "frameNumber": 1527,
+      "timingPendingAtObservation": true,
+      "positionProof": {
+        "positionResolved": true,
+        "sourceGlyphHit": true,
+        "selectionRegistered": true,
+        "navigationReady": true,
+        "sourceChapterLength": 36915,
+        "visibleSourceRange": {
+          "chapterKey": "epub:chapter_054.xhtml#",
+          "revision": "36915-fff0784-6e2e3dd4",
+          "start": 21296,
+          "end": 21297
+        }
+      },
+      "pageIndex": 26,
+      "mode": "paged",
+      "rightToLeft": false,
+      "refreshRateHz": 60.0,
+      "devicePixelRatio": 3.0,
+      "startX": 331.5,
+      "endX": 58.5,
+      "y": 428.5
+    },
+    {
+      "locator": "{\"index\":59,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":\"epub:chapter_054.xhtml#\",\"version\":1,\"key\":\"epub:chapter_054.xhtml#\",\"revision\":\"36915-fff0784-6e2e3dd4\",\"start\":22120,\"end\":22120}",
+      "canonicalPosition": {
+        "chapterIndex": 59,
+        "chapterKey": "epub:chapter_054.xhtml#",
+        "revision": "36915-fff0784-6e2e3dd4",
+        "start": 22120,
+        "end": 22120
+      },
+      "frameNumber": 1583,
+      "timingPendingAtObservation": false,
+      "positionProof": {
+        "positionResolved": true,
+        "sourceGlyphHit": true,
+        "selectionRegistered": true,
+        "navigationReady": true,
+        "sourceChapterLength": 36915,
+        "visibleSourceRange": {
+          "chapterKey": "epub:chapter_054.xhtml#",
+          "revision": "36915-fff0784-6e2e3dd4",
+          "start": 22120,
+          "end": 22121
+        }
+      },
+      "pageIndex": 27,
+      "mode": "paged",
+      "rightToLeft": false,
+      "refreshRateHz": 60.0,
+      "devicePixelRatio": 3.0,
+      "startX": 331.5,
+      "endX": 58.5,
+      "y": 428.5
+    },
+    {
+      "locator": "{\"index\":59,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":\"epub:chapter_054.xhtml#\",\"version\":1,\"key\":\"epub:chapter_054.xhtml#\",\"revision\":\"36915-fff0784-6e2e3dd4\",\"start\":22905,\"end\":22905}",
+      "canonicalPosition": {
+        "chapterIndex": 59,
+        "chapterKey": "epub:chapter_054.xhtml#",
+        "revision": "36915-fff0784-6e2e3dd4",
+        "start": 22905,
+        "end": 22905
+      },
+      "frameNumber": 1638,
+      "timingPendingAtObservation": false,
+      "positionProof": {
+        "positionResolved": true,
+        "sourceGlyphHit": true,
+        "selectionRegistered": true,
+        "navigationReady": true,
+        "sourceChapterLength": 36915,
+        "visibleSourceRange": {
+          "chapterKey": "epub:chapter_054.xhtml#",
+          "revision": "36915-fff0784-6e2e3dd4",
+          "start": 22905,
+          "end": 22906
+        }
+      },
+      "pageIndex": 28,
+      "mode": "paged",
+      "rightToLeft": false,
+      "refreshRateHz": 60.0,
+      "devicePixelRatio": 3.0,
+      "startX": 331.5,
+      "endX": 58.5,
+      "y": 428.5
+    },
+    {
+      "locator": "{\"index\":59,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":\"epub:chapter_054.xhtml#\",\"version\":1,\"key\":\"epub:chapter_054.xhtml#\",\"revision\":\"36915-fff0784-6e2e3dd4\",\"start\":23761,\"end\":23761}",
+      "canonicalPosition": {
+        "chapterIndex": 59,
+        "chapterKey": "epub:chapter_054.xhtml#",
+        "revision": "36915-fff0784-6e2e3dd4",
+        "start": 23761,
+        "end": 23761
+      },
+      "frameNumber": 1694,
+      "timingPendingAtObservation": true,
+      "positionProof": {
+        "positionResolved": true,
+        "sourceGlyphHit": true,
+        "selectionRegistered": true,
+        "navigationReady": true,
+        "sourceChapterLength": 36915,
+        "visibleSourceRange": {
+          "chapterKey": "epub:chapter_054.xhtml#",
+          "revision": "36915-fff0784-6e2e3dd4",
+          "start": 23761,
+          "end": 23762
+        }
+      },
+      "pageIndex": 29,
+      "mode": "paged",
+      "rightToLeft": false,
+      "refreshRateHz": 60.0,
+      "devicePixelRatio": 3.0,
+      "startX": 331.5,
+      "endX": 58.5,
+      "y": 428.5
+    },
+    {
+      "locator": "{\"index\":59,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":\"epub:chapter_054.xhtml#\",\"version\":1,\"key\":\"epub:chapter_054.xhtml#\",\"revision\":\"36915-fff0784-6e2e3dd4\",\"start\":24594,\"end\":24594}",
+      "canonicalPosition": {
+        "chapterIndex": 59,
+        "chapterKey": "epub:chapter_054.xhtml#",
+        "revision": "36915-fff0784-6e2e3dd4",
+        "start": 24594,
+        "end": 24594
+      },
+      "frameNumber": 1749,
+      "timingPendingAtObservation": true,
+      "positionProof": {
+        "positionResolved": true,
+        "sourceGlyphHit": true,
+        "selectionRegistered": true,
+        "navigationReady": true,
+        "sourceChapterLength": 36915,
+        "visibleSourceRange": {
+          "chapterKey": "epub:chapter_054.xhtml#",
+          "revision": "36915-fff0784-6e2e3dd4",
+          "start": 24594,
+          "end": 24595
+        }
+      },
+      "pageIndex": 30,
+      "mode": "paged",
+      "rightToLeft": false,
+      "refreshRateHz": 60.0,
+      "devicePixelRatio": 3.0,
+      "startX": 331.5,
+      "endX": 58.5,
+      "y": 428.5
+    }
+  ],
+  "limits": [
+    "One ordinary long-chapter, foreground, single-page mesh scene, 30 native 350 ms horizontal turns after a new-process cache open.",
+    "Source/glyph proofs collected while idle; final engine timings joined by exact frame ID in both directions. No missing registered frames or unregistered interior engine frames.",
+    "Only explicit post-scene control frames are excluded; all slow reading frames retained. No claims for scroll, complex blocks or all books.",
+    "Reading RSS includes probe metadata; no comparable pre-optimization sustained-reading memory baseline.",
+    "Nine product files differ from the earlier Android source snapshot; frozen binaries are independently validated, not claimed as identical product sources.",
+    "Repository files continued changing after binary freeze; source provenance is a post-build snapshot, not a pre-build stability proof."
+  ],
+  "appFilesSha256": {
+    "Runner": "25116ddcfc2586efb640525a68bc3ea609fa056b1161aa269b74231b9631916e",
+    "Frameworks/App.framework/App": "d2544cf86ef316367ca9587e7351edd5d29cb05ccd0e87ad15e18f7398d18716",
+    "_CodeSignature/CodeResources": "08080a9388c564dd7e6b40877ff79ad8758cc9aa113dc6dd1a9fd0be44a5f536"
+  },
+  "hardwareBefore": {
+    "lowPowerMode": false,
+    "thermalState": 0,
+    "systemUptimeSeconds": 255024.304303,
+    "appSha256": {
+      "Frameworks/App.framework/App": "d2544cf86ef316367ca9587e7351edd5d29cb05ccd0e87ad15e18f7398d18716",
+      "_CodeSignature/CodeResources": "08080a9388c564dd7e6b40877ff79ad8758cc9aa113dc6dd1a9fd0be44a5f536",
+      "Runner": "25116ddcfc2586efb640525a68bc3ea609fa056b1161aa269b74231b9631916e"
+    }
+  },
+  "hardwareAfter": {
+    "appSha256": {
+      "Frameworks/App.framework/App": "d2544cf86ef316367ca9587e7351edd5d29cb05ccd0e87ad15e18f7398d18716",
+      "_CodeSignature/CodeResources": "08080a9388c564dd7e6b40877ff79ad8758cc9aa113dc6dd1a9fd0be44a5f536",
+      "Runner": "25116ddcfc2586efb640525a68bc3ea609fa056b1161aa269b74231b9631916e"
+    },
+    "systemUptimeSeconds": 255073.31168095834,
+    "lowPowerMode": false,
+    "thermalState": 0
+  },
+  "sourceDifferencesFromAndroidFinal": [
+    "lib/features/audio/presentation/audio_player.dart",
+    "lib/features/audio/presentation/media_overlay_player.dart",
+    "lib/features/audio/presentation/playback_chrome.dart",
+    "lib/features/reader/presentation/flow_reader_page.dart",
+    "lib/features/reader/presentation/pdf_reader_page.dart",
+    "lib/features/reader/presentation/reader_assistance.dart",
+    "lib/features/reader/presentation/reader_statistics.dart",
+    "lib/features/settings/presentation/reading_statistics_settings.dart",
+    "lib/features/speech/presentation/speech_player.dart"
+  ]
+}

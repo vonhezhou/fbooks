@@ -1,0 +1,35 @@
+{
+  "date": "2026-11-25",
+  "kind": "ultra-long-performance-stage-verification",
+  "directDartTests": 12,
+  "pythonTests": 17,
+  "fullFlutterTests": 5256,
+  "analysis": "No issues found",
+  "logsSha256": {
+    "/tmp/fbooks-window-performance-direct-20261125.log": "90538b6981773ef2cfa84fd74dec06ca53180a5738022a13eff09943e9da8848",
+    "/tmp/fbooks-window-performance-python-identity-20261125.log": "0351afb58d9c654c7e2b41c124ee0697d61428b1a4f8ace2b89d3df17fee2f7b",
+    "/tmp/fbooks-window-performance-analyze-20261125.log": "252932b6b30e5980ba316f3bb5de1554d6feaaa1166a1c5b754f89d76eeede0e",
+    "/tmp/fbooks-window-performance-full-20261125.log": "92999dbfbabfe4696de3e38de5b3cf5f94c056fe9f6af6ea521ae606a36cba7c"
+  },
+  "sameProductAndSharedToolSourcesAcrossFourConfigurations": true,
+  "sameDependencyFilesAcrossFourConfigurations": true,
+  "currentSourceStillMatches": true,
+  "provenances": [
+    "/tmp/fbooks-reading-windows-v4-paged-ios-provenance-01.json",
+    "/tmp/fbooks-reading-windows-v4-scroll-ios-provenance-01.json",
+    "/tmp/fbooks-open-windows-v4-fresh-ios-provenance-01.json",
+    "/tmp/fbooks-reopen-windows-v4-ios-provenance-01.json"
+  ],
+  "nativeEvidence": [
+    "epub-open-windows-v4-ios-cache-20261125.json",
+    "epub-open-windows-v4-ios-first-five-20261125.json",
+    "epub-reading-windows-v4-ios-paged-20261125.json",
+    "epub-reading-windows-v4-ios-scroll-20261125.json",
+    "epub-reopen-windows-v4-ios-ten-cycles-20261125.json"
+  ],
+  "limits": [
+    "Different entry/mode/fresh/repeat configuration and three pinned positions remain separated.",
+    "One build long frame in each reading group retained; target only covers approved P95.",
+    "No original memory reduction claim; Android and complex atomic layout remain incomplete."
+  ]
+}

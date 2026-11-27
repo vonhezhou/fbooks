@@ -1,0 +1,19 @@
+{
+  "date": "2026-11-25",
+  "kind": "host-parts-v4-shape-styles-generation-and-readback",
+  "sampleSha256": "a31973b35b706fc1cbcf752e2d5e4f4afb46f385b313628d33be8f584cc4b8f0",
+  "chapters": 189,
+  "partsV3Bytes": 11787692,
+  "partsV4Bytes": 6311773,
+  "reductionFromV3Pct": 46.45454767566034,
+  "newProfile": "/tmp/fbooks-epub-shape-style-v4-profile-20261125.json",
+  "newProfileSha256": "ca5a45c8f1fceea7081d6feacc282e0dd095ab4521f0fe16487a80e205395e68",
+  "profileTest": "/tmp/fbooks-epub-shape-style-v4-profile-20261125_test.dart",
+  "profileTestSha256": "4f348d2a17952903ecacbbb339f912e87227a75c25864da871eff86058f8a028",
+  "limits": [
+    "Host structural conversion and all-chapter readback only; no mobile timing or memory conclusion.",
+    "Only whitelisted style fields are shared; text, children, navigation and resource payloads remain independent.",
+    "Declarations and each use retain complexity charges; full original text, anchors and current records remain checked on every open.",
+    "No private title, source pathname, markup, text values or database exported."
+  ]
+}

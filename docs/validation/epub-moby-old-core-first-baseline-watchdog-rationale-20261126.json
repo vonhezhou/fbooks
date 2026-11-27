@@ -1,0 +1,63 @@
+{
+  "date": "2026-11-26",
+  "kind": "old-core-moby-late-conversion-diagnostic-and-baseline-guard-rationale",
+  "diagnosticOnly": true,
+  "hardwarePerformanceAcceptance": false,
+  "sample": "moby",
+  "platform": "android",
+  "report": {
+    "path": "/tmp/fbooks-grow-copy-moby-first-baseline-late-diagnostic-20261126-01/report.json",
+    "sha256": "833d2ba9da54427f4c804cd3e63a5e89538c1f04403d14360172e6f0bb44e4cd"
+  },
+  "diagnostic": {
+    "path": "/tmp/fbooks-grow-copy-moby-first-baseline-late-diagnostic-20261126-01/diagnostic.json",
+    "sha256": "14096c5ee9eac1638fa726530eb1b740969d0d8c0b35f1ca5603971ad8196103"
+  },
+  "original30SecondFailurePreserved": true,
+  "tapToLateSessionReadyUs": 38261347,
+  "legacyOpenToArtifactReadyUs": 34637088,
+  "fullPreflightUs": 3548247,
+  "chapterCount": 144,
+  "publishedHeadCount": 1,
+  "providerFailureCount": 0,
+  "compatibilityReason": null,
+  "sourceUnchanged": true,
+  "conclusion": "Old reconstructed conversion finishes after the common30s watchdog. No deadlock/fallback/provider error observed;34.637s artifact preparation alone exceeds that protection deadline. Diagnostic is never promoted to a valid opening/RSS sample.",
+  "baselineCollectionProtocolAdjustment": {
+    "scope": "Only reconstructed old-core Android moby FIRST memory cohort in a new isolated namespace.",
+    "oldAppProtectionSeconds": 30,
+    "newBaselineAppProtectionSeconds": 60,
+    "newBaselineHostReportProtectionSeconds": 65,
+    "currentProductProtectionSeconds": 30,
+    "currentPerOpenAcceptanceTargetUs": 10000000,
+    "rssRelativeAllowedMultiplier": 1.05,
+    "coreProductChanged": false,
+    "timedMeasurementDefinition": "Actual native click to proven readable source frame remains identical, with same50ms RSS sampler, locator and renderer proof. Only waiting guard and diagnostic deadline metadata differ.",
+    "sourceEquivalenceRequired": "Full old core/lib/vendor/native/assets unchanged; normalize exactly the protection-duration literal and its diagnostic metadata, then require identical Dart AST. Host-driver AST differs only in post-click polling duration.",
+    "newBaselineFailed30SecondAttemptCountsAsAccepted": false
+  },
+  "finalAcceptanceComplete": false,
+  "limits": [
+    "The new longer baseline-only watchdog is grounded in observed completion38.261s; the original30s failure remains failed.",
+    "A timeout watchdog is not the10s current product acceptance target. All current-source five-directory samples retain the original guard.",
+    "New baseline collection must measure five distinct complete first openings; no partial RSS/lifetime high-water values substituted."
+  ],
+  "baselineVariantPair": {
+    "path": "/tmp/fbooks-grow-copy-matched-memory-moby-first-android-pair-20261126-02.json",
+    "sha256": "99c9a4a93a91ec5b7ba1abdad75c542aa334ba4ba731dd08ebce91d7ef0deb77"
+  },
+  "baselineVariantSourceRoot": "/tmp/fbooks-moby-old-core-watchdog60-source-20261126-01",
+  "normalizedDartAstVerified": true,
+  "normalizedHostDriverAstVerified": true,
+  "newIsolatedCollectionStarted": true,
+  "knownCommonProbeAdapterDifferencesFromFormalWorkspace": [
+    "tool/epub_probe_cache_identity.dart",
+    "tool/probe_epub_open_baseline.dart"
+  ],
+  "adapterEquivalence": {
+    "previousContractCount": 7,
+    "helperSha256": "fdd1c697187739a927b44ac4b11472773163e124996075f5ddabc0b41de37995",
+    "beforeTimedSectionOnly": true,
+    "formalDirectoryImplementationAndKeyDomainFilesByteIdenticalToContractVersion": true
+  }
+}

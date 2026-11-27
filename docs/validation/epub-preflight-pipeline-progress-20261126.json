@@ -1,0 +1,148 @@
+{
+  "date": "2026-11-26",
+  "kind": "preflight-pipeline-investigation",
+  "cacheBeforeEvidence": "epub-open-local-windows3-android-cache-20261126.json",
+  "detailedTrace": {
+    "report": "/tmp/fbooks-local-detail-windows3-android-20261126-01/cached/report.json",
+    "providerPreparationUs": 4866,
+    "legacyReadMedianUs": 8674,
+    "convertedReadMedianUs": 7808,
+    "anchorReadMedianUs": 8502,
+    "codecParseSumUs": 84808,
+    "codecUnpackSumUs": 170450,
+    "codecResourceElapsedSumUs": 74194,
+    "source": "diagnostic timing with detailed logging, not target acceptance"
+  },
+  "discardedResourceCoalescing": {
+    "candidate": "/tmp/fbooks-resource-coalescing-candidate-20261126.dart",
+    "tests": "/tmp/fbooks-resource-coalescing-candidate-test-20261126.dart",
+    "redLog": "/tmp/fbooks-resource-coalescing-red-20261126.log",
+    "directTests": 64,
+    "experimentalFullTests": 5275,
+    "retained": false,
+    "reason": "Local sample has no embedded fonts and8 image references to8 distinct files; candidate does not address this measured input",
+    "codecRestoredToFrozenHash": "2c0af9d82abfec995622bd486c48cc34e0c218a9381a447ae4fb450d95dcd7c9"
+  },
+  "pipeline": {
+    "maxActiveChapters": 4,
+    "maxActiveCanonicalCharacters": 32768,
+    "oversizedChapterRunsAlone": true,
+    "wholeChapterTextAnchorsRecordsProof": "unchanged, every open",
+    "readErrorStopsNewDispatch": true,
+    "startedReadsDrainedBeforeReturn": true,
+    "redLog": "/tmp/fbooks-preflight-pipeline-red-20261126.log",
+    "directTests": 61,
+    "directLog": "/tmp/fbooks-preflight-pipeline-direct-20261126.log",
+    "analysis": "No issues found",
+    "fullTests": 5272,
+    "physicalAcceptance": "completed_without_improvement",
+    "fullLog": "/tmp/fbooks-preflight-pipeline-full-20261126.log",
+    "analysisLog": "/tmp/fbooks-preflight-pipeline-analyze-20261126.log",
+    "retained": false,
+    "p95Us": 1074100,
+    "minUs": 1010150,
+    "maxUs": 1087205,
+    "baselineP95Us": 1066176,
+    "openRssPeakP95Bytes": 319553536,
+    "openRssPeakMaxBytes": 322043904,
+    "summary": "/tmp/fbooks-local-pipeline-android-cache-20261126-01/summary.json",
+    "summarySha256": "201f591c26487959405c5b6e55ca6fe4d1eafbdfdc589f47f62ead5879275daf",
+    "reason": "No cache-open P95 improvement; implementation and two experimental tests reverted. Retained baseline remains 5270 tests."
+  },
+  "skillAssessment": "Existing Dart testing/static-analysis skills and measured-path lesson suffice; no new skill files.",
+  "normalizationDiagnostic": {
+    "bmpEquivalent": true,
+    "cases": {
+      "cjk": {
+        "inputUtf16Units": 1288000,
+        "canonicalUnits": 1242000,
+        "oldUs": [
+          10845,
+          10211,
+          9415,
+          11687,
+          9511,
+          10644,
+          8448,
+          11578,
+          8392
+        ],
+        "candidateUs": [
+          7798,
+          7356,
+          8109,
+          7606,
+          7738,
+          7831,
+          8511,
+          7124,
+          8301
+        ],
+        "oldMedianUs": 10211,
+        "candidateMedianUs": 7798
+      },
+      "ascii": {
+        "inputUtf16Units": 1560000,
+        "canonicalUnits": 1350000,
+        "oldUs": [
+          8822,
+          10743,
+          8627,
+          10187,
+          8587,
+          10007,
+          8999,
+          9731,
+          9271
+        ],
+        "candidateUs": [
+          10296,
+          7722,
+          9859,
+          7558,
+          9145,
+          7536,
+          9106,
+          7902,
+          9149
+        ],
+        "oldMedianUs": 9271,
+        "candidateMedianUs": 9106
+      },
+      "noWhitespace": {
+        "inputUtf16Units": 1100000,
+        "canonicalUnits": 1100000,
+        "oldUs": [
+          2380,
+          2319,
+          2341,
+          2312,
+          2354,
+          2323,
+          2327,
+          2313,
+          2333
+        ],
+        "candidateUs": [
+          1727,
+          1746,
+          1708,
+          1728,
+          1704,
+          1722,
+          1707,
+          1758,
+          1704
+        ],
+        "oldMedianUs": 2327,
+        "candidateMedianUs": 1722
+      }
+    },
+    "scope": "Android synthetic normalization diagnostic; not end-to-end acceptance",
+    "pid": 21627,
+    "apkSha256": "a9b29229cea74871914730fb420e35296240027f1bb7e40c621506e18de9170a",
+    "sourceSha256": "26bec00d2860d9267bb0a81b50d32cf38bcd64712e74e0abd596d6661819989a",
+    "retained": false,
+    "status": "component benefit only; production unchanged; no open acceptance yet"
+  }
+}

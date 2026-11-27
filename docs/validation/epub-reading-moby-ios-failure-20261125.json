@@ -1,0 +1,61 @@
+{
+  "date": "2026-11-25",
+  "kind": "iphone-reading-probe-first-gesture-rejected",
+  "status": "unresolved-probe-or-native-input-contract",
+  "device": "iPhone 12 / iOS 27.2.1",
+  "sampleSha256": "81bc079841a38e91a02a7776d04786a2fc311cfd300064e9fc533ce7c54cf7b4",
+  "pid": 3636,
+  "measurementAccepted": false,
+  "performanceTargetPassed": null,
+  "expectedGestures": 30,
+  "completedGestures": 0,
+  "registeredFrames": 59,
+  "initialState": {
+    "locator": "{\"index\":59,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":\"epub:chapter_054.xhtml#\",\"version\":1,\"key\":\"epub:chapter_054.xhtml#\",\"revision\":\"36915-fff0784-6e2e3dd4\",\"start\":20,\"end\":20}",
+    "canonicalPosition": {
+      "chapterIndex": 59,
+      "chapterKey": "epub:chapter_054.xhtml#",
+      "revision": "36915-fff0784-6e2e3dd4",
+      "start": 20,
+      "end": 20
+    },
+    "frameNumber": 73,
+    "positionProof": {
+      "positionResolved": true,
+      "sourceGlyphHit": true,
+      "selectionRegistered": true,
+      "navigationReady": true,
+      "sourceChapterLength": 36915,
+      "visibleSourceRange": {
+        "chapterKey": "epub:chapter_054.xhtml#",
+        "revision": "36915-fff0784-6e2e3dd4",
+        "start": 20,
+        "end": 21
+      }
+    },
+    "pageIndex": 0,
+    "mode": "paged",
+    "rightToLeft": false,
+    "refreshRateHz": 60.0,
+    "devicePixelRatio": 3.0,
+    "startX": 331.5,
+    "endX": 58.5,
+    "y": 361.5
+  },
+  "failure": "Bad state: Native turn did not persist a new readable position",
+  "frameworkErrors": [],
+  "appSha256": {
+    "Runner": "327846b1c17e2be46d591f6b4fddfe629d0541d624b8fdbe56b7be6976ac09bb",
+    "Frameworks/App.framework/App": "0133073c6d6bfddf1887b69c89426b85ab50ef9d13549ac7dbba4b0e82b8a9b9",
+    "_CodeSignature/CodeResources": "eb51e12d74d4ca7f4f7e4fb1b85469774bbbb720f11f396904aeb84c1c1c49e1"
+  },
+  "sourceProvenance": "/tmp/fbooks-reading-paged-moby-ios-provenance-01.json",
+  "sourceProvenanceSha256": "322c74119f7062d7fccf19237cded73053c39972b857fd56d8e2704929745967",
+  "rawReport": "/tmp/fbooks-reading-paged-moby-ios-01/report.json",
+  "rawReportSha256": "093d185cb62b0c2bdf3e924b0fb16eedd66e572f4125ab6ceafab0431fdc4c75",
+  "limits": [
+    "No frame-budget verdict: the 30-turn protocol was not completed.",
+    "First version retained registration IDs but not failure pointer/timing diagnostics. Failure is preserved and not overwritten.",
+    "No database export performed. Subsequent diagnostics use only the scoped test page input/frame state."
+  ]
+}

@@ -1,0 +1,2135 @@
+{
+  "date": "2026-11-24",
+  "feature": "S3m 全章全选后的原生长端点与 Android 扩展手柄触摸区修复",
+  "scope": {
+    "native": "Android 16 API36 emulator / iOS26.5 simulator; Debug component host; semantic LTR single chapter scroll; synthetic 112850 canonical UTF-16 units",
+    "initialBandCharacters": 7522,
+    "excluded": [
+      "nativeRTLWholeChapterEndpoint",
+      "crossChapter",
+      "unloadedActiveSelectionExpansion",
+      "physicalDeviceInput",
+      "OSProcessPersistence",
+      "performanceAcceptance"
+    ]
+  },
+  "rootCause": "Flutter Material 手柄的 48px 外层 Pan 区域为 translucent，扩展区域同时命中正文；渐进慢拖时正文 VerticalDrag 或 TapAndHorizontalDrag 先赢得 arena。手柄图形22px自身的命中不能覆盖章尾系统安全区之外的全部可用触摸目标。",
+  "fix": "在阅读选区的 Material controls 中将布局扩为原有最小48px触摸区，补偿锚点并用 opaque Listener 独占命中；22px原生图形位置保持不变。保留 iOS 与桌面控件。",
+  "regression": {
+    "red": "Android end offset remained 142910; iOS passed",
+    "greenVariants": 2,
+    "relatedModuleTests": 96,
+    "fullSuiteTests": 4383,
+    "analyze": "No issues found",
+    "pixelComparisons": 6,
+    "sizes": [
+      "390x844",
+      "800x1000",
+      "1280x900"
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "visualScope": "真实 Arial 正文；菜单为 Widget 绑定默认字形，原生菜单文字由系统树核对；新旧手柄、菜单与选文逐像素一致，六张中心裁剪合成图已复核；不计原生平板桌面验收"
+  },
+  "nativeRuns": [
+    {
+      "name": "android-fixed",
+      "report": {
+        "pid": 14514,
+        "platform": "android",
+        "buildMode": "debug",
+        "whole": true,
+        "rtl": false,
+        "legacy": false,
+        "sourceSha256": "8d84555e3f18f2375f64fdafd3fcf1665d918474b4a4c743863594103a963994",
+        "canonicalCharacters": 112850,
+        "allSelectionCharacters": 112850,
+        "initialBandCharacters": 7522,
+        "fullChapterReads": 1,
+        "windowReads": [
+          0,
+          1,
+          28,
+          29
+        ],
+        "restoredEndpoint": 112682,
+        "restoredBandCharacters": 9529,
+        "programmaticTailPositioning": true,
+        "passed": true,
+        "initialSelection": {
+          "start": 0,
+          "end": 142910
+        },
+        "finalSelection": {
+          "start": 0,
+          "end": 142697
+        },
+        "pageAtRelease": 128,
+        "pageAfterReleaseWait": 128,
+        "releaseMs": 7083,
+        "fixedStartStayed": true,
+        "pageSamples": [],
+        "pointerEvents": [
+          {
+            "ms": 1747,
+            "type": "PointerDownEvent",
+            "pointer": 1,
+            "kind": "touch",
+            "x": 208.38095238095238,
+            "y": 468.57142857142856,
+            "selection": null
+          },
+          {
+            "ms": 2635,
+            "type": "PointerUpEvent",
+            "pointer": 1,
+            "kind": "touch",
+            "x": 208.38095238095238,
+            "y": 468.57142857142856,
+            "selection": {
+              "pid": 14514,
+              "page": 0,
+              "start": 488,
+              "end": 492,
+              "handleVisualRect": "Rect.fromLTRB(223.5, 484.0, 245.5, 506.0)",
+              "handleInteractiveRect": "Rect.fromLTRB(210.5, 471.0, 258.5, 519.0)",
+              "systemSafeRect": "Rect.fromLTRB(29.7, 24.0, 381.7, 882.3)",
+              "handleTargetRect": "Rect.fromLTRB(210.5, 471.0, 258.5, 519.0)",
+              "handle": {
+                "x": 234.48513793945312,
+                "y": 495.0
+              },
+              "rawRenderedCharacters": 4,
+              "rawRenderedTextSha256": "9b9a8d05a7ec353bda84f9c1bb3178c299de3001b5e970508ddc889c487f92ca"
+            }
+          },
+          {
+            "ms": 4905,
+            "type": "PointerDownEvent",
+            "pointer": 2,
+            "kind": "touch",
+            "x": 190.0952380952381,
+            "y": 433.9047619047619,
+            "selection": {
+              "pid": 14514,
+              "page": 0,
+              "start": 488,
+              "end": 492,
+              "handleVisualRect": "Rect.fromLTRB(223.5, 484.0, 245.5, 506.0)",
+              "handleInteractiveRect": "Rect.fromLTRB(210.5, 471.0, 258.5, 519.0)",
+              "systemSafeRect": "Rect.fromLTRB(29.7, 24.0, 381.7, 882.3)",
+              "handleTargetRect": "Rect.fromLTRB(210.5, 471.0, 258.5, 519.0)",
+              "handle": {
+                "x": 234.48513793945312,
+                "y": 495.0
+              },
+              "rawRenderedCharacters": 4,
+              "rawRenderedTextSha256": "9b9a8d05a7ec353bda84f9c1bb3178c299de3001b5e970508ddc889c487f92ca"
+            }
+          },
+          {
+            "ms": 4912,
+            "type": "PointerUpEvent",
+            "pointer": 2,
+            "kind": "touch",
+            "x": 190.0952380952381,
+            "y": 433.9047619047619,
+            "selection": {
+              "pid": 14514,
+              "page": 0,
+              "start": 488,
+              "end": 492,
+              "handleVisualRect": "Rect.fromLTRB(223.5, 484.0, 245.5, 506.0)",
+              "handleInteractiveRect": "Rect.fromLTRB(210.5, 471.0, 258.5, 519.0)",
+              "systemSafeRect": "Rect.fromLTRB(29.7, 24.0, 381.7, 882.3)",
+              "handleTargetRect": "Rect.fromLTRB(210.5, 471.0, 258.5, 519.0)",
+              "handle": {
+                "x": 234.48513793945312,
+                "y": 495.0
+              },
+              "rawRenderedCharacters": 4,
+              "rawRenderedTextSha256": "9b9a8d05a7ec353bda84f9c1bb3178c299de3001b5e970508ddc889c487f92ca"
+            }
+          },
+          {
+            "ms": 5247,
+            "type": "PointerDownEvent",
+            "pointer": 3,
+            "kind": "touch",
+            "x": 193.9047619047619,
+            "y": 875.8095238095239,
+            "selection": {
+              "pid": 14514,
+              "page": 128,
+              "start": 0,
+              "end": 142910,
+              "handleVisualRect": "Rect.fromLTRB(182.9, 882.3, 204.9, 904.3)",
+              "handleInteractiveRect": "Rect.fromLTRB(169.9, 869.3, 217.9, 917.3)",
+              "systemSafeRect": "Rect.fromLTRB(29.7, 24.0, 381.7, 882.3)",
+              "handleTargetRect": "Rect.fromLTRB(169.9, 869.3, 217.9, 882.3)",
+              "handle": {
+                "x": 193.90603637695312,
+                "y": 875.7857142857122
+              },
+              "rawRenderedCharacters": 142910,
+              "rawRenderedTextSha256": "f3455ae36a3f092aba1e27798d14e85909f5ac62c1190959985e5ca28f82e1df"
+            }
+          },
+          {
+            "ms": 5292,
+            "type": "PointerMoveEvent",
+            "pointer": 3,
+            "kind": "touch",
+            "x": 193.9047619047619,
+            "y": 865.9047619047619,
+            "selection": {
+              "pid": 14514,
+              "page": 128,
+              "start": 0,
+              "end": 142910,
+              "handleVisualRect": "Rect.fromLTRB(182.9, 882.3, 204.9, 904.3)",
+              "handleInteractiveRect": "Rect.fromLTRB(169.9, 869.3, 217.9, 917.3)",
+              "systemSafeRect": "Rect.fromLTRB(29.7, 24.0, 381.7, 882.3)",
+              "handleTargetRect": "Rect.fromLTRB(169.9, 869.3, 217.9, 882.3)",
+              "handle": {
+                "x": 193.90603637695312,
+                "y": 875.7857142857122
+              },
+              "rawRenderedCharacters": 142910,
+              "rawRenderedTextSha256": "f3455ae36a3f092aba1e27798d14e85909f5ac62c1190959985e5ca28f82e1df"
+            }
+          },
+          {
+            "ms": 5370,
+            "type": "PointerMoveEvent",
+            "pointer": 3,
+            "kind": "touch",
+            "x": 193.9047619047619,
+            "y": 855.6190476190476,
+            "selection": {
+              "pid": 14514,
+              "page": 128,
+              "start": 0,
+              "end": 142910,
+              "handleVisualRect": "Rect.fromLTRB(182.9, 882.3, 204.9, 904.3)",
+              "handleInteractiveRect": "Rect.fromLTRB(169.9, 869.3, 217.9, 917.3)",
+              "systemSafeRect": "Rect.fromLTRB(29.7, 24.0, 381.7, 882.3)",
+              "handleTargetRect": "Rect.fromLTRB(169.9, 869.3, 217.9, 882.3)",
+              "handle": {
+                "x": 193.90603637695312,
+                "y": 875.7857142857122
+              },
+              "rawRenderedCharacters": 142910,
+              "rawRenderedTextSha256": "f3455ae36a3f092aba1e27798d14e85909f5ac62c1190959985e5ca28f82e1df"
+            }
+          },
+          {
+            "ms": 5458,
+            "type": "PointerMoveEvent",
+            "pointer": 3,
+            "kind": "touch",
+            "x": 193.9047619047619,
+            "y": 845.7142857142857,
+            "selection": {
+              "pid": 14514,
+              "page": 128,
+              "start": 0,
+              "end": 142910,
+              "handleVisualRect": "Rect.fromLTRB(182.9, 882.3, 204.9, 904.3)",
+              "handleInteractiveRect": "Rect.fromLTRB(169.9, 869.3, 217.9, 917.3)",
+              "systemSafeRect": "Rect.fromLTRB(29.7, 24.0, 381.7, 882.3)",
+              "handleTargetRect": "Rect.fromLTRB(169.9, 869.3, 217.9, 882.3)",
+              "handle": {
+                "x": 193.90603637695312,
+                "y": 875.7857142857122
+              },
+              "rawRenderedCharacters": 142910,
+              "rawRenderedTextSha256": "f3455ae36a3f092aba1e27798d14e85909f5ac62c1190959985e5ca28f82e1df"
+            }
+          },
+          {
+            "ms": 5547,
+            "type": "PointerMoveEvent",
+            "pointer": 3,
+            "kind": "touch",
+            "x": 193.9047619047619,
+            "y": 835.8095238095239,
+            "selection": {
+              "pid": 14514,
+              "page": 128,
+              "start": 0,
+              "end": 142868,
+              "handleVisualRect": "Rect.fromLTRB(182.9, 848.6, 204.9, 870.6)",
+              "handleInteractiveRect": "Rect.fromLTRB(169.9, 835.6, 217.9, 883.6)",
+              "systemSafeRect": "Rect.fromLTRB(29.7, 24.0, 381.7, 882.3)",
+              "handleTargetRect": "Rect.fromLTRB(169.9, 835.6, 217.9, 882.3)",
+              "handle": {
+                "x": 193.90603637695312,
+                "y": 858.9379359653997
+              },
+              "rawRenderedCharacters": 142868,
+              "rawRenderedTextSha256": "2dfafcfda5055eb92b23635c018a9ed513b4199c420d348f5ba8edf311dbce3d"
+            }
+          },
+          {
+            "ms": 5631,
+            "type": "PointerMoveEvent",
+            "pointer": 3,
+            "kind": "touch",
+            "x": 193.9047619047619,
+            "y": 825.9047619047619,
+            "selection": {
+              "pid": 14514,
+              "page": 128,
+              "start": 0,
+              "end": 142868,
+              "handleVisualRect": "Rect.fromLTRB(182.9, 848.6, 204.9, 870.6)",
+              "handleInteractiveRect": "Rect.fromLTRB(169.9, 835.6, 217.9, 883.6)",
+              "systemSafeRect": "Rect.fromLTRB(29.7, 24.0, 381.7, 882.3)",
+              "handleTargetRect": "Rect.fromLTRB(169.9, 835.6, 217.9, 882.3)",
+              "handle": {
+                "x": 193.90603637695312,
+                "y": 858.9379359653997
+              },
+              "rawRenderedCharacters": 142868,
+              "rawRenderedTextSha256": "2dfafcfda5055eb92b23635c018a9ed513b4199c420d348f5ba8edf311dbce3d"
+            }
+          },
+          {
+            "ms": 5720,
+            "type": "PointerMoveEvent",
+            "pointer": 3,
+            "kind": "touch",
+            "x": 193.9047619047619,
+            "y": 815.6190476190476,
+            "selection": {
+              "pid": 14514,
+              "page": 128,
+              "start": 0,
+              "end": 142868,
+              "handleVisualRect": "Rect.fromLTRB(182.9, 848.6, 204.9, 870.6)",
+              "handleInteractiveRect": "Rect.fromLTRB(169.9, 835.6, 217.9, 883.6)",
+              "systemSafeRect": "Rect.fromLTRB(29.7, 24.0, 381.7, 882.3)",
+              "handleTargetRect": "Rect.fromLTRB(169.9, 835.6, 217.9, 882.3)",
+              "handle": {
+                "x": 193.90603637695312,
+                "y": 858.9379359653997
+              },
+              "rawRenderedCharacters": 142868,
+              "rawRenderedTextSha256": "2dfafcfda5055eb92b23635c018a9ed513b4199c420d348f5ba8edf311dbce3d"
+            }
+          },
+          {
+            "ms": 5810,
+            "type": "PointerMoveEvent",
+            "pointer": 3,
+            "kind": "touch",
+            "x": 193.9047619047619,
+            "y": 805.7142857142857,
+            "selection": {
+              "pid": 14514,
+              "page": 128,
+              "start": 0,
+              "end": 142825,
+              "handleVisualRect": "Rect.fromLTRB(182.9, 818.3, 204.9, 840.3)",
+              "handleInteractiveRect": "Rect.fromLTRB(169.9, 805.3, 217.9, 853.3)",
+              "systemSafeRect": "Rect.fromLTRB(29.7, 24.0, 381.7, 882.3)",
+              "handleTargetRect": "Rect.fromLTRB(169.9, 805.3, 217.9, 853.3)",
+              "handle": {
+                "x": 193.90603637695312,
+                "y": 829.2857142857101
+              },
+              "rawRenderedCharacters": 142825,
+              "rawRenderedTextSha256": "c4720a79621a3d9f2d2bbd2c3324650d6237659c03f2a6b472e34563d003dbf3"
+            }
+          },
+          {
+            "ms": 5911,
+            "type": "PointerMoveEvent",
+            "pointer": 3,
+            "kind": "touch",
+            "x": 193.9047619047619,
+            "y": 795.8095238095239,
+            "selection": {
+              "pid": 14514,
+              "page": 128,
+              "start": 0,
+              "end": 142825,
+              "handleVisualRect": "Rect.fromLTRB(182.9, 818.3, 204.9, 840.3)",
+              "handleInteractiveRect": "Rect.fromLTRB(169.9, 805.3, 217.9, 853.3)",
+              "systemSafeRect": "Rect.fromLTRB(29.7, 24.0, 381.7, 882.3)",
+              "handleTargetRect": "Rect.fromLTRB(169.9, 805.3, 217.9, 853.3)",
+              "handle": {
+                "x": 193.90603637695312,
+                "y": 829.2857142857101
+              },
+              "rawRenderedCharacters": 142825,
+              "rawRenderedTextSha256": "c4720a79621a3d9f2d2bbd2c3324650d6237659c03f2a6b472e34563d003dbf3"
+            }
+          },
+          {
+            "ms": 5990,
+            "type": "PointerMoveEvent",
+            "pointer": 3,
+            "kind": "touch",
+            "x": 193.9047619047619,
+            "y": 785.5238095238095,
+            "selection": {
+              "pid": 14514,
+              "page": 128,
+              "start": 0,
+              "end": 142825,
+              "handleVisualRect": "Rect.fromLTRB(182.9, 818.3, 204.9, 840.3)",
+              "handleInteractiveRect": "Rect.fromLTRB(169.9, 805.3, 217.9, 853.3)",
+              "systemSafeRect": "Rect.fromLTRB(29.7, 24.0, 381.7, 882.3)",
+              "handleTargetRect": "Rect.fromLTRB(169.9, 805.3, 217.9, 853.3)",
+              "handle": {
+                "x": 193.90603637695312,
+                "y": 829.2857142857101
+              },
+              "rawRenderedCharacters": 142825,
+              "rawRenderedTextSha256": "c4720a79621a3d9f2d2bbd2c3324650d6237659c03f2a6b472e34563d003dbf3"
+            }
+          },
+          {
+            "ms": 6084,
+            "type": "PointerMoveEvent",
+            "pointer": 3,
+            "kind": "touch",
+            "x": 193.9047619047619,
+            "y": 775.6190476190476,
+            "selection": {
+              "pid": 14514,
+              "page": 128,
+              "start": 0,
+              "end": 142782,
+              "handleVisualRect": "Rect.fromLTRB(182.9, 786.3, 204.9, 808.3)",
+              "handleInteractiveRect": "Rect.fromLTRB(169.9, 773.3, 217.9, 821.3)",
+              "systemSafeRect": "Rect.fromLTRB(29.7, 24.0, 381.7, 882.3)",
+              "handleTargetRect": "Rect.fromLTRB(169.9, 773.3, 217.9, 821.3)",
+              "handle": {
+                "x": 193.90603637695312,
+                "y": 797.2857142857101
+              },
+              "rawRenderedCharacters": 142782,
+              "rawRenderedTextSha256": "e45e31584604a0c5c4d11ec8eaef9329a930fe2604219a6ddc2cd812fe47b05f"
+            }
+          },
+          {
+            "ms": 6166,
+            "type": "PointerMoveEvent",
+            "pointer": 3,
+            "kind": "touch",
+            "x": 193.9047619047619,
+            "y": 765.7142857142857,
+            "selection": {
+              "pid": 14514,
+              "page": 128,
+              "start": 0,
+              "end": 142782,
+              "handleVisualRect": "Rect.fromLTRB(182.9, 786.3, 204.9, 808.3)",
+              "handleInteractiveRect": "Rect.fromLTRB(169.9, 773.3, 217.9, 821.3)",
+              "systemSafeRect": "Rect.fromLTRB(29.7, 24.0, 381.7, 882.3)",
+              "handleTargetRect": "Rect.fromLTRB(169.9, 773.3, 217.9, 821.3)",
+              "handle": {
+                "x": 193.90603637695312,
+                "y": 797.2857142857101
+              },
+              "rawRenderedCharacters": 142782,
+              "rawRenderedTextSha256": "e45e31584604a0c5c4d11ec8eaef9329a930fe2604219a6ddc2cd812fe47b05f"
+            }
+          },
+          {
+            "ms": 6253,
+            "type": "PointerMoveEvent",
+            "pointer": 3,
+            "kind": "touch",
+            "x": 193.9047619047619,
+            "y": 755.8095238095239,
+            "selection": {
+              "pid": 14514,
+              "page": 128,
+              "start": 0,
+              "end": 142782,
+              "handleVisualRect": "Rect.fromLTRB(182.9, 786.3, 204.9, 808.3)",
+              "handleInteractiveRect": "Rect.fromLTRB(169.9, 773.3, 217.9, 821.3)",
+              "systemSafeRect": "Rect.fromLTRB(29.7, 24.0, 381.7, 882.3)",
+              "handleTargetRect": "Rect.fromLTRB(169.9, 773.3, 217.9, 821.3)",
+              "handle": {
+                "x": 193.90603637695312,
+                "y": 797.2857142857101
+              },
+              "rawRenderedCharacters": 142782,
+              "rawRenderedTextSha256": "e45e31584604a0c5c4d11ec8eaef9329a930fe2604219a6ddc2cd812fe47b05f"
+            }
+          },
+          {
+            "ms": 6347,
+            "type": "PointerMoveEvent",
+            "pointer": 3,
+            "kind": "touch",
+            "x": 193.9047619047619,
+            "y": 745.5238095238095,
+            "selection": {
+              "pid": 14514,
+              "page": 128,
+              "start": 0,
+              "end": 142739,
+              "handleVisualRect": "Rect.fromLTRB(182.9, 754.3, 204.9, 776.3)",
+              "handleInteractiveRect": "Rect.fromLTRB(169.9, 741.3, 217.9, 789.3)",
+              "systemSafeRect": "Rect.fromLTRB(29.7, 24.0, 381.7, 882.3)",
+              "handleTargetRect": "Rect.fromLTRB(169.9, 741.3, 217.9, 789.3)",
+              "handle": {
+                "x": 193.90603637695312,
+                "y": 765.2857142857101
+              },
+              "rawRenderedCharacters": 142739,
+              "rawRenderedTextSha256": "3edc334bc7f68096a6601e9e5f3cc71c0edf1117757f595aab58dcb7bf0e174f"
+            }
+          },
+          {
+            "ms": 6448,
+            "type": "PointerMoveEvent",
+            "pointer": 3,
+            "kind": "touch",
+            "x": 193.9047619047619,
+            "y": 735.6190476190476,
+            "selection": {
+              "pid": 14514,
+              "page": 128,
+              "start": 0,
+              "end": 142739,
+              "handleVisualRect": "Rect.fromLTRB(182.9, 754.3, 204.9, 776.3)",
+              "handleInteractiveRect": "Rect.fromLTRB(169.9, 741.3, 217.9, 789.3)",
+              "systemSafeRect": "Rect.fromLTRB(29.7, 24.0, 381.7, 882.3)",
+              "handleTargetRect": "Rect.fromLTRB(169.9, 741.3, 217.9, 789.3)",
+              "handle": {
+                "x": 193.90603637695312,
+                "y": 765.2857142857101
+              },
+              "rawRenderedCharacters": 142739,
+              "rawRenderedTextSha256": "3edc334bc7f68096a6601e9e5f3cc71c0edf1117757f595aab58dcb7bf0e174f"
+            }
+          },
+          {
+            "ms": 6527,
+            "type": "PointerMoveEvent",
+            "pointer": 3,
+            "kind": "touch",
+            "x": 193.9047619047619,
+            "y": 725.7142857142857,
+            "selection": {
+              "pid": 14514,
+              "page": 128,
+              "start": 0,
+              "end": 142739,
+              "handleVisualRect": "Rect.fromLTRB(182.9, 754.3, 204.9, 776.3)",
+              "handleInteractiveRect": "Rect.fromLTRB(169.9, 741.3, 217.9, 789.3)",
+              "systemSafeRect": "Rect.fromLTRB(29.7, 24.0, 381.7, 882.3)",
+              "handleTargetRect": "Rect.fromLTRB(169.9, 741.3, 217.9, 789.3)",
+              "handle": {
+                "x": 193.90603637695312,
+                "y": 765.2857142857101
+              },
+              "rawRenderedCharacters": 142739,
+              "rawRenderedTextSha256": "3edc334bc7f68096a6601e9e5f3cc71c0edf1117757f595aab58dcb7bf0e174f"
+            }
+          },
+          {
+            "ms": 6624,
+            "type": "PointerMoveEvent",
+            "pointer": 3,
+            "kind": "touch",
+            "x": 193.9047619047619,
+            "y": 715.8095238095239,
+            "selection": {
+              "pid": 14514,
+              "page": 128,
+              "start": 0,
+              "end": 142697,
+              "handleVisualRect": "Rect.fromLTRB(182.9, 720.6, 204.9, 742.6)",
+              "handleInteractiveRect": "Rect.fromLTRB(169.9, 707.6, 217.9, 755.6)",
+              "systemSafeRect": "Rect.fromLTRB(29.7, 24.0, 381.7, 882.3)",
+              "handleTargetRect": "Rect.fromLTRB(169.9, 707.6, 217.9, 755.6)",
+              "handle": {
+                "x": 193.90603637695312,
+                "y": 731.5901576450851
+              },
+              "rawRenderedCharacters": 142697,
+              "rawRenderedTextSha256": "3ee4ae09b7310d16d1e5adb64ee3c1d9486c1657a5515d87c168f87b6cdf9631"
+            }
+          },
+          {
+            "ms": 6723,
+            "type": "PointerMoveEvent",
+            "pointer": 3,
+            "kind": "touch",
+            "x": 193.9047619047619,
+            "y": 705.5238095238095,
+            "selection": {
+              "pid": 14514,
+              "page": 128,
+              "start": 0,
+              "end": 142697,
+              "handleVisualRect": "Rect.fromLTRB(182.9, 720.6, 204.9, 742.6)",
+              "handleInteractiveRect": "Rect.fromLTRB(169.9, 707.6, 217.9, 755.6)",
+              "systemSafeRect": "Rect.fromLTRB(29.7, 24.0, 381.7, 882.3)",
+              "handleTargetRect": "Rect.fromLTRB(169.9, 707.6, 217.9, 755.6)",
+              "handle": {
+                "x": 193.90603637695312,
+                "y": 731.5901576450851
+              },
+              "rawRenderedCharacters": 142697,
+              "rawRenderedTextSha256": "3ee4ae09b7310d16d1e5adb64ee3c1d9486c1657a5515d87c168f87b6cdf9631"
+            }
+          },
+          {
+            "ms": 6804,
+            "type": "PointerMoveEvent",
+            "pointer": 3,
+            "kind": "touch",
+            "x": 193.9047619047619,
+            "y": 695.6190476190476,
+            "selection": {
+              "pid": 14514,
+              "page": 128,
+              "start": 0,
+              "end": 142697,
+              "handleVisualRect": "Rect.fromLTRB(182.9, 720.6, 204.9, 742.6)",
+              "handleInteractiveRect": "Rect.fromLTRB(169.9, 707.6, 217.9, 755.6)",
+              "systemSafeRect": "Rect.fromLTRB(29.7, 24.0, 381.7, 882.3)",
+              "handleTargetRect": "Rect.fromLTRB(169.9, 707.6, 217.9, 755.6)",
+              "handle": {
+                "x": 193.90603637695312,
+                "y": 731.5901576450851
+              },
+              "rawRenderedCharacters": 142697,
+              "rawRenderedTextSha256": "3ee4ae09b7310d16d1e5adb64ee3c1d9486c1657a5515d87c168f87b6cdf9631"
+            }
+          },
+          {
+            "ms": 7083,
+            "type": "PointerUpEvent",
+            "pointer": 3,
+            "kind": "touch",
+            "x": 193.9047619047619,
+            "y": 695.6190476190476,
+            "selection": {
+              "pid": 14514,
+              "page": 128,
+              "start": 0,
+              "end": 142697,
+              "handleVisualRect": "Rect.fromLTRB(182.9, 720.6, 204.9, 742.6)",
+              "handleInteractiveRect": "Rect.fromLTRB(169.9, 707.6, 217.9, 755.6)",
+              "systemSafeRect": "Rect.fromLTRB(29.7, 24.0, 381.7, 882.3)",
+              "handleTargetRect": "Rect.fromLTRB(169.9, 707.6, 217.9, 755.6)",
+              "handle": {
+                "x": 193.90603637695312,
+                "y": 731.5901576450851
+              },
+              "rawRenderedCharacters": 142697,
+              "rawRenderedTextSha256": "3ee4ae09b7310d16d1e5adb64ee3c1d9486c1657a5515d87c168f87b6cdf9631"
+            }
+          },
+          {
+            "ms": 10261,
+            "type": "PointerDownEvent",
+            "pointer": 4,
+            "kind": "touch",
+            "x": 342.85714285714283,
+            "y": 762.6666666666666,
+            "selection": {
+              "pid": 14514,
+              "page": 128,
+              "start": 0,
+              "end": 142697,
+              "handleVisualRect": "Rect.fromLTRB(182.9, 720.6, 204.9, 742.6)",
+              "handleInteractiveRect": "Rect.fromLTRB(169.9, 707.6, 217.9, 755.6)",
+              "systemSafeRect": "Rect.fromLTRB(29.7, 24.0, 381.7, 882.3)",
+              "handleTargetRect": "Rect.fromLTRB(169.9, 707.6, 217.9, 755.6)",
+              "handle": {
+                "x": 193.90603637695312,
+                "y": 731.5901576450851
+              },
+              "rawRenderedCharacters": 142697,
+              "rawRenderedTextSha256": "3ee4ae09b7310d16d1e5adb64ee3c1d9486c1657a5515d87c168f87b6cdf9631"
+            }
+          },
+          {
+            "ms": 10262,
+            "type": "PointerUpEvent",
+            "pointer": 4,
+            "kind": "touch",
+            "x": 342.85714285714283,
+            "y": 762.6666666666666,
+            "selection": {
+              "pid": 14514,
+              "page": 128,
+              "start": 0,
+              "end": 142697,
+              "handleVisualRect": "Rect.fromLTRB(182.9, 720.6, 204.9, 742.6)",
+              "handleInteractiveRect": "Rect.fromLTRB(169.9, 707.6, 217.9, 755.6)",
+              "systemSafeRect": "Rect.fromLTRB(29.7, 24.0, 381.7, 882.3)",
+              "handleTargetRect": "Rect.fromLTRB(169.9, 707.6, 217.9, 755.6)",
+              "handle": {
+                "x": 193.90603637695312,
+                "y": 731.5901576450851
+              },
+              "rawRenderedCharacters": 142697,
+              "rawRenderedTextSha256": "3ee4ae09b7310d16d1e5adb64ee3c1d9486c1657a5515d87c168f87b6cdf9631"
+            }
+          },
+          {
+            "ms": 12320,
+            "type": "PointerDownEvent",
+            "pointer": 5,
+            "kind": "touch",
+            "x": 326.85714285714283,
+            "y": 812.5714285714286,
+            "selection": {
+              "pid": 14514,
+              "page": 128,
+              "start": 0,
+              "end": 142697,
+              "handleVisualRect": "Rect.fromLTRB(182.9, 720.6, 204.9, 742.6)",
+              "handleInteractiveRect": "Rect.fromLTRB(169.9, 707.6, 217.9, 755.6)",
+              "systemSafeRect": "Rect.fromLTRB(29.7, 24.0, 381.7, 882.3)",
+              "handleTargetRect": "Rect.fromLTRB(169.9, 707.6, 217.9, 755.6)",
+              "handle": {
+                "x": 193.90603637695312,
+                "y": 731.5901576450851
+              },
+              "rawRenderedCharacters": 142697,
+              "rawRenderedTextSha256": "3ee4ae09b7310d16d1e5adb64ee3c1d9486c1657a5515d87c168f87b6cdf9631"
+            }
+          },
+          {
+            "ms": 12347,
+            "type": "PointerUpEvent",
+            "pointer": 5,
+            "kind": "touch",
+            "x": 326.85714285714283,
+            "y": 812.5714285714286,
+            "selection": {
+              "pid": 14514,
+              "page": 128,
+              "start": 0,
+              "end": 142697,
+              "handleVisualRect": "Rect.fromLTRB(182.9, 720.6, 204.9, 742.6)",
+              "handleInteractiveRect": "Rect.fromLTRB(169.9, 707.6, 217.9, 755.6)",
+              "systemSafeRect": "Rect.fromLTRB(29.7, 24.0, 381.7, 882.3)",
+              "handleTargetRect": "Rect.fromLTRB(169.9, 707.6, 217.9, 755.6)",
+              "handle": {
+                "x": 193.90603637695312,
+                "y": 731.5901576450851
+              },
+              "rawRenderedCharacters": 142697,
+              "rawRenderedTextSha256": "3ee4ae09b7310d16d1e5adb64ee3c1d9486c1657a5515d87c168f87b6cdf9631"
+            }
+          }
+        ],
+        "quoteSha256": "20eaf29b1dca648f36143086abb09f2d7d0ce0f936d4d70d835eba4b1508b865",
+        "canonicalAnnotation": {
+          "key": "paging:synthetic",
+          "revision": "112850-99eed054-eda3e9e4",
+          "start": 0,
+          "end": 112682
+        },
+        "readingLocator": {
+          "index": 0,
+          "offset": 6326,
+          "paragraph": 1,
+          "character": 4551,
+          "chapter": "paging:synthetic",
+          "version": 1,
+          "key": "paging:synthetic",
+          "revision": "112850-99eed054-eda3e9e4",
+          "start": 112682,
+          "end": 112682
+        },
+        "frameworkErrors": []
+      },
+      "actions": [
+        {
+          "source": {
+            "hitTest": [
+              "TextSpan",
+              "RenderParagraph",
+              "RenderMouseRegion",
+              "RenderPadding",
+              "RenderFlex",
+              "RenderConstrainedBox",
+              "RenderPointerListener",
+              "RenderSemanticsGestureHandler",
+              "RenderPointerListener",
+              "RenderPointerListener",
+              "RenderLeaderLayer",
+              "RenderTapRegion",
+              "_RenderPageContentBoundary",
+              "_RenderSizeChangedWithCallback",
+              "_RenderSingleChildViewport",
+              "RenderIgnorePointer",
+              "RenderSemanticsAnnotations",
+              "RenderPointerListener",
+              "RenderSemanticsGestureHandler",
+              "RenderPointerListener",
+              "_RenderScrollSemantics",
+              "RenderCustomPaint",
+              "_ImageFilterRenderObject",
+              "RenderClipRect",
+              "RenderClipRect",
+              "RenderPadding",
+              "_RenderColoredBox",
+              "_RenderLayoutBuilder",
+              "RenderFlex",
+              "_RenderLayoutBuilder",
+              "RenderPointerListener",
+              "RenderPadding",
+              "RenderCustomMultiChildLayoutBox",
+              "_RenderInkFeatures",
+              "RenderPhysicalModel",
+              "RenderSemanticsAnnotations",
+              "RenderRepaintBoundary",
+              "RenderIgnorePointer",
+              "RenderAnimatedOpacity",
+              "RenderAnimatedOpacity",
+              "_RenderColoredBox",
+              "RenderAnimatedOpacity",
+              "RenderIgnorePointer",
+              "RenderAnimatedOpacity",
+              "RenderRepaintBoundary",
+              "RenderSemanticsAnnotations",
+              "RenderOffstage",
+              "RenderSemanticsAnnotations",
+              "_RenderTheater",
+              "RenderAbsorbPointer",
+              "RenderPointerListener",
+              "RenderSemanticsAnnotations",
+              "RenderCustomPaint",
+              "RenderSemanticsAnnotations",
+              "RenderSemanticsAnnotations",
+              "RenderSemanticsAnnotations",
+              "RenderTapRegionSurface",
+              "RenderSemanticsAnnotations",
+              "RenderSemanticsAnnotations",
+              "_ReusableRenderView",
+              "WidgetsFlutterBinding"
+            ],
+            "viewport": "Rect.fromLTRB(0.0, 24.0, 411.4, 890.3)",
+            "pid": 14514,
+            "x": 208.43826293945312,
+            "y": 468.70001220703125,
+            "devicePixelRatio": 2.625
+          },
+          "target": null,
+          "holdMs": 900,
+          "transport": "adb-input-swipe"
+        },
+        {
+          "source": {
+            "x": 193.90603637695312,
+            "y": 875.7857142857122,
+            "devicePixelRatio": 2.625
+          },
+          "target": {
+            "hitTest": [
+              "RenderPointerListener#77915 relayoutBoundary=up4 Listener ← Padding ← Listener ← _GestureSemantics ← RawGestureDetector ← Align ← SizedBox ← FadeTransition ← CompositedTransformFollower ← _SelectionHandleOverlay ← ExcludeSemantics ← TextFieldTapRegion ← ⋯",
+              "RenderPadding#11854 relayoutBoundary=up3 Padding ← Listener ← _GestureSemantics ← RawGestureDetector ← Align ← SizedBox ← FadeTransition ← CompositedTransformFollower ← _SelectionHandleOverlay ← ExcludeSemantics ← TextFieldTapRegion ← TapRegion ← ⋯",
+              "RenderPointerListener#53336 relayoutBoundary=up2 Listener ← _GestureSemantics ← RawGestureDetector ← Align ← SizedBox ← FadeTransition ← CompositedTransformFollower ← _SelectionHandleOverlay ← ExcludeSemantics ← TextFieldTapRegion ← TapRegion ← DefaultTextStyle ← ⋯",
+              "RenderSemanticsGestureHandler#56718 relayoutBoundary=up1 _GestureSemantics ← RawGestureDetector ← Align ← SizedBox ← FadeTransition ← CompositedTransformFollower ← _SelectionHandleOverlay ← ExcludeSemantics ← TextFieldTapRegion ← TapRegion ← DefaultTextStyle ← _CaptureAll ← ⋯",
+              "RenderPositionedBox#f6989 Align ← SizedBox ← FadeTransition ← CompositedTransformFollower ← _SelectionHandleOverlay ← ExcludeSemantics ← TextFieldTapRegion ← TapRegion ← DefaultTextStyle ← _CaptureAll ← Builder ← _RenderTheaterMarker ← ⋯",
+              "RenderConstrainedBox#1b779 SizedBox ← FadeTransition ← CompositedTransformFollower ← _SelectionHandleOverlay ← ExcludeSemantics ← TextFieldTapRegion ← TapRegion ← DefaultTextStyle ← _CaptureAll ← Builder ← _RenderTheaterMarker ← _EffectiveTickerMode ← ⋯",
+              "RenderAnimatedOpacity#f1bc5 FadeTransition ← CompositedTransformFollower ← _SelectionHandleOverlay ← ExcludeSemantics ← TextFieldTapRegion ← TapRegion ← DefaultTextStyle ← _CaptureAll ← Builder ← _RenderTheaterMarker ← _EffectiveTickerMode ← TickerMode ← ⋯",
+              "RenderExcludeSemantics#9e3c4 ExcludeSemantics ← TextFieldTapRegion ← TapRegion ← DefaultTextStyle ← _CaptureAll ← Builder ← _RenderTheaterMarker ← _EffectiveTickerMode ← TickerMode ← _OverlayEntryWidget-[LabeledGlobalKey<_OverlayEntryWidgetState>#fd02b] ← _Theater ← Overlay-[LabeledGlobalKey<OverlayState>#a4fc5] ← ⋯",
+              "RenderTapRegion#7def4 TextFieldTapRegion ← TapRegion ← DefaultTextStyle ← _CaptureAll ← Builder ← _RenderTheaterMarker ← _EffectiveTickerMode ← TickerMode ← _OverlayEntryWidget-[LabeledGlobalKey<_OverlayEntryWidgetState>#fd02b] ← _Theater ← Overlay-[LabeledGlobalKey<OverlayState>#a4fc5] ← UnmanagedRestorationScope ← ⋯",
+              "RenderTapRegion#83b7d TapRegion ← DefaultTextStyle ← _CaptureAll ← Builder ← _RenderTheaterMarker ← _EffectiveTickerMode ← TickerMode ← _OverlayEntryWidget-[LabeledGlobalKey<_OverlayEntryWidgetState>#fd02b] ← _Theater ← Overlay-[LabeledGlobalKey<OverlayState>#a4fc5] ← UnmanagedRestorationScope ← _FocusInheritedScope ← ⋯",
+              "_RenderTheater#d9a72 _Theater ← Overlay-[LabeledGlobalKey<OverlayState>#a4fc5] ← UnmanagedRestorationScope ← _FocusInheritedScope ← Focus ← _FocusInheritedScope ← Focus ← FocusTraversalGroup ← AbsorbPointer ← Listener ← NotificationListener<NavigationNotification> ← HeroControllerScope ← ⋯",
+              "RenderAbsorbPointer#b5070 AbsorbPointer ← Listener ← NotificationListener<NavigationNotification> ← HeroControllerScope ← Navigator-[GlobalObjectKey<NavigatorState> _WidgetsAppState#eaacd] ← _FocusInheritedScope ← Semantics ← FocusScope ← DefaultSelectionStyle ← _ScaffoldMessengerScope ← ScaffoldMessenger ← DefaultSelectionStyle ← ⋯",
+              "RenderPointerListener#66ef6 Listener ← NotificationListener<NavigationNotification> ← HeroControllerScope ← Navigator-[GlobalObjectKey<NavigatorState> _WidgetsAppState#eaacd] ← _FocusInheritedScope ← Semantics ← FocusScope ← DefaultSelectionStyle ← _ScaffoldMessengerScope ← ScaffoldMessenger ← DefaultSelectionStyle ← IconTheme ← ⋯",
+              "RenderSemanticsAnnotations#2be3f Semantics ← FocusScope ← DefaultSelectionStyle ← _ScaffoldMessengerScope ← ScaffoldMessenger ← DefaultSelectionStyle ← IconTheme ← IconTheme ← InheritedCupertinoTheme ← CupertinoTheme ← _InheritedTheme ← Theme ← ⋯",
+              "RenderCustomPaint#ddb8f CustomPaint ← Banner ← CheckedModeBanner ← Semantics ← _FocusInheritedScope ← Focus ← Title ← Directionality ← _LocalizationsScope-[GlobalKey#cf653] ← Semantics ← Localizations ← ListenableBuilder ← ⋯",
+              "RenderSemanticsAnnotations#32717 Semantics ← _FocusInheritedScope ← Focus ← Title ← Directionality ← _LocalizationsScope-[GlobalKey#cf653] ← Semantics ← Localizations ← ListenableBuilder ← Semantics ← _FocusInheritedScope ← Focus ← ⋯",
+              "RenderSemanticsAnnotations#70800 Semantics ← Localizations ← ListenableBuilder ← Semantics ← _FocusInheritedScope ← Focus ← Shortcuts ← _ShortcutRegistrarScope ← ShortcutRegistrar ← TapRegionSurface ← _FocusInheritedScope ← Focus ← ⋯",
+              "RenderSemanticsAnnotations#d246f Semantics ← _FocusInheritedScope ← Focus ← Shortcuts ← _ShortcutRegistrarScope ← ShortcutRegistrar ← TapRegionSurface ← _FocusInheritedScope ← Focus ← FocusTraversalGroup ← _ActionsScope ← Actions ← ⋯",
+              "RenderTapRegionSurface#93fd2 TapRegionSurface ← _FocusInheritedScope ← Focus ← FocusTraversalGroup ← _ActionsScope ← Actions ← Semantics ← _FocusInheritedScope ← Focus ← Shortcuts ← DefaultTextEditingShortcuts ← Semantics ← ⋯",
+              "RenderSemanticsAnnotations#51bd2 Semantics ← _FocusInheritedScope ← Focus ← Shortcuts ← DefaultTextEditingShortcuts ← Semantics ← _FocusInheritedScope ← Focus ← Shortcuts ← NotificationListener<NavigationNotification> ← _SharedAppModel ← SharedAppData ← ⋯",
+              "RenderSemanticsAnnotations#7946e Semantics ← _FocusInheritedScope ← Focus ← Shortcuts ← NotificationListener<NavigationNotification> ← _SharedAppModel ← SharedAppData ← UnmanagedRestorationScope ← RestorationScope ← UnmanagedRestorationScope ← RootRestorationScope ← WidgetsApp-[GlobalObjectKey _MaterialAppState#2272c] ← ⋯",
+              "_ReusableRenderView#06c1f _RawViewInternal-[_DeprecatedRawViewKey FlutterView#2459b] ← RawView ← View ← [root]",
+              "<WidgetsFlutterBinding>"
+            ],
+            "handleWidgets": [
+              {
+                "widget": "RawGestureDetector",
+                "render": "RenderSemanticsGestureHandler#d26b5 relayoutBoundary=up1",
+                "rect": "Rect.fromLTRB(-11.0, -106618.7, 37.0, -106570.7)"
+              },
+              {
+                "widget": "RawGestureDetector",
+                "render": "RenderSemanticsGestureHandler#6ec67",
+                "rect": "Rect.fromLTRB(24.0, -106605.7, 46.0, -106583.7)"
+              },
+              {
+                "widget": "RawGestureDetector",
+                "render": "RenderSemanticsGestureHandler#56718 relayoutBoundary=up1",
+                "rect": "Rect.fromLTRB(169.9, 869.3, 217.9, 917.3)"
+              },
+              {
+                "widget": "RawGestureDetector",
+                "render": "RenderSemanticsGestureHandler#56472",
+                "rect": "Rect.fromLTRB(182.9, 882.3, 204.9, 904.3)"
+              }
+            ],
+            "pid": 14514,
+            "handle": {
+              "x": 193.90603637695312,
+              "y": 875.7857142857122
+            },
+            "targetGeometry": {
+              "handleVisualRect": "Rect.fromLTRB(182.9, 882.3, 204.9, 904.3)",
+              "handleInteractiveRect": "Rect.fromLTRB(169.9, 869.3, 217.9, 917.3)",
+              "systemSafeRect": "Rect.fromLTRB(29.7, 24.0, 381.7, 882.3)",
+              "handleTargetRect": "Rect.fromLTRB(169.9, 869.3, 217.9, 882.3)"
+            },
+            "x": 193.90603637695312,
+            "y": 695.7857142857122,
+            "devicePixelRatio": 2.625
+          },
+          "holdMs": 200
+        }
+      ],
+      "artifacts": {
+        "report.json": {
+          "path": "/tmp/fbooks-whole-native-android-fixed-20261124/report.json",
+          "sha256": "5c4381f58a4713676afb6bbd80138c8e67ac121fe6d169e81781de62392c0836"
+        },
+        "all-request.json": {
+          "path": "/tmp/fbooks-whole-native-android-fixed-20261124/all-request.json",
+          "sha256": "3ffbadea0f43a7df10b6bb321ad5a5ac0eee5065f79f518cee8be1854f165699"
+        },
+        "drag-request.json": {
+          "path": "/tmp/fbooks-whole-native-android-fixed-20261124/drag-request.json",
+          "sha256": "5e48934463c63afa5be683ec76f0f17b86007cb6d814df36ed1542bca2cbdc8c"
+        },
+        "menu-request.json": {
+          "path": "/tmp/fbooks-whole-native-android-fixed-20261124/menu-request.json",
+          "sha256": "35ed002057fbe0899b79f30285e341a930a32bb047ab7463a3b2503b0cc6dd36"
+        },
+        "menu.xml": {
+          "path": "/tmp/fbooks-whole-native-android-fixed-20261124/menu.xml",
+          "sha256": "2255634385503aa1053a0935d0d6b1815a24836edc7e9692f3ac33fb3fd02ecd"
+        },
+        "select-request.json": {
+          "path": "/tmp/fbooks-whole-native-android-fixed-20261124/select-request.json",
+          "sha256": "1407315d4988074986cc519cdc1760f96dc9a2396c53e0328c206750c59b9e11"
+        },
+        "actions.json": {
+          "path": "/tmp/fbooks-whole-native-android-fixed-20261124/actions.json",
+          "sha256": "205860ef026239364c4edad6073c1a8587172926f58922d854d8a669ab77a12e"
+        }
+      }
+    },
+    {
+      "name": "ios-final",
+      "report": {
+        "pid": 1796,
+        "platform": "ios",
+        "buildMode": "debug",
+        "whole": true,
+        "rtl": false,
+        "legacy": false,
+        "sourceSha256": "8d84555e3f18f2375f64fdafd3fcf1665d918474b4a4c743863594103a963994",
+        "canonicalCharacters": 112850,
+        "allSelectionCharacters": 112850,
+        "initialBandCharacters": 7522,
+        "fullChapterReads": 1,
+        "windowReads": [
+          0,
+          1,
+          28,
+          29
+        ],
+        "restoredEndpoint": 112670,
+        "restoredBandCharacters": 9529,
+        "programmaticTailPositioning": true,
+        "passed": true,
+        "initialSelection": {
+          "start": 0,
+          "end": 142910
+        },
+        "finalSelection": {
+          "start": 0,
+          "end": 142682
+        },
+        "pageAtRelease": 156,
+        "pageAfterReleaseWait": 156,
+        "releaseMs": 4366,
+        "fixedStartStayed": true,
+        "pageSamples": [],
+        "pointerEvents": [
+          {
+            "ms": 1801,
+            "type": "PointerDownEvent",
+            "pointer": 1,
+            "kind": "touch",
+            "x": 171.0,
+            "y": 464.0,
+            "selection": null
+          },
+          {
+            "ms": 2701,
+            "type": "PointerUpEvent",
+            "pointer": 1,
+            "kind": "touch",
+            "x": 171.0,
+            "y": 464.0,
+            "selection": {
+              "pid": 1796,
+              "page": 0,
+              "start": 393,
+              "end": 397,
+              "handleVisualRect": "Rect.fromLTRB(181.4, 459.0, 193.4, 489.5)",
+              "handleInteractiveRect": "Rect.fromLTRB(163.4, 450.3, 211.4, 498.3)",
+              "systemSafeRect": "Rect.fromLTRB(0.0, 0.0, 402.0, 874.0)",
+              "handleTargetRect": "Rect.fromLTRB(163.4, 450.3, 211.4, 498.3)",
+              "handle": {
+                "x": 187.37124633789062,
+                "y": 474.25
+              },
+              "rawRenderedCharacters": 4,
+              "rawRenderedTextSha256": "9b9a8d05a7ec353bda84f9c1bb3178c299de3001b5e970508ddc889c487f92ca"
+            }
+          },
+          {
+            "ms": 3117,
+            "type": "PointerDownEvent",
+            "pointer": 2,
+            "kind": "touch",
+            "x": 127.33333333333333,
+            "y": 422.6666666666667,
+            "selection": {
+              "pid": 1796,
+              "page": 0,
+              "start": 393,
+              "end": 397,
+              "handleVisualRect": "Rect.fromLTRB(181.4, 459.0, 193.4, 489.5)",
+              "handleInteractiveRect": "Rect.fromLTRB(163.4, 450.3, 211.4, 498.3)",
+              "systemSafeRect": "Rect.fromLTRB(0.0, 0.0, 402.0, 874.0)",
+              "handleTargetRect": "Rect.fromLTRB(163.4, 450.3, 211.4, 498.3)",
+              "handle": {
+                "x": 187.37124633789062,
+                "y": 474.25
+              },
+              "rawRenderedCharacters": 4,
+              "rawRenderedTextSha256": "9b9a8d05a7ec353bda84f9c1bb3178c299de3001b5e970508ddc889c487f92ca"
+            }
+          },
+          {
+            "ms": 3182,
+            "type": "PointerUpEvent",
+            "pointer": 2,
+            "kind": "touch",
+            "x": 127.33333333333333,
+            "y": 422.6666666666667,
+            "selection": {
+              "pid": 1796,
+              "page": 0,
+              "start": 393,
+              "end": 397,
+              "handleVisualRect": "Rect.fromLTRB(181.4, 459.0, 193.4, 489.5)",
+              "handleInteractiveRect": "Rect.fromLTRB(163.4, 450.3, 211.4, 498.3)",
+              "systemSafeRect": "Rect.fromLTRB(0.0, 0.0, 402.0, 874.0)",
+              "handleTargetRect": "Rect.fromLTRB(163.4, 450.3, 211.4, 498.3)",
+              "handle": {
+                "x": 187.37124633789062,
+                "y": 474.25
+              },
+              "rawRenderedCharacters": 4,
+              "rawRenderedTextSha256": "9b9a8d05a7ec353bda84f9c1bb3178c299de3001b5e970508ddc889c487f92ca"
+            }
+          },
+          {
+            "ms": 3549,
+            "type": "PointerDownEvent",
+            "pointer": 3,
+            "kind": "touch",
+            "x": 145.0,
+            "y": 822.0,
+            "selection": {
+              "pid": 1796,
+              "page": 156,
+              "start": 0,
+              "end": 142910,
+              "handleVisualRect": "Rect.fromLTRB(138.6, 812.0, 150.6, 842.5)",
+              "handleInteractiveRect": "Rect.fromLTRB(120.6, 803.3, 168.6, 851.3)",
+              "systemSafeRect": "Rect.fromLTRB(0.0, 0.0, 402.0, 874.0)",
+              "handleTargetRect": "Rect.fromLTRB(120.6, 803.3, 168.6, 840.0)",
+              "handle": {
+                "x": 144.60366821289062,
+                "y": 821.625
+              },
+              "rawRenderedCharacters": 142910,
+              "rawRenderedTextSha256": "f3455ae36a3f092aba1e27798d14e85909f5ac62c1190959985e5ca28f82e1df"
+            }
+          },
+          {
+            "ms": 3587,
+            "type": "PointerMoveEvent",
+            "pointer": 3,
+            "kind": "touch",
+            "x": 145.0,
+            "y": 818.3333333333334,
+            "selection": {
+              "pid": 1796,
+              "page": 156,
+              "start": 0,
+              "end": 142910,
+              "handleVisualRect": "Rect.fromLTRB(138.6, 812.0, 150.6, 842.5)",
+              "handleInteractiveRect": "Rect.fromLTRB(120.6, 803.3, 168.6, 851.3)",
+              "systemSafeRect": "Rect.fromLTRB(0.0, 0.0, 402.0, 874.0)",
+              "handleTargetRect": "Rect.fromLTRB(120.6, 803.3, 168.6, 840.0)",
+              "handle": {
+                "x": 144.60366821289062,
+                "y": 821.625
+              },
+              "rawRenderedCharacters": 142910,
+              "rawRenderedTextSha256": "f3455ae36a3f092aba1e27798d14e85909f5ac62c1190959985e5ca28f82e1df"
+            }
+          },
+          {
+            "ms": 3609,
+            "type": "PointerMoveEvent",
+            "pointer": 3,
+            "kind": "touch",
+            "x": 145.0,
+            "y": 814.3333333333334,
+            "selection": {
+              "pid": 1796,
+              "page": 156,
+              "start": 0,
+              "end": 142910,
+              "handleVisualRect": "Rect.fromLTRB(138.6, 812.0, 150.6, 842.5)",
+              "handleInteractiveRect": "Rect.fromLTRB(120.6, 803.3, 168.6, 851.3)",
+              "systemSafeRect": "Rect.fromLTRB(0.0, 0.0, 402.0, 874.0)",
+              "handleTargetRect": "Rect.fromLTRB(120.6, 803.3, 168.6, 840.0)",
+              "handle": {
+                "x": 144.60366821289062,
+                "y": 821.625
+              },
+              "rawRenderedCharacters": 142910,
+              "rawRenderedTextSha256": "f3455ae36a3f092aba1e27798d14e85909f5ac62c1190959985e5ca28f82e1df"
+            }
+          },
+          {
+            "ms": 3626,
+            "type": "PointerMoveEvent",
+            "pointer": 3,
+            "kind": "touch",
+            "x": 145.0,
+            "y": 810.0,
+            "selection": {
+              "pid": 1796,
+              "page": 156,
+              "start": 0,
+              "end": 142910,
+              "handleVisualRect": "Rect.fromLTRB(138.6, 812.0, 150.6, 842.5)",
+              "handleInteractiveRect": "Rect.fromLTRB(120.6, 803.3, 168.6, 851.3)",
+              "systemSafeRect": "Rect.fromLTRB(0.0, 0.0, 402.0, 874.0)",
+              "handleTargetRect": "Rect.fromLTRB(120.6, 803.3, 168.6, 840.0)",
+              "handle": {
+                "x": 144.60366821289062,
+                "y": 821.625
+              },
+              "rawRenderedCharacters": 142910,
+              "rawRenderedTextSha256": "f3455ae36a3f092aba1e27798d14e85909f5ac62c1190959985e5ca28f82e1df"
+            }
+          },
+          {
+            "ms": 3642,
+            "type": "PointerMoveEvent",
+            "pointer": 3,
+            "kind": "touch",
+            "x": 145.0,
+            "y": 805.3333333333334,
+            "selection": {
+              "pid": 1796,
+              "page": 156,
+              "start": 0,
+              "end": 142910,
+              "handleVisualRect": "Rect.fromLTRB(138.6, 812.0, 150.6, 842.5)",
+              "handleInteractiveRect": "Rect.fromLTRB(120.6, 803.3, 168.6, 851.3)",
+              "systemSafeRect": "Rect.fromLTRB(0.0, 0.0, 402.0, 874.0)",
+              "handleTargetRect": "Rect.fromLTRB(120.6, 803.3, 168.6, 840.0)",
+              "handle": {
+                "x": 144.60366821289062,
+                "y": 821.625
+              },
+              "rawRenderedCharacters": 142910,
+              "rawRenderedTextSha256": "f3455ae36a3f092aba1e27798d14e85909f5ac62c1190959985e5ca28f82e1df"
+            }
+          },
+          {
+            "ms": 3654,
+            "type": "PointerMoveEvent",
+            "pointer": 3,
+            "kind": "touch",
+            "x": 145.0,
+            "y": 800.3333333333334,
+            "selection": {
+              "pid": 1796,
+              "page": 156,
+              "start": 0,
+              "end": 142910,
+              "handleVisualRect": "Rect.fromLTRB(138.6, 812.0, 150.6, 842.5)",
+              "handleInteractiveRect": "Rect.fromLTRB(120.6, 803.3, 168.6, 851.3)",
+              "systemSafeRect": "Rect.fromLTRB(0.0, 0.0, 402.0, 874.0)",
+              "handleTargetRect": "Rect.fromLTRB(120.6, 803.3, 168.6, 840.0)",
+              "handle": {
+                "x": 144.60366821289062,
+                "y": 821.625
+              },
+              "rawRenderedCharacters": 142910,
+              "rawRenderedTextSha256": "f3455ae36a3f092aba1e27798d14e85909f5ac62c1190959985e5ca28f82e1df"
+            }
+          },
+          {
+            "ms": 3684,
+            "type": "PointerMoveEvent",
+            "pointer": 3,
+            "kind": "touch",
+            "x": 145.0,
+            "y": 795.3333333333334,
+            "selection": {
+              "pid": 1796,
+              "page": 156,
+              "start": 0,
+              "end": 142872,
+              "handleVisualRect": "Rect.fromLTRB(138.6, 781.0, 150.6, 811.5)",
+              "handleInteractiveRect": "Rect.fromLTRB(120.6, 772.3, 168.6, 820.3)",
+              "systemSafeRect": "Rect.fromLTRB(0.0, 0.0, 402.0, 874.0)",
+              "handleTargetRect": "Rect.fromLTRB(120.6, 772.3, 168.6, 820.3)",
+              "handle": {
+                "x": 144.60366821289062,
+                "y": 796.25
+              },
+              "rawRenderedCharacters": 142872,
+              "rawRenderedTextSha256": "19731e26432d4e21534074ca7525edabf891232264b5d195d22c95512c2d2261"
+            }
+          },
+          {
+            "ms": 3718,
+            "type": "PointerMoveEvent",
+            "pointer": 3,
+            "kind": "touch",
+            "x": 145.0,
+            "y": 790.3333333333334,
+            "selection": {
+              "pid": 1796,
+              "page": 156,
+              "start": 0,
+              "end": 142872,
+              "handleVisualRect": "Rect.fromLTRB(138.6, 781.0, 150.6, 811.5)",
+              "handleInteractiveRect": "Rect.fromLTRB(120.6, 772.3, 168.6, 820.3)",
+              "systemSafeRect": "Rect.fromLTRB(0.0, 0.0, 402.0, 874.0)",
+              "handleTargetRect": "Rect.fromLTRB(120.6, 772.3, 168.6, 820.3)",
+              "handle": {
+                "x": 144.60366821289062,
+                "y": 796.25
+              },
+              "rawRenderedCharacters": 142872,
+              "rawRenderedTextSha256": "19731e26432d4e21534074ca7525edabf891232264b5d195d22c95512c2d2261"
+            }
+          },
+          {
+            "ms": 3730,
+            "type": "PointerMoveEvent",
+            "pointer": 3,
+            "kind": "touch",
+            "x": 145.0,
+            "y": 774.3333333333334,
+            "selection": {
+              "pid": 1796,
+              "page": 156,
+              "start": 0,
+              "end": 142872,
+              "handleVisualRect": "Rect.fromLTRB(138.6, 781.0, 150.6, 811.5)",
+              "handleInteractiveRect": "Rect.fromLTRB(120.6, 772.3, 168.6, 820.3)",
+              "systemSafeRect": "Rect.fromLTRB(0.0, 0.0, 402.0, 874.0)",
+              "handleTargetRect": "Rect.fromLTRB(120.6, 772.3, 168.6, 820.3)",
+              "handle": {
+                "x": 144.60366821289062,
+                "y": 796.25
+              },
+              "rawRenderedCharacters": 142872,
+              "rawRenderedTextSha256": "19731e26432d4e21534074ca7525edabf891232264b5d195d22c95512c2d2261"
+            }
+          },
+          {
+            "ms": 3743,
+            "type": "PointerMoveEvent",
+            "pointer": 3,
+            "kind": "touch",
+            "x": 145.0,
+            "y": 768.6666666666666,
+            "selection": {
+              "pid": 1796,
+              "page": 156,
+              "start": 0,
+              "end": 142872,
+              "handleVisualRect": "Rect.fromLTRB(138.6, 781.0, 150.6, 811.5)",
+              "handleInteractiveRect": "Rect.fromLTRB(120.6, 772.3, 168.6, 820.3)",
+              "systemSafeRect": "Rect.fromLTRB(0.0, 0.0, 402.0, 874.0)",
+              "handleTargetRect": "Rect.fromLTRB(120.6, 772.3, 168.6, 820.3)",
+              "handle": {
+                "x": 144.60366821289062,
+                "y": 796.25
+              },
+              "rawRenderedCharacters": 142872,
+              "rawRenderedTextSha256": "19731e26432d4e21534074ca7525edabf891232264b5d195d22c95512c2d2261"
+            }
+          },
+          {
+            "ms": 3774,
+            "type": "PointerMoveEvent",
+            "pointer": 3,
+            "kind": "touch",
+            "x": 145.0,
+            "y": 763.0,
+            "selection": {
+              "pid": 1796,
+              "page": 156,
+              "start": 0,
+              "end": 142834,
+              "handleVisualRect": "Rect.fromLTRB(138.6, 750.0, 150.6, 780.5)",
+              "handleInteractiveRect": "Rect.fromLTRB(120.6, 741.3, 168.6, 789.3)",
+              "systemSafeRect": "Rect.fromLTRB(0.0, 0.0, 402.0, 874.0)",
+              "handleTargetRect": "Rect.fromLTRB(120.6, 741.3, 168.6, 789.3)",
+              "handle": {
+                "x": 144.60366821289062,
+                "y": 765.25
+              },
+              "rawRenderedCharacters": 142834,
+              "rawRenderedTextSha256": "b3ebbb277011074c135df0b32f94467f3f0e85f62dc78825911433af5b00e75b"
+            }
+          },
+          {
+            "ms": 3802,
+            "type": "PointerMoveEvent",
+            "pointer": 3,
+            "kind": "touch",
+            "x": 145.0,
+            "y": 757.3333333333334,
+            "selection": {
+              "pid": 1796,
+              "page": 156,
+              "start": 0,
+              "end": 142834,
+              "handleVisualRect": "Rect.fromLTRB(138.6, 750.0, 150.6, 780.5)",
+              "handleInteractiveRect": "Rect.fromLTRB(120.6, 741.3, 168.6, 789.3)",
+              "systemSafeRect": "Rect.fromLTRB(0.0, 0.0, 402.0, 874.0)",
+              "handleTargetRect": "Rect.fromLTRB(120.6, 741.3, 168.6, 789.3)",
+              "handle": {
+                "x": 144.60366821289062,
+                "y": 765.25
+              },
+              "rawRenderedCharacters": 142834,
+              "rawRenderedTextSha256": "b3ebbb277011074c135df0b32f94467f3f0e85f62dc78825911433af5b00e75b"
+            }
+          },
+          {
+            "ms": 3814,
+            "type": "PointerMoveEvent",
+            "pointer": 3,
+            "kind": "touch",
+            "x": 145.0,
+            "y": 746.0,
+            "selection": {
+              "pid": 1796,
+              "page": 156,
+              "start": 0,
+              "end": 142834,
+              "handleVisualRect": "Rect.fromLTRB(138.6, 750.0, 150.6, 780.5)",
+              "handleInteractiveRect": "Rect.fromLTRB(120.6, 741.3, 168.6, 789.3)",
+              "systemSafeRect": "Rect.fromLTRB(0.0, 0.0, 402.0, 874.0)",
+              "handleTargetRect": "Rect.fromLTRB(120.6, 741.3, 168.6, 789.3)",
+              "handle": {
+                "x": 144.60366821289062,
+                "y": 765.25
+              },
+              "rawRenderedCharacters": 142834,
+              "rawRenderedTextSha256": "b3ebbb277011074c135df0b32f94467f3f0e85f62dc78825911433af5b00e75b"
+            }
+          },
+          {
+            "ms": 3826,
+            "type": "PointerMoveEvent",
+            "pointer": 3,
+            "kind": "touch",
+            "x": 145.0,
+            "y": 740.3333333333334,
+            "selection": {
+              "pid": 1796,
+              "page": 156,
+              "start": 0,
+              "end": 142834,
+              "handleVisualRect": "Rect.fromLTRB(138.6, 750.0, 150.6, 780.5)",
+              "handleInteractiveRect": "Rect.fromLTRB(120.6, 741.3, 168.6, 789.3)",
+              "systemSafeRect": "Rect.fromLTRB(0.0, 0.0, 402.0, 874.0)",
+              "handleTargetRect": "Rect.fromLTRB(120.6, 741.3, 168.6, 789.3)",
+              "handle": {
+                "x": 144.60366821289062,
+                "y": 765.25
+              },
+              "rawRenderedCharacters": 142834,
+              "rawRenderedTextSha256": "b3ebbb277011074c135df0b32f94467f3f0e85f62dc78825911433af5b00e75b"
+            }
+          },
+          {
+            "ms": 3858,
+            "type": "PointerMoveEvent",
+            "pointer": 3,
+            "kind": "touch",
+            "x": 145.0,
+            "y": 734.6666666666666,
+            "selection": {
+              "pid": 1796,
+              "page": 156,
+              "start": 0,
+              "end": 142834,
+              "handleVisualRect": "Rect.fromLTRB(138.6, 750.0, 150.6, 780.5)",
+              "handleInteractiveRect": "Rect.fromLTRB(120.6, 741.3, 168.6, 789.3)",
+              "systemSafeRect": "Rect.fromLTRB(0.0, 0.0, 402.0, 874.0)",
+              "handleTargetRect": "Rect.fromLTRB(120.6, 741.3, 168.6, 789.3)",
+              "handle": {
+                "x": 144.60366821289062,
+                "y": 765.25
+              },
+              "rawRenderedCharacters": 142834,
+              "rawRenderedTextSha256": "b3ebbb277011074c135df0b32f94467f3f0e85f62dc78825911433af5b00e75b"
+            }
+          },
+          {
+            "ms": 3886,
+            "type": "PointerMoveEvent",
+            "pointer": 3,
+            "kind": "touch",
+            "x": 145.0,
+            "y": 729.0,
+            "selection": {
+              "pid": 1796,
+              "page": 156,
+              "start": 0,
+              "end": 142834,
+              "handleVisualRect": "Rect.fromLTRB(138.6, 750.0, 150.6, 780.5)",
+              "handleInteractiveRect": "Rect.fromLTRB(120.6, 741.3, 168.6, 789.3)",
+              "systemSafeRect": "Rect.fromLTRB(0.0, 0.0, 402.0, 874.0)",
+              "handleTargetRect": "Rect.fromLTRB(120.6, 741.3, 168.6, 789.3)",
+              "handle": {
+                "x": 144.60366821289062,
+                "y": 765.25
+              },
+              "rawRenderedCharacters": 142834,
+              "rawRenderedTextSha256": "b3ebbb277011074c135df0b32f94467f3f0e85f62dc78825911433af5b00e75b"
+            }
+          },
+          {
+            "ms": 3898,
+            "type": "PointerMoveEvent",
+            "pointer": 3,
+            "kind": "touch",
+            "x": 145.0,
+            "y": 717.3333333333334,
+            "selection": {
+              "pid": 1796,
+              "page": 156,
+              "start": 0,
+              "end": 142796,
+              "handleVisualRect": "Rect.fromLTRB(138.6, 719.0, 150.6, 749.5)",
+              "handleInteractiveRect": "Rect.fromLTRB(120.6, 710.3, 168.6, 758.3)",
+              "systemSafeRect": "Rect.fromLTRB(0.0, 0.0, 402.0, 874.0)",
+              "handleTargetRect": "Rect.fromLTRB(120.6, 710.3, 168.6, 758.3)",
+              "handle": {
+                "x": 144.60366821289062,
+                "y": 734.25
+              },
+              "rawRenderedCharacters": 142796,
+              "rawRenderedTextSha256": "c80239b8fe63109b1763c9bf30565517fd9d35dc2fb14a6bb77713a29b2a0acf"
+            }
+          },
+          {
+            "ms": 3910,
+            "type": "PointerMoveEvent",
+            "pointer": 3,
+            "kind": "touch",
+            "x": 145.0,
+            "y": 711.6666666666666,
+            "selection": {
+              "pid": 1796,
+              "page": 156,
+              "start": 0,
+              "end": 142796,
+              "handleVisualRect": "Rect.fromLTRB(138.6, 719.0, 150.6, 749.5)",
+              "handleInteractiveRect": "Rect.fromLTRB(120.6, 710.3, 168.6, 758.3)",
+              "systemSafeRect": "Rect.fromLTRB(0.0, 0.0, 402.0, 874.0)",
+              "handleTargetRect": "Rect.fromLTRB(120.6, 710.3, 168.6, 758.3)",
+              "handle": {
+                "x": 144.60366821289062,
+                "y": 734.25
+              },
+              "rawRenderedCharacters": 142796,
+              "rawRenderedTextSha256": "c80239b8fe63109b1763c9bf30565517fd9d35dc2fb14a6bb77713a29b2a0acf"
+            }
+          },
+          {
+            "ms": 3941,
+            "type": "PointerMoveEvent",
+            "pointer": 3,
+            "kind": "touch",
+            "x": 145.0,
+            "y": 706.3333333333334,
+            "selection": {
+              "pid": 1796,
+              "page": 156,
+              "start": 0,
+              "end": 142796,
+              "handleVisualRect": "Rect.fromLTRB(138.6, 719.0, 150.6, 749.5)",
+              "handleInteractiveRect": "Rect.fromLTRB(120.6, 710.3, 168.6, 758.3)",
+              "systemSafeRect": "Rect.fromLTRB(0.0, 0.0, 402.0, 874.0)",
+              "handleTargetRect": "Rect.fromLTRB(120.6, 710.3, 168.6, 758.3)",
+              "handle": {
+                "x": 144.60366821289062,
+                "y": 734.25
+              },
+              "rawRenderedCharacters": 142796,
+              "rawRenderedTextSha256": "c80239b8fe63109b1763c9bf30565517fd9d35dc2fb14a6bb77713a29b2a0acf"
+            }
+          },
+          {
+            "ms": 3979,
+            "type": "PointerMoveEvent",
+            "pointer": 3,
+            "kind": "touch",
+            "x": 145.0,
+            "y": 700.6666666666666,
+            "selection": {
+              "pid": 1796,
+              "page": 156,
+              "start": 0,
+              "end": 142796,
+              "handleVisualRect": "Rect.fromLTRB(138.6, 719.0, 150.6, 749.5)",
+              "handleInteractiveRect": "Rect.fromLTRB(120.6, 710.3, 168.6, 758.3)",
+              "systemSafeRect": "Rect.fromLTRB(0.0, 0.0, 402.0, 874.0)",
+              "handleTargetRect": "Rect.fromLTRB(120.6, 710.3, 168.6, 758.3)",
+              "handle": {
+                "x": 144.60366821289062,
+                "y": 734.25
+              },
+              "rawRenderedCharacters": 142796,
+              "rawRenderedTextSha256": "c80239b8fe63109b1763c9bf30565517fd9d35dc2fb14a6bb77713a29b2a0acf"
+            }
+          },
+          {
+            "ms": 3994,
+            "type": "PointerMoveEvent",
+            "pointer": 3,
+            "kind": "touch",
+            "x": 145.0,
+            "y": 684.3333333333334,
+            "selection": {
+              "pid": 1796,
+              "page": 156,
+              "start": 0,
+              "end": 142758,
+              "handleVisualRect": "Rect.fromLTRB(138.6, 688.0, 150.6, 718.5)",
+              "handleInteractiveRect": "Rect.fromLTRB(120.6, 679.3, 168.6, 727.3)",
+              "systemSafeRect": "Rect.fromLTRB(0.0, 0.0, 402.0, 874.0)",
+              "handleTargetRect": "Rect.fromLTRB(120.6, 679.3, 168.6, 727.3)",
+              "handle": {
+                "x": 144.60366821289062,
+                "y": 703.25
+              },
+              "rawRenderedCharacters": 142758,
+              "rawRenderedTextSha256": "3d353dc23eb684ce6a9691bff18da08ba19a9c0dd11d3db282ecc202789ba07f"
+            }
+          },
+          {
+            "ms": 4033,
+            "type": "PointerMoveEvent",
+            "pointer": 3,
+            "kind": "touch",
+            "x": 145.0,
+            "y": 679.0,
+            "selection": {
+              "pid": 1796,
+              "page": 156,
+              "start": 0,
+              "end": 142758,
+              "handleVisualRect": "Rect.fromLTRB(138.6, 688.0, 150.6, 718.5)",
+              "handleInteractiveRect": "Rect.fromLTRB(120.6, 679.3, 168.6, 727.3)",
+              "systemSafeRect": "Rect.fromLTRB(0.0, 0.0, 402.0, 874.0)",
+              "handleTargetRect": "Rect.fromLTRB(120.6, 679.3, 168.6, 727.3)",
+              "handle": {
+                "x": 144.60366821289062,
+                "y": 703.25
+              },
+              "rawRenderedCharacters": 142758,
+              "rawRenderedTextSha256": "3d353dc23eb684ce6a9691bff18da08ba19a9c0dd11d3db282ecc202789ba07f"
+            }
+          },
+          {
+            "ms": 4046,
+            "type": "PointerMoveEvent",
+            "pointer": 3,
+            "kind": "touch",
+            "x": 145.0,
+            "y": 674.0,
+            "selection": {
+              "pid": 1796,
+              "page": 156,
+              "start": 0,
+              "end": 142758,
+              "handleVisualRect": "Rect.fromLTRB(138.6, 688.0, 150.6, 718.5)",
+              "handleInteractiveRect": "Rect.fromLTRB(120.6, 679.3, 168.6, 727.3)",
+              "systemSafeRect": "Rect.fromLTRB(0.0, 0.0, 402.0, 874.0)",
+              "handleTargetRect": "Rect.fromLTRB(120.6, 679.3, 168.6, 727.3)",
+              "handle": {
+                "x": 144.60366821289062,
+                "y": 703.25
+              },
+              "rawRenderedCharacters": 142758,
+              "rawRenderedTextSha256": "3d353dc23eb684ce6a9691bff18da08ba19a9c0dd11d3db282ecc202789ba07f"
+            }
+          },
+          {
+            "ms": 4078,
+            "type": "PointerMoveEvent",
+            "pointer": 3,
+            "kind": "touch",
+            "x": 145.0,
+            "y": 664.3333333333333,
+            "selection": {
+              "pid": 1796,
+              "page": 156,
+              "start": 0,
+              "end": 142720,
+              "handleVisualRect": "Rect.fromLTRB(138.6, 657.0, 150.6, 687.5)",
+              "handleInteractiveRect": "Rect.fromLTRB(120.6, 648.3, 168.6, 696.3)",
+              "systemSafeRect": "Rect.fromLTRB(0.0, 0.0, 402.0, 874.0)",
+              "handleTargetRect": "Rect.fromLTRB(120.6, 648.3, 168.6, 696.3)",
+              "handle": {
+                "x": 144.60366821289062,
+                "y": 672.25
+              },
+              "rawRenderedCharacters": 142720,
+              "rawRenderedTextSha256": "4e38fc67e5c2cd5c018c7718c4176d4682915bec8815359cc5a7d10c33d9ac28"
+            }
+          },
+          {
+            "ms": 4093,
+            "type": "PointerMoveEvent",
+            "pointer": 3,
+            "kind": "touch",
+            "x": 145.0,
+            "y": 655.3333333333333,
+            "selection": {
+              "pid": 1796,
+              "page": 156,
+              "start": 0,
+              "end": 142720,
+              "handleVisualRect": "Rect.fromLTRB(138.6, 657.0, 150.6, 687.5)",
+              "handleInteractiveRect": "Rect.fromLTRB(120.6, 648.3, 168.6, 696.3)",
+              "systemSafeRect": "Rect.fromLTRB(0.0, 0.0, 402.0, 874.0)",
+              "handleTargetRect": "Rect.fromLTRB(120.6, 648.3, 168.6, 696.3)",
+              "handle": {
+                "x": 144.60366821289062,
+                "y": 672.25
+              },
+              "rawRenderedCharacters": 142720,
+              "rawRenderedTextSha256": "4e38fc67e5c2cd5c018c7718c4176d4682915bec8815359cc5a7d10c33d9ac28"
+            }
+          },
+          {
+            "ms": 4126,
+            "type": "PointerMoveEvent",
+            "pointer": 3,
+            "kind": "touch",
+            "x": 145.0,
+            "y": 651.3333333333333,
+            "selection": {
+              "pid": 1796,
+              "page": 156,
+              "start": 0,
+              "end": 142720,
+              "handleVisualRect": "Rect.fromLTRB(138.6, 657.0, 150.6, 687.5)",
+              "handleInteractiveRect": "Rect.fromLTRB(120.6, 648.3, 168.6, 696.3)",
+              "systemSafeRect": "Rect.fromLTRB(0.0, 0.0, 402.0, 874.0)",
+              "handleTargetRect": "Rect.fromLTRB(120.6, 648.3, 168.6, 696.3)",
+              "handle": {
+                "x": 144.60366821289062,
+                "y": 672.25
+              },
+              "rawRenderedCharacters": 142720,
+              "rawRenderedTextSha256": "4e38fc67e5c2cd5c018c7718c4176d4682915bec8815359cc5a7d10c33d9ac28"
+            }
+          },
+          {
+            "ms": 4138,
+            "type": "PointerMoveEvent",
+            "pointer": 3,
+            "kind": "touch",
+            "x": 145.0,
+            "y": 647.6666666666666,
+            "selection": {
+              "pid": 1796,
+              "page": 156,
+              "start": 0,
+              "end": 142720,
+              "handleVisualRect": "Rect.fromLTRB(138.6, 657.0, 150.6, 687.5)",
+              "handleInteractiveRect": "Rect.fromLTRB(120.6, 648.3, 168.6, 696.3)",
+              "systemSafeRect": "Rect.fromLTRB(0.0, 0.0, 402.0, 874.0)",
+              "handleTargetRect": "Rect.fromLTRB(120.6, 648.3, 168.6, 696.3)",
+              "handle": {
+                "x": 144.60366821289062,
+                "y": 672.25
+              },
+              "rawRenderedCharacters": 142720,
+              "rawRenderedTextSha256": "4e38fc67e5c2cd5c018c7718c4176d4682915bec8815359cc5a7d10c33d9ac28"
+            }
+          },
+          {
+            "ms": 4150,
+            "type": "PointerMoveEvent",
+            "pointer": 3,
+            "kind": "touch",
+            "x": 145.0,
+            "y": 644.6666666666666,
+            "selection": {
+              "pid": 1796,
+              "page": 156,
+              "start": 0,
+              "end": 142720,
+              "handleVisualRect": "Rect.fromLTRB(138.6, 657.0, 150.6, 687.5)",
+              "handleInteractiveRect": "Rect.fromLTRB(120.6, 648.3, 168.6, 696.3)",
+              "systemSafeRect": "Rect.fromLTRB(0.0, 0.0, 402.0, 874.0)",
+              "handleTargetRect": "Rect.fromLTRB(120.6, 648.3, 168.6, 696.3)",
+              "handle": {
+                "x": 144.60366821289062,
+                "y": 672.25
+              },
+              "rawRenderedCharacters": 142720,
+              "rawRenderedTextSha256": "4e38fc67e5c2cd5c018c7718c4176d4682915bec8815359cc5a7d10c33d9ac28"
+            }
+          },
+          {
+            "ms": 4180,
+            "type": "PointerMoveEvent",
+            "pointer": 3,
+            "kind": "touch",
+            "x": 145.0,
+            "y": 642.0,
+            "selection": {
+              "pid": 1796,
+              "page": 156,
+              "start": 0,
+              "end": 142682,
+              "handleVisualRect": "Rect.fromLTRB(138.6, 626.0, 150.6, 656.5)",
+              "handleInteractiveRect": "Rect.fromLTRB(120.6, 617.3, 168.6, 665.3)",
+              "systemSafeRect": "Rect.fromLTRB(0.0, 0.0, 402.0, 874.0)",
+              "handleTargetRect": "Rect.fromLTRB(120.6, 617.3, 168.6, 665.3)",
+              "handle": {
+                "x": 144.60366821289062,
+                "y": 641.25
+              },
+              "rawRenderedCharacters": 142682,
+              "rawRenderedTextSha256": "68574814d6d0cf5b848443360cae1788dce79f7bb41e6c95925a95d0939c16b9"
+            }
+          },
+          {
+            "ms": 4366,
+            "type": "PointerUpEvent",
+            "pointer": 3,
+            "kind": "touch",
+            "x": 145.0,
+            "y": 642.0,
+            "selection": {
+              "pid": 1796,
+              "page": 156,
+              "start": 0,
+              "end": 142682,
+              "handleVisualRect": "Rect.fromLTRB(138.6, 626.0, 150.6, 656.5)",
+              "handleInteractiveRect": "Rect.fromLTRB(120.6, 617.3, 168.6, 665.3)",
+              "systemSafeRect": "Rect.fromLTRB(0.0, 0.0, 402.0, 874.0)",
+              "handleTargetRect": "Rect.fromLTRB(120.6, 617.3, 168.6, 665.3)",
+              "handle": {
+                "x": 144.60366821289062,
+                "y": 641.25
+              },
+              "rawRenderedCharacters": 142682,
+              "rawRenderedTextSha256": "68574814d6d0cf5b848443360cae1788dce79f7bb41e6c95925a95d0939c16b9"
+            }
+          },
+          {
+            "ms": 5774,
+            "type": "PointerDownEvent",
+            "pointer": 4,
+            "kind": "touch",
+            "x": 225.33333333333334,
+            "y": 682.6666666666666,
+            "selection": {
+              "pid": 1796,
+              "page": 156,
+              "start": 0,
+              "end": 142682,
+              "handleVisualRect": "Rect.fromLTRB(138.6, 626.0, 150.6, 656.5)",
+              "handleInteractiveRect": "Rect.fromLTRB(120.6, 617.3, 168.6, 665.3)",
+              "systemSafeRect": "Rect.fromLTRB(0.0, 0.0, 402.0, 874.0)",
+              "handleTargetRect": "Rect.fromLTRB(120.6, 617.3, 168.6, 665.3)",
+              "handle": {
+                "x": 144.60366821289062,
+                "y": 641.25
+              },
+              "rawRenderedCharacters": 142682,
+              "rawRenderedTextSha256": "68574814d6d0cf5b848443360cae1788dce79f7bb41e6c95925a95d0939c16b9"
+            }
+          },
+          {
+            "ms": 5848,
+            "type": "PointerUpEvent",
+            "pointer": 4,
+            "kind": "touch",
+            "x": 225.33333333333334,
+            "y": 682.6666666666666,
+            "selection": {
+              "pid": 1796,
+              "page": 156,
+              "start": 0,
+              "end": 142682,
+              "handleVisualRect": "Rect.fromLTRB(138.6, 626.0, 150.6, 656.5)",
+              "handleInteractiveRect": "Rect.fromLTRB(120.6, 617.3, 168.6, 665.3)",
+              "systemSafeRect": "Rect.fromLTRB(0.0, 0.0, 402.0, 874.0)",
+              "handleTargetRect": "Rect.fromLTRB(120.6, 617.3, 168.6, 665.3)",
+              "handle": {
+                "x": 144.60366821289062,
+                "y": 641.25
+              },
+              "rawRenderedCharacters": 142682,
+              "rawRenderedTextSha256": "68574814d6d0cf5b848443360cae1788dce79f7bb41e6c95925a95d0939c16b9"
+            }
+          }
+        ],
+        "quoteSha256": "93e2b28f47bcbf5affe346678b08ac55c19c2dbc522d09152abbe98de053475c",
+        "canonicalAnnotation": {
+          "key": "paging:synthetic",
+          "revision": "112850-99eed054-eda3e9e4",
+          "start": 0,
+          "end": 112670
+        },
+        "readingLocator": {
+          "index": 0,
+          "offset": 7058,
+          "paragraph": 1,
+          "character": 4536,
+          "chapter": "paging:synthetic",
+          "version": 1,
+          "key": "paging:synthetic",
+          "revision": "112850-99eed054-eda3e9e4",
+          "start": 112670,
+          "end": 112670
+        },
+        "frameworkErrors": []
+      },
+      "actions": [
+        {
+          "source": {
+            "hitTest": [
+              "TextSpan",
+              "RenderParagraph",
+              "RenderMouseRegion",
+              "RenderPadding",
+              "RenderFlex",
+              "RenderConstrainedBox",
+              "RenderPointerListener",
+              "RenderSemanticsGestureHandler",
+              "RenderPointerListener",
+              "RenderPointerListener",
+              "RenderLeaderLayer",
+              "RenderTapRegion",
+              "_RenderPageContentBoundary",
+              "_RenderSizeChangedWithCallback",
+              "_RenderSingleChildViewport",
+              "RenderIgnorePointer",
+              "RenderSemanticsAnnotations",
+              "RenderPointerListener",
+              "RenderSemanticsGestureHandler",
+              "RenderPointerListener",
+              "_RenderScrollSemantics",
+              "RenderClipRect",
+              "RenderPadding",
+              "_RenderColoredBox",
+              "_RenderLayoutBuilder",
+              "RenderFlex",
+              "_RenderLayoutBuilder",
+              "RenderPointerListener",
+              "RenderPadding",
+              "RenderCustomMultiChildLayoutBox",
+              "_RenderInkFeatures",
+              "RenderPhysicalModel",
+              "RenderSemanticsAnnotations",
+              "RenderRepaintBoundary",
+              "RenderIgnorePointer",
+              "RenderStack",
+              "RenderDecoratedBox",
+              "RenderRepaintBoundary",
+              "RenderSemanticsAnnotations",
+              "RenderOffstage",
+              "RenderSemanticsAnnotations",
+              "_RenderTheater",
+              "RenderAbsorbPointer",
+              "RenderPointerListener",
+              "RenderSemanticsAnnotations",
+              "RenderCustomPaint",
+              "RenderSemanticsAnnotations",
+              "RenderSemanticsAnnotations",
+              "RenderSemanticsAnnotations",
+              "RenderTapRegionSurface",
+              "RenderSemanticsAnnotations",
+              "RenderSemanticsAnnotations",
+              "RenderSemanticsAnnotations",
+              "_ReusableRenderView",
+              "WidgetsFlutterBinding"
+            ],
+            "viewport": "Rect.fromLTRB(0.0, 62.0, 402.0, 840.0)",
+            "pid": 1796,
+            "x": 171.34878540039062,
+            "y": 463.70001220703125,
+            "devicePixelRatio": 3.0
+          },
+          "target": null,
+          "holdMs": 900
+        },
+        {
+          "source": {
+            "x": 144.60366821289062,
+            "y": 821.625,
+            "devicePixelRatio": 3.0
+          },
+          "target": {
+            "hitTest": [
+              "RenderCustomPaint#35e45 CustomPaint ← SizedBox ← Transform ← Padding ← Listener ← _GestureSemantics ← RawGestureDetector ← Align ← SizedBox ← FadeTransition ← CompositedTransformFollower ← _SelectionHandleOverlay ← ⋯",
+              "RenderConstrainedBox#96b8b relayoutBoundary=up5 SizedBox ← Transform ← Padding ← Listener ← _GestureSemantics ← RawGestureDetector ← Align ← SizedBox ← FadeTransition ← CompositedTransformFollower ← _SelectionHandleOverlay ← ExcludeSemantics ← ⋯",
+              "RenderPadding#2a7e6 relayoutBoundary=up3 Padding ← Listener ← _GestureSemantics ← RawGestureDetector ← Align ← SizedBox ← FadeTransition ← CompositedTransformFollower ← _SelectionHandleOverlay ← ExcludeSemantics ← TextFieldTapRegion ← TapRegion ← ⋯",
+              "RenderPointerListener#d1fa2 relayoutBoundary=up2 Listener ← _GestureSemantics ← RawGestureDetector ← Align ← SizedBox ← FadeTransition ← CompositedTransformFollower ← _SelectionHandleOverlay ← ExcludeSemantics ← TextFieldTapRegion ← TapRegion ← DefaultTextStyle ← ⋯",
+              "RenderSemanticsGestureHandler#bd591 relayoutBoundary=up1 _GestureSemantics ← RawGestureDetector ← Align ← SizedBox ← FadeTransition ← CompositedTransformFollower ← _SelectionHandleOverlay ← ExcludeSemantics ← TextFieldTapRegion ← TapRegion ← DefaultTextStyle ← _CaptureAll ← ⋯",
+              "RenderPositionedBox#4db5e Align ← SizedBox ← FadeTransition ← CompositedTransformFollower ← _SelectionHandleOverlay ← ExcludeSemantics ← TextFieldTapRegion ← TapRegion ← DefaultTextStyle ← _CaptureAll ← Builder ← _RenderTheaterMarker ← ⋯",
+              "RenderConstrainedBox#4bbb7 SizedBox ← FadeTransition ← CompositedTransformFollower ← _SelectionHandleOverlay ← ExcludeSemantics ← TextFieldTapRegion ← TapRegion ← DefaultTextStyle ← _CaptureAll ← Builder ← _RenderTheaterMarker ← _EffectiveTickerMode ← ⋯",
+              "RenderAnimatedOpacity#7011e FadeTransition ← CompositedTransformFollower ← _SelectionHandleOverlay ← ExcludeSemantics ← TextFieldTapRegion ← TapRegion ← DefaultTextStyle ← _CaptureAll ← Builder ← _RenderTheaterMarker ← _EffectiveTickerMode ← TickerMode ← ⋯",
+              "RenderExcludeSemantics#aceb2 ExcludeSemantics ← TextFieldTapRegion ← TapRegion ← DefaultTextStyle ← _CaptureAll ← Builder ← _RenderTheaterMarker ← _EffectiveTickerMode ← TickerMode ← _OverlayEntryWidget-[LabeledGlobalKey<_OverlayEntryWidgetState>#28f35] ← _Theater ← Overlay-[LabeledGlobalKey<OverlayState>#f0edc] ← ⋯",
+              "RenderTapRegion#e84fb TextFieldTapRegion ← TapRegion ← DefaultTextStyle ← _CaptureAll ← Builder ← _RenderTheaterMarker ← _EffectiveTickerMode ← TickerMode ← _OverlayEntryWidget-[LabeledGlobalKey<_OverlayEntryWidgetState>#28f35] ← _Theater ← Overlay-[LabeledGlobalKey<OverlayState>#f0edc] ← UnmanagedRestorationScope ← ⋯",
+              "RenderTapRegion#59e54 TapRegion ← DefaultTextStyle ← _CaptureAll ← Builder ← _RenderTheaterMarker ← _EffectiveTickerMode ← TickerMode ← _OverlayEntryWidget-[LabeledGlobalKey<_OverlayEntryWidgetState>#28f35] ← _Theater ← Overlay-[LabeledGlobalKey<OverlayState>#f0edc] ← UnmanagedRestorationScope ← _FocusInheritedScope ← ⋯",
+              "_RenderTheater#280e1 _Theater ← Overlay-[LabeledGlobalKey<OverlayState>#f0edc] ← UnmanagedRestorationScope ← _FocusInheritedScope ← Focus ← _FocusInheritedScope ← Focus ← FocusTraversalGroup ← AbsorbPointer ← Listener ← NotificationListener<NavigationNotification> ← HeroControllerScope ← ⋯",
+              "RenderAbsorbPointer#71ede AbsorbPointer ← Listener ← NotificationListener<NavigationNotification> ← HeroControllerScope ← Navigator-[GlobalObjectKey<NavigatorState> _WidgetsAppState#63cd6] ← _FocusInheritedScope ← Semantics ← FocusScope ← DefaultSelectionStyle ← _ScaffoldMessengerScope ← ScaffoldMessenger ← DefaultSelectionStyle ← ⋯",
+              "RenderPointerListener#683f9 Listener ← NotificationListener<NavigationNotification> ← HeroControllerScope ← Navigator-[GlobalObjectKey<NavigatorState> _WidgetsAppState#63cd6] ← _FocusInheritedScope ← Semantics ← FocusScope ← DefaultSelectionStyle ← _ScaffoldMessengerScope ← ScaffoldMessenger ← DefaultSelectionStyle ← IconTheme ← ⋯",
+              "RenderSemanticsAnnotations#b7b95 Semantics ← FocusScope ← DefaultSelectionStyle ← _ScaffoldMessengerScope ← ScaffoldMessenger ← DefaultSelectionStyle ← IconTheme ← IconTheme ← InheritedCupertinoTheme ← CupertinoTheme ← _InheritedTheme ← Theme ← ⋯",
+              "RenderCustomPaint#167e0 CustomPaint ← Banner ← CheckedModeBanner ← Semantics ← _FocusInheritedScope ← Focus ← Title ← Directionality ← _LocalizationsScope-[GlobalKey#9f704] ← Semantics ← Localizations ← ListenableBuilder ← ⋯",
+              "RenderSemanticsAnnotations#0fde6 Semantics ← _FocusInheritedScope ← Focus ← Title ← Directionality ← _LocalizationsScope-[GlobalKey#9f704] ← Semantics ← Localizations ← ListenableBuilder ← Semantics ← _FocusInheritedScope ← Focus ← ⋯",
+              "RenderSemanticsAnnotations#2fc3f Semantics ← Localizations ← ListenableBuilder ← Semantics ← _FocusInheritedScope ← Focus ← Shortcuts ← _ShortcutRegistrarScope ← ShortcutRegistrar ← TapRegionSurface ← _FocusInheritedScope ← Focus ← ⋯",
+              "RenderSemanticsAnnotations#5f484 Semantics ← _FocusInheritedScope ← Focus ← Shortcuts ← _ShortcutRegistrarScope ← ShortcutRegistrar ← TapRegionSurface ← _FocusInheritedScope ← Focus ← FocusTraversalGroup ← _ActionsScope ← Actions ← ⋯",
+              "RenderTapRegionSurface#3eb66 TapRegionSurface ← _FocusInheritedScope ← Focus ← FocusTraversalGroup ← _ActionsScope ← Actions ← Semantics ← _FocusInheritedScope ← Focus ← Shortcuts ← Semantics ← _FocusInheritedScope ← ⋯",
+              "RenderSemanticsAnnotations#34992 Semantics ← _FocusInheritedScope ← Focus ← Shortcuts ← Semantics ← _FocusInheritedScope ← Focus ← Shortcuts ← DefaultTextEditingShortcuts ← Semantics ← _FocusInheritedScope ← Focus ← ⋯",
+              "RenderSemanticsAnnotations#0289b Semantics ← _FocusInheritedScope ← Focus ← Shortcuts ← DefaultTextEditingShortcuts ← Semantics ← _FocusInheritedScope ← Focus ← Shortcuts ← NotificationListener<NavigationNotification> ← _SharedAppModel ← SharedAppData ← ⋯",
+              "RenderSemanticsAnnotations#1bd17 Semantics ← _FocusInheritedScope ← Focus ← Shortcuts ← NotificationListener<NavigationNotification> ← _SharedAppModel ← SharedAppData ← UnmanagedRestorationScope ← RestorationScope ← UnmanagedRestorationScope ← RootRestorationScope ← WidgetsApp-[GlobalObjectKey _MaterialAppState#f8507] ← ⋯",
+              "_ReusableRenderView#0e30e _RawViewInternal-[_DeprecatedRawViewKey FlutterView#e3527] ← RawView ← View ← [root]",
+              "<WidgetsFlutterBinding>"
+            ],
+            "handleWidgets": [
+              {
+                "widget": "RawGestureDetector",
+                "render": "RenderSemanticsGestureHandler#5ad1c relayoutBoundary=up1",
+                "rect": "Rect.fromLTRB(0.0, -116356.3, 48.0, -116308.3)"
+              },
+              {
+                "widget": "RawGestureDetector",
+                "render": "RenderSemanticsGestureHandler#bd591 relayoutBoundary=up1",
+                "rect": "Rect.fromLTRB(120.6, 803.3, 168.6, 851.3)"
+              }
+            ],
+            "pid": 1796,
+            "handle": {
+              "x": 144.60366821289062,
+              "y": 821.625
+            },
+            "targetGeometry": {
+              "handleVisualRect": "Rect.fromLTRB(138.6, 812.0, 150.6, 842.5)",
+              "handleInteractiveRect": "Rect.fromLTRB(120.6, 803.3, 168.6, 851.3)",
+              "systemSafeRect": "Rect.fromLTRB(0.0, 0.0, 402.0, 874.0)",
+              "handleTargetRect": "Rect.fromLTRB(120.6, 803.3, 168.6, 840.0)"
+            },
+            "x": 144.60366821289062,
+            "y": 641.625,
+            "devicePixelRatio": 3.0
+          },
+          "holdMs": 200
+        }
+      ],
+      "artifacts": {
+        "report.json": {
+          "path": "/tmp/fbooks-whole-native-ios-final-20261124/report.json",
+          "sha256": "db5403a04f5f732afc457e1bce0e45b6b97b8d5f181deaf0d0a069007caeb606"
+        },
+        "all-request.json": {
+          "path": "/tmp/fbooks-whole-native-ios-final-20261124/all-request.json",
+          "sha256": "00c2b33a56f1fdbe40f80d07d2e544d17726b24b953b984e10eb0dd42d82e463"
+        },
+        "drag-request.json": {
+          "path": "/tmp/fbooks-whole-native-ios-final-20261124/drag-request.json",
+          "sha256": "06fef4971d53ea56668e318d7f2b9af7e3ea2994d22df7771381266bb2d6abcc"
+        },
+        "menu-request.json": {
+          "path": "/tmp/fbooks-whole-native-ios-final-20261124/menu-request.json",
+          "sha256": "54bbf5be183bc7ee83a9c7559283a77b636152b7c614c3d6990caadd5a971077"
+        },
+        "menu.xml": {
+          "path": "/tmp/fbooks-whole-native-ios-final-20261124/menu.xml",
+          "sha256": "84dec2cb6b72be1132aead613f4fde4f56f657bcd6f41d67d8ea338394846eec"
+        },
+        "select-request.json": {
+          "path": "/tmp/fbooks-whole-native-ios-final-20261124/select-request.json",
+          "sha256": "517aba4ddb2e3a862ba393b0d38904a4df52fee3493963f0b1d84b9c53ae7a68"
+        },
+        "actions.json": {
+          "path": "/tmp/fbooks-whole-native-ios-final-20261124/actions.json",
+          "sha256": "ccb84cd14fefaacee9ac275555def6fad5b913acf6e4f5c9c8215a30c340fb54"
+        }
+      }
+    }
+  ],
+  "historicalFailures": [
+    {
+      "name": "android",
+      "error": "Bad state: The dragged endpoint expanded",
+      "classification": "probe_system_gesture_target",
+      "report": {
+        "path": "/tmp/fbooks-whole-native-android-20261124/report.json",
+        "sha256": "69636b7cc2438c7c84c806fe554afcf496a62600961bead55495cf1302c56be9"
+      },
+      "cancelledPointers": 1
+    },
+    {
+      "name": "android-safe",
+      "error": "Bad state: The dragged endpoint shrank beyond the initial band",
+      "classification": "probe_system_gesture_target",
+      "report": {
+        "path": "/tmp/fbooks-whole-native-android-safe-20261124/report.json",
+        "sha256": "96fc5c63ca7f8e909afb50cdbc2a2de46e134fd3afa3583dcff9bac42eb71a69"
+      },
+      "cancelledPointers": 1
+    },
+    {
+      "name": "android-interactive",
+      "error": "Bad state: The dragged endpoint shrank beyond the initial band",
+      "classification": "existing_expanded_handle_hit_passthrough_defect",
+      "report": {
+        "path": "/tmp/fbooks-whole-native-android-interactive-20261124/report.json",
+        "sha256": "248d6f71d28adcfc9b95d3092c06b685b6b00477522252317653025f2d62decb"
+      },
+      "cancelledPointers": 0
+    },
+    {
+      "name": "android-hit",
+      "error": "Bad state: The dragged endpoint shrank beyond the initial band",
+      "classification": "existing_expanded_handle_hit_passthrough_defect",
+      "report": {
+        "path": "/tmp/fbooks-whole-native-android-hit-20261124/report.json",
+        "sha256": "fe2af1946c07bf08bb1dd5a3fb1797b83b97b0ad74b55eed33bc5c46c6728ee3"
+      },
+      "cancelledPointers": 0
+    },
+    {
+      "name": "android-overlay",
+      "error": "Bad state: The dragged endpoint shrank beyond the initial band",
+      "classification": "existing_expanded_handle_hit_passthrough_defect",
+      "report": {
+        "path": "/tmp/fbooks-whole-native-android-overlay-20261124/report.json",
+        "sha256": "cd74e31e42af97e20d956bea7527d118b7b66dafc082b3c1c40ae7471d1738fb"
+      },
+      "cancelledPointers": 0
+    },
+    {
+      "name": "android-pan",
+      "error": "Bad state: The dragged endpoint shrank beyond the initial band",
+      "classification": "existing_expanded_handle_hit_passthrough_defect",
+      "report": {
+        "path": "/tmp/fbooks-whole-native-android-pan-20261124/report.json",
+        "sha256": "f47883c8838813fa5b5daa313a6f9f65966e6fb3b9510dfcb179a35b38195568"
+      },
+      "cancelledPointers": 0
+    },
+    {
+      "name": "android-arena",
+      "error": "Bad state: The dragged endpoint shrank beyond the initial band",
+      "classification": "existing_expanded_handle_hit_passthrough_defect",
+      "report": {
+        "path": "/tmp/fbooks-whole-native-android-arena-20261124/report.json",
+        "sha256": "3ad28550bfbd36f89440125907a153edb3490349388be73b0b31e94a3596c554"
+      },
+      "cancelledPointers": 0
+    }
+  ],
+  "logs": {
+    "red": {
+      "path": "/tmp/fbooks-whole-native-handle-red.log",
+      "sha256": "d8e8003a6dac21deb8cb6369736dfaeda9a03a58cc92e81876cbf82fbef095b9"
+    },
+    "green": {
+      "path": "/tmp/fbooks-whole-native-handle-green.log",
+      "sha256": "6019b87fc46ed699d1fd2ac3956944ebaaf4706e8d14597fecc21be8336c57ff"
+    },
+    "targeted96": {
+      "path": "/tmp/fbooks-whole-native-fixed-targeted.log",
+      "sha256": "9a893e06c4267af9e68a0efd62da69ebe67d87c15b45fa56ee26752da294adc3"
+    },
+    "analyze": {
+      "path": "/tmp/fbooks-whole-native-final-analyze.log",
+      "sha256": "33e246b285e288707ef75a18b47527c9f80ca7273a5c4153d0e9472a687582f6"
+    },
+    "full4383": {
+      "path": "/tmp/fbooks-whole-native-final-full.log",
+      "sha256": "0ceaf495c8a3f784b6333316e8ceb341bea08aa846ca6b349c52b489f719d200"
+    },
+    "sixSizeThemePixelComparisons": {
+      "path": "/tmp/fbooks-whole-native-visual.log",
+      "sha256": "9d8276ed0d2365ea4e2f3754c46bbb37d619826ba081022c0e50d8d536f15db4"
+    },
+    "visualHarness": {
+      "path": "/tmp/fbooks_handle_visual_test.dart",
+      "sha256": "c7f2ca56a32ab5c4b3762b53415c3d7fb5e615d579593dfcaea3dd6a7a57ace6"
+    },
+    "visualContact": {
+      "path": "/tmp/fbooks-handle-contact.png",
+      "sha256": "69614ed6272067a635ad60ae3bd78935dc74e20b98c0fd845eeece1fee73e13d"
+    },
+    "visualMetadata": {
+      "path": "/tmp/fbooks-whole-native-visual-metadata.log",
+      "sha256": "ab70777816898a227065a64a7cbf6a324ba8725b3d776d9958690de7390998b6"
+    },
+    "androidArenaDiagnosis": {
+      "path": "/tmp/fbooks-whole-native-android-arena-logcat.txt",
+      "sha256": "408d1f8aa48aafe4ac5622b2be2ab3e2c012dd684433b800bd5580763d64d369"
+    }
+  },
+  "sourceSha256": {
+    "lib/features/reader/presentation/flow_text_selection.dart": "994e682a2adbb345acac0e741468d49e4c7b727354e2fa9371255adc8b083f3f",
+    "test/features/reader/presentation/flow_window_chapter_view_test.dart": "126e57bd5741255ba8ec5867c65ac37888406b1b66b6480fc14fad94c835db4e",
+    "tool/probe_flow_selection_paging.dart": "e0aeb8c646db362c5ae146a7e0885d5c6eec8045cbf68327bf03204536bd9403",
+    "tool/run_flow_selection_paging.py": "33365e30c3bb536287107368d329aaa976c7e4a342509a735e7401cc74732e15"
+  },
+  "limitations": "程序跳到章尾只用于显露手柄，不计原生滚动；范围原始渲染偏移包含空白，验收以规范112850单位和v1 revision为准。高亮回调精确引文及组件重建恢复通过，探针未连真实数据库，不计新OS进程持久化。未加载窗口、跨章／双页和更广双向组合仍保留。",
+  "cleanup": {
+    "dedicatedAndroidEmulator5556Stopped": true,
+    "dedicatedIOSSimulatorStopped": true,
+    "probeAppsStopped": true,
+    "wdaStoppedBySimulatorShutdown": true,
+    "userLibraryTouched": false
+  }
+}

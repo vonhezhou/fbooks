@@ -1,0 +1,217 @@
+{
+  "rows": [
+    {
+      "number": 1,
+      "pid": 26876,
+      "readableUs": 1001612,
+      "openSampledRssPeakBytes": 369684480,
+      "processMaxRssBytes": 369807360,
+      "report": "/tmp/fbooks-windows-snapshot-worker-android-cache-20261126-01/01/report.json",
+      "sha256": "891373171c58330fd26a9cb7914833f3572352c07c726c27a31b7101aad0d77b"
+    },
+    {
+      "number": 2,
+      "pid": 27230,
+      "readableUs": 1067689,
+      "openSampledRssPeakBytes": 341258240,
+      "processMaxRssBytes": 375394304,
+      "report": "/tmp/fbooks-windows-snapshot-worker-android-cache-20261126-01/02/report.json",
+      "sha256": "a701a01c84f3e2e7af4a4919695cd654249774430e9d662a700e485798741062"
+    },
+    {
+      "number": 3,
+      "pid": 29124,
+      "readableUs": 898038,
+      "openSampledRssPeakBytes": 359100416,
+      "processMaxRssBytes": 359100416,
+      "report": "/tmp/fbooks-windows-snapshot-worker-android-cache-20261126-01/03/report.json",
+      "sha256": "c7c07ea5338a07a22219717d8866b9f4f6dde5f5b64ca9d01ee3023e7cf2ea99"
+    },
+    {
+      "number": 4,
+      "pid": 30109,
+      "readableUs": 894721,
+      "openSampledRssPeakBytes": 344223744,
+      "processMaxRssBytes": 355020800,
+      "report": "/tmp/fbooks-windows-snapshot-worker-android-cache-20261126-01/04/report.json",
+      "sha256": "f388c5243f79585afe6db94f1108c3cd3a5ebb848bb952e0e709af6c1fc5a0e0"
+    },
+    {
+      "number": 5,
+      "pid": 30486,
+      "readableUs": 924066,
+      "openSampledRssPeakBytes": 361119744,
+      "processMaxRssBytes": 376107008,
+      "report": "/tmp/fbooks-windows-snapshot-worker-android-cache-20261126-01/05/report.json",
+      "sha256": "5f723a98673000bd735a5ffb801982cef7c980c92a9ce019194fd8d33ac769fc"
+    },
+    {
+      "number": 6,
+      "pid": 30941,
+      "readableUs": 1007448,
+      "openSampledRssPeakBytes": 356319232,
+      "processMaxRssBytes": 359993344,
+      "report": "/tmp/fbooks-windows-snapshot-worker-android-cache-20261126-01/06/report.json",
+      "sha256": "1b175bd33573b9203bf0dc5fb0f0e5d634749bb4b8003766fce6dd934c95174e"
+    },
+    {
+      "number": 7,
+      "pid": 31216,
+      "readableUs": 920787,
+      "openSampledRssPeakBytes": 359702528,
+      "processMaxRssBytes": 374554624,
+      "report": "/tmp/fbooks-windows-snapshot-worker-android-cache-20261126-01/07/report.json",
+      "sha256": "bc639f4b75480e90b669cea40a915b079c58aa327a69071ddccb7858ba4e1723"
+    },
+    {
+      "number": 8,
+      "pid": 31667,
+      "readableUs": 919710,
+      "openSampledRssPeakBytes": 346005504,
+      "processMaxRssBytes": 373112832,
+      "report": "/tmp/fbooks-windows-snapshot-worker-android-cache-20261126-01/08/report.json",
+      "sha256": "76a54f49854840d361305ab2a516a300df91015d8c37a6a75d2f9fd9e916807c"
+    },
+    {
+      "number": 9,
+      "pid": 31989,
+      "readableUs": 1147040,
+      "openSampledRssPeakBytes": 347615232,
+      "processMaxRssBytes": 350584832,
+      "report": "/tmp/fbooks-windows-snapshot-worker-android-cache-20261126-01/09/report.json",
+      "sha256": "01af0bb4238d98e6abcdb137e559e751f362f843183ac23d371127291b1473a2"
+    },
+    {
+      "number": 10,
+      "pid": 32476,
+      "readableUs": 1011038,
+      "openSampledRssPeakBytes": 346402816,
+      "processMaxRssBytes": 359563264,
+      "report": "/tmp/fbooks-windows-snapshot-worker-android-cache-20261126-01/10/report.json",
+      "sha256": "06b185dc58f8874fa1961e03c8dffcab2fcc8f09554d215d817543a1ac109869"
+    },
+    {
+      "number": 11,
+      "pid": 407,
+      "readableUs": 1038770,
+      "openSampledRssPeakBytes": 350576640,
+      "processMaxRssBytes": 359993344,
+      "report": "/tmp/fbooks-windows-snapshot-worker-android-cache-20261126-01/11/report.json",
+      "sha256": "d6a88e70b9bdcda1bdccf5114b6edd1cf18244aaa4cf0f0cf143908a5426e01e"
+    },
+    {
+      "number": 12,
+      "pid": 769,
+      "readableUs": 1092247,
+      "openSampledRssPeakBytes": 345391104,
+      "processMaxRssBytes": 351629312,
+      "report": "/tmp/fbooks-windows-snapshot-worker-android-cache-20261126-01/12/report.json",
+      "sha256": "515d91d21c5be6f6bd914c8593e730825a8d1e68ea73359ff36d04241688e068"
+    },
+    {
+      "number": 13,
+      "pid": 1630,
+      "readableUs": 1039945,
+      "openSampledRssPeakBytes": 349310976,
+      "processMaxRssBytes": 351821824,
+      "report": "/tmp/fbooks-windows-snapshot-worker-android-cache-20261126-01/13/report.json",
+      "sha256": "9f4d145c4da64bd5ec0d684bccac5fd89564b714880567927006b2ff492c942e"
+    },
+    {
+      "number": 14,
+      "pid": 2585,
+      "readableUs": 1022722,
+      "openSampledRssPeakBytes": 359604224,
+      "processMaxRssBytes": 360443904,
+      "report": "/tmp/fbooks-windows-snapshot-worker-android-cache-20261126-01/14/report.json",
+      "sha256": "7cd67cfc334ab2631193d414da40d1779900264cfa16b9d985a06a2fdf54ec7c"
+    },
+    {
+      "number": 15,
+      "pid": 3259,
+      "readableUs": 1050587,
+      "openSampledRssPeakBytes": 344182784,
+      "processMaxRssBytes": 357482496,
+      "report": "/tmp/fbooks-windows-snapshot-worker-android-cache-20261126-01/15/report.json",
+      "sha256": "0129d7fb92fd48f0e7849e35297c40272aac295c58a038c5259ba04e35d9b562"
+    },
+    {
+      "number": 16,
+      "pid": 4417,
+      "readableUs": 1000487,
+      "openSampledRssPeakBytes": 351154176,
+      "processMaxRssBytes": 355594240,
+      "report": "/tmp/fbooks-windows-snapshot-worker-android-cache-20261126-01/16/report.json",
+      "sha256": "5aa3e7aef9cbb1ae81729ef8a5d83ba7f35b4e1fe3be99c3b6cb441246f8c06c"
+    },
+    {
+      "number": 17,
+      "pid": 5041,
+      "readableUs": 997812,
+      "openSampledRssPeakBytes": 359477248,
+      "processMaxRssBytes": 360620032,
+      "report": "/tmp/fbooks-windows-snapshot-worker-android-cache-20261126-01/17/report.json",
+      "sha256": "513d4ec44216396c417b8a82597c94292f3bab6b9c9cddcf167f7f005fe474aa"
+    },
+    {
+      "number": 18,
+      "pid": 5420,
+      "readableUs": 998801,
+      "openSampledRssPeakBytes": 359157760,
+      "processMaxRssBytes": 359698432,
+      "report": "/tmp/fbooks-windows-snapshot-worker-android-cache-20261126-01/18/report.json",
+      "sha256": "39bcb333d8d0a0e53ad2e568263605970db7c7483d9226a3442905492856e70f"
+    },
+    {
+      "number": 19,
+      "pid": 5883,
+      "readableUs": 998343,
+      "openSampledRssPeakBytes": 358416384,
+      "processMaxRssBytes": 362434560,
+      "report": "/tmp/fbooks-windows-snapshot-worker-android-cache-20261126-01/19/report.json",
+      "sha256": "f682edd07e55a277055f3aea0540446819d8336c58179f983eaa96ecf0819892"
+    },
+    {
+      "number": 20,
+      "pid": 6237,
+      "readableUs": 1004929,
+      "openSampledRssPeakBytes": 384122880,
+      "processMaxRssBytes": 384122880,
+      "report": "/tmp/fbooks-windows-snapshot-worker-android-cache-20261126-01/20/report.json",
+      "sha256": "e73fe970f2069f5dcb681bfe98f92933896a04b304997e0614db6d8e89f502fc"
+    }
+  ],
+  "position": {
+    "index": 0,
+    "version": 1,
+    "key": "epub:chapter.xhtml#",
+    "revision": "1599690-46aa3ca3-a5ff2325",
+    "start": 20,
+    "end": 20
+  },
+  "samples": 20,
+  "distinctProcesses": 20,
+  "p95Us": 1092247,
+  "minUs": 894721,
+  "maxUs": 1147040,
+  "openRssPeakP95Bytes": 369684480,
+  "openRssPeakMaxBytes": 384122880,
+  "cacheTimingTargetPassed": false,
+  "hardwareQualified": true,
+  "provenance": "/tmp/fbooks-windows-snapshot-worker-android-provenance-01.json",
+  "run": "20261126-windows-snapshot-worker-android-01",
+  "apkSha256": "efd6d45819431a9649e5a31f271b73e5e00e6d0baa8260f8a1d6fc2dfe5c544e",
+  "date": "2026-11-26",
+  "kind": "android-release-ultra-long-snapshot-worker-cache-target-failure",
+  "sampleSha256": "ebad50880d61d5b5ffef694044ecc9256c0bcf439844ba9c5ba6cf33a42564f9",
+  "canonicalUnits": 1599690,
+  "windowCount": 50,
+  "classification": "Current-scene latency target failure; not a correctness failure, not established as environment failure or worker regression",
+  "fullCompatibilityProofEveryOpen": true,
+  "sourceAndCanonicalPositionChecksPassed": true,
+  "limits": [
+    "All20 samples retained; no retries or exclusions.",
+    "No pre-worker matched Android fifty-window cohort available to attribute a regression.",
+    "Hardware qualification passed; temperature observations do not justify rejecting slow values."
+  ]
+}
