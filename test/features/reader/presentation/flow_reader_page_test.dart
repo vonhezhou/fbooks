@@ -2917,6 +2917,81 @@ void main() {
     );
   }
 
+  for (final bookOnly in [false, true]) {
+    testWidgets(
+      'font drag commits the final value once after release (bookOnly=$bookOnly)',
+      (tester) async {
+        final global = _TextReadingPreferencesRepository(
+          TextReadingPreferences.defaults,
+        );
+        final book = _BookPreferences()
+          ..value = bookOnly ? TextReadingPreferences.defaults : null;
+        final gate = Completer<void>();
+        if (bookOnly) {
+          book.saveGate = gate;
+        } else {
+          global.saveGate = gate;
+        }
+        final slider = await _openFontSizeSettings(tester, global, book);
+        final rect = tester.getRect(slider);
+        final gesture = await tester.startGesture(rect.center);
+        await tester.pump();
+
+        // 持久化不能在首次移动时禁用控件，否则会截断同一次拖动。
+        expect(global.writes, isEmpty);
+        expect(book.writes, isEmpty);
+        await gesture.moveTo(Offset(rect.right - 26, rect.center.dy));
+        await tester.pump();
+        final finalValue = tester.widget<Slider>(slider).value;
+        expect(finalValue, greaterThan(18));
+        expect(global.writes, isEmpty);
+        expect(book.writes, isEmpty);
+
+        await gesture.up();
+        await tester.pump();
+        final writes = bookOnly ? book.writes : global.writes;
+        expect(writes.single.fontSize, finalValue);
+        expect(bookOnly ? global.writes : book.writes, isEmpty);
+        gate.complete();
+        await tester.pumpAndSettle();
+        expect(
+          bookOnly ? book.value!.fontSize : global.preferences.fontSize,
+          finalValue,
+        );
+        expect(tester.takeException(), isNull);
+        await tester.pumpWidget(const SizedBox());
+      },
+    );
+  }
+
+  testWidgets('failed font drag commit restores the last saved book value', (
+    tester,
+  ) async {
+    final global = _TextReadingPreferencesRepository(
+      TextReadingPreferences.defaults,
+    );
+    final book = _BookPreferences()
+      ..value = TextReadingPreferences.defaults
+      ..fail = true;
+    final slider = await _openFontSizeSettings(tester, global, book);
+    final rect = tester.getRect(slider);
+    final gesture = await tester.startGesture(rect.center);
+    await tester.pump();
+    await gesture.moveTo(Offset(rect.right - 26, rect.center.dy));
+    await tester.pump();
+    expect(tester.widget<Slider>(slider).value, greaterThan(18));
+    await gesture.up();
+    await tester.pumpAndSettle();
+
+    expect(book.writes, hasLength(1));
+    expect(book.value!.fontSize, 18);
+    expect(tester.widget<Slider>(slider).value, 18);
+    expect(global.writes, isEmpty);
+    expect(find.textContaining('preferences unavailable'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+    await tester.pumpWidget(const SizedBox());
+  });
+
   testWidgets(
     'failed text layout saves restore the previous choice and allow retry',
     (tester) async {
@@ -3246,12 +3321,16 @@ class _TextReadingPreferencesRepository
 
   TextReadingPreferences preferences;
   bool fail = false;
+  Completer<void>? saveGate;
+  final writes = <TextReadingPreferences>[];
 
   @override
   Future<TextReadingPreferences> load() async => preferences;
 
   @override
   Future<void> save(TextReadingPreferences preferences) async {
+    writes.add(preferences);
+    if (saveGate case final gate?) await gate.future;
     if (fail) throw StateError('Preferences unavailable');
     this.preferences = preferences;
   }
@@ -3265,6 +3344,31 @@ Future<void> _showReaderControls(WidgetTester tester) async {
     await tester.pump(kDoubleTapTimeout);
     await tester.pumpAndSettle();
   }
+}
+
+Future<Finder> _openFontSizeSettings(
+  WidgetTester tester,
+  _TextReadingPreferencesRepository global,
+  _BookPreferences book,
+) async {
+  await _setWindowSize(tester, const Size(390, 844));
+  await tester.pumpWidget(
+    _readerApp(
+      _documentWithTableOfContents,
+      preferencesRepository: global,
+      overrideRepository: book,
+    ),
+  );
+  await tester.pumpAndSettle();
+  await _showReaderControls(tester);
+  await tester.tap(find.byTooltip('Reading settings').hitTestable());
+  await tester.pumpAndSettle();
+  final slider = find.byWidgetPredicate(
+    (widget) => widget is Slider && widget.min == 14 && widget.max == 28,
+  );
+  await tester.ensureVisible(slider);
+  await tester.pumpAndSettle();
+  return slider;
 }
 
 class _ReloadingProgressRepository extends _ReadingProgressRepository {
@@ -3399,6 +3503,8 @@ class _ControlledLinkSession
 class _BookPreferences implements TextReadingOverrideRepository {
   TextReadingPreferences? value;
   bool fail = false;
+  Completer<void>? saveGate;
+  final writes = <TextReadingPreferences>[];
   @override
   Future<TextReadingPreferences?> load(String publicationId) async => value;
   @override
@@ -3406,6 +3512,8 @@ class _BookPreferences implements TextReadingOverrideRepository {
     String publicationId,
     TextReadingPreferences preferences,
   ) async {
+    writes.add(preferences);
+    if (saveGate case final gate?) await gate.future;
     if (fail) throw StateError('preferences unavailable');
     value = preferences;
   }

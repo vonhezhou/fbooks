@@ -3474,46 +3474,46 @@ class _TextReadingSettingsPanelState extends State<_TextReadingSettingsPanel> {
         ),
         _TextPreferenceSlider(
           label: AppLocalizations.of(context).textSize,
-          valueLabel: '${preferences.fontSize.round()} pt',
+          valueLabel: (value) => '${value.round()} pt',
           value: preferences.fontSize,
           min: 14,
           max: 28,
           divisions: 14,
-          onChanged: _saving
+          onChangeEnd: _saving
               ? null
               : (value) => _update(preferences.copyWith(fontSize: value)),
         ),
         _TextPreferenceSlider(
           label: AppLocalizations.of(context).lineHeight,
-          valueLabel: preferences.lineHeight.toStringAsFixed(1),
+          valueLabel: (value) => value.toStringAsFixed(1),
           value: preferences.lineHeight,
           min: 1.3,
           max: 2.1,
           divisions: 8,
-          onChanged: _saving
+          onChangeEnd: _saving
               ? null
               : (value) => _update(preferences.copyWith(lineHeight: value)),
         ),
         _TextPreferenceSlider(
           label: AppLocalizations.of(context).readerParagraphSpacing,
-          valueLabel: '${preferences.paragraphSpacing.toStringAsFixed(1)} px',
+          valueLabel: (value) => '${value.toStringAsFixed(1)} px',
           value: preferences.paragraphSpacing,
           min: 0,
           max: 48,
           divisions: 12,
-          onChanged: _saving
+          onChangeEnd: _saving
               ? null
               : (value) =>
                     _update(preferences.copyWith(paragraphSpacing: value)),
         ),
         _TextPreferenceSlider(
           label: AppLocalizations.of(context).readerFirstLineIndent,
-          valueLabel: '${preferences.firstLineIndent.round()}',
+          valueLabel: (value) => '${value.round()}',
           value: preferences.firstLineIndent.toDouble(),
           min: 0,
           max: 4,
           divisions: 4,
-          onChanged: _saving
+          onChangeEnd: _saving
               ? null
               : (value) => _update(
                   preferences.copyWith(firstLineIndent: value.round()),
@@ -3521,34 +3521,34 @@ class _TextReadingSettingsPanelState extends State<_TextReadingSettingsPanel> {
         ),
         _TextPreferenceSlider(
           label: AppLocalizations.of(context).readerLetterSpacing,
-          valueLabel: '${preferences.letterSpacing.toStringAsFixed(1)} px',
+          valueLabel: (value) => '${value.toStringAsFixed(1)} px',
           value: preferences.letterSpacing,
           min: 0,
           max: 4,
           divisions: 8,
-          onChanged: _saving
+          onChangeEnd: _saving
               ? null
               : (value) => _update(preferences.copyWith(letterSpacing: value)),
         ),
         _TextPreferenceSlider(
           label: AppLocalizations.of(context).readerTopMargin,
-          valueLabel: '${preferences.topPadding.toStringAsFixed(1)} px',
+          valueLabel: (value) => '${value.toStringAsFixed(1)} px',
           value: preferences.topPadding,
           min: 0,
           max: 96,
           divisions: 12,
-          onChanged: _saving
+          onChangeEnd: _saving
               ? null
               : (value) => _update(preferences.copyWith(topPadding: value)),
         ),
         _TextPreferenceSlider(
           label: AppLocalizations.of(context).readerBottomMargin,
-          valueLabel: '${preferences.bottomPadding.toStringAsFixed(1)} px',
+          valueLabel: (value) => '${value.toStringAsFixed(1)} px',
           value: preferences.bottomPadding,
           min: 0,
           max: 96,
           divisions: 12,
-          onChanged: _saving
+          onChangeEnd: _saving
               ? null
               : (value) => _update(preferences.copyWith(bottomPadding: value)),
         ),
@@ -3592,12 +3592,12 @@ class _TextReadingSettingsPanelState extends State<_TextReadingSettingsPanel> {
         ),
         _TextPreferenceSlider(
           label: AppLocalizations.of(context).pageMargins,
-          valueLabel: '${preferences.horizontalPadding.round()} px',
+          valueLabel: (value) => '${value.round()} px',
           value: preferences.horizontalPadding,
           min: 16,
           max: 64,
           divisions: 6,
-          onChanged: _saving
+          onChangeEnd: _saving
               ? null
               : (value) =>
                     _update(preferences.copyWith(horizontalPadding: value)),
@@ -3607,7 +3607,7 @@ class _TextReadingSettingsPanelState extends State<_TextReadingSettingsPanel> {
   );
 }
 
-class _TextPreferenceSlider extends StatelessWidget {
+class _TextPreferenceSlider extends StatefulWidget {
   const _TextPreferenceSlider({
     required this.label,
     required this.valueLabel,
@@ -3615,30 +3615,60 @@ class _TextPreferenceSlider extends StatelessWidget {
     required this.min,
     required this.max,
     required this.divisions,
-    required this.onChanged,
+    required this.onChangeEnd,
   });
 
   final String label;
-  final String valueLabel;
+  final String Function(double) valueLabel;
   final double value;
   final double min;
   final double max;
   final int divisions;
-  final ValueChanged<double>? onChanged;
+  final ValueChanged<double>? onChangeEnd;
 
   @override
-  Widget build(BuildContext context) => ReaderSettingsField(
-    label: label,
-    valueLabel: valueLabel,
-    child: Slider(
-      value: value,
-      min: min,
-      max: max,
-      divisions: divisions,
-      label: valueLabel,
-      onChanged: onChanged,
-    ),
-  );
+  State<_TextPreferenceSlider> createState() => _TextPreferenceSliderState();
+}
+
+class _TextPreferenceSliderState extends State<_TextPreferenceSlider> {
+  double? _draft;
+
+  @override
+  void didUpdateWidget(covariant _TextPreferenceSlider oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.value != oldWidget.value ||
+        widget.label != oldWidget.label ||
+        widget.onChangeEnd == null) {
+      _draft = null;
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final value = _draft ?? widget.value;
+    final label = widget.valueLabel(value);
+    return ReaderSettingsField(
+      label: widget.label,
+      valueLabel: label,
+      child: Slider(
+        value: value,
+        min: widget.min,
+        max: widget.max,
+        divisions: widget.divisions,
+        label: label,
+        // 拖动只更新预览；松手再保存，避免异步保存禁用滑块而截断手势。
+        onChanged: widget.onChangeEnd == null
+            ? null
+            : (value) => setState(() => _draft = value),
+        onChangeEnd: widget.onChangeEnd == null
+            ? null
+            : (value) {
+                setState(() => _draft = null);
+                widget.onChangeEnd?.call(value);
+              },
+      ),
+    );
+  }
 }
 
 Color _backgroundColor(TextReadingAppearance appearance) =>
