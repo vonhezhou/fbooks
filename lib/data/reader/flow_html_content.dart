@@ -63,14 +63,17 @@ FlowHtmlContent parseFlowHtml(
   FlowListMarkerMode listMarkerMode = FlowListMarkerMode.text,
 }) {
   final document = html.parse(source);
-  return _FlowHtmlParser(
+  return withFlowCssMatchCache(
     document,
-    resolveLink,
-    resolveImage,
-    includeImages,
-    listMarkerMode,
-    preserveBlockStyles,
-  ).parse();
+    () => _FlowHtmlParser(
+      document,
+      resolveLink,
+      resolveImage,
+      includeImages,
+      listMarkerMode,
+      preserveBlockStyles,
+    ).parse(),
+  );
 }
 
 const _ignored = {
@@ -1079,7 +1082,9 @@ class _FlowHtmlParser {
     if (preserveBlockStyles &&
         rows.isNotEmpty &&
         _blocks.length > blockStart + 1) {
-      final children = List<FlowBlock>.unmodifiable(_blocks.sublist(blockStart));
+      final children = List<FlowBlock>.unmodifiable(
+        _blocks.sublist(blockStart),
+      );
       _blocks.removeRange(blockStart, _blocks.length);
       _blocks.add(FlowBlock.group(children, boxKind: FlowBlockKind.table));
     }

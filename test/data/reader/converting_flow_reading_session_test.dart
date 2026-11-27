@@ -675,6 +675,7 @@ class _ChapterConverter
   Future<FlowChapterConversionArtifact> convertChapters(
     Publication publication, {
     bool Function()? isCancelled,
+    String? sourceDigestHint,
   }) => action(isCancelled);
   @override
   Future<FlowConversionArtifact> convert(

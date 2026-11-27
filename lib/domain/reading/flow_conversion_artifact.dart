@@ -93,8 +93,10 @@ abstract interface class FlowChapterArtifactRepository {
 }
 
 abstract interface class FlowChapterPublicationConverter {
+  /// [sourceDigestHint] 仅用于产物查询；实现仍须复核原件及转换输入。
   Future<FlowChapterConversionArtifact> convertChapters(
     Publication publication, {
     bool Function()? isCancelled,
+    String? sourceDigestHint,
   });
 }

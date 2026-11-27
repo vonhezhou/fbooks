@@ -5,6 +5,7 @@ import 'package:fbooks/application/reader/converted_flow_reading_session.dart';
 import 'package:fbooks/application/reader/flow_text_index.dart';
 import 'package:fbooks/data/reader/local_flow_conversion_artifacts.dart';
 import 'package:fbooks/domain/reading/converted_flow_book.dart';
+import 'package:fbooks/domain/reading/flow_conversion_artifact.dart';
 import 'package:fbooks/domain/reading/flow_link.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -17,6 +18,28 @@ void main() {
       'fbooks-conversion-store-',
     );
     addTearDown(() => directory.delete(recursive: true));
+  });
+
+  test('only the current version fingerprint names its published head', () async {
+    final artifact = await convertedFlowFixture();
+    final store = LocalFlowConversionArtifacts(directory);
+    await store.publish(artifact);
+    final key = artifact.key;
+    final changed = FlowConversionKey(
+      publicationId: key.publicationId,
+      assetId: key.assetId,
+      sourceDigest: key.sourceDigest,
+      converterVersion: '${key.converterVersion}/next',
+      profileVersion: key.profileVersion,
+      documentVersion: key.documentVersion,
+    );
+    File head(FlowConversionKey value) => File(
+      '${directory.path}/${LocalFlowConversionArtifacts.directoryNameForKey(value)}/head',
+    );
+    expect(await head(key).exists(), isTrue);
+    expect(await head(changed).exists(), isFalse);
+    expect(await store.load(changed), isNull);
+    expect(await store.load(key), isNotNull);
   });
 
   test('a symbolic cache root cannot redirect publication writes outside its owner', () async {

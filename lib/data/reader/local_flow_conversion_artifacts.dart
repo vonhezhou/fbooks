@@ -5,10 +5,12 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:crypto/crypto.dart';
+import 'package:logging/logging.dart';
 import 'package:fbooks/application/reader/flow_text_index.dart';
 import 'package:fbooks/application/reader/flow_chapter_windows.dart';
 import 'package:fbooks/domain/reading/flow_chapter_window.dart';
 import 'package:fbooks/data/reader/flow_document_codec.dart';
+import 'package:fbooks/data/reader/flow_snapshot_bytes.dart';
 import 'package:fbooks/data/reader/flow_conversion_cache_guard.dart';
 import 'package:fbooks/domain/reading/converted_flow_book.dart';
 import 'package:fbooks/domain/reading/flow_conversion_artifact.dart';
@@ -17,6 +19,8 @@ import 'package:fbooks/domain/reading/flow_document.dart';
 import 'package:path/path.dart' as path;
 
 part 'local_flow_chapter_artifacts.dart';
+
+final _snapshotLogger = Logger('reader.conversion');
 
 class LocalFlowConversionArtifacts
     implements FlowConversionArtifactRepository, FlowChapterArtifactRepository {
@@ -415,12 +419,12 @@ class LocalFlowConversionArtifacts
     }
   }
 
-  Directory _directory(FlowConversionKey key) => Directory(
-    path.join(
-      root.path,
-      sha256.convert(utf8.encode(jsonEncode(_key(key)))).toString(),
-    ),
-  );
+  Directory _directory(FlowConversionKey key) =>
+      Directory(path.join(root.path, directoryNameForKey(key)));
+
+  /// 只根据版本键计算缓存目录，不打开产物或激活转换。
+  static String directoryNameForKey(FlowConversionKey key) =>
+      sha256.convert(utf8.encode(jsonEncode(_key(key)))).toString();
 
   Future<bool> _isDirectory(Directory directory) async =>
       await FileSystemEntity.type(directory.path, followLinks: false) ==
@@ -429,17 +433,15 @@ class LocalFlowConversionArtifacts
   Future<Uint8List?> _read(File file, int maxBytes) async {
     final type = await FileSystemEntity.type(file.path, followLinks: false);
     if (type == FileSystemEntityType.notFound) return null;
-    if (type != FileSystemEntityType.file || await file.length() > maxBytes) {
+    if (type != FileSystemEntityType.file) {
       throw const FormatException('Invalid conversion file');
     }
-    final buffer = BytesBuilder(copy: false);
-    await for (final chunk in file.openRead()) {
-      if (buffer.length + chunk.length > maxBytes) {
-        throw const FormatException('Conversion file budget exceeded');
-      }
-      buffer.add(chunk);
+    final handle = await file.open();
+    try {
+      return await readFlowSnapshotBytes(handle, maxBytes: maxBytes);
+    } finally {
+      await handle.close();
     }
-    return buffer.takeBytes();
   }
 
   String _bundleDigest(Uint8List document, Uint8List metadata) => sha256
@@ -448,7 +450,7 @@ class LocalFlowConversionArtifacts
       )
       .toString();
 
-  Map<String, Object> _key(FlowConversionKey key) => {
+  static Map<String, Object> _key(FlowConversionKey key) => {
     'publicationId': key.publicationId,
     'assetId': key.assetId,
     'sourceDigest': key.sourceDigest,

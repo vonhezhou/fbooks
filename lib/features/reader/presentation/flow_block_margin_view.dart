@@ -198,6 +198,8 @@ class FlowBlockMarginView extends StatelessWidget {
             markerGutterCredit: box.markerGutterCredit,
           );
         }
+        // 前窗退出后，重叠块继续使用原来的渲染与图像状态；重复实例按同级次数区分。
+        final occurrences = Map<FlowBlock?, int>.identity();
         return FlowMarginLayout(
           includePaintOverflow: block == null,
           padding: box.padding,
@@ -208,6 +210,14 @@ class FlowBlockMarginView extends StatelessWidget {
           children: [
             for (final child in plan.children)
               FlowMarginLayoutItem(
+                key: ValueKey((
+                  ObjectKey(child.value.block),
+                  occurrences.update(
+                    child.value.block,
+                    (count) => count + 1,
+                    ifAbsent: () => 0,
+                  ),
+                )),
                 plan: child,
                 left: child.value.left,
                 right: child.value.right,

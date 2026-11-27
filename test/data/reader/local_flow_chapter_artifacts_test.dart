@@ -389,6 +389,35 @@ void main() {
     expect(await FlowConversionCacheGuard(root).maintain(() async {}), isTrue);
   });
 
+  test('verified resource bytes stay pinned only for their reader and a new reader rejects corruption', () async {
+    await store.publishChapters(key, produce: produce);
+    final active = (await store.openChapters(key))!;
+    final first = await active.reader.loadChapter(0);
+    final directory = await snapshot();
+    final resource =
+        (await Directory('${directory.path}/resources').list().single) as File;
+    final damaged = await resource.readAsBytes();
+    damaged[0] ^= 1;
+    await resource.writeAsBytes(damaged, flush: true);
+    final next = await active.reader.loadChapter(1);
+    expect(
+      next.embeddedFonts.first.faces.single,
+      first.embeddedFonts.first.faces.single,
+    );
+    expect(FlowTextIndex(next).text, FlowTextIndex(chapters()[1]).text);
+    await active.reader.close();
+    final reopened = (await store.openChapters(key))!;
+    await expectLater(reopened.reader.loadChapter(2), throwsFormatException);
+    await reopened.reader.close();
+    await store.publishChapters(key, produce: produce);
+    final repaired = (await store.openChapters(key))!;
+    expect(
+      (await repaired.reader.loadChapter(3)).embeddedFonts.first.faces.single,
+      containerFont(),
+    );
+    await repaired.reader.close();
+  });
+
   test('corrupt pinned output never invalidates a newer head and current corrupt resources rebuild', () async {
     await store.publishChapters(key, produce: produce);
     final oldSnapshot = await snapshot();
@@ -430,6 +459,67 @@ void main() {
       expect(await retire(), isTrue);
     },
   );
+
+  for (final linkInsteadOfDelete in [false, true]) {
+    test('last window metadata rejects missing or linked entry and recovers link=$linkInsteadOfDelete', () async {
+      final original = longChapter();
+      await store.publishChapters(key, produce: (write) async {
+        await write(original);
+        return result([original]);
+      });
+      final initial = (await store.openChapters(key))!;
+      final windows = (initial.reader as FlowChapterWindowReader).chapterWindows(0)!;
+      final last = windows.ends.length - 1;
+      expect(last, greaterThan(0));
+      await initial.reader.close();
+      final directory = await snapshot();
+      final entry = File('${directory.path}/chapters/0-$last.json');
+      final bytes = await entry.readAsBytes();
+      await entry.delete();
+      File? outside;
+      if (linkInsteadOfDelete) {
+        final external = await Directory.systemTemp.createTemp('fbooks-window-metadata-');
+        addTearDown(() => external.delete(recursive: true));
+        outside = File('${external.path}/entry.json');
+        await outside.writeAsBytes(bytes);
+        await Link(entry.path).create(outside.path);
+      }
+      expect(await store.openChapters(key), isNull);
+      expect(await FlowConversionCacheGuard(root).maintain(() async {}), isTrue);
+      if (linkInsteadOfDelete) {
+        expect(await outside!.readAsBytes(), bytes);
+        await Link(entry.path).delete();
+      }
+      await entry.writeAsBytes(bytes);
+      final recovered = (await store.openChapters(key))!;
+      try {
+        final loaded = await (recovered.reader as FlowChapterWindowReader).loadWindow(0, last);
+        expect(loaded.end, FlowTextIndex(original).text.length);
+      } finally {
+        await recovered.reader.close();
+      }
+    });
+  }
+
+  for (final grow in [false, true]) {
+    test('resource metadata requires exact size and recovers grow=$grow', () async {
+      await store.publishChapters(key, produce: produce);
+      final directory = await snapshot();
+      final resource = (await Directory('${directory.path}/resources').list().single) as File;
+      final bytes = await resource.readAsBytes();
+      expect(bytes, isNotEmpty);
+      await resource.writeAsBytes(grow ? [...bytes, 0] : bytes.sublist(0, bytes.length - 1));
+      expect(await store.openChapters(key), isNull);
+      expect(await FlowConversionCacheGuard(root).maintain(() async {}), isTrue);
+      await resource.writeAsBytes(bytes);
+      final recovered = (await store.openChapters(key))!;
+      try {
+        expect((await recovered.reader.loadChapter(0)).embeddedFonts.single.faces.single, containerFont());
+      } finally {
+        await recovered.reader.close();
+      }
+    });
+  }
 
   test('resource directory symlinks and missing chapter files are cache misses without leaked leases', () async {
     await store.publishChapters(key, produce: produce);

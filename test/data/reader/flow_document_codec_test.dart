@@ -38,6 +38,36 @@ Future<FlowDocument> converted() async {
 }
 
 void main() {
+  for (final derive in [false, true]) {
+    test(
+      'compact chapters preserve rich layout resources and locator identities derive=$derive',
+      () async {
+        final original = await converted();
+        final codec = FlowDocumentCodec();
+        for (final share in [false, true]) {
+          for (final chapter in original.chapters) {
+            final parts = codec.encodeChapterParts(
+              chapter,
+              compact: true,
+              deriveChapterText: derive,
+              shareShapeStyles: share,
+            );
+            final restored = await codec.decodeChapterParts(
+              parts.chapterBytes,
+              readResource: (hash, _) async => parts.resources[hash]!,
+            );
+            expect(codec.encodeChapter(restored), codec.encodeChapter(chapter));
+            final index = FlowTextIndex(chapter);
+            expect(
+              FlowTextIndex(restored)
+                  .validate(index.range(0, index.text.length)),
+              TextRangeStatus.resolved,
+            );
+          }
+        }
+      },
+    );
+  }
   test('real converted horizontal dividers survive encoding without losing surrounding text', () async {
     final converted = await EpubFlowConverter().convert(
       epubConversionFixture(

@@ -15,6 +15,9 @@ import 'package:fbooks/domain/reading/converted_flow_book.dart';
 import 'package:fbooks/domain/reading/reading_locator.dart';
 import 'package:html/parser.dart' as html;
 import 'package:html/dom.dart' as dom;
+import 'package:logging/logging.dart';
+
+final _conversionLogger = Logger('reader.conversion');
 
 /// 包内容经格式适配器解析后，共用语义转换、目录、搜索与链接坐标。
 class HtmlFlowBook {
@@ -155,6 +158,9 @@ class HtmlFlowBook {
   }) async {
     final file = _files[index];
     final document = html.parse(await _markup(index));
+    if (_conversionLogger.isLoggable(Level.FINEST)) {
+      _conversionLogger.finest('EPUB content $index markup parsed.');
+    }
     final loaded = <String, EpubStyleResource?>{};
     EpubStyleResource? resolveResource(String? target) {
       if (!resources || target == null) return null;
@@ -170,6 +176,9 @@ class HtmlFlowBook {
       readCss: (target) async => readCss?.call(target) ?? styles[target],
       readResource: (target) async => resolveResource(target),
     ).resolve(document, file.key);
+    if (_conversionLogger.isLoggable(Level.FINEST)) {
+      _conversionLogger.finest('EPUB content $index styles resolved.');
+    }
     var content = parseFlowHtml(
       document.outerHtml,
       includeImages: resources,
@@ -200,6 +209,9 @@ class HtmlFlowBook {
           : null,
     );
     final headings = leadingAnchors[file.key];
+    if (_conversionLogger.isLoggable(Level.FINEST)) {
+      _conversionLogger.finest('EPUB content $index blocks parsed.');
+    }
     if (headings != null && headings.isNotEmpty) {
       final anchors = Map<String, List<int>>.from(content.anchors);
       for (final name in headings) {

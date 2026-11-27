@@ -4,6 +4,45 @@ import 'package:fbooks/domain/reading/reading_locator.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+  test('canonical text keeps the original rule for every UTF-16 code unit', () {
+    final original = RegExp(r'[\s\u00a0\ufffc]');
+    for (var unit = 0; unit <= 0xffff; unit++) {
+      final text = String.fromCharCode(unit);
+      if (FlowTextIndex.normalize(text) != text.replaceAll(original, '')) {
+        fail('Canonical rule changed at U+${unit.toRadixString(16)}');
+      }
+    }
+  });
+
+  test(
+    'mixed canonical text and source offsets preserve the original rule',
+    () {
+      final ignored = RegExp(r'[\s\u00a0\ufffc]');
+      for (final text in [
+        '',
+        ' \t\r\n',
+        '中文\u00a0😀\ufffcabc\ufeff',
+        '\u1680\u2000a\u2028\u2029b\u202f\u205f\u3000',
+        'a\u0085b\u180ec\u200bd',
+        String.fromCharCodes([0, 0xd800, 32, 0xdc00, 9]),
+      ]) {
+        expect(FlowTextIndex.normalize(text), text.replaceAll(ignored, ''));
+        for (var offset = 0; offset <= text.length; offset++) {
+          expect(
+            FlowTextIndex.normalizedOffset(text, offset),
+            text.substring(0, offset).replaceAll(ignored, '').length,
+          );
+        }
+        var canonical = 0;
+        for (var offset = 0; offset < text.length; offset++) {
+          if (ignored.hasMatch(text[offset])) continue;
+          expect(FlowTextIndex.paragraphOffset(text, canonical++), offset);
+        }
+        expect(FlowTextIndex.paragraphOffset(text, canonical), text.length);
+      }
+    },
+  );
+
   FlowTextIndex index({
     String text = '第一段 café\n第二段 👨‍👩‍👧‍👦',
     String key = 'text:body',

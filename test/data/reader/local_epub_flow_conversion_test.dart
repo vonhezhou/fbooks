@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:io';
 
+import 'package:crypto/crypto.dart';
 import 'package:fbooks/application/reader/converted_flow_reading_session.dart';
 import 'package:fbooks/application/reader/flow_text_index.dart';
 import 'package:fbooks/application/reader/book_text_search.dart';
@@ -169,6 +170,63 @@ void main() {
       windows.ends,
     );
     await reopen.reader.close();
+  });
+
+  test('snapshot digest hint reuses cache but never accepts a changed original or mismatched input', () async {
+    final original = await source.readAsBytes();
+    final digest = sha256.convert(original).toString();
+    final service = LocalEpubFlowConversion(
+      LocalFlowConversionArtifacts(cache),
+    );
+    final first = await service.convertChapters(
+      publication(),
+      sourceDigestHint: digest,
+    );
+    await first.reader.close();
+    final readOnly = LocalEpubFlowConversion(
+      LocalFlowConversionArtifacts(
+        cache,
+        write: (_, _) async => throw StateError('Cache hit must not write'),
+      ),
+    );
+    final reused = await readOnly.convertChapters(
+      publication(),
+      sourceDigestHint: digest,
+    );
+    expect(
+      LocalFlowConversionArtifacts.directoryNameForKey(reused.key),
+      LocalFlowConversionArtifacts.directoryNameForKey(first.key),
+    );
+    await reused.reader.close();
+    await source.writeAsBytes(
+      epubConversionFixture(first: '<html><body>Changed</body></html>'),
+    );
+    // 即使旧摘要能命中完整缓存，最终原件复核仍须拒绝并释放reader。
+    await expectLater(
+      readOnly.convertChapters(publication(), sourceDigestHint: digest),
+      throwsFormatException,
+    );
+    final uncached = LocalEpubFlowConversion(
+      LocalFlowConversionArtifacts(Directory('${directory.path}/other-cache')),
+    );
+    await expectLater(
+      uncached.convertChapters(publication(), sourceDigestHint: digest),
+      throwsFormatException,
+    );
+    await expectLater(
+      service.convertChapters(publication(), sourceDigestHint: '../invalid'),
+      throwsFormatException,
+    );
+    await source.writeAsBytes(original);
+    final recovered = await service.convertChapters(
+      publication(),
+      sourceDigestHint: digest,
+    );
+    expect(
+      LocalFlowConversionArtifacts.directoryNameForKey(recovered.key),
+      LocalFlowConversionArtifacts.directoryNameForKey(first.key),
+    );
+    await recovered.reader.close();
   });
 
   test('chapter conversion publishes a lightweight snapshot and reuses it without writes', () async {
@@ -351,6 +409,65 @@ void main() {
     expect(
       await inputs.list().where((entry) => entry is Directory).toList(),
       isEmpty,
+    );
+    final retried = await LocalEpubFlowConversion(
+      LocalFlowConversionArtifacts(cache),
+    ).convertChapters(publication());
+    try {
+      expect((await retried.reader.loadChapter(0)).blocks, isNotEmpty);
+    } finally {
+      await retried.reader.close();
+    }
+  });
+
+  test('failed chapter write drains the lookahead worker before removing its input', () async {
+    final inputs = Directory('${directory.path}/inputs');
+    final entered = Completer<void>();
+    final release = Completer<void>();
+    final original = await source.readAsBytes();
+    final repository = LocalFlowConversionArtifacts(
+      cache,
+      write: (file, bytes) async {
+        if (file.path.endsWith('/0.json')) {
+          entered.complete();
+          await release.future;
+          throw const FileSystemException('Injected chapter write failure');
+        }
+        await file.writeAsBytes(bytes, flush: true);
+      },
+    );
+    final failed = expectLater(
+      LocalEpubFlowConversion(
+        repository,
+        sourceSnapshots: EpubSourceSnapshots(inputs),
+      ).convertChapters(publication()),
+      throwsA(isA<FileSystemException>()),
+    );
+    try {
+      await entered.future;
+      expect(
+        await inputs
+            .list()
+            .where(
+              (entry) => entry is Directory && entry.path.contains('/.input-'),
+            )
+            .length,
+        1,
+      );
+    } finally {
+      release.complete();
+      await failed;
+    }
+    expect(await source.readAsBytes(), original);
+    expect(await inputs.list().where((entry) => entry is Directory).length, 0);
+    expect(
+      await cache
+          .list(recursive: true)
+          .any(
+            (entry) =>
+                entry.path.endsWith('/head') || entry.path.contains('/.stage-'),
+          ),
+      isFalse,
     );
     final retried = await LocalEpubFlowConversion(
       LocalFlowConversionArtifacts(cache),

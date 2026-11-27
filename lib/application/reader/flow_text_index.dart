@@ -45,9 +45,34 @@ class FlowTextIndex {
   int get chapterLength => _wholeLength ?? text.length;
   late final String revision = _wholeRevision ?? _fingerprint(text);
 
-  static final _ignored = RegExp(r'[\s\u00a0\ufffc]');
+  // 与原 ECMAScript \s、NBSP 及对象占位符规则完全相同，保持既有 locator 修订。
+  static bool _isIgnored(int unit) =>
+      unit == 0x20 ||
+      unit >= 0x09 && unit <= 0x0d ||
+      unit == 0x00a0 ||
+      unit == 0x1680 ||
+      unit >= 0x2000 && unit <= 0x200a ||
+      unit == 0x2028 ||
+      unit == 0x2029 ||
+      unit == 0x202f ||
+      unit == 0x205f ||
+      unit == 0x3000 ||
+      unit == 0xfeff ||
+      unit == 0xfffc;
 
-  static String normalize(String value) => value.replaceAll(_ignored, '');
+  static String normalize(String value) {
+    var from = 0;
+    StringBuffer? output;
+    for (var i = 0; i < value.length; i++) {
+      if (!_isIgnored(value.codeUnitAt(i))) continue;
+      output ??= StringBuffer();
+      if (i > from) output.write(value.substring(from, i));
+      from = i + 1;
+    }
+    if (output == null) return value;
+    if (from < value.length) output.write(value.substring(from));
+    return output.toString();
+  }
 
   TextRange range(int start, int end) {
     if (start < this.start || end < start || end > this.end) {
@@ -171,7 +196,7 @@ class FlowTextIndex {
   static int paragraphOffset(String paragraph, int normalizedOffset) {
     var count = 0;
     for (var offset = 0; offset < paragraph.length; offset++) {
-      if (_ignored.hasMatch(paragraph[offset])) continue;
+      if (_isIgnored(paragraph.codeUnitAt(offset))) continue;
       if (count == normalizedOffset) return offset;
       count++;
     }

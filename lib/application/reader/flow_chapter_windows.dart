@@ -2,7 +2,7 @@ import 'package:fbooks/application/reader/flow_text_index.dart';
 import 'package:fbooks/domain/reading/flow_chapter_window.dart';
 import 'package:fbooks/domain/reading/flow_document.dart';
 
-/// 首期只在段落／标题之间切分；段落样式盒完整保留。
+/// 只在完整顶层块之间切分；容器、表格和列表内部保持原样。
 List<FlowChapterWindow> partitionFlowChapter(
   FlowChapter chapter, {
   int targetCharacters = 32768,
@@ -18,19 +18,6 @@ List<FlowChapterWindow> partitionFlowChapter(
     return const [];
   }
 
-  bool paragraph(FlowBlock block) {
-    if (block.kind == FlowBlockKind.group) {
-      return !block.isListContainer &&
-          block.children.length == 1 &&
-          paragraph(block.children.single);
-    }
-    return (block.kind == FlowBlockKind.paragraph ||
-            block.kind == FlowBlockKind.heading) &&
-        block.inlines.every(
-          (run) => !run.isImage && !run.isTable && run.formula == null,
-        );
-  }
-
   final groups = <List<FlowBlock>>[];
   final ends = <int>[];
   var current = <FlowBlock>[];
@@ -38,8 +25,9 @@ List<FlowChapterWindow> partitionFlowChapter(
   var total = 0;
   for (final block in chapter.blocks) {
     final length = FlowTextIndex.normalize(block.text).length;
-    // 不把复杂结构或超长单段拆开，也不改变其原有预算。
-    if (!paragraph(block) || length > targetCharacters) return const [];
+    // 复杂块不拆内部结构；零正文块附着相邻文字，不生成零长度窗口。
+    // 字符窗口预算不等同于资源／节点预算，后者仍由正式编解码校验。
+    if (length > targetCharacters) return const [];
     if (count > 0 && count + length > targetCharacters) {
       groups.add(current);
       ends.add(total);

@@ -1,7 +1,9 @@
 import 'dart:convert';
+import 'dart:collection';
 import 'dart:typed_data';
 
 import 'package:crypto/crypto.dart';
+import 'package:logging/logging.dart';
 import 'package:fbooks/application/reader/flow_text_index.dart';
 import 'package:fbooks/domain/reading/flow_document.dart';
 import 'package:fbooks/domain/reading/flow_link.dart';
@@ -14,6 +16,9 @@ import 'package:fbooks/domain/reading/flow_reading_direction.dart';
 import 'package:fbooks/domain/reading/flow_layout_feature.dart';
 import 'package:fbooks/domain/reading/flow_text_decoration_line.dart';
 
+final _codecLogger = Logger('reader.conversion');
+const _blockTextChapterType = 'FlowChapter.blocksText';
+
 /// 独立章节的正文编码与按摘要命名的外置资源。
 ///
 /// 资源不包含在 [chapterBytes] 中；调用方须全部写入暂存快照后再原子发布。
@@ -22,6 +27,65 @@ class FlowChapterParts {
 
   final Uint8List chapterBytes;
   final Map<String, Uint8List> resources;
+}
+
+/// 在同一不可变快照的租约内复用已验证资源，关闭句柄后须清空。
+///
+/// 仅缓存私有不可变副本，按总字节数淘汰；不能用于代替章节正文校验。
+final class FlowChapterResourceCache {
+  FlowChapterResourceCache({this.maxBytes = 8 * 1024 * 1024}) {
+    if (maxBytes < 0) throw ArgumentError.value(maxBytes, 'maxBytes');
+  }
+
+  final int maxBytes;
+  final _entries = <String, Uint8List>{};
+  var _bytes = 0;
+
+  Future<Uint8List> _read(
+    String hash,
+    int remaining,
+    Future<Uint8List> Function(String, int) load,
+  ) async {
+    final cached = _entries.remove(hash);
+    if (cached != null) {
+      _entries[hash] = cached;
+      if (cached.length > remaining) {
+        throw const FormatException('Invalid external resource');
+      }
+      return cached;
+    }
+    final value = await _readVerifiedResource(hash, remaining, load);
+    if (value.length > maxBytes || maxBytes == 0) return value;
+    // 读取边界可能复用可变缓冲，缓存不能被调用方或下一次读取改写。
+    final frozen = Uint8List.fromList(value).asUnmodifiableView();
+    final previous = _entries.remove(hash);
+    if (previous != null) _bytes -= previous.length;
+    while (_entries.isNotEmpty && _bytes + frozen.length > maxBytes) {
+      _bytes -= _entries.remove(_entries.keys.first)!.length;
+    }
+    _entries[hash] = frozen;
+    _bytes += frozen.length;
+    return frozen;
+  }
+
+  /// 在所有在途解码结束后释放此快照持有的资源引用。
+  void clear() {
+    _entries.clear();
+    _bytes = 0;
+  }
+}
+
+Future<Uint8List> _readVerifiedResource(
+  String hash,
+  int remaining,
+  Future<Uint8List> Function(String, int) load,
+) async {
+  final content = await load(hash, remaining);
+  if (content.length > remaining ||
+      sha256.convert(content).toString() != hash) {
+    throw const FormatException('Invalid external resource');
+  }
+  return content;
 }
 
 // 内部产物使用固定类型与字段白名单；v2 共享不可变样式，仍可读取 v1。
@@ -43,16 +107,35 @@ class FlowDocumentCodec {
 
   /// 将资源与正文拆开编码，供仓储跨章按摘要去重。
   ///
-  /// 使用独立的外置资源封装 v1，不改变原整书／自包含章节编码 v2。
-  FlowChapterParts encodeChapterParts(FlowChapter chapter) {
+  /// [compact] 用外置封装 v2 的字段形状表减少重复键；默认仍写兼容封装 v1。
+  /// [deriveChapterText] 须同时启用 [compact]，使用外置 v3；仅在正文与完整块文本逐字
+  /// 相同时省去重复副本，读取时还原。其他正文原样保留，整书／自包含编码 v2 不变。
+  /// [shareShapeStyles] 须启用 [compact]，使用外置 v4 在形状内共享白名单样式值；
+  /// 正文与子节点仍独立存储，每次使用样式仍计入原节点和深度预算。
+  FlowChapterParts encodeChapterParts(
+    FlowChapter chapter, {
+    bool compact = false,
+    bool deriveChapterText = false,
+    bool shareShapeStyles = false,
+  }) {
+    if ((deriveChapterText || shareShapeStyles) && !compact) {
+      throw ArgumentError('Chapter optimizations require compact storage');
+    }
     _chapterIdentity(chapter);
-    final writer = _DocumentWriter();
+    final writer = _DocumentWriter(
+      compact: compact,
+      deriveChapterText: deriveChapterText,
+      shareShapeStyles: shareShapeStyles,
+    );
     final content = writer.pack(chapter);
     final source = jsonEncode({
-      'storageVersion': 1,
+      'storageVersion': shareShapeStyles
+          ? 4
+          : (deriveChapterText ? 3 : (compact ? 2 : 1)),
       'documentVersion': version,
       'resources': writer.resources.keys.toList(),
       'styles': writer.styles,
+      if (compact) 'shapes': writer.shapes,
       'chapter': content,
     });
     validateJsonNesting(source);
@@ -74,12 +157,18 @@ class FlowDocumentCodec {
   /// 逐项读取外置资源并验证预算与摘要，再解码章节。
   ///
   /// [readResource] 必须执行有界读取，第二个参数为剩余资源字节预算。
-  /// 文件缺失或 I/O 错误原样上抛，不回退到其他快照或网络资源。
+  /// [resourceCache] 仅在同一快照租约内复用已验证的不可变副本。
+  /// 未缓存资源的文件缺失或 I/O 错误原样上抛，不回退到其他快照或网络。
+  /// 外置 v1～v4 均可读取；派生文本与共享形状样式仍计入原逻辑值和深度预算。
   Future<FlowChapter> decodeChapterParts(
     Uint8List bytes, {
     required Future<Uint8List> Function(String digest, int maxBytes)
     readResource,
+    FlowChapterResourceCache? resourceCache,
   }) async {
+    final clock = _codecLogger.isLoggable(Level.FINEST)
+        ? (Stopwatch()..start())
+        : null;
     if (bytes.length > maxFileBytes) {
       throw const FormatException('Internal chapter file budget exceeded');
     }
@@ -87,14 +176,19 @@ class FlowDocumentCodec {
       final source = utf8.decode(bytes);
       validateJsonNesting(source);
       final root = jsonDecode(source) as Map<String, dynamic>;
+      final storageVersion = root['storageVersion'];
+      final compact =
+          storageVersion == 2 || storageVersion == 3 || storageVersion == 4;
       _keys(root, {
         'storageVersion',
         'documentVersion',
         'resources',
         'styles',
         'chapter',
+        if (compact) 'shapes',
       });
-      if (root['storageVersion'] != 1 || root['documentVersion'] != version) {
+      if ((!compact && root['storageVersion'] != 1) ||
+          root['documentVersion'] != version) {
         throw const FormatException('Unsupported external chapter version');
       }
       final hashes = (root['resources'] as List).cast<String>();
@@ -104,27 +198,38 @@ class FlowDocumentCodec {
           hashes.any((hash) => !digestPattern.hasMatch(hash))) {
         throw const FormatException('Invalid external resource list');
       }
+      final parsedUs = clock?.elapsedMicroseconds ?? 0;
       final resources = <String, Uint8List>{};
       var total = 0;
       for (final hash in hashes) {
-        final content = await readResource(hash, maxResourceBytes - total);
+        final remaining = maxResourceBytes - total;
+        final content = resourceCache == null
+            ? await _readVerifiedResource(hash, remaining, readResource)
+            : await resourceCache._read(hash, remaining, readResource);
         total += content.length;
-        if (total > maxResourceBytes ||
-            sha256.convert(content).toString() != hash) {
-          throw const FormatException('Invalid external resource');
-        }
         resources[hash] = content;
       }
+      final resourcesUs = clock?.elapsedMicroseconds ?? 0;
       final value = _unpack(
         root['chapter'],
         root['styles'],
         resources,
         allowStyles: true,
+        rawShapes: compact ? root['shapes'] as List : null,
+        allowDerivedChapterText: storageVersion == 3 || storageVersion == 4,
+        allowShapeStyles: storageVersion == 4,
       );
       if (value is! FlowChapter) {
         throw const FormatException('Expected external chapter');
       }
       _chapterIdentity(value);
+      if (clock != null) {
+        _codecLogger.finest(
+          'EPUB codec parts bytes=${bytes.length} parse=$parsedUs '
+          'resources=${resourcesUs - parsedUs} '
+          'unpack=${clock.elapsedMicroseconds - resourcesUs}.',
+        );
+      }
       return value;
     } on FormatException {
       rethrow;
@@ -239,17 +344,31 @@ class FlowDocumentCodec {
     Object? rawStyles,
     Map<String, Uint8List> resources, {
     required bool allowStyles,
+    Object? rawShapes,
+    bool allowDerivedChapterText = false,
+    bool allowShapeStyles = false,
   }) {
-    final reader = _DocumentReader(resources, allowStyles: allowStyles);
+    final reader = _DocumentReader(
+      resources,
+      allowStyles: allowStyles,
+      allowDerivedChapterText: allowDerivedChapterText,
+    );
+    if (rawShapes != null) {
+      reader.readShapes(
+        rawShapes,
+        allowShapeStyles: allowShapeStyles,
+        styleCount: allowStyles ? (rawStyles as List).length : 0,
+      );
+    }
     if (allowStyles) {
       final styles = rawStyles as List;
       if (styles.length > maxNodes) {
         throw const FormatException('Internal document complexity exceeded');
       }
-      reader.nodes = 1;
+      reader.nodes++;
       for (final entry in styles) {
         final style = reader.unpack(entry);
-        if (!_isSharedStyle(style)) {
+        if (!_isSharedStyle(style) && !(rawShapes != null && style is Enum)) {
           throw const FormatException('Invalid shared style');
         }
         reader.styles.add(style!);
@@ -285,18 +404,28 @@ class FlowDocumentCodec {
 }
 
 class _DocumentWriter {
+  _DocumentWriter({
+    this.compact = false,
+    this.deriveChapterText = false,
+    this.shareShapeStyles = false,
+  }) : nodes = compact ? 2 : 1;
+  final bool compact;
+  final bool deriveChapterText;
+  final bool shareShapeStyles;
   final resources = <String, Uint8List>{};
   var resourceBytes = 0;
-  var nodes = 1; // 与 v2 读取端一样计入样式表容器。
+  int nodes; // 样式表及可选形状表的容器同样计入预算。
   final styles = <Object?>[];
   final _styleIndices = <String, int>{};
+  final shapes = <Object>[];
+  final _shapeIndices = <String, int>{};
 
   Object? pack(Object? value, [int depth = 0]) {
     if (++nodes > FlowDocumentCodec.maxNodes ||
         depth > FlowDocumentCodec.maxDepth) {
       throw const FormatException('Internal document complexity exceeded');
     }
-    if (_isSharedStyle(value)) {
+    if (_isSharedStyle(value) || compact && value is Enum) {
       final key = jsonEncode(_styleKey(value));
       final existing = _styleIndices[key];
       if (existing != null) return {'t': 'style', 'v': existing};
@@ -340,7 +469,59 @@ class _DocumentWriter {
     }
     _validate(value);
     final node = _fields(value);
+    if (deriveChapterText &&
+        value is FlowChapter &&
+        value.blocks.isNotEmpty &&
+        value.text == flowBlocksText(value.blocks)) {
+      // 只省去逐字相同的副本；派生出的文本仍计入原逻辑值及深度预算。
+      if (++nodes > FlowDocumentCodec.maxNodes ||
+          depth + 1 > FlowDocumentCodec.maxDepth) {
+        throw const FormatException('Internal document complexity exceeded');
+      }
+      node['t'] = _blockTextChapterType;
+      (node['v'] as Map<String, Object?>).remove('text');
+    }
     final fields = node['v'];
+    if (compact && fields is Map<String, Object?>) {
+      final packed = <String, Object?>{
+        for (final entry in fields.entries)
+          if (!(_fieldDefaults[node['t']]?.containsKey(entry.key) ?? false) ||
+              entry.value != _fieldDefaults[node['t']]![entry.key])
+            entry.key: pack(entry.value, depth + 1),
+      };
+      final constants = <String, Object?>{};
+      if (shareShapeStyles) {
+        for (final key in _shapeStyleFields[node['t']] ?? const <String>{}) {
+          if (packed.containsKey(key) && _isPackedShapeStyle(packed[key])) {
+            constants[key] = packed.remove(key);
+          }
+        }
+      }
+      final identity = jsonEncode([
+        node['t'],
+        ...packed.keys,
+        if (constants.isNotEmpty) constants,
+      ]);
+      final shape = _shapeIndices.putIfAbsent(identity, () {
+        nodes += 3 + packed.length;
+        if (constants.isNotEmpty) {
+          nodes += 1 + constants.length;
+          for (final value in constants.values) {
+            nodes += _shapeStyleBudget(value, styles.length).nodes;
+          }
+        }
+        if (nodes > FlowDocumentCodec.maxNodes) {
+          throw const FormatException('Internal document complexity exceeded');
+        }
+        shapes.add([
+          node['t'],
+          packed.keys.toList(),
+          if (constants.isNotEmpty) constants,
+        ]);
+        return shapes.length - 1;
+      });
+      return {'t': shape, 'v': packed.values.toList()};
+    }
     // 类型标签与包装 Map 不再次计数；与读取端使用相同的逻辑值预算。
     return {
       't': node['t'],
@@ -686,11 +867,101 @@ class _DocumentWriter {
 }
 
 class _DocumentReader {
-  _DocumentReader(this.resources, {required this.allowStyles});
+  _DocumentReader(
+    this.resources, {
+    required this.allowStyles,
+    this.allowDerivedChapterText = false,
+  });
   final Map<String, Uint8List> resources;
   final bool allowStyles;
+  final bool allowDerivedChapterText;
   final styles = <Object>[];
   var nodes = 0;
+  List<_PackedShape>? _shapes;
+
+  bool _countDerivedText(String type, int depth) {
+    if (type != _blockTextChapterType) return false;
+    if (!allowDerivedChapterText ||
+        ++nodes > FlowDocumentCodec.maxNodes ||
+        depth + 1 > FlowDocumentCodec.maxDepth) {
+      throw const FormatException('Invalid derived chapter text');
+    }
+    return true;
+  }
+
+  void readShapes(
+    Object raw, {
+    bool allowShapeStyles = false,
+    int styleCount = 0,
+  }) {
+    final shapes = raw as List;
+    if (shapes.length > FlowDocumentCodec.maxNodes) {
+      throw const FormatException('Internal shape budget exceeded');
+    }
+    nodes = 1;
+    final result = <_PackedShape>[];
+    for (final raw in shapes) {
+      final shape = raw as List;
+      if (shape.length != 2 && !(allowShapeStyles && shape.length == 3)) {
+        throw const FormatException('Invalid internal shape');
+      }
+      final type = shape[0] as String;
+      final fields = (shape[1] as List).cast<String>();
+      final constants = shape.length == 3
+          ? shape[2] as Map<String, dynamic>
+          : const <String, dynamic>{};
+      var constantNodes = 0;
+      var constantDepth = 0;
+      for (final entry in constants.entries) {
+        if (!(_shapeStyleFields[type]?.contains(entry.key) ?? false) ||
+            fields.contains(entry.key)) {
+          throw const FormatException('Invalid shape style field');
+        }
+        final budget = _shapeStyleBudget(entry.value, styleCount);
+        constantNodes += budget.nodes;
+        if (budget.depth > constantDepth) constantDepth = budget.depth;
+      }
+      nodes += 3 + fields.length;
+      if (shape.length == 3) nodes += 1 + constants.length + constantNodes;
+      if (nodes > FlowDocumentCodec.maxNodes ||
+          fields.toSet().length != fields.length) {
+        throw const FormatException('Invalid internal shape fields');
+      }
+      result.add(
+        _PackedShape(
+          type,
+          fields,
+          constants: constants,
+          constantNodes: constantNodes,
+          constantDepth: constantDepth,
+        ),
+      );
+    }
+    _shapes = result;
+  }
+
+  Map<String, Object?> _shapeDefaults(_PackedShape shape) {
+    return shape.resolvedDefaults ??= Map.unmodifiable({
+      if (allowStyles) ...?_fieldDefaults[shape.type],
+      for (final entry in shape.constants.entries)
+        entry.key: _resolveShapeStyle(entry.value),
+    });
+  }
+
+  Object? _resolveShapeStyle(Object? raw) {
+    if (raw is List) {
+      return List<Object?>.unmodifiable(raw.map(_resolveShapeStyle));
+    }
+    if (raw is Map<String, dynamic>) {
+      final index = raw['v'] as int;
+      // 声明范围已校验；样式展开时仍禁止引用尚未完成验证的后续声明。
+      if (index >= styles.length) {
+        throw const FormatException('Invalid shared style reference');
+      }
+      return styles[index];
+    }
+    return raw;
+  }
 
   Object? unpack(Object? value, [int depth = 0]) {
     if (++nodes > FlowDocumentCodec.maxNodes ||
@@ -701,8 +972,8 @@ class _DocumentReader {
       return value.map((item) => unpack(item, depth + 1)).toList();
     }
     if (value is Map<String, dynamic>) {
-      _keys(value, {'t', 'v'});
-      final type = value['t'] as String;
+      _keys(value, const {'t', 'v'});
+      final type = value['t'];
       if (type == 'style') {
         final index = value['v'];
         if (!allowStyles ||
@@ -720,13 +991,42 @@ class _DocumentReader {
         }
         return bytes;
       }
+      if (type is int) {
+        final shapes = _shapes;
+        if (shapes == null || type < 0 || type >= shapes.length) {
+          throw const FormatException('Invalid internal shape reference');
+        }
+        final shape = shapes[type];
+        final values = value['v'] as List;
+        if (values.length != shape.fields.length) {
+          throw const FormatException('Invalid internal shape values');
+        }
+        final derivedText = _countDerivedText(shape.type, depth);
+        if (shape.constantNodes > FlowDocumentCodec.maxNodes - nodes ||
+            shape.constantNodes > 0 &&
+                depth + 1 + shape.constantDepth > FlowDocumentCodec.maxDepth) {
+          throw const FormatException('Internal document complexity exceeded');
+        }
+        // 共享只减少解析；每次使用仍按原展开值计费，不能用声明放大预算。
+        nodes += shape.constantNodes;
+        final result = _construct(
+          shape.type,
+          _ShapeFields(shape, [
+            for (final value in values) unpack(value, depth + 1),
+          ], _shapeDefaults(shape)),
+        );
+        _validate(result, chapterTextFromBlocks: derivedText);
+        return result;
+      }
+      final name = type as String;
       final raw = value['v'];
-      if (raw is String) return _enum(type, raw);
+      if (raw is String) return _enum(name, raw);
+      final derivedText = _countDerivedText(name, depth);
       final fields = (raw as Map<String, dynamic>).map(
         (key, item) => MapEntry(key, unpack(item, depth + 1)),
       );
-      final result = _construct(type, fields);
-      _validate(result);
+      final result = _construct(name, fields);
+      _validate(result, chapterTextFromBlocks: derivedText);
       return result;
     }
     if (value is num && !value.isFinite) {
@@ -769,13 +1069,15 @@ class _DocumentReader {
   }
 
   Object _construct(String type, Map<String, dynamic> fields) {
-    if (allowStyles && _fieldDefaults.containsKey(type)) {
+    if (allowStyles &&
+        fields is! _ShapeFields &&
+        _fieldDefaults.containsKey(type)) {
       // 只补协议中明确的默认值；显式空列表／集合仍与 null 保持不同身份。
       fields = {..._fieldDefaults[type]!, ...fields};
     }
     switch (type) {
       case 'FlowDocument':
-        _keys(fields, {
+        _keys(fields, const {
           'publicationId',
           'pageDirection',
           'chapters',
@@ -794,28 +1096,47 @@ class _DocumentReader {
           ),
         );
       case 'FlowTableOfContentsEntry':
-        _keys(fields, {'title', 'chapterIndex', 'anchor'});
+        _keys(fields, const {'title', 'chapterIndex', 'anchor'});
         return FlowTableOfContentsEntry(
           title: fields['title'] as String,
           chapterIndex: fields['chapterIndex'] as int,
           anchor: fields['anchor'] == null ? null : fields['anchor'] as String,
         );
       case 'FlowChapter':
-        _keys(fields, {
-          'index',
-          'title',
-          'text',
-          'sourceKey',
-          'embeddedFonts',
-          'blocks',
-          'layoutFeatures',
-          'inlines',
-          'estimatedCharacterCount',
-        });
+      case _blockTextChapterType:
+        final derivedText = type == _blockTextChapterType;
+        _keys(
+          fields,
+          derivedText
+              ? const {
+                  'index',
+                  'title',
+                  'sourceKey',
+                  'embeddedFonts',
+                  'blocks',
+                  'layoutFeatures',
+                  'inlines',
+                  'estimatedCharacterCount',
+                }
+              : const {
+                  'index',
+                  'title',
+                  'text',
+                  'sourceKey',
+                  'embeddedFonts',
+                  'blocks',
+                  'layoutFeatures',
+                  'inlines',
+                  'estimatedCharacterCount',
+                },
+        );
+        final blocks = List<FlowBlock>.unmodifiable(
+          (fields['blocks'] as List).map((item) => item as FlowBlock),
+        );
         return FlowChapter(
           index: fields['index'] as int,
           title: fields['title'] as String,
-          text: fields['text'] as String,
+          text: derivedText ? flowBlocksText(blocks) : fields['text'] as String,
           sourceKey: fields['sourceKey'] == null
               ? null
               : fields['sourceKey'] as String,
@@ -824,9 +1145,7 @@ class _DocumentReader {
               (item) => item as FlowEmbeddedFont,
             ),
           ),
-          blocks: List<FlowBlock>.unmodifiable(
-            (fields['blocks'] as List).map((item) => item as FlowBlock),
-          ),
+          blocks: blocks,
           layoutFeatures: Set<FlowLayoutFeature>.unmodifiable(
             (fields['layoutFeatures'] as List).map(
               (item) => item as FlowLayoutFeature,
@@ -840,7 +1159,7 @@ class _DocumentReader {
               : fields['estimatedCharacterCount'] as int,
         );
       case 'FlowInline':
-        _keys(fields, {
+        _keys(fields, const {
           'text',
           'emphasized',
           'linkTargetChapterIndex',
@@ -909,19 +1228,19 @@ class _DocumentReader {
               : fields['formula'] as FlowFormula,
         );
       case 'FlowListMarkerText':
-        _keys(fields, {'text'});
+        _keys(fields, const {'text'});
         return FlowListMarkerText(fields['text'] as String);
       case 'FlowListMarkerRaster':
-        _keys(fields, {'bytes'});
+        _keys(fields, const {'bytes'});
         return FlowListMarkerRaster(fields['bytes'] as Uint8List);
       case 'FlowListMarkerImage':
-        _keys(fields, {'bytes', 'inside'});
+        _keys(fields, const {'bytes', 'inside'});
         return FlowListMarkerImage(
           bytes: fields['bytes'] as Uint8List,
           inside: fields['inside'] as bool,
         );
       case 'FlowTableCellStyle':
-        _keys(fields, {
+        _keys(fields, const {
           'padding',
           'decoration',
           'background',
@@ -959,19 +1278,19 @@ class _DocumentReader {
               : fields['minimumWidth'] as FlowLength,
         );
       case 'FlowTableSpacing':
-        _keys(fields, {'horizontal', 'vertical'});
+        _keys(fields, const {'horizontal', 'vertical'});
         return FlowTableSpacing(
           horizontal: fields['horizontal'] as FlowLength,
           vertical: fields['vertical'] as FlowLength,
         );
       case 'FlowTableCellSpan':
-        _keys(fields, {'columnSpan', 'rowSpan'});
+        _keys(fields, const {'columnSpan', 'rowSpan'});
         return FlowTableCellSpan(
           columnSpan: fields['columnSpan'] as int,
           rowSpan: fields['rowSpan'] as int,
         );
       case 'FlowTableRowLayout':
-        _keys(fields, {
+        _keys(fields, const {
           'group',
           'sourceIndex',
           'cells',
@@ -994,7 +1313,7 @@ class _DocumentReader {
               : fields['minimumHeight'] as FlowLength,
         );
       case 'FlowTableTrackLayout':
-        _keys(fields, {'start', 'span', 'decoration', 'minimumWidth'});
+        _keys(fields, const {'start', 'span', 'decoration', 'minimumWidth'});
         return FlowTableTrackLayout(
           start: fields['start'] as int,
           span: fields['span'] as int,
@@ -1006,7 +1325,7 @@ class _DocumentReader {
               : fields['minimumWidth'] as FlowLength,
         );
       case 'FlowTable':
-        _keys(fields, {
+        _keys(fields, const {
           'rows',
           'cellInlines',
           'cellStyles',
@@ -1083,7 +1402,7 @@ class _DocumentReader {
               : fields['background'] as FlowBackgroundImage,
         );
       case 'FlowEmbeddedFont':
-        _keys(fields, {'family', 'faces'});
+        _keys(fields, const {'family', 'faces'});
         return FlowEmbeddedFont(
           family: fields['family'] as String,
           faces: List<Uint8List>.unmodifiable(
@@ -1091,20 +1410,20 @@ class _DocumentReader {
           ),
         );
       case 'FlowLinkTarget':
-        _keys(fields, {'chapterIndex', 'anchor', 'isFootnote'});
+        _keys(fields, const {'chapterIndex', 'anchor', 'isFootnote'});
         return FlowLinkTarget(
           chapterIndex: fields['chapterIndex'] as int,
           anchor: fields['anchor'] == null ? null : fields['anchor'] as String,
           isFootnote: fields['isFootnote'] as bool,
         );
       case 'FlowFootnoteLink':
-        _keys(fields, {'label', 'target'});
+        _keys(fields, const {'label', 'target'});
         return FlowFootnoteLink(
           label: fields['label'] as String,
           target: fields['target'] as FlowLinkTarget,
         );
       case 'FlowFootnote':
-        _keys(fields, {'text', 'links'});
+        _keys(fields, const {'text', 'links'});
         return FlowFootnote(
           text: fields['text'] as String,
           links: List<FlowFootnoteLink>.unmodifiable(
@@ -1112,20 +1431,20 @@ class _DocumentReader {
           ),
         );
       case 'FlowFormula':
-        _keys(fields, {'tex', 'alternativeText', 'displayStyle'});
+        _keys(fields, const {'tex', 'alternativeText', 'displayStyle'});
         return FlowFormula(
           tex: fields['tex'] == null ? null : fields['tex'] as String,
           alternativeText: fields['alternativeText'] as String,
           displayStyle: fields['displayStyle'] as bool,
         );
       case 'FlowLength':
-        _keys(fields, {'value', 'unit'});
+        _keys(fields, const {'value', 'unit'});
         return FlowLength(
           (fields['value'] as num).toDouble(),
           fields['unit'] as FlowLengthUnit,
         );
       case 'FlowBoxInsets':
-        _keys(fields, {'top', 'right', 'bottom', 'left'});
+        _keys(fields, const {'top', 'right', 'bottom', 'left'});
         return FlowBoxInsets(
           top: fields['top'] as FlowLength,
           right: fields['right'] as FlowLength,
@@ -1133,13 +1452,13 @@ class _DocumentReader {
           left: fields['left'] as FlowLength,
         );
       case 'FlowDirectionalBoxInsets':
-        _keys(fields, {'leftToRight', 'rightToLeft'});
+        _keys(fields, const {'leftToRight', 'rightToLeft'});
         return FlowDirectionalBoxInsets(
           leftToRight: fields['leftToRight'] as FlowBoxInsets,
           rightToLeft: fields['rightToLeft'] as FlowBoxInsets,
         );
       case 'FlowBoxMargin':
-        _keys(fields, {'top', 'right', 'bottom', 'left'});
+        _keys(fields, const {'top', 'right', 'bottom', 'left'});
         return FlowBoxMargin(
           top: fields['top'] as FlowLength,
           right: fields['right'] == null ? null : fields['right'] as FlowLength,
@@ -1147,25 +1466,31 @@ class _DocumentReader {
           left: fields['left'] == null ? null : fields['left'] as FlowLength,
         );
       case 'FlowDirectionalBoxMargin':
-        _keys(fields, {'leftToRight', 'rightToLeft'});
+        _keys(fields, const {'leftToRight', 'rightToLeft'});
         return FlowDirectionalBoxMargin(
           leftToRight: fields['leftToRight'] as FlowBoxMargin,
           rightToLeft: fields['rightToLeft'] as FlowBoxMargin,
         );
       case 'FlowBoxColor':
-        _keys(fields, {'argb'});
+        _keys(fields, const {'argb'});
         return FlowBoxColor(
           fields['argb'] == null ? null : fields['argb'] as int,
         );
       case 'FlowBoxBorderSide':
-        _keys(fields, {'width', 'color', 'style'});
+        _keys(fields, const {'width', 'color', 'style'});
         return FlowBoxBorderSide(
           width: fields['width'] as FlowLength,
           color: fields['color'] as FlowBoxColor,
           style: fields['style'] as FlowBoxBorderStyle,
         );
       case 'FlowBoxDecoration':
-        _keys(fields, {'backgroundColor', 'top', 'right', 'bottom', 'left'});
+        _keys(fields, const {
+          'backgroundColor',
+          'top',
+          'right',
+          'bottom',
+          'left',
+        });
         return FlowBoxDecoration(
           backgroundColor: fields['backgroundColor'] == null
               ? null
@@ -1176,13 +1501,13 @@ class _DocumentReader {
           left: fields['left'] as FlowBoxBorderSide,
         );
       case 'FlowDirectionalBoxDecoration':
-        _keys(fields, {'leftToRight', 'rightToLeft'});
+        _keys(fields, const {'leftToRight', 'rightToLeft'});
         return FlowDirectionalBoxDecoration(
           leftToRight: fields['leftToRight'] as FlowBoxDecoration,
           rightToLeft: fields['rightToLeft'] as FlowBoxDecoration,
         );
       case 'FlowBackgroundImage':
-        _keys(fields, {'bytes', 'fit', 'repeat', 'x', 'y'});
+        _keys(fields, const {'bytes', 'fit', 'repeat', 'x', 'y'});
         return FlowBackgroundImage(
           bytes: fields['bytes'] as Uint8List,
           fit: fields['fit'] as FlowBackgroundFit,
@@ -1191,7 +1516,7 @@ class _DocumentReader {
           y: (fields['y'] as num).toDouble(),
         );
       case 'FlowBlock.text':
-        _keys(fields, {
+        _keys(fields, const {
           'inlines',
           'kind',
           'headingLevel',
@@ -1265,7 +1590,7 @@ class _DocumentReader {
                 ),
         );
       case 'FlowBlock.image':
-        _keys(fields, {
+        _keys(fields, const {
           'imageBytes',
           'alternativeText',
           'imageMediaType',
@@ -1288,16 +1613,16 @@ class _DocumentReader {
               : (fields['imageHeight'] as num).toDouble(),
         );
       case 'FlowBlock.table':
-        _keys(fields, {'table'});
+        _keys(fields, const {'table'});
         return FlowBlock.table(fields['table'] as FlowTable);
       case 'FlowBlock.divider':
-        _keys(fields, {});
+        _keys(fields, const {});
         return FlowBlock.divider();
       case 'FlowBlock.formula':
-        _keys(fields, {'formula'});
+        _keys(fields, const {'formula'});
         return FlowBlock.formula(fields['formula'] as FlowFormula);
       case 'FlowBlock.group':
-        _keys(fields, {
+        _keys(fields, const {
           'children',
           'background',
           'padding',
@@ -1397,14 +1722,164 @@ bool _isSharedStyle(Object? value) => switch (value) {
   _ => false,
 };
 
+// 只提取样式字段；正文、子节点、导航目标和资源内容始终保留在各节点中。
+const _shapeStyleFields = <String, Set<String>>{
+  'FlowInline': {
+    'emphasized',
+    'strong',
+    'fontWeight',
+    'fontStyle',
+    'underlined',
+    'struckThrough',
+    'decorationLines',
+    'monospace',
+    'script',
+    'fontFamily',
+    'fontFamilies',
+  },
+  'FlowBlock.text': {
+    'kind',
+    'headingLevel',
+    'markerSeparator',
+    'markerMode',
+    'markerOutside',
+    'alignment',
+    'rightToLeft',
+    'boxKind',
+    'fontWeight',
+    'fontStyle',
+    'fontFamilies',
+  },
+  'FlowBlock.group': {
+    'background',
+    'padding',
+    'margin',
+    'boxKind',
+    'isListContainer',
+    'decoration',
+  },
+};
+
+bool _isPackedShapeStyleAtom(Object? value) =>
+    value == null ||
+    value is String ||
+    value is bool ||
+    value is num && value.isFinite ||
+    value is Map<String, dynamic> &&
+        value.length == 2 &&
+        value['t'] == 'style' &&
+        value['v'] is int &&
+        (value['v'] as int) >= 0;
+
+bool _isPackedShapeStyle(Object? value) => value is List
+    ? value.every(_isPackedShapeStyleAtom)
+    : _isPackedShapeStyleAtom(value);
+
+({int nodes, int depth}) _shapeStyleBudget(Object? raw, int styleCount) {
+  bool valid(Object? value) =>
+      _isPackedShapeStyleAtom(value) &&
+      (value is! Map<String, dynamic> || (value['v'] as int) < styleCount);
+  if (raw is List) {
+    if (raw.length >= FlowDocumentCodec.maxNodes || !raw.every(valid)) {
+      throw const FormatException('Invalid shape style value');
+    }
+    return (nodes: raw.length + 1, depth: raw.isEmpty ? 0 : 1);
+  }
+  if (!valid(raw)) throw const FormatException('Invalid shape style value');
+  return (nodes: 1, depth: 0);
+}
+
+class _PackedShape {
+  _PackedShape(
+    this.type,
+    this.fields, {
+    this.constants = const {},
+    this.constantNodes = 0,
+    this.constantDepth = 0,
+  }) : positions = {for (final (i, key) in fields.indexed) key: i};
+  final String type;
+  final List<String> fields;
+  final Map<String, int> positions;
+  final Map<String, dynamic> constants;
+  final int constantNodes;
+  final int constantDepth;
+  Map<String, Object?>? resolvedDefaults;
+  Map<String, int>? slots;
+  List<Object?> defaultValues = const [];
+  Set<String>? verifiedKeys;
+
+  void prepareSlots(Map<String, Object?> defaults) {
+    if (slots != null) return;
+    final result = Map<String, int>.of(positions);
+    final values = <Object?>[];
+    for (final entry in defaults.entries) {
+      if (positions.containsKey(entry.key)) continue;
+      result[entry.key] = -values.length - 1;
+      values.add(entry.value);
+    }
+    slots = result;
+    defaultValues = List.unmodifiable(values);
+  }
+}
+
+// 形状表不可变，字段名只需逐形状验证一次；每个节点的值仍独立解码并验证。
+class _ShapeFields extends MapBase<String, dynamic> {
+  _ShapeFields(this.shape, this.decoded, this.defaults) {
+    shape.prepareSlots(defaults);
+  }
+  final _PackedShape shape;
+  final List<Object?> decoded;
+  final Map<String, Object?> defaults;
+
+  @override
+  Object? operator [](Object? key) {
+    final position = shape.slots![key];
+    if (position == null) return null;
+    return position >= 0
+        ? decoded[position]
+        : shape.defaultValues[-position - 1];
+  }
+
+  void requireKeys(Set<String> expected) {
+    if (identical(shape.verifiedKeys, expected)) return;
+    if (!shape.fields.every(expected.contains) ||
+        !defaults.keys.every(expected.contains) ||
+        !expected.every(
+          (key) =>
+              shape.positions.containsKey(key) || defaults.containsKey(key),
+        )) {
+      throw const FormatException('Invalid internal fields');
+    }
+    shape.verifiedKeys = expected;
+  }
+
+  @override
+  Iterable<String> get keys sync* {
+    yield* shape.fields;
+    yield* defaults.keys.where((key) => !shape.positions.containsKey(key));
+  }
+
+  @override
+  void operator []=(String key, Object? value) =>
+      throw UnsupportedError('Read-only shape');
+  @override
+  void clear() => throw UnsupportedError('Read-only shape');
+  @override
+  Object? remove(Object? key) => throw UnsupportedError('Read-only shape');
+}
+
 void _keys(Map<String, dynamic> fields, Set<String> expected) {
+  if (fields is _ShapeFields) {
+    fields.requireKeys(expected);
+    return;
+  }
   if (fields.length != expected.length ||
       !fields.keys.every(expected.contains)) {
     throw const FormatException('Invalid internal fields');
   }
 }
 
-void _validate(Object value) {
+void _validate(Object value, {bool chapterTextFromBlocks = false}) {
   void require(bool condition) {
     if (!condition) {
       throw const FormatException('Invalid internal document value');
@@ -1436,10 +1911,13 @@ void _validate(Object value) {
         value.estimatedCharacterCount == null ||
             value.estimatedCharacterCount! >= 0,
       );
-      if (value.blocks.isNotEmpty) {
+      // v3由同一完整块树生成文本，一致性由构造保证，无需再拼接一份副本。
+      if (value.blocks.isNotEmpty && !chapterTextFromBlocks) {
+        final blockText = flowBlocksText(value.blocks);
         require(
-          FlowTextIndex.normalize(value.text) ==
-              FlowTextIndex.normalize(flowBlocksText(value.blocks)),
+          value.text == blockText ||
+              FlowTextIndex.normalize(value.text) ==
+                  FlowTextIndex.normalize(blockText),
         );
       }
     case FlowBlock():

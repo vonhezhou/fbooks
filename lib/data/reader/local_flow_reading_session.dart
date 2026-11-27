@@ -155,6 +155,7 @@ class _OpenedEpubWorker {
 class _LazyEpubFlowReadingSession
     implements
         FlowReadingSession,
+        FlowSourceDigestReadingSession,
         FlowSearchReadingSession,
         FlowLinkReadingSession,
         FlowAnchorReadingSession,
@@ -171,6 +172,8 @@ class _LazyEpubFlowReadingSession
   final FlowDocument document;
   final List<_EpubChapterReference> chapters;
   final _EpubWorkerClient worker;
+  @override
+  String get sourceDigest => worker._snapshot.digest;
   @override
   final bool hasMediaOverlay;
   final Future<void> Function(FlowEmbeddedFont) registerFont;
@@ -331,10 +334,12 @@ class _EpubWorkerClient {
     EpubSourceSnapshots snapshots,
   ) async {
     // 兼容阅读既有输入范围不因正式转换的 64 MiB 预算收窄。
+    _logger.fine('EPUB legacy input snapshot opening.');
     final snapshot = await snapshots.open(
       File(filePath),
       maxArchiveBytes: null,
     );
+    _logger.fine('EPUB legacy input snapshot ready.');
     final events = ReceivePort();
     _EpubWorkerClient? worker;
     try {
@@ -347,6 +352,7 @@ class _EpubWorkerClient {
       );
       worker = _EpubWorkerClient(isolate, events, snapshot);
       await worker._ready.future;
+      _logger.fine('EPUB legacy worker ready.');
       final index = await worker._request<_EpubDocumentIndex>(
         _OpenEpubWorkerRequest(
           publicationId: publicationId,
@@ -355,6 +361,7 @@ class _EpubWorkerClient {
           digest: snapshot.digest,
         ),
       );
+      _logger.fine('EPUB legacy document index ready.');
       return _OpenedEpubWorker(worker: worker, index: index);
     } catch (_) {
       if (worker != null) {
@@ -513,13 +520,30 @@ Future<void> _runEpubWorker(SendPort controlPort) async {
   String? packageRevision;
   String? openedFilePath;
   MediaOverlayPlan? overlayPlan;
+  dom.Document? pendingAnchorDocument;
+  int? pendingAnchorIndex;
+  var pendingAnchorsEmpty = false;
   try {
     await for (final command in commands) {
       if (command is! _EpubWorkerCommand) {
         continue;
       }
+      final request = command.request;
+      final anchorDocument =
+          request is _LoadEpubAnchorsWorkerRequest &&
+              request.index == pendingAnchorIndex
+          ? pendingAnchorDocument
+          : null;
+      final anchorsEmpty =
+          request is _LoadEpubAnchorsWorkerRequest &&
+          request.index == pendingAnchorIndex &&
+          pendingAnchorsEmpty;
+      // 只供紧接着的同章锚点请求消费；任何其他命令都会释放这个私有副本。
+      pendingAnchorDocument = null;
+      pendingAnchorIndex = null;
+      pendingAnchorsEmpty = false;
       try {
-        switch (command.request) {
+        switch (request) {
           case _OpenEpubWorkerRequest(
             :final publicationId,
             :final filePath,
@@ -558,11 +582,26 @@ Future<void> _runEpubWorker(SendPort controlPort) async {
             if (index < 0 || index >= chapters.length) {
               throw RangeError.index(index, chapters, 'index');
             }
+            dom.Document? sourceDocument;
+            if (textOnly) {
+              final markup = await chapters[index].readHtmlContent();
+              sourceDocument = html.parse(markup);
+              if (!_hasEpubAnchorCandidates(sourceDocument)) {
+                // 原始树没有候选时，后续清洗只会删除／复制已有id，不会生成锚点。
+                pendingAnchorsEmpty = true;
+                pendingAnchorIndex = index;
+              } else if (markup.length <= 32768) {
+                // 在正文清洗前克隆，保留锚点独立的标题／SVG／MathML处理语义。
+                pendingAnchorDocument = sourceDocument.clone(true);
+                pendingAnchorIndex = index;
+              }
+            }
             final loadedChapter = await _readEpubChapter(
               openedBook,
               chapters,
               index,
               textOnly: textOnly,
+              sourceDocument: sourceDocument,
             );
             command.respond(_EpubWorkerSuccess(loadedChapter));
           case _LoadEpubLinkWorkerRequest(:final target):
@@ -576,14 +615,26 @@ Future<void> _runEpubWorker(SendPort controlPort) async {
             if (book == null || index < 0 || index >= chapters.length) {
               throw const FormatException('EPUB anchor chapter is unavailable');
             }
-            final anchors = await _readEpubOverlayLinks(chapters[index], index);
-            command.respond(
-              _EpubWorkerSuccess({
-                for (final entry in anchors.entries)
-                  if (entry.key != null)
-                    entry.key!: entry.value.locator.textRange!.start,
-              }),
-            );
+            final document = anchorsEmpty
+                ? null
+                : anchorDocument ??
+                      html.parse(await chapters[index].readHtmlContent());
+            if (anchorsEmpty || !_hasEpubAnchorCandidates(document!)) {
+              command.respond(_EpubWorkerSuccess(<String, int>{}));
+            } else {
+              final projection = await _readEpubAnchorRanges(
+                chapters[index],
+                index,
+                sourceDocument: document,
+              );
+              command.respond(
+                _EpubWorkerSuccess({
+                  for (final entry in projection.targets.entries)
+                    if (entry.value.length == 1)
+                      entry.key: entry.value.single.start,
+                }),
+              );
+            }
           case _CheckOverlayRevisionWorkerRequest():
             if (openedFilePath == null || packageRevision == null) {
               throw StateError('EPUB session is closed');
@@ -756,9 +807,11 @@ Future<FlowChapter> _readEpubChapter(
   List<EpubChapterRef> chapters,
   int index, {
   bool textOnly = false,
+  dom.Document? sourceDocument,
 }) async {
   final chapter = chapters[index];
-  final document = html.parse(await chapter.readHtmlContent());
+  final document =
+      sourceDocument ?? html.parse(await chapter.readHtmlContent());
   document.querySelectorAll('script').forEach((element) => element.remove());
   _prepareMathMl(document, textOnly: textOnly);
   _moveBodyStyleSheets(document);
@@ -773,6 +826,12 @@ Future<FlowChapter> _readEpubChapter(
     fonts = await _inlineStyleSheets(document, sourceFileName, book);
     await _inlineImages(document, sourceFileName, book);
     _rewriteInternalLinks(document, sourceFileName, chapters);
+  } else {
+    // 标题去留已按原始树决定；纯文本副本不再呈现，可直接清空SVG而无需再次克隆。
+    for (final svg
+        in document.body?.querySelectorAll('svg') ?? <dom.Element>[]) {
+      svg.nodes.clear();
+    }
   }
 
   return FlowChapter(
@@ -781,7 +840,7 @@ Future<FlowChapter> _readEpubChapter(
     title: title == null || title.isEmpty
         ? _chapterTitle(chapter, index)
         : title,
-    text: _epubBodyText(document),
+    text: textOnly ? document.body?.text.trim() ?? '' : _epubBodyText(document),
     transitionalHtml: textOnly ? null : document.outerHtml,
     embeddedFonts: fonts,
     layoutFeatures: textOnly
@@ -1043,12 +1102,31 @@ void _rewriteInternalLinks(
   }
 }
 
-/// 一次遍历建立整章锚点范围，配音的逐词映射无需反复解析同一份 XHTML。
-Future<Map<String?, FlowLinkContent>> _readEpubOverlayLinks(
+typedef _EpubAnchorProjection = ({
+  FlowTextIndex index,
+  String text,
+  Map<String, List<({int start, int end, String text})>> targets,
+});
+
+// 只有完整原始DOM中不存在候选，才能证明清洗后的唯一锚点集合为空。
+// 有候选时仍执行原路径，保留标题、SVG、MathML和重名锚点的独立清洗规则。
+bool _hasEpubAnchorCandidates(dom.Document document) => document
+    .querySelectorAll('[id], a[name]')
+    .any(
+      (element) =>
+          element.id.isNotEmpty ||
+          element.localName == 'a' &&
+              element.attributes['name']?.isNotEmpty == true,
+    );
+
+// 预检与配音共用清洗及范围规则；仅在真正需要链接时计算章节revision。
+Future<_EpubAnchorProjection> _readEpubAnchorRanges(
   EpubChapterRef chapter,
-  int chapterIndex,
-) async {
-  final document = html.parse(await chapter.readHtmlContent());
+  int chapterIndex, {
+  dom.Document? sourceDocument,
+}) async {
+  final document =
+      sourceDocument ?? html.parse(await chapter.readHtmlContent());
   document.querySelectorAll('script').forEach((element) => element.remove());
   _prepareMathMl(document, textOnly: true);
   _moveBodyStyleSheets(document);
@@ -1076,13 +1154,14 @@ Future<Map<String?, FlowLinkContent>> _readEpubOverlayLinks(
     heading.remove();
   }
   final body = document.body;
-  if (body == null) return {};
+  final text = body?.text.trim() ?? '';
   final index = FlowTextIndex(
     FlowChapter(
       index: chapterIndex,
       sourceKey: _epubChapterKey(chapter),
       title: '',
-      text: _epubBodyText(document),
+      // 本函数上方已经清空全部SVG，直接取文本与原克隆后的结果相同。
+      text: text,
     ),
   );
   var offset = 0;
@@ -1103,10 +1182,25 @@ Future<Map<String?, FlowLinkContent>> _readEpubOverlayLinks(
     }
   }
 
-  visit(body);
+  if (body != null) visit(body);
   if (offset != index.text.length) {
     throw const FormatException('Media Overlay canonical text mismatch');
   }
+  return (index: index, text: text, targets: targets);
+}
+
+/// 一次遍历建立整章锚点范围，配音的逐词映射无需反复解析同一份 XHTML。
+Future<Map<String?, FlowLinkContent>> _readEpubOverlayLinks(
+  EpubChapterRef chapter,
+  int chapterIndex, {
+  dom.Document? sourceDocument,
+}) async {
+  final projection = await _readEpubAnchorRanges(
+    chapter,
+    chapterIndex,
+    sourceDocument: sourceDocument,
+  );
+  final index = projection.index;
   FlowLinkContent content(int start, int end, String text) => FlowLinkContent(
     text: text,
     locator: TextOffsetLocator(
@@ -1117,8 +1211,8 @@ Future<Map<String?, FlowLinkContent>> _readEpubOverlayLinks(
     ),
   );
   return {
-    null: content(0, index.text.length, body.text.trim()),
-    for (final entry in targets.entries)
+    null: content(0, index.text.length, projection.text),
+    for (final entry in projection.targets.entries)
       if (entry.value.length == 1)
         entry.key: content(
           entry.value.single.start,

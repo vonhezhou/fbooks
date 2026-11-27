@@ -45,6 +45,11 @@ abstract interface class FlowSearchReadingSession {
   Future<FlowChapter> loadSearchChapter(int index);
 }
 
+/// 当前句柄已固定的原始输入摘要，仅供查询派生产物；不能替代原件最终复核。
+abstract interface class FlowSourceDigestReadingSession {
+  String get sourceDigest;
+}
+
 /// 按需解析出版物链接目标，重复或缺失锚点返回空值。
 abstract interface class FlowLinkReadingSession {
   Future<FlowLinkContent?> loadLinkContent(FlowLinkTarget target);

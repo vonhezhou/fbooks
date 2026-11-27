@@ -4,6 +4,7 @@ part of 'local_flow_conversion_artifacts.dart';
 class _LocalFlowChapterArtifacts {
   _LocalFlowChapterArtifacts(this.store);
   final LocalFlowConversionArtifacts store;
+  final _resourceCache = FlowChapterResourceCache();
   Directory get root => store.root;
   static final _hash = RegExp(r'^[a-f0-9]{64}$');
 
@@ -84,7 +85,8 @@ class _LocalFlowChapterArtifacts {
     });
     if (decoded['version'] != 4 ||
         decoded['chapterStorageVersion'] != 2 ||
-        jsonEncode(decoded['key']) != jsonEncode(store._key(key)) ||
+        jsonEncode(decoded['key']) !=
+            jsonEncode(LocalFlowConversionArtifacts._key(key)) ||
         decoded['documentDigest'] != sha256.convert(header).toString()) {
       return null;
     }
@@ -154,32 +156,20 @@ class _LocalFlowChapterArtifacts {
       (decoded['resources'] as Map<String, dynamic>).cast<String, int>(),
     );
     _validateResources(resources);
-    // 仅检查文件存在、类型和大小；正文及资源摘要在实际读取时校验。
-    for (var i = 0; i < digests.length; i++) {
-      final names = windows[i] == null
-          ? ['$i.json']
-          : [for (var w = 0; w < windows[i]!.ends.length; w++) '$i-$w.json'];
-      for (final file in names) {
-        if (!await _fileWithin(
-          File(path.join(snapshot.path, 'chapters', file)),
-          FlowDocumentCodec.maxFileBytes,
-        )) {
-          return null;
-        }
-      }
-    }
-    for (final entry in resources.entries) {
-      final file = File(path.join(snapshot.path, 'resources', entry.key));
-      if (!await _fileWithin(file, entry.value) ||
-          await file.length() != entry.value) {
-        return null;
-      }
+    // 一次 worker 完成元数据探测，不构造正文；实际读取仍复核摘要与预算。
+    if (!await _snapshotFilesWithin(
+      snapshot.path,
+      [for (final index in windows) index?.ends.length ?? 0],
+      resources,
+    )) {
+      return null;
     }
     return FlowChapterConversionArtifact(
       key: key,
       result: result,
       reader: _LocalFlowChapterReader(
         lease: lease,
+        releaseResources: _resourceCache.clear,
         index: index,
         windows: windows,
         readWindow: (i, w) => _readWindow(
@@ -207,10 +197,43 @@ class _LocalFlowChapterArtifacts {
     );
   }
 
-  Future<bool> _fileWithin(File file, int limit) async =>
-      await FileSystemEntity.type(file.path, followLinks: false) ==
-          FileSystemEntityType.file &&
-      await file.length() <= limit;
+  // static 参数仅含路径、窗口数量与资源尺寸，不捕获仓储、租约或在途 Future。
+  static Future<bool> _snapshotFilesWithin(
+    String snapshotPath,
+    List<int> windowCounts,
+    Map<String, int> resources,
+  ) => Isolate.run(() {
+    bool within(String relative, int limit, {bool exact = false}) {
+      final file = File(path.join(snapshotPath, relative));
+      if (FileSystemEntity.typeSync(file.path, followLinks: false) !=
+          FileSystemEntityType.file) {
+        return false;
+      }
+      final length = file.lengthSync();
+      return exact ? length == limit : length <= limit;
+    }
+
+    for (var i = 0; i < windowCounts.length; i++) {
+      final count = windowCounts[i];
+      if (count == 0) {
+        if (!within(path.join('chapters', '$i.json'), FlowDocumentCodec.maxFileBytes)) {
+          return false;
+        }
+      } else {
+        for (var w = 0; w < count; w++) {
+          if (!within(path.join('chapters', '$i-$w.json'), FlowDocumentCodec.maxFileBytes)) {
+            return false;
+          }
+        }
+      }
+    }
+    for (final entry in resources.entries) {
+      if (!within(path.join('resources', entry.key), entry.value, exact: true)) {
+        return false;
+      }
+    }
+    return true;
+  });
 
   Future<FlowChapter> _readChapter(
     Directory directory,
@@ -224,20 +247,15 @@ class _LocalFlowChapterArtifacts {
     List<String> windowDigests,
   ) async {
     try {
-      for (final entry in [
-        root,
-        directory,
-        snapshot,
-        Directory(path.join(snapshot.path, 'chapters')),
-        Directory(path.join(snapshot.path, 'resources')),
-      ]) {
-        if (!await store._isDirectory(entry)) {
-          throw const FormatException('Invalid chapter snapshot directory');
-        }
-      }
       final FlowChapter chapter;
       if (windows == null) {
-        chapter = await _readPart(snapshot, '$i.json', digests[i], resources);
+        chapter = await _readPart(
+          directory,
+          snapshot,
+          '$i.json',
+          digests[i],
+          resources,
+        );
       } else {
         final parts = <FlowChapter>[];
         for (var w = 0; w < windows.ends.length; w++) {
@@ -264,12 +282,14 @@ class _LocalFlowChapterArtifacts {
           embeddedFonts: first.embeddedFonts,
           layoutFeatures: first.layoutFeatures,
         );
-        if (FlowTextIndex(chapter).revision != windows.revision) {
-          throw const FormatException('Invalid full chapter window revision');
-        }
+      }
+      // 全章修订与正文摘要共用同一次规范化，避免长章再分配一份完整文本。
+      final textIndex = FlowTextIndex(chapter);
+      if (windows != null && textIndex.revision != windows.revision) {
+        throw const FormatException('Invalid full chapter window revision');
       }
       final header = index.document.chapters[i];
-      final text = FlowTextIndex(chapter).text;
+      final text = textIndex.text;
       if (chapter.index != i ||
           chapter.sourceKey != header.sourceKey ||
           chapter.title != header.title ||
@@ -291,20 +311,35 @@ class _LocalFlowChapterArtifacts {
   }
 
   Future<FlowChapter> _readPart(
+    Directory directory,
     Directory snapshot,
     String file,
     String digest,
     Map<String, int> resources,
   ) async {
-    final bytes = await store._read(
-      File(path.join(snapshot.path, 'chapters', file)),
-      FlowDocumentCodec.maxFileBytes,
+    if (_snapshotLogger.isLoggable(Level.FINEST)) {
+      _snapshotLogger.finest('EPUB snapshot $file read started.');
+    }
+    final bytes = await readFlowSnapshotFile(
+      path.join(snapshot.path, 'chapters', file),
+      directories: [
+        root.path,
+        directory.path,
+        snapshot.path,
+        path.join(snapshot.path, 'chapters'),
+        path.join(snapshot.path, 'resources'),
+      ],
+      maxBytes: FlowDocumentCodec.maxFileBytes,
     );
     if (bytes == null || sha256.convert(bytes).toString() != digest) {
       throw const FormatException('Invalid chapter snapshot digest');
     }
-    return FlowDocumentCodec().decodeChapterParts(
+    if (_snapshotLogger.isLoggable(Level.FINEST)) {
+      _snapshotLogger.finest('EPUB snapshot $file bytes verified.');
+    }
+    final chapter = await FlowDocumentCodec().decodeChapterParts(
       bytes,
+      resourceCache: _resourceCache,
       readResource: (hash, remaining) async {
         final length = resources[hash];
         if (length == null || length > remaining) {
@@ -320,6 +355,10 @@ class _LocalFlowChapterArtifacts {
         return resource;
       },
     );
+    if (_snapshotLogger.isLoggable(Level.FINEST)) {
+      _snapshotLogger.finest('EPUB snapshot $file decoded.');
+    }
+    return chapter;
   }
 
   Future<FlowChapterWindow> _readWindow(
@@ -333,18 +372,8 @@ class _LocalFlowChapterArtifacts {
     Map<String, int> resources,
   ) async {
     try {
-      for (final entry in [
-        root,
-        directory,
-        snapshot,
-        Directory(path.join(snapshot.path, 'chapters')),
-        Directory(path.join(snapshot.path, 'resources')),
-      ]) {
-        if (!await store._isDirectory(entry)) {
-          throw const FormatException('Invalid window snapshot directory');
-        }
-      }
       final chapter = await _readPart(
+        directory,
         snapshot,
         '$i-$w.json',
         digests[w],
@@ -441,7 +470,17 @@ class _LocalFlowChapterArtifacts {
                     : [for (final w in windows) w.content];
                 final hashes = <String>[];
                 for (final (w, piece) in pieces.indexed) {
+                  if (_snapshotLogger.isLoggable(Level.FINEST)) {
+                    _snapshotLogger.finest(
+                      'EPUB output ${chapter.index}-$w encode started.',
+                    );
+                  }
                   final parts = await _encodeChapter(piece);
+                  if (_snapshotLogger.isLoggable(Level.FINEST)) {
+                    _snapshotLogger.finest(
+                      'EPUB output ${chapter.index}-$w encode finished.',
+                    );
+                  }
                   check();
                   for (final entry in parts.resources.entries) {
                     if (!resources.containsKey(entry.key)) {
@@ -457,10 +496,20 @@ class _LocalFlowChapterArtifacts {
                   final file = windows.isEmpty
                       ? '${chapter.index}.json'
                       : '${chapter.index}-$w.json';
+                  if (_snapshotLogger.isLoggable(Level.FINEST)) {
+                    _snapshotLogger.finest(
+                      'EPUB output ${chapter.index}-$w write started.',
+                    );
+                  }
                   await store._write(
                     File(path.join(stage.path, 'chapters', file)),
                     parts.chapterBytes,
                   );
+                  if (_snapshotLogger.isLoggable(Level.FINEST)) {
+                    _snapshotLogger.finest(
+                      'EPUB output ${chapter.index}-$w write finished.',
+                    );
+                  }
                   check();
                   hashes.add(sha256.convert(parts.chapterBytes).toString());
                 }
@@ -538,6 +587,7 @@ class _LocalFlowChapterArtifacts {
         ) as Map<String, dynamic>;
         decoded.addAll({
           'version': 4,
+          // 分章／窗口布局版本；各章节文件独立携带外置编码版本。
           'chapterStorageVersion': 2,
           'chapterWindows': chapterWindows,
           'canonicalTextDigests': index.canonicalTextDigests,
@@ -580,7 +630,14 @@ class _LocalFlowChapterArtifacts {
 
   // 独立作用域只捕获章节，避免嵌套闭包携带发布 Future、仓储及租约。
   static Future<FlowChapterParts> _encodeChapter(FlowChapter chapter) =>
-      Isolate.run(() => FlowDocumentCodec().encodeChapterParts(chapter));
+      Isolate.run(
+        () => FlowDocumentCodec().encodeChapterParts(
+          chapter,
+          compact: true,
+          deriveChapterText: true,
+          shareShapeStyles: true,
+        ),
+      );
 
   ConvertedFlowBook _book(ConvertedFlowBookIndex index) => ConvertedFlowBook(
     document: index.document,
@@ -635,12 +692,14 @@ class _LocalFlowChapterReader
     implements FlowChapterReader, FlowChapterWindowReader {
   _LocalFlowChapterReader({
     required this.lease,
+    required this.releaseResources,
     required this.index,
     required this.read,
     required this.windows,
     required this.readWindow,
   });
   final FlowConversionCacheLease lease;
+  final void Function() releaseResources;
   final ConvertedFlowBookIndex index;
   final Future<FlowChapter> Function(int) read;
   final List<FlowChapterWindowIndex?> windows;
@@ -726,6 +785,6 @@ class _LocalFlowChapterReader
     _closed = true;
     _cache.clear();
     _windowCache.clear();
-    return _closing ??= lease.close();
+    return _closing ??= lease.close().whenComplete(releaseResources);
   }
 }

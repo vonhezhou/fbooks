@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:typed_data';
 
 import 'package:fbooks/application/reader/flow_css_counter_rule.dart';
@@ -10,6 +11,73 @@ import 'package:csslib/visitor.dart' as css;
 import 'package:html/dom.dart' as dom;
 
 export 'package:fbooks/application/reader/flow_css_printer.dart';
+
+final _cssMatchScope = Object();
+
+/// 在同一份不再修改的 DOM 的同步解析内复用选择器结果。
+///
+/// 离开作用域立即释放，嵌套解析互相隔离；不跨章节、异步任务或 DOM 修改复用。
+T withFlowCssMatchCache<T>(dom.Document document, T Function() parse) {
+  final cache = _CssMatchCache(document);
+  return runZoned(() {
+    try {
+      return parse();
+    } finally {
+      cache.clear();
+    }
+  }, zoneValues: {_cssMatchScope: cache});
+}
+
+class _CssMatchCache {
+  _CssMatchCache(this.document);
+  final dom.Document document;
+  final _matches = <(String, int), List<dom.Element>>{};
+  final _rules = <String, List<css.RuleSet>>{};
+  var _references = 0;
+  var _characters = 0;
+  var _ruleCharacters = 0;
+  var _active = true;
+
+  List<css.RuleSet> rules(String source) {
+    if (_active && _rules.containsKey(source)) return _rules[source]!;
+    final result = flowCssScreenRules(parseFlowCssStyleSheet(source).topLevels)
+        .whereType<css.RuleSet>()
+        .toList(growable: false);
+    if (_active &&
+        _rules.length < 128 &&
+        _ruleCharacters + source.length <= 262144) {
+      _rules[source] = result;
+      _ruleCharacters += source.length;
+    }
+    return result;
+  }
+
+  List<dom.Element> query(css.Selector selector, String source) {
+    if (!_active) return flowCssQuerySelectorAll(document, selector, source);
+    final key = (source, selector.simpleSelectorSequences.length);
+    final cached = _matches[key];
+    if (cached != null) return cached;
+    final result = flowCssQuerySelectorAll(document, selector, source);
+    // 限制总元素引用、键长度与空结果数量；超出后仍按原预算完整匹配。
+    if (_matches.length < 2048 &&
+        _references + result.length <= 65536 &&
+        _characters + source.length <= 262144) {
+      _matches[key] = result;
+      _references += result.length;
+      _characters += source.length;
+    }
+    return result;
+  }
+
+  void clear() {
+    _active = false;
+    _matches.clear();
+    _rules.clear();
+    _references = 0;
+    _characters = 0;
+    _ruleCharacters = 0;
+  }
+}
 
 /// 级联获胜的声明保留展开后的属性名，供逻辑边继承等适配规则使用。
 class FlowCssDeclaration {
@@ -87,6 +155,12 @@ Map<dom.Element, Map<String, FlowCssDeclaration>> resolveFlowCssDeclarations(
   Map<String, String> Function(dom.Element element)? presentationalHints,
 }) {
   final result = <dom.Element, Map<String, _CssValue>>{};
+  final scope = Zone.current[_cssMatchScope] as _CssMatchCache?;
+  final matchCache = identical(scope?.document, document) ? scope : null;
+  Iterable<css.RuleSet> rules(String source) => matchCache == null
+      ? flowCssScreenRules(parseFlowCssStyleSheet(source).topLevels)
+            .whereType<css.RuleSet>()
+      : matchCache.rules(source);
   final declarations = <css.Declaration, Map<String, String>>{};
   var order = 0;
   void applyValue(
@@ -139,10 +213,8 @@ Map<dom.Element, Map<String, FlowCssDeclaration>> resolveFlowCssDeclarations(
   applyDefaults(userAgentDeclarations, userAgent: true);
   applyDefaults(presentationalHints);
 
-  void apply(dom.Element element, css.RuleSet rule, List<int> weight) {
-    for (final declaration
-        in rule.declarationGroup.declarations.whereType<css.Declaration>()) {
-      final expanded = declarations.putIfAbsent(declaration, () {
+  Map<String, String> expand(css.Declaration declaration) =>
+      declarations.putIfAbsent(declaration, () {
         final property = switch (declaration.property.toLowerCase()) {
           'writing-mode' ||
           '-epub-writing-mode' ||
@@ -158,6 +230,11 @@ Map<dom.Element, Map<String, FlowCssDeclaration>> resolveFlowCssDeclarations(
         return expandDeclaration?.call(property, printed) ??
             {property: printed};
       });
+
+  void apply(dom.Element element, css.RuleSet rule, List<int> weight) {
+    for (final declaration
+        in rule.declarationGroup.declarations.whereType<css.Declaration>()) {
+      final expanded = expand(declaration);
       for (final entry in expanded.entries) {
         applyValue(
           element,
@@ -174,10 +251,18 @@ Map<dom.Element, Map<String, FlowCssDeclaration>> resolveFlowCssDeclarations(
     if (!flowCssMediaApplies(style.attributes['media'] ?? '')) {
       continue;
     }
-    for (final rule in flowCssScreenRules(
-      parseFlowCssStyleSheet(style.text).topLevels,
-    ).whereType<css.RuleSet>()) {
+    for (final rule in rules(style.text)) {
       if (rule is FlowCssCounterStyleRule) continue;
+      // 各属性适配器共用级联；无可用声明的规则不必遍历整棵 DOM 匹配选择器。
+      // 逻辑边的物理属性依赖具体元素，存在 canonicalProperty 时只判空。
+      if (!rule.declarationGroup.declarations.whereType<css.Declaration>().any(
+        (declaration) => expand(declaration).keys.any(
+          (property) =>
+              canonicalProperty != null || properties.contains(property),
+        ),
+      )) {
+        continue;
+      }
       final group = rule.selectorGroup;
       if (group == null) {
         continue;
@@ -196,11 +281,10 @@ Map<dom.Element, Map<String, FlowCssDeclaration>> resolveFlowCssDeclarations(
             continue;
           }
           final weight = flowCssSelectorSpecificity(selectors[index]);
-          for (final element in flowCssQuerySelectorAll(
-            document,
-            selectors[index],
-            text,
-          )) {
+          final selected = matchCache == null
+              ? flowCssQuerySelectorAll(document, selectors[index], text)
+              : matchCache.query(selectors[index], text);
+          for (final element in selected) {
             final previous = matches[element];
             if (previous == null || _compareWeight(weight, previous) > 0) {
               matches[element] = weight;

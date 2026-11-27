@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:fbooks/application/reader/flow_chapter_windows.dart';
 import 'package:fbooks/application/reader/flow_text_index.dart';
 import 'package:fbooks/domain/reading/flow_document.dart';
@@ -92,7 +94,72 @@ void main() {
     expect(FlowTextIndex(original).validate(range), TextRangeStatus.resolved);
   });
 
-  test('complex multi-paragraph containers, oversized atomic paragraphs and mismatched source stay whole', () {
+  test(
+    'complete multi-block style and list containers form atomic windows',
+    () {
+      final blocks = [
+        for (var i = 0; i < 8; i++)
+          FlowBlock.group([
+            FlowBlock.text([FlowInline(text: '$i 中文 first paragraph')]),
+            const FlowBlock.divider(),
+            const FlowBlock.text([FlowInline(text: 'second paragraph')]),
+          ], isListContainer: i.isEven),
+      ];
+      final original = chapter(blocks);
+      final windows = partitionFlowChapter(original, targetCharacters: 50);
+      expect(windows.length, blocks.length);
+      expect(windows.map((w) => w.content.text).join('\n'), original.text);
+      final full = FlowTextIndex(original);
+      for (final (i, window) in windows.indexed) {
+        expect(identical(window.content.blocks.single, blocks[i]), isTrue);
+        expect(window.index.revision, full.revision);
+        expect(window.end - window.start, lessThanOrEqualTo(50));
+        expect(window.end, greaterThan(window.start));
+        expect(window.index.windowAt(window.start), i);
+      }
+      // 容器不能为满足窗口预算拆开。
+      expect(partitionFlowChapter(original, targetCharacters: 10), isEmpty);
+    },
+  );
+
+  test('zero-text blocks stay with adjacent text without empty windows', () {
+    final paragraph = FlowBlock.text([FlowInline(text: '文字' * 12)]);
+    final image = FlowBlock.image(
+      base64Decode(
+        'iVBORw0KGgoAAAANSUhEUgAAAAIAAAADCAYAAAC56t6BAAAAEUlEQVR4nGNwTOn5D8IMGAwAqiUNIaGw7yQAAAAASUVORK5CYII=',
+      ),
+      imageMediaType: 'image/png',
+    );
+    final blocks = [
+      image,
+      paragraph,
+      const FlowBlock.divider(),
+      image,
+      paragraph,
+      const FlowBlock.divider(),
+      paragraph,
+      image,
+    ];
+    final original = chapter(blocks);
+    final windows = partitionFlowChapter(original, targetCharacters: 32);
+    expect(windows.length, 3);
+    expect(windows.map((w) => w.content.blocks.length), [4, 2, 2]);
+    final reconstructed = windows.expand((w) => w.content.blocks).toList();
+    for (var i = 0; i < blocks.length; i++) {
+      expect(identical(reconstructed[i], blocks[i]), isTrue);
+    }
+    expect(windows.map((w) => w.content.text).join('\n'), original.text);
+    expect(windows.first.index.ends, [24, 48, 72]);
+    expect(
+      partitionFlowChapter(
+        chapter([const FlowBlock.divider()]),
+        targetCharacters: 1,
+      ),
+      isEmpty,
+    );
+  });
+
+  test('oversized atomic paragraphs and mismatched source stay whole', () {
     final paragraph = FlowBlock.text([FlowInline(text: '文字' * 12)]);
     for (final blocks in [
       [
@@ -103,7 +170,6 @@ void main() {
         paragraph,
         FlowBlock.text([FlowInline(text: '长' * 50)]),
       ],
-      [paragraph, const FlowBlock.divider(), paragraph],
     ]) {
       expect(
         partitionFlowChapter(chapter(blocks), targetCharacters: 32),

@@ -26,6 +26,140 @@ import 'package:fbooks/domain/publication/publication_asset.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+  for (final oversized in [false, true]) {
+    test(
+      'empty anchor proof stays scoped to its source chapter oversized=$oversized',
+      () async {
+        final directory = await Directory.systemTemp.createTemp(
+          'fbooks-empty-anchors-',
+        );
+        addTearDown(() => directory.delete(recursive: true));
+        final archive = ZipDecoder().decodeBytes(
+          epubStyleFixture(containerFont()),
+        );
+        archive.addFile(
+          _textArchiveFile('OPS/body.xhtml', '''<html><body>
+        ${oversized ? ' ' * 40000 : ''}<h1>Title</h1>
+        <script>poison</script><style>poison</style>
+        <p id="">A<svg><text>hidden</text></svg>B<math><mi>hidden</mi></math></p>
+        <a name="">C</a><div name="not-an-anchor">D</div>
+      </body></html>'''),
+        );
+        archive.addFile(
+          _textArchiveFile(
+            'OPS/second.xhtml',
+            '<html><body><h1>Second</h1><p>A<a name="named">B</a></p></body></html>',
+          ),
+        );
+        final file = File('${directory.path}/source.epub');
+        await file.writeAsBytes(ZipEncoder().encode(archive));
+        final session =
+            await LocalFlowReadingSessionFactory(registerFont: (_) async {})
+                .open(
+                  _publication(
+                    id: 'empty-proof',
+                    file: file,
+                    format: PublicationFormat.epub,
+                  ),
+                );
+        addTearDown(session.close);
+        final search = session as FlowSearchReadingSession;
+        final anchors = session as FlowAnchorReadingSession;
+        expect(await anchors.loadUniqueAnchors(0), isEmpty);
+        expect(FlowTextIndex(await search.loadSearchChapter(0)).text, 'ABCD');
+        expect(await anchors.loadUniqueAnchors(0), isEmpty);
+        await search.loadSearchChapter(0);
+        expect(await anchors.loadUniqueAnchors(1), {'named': 1});
+        expect(await anchors.loadUniqueAnchors(0), isEmpty);
+        await search.loadSearchChapter(0);
+        await search.loadSearchChapter(1);
+        expect(await anchors.loadUniqueAnchors(1), {'named': 1});
+        await search.loadSearchChapter(1);
+        expect(await anchors.loadUniqueAnchors(0), isEmpty);
+        expect(await anchors.loadUniqueAnchors(1), {'named': 1});
+        expect(FlowTextIndex(await session.loadChapter(0)).text, 'ABCD');
+      },
+    );
+  }
+
+  for (final (oversized, nestedMath) in [
+    (false, false),
+    (true, false),
+    (false, true),
+  ]) {
+    test(
+      'adjacent search and anchor reads preserve independent DOM cleanup oversized=$oversized nestedMath=$nestedMath',
+      () async {
+        final directory = await Directory.systemTemp.createTemp(
+          'fbooks-anchor-dom-',
+        );
+        addTearDown(() => directory.delete(recursive: true));
+        final archive = ZipDecoder().decodeBytes(
+          epubStyleFixture(containerFont()),
+        );
+        archive.addFile(
+          _textArchiveFile('OPS/body.xhtml', '''<html><body>
+        ${oversized ? ' ' * 40000 : ''}
+        <h1 id="heading"><svg><text id="heading-hidden">hidden</text>${nestedMath ? '<foreignObject><math id="heading-equation"><mi>y</mi></math></foreignObject>' : ''}</svg>Title</h1>
+        <style>p{color:red}</style><script id="script">poison</script>
+        <p id="paragraph">A<svg id="svg"><text id="svg-hidden">hidden</text></svg>B</p>
+        <math id="equation" display="block"><mi>x</mi></math>
+        <p id="duplicate">C</p><p id="duplicate">D</p><a name="legacy">E</a>
+      </body></html>'''),
+        );
+        final file = File('${directory.path}/source.epub');
+        await file.writeAsBytes(ZipEncoder().encode(archive));
+        final factory = LocalFlowReadingSessionFactory(
+          registerFont: (_) async {},
+        );
+        final reference = await factory.open(
+          _publication(
+            id: 'reference',
+            file: file,
+            format: PublicationFormat.epub,
+          ),
+        );
+        addTearDown(reference.close);
+        final expected = await (reference as FlowAnchorReadingSession)
+            .loadUniqueAnchors(0);
+        expect(expected['paragraph'], 0);
+        expect(expected['svg'], 1);
+        expect(expected['equation'], 2);
+        expect(expected['legacy'], 4);
+        for (final hidden in [
+          'duplicate',
+          'heading-hidden',
+          'svg-hidden',
+          'script',
+          'heading-equation',
+        ]) {
+          expect(expected, isNot(contains(hidden)));
+        }
+        final session = await factory.open(
+          _publication(
+            id: 'cached',
+            file: file,
+            format: PublicationFormat.epub,
+          ),
+        );
+        addTearDown(session.close);
+        final search = session as FlowSearchReadingSession;
+        final anchors = session as FlowAnchorReadingSession;
+        final before = await search.loadSearchChapter(0);
+        expect(FlowTextIndex(before).text, nestedMath ? 'TitleABCDE' : 'ABCDE');
+        expect(await anchors.loadUniqueAnchors(0), expected);
+        expect(await anchors.loadUniqueAnchors(0), expected);
+        await search.loadSearchChapter(0);
+        await search.loadSearchChapter(1);
+        expect(await anchors.loadUniqueAnchors(0), expected);
+        expect(
+          FlowTextIndex(await session.loadChapter(0)).revision,
+          FlowTextIndex(before).revision,
+        );
+      },
+    );
+  }
+
   test('EPUB link styles retain search revisions target ranges and private history', () async {
     final directory = await Directory.systemTemp.createTemp('fbooks-link-css-');
     addTearDown(() => directory.delete(recursive: true));
@@ -96,24 +230,51 @@ void main() {
     final directory = await Directory.systemTemp.createTemp('fbooks-caption-');
     addTearDown(() => directory.delete(recursive: true));
     final archive = ZipDecoder().decodeBytes(epubStyleFixture(containerFont()));
-    const body = '<html><body><table dir="ltr"><caption id="caption" dir="rtl" style="text-align:end">Caption אבג 12.</caption><tr><td id="cell">Cell</td></tr></table></body></html>';
+    const body =
+        '<html><body><table dir="ltr"><caption id="caption" dir="rtl" style="text-align:end">Caption אבג 12.</caption><tr><td id="cell">Cell</td></tr></table></body></html>';
     final bytes = utf8.encode(body);
     archive.addFile(ArchiveFile('OPS/body.xhtml', bytes.length, bytes));
     final file = File('${directory.path}/caption.epub');
     await file.writeAsBytes(ZipEncoder().encode(archive));
-    final session = await LocalFlowReadingSessionFactory().open(_publication(id: 'caption', file: file, format: PublicationFormat.epub));
+    final session = await LocalFlowReadingSessionFactory().open(
+      _publication(id: 'caption', file: file, format: PublicationFormat.epub),
+    );
     addTearDown(session.close);
-    final searchable = await (session as FlowSearchReadingSession).loadSearchChapter(0);
+    final searchable = await (session as FlowSearchReadingSession)
+        .loadSearchChapter(0);
     final chapter = await session.loadChapter(0);
-    final projection = parseFlowHtml(chapter.transitionalHtml!, preserveBlockStyles: true);
+    final projection = parseFlowHtml(
+      chapter.transitionalHtml!,
+      preserveBlockStyles: true,
+    );
     final old = parseFlowHtml(body);
     expect(chapter.text, searchable.text);
     expect(projection.text, old.text);
     expect(projection.anchors, old.anchors);
-    expect(flowTableCaptionGroup(projection.blocks.first)!.captions.first.alignment, FlowBlockAlignment.end);
-    expect(flowTableCaptionGroup(projection.blocks.first)!.captions.first.rightToLeft, isTrue);
-    final before = FlowTextIndex(FlowChapter(index: 0, title: chapter.title, sourceKey: chapter.sourceKey, text: old.text, blocks: old.blocks));
-    expect(FlowTextIndex(chapter).validate(before.range(0, 7)), TextRangeStatus.resolved);
+    expect(
+      flowTableCaptionGroup(projection.blocks.first)!.captions.first.alignment,
+      FlowBlockAlignment.end,
+    );
+    expect(
+      flowTableCaptionGroup(projection.blocks.first)!
+          .captions
+          .first
+          .rightToLeft,
+      isTrue,
+    );
+    final before = FlowTextIndex(
+      FlowChapter(
+        index: 0,
+        title: chapter.title,
+        sourceKey: chapter.sourceKey,
+        text: old.text,
+        blocks: old.blocks,
+      ),
+    );
+    expect(
+      FlowTextIndex(chapter).validate(before.range(0, 7)),
+      TextRangeStatus.resolved,
+    );
   });
   test('worker applies assessed supports without changing old text, revisions or anchors', () async {
     final directory = await Directory.systemTemp.createTemp(
@@ -489,7 +650,10 @@ void main() {
       expect(first.minimumHeight!.unit, FlowLengthUnit.em);
       final second = table.cellStyles.single[1];
       expect(table.rows.single, ['Alpha', 'Beta', '']);
-      expect(table.cellStyles.single.map((cell) => cell.verticalAlignment), everyElement(FlowTableCellVerticalAlignment.bottom));
+      expect(
+        table.cellStyles.single.map((cell) => cell.verticalAlignment),
+        everyElement(FlowTableCellVerticalAlignment.bottom),
+      );
       expect(table.collapsedBorders, isTrue);
       expect(table.declaredColumns, 2);
       expect(table.columnGroups.single.span, 2);

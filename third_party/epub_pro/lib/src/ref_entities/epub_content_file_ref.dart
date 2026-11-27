@@ -66,13 +66,13 @@ abstract class EpubContentFileRef {
       return content;
     } else {
       // Fallback for standard ArchiveFile
-      var contentStream = <int>[];
-      if (contentFileEntry.content.isEmpty) {
+      final content = contentFileEntry.content;
+      if (content.isEmpty) {
         throw Exception(
             'Incorrect EPUB file: content file "$fileName" specified in manifest is not found.');
       }
-      contentStream.addAll(contentFileEntry.content);
-      return contentStream;
+      // 用带类型的索引复制保留独立、可修改且可增长的列表，避免通用 addAll 路径开销。
+      return List<int>.generate(content.length, (index) => content[index]);
     }
   }
 
