@@ -56,6 +56,81 @@ void main() {
     updatedAt: date.add(const Duration(days: 2)),
   );
 
+  test('one multi-chapter annotation proves every range and preserves one identity', () {
+    final after = document([
+      ('new-a', 'First passage 中文😀'),
+      ('new-b', 'Second passage'),
+    ]);
+    final index = FlowTextIndex(legacy.chapters.first);
+    ReadingAnnotation multi({
+      String revision = '',
+      String quote = '😀\nSecond',
+    }) => ReadingAnnotation(
+      id: 'multi',
+      publicationId: 'book',
+      quote: quote,
+      note: 'One note',
+      color: AnnotationColor.green,
+      createdAt: date,
+      updatedAt: date,
+      locator: TextMultiChapterLocator([
+        TextOffsetLocator(
+          chapterIndex: 0,
+          offset: 0,
+          chapterId: 'a',
+          textRange: index.range(index.end - 2, index.end),
+        ),
+        TextOffsetLocator(
+          chapterIndex: 1,
+          offset: 0,
+          chapterId: 'b',
+          textRange: TextRange(
+            chapterKey: 'b',
+            revision: revision.isEmpty
+                ? FlowTextIndex(legacy.chapters[1]).revision
+                : revision,
+            start: 0,
+            end: 6,
+          ),
+        ),
+      ]),
+    );
+    final original = multi();
+    final plan = FlowReadingMigrationPlan(
+      legacy: legacy,
+      target: after,
+      chapterAliases: {'a': 'new-a', 'b': 'new-b'},
+    );
+    final migrated = plan.mapData(annotations: [original]);
+    expect(migrated.canApply, isTrue);
+    final saved = migrated.annotations.single;
+    expect(saved.id, original.id);
+    expect(saved.quote, original.quote);
+    expect(saved.note, original.note);
+    expect(saved.color, original.color);
+    expect(
+      (saved.locator as TextMultiChapterLocator).ranges.map(
+        (r) => r.textRange!.chapterKey,
+      ),
+      ['new-a', 'new-b'],
+    );
+    for (final invalid in [
+      multi(revision: 'stale-second-chapter'),
+      multi(quote: '😀\nSeconX'),
+    ]) {
+      final rejected = plan.mapData(annotations: [original, invalid]);
+      expect(rejected.canApply, isFalse);
+      expect(rejected.annotations.first, same(original));
+      expect(rejected.annotations.last, same(invalid));
+    }
+    final reordered = FlowReadingMigrationPlan(
+      legacy: legacy,
+      target: target,
+    ).mapData(annotations: [original]);
+    expect(reordered.canApply, isFalse);
+    expect(reordered.annotations.single, same(original));
+  });
+
   test('chapter proof preserves nonzero index, aliases, annotations and anchor coordinates', () {
     const before = FlowChapter(
       index: 7,

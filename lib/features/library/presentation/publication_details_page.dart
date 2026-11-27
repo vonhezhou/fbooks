@@ -630,7 +630,7 @@ String _readingPositionLabel(
           ? l10n.chapterNumber(chapterIndex + 1)
           : l10n.chapterOfTotal(chapterIndex + 1, total),
     AudioLocator(:final position) => audioTime(position),
-    EpubCfiLocator() => l10n.savedReadingPosition,
+    EpubCfiLocator() || TextMultiChapterLocator() => l10n.savedReadingPosition,
     null => l10n.notOpenedYet,
   };
 }

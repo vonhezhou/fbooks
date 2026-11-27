@@ -1,3 +1,4 @@
+import 'package:fbooks/application/reader/flow_annotation_parts.dart';
 import 'package:fbooks/application/reader/flow_text_index.dart';
 import 'package:fbooks/domain/reading/flow_document.dart';
 import 'package:fbooks/domain/reading/converted_flow_book.dart';
@@ -140,8 +141,9 @@ class FlowReadingMigrationPlan {
             chapterKey: targetKey,
           ),
         );
-      } else if (FlowTextIndex.normalize(before.text) !=
-          FlowTextIndex.normalize(after.text)) {
+      } else if (before.text != after.text &&
+          FlowTextIndex.normalize(before.text) !=
+              FlowTextIndex.normalize(after.text)) {
         _issues.add(
           FlowMigrationIssue(
             FlowMigrationIssueKind.changedCanonicalText,
@@ -315,8 +317,10 @@ class FlowReadingMigrationPlan {
         return fail(FlowMigrationIssueKind.unsupportedRangeVersion, key: key);
       }
       // 已转换记录使用目标章节键；整体身份和正文已验证后，直接核对当前目标修订。
-      if ((before == null ? index : FlowTextIndex(before)).validate(range) !=
-          TextRangeStatus.resolved) {
+      final sourceIndex = before == null || identical(before, after)
+          ? index
+          : FlowTextIndex(before);
+      if (sourceIndex.validate(range) != TextRangeStatus.resolved) {
         return fail(FlowMigrationIssueKind.invalidRange, key: key);
       }
       converted = index.range(range.start, range.end);
@@ -417,18 +421,53 @@ class FlowReadingMigrationPlan {
     }
     final mappedAnnotations = <ReadingAnnotation>[];
     for (final annotation in annotations) {
-      final locator = resolve(
-        annotation.publicationId,
-        annotation.locator,
-        annotation.id,
-      );
-      if (locator == null) continue;
-      final index = FlowTextIndex(_targetByIndex[locator.chapterIndex]!);
-      if (FlowTextIndex.normalize(index.textFor(locator.textRange!) ?? '') !=
-          FlowTextIndex.normalize(annotation.quote)) {
+      final parts = flowAnnotationParts(annotation);
+      if (parts == null) {
         failures.add(
           FlowMigrationIssue(
-            FlowMigrationIssueKind.quoteMismatch,
+            annotation.locator.textSegments.isEmpty
+                ? FlowMigrationIssueKind.unsupportedLocator
+                : FlowMigrationIssueKind.quoteMismatch,
+            recordId: annotation.id,
+          ),
+        );
+        continue;
+      }
+      final mapped = <TextOffsetLocator>[];
+      var valid = true;
+      for (final part in parts) {
+        final locator = resolve(
+          annotation.publicationId,
+          part.locator,
+          annotation.id,
+        );
+        if (locator == null) {
+          valid = false;
+          continue;
+        }
+        final index = FlowTextIndex(_targetByIndex[locator.chapterIndex]!);
+        if (FlowTextIndex.normalize(index.textFor(locator.textRange!) ?? '') !=
+            part.quote) {
+          failures.add(
+            FlowMigrationIssue(
+              FlowMigrationIssueKind.quoteMismatch,
+              recordId: annotation.id,
+            ),
+          );
+          valid = false;
+        }
+        mapped.add(locator);
+      }
+      if (!valid) continue;
+      final ReadingLocator locator;
+      try {
+        locator = annotation.locator is TextMultiChapterLocator
+            ? TextMultiChapterLocator(mapped)
+            : mapped.single;
+      } on ArgumentError {
+        failures.add(
+          FlowMigrationIssue(
+            FlowMigrationIssueKind.invalidRange,
             recordId: annotation.id,
           ),
         );

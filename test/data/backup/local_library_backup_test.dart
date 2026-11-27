@@ -1,3 +1,5 @@
+import 'package:fbooks/data/persistence/drift_reading_annotation_repository.dart';
+import 'package:fbooks/domain/reading/reading_annotation.dart';
 import 'package:fbooks/data/persistence/drift_publication_repository.dart';
 import 'package:fbooks/data/persistence/drift_publication_metadata_repository.dart';
 import 'package:fbooks/domain/publication/publication_metadata.dart';
@@ -129,6 +131,66 @@ void main() {
     await source.close();
     await target.close();
     await directory.delete(recursive: true);
+  });
+
+  test('backup restores one cross-chapter annotation with both source identities and one editable note', () async {
+    await source.customStatement('DELETE FROM stored_reading_annotations');
+    final time = DateTime.utc(2026, 11, 25);
+    final annotation = ReadingAnnotation(
+      id: 'one-multi',
+      publicationId: 'book',
+      locator: TextMultiChapterLocator([
+        TextOffsetLocator(
+          chapterIndex: 0,
+          offset: 0,
+          textRange: TextRange(
+            chapterKey: 'a',
+            revision: 'ra',
+            start: 4,
+            end: 8,
+          ),
+        ),
+        TextOffsetLocator(
+          chapterIndex: 1,
+          offset: 0,
+          textRange: TextRange(
+            chapterKey: 'b',
+            revision: 'rb',
+            start: 0,
+            end: 6,
+          ),
+        ),
+      ]),
+      quote: 'Next\nSecond',
+      note: 'One note',
+      color: AnnotationColor.blue,
+      createdAt: time,
+      updatedAt: time,
+    );
+    await DriftReadingAnnotationRepository(source).save(annotation);
+    final archive = await exporter.create(includeBooks: true);
+    final plan = await importer.inspect(archive);
+    await importer.restore(plan.id);
+    final restored = (await DriftReadingAnnotationRepository(
+      target,
+    ).list('book')).single;
+    expect(restored.id, annotation.id);
+    expect(restored.note, annotation.note);
+    expect(restored.quote, annotation.quote);
+    expect(restored.color, annotation.color);
+    final locator = restored.locator as TextMultiChapterLocator;
+    expect(
+      locator.ranges.map(
+        (r) => (
+          r.chapterIndex,
+          r.textRange!.chapterKey,
+          r.textRange!.revision,
+          r.textRange!.start,
+          r.textRange!.end,
+        ),
+      ),
+      [(0, 'a', 'ra', 4, 8), (1, 'b', 'rb', 0, 6)],
+    );
   });
 
   test('metadata overrides round trip separately from source and can restore source after recovery', () async {

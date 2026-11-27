@@ -81,6 +81,15 @@ class ReadingLocatorCodec {
       );
     }
     return switch (locator) {
+      TextMultiChapterLocator(:final ranges) => StoredReadingLocator(
+        type: 'text-multi-range',
+        value: jsonEncode({
+          'version': 1,
+          'chapters': [
+            for (final range in ranges) jsonDecode(encode(range).value),
+          ],
+        }),
+      ),
       AudioLocator(:final trackId, :final revision, :final position) =>
         StoredReadingLocator(
           type: 'audio-clock',
@@ -118,6 +127,27 @@ class ReadingLocatorCodec {
   }
 
   static ReadingLocator decode({required String type, required String value}) {
+    if (type == 'text-multi-range') {
+      final data = jsonDecode(value);
+      if (data is! Map<String, dynamic> ||
+          data['version'] != 1 ||
+          data['chapters'] is! List) {
+        throw const FormatException('Invalid multi-chapter reading locator');
+      }
+      try {
+        return TextMultiChapterLocator([
+          for (final item in data['chapters'] as List)
+            decode(type: 'text-range', value: jsonEncode(item))
+                as TextOffsetLocator,
+        ]);
+      } on ArgumentError {
+        throw const FormatException('Invalid multi-chapter reading locator');
+      } on TypeError {
+        throw const FormatException('Invalid multi-chapter reading locator');
+      } on AssertionError {
+        throw const FormatException('Invalid multi-chapter reading locator');
+      }
+    }
     if (type == 'audio-clock') {
       final data = jsonDecode(value) as Map<String, dynamic>;
       final track = data['track'] as String;

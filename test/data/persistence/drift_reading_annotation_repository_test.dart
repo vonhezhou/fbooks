@@ -114,6 +114,71 @@ void main() {
     });
     tearDown(() => database.close());
 
+    test('one cross-chapter annotation stays one row through retry edit and deletion and cannot move its second range', () async {
+      final time = DateTime.utc(2026, 11, 25);
+      ReadingAnnotation note({int secondEnd = 6}) => ReadingAnnotation(
+        id: 'one-multi',
+        publicationId: book.id,
+        locator: TextMultiChapterLocator([
+          TextOffsetLocator(
+            chapterIndex: 0,
+            offset: 0,
+            textRange: TextRange(
+              chapterKey: 'a',
+              revision: 'ra',
+              start: 4,
+              end: 8,
+            ),
+          ),
+          TextOffsetLocator(
+            chapterIndex: 1,
+            offset: 0,
+            textRange: TextRange(
+              chapterKey: 'b',
+              revision: 'rb',
+              start: 0,
+              end: secondEnd,
+            ),
+          ),
+        ]),
+        quote: 'Next\nSecond',
+        color: AnnotationColor.yellow,
+        note: '',
+        createdAt: time,
+        updatedAt: time,
+      );
+      final original = note();
+      await repository.save(original);
+      await repository.save(original);
+      await repository.save(
+        original.edit(
+          color: AnnotationColor.blue,
+          note: 'One edited note',
+          updatedAt: time.add(const Duration(hours: 1)),
+        ),
+      );
+      await expectLater(
+        repository.save(note(secondEnd: 7)),
+        throwsArgumentError,
+      );
+      final restored = (await repository.list(book.id)).single;
+      expect(restored.id, original.id);
+      expect(restored.quote, original.quote);
+      expect(restored.note, 'One edited note');
+      expect(restored.color, AnnotationColor.blue);
+      expect(restored.createdAt.toUtc(), original.createdAt.toUtc());
+      expect(
+        (restored.locator as TextMultiChapterLocator)
+            .ranges
+            .last
+            .textRange!
+            .end,
+        6,
+      );
+      await repository.delete(book.id, restored.id);
+      expect(await repository.list(book.id), isEmpty);
+    });
+
     test(
       'PDF ranges retain one multi-page annotation through edits and retries',
       () async {

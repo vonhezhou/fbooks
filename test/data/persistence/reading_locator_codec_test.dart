@@ -1,8 +1,160 @@
+import 'dart:convert';
+
 import 'package:fbooks/data/persistence/reading_locator_codec.dart';
 import 'package:fbooks/domain/reading/reading_locator.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+  TextOffsetLocator part(
+    int chapter, {
+    String? key,
+    int start = 0,
+    int end = 3,
+  }) => TextOffsetLocator(
+    chapterIndex: chapter,
+    offset: 0,
+    chapterId: key ?? 'chapter:$chapter',
+    textRange: TextRange(
+      chapterKey: key ?? 'chapter:$chapter',
+      revision: 'revision:$chapter',
+      start: start,
+      end: end,
+    ),
+  );
+
+  test('one multi-chapter locator round trips each stable range without changing old text-range bytes', () {
+    final first = part(2, start: 7, end: 11);
+    final second = part(3, end: 4);
+    final original = TextMultiChapterLocator([first, second]);
+    final oldBefore = ReadingLocatorCodec.encode(first);
+    final stored = ReadingLocatorCodec.encode(original);
+    expect(stored.type, 'text-multi-range');
+    final restored = ReadingLocatorCodec.decode(
+      type: stored.type,
+      value: stored.value,
+    ) as TextMultiChapterLocator;
+    expect(restored.ranges.map((p) => p.chapterIndex), [2, 3]);
+    expect(restored.ranges.map((p) => p.textRange!.chapterKey), [
+      'chapter:2',
+      'chapter:3',
+    ]);
+    expect(restored.ranges.map((p) => p.textRange!.revision), [
+      'revision:2',
+      'revision:3',
+    ]);
+    expect(restored.ranges.map((p) => (p.textRange!.start, p.textRange!.end)), [
+      (7, 11),
+      (0, 4),
+    ]);
+    expect(ReadingLocatorCodec.encode(first).type, 'text-range');
+    expect(ReadingLocatorCodec.encode(first).value, oldBefore.value);
+    expect(ReadingLocatorCodec.encode(restored).value, stored.value);
+  });
+
+  test('multi-chapter ranges reject unordered, repeated, empty and unsupported source segments', () {
+    final cases = [
+      [part(1)],
+      [part(2), part(1)],
+      [part(1), part(1)],
+      [part(1, key: 'same'), part(2, key: 'same')],
+      [part(1, start: 2, end: 2), part(2)],
+      [part(1), TextOffsetLocator(chapterIndex: 2, offset: 0)],
+      [
+        part(1),
+        TextOffsetLocator(
+          chapterIndex: 2,
+          offset: 0,
+          chapterId: 'different',
+          textRange: part(2).textRange,
+        ),
+      ],
+      [
+        part(1),
+        TextOffsetLocator(
+          chapterIndex: 2,
+          offset: 0,
+          textRange: TextRange(
+            chapterKey: 'two',
+            revision: 'r',
+            start: 0,
+            end: 1,
+            version: 2,
+          ),
+        ),
+      ],
+    ];
+    for (final ranges in cases) {
+      expect(() => TextMultiChapterLocator(ranges), throwsArgumentError);
+    }
+  });
+
+  test(
+    'corrupt multi-chapter payloads fail as format errors before restoration',
+    () {
+      final first = jsonDecode(
+        ReadingLocatorCodec.encode(part(1)).value,
+      ) as Map<String, dynamic>;
+      final second = jsonDecode(
+        ReadingLocatorCodec.encode(part(2)).value,
+      ) as Map<String, dynamic>;
+      final invalid = [
+        {
+          'version': 2,
+          'chapters': [first, second],
+        },
+        {
+          'version': 1,
+          'chapters': [first],
+        },
+        {
+          'version': 1,
+          'chapters': [second, first],
+        },
+        {
+          'version': 1,
+          'chapters': [
+            first,
+            {...second, 'key': first['key']},
+          ],
+        },
+        {
+          'version': 1,
+          'chapters': [
+            first,
+            {...second, 'end': 0},
+          ],
+        },
+        {
+          'version': 1,
+          'chapters': [
+            first,
+            {...second, 'index': -1},
+          ],
+        },
+        {
+          'version': 1,
+          'chapters': [
+            first,
+            {...second, 'revision': ''},
+          ],
+        },
+        {
+          'version': 1,
+          'chapters': [first, 'not a range'],
+        },
+      ];
+      for (final value in invalid) {
+        expect(
+          () => ReadingLocatorCodec.decode(
+            type: 'text-multi-range',
+            value: jsonEncode(value),
+          ),
+          throwsFormatException,
+        );
+      }
+    },
+  );
+
   test('audio clocks round trip stable track identity independently of text and page locators', () {
     final locator = AudioLocator(
       trackId: 'audio-track',

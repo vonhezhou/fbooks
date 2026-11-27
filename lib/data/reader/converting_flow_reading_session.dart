@@ -1,3 +1,4 @@
+import 'package:fbooks/application/reader/flow_annotation_parts.dart';
 import 'package:fbooks/application/reader/converted_flow_reading_session.dart';
 import 'package:fbooks/application/reader/flow_reading_migration.dart';
 import 'package:fbooks/application/reader/flow_reading_session.dart';
@@ -74,7 +75,13 @@ class ConvertingFlowReadingSessionFactory
         final backend = await converter();
         if (backend is FlowChapterPublicationConverter) {
           chapterArtifact = await (backend as FlowChapterPublicationConverter)
-              .convertChapters(publication, isCancelled: isCancelled);
+              .convertChapters(
+                publication,
+                isCancelled: isCancelled,
+                sourceDigestHint: old is FlowSourceDigestReadingSession
+                    ? (old as FlowSourceDigestReadingSession).sourceDigest
+                    : null,
+              );
           final result = chapterArtifact.result;
           artifact = FlowConversionArtifact(
             key: chapterArtifact.key,
@@ -99,6 +106,7 @@ class ConvertingFlowReadingSessionFactory
         return fallback(FlowCompatibilityReason.conversionUnavailable);
       }
       checkCancelled();
+      _logger.fine('EPUB conversion artifact ready.');
       final search = old is FlowSearchReadingSession
           ? old as FlowSearchReadingSession
           : null;
@@ -111,6 +119,7 @@ class ConvertingFlowReadingSessionFactory
               artifact.book.document.chapters.length) {
         return fallback(FlowCompatibilityReason.changedDocument);
       }
+      _logger.fine('EPUB compatibility preflight started.');
       final proof = await _verifyChapters(
         publication.id,
         old,
@@ -122,6 +131,7 @@ class ConvertingFlowReadingSessionFactory
             : chapterArtifact.reader.loadChapter,
         checkCancelled,
       );
+      _logger.fine('EPUB compatibility preflight finished.');
       if (proof.reason != null) return fallback(proof.reason!);
       final converted = selected = chapterArtifact == null
           ? ConvertedFlowReadingSession.withChapterKeys(
@@ -140,7 +150,9 @@ class ConvertingFlowReadingSessionFactory
         return _SelectedFlowSession(converted, mediaDelegate: old);
       }
       legacyClosed = true;
+      _logger.fine('EPUB legacy session close started.');
       await old.close();
+      _logger.fine('EPUB legacy session close finished.');
       checkCancelled();
       transferred = true;
       return _SelectedFlowSession(converted);
@@ -228,8 +240,15 @@ class ConvertingFlowReadingSessionFactory
         )) {
       return fail(FlowCompatibilityReason.changedDocument);
     }
+    // 单章且句柄已固定输入时，只在本次开书内保留已读正文，供稍后加载的最新记录验证。
+    // 多章继续按原预算释放正文，不能把此处扩成整书缓存或跨开书的兼容证明。
+    final retainSingleChapter =
+        headers.chapters.length == 1 && old is FlowSourceDigestReadingSession;
+    FlowChapter? fixedChapter;
     Future<FlowChapter> readBefore(int i) async {
       check();
+      final retained = fixedChapter;
+      if (retained != null && retained.index == i) return retained;
       final chapter = await search.loadSearchChapter(i);
       if (chapter.index != i ||
           chapter.sourceKey != headers.chapters[i].sourceKey) {
@@ -237,30 +256,104 @@ class ConvertingFlowReadingSessionFactory
           'Legacy chapter identity changed during preflight',
         );
       }
+      if (retainSingleChapter) fixedChapter = chapter;
       return chapter;
     }
 
-    // 当前一对正文用完即释放；不得积累 before/target 文字文档或用摘要代替全文比较。
-    for (var i = 0; i < headers.chapters.length; i++) {
-      final before = await readBefore(i);
+    Future<T> readForProof<T>(
+      int i,
+      String kind,
+      Future<T> Function() read,
+    ) async {
+      if (_logger.isLoggable(Level.FINEST)) {
+        _logger.finest('EPUB preflight $i $kind started.');
+      }
+      final value = await read();
+      if (_logger.isLoggable(Level.FINEST)) {
+        _logger.finest('EPUB preflight $i $kind finished.');
+      }
+      return value;
+    }
+
+    int characters(int i) =>
+        book.document.chapters[i].estimatedCharacterCount ??
+        book.document.chapters[i].text.length;
+
+    Future<({bool matches, Map<String, int> anchors})> proveChapter(
+      int i,
+    ) async {
       check();
-      final after = await readAfter(i);
-      if (after.index != i ||
-          after.sourceKey != targetHeaders.chapters[i].sourceKey ||
-          !FlowReadingMigrationPlan.chapter(
+      if (_logger.isLoggable(Level.FINER) && i % 16 == 0) {
+        _logger.finer('EPUB chapter preflight $i/${headers.chapters.length}.');
+      }
+      final legacyRead = readForProof(i, 'legacy read', () => readBefore(i));
+      Future<FlowChapter> readConverted() async {
+        // 超长单章先等旧正文到位，减少解析中间树与目标分窗对象同时在途。
+        // 锚点仍并发；取消后不再启动目标 I/O，外层 wait 排空已开始的读取。
+        if (headers.chapters.length == 1 && characters(i) > 32768) {
+          await legacyRead;
+          check();
+        }
+        return readAfter(i);
+      }
+
+      // 内外两层 wait 都排空全部已启动读取，不泄露晚到的 I/O 错误。
+      final loaded = await Future.wait<Object>([
+        legacyRead,
+        readForProof(i, 'converted read', readConverted),
+        readForProof(i, 'anchor read', () => anchors.loadUniqueAnchors(i)),
+      ]);
+      check();
+      final before = loaded[0] as FlowChapter;
+      final after = loaded[1] as FlowChapter;
+      final matches =
+          after.index == i &&
+          after.sourceKey == targetHeaders.chapters[i].sourceKey &&
+          FlowReadingMigrationPlan.chapter(
             publicationId: publicationId,
             legacyChapter: before,
             targetChapter: after,
             chapterAliases: aliases,
-          ).documentsMatch) {
-        return fail(FlowCompatibilityReason.changedDocument);
+          ).documentsMatch;
+      if (_logger.isLoggable(Level.FINEST)) {
+        _logger.finest('EPUB preflight $i comparison finished.');
       }
+      return (matches: matches, anchors: loaded[2] as Map<String, int>);
     }
+
+    final legacyAnchors = <Map<String, int>>[];
+    for (var start = 0; start < headers.chapters.length;) {
+      // 小章最多四章共享原32K规范单位预算；超长章继续单章读取。
+      var end = start + 1;
+      var total = characters(start);
+      while (end < headers.chapters.length &&
+          end - start < 4 &&
+          characters(end) <= 32768 - total) {
+        total += characters(end);
+        end++;
+      }
+      late List<({bool matches, Map<String, int> anchors})> proofs;
+      try {
+        proofs = await Future.wait([
+          for (var i = start; i < end; i++) proveChapter(i),
+        ]);
+      } catch (_) {
+        // 已接受的取消仍优先于并发 I/O 错误。
+        check();
+        rethrow;
+      }
+      check();
+      for (final proof in proofs) {
+        if (!proof.matches) {
+          return fail(FlowCompatibilityReason.changedDocument);
+        }
+        legacyAnchors.add(proof.anchors);
+      }
+      start = end;
+    }
+    _logger.fine('EPUB anchor comparison started.');
     final anchorIssues = shape.compareAnchors(
-      legacyAnchors: [
-        for (var i = 0; i < headers.chapters.length; i++)
-          await anchors.loadUniqueAnchors(i),
-      ],
+      legacyAnchors: legacyAnchors,
       targetAnchors: [
         for (final chapter in book.anchors)
           {
@@ -273,9 +366,12 @@ class ConvertingFlowReadingSessionFactory
     if (anchorIssues.isNotEmpty) {
       return fail(FlowCompatibilityReason.changedAnchors);
     }
+    _logger.fine('EPUB anchor comparison finished.');
     FlowReadingCompatibilityRecords records;
     try {
+      _logger.fine('EPUB record loading started.');
       records = await loadRecords(publicationId);
+      _logger.fine('EPUB record loading finished.');
     } on Exception {
       return fail(FlowCompatibilityReason.recordsUnavailable);
     }
@@ -312,11 +408,32 @@ class ConvertingFlowReadingSessionFactory
       target.bookmarks.add(bookmark);
     }
     for (final annotation in records.annotations) {
-      final target = group(annotation.locator);
-      if (target == null) {
+      final parts = flowAnnotationParts(
+        annotation,
+        chapterPositions: positions,
+      );
+      if (parts == null) {
         return fail(FlowCompatibilityReason.unsupportedRecords);
       }
-      target.annotations.add(annotation);
+      for (final part in parts) {
+        final target = group(part.locator);
+        if (target == null) {
+          return fail(FlowCompatibilityReason.unsupportedRecords);
+        }
+        // 仅为逐章证明投影，不写库、不拆分用户的一条批注。
+        target.annotations.add(
+          ReadingAnnotation(
+            id: annotation.id,
+            publicationId: annotation.publicationId,
+            locator: part.locator,
+            quote: part.quote,
+            color: annotation.color,
+            note: annotation.note,
+            createdAt: annotation.createdAt,
+            updatedAt: annotation.updatedAt,
+          ),
+        );
+      }
     }
     for (final locator in records.speechLocators) {
       final target = group(locator);
@@ -325,7 +442,7 @@ class ConvertingFlowReadingSessionFactory
       }
       target.speech.add(locator);
     }
-    // 全文与锚点已证明不变；只为实际记录所在章重读旧正文，按同一旧身份规则检查。
+    // 全文与锚点已证明不变；为实际记录取得旧正文，按同一旧身份规则检查。
     for (final entry in groups.entries) {
       final before = await readBefore(entry.key);
       final identity = FlowReadingMigrationPlan.chapter(

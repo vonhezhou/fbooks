@@ -45,6 +45,70 @@ ReadingAnnotation mark({String publicationId = 'book'}) => ReadingAnnotation(
 );
 
 void main() {
+  test('JSON and Markdown export one cross-chapter note with every stable source range', () {
+    final time = DateTime.utc(2026, 11, 25);
+    final annotation = ReadingAnnotation(
+      id: 'one-multi',
+      publicationId: book.id,
+      locator: TextMultiChapterLocator([
+        TextOffsetLocator(
+          chapterIndex: 0,
+          offset: 0,
+          textRange: TextRange(
+            chapterKey: 'a',
+            revision: 'ra',
+            start: 4,
+            end: 8,
+          ),
+        ),
+        TextOffsetLocator(
+          chapterIndex: 1,
+          offset: 0,
+          textRange: TextRange(
+            chapterKey: 'b',
+            revision: 'rb',
+            start: 0,
+            end: 6,
+          ),
+        ),
+      ]),
+      quote: 'Next\nSecond',
+      note: 'One note',
+      color: AnnotationColor.pink,
+      createdAt: time,
+      updatedAt: time,
+    );
+    final data = jsonDecode(
+      utf8.decode(
+        encodeAnnotations(book, [
+          annotation,
+        ], AnnotationExportFormat.json).bytes,
+      ),
+    ) as Map<String, dynamic>;
+    final row = (data['annotations'] as List).single as Map<String, dynamic>;
+    final stored = row['locator'] as Map<String, dynamic>;
+    final restored = ReadingLocatorCodec.decode(
+      type: stored['type'] as String,
+      value: jsonEncode(stored['value']),
+    ) as TextMultiChapterLocator;
+    expect(row['id'], annotation.id);
+    expect(row['note'], annotation.note);
+    expect(row['quote'], annotation.quote);
+    expect(restored.ranges.map((r) => r.textRange!.chapterKey), ['a', 'b']);
+    expect(restored.ranges.map((r) => r.textRange!.revision), ['ra', 'rb']);
+    final markdown = utf8.decode(
+      encodeAnnotations(book, [
+        annotation,
+      ], AnnotationExportFormat.markdown).bytes,
+    );
+    expect(
+      RegExp(r'^## 批注 ', multiLine: true).allMatches(markdown),
+      hasLength(1),
+    );
+    expect(markdown, contains('text-multi-range'));
+    expect(markdown, contains('One note'));
+  });
+
   test('PDF JSON and Markdown preserve multi-page range identity', () {
     final now = DateTime(2026);
     final annotation = ReadingAnnotation(

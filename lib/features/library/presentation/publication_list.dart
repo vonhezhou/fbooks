@@ -654,7 +654,8 @@ class _PublicationSubtitle extends StatelessWidget {
         context,
       ).resumeChapterNumber(chapterIndex + 1),
       AudioLocator() => AppLocalizations.of(context).audioPlay,
-      EpubCfiLocator() => AppLocalizations.of(context).continueReading,
+      EpubCfiLocator() ||
+      TextMultiChapterLocator() => AppLocalizations.of(context).continueReading,
       null => null,
     };
     return Column(

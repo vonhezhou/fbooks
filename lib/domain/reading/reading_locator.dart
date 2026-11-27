@@ -92,6 +92,53 @@ class TextOffsetLocator extends ReadingLocator {
   final TextRange? textRange;
 }
 
+/// 一条批注按章节顺序持有的稳定文本范围。
+///
+/// 每章保留独立 key、revision 和规范坐标，旧单章定位不改写。
+class TextMultiChapterLocator extends ReadingLocator {
+  TextMultiChapterLocator(Iterable<TextOffsetLocator> ranges)
+    : ranges = List.unmodifiable(ranges) {
+    final keys = <String>{};
+    var previous = -1;
+    if (this.ranges.length < 2) {
+      throw ArgumentError(
+        'A multi-chapter locator requires at least two chapters',
+      );
+    }
+    for (final locator in this.ranges) {
+      final range = locator.textRange;
+      if (locator.chapterIndex <= previous ||
+          locator.offset < 0 ||
+          (locator.paragraphIndex == null) !=
+              (locator.characterOffset == null) ||
+          (locator.paragraphIndex != null && locator.paragraphIndex! < 0) ||
+          (locator.characterOffset != null && locator.characterOffset! < 0) ||
+          range == null ||
+          range.version != 1 ||
+          range.start >= range.end ||
+          (locator.chapterId != null &&
+              locator.chapterId != range.chapterKey) ||
+          !keys.add(range.chapterKey)) {
+        throw ArgumentError(
+          'Multi-chapter ranges require ordered unique stable chapters',
+        );
+      }
+      previous = locator.chapterIndex;
+    }
+  }
+
+  final List<TextOffsetLocator> ranges;
+}
+
+/// 文本定位中可分别验证、展示及跳转的章节部分。
+extension TextLocatorSegments on ReadingLocator {
+  Iterable<TextOffsetLocator> get textSegments => switch (this) {
+    TextOffsetLocator locator => [locator],
+    TextMultiChapterLocator(:final ranges) => ranges,
+    _ => const [],
+  };
+}
+
 /// 章节规范文本中的半开区间，空区间表示阅读光标。
 ///
 /// version 1 忽略空白和对象占位符，以 UTF-16 单元计数。

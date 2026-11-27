@@ -15,6 +15,7 @@ class ReadingAnnotation {
     required this.updatedAt,
   }) {
     final validRange = switch (locator) {
+      TextMultiChapterLocator() => true,
       TextOffsetLocator(textRange: final TextRange range) =>
         range.start < range.end,
       PdfPageLocator(:final pageNumber, :final textRanges) =>

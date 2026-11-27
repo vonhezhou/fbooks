@@ -1,8 +1,11 @@
 import 'package:fbooks/data/reader/flow_conversion_cache_guard.dart';
 
 import 'dart:async';
+import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
+
+import 'package:archive/archive.dart';
 
 import 'package:fbooks/application/reader/flow_reading_migration.dart';
 import 'package:fbooks/application/reader/flow_reading_session.dart';
@@ -38,6 +41,34 @@ class _ObserveLegacy implements FlowReadingSessionFactory {
     opened.add(session);
     return decorate?.call(session) ?? session;
   }
+}
+
+Uint8List _boundedChapterFixture({
+  bool longFirst = false,
+  int chapterCount = 5,
+  int? charactersPerChapter,
+}) {
+  final files = <String, String>{
+    'mimetype': 'application/epub+zip',
+    'META-INF/container.xml': '<container xmlns="urn:oasis:names:tc:opendocument:xmlns:container"><rootfiles><rootfile full-path="OPS/book.opf"/></rootfiles></container>',
+    'OPS/book.opf':
+        '''<package xmlns="http://www.idpf.org/2007/opf" version="2.0" unique-identifier="id"><metadata xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:identifier id="id">four</dc:identifier><dc:title>Four</dc:title><dc:language>en</dc:language></metadata><manifest><item id="toc" href="toc.ncx" media-type="application/x-dtbncx+xml"/>${List.generate(chapterCount, (i) => '<item id="c$i" href="$i.xhtml" media-type="application/xhtml+xml"/>').join()}</manifest><spine toc="toc">${List.generate(chapterCount, (i) => '<itemref idref="c$i"/>').join()}</spine></package>''',
+    'OPS/toc.ncx':
+        '<ncx xmlns="http://www.daisy.org/z3986/2005/ncx/"><head/><docTitle><text>Four</text></docTitle><navMap>${List.generate(chapterCount, (i) => '<navPoint id="c$i" playOrder="${i + 1}"><navLabel><text>Chapter $i</text></navLabel><content src="$i.xhtml"/></navPoint>').join()}</navMap></ncx>',
+    for (var i = 0; i < chapterCount; i++)
+      'OPS/$i.xhtml':
+          '<html><body><p>${longFirst && i == 0
+              ? '正文' * 17000
+              : charactersPerChapter == null
+              ? 'Chapter $i text'
+              : '字' * charactersPerChapter}</p></body></html>',
+  };
+  final archive = Archive();
+  for (final entry in files.entries) {
+    final bytes = utf8.encode(entry.value);
+    archive.addFile(ArchiveFile(entry.key, bytes.length, bytes));
+  }
+  return Uint8List.fromList(ZipEncoder().encode(archive));
 }
 
 class _Converter implements FlowPublicationConverter {
@@ -110,6 +141,409 @@ void main() {
     registerFont: registerFont,
   );
 
+  for (final fixedInput in [true, false]) {
+    test(
+      'single chapter latest records keep fixed input boundary fixed=$fixedInput',
+      () async {
+        await source.writeAsBytes(
+          _boundedChapterFixture(chapterCount: 1, charactersPerChapter: 40000),
+        );
+        final independent = await LocalFlowReadingSessionFactory().open(
+          publication,
+        );
+        final chapter = await (independent as FlowSearchReadingSession)
+            .loadSearchChapter(0);
+        final index = FlowTextIndex(chapter);
+        await independent.close();
+        final reads = <int>[];
+        legacy.decorate = (delegate) => fixedInput
+            ? _FixedSearchSession(delegate, reads.add)
+            : _OrderedSearchSession(delegate, reads.add);
+        var recordLoads = 0;
+        final readsAtRecordLoad = <int>[];
+        for (final invalid in [false, true]) {
+          final session = await factory(
+            loadRecords: (_) async {
+              // 最新记录仍在完整章节和锚点证明后加载，不能缓存上一轮记录。
+              recordLoads++;
+              readsAtRecordLoad.add(reads.length);
+              return FlowReadingCompatibilityRecords(
+                progress: ReadingProgress(
+                  publicationId: publication.id,
+                  locator: TextOffsetLocator(
+                    chapterIndex: 0,
+                    offset: 0,
+                    textRange: invalid
+                        ? TextRange(
+                            chapterKey: index.chapterKey,
+                            revision: 'changed',
+                            start: 12,
+                            end: 12,
+                          )
+                        : index.range(12, 12),
+                  ),
+                  updatedAt: DateTime.utc(2026, 11, 26),
+                ),
+              );
+            },
+          ).open(publication);
+          try {
+            expect(
+              (session as FlowCompatibilityReadingSession).compatibilityReason,
+              invalid ? FlowCompatibilityReason.unsupportedRecords : isNull,
+            );
+          } finally {
+            await session.close();
+          }
+        }
+        expect(recordLoads, 2);
+        expect(readsAtRecordLoad, fixedInput ? [1, 2] : [1, 3]);
+        expect(reads, List.filled(fixedInput ? 2 : 4, 0));
+      },
+    );
+  }
+
+  test(
+    'multiple fixed chapters keep bounded proof and reread record chapter',
+    () async {
+      await source.writeAsBytes(_boundedChapterFixture());
+      final independent = await LocalFlowReadingSessionFactory().open(
+        publication,
+      );
+      final index = FlowTextIndex(
+        await (independent as FlowSearchReadingSession).loadSearchChapter(0),
+      );
+      await independent.close();
+      final reads = <int>[];
+      legacy.decorate = (delegate) => _FixedSearchSession(delegate, reads.add);
+      final session = await factory(
+        loadRecords: (_) async {
+          expect(reads, [0, 1, 2, 3, 4]);
+          return FlowReadingCompatibilityRecords(
+            progress: ReadingProgress(
+              publicationId: publication.id,
+              locator: TextOffsetLocator(
+                chapterIndex: 0,
+                offset: 0,
+                textRange: index.range(0, 0),
+              ),
+              updatedAt: DateTime.utc(2026, 11, 26),
+            ),
+          );
+        },
+      ).open(publication);
+      try {
+        expect(
+          (session as FlowCompatibilityReadingSession).compatibilityReason,
+          isNull,
+        );
+        expect(reads, [0, 1, 2, 3, 4, 0]);
+      } finally {
+        await session.close();
+      }
+    },
+  );
+
+  for (final (longFirst, charactersPerChapter, firstBatch) in [
+    (false, null, [0, 1, 2, 3]),
+    (true, null, [0]),
+    (false, 10000, [0, 1, 2]),
+    (false, 8192, [0, 1, 2, 3]),
+    (false, 8193, [0, 1, 2]),
+  ]) {
+    test(
+      'preflight bounds in-flight chapters and holds records longFirst=$longFirst characters=$charactersPerChapter',
+      () async {
+        await source.writeAsBytes(
+          _boundedChapterFixture(
+            longFirst: longFirst,
+            charactersPerChapter: charactersPerChapter,
+          ),
+        );
+        late _GatedSearchSession gated;
+        late _ObservedChapterReader reader;
+        final prepared = Completer<void>();
+        legacy.decorate = (session) {
+          gated = _GatedSearchSession(session);
+          prepared.complete();
+          return gated;
+        };
+        final backend = _ChapterConverter((_) async {
+          final artifact = await converter.convertChapters(publication);
+          reader = _ObservedChapterReader(
+            artifact.reader,
+            (chapter) => chapter,
+          );
+          return FlowChapterConversionArtifact(
+            key: artifact.key,
+            result: artifact.result,
+            reader: reader,
+          );
+        });
+        var recordsRead = false;
+        final opening = factory(
+          conversion: backend,
+          loadRecords: (_) async {
+            recordsRead = true;
+            return const FlowReadingCompatibilityRecords();
+          },
+        ).open(publication);
+        try {
+          await prepared.future;
+          await gated.searchStarted.future;
+          if (!longFirst) await gated.secondSearchStarted.future;
+          expect(gated.requested, firstBatch);
+          expect(reader.seen, firstBatch);
+          expect(recordsRead, isFalse);
+        } finally {
+          if (!gated.release.isCompleted) gated.release.complete();
+          await (await opening).close();
+        }
+        expect(gated.requested, [0, 1, 2, 3, 4]);
+        expect(reader.seen, [0, 1, 2, 3, 4]);
+        expect(recordsRead, isTrue);
+        expect(gated.closed, isTrue);
+        expect(gated.finishedWhenCloseCalled, gated.requested.toSet());
+      },
+    );
+  }
+
+  test('oversized single chapter defers target until legacy while anchors stay in flight', () async {
+    await source.writeAsBytes(
+      _boundedChapterFixture(chapterCount: 1, charactersPerChapter: 40000),
+    );
+    late _GatedSearchSession gated;
+    late _ObservedChapterReader reader;
+    final prepared = Completer<void>();
+    final releaseAnchors = Completer<void>();
+    final convertedLoaded = Completer<void>();
+    legacy.decorate = (session) {
+      gated = _GatedSearchSession(session, anchorRelease: releaseAnchors);
+      prepared.complete();
+      return gated;
+    };
+    final backend = _ChapterConverter((_) async {
+      final artifact = await converter.convertChapters(publication);
+      reader = _ObservedChapterReader(artifact.reader, (chapter) {
+        if (!convertedLoaded.isCompleted) convertedLoaded.complete();
+        return chapter;
+      });
+      return FlowChapterConversionArtifact(
+        key: artifact.key,
+        result: artifact.result,
+        reader: reader,
+      );
+    });
+    var recordsRead = false;
+    final opening = factory(
+      conversion: backend,
+      loadRecords: (_) async {
+        recordsRead = true;
+        return const FlowReadingCompatibilityRecords();
+      },
+    ).open(publication);
+    await prepared.future;
+    await gated.searchStarted.future;
+    try {
+      expect(gated.anchorStarted.isCompleted, isTrue);
+      expect(reader.seen, isEmpty);
+      expect(recordsRead, isFalse);
+      gated.release.complete();
+      await convertedLoaded.future;
+      expect(gated.finished, {0});
+      expect(releaseAnchors.isCompleted, isFalse);
+      expect(recordsRead, isFalse);
+      releaseAnchors.complete();
+      final session = await opening;
+      expect(
+        (session as FlowCompatibilityReadingSession).compatibilityReason,
+        isNull,
+      );
+      expect(recordsRead, isTrue);
+    } finally {
+      if (!gated.release.isCompleted) gated.release.complete();
+      if (!releaseAnchors.isCompleted) releaseAnchors.complete();
+      await (await opening).close();
+    }
+    expect(reader.closed, isTrue);
+    expect(gated.closed, isTrue);
+  });
+
+  for (final cancelWaitingRead in [false, true]) {
+    test('oversized single chapter drains anchors without target after legacy abort cancel=$cancelWaitingRead', () async {
+      await source.writeAsBytes(
+        _boundedChapterFixture(chapterCount: 1, charactersPerChapter: 40000),
+      );
+      late _GatedSearchSession gated;
+      late _ObservedChapterReader reader;
+      final prepared = Completer<void>();
+      final releaseAnchors = Completer<void>();
+      legacy.decorate = (session) {
+        gated = _GatedSearchSession(
+          session,
+          anchorRelease: releaseAnchors,
+          searchFailure: cancelWaitingRead
+              ? null
+              : const FileSystemException('legacy unavailable'),
+        );
+        prepared.complete();
+        return gated;
+      };
+      final backend = _ChapterConverter((_) async {
+        final artifact = await converter.convertChapters(publication);
+        reader = _ObservedChapterReader(artifact.reader, (chapter) => chapter);
+        return FlowChapterConversionArtifact(
+          key: artifact.key,
+          result: artifact.result,
+          reader: reader,
+        );
+      });
+      var cancelled = false;
+      var recordsRead = false;
+      final opening = factory(
+        conversion: backend,
+        loadRecords: (_) async {
+          recordsRead = true;
+          return const FlowReadingCompatibilityRecords();
+        },
+      ).openCancellable(publication, isCancelled: () => cancelled);
+      final rejected = cancelWaitingRead
+          ? expectLater(opening, throwsA(isA<FlowConversionCancelled>()))
+          : null;
+      await prepared.future;
+      await gated.searchStarted.future;
+      try {
+        expect(gated.anchorStarted.isCompleted, isTrue);
+        expect(reader.seen, isEmpty);
+        cancelled = cancelWaitingRead;
+        gated.release.complete();
+        await gated.firstSearchFinished.future;
+        expect(reader.seen, isEmpty);
+        expect(reader.closed, isFalse);
+        expect(gated.closed, isFalse);
+        expect(recordsRead, isFalse);
+        releaseAnchors.complete();
+        if (cancelWaitingRead) {
+          await rejected;
+        } else {
+          final recovered = await opening;
+          expect(
+            (recovered as FlowCompatibilityReadingSession).compatibilityReason,
+            FlowCompatibilityReason.changedDocument,
+          );
+          expect(reader.closed, isTrue);
+          expect(gated.closed, isFalse);
+          expect((await recovered.loadChapter(0)).text.length, 40000);
+        }
+      } finally {
+        cancelled = cancelWaitingRead;
+        if (!gated.release.isCompleted) gated.release.complete();
+        if (!releaseAnchors.isCompleted) releaseAnchors.complete();
+        if (cancelWaitingRead) {
+          await rejected;
+        } else {
+          await (await opening).close();
+        }
+      }
+      expect(reader.seen, isEmpty);
+      expect(recordsRead, isFalse);
+      expect(reader.closed, isTrue);
+      expect(gated.closed, isTrue);
+      expect(gated.finishedWhenCloseCalled, {0});
+    });
+  }
+
+  test(
+    'same-chapter preflight starts anchors while the legacy read is pending',
+    () async {
+      late _GatedSearchSession gated;
+      final prepared = Completer<void>();
+      legacy.decorate = (session) {
+        gated = _GatedSearchSession(session);
+        prepared.complete();
+        return gated;
+      };
+      var recordsRead = false;
+      final opening = factory(
+        loadRecords: (_) async {
+          recordsRead = true;
+          return const FlowReadingCompatibilityRecords();
+        },
+      ).open(publication);
+      // 装配发生在异步 open 中；等待外部读取边界，而非固定延时。
+      await prepared.future;
+      await gated.searchStarted.future;
+      try {
+        expect(gated.anchorStarted.isCompleted, isTrue);
+        expect(recordsRead, isFalse);
+      } finally {
+        gated.release.complete();
+        await (await opening).close();
+      }
+      expect(recordsRead, isTrue);
+    },
+  );
+
+  for (final acceptCancellation in [false, true]) {
+    test(
+      'anchor I/O failure drains four reads and preserves recovery cancel=$acceptCancellation',
+      () async {
+        await source.writeAsBytes(_boundedChapterFixture());
+        late _GatedSearchSession gated;
+        final prepared = Completer<void>();
+        legacy.decorate = (session) {
+          gated = _GatedSearchSession(
+            session,
+            anchorFailure: const FileSystemException('anchor unavailable'),
+          );
+          prepared.complete();
+          return gated;
+        };
+        var cancelled = false;
+        var recordsRead = false;
+        final opening = factory(
+          loadRecords: (_) async {
+            recordsRead = true;
+            return const FlowReadingCompatibilityRecords();
+          },
+        ).openCancellable(publication, isCancelled: () => cancelled);
+        final rejected = acceptCancellation
+            ? expectLater(opening, throwsA(isA<FlowConversionCancelled>()))
+            : null;
+        await prepared.future;
+        await gated.searchStarted.future;
+        try {
+          expect(gated.anchorStarted.isCompleted, isTrue);
+          expect(gated.requested, [0, 1, 2, 3]);
+          expect(recordsRead, isFalse);
+        } finally {
+          cancelled = acceptCancellation;
+          gated.release.complete();
+          if (acceptCancellation) {
+            await rejected;
+          } else {
+            final recovered = await opening;
+            expect(
+              (recovered as FlowCompatibilityReadingSession)
+                  .compatibilityReason,
+              FlowCompatibilityReason.changedDocument,
+            );
+            expect(gated.closed, isFalse);
+            expect(
+              (await recovered.loadChapter(4)).text,
+              contains('Chapter 4 text'),
+            );
+            await recovered.close();
+          }
+        }
+        expect(recordsRead, isFalse);
+        expect(gated.closed, isTrue);
+        expect(gated.requested, [0, 1, 2, 3]);
+        expect(gated.finishedWhenCloseCalled, {0, 1, 2, 3});
+      },
+    );
+  }
+
   test('streamed proof checks the final chapter before records and releases a rejected reader', () async {
     late _ObservedChapterReader reader;
     final order = <String>[];
@@ -154,12 +588,89 @@ void main() {
         FlowCompatibilityReason.changedDocument,
       );
       expect(reader.seen, [0, 1]);
-      expect(order, ['old0', 'new0', 'old1', 'new1']);
+      // 请求按章节发起，但两章的磁盘读取允许以任意顺序完成。
+      expect(order.take(2), ['old0', 'old1']);
+      expect(order.skip(2), unorderedEquals(['new0', 'new1']));
       expect(reader.closed, isTrue);
       expect(recordsLoaded, isFalse);
       expect((await selected.loadChapter(0)).hasTransitionalHtml, isTrue);
     } finally {
       await selected.close();
+    }
+  });
+
+  test('real chapter preflight validates both parts of one cross-chapter annotation', () async {
+    final old = await legacy.open(publication);
+    final first = await (old as FlowSearchReadingSession).loadSearchChapter(0);
+    final second = await (old as FlowSearchReadingSession).loadSearchChapter(1);
+    await old.close();
+    final firstIndex = FlowTextIndex(first);
+    final secondIndex = FlowTextIndex(second);
+    final firstRange = firstIndex.range(firstIndex.end - 4, firstIndex.end);
+    final secondRange = secondIndex.range(0, 6);
+    final time = DateTime.utc(2026, 11, 25);
+    ReadingAnnotation note({bool stale = false}) => ReadingAnnotation(
+      id: 'one-cross-chapter-note',
+      publicationId: publication.id,
+      quote:
+          '${firstIndex.textFor(firstRange)}\n${secondIndex.textFor(secondRange)}',
+      note: 'One note',
+      color: AnnotationColor.blue,
+      createdAt: time,
+      updatedAt: time,
+      locator: TextMultiChapterLocator([
+        TextOffsetLocator(
+          chapterIndex: 0,
+          offset: 0,
+          chapterId: first.sourceKey,
+          textRange: firstRange,
+        ),
+        TextOffsetLocator(
+          chapterIndex: 1,
+          offset: 0,
+          chapterId: second.sourceKey,
+          textRange: stale
+              ? TextRange(
+                  chapterKey: secondRange.chapterKey,
+                  revision: 'stale',
+                  start: secondRange.start,
+                  end: secondRange.end,
+                )
+              : secondRange,
+        ),
+      ]),
+    );
+    final original = note();
+    records = FlowReadingCompatibilityRecords(annotations: [original]);
+    final selected = await factory().open(publication);
+    try {
+      expect(
+        (selected as FlowCompatibilityReadingSession).compatibilityReason,
+        isNull,
+      );
+      final parts = (original.locator as TextMultiChapterLocator).ranges;
+      for (final part in parts) {
+        expect(
+          FlowTextIndex(await selected.loadChapter(part.chapterIndex))
+              .validate(part.textRange!),
+          TextRangeStatus.resolved,
+        );
+      }
+      expect(records.annotations.single, same(original));
+    } finally {
+      await selected.close();
+    }
+    final invalid = note(stale: true);
+    records = FlowReadingCompatibilityRecords(annotations: [invalid]);
+    final rejected = await factory().open(publication);
+    try {
+      expect(
+        (rejected as FlowCompatibilityReadingSession).compatibilityReason,
+        FlowCompatibilityReason.unsupportedRecords,
+      );
+      expect(records.annotations.single, same(invalid));
+    } finally {
+      await rejected.close();
     }
   });
 
@@ -726,4 +1237,72 @@ class _OrderedSearchSession
       (delegate as FlowAnchorReadingSession).loadUniqueAnchors(index);
   @override
   Future<void> close() => delegate.close();
+}
+
+class _GatedSearchSession extends _OrderedSearchSession {
+  _GatedSearchSession(FlowReadingSession delegate, {
+    this.anchorFailure,
+    this.searchFailure,
+    this.anchorRelease,
+  })
+    : super(delegate, (_) {});
+  final Object? anchorFailure;
+  final Object? searchFailure;
+  final Completer<void>? anchorRelease;
+  final firstSearchFinished = Completer<void>();
+  final searchStarted = Completer<void>();
+  final secondSearchStarted = Completer<void>();
+  final requested = <int>[];
+  final anchorStarted = Completer<void>();
+  final release = Completer<void>();
+  bool closed = false;
+  final finished = <int>{};
+  Set<int>? finishedWhenCloseCalled;
+  @override
+  Future<FlowChapter> loadSearchChapter(int index) async {
+    requested.add(index);
+    if (index == 1 && !secondSearchStarted.isCompleted) {
+      secondSearchStarted.complete();
+    }
+    if (index == 0) {
+      if (!searchStarted.isCompleted) searchStarted.complete();
+      await release.future;
+    }
+    try {
+      if (index == 0 && searchFailure != null) throw searchFailure!;
+      return await super.loadSearchChapter(index);
+    } finally {
+      finished.add(index);
+      if (index == 0 && !firstSearchFinished.isCompleted) {
+        firstSearchFinished.complete();
+      }
+    }
+  }
+
+  @override
+  Future<Map<String, int>> loadUniqueAnchors(int index) async {
+    if (index == 0) {
+      if (!anchorStarted.isCompleted) anchorStarted.complete();
+      final gate = anchorRelease;
+      if (gate != null) await gate.future;
+      if (anchorFailure != null) throw anchorFailure!;
+    }
+    return super.loadUniqueAnchors(index);
+  }
+
+  @override
+  Future<void> close() {
+    finishedWhenCloseCalled = Set.of(finished);
+    closed = true;
+    return super.close();
+  }
+}
+
+// 只观察真实固定输入会话的读取边界，不替换正文与身份规则。
+class _FixedSearchSession extends _OrderedSearchSession
+    implements FlowSourceDigestReadingSession {
+  _FixedSearchSession(super.delegate, super.onSearch);
+  @override
+  String get sourceDigest =>
+      (delegate as FlowSourceDigestReadingSession).sourceDigest;
 }
