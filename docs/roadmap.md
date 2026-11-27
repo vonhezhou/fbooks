@@ -7,6 +7,14 @@ reference when the milestone is complete.
 
 ## Prioritized reader backlog
 
+2026-11-27 [macOS 批量拖放与系统打开](validation/macos-batch-drop-open-native-20261127.json)
+补齐Finder两个新TXT同时拖入、重复及新旧混合批次；目录真实入口确认与两章快照
+字节一致，8本新PID身份保持。系统LaunchServices实收单请求双URL，新增／重复均
+完成并留库，10本新PID身份恢复；专用浮动窗口已关闭。首次目录取消后专用进程退出
+的触发者未定；系统日志确认正常退出，独立取消组连续5秒存活／状态更新／10本保持。
+量具语法、选择与窗口守卫拒绝分别保留，不将后续成功覆盖旧退出。无产品
+Dart修改，沿用全量5339项及分析；Python15项、脚本语法、Swift编译／无事件拒绝通过。
+
 2026-11-27 [独立 iOS 三项边距](validation/reader-text-margins-ios-native-20261127.json)
 继续通过上32px、下24px和水平40px原生输入、屏幕／落盘及PID62329→62877恢复，
 完整377 locator与936字正文保持。正式关闭覆盖后文字偏好空、批注0；本组无新增

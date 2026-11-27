@@ -338,7 +338,14 @@ B1～B3 在下方专项中保留完整验收边界；B4／B5 的细项与失败�
   macOS [Finder 实际鼠标专项](../docs/validation/finder-drop-native-20261127.json)已补两 TXT
   分别拖入、去重、拒绝恢复与原件／副本一致，修复 /tmp 来源别名重复入库；四项
   先红后绿、21 项直接、全量 5331 项和真实别名冷启动同 ID／正文恢复通过。
-  历史重复记录保留，同时多文件／目录拖放未覆盖。第三方文档提供方继续延期。
+  历史重复记录保留；该旧组未覆盖同时多文件／目录拖放。
+  [macOS批量补验](../docs/validation/macos-batch-drop-open-native-20261127.json)随后通过
+  Finder两个新文件同时拖入、重复与新旧混合批次，以及目录入口真实选择／两章快照
+  字节和8本新PID身份恢复；系统LaunchServices单请求双URL新增／重复均finish成功并
+  留库，10本新PID身份恢复。首次目录Cancel后正常退出触发者未定，后续同冻结包
+  确认组与独立取消后5秒存活／状态更新／10本保持均通过，不覆盖旧退出；不扩大为
+  长期取消生命周期、Finder菜单打开或iOS多文件通过。
+  第三方文档提供方继续延期。
   [Android Files／SAF 专项](../docs/validation/system-open-android-native-20261127.json)另补
   上述常用格式交接及双 TXT 系统分享批次回库；不把分享批次当作直接多文件打开。
   MP3 旧驱动截止与后续稳定观察分开，M4A/M4B 新组通过且同字节内容去重成立。

@@ -1,0 +1,275 @@
+{
+  "date": "2026-11-27",
+  "scope": "macOS Finder 同时多文件与目录拖放，以及系统双文件打开",
+  "result": "批量、目录确认及新进程身份恢复受控通过；取消后进程退出未定因",
+  "method": "正式应用与只读观察入口；Finder 原生选中行、实际窗口中心、两端顶层窗口 PID 守卫和 CGEvent 鼠标拖动。目录使用真实 NSOpenPanel；系统多文件使用指定应用的 LaunchServices open，观察真实请求和 finish，不注入插件返回或业务回调。",
+  "verificationPlan": {
+    "controlled": "无产品Dart或平台宿主改动，沿用当前已提交产品的flutter analyze及全量5339项。既有导入单测覆盖业务分支；本轮补Python15项量具回归、新增脚本语法、Swift编译及两个无事件拒绝检查。",
+    "native": "自有TXT同时新增、重复、混合批次；自有Markdown目录取消观察与后续确认、快照入口及链接章节字节；系统双URL新增与重复，8本及10本新PID身份恢复。",
+    "notVerified": "没有重新验证阅读正文、目录链接实际跳转或用户真机；不将LaunchServices命令当作Finder菜单打开，也不将macOS结果扩大为iOS多文件或Windows/Linux。"
+  },
+  "accepted": [
+    "另建带日志的同冻结包取消组PID93699，真实Cancel后10本完整保持，连续5秒每0.5秒只读观察PID存活、状态文件持续更新、无读取器或框架错误。与旧退出组独立，不能据此解释旧触发原因；完成后主动关闭自有窗口。",
+    "Finder 同时拖入两个新TXT：4至6本，已添加2项；原4本完整身份与资产URI保持，原件与两份托管副本逐字节一致，留在书库。",
+    "同两文件重复拖放：6本保持，0新增2重复；一个已有与一个新文件混合拖放：6至7本，1新增1重复，旧书完整保持。",
+    "目录真实拖入后打开入口面板；选择index.md导入7至8本，Markdown类型正确，原7本完整保持，托管fbooksdoc内index.md与chapter.md均与原件逐字节一致。",
+    "PID77454至78300恢复8本完整身份与资产URI，未进入阅读器、无框架错误。",
+    "LaunchServices一次打开两个新TXT，应用实收一个双URL请求并finish succeeded=true；8至10本，原8本完整保持，新副本与原件一致，留在书库。",
+    "重复同一双文件系统打开得到新的双URL请求并完成，10本身份不变；PID78300至85703恢复10本精确身份与资产URI。",
+    "结束后关闭专用浮动验收窗口，保留隔离数据和全部证据，未改默认文件关联或旧验收产物。"
+  ],
+  "retainedFailures": [
+    {
+      "classification": "量具AppleScript表达式",
+      "evidence": "two-new/failure.json",
+      "detail": "未括号化的count表达式出现类型错误，发生在鼠标发送前；修复后另组接续，未覆盖失败。"
+    },
+    {
+      "classification": "量具几何与前台归属",
+      "evidence": "two-new-count-fixed/failure.json",
+      "detail": "请求窗口位置不等于实际位置，源坐标上方存在其他应用；顶层窗口守卫拒绝，未发鼠标。新组读取实际中心并预编译鼠标工具，发送前仍检查两端归属。"
+    },
+    {
+      "classification": "量具Finder目录选择",
+      "evidence": "directory-cancel/failure.json",
+      "detail": "set selection未改变成唯一目录，原生仍为旧两个文件，选中数量检查拒绝且未发鼠标。唯一目录改用Finder select，随后真实原生行验证通过。"
+    },
+    {
+      "classification": "未定因进程退出",
+      "evidence": "directory-confirm/failure.json",
+      "detail": "目录真实入口面板Cancel后首次观察7本身份保持，但后续专用PID75581已退出，无法设置前台，未发新鼠标。系统日志进一步确认AppKit正常终止流程、launchd记录(0,0,0)，不称为崩溃，触发者仍未知。原取消组仅证明首次状态无写入；重启同一冻结包至PID77454后独立确认组通过，PID93699独立取消组5秒持续存活也通过，均不覆盖旧退出。"
+    }
+  ],
+  "toolChanges": [
+    "新增同时多文件/目录拖动驱动，鼠标前核对实际选中名称与数量；目录模式只交接拖动并明确等待真实入口选择。",
+    "新增目录面板确认/取消驱动，核对专用PID、原生输入读回、面板关闭、原书库身份及文档快照字节。",
+    "鼠标守卫对无效参数、权限或遮挡正常exit2，不再为预期拒绝触发SIGTRAP；没有放宽窗口归属条件。"
+  ],
+  "rawEvidenceDirectory": "/private/tmp/fbooks-finder-batch-native-20261127",
+  "keyEvidence": [
+    "build.json",
+    "two-new-measured/report.json",
+    "repeat/report.json",
+    "mixed/report.json",
+    "directory-single-select/directory-drop.json",
+    "directory-cancel-contract.json",
+    "directory-after-process-exit/entry-result.json",
+    "final-restart-contract.json",
+    "system-batch-contract.json",
+    "system-batch-repeat-contract.json",
+    "ten-books-restart-contract.json",
+    "guard-0.json",
+    "guard-6.json",
+    "directory-cancel-lifecycle/entry-result.json",
+    "directory-cancel-lifecycle/lifecycle-contract.json",
+    "first-process-system.log",
+    "two-new/failure.json",
+    "two-new-count-fixed/failure.json",
+    "directory-cancel/failure.json",
+    "directory-confirm/failure.json"
+  ],
+  "knowledgeReview": "无需新增技能；架构事实、清单及lessons同步实际窗口几何、单目录选择和未定因进程退出的证据边界。结构化窗口、OS事件与文件结果足以判断本轮契约，未追加截图。",
+  "build": {
+    "appPath": "/private/tmp/fbooks-finder-batch-macos-host-20261127/build/macos/Build/Products/Debug/FbooksSystemOpenAcceptance.app",
+    "artifacts": {
+      "Contents/MacOS/FbooksSystemOpenAcceptance": "7c1696f505387763756c792616fe4bf66a772f2c2a907cfdc48b5f6134c5dfcd",
+      "Contents/MacOS/FbooksSystemOpenAcceptance.debug.dylib": "c0841679e370edcd39631145accfe7f93d130f36b8f4f6bb2824cb54066d063b",
+      "Contents/Frameworks/App.framework/Versions/A/Resources/flutter_assets/kernel_blob.bin": "00620fea9e02111fa12ceec98f1fb594a8b2b86ceb80edaccea64839a78bc45f"
+    },
+    "gitHead": "b8cef8066369b152957b06f60fd5886e4af2479e"
+  },
+  "nativeRuns": {
+    "two-new-measured": {
+      "case": "two-new",
+      "selected": {
+        "names": [
+          "batch first, 20261127.txt",
+          "batch second 20261127.txt"
+        ],
+        "x": 256.0,
+        "y": 275.0,
+        "finderPid": 717,
+        "targetX": 1200.0,
+        "targetY": 480.0
+      },
+      "nativeEvent": "Native Finder drag: (256.0, 275.0) -> (1200.0, 480.0); sourcePID=717, targetPID=75581, layer=3\n",
+      "added": 2,
+      "duplicates": 0,
+      "originalSha256": {
+        "batch first, 20261127.txt": "5a5060604def95c696b5db4545a58355865a219598e2f97ae3774d07bece085f",
+        "batch second 20261127.txt": "3d23733e610213b1b85e1037df8d0a4f2f0cee624c33c7b20cf4361de88c64a6"
+      },
+      "books": 6
+    },
+    "repeat": {
+      "case": "repeat",
+      "selected": {
+        "names": [
+          "batch first, 20261127.txt",
+          "batch second 20261127.txt"
+        ],
+        "x": 256.0,
+        "y": 275.0,
+        "finderPid": 717,
+        "targetX": 1200.0,
+        "targetY": 480.0
+      },
+      "nativeEvent": "Native Finder drag: (256.0, 275.0) -> (1200.0, 480.0); sourcePID=717, targetPID=75581, layer=3\n",
+      "added": 0,
+      "duplicates": 2,
+      "originalSha256": {
+        "batch first, 20261127.txt": "5a5060604def95c696b5db4545a58355865a219598e2f97ae3774d07bece085f",
+        "batch second 20261127.txt": "3d23733e610213b1b85e1037df8d0a4f2f0cee624c33c7b20cf4361de88c64a6"
+      },
+      "books": 6
+    },
+    "mixed": {
+      "case": "mixed",
+      "selected": {
+        "names": [
+          "batch first, 20261127.txt",
+          "batch third 20261127.txt"
+        ],
+        "x": 256.0,
+        "y": 275.0,
+        "finderPid": 717,
+        "targetX": 1200.0,
+        "targetY": 480.0
+      },
+      "nativeEvent": "Native Finder drag: (256.0, 275.0) -> (1200.0, 480.0); sourcePID=717, targetPID=75581, layer=3\n",
+      "added": 1,
+      "duplicates": 1,
+      "originalSha256": {
+        "batch first, 20261127.txt": "5a5060604def95c696b5db4545a58355865a219598e2f97ae3774d07bece085f",
+        "batch third 20261127.txt": "646bb8dc8f3c3a4e0aa9ace2559ced96d0fc1ae437f104f3c6fa08a151107a71"
+      },
+      "books": 7
+    }
+  },
+  "directoryResult": {
+    "action": "confirm",
+    "pid": 77454,
+    "books": 8,
+    "copiedDocuments": [
+      "index.md",
+      "chapter.md"
+    ],
+    "originalSha256": {
+      "index.md": "e1f2735734d83b37a4cfbf6d4c61943b64ef616281c3849312a90b2340a383fb",
+      "chapter.md": "588c843c786eccbe84b44ad5cbb4da79d8578547b60d47b33e2658c757ca9e2d"
+    }
+  },
+  "eightBooksRestart": {
+    "oldPid": 77454,
+    "newPid": 78300,
+    "allEightPublicationsExact": true
+  },
+  "tenBooksRestart": {
+    "oldPid": 78300,
+    "newPid": 85703,
+    "allTenPublicationsExact": true
+  },
+  "evidenceSha256": {
+    "build.json": "b02058778296476411794abd143f7ee3af1fd4229cdb77ad2c1ec6bb329b653a",
+    "two-new-measured/report.json": "8a0145452e6d70370a58bb6ea72bb8ac0ca66cb077c9db181e82c539ff8c33bd",
+    "repeat/report.json": "215be5bfffa2ea643febac6781090e628bd67f6d7984ad5b15df1117cd63e75d",
+    "mixed/report.json": "a295840a3fee2295d9d24aec9acf94bf083240f1d10ee9973786c3e5271624fc",
+    "directory-single-select/directory-drop.json": "55f80908b84ecc662d4c82046811480fbc34befef81fcaf2dcde79c714febf39",
+    "directory-cancel-contract.json": "954ff35d7a4e2f99b5551f59266e575fc1d0b0856f6f12624e5609a2085a3a77",
+    "directory-after-process-exit/entry-result.json": "5bc8077db2af8168f8846156328a92bbc79f7922ce6cc530596815720a5f615d",
+    "final-restart-contract.json": "9ad6aed4ac7cfbd45cf1360f539845f72e35a812ffe8c9d9fff16d16c0db3066",
+    "system-batch-contract.json": "4f758c97678dd352de299fcc30bd61d4bb739e772b58353aa6fdaf50c55b164c",
+    "system-batch-repeat-contract.json": "8e2e51acba28f645a80aae3fdb4a547a963665c247da6b6208cba3048ba9a221",
+    "ten-books-restart-contract.json": "80edbad0a77545fb5a6aca4eac2dacc5521b1291d61704fcf46614c581e561e6",
+    "guard-0.json": "d51bcbf5e5384c7661024f0263b3a3bd55ee21c2818681379b244071aac0f559",
+    "guard-6.json": "0859e00369b05a03103bd6532231d5921098dd998f718e8b6fffedb7cf6ae5e1",
+    "directory-cancel-lifecycle/entry-result.json": "09f14fecdfc594ab5977ba3d1cdcbe2490e81978c07ffa25b1bee33d06f7defb",
+    "directory-cancel-lifecycle/lifecycle-contract.json": "cc63b85aaf3b6e0ef54fdfeca693213b8baa782e9811ef319329f0f644241308",
+    "first-process-system.log": "753e82830d50580c63d75c7cc850d7129f2c9441941acc7301d7dd4fc01b7c73",
+    "two-new/failure.json": "8988b1d3b166ab60534ade9ca1a6881602104be8cb66260135cd6a8d775776e7",
+    "two-new-count-fixed/failure.json": "91b20fd7e7d4bf48f3cecd0481ad55db943cb929a01bd7a9b81ec029bc3e442c",
+    "directory-cancel/failure.json": "effca77d764308c40c567d42c48c77f73bb9cf0a616bb6bb26be2a6c10a729e2",
+    "directory-confirm/failure.json": "50aa4fa3c0561e28cd3cbf23521e41c9234cd758ca6f198ebfd2c058ace5ca8a"
+  },
+  "cancelLifecycle": {
+    "pid": 93699,
+    "intervalSeconds": 0.5,
+    "durationSeconds": 5,
+    "samples": [
+      {
+        "elapsedSeconds": 0.5,
+        "pid": 93699,
+        "stateMtimeNs": 1795779443007027832,
+        "books": 10
+      },
+      {
+        "elapsedSeconds": 1.0,
+        "pid": 93699,
+        "stateMtimeNs": 1795779443508189945,
+        "books": 10
+      },
+      {
+        "elapsedSeconds": 1.5,
+        "pid": 93699,
+        "stateMtimeNs": 1795779444007725529,
+        "books": 10
+      },
+      {
+        "elapsedSeconds": 2.0,
+        "pid": 93699,
+        "stateMtimeNs": 1795779444507188031,
+        "books": 10
+      },
+      {
+        "elapsedSeconds": 2.5,
+        "pid": 93699,
+        "stateMtimeNs": 1795779445008027855,
+        "books": 10
+      },
+      {
+        "elapsedSeconds": 3.0,
+        "pid": 93699,
+        "stateMtimeNs": 1795779445507128609,
+        "books": 10
+      },
+      {
+        "elapsedSeconds": 3.5,
+        "pid": 93699,
+        "stateMtimeNs": 1795779446007752310,
+        "books": 10
+      },
+      {
+        "elapsedSeconds": 4.0,
+        "pid": 93699,
+        "stateMtimeNs": 1795779446507318812,
+        "books": 10
+      },
+      {
+        "elapsedSeconds": 4.5,
+        "pid": 93699,
+        "stateMtimeNs": 1795779447007801638,
+        "books": 10
+      },
+      {
+        "elapsedSeconds": 5.0,
+        "pid": 93699,
+        "stateMtimeNs": 1795779447507159058,
+        "books": 10
+      }
+    ],
+    "allPublicationsExact": true,
+    "liveStateUpdated": true
+  },
+  "exitAudit": {
+    "pid": 75581,
+    "normalExit": true,
+    "launchdTerminationRecord": [
+      0,
+      0,
+      0
+    ],
+    "trigger": "unknown",
+    "appKitLogEvidence": "first-process-system.log",
+    "terminationLine": 6951
+  }
+}
