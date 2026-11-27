@@ -60,6 +60,8 @@ class _FlowWindowChapterViewState extends State<FlowWindowChapterView> {
   bool _pointerDown = false;
   bool _scrolling = false;
   bool _whole = false;
+  bool _extendedForSelection = false;
+  FlowSelectionBoundaryRequest? _selectionExpansion;
   bool _loading = false;
   bool _changingPosition = false;
   Object? _error;
@@ -86,6 +88,7 @@ class _FlowWindowChapterViewState extends State<FlowWindowChapterView> {
 
   @override
   void dispose() {
+    _selectionExpansion?.cancel();
     widget.snapshotController?.prepareBoundary = null;
     super.dispose();
   }
@@ -180,6 +183,7 @@ class _FlowWindowChapterViewState extends State<FlowWindowChapterView> {
   void didUpdateWidget(covariant FlowWindowChapterView oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.previewOnly != widget.previewOnly) {
+      _selectionExpansion?.cancel();
       // 离屏后选择容器被卸载，不会再发出旧手势／选区的结束通知。
       _selecting = false;
       _pointerDown = false;
@@ -204,6 +208,7 @@ class _FlowWindowChapterViewState extends State<FlowWindowChapterView> {
     bool whole = false,
     bool restorePosition = false,
   }) async {
+    _selectionExpansion?.cancel();
     final generation = ++_generation;
     _readyBand = null;
     _loading = true;
@@ -254,6 +259,7 @@ class _FlowWindowChapterViewState extends State<FlowWindowChapterView> {
           _body = body;
           _index = index;
           _whole = whole;
+          _extendedForSelection = false;
           _error = null;
           _loading = false;
           _changingPosition = false;
@@ -278,6 +284,96 @@ class _FlowWindowChapterViewState extends State<FlowWindowChapterView> {
     }
   }
 
+  Future<bool> _expandSelection(FlowSelectionBoundaryRequest request) async {
+    final body = _body;
+    final index = _index;
+    if (!request.isActive ||
+        _whole ||
+        body == null ||
+        index == null ||
+        _selectionExpansion != null ||
+        request.range.start == request.range.end ||
+        request.range.chapterKey != widget.windows.chapterKey ||
+        request.range.revision != widget.windows.revision ||
+        index.validate(request.range) != TextRangeStatus.resolved ||
+        request.range.start < index.start ||
+        request.range.end > index.end) {
+      return false;
+    }
+    final next = request.direction < 0 ? _first - 1 : _last + 1;
+    if (next < 0 || next >= widget.windows.ends.length) return false;
+    final reader = widget.reader;
+    final windows = widget.windows;
+    final generation = ++_generation;
+    _readyBand = null;
+    _loading = true;
+    _selectionExpansion = request;
+    try {
+      final window = await reader.loadWindow(windows.chapterIndex, next);
+      if (!mounted ||
+          !request.isActive ||
+          generation != _generation ||
+          !identical(reader, widget.reader) ||
+          !identical(windows, widget.windows)) {
+        return false;
+      }
+      if (window.window != next ||
+          window.index.chapterIndex != windows.chapterIndex ||
+          window.index.characterCount != windows.characterCount ||
+          window.index.chapterKey != windows.chapterKey ||
+          window.index.revision != windows.revision ||
+          window.start != windows.start(next) ||
+          window.end != windows.ends[next] ||
+          FlowTextIndex(window.content).text.length !=
+              window.end - window.start) {
+        throw StateError('Selection window does not match chapter snapshot');
+      }
+      final pieces = request.direction < 0
+          ? [window.content, body]
+          : [body, window.content];
+      final expanded = FlowChapter(
+        index: body.index,
+        title: body.title,
+        sourceKey: body.sourceKey,
+        text: pieces.map((p) => p.text).join('\n'),
+        blocks: List.unmodifiable(pieces.expand((p) => p.blocks)),
+        embeddedFonts: body.embeddedFonts,
+        layoutFeatures: body.layoutFeatures,
+      );
+      setState(() {
+        _first = math.min(_first, next);
+        _last = math.max(_last, next);
+        _body = expanded;
+        _index = FlowTextIndex.window(
+          content: expanded,
+          chapterKey: windows.chapterKey,
+          revision: windows.revision,
+          start: windows.start(_first),
+          chapterLength: windows.characterCount,
+        );
+        _bodyGeneration = generation;
+        _extendedForSelection = true;
+        // 连续选区扩展不构成显式导航，保留当前正文视口与选择容器。
+      });
+      return true;
+    } catch (error) {
+      if (mounted && request.isActive && generation == _generation) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              AppLocalizations.of(context)
+                  .unableToLoadChapter(error.toString()),
+            ),
+          ),
+        );
+      }
+      return false;
+    } finally {
+      if (generation == _generation) _loading = false;
+      if (identical(_selectionExpansion, request)) _selectionExpansion = null;
+    }
+  }
+
   void _rebalance() {
     if (!mounted || _selecting || _pointerDown || _scrolling) return;
     final ready = _readyBand;
@@ -295,7 +391,7 @@ class _FlowWindowChapterViewState extends State<FlowWindowChapterView> {
       return;
     }
     final center = widget.windows.windowAt(range.start);
-    if (center != _center) unawaited(_load(center));
+    if (_extendedForSelection || center != _center) unawaited(_load(center));
   }
 
   TextOffsetLocator _at(int offset) => TextOffsetLocator(
@@ -364,6 +460,7 @@ class _FlowWindowChapterViewState extends State<FlowWindowChapterView> {
         child: FlowChapterRenderer(
           chapter: body,
           prepareWindowBoundary: _prepareTurn,
+          onSelectionBoundary: _whole ? null : _expandSelection,
           windowTextIndex: index,
           showChapterTitle: index.start == 0,
           initialPosition: _position,

@@ -1,4 +1,6 @@
 import 'package:fbooks/features/audio/presentation/playback_chrome.dart';
+import 'package:fbooks/application/reader/flow_book_selection_band.dart';
+import 'package:fbooks/features/reader/presentation/flow_selection_boundary.dart';
 import 'package:fbooks/domain/audio/audio_playback.dart';
 import 'package:fbooks/domain/audio/media_overlay.dart';
 import 'package:fbooks/features/audio/presentation/media_overlay_player.dart';
@@ -84,6 +86,7 @@ import 'package:fbooks/domain/reading/flow_box_insets.dart';
 import 'package:fbooks/domain/reading/flow_box_decoration.dart';
 
 part 'flow_window_chapter_view.dart';
+part 'flow_book_selection_view.dart';
 
 class FlowReaderPage extends ConsumerWidget {
   const FlowReaderPage({
@@ -278,6 +281,7 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager>
   late final ReaderSearchController _search;
   bool _hasRestoredPosition = false;
   var _currentChapter = 0;
+  int? _selectionAnchorChapter;
   final _chapterPositions = <int, TextOffsetLocator>{};
   Timer? _pendingProgressWrite;
   TextOffsetLocator? _pendingPosition;
@@ -882,6 +886,7 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager>
         ),
       );
     }
+    final activeChapter = _selectionAnchorChapter ?? _currentChapter;
     final layoutKey = _layoutKey;
     final positionRequest = _positionRequest;
     return Stack(
@@ -905,85 +910,184 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager>
               children: [
                 // 相邻章仅保留入口，跨章翻页请求快照时才读取和排版。
                 for (final index in [
-                  if (widget.preferences.mode != TextReadingMode.scroll &&
-                      _currentChapter > 0)
-                    _currentChapter - 1,
-                  if (widget.preferences.mode != TextReadingMode.scroll &&
-                      _currentChapter + 1 < chapterCount)
-                    _currentChapter + 1,
-                  _currentChapter,
+                  if (_selectionAnchorChapter == null &&
+                      widget.preferences.mode != TextReadingMode.scroll &&
+                      activeChapter > 0)
+                    activeChapter - 1,
+                  if (_selectionAnchorChapter == null &&
+                      widget.preferences.mode != TextReadingMode.scroll &&
+                      activeChapter + 1 < chapterCount)
+                    activeChapter + 1,
+                  activeChapter,
                 ])
                   IgnorePointer(
                     key: ValueKey(
                       widget.session.document.chapters[index].index,
                     ),
-                    ignoring: index != _currentChapter,
+                    ignoring: index != activeChapter,
                     child: ExcludeFocus(
-                      excluding: index != _currentChapter,
+                      excluding: index != activeChapter,
                       child: ExcludeSemantics(
-                        excluding: index != _currentChapter,
-                        child: _DeferredFlowChapterView(
-                          annotations: annotations,
-                          onAnnotate: _createAnnotation,
-                          positionRequest: positionRequest,
-                          renderer:
-                              ref
-                                  .watch(readerDisplayPreferencesProvider)
-                                  .value
-                                  ?.pageCurlRenderer ??
-                              PageCurlRenderer.mesh,
-                          previewOnly: index != _currentChapter,
-                          snapshotController: _chapterSnapshots.putIfAbsent(
-                            index,
-                            FlowPageSnapshotController.new,
-                          ),
-                          captureChapterPage: (direction) => _chapterSnapshots
-                              .putIfAbsent(
-                                index + direction,
-                                FlowPageSnapshotController.new,
+                        excluding: index != activeChapter,
+                        child: chapterCount > 1
+                            ? FlowBookSelectionView(
+                                session: widget.session,
+                                loadChapter: _loadChapter,
+                                annotations: annotations,
+                                onAnnotate: _createAnnotation,
+                                onSelectionChanged: (selected) {
+                                  if (index != activeChapter) return;
+                                  final anchor = selected ? index : null;
+                                  if (_selectionAnchorChapter == anchor) return;
+                                  _selectionAnchorChapter = anchor;
+                                  WidgetsBinding.instance.addPostFrameCallback((
+                                    _,
+                                  ) {
+                                    if (mounted) setState(() {});
+                                  });
+                                },
+                                initialPosition:
+                                    _chapterPositions[index] ??
+                                    TextOffsetLocator(
+                                      chapterIndex: index,
+                                      offset: 0,
+                                    ),
+                                positionRequest: positionRequest,
+                                preferences: widget.preferences,
+                                renderer:
+                                    ref
+                                        .watch(readerDisplayPreferencesProvider)
+                                        .value
+                                        ?.pageCurlRenderer ??
+                                    PageCurlRenderer.mesh,
+                                previewOnly: index != activeChapter,
+                                snapshotController: _chapterSnapshots
+                                    .putIfAbsent(
+                                      index,
+                                      FlowPageSnapshotController.new,
+                                    ),
+                                captureChapterPage: (direction) =>
+                                    _chapterSnapshots
+                                        .putIfAbsent(
+                                          index + direction,
+                                          FlowPageSnapshotController.new,
+                                        )
+                                        .captureBoundary(
+                                          fromEnd: direction < 0,
+                                        ),
+                                onPositionChanged: (position) {
+                                  if (positionRequest != _positionRequest ||
+                                      index !=
+                                          (_selectionAnchorChapter ??
+                                              _currentChapter)) {
+                                    return;
+                                  }
+                                  if (position.chapterIndex !=
+                                      _currentChapter) {
+                                    if (_selectionAnchorChapter != index) {
+                                      return;
+                                    }
+                                    setState(
+                                      () => _currentChapter =
+                                          position.chapterIndex,
+                                    );
+                                  }
+                                  _savePosition(position);
+                                },
+                                onChapterSelected: _goToChapter,
+                                onChapterBoundary: (chapter, fromEnd) =>
+                                    _goToChapter(
+                                      chapter,
+                                      fromEnd: fromEnd,
+                                      fromStart: !fromEnd,
+                                    ),
+                                onLinkSelected: _followLink,
+                                onPaginationChanged: (value) {
+                                  if (positionRequest == _positionRequest) {
+                                    _updatePagination(
+                                      index == _selectionAnchorChapter
+                                          ? _currentChapter
+                                          : index,
+                                      value,
+                                      layoutKey,
+                                    );
+                                  }
+                                },
                               )
-                              .captureBoundary(fromEnd: direction < 0),
-                          windowReader:
-                              widget.session is FlowChapterWindowReader
-                              ? widget.session as FlowChapterWindowReader
-                              : null,
-                          loadChapter: () {
-                            final session = widget.session;
-                            final windows = session is FlowChapterWindowReader
-                                ? (session as FlowChapterWindowReader)
-                                      .chapterWindows(index)
-                                : null;
-                            return windows == null
-                                ? _loadChapter(index)
-                                : session.loadChapter(index);
-                          },
-                          initialChapter: _loadedChapters[index],
-                          loadAdjacentChapter: (direction) =>
-                              _loadChapter(index + direction),
-                          initialPosition:
-                              _chapterPositions[index] ??
-                              TextOffsetLocator(chapterIndex: index, offset: 0),
-                          onPreviousChapter: index > 0
-                              ? () => _goToChapter(index - 1, fromEnd: true)
-                              : null,
-                          onNextChapter: index < chapterCount - 1
-                              ? () => _goToChapter(index + 1, fromStart: true)
-                              : null,
-                          // 跳转后旧帧的测量回调不得覆盖新请求的正文锚点。
-                          onPositionChanged: (position) {
-                            if (positionRequest == _positionRequest) {
-                              _savePosition(position);
-                            }
-                          },
-                          onChapterSelected: _goToChapter,
-                          onLinkSelected: _followLink,
-                          onPaginationChanged: (value) {
-                            if (positionRequest == _positionRequest) {
-                              _updatePagination(index, value, layoutKey);
-                            }
-                          },
-                          preferences: widget.preferences,
-                        ),
+                            : _DeferredFlowChapterView(
+                                annotations: annotations,
+                                onAnnotate: _createAnnotation,
+                                positionRequest: positionRequest,
+                                renderer:
+                                    ref
+                                        .watch(readerDisplayPreferencesProvider)
+                                        .value
+                                        ?.pageCurlRenderer ??
+                                    PageCurlRenderer.mesh,
+                                previewOnly: index != _currentChapter,
+                                snapshotController: _chapterSnapshots
+                                    .putIfAbsent(
+                                      index,
+                                      FlowPageSnapshotController.new,
+                                    ),
+                                captureChapterPage: (direction) =>
+                                    _chapterSnapshots
+                                        .putIfAbsent(
+                                          index + direction,
+                                          FlowPageSnapshotController.new,
+                                        )
+                                        .captureBoundary(
+                                          fromEnd: direction < 0,
+                                        ),
+                                windowReader:
+                                    widget.session is FlowChapterWindowReader
+                                    ? widget.session as FlowChapterWindowReader
+                                    : null,
+                                loadChapter: () {
+                                  final session = widget.session;
+                                  final windows =
+                                      session is FlowChapterWindowReader
+                                      ? (session as FlowChapterWindowReader)
+                                            .chapterWindows(index)
+                                      : null;
+                                  return windows == null
+                                      ? _loadChapter(index)
+                                      : session.loadChapter(index);
+                                },
+                                initialChapter: _loadedChapters[index],
+                                loadAdjacentChapter: (direction) =>
+                                    _loadChapter(index + direction),
+                                initialPosition:
+                                    _chapterPositions[index] ??
+                                    TextOffsetLocator(
+                                      chapterIndex: index,
+                                      offset: 0,
+                                    ),
+                                onPreviousChapter: index > 0
+                                    ? () =>
+                                          _goToChapter(index - 1, fromEnd: true)
+                                    : null,
+                                onNextChapter: index < chapterCount - 1
+                                    ? () => _goToChapter(
+                                        index + 1,
+                                        fromStart: true,
+                                      )
+                                    : null,
+                                // 跳转后旧帧的测量回调不得覆盖新请求的正文锚点。
+                                onPositionChanged: (position) {
+                                  if (positionRequest == _positionRequest) {
+                                    _savePosition(position);
+                                  }
+                                },
+                                onChapterSelected: _goToChapter,
+                                onLinkSelected: _followLink,
+                                onPaginationChanged: (value) {
+                                  if (positionRequest == _positionRequest) {
+                                    _updatePagination(index, value, layoutKey);
+                                  }
+                                },
+                                preferences: widget.preferences,
+                              ),
                       ),
                     ),
                   ),
@@ -1071,7 +1175,7 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager>
     int? page,
   }) async {
     _pendingPage = page == null ? null : (chapter: chapterIndex, page: page);
-    if (chapterIndex == _currentChapter) {
+    if (chapterIndex == _currentChapter && _selectionAnchorChapter == null) {
       return;
     }
     if (fromEnd || fromStart) {
@@ -1086,13 +1190,15 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager>
     _linkRequest++;
     _bookmarkPosition = null;
     setState(() {
+      if (_selectionAnchorChapter != null) _positionRequest++;
+      _selectionAnchorChapter = null;
       _currentChapter = chapterIndex;
       _pagination.value = null;
     });
   }
 
   Future<void> _createAnnotation(
-    TextOffsetLocator locator,
+    ReadingLocator locator,
     String quote,
     bool withNote,
   ) async {
@@ -1186,28 +1292,32 @@ class _FlowChapterPagerState extends ConsumerState<_FlowChapterPager>
 
   void _goToTextLocator(ReadingLocator position, {bool showControls = true}) {
     _linkRequest++;
-    if (position is! TextOffsetLocator) return;
+    final candidate = position is TextMultiChapterLocator
+        ? position.ranges.first
+        : position;
+    if (candidate is! TextOffsetLocator) return;
     final chapters = widget.session.document.chapters;
     final matched = chapters.indexWhere(
       (chapter) =>
           chapter.sourceKey != null &&
           chapter.sourceKey ==
-              (position.textRange?.chapterKey ?? position.chapterId),
+              (candidate.textRange?.chapterKey ?? candidate.chapterId),
     );
-    final index = matched >= 0 ? matched : position.chapterIndex;
+    final index = matched >= 0 ? matched : candidate.chapterIndex;
     if (index >= chapters.length) return;
     final locator = TextOffsetLocator(
       chapterIndex: index,
-      offset: position.offset,
-      paragraphIndex: position.paragraphIndex,
-      characterOffset: position.characterOffset,
-      chapterId: position.chapterId,
-      textRange: position.textRange,
+      offset: candidate.offset,
+      paragraphIndex: candidate.paragraphIndex,
+      characterOffset: candidate.characterOffset,
+      chapterId: candidate.chapterId,
+      textRange: candidate.textRange,
     );
     _pendingPage = null;
     _positionRequest++;
     _bookmarkPosition = null;
     setState(() {
+      _selectionAnchorChapter = null;
       _chapterPositions[index] = locator;
       _currentChapter = index;
       _pagination.value = null;
@@ -1620,7 +1730,10 @@ class FlowChapterRenderer extends StatefulWidget {
     super.key,
     required this.chapter,
     this.windowTextIndex,
+    this.contentParts,
+    this.selectionCoordinateShift,
     this.prepareWindowBoundary,
+    this.onSelectionBoundary,
     this.showChapterTitle = true,
     this.onSelectionChanged,
     this.onSelectAll,
@@ -1643,7 +1756,11 @@ class FlowChapterRenderer extends StatefulWidget {
   });
 
   final FlowTextIndex? windowTextIndex;
+  final List<FlowChapter>? contentParts;
+  final ({int epoch, int delta})? selectionCoordinateShift;
   final Future<FlowPagePreview?> Function(int)? prepareWindowBoundary;
+  final Future<bool> Function(FlowSelectionBoundaryRequest)?
+  onSelectionBoundary;
   final bool showChapterTitle;
   final ValueChanged<bool>? onSelectionChanged;
   final Future<void> Function()? onSelectAll;
@@ -1721,10 +1838,28 @@ class _FlowChapterRendererState extends State<FlowChapterRenderer> {
           width: pageWidth,
           height: constraints.maxHeight,
         );
-        if (!identical(_indexedChapter, widget.chapter)) {
+        if (!identical(_indexedChapter, widget.chapter) ||
+            (widget.windowTextIndex != null &&
+                !identical(_textIndex, widget.windowTextIndex))) {
           _indexedChapter = widget.chapter;
           _textIndex = widget.windowTextIndex ?? FlowTextIndex(widget.chapter);
         }
+        final selectionLayout = (
+          widget.preferences.fontSize,
+          widget.preferences.lineHeight,
+          widget.preferences.horizontalPadding,
+          widget.preferences.topPadding,
+          widget.preferences.bottomPadding,
+          widget.preferences.paragraphSpacing,
+          widget.preferences.firstLineIndent,
+          widget.preferences.letterSpacing,
+          widget.preferences.alignment,
+          widget.preferences.direction,
+          Theme.of(context).textTheme,
+          widget.preferences.appearance,
+          MediaQuery.textScalerOf(context),
+          MediaQuery.devicePixelRatioOf(context),
+        );
         return FlowContentViewport(
           positionRequest: widget.positionRequest,
           annotations: widget.annotations,
@@ -1753,6 +1888,7 @@ class _FlowChapterRendererState extends State<FlowChapterRenderer> {
             PlaybackSelectionNotification(selected).dispatch(context);
           },
           onSelectAll: widget.onSelectAll,
+          onSelectionBoundary: widget.onSelectionBoundary,
           preserveSelectionWhitespace:
               widget.chapter.blocks.isNotEmpty ||
               !widget.chapter.hasTransitionalHtml,
@@ -1768,23 +1904,9 @@ class _FlowChapterRendererState extends State<FlowChapterRenderer> {
             widget.preferences.bottomPadding,
           ),
           paperColor: _backgroundColor(widget.preferences.appearance),
-          contentRevision: (
-            widget.chapter,
-            widget.preferences.fontSize,
-            widget.preferences.lineHeight,
-            widget.preferences.horizontalPadding,
-            widget.preferences.topPadding,
-            widget.preferences.bottomPadding,
-            widget.preferences.paragraphSpacing,
-            widget.preferences.firstLineIndent,
-            widget.preferences.letterSpacing,
-            widget.preferences.alignment,
-            widget.preferences.direction,
-            Theme.of(context).textTheme,
-            widget.preferences.appearance,
-            MediaQuery.textScalerOf(context),
-            MediaQuery.devicePixelRatioOf(context),
-          ),
+          contentRevision: (widget.chapter, selectionLayout),
+          selectionLayoutContext: selectionLayout,
+          selectionCoordinateShift: widget.selectionCoordinateShift,
           previewOnly: widget.previewOnly,
           snapshotController: widget.snapshotController,
           captureChapterPage: widget.captureChapterPage,
@@ -1824,6 +1946,7 @@ class _FlowChapterRendererState extends State<FlowChapterRenderer> {
   }) {
     final revision = (
       widget.chapter,
+      widget.contentParts,
       constraints,
       horizontalPadding,
       widget.preferences.fontId,
@@ -1862,175 +1985,12 @@ class _FlowChapterRendererState extends State<FlowChapterRenderer> {
           if (widget.showChapterTitle) const SizedBox(height: 28),
           if (widget.chapter.layoutFeatures.isNotEmpty)
             FlowLayoutNotice(features: widget.chapter.layoutFeatures),
-          // EPUB currently supplies this transitional adapter. The
-          // semantic FlowBlock renderer will replace it in a follow-up.
-          if (widget.chapter.blocks.isNotEmpty)
-            ..._flowBlockWidgets(
+          for (final chapter in widget.contentParts ?? [widget.chapter])
+            ..._chapterContentWidgets(
               context,
-              widget.chapter.blocks,
-              widget.preferences,
-              _linkRecognizerFor,
-              maxImageWidth: constraints.maxWidth - horizontalPadding * 2,
-              maxImageHeight: (constraints.maxHeight - 96).clamp(
-                48,
-                double.infinity,
-              ),
-            )
-          else if (widget.chapter.hasTransitionalHtml)
-            Html(
-              data: _typesetHtml(
-                widget.chapter.transitionalHtml!,
-                widget.preferences,
-              ),
-              extensions: [
-                ReaderHtmlBackgroundExtension(),
-                const ReaderHtmlListImageExtension(),
-                const ReaderHtmlListNumberingExtension(),
-                TagExtension.inline(
-                  tagsToExtend: const {flowFormulaTag},
-                  builder: (formula) => WidgetSpan(
-                    alignment: PlaceholderAlignment.middle,
-                    child: ReaderFormula(
-                      tableCell: _isFormulaTableCell(formula.element),
-                      formula: decodeFlowFormula(formula.attributes),
-                      style: formula.style?.generateTextStyle().copyWith(
-                        color: _foregroundColor(widget.preferences.appearance),
-                      ),
-                      maxWidth: constraints.maxWidth - horizontalPadding * 2,
-                    ),
-                  ),
-                ),
-                MatcherExtension(
-                  matcher: (image) =>
-                      image.elementName == 'img' &&
-                      image.attributes['src']?.startsWith(
-                            'data:image/svg+xml',
-                          ) ==
-                          true,
-                  builder: (image) {
-                    try {
-                      final data = Uri.tryParse(image.attributes['src'] ?? '')
-                          ?.data;
-                      if (data == null) {
-                        return const Icon(Icons.broken_image_outlined);
-                      }
-                      return Semantics(
-                        image: true,
-                        label: image.attributes['alt'],
-                        child: ReaderImage(
-                          bytes: data.contentAsBytes(),
-                          mediaType: 'image/svg+xml',
-                          intrinsicWidth: double.tryParse(
-                            image.attributes['data-fbooks-width'] ?? '',
-                          ),
-                          intrinsicHeight: double.tryParse(
-                            image.attributes['data-fbooks-height'] ?? '',
-                          ),
-                          maxWidth:
-                              constraints.maxWidth - horizontalPadding * 2,
-                          maxHeight: (constraints.maxHeight - 96).clamp(
-                            48,
-                            double.infinity,
-                          ),
-                        ),
-                      );
-                    } on FormatException {
-                      return const Icon(Icons.broken_image_outlined);
-                    }
-                  },
-                ),
-                TagExtension.inline(
-                  tagsToExtend: const {'fbooks-reading-indent'},
-                  builder: (_) => _indentSpan(context, widget.preferences),
-                ),
-                TagWrapExtension(
-                  tagsToWrap: const {'img'},
-                  builder: (child) => ConstrainedBox(
-                    constraints: BoxConstraints(
-                      maxWidth: constraints.maxWidth - horizontalPadding * 2,
-                      maxHeight: (constraints.maxHeight - 96).clamp(
-                        48,
-                        double.infinity,
-                      ),
-                    ),
-                    child: child,
-                  ),
-                ),
-                TagWrapExtension(
-                  tagsToWrap: const {'table'},
-                  builder: (child) => SingleChildScrollView(
-                    scrollDirection: Axis.horizontal,
-                    child: child,
-                  ),
-                ),
-                const TableHtmlExtension(),
-              ],
-              onLinkTap: (url, attributes, element) {
-                ReaderTapRegion.consumeTap(context);
-                final target = decodeFlowLink(url);
-                if (target == null) return;
-                if (widget.onLinkSelected case final select?) {
-                  select(target);
-                } else if (target.chapterIndex >= 0) {
-                  widget.onChapterSelected(target.chapterIndex);
-                }
-              },
-              style: {
-                // 出版物对子节点的 CSS 会覆盖 body 的继承值，阅读偏好
-                // 必须直接应用到每个元素，才能按当前字号和行高重新分页。
-                '*': Style(
-                  fontFamily: widget.preferences.fontId.isEmpty
-                      ? null
-                      : Theme.of(context).textTheme.bodyLarge?.fontFamily,
-                  fontFamilyFallback: Theme.of(context)
-                      .textTheme
-                      .bodyLarge
-                      ?.fontFamilyFallback,
-                  color: _foregroundColor(widget.preferences.appearance),
-                  fontSize: FontSize(widget.preferences.fontSize),
-                  lineHeight: LineHeight(widget.preferences.lineHeight),
-                  letterSpacing: widget.preferences.letterSpacing,
-                  textAlign: _textAlignment(widget.preferences.alignment),
-                ),
-                'body': Style(margin: Margins.zero, padding: HtmlPaddings.zero),
-                if (widget.preferences.paragraphSpacing > 0)
-                  'p': Style(
-                    margin: Margins.only(
-                      bottom: widget.preferences.paragraphSpacing,
-                    ),
-                  ),
-                for (final (tag, scale) in [
-                  ('h1', 2.0),
-                  ('h2', 1.5),
-                  ('h3', 1.17),
-                  ('h4', 1.0),
-                  ('h5', 0.83),
-                  ('h6', 0.67),
-                ])
-                  tag: Style(
-                    fontSize: FontSize(widget.preferences.fontSize * scale),
-                  ),
-              },
-            )
-          else if (widget.preferences.paragraphSpacing > 0 ||
-              widget.preferences.firstLineIndent > 0)
-            ..._typesetText(
-              context,
-              widget.chapter,
-              widget.preferences,
-              _linkRecognizerFor,
-            )
-          else
-            Text.rich(
-              TextSpan(
-                children: _chapterTextSpans(
-                  context,
-                  widget.chapter,
-                  widget.preferences,
-                  _linkRecognizerFor,
-                ),
-              ),
-              textAlign: _textAlignment(widget.preferences.alignment),
+              constraints,
+              horizontalPadding,
+              chapter,
             ),
         ],
       ),
@@ -2042,6 +2002,165 @@ class _FlowChapterRendererState extends State<FlowChapterRenderer> {
       child: body,
     );
   }
+
+  List<Widget> _chapterContentWidgets(
+    BuildContext context,
+    BoxConstraints constraints,
+    double horizontalPadding,
+    FlowChapter chapter,
+  ) => [
+    // EPUB currently supplies this transitional adapter. The
+    // semantic FlowBlock renderer will replace it in a follow-up.
+    if (chapter.blocks.isNotEmpty)
+      ..._flowBlockWidgets(
+        context,
+        chapter.blocks,
+        widget.preferences,
+        _linkRecognizerFor,
+        maxImageWidth: constraints.maxWidth - horizontalPadding * 2,
+        maxImageHeight: (constraints.maxHeight - 96).clamp(48, double.infinity),
+      )
+    else if (chapter.hasTransitionalHtml)
+      Html(
+        data: _typesetHtml(chapter.transitionalHtml!, widget.preferences),
+        extensions: [
+          ReaderHtmlBackgroundExtension(),
+          const ReaderHtmlListImageExtension(),
+          const ReaderHtmlListNumberingExtension(),
+          TagExtension.inline(
+            tagsToExtend: const {flowFormulaTag},
+            builder: (formula) => WidgetSpan(
+              alignment: PlaceholderAlignment.middle,
+              child: ReaderFormula(
+                tableCell: _isFormulaTableCell(formula.element),
+                formula: decodeFlowFormula(formula.attributes),
+                style: formula.style?.generateTextStyle().copyWith(
+                  color: _foregroundColor(widget.preferences.appearance),
+                ),
+                maxWidth: constraints.maxWidth - horizontalPadding * 2,
+              ),
+            ),
+          ),
+          MatcherExtension(
+            matcher: (image) =>
+                image.elementName == 'img' &&
+                image.attributes['src']?.startsWith('data:image/svg+xml') ==
+                    true,
+            builder: (image) {
+              try {
+                final data = Uri.tryParse(image.attributes['src'] ?? '')?.data;
+                if (data == null) {
+                  return const Icon(Icons.broken_image_outlined);
+                }
+                return Semantics(
+                  image: true,
+                  label: image.attributes['alt'],
+                  child: ReaderImage(
+                    bytes: data.contentAsBytes(),
+                    mediaType: 'image/svg+xml',
+                    intrinsicWidth: double.tryParse(
+                      image.attributes['data-fbooks-width'] ?? '',
+                    ),
+                    intrinsicHeight: double.tryParse(
+                      image.attributes['data-fbooks-height'] ?? '',
+                    ),
+                    maxWidth: constraints.maxWidth - horizontalPadding * 2,
+                    maxHeight: (constraints.maxHeight - 96).clamp(
+                      48,
+                      double.infinity,
+                    ),
+                  ),
+                );
+              } on FormatException {
+                return const Icon(Icons.broken_image_outlined);
+              }
+            },
+          ),
+          TagExtension.inline(
+            tagsToExtend: const {'fbooks-reading-indent'},
+            builder: (_) => _indentSpan(context, widget.preferences),
+          ),
+          TagWrapExtension(
+            tagsToWrap: const {'img'},
+            builder: (child) => ConstrainedBox(
+              constraints: BoxConstraints(
+                maxWidth: constraints.maxWidth - horizontalPadding * 2,
+                maxHeight: (constraints.maxHeight - 96).clamp(
+                  48,
+                  double.infinity,
+                ),
+              ),
+              child: child,
+            ),
+          ),
+          TagWrapExtension(
+            tagsToWrap: const {'table'},
+            builder: (child) => SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              child: child,
+            ),
+          ),
+          const TableHtmlExtension(),
+        ],
+        onLinkTap: (url, attributes, element) {
+          ReaderTapRegion.consumeTap(context);
+          final target = decodeFlowLink(url);
+          if (target == null) return;
+          if (widget.onLinkSelected case final select?) {
+            select(target);
+          } else if (target.chapterIndex >= 0) {
+            widget.onChapterSelected(target.chapterIndex);
+          }
+        },
+        style: {
+          // 出版物对子节点的 CSS 会覆盖 body 的继承值，阅读偏好
+          // 必须直接应用到每个元素，才能按当前字号和行高重新分页。
+          '*': Style(
+            fontFamily: widget.preferences.fontId.isEmpty
+                ? null
+                : Theme.of(context).textTheme.bodyLarge?.fontFamily,
+            fontFamilyFallback: Theme.of(context)
+                .textTheme
+                .bodyLarge
+                ?.fontFamilyFallback,
+            color: _foregroundColor(widget.preferences.appearance),
+            fontSize: FontSize(widget.preferences.fontSize),
+            lineHeight: LineHeight(widget.preferences.lineHeight),
+            letterSpacing: widget.preferences.letterSpacing,
+            textAlign: _textAlignment(widget.preferences.alignment),
+          ),
+          'body': Style(margin: Margins.zero, padding: HtmlPaddings.zero),
+          if (widget.preferences.paragraphSpacing > 0)
+            'p': Style(
+              margin: Margins.only(bottom: widget.preferences.paragraphSpacing),
+            ),
+          for (final (tag, scale) in [
+            ('h1', 2.0),
+            ('h2', 1.5),
+            ('h3', 1.17),
+            ('h4', 1.0),
+            ('h5', 0.83),
+            ('h6', 0.67),
+          ])
+            tag: Style(fontSize: FontSize(widget.preferences.fontSize * scale)),
+        },
+      )
+    else if (widget.preferences.paragraphSpacing > 0 ||
+        widget.preferences.firstLineIndent > 0)
+      ..._typesetText(context, chapter, widget.preferences, _linkRecognizerFor)
+    else
+      Text.rich(
+        TextSpan(
+          children: _chapterTextSpans(
+            context,
+            chapter,
+            widget.preferences,
+            _linkRecognizerFor,
+          ),
+        ),
+        textAlign: _textAlignment(widget.preferences.alignment),
+      ),
+  ];
 
   TapGestureRecognizer _linkRecognizerFor(
     FlowLinkTarget target, {

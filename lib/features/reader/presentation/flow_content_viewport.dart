@@ -2,10 +2,12 @@ import 'dart:async';
 import 'dart:math' as math;
 import 'dart:ui' as ui;
 
+import 'package:fbooks/features/reader/presentation/flow_selection_boundary.dart';
 import 'package:fbooks/features/reader/presentation/reader_assistance.dart';
 import 'package:fbooks/domain/reading/reading_annotation.dart';
 import 'package:fbooks/features/reader/presentation/annotation_colors.dart';
 import 'package:fbooks/features/reader/presentation/flow_text_selection.dart';
+import 'package:fbooks/features/reader/presentation/flow_spread_selection.dart';
 import 'package:fbooks/features/reader/presentation/flow_text_decoration.dart';
 import 'package:fbooks/domain/reading/reader_display_preferences.dart';
 import 'package:fbooks/features/reader/presentation/page_curl/page_curl_viewport.dart';
@@ -29,6 +31,15 @@ class FlowPageSnapshotController {
   Completer<void> _ready = Completer<void>();
   Future<void> Function()? prepare;
   Future<void> Function(bool fromEnd)? prepareBoundary;
+
+  /// 已装配视口的即时逻辑页码。
+  ///
+  /// 分页通知可能在帧后才送达；尚未布局或已卸载时返回 `null`。
+  /// 此值不表示页面已经绘制，也不是可持久化的阅读位置。
+  int? get currentPageIndex {
+    final state = _state;
+    return state != null && state.mounted && state._ready ? state._page : null;
+  }
 
   void _attach(_FlowContentViewportState state) {
     if (_state == null && _ready.isCompleted) _ready = Completer<void>();
@@ -114,6 +125,9 @@ class FlowContentViewport extends StatefulWidget {
     this.textIndex,
     this.onSelectionChanged,
     this.onSelectAll,
+    this.onSelectionBoundary,
+    this.selectionLayoutContext,
+    this.selectionCoordinateShift,
     this.leadingNonContentParagraphs = 0,
     this.preserveSelectionWhitespace = false,
   });
@@ -125,6 +139,12 @@ class FlowContentViewport extends StatefulWidget {
   final FlowTextIndex? textIndex;
   final ValueChanged<bool>? onSelectionChanged;
   final Future<void> Function()? onSelectAll;
+  final Future<bool> Function(FlowSelectionBoundaryRequest)?
+  onSelectionBoundary;
+  final Object? selectionLayoutContext;
+
+  /// 已提交的前补正文对临时选区和阅读锚点的坐标平移。
+  final ({int epoch, int delta})? selectionCoordinateShift;
   final int leadingNonContentParagraphs;
 
   /// 直接语义正文保留空白字符；HTML 的 SelectableText 代理另有包装片段归并规则。
@@ -156,6 +176,11 @@ class FlowContentViewport extends StatefulWidget {
 class _FlowContentViewportState extends State<FlowContentViewport> {
   final _contentKey = GlobalKey();
   final _selectionViewportKey = GlobalKey();
+  final _rightSelectionViewportKey = GlobalKey();
+  final _spreadViewportKey = GlobalKey();
+  late final _spreadSelection = FlowSpreadSelectionDelegate(
+    pageBounds: _spreadPageBounds,
+  );
   final _scroll = ScrollController();
   late TextOffsetLocator _position = widget.position;
   List<double> _breaks = [0, 1];
@@ -171,6 +196,8 @@ class _FlowContentViewportState extends State<FlowContentViewport> {
   int _revision = 0;
   int _selectionContext = 0;
   Size _pageSize = Size.zero;
+  double? _appendViewportOffset;
+  ({int character, double globalY})? _prependViewportAnchor;
   FlowPagePreview? _preview;
   Completer<void>? _previewReady;
   final _previewKey = GlobalKey();
@@ -196,11 +223,46 @@ class _FlowContentViewportState extends State<FlowContentViewport> {
       oldWidget.snapshotController?.cancelPending();
       widget.snapshotController?._attach(this);
     }
+    final beforeIndex = oldWidget.textIndex;
+    final afterIndex = widget.textIndex;
+    final shift =
+        widget.selectionCoordinateShift != oldWidget.selectionCoordinateShift
+        ? widget.selectionCoordinateShift?.delta ?? 0
+        : 0;
+    final translating =
+        shift > 0 &&
+        oldWidget.positionRequest == widget.positionRequest &&
+        oldWidget.selectionLayoutContext == widget.selectionLayoutContext &&
+        beforeIndex != null &&
+        afterIndex != null &&
+        beforeIndex.chapterKey == afterIndex.chapterKey &&
+        beforeIndex.revision == afterIndex.revision &&
+        afterIndex.end >= beforeIndex.end + shift;
+    final range = _position.textRange;
+    if (translating && range != null) {
+      _position = TextOffsetLocator(
+        chapterIndex: _position.chapterIndex,
+        chapterId: _position.chapterId,
+        offset: _position.offset,
+        textRange: TextRange(
+          chapterKey: range.chapterKey,
+          revision: range.revision,
+          start: range.start + shift,
+          end: range.end + shift,
+          version: range.version,
+        ),
+      );
+    }
     // 父组件重建时可能创建等值 locator；只有位置内容变化才是跳转请求。
-    if (oldWidget.positionRequest != widget.positionRequest ||
-        (oldWidget.previewOnly && !widget.previewOnly) ||
-        (!_samePosition(oldWidget.position, widget.position) &&
-            !_samePosition(widget.position, _position))) {
+    final navigating =
+        !translating &&
+        (oldWidget.positionRequest != widget.positionRequest ||
+            (oldWidget.previewOnly && !widget.previewOnly) ||
+            (!_samePosition(oldWidget.position, widget.position) &&
+                !_samePosition(widget.position, _position)));
+    if (navigating) {
+      _appendViewportOffset = null;
+      _prependViewportAnchor = null;
       _position = widget.position;
       _selectionContext++;
       _revision++;
@@ -215,6 +277,65 @@ class _FlowContentViewportState extends State<FlowContentViewport> {
         oldWidget.doublePage != widget.doublePage ||
         oldWidget.rightToLeft != widget.rightToLeft ||
         oldWidget.paperColor != widget.paperColor) {
+      final before = oldWidget.textIndex;
+      final after = widget.textIndex;
+      _prependViewportAnchor = null;
+      if (_ready && !_paged && translating) {
+        final point = _selectionPosition(
+          beforeIndex.start,
+          true,
+          leadingParagraphs: oldWidget.leadingNonContentParagraphs,
+        );
+        if (point != null) {
+          _prependViewportAnchor = (
+            character: beforeIndex.start + shift,
+            globalY: point.dy,
+          );
+        }
+      }
+      if (_ready &&
+          !_paged &&
+          !navigating &&
+          widget.onSelectionBoundary != null &&
+          oldWidget.selectionLayoutContext == widget.selectionLayoutContext &&
+          oldWidget.mode == widget.mode &&
+          oldWidget.doublePage == widget.doublePage &&
+          oldWidget.rightToLeft == widget.rightToLeft &&
+          before != null &&
+          after != null &&
+          before.chapterKey == after.chapterKey &&
+          before.revision == after.revision &&
+          before.start > after.start &&
+          before.end == after.end) {
+        final point = _selectionPosition(
+          before.start,
+          true,
+          leadingParagraphs: oldWidget.leadingNonContentParagraphs,
+        );
+        if (point != null) {
+          _prependViewportAnchor = (character: before.start, globalY: point.dy);
+        }
+      }
+      // 同一正文带只向末尾增长时，可见内容没有位移。保留精确视口偏移，
+      // 避免 RTL 行末 locator 的光标亲和性把当前页恢复到相邻页。
+      _appendViewportOffset =
+          _ready &&
+              !navigating &&
+              !translating &&
+              widget.onSelectionBoundary != null &&
+              oldWidget.selectionLayoutContext ==
+                  widget.selectionLayoutContext &&
+              oldWidget.mode == widget.mode &&
+              oldWidget.doublePage == widget.doublePage &&
+              oldWidget.rightToLeft == widget.rightToLeft &&
+              before != null &&
+              after != null &&
+              before.chapterKey == after.chapterKey &&
+              before.revision == after.revision &&
+              before.start == after.start &&
+              before.end < after.end
+          ? (_paged ? _breaks[_page] : _scroll.offset)
+          : null;
       _revision++;
       _clearPreview();
     }
@@ -233,6 +354,7 @@ class _FlowContentViewportState extends State<FlowContentViewport> {
     _revision++;
     _clearPreview();
     widget.snapshotController?.cancelPending();
+    _spreadSelection.dispose();
     _scroll.dispose();
     super.dispose();
   }
@@ -332,7 +454,11 @@ class _FlowContentViewportState extends State<FlowContentViewport> {
         spans.add(interval);
       }
     }
-    final breaks = <double>[0];
+    // 末尾补窗只补充分页尾部；既有页首不能因最后一页变长而重新划分，
+    // 否则松手时仍会发生页码／视口跳动。
+    final breaks = _paged && _appendViewportOffset != null
+        ? _breaks.sublist(0, _breaks.length - 1)
+        : <double>[0];
     var cursor = 0;
     while (breaks.last + _height < content.size.height - 0.01) {
       final start = breaks.last;
@@ -427,6 +553,18 @@ class _FlowContentViewportState extends State<FlowContentViewport> {
         textRange: range,
       );
     }
+    offset = _appendViewportOffset ?? offset;
+    final prepend = _prependViewportAnchor;
+    _prependViewportAnchor = null;
+    if (!_paged && prepend != null && _scroll.hasClients) {
+      final point = _selectionPosition(prepend.character, true);
+      if (point != null) {
+        // 前方新增正文只平移原有内容；按同一真实字形补偿新增高度，
+        // 不用 RTL 行末光标恢复，保留松手时视口内的精确像素位置。
+        offset = _scroll.offset + point.dy - prepend.globalY;
+        _appendViewportOffset = offset;
+      }
+    }
     _page = _spreadStart(_pageFor(offset));
     if (!_paged) {
       _scroll.jumpTo(offset.clamp(0, _scroll.position.maxScrollExtent));
@@ -458,6 +596,7 @@ class _FlowContentViewportState extends State<FlowContentViewport> {
 
   void _scrolled() {
     if (_paged || _measuring || !_ready) return;
+    _appendViewportOffset = null;
     _page = _spreadStart(_pageFor(_scroll.offset));
     _reportPosition();
     _reportPagination();
@@ -484,8 +623,8 @@ class _FlowContentViewportState extends State<FlowContentViewport> {
           top +
           paragraph.getOffsetForCaret(anchor, Rect.zero).dy +
           paragraph.getFullHeightForCaret(anchor) / 2;
-      // 页首可能仍在上一段的尾部行距内，锚点必须能恢复到当前页。
-      if (_paged && anchorY < offset - 0.01) continue;
+      // 分页和滚动都可能停在上一段的尾部行距内，不能把已离屏的末行保存为锚点。
+      if (anchorY < offset - 0.01) continue;
       paragraphIndex = i;
       characterOffset = character;
       break;
@@ -563,6 +702,7 @@ class _FlowContentViewportState extends State<FlowContentViewport> {
   }
 
   void _showPage(int page) {
+    _appendViewportOffset = null;
     setState(() => _page = _spreadStart(page));
     if (_paged) {
       _reportPosition();
@@ -799,8 +939,18 @@ class _FlowContentViewportState extends State<FlowContentViewport> {
   }
 
   bool _turnForSelection(int direction) {
-    if (!_ready || !_paged || _doublePage || widget.previewOnly) return false;
-    final next = _page + direction;
+    if (!_ready || widget.previewOnly) return false;
+    if (!_paged) {
+      if (!_scroll.hasClients) return false;
+      final next = (_scroll.offset + direction * _height * .75).clamp(
+        0.0,
+        _scroll.position.maxScrollExtent,
+      );
+      if ((next - _scroll.offset).abs() < .01) return false;
+      _scroll.jumpTo(next);
+      return true;
+    }
+    final next = _page + direction * _pagesPerView;
     // 只在当前正文带中翻页，不调用章／窗口边界导航。
     if (next < 0 || next >= _breaks.length - 1) return false;
     _revision++;
@@ -809,17 +959,145 @@ class _FlowContentViewportState extends State<FlowContentViewport> {
     return true;
   }
 
+  Rect? _spreadPageBounds(bool second) {
+    final key = second ? _rightSelectionViewportKey : _selectionViewportKey;
+    final box = key.currentContext?.findRenderObject();
+    if (box is! RenderBox || !box.hasSize) return null;
+    final body = widget.pagePadding.deflateRect(
+      box.localToGlobal(Offset.zero) & box.size,
+    );
+    final page = _page + (second ? 1 : 0);
+    if (!_ready || page >= _breaks.length - 1) return null;
+    // 短页下方仍有整页纸色，但文字已被 PageClipper 裁掉。
+    // 手柄和选文命中只能使用实际绘制区，不能命中另一份离屏正文。
+    return Rect.fromLTWH(
+      body.left,
+      body.top,
+      body.width,
+      math.min(body.height, _breaks[page + 1] - _breaks[page]),
+    );
+  }
+
   Rect? _selectionViewport() {
-    final box = _selectionViewportKey.currentContext?.findRenderObject();
+    final key = _doublePage ? _spreadViewportKey : _selectionViewportKey;
+    final box = key.currentContext?.findRenderObject();
     if (box is! RenderBox || !box.hasSize) return null;
     return box.localToGlobal(Offset.zero) & box.size;
+  }
+
+  Offset? _selectionPosition(int offset, bool start, {int? leadingParagraphs}) {
+    final character = start ? offset : offset - 1;
+    for (
+      var i = leadingParagraphs ?? widget.leadingNonContentParagraphs;
+      i < _paragraphs.length;
+      i++
+    ) {
+      final from = _textOffsets[i];
+      if (from == null) continue;
+      final paragraph = _paragraphs[i];
+      final text = paragraph.text.toPlainText();
+      if (character < from ||
+          character >= from + FlowTextIndex.normalize(text).length) {
+        continue;
+      }
+      final raw = FlowTextIndex.paragraphOffset(text, character - from);
+      final cluster = CharacterRange.at(text, raw, raw + 1);
+      final boxes = paragraph
+          .getBoxesForSelection(
+            TextSelection(
+              baseOffset: cluster.stringBeforeLength,
+              extentOffset: cluster.stringBeforeLength + cluster.current.length,
+            ),
+          )
+          .where((box) => !box.toRect().isEmpty)
+          .toList();
+      if (boxes.isEmpty) return null;
+      final box = start ? boxes.first : boxes.last;
+      final rect = box.toRect();
+      final right = start != (box.direction == TextDirection.ltr);
+      // 双向段落中数字串与相邻文字可共享边界光标；进入字形内部的
+      // 对应半幅，避免极近边界的点被反解到整串数字之前。
+      final inset = rect.width / 4;
+      return paragraph.localToGlobal(
+        Offset(right ? rect.right - inset : rect.left + inset, rect.center.dy),
+      );
+    }
+    return null;
+  }
+
+  List<Rect> _selectionRects(TextRange range) {
+    if (_measuring || _paragraphs.length != _textOffsets.length) {
+      return const [];
+    }
+    final result = <Rect>[];
+    for (
+      var i = widget.leadingNonContentParagraphs;
+      i < _paragraphs.length;
+      i++
+    ) {
+      final from = _textOffsets[i];
+      if (from == null) continue;
+      final paragraph = _paragraphs[i];
+      if (!paragraph.attached || !paragraph.hasSize) continue;
+      final text = paragraph.text.toPlainText();
+      final length = FlowTextIndex.normalize(text).length;
+      final start = (range.start - from).clamp(0, length);
+      final end = (range.end - from).clamp(0, length);
+      if (start >= end) continue;
+      for (final box in paragraph.getBoxesForSelection(
+        TextSelection(
+          baseOffset: FlowTextIndex.paragraphOffset(text, start),
+          extentOffset: FlowTextIndex.paragraphOffset(text, end - 1) + 1,
+        ),
+      )) {
+        // 缓存当前正文带中的完整选中字形，由祖先负责视口裁剪；否则松手后
+        // 普通滚轮移动会把旧视口矩形滚走，新的可见选文无法继续右键命中。
+        final rect = MatrixUtils.transformRect(
+          paragraph.getTransformTo(null),
+          box.toRect(),
+        );
+        if (rect.isFinite && !rect.isEmpty) {
+          result.addAll(
+            _doublePage ? _spreadSelection.visibleRects(rect) : [rect],
+          );
+        }
+      }
+    }
+    return result;
   }
 
   Offset _selectionEdgePosition(Offset position) {
     final page = _selectionViewport();
     if (page == null) return position;
-    final body = widget.pagePadding.deflateRect(page);
+    var body = widget.pagePadding.deflateRect(page);
     if (body.width <= .02 || body.height <= .02) return position;
+    final content = _content;
+    if (_doublePage && _ready) {
+      final second = _spreadSelection.isSecondPage(position);
+      body = _spreadPageBounds(second) ?? body;
+      final origin = MatrixUtils.transformPoint(
+        _spreadSelection.pageDelegate(second).getTransformTo(null),
+        Offset.zero,
+      );
+      final correction =
+          origin.dy - (body.top - _breaks[_page + (second ? 1 : 0)]);
+      final shift = Offset(0, correction);
+      position = _spreadSelection.canonicalPosition(position + shift);
+      body = Rect.fromPoints(
+        _spreadSelection.canonicalPosition(body.topLeft + shift),
+        _spreadSelection.canonicalPosition(body.bottomRight + shift),
+      );
+    } else if (_paged && _ready && content != null && content.attached) {
+      // 逻辑页已提交而 Transform 尚未绘制时，把当前指针投到新页在旧
+      // 渲染坐标中的位置；端点即可与切页同步更新，无需等下一帧。
+      final correction =
+          content.localToGlobal(Offset.zero).dy - (body.top - _breaks[_page]);
+      if (correction.abs() > .01) {
+        final shift = Offset(0, correction);
+        body = body.shift(shift);
+        position += shift;
+      }
+    }
     var distance = double.infinity;
     Offset? target;
     // 留白中的裸坐标会被 Flutter 当作整个 Selectable 的首尾；按可见字形夹取，
@@ -943,6 +1221,7 @@ class _FlowContentViewportState extends State<FlowContentViewport> {
               final size = constraints.biggest;
               final height = math.max(1.0, size.height - padding.vertical);
               if (_pageSize != size) {
+                _appendViewportOffset = null;
                 _revision++;
                 _clearPreview();
                 _pageSize = size;
@@ -952,6 +1231,48 @@ class _FlowContentViewportState extends State<FlowContentViewport> {
                 _height = height;
                 _scheduleMeasure();
               }
+              _spreadSelection.enabled = _doublePage && !widget.previewOnly;
+              if (_spreadSelection.enabled) _spreadSelection.layoutDidChange();
+              Widget selectContent(Widget content) => FlowTextSelection(
+                resolveRange: (start, end, selectedText) => widget.textIndex
+                    ?.selectionRange(_selectionTexts, start, end, selectedText),
+                onAnnotate: widget.onAnnotate,
+                onSelectionChanged: widget.onSelectionChanged,
+                onSelectAll: widget.onSelectAll,
+                onSelectionBoundary: widget.onSelectionBoundary,
+                selectionPosition: _selectionPosition,
+                selectionRegistrationRevision: _doublePage
+                    ? () => _spreadSelection.registrationRevision
+                    : null,
+                selectionRects: _selectionRects,
+                selectionContentRange: widget.textIndex?.range(
+                  widget.textIndex!.start,
+                  widget.textIndex!.end,
+                ),
+                selectionNavigationContext: (
+                  _selectionContext,
+                  _pageSize,
+                  widget.mode,
+                  widget.selectionLayoutContext,
+                ),
+                onSelectionPageTurn:
+                    _paged || widget.onSelectionBoundary != null
+                    ? _turnForSelection
+                    : null,
+                selectionScroll: !_paged,
+                selectionBodyPaging: _doublePage,
+                selectionViewport: _selectionViewport,
+                selectionEdgePosition: _selectionEdgePosition,
+                selectionRightToLeft: widget.rightToLeft,
+                pageTurnContext: (
+                  widget.contentRevision,
+                  _selectionContext,
+                  _pageSize,
+                  widget.mode,
+                ),
+                child: content,
+              );
+
               Widget pageViewport({required bool right}) {
                 final page = _page + (right ? 1 : 0);
                 if (right && (!_ready || page >= _breaks.length - 1)) {
@@ -970,32 +1291,14 @@ class _FlowContentViewportState extends State<FlowContentViewport> {
                       : widget.child,
                 );
                 if (!widget.previewOnly) {
-                  content = FlowTextSelection(
-                    resolveRange: (start, end, selectedText) =>
-                        widget.textIndex?.selectionRange(
-                          _selectionTexts,
-                          start,
-                          end,
-                          selectedText,
-                        ),
-                    onAnnotate: widget.onAnnotate,
-                    onSelectionChanged: widget.onSelectionChanged,
-                    onSelectAll: widget.onSelectAll,
-                    onSelectionPageTurn: _paged && !_doublePage
-                        ? _turnForSelection
-                        : null,
-                    selectionViewport: _selectionViewport,
-                    selectionEdgePosition: _selectionEdgePosition,
-                    selectionRightToLeft: widget.rightToLeft,
-                    pageTurnContext: (
-                      widget.contentRevision,
-                      _selectionContext,
-                      _pageSize,
-                      widget.mode,
-                    ),
-                    child: content,
-                  );
+                  content = _doublePage
+                      ? SelectionContainer(
+                          delegate: _spreadSelection.pageDelegate(right),
+                          child: content,
+                        )
+                      : selectContent(content);
                 }
+
                 if (widget.annotations.isNotEmpty && widget.textIndex != null) {
                   content = CustomPaint(
                     painter: _AnnotationPainter(
@@ -1023,7 +1326,9 @@ class _FlowContentViewportState extends State<FlowContentViewport> {
                   );
                 }
                 return ColoredBox(
-                  key: right ? null : _selectionViewportKey,
+                  key: right
+                      ? _rightSelectionViewportKey
+                      : _selectionViewportKey,
                   color: widget.paperColor,
                   child: Padding(
                     padding: padding,
@@ -1058,6 +1363,7 @@ class _FlowContentViewportState extends State<FlowContentViewport> {
               Widget viewport = pageViewport(right: false);
               if (_doublePage) {
                 viewport = Row(
+                  key: _spreadViewportKey,
                   textDirection: widget.rightToLeft
                       ? TextDirection.rtl
                       : TextDirection.ltr,
@@ -1066,6 +1372,14 @@ class _FlowContentViewportState extends State<FlowContentViewport> {
                     Expanded(child: pageViewport(right: true)),
                   ],
                 );
+                if (!widget.previewOnly) {
+                  viewport = selectContent(
+                    SelectionContainer(
+                      delegate: _spreadSelection,
+                      child: viewport,
+                    ),
+                  );
+                }
               }
               if (_paged) {
                 {
@@ -1209,14 +1523,13 @@ class _AnnotationPainter extends CustomPainter {
     if (root == null || !root.attached || paragraphs.length != offsets.length) {
       return;
     }
-    final ranges = annotations.reversed.where(
-      (annotation) =>
-          annotation.locator is TextOffsetLocator &&
-          index.validate(
-                (annotation.locator as TextOffsetLocator).textRange!,
-              ) ==
-              TextRangeStatus.resolved,
-    );
+    final ranges = [
+      for (final annotation in annotations.reversed)
+        for (final locator in annotation.locator.textSegments)
+          if (locator.textRange != null &&
+              index.validate(locator.textRange!) == TextRangeStatus.resolved)
+            (annotation: annotation, range: locator.textRange!),
+    ];
     final clip = canvas.getLocalClipBounds();
     for (var i = 0; i < paragraphs.length; i++) {
       final start = offsets[i];
@@ -1227,8 +1540,9 @@ class _AnnotationPainter extends CustomPainter {
       if (!(origin & paragraph.size).overlaps(clip)) continue;
       final text = paragraph.text.toPlainText();
       final end = start + FlowTextIndex.normalize(text).length;
-      for (final annotation in ranges) {
-        final range = (annotation.locator as TextOffsetLocator).textRange!;
+      for (final part in ranges) {
+        final annotation = part.annotation;
+        final range = part.range;
         final from = math.max(start, range.start);
         final to = math.min(end, range.end);
         if (from >= to) continue;

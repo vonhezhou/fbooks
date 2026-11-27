@@ -44,6 +44,25 @@ class _VerticalParagraphSelectionDelegate
   final RenderParagraph? Function() paragraph;
 
   @override
+  SelectedContentRange? getSelection() {
+    final range = super.getSelection();
+    final text = paragraph()?.text.toPlainText();
+    if (range == null ||
+        text == null ||
+        !text.startsWith('\ufffc') ||
+        text.indexOf('\ufffc', 1) != -1 ||
+        contentLength != text.length - 1) {
+      return range;
+    }
+    // RTL 基线占位不属于可选内容。唯一文字片段仍报告包含前缀的段内
+    // 偏移，父容器却按 contentLength 累加；先统一为可选文字坐标。
+    return SelectedContentRange(
+      startOffset: (range.startOffset - 1).clamp(0, contentLength),
+      endOffset: (range.endOffset - 1).clamp(0, contentLength),
+    );
+  }
+
+  @override
   SelectionResult handleSelectionEdgeUpdate(SelectionEdgeUpdateEvent event) {
     final box = paragraph();
     if (box == null || !box.hasSize || box.size.isEmpty) {

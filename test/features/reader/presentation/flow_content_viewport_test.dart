@@ -20,6 +20,99 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:fbooks/l10n/app_localizations.dart';
 
 void main() {
+  testWidgets(
+    'scroll anchor skips a paragraph whose text is above its remaining line gap',
+    (tester) async {
+      tester.view.physicalSize = const Size(390, 240);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      const first = 'First line\nSecond line';
+      const second = 'Visible next paragraph';
+      const last = 'Last first\nLast second';
+      final blocks = [
+        for (final text in [first, second, last])
+          FlowBlock.text([FlowInline(text: text)]),
+      ];
+      final chapter = FlowChapter(
+        index: 0,
+        title: '',
+        sourceKey: 'source',
+        text: flowBlocksText(blocks),
+        blocks: blocks,
+      );
+      final index = FlowTextIndex(chapter);
+      TextOffsetLocator? saved;
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: FlowContentViewport(
+              position: TextOffsetLocator(
+                chapterIndex: 0,
+                offset: 0,
+                textRange: index.range(0, 0),
+              ),
+              textIndex: index,
+              mode: TextReadingMode.scroll,
+              onPositionChanged: (value) => saved = value,
+              child: const Column(
+                children: [
+                  SizedBox(
+                    height: 160,
+                    child: Text(
+                      first,
+                      key: Key('gap-first'),
+                      style: TextStyle(fontSize: 18, height: 1.7),
+                    ),
+                  ),
+                  Text(second, style: TextStyle(fontSize: 18, height: 1.7)),
+                  SizedBox(
+                    height: 1000,
+                    child: Text(
+                      last,
+                      style: TextStyle(fontSize: 18, height: 1.7),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      final scroll = find.descendant(
+        of: find.byKey(const Key('flow-content-scroll')),
+        matching: find.byType(Scrollable),
+      );
+      tester.state<ScrollableState>(scroll).position.jumpTo(100);
+      await tester.pumpAndSettle();
+      final paragraph = tester.renderObject<RenderParagraph>(
+        find.descendant(
+          of: find.byKey(const Key('gap-first')),
+          matching: find.byType(RichText),
+        ),
+      );
+      final boxes = paragraph.getBoxesForSelection(
+        const TextSelection(baseOffset: 0, extentOffset: first.length),
+      );
+      final lastGlyphBottom = boxes
+          .map((b) => paragraph.localToGlobal(Offset(0, b.bottom)).dy)
+          .reduce((a, b) => a > b ? a : b);
+      expect(
+        lastGlyphBottom,
+        lessThan(
+          tester.getTopLeft(find.byKey(const Key('flow-content-scroll'))).dy,
+        ),
+      );
+      expect(
+        saved!.textRange!.start,
+        greaterThanOrEqualTo(FlowTextIndex.normalize(first).length),
+      );
+      expect(saved!.paragraphIndex, 1);
+      expect(tester.takeException(), isNull);
+      await tester.pumpWidget(const SizedBox());
+    },
+  );
   for (final prefix in [false, true]) {
     testWidgets(
       'oversized first span does not create a blank page prefix=$prefix',

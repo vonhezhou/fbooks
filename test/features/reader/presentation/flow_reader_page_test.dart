@@ -85,6 +85,214 @@ import 'package:fbooks/data/reader/local_flow_conversion_artifacts.dart';
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   setUpAll(loadSourcePreviewFonts);
+  testWidgets(
+    'native selection tree survives source chapter progress and saves one cross-chapter highlight',
+    (tester) async {
+      await _setWindowSize(tester, const Size(820, 600));
+      final annotations = MemoryReadingAnnotations();
+      final progress = _ReadingProgressRepository();
+      final document = FlowDocument(
+        publicationId: _publicationId,
+        chapters: [
+          for (var chapter = 0; chapter < 3; chapter++)
+            FlowChapter(
+              index: chapter,
+              title: 'Chapter $chapter',
+              sourceKey: 'source:$chapter',
+              text: [
+                for (var line = 0; line < 12; line++)
+                  'Chapter $chapter line $line. Reading keeps exact source positions. Reading words cross chapter boundaries safely.',
+              ].join('\n'),
+            ),
+        ],
+      );
+      await tester.pumpWidget(
+        _readerApp(
+          document,
+          annotationRepository: annotations,
+          progressRepository: progress,
+        ),
+      );
+      await tester.pumpAndSettle();
+      FlowBookSelectionView active() => tester
+          .widgetList<FlowBookSelectionView>(find.byType(FlowBookSelectionView))
+          .where((view) => !view.previewOnly)
+          .single;
+      final owner = tester.element(find.byWidget(active()));
+      final bounds = tester.getRect(find.byType(FlowContentViewport));
+      Offset? target;
+      var distance = double.infinity;
+      for (final paragraph in tester.renderObjectList<RenderParagraph>(
+        find.byType(RichText),
+      )) {
+        for (final match in RegExp(
+          'Reading',
+        ).allMatches(paragraph.text.toPlainText())) {
+          for (final box in paragraph.getBoxesForSelection(
+            TextSelection(baseOffset: match.start, extentOffset: match.end),
+          )) {
+            final point = paragraph.localToGlobal(box.toRect().center);
+            if (!bounds.deflate(24).contains(point) ||
+                !tester
+                    .hitTestOnBinding(point)
+                    .path
+                    .any((entry) => identical(entry.target, paragraph))) {
+              continue;
+            }
+            final delta = (point - bounds.center).distanceSquared;
+            if (delta < distance) {
+              target = point;
+              distance = delta;
+            }
+          }
+        }
+      }
+      expect(target, isNotNull);
+      await tester.longPressAt(target!);
+      await tester.pumpAndSettle();
+      StaticSelectionContainerDelegate selection() =>
+          tester
+                  .widgetList<SelectionContainer>(
+                    find.byType(SelectionContainer),
+                  )
+                  .firstWhere((view) => view.child is Listener)
+                  .delegate!
+              as StaticSelectionContainerDelegate;
+      final endpoint = selection().value.endSelectionPoint!;
+      final handle =
+          MatrixUtils.transformPoint(
+            selection().getTransformTo(null),
+            endpoint.localPosition,
+          ) -
+          materialTextSelectionHandleControls.getHandleAnchor(
+            endpoint.handleType,
+            endpoint.lineHeight,
+          ) +
+          materialTextSelectionHandleControls
+              .getHandleSize(endpoint.lineHeight)
+              .center(Offset.zero);
+      final gesture = await tester.startGesture(handle);
+      await gesture.moveTo(Offset(bounds.right - 5, bounds.center.dy));
+      await tester.pump();
+      await gesture.moveBy(const Offset(0, 1));
+      await tester.pump();
+      for (
+        var turn = 0;
+        turn < 40 &&
+            progress.saved?.locator.textSegments.first.chapterIndex != 1;
+        turn++
+      ) {
+        await tester.pump(const Duration(milliseconds: 500));
+        await tester.pumpAndSettle();
+      }
+      expect(tester.element(find.byWidget(active())), same(owner));
+      expect((progress.saved!.locator as TextOffsetLocator).chapterIndex, 1);
+      expect(
+        (progress.saved!.locator as TextOffsetLocator).textRange!.chapterKey,
+        'source:1',
+      );
+      await gesture.up();
+      await tester.pumpAndSettle();
+      if (find.text('Highlight').evaluate().isEmpty) {
+        await tester.tap(find.byIcon(Icons.more_vert));
+        await tester.pumpAndSettle();
+      }
+      await tester.tap(find.text('Highlight'));
+      await tester.pumpAndSettle();
+      final saved = annotations.items.single;
+      expect(saved.locator, isA<TextMultiChapterLocator>());
+      expect(
+        saved.locator.textSegments.map((segment) => segment.chapterIndex),
+        [0, 1],
+      );
+      expect(tester.takeException(), isNull);
+      await tester.pumpWidget(const SizedBox());
+    },
+  );
+  testWidgets(
+    'one multi-chapter note retains its selection owner and edits and deletes as one record',
+    (tester) async {
+      await _setWindowSize(tester, const Size(1200, 820));
+      final annotations = MemoryReadingAnnotations();
+      final progress = _ReadingProgressRepository();
+      await tester.pumpWidget(
+        _readerApp(
+          _documentWithTableOfContents,
+          annotationRepository: annotations,
+          progressRepository: progress,
+        ),
+      );
+      await tester.pumpAndSettle();
+      FlowBookSelectionView active() => tester
+          .widgetList<FlowBookSelectionView>(find.byType(FlowBookSelectionView))
+          .where((view) => !view.previewOnly)
+          .single;
+      final owner = tester.element(find.byWidget(active()));
+      final first = FlowTextIndex(_documentWithTableOfContents.chapters[0]);
+      final second = FlowTextIndex(_documentWithTableOfContents.chapters[1]);
+      final locator = TextMultiChapterLocator([
+        TextOffsetLocator(
+          chapterIndex: 0,
+          offset: 0,
+          chapterId: first.chapterKey,
+          textRange: first.range(1, first.end),
+        ),
+        TextOffsetLocator(
+          chapterIndex: 1,
+          offset: 0,
+          chapterId: second.chapterKey,
+          textRange: second.range(0, 3),
+        ),
+      ]);
+      active().onSelectionChanged!(true);
+      await tester.pumpAndSettle();
+      expect(tester.element(find.byWidget(active())), same(owner));
+      await tester.pump(const Duration(milliseconds: 500));
+      final savedPosition = progress.saved!.locator as TextOffsetLocator;
+      expect(savedPosition.chapterIndex, 0);
+      expect(savedPosition.textRange!.chapterKey, first.chapterKey);
+      final quote =
+          '${first.textFor(locator.ranges.first.textRange!)}\n${second.textFor(locator.ranges.last.textRange!)}';
+      final pending = active().onAnnotate!(locator, quote, true);
+      active().onSelectionChanged!(false);
+      await tester.pumpAndSettle();
+      await tester.enterText(
+        find.byKey(const Key('annotation-note')),
+        'Across chapters',
+      );
+      await tester.tap(find.text('Save'));
+      await tester.pumpAndSettle();
+      await pending;
+      final saved = annotations.items.single;
+      expect(saved.locator, same(locator));
+      expect(saved.note, 'Across chapters');
+      await _showReaderControls(tester);
+      await tapReaderAction(tester, 'Annotations');
+      await tester.pumpAndSettle();
+      expect(find.byKey(ValueKey(saved.id)), findsOneWidget);
+      await tester.tap(find.byTooltip('Edit'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Edit'));
+      await tester.pumpAndSettle();
+      await tester.enterText(
+        find.byKey(const Key('annotation-note')),
+        'One edited note',
+      );
+      await tester.tap(find.text('Save'));
+      await tester.pumpAndSettle();
+      expect(annotations.items.single.id, saved.id);
+      expect(annotations.items.single.locator, same(locator));
+      expect(annotations.items.single.note, 'One edited note');
+      await tester.tap(find.byTooltip('Edit'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Delete'));
+      await tester.pumpAndSettle();
+      expect(annotations.items, isEmpty);
+      expect(find.text('No annotations yet'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+      await tester.pumpWidget(const SizedBox());
+    },
+  );
   for (final width in [390.0, 800.0, 1280.0]) {
     for (final dark in [false, true]) {
       for (final fallback in [false, true]) {
@@ -245,7 +453,14 @@ void main() {
           .single;
       expect(current.chapter.index, follow ? 2 : 0);
       expect(
-        current.annotations.any((item) => item.id == 'speech-passage'),
+        tester
+            .widgetList<FlowBookSelectionView>(
+              find.byType(FlowBookSelectionView),
+            )
+            .where((view) => !view.previewOnly)
+            .single
+            .annotations
+            .any((item) => item.id == 'speech-passage'),
         isTrue,
       );
       expect(controller.state.status, SpeechPlaybackStatus.playing);
@@ -317,9 +532,14 @@ void main() {
             .single;
         expect(current.chapter.index, follow ? 2 : 0);
         expect(
-          current.annotations.any(
-            (annotation) => annotation.id == 'media-overlay-passage',
-          ),
+          tester
+              .widgetList<FlowBookSelectionView>(
+                find.byType(FlowBookSelectionView),
+              )
+              .where((view) => !view.previewOnly)
+              .single
+              .annotations
+              .any((annotation) => annotation.id == 'media-overlay-passage'),
           true,
         );
         final paused = controller.pause();
@@ -1014,7 +1234,15 @@ void main() {
         find.byType(FlowContentViewport).last,
       );
       expect(viewport.position.textRange!.start, greaterThan(3000));
-      expect(viewport.position.textRange!.chapterKey, 'second');
+      expect(
+        viewport.position.textRange!.chapterKey,
+        startsWith('flow-selection:'),
+      );
+      final sourceView = tester
+          .widgetList<FlowBookSelectionView>(find.byType(FlowBookSelectionView))
+          .where((view) => !view.previewOnly)
+          .single;
+      expect(sourceView.initialPosition.textRange!.chapterKey, 'second');
       await _showReaderControls(tester);
       await tapReaderAction(tester, 'Search in book');
       await tester.pumpAndSettle();
