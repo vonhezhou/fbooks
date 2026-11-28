@@ -1,0 +1,62 @@
+{
+  "date": "2026-11-27",
+  "scope": "独立 iPad 模拟器公开 OPDS 配置、导航、下载、横竖屏阅读与新进程恢复",
+  "result": "受控范围通过；不等同于平板实机验收",
+  "verificationPlan": "沿用同源码35项相关测试、分析及全量5353项。本轮无产品修改，验证正式配置读回、五分类、单次下载、目录翻页、横竖屏视觉及完整locator新进程恢复，不重复手机已覆盖的故障分支。",
+  "instance": "F071AFAA-7AD8-499F-BAE4-2C49A38CF6FA",
+  "pids": [
+    39092,
+    40113
+  ],
+  "accepted": [
+    "全新空库正式配置PublicOPDSiPad20261127，URL与名称原生读回一致。横竖屏五分类与侧栏保持。",
+    "最新列表选择Peer Gynt/Ibsen, Henrik，仅下载一次。托管文件229155字节，详情已下载，书库1本。",
+    "正式目录选择第一幕第5/11章，下一页保存index4/start/end940。旋转及新进程书库重开后完整locator精确保持。",
+    "竖屏27/228页、横屏35/315页为重排页数，不是章节数。",
+    "33701字符原生语义节点摘要与手机一致，不代表全章同时可见。",
+    "目录及阅读优化图已检查，未见布局溢出；工具栏展开时覆盖页边正文，收起后的恢复视口完整可读。未记录框架错误。"
+  ],
+  "fileSha256": "b02a11e7d7f06da81138d8b60d4ae356c066d0857226db9b5e7ada0acedc2f3f",
+  "bodySha256": "48fbb034c543d220bad1eac61e52596e1e717b071ca20cc47acf028c7f50979a",
+  "failures": [
+    "侧栏设置为StaticText，Button查找在输入前拒绝；按实际树角色接续。",
+    "截图进程未完成时过早读取文件；等原进程完成后处理同一原图，未重拍，lessons已补。",
+    "WDA /wda/tap/0返回unknown command 404，未执行输入；只读核对后改用标准W3C pointer action。",
+    "首次归档脚本源码编码错误，写入前失败；改用结构化补丁归档。"
+  ],
+  "notVerified": "平板实机、中文逐键输入、认证目录、更多公开来源、平板离线/取消/故障分支未验。",
+  "rawEvidenceDirectory": "/private/tmp/fbooks-opds-ipad-native-20261127",
+  "keyEvidence": [
+    "instance.json",
+    "18-asset-integrity.json",
+    "28-progress-portrait.json",
+    "30-progress-landscape.json",
+    "30-reading-images.json",
+    "36-progress-restored.json",
+    "37-restored-landscape-optimized.webp"
+  ],
+  "knowledgeReview": "无需新增技能；同步清单与roadmap的模拟器边界。随后复用实例补阅读设置、Mansou及完整书库导航，测试改动清理后归档并关闭；两书、两源与完整位置保留。",
+  "archive": {
+    "archive": "/private/tmp/fbooks-opds-ipad-native-20261127/final-ipad-state.tar",
+    "bytes": 976896,
+    "sha256": "8434ca61155bdbbc1fb3821a784daead2e88176b7dd6821bc4afeaa89caa98f8",
+    "progress": [
+      {
+        "publication_id": "5579eeb1-2ec1-45bd-9918-d4e835596f5e",
+        "locator_type": "text-range",
+        "locator_value": "{\"index\":4,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":\"epub:005.html#\",\"version\":1,\"key\":\"epub:005.html#\",\"revision\":\"28255-e7bf1f32-433af58c\",\"start\":940,\"end\":940}",
+        "progression": 0.10407716114184212,
+        "updated_at": 1795792349
+      },
+      {
+        "publication_id": "1763e306-82e4-5bf6-8eeb-e7c838bc074f",
+        "locator_type": "text-range",
+        "locator_value": "{\"index\":1,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":\"https://www.feifanks.com/book/80368/2.html\",\"version\":1,\"key\":\"https://www.feifanks.com/book/80368/2.html\",\"revision\":\"915-f617d191-196c0195\",\"start\":0,\"end\":0}",
+        "progression": 0.0011438615997828236,
+        "updated_at": 1795792866
+      }
+    ],
+    "quickCheck": "ok",
+    "membersVerified": true
+  }
+}

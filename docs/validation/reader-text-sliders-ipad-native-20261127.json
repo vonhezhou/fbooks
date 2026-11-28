@@ -1,0 +1,26 @@
+{
+  "date": "2026-11-27",
+  "scope": "独立iPad模拟器八项文字滑块连续拖动、本书偏好保存与新进程恢复",
+  "result": "受控范围通过，量具失败保留",
+  "verificationPlan": "无产品修改，沿用同源码分析及全量5353项。实际原生连续拖动，独立核对画面、最终偏好文件、新进程恢复与完整locator；不重复HTTP故障分支或所有滑块档位。",
+  "instance": "F071AFAA-7AD8-499F-BAE4-2C49A38CF6FA",
+  "pids": [40113, 40501, 40697],
+  "accepted": [
+    "正式开启仅本书设置，八项均通过实际滑柄连续拖动；未改变阅读模式、方向或双页默认。",
+    "字号18至20pt、行高1.7至1.8、段距0至8px、首行缩进0至1字、字距0至0.5px、上边距16至32px、下边距8至24px、页边距24至32px。",
+    "屏幕与最终文件值一致；PID40113至40501后偏好精确恢复，设置画面全部核对。全局偏好保持空。",
+    "940完整text-range locator与33701字符第一幕正文摘要保持，无框架错误。",
+    "正式开关关闭本书覆盖后文字偏好键全部移除，完整locator保持，SQLite quick_check为ok。"
+  ],
+  "failures": [
+    "首次读取不存在的偏好plist失败，发生于输入前；新空库尚未保存偏好是合法状态。",
+    "行高画面已到1.8，但固定4秒观察窗口中plist仍为旧值；后续只读取得1.8，新进程也保持。保留观察失败，不加大超时或重拖。",
+    "滚动后原生树暂只返回Application；按实际截图核对窗口尺寸后完成滑块拖动。",
+    "清理前工具栏查找在输入前失败；W3C触摸未取得预期工具栏，未认定产品原因。原生正文节点类型由Other变为StaticText，按现场角色短点击后工具栏可用。",
+    "清理重启后过早读取仍为SpringBoard，停止输入；同次启动就绪后接续，未重复启动。"
+  ],
+  "limits": "仅iPad模拟器横屏与一本文字书，不替代真实平板、手机、桌面或各档位穷举；W3C短触摸未展开工具栏的原因未定，不影响已通过原生元素短点击的操作。",
+  "rawEvidenceDirectory": "/private/tmp/fbooks-opds-ipad-native-20261127",
+  "keyEvidence": ["41-preferences-before.json", "45-book-preferences.json", "46-font-size-drag.webp", "49-line-drag-observe.webp", "50-slider-actions.json", "51-sliders-after.webp", "52-preferences-after.json", "57-preferences-restored.json", "58-restored-progress.json", "63-restored-sliders.webp", "64-restored-padding.webp", "82-cleanup-contract.json"],
+  "knowledgeReview": "无需新技能或架构规则，清单与roadmap同步平板模拟器范围；不扩大为真机通过。"
+}

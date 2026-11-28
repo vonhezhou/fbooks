@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:async';
+import 'dart:io';
 
 import 'package:fbooks/application/opds/opds_catalog.dart';
 import 'package:fbooks/application/opds/opds_catalog_client.dart';
@@ -221,16 +222,28 @@ class HttpOpdsCatalogClient implements OpdsCatalogClient {
 
   OpdsCatalog _parseAtomCatalog(String body, Uri endpoint) {
     final document = XmlDocument.parse(body);
-    final publications = document
-        .findAllElements('entry')
-        .map((entry) => _atomPublication(entry, endpoint))
-        .toList(growable: false);
+    final publications = <OpdsPublication>[];
     final navigation = document.rootElement
         .findElements('link')
         .where((link) => _isNavigation(link.getAttribute('rel')))
         .map((link) => _atomNavigation(link, endpoint))
         .whereType<OpdsNavigationLink>()
-        .toList(growable: false);
+        .toList();
+    for (final entry in document.rootElement.findElements('entry')) {
+      final publication = _atomPublication(entry, endpoint);
+      // 获取条目优先保留为书籍，不能把它的相关目录当作分类入口。
+      final link = publication.acquisitions.isEmpty
+          ? entry.findElements('link').where(_isAtomNavigationLink).firstOrNull
+          : null;
+      final href = _resolveHref(endpoint, link?.getAttribute('href'));
+      if (href == null) {
+        publications.add(publication);
+      } else {
+        navigation.add(
+          OpdsNavigationLink(title: publication.title, href: href),
+        );
+      }
+    }
     final links = document.rootElement.findElements('link').toList();
     final search = links
         .where((link) => link.getAttribute('rel') == 'search')
@@ -290,6 +303,21 @@ class HttpOpdsCatalogClient implements OpdsCatalogClient {
           .where((subject) => subject.isNotEmpty)
           .toList(growable: false),
     );
+  }
+
+  bool _isAtomNavigationLink(XmlElement link) {
+    if ((link.getAttribute('href') ?? '').isEmpty) return false;
+    final type = link.getAttribute('type');
+    if (type == null) return _isNavigation(link.getAttribute('rel'));
+    try {
+      final mediaType = HeaderValue.parse(type);
+      return mediaType.value.toLowerCase() == 'application/atom+xml' &&
+          mediaType.parameters['type']?.toLowerCase() != 'entry';
+    } on FormatException {
+      return false;
+    } on HttpException {
+      return false;
+    }
   }
 
   Uri? _coverFromJsonLinks(Object? value, Uri endpoint) {

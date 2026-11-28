@@ -6,6 +6,95 @@ import 'package:http/testing.dart';
 
 void main() {
   test(
+    'parses Atom entry navigation with default and OPDS sort relations',
+    () async {
+      final client = HttpOpdsCatalogClient(
+        MockClient(
+          (_) async => http.Response('''
+        <feed xmlns="http://www.w3.org/2005/Atom">
+          <title>Catalog</title>
+          <link rel="subsection" title="Browse" href="browse.xml" />
+          <entry>
+            <title>Latest</title>
+            <link type="application/atom+xml" href="latest.xml" />
+            <link type="image/png" href="cover.png" />
+          </entry>
+          <entry>
+            <title>Popular</title>
+            <link rel="http://opds-spec.org/sort/popular" href="popular.xml"
+              type="application/atom+xml;profile=opds-catalog;kind=acquisition" />
+          </entry>
+          <entry>
+            <title>Authors</title>
+            <link rel="subsection" href="authors.xml" />
+          </entry>
+        </feed>''', 200),
+        ),
+      );
+      final catalog = await client.fetch(
+        Uri.parse('https://catalog.test/opds/'),
+      );
+
+      expect(catalog.publications, isEmpty);
+      expect(catalog.navigation.map((link) => link.title), [
+        'Browse',
+        'Latest',
+        'Popular',
+        'Authors',
+      ]);
+      expect(catalog.navigation.map((link) => link.href.path), [
+        '/opds/browse.xml',
+        '/opds/latest.xml',
+        '/opds/popular.xml',
+        '/opds/authors.xml',
+      ]);
+    },
+  );
+
+  test(
+    'keeps acquisitions and complete entry links out of Atom navigation',
+    () async {
+      final client = HttpOpdsCatalogClient(
+        MockClient(
+          (_) async => http.Response('''
+        <feed xmlns="http://www.w3.org/2005/Atom">
+          <title>Books</title>
+          <entry>
+            <title>Book</title>
+            <link rel="related" type="application/atom+xml" href="related.xml" />
+            <link rel="http://opds-spec.org/acquisition" href="book.epub"
+              type="application/epub+zip" />
+          </entry>
+          <entry>
+            <title>Partial book</title>
+            <link rel="alternate" href="complete.xml"
+              type='application/atom+xml; type = "entry"; profile=opds-catalog' />
+          </entry>
+          <entry>
+            <title>Unavailable</title>
+            <link rel="subsection" type="application/atom+xml" href="" />
+          </entry>
+        </feed>''', 200),
+        ),
+      );
+      final catalog = await client.fetch(
+        Uri.parse('https://catalog.test/opds/'),
+      );
+
+      expect(catalog.navigation, isEmpty);
+      expect(catalog.publications.map((book) => book.title), [
+        'Book',
+        'Partial book',
+        'Unavailable',
+      ]);
+      expect(
+        catalog.publications.first.acquisitions.single.href.path,
+        '/opds/book.epub',
+      );
+    },
+  );
+
+  test(
     'preserves OPDS 2 grouped metadata, single author and image links',
     () async {
       final client = HttpOpdsCatalogClient(

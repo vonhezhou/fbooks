@@ -311,7 +311,13 @@ class _CatalogBookDetailsPageState
         ?.value
         .where(
           (item) => item.assets.any(
-            (asset) => asset.location == widget.book.identity,
+            (asset) =>
+                asset.location == widget.book.identity ||
+                // 直接 OPDS 获取只保存文件 URL，匹配范围仍限定在原书源。
+                (item.source.id == widget.book.source.id &&
+                    widget.book.acquisitions.any(
+                      (acquisition) => acquisition.href == asset.location,
+                    )),
           ),
         )
         .firstOrNull;

@@ -1,0 +1,1125 @@
+{
+  "date": "2026-11-27",
+  "scope": "全新独立Android公开OPDS浏览/下载/搜索、系统断网新进程续读及受控取消恢复",
+  "result": "受控手机模拟器范围通过；量具及构建失败保留",
+  "verificationPlan": {
+    "mockAndContract": "沿用取消专项35项相关、正式本机HTTP成功/404及两时机中止；产品源码相同，分析和全量5353项通过。",
+    "publicNative": "正式设置保存免认证公开来源，浏览五分类/最新列表、准确书目下载一次、书库读取和目录翻页，随后单来源搜索并查看已有下载记录。",
+    "offlineNative": "只关闭本轮模拟器Wi-Fi和数据，核对设置均0且无活动默认网络；停止旧应用、启动不同PID，从书库恢复完整位置和正文，再恢复原网络设置。",
+    "controlledNative": "唯一10.0.2.2映射的本机目录，响应头等待/部分正文等待各取消一次，503一次，明确切回成功后获取一次；不向公开服务遍历故障分支。",
+    "notVerified": "本报告不覆盖真机、真实平板、认证目录、更多公开来源、真实网络切换过程、原生分页浏览或所有输入法。"
+  },
+  "host": {
+    "serial": "emulator-5556",
+    "avd": "Codex_Font_Visual_API_36",
+    "dataDirectory": "/private/tmp/fbooks-opds-android-native-20261127",
+    "freshPackageAbsentBeforeInstall": true,
+    "abi": "arm64-v8a",
+    "package": "com.github.vonhezhou.fbooks.systemOpenAcceptance",
+    "pixels": [
+      1080,
+      2400
+    ],
+    "pids": [
+      4159,
+      6531
+    ],
+    "otherDevicePolicy": "未对既有emulator-5554或连接真机发送输入或安装；未恢复/修改此前独立Android的userdata和归档。"
+  },
+  "accepted": [
+    "正式Settings→Manage source→Add source→OPDS，ASCII原生文本事件输入URL与唯一名称并读回，凭据留空。",
+    "五个Atom entry导航实际可见；最新列表选择Peer Gynt/Ibsen, Henrik并下载；详情正确显示Downloaded和View library item。",
+    "托管EPUB为229155字节，SHA与主机/iOS验证的同一公开文件一致。",
+    "正式目录选择ACTE PREMIER，第5/11章；Next page使全书页码41→42，完整text-range index4/start/end492。页码与章节号不混用。",
+    "系统Wi-Fi/数据为0、Active default network为none时，PID4159→6531从书库恢复同一完整locator；33701字原生语义节点SHA与断网前相同，不声称整章同时可见。",
+    "断网前后正文局部原始RGB像素摘要完全相同；法文重音、斜体、对话与段落的优化图已人工检查。",
+    "原Wi-Fi/数据均恢复1，活动网络102；受控目录两次Cancel均在固定5秒内关闭连接。部分正文显示3%进度且实际存在.part，取消后无残留、原公开书完整行保持。",
+    "本机503实际显示错误，未产生书籍或副本；切回成功后同入口取得准确1440字节TXT，四次模式顺序核对，无桩自行到期释放。",
+    "正式清理唯一TXT和受控连接，保留公开书与492。源绑定搜索实际输入Peer Gynt并点击Search，Search complete显示两条同名同作者；先查看PDF说明项且不入库，再查看识别已有下载的EPUB，不重复提交搜索或下载。",
+    "最终1书/1源，SQLite quick_check为ok；状态归档校验后，移除自有只读观察器，停止自有服务并关闭仅本轮5556。"
+  ],
+  "failures": [
+    {
+      "classification": "临时构建环境的未使用架构依赖",
+      "case": "首次默认APK构建缺armeabi_v7a和x86_64 Flutter debug引擎包",
+      "resolution": "按实际arm64模拟器构建成功，不改产品、依赖版本或仓库平台工程。原失败保留，不宣称全架构发布产物通过。"
+    },
+    {
+      "classification": "量具原生标签假设",
+      "case": "Contents与实际Table of contents不同；离线卡片没有重复标题行",
+      "resolution": "均在输入前拒绝，保存当前树后仅接续尚未发送动作；同一新PID继续，不重复开书或下载。"
+    },
+    {
+      "classification": "量具输入读回与批次控制错误",
+      "case": "搜索框填值后hint不再发布，旧hint读回失败；多条shell命令未停止，继续打开菜单和移除确认",
+      "resolution": "当时未最终移除；独立确认页准确指向本轮连接后才完成。随后实际EditText值读回相同，未重输。量具改按值匹配，依赖步骤改用可抛错/检查返回码的流程；lessons已补防呆规则。"
+    },
+    {
+      "classification": "量具异步就绪",
+      "case": "根目录还在异步加载时搜索按钮未发布，点击在输入前失败",
+      "resolution": "只读取得同一次请求的已就绪树后接续点击，未重新请求目录或扩大产品超时。"
+    }
+  ],
+  "searchObservation": "两条同名目录项实际不同：第一条为PDF说明项，第二条为已下载EPUB。按可见顺序分别查看，不将标题作者当作唯一远程身份；两条均未触发新下载或入库。",
+  "validation": {
+    "relatedTests": 35,
+    "fullTests": 5353,
+    "analyze": "No issues found!",
+    "newProductChangesDuringNative": false,
+    "qualification": "当前四处OPDS产品改动的同一源码，原生专项不替代发布性能或其他设备。"
+  },
+  "rawEvidenceDirectory": "/private/tmp/fbooks-opds-android-native-20261127",
+  "knowledgeReview": "无需新技能；清单/roadmap同步手机范围与剩余边界。lessons补依赖批次失败即停和输入后按值定位，未扩大延期功能。",
+  "build": {
+    "serial": "emulator-5556",
+    "avd": "Codex_Font_Visual_API_36",
+    "abi": "arm64-v8a",
+    "freshPackageAbsent": true,
+    "apkSha256": "93f9ce37355c5acc5b894a58ac6feec80c8aafddf4de38b197c284824bca69fe",
+    "kernelSha256": "83ef7477f03fb7291684ebd19100efcab9fb6db8329105443adbbfb71cdea87c",
+    "engineSha256": "5b368215d1ee0dff3ef83f830477185f32d05705663fd028e50e840487617a2f"
+  },
+  "publicFile": {
+    "publicationId": "1d711b36-10f7-4d56-89d8-6400f7fe8606",
+    "bytes": 229155,
+    "sha256": "b02a11e7d7f06da81138d8b60d4ae356c066d0857226db9b5e7ada0acedc2f3f",
+    "asset": "file:///data/user/0/com.github.vonhezhou.fbooks.systemOpenAcceptance/files/fbooks/library/24800ea0-07f8-4bd7-bd65-bf1660758c12.epub"
+  },
+  "offlineRecovery": {
+    "oldPid": 4159,
+    "newPid": 6531,
+    "fullLocatorExact": true,
+    "bodyLength": 33701,
+    "bodySha256": "48fbb034c543d220bad1eac61e52596e1e717b071ca20cc47acf028c7f50979a",
+    "defaultNetwork": "none",
+    "frameworkErrors": []
+  },
+  "networkProof": {
+    "activeDefaultNetwork": "none",
+    "wifi": "0",
+    "data": "0",
+    "routes": ""
+  },
+  "networkRestored": {
+    "wifi": "1",
+    "data": "1",
+    "activeDefault": "Active default network: 102"
+  },
+  "cancellations": [
+    {
+      "mode": "headers",
+      "elapsedSeconds": 1.2586572170257568,
+      "deadlineSeconds": 5,
+      "disconnected": {
+        "time": 1795789551.4101162,
+        "event": "clientDisconnected",
+        "mode": "headers"
+      },
+      "originalRowsExact": true,
+      "books": 1,
+      "partsAfter": ""
+    },
+    {
+      "mode": "body",
+      "elapsedSeconds": 0.9468109607696533,
+      "deadlineSeconds": 5,
+      "disconnected": {
+        "time": 1795789579.852042,
+        "event": "clientDisconnected",
+        "mode": "body"
+      },
+      "originalRowsExact": true,
+      "books": 1,
+      "partsAfter": ""
+    }
+  ],
+  "recoveredFile": {
+    "publicationId": "eda98672-c94d-46d0-b11e-43a8ed9ffe3c",
+    "bytes": 1440,
+    "sha256": "303ff7cba0979624aaa8a0b42d3c8506344804998130839583205344085c4e9c",
+    "originalRowsExact": true,
+    "requestModes": [
+      "headers",
+      "body",
+      "failure",
+      "success"
+    ]
+  },
+  "search": {
+    "query": "Peer Gynt",
+    "resultCountObserved": 2,
+    "downloadedEntryVisibleIndex": 1,
+    "firstEntryAddedOrDownloaded": false,
+    "books": 1,
+    "originalRowsExact": true,
+    "searchRepeated": false
+  },
+  "images": {
+    "images": [
+      {
+        "original": {
+          "path": "/private/tmp/fbooks-opds-android-native-20261127/23-before-offline-original.png",
+          "pixels": [
+            1080,
+            2400
+          ],
+          "bytes": 268042
+        },
+        "crop": [
+          30,
+          240,
+          1050,
+          2100
+        ],
+        "rgbPixelSha256": "540bcc697416be00af78cefef4d2bdfea6e7b1ce5cebef6d034dfd1dc6301eb2",
+        "optimized": {
+          "path": "/private/tmp/fbooks-opds-android-native-20261127/23-before-offline-crop.webp",
+          "pixels": [
+            877,
+            1600
+          ],
+          "bytes": 84296
+        },
+        "candidateBytes": {
+          "webp": 84296,
+          "png": 256219
+        }
+      },
+      {
+        "original": {
+          "path": "/private/tmp/fbooks-opds-android-native-20261127/26-offline-original.png",
+          "pixels": [
+            1080,
+            2400
+          ],
+          "bytes": 301224
+        },
+        "crop": [
+          30,
+          240,
+          1050,
+          2100
+        ],
+        "rgbPixelSha256": "540bcc697416be00af78cefef4d2bdfea6e7b1ce5cebef6d034dfd1dc6301eb2",
+        "optimized": {
+          "path": "/private/tmp/fbooks-opds-android-native-20261127/26-offline-crop.webp",
+          "pixels": [
+            877,
+            1600
+          ],
+          "bytes": 84296
+        },
+        "candidateBytes": {
+          "webp": 84296,
+          "png": 256219
+        }
+      }
+    ],
+    "bodyCropExact": true
+  },
+  "backup": {
+    "archiveBytes": 161528832,
+    "archiveSha256": "dfb21c846c7e7a9ebfd9acf49350614c219495c714f1a2819f9c8d0b628ca88e",
+    "books": 1,
+    "sources": 1,
+    "savedLocator": {
+      "index": 4,
+      "offset": 0,
+      "paragraph": null,
+      "character": null,
+      "chapter": "epub:005.html#",
+      "version": 1,
+      "key": "epub:005.html#",
+      "revision": "28255-e7bf1f32-433af58c",
+      "start": 492,
+      "end": 492
+    },
+    "databaseQuickCheck": "ok",
+    "helperRemoved": true,
+    "serverStopped": 34086,
+    "emulatorShutdown": "OK: killing emulator, bye bye\nOK\n"
+  },
+  "sourceInventorySha256": "e4aa1ca57c69954900879089f290ccc826bf29611973ad0f49e2fe882e45bec7",
+  "manifest": [
+    {
+      "file": "01-empty-library-sqlite-capture.json",
+      "bytes": 260,
+      "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+    },
+    {
+      "file": "01-empty-library.json",
+      "bytes": 11611,
+      "sha256": "22ee2711cb4d3ffc4704265b893c7599c1d56d3779e9f5ad0451e09d06dde9b2"
+    },
+    {
+      "file": "02-settings-sqlite-capture.json",
+      "bytes": 260,
+      "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+    },
+    {
+      "file": "02-settings.json",
+      "bytes": 17290,
+      "sha256": "5db4bc7570c7cd43a5a108df539834197aaea7b796db34b71bea7dbc4bf482fd"
+    },
+    {
+      "file": "03-sources-sqlite-capture.json",
+      "bytes": 260,
+      "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+    },
+    {
+      "file": "03-sources.json",
+      "bytes": 8760,
+      "sha256": "1a3ad6b1ee2eb820a0679bad3b8476eedeabeeaff9941e2edd7d51bf1ce176c5"
+    },
+    {
+      "file": "04-add-source-sqlite-capture.json",
+      "bytes": 260,
+      "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+    },
+    {
+      "file": "04-add-source.json",
+      "bytes": 10050,
+      "sha256": "a83b41f2e3d098bdbcc84f3f1006b7d7bef6a29957f8cdcfb90cf96de72caf3c"
+    },
+    {
+      "file": "05-opds-form-sqlite-capture.json",
+      "bytes": 260,
+      "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+    },
+    {
+      "file": "05-opds-form.json",
+      "bytes": 11825,
+      "sha256": "7a514e006dc7145db7cdde5ac1a471efd3afc80568c49012fbeae95dfa1d7a72"
+    },
+    {
+      "file": "06-public-url-sqlite-capture.json",
+      "bytes": 260,
+      "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+    },
+    {
+      "file": "06-public-url.json",
+      "bytes": 11818,
+      "sha256": "8d7a1eb661ddc8ee67a67d7f341baa5d61b6c5006133b6eb82b96e46bdee4dd8"
+    },
+    {
+      "file": "07-public-name-sqlite-capture.json",
+      "bytes": 260,
+      "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+    },
+    {
+      "file": "07-public-name.json",
+      "bytes": 11830,
+      "sha256": "8e55a41b1a9dd86196962d8b88aabbad208908b33da943af5bcd0e10b2ac36de"
+    },
+    {
+      "file": "08-public-connected-sqlite-capture.json",
+      "bytes": 260,
+      "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+    },
+    {
+      "file": "08-public-connected.json",
+      "bytes": 9630,
+      "sha256": "3cba5e724237f81c9876c1a075376b64bb392c16fe73eed5ac860ea75f968e51"
+    },
+    {
+      "file": "09-settings-return-sqlite-capture.json",
+      "bytes": 260,
+      "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+    },
+    {
+      "file": "09-settings-return.json",
+      "bytes": 17288,
+      "sha256": "c39b3f92abd68ee0cc733ae2f821888e2238073cc4ec2d256fc8b904bcfca194"
+    },
+    {
+      "file": "10-browse-sqlite-capture.json",
+      "bytes": 260,
+      "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+    },
+    {
+      "file": "10-browse.json",
+      "bytes": 11700,
+      "sha256": "d711f14e5a28ece3a3df2cb3f7dc2bd3c2b91d8e98b70c9c150fbfc1bd82f379"
+    },
+    {
+      "file": "11-public-root-sqlite-capture.json",
+      "bytes": 260,
+      "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+    },
+    {
+      "file": "11-public-root.json",
+      "bytes": 16168,
+      "sha256": "35483fc7f64aabd9172de841db4bd049ab4c4657ab809dd36e3830fd42ae369b"
+    },
+    {
+      "file": "12-public-list-sqlite-capture.json",
+      "bytes": 260,
+      "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+    },
+    {
+      "file": "12-public-list.json",
+      "bytes": 11889,
+      "sha256": "f0d5b09eeaac814dd740f60ad768bc6b68343945148c9ceb9e3970bd2394eb61"
+    },
+    {
+      "file": "13-public-book-details-sqlite-capture.json",
+      "bytes": 260,
+      "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+    },
+    {
+      "file": "13-public-book-details.json",
+      "bytes": 12883,
+      "sha256": "77ce93d2be03d7189d74a53ca89420d51d1d8140333207790b43932b97937a6f"
+    },
+    {
+      "file": "14-public-download-sqlite-capture.json",
+      "bytes": 260,
+      "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+    },
+    {
+      "file": "14-public-download.json",
+      "bytes": 14547,
+      "sha256": "5c6ab12ffada76107fb057ccfc800bbbc904b188c0807dd498f4f90322be3bd1"
+    },
+    {
+      "file": "15-public-byte-contract.json",
+      "bytes": 306,
+      "sha256": "447ff810247e42d66974c713b3d7569d551a109ace19b255549c90b1fa568a80"
+    },
+    {
+      "file": "15-public-download-observed-sqlite-capture.json",
+      "bytes": 260,
+      "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+    },
+    {
+      "file": "15-public-download-observed.json",
+      "bytes": 12794,
+      "sha256": "221b1317af3bfa2348a89ee9a080f2e1a6d8522e7a521faadcc1d30fd4ea8414"
+    },
+    {
+      "file": "16-public-library-item-sqlite-capture.json",
+      "bytes": 260,
+      "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+    },
+    {
+      "file": "16-public-library-item.json",
+      "bytes": 17770,
+      "sha256": "5240e0d0d84e1bf3707871131cbe60890e790b8f3454b2b68610abc2be0392d9"
+    },
+    {
+      "file": "17-public-reader-sqlite-capture.json",
+      "bytes": 260,
+      "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+    },
+    {
+      "file": "17-public-reader.json",
+      "bytes": 9729,
+      "sha256": "cb9d20ee4571672247190d79f6719b5cf3124d488af1c66d62c7d30890e76430"
+    },
+    {
+      "file": "18-public-toolbar-sqlite-capture.json",
+      "bytes": 260,
+      "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+    },
+    {
+      "file": "18-public-toolbar.json",
+      "bytes": 13538,
+      "sha256": "ac8f42f507b470fac6f5f7feddb4e0fec4d98f65e08543cde0a5ef189185a1ba"
+    },
+    {
+      "file": "19-public-actions-sqlite-capture.json",
+      "bytes": 260,
+      "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+    },
+    {
+      "file": "19-public-actions.json",
+      "bytes": 13416,
+      "sha256": "6886c9316dc58cceca59f0f92e331afeb1c2e451f35fd7c44def52a699ada45b"
+    },
+    {
+      "file": "20-label-failure.json",
+      "bytes": 216,
+      "sha256": "4815d6415da8dd90ce3f062c69e2db51328a985fca85834fdd27b681430e64c1"
+    },
+    {
+      "file": "20-public-contents-sqlite-capture.json",
+      "bytes": 260,
+      "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+    },
+    {
+      "file": "20-public-contents.json",
+      "bytes": 16515,
+      "sha256": "2bd64fad2b5922cd3af16a318bb75fd6137952d7c268246bdb5f22b263d05792"
+    },
+    {
+      "file": "21-public-act-one-sqlite-capture.json",
+      "bytes": 260,
+      "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+    },
+    {
+      "file": "21-public-act-one.json",
+      "bytes": 90903,
+      "sha256": "ba871876a69999018745a77bbe5bd1dba1072d657c5ea058a030dd0a8ce34c2b"
+    },
+    {
+      "file": "22-public-next-page-sqlite-capture.json",
+      "bytes": 260,
+      "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+    },
+    {
+      "file": "22-public-next-page.json",
+      "bytes": 90906,
+      "sha256": "5d857edf8622e36048d2713d79014477830951066f7665b112e9f930da123b11"
+    },
+    {
+      "file": "23-before-offline-crop.webp",
+      "bytes": 84296,
+      "sha256": "8dfacdef59ce1ea96396efa97dc7392c7ba0d71040ef8731e7294aafe38858f4"
+    },
+    {
+      "file": "23-public-before-offline-sqlite-capture.json",
+      "bytes": 260,
+      "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+    },
+    {
+      "file": "23-public-before-offline.json",
+      "bytes": 90908,
+      "sha256": "099bf968c45085172e169bafd8b66a68e547bce825b33e0486e164b36c8c03bb"
+    },
+    {
+      "file": "23-public-reading-contract.json",
+      "bytes": 685,
+      "sha256": "181f9ce41bc20f22fae3d6f6ea4bc3c5655c30cff51d64441d24edece00c8d89"
+    },
+    {
+      "file": "24-network-settings-before.json",
+      "bytes": 32,
+      "sha256": "e9f8d755bebf1998612e4be77e7748e2e8cb5298d2d222dc4059812d23a28fae"
+    },
+    {
+      "file": "24-reader-closed-sqlite-capture.json",
+      "bytes": 260,
+      "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+    },
+    {
+      "file": "24-reader-closed.json",
+      "bytes": 18216,
+      "sha256": "c318d43a722260d049b51f22814054ba5390561d1899af1acb46f294b5f848d2"
+    },
+    {
+      "file": "25-network-proof.json",
+      "bytes": 82,
+      "sha256": "06629f596bc27201aeb8a53fd96ea4a4c311be5fd21e942031c77eafc8ed8290"
+    },
+    {
+      "file": "25-offline-new-library-sqlite-capture.json",
+      "bytes": 260,
+      "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+    },
+    {
+      "file": "25-offline-new-library.json",
+      "bytes": 13584,
+      "sha256": "30e4b6b5a9cf108aa1ac08579323459cbedb91d3e55e26c58d8a7aabb9578335"
+    },
+    {
+      "file": "26-card-label-failure.json",
+      "bytes": 217,
+      "sha256": "451166131a67eb383aebfc744ca904a0b582d4e88e2a83a3e1f16eaf7efb1fcb"
+    },
+    {
+      "file": "26-image-optimization.json",
+      "bytes": 1401,
+      "sha256": "ee7b1294471d7f5e427afb2ba15722ca3984610f6252af8237aae04e3a9be23e"
+    },
+    {
+      "file": "26-offline-crop.webp",
+      "bytes": 84296,
+      "sha256": "8dfacdef59ce1ea96396efa97dc7392c7ba0d71040ef8731e7294aafe38858f4"
+    },
+    {
+      "file": "26-offline-reader-sqlite-capture.json",
+      "bytes": 260,
+      "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+    },
+    {
+      "file": "26-offline-reader.json",
+      "bytes": 83542,
+      "sha256": "c3c434789487be1dae170ebf8cdbcb62ee603c042c20e54c6e72f5fd091aa3e7"
+    },
+    {
+      "file": "26-offline-recovery-contract.json",
+      "bytes": 226,
+      "sha256": "b130d8befeedd66789af40796d95f439dcea8aa5c3716237ac48dcf737a92b24"
+    },
+    {
+      "file": "27-network-restored.json",
+      "bytes": 82,
+      "sha256": "a24f520e3963af2de104f7c650cd9f2ca05b67180f11370f22d5b57f69dce62b"
+    },
+    {
+      "file": "27-reader-toolbar-sqlite-capture.json",
+      "bytes": 260,
+      "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+    },
+    {
+      "file": "27-reader-toolbar.json",
+      "bytes": 87357,
+      "sha256": "5cb56ddfb83f4de56dae73f454dbb4933d0472f24c6a889dd26d3ed5429919ab"
+    },
+    {
+      "file": "28-library-after-offline-sqlite-capture.json",
+      "bytes": 260,
+      "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+    },
+    {
+      "file": "28-library-after-offline.json",
+      "bytes": 13584,
+      "sha256": "81cd087db55694a232b2fa5af988285879181f4fb05a95db0be66dd699601589"
+    },
+    {
+      "file": "29-settings-sqlite-capture.json",
+      "bytes": 260,
+      "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+    },
+    {
+      "file": "29-settings.json",
+      "bytes": 18059,
+      "sha256": "42369d6322cb05c837ddbafd3370af12467a42cfa46f987a81de40e52d97ca26"
+    },
+    {
+      "file": "30-sources-sqlite-capture.json",
+      "bytes": 260,
+      "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+    },
+    {
+      "file": "30-sources.json",
+      "bytes": 10389,
+      "sha256": "42f8c5c3da97ea73fba5630cde29d19fbf32afb383004e2022c5663427558e23"
+    },
+    {
+      "file": "31-add-local-sqlite-capture.json",
+      "bytes": 260,
+      "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+    },
+    {
+      "file": "31-add-local.json",
+      "bytes": 10820,
+      "sha256": "768ba34340c49629ddf87615de59362561f79b1362da97133bec202d968ec622"
+    },
+    {
+      "file": "32-local-opds-form-sqlite-capture.json",
+      "bytes": 260,
+      "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+    },
+    {
+      "file": "32-local-opds-form.json",
+      "bytes": 12607,
+      "sha256": "bc277139b123f48a94de6b07881c21f30ffa3cdf9d349af406363b8676a7ded2"
+    },
+    {
+      "file": "33-local-url-sqlite-capture.json",
+      "bytes": 260,
+      "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+    },
+    {
+      "file": "33-local-url.json",
+      "bytes": 12593,
+      "sha256": "69bdd6cdd1586cdc6203d4046aca831c915340d4800536c81a8f27a8449ca89d"
+    },
+    {
+      "file": "34-local-name-sqlite-capture.json",
+      "bytes": 260,
+      "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+    },
+    {
+      "file": "34-local-name.json",
+      "bytes": 12610,
+      "sha256": "b97c4295075e04eaab239e3baa2c29eb0091eaa8bbaf1407764ef8c994e1a3a3"
+    },
+    {
+      "file": "35-local-connected-sqlite-capture.json",
+      "bytes": 260,
+      "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+    },
+    {
+      "file": "35-local-connected.json",
+      "bytes": 11769,
+      "sha256": "6823f7c713e12b96feb4517215165f97bf5660f5bb17ac0876023f8dc3098244"
+    },
+    {
+      "file": "36-settings-return-sqlite-capture.json",
+      "bytes": 260,
+      "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+    },
+    {
+      "file": "36-settings-return.json",
+      "bytes": 18058,
+      "sha256": "e46bb7926ab2397d69b4611bb722cfdf9b4c6f25350d70395e259e9416fefb6f"
+    },
+    {
+      "file": "37-browse-two-sources-sqlite-capture.json",
+      "bytes": 260,
+      "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+    },
+    {
+      "file": "37-browse-two-sources.json",
+      "bytes": 13440,
+      "sha256": "5b716d9801aa2e80eaab10f8eae0309a89f06840bb42b1103533478acfbd3366"
+    },
+    {
+      "file": "38-local-catalog-sqlite-capture.json",
+      "bytes": 260,
+      "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+    },
+    {
+      "file": "38-local-catalog.json",
+      "bytes": 13949,
+      "sha256": "f674add2552621e2070a15af082b999586b5bd72a4b99a49d4f39a99ecbcb146"
+    },
+    {
+      "file": "39-local-book-details-sqlite-capture.json",
+      "bytes": 260,
+      "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+    },
+    {
+      "file": "39-local-book-details.json",
+      "bytes": 10666,
+      "sha256": "751568acf188406a47972635a57aeec659d44776048279823d8bd01091d96db8"
+    },
+    {
+      "file": "40-headers-pending-sqlite-capture.json",
+      "bytes": 260,
+      "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+    },
+    {
+      "file": "40-headers-pending.json",
+      "bytes": 12329,
+      "sha256": "0f3b7fffc0a08e8a8bbb49b69c3ed216d2c5f60a5eda3e35ab668a37e98789c9"
+    },
+    {
+      "file": "41-headers-cancelled-contract.json",
+      "bytes": 264,
+      "sha256": "53b63920923ae1ef629f1017f088a6e15b8c86efa4dbb04359f668dd47034c0e"
+    },
+    {
+      "file": "41-headers-cancelled-sqlite-capture.json",
+      "bytes": 260,
+      "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+    },
+    {
+      "file": "41-headers-cancelled.json",
+      "bytes": 10667,
+      "sha256": "4bdd52ba2982257ca73eaa09bf92af56c8ce4f566bde32c2e2bd61267981270b"
+    },
+    {
+      "file": "42-body-pending-sqlite-capture.json",
+      "bytes": 260,
+      "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+    },
+    {
+      "file": "42-body-pending.json",
+      "bytes": 12338,
+      "sha256": "f2f8e2cc3e12e851ebadf12d59334f21a62d079e87f131323a1ff7b5626aac03"
+    },
+    {
+      "file": "43-body-cancelled-contract.json",
+      "bytes": 257,
+      "sha256": "72120a41db8564893e7869d1fb7bf4387a1ee8302e89248f7cb6e77d7847cf82"
+    },
+    {
+      "file": "43-body-cancelled-part-before.json",
+      "bytes": 93,
+      "sha256": "e4fb5fa7c3d1531c6080728781b97dcb468ec34cf0b7414127454717f898a9dc"
+    },
+    {
+      "file": "43-body-cancelled-sqlite-capture.json",
+      "bytes": 260,
+      "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+    },
+    {
+      "file": "43-body-cancelled.json",
+      "bytes": 10682,
+      "sha256": "34206572da9ca187f204e1a4a64b58d824b8bc2ff86a4e910082b192c3fb34b6"
+    },
+    {
+      "file": "44-http503-sqlite-capture.json",
+      "bytes": 260,
+      "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+    },
+    {
+      "file": "44-http503.json",
+      "bytes": 11188,
+      "sha256": "fc054320b93b002b8ecf420d5d72336ba93c4622cfa8f33176d369db25970a03"
+    },
+    {
+      "file": "45-recovery-download-sqlite-capture.json",
+      "bytes": 260,
+      "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+    },
+    {
+      "file": "45-recovery-download.json",
+      "bytes": 10558,
+      "sha256": "b5e3372bab939f414256c3e4ef23004c37a699a0b2efedd35af16e9de170dea7"
+    },
+    {
+      "file": "46-recovered-contract.json",
+      "bytes": 268,
+      "sha256": "fabd725ca140b161943de5e7f32b200c0bd64b84951e036ab3227ea4bd6902e1"
+    },
+    {
+      "file": "46-recovery-ready-sqlite-capture.json",
+      "bytes": 260,
+      "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+    },
+    {
+      "file": "46-recovery-ready.json",
+      "bytes": 10558,
+      "sha256": "15b33ddc8ad1190c0d096bb28b792e423a1f888d14596d21b95dfaf95e544754"
+    },
+    {
+      "file": "47-local-library-details-sqlite-capture.json",
+      "bytes": 260,
+      "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+    },
+    {
+      "file": "47-local-library-details.json",
+      "bytes": 16291,
+      "sha256": "6246ca18d44573210b4764000d1cb3d2f117aa8f1e198d86484310fbdafab9da"
+    },
+    {
+      "file": "48-remove-own-book-confirmation-sqlite-capture.json",
+      "bytes": 260,
+      "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+    },
+    {
+      "file": "48-remove-own-book-confirmation.json",
+      "bytes": 12734,
+      "sha256": "d7fcff5bcbc341a02238fc5fe9536edd3b4d32b34289a346ecb33d87250fefe4"
+    },
+    {
+      "file": "49-own-book-removed-sqlite-capture.json",
+      "bytes": 260,
+      "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+    },
+    {
+      "file": "49-own-book-removed.json",
+      "bytes": 11363,
+      "sha256": "5693bc3ffee0a4cdcf8d982b126f9209709011d8c7e4db3ca280c69355cbbd81"
+    },
+    {
+      "file": "50-local-catalog-return-sqlite-capture.json",
+      "bytes": 260,
+      "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+    },
+    {
+      "file": "50-local-catalog-return.json",
+      "bytes": 14092,
+      "sha256": "3290b947a5656f24a7fd7f0078440f04050cc81db26117fa12ad5e9b1bd0f491"
+    },
+    {
+      "file": "51-cleanup-settings-sqlite-capture.json",
+      "bytes": 260,
+      "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+    },
+    {
+      "file": "51-cleanup-settings.json",
+      "bytes": 18499,
+      "sha256": "0cdccce12fc067d4c0e4df5cd73eef6bcaff43341279c0ced445431662c3b3c5"
+    },
+    {
+      "file": "52-cleanup-sources-sqlite-capture.json",
+      "bytes": 260,
+      "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+    },
+    {
+      "file": "52-cleanup-sources.json",
+      "bytes": 12108,
+      "sha256": "da1e0a82a90b0b61fda813015e5c79ccfd9bc8577081323446913cfc494f8d86"
+    },
+    {
+      "file": "53-filter-readback-failure.json",
+      "bytes": 594,
+      "sha256": "cbd0b7040a740546f8b02f947f0a1f6c9e66cf2c0fa1d94168ac49ef0de9d36e"
+    },
+    {
+      "file": "54-cleanup-menu-sqlite-capture.json",
+      "bytes": 260,
+      "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+    },
+    {
+      "file": "54-cleanup-menu.json",
+      "bytes": 8662,
+      "sha256": "c14a2bdd71832259363281ac62ed41f6893fd9f4c06586d738590e097f1b9ade"
+    },
+    {
+      "file": "55-cleanup-source-confirmation-sqlite-capture.json",
+      "bytes": 260,
+      "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+    },
+    {
+      "file": "55-cleanup-source-confirmation.json",
+      "bytes": 11375,
+      "sha256": "c9471ba09dfccd877ff6c82283c4881f3e600af7854032b87f5fbb03c1d98bbe"
+    },
+    {
+      "file": "56-filter-eventual-readback.json",
+      "bytes": 130,
+      "sha256": "e076aa6ab750c16b21d6954b00910a9fe78179139c99f8cd03c5f0134f82e283"
+    },
+    {
+      "file": "56-local-source-removed-sqlite-capture.json",
+      "bytes": 260,
+      "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+    },
+    {
+      "file": "56-local-source-removed.json",
+      "bytes": 9806,
+      "sha256": "b16ac39df7f0299271c751d2da23748a00e4f0dffe1fff5d0e497f82cd5549a1"
+    },
+    {
+      "file": "57-settings-restored-sqlite-capture.json",
+      "bytes": 260,
+      "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+    },
+    {
+      "file": "57-settings-restored.json",
+      "bytes": 18372,
+      "sha256": "2a3a6542b5069f5f70a2a43ad60a7d0bc7cbdc54b1da533824a776aa15a99077"
+    },
+    {
+      "file": "58-public-library-restored-sqlite-capture.json",
+      "bytes": 260,
+      "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+    },
+    {
+      "file": "58-public-library-restored.json",
+      "bytes": 14816,
+      "sha256": "850268bb1656b51b49c968f7fbe4dcd2a8ec15a9e7ae8e3a810f254cc4e5da77"
+    },
+    {
+      "file": "59-public-browse-sqlite-capture.json",
+      "bytes": 260,
+      "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+    },
+    {
+      "file": "59-public-browse.json",
+      "bytes": 13165,
+      "sha256": "66cfbb756f15007145383e7246d47cd123e2d1c3fe3b113dfbb232e3b99c1191"
+    },
+    {
+      "file": "60-public-root-search-sqlite-capture.json",
+      "bytes": 260,
+      "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+    },
+    {
+      "file": "60-public-root-search.json",
+      "bytes": 12589,
+      "sha256": "5c681a21ef21434d875a8f118f3c2601ec8bfe251d021de2733bc856b8fc37b4"
+    },
+    {
+      "file": "61-public-root-ready-sqlite-capture.json",
+      "bytes": 260,
+      "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+    },
+    {
+      "file": "61-public-root-ready.json",
+      "bytes": 17079,
+      "sha256": "728eb1bf5f1f89c1f5b76cb17b148617ad622e3a6827c93ec3e77af983d0eae2"
+    },
+    {
+      "file": "61-search-readiness-failure.json",
+      "bytes": 254,
+      "sha256": "536cd8233f171704aa096383c1e5ad738717c27bd67be779f674e11e9ffaca3f"
+    },
+    {
+      "file": "62-public-search-page-sqlite-capture.json",
+      "bytes": 260,
+      "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+    },
+    {
+      "file": "62-public-search-page.json",
+      "bytes": 15024,
+      "sha256": "8ae727ae16028a52f3fe28f93cb2aeb902c8f1e36e031510088523190e4e4d12"
+    },
+    {
+      "file": "63-query-input-contract.json",
+      "bytes": 231,
+      "sha256": "6d16bf95378eafca46d1fff3f9dd15258ce75aa9943492b8f628b62efa619c18"
+    },
+    {
+      "file": "63-query-readback-sqlite-capture.json",
+      "bytes": 260,
+      "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+    },
+    {
+      "file": "63-query-readback.json",
+      "bytes": 15326,
+      "sha256": "0d5ea4cc81816b683f29247be447c266ebf7b32860511361e15a6100090a638c"
+    },
+    {
+      "file": "64-public-search-submitted-sqlite-capture.json",
+      "bytes": 260,
+      "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+    },
+    {
+      "file": "64-public-search-submitted.json",
+      "bytes": 17507,
+      "sha256": "c05aebe4fa5a2365e30f5e5f978b1bc8f36db376c4fb45bdd4f2a6f9a19ec364"
+    },
+    {
+      "file": "65-public-search-results-sqlite-capture.json",
+      "bytes": 260,
+      "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+    },
+    {
+      "file": "65-public-search-results.json",
+      "bytes": 18028,
+      "sha256": "f7c306fba739164367ab8978f1bbe0aa880d22bcf4f54e66e0b2ad5196528d8d"
+    },
+    {
+      "file": "66-search-edition-observation.json",
+      "bytes": 199,
+      "sha256": "b96dc0d47426d3b8ca18fcf9b52724049760df46af7f34f264322baf32bf995e"
+    },
+    {
+      "file": "66-search-first-details-sqlite-capture.json",
+      "bytes": 260,
+      "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+    },
+    {
+      "file": "66-search-first-details.json",
+      "bytes": 14264,
+      "sha256": "46098691b328f288eb1a93821d90fd536c9818c1d9c29cba8ed6a46ab478db36"
+    },
+    {
+      "file": "66-search-selection.json",
+      "bytes": 197,
+      "sha256": "549191451b9e7d8b1df137f5a3ec1c6059e783a74437b624cc77b2a4b4bc5f72"
+    },
+    {
+      "file": "67-search-results-retained-sqlite-capture.json",
+      "bytes": 260,
+      "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+    },
+    {
+      "file": "67-search-results-retained.json",
+      "bytes": 18029,
+      "sha256": "01d25e2a6d333baf57c72088003dba1b27bf0ac66f389bda6ab259faef2491f8"
+    },
+    {
+      "file": "68-search-existing-item-contract.json",
+      "bytes": 200,
+      "sha256": "0f16088022a6d6a90f9a2f8de6bb4a347b80a262acb8c321f91140fdaefdcd26"
+    },
+    {
+      "file": "68-search-second-details-sqlite-capture.json",
+      "bytes": 260,
+      "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+    },
+    {
+      "file": "68-search-second-details.json",
+      "bytes": 12824,
+      "sha256": "3571d0c2e5f6dd6679366cb998603c62af743653ee232048dbaadd55db8eb550"
+    },
+    {
+      "file": "69-search-return-sqlite-capture.json",
+      "bytes": 260,
+      "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+    },
+    {
+      "file": "69-search-return.json",
+      "bytes": 18028,
+      "sha256": "c5413e56079901f30be7e0dab3e3eb8899b8a197168b238014a7e1636d6d94ad"
+    },
+    {
+      "file": "70-search-keyboard-hidden-sqlite-capture.json",
+      "bytes": 260,
+      "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+    },
+    {
+      "file": "70-search-keyboard-hidden.json",
+      "bytes": 18140,
+      "sha256": "802e4ee9bfb3950887417db9ca64c8c22520dc4ef1d67244425148739e2851bd"
+    },
+    {
+      "file": "71-final-library-sqlite-capture.json",
+      "bytes": 260,
+      "sha256": "decfddba9f863c32e94ff168cca4ec6aeac86467245589204f4eedfe44dfa55d"
+    },
+    {
+      "file": "71-final-library.json",
+      "bytes": 15210,
+      "sha256": "bad28222d4ed057de3fbe4300ad67b3d18f9994701c5950cbf9da4b4b653686f"
+    },
+    {
+      "file": "backup-cleanup.json",
+      "bytes": 550,
+      "sha256": "519c77baacf9872b3615834023e13a4ed5465a72e84eab18bf3def1835a37c4a"
+    },
+    {
+      "file": "build-arm64.log",
+      "bytes": 1515,
+      "sha256": "35209736907d11cd02c460123b416fd966020e3de99f50a06e47ef7a79d25004"
+    },
+    {
+      "file": "build-provenance.json",
+      "bytes": 375,
+      "sha256": "2be63402522f867e2c5c5c8205f361779ea953c3175580a670acf68db0c0ec22"
+    },
+    {
+      "file": "build.log",
+      "bytes": 3891,
+      "sha256": "054c0726d045c677d6a0cddcd9789269e03e50b4327ac26a44053e527ceebbe3"
+    },
+    {
+      "file": "cancel_native.py",
+      "bytes": 1779,
+      "sha256": "05f87d8d19cf9318b75c72b1df43f42b593edda43d8d1899e2a6e234304b2545"
+    },
+    {
+      "file": "drive.py",
+      "bytes": 5417,
+      "sha256": "575102363e33f6f31f1970ad2e36866bb10ac84deea9f91a9e892c233298144b"
+    },
+    {
+      "file": "emulator.log",
+      "bytes": 8040,
+      "sha256": "79d2c8425223d457aa612dc14da00912b6a7232f303611ec7024669f1f39d7e2"
+    },
+    {
+      "file": "input.py",
+      "bytes": 3426,
+      "sha256": "2d80ee40654ebde3b3e2cc8f0bd1b7c196d67423c1f21a407625422ac2de7e72"
+    },
+    {
+      "file": "local-endpoint.json",
+      "bytes": 42,
+      "sha256": "83fd533c9593c8241b0bb754acbd66c76896593ce1f866e8402a5fa1d8f539e5"
+    },
+    {
+      "file": "mode.json",
+      "bytes": 19,
+      "sha256": "ed235abce5554642d0247e631a5024464d084ca9992b201971cd5559e3877d78"
+    },
+    {
+      "file": "product-provenance.json",
+      "bytes": 64673,
+      "sha256": "e4aa1ca57c69954900879089f290ccc826bf29611973ad0f49e2fe882e45bec7"
+    },
+    {
+      "file": "server.json",
+      "bytes": 76,
+      "sha256": "8e9014147c815715371560896e2ca54258213a5036f2d86c3852b8f8540fea30"
+    },
+    {
+      "file": "server.log",
+      "bytes": 28,
+      "sha256": "cae32695443fa298d5f3d65ff909fc47343dd77e16dfbb4c52e416b864a5ded4"
+    },
+    {
+      "file": "server.py",
+      "bytes": 3385,
+      "sha256": "21685e1d98000a1b1890aced6d3715cacf6079bb1c381744c0015679e3962898"
+    }
+  ]
+}

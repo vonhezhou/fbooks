@@ -19,15 +19,20 @@ class HttpRemoteAssetFetcher implements RemoteAssetFetcher {
   Future<RemoteAssetResponse> fetch(
     Uri uri, {
     OpdsCredentials? credentials,
+    Future<void>? abortTrigger,
   }) async {
     _logger.info('OPDS download request started.');
     try {
+      var requestAbort = abortTrigger ?? this.abortTrigger;
+      if (abortTrigger != null && this.abortTrigger != null) {
+        requestAbort = Future.any<void>([abortTrigger, this.abortTrigger!]);
+      }
       var current = uri;
       late http.StreamedResponse response;
       for (var redirects = 0; ; redirects++) {
-        final request = abortTrigger == null
+        final request = requestAbort == null
             ? http.Request('GET', current)
-            : http.AbortableRequest('GET', current, abortTrigger: abortTrigger);
+            : http.AbortableRequest('GET', current, abortTrigger: requestAbort);
         request.followRedirects = false;
         if (credentials != null && current.origin == uri.origin) {
           request.headers['Authorization'] = credentials.authorizationHeader;

@@ -1,0 +1,318 @@
+{
+  "date": "2026-11-27",
+  "scope": "公开 OPDS 导航解析修复、真实浏览/搜索/下载与离线转换契约",
+  "result": "受控契约成功范围通过；错误专项保留未完成，原生另行补验",
+  "verificationPlan": {
+    "mock": "在 HTTP 边界用现有 MockClient；新增导航分类与获取/完整条目保护两项回归；既有导入取消与去重沿用。",
+    "real": "一个公开来源：根目录、下一层、分页、OpenSearch 和一本 EPUB。错误路径只请求一次，保留实际连接关闭与守卫拒绝，不重复成功步骤。",
+    "offline": "下载后的唯一 EPUB 运行现有正式分章转换、完整兼容预检与缓存重开探针，不连接网络、不读用户书库。",
+    "baseline": "flutter analyze 与 flutter test；全量含三尺寸明暗浏览、目录导航/恢复等既有控件回归。",
+    "notVerified": "手机/平板原生、真实下载取消、持久化导入、真机、认证目录与离线 UI 尚不计入本契约。"
+  },
+  "source": {
+    "url": "https://www.ebooksgratuits.com/opds/",
+    "specification": "https://specs.opds.io/opds-1.2",
+    "preFix": {
+      "catalog": {
+        "title": "Ebooks libres et gratuits - Catalogue des livres",
+        "publications": [
+          {
+            "title": "Dernières parutions",
+            "authors": [],
+            "acquisitions": []
+          },
+          {
+            "title": "Dernières mises à jour",
+            "authors": [],
+            "acquisitions": []
+          },
+          {
+            "title": "Les plus populaires",
+            "authors": [],
+            "acquisitions": []
+          },
+          {
+            "title": "Auteurs",
+            "authors": [],
+            "acquisitions": []
+          },
+          {
+            "title": "Catégories et genres",
+            "authors": [],
+            "acquisitions": []
+          }
+        ],
+        "navigation": [],
+        "search": "https://www.ebooksgratuits.com/opds/opensearch.xml",
+        "searchDescription": true,
+        "next": null
+      },
+      "passed": true,
+      "calls": [
+        {
+          "url": "https://www.ebooksgratuits.com/opds/",
+          "status": 200,
+          "contentType": "text/xml;charset=UTF-8"
+        }
+      ]
+    },
+    "afterFix": {
+      "title": "Ebooks libres et gratuits - Catalogue des livres",
+      "publications": [],
+      "navigation": [
+        {
+          "title": "Dernières parutions",
+          "href": "https://www.ebooksgratuits.com/opds/feed.php"
+        },
+        {
+          "title": "Dernières mises à jour",
+          "href": "https://www.ebooksgratuits.com/opds/feed.php?mode=maj"
+        },
+        {
+          "title": "Les plus populaires",
+          "href": "https://www.ebooksgratuits.com/opds/feed.php?mode=rate"
+        },
+        {
+          "title": "Auteurs",
+          "href": "https://www.ebooksgratuits.com/opds/authors.php"
+        },
+        {
+          "title": "Catégories et genres",
+          "href": "https://www.ebooksgratuits.com/opds/categories.php"
+        }
+      ],
+      "search": "https://www.ebooksgratuits.com/opds/opensearch.xml",
+      "searchDescription": true,
+      "next": null
+    },
+    "listing": {
+      "title": "Liste des ebooks",
+      "count": 100,
+      "next": "https://www.ebooksgratuits.com/opds/feed.php?page=1"
+    },
+    "pagination": {
+      "count": 100,
+      "firstTitle": "Sous les déodars",
+      "next": "https://www.ebooksgratuits.com/opds/feed.php?page=2"
+    },
+    "search": [
+      {
+        "books": [
+          {
+            "title": "Peer Gynt"
+          },
+          {
+            "title": "Peer Gynt"
+          }
+        ],
+        "next": null,
+        "browseOnly": false
+      }
+    ],
+    "download": {
+      "title": "Peer Gynt",
+      "authors": [
+        "Ibsen, Henrik"
+      ],
+      "uri": "https://www.ebooksgratuits.com/newsendbook.php?id=3538&format=epub",
+      "effectiveUri": "https://www.ebooksgratuits.com/epub/ibsen_peer_gynt.epub",
+      "fileName": "ibsen_peer_gynt.epub",
+      "mediaType": "application/epub+zip",
+      "contentLength": 229155,
+      "bytes": 229155,
+      "sha256": "b02a11e7d7f06da81138d8b60d4ae356c066d0857226db9b5e7ada0acedc2f3f",
+      "archiveEntries": 18,
+      "spineItems": 11,
+      "offlinePackage": "Ops/content.opf"
+    }
+  },
+  "fix": {
+    "file": "lib/data/opds/http_opds_catalog_client.dart",
+    "cause": "原实现把所有 Atom entry 都映射成出版物，分类链接被丢失；页面只渲染有获取文件的书籍，所以真实根目录无法浏览。",
+    "behavior": "无获取链接时识别 entry 内的 Atom feed 或显式导航链接，保留 entry 标题；获取条目优先，完整 type=entry 不作目录，空目标不生成入口。",
+    "databaseOrLocatorChanged": false
+  },
+  "offlineConversion": {
+    "chapterConverterVersion": "fbooks-epub-4/epub_pro-5.6.0/chapters-2/windows-3/parts-4",
+    "samples": [
+      {
+        "sample": "book.epub",
+        "sourceDigest": "b02a11e7d7f06da81138d8b60d4ae356c066d0857226db9b5e7ada0acedc2f3f",
+        "firstPrepareMs": 1145,
+        "chapters": 11,
+        "canonicalCharacters": 202853,
+        "formalCacheOpenMs": [
+          174,
+          124
+        ],
+        "sourceUnchanged": true,
+        "passed": true
+      }
+    ],
+    "passed": true,
+    "limits": "Host filesystem and fresh sessions only; font registration is stubbed. No mobile performance claim."
+  },
+  "failures": [
+    {
+      "classification": "已有产品缺陷，已修复",
+      "case": "parses Atom entry navigation with default and OPDS sort relations",
+      "before": "Expected empty; Actual three OpdsPublication entries",
+      "after": "通过"
+    },
+    {
+      "classification": "本次实现中间错误，已修复",
+      "case": "同一导航回归",
+      "cause": "向 toList(growable:false) 追加导航抛 Unsupported operation",
+      "resolution": "导航列表改为可增长，直接10项及全量通过"
+    },
+    {
+      "classification": "远端/网络响应，未定具体原因",
+      "case": "明确不存在目录的404预期",
+      "actual": "ClientException: Connection closed before full header was received, uri=https://www.ebooksgratuits.com/opds/fbooks-contract-missing-20261127.xml",
+      "effect": "取得预期404未完成；客户端错误实际传播，原成功契约独立保留。"
+    },
+    {
+      "classification": "量具只读访问守卫拒绝重定向",
+      "case": "下载错误路径",
+      "actual": {
+        "error": "Bad state: Only credential-free reads from the chosen public catalog",
+        "stack": "#0      Guard.send (file:///private/tmp/fbooks-opds-public-contract-20261127/catalog.dart:18:7)\n#1      HttpRemoteAssetFetcher.fetch (package:fbooks/data/opds/http_remote_asset_fetcher.dart:35:34)\n<asynchronous suspension>\n#2      main (file:///private/tmp/fbooks-opds-public-contract-20261127/followup.dart:36:24)\n<asynchronous suspension>\n"
+      },
+      "effect": "首跳302已收到，后续请求在网络前被守卫拒绝；未取得产品最终HTTP错误语义，不算错误契约通过。"
+    },
+    {
+      "classification": "其他公开入口不可用",
+      "case": "只读入口预检",
+      "actual": {
+        "https://bookserver.archive.org/catalog/": "TLS握手超时20秒",
+        "https://m.gutenberg.org/ebooks.opds/": "HTTP503"
+      },
+      "effect": "不以新目录成功覆盖其他来源失败，不重试转绿。"
+    },
+    {
+      "classification": "执行环境沙盒权限",
+      "case": "首次网络及Flutter启动",
+      "actual": "沙盒DNS不可用；SDK缓存engine stamp不可写",
+      "resolution": "经执行环境授权后运行相同只读请求和测试，未改变产品超时。"
+    }
+  ],
+  "validation": {
+    "directTests": 10,
+    "newTests": 2,
+    "analyze": "No issues found!",
+    "fullTests": 5344,
+    "fullTestLog": "/private/tmp/fbooks-opds-public-contract-20261127/full-test.log",
+    "offlineTests": 1,
+    "sourceDiffCheck": "git diff --check 通过"
+  },
+  "realCalls": [
+    {
+      "url": "https://www.ebooksgratuits.com/opds/",
+      "status": 200,
+      "contentType": "text/xml;charset=UTF-8"
+    },
+    {
+      "url": "https://www.ebooksgratuits.com/opds/feed.php",
+      "status": 200,
+      "contentType": "text/xml;charset=UTF-8"
+    },
+    {
+      "url": "https://www.ebooksgratuits.com/newsendbook.php?id=3538&format=epub",
+      "status": 302,
+      "contentType": "application/force-download"
+    },
+    {
+      "url": "https://www.ebooksgratuits.com/epub/ibsen_peer_gynt.epub",
+      "status": 200,
+      "contentType": "application/epub+zip"
+    },
+    {
+      "url": "https://www.ebooksgratuits.com/opds/feed.php?page=1",
+      "status": 200,
+      "contentType": "text/xml;charset=UTF-8"
+    },
+    {
+      "url": "https://www.ebooksgratuits.com/opds/",
+      "status": 200,
+      "contentType": "text/xml;charset=UTF-8"
+    },
+    {
+      "url": "https://www.ebooksgratuits.com/opds/opensearch.xml",
+      "status": 200,
+      "contentType": "application/xml"
+    },
+    {
+      "url": "https://www.ebooksgratuits.com/opds/feed.php?mode=search&query=Peer+Gynt",
+      "status": 200,
+      "contentType": "text/xml;charset=UTF-8"
+    },
+    {
+      "url": "https://www.ebooksgratuits.com/opds/fbooks-contract-missing-20261127.xml",
+      "status": 302,
+      "contentType": "text/html; charset=iso-8859-1"
+    }
+  ],
+  "rawEvidenceDirectory": "/private/tmp/fbooks-opds-public-contract-20261127",
+  "knowledgeReview": "沿用已有Dart测试与分析技能，无需新增或修改技能。架构补齐Atom entry导航契约；清单与roadmap同步真实受控成功及错误/原生边界。",
+  "artifacts": [
+    {
+      "file": "catalog.dart",
+      "bytes": 5196,
+      "sha256": "d69d983fe2c756ae0e2c6add34a2a3479aa63b22978a3f787d85f9810240a6a5"
+    },
+    {
+      "file": "followup.dart",
+      "bytes": 2805,
+      "sha256": "51381dbe086fb26370ab081099ccbdd32dd20ebd3529143b7ef6373fa0ccbf97"
+    },
+    {
+      "file": "root-feed.xml",
+      "bytes": 32346,
+      "sha256": "d1ce880aabca490dd9c5d721bc2c1e89fc2a94eb08bff50a658ec0c1805885e4"
+    },
+    {
+      "file": "catalog-before-fix.json",
+      "bytes": 952,
+      "sha256": "48f3aca1ff1b58fc6c04736849f5d7c7a47096ca8917ee96b65da0f91226e8cb"
+    },
+    {
+      "file": "catalog-result.json",
+      "bytes": 3105,
+      "sha256": "f4e0f615dfc4fce220f55163073d408c10d8a8f2fff85723fff1ae3bd99f0f34"
+    },
+    {
+      "file": "followup-result.json",
+      "bytes": 1604,
+      "sha256": "e350ce6f33e40da398cc6d17cbf59eec211418e122eac08df6e1d6ea1d7961fe"
+    },
+    {
+      "file": "chapter-corpus-report.json",
+      "bytes": 580,
+      "sha256": "a8c44c6eb9b9203f107e724aea4df9db68ac783d331b8c3080cb9a6c88cf6511"
+    },
+    {
+      "file": "book.epub",
+      "bytes": 229155,
+      "sha256": "b02a11e7d7f06da81138d8b60d4ae356c066d0857226db9b5e7ada0acedc2f3f"
+    },
+    {
+      "file": "full-test.log",
+      "bytes": 1345993,
+      "sha256": "43fca84c55690eb4e420d06a79c2cd90d370f380aa9d826867be8de2cefd6f52"
+    },
+    {
+      "file": "offline-conversion.log",
+      "bytes": 208,
+      "sha256": "b7b3358ba92a11b7b2717ecb0baaf46b0ef4674aea7ef6d3f2c6ccdb82dc5368"
+    }
+  ],
+  "nativeAttempt": {
+    "simulator": "50A7CA6E-56A6-4C12-ADD1-436E2D83A166",
+    "build": "当前工作区临时宿主 debug 构建通过，包身份见原始instance.json",
+    "accepted": "正式设置→管理书源→添加→OPDS表单，未取得网址输入读回",
+    "failure": "第一次网址输入命令 RemoteDisconnected，随后端口拒绝；simctl list显示当时所有模拟器均关闭，触发者未定，不归因于产品。",
+    "dataProtection": "中断后1本/1源保持；完整text-range位置377、书签与批注同原副本逐字段相同，未保存OPDS连接。",
+    "resumption": "恢复组完成手机目录、下载、本地阅读和主isolate HTTP拒绝新PID恢复，详见补充报告；原中断组不改写。"
+  },
+  "nativeSupplement": "opds-public-ios-native-20261127.json"
+}

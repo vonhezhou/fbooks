@@ -1,0 +1,562 @@
+{
+  "date": "2026-11-27",
+  "scope": "独立 iOS 公开 OPDS 原生浏览、下载及网络拒绝新进程续读",
+  "result": "恢复组受控范围通过；原环境中断与量具失败保留",
+  "verificationPlan": {
+    "mock": "复用 HTTP 边界的2项新增、10项直接回归及全量5344项，不替换目录分类规则。",
+    "real": "一个公开目录，正式设置保存、浏览五分类及最新列表，准确书目下载一次；错误契约仍保留未完成。",
+    "native": "WDA/XCTest 实际点击、文本输入读回、下载、书库打开、目录和下一页，不同PID恢复。",
+    "offlineBoundary": "临时宿主主isolate HttpOverrides将HTTP导向关闭的本地代理，启动前真实请求抛SocketException并保存PID证明。系统Wi-Fi和宿主网络未改，其他isolate不受此override覆盖；EPUB转换worker处理本地文件。",
+    "notVerified": "Android、平板、真机、真实无线断网、下载取消、HTTP404、原生搜索与其他分类/分页UI。"
+  },
+  "host": {
+    "udid": "50A7CA6E-56A6-4C12-ADD1-436E2D83A166",
+    "name": "FbooksIndependent20261127",
+    "runtime": "iOS26.5",
+    "phonePoints": [
+      402,
+      874
+    ],
+    "bundle": "com.github.vonhezhou.fbooks.systemOpenAcceptance",
+    "pids": [
+      21089,
+      22701,
+      25031,
+      26278
+    ],
+    "sourceFiles": 503,
+    "sourceInventorySha256": "00a8e6eec39d92f7c43d20f1e361a00cf49938b17a8cc735c6249894b91b54ce",
+    "normalRestoration": {
+      "target": "tool/probe_system_open_native.dart",
+      "networkOverrideRemoved": true,
+      "artifacts": {
+        "Runner": "0dda38f8a3fa2dc208197ea19ecf983f15a9b668608124aaa6f09b629da047f9",
+        "Runner.debug.dylib": "b6dcc919f3a8b43e642c1ab512735d24bbdf31cc7d99560faede88e3a0a183b7",
+        "Frameworks/App.framework/flutter_assets/kernel_blob.bin": "c8d7bba0abd9aa4c706c10a5769fb7d862df5352bdaebe2f066433b7f3b18188"
+      }
+    }
+  },
+  "accepted": [
+    "恢复组正式设置→管理书源→添加→OPDS，URL和唯一名称原生输入读回，凭据留空。",
+    "正式浏览出现五个分类；点击Dernières parutions，准确Peer Gynt/Ibsen, Henrik详情可见。",
+    "正式下载后书库2本，EPUB/已下载；229155字节副本SHA与主机下载相同。",
+    "本地书库打开语义阅读器、目录跳第一幕（第5/11章）、下一页保存规范start/end437。",
+    "HTTP请求真实Connection refused的新PID25031续读，完整locator与33701字原生语义节点SHA保持；语义加载不等于整章同时可见。",
+    "正文局部视觉检查法文重音、斜体和对话段落可读；图片本地裁剪压缩后才查看优化副本。",
+    "原在线书完整377位置、书签和批注保持；正常包恢复PID26278，kernel与原正常包相同，库2本/源2个，SQLite quick_check为ok。"
+  ],
+  "reading": {
+    "pid": 22701,
+    "rows": [
+      {
+        "publication_id": "1763e306-82e4-5bf6-8eeb-e7c838bc074f",
+        "locator_type": "text-range",
+        "locator_value": "{\"index\":1,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":\"https://www.feifanks.com/book/80368/2.html\",\"version\":1,\"key\":\"https://www.feifanks.com/book/80368/2.html\",\"revision\":\"915-f617d191-196c0195\",\"start\":377,\"end\":377}",
+        "progression": 0.0010809939128850967,
+        "updated_at": 1795775071
+      },
+      {
+        "publication_id": "655cb2ce-635e-44d4-aa68-bdce12d7fdcb",
+        "locator_type": "text-range",
+        "locator_value": "{\"index\":4,\"offset\":0,\"paragraph\":null,\"character\":null,\"chapter\":\"epub:005.html#\",\"version\":1,\"key\":\"epub:005.html#\",\"revision\":\"28255-e7bf1f32-433af58c\",\"start\":437,\"end\":437}",
+        "progression": 0.1020942070701776,
+        "updated_at": 1795785893
+      }
+    ],
+    "downloadSha256": "b02a11e7d7f06da81138d8b60d4ae356c066d0857226db9b5e7ada0acedc2f3f",
+    "localPath": "/Users/von/Library/Developer/CoreSimulator/Devices/50A7CA6E-56A6-4C12-ADD1-436E2D83A166/data/Containers/Data/Application/0EB83E55-FB4C-4DB9-8A16-DB2C50B4B070/Library/Application Support/fbooks/library/95e9f0cb-7246-431f-9de7-ac4de9c5c7cf.epub",
+    "bodyNodes": [
+      {
+        "length": 33701,
+        "sha256": "48fbb034c543d220bad1eac61e52596e1e717b071ca20cc47acf028c7f50979a",
+        "prefix": "ACTE PREMIER\n(Un espace boisé près de l’enclos d’Aase. En bas, un torr"
+      }
+    ]
+  },
+  "networkProof": {
+    "pid": 25031,
+    "boundary": "Dart main-isolate HTTP uses a closed local proxy; simulator radio and host network unchanged",
+    "rejected": true,
+    "error": "SocketException: Connection refused (OS Error: Connection refused, errno = 61), address = 127.0.0.1, port = 52287"
+  },
+  "recovery": {
+    "oldPid": 22701,
+    "newPid": 25031,
+    "allFullLocatorsExact": true,
+    "bodyExact": true,
+    "body": [
+      {
+        "length": 33701,
+        "sha256": "48fbb034c543d220bad1eac61e52596e1e717b071ca20cc47acf028c7f50979a",
+        "prefix": "ACTE PREMIER\n(Un espace boisé près de l’enclos d’Aase. En bas, un torr"
+      }
+    ],
+    "frameworkErrors": []
+  },
+  "finalState": {
+    "books": 2,
+    "sources": 2,
+    "quickCheck": "ok",
+    "allFullLocatorsExact": true,
+    "publicationIds": [
+      "1763e306-82e4-5bf6-8eeb-e7c838bc074f",
+      "655cb2ce-635e-44d4-aa68-bdce12d7fdcb"
+    ],
+    "sourceIds": [
+      "mansou:http://192.168.30.147:3210/",
+      "opds:https://www.ebooksgratuits.com/opds/"
+    ]
+  },
+  "failures": [
+    {
+      "classification": "环境/生命周期中断，触发者未定",
+      "case": "01到05页面成功，首次URL输入RemoteDisconnected，随后端口拒绝；只读simctl显示当时全部iOS模拟器关闭。",
+      "preservation": "未保存OPDS连接，1本/1源和原377保持；只恢复独立实例新组接续，不将原组计为通过。"
+    },
+    {
+      "classification": "量具谓词编码，已修复",
+      "case": "书库卡片原始换行未编码造成WDA500，点击未发送。",
+      "resolution": "JSON编码准确标签后接续未发送点击，未重复下载。"
+    },
+    {
+      "classification": "观察时序边界",
+      "case": "拖动和点按后的即时原生树仍为封面；后续稳定截图和原生树为第2页。",
+      "resolution": "不归因于某次输入，不把即时树作最终状态。确定导航另由正式下一页和保存437证明。"
+    },
+    {
+      "classification": "本地图片工具环境",
+      "case": "默认Python缺少PIL。",
+      "resolution": "未上传原图，复用已有Pillow隔离解释器后查看优化图。"
+    },
+    {
+      "classification": "归档脚本stdin编码",
+      "case": "首次含中文的长stdin脚本在解释前报Non-UTF-8 SyntaxError，报告未写入。",
+      "resolution": "改为结构化写入UTF-8脚本文件后执行，不重复原生动作。"
+    }
+  ],
+  "unresolvedObservation": "目录作品详情下载后仍为静态“尚未下载”与获取按钮，实际数据库及书库已下载；保留页面/持久化差异，未修改此详情状态行为。",
+  "images": [
+    {
+      "original": {
+        "path": "/private/tmp/fbooks-opds-public-contract-20261127/34-ios-original.png",
+        "pixels": [
+          1206,
+          2622
+        ],
+        "bytes": 128897
+      },
+      "optimized": {
+        "path": "/private/tmp/fbooks-opds-public-contract-20261127/34-ios-optimized.webp",
+        "pixels": [
+          736,
+          1600
+        ],
+        "bytes": 16834
+      }
+    },
+    {
+      "original": {
+        "path": "/private/tmp/fbooks-opds-public-contract-20261127/46-ios-offline-original.png",
+        "pixels": [
+          1206,
+          2622
+        ],
+        "bytes": 315202
+      },
+      "crop": [
+        24,
+        360,
+        1182,
+        2460
+      ],
+      "optimized": {
+        "path": "/private/tmp/fbooks-opds-public-contract-20261127/46-ios-offline-crop.webp",
+        "pixels": [
+          882,
+          1600
+        ],
+        "bytes": 83416
+      }
+    }
+  ],
+  "validation": {
+    "direct": 10,
+    "new": 2,
+    "fullTests": 5344,
+    "analyze": "No issues found!",
+    "offlineCorpus": {
+      "chapterConverterVersion": "fbooks-epub-4/epub_pro-5.6.0/chapters-2/windows-3/parts-4",
+      "samples": [
+        {
+          "sample": "book.epub",
+          "sourceDigest": "b02a11e7d7f06da81138d8b60d4ae356c066d0857226db9b5e7ada0acedc2f3f",
+          "firstPrepareMs": 1145,
+          "chapters": 11,
+          "canonicalCharacters": 202853,
+          "formalCacheOpenMs": [
+            174,
+            124
+          ],
+          "sourceUnchanged": true,
+          "passed": true
+        }
+      ],
+      "passed": true,
+      "limits": "Host filesystem and fresh sessions only; font registration is stubbed. No mobile performance claim."
+    },
+    "productDigestsUnchangedAfterBuild": true,
+    "scope": "全量含三尺寸明暗浏览回归；原生仅手机，平板和桌面手动未验。"
+  },
+  "retainedState": "独立库保留原在线书、一本公开EPUB及两条本机连接。未改默认用户库或服务器，临时网络拒绝入口已移除，正常包恢复。",
+  "knowledgeReview": "无需新增/修改技能；同步清单、路线图、Atom导航架构与受控证据。未收到用户纠正，不新增lessons。",
+  "rawEvidenceDirectory": "/private/tmp/fbooks-opds-public-contract-20261127",
+  "manifest": [
+    {
+      "file": "01-ios-initial.json",
+      "bytes": 16536,
+      "sha256": "ffea4c10f423d4dc056e30fd5eed8f01379b99c40ec9ccf43b1c3c5168ca5260"
+    },
+    {
+      "file": "02-ios-settings.json",
+      "bytes": 22883,
+      "sha256": "e34db9cb4c4677fe39ffee269e7100367b828da9a705693c7a8714ff24026c15"
+    },
+    {
+      "file": "03-ios-sources.json",
+      "bytes": 11623,
+      "sha256": "c7940bfe5e5143f82fe37d30aa26e7bc0e5a03d6af0960156550f79c7ced95b2"
+    },
+    {
+      "file": "04-ios-add.json",
+      "bytes": 11498,
+      "sha256": "de6c2a8a9745e7ba0e15fc58de1c2bbf6a14e53069323a161e58c6f7f480ada2"
+    },
+    {
+      "file": "05-ios-opds-form.json",
+      "bytes": 57763,
+      "sha256": "0cd7d8016339d77df455c4a8becfff9277ca8f9a306a366de729a19734287150"
+    },
+    {
+      "file": "06-ios-disconnect-observer.json",
+      "bytes": 2167,
+      "sha256": "3b408c930b69572661bb8d4a179f1812cb5c0728dad95cb3bd710b02fda1154a"
+    },
+    {
+      "file": "09-ios-resumed.json",
+      "bytes": 16537,
+      "sha256": "80c3c7e4e28ae4c9fb48e443e50ae9bd045ff46f778f1ca30077d959ca0e1c10"
+    },
+    {
+      "file": "10-ios-settings.json",
+      "bytes": 22631,
+      "sha256": "a68a32fef14d67fef91ecb471326673e08895491eb3a735b9c4a94746f42c897"
+    },
+    {
+      "file": "11-ios-sources.json",
+      "bytes": 11626,
+      "sha256": "ff0ec737a52f603cbc778cdd59756deb4251f5c4688369586b54e83737fae8c6"
+    },
+    {
+      "file": "12-ios-add.json",
+      "bytes": 11498,
+      "sha256": "c9478678c72625889187fcf2f8dc9181653bb0d8b61a85c4777d8029331e607d"
+    },
+    {
+      "file": "13-ios-opds.json",
+      "bytes": 42820,
+      "sha256": "2de9ad29a7a54a26d5bb38de0af96d63e071020c5cc1cd2b6f42aa282b846dbf"
+    },
+    {
+      "file": "14-ios-url-readback.json",
+      "bytes": 56906,
+      "sha256": "2b161e0b872f7efa32aeb09077260277a18fa891e1f4f1009883ff3d2b26f01b"
+    },
+    {
+      "file": "15-ios-name-readback.json",
+      "bytes": 56672,
+      "sha256": "fa242bfb0a89943f92249598315762ddc509e2a0c467da9b11d163b961966697"
+    },
+    {
+      "file": "16-ios-connect.json",
+      "bytes": 14321,
+      "sha256": "e2fa5ad4df438ceb4be9cddc521d99cd6b48f016e96d0e62eb807fcc485e5247"
+    },
+    {
+      "file": "17-ios-connection-ready.json",
+      "bytes": 14321,
+      "sha256": "c44412b6f6c92002900368880c9329ff38881ef97a51f70fd1d874708e173438"
+    },
+    {
+      "file": "18-ios-settings-return.json",
+      "bytes": 11111,
+      "sha256": "30d9989b015bb80ad96bb3b743a1e58ce32490914e74a06b6325d254b54d498f"
+    },
+    {
+      "file": "19-ios-browse.json",
+      "bytes": 14967,
+      "sha256": "c82256b0462504ddb268905c1c935f0493f56e1a3dee614e36630d3e81027d4a"
+    },
+    {
+      "file": "20-ios-opds-root.json",
+      "bytes": 14758,
+      "sha256": "50189c71ee00bbd76a54335f1c5cb45acb8293d5df739272d217f5dfbef80b35"
+    },
+    {
+      "file": "21-ios-opds-root-ready.json",
+      "bytes": 20886,
+      "sha256": "5de246f1394d04fb626155f6cac82639f0f835c7a47f61031aa87b6cc201b2a8"
+    },
+    {
+      "file": "22-ios-latest.json",
+      "bytes": 14969,
+      "sha256": "752a6bc006a0238caebac375833c27e17fc4834b897fc0b73a25bfbab250a335"
+    },
+    {
+      "file": "23-ios-latest-ready.json",
+      "bytes": 24041,
+      "sha256": "f7ab680cdc2b874aed1c4846eb6531c9cc4e6b2d5e1481fad72ecd9e29ce1c65"
+    },
+    {
+      "file": "24-ios-book-details.json",
+      "bytes": 18556,
+      "sha256": "3d8b07d86c00228331140879ece0fc17161fe6158b506e3971b63a5123de9e22"
+    },
+    {
+      "file": "25-ios-download.json",
+      "bytes": 21049,
+      "sha256": "e1c85f9c3ccd9c36d811b9857c0be613812e9c44e361767bc345aaea4fb80589"
+    },
+    {
+      "file": "26-ios-downloaded.json",
+      "bytes": 21060,
+      "sha256": "80c6d4d1a017619609d968869beba14d722e622ea10848fa8640c5a1c764a51a"
+    },
+    {
+      "file": "27-ios-download-complete.json",
+      "bytes": 20075,
+      "sha256": "5bb7846e68753280f3a23dd1f8786fd41fd1bcaf232eb295c681d54ecb8851c8"
+    },
+    {
+      "file": "28-ios-list-return.json",
+      "bytes": 15052,
+      "sha256": "03a38514d987169248a84521a36c211afc741003dfd895967a822b41f3c0923c"
+    },
+    {
+      "file": "29-ios-library.json",
+      "bytes": 21475,
+      "sha256": "59096bf3f650db5db962c7c2ead0287b1522d38e3ead3f4b44d559dfe4d9bea6"
+    },
+    {
+      "file": "30-ios-local-reader.json",
+      "bytes": 10773,
+      "sha256": "ed5ff1f07bc819fa289479e1942912daf0cd4fae642fd6bf96fe3d9670b2b837"
+    },
+    {
+      "file": "30-predicate-failure.json",
+      "bytes": 179,
+      "sha256": "7290c145dae1811e7957588dddbf0bbbf9b3022536587746064b345c3af91169"
+    },
+    {
+      "file": "31-ios-reader-ready.json",
+      "bytes": 9216,
+      "sha256": "3dcd03885b9a39b14d555975170bb583af1d22b9e64d6f609af7631ae5e3f202"
+    },
+    {
+      "file": "32-ios-native-page-turn.json",
+      "bytes": 9217,
+      "sha256": "fcd503d50c940dbda882cea826b03a33524a6b668e247a467dbfac42fbef18ba"
+    },
+    {
+      "file": "33-ios-right-page-tap.json",
+      "bytes": 9216,
+      "sha256": "902766ed37b09cf04855eb6facf866ff9bdf43e7c2339b11bffce2d5eab28e43"
+    },
+    {
+      "file": "34-image-metadata.json",
+      "bytes": 347,
+      "sha256": "0ef4dbf51e2771812a06c2c7dc8be1ab41b4cca03abeb1c7c7a6d37063844f03"
+    },
+    {
+      "file": "34-ios-optimized.webp",
+      "bytes": 16834,
+      "sha256": "e516a0db4c323eecf1465895de40a8424514034a3ab1c0a8b955614f903df266"
+    },
+    {
+      "file": "34-ios-toolbar.json",
+      "bytes": 9606,
+      "sha256": "922a22175bcbdd466ba1bd0e593f9261e68b26005fcb52af5e28a410a94b1423"
+    },
+    {
+      "file": "35-ios-page-two-settled.json",
+      "bytes": 14398,
+      "sha256": "be199e77819c577f4b6510beceeb312f38127896b3777ff9caf1a977033067fb"
+    },
+    {
+      "file": "36-ios-actions.json",
+      "bytes": 12709,
+      "sha256": "8eb200892538547c4fbaa533a3fd41de8eed9d30bfa6e2fec8764ca6d5f566e7"
+    },
+    {
+      "file": "37-ios-contents.json",
+      "bytes": 19238,
+      "sha256": "429dec9854def9aa00539e980d59fedd35e87e86b3fab1f6d9f6ddcb2120263a"
+    },
+    {
+      "file": "38-ios-act-one.json",
+      "bytes": 202609,
+      "sha256": "4b38018457b363c8402a7192db94f78f603f731065efa86f147a1854be9b8de5"
+    },
+    {
+      "file": "39-ios-act-one-ready.json",
+      "bytes": 202611,
+      "sha256": "38ffa26f57459bdf98cffcb7c41f9005b6fb615cb24948db94723e3e100cc7b7"
+    },
+    {
+      "file": "40-ios-body-page-next.json",
+      "bytes": 202611,
+      "sha256": "0d2de2da77db39275e79491ada7c15d0cf77864fa74a4b85919f30edc3e2d72d"
+    },
+    {
+      "file": "41-ios-nonzero-settled.json",
+      "bytes": 202611,
+      "sha256": "9d01b771cd33a561e38f59f16ffa4d0a3117ded935ed44d192dc39481334213c"
+    },
+    {
+      "file": "41-ios-reading-contract.json",
+      "bytes": 1507,
+      "sha256": "ce2263b20a872316f10fad3fa751ab3236949f9dfc81413aae1bdd349dd8d99d"
+    },
+    {
+      "file": "42-ios-reader-closed.json",
+      "bytes": 199588,
+      "sha256": "07e51bd906c4be709f91f3cfa3e7e07c1e6a6b27c323337b60d466a31dc11597"
+    },
+    {
+      "file": "43-ios-offline-process.json",
+      "bytes": 18779,
+      "sha256": "38ca88efd0dae2fe1644febdea357d8970158c151ea0b70f64dbf590aae21464"
+    },
+    {
+      "file": "43-network-rejection-proof.json",
+      "bytes": 276,
+      "sha256": "c13f8ccb11d961c9fe2c35ae59e6f0914f082cbb167ea0a3aa069213e1147a9b"
+    },
+    {
+      "file": "44-ios-offline-library.json",
+      "bytes": 19075,
+      "sha256": "1acf8e7b303af1c62fdcbc83b16c428e8ddfcfbcb91c10030de59b888ab0a7b9"
+    },
+    {
+      "file": "45-ios-offline-open.json",
+      "bytes": 8375,
+      "sha256": "a8d6c9aab3eb526a5e924c53026662f878ed71a8bc8d0c10362deb76ebd8e42f"
+    },
+    {
+      "file": "46-image-metadata.json",
+      "bytes": 411,
+      "sha256": "b26a8de9884456a6fffecdafe0a344851b2fa7823a2adc57df79a062fb45960f"
+    },
+    {
+      "file": "46-ios-offline-body-ready.json",
+      "bytes": 269968,
+      "sha256": "9bb5af7f4abd9602c030000a37b895538993caf917bc97e4dd51bd18e8fb89ed"
+    },
+    {
+      "file": "46-ios-offline-crop.webp",
+      "bytes": 83416,
+      "sha256": "60c1939f411a866ccae3c54a3203771071df015034490b7cb8d5d27d40bfcc7a"
+    },
+    {
+      "file": "46-ios-offline-recovery-contract.json",
+      "bytes": 350,
+      "sha256": "f8e02a186c9fca46a074a0f586ca6d9f2f5eb2d19666fcdbaf2d930fe63b5679"
+    },
+    {
+      "file": "47-ios-normal-restored.json",
+      "bytes": 18777,
+      "sha256": "a67e9d0c074d294da2369bfe359ebaef7810243e5327cbb1055545abb36876ac"
+    },
+    {
+      "file": "47-normal-restoration.json",
+      "bytes": 414,
+      "sha256": "883858c2cd4995b60b0657b2ac39950d531166f45eac4dd5a7db12e9d9290f00"
+    },
+    {
+      "file": "48-ios-final-contract.json",
+      "bytes": 312,
+      "sha256": "b71645b5a01c7f59639c45c428336ce1a2efedcb72ea3e6a2d6fb0e5cf1546f1"
+    },
+    {
+      "file": "catalog-before-fix.json",
+      "bytes": 952,
+      "sha256": "48f3aca1ff1b58fc6c04736849f5d7c7a47096ca8917ee96b65da0f91226e8cb"
+    },
+    {
+      "file": "catalog-result.json",
+      "bytes": 3105,
+      "sha256": "f4e0f615dfc4fce220f55163073d408c10d8a8f2fff85723fff1ae3bd99f0f34"
+    },
+    {
+      "file": "catalog.dart",
+      "bytes": 5196,
+      "sha256": "d69d983fe2c756ae0e2c6add34a2a3479aa63b22978a3f787d85f9810240a6a5"
+    },
+    {
+      "file": "chapter-corpus-report.json",
+      "bytes": 580,
+      "sha256": "a8c44c6eb9b9203f107e724aea4df9db68ac783d331b8c3080cb9a6c88cf6511"
+    },
+    {
+      "file": "followup-result.json",
+      "bytes": 1604,
+      "sha256": "e350ce6f33e40da398cc6d17cbf59eec211418e122eac08df6e1d6ea1d7961fe"
+    },
+    {
+      "file": "followup.dart",
+      "bytes": 2805,
+      "sha256": "51381dbe086fb26370ab081099ccbdd32dd20ebd3529143b7ef6373fa0ccbf97"
+    },
+    {
+      "file": "instance.json",
+      "bytes": 1122,
+      "sha256": "9b42f9b59336cbf586f02864254a37fe635e0b2d655182ba8acde3fb3790306f"
+    },
+    {
+      "file": "ios-after-interruption-contract.json",
+      "bytes": 1397,
+      "sha256": "f44d5d18d1d36fe7835d8b74561044290002fc6fabae1980804c4a158f968c88"
+    },
+    {
+      "file": "ios-before-contract.json",
+      "bytes": 635,
+      "sha256": "3bad122c9427b2643394ee8ecb99339721643426d3910ea3896c34f8d5acd764"
+    },
+    {
+      "file": "ios-before-state.json",
+      "bytes": 3902,
+      "sha256": "e5f87c15830129615e8718055afdeb48419cdccc7b7bb4a7ab393b96474af147"
+    },
+    {
+      "file": "native_driver.py",
+      "bytes": 4387,
+      "sha256": "81dd3f6fd86cc5f4de8b0033d649f15aa99b050a85993ac4aacdd311cd26abbe"
+    },
+    {
+      "file": "offline-build-provenance.json",
+      "bytes": 367,
+      "sha256": "6cd63c927dae8f94fea43c9cdf3bd43aa2307e74a4934cf6f42c83cb93876892"
+    },
+    {
+      "file": "product-provenance.json",
+      "bytes": 64797,
+      "sha256": "00a8e6eec39d92f7c43d20f1e361a00cf49938b17a8cc735c6249894b91b54ce"
+    },
+    {
+      "file": "write_native_report.py",
+      "bytes": 6072,
+      "sha256": "c1ce19506221fc0c482ded343656b02ed7d0663155d03f177fdeb3344a976e4b"
+    }
+  ],
+  "laterFix": "opds-public-details-state-20261127.json",
+  "sourceStage": "One product file differed from HEAD during original native group. Later details matching change and final current package are qualified separately by laterFix; original evidence is retained."
+}

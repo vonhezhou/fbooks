@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:typed_data';
 
 import 'package:fbooks/application/managed_asset_store.dart';
@@ -10,6 +11,8 @@ import 'package:fbooks/domain/publication/publication.dart';
 import 'package:fbooks/domain/publication/publication_id.dart';
 import 'package:fbooks/domain/publication/publication_repository.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:fbooks/data/opds/http_remote_asset_fetcher.dart';
+import 'package:http/http.dart' as http;
 import 'package:fbooks/application/sources/opds_catalog_books.dart';
 
 void main() {
@@ -116,9 +119,10 @@ void main() {
   test('cancels an acquisition before it is persisted', () async {
     final repository = _MemoryPublicationRepository();
     final cancellation = OpdsDownloadCancellation()..cancel();
+    final fetcher = _FakeRemoteAssetFetcher();
     final importer = OpdsAcquisitionImporter(
       repository,
-      _FakeRemoteAssetFetcher(),
+      fetcher,
       _FakeManagedAssetStore(),
       credentialsRepository: _FixedCredentialsRepository(),
     );
@@ -140,7 +144,165 @@ void main() {
       throwsA(isA<OpdsDownloadCancelled>()),
     );
     expect(await repository.listPublications(), isEmpty);
+    expect(fetcher.fetchCount, 0);
   });
+
+  test('cancellation aborts pending response headers without closing shared client', () async {
+    final repository = _MemoryPublicationRepository();
+    final client = _AbortHeadersClient();
+    final cancellation = OpdsDownloadCancellation();
+    final importer = OpdsAcquisitionImporter(
+      repository,
+      HttpRemoteAssetFetcher(client),
+      _FakeManagedAssetStore(),
+      credentialsRepository: _FixedCredentialsRepository(),
+    );
+    final pending = importer.acquire(
+      source: _source,
+      publication: const OpdsPublication(
+        title: 'Book',
+        authors: [],
+        acquisitions: [],
+      ),
+      acquisition: OpdsAcquisition(
+        href: Uri.parse('https://books.example.org/book.epub'),
+      ),
+      cancellation: cancellation,
+    );
+    final check = expectLater(pending, throwsA(isA<OpdsDownloadCancelled>()));
+    await client.started.future;
+    cancellation.cancel();
+    await check;
+    expect(await repository.listPublications(), isEmpty);
+    expect(client.closed, isFalse);
+  });
+
+  test(
+    'cancellation during a stalled response body stays a domain cancellation',
+    () async {
+      final repository = _MemoryPublicationRepository();
+      final client = _AbortBodyClient();
+      final cancellation = OpdsDownloadCancellation();
+      final importer = OpdsAcquisitionImporter(
+        repository,
+        HttpRemoteAssetFetcher(client),
+        _FakeManagedAssetStore(),
+        credentialsRepository: _FixedCredentialsRepository(),
+      );
+      final check = expectLater(
+        importer.acquire(
+          source: _source,
+          publication: const OpdsPublication(
+            title: 'Book',
+            authors: [],
+            acquisitions: [],
+          ),
+          acquisition: OpdsAcquisition(
+            href: Uri.parse('https://books.example.org/book.epub'),
+          ),
+          cancellation: cancellation,
+        ),
+        throwsA(isA<OpdsDownloadCancelled>()),
+      );
+      await client.listening.future;
+      cancellation.cancel();
+      await check;
+      expect(await repository.listPublications(), isEmpty);
+    },
+  );
+
+  test(
+    'cancellation before database commit removes a completed managed file',
+    () async {
+      final repository = _MemoryPublicationRepository();
+      final cancellation = OpdsDownloadCancellation();
+      final store = _CancelAfterSaveStore(cancellation);
+      final importer = OpdsAcquisitionImporter(
+        repository,
+        _FakeRemoteAssetFetcher(),
+        store,
+        credentialsRepository: _FixedCredentialsRepository(),
+      );
+      await expectLater(
+        importer.acquire(
+          source: _source,
+          publication: const OpdsPublication(
+            title: 'Book',
+            authors: [],
+            acquisitions: [],
+          ),
+          acquisition: OpdsAcquisition(
+            href: Uri.parse('https://books.example.org/book.epub'),
+          ),
+          cancellation: cancellation,
+        ),
+        throwsA(isA<OpdsDownloadCancelled>()),
+      );
+      expect(await repository.listPublications(), isEmpty);
+      expect(store.deleted, store.completed);
+    },
+  );
+}
+
+class _AbortHeadersClient extends http.BaseClient {
+  final started = Completer<void>();
+  bool closed = false;
+  @override
+  Future<http.StreamedResponse> send(http.BaseRequest request) async {
+    started.complete();
+    if (request is! http.Abortable) {
+      throw StateError('Missing request cancellation');
+    }
+    await request.abortTrigger;
+    throw http.RequestAbortedException(request.url);
+  }
+
+  @override
+  void close() => closed = true;
+}
+
+class _AbortBodyClient extends http.BaseClient {
+  final listening = Completer<void>();
+  @override
+  Future<http.StreamedResponse> send(http.BaseRequest request) async {
+    if (request is! http.Abortable) {
+      listening.complete();
+      throw StateError('Missing response cancellation');
+    }
+    final body = StreamController<List<int>>(
+      onListen: () => listening.complete(),
+    );
+    request.abortTrigger!.then((_) {
+      body.addError(http.RequestAbortedException(request.url));
+      body.close();
+    });
+    return http.StreamedResponse(body.stream, 200);
+  }
+}
+
+class _CancelAfterSaveStore extends _FakeManagedAssetStore {
+  _CancelAfterSaveStore(this.cancellation);
+  final OpdsDownloadCancellation cancellation;
+  Uri? completed;
+  Uri? deleted;
+  @override
+  Future<Uri> save({
+    required String assetId,
+    required String fileName,
+    required Stream<Uint8List> bytes,
+  }) async {
+    final location = await super.save(
+      assetId: assetId,
+      fileName: fileName,
+      bytes: bytes,
+    );
+    completed = location;
+    cancellation.cancel();
+    return location;
+  }
+
+  @override
+  Future<void> delete(Uri location) async => deleted = location;
 }
 
 final _source = LibrarySource(
@@ -158,6 +320,7 @@ class _FakeRemoteAssetFetcher implements RemoteAssetFetcher {
   Future<RemoteAssetResponse> fetch(
     Uri uri, {
     OpdsCredentials? credentials,
+    Future<void>? abortTrigger,
   }) async {
     fetchCount++;
     this.credentials = credentials;

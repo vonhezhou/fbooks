@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:fbooks/app/providers.dart';
 import 'package:fbooks/app/theme.dart';
 import 'package:fbooks/application/sources/source_catalog.dart';
+import 'package:fbooks/application/opds/opds_catalog.dart';
 import 'package:fbooks/domain/library/library_source.dart';
 import 'package:fbooks/domain/publication/publication.dart';
 import 'package:fbooks/domain/publication/publication_asset.dart';
@@ -47,6 +48,7 @@ void main() {
     Size size = const Size(390, 844),
     bool settle = true,
     Brightness brightness = Brightness.light,
+    CatalogBook? catalogBook,
   }) async {
     tester.view.devicePixelRatio = 1;
     tester.view.physicalSize = size;
@@ -65,7 +67,7 @@ void main() {
           supportedLocales: AppLocalizations.supportedLocales,
           home: RepaintBoundary(
             key: const Key('catalog-details-preview'),
-            child: CatalogBookDetailsPage(book: book),
+            child: CatalogBookDetailsPage(book: catalogBook ?? book),
           ),
         ),
       ),
@@ -82,6 +84,67 @@ void main() {
     const Size(800, 1024),
     const Size(1280, 800),
   ]) {
+    testWidgets('OPDS acquisition updates its own source details at $size', (
+      tester,
+    ) async {
+      final acquisition = OpdsAcquisition(
+        href: Uri.parse('https://books.test/download.epub'),
+        mediaType: 'application/epub+zip',
+      );
+      final opdsSource = LibrarySource(
+        id: 'opds',
+        kind: LibrarySourceKind.opds,
+        name: 'OPDS',
+        endpoint: Uri.parse('https://books.test/opds/'),
+      );
+      final opdsBook = CatalogBook(
+        source: opdsSource,
+        key: acquisition.href.toString(),
+        title: 'Book',
+        format: PublicationFormat.epub,
+        acquisitions: [acquisition],
+      );
+      Publication downloaded(String id, LibrarySource source) => Publication(
+        id: id,
+        title: 'Book',
+        source: source,
+        format: PublicationFormat.epub,
+        assets: [
+          PublicationAsset(
+            id: '$id:remote',
+            publicationId: id,
+            kind: PublicationAssetKind.remoteAcquisition,
+            location: acquisition.href,
+          ),
+          PublicationAsset(
+            id: '$id:local',
+            publicationId: id,
+            kind: PublicationAssetKind.managedFile,
+            location: Uri.file('/managed/$id.epub'),
+          ),
+        ],
+      );
+
+      await pump(tester, size: size, catalogBook: opdsBook);
+      await publications.save(downloaded('other', source));
+      await tester.pumpAndSettle();
+      expect(find.text('尚未下载'), findsOneWidget);
+      expect(find.text('加入书库'), findsOneWidget);
+
+      await publications.save(downloaded('matched', opdsSource));
+      await tester.pumpAndSettle();
+      expect(find.text('已下载'), findsOneWidget);
+      expect(find.text('加入书库'), findsNothing);
+      expect(find.text('下载到本机'), findsNothing);
+      expect(find.text('查看书库作品'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+      await captureSourcePreview(
+        tester,
+        const Key('catalog-details-preview'),
+        '/tmp/fbooks-opds-downloaded-${size.width.toInt()}.png',
+      );
+    });
+
     testWidgets('details loading keeps controls separate at $size', (
       tester,
     ) async {

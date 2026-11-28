@@ -1,0 +1,24 @@
+{
+  "date": "2026-11-27",
+  "scope": "独立iPad模拟器正式Mansou配置、单源中文搜索、在线两章与新进程恢复",
+  "result": "受控范围通过；真机和逐键中文输入未验",
+  "verificationPlan": "沿用现有适配器成功/错误契约和同源码分析、全量5353项；本轮无产品修改。仅既有免认证服务器的非凡看书单源，正式设置、Unicode原生输入读回、搜索、目录与重启恢复；不验证服务器写入或重复故障业务分支。",
+  "instance": "F071AFAA-7AD8-499F-BAE4-2C49A38CF6FA",
+  "pids": [40697, 41221],
+  "accepted": [
+    "现有服务器根入口只读200；正式连接表单输入地址并精确读回，不修改服务器源或账号。",
+    "正式取消书库、OPDS及整台Mansou全选，再只选非凡看书；持久化范围确为唯一小说源。",
+    "原生Unicode文本事件输入斗破苍穹并精确读回，仅提交一次搜索；滚动后选择准确书名及作者天蚕土豆。",
+    "正式在线阅读和1654章目录跳第二章。前两章原生正文分别完整包含969/936字真实预览，摘要一致；不是全章同时可见声明。",
+    "第二章横屏实际字形及正文已检查。新PID41221从书库重开第二章，完整text-range locator精确保持；原EPUB完整940 locator亦保持。",
+    "重启后单源搜索范围保持，无框架错误，SQLite quick_check为ok。"
+  ],
+  "bodySha256": ["402eefca454c1d931b37648947264aa163ef4517d7203200d78272375e57d74e", "be1ba03aa0fc2fb31ff1f985c618ecb964d98fff385f7a78aa51a530c578c134"],
+  "failures": [
+    "将包含中文弯引号的整章正文写入NSPredicate时，量具解析500且尚未输入；只读核对后以现场唯一章节前缀定位。保留失败，不重复搜索或跳章。"
+  ],
+  "limits": "仅独立iPad模拟器、一本书前两章及一个源；未验证平板实机、逐键中文输入法、离线、下载/取消、漫画写入或认证部署。",
+  "rawEvidenceDirectory": "/private/tmp/fbooks-opds-ipad-native-20261127",
+  "keyEvidence": ["90-mansou-address-readback.json", "97-single-source-selected.json", "99-query-readback.json", "101-search-preferences.json", "107-online-first-ready.json", "110-online-toc.json", "112-online-second-ready.json", "113-online-body-contract.json", "113-online-second-optimized.webp", "119-online-restored-contract.json"],
+  "knowledgeReview": "无需新增技能；清单与roadmap同步平板模拟器受控范围，现有真机/下载边界保持。"
+}

@@ -1,0 +1,48 @@
+{
+  "date": "2026-11-27",
+  "scope": "独立iPad模拟器正式书库/详情/元数据编辑/批量管理/书单页完整导航",
+  "result": "受控范围通过，量具标签误判保留",
+  "verificationPlan": "不改产品。沿用已有元数据与书单SQLite故障单测、两端隔离页面失败重试及同源码分析/全量5353项；本轮补正式完整导航、实际软键盘、草稿取消、保存后新进程恢复、双书事务归属、删除确认取消与清理。不重复注入既有失败分支。",
+  "instance": "F071AFAA-7AD8-499F-BAE4-2C49A38CF6FA",
+  "pids": [
+    41771,
+    41942,
+    42064
+  ],
+  "accepted": [
+    "正式书库目标卡片菜单→详情→编辑书籍信息，输入唯一ASCII草稿并精确读回，软键盘实际出现；取消后两书完整行不变。",
+    "正式保存唯一标题与四星评分，详情立即更新；新进程书库呈现标题，真实出版物完整行保持，编辑器标题与前四颗星恢复。",
+    "正式书名旁恢复来源值及清除评分，保存后业务字段恢复基线，仅updated_at正常变化。",
+    "正式书库选择书籍→全选两本→管理书单→新建唯一测试书单，名称输入读回；SQLite为一书单与两条成员。",
+    "冷启动后正式侧栏进入书单，完整书单及成员行保持，实际打开书单可见两本原书。",
+    "从书单菜单删除，确认页准确指向唯一测试书单。先取消且完整行不变，再重新确认删除。最终零书单零成员，两书业务字段和完整locator保持，SQLite quick_check为ok，无框架错误。"
+  ],
+  "failures": [
+    "书单菜单实际标签为删除，初次查找删除书单在输入前拒绝；保留当前树后按实际标签接续。"
+  ],
+  "limits": "平板模拟器竖屏、两本隔离验收书；原生文本事件输入ASCII，不代表真机中文逐键输入法、全部入口、更多设备或全量真实故障分支。未新增截图视觉验收结论。",
+  "rawEvidenceDirectory": "/private/tmp/fbooks-library-ipad-native-20261127",
+  "keyEvidence": [
+    "baseline.json",
+    "09-metadata-cancel-draft.json",
+    "11-cancel-rows-exact.json",
+    "14-metadata-saved-row.json",
+    "17-metadata-restored-editor.json",
+    "21-metadata-cleanup.json",
+    "29-created-membership-rows.json",
+    "33-membership-restored.json",
+    "34-collection-members.json",
+    "40-delete-cancel-rows-exact.json",
+    "43-final-contract.json"
+  ],
+  "knowledgeReview": "无需新技能或架构文档；已有失败规则覆盖充分，本轮只补正式导航与设备范围，清单同步。",
+  "archive": {
+    "archive": "/private/tmp/fbooks-library-ipad-native-20261127/final-library-ipad-state.tar",
+    "bytes": 973824,
+    "sha256": "57028b249bc4d95fda0c8e6588cd66edebdac972ab2fe083f29cb666ae6cb82a",
+    "books": 2,
+    "collections": 0,
+    "memberships": 0,
+    "fullLocatorsExact": true
+  }
+}

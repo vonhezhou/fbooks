@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:typed_data';
 
 import 'package:fbooks/application/managed_asset_store.dart';
@@ -45,11 +46,19 @@ class OpdsDownloadProgress {
 }
 
 class OpdsDownloadCancellation {
-  var _isCancelled = false;
+  final _cancelled = Completer<void>();
 
-  bool get isCancelled => _isCancelled;
+  bool get isCancelled => _cancelled.isCompleted;
 
-  void cancel() => _isCancelled = true;
+  Future<void> get whenCancelled => _cancelled.future;
+
+  void cancel() {
+    if (!isCancelled) _cancelled.complete();
+  }
+
+  void check() {
+    if (isCancelled) throw const OpdsDownloadCancelled();
+  }
 }
 
 class OpdsDownloadCancelled implements Exception {
@@ -57,7 +66,11 @@ class OpdsDownloadCancelled implements Exception {
 }
 
 abstract interface class RemoteAssetFetcher {
-  Future<RemoteAssetResponse> fetch(Uri uri, {OpdsCredentials? credentials});
+  Future<RemoteAssetResponse> fetch(
+    Uri uri, {
+    OpdsCredentials? credentials,
+    Future<void>? abortTrigger,
+  });
 }
 
 class OpdsAcquisitionImporter {
@@ -82,9 +95,11 @@ class OpdsAcquisitionImporter {
     void Function(OpdsDownloadProgress progress)? onProgress,
     OpdsDownloadCancellation? cancellation,
   }) async {
+    cancellation?.check();
     final existing = await _publicationRepository.findByAssetLocation(
       acquisition.href,
     );
+    cancellation?.check();
     if (existing?.assets.any((asset) => asset.kind.isReadableLocalFile) ==
         true) {
       _logger.info('OPDS acquisition refreshed existing metadata.');
@@ -102,13 +117,15 @@ class OpdsAcquisitionImporter {
     final publicationId = existing?.id ?? _uuid.v4();
     final remoteAssetId = _uuid.v4();
     final localAssetId = _uuid.v4();
-    final credentials = await _credentialsRepository.load(source.id);
-    final response = await _remoteAssetFetcher.fetch(
-      acquisition.href,
-      credentials: credentials,
-    );
     Uri? localLocation;
     try {
+      final credentials = await _credentialsRepository.load(source.id);
+      cancellation?.check();
+      final response = await _remoteAssetFetcher.fetch(
+        acquisition.href,
+        credentials: credentials,
+        abortTrigger: cancellation?.whenCancelled,
+      );
       var fileName = _safeFileName(response.fileName, acquisition.href);
       if (format == PublicationFormat.audio &&
           PublicationFormatDetector.fromFileName(fileName) != format) {
@@ -130,6 +147,8 @@ class OpdsAcquisitionImporter {
           cancellation: cancellation,
         ),
       );
+      // 文件完成后仍可取消；开始保存出版物即进入原有提交边界。
+      cancellation?.check();
       final acquired = Publication(
         id: publicationId,
         source: source,
@@ -180,6 +199,9 @@ class OpdsAcquisitionImporter {
             cleanupStackTrace,
           );
         }
+      }
+      if (cancellation?.isCancelled ?? false) {
+        throw const OpdsDownloadCancelled();
       }
       Error.throwWithStackTrace(error, stackTrace);
     }

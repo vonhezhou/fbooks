@@ -1,0 +1,12 @@
+{
+  "date": "2026-11-27",
+  "scope": "macOS文字滑块原生鼠标拖动预检",
+  "result": "未验证：截图权限缺失且原生控件目标不可信",
+  "verificationPlan": "独立macOS宿主构建当前已通过分析和5353项测试的源码；冻结原10本书与偏好，通过原生树或截图确定滑块后才输入。",
+  "accepted": ["当前源码独立debug构建成功，源码与二进制摘要已记录。", "原10本书完整基线行、文字偏好精确保持，SQLite quick_check为ok，无框架错误。", "未发送鼠标输入，核对可执行路径后停止仅自有PID42997。"],
+  "failures": ["plist含bytes，首次JSON归档在启动前失败；改保留原始plist。", "System Events窗口数0，AXWindows返回AXApplication角色且存在循环，无法可信定位滑块；辅助功能语义属性设置返回不支持。", "指定窗口screencapture失败，依赖图片处理错误保留；CGPreflightScreenCaptureAccess为false，原生输入权限为true。未取得图片。", "仓库归档补丁的重复路径及上下文校验曾失败，均未部分写入；拆分后归档，不重跑原生观察。"],
+  "rawEvidenceDirectory": "/private/tmp/fbooks-desktop-sliders-native-20261127",
+  "buildLog": "/private/tmp/fbooks-desktop-sliders-build-20261127.log",
+  "keyEvidence": ["baseline.json", "preferences-baseline.plist", "provenance.json", "01-native-tree.json", "03-window-accessibility.json", "04-cleanup-contract.json"],
+  "knowledgeReview": "无需新技能；保留真实环境缺口，桌面视觉与交互未验证。"
+}

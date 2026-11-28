@@ -1,0 +1,174 @@
+{
+  "date": "2026-11-27",
+  "scope": "目录详情直接OPDS获取状态与来源隔离修复",
+  "result": "受控回归与独立iOS原生通过",
+  "verificationPlan": {
+    "mockWidget": "内存仓储模拟持久化边界，真实详情组件消费变更流；390/800/1280三尺寸先验证其他书源相同URL不匹配，再验证原书源直接获取记录实时显示已下载和书库入口。",
+    "real": "复用已真实下载的一本EPUB，不重新下载；最终正常包经正式浏览重开准确作品详情，检查已下载、旧按钮消失，点击书库作品入口。",
+    "baseline": "18项直接、静态分析、全量5347项；补真实字体三尺寸控件渲染检查。",
+    "notVerified": "真机、Android/平板原生、下载取消与目录404仍待验；两次产品改动均未修改数据库、locator或导入器。"
+  },
+  "cause": "详情页只按CatalogBook.identity查找书库出版物，直接OPDS获取记录保存acquisition.href而无该身份；下载已入库但详情仍显示尚未下载。CatalogLibrary已有同源获取URL兼容匹配。",
+  "fix": "详情页也按同一书源的获取URL识别已有资产，沿既有书库流实时更新；不跨书源匹配URL、不迁移历史身份、不重复下载。",
+  "before": "原生PID22701中下载后，书库及数据库已为EPUB/已下载，目录详情仍有尚未下载、加入书库与下载到本机。三尺寸新增回归均先失败。",
+  "after": "最终PID28190显示已下载与查看书库作品，加入书库和下载到本机消失；点击入口进入准确Peer Gynt/Ibsen, Henrik书库详情并可见继续阅读。",
+  "validation": {
+    "newWidgetCases": 3,
+    "directTests": 18,
+    "analyze": "No issues found!",
+    "fullTests": 5347,
+    "note": "全量通过后仅给新增控件回归补截图调用；该8项模块随后单独通过。产品源码在最终全量后未再改变。",
+    "realFontWidgetTests": 8,
+    "gitDiffCheck": "passed"
+  },
+  "failures": [
+    {
+      "classification": "已有产品缺陷，已修复",
+      "case": "OPDS acquisition updates its own source details at 三种尺寸",
+      "before": "已发布原书源下载记录后，找不到已下载状态",
+      "resolution": "同源获取URL兼容匹配后3项通过；18项相关和最终全量通过。"
+    },
+    {
+      "classification": "截图采集量具配置",
+      "case": "首次8项控件检查通过但未输出PNG，后续拼图读取文件失败",
+      "reason": "既有captureSourcePreview只在FBOOKS_VISUAL_FONT设置时输出；未设置时合法返回。",
+      "resolution": "明确本机中文字体与图标路径后重跑8项，未变更产品或放宽断言。"
+    }
+  ],
+  "rawEvidenceDirectory": "/private/tmp/fbooks-opds-public-contract-20261127",
+  "knowledgeReview": "无需新技能；使用既有Flutter控件测试技能。架构补齐同源获取URL匹配事实，清单和roadmap标明前次状态缺陷已修复；历史证据不改写为首次全绿。 Cleanup listapps output is a plist; first JSON parse failed after session deletion and SIGINT, then only the remaining read/runner check was continued.",
+  "build": {
+    "target": "tool/probe_system_open_native.dart",
+    "artifacts": {
+      "Runner": "254130fbad40f981f95ca20e777158ae16658ae6ee7eeef6c3fce7a8c4e11a91",
+      "Runner.debug.dylib": "b6dcc919f3a8b43e642c1ab512735d24bbdf31cc7d99560faede88e3a0a183b7",
+      "Frameworks/App.framework/flutter_assets/kernel_blob.bin": "97f6f0f596a88adc63fe3dd1e33d24470c915f9b88b1d4820f8d822f66d99618"
+    }
+  },
+  "visual": {
+    "originals": [
+      {
+        "path": "/private/tmp/fbooks-opds-downloaded-390.png",
+        "pixels": [
+          390,
+          844
+        ],
+        "bytes": 11740
+      },
+      {
+        "path": "/private/tmp/fbooks-opds-downloaded-800.png",
+        "pixels": [
+          800,
+          1024
+        ],
+        "bytes": 36737
+      },
+      {
+        "path": "/private/tmp/fbooks-opds-downloaded-1280.png",
+        "pixels": [
+          1280,
+          800
+        ],
+        "bytes": 37384
+      }
+    ],
+    "optimized": {
+      "path": "/private/tmp/fbooks-opds-public-contract-20261127/details-three-widths.webp",
+      "pixels": [
+        1600,
+        596
+      ],
+      "bytes": 9150
+    },
+    "crop": "Top600px of each widget render, including status and action controls",
+    "review": "390/800/1280 status and library action controls fit and remain readable. Host app-bar glyphs use the test default fallback and show missing glyphs; the 390 cover is not settled. Neither is claimed as a full-page glyph/cover acceptance."
+  },
+  "manifest": [
+    {
+      "file": "details-red.log",
+      "bytes": 6808,
+      "sha256": "2fa1ff41a2d827c4075340f98298f706a407dfe558ef7355291c370fdea93923"
+    },
+    {
+      "file": "details-green.log",
+      "bytes": 3436,
+      "sha256": "a94c7f172063952d73b8bf56aa4324ebf92d207c0b2a4fd3dddc384712553c94"
+    },
+    {
+      "file": "details-visual.log",
+      "bytes": 819,
+      "sha256": "818f5cec716de5579057a0882ab6e48c99fbfafdd5e7fd72756990aed5b95f41"
+    },
+    {
+      "file": "details-real-font-visual.log",
+      "bytes": 819,
+      "sha256": "7da612c88b7b6859c29f143f157b3e2e47f28fa06a8d4b65a7008935342db69f"
+    },
+    {
+      "file": "final-analyze.log",
+      "bytes": 96,
+      "sha256": "03292361742b294b0408a427d7566c900d567c0f256994b5c5c1c877cda50c8a"
+    },
+    {
+      "file": "final-full-test.log",
+      "bytes": 1335652,
+      "sha256": "49e9032aad40d94303ba0330c0140e9e177702c4a42acb6970cb29e9ffd5709d"
+    },
+    {
+      "file": "final-product-provenance.json",
+      "bytes": 64974,
+      "sha256": "8ff581b6d25e09fe90216c24da43a136a37c5681552af2813e9d81c1c81d30f2"
+    },
+    {
+      "file": "49-fixed-build.json",
+      "bytes": 380,
+      "sha256": "21c18ce18012fb57e9681fdb51edd4d18fde8cda4c26acfedad45ddf48c4fd81"
+    },
+    {
+      "file": "53-ios-details-fixed-status.json",
+      "bytes": 17074,
+      "sha256": "65bb6d57a5c2a07f436b269212e6ce62e1ec35eaf43a4dde1bffdbd616ef57aa"
+    },
+    {
+      "file": "54-ios-downloaded-status-ready.json",
+      "bytes": 18057,
+      "sha256": "9b0998e17978b1f6360e6004f2a44c03c5cc1afe60f8395a489b4bb6ea9b45f3"
+    },
+    {
+      "file": "55-ios-library-details.json",
+      "bytes": 20074,
+      "sha256": "22685c5c335165c14928054fd6f7ccbe34881edf44f767cb90104cf58d652087"
+    },
+    {
+      "file": "58-ios-final-library.json",
+      "bytes": 20035,
+      "sha256": "669609b24483edfce1745baae506449419f6940118a77e1e651b193d564ba28f"
+    },
+    {
+      "file": "details-visual-metadata.json",
+      "bytes": 725,
+      "sha256": "ab1c380f9625d3dc35e276ade8b0c8615fdc864e7ed2462f5ab5ebee68771e73"
+    },
+    {
+      "file": "details-three-widths.webp",
+      "bytes": 9150,
+      "sha256": "a6ac3e788b92baef956a18122c9816c970892bb6d563af9eea359d408e7c121b"
+    },
+    {
+      "file": "native-cleanup.json",
+      "bytes": 697,
+      "sha256": "b4e2c62e19a3119b3bf89b120cb490efc818450089582cc033ab5d94ddba21a9"
+    }
+  ],
+  "cleanup": {
+    "previousCleanup": "Session DELETE succeeded and unique xcodebuild SIGINT sent; subsequent listapps is a property list, not JSON. No repeated session mutation.",
+    "runnerBundles": [
+      "com.facebook.WebDriverAgentRunner.xctrunner"
+    ],
+    "runnerTermination": {
+      "code": 3,
+      "stderr": "An error was encountered processing the command (domain=NSPOSIXErrorDomain, code=3):\nSimulator device failed to terminate com.facebook.WebDriverAgentRunner.xctrunner.\nfound nothing to terminate\nUnderlying error (domain=NSPOSIXErrorDomain, code=3):\n\tThe request to terminate \"com.facebook.WebDriverAgentRunner.xctrunner\" failed. found nothing to terminate\n\tfound nothing to terminate\n"
+    },
+    "interpretation": "Own runner was already stopped by xcodebuild SIGINT; terminate code3 means no process remains to terminate. No retry."
+  }
+}

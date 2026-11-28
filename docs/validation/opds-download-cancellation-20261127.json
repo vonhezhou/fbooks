@@ -1,0 +1,181 @@
+{
+  "date": "2026-11-27",
+  "scope": "OPDS 下载取消接线、提交前清理与 iOS 原生失败恢复",
+  "result": "受控范围通过",
+  "verificationPlan": {
+    "mock": "HTTP 客户端替身覆盖等待响应头与停滞正文；既有取消用例强化为不得发送请求；文件写入边界覆盖完成文件后、数据库提交前取消。",
+    "realContract": "本机真实HttpServer与正式HttpRemoteAssetFetcher/托管存储，仅验证成功/404、两种传输时机的取消/文件清理及后续成功；不向外部服务器遍历业务分支。",
+    "native": "独立iOS模拟器正式设置创建唯一受控目录，实际取消两次、503一次及恢复成功一次；原两书/两源与进度先冻结。",
+    "baseline": "35项直接、flutter analyze、全量5353项；随后只修正测试不必要cast和花括号，无产品语义变化。",
+    "notVerified": "本报告不覆盖Android、平板/真机、真实公开服务器故障、移动网络切换或任意下载大小；Android单独接续。"
+  },
+  "rootCause": "OpdsDownloadCancellation 原本只有布尔值，获取响应头和等待下一数据块时没有传递给HTTP，因此UI取消需等新数据才生效；文件已完成到数据库提交前也缺少复核。",
+  "implementation": [
+    "取消令牌增加可等待通知与前置检查；不关闭共用HTTP客户端。",
+    "RemoteAssetFetcher每次调用可传abortTrigger；HttpRemoteAssetFetcher兼容原构造器通知，两个通知均存在时任一可取消。",
+    "请求/正文中止统一映射OpdsDownloadCancelled；既有文件清理处理保留，文件完成后数据库提交前再复核取消。",
+    "出版物开始保存即沿用原有提交边界；不新增数据库schema、破坏性迁移或历史身份改写。"
+  ],
+  "native": {
+    "udid": "50A7CA6E-56A6-4C12-ADD1-436E2D83A166",
+    "bundle": "com.github.vonhezhou.fbooks.systemOpenAcceptance",
+    "pid": 33217,
+    "requestModes": [
+      "headers",
+      "body",
+      "failure",
+      "success"
+    ],
+    "headersCancelConnectionCloseSeconds": 0.4706878662109375,
+    "bodyCancelConnectionCloseSeconds": 0.45621800422668457,
+    "deadlineSeconds": 5,
+    "interpretation": "受控单次观测，从调用原生取消前计时到服务器确认对端关闭；不作为普遍延迟或性能结论。",
+    "partialFile": "正文场景发送40字节且实际存在.part；取消后.part清理，书库仍2本。",
+    "failure": "本机桩503真实传输，UI显示此书源请求失败，可以重试，原状态和文件保持。",
+    "recovery": "明确切换桩至成功后通过同一下载入口获取1440字节TXT，精确字节一致且详情已下载；四个请求顺序严格核对，桩未自行到期释放。",
+    "cleanup": "通过正式确认删除本轮唯一TXT及其托管副本，再按唯一名称移除临时源；恢复原2本/2源、原完整locator/书签/批注，SQLite quick_check通过。"
+  },
+  "failures": [
+    {
+      "classification": "已有产品取消缺陷，已修复",
+      "case": "等待响应头/正文的取消、预取消不发送请求、提交前取消清理",
+      "before": "原实现四个回归失败，包含错误类型不符、仍发生外部请求和取消后仍提交",
+      "after": "直接6项及真实契约通过。"
+    },
+    {
+      "classification": "新测试环境量具问题，已修复",
+      "case": "首次本机HTTP冒烟被Flutter Widget绑定替换为400，服务器到达条件未完成",
+      "resolution": "停止本轮唯一等待进程；仅此契约客户端显式使用真实HTTP，服务器条件固定5秒有界等待。原失败日志保留，未改产品超时。"
+    },
+    {
+      "classification": "新测试风格检查，已修复",
+      "case": "两处unnecessary_cast和一处if缺花括号",
+      "resolution": "移除冗余转换并补块，最终静态分析无问题。"
+    },
+    {
+      "classification": "执行环境权限",
+      "case": "首次沙盒simctl读取无法访问CoreSimulator服务",
+      "resolution": "在授权执行环境中只读核对，复用唯一独立实例，不把沙盒服务错误当作模拟器或产品崩溃。"
+    }
+  ],
+  "documentationLookup": "Context7检索网络失败；按已安装http1.6.0的abortable.dart/io_client.dart核对请求前、响应头后和流中取消语义，未新增依赖。",
+  "rawEvidenceDirectory": "/private/tmp/fbooks-opds-cancellation-20261127",
+  "knowledgeReview": "无需新技能；沿用Dart单测和静态分析能力。架构补齐取消与提交边界，清单/roadmap同步受控原生与真实契约；lessons记录用户再次明确的持续推进规则。",
+  "recoveredBytes": {
+    "bytes": 1440,
+    "sha256": "303ff7cba0979624aaa8a0b42d3c8506344804998130839583205344085c4e9c",
+    "file": "a0c82063-28fd-4d2a-a735-ad9a7e8bc86f.txt"
+  },
+  "build": {
+    "target": "tool/probe_system_open_native.dart",
+    "artifacts": {
+      "Runner": "a0ba17063941adf8429413e3620ce7159cb6187dc56935222597ecb96424e720",
+      "Runner.debug.dylib": "b6dcc919f3a8b43e642c1ab512735d24bbdf31cc7d99560faede88e3a0a183b7",
+      "Frameworks/App.framework/flutter_assets/kernel_blob.bin": "a27b5cddc4e952f6db8573ed4dc016d90dbb604e71bf05dbdb47ee640ecce14e"
+    }
+  },
+  "sourceInventorySha256": "e4aa1ca57c69954900879089f290ccc826bf29611973ad0f49e2fe882e45bec7",
+  "manifest": [
+    {
+      "file": "red.log",
+      "bytes": 4697,
+      "sha256": "ba382471df5a833565c628db4e35e41871a09f5bb95edd3c94e3df8445287ee3"
+    },
+    {
+      "file": "green.log",
+      "bytes": 594,
+      "sha256": "50cab43a303994e2bd3dfca36f3eb709bf4fe50621a8e92ecb41c4894ce60b57"
+    },
+    {
+      "file": "contracts.log",
+      "bytes": 13156,
+      "sha256": "c22a38dcab64d651782299c3b7f6e480742e05fe504b4e95ed9659ed43ce564c"
+    },
+    {
+      "file": "contracts-real-client.log",
+      "bytes": 6223,
+      "sha256": "c0c01d86b005331f611e5cb8d84e905b0554b72d2b502295d641cafca0eaa6e6"
+    },
+    {
+      "file": "analyze.log",
+      "bytes": 593,
+      "sha256": "2846e89a4811530be97be921ac523595f6a31f358786374456f3d3e8696be367"
+    },
+    {
+      "file": "analyze-final.log",
+      "bytes": 96,
+      "sha256": "29f5d5f6ac61bec15fd6fa8f5d6c8bad92f8805f40e70aca1e911b8aa40bc49f"
+    },
+    {
+      "file": "full-test.log",
+      "bytes": 1354871,
+      "sha256": "cb61f17171ca4556ed27d23f880c58c6a70f5c1f53f80f4c4a77c0a495002741"
+    },
+    {
+      "file": "build-provenance.json",
+      "bytes": 380,
+      "sha256": "60a1541e2381df1f069e5494b0deb5cd9dc4450cccf087d8d1ced71449855420"
+    },
+    {
+      "file": "product-provenance.json",
+      "bytes": 64673,
+      "sha256": "e4aa1ca57c69954900879089f290ccc826bf29611973ad0f49e2fe882e45bec7"
+    },
+    {
+      "file": "server.py",
+      "bytes": 3398,
+      "sha256": "d9ebbdc16cf6846a98df1bdfdb88bd19003c8a80cd0152d4398b3b66291bc12b"
+    },
+    {
+      "file": "server-events.jsonl",
+      "bytes": 759,
+      "sha256": "4d59cbacac39bf0c98a673bf30bc1dae10185282a6e00f5c5f40407c22e106c7"
+    },
+    {
+      "file": "14-headers-cancel-contract.json",
+      "bytes": 193,
+      "sha256": "3fcf2692d99c3a3b86e2f85ea3732391ae5661010f6452f86a2c62ab5c558497"
+    },
+    {
+      "file": "17-body-cancel-contract.json",
+      "bytes": 190,
+      "sha256": "667fabf28e157ea9f890bb4638a1b8b31b0a032a33b57452e9077741481b697a"
+    },
+    {
+      "file": "17-body-part-before.json",
+      "bytes": 209,
+      "sha256": "d02f2d8ac5d03e38c9679c431925efa1140c0aa5ff551783b6ad19a25fc04f55"
+    },
+    {
+      "file": "18-body-clean-contract.json",
+      "bytes": 511,
+      "sha256": "8f6bd5a9723c609c8ef364e0fc92f0a95c5a869a24993c1eecdd3ad914511513"
+    },
+    {
+      "file": "20-failure-clean-contract.json",
+      "bytes": 555,
+      "sha256": "1592dcc6274c51c93d492f88e965ce1ff25643ca85629658c3e89b46335baf0e"
+    },
+    {
+      "file": "22-recovered-bytes.json",
+      "bytes": 153,
+      "sha256": "82bf847ecbb7d9b3d26e674d8723637773476b720a2826b0d5a01f01b9cb70fc"
+    },
+    {
+      "file": "37-original-state-restored-contract.json",
+      "bytes": 825,
+      "sha256": "6117f4fda130b4822af526d9d2a313074b4ac96a09fba6ebc111f5daecbeac27"
+    }
+  ],
+  "cleanupEvidence": {
+    "sessionDeleted": {
+      "value": null,
+      "sessionId": null
+    },
+    "xcodebuildInterrupted": [
+      31875
+    ],
+    "ownServerStopped": 32631
+  },
+  "finalSourceCount": 2
+}
