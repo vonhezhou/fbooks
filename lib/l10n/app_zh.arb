@@ -688,6 +688,8 @@
   "readerFontDefault": "出版物 / 系统默认",
   "dataManagement": "数据管理",
   "backupRestore": "备份与恢复",
+  "backupExportTitle": "导出备份",
+  "backupRestoreTitle": "从备份恢复",
   "backupContents": "包含书库、进度、集合、书签、批注、阅读统计、设置与字体。",
   "backupIncludeBooks": "打包可用的本地书籍文件",
   "backupMergePolicy": "恢复采用合并，冲突记录保留本机数据。安全存储的账号凭据需重新填写。",

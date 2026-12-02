@@ -2987,6 +2987,18 @@ abstract class AppLocalizations {
   /// **'Backup and restore'**
   String get backupRestore;
 
+  /// No description provided for @backupExportTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Export backup'**
+  String get backupExportTitle;
+
+  /// No description provided for @backupRestoreTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore from backup'**
+  String get backupRestoreTitle;
+
   /// No description provided for @backupContents.
   ///
   /// In en, this message translates to:

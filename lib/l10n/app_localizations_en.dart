@@ -1570,6 +1570,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get backupRestore => 'Backup and restore';
 
   @override
+  String get backupExportTitle => 'Export backup';
+
+  @override
+  String get backupRestoreTitle => 'Restore from backup';
+
+  @override
   String get backupContents => 'Includes library metadata, progress, collections, bookmarks, annotations, reading statistics, settings and fonts.';
 
   @override

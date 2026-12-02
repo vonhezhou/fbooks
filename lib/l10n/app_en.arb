@@ -717,6 +717,8 @@
   "readerFontDefault": "Publication / system default",
   "dataManagement": "Data management",
   "backupRestore": "Backup and restore",
+  "backupExportTitle": "Export backup",
+  "backupRestoreTitle": "Restore from backup",
   "backupContents": "Includes library metadata, progress, collections, bookmarks, annotations, reading statistics, settings and fonts.",
   "backupIncludeBooks": "Include available local book files",
   "backupMergePolicy": "Restores merge data and keep local records on conflicts. Credentials held in secure storage need to be entered again.",

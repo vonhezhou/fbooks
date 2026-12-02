@@ -1567,6 +1567,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get backupRestore => '备份与恢复';
 
   @override
+  String get backupExportTitle => '导出备份';
+
+  @override
+  String get backupRestoreTitle => '从备份恢复';
+
+  @override
   String get backupContents => '包含书库、进度、集合、书签、批注、阅读统计、设置与字体。';
 
   @override

@@ -140,6 +140,7 @@ void main() {
     backup.failRestore = true;
     await tap(tester, 'backup-apply');
     expect(find.textContaining('write failure'), findsOneWidget);
+    expect(find.text('Restoring…'), findsNothing);
     backup.failRestore = false;
     await tap(tester, 'backup-apply');
     expect(backup.restored, 1);
@@ -177,6 +178,7 @@ void main() {
   testWidgets('closing a preview discards its prepared files', (tester) async {
     await open(tester);
     await tap(tester, 'backup-import');
+    await tester.ensureVisible(find.byIcon(Icons.close));
     await tester.tap(find.byIcon(Icons.close));
     await tester.pumpAndSettle();
     expect(backup.discarded, 1);

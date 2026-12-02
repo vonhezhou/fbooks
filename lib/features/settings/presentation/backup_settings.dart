@@ -186,6 +186,12 @@ class _BackupSettingsDialogState extends ConsumerState<BackupSettingsDialog> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+    final sectionTitleStyle = theme.textTheme.titleSmall?.copyWith(
+      color: colors.onSurface,
+      fontWeight: FontWeight.w600,
+    );
     final summary = _plan?.summary;
     final pending = (ref.watch(pendingBackupRestoresProvider).value ?? 0) > 0;
     return PopScope(
@@ -197,31 +203,60 @@ class _BackupSettingsDialogState extends ConsumerState<BackupSettingsDialog> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           mainAxisSize: MainAxisSize.min,
           children: [
+            Text(l10n.backupExportTitle, style: sectionTitleStyle),
+            const SizedBox(height: 8),
             Text(l10n.backupContents),
             const SizedBox(height: 12),
-            Text(l10n.backupMergePolicy),
             CheckboxListTile(
               key: const Key('backup-include-files'),
-              contentPadding: EdgeInsets.zero,
-              title: Text(l10n.backupIncludeBooks),
+              contentPadding: const EdgeInsets.symmetric(horizontal: 8),
+              controlAffinity: ListTileControlAffinity.leading,
+              tileColor: colors.surfaceContainerLow,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(8),
+              ),
+              title: Text(
+                l10n.backupIncludeBooks,
+                style: theme.textTheme.bodyMedium,
+              ),
               value: _includeBooks,
               onChanged: _busy
                   ? null
                   : (value) => setState(() => _includeBooks = value!),
             ),
+            const SizedBox(height: 12),
             Builder(
-              builder: (anchor) => OutlinedButton.icon(
+              builder: (anchor) => FilledButton.icon(
                 key: const Key('backup-export'),
                 onPressed: _busy ? null : () => _export(anchor),
-                icon: const Icon(Icons.upload_outlined),
-                label: Text(l10n.backupExport),
+                icon: const Icon(Icons.upload_outlined, size: 20),
+                label: Text(l10n.backupExport, textAlign: TextAlign.center),
               ),
             ),
+            const Padding(
+              padding: EdgeInsets.symmetric(vertical: 24),
+              child: Divider(),
+            ),
+            Text(l10n.backupRestoreTitle, style: sectionTitleStyle),
+            const SizedBox(height: 8),
+            Text(l10n.backupMergePolicy),
+            const SizedBox(height: 16),
             OutlinedButton.icon(
               key: const Key('backup-import'),
+              style: OutlinedButton.styleFrom(
+                minimumSize: const Size(80, 40),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 18,
+                  vertical: 10,
+                ),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(8),
+                ),
+                side: BorderSide(color: colors.outlineVariant),
+              ),
               onPressed: _busy ? null : _inspect,
-              icon: const Icon(Icons.download_outlined),
-              label: Text(l10n.backupChoose),
+              icon: const Icon(Icons.download_outlined, size: 20),
+              label: Text(l10n.backupChoose, textAlign: TextAlign.center),
             ),
             if (summary != null) ...[
               const SizedBox(height: 16),
@@ -236,6 +271,7 @@ class _BackupSettingsDialogState extends ConsumerState<BackupSettingsDialog> {
               ),
               const SizedBox(height: 8),
               Text(l10n.backupRelinkHint),
+              const SizedBox(height: 16),
               FilledButton(
                 key: const Key('backup-apply'),
                 onPressed: _busy ? null : _restore,
@@ -256,12 +292,48 @@ class _BackupSettingsDialogState extends ConsumerState<BackupSettingsDialog> {
                 padding: EdgeInsets.symmetric(vertical: 12),
                 child: LinearProgressIndicator(),
               ),
-            if (_status != null) Text(_status!),
-            if (_error != null)
-              Text(
-                _error!,
-                style: TextStyle(color: Theme.of(context).colorScheme.error),
+            if (_error != null || _status != null) ...[
+              const SizedBox(height: 16),
+              Semantics(
+                liveRegion: true,
+                child: Container(
+                  padding: const EdgeInsets.all(12),
+                  decoration: BoxDecoration(
+                    color: _error != null
+                        ? colors.errorContainer
+                        : colors.surfaceContainerLow,
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Icon(
+                        _error != null
+                            ? Icons.error_outline
+                            : _busy
+                            ? Icons.info_outline
+                            : Icons.check_circle_outline,
+                        size: 20,
+                        color: _error != null
+                            ? colors.onErrorContainer
+                            : colors.primary,
+                      ),
+                      const SizedBox(width: 10),
+                      Expanded(
+                        child: Text(
+                          _error ?? _status!,
+                          style: theme.textTheme.bodyMedium?.copyWith(
+                            color: _error != null
+                                ? colors.onErrorContainer
+                                : colors.onSurface,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
               ),
+            ],
           ],
         ),
       ),
