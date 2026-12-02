@@ -138,7 +138,7 @@ class _ReaderSearchPanelState extends State<ReaderSearchPanel> {
           child: Column(
             children: [
               Padding(
-                padding: const EdgeInsets.fromLTRB(20, 12, 8, 8),
+                padding: const EdgeInsets.fromLTRB(24, 12, 12, 12),
                 child: Row(
                   children: [
                     Expanded(
@@ -156,7 +156,7 @@ class _ReaderSearchPanelState extends State<ReaderSearchPanel> {
                 ),
               ),
               Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 20),
+                padding: const EdgeInsets.symmetric(horizontal: 24),
                 child: TextField(
                   key: const Key('reader-search-query'),
                   controller: _query,
@@ -249,6 +249,9 @@ class _ReaderSearchPanelState extends State<ReaderSearchPanel> {
                   itemBuilder: (context, index) {
                     final hit = state.hits[index];
                     return ListTile(
+                      contentPadding: const EdgeInsets.symmetric(
+                        horizontal: 24,
+                      ),
                       key: Key('reader-search-hit-$index'),
                       selected: state.selectedIndex == index,
                       title: Text(

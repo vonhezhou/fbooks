@@ -143,7 +143,7 @@ class _ReaderBookmarksPanelState extends ConsumerState<ReaderBookmarksPanel> {
       child: Column(
         children: [
           Padding(
-            padding: const EdgeInsets.fromLTRB(20, 12, 8, 8),
+            padding: const EdgeInsets.fromLTRB(24, 12, 12, 12),
             child: Row(
               children: [
                 Expanded(
@@ -183,6 +183,9 @@ class _ReaderBookmarksPanelState extends ConsumerState<ReaderBookmarksPanel> {
                       itemBuilder: (context, index) {
                         final bookmark = items[index];
                         return ListTile(
+                          contentPadding: const EdgeInsets.symmetric(
+                            horizontal: 24,
+                          ),
                           key: ValueKey(bookmark.id),
                           title: Text(bookmark.name),
                           onTap: _deleting

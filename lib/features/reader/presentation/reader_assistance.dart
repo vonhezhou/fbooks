@@ -3,6 +3,7 @@ import 'package:fbooks/domain/reading/reader_hardware_keys.dart';
 import 'package:logging/logging.dart';
 
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:fbooks/features/reader/presentation/reader_pane_scope.dart';
 import 'package:fbooks/features/reader/presentation/reader_statistics.dart';
@@ -768,222 +769,338 @@ class _AssistanceSettingsState extends ConsumerState<_AssistanceSettings> {
     if (!_busy && !_previewing && _error == null && widget.state.loaded) {
       _value = widget.state.preferences;
     }
+    final theme = Theme.of(context);
+    final systemGestures = MediaQuery.systemGestureInsetsOf(context);
     final bindings = readerShortcuts(
       _value,
       rightToLeft: widget.state.widget.rightToLeft,
     );
-    return Material(
-      child: SafeArea(
-        top: false,
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Padding(
-              padding: const EdgeInsets.fromLTRB(24, 12, 12, 12),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: Text(
-                      l10n.readerAssistance,
-                      style: Theme.of(context).textTheme.titleLarge,
-                    ),
-                  ),
-                  IconButton(
-                    tooltip: l10n.closeSettings,
-                    onPressed: _busy ? null : () => Navigator.of(context).pop(),
-                    icon: const Icon(Icons.close),
-                  ),
-                ],
-              ),
-            ),
-            Flexible(
-              child: SingleChildScrollView(
-                padding: const EdgeInsets.fromLTRB(24, 0, 24, 24),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
+    return Theme(
+      data: theme.copyWith(
+        sliderTheme: theme.sliderTheme.copyWith(padding: EdgeInsets.zero),
+        listTileTheme: theme.listTileTheme.copyWith(
+          contentPadding: EdgeInsets.zero,
+          minVerticalPadding: 12,
+        ),
+      ),
+      child: Material(
+        child: SafeArea(
+          top: false,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Padding(
+                padding: const EdgeInsets.fromLTRB(24, 12, 12, 12),
+                child: Row(
                   children: [
-                    if (!widget.state.loaded)
-                      TextButton(
-                        onPressed: _busy
-                            ? null
-                            : () async {
-                                setState(() => _busy = true);
-                                ref.invalidate(
-                                  readerAssistancePreferencesProvider,
-                                );
-                                try {
-                                  await ref.read(
-                                    readerAssistancePreferencesProvider.future,
-                                  );
-                                  if (mounted) {
-                                    setState(
-                                      () => _value = widget.state.preferences,
-                                    );
-                                  }
-                                } catch (_) {
-                                  if (mounted) {
-                                    setState(
-                                      () => _error =
-                                          l10n.readerAssistanceSaveFailed,
-                                    );
-                                  }
-                                } finally {
-                                  if (mounted) setState(() => _busy = false);
-                                }
-                              },
-                        child: Text(l10n.readerPreferencesRetry),
+                    Expanded(
+                      child: Text(
+                        l10n.readerAssistance,
+                        style: Theme.of(context).textTheme.titleLarge,
                       ),
-                    Text(l10n.readerAutoScroll),
-                    Text(l10n.readerAutoScrollHint),
-                    Slider(
-                      key: const Key('reader-auto-speed'),
-                      value: _value.speed,
-                      min: 5,
-                      max: 200,
-                      divisions: 39,
-                      label: '${_value.speed.round()} px/s',
-                      onChanged: _blocked
-                          ? null
-                          : (value) => _preview(_value.copyWith(speed: value)),
-                      onChangeEnd: _blocked
-                          ? null
-                          : (speed) =>
-                                _save((value) => value.copyWith(speed: speed)),
                     ),
-                    Text('${_value.speed.round()} px/s'),
-                    FilledButton.icon(
-                      key: const Key('reader-auto-start'),
-                      onPressed:
-                          _blocked || widget.state.widget.scrollBy == null
-                          ? null
-                          : () {
-                              Navigator.of(context).pop();
-                              widget.state.toggleScroll();
-                            },
-                      icon: const Icon(Icons.play_arrow),
-                      label: Text(l10n.readerStartScroll),
-                    ),
-                    SwitchListTile(
-                      key: const Key('reader-ruler-toggle'),
-                      contentPadding: EdgeInsets.zero,
-                      title: Text(l10n.readerRuler),
-                      value: _value.ruler,
-                      onChanged: _blocked
-                          ? null
-                          : (enabled) => _save(
-                              (value) => value.copyWith(ruler: enabled),
-                            ),
-                    ),
-                    SwitchListTile(
-                      key: const Key('reader-focus-toggle'),
-                      contentPadding: EdgeInsets.zero,
-                      title: Text(l10n.readerFocusBand),
-                      value: _value.focus,
-                      onChanged: _blocked
-                          ? null
-                          : (enabled) => _save(
-                              (value) => value.copyWith(focus: enabled),
-                            ),
-                    ),
-                    if (_value.ruler || _value.focus) ...[
-                      Text(l10n.readerGuidePosition),
-                      Slider(
-                        key: const Key('reader-guide-position'),
-                        value: _value.position,
-                        onChanged: _blocked
-                            ? null
-                            : (position) =>
-                                  _preview(_value.copyWith(position: position)),
-                        onChangeEnd: _blocked
-                            ? null
-                            : (position) => _save(
-                                (value) => value.copyWith(position: position),
-                              ),
-                      ),
-                    ],
-                    if (_value.focus) ...[
-                      Text(l10n.readerFocusHeight),
-                      Slider(
-                        key: const Key('reader-focus-height'),
-                        value: _value.bandHeight,
-                        min: 40,
-                        max: 300,
-                        onChanged: _blocked
-                            ? null
-                            : (height) =>
-                                  _preview(_value.copyWith(bandHeight: height)),
-                        onChangeEnd: _blocked
-                            ? null
-                            : (height) => _save(
-                                (value) => value.copyWith(bandHeight: height),
-                              ),
-                      ),
-                    ],
-                    const Divider(),
-                    Text(
-                      l10n.readerInputBindings,
-                      style: Theme.of(context).textTheme.titleMedium,
-                    ),
-                    Text(l10n.readerInputHint),
-                    if (ref.read(readerHardwareKeysProvider).supportsVolumeKeys)
-                      SwitchListTile(
-                        key: const Key('reader-volume-keys'),
-                        contentPadding: EdgeInsets.zero,
-                        title: Text(l10n.readerVolumeKeys),
-                        subtitle: Text(l10n.readerVolumeKeysHint),
-                        value: _value.volumeKeys,
-                        onChanged: _blocked
-                            ? null
-                            : (enabled) => _save(
-                                (value) => value.copyWith(volumeKeys: enabled),
-                              ),
-                      ),
-                    for (final command in ReaderCommand.values)
-                      ListTile(
-                        contentPadding: EdgeInsets.zero,
-                        title: Text(commandLabel(l10n, command)),
-                        subtitle: Text(
-                          bindings[command]!.isEmpty
-                              ? l10n.readerShortcutDisabled
-                              : bindings[command]!
-                                    .map(shortcutLabel)
-                                    .join(' / '),
-                        ),
-                        onTap: _blocked ? null : () => _bind(command),
-                        trailing: IconButton(
-                          tooltip: l10n.readerDisableShortcut,
-                          onPressed: _busy
-                              ? null
-                              : () => _save(
-                                  (value) => value.copyWith(
-                                    shortcuts: {
-                                      ...value.shortcuts,
-                                      command: [],
-                                    },
-                                  ),
-                                ),
-                          icon: const Icon(Icons.clear),
-                        ),
-                      ),
-                    TextButton(
+                    IconButton(
+                      tooltip: l10n.closeSettings,
                       onPressed: _busy
                           ? null
-                          : () =>
-                                _save((value) => value.copyWith(shortcuts: {})),
-                      child: Text(l10n.readerResetShortcuts),
+                          : () => Navigator.of(context).pop(),
+                      icon: const Icon(Icons.close),
                     ),
-                    if (_busy) const LinearProgressIndicator(),
-                    if (_error != null)
-                      Text(
-                        _error!,
-                        style: TextStyle(
-                          color: Theme.of(context).colorScheme.error,
-                        ),
-                      ),
                   ],
                 ),
               ),
-            ),
+              Divider(height: 1, color: theme.colorScheme.outlineVariant),
+              Flexible(
+                child: SingleChildScrollView(
+                  padding: EdgeInsets.fromLTRB(
+                    math.max(24, systemGestures.left),
+                    20,
+                    math.max(24, systemGestures.right),
+                    24,
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      if (!widget.state.loaded)
+                        TextButton(
+                          onPressed: _busy
+                              ? null
+                              : () async {
+                                  setState(() => _busy = true);
+                                  ref.invalidate(
+                                    readerAssistancePreferencesProvider,
+                                  );
+                                  try {
+                                    await ref.read(
+                                      readerAssistancePreferencesProvider
+                                          .future,
+                                    );
+                                    if (mounted) {
+                                      setState(
+                                        () => _value = widget.state.preferences,
+                                      );
+                                    }
+                                  } catch (_) {
+                                    if (mounted) {
+                                      setState(
+                                        () => _error =
+                                            l10n.readerAssistanceSaveFailed,
+                                      );
+                                    }
+                                  } finally {
+                                    if (mounted) setState(() => _busy = false);
+                                  }
+                                },
+                          child: Text(l10n.readerPreferencesRetry),
+                        ),
+                      _AssistanceSection(
+                        title: l10n.readerAutoScroll,
+                        valueLabel: '${_value.speed.round()} px/s',
+                        description: l10n.readerAutoScrollHint,
+                        children: [
+                          Slider(
+                            key: const Key('reader-auto-speed'),
+                            value: _value.speed,
+                            min: 5,
+                            max: 200,
+                            divisions: 39,
+                            label: '${_value.speed.round()} px/s',
+                            onChanged: _blocked
+                                ? null
+                                : (value) =>
+                                      _preview(_value.copyWith(speed: value)),
+                            onChangeEnd: _blocked
+                                ? null
+                                : (speed) => _save(
+                                    (value) => value.copyWith(speed: speed),
+                                  ),
+                          ),
+                          const SizedBox(height: 12),
+                          FilledButton.icon(
+                            key: const Key('reader-auto-start'),
+                            onPressed:
+                                _blocked || widget.state.widget.scrollBy == null
+                                ? null
+                                : () {
+                                    Navigator.of(context).pop();
+                                    widget.state.toggleScroll();
+                                  },
+                            icon: const Icon(Icons.play_arrow),
+                            label: Text(l10n.readerStartScroll),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 20),
+                      _AssistanceSection(
+                        children: [
+                          SwitchListTile(
+                            key: const Key('reader-ruler-toggle'),
+                            contentPadding: EdgeInsets.zero,
+                            title: Text(l10n.readerRuler),
+                            value: _value.ruler,
+                            onChanged: _blocked
+                                ? null
+                                : (enabled) => _save(
+                                    (value) => value.copyWith(ruler: enabled),
+                                  ),
+                          ),
+                          const Divider(height: 1),
+                          SwitchListTile(
+                            key: const Key('reader-focus-toggle'),
+                            contentPadding: EdgeInsets.zero,
+                            title: Text(l10n.readerFocusBand),
+                            value: _value.focus,
+                            onChanged: _blocked
+                                ? null
+                                : (enabled) => _save(
+                                    (value) => value.copyWith(focus: enabled),
+                                  ),
+                          ),
+                          if (_value.ruler || _value.focus) ...[
+                            const SizedBox(height: 12),
+                            ReaderSettingsField(
+                              label: l10n.readerGuidePosition,
+                              child: Slider(
+                                key: const Key('reader-guide-position'),
+                                value: _value.position,
+                                onChanged: _blocked
+                                    ? null
+                                    : (position) => _preview(
+                                        _value.copyWith(position: position),
+                                      ),
+                                onChangeEnd: _blocked
+                                    ? null
+                                    : (position) => _save(
+                                        (value) =>
+                                            value.copyWith(position: position),
+                                      ),
+                              ),
+                            ),
+                          ],
+                          if (_value.focus) ...[
+                            const SizedBox(height: 12),
+                            ReaderSettingsField(
+                              label: l10n.readerFocusHeight,
+                              child: Slider(
+                                key: const Key('reader-focus-height'),
+                                value: _value.bandHeight,
+                                min: 40,
+                                max: 300,
+                                onChanged: _blocked
+                                    ? null
+                                    : (height) => _preview(
+                                        _value.copyWith(bandHeight: height),
+                                      ),
+                                onChangeEnd: _blocked
+                                    ? null
+                                    : (height) => _save(
+                                        (value) =>
+                                            value.copyWith(bandHeight: height),
+                                      ),
+                              ),
+                            ),
+                          ],
+                        ],
+                      ),
+                      const SizedBox(height: 20),
+                      _AssistanceSection(
+                        title: l10n.readerInputBindings,
+                        description: l10n.readerInputHint,
+                        children: [
+                          if (ref
+                              .read(readerHardwareKeysProvider)
+                              .supportsVolumeKeys)
+                            SwitchListTile(
+                              key: const Key('reader-volume-keys'),
+                              contentPadding: EdgeInsets.zero,
+                              title: Text(l10n.readerVolumeKeys),
+                              subtitle: Text(l10n.readerVolumeKeysHint),
+                              value: _value.volumeKeys,
+                              onChanged: _blocked
+                                  ? null
+                                  : (enabled) => _save(
+                                      (value) =>
+                                          value.copyWith(volumeKeys: enabled),
+                                    ),
+                            ),
+                          for (final command in ReaderCommand.values)
+                            ListTile(
+                              contentPadding: EdgeInsets.zero,
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(8),
+                              ),
+                              title: Text(commandLabel(l10n, command)),
+                              subtitle: Text(
+                                bindings[command]!.isEmpty
+                                    ? l10n.readerShortcutDisabled
+                                    : bindings[command]!
+                                          .map(shortcutLabel)
+                                          .join(' / '),
+                              ),
+                              onTap: _blocked ? null : () => _bind(command),
+                              trailing: IconButton(
+                                tooltip: l10n.readerDisableShortcut,
+                                onPressed: _busy
+                                    ? null
+                                    : () => _save(
+                                        (value) => value.copyWith(
+                                          shortcuts: {
+                                            ...value.shortcuts,
+                                            command: [],
+                                          },
+                                        ),
+                                      ),
+                                icon: const Icon(Icons.clear),
+                              ),
+                            ),
+                          TextButton(
+                            onPressed: _busy
+                                ? null
+                                : () => _save(
+                                    (value) => value.copyWith(shortcuts: {}),
+                                  ),
+                            child: Text(l10n.readerResetShortcuts),
+                          ),
+                        ],
+                      ),
+                      if (_busy) const LinearProgressIndicator(),
+                      if (_error != null)
+                        Text(
+                          _error!,
+                          style: TextStyle(
+                            color: Theme.of(context).colorScheme.error,
+                          ),
+                        ),
+                    ],
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _AssistanceSection extends StatelessWidget {
+  const _AssistanceSection({
+    this.title,
+    this.valueLabel,
+    this.description,
+    required this.children,
+  });
+
+  final String? title;
+  final String? valueLabel;
+  final String? description;
+  final List<Widget> children;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Material(
+      color: theme.colorScheme.surfaceContainerLow,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(16),
+        side: BorderSide(color: theme.colorScheme.outlineVariant),
+      ),
+      clipBehavior: Clip.antiAlias,
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            if (title != null) ...[
+              Row(
+                children: [
+                  Expanded(
+                    child: Text(title!, style: theme.textTheme.titleMedium),
+                  ),
+                  if (valueLabel != null) ...[
+                    const SizedBox(width: 12),
+                    Text(
+                      valueLabel!,
+                      style: theme.textTheme.labelLarge?.copyWith(
+                        color: theme.colorScheme.primary,
+                      ),
+                    ),
+                  ],
+                ],
+              ),
+              const SizedBox(height: 8),
+            ],
+            if (description != null) ...[
+              Text(
+                description!,
+                style: theme.textTheme.bodySmall?.copyWith(
+                  color: theme.colorScheme.onSurfaceVariant,
+                  height: 1.5,
+                ),
+              ),
+              const SizedBox(height: 16),
+            ],
+            ...children,
           ],
         ),
       ),

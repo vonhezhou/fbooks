@@ -138,7 +138,7 @@ class _ReaderAnnotationsPanelState
       child: Column(
         children: [
           Padding(
-            padding: const EdgeInsets.fromLTRB(20, 12, 8, 8),
+            padding: const EdgeInsets.fromLTRB(24, 12, 12, 12),
             child: Row(
               children: [
                 Expanded(
@@ -178,7 +178,7 @@ class _ReaderAnnotationsPanelState
             ),
           ),
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 20),
+            padding: const EdgeInsets.symmetric(horizontal: 24),
             child: Wrap(
               spacing: 16,
               crossAxisAlignment: WrapCrossAlignment.center,
@@ -233,7 +233,7 @@ class _ReaderAnnotationsPanelState
             ),
           if (_failedExport case final format?)
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 20),
+              padding: const EdgeInsets.symmetric(horizontal: 24),
               child: Row(
                 children: [
                   Expanded(
@@ -275,6 +275,9 @@ class _ReaderAnnotationsPanelState
                         itemBuilder: (context, index) {
                           final annotation = annotations[index];
                           return ListTile(
+                            contentPadding: const EdgeInsets.symmetric(
+                              horizontal: 24,
+                            ),
                             key: ValueKey(annotation.id),
                             leading: Icon(
                               Icons.format_quote,
