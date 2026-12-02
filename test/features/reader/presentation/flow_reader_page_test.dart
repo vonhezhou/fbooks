@@ -2666,13 +2666,13 @@ void main() {
       tester
           .getTopRight(find.byKey(const Key('text-reader-desktop-settings')))
           .dx,
-      1180,
+      1176,
     );
     expect(
       tester
           .getTopLeft(find.byKey(const Key('text-reader-desktop-settings')))
           .dy,
-      20,
+      32,
     );
     final surface = tester.widget<Material>(
       find.byKey(const Key('text-reading-settings-surface')),
@@ -2680,7 +2680,9 @@ void main() {
     expect(surface.color, const Color(0xFF242424));
   });
 
-  testWidgets('uses a bottom sheet for compact settings', (tester) async {
+  testWidgets('uses a phone sheet and a centered panel for medium windows', (
+    tester,
+  ) async {
     await _setWindowSize(tester, const Size(390, 844));
     await tester.pumpWidget(
       _readerApp(
@@ -2712,7 +2714,11 @@ void main() {
     );
     await tester.tap(find.byTooltip('Reading settings').hitTestable());
     await tester.pumpAndSettle();
-    expect(find.byType(BottomSheet), findsOneWidget);
+    expect(find.byType(BottomSheet), findsNothing);
+    final mediumPanel = tester.getRect(
+      find.byKey(const Key('text-reader-desktop-settings')),
+    );
+    expect(mediumPanel, const Rect.fromLTWH(192, 32, 640, 756));
     expect(
       tester
           .getSize(find.byKey(const Key('text-reading-settings-surface')))
@@ -2744,7 +2750,7 @@ void main() {
     await tapReaderAction(tester, 'Table of contents');
     await tester.pumpAndSettle();
     expect(panel, findsOneWidget);
-    expect(tester.getTopLeft(panel).dx, 20);
+    expect(tester.getTopLeft(panel).dx, 24);
     final surface = tester.widget<Material>(
       find
           .descendant(

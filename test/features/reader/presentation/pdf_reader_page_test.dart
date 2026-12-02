@@ -205,11 +205,11 @@ void main() {
       await tester.pumpAndSettle();
       expect(
         find.byType(BottomSheet),
-        width < 1200 ? findsOneWidget : findsNothing,
+        width < 600 ? findsOneWidget : findsNothing,
       );
       expect(
         find.byKey(const Key('pdf-reader-desktop-settings')),
-        width >= 1200 ? findsOneWidget : findsNothing,
+        width >= 600 ? findsOneWidget : findsNothing,
       );
       expectCommonReaderSettings(tester);
       expect(find.text('Shader'), findsNothing);

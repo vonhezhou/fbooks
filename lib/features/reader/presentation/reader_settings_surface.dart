@@ -14,19 +14,22 @@ Future<void> showReaderPanel(
   ReaderPanel panel = ReaderPanel.settings,
   double desktopWidth = 420,
 }) {
-  final desktop = MediaQuery.sizeOf(context).width >= 1200;
+  final size = MediaQuery.sizeOf(context);
+  final compact = size.width < 600;
+  final desktop = size.width >= 1200;
   final content = InheritedTheme.captureAll(context, child);
   final contents = panel == ReaderPanel.contents;
   final barrierLabel = MaterialLocalizations.of(context)
       .modalBarrierDismissLabel;
-  if (!desktop) {
+  if (compact) {
     return showModalBottomSheet<void>(
       context: context,
+      useRootNavigator: true,
       backgroundColor: Colors.transparent,
-      barrierColor: Colors.black26,
+      barrierColor: Colors.black45,
       barrierLabel: barrierLabel,
       isScrollControlled: true,
-      constraints: const BoxConstraints(maxWidth: 640),
+      constraints: BoxConstraints(maxWidth: 640, maxHeight: size.height * .9),
       useSafeArea: true,
       builder: (context) => SizedBox(
         width: double.infinity,
@@ -41,34 +44,56 @@ Future<void> showReaderPanel(
 
   return showGeneralDialog<void>(
     context: context,
+    useRootNavigator: true,
     barrierDismissible: true,
     barrierLabel: barrierLabel,
-    barrierColor: Colors.black26,
+    barrierColor: Colors.black45,
     pageBuilder: (context, animation, secondaryAnimation) => SafeArea(
       child: Padding(
-        padding: const EdgeInsets.all(20),
-        child: Align(
-          alignment: contents ? Alignment.centerLeft : Alignment.centerRight,
-          child: SizedBox(
-            key: desktopKey,
-            width: desktopWidth.clamp(0, MediaQuery.sizeOf(context).width - 40),
-            height: MediaQuery.sizeOf(context).height - 40,
-            child: ClipRRect(
-              borderRadius: BorderRadius.circular(20),
-              child: content,
+        padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 32),
+        child: LayoutBuilder(
+          builder: (context, constraints) => Align(
+            alignment: desktop
+                ? (contents ? Alignment.centerLeft : Alignment.centerRight)
+                : Alignment.center,
+            child: SizedBox(
+              key: desktopKey,
+              width: math.min(
+                desktop ? desktopWidth : 640,
+                constraints.maxWidth,
+              ),
+              height: math.min(840, constraints.maxHeight),
+              child: Material(
+                elevation: 24,
+                shadowColor: Colors.black54,
+                borderRadius: BorderRadius.circular(20),
+                clipBehavior: Clip.antiAlias,
+                child: content,
+              ),
             ),
           ),
         ),
       ),
     ),
-    transitionBuilder: (context, animation, secondaryAnimation, child) =>
-        SlideTransition(
-          position: Tween<Offset>(
-            begin: Offset(contents ? -1 : 1, 0),
-            end: Offset.zero,
-          ).animate(CurvedAnimation(parent: animation, curve: Curves.easeOut)),
-          child: child,
-        ),
+    transitionBuilder: (context, animation, secondaryAnimation, child) {
+      final curved = CurvedAnimation(parent: animation, curve: Curves.easeOut);
+      if (!desktop) {
+        return FadeTransition(
+          opacity: curved,
+          child: ScaleTransition(
+            scale: Tween<double>(begin: .96, end: 1).animate(curved),
+            child: child,
+          ),
+        );
+      }
+      return SlideTransition(
+        position: Tween<Offset>(
+          begin: Offset(contents ? -1 : 1, 0),
+          end: Offset.zero,
+        ).animate(curved),
+        child: child,
+      );
+    },
   );
 }
 

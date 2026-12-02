@@ -141,7 +141,101 @@ void main() {
     );
   }
 
-  for (final width in [390.0, 800.0, 1199.0, 1200.0]) {
+  testWidgets('tall windows keep panels bounded inside the safe area', (
+    tester,
+  ) async {
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = const Size(1280, 1400);
+    tester.view.padding = const FakeViewPadding(top: 28, bottom: 20);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetPadding);
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Builder(
+          builder: (context) => Scaffold(
+            body: FilledButton(
+              onPressed: () => showReaderPanel(
+                context,
+                desktopKey: const Key('bounded-panel'),
+                child: const Material(
+                  child: SingleChildScrollView(child: SizedBox(height: 2000)),
+                ),
+              ),
+              child: const Text('Open panel'),
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.tap(find.text('Open panel'));
+    await tester.pumpAndSettle();
+    final rect = tester.getRect(find.byKey(const Key('bounded-panel')));
+    expect(rect.height, 840);
+    expect(rect.top, greaterThanOrEqualTo(28 + 32));
+    expect(rect.bottom, lessThanOrEqualTo(1400 - 20 - 32));
+    expect(tester.takeException(), isNull);
+  });
+
+  for (final width in [390.0, 800.0, 1280.0]) {
+    testWidgets(
+      'panels dim the whole window from a nested navigator at $width',
+      (tester) async {
+        tester.view.devicePixelRatio = 1;
+        tester.view.physicalSize = Size(width, 844);
+        addTearDown(tester.view.resetDevicePixelRatio);
+        addTearDown(tester.view.resetPhysicalSize);
+        await tester.pumpWidget(
+          MaterialApp(
+            home: Scaffold(
+              body: Column(
+                children: [
+                  const SizedBox(height: 80),
+                  Expanded(
+                    child: Navigator(
+                      onGenerateRoute: (_) => MaterialPageRoute<void>(
+                        builder: (context) => Center(
+                          child: FilledButton(
+                            onPressed: () => showReaderPanel(
+                              context,
+                              desktopKey: const Key('nested-panel'),
+                              child: const Material(
+                                child: SizedBox(
+                                  key: Key('long-compact-panel'),
+                                  height: 2000,
+                                ),
+                              ),
+                            ),
+                            child: const Text('Open panel'),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        );
+        await tester.tap(find.text('Open panel'));
+        await tester.pumpAndSettle();
+        final barrier = find.byWidgetPredicate(
+          (widget) => widget is ModalBarrier && widget.color == Colors.black45,
+        );
+        expect(tester.getRect(barrier), Rect.fromLTWH(0, 0, width, 844));
+        final rect = tester.getRect(
+          find.byKey(const Key('long-compact-panel')),
+        );
+        expect(rect.top, greaterThanOrEqualTo(width < 600 ? 84 : 32));
+        await tester.tapAt(const Offset(20, 20));
+        await tester.pumpAndSettle();
+        expect(find.byKey(const Key('long-compact-panel')), findsNothing);
+        expect(tester.takeException(), isNull);
+      },
+    );
+  }
+
+  for (final width in [390.0, 600.0, 800.0, 1199.0, 1200.0]) {
     for (final panel in ReaderPanel.values) {
       testWidgets('$panel shares presentation and dismissal at width $width', (
         tester,
@@ -219,15 +313,20 @@ void main() {
               .brightness,
           Brightness.dark,
         );
-        if (width >= 1200) {
+        if (width >= 600) {
           expect(find.byType(BottomSheet), findsNothing);
           final rect = tester.getRect(
             find.byKey(const Key('reader-test-desktop-panel')),
           );
-          expect(rect.width, 420);
-          expect(rect.top, 20);
-          expect(rect.bottom, 824);
-          expect(rect.left, panel == ReaderPanel.contents ? 20 : width - 440);
+          expect(rect.width, width >= 1200 ? 420 : (width - 48).clamp(0, 640));
+          expect(rect.top, 32);
+          expect(rect.bottom, 812);
+          expect(
+            rect.left,
+            width >= 1200
+                ? (panel == ReaderPanel.contents ? 24 : width - 444)
+                : (width - rect.width) / 2,
+          );
         } else {
           expect(find.byType(BottomSheet), findsOneWidget);
           final rect = tester.getRect(
@@ -236,6 +335,18 @@ void main() {
           expect(rect.width, width.clamp(0, 640));
           expect(rect.bottom, 844);
         }
+
+        final barrier = tester.widget<ModalBarrier>(
+          find.byWidgetPredicate(
+            (widget) =>
+                widget is ModalBarrier && widget.color == Colors.black45,
+          ),
+        );
+        expect(barrier.dismissible, isTrue);
+        expect(
+          tester.getRect(find.byWidget(barrier)),
+          Rect.fromLTWH(0, 0, width, 844),
+        );
 
         await tester.tapAt(Offset(width / 2, 4));
         await tester.pumpAndSettle();
@@ -254,7 +365,7 @@ void main() {
         }
         await tester.pumpAndSettle();
         expect(find.byKey(const Key('reader-test-panel')), findsNothing);
-        if (width < 1200) {
+        if (width < 600) {
           await open();
           final rect = tester.getRect(
             find.byKey(const Key('reader-test-panel')),

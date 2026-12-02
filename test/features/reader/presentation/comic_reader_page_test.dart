@@ -864,6 +864,10 @@ void main() {
           ),
         ).colorScheme.surface,
       );
+      await tester.ensureVisible(
+        find.byType(DropdownButtonFormField<ComicArchiveFileNameEncoding>),
+      );
+      await tester.pumpAndSettle();
       await tester.tap(
         find.byType(DropdownButtonFormField<ComicArchiveFileNameEncoding>),
       );
@@ -881,6 +885,10 @@ void main() {
       await tester.tap(find.text('GBK').last);
       await tester.pumpAndSettle();
       expect(encoding.values['bobby'], 'gbk');
+      await tester.ensureVisible(
+        find.byType(DropdownButtonFormField<ComicReaderBackground>),
+      );
+      await tester.pumpAndSettle();
       await tester.tap(
         find.byType(DropdownButtonFormField<ComicReaderBackground>),
       );
