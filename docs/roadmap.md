@@ -1282,6 +1282,36 @@ complete.
 - [ ] Provide source plugin configuration, credential handling, failure states,
   and an availability policy without exposing unreadable formats to users.
 
+### Kavita 服务器接入
+
+2026-12-03 用户确认纳入后续规划，全部保持待实施；对应
+[阅读器任务清单](../tasks/reader-feature-backlog.md#kavita-服务器接入)。
+**采用插件形式还是代码内置，留到实现时讨论决定**；当前不据此引入插件运行时、
+新增依赖或确定适配器归属，也不改变其他事项的既定优先级。
+
+- [ ] **服务器连接与内容发现**：配置服务器与 Auth Key、安全凭据存储、连接测试、
+  书库／作品／卷章浏览、搜索、分页、封面与详情。保持反向代理路径前缀及远端资源
+  身份，凭据和带密钥 URL 不进入普通持久化记录或日志。
+- [ ] **下载、在线阅读与离线恢复**：保留普通 OPDS 整本下载；接入已支持格式的
+  获取、取消、失败重试、缺失文件修复及离线续读。评估漫画／PDF 逐页内容 API 与
+  EPUB 内容接口的适用边界，复用现有阅读器和格式专属 locator，保留原始可读文件。
+- [ ] **双向阅读进度同步**：通过 Kavita 的进度查询／保存接口同步位置及已读状态，
+  明确远端书籍 ID、漫画／PDF 页码基准、EPUB `bookScrollId` 与本地稳定位置的映射。
+  制定离线待同步、跨端冲突、服务端资源变更和失败恢复规则；映射无法保证时明确
+  降级，不用漫画页码或全书比例冒充 EPUB 精确定位，不覆盖尚未同步的本地进度。
+- [ ] **OPDS-PS 扩展**：解析页面 URL 模板、总页数、最后阅读页／时间，评估继续
+  阅读入口与标题进度图标的呈现；流式阅读与整本下载分别声明能力。预取图片不应
+  上报为实际已读。实施时核查目标版本的隐式保存进度行为，不能只凭 `saveProgress`
+  参数文档认定其无写入副作用；必要时使用独立内容 API 并显式提交阅读位置。
+- [ ] **验证与交付**：先用 Mock 单测覆盖位置转换、权限与认证、取消、离线冲突和
+  失败恢复，再对实际使用的接口做成功路径及一个错误路径的真实契约冒烟；手机、
+  平板和桌面补配置、浏览、阅读、同步及重启恢复的正式流程验收。已有普通 OPDS
+  支持和只读 API 核查不计为本项完成，具体兼容版本及未支持能力须明确记录。
+
+接口依据：[官方 API 文档](https://www.kavitareader.com/docs/api/)、
+[OPDS／OPDS-PS 说明](https://wiki.kavitareader.com/guides/features/opds/)。
+测试环境和凭据仅使用本地环境约定，不写入本路线图。
+
 ## Later distinctive features
 
 ### M4A/M4B embedded chapters
